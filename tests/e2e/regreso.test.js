@@ -8,6 +8,9 @@
  * - Salir a contar un gasto conserva lo escrito.
  * - 320 px con la letra al 130 %: nada se desborda.
  * - Quien anotó hace poco, y escritorio, no ven la tarjeta.
+ * - ADR 295: el pago queda en el día en que vencía (o en el que se diga), el
+ *   sueldo que debió llegar se pregunta, y con un solo gasto anotado la
+ *   tarjeta gana a los primeros pasos.
  */
 
 import { test, expect } from '@playwright/test';
@@ -73,7 +76,7 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
 
     await expect.poll(async () => (await leerEstado(page)).cuentas.find(c => c.id === 'c1').saldo).toBe(610_000);
     const st = await leerEstado(page);
-    expect(st.gastos.find(g => g.compromisoId === 'k1')).toMatchObject({ monto: 180_000, cuentaId: 'c1' });
+    expect(st.gastos.find(g => g.compromisoId === 'k1')).toMatchObject({ monto: 180_000, cuentaId: 'c1', fecha: '2026-12-18' });
     expect(st.ajustesSaldo).toHaveLength(1);
     expect(st.ajustesSaldo[0]).toMatchObject({ cuentaId: 'c1', monto: -52_000, saldoDespues: 610_000 });
 
@@ -104,6 +107,40 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     await tarjeta(page).getByRole('button', { name: 'Empezar desde hoy' }).tap();
     await expect(page.locator('#form-regreso')).toContainText('¿Tienes esto hoy?');
     await expect(page.locator('#form-regreso')).not.toContainText('Si recuerdas algo más');
+  });
+
+  test('pregunta por el sueldo que debió llegar y deja cambiar el día del pago (ADR 295 D4)', async ({ page }) => {
+    const st = estado();
+    st.ingresos = [{ id: 'i1', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 15, categoria: 'Salario', cuentaId: 'c1', activo: true, fechaCreacion: CREADO }];
+    await abrir(page, st);
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    const cobro = page.locator('[data-regreso-cobro]');
+    await expect(cobro).toContainText('Sueldo$2.000.000, el 15 de dic');
+    await nequi(page).fill('2600000');
+    await cobro.locator('.regreso__opcion', { hasText: 'Sí' }).tap();
+    const pago = page.locator('[data-regreso-pago="k1"]');
+    await expect(pago.locator('[data-regreso-fecha]')).toBeHidden();
+    await pago.locator('.regreso__opcion', { hasText: 'Sí' }).tap();
+    await expect(pago.locator('[data-regreso-fecha]')).toHaveValue('2026-12-18');
+    await pago.locator('[data-regreso-fecha]').fill('2026-12-20');
+    await expect(page.locator('#regreso-diferencia')).toHaveText('Contando $2.000.000 de Sueldo, hay $242.000 menos: $180.000 son de EPM y $62.000 quedan sin detalle. No pasa nada si no te acuerdas.');
+    await page.getByRole('button', { name: 'Listo, estoy al día' }).tap();
+    await expect.poll(async () => (await leerEstado(page)).cuentas.find(c => c.id === 'c1').saldo).toBe(2_600_000);
+    const fin = await leerEstado(page);
+    expect(fin.ingresosPuntuales).toHaveLength(1);
+    expect(fin.ingresosPuntuales[0]).toMatchObject({ ingresoId: 'i1', fecha: '2026-12-15', monto: 2_000_000, cuentaId: 'c1' });
+    expect(fin.gastos.find(g => g.compromisoId === 'k1').fecha).toBe('2026-12-20');
+    expect(fin.ajustesSaldo.map(a => a.monto)).toEqual([-62_000]);
+  });
+
+  test('con un solo gasto anotado, saluda y los primeros pasos esperan (ADR 295 D5)', async ({ page }) => {
+    await abrir(page, { ...estado(), compromisos: [] });
+    await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'primer-gasto');
+    await expect(tarjeta(page)).toBeVisible();
+    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
+    await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
+    await expect(tarjeta(page)).toBeHidden();
+    await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
   });
 
   test('quien anotó hace poco no la ve', async ({ page }) => {

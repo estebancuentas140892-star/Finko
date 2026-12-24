@@ -294,8 +294,10 @@
 .hero-metas__barra { background: var(--fk-hero-capa); }
 .hero-metas__barra-fill { background: var(--fk-brand-girasol); }
 
-/* Las pastillas de adentro (el ritmo de la deuda, el flujo del mes). */
-.hero-compromisos__chip {
+/* Las pastillas de adentro (el ritmo de la deuda, el flujo del mes, la
+   comparación de Gastos: el verde de `.chip-success` no se lee sobre el color). */
+.hero-compromisos__chip,
+.hero-gastos__comp .chip {
   background: var(--fk-hero-capa);
   border-color: transparent;
   color: var(--fk-hero-texto);
@@ -312,6 +314,12 @@
     padding: var(--fk-space-5);
     border: 0;
   }
+}
+
+/* En escritorio la banda del Calendario venía sin caja y sin aire; con el
+   color de la sección, el texto tocaba el borde. */
+@media (min-width: 1024px) {
+  .hero-agenda { padding: var(--fk-space-4) var(--fk-space-5); }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -3930,10 +3938,10 @@ label.config-accion { cursor: pointer; }
    ════════════════════════════════════════════════════════════ */
 
 /* D1: Fijos y Deudas son lentes de Por pagar (`data-lente` en la sección).
-   Lo que solo habla de deudas (el simulador, su entrada y el aviso de
-   deudas quietas) se apaga en Fijos; el lote paga los dos tipos juntos, así
+   Lo que solo habla de deudas (el simulador y su entrada) se apaga en
+   Fijos; el lote paga los dos tipos juntos, así
    que dentro de una pestaña prometería algo que la lista no muestra. */
-#sec-compromisos:is([data-lente="fijo"], [data-lente="mes"]) :is(#estrategia-pago, #nudge-deudas-durmiendo, #plan-salida-entrada),
+#sec-compromisos:is([data-lente="fijo"], [data-lente="mes"]) :is(#estrategia-pago, #plan-salida-entrada),
 #sec-compromisos:is([data-lente="fijo"], [data-lente="deuda"]) #lote-compromisos {
   display: none;
 }
@@ -4415,10 +4423,6 @@ label.config-accion { cursor: pointer; }
   }
   /* Al día: el estado en verde, como el círculo lleno. */
   .deuda-card--avance .deuda-card__urgencia--ok { color: var(--fk-success); }
-  /* El aviso de deudas quietas no se pega al primer grupo. */
-  #sec-compromisos[data-lente="deuda"] #nudge-deudas-durmiendo:not(:empty) {
-    margin-block-end: var(--fk-space-4);
-  }
   .pestana-vacia__caminos {
     align-self: stretch;
     margin-block-start: var(--fk-space-4);
@@ -5139,9 +5143,8 @@ label.config-accion { cursor: pointer; }
   .hero-deudas__punto--entidad { border-radius: 2px; }
   .hero-deudas .hero-gastos__leyenda { gap: 14px; }
 
-  /* El tablero no trae el banner de propósito (el vacío ya explica) ni el
-     aviso de deudas quietas (la alerta es la pastilla de la cuota vencida). */
-  #sec-compromisos[data-lente="deuda"] :is(#proposito-compromisos, #nudge-deudas-durmiendo) { display: none; }
+  /* El tablero no trae el banner de propósito (el vacío ya explica). */
+  #sec-compromisos[data-lente="deuda"] #proposito-compromisos { display: none; }
 
   /* La pestaña apila sus piezas con el aire del tablero. */
   #sec-compromisos[data-lente="deuda"] #lista-compromisos {
@@ -11233,6 +11236,10 @@ label.config-accion { cursor: pointer; }
   .regreso__opcion input:checked + span { border-color: var(--fk-accent); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
   .regreso__opcion input:checked + span .icon { display: block; }
   .regreso__opcion input:focus-visible + span { outline: 2px solid var(--fk-accent); outline-offset: 2px; }
+  /* El día del pago, solo si ya se pagó (ADR 295 D4). */
+  .regreso__cuando { display: none; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-bottom: 6px; font-size: 0.875rem; color: var(--fk-text-secondary); }
+  .regreso__cuando .input { flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; min-height: 44px; }
+  .regreso__fila:has(input[value="si"]:checked) .regreso__cuando { display: flex; }
   .regreso__teja { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--fk-radius-md); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
   .regreso__diferencia { margin: -6px 2px 0; font-size: 0.875rem; line-height: 1.45; color: var(--fk-text-secondary); }
   .regreso__diferencia:empty { display: none; }

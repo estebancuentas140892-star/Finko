@@ -65,7 +65,7 @@ test.describe('AHO.4d (ADR 216 D6): activar y ajustar el fondo con la tarjeta vi
     const teclado = (t) => form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     for (const t of ['2', '4', '0', '0', '000']) await teclado(t);
     await expect(form.locator('#fondo-viva-cifra .tviva__big')).toHaveText('$2.400.000');
-    await expect(form.locator('#fondo-viva-lineas b')).toHaveText('Te cubre 1 mes y 9 días de 6');
+    await expect(form.locator('#fondo-viva-lineas b')).toHaveText('Te cubre 1 mes y 9 días de 6 meses');
     await expect(form.locator('#fondo-viva-lineas')).toContainText('Cubres tus gastos fijos hasta el ');
     await expect(form.locator('.tviva-bloques')).toHaveAttribute('aria-label', 'Te cubre 1 mes y 9 días de 6 meses');
     await form.locator('[data-preguntas-seguir]').click();

@@ -221,10 +221,10 @@ describe('calcularActivos()', () => {
     expect(r.totalCuentas).toBe(500_000);
   });
 
-  it('ignora metas completadas', () => {
-    const metas = [meta(), meta({ id: 'm2', montoActual: 999_999, completada: true })];
-    const r = calcularActivos([], metas);
-    expect(r.totalMetas).toBe(1_000_000);
+  it('una meta cumplida sigue sumando hasta que se usa (ADR 295 D1)', () => {
+    const cumplida = { id: 'm2', montoActual: 500_000, completada: true };
+    expect(calcularActivos([], [meta(), meta(cumplida)]).totalMetas).toBe(1_500_000);
+    expect(calcularActivos([], [meta(), meta({ ...cumplida, usadaEl: '2026-12-20' })]).totalMetas).toBe(1_000_000);
   });
 
   it('devuelve ceros con arrays vacíos', () => {
@@ -241,13 +241,10 @@ describe('calcularActivos()', () => {
     expect(r.total).toBe(200_000);
   });
 
-  it('ignora apartados no recurrentes ya completados (su dinero ya se gastó)', () => {
-    const apartados = [
-      apartado(),
-      apartado({ id: 'ap2', montoActual: 999_999, completado: true, recurrente: false }),
-    ];
-    const r = calcularActivos([], [], apartados);
-    expect(r.totalApartados).toBe(200_000);
+  it('una reserva completa que no se repite suma hasta que se usa (ADR 295 D1)', () => {
+    const completa = { id: 'ap2', montoActual: 300_000, completado: true, recurrente: false };
+    expect(calcularActivos([], [], [apartado(), apartado(completa)]).totalApartados).toBe(500_000);
+    expect(calcularActivos([], [], [apartado(), apartado({ ...completa, usadaEl: '2026-12-20' })]).totalApartados).toBe(200_000);
   });
 
   it('incluye apartados recurrentes completados (el dinero sigue reservado)', () => {
@@ -1564,6 +1561,18 @@ describe('calcularEstadoRenta() con datos fiscales manuales', () => {
     expect(c.medible).toBe(true);
     expect(c.estado).not.toBe('sin-datos');
     expect(c.valor).toBe(30_000_000);
+  });
+
+  it('consumosTC suma las compras con tarjeta del año; lo escrito a mano manda (ADR 295)', () => {
+    const gastos = [
+      { id: 'a', monto: 400_000, fecha: '2026-03-02', categoria: 'Ropa', consumoTC: true },
+      { id: 'b', monto: 100_000, fecha: '2026-12-02', categoria: 'Mercado', consumoTC: true },
+      { id: 'c', monto: 900_000, fecha: '2025-12-02', categoria: 'Ropa', consumoTC: true },
+      { id: 'd', monto: 70_000, fecha: '2026-12-02', categoria: 'Mercado' },
+    ];
+    const con = (config = {}) => crit(calcularEstadoRenta({ gastos, config }, 2026), 'consumosTC');
+    expect(con()).toMatchObject({ valor: 500_000, medible: true });
+    expect(con({ datosFiscales: { 2026: { consumosTC: 15_000_000 } } }).valor).toBe(15_000_000);
   });
 
   it('consumosTC manual se vuelve medible', () => {

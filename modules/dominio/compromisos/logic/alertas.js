@@ -1,6 +1,6 @@
 /**
- * compromisos/logic/alertas.js - detectores de alerta: fijos sin pagar este mes, deudas
- * durmiendo, vencidos del dashboard y agrupadores de prioridades.
+ * compromisos/logic/alertas.js - detectores de alerta: fijos sin pagar este mes,
+ * vencidos del dashboard y agrupadores de prioridades.
  *
  * Sub-modulo de compromisos/logic.js (barrel). Reglas de la capa:
  * - Sin DOM. Sin S directo. Testeable en Node/Vitest sin mocks de navegador.
@@ -129,84 +129,6 @@ export function detectarFijosSinPagarEsteMes(compromisos, hoyISO, config = {}) {
 
   // Mas urgentes (mayor atraso) primero.
   out.sort((a, b) => b.diasAtraso - a.diasAtraso);
-  return out;
-}
-
-/**
- * Detecta deudas activas con saldo pendiente que llevan demasiado tiempo sin
- * actividad desde su creación. Util para recordar revisarlas o liquidarlas.
- *
- * Nota: Finko no persiste historial de pagos en compromisos.
- * "Durmiendo" se define como: deuda (entidad o personal), activa, saldoTotal > 0,
- * y fecha de creación >= umbral meses atrás sin actualización de saldo.
- *
- * @param {import('../../../core/state.js').Compromiso[]} compromisos
- * @param {string} hoyISO   YYYY-MM-DD
- * @param {object} [config]
- * @param {number} [config.mesesUmbral=2] Meses mínimos de antigüedad para marcar como durmiendo.
- * @returns {Array<{
- *   id: string, descripcion: string, tipo: string,
- *   saldoTotal: number, cuota: number,
- *   mesesDesdeCreacion: number, severidad: 'baja'|'media'|'alta',
- *   sugerencia: 'liquidar'|'retomar'
- * }>}
- */
-export function detectarDeudasDurmiendo(compromisos, hoyISO, config = {}) {
-  if (!Array.isArray(compromisos) || compromisos.length === 0) return [];
-  if (typeof hoyISO !== 'string') return [];
-
-  const mHoy = _RX_FECHA_COMP.exec(hoyISO);
-  if (!mHoy) return [];
-
-  const cfg = typeof config === 'object' && config ? config : {};
-  const umbral = Number.isFinite(+cfg.mesesUmbral) && +cfg.mesesUmbral > 0
-    ? Math.floor(+cfg.mesesUmbral) : 2;
-
-  const tHoy = Date.UTC(+mHoy[1], +mHoy[2] - 1, +mHoy[3]);
-  const out = [];
-
-  for (const c of compromisos) {
-    if (!c || typeof c !== 'object') continue;
-    if (c.activo === false) continue;
-    if (!esDeuda(c.tipo)) continue;
-
-    const saldo = Number(c.saldoTotal);
-    if (!Number.isFinite(saldo) || saldo <= 0) continue;
-
-    const mC = _creacionLocal(c);
-    if (!mC) continue;
-
-    const tCreacion = Date.UTC(+mC[1], +mC[2] - 1, +mC[3]);
-    if (tCreacion > tHoy) continue;
-
-    const dias = Math.floor((tHoy - tCreacion) / 86_400_000);
-    const meses = Math.floor(dias / 30);
-    if (meses < umbral) continue;
-
-    const severidad = meses >= 6 ? 'alta'
-      : meses >= 3               ? 'media'
-      :                            'baja';
-
-    const cuota = Number(c.cuotaMensual) || 0;
-
-    out.push({
-      id:                 c.id,
-      descripcion:        c.descripcion || 'Sin nombre',
-      tipo:               c.tipo,
-      saldoTotal:         saldo,
-      cuota,
-      mesesDesdeCreacion: meses,
-      severidad,
-      sugerencia: (cuota > 0 && saldo <= cuota) ? 'liquidar' : 'retomar',
-    });
-  }
-
-  const rank = { alta: 0, media: 1, baja: 2 };
-  out.sort((a, b) => {
-    const r = rank[a.severidad] - rank[b.severidad];
-    if (r !== 0) return r;
-    return b.saldoTotal - a.saldoTotal;
-  });
   return out;
 }
 

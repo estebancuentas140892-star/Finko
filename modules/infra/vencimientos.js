@@ -664,6 +664,42 @@ export function estadoDelFijoEnMes(item, gastos, prefijoMes) {
 }
 
 /**
+ * La cuota que una deuda pide en un mes (ADR 295 D2, BUG-043). Es su
+ * `cuotaMensual`, salvo en la tarjeta que ya se pagó ese mes: lo que se compra
+ * o se avanza después de cubrir la cuota la sube desde el mes siguiente, no
+ * reabre el que ya estaba pagado. Sin un abono que la cubriera, vale la de hoy.
+ *
+ * @param {object} deuda
+ * @param {Array<object>} gastos
+ * @param {string} prefijoMes 'YYYY-MM'
+ * @returns {number} COP.
+ */
+export function cuotaDelMes(deuda, gastos, prefijoMes) {
+  const cuota = Number(deuda?.cuotaMensual) || 0;
+  const subidas = (Array.isArray(deuda?.avances) ? deuda.avances : [])
+    .map(a => ({ fecha: String(a?.fecha ?? ''), orden: Infinity, parte: Number(a?.cuota) || 0 }));
+  const abonos = [];
+  (Array.isArray(gastos) ? gastos : []).forEach((g, orden) => {
+    if (!deuda?.id || g?.compromisoId !== deuda.id || typeof g.fecha !== 'string') return;
+    const monto = Number(g.monto) || 0;
+    // La compra que terminó de pagarse ya salió de la cuota (ADR 247 D1).
+    if (g.consumoTC) { if (!g.cuotaTerminada) subidas.push({ fecha: g.fecha, orden, parte: Math.round(monto / (Number(g.cuotas) || 1)) }); }
+    else if (prefijoMes && g.fecha.startsWith(prefijoMes)) abonos.push({ fecha: g.fecha, orden, monto });
+  });
+  if (subidas.length === 0 || !prefijoMes) return cuota;
+
+  // Los dos del mismo día van en el orden en que se anotaron.
+  const despues = (x, y) => x.fecha.localeCompare(y.fecha) || x.orden - y.orden;
+  let abonado = 0;
+  for (const a of abonos.sort(despues)) {
+    abonado += a.monto;
+    const deEntonces = Math.max(0, cuota - subidas.filter(s => despues(s, a) > 0).reduce((n, s) => n + s.parte, 0));
+    if (abonado >= deEntonces) return deEntonces;
+  }
+  return cuota;
+}
+
+/**
  * Ventana de un cobro: desde el día del cobro hasta el día anterior al
  * siguiente cobro de la misma frecuencia. Responde "hasta cuándo tiene que
  * durar este dinero" para la Distribución v2. Cubre todas las frecuencias, y
@@ -1092,7 +1128,7 @@ function _obligacionesEnRango(compromisos, gastos, inicioISO, finISO) {
     const ocurrencias = ocurrenciasEnRango(c, inicioISO, finISO);
     if (ocurrencias.length === 0) continue;
 
-    const unitario = esDeuda ? (Number(c.cuotaMensual) || 0) : (Number(c.monto) || 0);
+    const unitario = esDeuda ? cuotaDelMes(c, gastos, ocurrencias[0].slice(0, 7)) : (Number(c.monto) || 0);
     if (unitario <= 0) continue;
 
     // La deuda nunca pide más de lo que se debe (BUG-004): el tope se aplica

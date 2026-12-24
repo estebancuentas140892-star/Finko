@@ -115,8 +115,8 @@ export function datosDelExtracto({ movimientos = [], cuentas = [], compromisos =
     const efecto = [...ef.values()].reduce((a, b) => a + b, 0);
     const esTraslado = m.tipo === 'transferencia';
     if (!esTraslado && efecto === 0) {
-      // Sin cuenta, importado sin efecto o un aporte al fondo: no movió tus saldos.
-      if (m.direccion !== 'neutro') sinCuenta += 1;
+      // Sin cuenta, con tarjeta, importado sin efecto o un aporte al fondo: no movió tus saldos.
+      if (m.direccion !== 'neutro' || m.consumoTC) sinCuenta += 1;
       continue;
     }
     saldo += efecto;

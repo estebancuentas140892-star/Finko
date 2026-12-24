@@ -238,6 +238,18 @@ describe('chips y resumen', () => {
   });
 });
 
+describe('las compras con tarjeta (ADR 295 D3)', () => {
+  const lista = movimientosCompletos({ gastos: [
+    { id: 'c1', monto: 90_000, categoria: 'Ropa', fecha: '2026-11-05', compromisoId: 'v', consumoTC: true },
+    { id: 'c2', monto: 40_000, categoria: 'Mercado', fecha: '2026-11-06', cuentaId: 'bc' },
+  ], ingresosPuntuales: [{ id: 'i', monto: 100_000, cuentaId: 'bc', fecha: '2026-11-01' }] });
+
+  it('van aparte de lo que salió', () => {
+    expect(resumen(lista).cuanto).toBe('entraron $100.000, salieron $40.000 y $90.000 con tarjeta de crédito');
+    expect(resumen(lista.filter(m => m.id === 'c1')).cuanto).toBe('$90.000 con tarjeta de crédito');
+  });
+});
+
 describe('sin resultados (M10)', () => {
   it('cuántos habría sin cada filtro, y la frase', () => {
     const f = con({ periodo: { atajo: 'mes-pasado', ...rangoDeAtajo('mes-pasado', HOY) }, categorias: ['Streaming'], cuentas: ['nq'], sentido: 'salio' });

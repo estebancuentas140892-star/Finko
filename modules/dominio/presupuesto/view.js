@@ -437,7 +437,7 @@ function _renderSugerenciaTope(s) {
       : `Llevas ${f(s.actual)} en ${cat} este mes.`;
   const oferta = s.acotado
     ? `Puedes ponerle un tope de ${f(s.monto)}: es lo que tu plan deja sin asignar.`
-    : `Un tope de ${f(s.monto)} te avisa antes de pasarte.`;
+    : `Con un tope de ${f(s.monto)}, verás en Inicio cuando te acerques.`;
 
   return `
     <div class="nudge nudge-info" role="status">

@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   metasActivas,
   metasCumplidas,
+  metasSinUsar,
+  gastoDeMetaUsada,
   calcularProgreso,
   ordenarMetasPorPlazo,
   resumenMetas,
@@ -76,6 +78,32 @@ describe('metasActivas()', () => {
 
   it('devuelve array vacío si no hay metas', () => {
     expect(metasActivas([])).toEqual([]);
+  });
+});
+
+// ── La meta cumplida cuenta hasta que se usa (ADR 295 D1) ─────────
+
+describe('metasSinUsar() y gastoDeMetaUsada() (ADR 295 D1)', () => {
+  it('llegar a la meta no la saca de lo que tienes; usarla sí', () => {
+    const metas = [metaBase(), metaBase({ id: 'm2', completada: true }), metaBase({ id: 'm3', completada: true, usadaEl: '2026-12-20' })];
+    expect(metasSinUsar(metas).map(m => m.id)).toEqual([metas[0].id, 'm2']);
+    expect(metasSinUsar(undefined)).toEqual([]);
+  });
+
+  it('el gasto lleva todo lo reunido y no toca el saldo de ninguna cuenta', () => {
+    expect(gastoDeMetaUsada(metaBase({ id: 'm2', nombre: 'Viaje', montoActual: 2_600_000 }), '2026-12-22')).toEqual({
+      monto: 2_600_000, categoria: 'Otros', descripcion: 'Viaje', fecha: '2026-12-22', metaId: 'm2', sinEfectoSaldo: true,
+    });
+    expect(gastoDeMetaUsada(metaBase({ montoActual: 0 }), '2026-12-22')).toBeNull();
+  });
+
+  it('la ficha de la cumplida ofrece "Ya la usé"; la usada solo dice cuándo', () => {
+    const ficha = (extra = {}) => { const d = document.createElement('div'); d.innerHTML = htmlDetalleMeta(metaBase({ montoActual: 2_500_000, montoObjetivo: 2_500_000, completada: true, ...extra }), '2026-12-22'); return d; };
+    expect(ficha().querySelector('[data-target-action="usar-meta"]').textContent).toContain('Ya la usé');
+    expect(ficha().textContent).toContain('Cuenta en lo que tienes hasta que la uses.');
+    const usada = ficha({ usadaEl: '2026-12-20' });
+    expect(usada.querySelector('[data-target-action="usar-meta"]')).toBeNull();
+    expect(usada.textContent).toContain('La usaste el');
   });
 });
 
@@ -1207,7 +1235,7 @@ describe('renderListaMetas() - franja de la sección', () => {
       S.compromisos = [fijo];
       S.ahorro = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 1_000_000 }, aportes: [{ monto: 500_000 }] };
       renderListaMetas();
-      expect(document.querySelector('.metas-fondo').textContent).toContain('va en 1 mes y 2 semanas de 3');
+      expect(document.querySelector('.metas-fondo').textContent).toContain('va en 1 mes y 2 semanas de 3 meses');
     });
 
     it('con el fondo completo, no hay línea', () => {

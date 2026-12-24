@@ -262,6 +262,7 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    cuando se apartó.
  * @property {string} [apartadoId]    HF.1c (ADR 145 D4): la reserva cuyo "Ya lo usé"
  *                                    dejó este gasto.
+ * @property {string} [metaId]        ADR 295 D1: la meta cuyo "Ya la usé" dejó este gasto.
  * @property {number} [periodos]      GAS.12b (ADR 187 D2): solo en el pago de un gasto
  *                                    fijo. Cuántos vencimientos cubre (el lote paga varios
  *                                    de una vez); ausente es uno. Cada pago salda el
@@ -459,6 +460,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  * @property {AporteBolsa[]} [aportes] Historia de aportes desde la v50 (HF.1c, ADR 145).
  *   Lo anterior queda como saldo de apertura en `montoActual`.
  * @property {boolean} completada
+ * @property {string} [usadaEl] YYYY-MM-DD en que se usó el dinero de una meta cumplida (ADR 295
+ *   D1). Sin él, la meta sigue contando en lo que tienes. Opcional y sin migración.
  */
 
 /**
@@ -490,6 +493,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  * @property {string}      [fechaInicioPlan] YYYY-MM-DD: arranque del ciclo vigente, lo anota
  *   `reiniciarCiclo()` al cerrar uno (DIS.15). Opcional y sin migración: quien no lo tenga
  *   mide su plan de referencia desde `fechaCreacion`, que es su primer ciclo.
+ * @property {string}      [usadaEl]         YYYY-MM-DD en que se usó y se cerró (ADR 295 D1). Solo
+ *   las que no se repiten; sin él, la reserva sigue contando en lo que tienes. Sin migración.
  * @property {string}      [nota]            Texto libre opcional (MC.13e-2c). Se muestra
  *   junto al apartado en el asistente de distribución.
  * @property {{cuentaId: string, lugar?: 'disponible'|'separado'|null, espacio?: string|null, bolsillo: string|null}|null} [guardadoEn]

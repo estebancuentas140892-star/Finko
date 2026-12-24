@@ -88,6 +88,8 @@ export function renderSemana() {
   if (!toca) el.innerHTML = '';
   else if (!el.innerHTML || el.classList.contains('regreso--linea') !== enLinea) el.innerHTML = enLinea ? _HTML_LINEA() : _htmlTarjeta();
   el.classList.toggle('regreso--linea', enLinea);
+  if (toca) el.setAttribute('aria-labelledby', 'semana-t');
+  else el.removeAttribute('aria-labelledby');
 }
 
 // ── LOS PASOS ────────────────────────────────────────────────────
