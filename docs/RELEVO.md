@@ -51,11 +51,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Va en:** primero, pagar en otra moneda se ofrece desde Intermedio y en Principiante solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1069 (la v1068 es del PR 117).
 - **Después:** proponer qué estadísticas tendrá Avanzado y dónde. No se programa hasta que Esteban la apruebe.
 
-### Documentos fáciles de leer (ORD.2)
-
-- **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
-- **Se espera:** decidir si se pone al día con `main` o se cierra.
-
 ---
 
 ## 3. Claude Design
