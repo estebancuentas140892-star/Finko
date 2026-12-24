@@ -45,6 +45,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### El tope del arriendo con el IPC (ARR.1, ADR 295)
+
+- **Cuenta:** Esteban, desde el 2026-12-23. PR en borrador: ver la lista de PR abiertos (`claude/tope-arriendo`).
+- **Va en:** el pedido a Claude Design está escrito ([`tope-del-arriendo.md`](relevo/tope-del-arriendo.md)). No se programa hasta que el usuario apruebe el dibujo.
+- **Se espera:** que el usuario lo pegue en el lienzo y confirme que el IPC anual va a mano en `constants.js`, como dato anual (regla 12): no hay API que lo dé y es la cifra que fija la ley para todo el año.
+
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
@@ -61,6 +67,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
+| 4 | El tope del arriendo con el IPC | por pegar, sin dibujar | [`tope-del-arriendo.md`](relevo/tope-del-arriendo.md) |
 
 ---
 
