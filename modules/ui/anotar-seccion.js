@@ -77,8 +77,8 @@ function _limiteDeUnaParte(a, texto) {
 
 /** "El recibo de la luz" no dice que se pagó. */
 const _YA_PAGO = /\b(?:pague|pagamos|pagado|pagada)\b/;
-/** "Un crédito de 5 millones a 24 cuotas": es la deuda, no una compra con tarjeta. */
-const _UN_CREDITO = /^(?:un |mi |el |tengo un )?(?:credito|prestamo)\b/;
+/** "Un crédito de 5 millones a 24 cuotas", "Tarjeta Falabella, 300 mil": es la deuda, no una compra con tarjeta. */
+const _UN_CREDITO = /^(?:tengo )?(?:una? |mi |el |la )?(?:credito|prestamo|tarjeta)\b/;
 
 /**
  * La frase, leída pensando en dónde se dijo. "Internet 95 mil" en Fijos es un
@@ -101,7 +101,9 @@ export function desdeElLugar(a, { texto, lugar, releer }) {
     const ya = releer(`Aboné ${texto}`);
     if (a.nombre && !_UN_CREDITO.test(normal(texto)) && !(ya.deudaId && normal(ya.nombre).includes(normal(a.nombre)))) return a;
     const nueva = releer(texto, 'deudas');
-    return { ...nueva, nombre: nueva.nombre || (ya.deudaId ? ya.nombre : '') };
+    // "Mi mamá 50 mil" sí es a la que ya le debe; "Tarjeta Nu", no es la otra tarjeta que tiene.
+    const laNombro = ya.deudaId && normal(texto).includes(normal(ya.nombre));
+    return { ...nueva, nombre: nueva.nombre || (laNombro ? ya.nombre : '') };
   }
   if (lugar === 'presupuesto' && a.nombre && ([a.categoria, _parteDicha(a.nombre)?.nombre].some(n => n && normal(a.nombre).startsWith(normal(n))))) {
     return _limiteDeUnaParte(releer(`Máximo ${texto}`), texto);

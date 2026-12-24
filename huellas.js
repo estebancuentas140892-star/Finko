@@ -137,7 +137,7 @@ self.HUELLAS = {
   './modules/dominio/documentos/servicios.js': '6c678da66cdd',
   './modules/dominio/compromisos/logic/reparto.js': 'fdcc573911f9',
   './modules/ui/anotar-fijo.js': '62b65422f575',
-  './modules/ui/anotar-seccion.js': 'ceda15338c41',
+  './modules/ui/anotar-seccion.js': '3204de84541e',
   './modules/ui/anotar-tipos.js': 'c45392e9a347',
   './modules/ui/anotar-vista.js': '9e6e6467ff80',
   './modules/ui/barra-en-hoja.js': '80ea0b3d30f2',
