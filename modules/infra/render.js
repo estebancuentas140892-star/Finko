@@ -20,7 +20,7 @@ import { calcularTotalCuentas, cuentasActivas as activasDe, nombreCortoCuenta, r
 import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
 import { montosOcultos } from './privacidad.js';
 import { nivelActual, ve } from './nivel.js';
-import { dineroDeInicio, pagosDeInicio, primeraCifra } from './inicio.js';
+import { conQueAlcanza, cualesPagos, dineroDeInicio, pagosDeInicio, primeraCifra } from './inicio.js';
 import { seccionDelHash } from './router.js';
 
 /**
@@ -209,10 +209,15 @@ function _pintarLibre(dinero, { primera, nivel, oculto }) {
   el.hidden = !html;
 }
 
-function _libreEscritorio({ queda, pagos, guardado, dias, porDia }) {
+function _libreEscritorio(dinero) {
+  const { queda, minimo, pagos, guardado, dias, porDia } = dinero;
+  if (minimo < 0) {
+    return `<span class="hero-inicio__libre-t hero-inicio__libre-t--falta">Tus pagos suman más que tu dinero libre</span>
+       <span class="hero-inicio__libre-sub">Te faltan <strong>${f(-minimo)}</strong> para tus pagos ${cualesPagos(dinero)}</span>`;
+  }
   if (queda < 0) {
-    return `<span class="hero-inicio__libre-t hero-inicio__libre-t--falta">Tus pagos del mes suman más que tu dinero libre</span>
-       <span class="hero-inicio__libre-sub">Te faltan <strong>${f(-queda)}</strong> para cubrir ${f(pagos)}</span>`;
+    return `<span class="hero-inicio__libre-t">Te alcanza para tus pagos con ${conQueAlcanza(dinero)}</span>
+       <span class="hero-inicio__libre-sub">Suman ${f(pagos)} hasta fin de mes</span>`;
   }
   const sin = [pagos > 0 && `después de pagar ${f(pagos)}`, guardado > 0 && 'sin tocar tu fondo'].filter(Boolean).join(' y ');
   return `<span class="hero-inicio__libre-t">Puedes gastar <strong>${f(queda)}</strong> hasta fin de mes</span>
@@ -305,7 +310,8 @@ export function updSaldo() {
   const nivel          = nivelActual();
   const enTelefono     = !_enEscritorio();
   const dinero = sinCuentas ? null : dineroDeInicio({
-    disponible: totalCuentas, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy(),
+    disponible: totalCuentas, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos,
+    ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(),
   });
   // ADR 270 D2: qué cifra va primero. Con el ojo puesto siempre es el
   // disponible: el rótulo tampoco dice si te alcanza.

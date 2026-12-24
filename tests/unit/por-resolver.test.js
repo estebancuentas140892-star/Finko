@@ -76,6 +76,18 @@ describe('pendientesDeInicio()', () => {
     expect(lista(estado, { disponible: 500_000, nivel: 'avanzado' })[0].cifra).toBe(400_000);
   });
 
+  it('no falta si un ingreso llega antes; si llega y no alcanza, dice cuánto falta con él (ADR 302)', () => {
+    const con = (diaPago, monto, nivel) => lista({
+      compromisos: [fijo('Arriendo', 31, 900_000)], ingresos: [{ id: 'i', descripcion: 'Sueldo', monto, frecuencia: 'Mensual', diaPago, activo: true }],
+    }, { disponible: 500_000, nivel });
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      expect(con(30, 2_000_000, nivel), nivel).toEqual([]);
+      expect(con(30, 100_000, nivel)[0], nivel).toMatchObject({ clave: 'falta', cifra: 300_000, luego: 'para tus pagos hasta el 31', sub: 'Ya cuenta lo que te llega antes.' });
+    }
+    const [falta] = lista({ compromisos: [fijo('Arriendo', 30, 900_000)], ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 31, activo: true }] }, { disponible: 500_000 });
+    expect(falta).toMatchObject({ cifra: 400_000, luego: 'para tus pagos hasta el 30', sub: '' });
+  });
+
   it('un límite pasado, hasta que se sube o se deja para otro mes', () => {
     const estado = { presupuestos: [limite()], gastos: [gasto(136_000)] };
     expect(lista(estado)[0]).toMatchObject({ clave: 'limite:p1', tono: 'ambar', que: 'Restaurantes', cifra: 36_000, llevas: [136_000, 100_000] });

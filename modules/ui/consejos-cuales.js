@@ -150,7 +150,7 @@ function _porqueDeudas({ plan, deudas, extra }, { dinero, conCuentas }) {
       ],
     } : null,
     textos: orden ? [orden] : [],
-    aviso: dinero?.queda < 0 ? `Este mes te faltan ${f(-dinero.queda)} para tus pagos. No abones de más todavía.` : '',
+    aviso: dinero?.minimo < 0 ? `Este mes te faltan ${f(-dinero.minimo)} para tus pagos. No abones de más todavía.` : '',
     palabra: plan.elegida === 'bolaNieve'
       ? ['Bola de nieve', 'pagas todas tus cuotas y el dinero de más va a la deuda más pequeña.']
       : ['Avalancha', 'pagas todas tus cuotas y el dinero de más va a la deuda que más interés cobra.'],
