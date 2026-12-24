@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(anotar): deber, pagar y comprar con la tarjeta de crédito, cada cosa donde va · 2026-12-24
+
+Cierra BUG-053 a 056 (el 056 se encontró probando); abre BUG-057. SW v1073. Ficha: [anotar](contexto/anotar.md).
+
+- "Con Bancolombia" es la cuenta; "con la Bancolombia", "la tarjeta Bancolombia" o a cuotas, la tarjeta (afina el D1 del [ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md)). La tarjeta débito, o la de otro banco, ya no va a la única que hay.
+- "Debo 2 millones de la tarjeta" abre la deuda, y si la tarjeta ya está lo avisa. "Me aprobaron una tarjeta de 2 millones" no toma el cupo como deuda.
+- El mensaje del banco por pagarla es un abono en cualquier parte, también pegado en "Apunte rápido": antes se cortaba a 60 letras y $250.000 quedaba en $250.
+- El mensaje de una compra con tarjeta de crédito no sale de la cuenta de ese banco: va a su tarjeta o pregunta (BUG-056).
+
 ### fix(anotar): pagar la tarjeta de crédito baja la deuda · 2026-12-24
 
 Cierra BUG-042; abre BUG-053 a 055. SW v1071. Ficha: [anotar](contexto/anotar.md).
@@ -671,20 +680,3 @@ Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [docum
 - **El escáner pone primero lo de la sección:** en Fijos, y en Gastos con una cuenta de servicios o de una empresa como EPM o Claro, el gasto fijo (su pago o crearlo) va antes que "Registrar como gasto"; en Deudas, el abono.
 - La fecha de la cuenta de Claro no cambia: el 1 es la fecha de factura; el fijo toma el 15 (pago oportuno) y el pago, la fecha de hoy (D4).
 - Tests: 9 unitarios nuevos (`apartado.test.js`, `dictado.test.js`). SW v995.
-
-### feat(documentos): DIC.3, Cuéntale a Finko en cada apartado · 2026-12-20
-
-[ADR 243](DECISIONS/243-cuentale-a-finko-en-cada-apartado.md), ficha [documentos](contexto/documentos.md). Lo dicho solo terminaba en un gasto o un ingreso, y Fijos, Deudas e Ingresos no tenían la voz.
-- **Finko decide el apartado** (`apartadoDelDictado()`, reglas en el teléfono): gasto, pago de un fijo que existe, abono, gasto fijo nuevo, deuda nueva (entidad o persona, cuota, día, cuotas), ingreso o ingreso fijo. La colilla dice dónde lo puso y "¿Va en otro lado?" ofrece los demás sin volver a dictar.
-- **Termina en la factura de siempre:** el botón abre el formulario lleno; en el teléfono, en la primera pregunta sin respuesta o, con todo, en la factura (`data-preguntas-inicio="pendiente"`).
-- **La voz es la puerta** de "Agregar" en Por pagar (y del central en Fijos y Deudas), con la pista de la pestaña; en Ingresos, "Cuéntaselo a Finko". "Escribir a mano" hace lo de antes.
-- **El escáner** suma "Crear un gasto fijo con esto" (EPM queda en Servicios públicos, con el día del vencimiento).
-- **La empresa que cobra** (D5, pedido aparte): "pagué la de Claro" va al pago del fijo que tiene Claro aunque se llame "Internet"; sin fijo, la colilla dice "Empresa: Claro" y el fijo nuevo abre con Claro elegido. La cuenta escaneada de COMCEL es Claro y ofrece "Es el pago de Internet (Claro)". "Claro que sí" no cuenta.
-- Lo comprado a cuotas con tarjeta (nombrada, o la que hay) sigue en el gasto del ADR 244, no en una deuda nueva; sin tarjeta o con Sistecrédito, deuda "Compra a cuotas".
-- Tests: 57 unitarios nuevos (`apartado.test.js`), 1 E2E nuevo (`dictado-apartados.test.js`); E2E que abrían Por pagar a mano pasan por "Escribir a mano". SW v994.
-
-### fix(documentos): "Terminar" suelta el micrófono · 2026-12-20
-
-[ADR 242](DECISIONS/242-cuentale-a-finko.md) D2, ficha [documentos](contexto/documentos.md). En el teléfono, "Terminar" llamaba `stop()` y esperaba `onend`; algunos navegadores no lo mandan y la escucha seguía con el botón en "Terminar".
-- "Terminar" ya no espera al navegador: suelta el micrófono con `abort()` y lee lo que está en el recuadro. Un `onend` tardío no pinta nada encima.
-- Tests: 2 unitarios (`dictado.test.js`). SW v993.

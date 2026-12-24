@@ -43,10 +43,12 @@
 - La barra copiada va debajo de las hojas chicas del detalle (`z-index` en `mano.css`): encima tapa su botón de guardar.
 - La frase cambia de tipo según la sección solo si da para las dos cosas (`enFijos`, `firme` en `entender()`): un gasto dicho en Deudas sigue siendo un gasto.
 - **Pagar la tarjeta y pagar con la tarjeta** se separan en `pagoDeTarjeta()` (`dictado.js`): ella es lo que se paga, o va después de "con". Lo que sigue a "con" o "desde" (`sinConQue()`) nunca nombra la deuda, salvo que se hable de abonar o de una cuota. Qué tarjeta: `_tarjetaQuePaga()` (`apartado.js`), que nunca elige entre dos.
+- **Deber la tarjeta** es `deudaDeTarjeta()` (`dictado.js`): "debo... de la tarjeta" no compra nada, y el valor de una que apenas aprobaron es su cupo. Un banco dicho a secas es la cuenta; la tarjeta pide "la", "tarjeta" o cuotas (`tarjetaDelDictado()`).
+- **El mensaje de que se pagó la tarjeta** trae `pagaTarjeta` (`mensajes.js`): va "a" o "de" la tarjeta; lo comprado va "con" ella. En `anotar.js`, lo comprado con tarjeta de crédito nunca toma la cuenta del banco que escribe.
 - Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos. `_enPesos()` lo calcula en `a.enMoneda`; antes de copiar `a` al estado, `_sinEstimado()`, o el estimado pasa por lo que cobraron.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco.

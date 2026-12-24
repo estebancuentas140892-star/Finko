@@ -45,11 +45,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### BUG-053, 054 y 055: otros tres errores de la tarjeta (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR en borrador, desde el 2026-12-24.
-- **Qué hace:** el mensaje del banco por pagar la tarjeta baja la deuda; "debo 2 millones de la tarjeta" no queda como gasto; "almuerzo con Bancolombia" sale de la cuenta y no de la tarjeta de ese banco.
-- **Toca:** `modules/dominio/documentos/` y una función de `modules/ui/anotar.js` (`_abonoDeLoLeido`). MANO.5 (PR 126) trabaja en ese archivo: aquí solo se cambia esa función.
-- **Falta:** todo. Unirlo lo decide Esteban.
+### BUG-053 a 056: la tarjeta de crédito, cada cosa donde va (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, [PR 128](https://github.com/estebancuentas140892-star/finko/pull/128) en borrador, desde el 2026-12-24.
+- **Qué hace:** el mensaje del banco por pagar la tarjeta baja la deuda, también pegado en Inicio; "debo 2 millones de la tarjeta" es una deuda; "con Bancolombia" sale de la cuenta; el mensaje de una compra con tarjeta no sale de la cuenta.
+- **Toca:** `modules/dominio/documentos/` y poco en `modules/ui/anotar.js`, `mano.js` (pegar un mensaje) y `mano-datos.js` (aviso de tarjeta repetida). MANO.5 (PR 126) trabaja en esos archivos.
+- **Falta:** que el PR 121 esté en `main`, traerlo aquí y que Esteban diga si se une.
 
 ---
 

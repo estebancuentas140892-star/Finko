@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: pagar la tarjeta de crédito baja la deuda (BUG-042). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: la tarjeta de crédito, cada cosa donde va (BUG-053 a 056). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -23,11 +23,14 @@
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **9** (BUG-041, 044, 046, 047 y 051 a 055). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **7** (BUG-041, 044, 046, 047, 051, 052 y 057). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Deber, pagar y comprar con la tarjeta - 2026-12-24**
+Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1073.
 
 **Pagar la tarjeta de crédito baja la deuda - 2026-12-24**
 Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
@@ -40,9 +43,6 @@ Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al tel
 
 **Seis errores de la revisión - 2026-12-23**
 Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
-
-**Documentos fáciles de leer - 2026-12-24**
-Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en [METODO](METODO.md), sección 7 (ORD.2).
 
 ---
 
