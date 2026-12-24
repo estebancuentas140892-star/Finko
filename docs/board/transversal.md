@@ -69,7 +69,7 @@
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta
-- Estado     : NIV.1 a NIV.2c cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2d a NIV.5, una a la vez
+- Estado     : NIV.1 a NIV.2c y NIV.2e cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2d y NIV.3 a NIV.5, una a la vez. NIV.3 espera que se apruebe su propuesta: [`estadisticas-avanzado.md`](../relevo/estadisticas-avanzado.md)
 - Área       : ambos
 - Objetivo   : que cada nivel (Principiante, Intermedio, Avanzado) vea Finko con la profundidad que le sirve, sobre los mismos datos y sin bloquear nada.
 - Secciones  : Inicio, Gastos, Deudas y Análisis

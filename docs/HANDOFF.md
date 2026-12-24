@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: ORD.2, documentos fáciles de leer. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: NIV.2e, otra moneda desde Intermedio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8422/8423 (2026-12-23): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
-| Tests E2E | 1.190 pasan, 8 fallan (2026-12-23), igual en `main`: `a11y-gastos`, `movil-mv2`; `anotar`, `monedas` e `integraciones` en dólares. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8427/8428 (2026-12-24): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
+| Tests E2E | 1.202/1.202 (2026-12-24, SW v1069). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Pagar en otra moneda, desde Intermedio - 2026-12-24**
+En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1069.
 
 **Documentos fáciles de leer - 2026-12-24**
 Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en [METODO](METODO.md), sección 7 (ORD.2).
@@ -41,15 +44,12 @@ Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de
 **Tus recordatorios en el Calendario - 2026-12-23**
 Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
 
-**Los archivos se juntan al publicar - 2026-12-23**
-Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
-
 ---
 
 ## 3. Qué sigue
 
 - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): siguen MEJ.6b, MEJ.7 y MEJ.8; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
-- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d a NIV.5.
+- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d y NIV.3 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

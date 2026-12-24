@@ -137,3 +137,88 @@ test('Intermedio (quien ya usaba Finko) ve Análisis como siempre', async ({ pag
   await expect(page.locator('#panel-analisis .score-hero')).toBeVisible();
   await expect(page.locator('#panel-analisis .ana-esencial, #panel-analisis .ana-esencial__volver')).toHaveCount(0);
 });
+
+test.describe('pagar en otra moneda (ADR 230 D17)', () => {
+  const USD = { tasa: 3500, fecha: '2026-12-22', fuente: 'BANREP', indirecta: false, consultada: '2026-12-22T09:00:00Z' };
+  const estado = nivel => estadoBase({
+    cuentas: [CUENTA],
+    compromisos: [{ id: 'gym', tipo: 'fijo', descripcion: 'Gimnasio', categoria: 'Deporte', monto: 99_000, diaPago: 28, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01' }],
+    config: { ultimaVersionVista: 9999, nivel, avisoFoto: '2026-12-01', cotizaciones: { tasas: { USD }, catalogo: null } },
+  });
+  const boton = (page, name) => page.getByRole('button', { name });
+  const caja = page => page.locator('#modal-anotar[data-open]');
+
+  async function abrir(page, nivel) {
+    await page.route(/frankfurter|datos\.gov/, r => r.abort());
+    await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+    await sembrarSiVacio(page, estado(nivel));
+    await page.goto('/#fijos');
+    await expect(page.locator('#sec-compromisos.active')).toBeVisible();
+  }
+  async function contar(page, frase) {
+    await page.click('.nav-item--registrar');
+    await page.fill('#anotar-texto', frase);
+  }
+  /** Los tres lugares del teléfono donde se ofrece: un gasto a mano, un fijo nuevo y corregir uno. */
+  async function seOfrece(page, cuantas) {
+    await page.goto('/#movimientos');
+    await page.click('.nav-item--registrar');
+    await page.click('#modal-anotar [data-action="mano-abrir"][data-tipo="gasto"]');
+    await page.click('[data-action="mano-mas"]');
+    await expect(boton(page, /Factura/)).toBeVisible();
+    await expect(boton(page, /Pagué en otra moneda/)).toHaveCount(cuantas);
+    await page.goto('/#fijos');
+    await page.reload();
+    await contar(page, 'Hosting 40 mil cada mes el 15');
+    await expect(caja(page)).toContainText('$40.000');
+    await expect(boton(page, 'Me lo cobran en otra moneda')).toHaveCount(cuantas);
+    await page.reload();
+    await page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="gym"]').first().click();
+    await boton(page, 'Corregir').click();
+    await expect(page.locator('#fijo-corregir-nombre')).toBeVisible();
+    await expect(boton(page, 'Me lo cobran en otra moneda')).toHaveCount(cuantas);
+  }
+
+  test.describe('teléfono', () => {
+    test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+    for (const nivel of ['intermedio', 'avanzado']) {
+      test(`${nivel}: se ofrece`, async ({ page }) => {
+        await abrir(page, nivel);
+        await seOfrece(page, 1);
+      });
+    }
+
+    test('Principiante: no se ofrece, pero lo dicho en dólares se entiende y desde ahí sí', async ({ page }) => {
+      await abrir(page, 'principiante');
+      await seOfrece(page, 0);
+      await page.reload();
+      await contar(page, 'Netflix 10 dólares cada mes el 26');
+      await expect(caja(page)).toContainText('USD 10, con el dólar a $3.500 de hoy');
+      // Lo que ya viene en dólares se puede corregir.
+      await expect(caja(page).getByRole('button', { name: 'En dólares' })).toBeVisible();
+      await caja(page).getByRole('button', { name: 'Guardar pago fijo' }).click();
+      await expect.poll(async () => (await leerEstado(page)).compromisos.at(-1)).toMatchObject({ descripcion: 'Netflix', moneda: 'USD', montoOriginal: 10, monto: 35_000 });
+      await seOfrece(page, 1);
+    });
+  });
+
+  test('computador: el pago fijo nuevo la ofrece desde Intermedio', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await abrir(page, 'principiante');
+    const otra = page.locator('#form-gasto-fijo [data-moneda="otra"]');
+    const nuevo = async () => {
+      await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'nuevo-gasto-fijo'; document.body.appendChild(b); b.click(); b.remove(); });
+      await expect(page.locator('#gfijo-monto')).toBeVisible();
+    };
+    await nuevo();
+    await expect(otra).toHaveCount(0);
+    await page.goto('/#config');
+    await page.reload();
+    await page.locator('.config-nivel__opcion, .config-yo__nivel').filter({ hasText: 'Intermedio' }).first().click();
+    await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe('intermedio');
+    await page.goto('/#fijos');
+    await nuevo();
+    await expect(otra).toBeVisible();
+  });
+});

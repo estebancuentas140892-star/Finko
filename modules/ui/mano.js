@@ -20,7 +20,7 @@ import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-texto
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
-import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
+import { nivelActual, seMuestra, seOfreceLugar } from '../infra/nivel.js';
 import { nombreDelServicio } from '../infra/marcas.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -286,13 +286,15 @@ function _filas() {
   const nota = { hoja: 'nota', icono: 'nota', rotulo: 'Una nota', valor: m.nota };
   const interes = { hoja: 'interes', icono: 'percent', rotulo: m.tipo === 'inversion' ? 'Cuánto te da al año' : _interesDelMes() ? 'Interés al mes' : 'Interés al año', valor: m.interes ? `${m.interes} %` : '' };
   const moneda = { hoja: 'moneda', icono: 'saldo', rotulo: m.tipo === 'gasto' ? 'Pagué en otra moneda' : 'Me lo cobran en otra moneda', valor: m.moneda ? textoEnMoneda(m.montoOriginal, m.moneda) : '' };
+  // Lo que ya viene en otra moneda se puede corregir en todos los niveles (ADR 230 D17).
+  const enOtra = m.moneda || seMuestra('otra-moneda') ? [moneda] : [];
   const factura = { hoja: 'factura', icono: 'camara', rotulo: 'Factura', valor: m.adjunto ? 'Agregada' : '' };
   switch (m.tipo) {
-    case 'gasto': return [factura, moneda];
+    case 'gasto': return [factura, ...enOtra];
     case 'transferir': return [{ hoja: 'comision', icono: 'cuentas', rotulo: 'El banco cobró por pasarlo', valor: m.comision ? f(m.comision) : '' }, nota];
     case 'fijos': return [
       { campo: 'yaPago', icono: 'check-circle', rotulo: 'Ya pagué el primero', puesto: Boolean(m.yaPago) }, { campo: 'cambia', icono: 'cambia', rotulo: 'El valor cambia cada vez', puesto: datos.cambiaCadaVez(m) },
-      moneda, ...(m.yaPago ? [factura] : []),
+      ...enOtra, ...(m.yaPago ? [factura] : []),
     ];
     case 'deudas': return [
       ...(m.aQuien === 'persona' ? _filasDeLaDeuda(m) : []),
@@ -644,7 +646,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
     camino: () => `<p class="mano-pregunta">${_QUE_ES[tipo] ?? '¿Qué vas a anotar?'}</p>`,
   };
   _el('mano-arriba').innerHTML = arribaDe[_p.pantalla]();
-  _el('mano-cuerpo').innerHTML = rapido ? _cuerpoDelApunte(d) : form ? _cuerpo(d) : _p.pantalla === 'camino' ? (FORMULARIOS[tipo].clases ? vista.htmlQueEs(tipo, losQueHay(loQueSeElige(tipo))) : vista.htmlCaminos(tipo)) : vista.htmlTodas({ elegido: _m ? grandeDe(tipo) : '', ofrece: _ofrece, delApunte: _p.rapido });
+  _el('mano-cuerpo').innerHTML = rapido ? _cuerpoDelApunte(d) : form ? _cuerpo(d) : _p.pantalla === 'camino' ? (FORMULARIOS[tipo].clases ? vista.htmlQueEs(tipo, losQueHay(loQueSeElige(tipo))) : vista.htmlCaminos(tipo)) : vista.htmlTodas({ elegido: _m ? grandeDe(tipo) : '', ofrece: _ofrece, delApunte: _p.rapido, otraMoneda: seMuestra('otra-moneda') });
   _el('mano-pie').innerHTML = rapido ? _pieDelApunte(d) : form ? _htmlPie(d) : '';
   _pintarTeclas();
   _crecer();

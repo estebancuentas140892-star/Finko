@@ -38,7 +38,7 @@
   .dia-cabeza { padding: 0 10px; color: var(--fk-text-secondary); }
   .dia-cabeza p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.35; }
   .dia-cabeza .dia-cabeza__mes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: 1.0625rem; }
-  .dia-mes { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 6px 4px 4px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-bold); cursor: pointer; }
+  .dia-mes { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 6px 4px 4px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-bold); cursor: pointer; }
   .dia-mes .icon { --fk-icon-size: 18px; }
   .dia-total { display: block; color: var(--fk-text-primary); font-size: min(3.625rem, calc((100cqi - 20px) / var(--n) * 1.72)); }
   .dia-cabeza .dia-cabeza__cuantos { padding-top: 6px; }

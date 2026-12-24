@@ -47,9 +47,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Lo que ve cada nivel: dólares y Avanzado (NIV.2e y NIV.3)
 
-- **Cuenta:** Esteban, desde el 2026-12-23, en la rama `claude/project-thread-2h45qi`.
-- **Va en:** primero, pagar en otra moneda se ofrece desde Intermedio y en Principiante solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1069 (la v1068 es del PR 117).
-- **Después:** proponer qué estadísticas tendrá Avanzado y dónde. No se programa hasta que Esteban la apruebe.
+- **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 121](https://github.com/estebancuentas140892-star/Finko/pull/121).
+- **Va en:** pagar en otra moneda se ofrece desde Intermedio y en Principiante solo a quien ya la usa: terminado en el PR 121 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1069 (la v1068 es del PR 117). Falta que Esteban lo pruebe y lo una.
+- **Se espera:** que Esteban apruebe la propuesta de [estadísticas de Avanzado](relevo/estadisticas-avanzado.md). No se programa antes.
 
 ---
 
@@ -62,6 +62,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
+| - | Análisis, con las estadísticas de Avanzado | propuesta, por aprobar | [`estadisticas-avanzado.md`](relevo/estadisticas-avanzado.md) |
 
 ---
 

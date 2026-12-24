@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { parte } from '../infra/partes.js';
 import { esc, f } from '../infra/utils.js';
 import { boton, htmlFicha } from './anotar-vista.js';
-import { CLASES, CON_MAS_DATOS, DE_SIEMPRE, FORMULARIOS, GRUPOS, GRUPOS_DEL_APUNTE, GRUPOS_DE_CLASES, claseDe, nombreEnFicha } from './mano-tipos.js';
+import { CLASES, CON_MAS_DATOS, CON_OTRA_MONEDA, DE_SIEMPRE, FORMULARIOS, GRUPOS, GRUPOS_DEL_APUNTE, GRUPOS_DE_CLASES, claseDe, nombreEnFicha } from './mano-tipos.js';
 
 const _icono = tipo => `<span class="parte-icono" aria-hidden="true">${icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
 const _LO_TUYO = { transferir: 'lo que pasaste', presto: 'lo que te deben', 'me-pagaron': 'lo que te pagaron' };
@@ -51,12 +51,12 @@ export const htmlBorrador = (m, texto, { seguir = 'mano-seguir-borrador', quitar
  * "¿Qué es?": todo lo que se puede llenar. Desde "Apunte rápido", lo que ya
  * se puede apuntar ahí va de último, por los datos que ahí no se piden.
  */
-export const htmlTodas = ({ elegido, ofrece, delApunte = false }) => (delApunte ? GRUPOS_DEL_APUNTE : GRUPOS).map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
+export const htmlTodas = ({ elegido, ofrece, delApunte = false, otraMoneda = true }) => (delApunte ? GRUPOS_DEL_APUNTE : GRUPOS).map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
   <section class="mano-elegir">
     <h3 class="ano-titulo">${titulo}</h3>
     <div class="mano-tejas">${tipos.map(t => `
       <button type="button" class="mano-teja mano-teja--alta" data-action="mano-tipo" data-tipo="${t}" data-parte="${FORMULARIOS[t].parte}" aria-pressed="${t === elegido}">
-        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${(delApunte && CON_MAS_DATOS[t]) || FORMULARIOS[t].para}</span>
+        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${(delApunte && (otraMoneda ? CON_OTRA_MONEDA : CON_MAS_DATOS)[t]) || FORMULARIOS[t].para}</span>
       </button>`).join('')}
     </div>
   </section>`).join('') + (delApunte ? `<button type="button" class="mano-todas" data-action="apunte-mensaje">${icon('nota')}Pegar un mensaje del banco</button>` : '');
