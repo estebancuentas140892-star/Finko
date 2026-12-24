@@ -13,7 +13,7 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { estadoBase, leerEstado } from './helpers/estado.js';
+import { estadoBase, leerEstado, conLegalAlDia } from './helpers/estado.js';
 import { STORAGE_KEY } from '../../modules/core/storage.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500_000, activa: true, fechaCreacion: '2026-07-01T00:00:00.000Z' };
@@ -28,7 +28,7 @@ async function sembrarUnaVez(page, estado) {
     if (globalThis.sessionStorage.getItem('fk-e2e-sembrado')) return;
     localStorage.setItem(clave, JSON.stringify(st));
     globalThis.sessionStorage.setItem('fk-e2e-sembrado', '1');
-  }, [STORAGE_KEY, estado]);
+  }, [STORAGE_KEY, conLegalAlDia(estado)]);
 }
 
 test.describe('ADR 226 D1: borrar todos tus datos', () => {

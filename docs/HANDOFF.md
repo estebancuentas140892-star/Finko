@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: METODO y DISENO (REL.2). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-23. Última tarea cerrada: volver a aceptar la Política de privacidad (LEG.3). En curso ahora: [RELEVO](RELEVO.md).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Volver a aceptar la Política de privacidad - 2026-12-23**
+Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1068.
+
 **Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
 [METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
 
@@ -36,9 +39,6 @@ Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo
 
 **Los archivos se juntan al publicar - 2026-12-23**
 Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
-
-**Un relevo entre las dos cuentas - 2026-12-23**
-Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL.1).
 
 ---
 
