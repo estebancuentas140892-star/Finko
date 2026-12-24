@@ -17,7 +17,7 @@ import {
   normalizarFrecuenciaAporte,
   fechasAportePlan,
 } from '../../infra/vencimientos.js';
-import { progresoDeBolsa, ordenarBolsasPorFecha } from '../../infra/bolsas.js';
+import { gastoDeBolsaUsada, progresoDeBolsa, ordenarBolsasPorFecha } from '../../infra/bolsas.js';
 import { hijosDeCategoria } from '../../infra/taxonomia.js';
 import { SUBCATEGORIAS_META } from '../../core/constants.js';
 import { hoy, f } from '../../infra/utils.js';
@@ -62,6 +62,26 @@ export function metasActivas(metas) {
  */
 export function metasCumplidas(metas) {
   return metas.filter(m => m.completada === true);
+}
+
+/**
+ * Las metas cuyo dinero sigue apartado: las activas y las cumplidas que aún no
+ * se usan (ADR 295 D1). Es lo que suma en "Lo que tienes": llegar a la meta no
+ * gasta el dinero, usarlo sí.
+ * @param {import('../../core/state.js').Meta[]} metas
+ */
+export function metasSinUsar(metas) {
+  return (metas ?? []).filter(m => !m.usadaEl);
+}
+
+/**
+ * El gasto que deja "Ya la usé" en una meta cumplida: todo lo reunido.
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {string} hoyISO YYYY-MM-DD.
+ * @returns {Omit<import('../../core/state.js').Gasto, 'id'>|null}
+ */
+export function gastoDeMetaUsada(meta, hoyISO) {
+  return gastoDeBolsaUsada(meta, meta?.montoActual, hoyISO, 'metaId');
 }
 
 /**

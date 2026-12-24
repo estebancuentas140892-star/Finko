@@ -1492,7 +1492,7 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
     expect(document.querySelector('.fondo-card')).toBeNull();
     expect(document.querySelector('.fondo-movil__rotulo').textContent).toBe('Tu fondo te cubre');
     expect(document.querySelector('.fondo-movil__tiempo').textContent).toBe('1 mes');
-    expect(document.querySelector('.fondo-movil__de').textContent).toBe('de 3');
+    expect(document.querySelector('.fondo-movil__de').textContent).toBe('de 3 meses');
     expect(document.querySelectorAll('.fondo-movil__tramo')).toHaveLength(3);
     expect(document.querySelector('.fondo-movil__frase').textContent).toContain('Si hoy dejaras de recibir ingresos');
     // AHO.1g (ADR 212 D10): "Tienes" y "Te faltan" en dos tarjetas.
@@ -1840,7 +1840,7 @@ describe('vivaFondo() y renderFormFondo({ papel }) (AHO.4d, ADR 216 D6)', () => 
     expect(v.k).toBe('Ya tienes');
     expect(div(v.cifra).querySelector('.tviva__big').textContent).toBe('$2.400.000');
     const l = div(v.lineas).querySelectorAll('.tviva__linea');
-    expect(l[0].querySelector('b').textContent).toBe('Te cubre 1 mes y 9 días de 3');
+    expect(l[0].querySelector('b').textContent).toBe('Te cubre 1 mes y 9 días de 3 meses');
     expect(l[1].textContent).toBe('Cubres tus gastos fijos hasta el 11 de enero.');
     expect(div(v.bloques).querySelector('.tviva-bloques__a').getAttribute('style')).toBe('width:100%');
     const cero = vivaFondo({ fase: 'cifra', metaMeses: 6, monto: 0, fijos: FIJOS }, HOY);

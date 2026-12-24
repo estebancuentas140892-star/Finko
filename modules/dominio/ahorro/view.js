@@ -355,7 +355,7 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
       <h2 class="fondo-movil__rotulo" id="fondo-movil-titulo">${enCero ? 'Tu meta es cubrir' : 'Tu fondo te cubre'}</h2>
       <p class="fondo-movil__cifra">
         <span class="fondo-movil__tiempo">${enCero ? `${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'}` : cifraCobertura(colchon)}</span>
-        ${enCero ? '' : `<span class="fondo-movil__de">de ${metaMeses}</span>`}
+        ${enCero ? '' : `<span class="fondo-movil__de">de ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'}</span>`}
       </p>
       <span class="fondo-movil__tramos" aria-hidden="true">${tramos}</span>
       <p class="fondo-movil__frase">${frase}</p>
@@ -973,7 +973,7 @@ export function vivaFondo({ fase, metaMeses, monto, aportes = 0, fijos, editando
     if (fij <= 0) lineas = sinFijos;
     else if (tiene > 0) {
       const hasta = fechaCobertura(cov, hoyISO);
-      lineas = htmlLineaViva({ negrita: `Te cubre ${_mesesYDias(cov)} de ${meses}`, texto: '', tono: 'claro' })
+      lineas = htmlLineaViva({ negrita: `Te cubre ${_mesesYDias(cov)} de ${deMeses}`, texto: '', tono: 'claro' })
         + (hasta ? htmlLineaViva({ texto: `Cubres tus gastos fijos hasta el ${_diaYMes(hasta, hoyISO)}.` }) : '');
     } else lineas = htmlLineaViva({ texto: `Empiezas en cero: tu meta es cubrir ${deMeses}.` });
     lineas += conAportes;

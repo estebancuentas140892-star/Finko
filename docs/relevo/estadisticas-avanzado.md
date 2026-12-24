@@ -4,9 +4,9 @@
 
 **Para qué sirve este archivo**
 
-- Propone qué estadísticas tendrá el nivel Avanzado y dónde. **Estado: por aprobar.** No está programado ni pedido a Claude Design.
+- Propone qué estadísticas tendrá el nivel Avanzado y dónde. **Estado: aprobada por Esteban el 2026-12-24.** Falta pedir el diseño.
 - Es la tarjeta NIV.3 y NIV.4 ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md) D8, D9 y D11).
-- Al aprobarse, acá mismo se escribe el pedido para Claude Design.
+- Acá mismo se escribe el pedido para Claude Design cuando le toque.
 
 ---
 

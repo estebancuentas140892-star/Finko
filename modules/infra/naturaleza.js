@@ -19,7 +19,8 @@
  *     compra con tarjeta cuenta en su fecha y su categoría. Análisis y la renta.
  *   - Lo que sale del ingreso, "cuánto te queda": todo menos la compra con
  *     tarjeta, que sale cuando se paga la tarjeta, como cuota de deuda
- *     (Necesidades, ADR 013). Límites por grupo y la tasa de ahorro.
+ *     (Necesidades, ADR 013), y lo que se pagó con una meta o una reserva, que
+ *     salió al apartarlo (ADR 295 D1). Límites por grupo y la tasa de ahorro.
  *
  * Existe en infra porque Análisis, Límites y Ahorro la leen, y ningún dominio
  * importa a otro (ADN 10). Pura: sin DOM y sin S.
@@ -55,12 +56,21 @@ export function esConsumo(gasto) {
 }
 
 /**
+ * true si el gasto lo pagó una meta o una reserva: lo dejó "Ya la usé".
+ * @param {import('../core/state.js').Gasto} gasto
+ */
+export function saleDeLoAhorrado(gasto) {
+  return Boolean(gasto?.apartadoId || gasto?.metaId);
+}
+
+/**
  * Lente del ingreso: true si el gasto ya sacó dinero. La compra con tarjeta
- * todavía no: sale cuando se paga la tarjeta.
+ * todavía no: sale cuando se paga la tarjeta. Lo que pagó una meta o una
+ * reserva tampoco: ese dinero no es del ingreso de este mes (ADR 295 D1).
  * @param {import('../core/state.js').Gasto} gasto
  */
 export function saleDelIngreso(gasto) {
-  return naturalezaDeGasto(gasto) !== NATURALEZA_GASTO.CONSUMO_TARJETA;
+  return naturalezaDeGasto(gasto) !== NATURALEZA_GASTO.CONSUMO_TARJETA && !saleDeLoAhorrado(gasto);
 }
 
 /**

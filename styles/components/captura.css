@@ -5741,6 +5741,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
   text-align: left;
   cursor: pointer;
 }
+div.meta-ficha__dato { cursor: default; }
 .meta-ficha__dato-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .meta-ficha__k { font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
 .meta-ficha__v { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.35; overflow-wrap: anywhere; }

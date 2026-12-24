@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-23 (INI.13).
+> Revisado: 2026-12-23 (ADR 295).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -144,6 +144,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D5): "Qué bueno verte" gana a los primeros pasos (`#sec-dash[data-llegada]`).
 - 2026-12-22 INI.11 ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)): "Por resolver" reemplaza la lista del mes y la hamaca.
 - 2026-12-22 INI.10 (ADR 271): primer uso en dos pantallas y la llegada a Inicio.
 - 2026-12-22 INI.9b e INI.9c (ADR 270 D8 a D10): opciones y plan, fondo aparte, patrimonio e indicadores de Avanzado.

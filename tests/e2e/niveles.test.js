@@ -92,6 +92,17 @@ test.describe('teléfono', () => {
     await expect(page.locator('#panel-analisis .ana-esencial')).toBeVisible();
   });
 
+  test('Principiante: usar una meta no es "Salió más de lo que entró", y se dice aparte (ADR 295 D1)', async ({ page }) => {
+    const usada = { id: 'g3', fecha: hoyISO(), monto: 3_000_000, categoria: 'Otros', descripcion: 'Viaje', metaId: 'm1', sinEfectoSaldo: true, cuentaId: null };
+    const st = conDatos({ nivel: 'principiante' });
+    await sembrar(page, { ...st, gastos: [...st.gastos, usada] });
+    await page.goto('/#analisis');
+    const esencial = page.locator('#panel-analisis .ana-esencial');
+    await expect(esencial.locator('.ana-esencial__cifra')).toHaveText(['$2.000.000', '$222.000', '$1.778.000']);
+    await expect(esencial.locator('[data-consejo="gasta-mas"]')).toHaveCount(0);
+    await expect(esencial.locator('[data-consejo="ahorros"]')).toContainText('Usaste lo que habías guardado');
+  });
+
   test('Ajustes: elegir Principiante cambia Análisis y se guarda', async ({ page }) => {
     await sembrarSiVacio(page, conDatos());
     await page.goto('/#config');

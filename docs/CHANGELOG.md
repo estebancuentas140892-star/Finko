@@ -14,13 +14,27 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24
 
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1069. Sin bump de esquema.
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1070. Sin bump de esquema.
 
 - Principiante la ve solo si ya tiene un gasto o un pago en otra moneda. "Netflix 10 dólares" se entiende en los tres niveles y se puede corregir ahí mismo.
 - Ajustes la nombra en Intermedio, para que quien la busque sepa dónde está.
 - **De paso, un error real:** desde Chrome 159, deslizar una hoja hacia abajo no la cerraba en ninguna pantalla. El navegador ahora le da otro nombre a "pegada abajo" y `ui/hojas.js` acepta los dos.
 - El mes de Gastos se toca en sus 44 px completos (la cifra de abajo le tapaba 7). El ejemplo de "Crea tu categoría" ya no propone "Parqueadero", que Finko rechazaba porque ya existe.
 - Pruebas: las 8 que fallaban en `main` quedan al día. Las de dólares salían a internet detrás de un proxy: `playwright.config.js` ya no lo usa.
+
+### feat(legal): LEG.3, volver a aceptar la Política de privacidad · 2026-12-24
+
+- `VERSION_LEGAL` "Borrador v0.2": el aviso sale una vez con `CAMBIO_LEGAL`; no en el teléfono de un niño. E2E: `conLegalAlDia`. SW v1069.
+
+### fix(app): seis errores de la revisión como tres personas · 2026-12-23
+
+[ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md). Cierra BUG-040, 043, 045, 048, 049 y 050; abre BUG-052. SW v1068. Sin bump de esquema (`usadaEl` nace vacío).
+
+- Las metas y reservas completas de antes vuelven a contar en "Lo que tienes" hasta tocar "Ya la usé".
+- Lo pagado con una meta o una reserva no sale del ingreso del mes: ni en Principiante, ni en la tasa de ahorro, ni en los límites por grupo.
+- El gasto que deja una meta usada no se deshace desde Movimientos, como el de una reserva.
+- "Más" mide el porcentaje contra el consumo, no contra lo que salió: con tarjeta podía pasar de 100 %.
+- Con "Deudas sin actividad" salen `views/alertas.js`, `detectarDeudasDurmiendo()` y sus 15 pruebas.
 
 ### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
 

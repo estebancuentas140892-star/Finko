@@ -13,6 +13,7 @@ import { CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, GRUPOS_FINANCIEROS, CATEGOR
 import { hijosDeCategoria } from '../../infra/taxonomia.js';
 import { gastosMes, esDelDiaADia } from '../gastos/logic.js';
 import { gastosQueSalenDelIngreso } from '../../infra/naturaleza.js';
+import { cuotaDelMes } from '../../infra/vencimientos.js';
 import { f } from '../../infra/utils.js';
 import { resumenHormigaMes, topeHormiga, limiteHormiga, aprendidosDe, TOPE_HORMIGA_MIN, TOPE_HORMIGA_MAX } from '../../infra/hormiga.js';
 
@@ -361,7 +362,7 @@ export function desgloseNecesidadesDelMes(compromisos, gastos, anio, mes) {
       && (c.tipo === 'fijo' || c.tipo === 'deuda-entidad' || c.tipo === 'deuda-personal'))
     .map(c => {
       const esDeudaTipo = c.tipo !== 'fijo';
-      const montoReferencia = Number(esDeudaTipo ? c.cuotaMensual : c.monto) || 0;
+      const montoReferencia = Number(esDeudaTipo ? cuotaDelMes(c, gastos, `${anio}-${String(mes).padStart(2, '0')}`) : c.monto) || 0;
       const ejecutado = delMes
         .filter(g => g.compromisoId === c.id)
         .reduce((acc, g) => acc + (Number(g.monto) || 0), 0);

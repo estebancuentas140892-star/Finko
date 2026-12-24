@@ -332,12 +332,13 @@ describe('recolectarAvisos() - apartados', () => {
     expect(a.monto).toBe(500_000);
   });
 
-  it('un apartado no recurrente completado no avisa nada', () => {
-    const avisos = recolectarAvisos({
-      apartados: [apartado({ montoActual: 500_000, completado: true })],
+  it('uno que no se repite avisa que está listo hasta que se usa (ADR 295 D1)', () => {
+    const con = (extra = {}) => recolectarAvisos({
+      apartados: [apartado({ montoActual: 500_000, completado: true, fechaObjetivo: null, ...extra })],
       hoyISO:    HOY,
     });
-    expect(avisos).toEqual([]);
+    expect(de(con(), 'apartado-listo').monto).toBe(500_000);
+    expect(con({ usadaEl: '2026-12-01' })).toEqual([]);
   });
 });
 

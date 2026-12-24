@@ -29,7 +29,7 @@ import { htmlFilaPapel } from '../../ui/papel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import {
   validarApartado, normalizarApartado, validarAbonoApartado,
-  calcularProgreso, calcularAporteSugerido, reiniciarCiclo,
+  calcularProgreso, calcularAporteSugerido, usarApartado,
   frecuenciaPrincipalIngresos, alternarRecurrencia, gastoDeReservaUsada, PLANTILLAS_APARTADO,
 } from './logic.js';
 import {
@@ -163,8 +163,8 @@ async function _eliminarApartado(el) {
 }
 
 /**
- * El usuario ya usó el dinero de un apartado recurrente (pagó el SOAT): se
- * reinicia el ciclo para el próximo periodo.
+ * El usuario ya usó el dinero de un apartado (pagó el SOAT): se reinicia el
+ * ciclo para el próximo periodo o, si no se repite, se cierra (ADR 295 D1).
  *
  * T8 (hallazgo A5, regla R26): era el único handler destructivo del dominio
  * sin `confirmar()`. Un toque ponía el apartado en su excedente (normalmente
@@ -188,13 +188,14 @@ async function _reiniciarApartado(el) {
     return;
   }
 
-  const reiniciado = reiniciarCiclo(apartado, hoy());
-  const liberado   = (apartado.montoActual ?? 0) - (reiniciado.montoActual ?? 0);
+  const { despues, liberado } = usarApartado(apartado, hoy());
 
   const ok = await confirmar({
     titulo:  'Ya usé este dinero',
-    mensaje: `"${apartado.nombre}" vuelve a ${f(reiniciado.montoActual ?? 0)}`
-      + (reiniciado.fechaObjetivo ? ` y su próxima fecha será el ${fechaLegible(reiniciado.fechaObjetivo)}` : '')
+    mensaje: (despues.usadaEl
+      ? `"${apartado.nombre}" se cierra, porque no se repite`
+      : `"${apartado.nombre}" vuelve a ${f(despues.montoActual ?? 0)}`
+        + (despues.fechaObjetivo ? ` y su próxima fecha será el ${fechaLegible(despues.fechaObjetivo)}` : ''))
       + (liberado > 0
         ? `. Los ${f(liberado)} quedan como un gasto en "Otros", sin tocar tus cuentas: ese dinero salió cuando lo apartaste. Puedes cambiarle la categoría en Gastos.`
         : '.'),
@@ -205,12 +206,14 @@ async function _reiniciarApartado(el) {
   _usarReserva(apartado);
 
   renderListaApartados();
-  announce(`Reserva "${apartado.nombre}" reiniciada para el próximo ciclo.`);
+  announce(despues.usadaEl
+    ? `Reserva "${apartado.nombre}" usada y cerrada.`
+    : `Reserva "${apartado.nombre}" reiniciada para el próximo ciclo.`);
 }
 
 /**
- * Marca la reserva como usada y arranca su ciclo siguiente. Devuelve lo
- * necesario para deshacerlo (AHO.4g).
+ * Marca la reserva como usada: arranca su ciclo siguiente o la cierra.
+ * Devuelve lo necesario para deshacerlo (AHO.4g).
  *
  * V5 (HF.1c, ADR 145 D4): lo que se usó queda como gasto. `sinEfectoSaldo`:
  * el dinero ya había salido de las cuentas con cada aporte.
@@ -219,8 +222,7 @@ async function _reiniciarApartado(el) {
  * @returns {{ antes: object, gastoId: string|null }}
  */
 function _usarReserva(apartado) {
-  const reiniciado = reiniciarCiclo(apartado, hoy());
-  const liberado   = (apartado.montoActual ?? 0) - (reiniciado.montoActual ?? 0);
+  const { despues, liberado } = usarApartado(apartado, hoy());
   const gasto = gastoDeReservaUsada(apartado, liberado, hoy());
   const gastoId = gasto ? genId() : null;
   if (gasto) guardar('gastos', { id: gastoId, ...gasto });
@@ -230,12 +232,14 @@ function _usarReserva(apartado) {
     completado:      apartado.completado,
     fechaObjetivo:   apartado.fechaObjetivo,
     fechaInicioPlan: apartado.fechaInicioPlan,
+    usadaEl:         apartado.usadaEl,
   };
   editar('apartados', apartado.id, {
-    montoActual:     reiniciado.montoActual,
-    completado:      reiniciado.completado,
-    fechaObjetivo:   reiniciado.fechaObjetivo,
-    fechaInicioPlan: reiniciado.fechaInicioPlan,
+    montoActual:     despues.montoActual,
+    completado:      despues.completado,
+    fechaObjetivo:   despues.fechaObjetivo,
+    fechaInicioPlan: despues.fechaInicioPlan,
+    usadaEl:         despues.usadaEl,
   });
   return { antes, gastoId };
 }
@@ -289,7 +293,7 @@ function _abrirUsarReserva(apartado) {
  * tuvo uno; desactivar conserva el valor guardado, por si se reactiva después.
  * @param {HTMLElement} el
  */
-async function _toggleRecurrenteApartado(el) {
+function _toggleRecurrenteApartado(el) {
   const id = el.dataset.id;
   if (!id) return;
 
@@ -297,18 +301,6 @@ async function _toggleRecurrenteApartado(el) {
   if (!apartado) return;
 
   const patch = alternarRecurrencia(apartado);
-
-  // Un apartado completado y no recurrente desaparece de la lista (logic.js,
-  // apartadosActivos). Avisar antes de que se esfume por un toque.
-  if (!patch.recurrente && apartado.completado === true) {
-    const ok = await confirmar({
-      titulo:  'Desactivar recurrencia',
-      mensaje: `"${apartado.nombre}" ya está completa: al desactivar la recurrencia, dejará de aparecer en tu lista de reservas.`,
-      confirmarTexto: 'Desactivar',
-    });
-    if (!ok) return;
-  }
-
   editar('apartados', id, patch);
 
   renderListaApartados();

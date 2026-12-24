@@ -203,6 +203,18 @@ describe('tuMesEnTresRespuestas (D7)', () => {
     expect(d.categorias.reduce((s, c) => s + c.total, 0)).toBe(d.salio);
   });
 
+  it('usar una meta o una reserva no es gastar de más este mes: se dice aparte (ADR 295 D1)', () => {
+    const d = tuMesEnTresRespuestas([
+      g('m', '2026-12-02', 100_000, 'Mercado'),
+      g('viaje', '2026-12-05', 900_000, 'Otros', { metaId: 'm1', sinEfectoSaldo: true }),
+      g('soat', '2026-12-06', 500_000, 'Otros', { apartadoId: 'r1', sinEfectoSaldo: true }),
+    ], [ing('i', '2026-12-01', 1_000_000)], HOY);
+    expect(d).toMatchObject({ salio: 100_000, quedan: 900_000, conTarjeta: 0, conAhorros: 1_400_000 });
+    const consejos = consejosDelMes(d).map(c => c.tipo);
+    expect(consejos).toContain('ahorros');
+    expect(consejos).not.toContain('gasta-mas');
+  });
+
   it('compara con el mes pasado a la misma fecha', () => {
     const d = tuMesEnTresRespuestas([
       g('ahora', '2026-12-10', 300_000),
@@ -269,7 +281,7 @@ describe('consejosDelMes (ADR 266 D2)', () => {
   });
   it('cada consejo tiene título y texto, sin porcentajes', () => {
     const m = n => `$${n}`;
-    for (const tipo of ['gasta-mas', 'no-alcanza', 'ritmo', 'mas-que-antes', 'hormiga', 'una-cosa', 'tarjeta', 'sin-ingresos', 'ahorra', 'sigue']) {
+    for (const tipo of ['gasta-mas', 'no-alcanza', 'ritmo', 'mas-que-antes', 'hormiga', 'una-cosa', 'tarjeta', 'ahorros', 'sin-ingresos', 'ahorra', 'sigue']) {
       const t = textoConsejo({ tipo, monto: 10, monto2: 3, categoria: 'Mercado' }, m);
       expect(t.titulo.length).toBeGreaterThan(0);
       expect(t.texto).not.toMatch(/%/);

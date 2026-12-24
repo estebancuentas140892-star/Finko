@@ -77,7 +77,6 @@ import {
   renderEntradaPlanSalida,
   setEstrategiaUI,
   getEstrategiaUI,
-  renderAlertaDeudasDurmiendo,
   renderPanelVencidos,
   renderLoteCard,
   renderFormPagoLote,
@@ -145,7 +144,6 @@ function _renderTodo() {
   _renderLoteEnPorPagar();
   // En v6 la card de estrategia va ARRIBA de la lista (define el orden de pago).
   renderEstrategiaPago();
-  renderAlertaDeudasDurmiendo();
   renderListaCompromisos();
   renderEntradaPlanSalida();
 }

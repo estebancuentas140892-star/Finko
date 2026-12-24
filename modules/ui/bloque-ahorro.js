@@ -10,7 +10,7 @@
  * ADR 104 (MV2.12): ir de lado es una barra y filtrar, un chip. Las hijas
  * pintan la barra del bloque Gastos (`.bloque-tabs`), con la etiqueta corta y
  * el nombre completo para el lector de pantalla. Reservas lleva un punto
- * junto a su nombre cuando una reserva está lista para reiniciar.
+ * junto a su nombre cuando una reserva está lista para usar.
  *
  * AHO.2 ([ADR 213](../../docs/DECISIONS/213-ahorro-sin-todo-como-gastos.md),
  * revisa el 212 D1 y D2): sin la lente Todo. La cabecera es la de Gastos,
@@ -116,7 +116,7 @@ export function htmlBloqueAhorro() {
 }
 
 /**
- * Cuántas reservas están listas para reiniciar. Mismo criterio que el aviso
+ * Cuántas reservas están listas para usar. Mismo criterio que el aviso
  * `apartado-listo` del motor (infra/avisos.js): si contaran distinto, la
  * barra diría una cosa e Inicio otra.
  *
@@ -136,7 +136,7 @@ export function estadoBloqueAhorro(state = S) {
  */
 export function sincronizarBloqueAhorro(estado = estadoBloqueAhorro()) {
   pintarEstadoLente(HASH_RESERVAS, estado.reservasListas, 'Reservas',
-    n => (n === 1 ? 'una lista para reiniciar' : `${n} listas para reiniciar`), 'punto');
+    n => (n === 1 ? 'una lista para usar' : `${n} listas para usar`), 'punto');
 }
 
 // ── INIT ─────────────────────────────────────────────────────────

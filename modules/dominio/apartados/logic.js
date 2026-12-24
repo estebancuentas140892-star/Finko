@@ -25,7 +25,7 @@ import {
   etiquetaPeriodo,
   frecuenciaPrincipalIngresos,
 } from '../../infra/vencimientos.js';
-import { diasHastaFecha, planDeReferencia, progresoDeBolsa, ordenarBolsasPorFecha } from '../../infra/bolsas.js';
+import { diasHastaFecha, gastoDeBolsaUsada, planDeReferencia, progresoDeBolsa, ordenarBolsasPorFecha } from '../../infra/bolsas.js';
 import { leerGuardadoEn } from '../../infra/guardado-en.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
@@ -126,26 +126,26 @@ export const DIAS_PROXIMO = 30;
 // ── CONSULTAS ────────────────────────────────────────────────────
 
 /**
- * Filtra los apartados que deben mostrarse en la lista.
+ * Filtra los apartados que siguen teniendo dinero o esperándolo: los que
+ * muestra la lista y los que suman en "Lo que tienes".
  *
- * Un apartado no recurrente desaparece al completarse (el gasto fue único).
- * Un apartado recurrente completado SÍ se mantiene visible: ya reunió el dinero
- * pero sigue activo, esperando que el usuario lo use y reinicie el ciclo (el
- * SOAT del próximo año, los impuestos del próximo periodo).
+ * Uno completo sigue activo, se repita o no: ya reunió el dinero y espera que
+ * la persona lo use (ADR 295 D1). El que no se repite sale con "Ya la usé"
+ * (`usadaEl`); el que se repite nunca sale, empieza otro ciclo.
  *
  * @param {import('../../core/state.js').Apartado[]} apartados
  */
 export function apartadosActivos(apartados) {
-  return (apartados ?? []).filter(a => a.completado !== true || a.recurrente === true);
+  return (apartados ?? []).filter(a => !a.usadaEl);
 }
 
 /**
- * True si el apartado ya reunió el dinero y está listo para usarse y reiniciar.
- * Solo aplica a recurrentes (los no recurrentes completados ya no se listan).
+ * True si el apartado ya reunió el dinero y está listo para usarse: después
+ * se reinicia o, si no se repite, se cierra (`usarApartado`).
  * @param {import('../../core/state.js').Apartado} apartado
  */
 export function estaListoParaReiniciar(apartado) {
-  return apartado?.recurrente === true && calcularProgreso(apartado).completado === true;
+  return !apartado?.usadaEl && calcularProgreso(apartado).completado === true;
 }
 
 /**
@@ -368,27 +368,32 @@ export function reiniciarCiclo(apartado, hoyISO) {
 }
 
 /**
- * El gasto que deja "Ya lo usé" (V5, HF.1c, [ADR 145](../../../docs/DECISIONS/145-los-aportes-de-metas-y-reservas-tienen-fecha.md) D4):
- * lo que la reserva liberó, en "Otros", con su nombre y sin efecto en el
- * saldo de ninguna cuenta (ese dinero salió con cada aporte). `null` si no
- * se liberó nada. Sin `id`: lo pone quien lo guarda.
+ * Cómo queda un apartado al usarlo (ADR 295 D1): el que se repite empieza otro
+ * ciclo (`reiniciarCiclo`) y el que no, se cierra ese día con todo lo que
+ * tenía. `liberado` es lo que se usó.
  *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {string} hoyISO - YYYY-MM-DD.
+ * @returns {{ despues: import('../../core/state.js').Apartado, liberado: number }}
+ */
+export function usarApartado(apartado, hoyISO) {
+  const tenia = Number(apartado.montoActual) || 0;
+  if (apartado.recurrente !== true) {
+    return { despues: { ...apartado, usadaEl: hoyISO }, liberado: tenia };
+  }
+  const despues = reiniciarCiclo(apartado, hoyISO);
+  return { despues, liberado: tenia - (Number(despues.montoActual) || 0) };
+}
+
+/**
+ * El gasto que deja "Ya lo usé" en una reserva (`gastoDeBolsaUsada`).
  * @param {import('../../core/state.js').Apartado} apartado
  * @param {number} liberado COP que la reserva deja de tener.
  * @param {string} hoyISO YYYY-MM-DD.
  * @returns {Omit<import('../../core/state.js').Gasto, 'id'>|null}
  */
 export function gastoDeReservaUsada(apartado, liberado, hoyISO) {
-  const monto = Number(liberado) || 0;
-  if (!apartado || monto <= 0) return null;
-  return {
-    monto,
-    categoria:      'Otros',
-    descripcion:    String(apartado.nombre ?? '').trim() || 'Reserva',
-    fecha:          hoyISO,
-    apartadoId:     apartado.id,
-    sinEfectoSaldo: true,
-  };
+  return gastoDeBolsaUsada(apartado, liberado, hoyISO, 'apartadoId');
 }
 
 /**

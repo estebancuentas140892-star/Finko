@@ -203,7 +203,7 @@ function _renderFilaLista(apartado, oculto) {
       </span>
       <button class="apartado-fila__accion" type="button"
               data-action="reiniciar-apartado" data-id="${id}"
-              aria-label="Marcar ${nombre} como usado y reiniciar el ciclo">Ya lo usé</button>
+              aria-label="Marcar ${nombre} como usado">Ya lo usé</button>
     </div>`;
 }
 
@@ -337,7 +337,7 @@ function _renderApartadoCard(apartado, oculto = false) {
   const icono  = _iconoApartado(apartado);
   const hoyISO = hoy();
 
-  const { porcentaje, faltante, completado } = calcularProgreso(apartado);
+  const { porcentaje, faltante } = calcularProgreso(apartado);
   const listo    = estaListoParaReiniciar(apartado);
   const sugerido = listo ? null : calcularAporteSugerido(apartado, hoyISO);
   const plan     = planDeReferencia(apartado, hoyISO);
@@ -367,7 +367,7 @@ function _renderApartadoCard(apartado, oculto = false) {
       ${apartado.fechaObjetivo || listo ? '' : `
       <p class="apartado-card__nota">Con una fecha objetivo, Finko calcula cuánto separar en cada pago para llegar a tiempo.</p>`}
       <div class="apartado-card__acciones">
-        ${_renderAccionPrincipal({ nombre, id, listo, completado, enCero, sugerido, oculto })}
+        ${_renderAccionPrincipal({ nombre, id, listo, enCero, sugerido, oculto })}
         <div class="apartado-card__secundarias">
           <button class="btn btn-ghost btn-sm apartado-card__secundaria"
                   type="button"
@@ -478,7 +478,7 @@ function _renderVeredicto({ apartado, plan, listo, enCero, m }) {
   let texto = '';
 
   if (listo) {
-    texto = `Cuando pagues ${_esc(apartado.nombre)}, marca "Ya lo usé" y arranca el ciclo siguiente.`;
+    texto = `Cuando pagues ${_esc(apartado.nombre)}, marca "Ya lo usé" y ${apartado.recurrente === true ? 'arranca el ciclo siguiente' : 'se cierra'}.`;
   } else if (plan && plan.delta <= -1) {
     const cuantos = Math.abs(plan.delta);
     texto = `Vas ${cuantos === 1 ? 'un aporte' : `${cuantos} aportes`} atrás del plan. Repón ${m(plan.cuotaPrevista * cuantos)} y quedas al día.`;
@@ -523,15 +523,14 @@ function _renderDatos({ apartado, listo, enCero, sugerido, acumulado, objetivo, 
  * decidido cuando hay plan (con el saldo oculto el monto no se imprime: el
  * botón es la última cifra en pesos que quedaría a la vista).
  */
-function _renderAccionPrincipal({ nombre, id, listo, completado, enCero, sugerido, oculto }) {
+function _renderAccionPrincipal({ nombre, id, listo, enCero, sugerido, oculto }) {
   if (listo) {
     return `<button class="apartado-card__principal"
                 type="button"
                 data-action="reiniciar-apartado"
                 data-id="${id}"
-                aria-label="Marcar ${nombre} como usado y reiniciar el ciclo">Ya lo usé</button>`;
+                aria-label="Marcar ${nombre} como usado">Ya lo usé</button>`;
   }
-  if (completado) return '';
 
   // ADR 107 D2: sin "+", que es de crear una ficha; aportar mueve dinero.
   const etiqueta = enCero

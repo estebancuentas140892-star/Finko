@@ -8,7 +8,7 @@
  *
  * Sub-modulos:
  *   - logic/modelo.js     -> tipos, tasas, consultas, validacion, normalizacion
- *   - logic/alertas.js    -> fijos sin pagar, deudas durmiendo, vencidos, prioridades
+ *   - logic/alertas.js    -> fijos sin pagar, vencidos, prioridades
  *   - logic/estrategia.js -> simulaciones de pago, recomendacion, reparto del extra
  *   - logic/abonos.js     -> aritmetica de abonos y estado de pago del mes
  *   - logic/avances.js    -> el avance con tarjeta: costo, validacion y efectos (ADR 169)
@@ -66,7 +66,6 @@ export {
 
 export {
   detectarFijosSinPagarEsteMes,
-  detectarDeudasDurmiendo,
   detectarVencidosCompletos,
   vencidosSinPagar,
   pendientesDeObligacion,
