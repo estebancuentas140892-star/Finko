@@ -31,7 +31,7 @@ import { cuentaDeLaDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { cuentaDelFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { cuandoSePaga, fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
-import { cuentaDicha, entender } from '../dominio/documentos/entender.js';
+import { cuentaDicha, entender, pareceMensaje } from '../dominio/documentos/entender.js';
 import { guardarConElGasto, tarjetasConCupo } from '../dominio/documentos/index.js';
 import { TIPOS_INVERSION } from '../dominio/inversiones/logic.js';
 import { igualarSaldo } from '../dominio/tesoreria/acciones/cuentas.js';
@@ -1048,6 +1048,7 @@ export function registrarMano() {
     },
     'mano-no-es-fijo': () => { _m.noEsFijo = true; _pintarCuentas(); _el('mano-pie').querySelector('button')?.focus({ preventScroll: true }); },
     'mano-ya-pague': ({ dataset: { id } }) => { _p.listo = true; cerrarModal(_overlay()); _irA('fijo-ver', { id }); },
+    'mano-ver-deuda': ({ dataset: { id } }) => { _p.listo = true; cerrarModal(_overlay()); _irA('compromiso-detalle', { id }); },
     'mano-sumar': ({ dataset: { id } }) => _terminar(() => sumarALaDeuda(id, _m)),
     'mano-ultimo': ({ dataset: { id } }) => {
       const i = (S.ingresosPuntuales ?? []).find(x => x.id === id);
@@ -1088,6 +1089,13 @@ export function registrarMano() {
     if (_p.error && !datos.falta(_m, S)) _quitarError();
     _enPesos();
     _pintarCuentas();
+  });
+  // El mensaje del banco no cabe en el nombre, y cortado diría otro valor: se lee completo.
+  overlay.addEventListener('paste', (e) => {
+    const texto = _p.rapido && e.target.id === 'mano-nombre' ? e.clipboardData?.getData('text') ?? '' : '';
+    if (!pareceMensaje(texto)) return;
+    e.preventDefault();
+    _enLaCaja({ mensaje: texto });
   });
   overlay.addEventListener('change', ({ target }) => {
     if (target.id === 'mano-nombre') { _nombreCompleto(); if (_p.parece) announce(`${_p.parece.titulo}. ${_p.parece.texto}`); return; }
