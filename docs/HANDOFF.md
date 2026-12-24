@@ -17,32 +17,32 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8443/8443 (2026-12-24) |
-| Tests E2E | 1.196 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8507/8507 (2026-12-24) |
+| Tests E2E | 1.202 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-041, 042, 044, 046, 047, 051 y 052). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **9** (BUG-041, 044, 046, 047 y 051 a 055). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
 
 **El + solo registra - 2026-12-24**
-Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1070.
+Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1073.
+
+**Pagar la tarjeta de crédito baja la deuda - 2026-12-24**
+Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
+
+**Cuánto puede subir el arriendo - 2026-12-24**
+En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1070.
 
 **Volver a aceptar la Política de privacidad - 2026-12-24**
 Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
 
 **Seis errores de la revisión - 2026-12-23**
 Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
-
-**Documentos fáciles de leer - 2026-12-24**
-Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en [METODO](METODO.md), sección 7 (ORD.2).
-
-**El + pregunta lo de la sección - 2026-12-23**
-Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
 ---
 
@@ -57,7 +57,7 @@ Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
 - **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican REV.2b y HF.3e).
-- **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2 cerradas; la inflación vuelve solo si aparece una API (225 D6).
+- **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2 cerradas; la inflación vuelve solo si aparece una API (225 D6); el IPC del arriendo va a mano cada enero (E.2-2027).
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
 - **Iniciativa APR** ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), solo del niño desde el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md)): APR.5b cerrada (Tino, ronda 2, [095](DECISIONS/095-tino-en-el-sprite.md)); la revisión pedagógica es trabajo externo.

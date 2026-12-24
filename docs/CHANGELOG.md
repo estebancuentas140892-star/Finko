@@ -14,12 +14,28 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): MANO.5, el + solo registra · 2026-12-24
 
-[ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1070.
+[ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1073.
 
 - Salen del + pagar, abonar, aportar y "Me pagaron": están en cada sección. Queda sacar del fondo, que no existe en otro lado.
 - Una factura en el + de Fijos deja su valor sin pagarla, también con varios servicios. "Pagué", el mensaje del banco y un comprobante sí la marcan.
 - Un papel leído en Deudas ya no llega con 12 cuotas supuestas.
 - "Suscripción", "Arriendo" y "Almacén" ya no se parten en 320 y 360 px.
+
+### fix(anotar): pagar la tarjeta de crédito baja la deuda · 2026-12-24
+
+Cierra BUG-042; abre BUG-053 a 055. SW v1071. Ficha: [anotar](contexto/anotar.md).
+
+- También fallaba al revés: "pagué el almuerzo con la Nubank" bajaba la deuda, y con otro crédito anotado "pagué la tarjeta de crédito" le abonaba a ese.
+- Con varias tarjetas que deben no elige: pregunta. Sin tarjeta que deba, es un gasto llamado "Tarjeta de crédito".
+- El abono sale de la cuenta que se dice ("con Nequi"), y "Apunte rápido" reconoce la compra con tarjeta.
+
+### feat(inicio): ARR.1, cuánto puede subir el arriendo · 2026-12-24
+
+[ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md), fichas [`por-resolver`](contexto/por-resolver.md) y [`fijos-telefono`](contexto/fijos-telefono.md). SW v1070. Sin el dibujo del lienzo: el usuario eligió las piezas que ya existen.
+- El IPC del año va a mano en `IPC_ARRIENDO_POR_ANIO` (2025: 5,10 %). El de 2026 entra en enero con la tarjeta E.2-2027.
+- El tope sale de lo último que se pagó antes de la fecha: si el valor ya se cambió por otro lado, no crece con él, y si pasa el tope sale en ámbar.
+- Un nombre con administración, local, oficina, bodega, parqueadero, garaje o consultorio no cuenta como vivienda.
+- Las pruebas de `por-resolver.test.js` fijan `contratoDesde` en su fijo de ejemplo: sin él, cada arriendo pedía el mes del contrato.
 
 ### feat(legal): LEG.3, volver a aceptar la Política de privacidad · 2026-12-24
 

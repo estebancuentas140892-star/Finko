@@ -5,6 +5,7 @@
  * que hace cada botón: `recibo-fijo.js`.
  */
 
+import { diaQueSeDice, seCumple } from '../infra/arriendo.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
@@ -76,6 +77,7 @@ export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyI
     htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(c, proximo))}</span>`, { accion: 'fijo-hoja' }),
   ];
   if (esFijoEnOtraMoneda(c)) fichas.push(htmlFichaDeLaMoneda(c.moneda, 'fijo-hoja'));
+  else if (c.categoria === 'Arriendo' && !compra) fichas.push(htmlFicha('contrato', `${icon('home')}<span>${esc(_textoContrato(c))}</span>`, { accion: 'fijo-hoja' }));
   if (!basico) {
     if (!compra) fichas.push(htmlFicha('como', `${icon(c.debitoAutomatico ? 'recurring' : 'personales')}<span>${c.debitoAutomatico ? 'Se descuenta solo' : 'Lo pago yo'}</span>`, { accion: 'fijo-hoja' }));
     if (!compra && cambiaElValor(c)) fichas.push(htmlFicha('como', `${icon('cambia')}<span>${textoCambia(c)}</span>`, { accion: 'fijo-hoja' }));
@@ -196,6 +198,37 @@ export function htmlCuando(d, { hoyISO, compra = false, pagado = '', accion = 'f
   if (d.frecuencia === 'Semanal') partes.push(_grupo('Qué día', '', _SEMANA.map(([v, t]) => opcion('semana', v, t, v === d.semana))));
   else partes.push(_grupo('Qué día', ' fijo-opciones--dias', Array.from({ length: 31 }, (_, i) => opcion('dia', i + 1, String(i + 1), i + 1 === d.dia, `Día ${i + 1}`))));
   return `${partes.join('')}<p class="fijo-resumen" aria-live="polite">${esc(pagado || _resumen(d, n))}</p>`;
+}
+
+/**
+ * "¿En qué mes empezó tu contrato?" ([ADR 297](../../docs/DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)):
+ * el mes, el año y si es para vivir. Antes de tres años atrás da igual cuál: va en "Antes".
+ * @param {{ mes: number, anio: number, vivienda: boolean, dia: number }} d Lo elegido hasta ahora.
+ */
+export function htmlContrato(d, { hoyISO, accion }) {
+  const opcion = _opcion(accion);
+  const anio = Number(hoyISO.slice(0, 4));
+  const anios = [anio, anio - 1, anio - 2].map(a => opcion('anio', a, String(a), d.anio === a));
+  return `
+    ${_grupo('Mes', '', Array.from({ length: 12 }, (_, i) => opcion('mes', i + 1, mayuscula(_MES(i + 1)).slice(0, 3), d.mes === i + 1, mayuscula(_MES(i + 1)))))}
+    ${_grupo('Año', '', [...anios, opcion('anio', anio - 3, 'Antes', d.anio > 0 && d.anio <= anio - 3, `Antes de ${anio - 2}`)])}
+    ${_grupo('¿Para qué es?', '', [opcion('vivienda', '1', 'Para vivir', d.vivienda), opcion('vivienda', '', 'Local u oficina', !d.vivienda)])}
+    <p class="fijo-resumen" aria-live="polite">${esc(_resumenContrato(d))}</p>`;
+}
+
+/** La ficha del arriendo: cuándo se cumple el contrato (ADR 297). */
+function _textoContrato(c) {
+  if (c.noEsVivienda) return 'Local u oficina';
+  const cumple = seCumple(c);
+  return cumple ? `Contrato: cada ${diaQueSeDice(cumple)} de ${_MES(cumple.mes)}` : 'Contrato: falta el mes';
+}
+
+const _MES = m => mesDe(`2000-${String(m).padStart(2, '0')}-01`);
+
+function _resumenContrato(d) {
+  if (!d.vivienda) return 'Un local u oficina tiene otras reglas: Finko no calcula cuánto puede subir.';
+  if (!d.mes) return 'Elige el mes en que empezó.';
+  return `Se cumple cada ${diaQueSeDice(d)} de ${_MES(d.mes)}. Desde ahí puede subir una vez al año.`;
 }
 
 function _resumen(d, n) {

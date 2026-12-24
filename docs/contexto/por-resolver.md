@@ -1,6 +1,6 @@
 # Ficha de contexto: Por resolver
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 > La lista de Inicio en el celular que junta avisos y pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.11 (2026-12-22, SW v1054).
+- **Verificado contra**: ARR.1 (2026-12-24, SW v1070).
 
 **Dónde vive**
 
@@ -19,6 +19,7 @@
 | La fila "Calendario" | `modules/ui/inicio-mes.js` | `htmlCalendario()` |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }` |
+| El arriendo | `modules/ui/por-resolver.js` (`pendientesDelArriendo()`, `htmlOtroValor()`, `htmlHojaContrato()`), `modules/infra/arriendo.js` | [ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md); el IPC del año, a mano en `constants.js` |
 | Estilos | `styles/por-resolver.css` | capa `captura` |
 
 **Reglas**
@@ -28,6 +29,7 @@
 - Los pagos de la lista y los del Calendario salen de la misma cuenta (`pagosDeInicio()`): si se toca una, la otra también.
 - La hoja se cierra sola cuando se toca algo que abre otra pantalla; las acciones propias empiezan por `resolver-`.
 - Con el ojo cerrado se tapan todos los montos, también los que van dentro de una frase.
+- El arriendo espera mientras haya un pago anterior a su fecha sin hacer: ese va primero y con su valor. Sin el IPC del año, dice que lo espera; nunca usa el del año anterior.
 
 **Pendiente**
 
@@ -39,3 +41,4 @@
 - 2026-12-22 INI.11 (ADR 284): la lista, la hoja y el Calendario; salen los avisos repetidos de las secciones.
 - 2026-12-23 MEJ.6c ([ADR 292](../DECISIONS/292-tus-recordatorios.md)): tus recordatorios entran con los demás avisos, con "Ver" al Calendario.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D7): el aviso de la copia abre "Guardar una copia"; "cuál deuda pagar primero" solo con más de una.
+- 2026-12-24 ARR.1 ([ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)): cuánto puede subir el arriendo, el que se paga y el que se cobra, y el mes del contrato como dato que falta.
