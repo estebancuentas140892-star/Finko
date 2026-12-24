@@ -45,6 +45,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### El + de cada sección, solo para registrar (MANO.5)
+
+- **Cuenta:** Esteban, desde el 2026-12-24.
+- **Va en:** sale del + todo lo que mueve algo que ya existe (pagar, abonar, aportar, sacar). Eso se hace en cada sección.
+- **Si alguien igual dice "Pagué la luz":** Finko lo reconoce y no crea otra Luz.
+- **Reservado:** ADR 298. Cambia el [293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D1, D2 y D4 y el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D4.
+- **Ojo:** el [PR 125](https://github.com/estebancuentas140892-star/Finko/pull/125) corrige cómo se lee "pagué la tarjeta de crédito" (BUG-042). No tocar `entender.js` ni `dictado.js` desde aquí.
+
 ---
 
 ## 3. Claude Design
