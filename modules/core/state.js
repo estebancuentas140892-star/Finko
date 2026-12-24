@@ -899,6 +899,13 @@ export function createInitialState() {
 
     /** Inversiones reales: portafolio del usuario (J.2, v8). */
     inversiones: [],
+
+    /**
+     * El total de cada fin de mes: lo que tenía y lo que debía (NIV.3a,
+     * ADR 299). Sin bump de schema: ausente se lee como `[]` (`_applyToS`).
+     * @type {import('../dominio/analisis/cierre-mes.js').CierreMes[]}
+     */
+    cierresMes: [],
   };
 }
 
