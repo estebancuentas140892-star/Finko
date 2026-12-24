@@ -441,3 +441,27 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
   });
 });
+
+for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+  test(`en ${nivel}, el banco con que se pagó no paga el fijo que lleva su nombre (BUG-059)`, async ({ page }) => {
+    const SEGURO = { ...BASE.compromisos[0], id: 's', descripcion: 'Seguro Bancolombia', categoria: 'Seguros', monto: 50000 };
+    await abrir(page, { compromisos: [SEGURO], config: { ...estadoBase().config, nivel } });
+    await nombre(page, 'Mercado 50 mil con Bancolombia');
+    await expect(page.locator('#mano-nombre')).toHaveValue('Mercado');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.compromisoId ?? null])).toEqual([[50000, 'a', null]]);
+    await registrar(page);
+    await nombre(page, 'Pagué el seguro 50 mil con Nequi');
+    await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un pago fijo');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 150000]);
+    expect((await datos(page)).gastos).toHaveLength(2);
+    // Ya pagado, el que sigue también se guarda.
+    await registrar(page);
+    await nombre(page, 'Pagué el seguro 50 mil con Nequi');
+    await expect(page.locator('#mano-cuerpo')).toContainText('ya está pagado. Si guardas, queda como el de');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 100000]);
+    expect((await datos(page)).gastos).toHaveLength(3);
+  });
+}

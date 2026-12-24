@@ -31,7 +31,7 @@ import { cuentaDeLaDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { cuentaDelFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { cuandoSePaga, fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
-import { cuentaDicha, entender, pareceMensaje } from '../dominio/documentos/entender.js';
+import { entender, pareceMensaje } from '../dominio/documentos/entender.js';
 import { guardarConElGasto, tarjetasConCupo } from '../dominio/documentos/index.js';
 import { TIPOS_INVERSION } from '../dominio/inversiones/logic.js';
 import { igualarSaldo } from '../dominio/tesoreria/acciones/cuentas.js';
@@ -405,9 +405,7 @@ function _pensar(conValor = true) {
   if (_p.parece?.m) _p.parece.m.monto = _m.monto;
   if (!_p.parece && a.tipo === 'gasto') {
     // "Con la tarjeta de crédito" también dice con qué: no sale de una cuenta.
-    const conTarjeta = a.cuentaDicha && sabe.esTarjeta(a.cuentaId);
-    const cuenta = _m.cuentaDicha ? null : conTarjeta ? a.cuentaId : cuentaDicha(texto, _d().cuentas);
-    if (cuenta) Object.assign(_m, { cuentaId: cuenta, cuotas: conTarjeta ? a.cuotas : null });
+    if (a.cuentaDicha && !_m.cuentaDicha) Object.assign(_m, { cuentaId: a.cuentaId, cuotas: sabe.esTarjeta(a.cuentaId) ? a.cuotas : null });
     if (a.fechaDicha && !_m.fechaDicha) _m.fecha = a.fecha;
   }
   _ponerValor();

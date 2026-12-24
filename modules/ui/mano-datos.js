@@ -166,7 +166,8 @@ export function falta(m, s) {
   const sinValor = m.tipo === 'cuenta' ? m.monto === null : !(m.monto > 0) && !(m.tipo === 'fijos' && m.moneda && !m.yaPago);
   if (sinValor) return { campo: 'monto', texto: t.faltaValor };
   if (t.que && t.faltaNombre && !m.nombre.trim() && !(m.tipo === 'cuenta' && m.banco)) return { campo: 'nombre', texto: claseDe(m)?.falta ?? t.faltaNombre };
-  if (t.cual && !(m.tipo === 'presupuesto' ? m.categoria : _elegido(m, s))) return { campo: 'cual', texto: t.faltaNombre };
+  // `siguiente`: el fijo de este mes ya está pagado y va el que sigue; no está entre los que faltan.
+  if (t.cual && !(m.tipo === 'presupuesto' ? m.categoria : m.siguiente || _elegido(m, s))) return { campo: 'cual', texto: t.faltaNombre };
   if (m.tipo === 'presupuesto' && m.soloParte && !m.subcategoriaId) return { campo: 'parte', texto: 'Elige cuál parte.' };
   if (m.tipo === 'transferir') {
     if (!cuentaDe(m, s)) return { campo: 'cuenta', texto: 'Elige de qué cuenta salió.' };
@@ -437,7 +438,7 @@ export function deLaAnotacion(a) {
   const limpio = {
     tipo: a.personaId ? 'me-pagaron' : a.tipo, monto: a.monto > 0 ? a.monto : null, nombre: a.nombre ?? '', categoria: a.categoria ?? null, cuentaId: a.cuentaId ?? undefined,
     destinoId: a.destinoId, cuotas: a.cuotas ?? undefined, cuota: a.cuota ?? undefined, diaPago: a.diaPago ?? undefined, frecuencia: a.frecuencia ?? undefined, yaPago: a.yaPago ?? undefined, id: a.deudaId ?? a.personaId ?? a.fijoId ?? undefined,
-    ...(a.tipo === 'abono' && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}),
+    ...(['abono', 'pago-fijo'].includes(a.tipo) && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}),
     ...(paraCuando ? { hasta: a.fecha ?? null } : { fecha: a.fecha ?? undefined }), ...(a.bancoNuevo && a.tipo === 'ingreso' ? { bancoNuevo: a.bancoNuevo } : {}),
     ...(a.moneda ? { moneda: a.moneda, montoOriginal: a.montoOriginal, pesosDichos: a.monto > 0 && !a.enMoneda?.estimado } : {}),
     ...(a.categoria ? { categoriaDicha: true } : {}), ...(a.frecuencia ? { repiteDicho: true } : {}),
