@@ -64,7 +64,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| 4 | Adjuntar la foto o el documento (MEJ.7) | en pausa: Esteban irá cuando lo que cambia esté concretado | [`adjuntos.md`](relevo/adjuntos.md) |
+| 4 | Adjuntar la foto o el documento (MEJ.7) | en pausa hasta que se concrete el estilo (sección 4) | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
@@ -76,7 +76,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
   1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
   2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
-- **2026-12-24, Claude Design espera:** Esteban irá al lienzo cuando lo que se está cambiando esté concretado. Ningún pedido se pega antes.
+- **2026-12-24, los pedidos esperan:** la tarjeta de crédito, las correcciones del lienzo y los adjuntos no se pegan hasta que Esteban tenga concretado lo que está cambiando. La exploración de tres estilos para Finko (PR 127) sí sigue: es el paso para concretarlo.
 
 ---
 
