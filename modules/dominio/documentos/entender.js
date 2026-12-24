@@ -372,6 +372,9 @@ export function quienPago(texto, personales = []) {
 
 // ── TODO JUNTO ───────────────────────────────────────────────────
 
+/** Con qué se pagó: "con Nequi", "desde la cuenta de Bancolombia", "por la app de Nu". */
+const _DE_DONDE = /\b(?:con|desde|por) (?:(?:la|el|mi) )?(?:(?:cuenta|app)(?: de ahorros)? )?(?:de )?\S+/g;
+
 /** Lo dicho en `apartado.js` y cómo se llama aquí. */
 const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingreso-fijo', 'nuevo-fijo': 'fijos', 'nueva-deuda': 'deudas', 'pago-fijo': 'pago-fijo', 'abono': 'abono' };
 
@@ -451,6 +454,8 @@ function _enPesos(texto, d) {
   const quien = quienPago(texto, personales);
   // "Andrés me pagó 100 mil": es dinero que entra, aunque "pagó" suene a gasto.
   let destino = tipo || _TIPO_DE[analisis.apartado] || 'gasto';
+  // "Pagué la tarjeta" baja la deuda aunque se haya empezado por un gasto (BUG-042).
+  if (tipo === 'gasto' && !d.firme && interp.pagaTarjeta && analisis.apartado === 'abono') destino = 'abono';
   // Eligió "Un ingreso" y contó uno que se repite ("me pagan 3 millones cada
   // mes el 30"): es el ingreso fijo, no dinero que ya llegó.
   if (tipo === 'ingreso' && analisis.apartado === 'ingreso-fijo') destino = 'ingreso-fijo';
@@ -482,7 +487,11 @@ function _enPesos(texto, d) {
       cuentaId, bancoNuevo: cuentaId ? null : bancoSinCuenta(texto, cuentas),
     };
   }
-  if (destino === 'abono') return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '' };
+  if (destino === 'abono') {
+    // "A Davivienda" es a quién se le pagó; "con Davivienda", de dónde salió.
+    const cuentaId = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);
+    return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '', cuentaId };
+  }
 
   const cuentaId = cuentaDicha(texto, cuentas);
   if (destino === 'ingreso') {
@@ -498,7 +507,9 @@ function _enPesos(texto, d) {
     };
   }
 
-  const dicho = nombreDicho(texto, cuentas);
+  // La tarjeta que pagó no está en Finko o no debe nada: es un gasto con su nombre.
+  const suNombre = nombreDicho(texto, cuentas);
+  const dicho = interp.pagaTarjeta && (interp.pagaTarjeta.sola || !suNombre) ? interp.pagaTarjeta.nombre : suNombre;
   // "Prime" es Prime Video (ADR 291).
   const nombre = dicho && nombreDelServicio(dicho);
   // La que la persona le puso la última vez gana sobre la de la palabra.

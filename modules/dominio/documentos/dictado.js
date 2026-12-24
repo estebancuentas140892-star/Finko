@@ -391,7 +391,7 @@ function _vacio(tipo) {
     nit: null, numero: null, referencia: null, medioPago: null,
     destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
     moneda: null, cufe: null, sentido: null, aviso: null, categoria: null, nota: '',
-    cuotas: null, conTarjeta: false,
+    cuotas: null, conTarjeta: false, pagaTarjeta: null,
   };
 }
 
@@ -437,13 +437,15 @@ export function interpretarDictado({ texto, hoy = '', categoriaDelLugar = null }
 
   // ADR 244: "a 12 cuotas con la Visa".
   interp.cuotas = _cuotas(palabras, frase);
-  interp.conTarjeta = _RED.test(frase) || _CON_TARJETA.test(frase);
+  // Pagar la tarjeta no es comprar con ella (BUG-042).
+  interp.pagaTarjeta = pagoDeTarjeta(texto);
+  interp.conTarjeta = !interp.pagaTarjeta && (_RED.test(frase) || _CON_TARJETA.test(frase));
   const { categoria, nombre } = _categoria(frase, nombreLugar, categoriaDelLugar);
   interp.categoria = categoria;
   // ADR 248 D3: en qué fue y si fue necesidad o deseo, para la factura sin preguntas.
   Object.assign(interp, detalleDelDictado(frase, categoria));
   const compania = _compania(palabras);
-  interp.nota = [nombreLugar || nombre || '', compania ?? ''].filter(Boolean).join(' ').slice(0, 60).trim();
+  interp.nota = [nombreLugar || nombre || interp.pagaTarjeta?.nombre || '', compania ?? ''].filter(Boolean).join(' ').slice(0, 60).trim();
   interp.nota = _mayuscula(interp.nota);
   return interp;
 }
@@ -623,6 +625,42 @@ const _RED = /\b(?:visa|master ?card|master|amex|american express|diners)\b/;
 
 /** Lo que dice que se pagó con la tarjeta de crédito, sin nombrarla. */
 const _CON_TARJETA = /\b(?:tarjeta de credito|con (?:la |mi )?tarjeta|con (?:la |mi )?credito|con la de)\b/;
+
+/** Con qué se pagó ("con Nequi", "con la tarjeta de Bancolombia", "desde mi cuenta de ahorros"), que no es lo que se pagó. */
+const _CON_QUE = /\b(?:con|desde) (?:(?:la|el|mi) )?(?:(?:tarjeta|cuenta|app|visa|master ?card)(?: de (?:credito|ahorros))? )?(?:de )?\S+/g;
+
+/** Lo dicho sin con qué se pagó. `frase` va normalizada. */
+export const sinConQue = frase => frase.replace(_CON_QUE, ' ').replace(/\s+/g, ' ').trim();
+
+/** "Pagué la tarjeta", "le aboné a mi Visa", "pagué el mínimo de la tarjeta": ella es lo que se paga. */
+const _PAGO_DE_TARJETA = new RegExp(
+  '(?:^|\\b(pague|pagamos|pago|cancele|cancelamos|abone|abonamos|abono|cuota(?= de)|minimo(?= de)))'
+  + '((?: ?\\b(?:a|de|la|el|mi|las|mis|ya|hoy|ayer|anoche|toda|cuota|pago|minimo|saldo|deuda|extracto|recibo|factura)\\b)*)'
+  + ` ?\\b(?:(tarjetas?)|(${_RED.source.slice(5, -3)}))\\b(?: de credito)?(.*)$`,
+);
+
+/** Lo que puede seguir sin decir que es otra tarjeta: "la tarjeta de este mes", "la tarjeta ayer". */
+const _NO_DICE_CUAL = /^(?:(?:de|del) (?:mes|este|esta|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|a|al|por|en|y|el|este|esta|hoy|ayer|antier|anteayer|anoche|ya|completa|toda)\b/;
+
+/**
+ * Si lo que se pagó es la tarjeta misma: un abono a lo que se debe, no una
+ * compra con ella. "Pagué el almuerzo con la tarjeta" no lo es.
+ * @param {string} texto Lo dicho.
+ * @returns {{ sola: boolean, conVerbo: boolean, nombre: string }|null} `sola`: no
+ *   se dijo cuál ni que fuera otra cosa ("la tarjeta de Navidad", "la
+ *   tarjeta profesional"). `nombre`: cómo se llama si no hay a qué deuda abonar.
+ */
+export function pagoDeTarjeta(texto) {
+  const frase = sinConQue(_palabras(sinValores(texto)).map(p => p.n).join(' '));
+  const m = /\b(?:compre|compramos)\b/.test(frase) ? null : _PAGO_DE_TARJETA.exec(frase);
+  if (!m) return null;
+  const [, verbo, antes, tarjeta, red, despues] = m;
+  const nombre = tarjeta ? 'Tarjeta de crédito' : _mayuscula(red);
+  const sola = !despues.trim() || _NO_DICE_CUAL.test(despues.trim());
+  // Sin "pagué", solo "Tarjeta de crédito, 250 mil"; "tarjeta de crédito, almuerzo" es una compra.
+  if (!verbo) return sola && tarjeta ? { sola, conVerbo: false, nombre } : null;
+  return sola || /\b(?:la|mi|las|mis)$/.test(antes) ? { sola, conVerbo: true, nombre } : null;
+}
 
 /** Las palabras del nombre de una tarjeta que no la distinguen de otra. */
 const _NO_DISTINGUE = new Set(['tarjeta', 'credito', 'banco', 'del', 'las', 'los', 'con', 'mia', 'clasica', 'gold', 'oro', 'platinum']);

@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (quedan siete errores de la revisión de la app como tres personas).
+> Revisado: 2026-12-24 (quedan seis errores de la revisión de la app como tres personas y tres nuevos).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-052`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-055`.
 
 ---
 
@@ -49,16 +49,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `cuantoPuedesGastar()`
 - Líneas    : 269
 - Secciones : Inicio, Calendario, Anotar
-
-### BUG-042 - "Pagué la tarjeta de crédito" se guarda como compra con la tarjeta
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : "pagué la tarjeta de crédito 250 mil" sube la deuda $250.000 en vez de bajarla. "pagué la tarjeta 250 mil" queda como "Gasto sin nombre". Con el nombre ("pagué nubank") sí es un abono.
-- Causa     : `_CON_TARJETA` toma "tarjeta de credito" suelto como medio de pago.
-- Archivo   : `modules/dominio/documentos/dictado.js`
-- Función   : `_CON_TARJETA`
-- Líneas    : 625
-- Secciones : Anotar, Deudas
 
 ### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
 - Estado    : pendiente
@@ -109,3 +99,33 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `simularPagoDeuda()` y las que le pasan `cuotaMensual`
 - Líneas    : 33, 81-101 y 53
 - Secciones : Deudas
+
+### BUG-053 - "Almuerzo con Bancolombia" va a la tarjeta si también hay una de ese banco
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : con la cuenta Bancolombia y la tarjeta "Visa Bancolombia", "gasté 30 mil en almuerzo con Bancolombia" sube la deuda de la tarjeta. Se ve antes de guardar y se puede cambiar.
+- Causa     : la tarjeta se busca por cualquier palabra de su nombre y gana sobre la cuenta (ADR 244 D1).
+- Archivo   : `modules/dominio/documentos/dictado.js`, `modules/dominio/documentos/entender.js`
+- Función   : `tarjetaDelDictado()`, `_enPesos()`
+- Líneas    : 696, 446
+- Secciones : Anotar, Deudas
+
+### BUG-054 - "Debo 2 millones de la tarjeta de crédito" se guarda como un gasto
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : con una tarjeta en Finko, le suma $2.000.000 como compra; sin tarjeta, los descuenta de una cuenta. "Me aprobaron una tarjeta de crédito de 2 millones" hace lo mismo.
+- Causa     : "tarjeta de crédito" cuenta como medio de pago y eso manda sobre "debo".
+- Archivo   : `modules/dominio/documentos/apartado.js`
+- Función   : `apartadoDelDictado()`, regla 2
+- Líneas    : 559
+- Secciones : Anotar, Deudas
+
+### BUG-055 - El mensaje del banco por pagar la tarjeta queda como un gasto
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : pegar "Bancolombia le informa pago de Tarjeta de Credito por $250.000" fuera de Deudas propone el gasto "Tarjeta De Credito": sale de la cuenta y la deuda no baja. Dentro de Deudas sí es un abono.
+- Causa     : lo leído de un mensaje solo se mira como abono si la sección es Deudas; no pasa por `pagoDeTarjeta()`.
+- Archivo   : `modules/ui/anotar.js`
+- Función   : la que lee el mensaje pegado, y `_abonoDeLoLeido()`
+- Líneas    : 760-796
+- Secciones : Anotar, Deudas
