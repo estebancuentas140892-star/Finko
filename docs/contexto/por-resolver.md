@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ARR.1 (2026-12-24, SW v1069).
+- **Verificado contra**: ARR.1 (2026-12-24, SW v1070).
 
 **Dónde vive**
 

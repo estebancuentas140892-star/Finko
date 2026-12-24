@@ -20,7 +20,7 @@
 import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { sembrarSiVacio, leerEstado } from './helpers/estado.js';
+import { sembrarSiVacio, leerEstado, conLegalAlDia } from './helpers/estado.js';
 
 const HOY = new Date('2026-10-17T10:00:00');
 
@@ -171,7 +171,7 @@ test.describe('BUG-029 - el gasto importado no toca el saldo', () => {
     // En una app sin gastos (otro dispositivo, mismas cuentas) entra completo.
     await page.goto('/manifest.json');
     await page.evaluate(([clave, st]) => localStorage.setItem(clave, JSON.stringify(st)),
-      ['fk_v1', estado()]);
+      ['fk_v1', conLegalAlDia(estado())]);
     await page.goto('/#config');
     await importar(page, exportado, 3);
 

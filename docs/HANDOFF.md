@@ -30,19 +30,16 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Cuánto puede subir el arriendo - 2026-12-24**
-En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1069.
+En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1070.
+
+**Volver a aceptar la Política de privacidad - 2026-12-24**
+Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
 
 **Seis errores de la revisión - 2026-12-23**
 Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
 
 **Documentos fáciles de leer - 2026-12-24**
 Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en [METODO](METODO.md), sección 7 (ORD.2).
-
-**Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
-[METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
-
-**El + pregunta lo de la sección - 2026-12-23**
-Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
 ---
 

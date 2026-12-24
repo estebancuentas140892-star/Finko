@@ -27,6 +27,22 @@
  */
 
 import { STORAGE_KEY } from '../../../modules/core/storage.js';
+import { VERSION_LEGAL } from '../../../modules/dominio/config/legal.js';
+
+/**
+ * LEG.3: un estado sembrado sin `config.legalAceptado` pasa por la migración
+ * v32 a v33, que lo da por aceptado en 'Borrador v0.1'. Al subir
+ * `VERSION_LEGAL`, el aviso bloqueante taparía la app en cada suite. Se
+ * siembra al día con la versión vigente (mismo criterio que `SCHEMA_VERSION`:
+ * un cambio de versión no pone los tests en rojo sin tocarlos). Quien prueba
+ * el aviso lo declara (`legalAceptado: null` o una versión vieja).
+ */
+export function conLegalAlDia(estado) {
+  if (!estado || typeof estado !== 'object' || !estado.onboarded) return estado;
+  const config = estado.config && typeof estado.config === 'object' ? estado.config : {};
+  if ('legalAceptado' in config) return estado;
+  return { ...estado, config: { ...config, legalAceptado: { version: VERSION_LEGAL, fecha: '2026-01-01' } } };
+}
 
 /**
  * Estado mínimo con el onboarding hecho: lo que casi todas las suites usan de
@@ -59,7 +75,7 @@ export function estadoBase(extra = {}) {
 export async function sembrar(page, estado) {
   await page.addInitScript(([clave, st]) => {
     localStorage.setItem(clave, JSON.stringify(st));
-  }, [STORAGE_KEY, estado]);
+  }, [STORAGE_KEY, conLegalAlDia(estado)]);
 }
 
 /**
@@ -73,7 +89,7 @@ export async function sembrarSiVacio(page, estado) {
   await page.addInitScript(([clave, st]) => {
     if (localStorage.getItem(clave)) return;
     localStorage.setItem(clave, JSON.stringify(st));
-  }, [STORAGE_KEY, estado]);
+  }, [STORAGE_KEY, conLegalAlDia(estado)]);
 }
 
 /**
@@ -87,7 +103,12 @@ export async function sembrarSiVacio(page, estado) {
 export async function parchar(page, parche) {
   await page.addInitScript(([clave, p]) => {
     const st = JSON.parse(localStorage.getItem(clave) || '{}');
+    // LEG.3: un `config` del parche no borra la aceptación legal sembrada.
+    const legal = st.config?.legalAceptado;
     Object.assign(st, p);
+    if (legal !== undefined && st.config && typeof st.config === 'object' && !('legalAceptado' in st.config)) {
+      st.config = { ...st.config, legalAceptado: legal };
+    }
     localStorage.setItem(clave, JSON.stringify(st));
   }, [STORAGE_KEY, parche]);
 }

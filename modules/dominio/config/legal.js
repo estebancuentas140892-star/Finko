@@ -21,7 +21,14 @@
  * espera a que el paquete llegue a v1.0, solo hace explícito que se acepta
  * la vigente en cada momento.
  */
-export const VERSION_LEGAL = 'Borrador v0.1';
+export const VERSION_LEGAL = 'Borrador v0.2';
+
+/**
+ * LEG.3: qué cambió desde la versión anterior, en una línea. El aviso
+ * "Actualizamos nuestras políticas" lo dice para que la persona sepa qué
+ * acepta. Se reescribe en cada subida de `VERSION_LEGAL`.
+ */
+export const CAMBIO_LEGAL = 'Cambió la Política de privacidad: Finko consulta en internet las tasas de cambio y la tasa de usura, y lee con IA la foto de un recibo que escanees. Ninguna de esas consultas lleva tus datos financieros.';
 
 /**
  * `destacado` (B9): Términos y Privacidad son los dos que la gente busca de
