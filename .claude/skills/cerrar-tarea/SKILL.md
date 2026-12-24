@@ -13,7 +13,7 @@ Orden: compuertas, commit, capturas, documentos, techos, reporte. No saltarse el
 
 ## 1. Compuertas antes de commitear
 
-Las cinco son obligatorias. Si alguna falla, se arregla la causa: no se commitea igual ni se salta con `--no-verify`.
+Las seis son obligatorias. Si alguna falla, se arregla la causa: no se commitea igual ni se salta con `--no-verify`.
 
 | # | Compuerta | Cómo se ejecuta | Cuándo aplica |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Las cinco son obligatorias. Si alguna falla, se arregla la causa: no se commitea
 | 3 | Cero guion largo (U+2014, U+2013) | comando de abajo | siempre, también en tareas de solo documentación |
 | 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js` y correr `node scripts/huellas.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
 | 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no quien cierra |
+| 6 | Probado varias veces en los tres niveles | los pasos de `docs/contexto/niveles.md` | igual que la 5 |
 
 Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
 
@@ -31,7 +32,7 @@ git ls-files -z '*.md' '*.js' '*.css' '*.html' | LC_ALL=C.UTF-8 xargs -0 grep -n
 
 El `LC_ALL` va **sobre el `xargs`** (antes del `git` no llega al `grep -P`, que falla sin UTF-8), y `git ls-files` evita `node_modules` y el `coverage/` generado.
 
-**Compuerta 5.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó y `.githooks/pre-commit` bloquea el commit sin ese sello. Si el hook no está activo en el clon: `pnpm run hooks:on`. Motivo y diseño: `OPERACION.md` runbook 5.
+**Compuerta 5.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó y `.githooks/pre-commit` bloquea el commit sin ese sello. Si el hook no está activo en el clon: `pnpm run hooks:on`. Diseño: `OPERACION.md` runbook 5.
 
 Si la tarea fue **solo de documentación**, aplica solo la 3: decirlo en el reporte ("sin tocar `modules/`, no hay tests que correr").
 
@@ -108,11 +109,11 @@ git ls-files -- '*.md' ':(exclude)docs/DECISIONS/*' ':(exclude)docs/changelog/*'
 
 ## 6. Reporte de supervisión
 
-El usuario no lee el diff: verifica en la app. **Los cuatro puntos del reporte y su orden los fija `CLAUDE.md` seccion 2** (archivos, qué cambió en cada uno, cómo verificarlo paso a paso, qué tests lo cubren); no se copian acá. Dos precisiones de ejecución: el paso a paso nombra ruta visual, sección, modal, botón y el dato exacto que debe verse distinto, y si hace falta servidor se dice el comando (`pnpm run serve`).
+El usuario no lee el diff: verifica en la app. **Los cuatro puntos del reporte y su orden los fija `CLAUDE.md` seccion 2.** Dos precisiones de ejecución: el paso a paso nombra ruta visual, sección, modal, botón y el dato exacto que debe verse distinto, y si hace falta servidor se dice el comando (`pnpm run serve`).
 
 Reglas del reporte:
 
 - **Alcance honesto.** Si algo del alcance original quedó fuera, decirlo con su razón, no omitirlo. Si se encontró un defecto preexistente, decirlo aunque no se haya arreglado.
-- **Área declarada vs. diff real.** Si la tarjeta se marcó `code` y el diff termina siendo mayoritariamente `styles/**`, markup o assets, anotarlo en el reporte como posible mala clasificación. No es motivo para revertir el cambio ni bloquear el commit.
-- **Si se corrigió el plan de la tarjeta**, explicarlo: el usuario aprobó ese plan y merece saber por qué cambió.
+- **Área declarada vs. diff real.** Si la tarjeta se marcó `code` y el diff termina siendo mayoritariamente `styles/**`, markup o assets, anotarlo en el reporte como posible mala clasificación. No es motivo para revertir ni bloquear el commit.
+- **Si se corrigió el plan de la tarjeta**, explicarlo: el usuario aprobó ese plan y debe saber por qué cambió.
 - **El reporte no se cierra con recomendaciones.** Nada de prompt para la siguiente tarea, modelo, programa ni nivel de esfuerzo: eso lo decide el usuario (`CLAUDE.md` seccion 2, Estándar de comunicación). El punto "Próximo paso" solo aparece si hay una decisión pendiente suya, y es una pregunta, no una recomendación de ejecución.

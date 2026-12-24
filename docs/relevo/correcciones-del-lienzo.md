@@ -8,7 +8,7 @@ Trabaja en el lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME
 Antes de cambiar algo, lee completa la página "Contexto" (en Sistema Finko). Esas reglas mandan.
 
 QUÉ QUIERO
-El + según la sección y "Apunte rápido" ya están dibujados en la página Registrar. No los rehagas. Corrige en la misma pantalla lo que sigue y borra lo que reemplaces. No crees páginas de correcciones ni versiones nuevas.
+El + según la sección y "Apunte rápido" ya están dibujados en la página Registrar y publicados en la app. No los rehagas. Corrige en la misma pantalla lo que sigue y borra lo que reemplaces. No crees páginas de correcciones ni versiones nuevas.
 
 QUÉ CORREGIR
 
@@ -39,7 +39,7 @@ QUÉ CORREGIR
 
 8. Actualiza "Contexto":
    - Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
-   - Punto 13: Límites ya está en la app. "Apunte rápido" está aprobado, el + según la sección está dibujado y los dos se están llevando a la app.
+   - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
 
 CÓMO REVISAR
 Mira cada pantalla que cambies en claro y oscuro, en 320, 360, 393 y 430, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren. Prueba de nuevo los "Tócalo" y actualiza las listas de revisión.

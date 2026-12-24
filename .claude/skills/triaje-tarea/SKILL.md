@@ -67,7 +67,7 @@ En cada tarea, antes de escribir nada:
 - ¿Será mantenible en dos o tres años?
 - ¿Se puede simplificar o automatizar en vez de agregar?
 
-Si la respuesta cambia el enfoque, **proponer antes de implementar**.
+Si la respuesta cambia el enfoque, o el cambio toca otra función de la app, **decirlo y proponer antes de implementar**.
 
 ---
 

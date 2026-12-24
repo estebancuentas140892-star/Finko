@@ -48,6 +48,10 @@ Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
 **Al cerrar, reportar para supervisar en la app**, en este orden: (1) qué archivos cambiaron, (2) qué cambió en cada uno, (3) cómo verificarlo en la app paso a paso, (4) qué tests lo cubren. Alcance honesto: lo que quedó fuera se dice.
 
+**Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
+
+**Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. Es el punto único de ejecución; no se improvisa la secuencia.
 
 **Confirmar antes de cambios destructivos.** Eliminar archivos, force push, reescribir historial o borrar tests existentes: siempre confirmar antes.
@@ -64,9 +68,9 @@ La clasificación depende de **qué cambia la tarea, no del nombre de la tarea**
 
 ### Estándar de comunicación
 
-Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor. Sustituye por completo la versión anterior de este bloque y deroga el "Bloque de cierre bajo demanda".
+Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor.
 
-**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento. Una idea fuerte vale más que diez explicaciones.
+**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento.
 
 - No narrar el razonamiento. No repetir contexto ya conocido. No resumir lo que el usuario acaba de pegar.
 - Si una frase no cambia una decisión, se elimina.

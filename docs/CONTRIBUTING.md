@@ -2,7 +2,7 @@
 
 > Este documento es dueño de **dos cosas**: el formato de los commits y qué se exige antes de commitear. Nada más.
 > Lo que se movió de acá porque ya tenía dueño: las reglas de código y los patrones técnicos viven en [`ARCHITECTURE.md`](ARCHITECTURE.md) y en el ADN de [`/CLAUDE.md`](../CLAUDE.md) seccion 4; el workflow, en `/CLAUDE.md` seccion 2; el runbook de constantes legales, en [`OPERACION.md`](OPERACION.md) runbook 2; la secuencia de cierre, en la skill `cerrar-tarea`. Duplicarlas acá era la razón de que este archivo pesara el doble de su techo.
-> Revisado: 2026-11-05.
+> Revisado: 2026-12-23.
 
 > Una tarea bien hecha hoy ahorra cinco mal hechas la semana que viene.
 
@@ -53,7 +53,7 @@ a11y(modales): implementar focus trap en todos los modales
 
 ## Qué se exige antes de commitear
 
-Las cinco compuertas. La ejecución paso a paso es de la skill `cerrar-tarea`; acá está **qué** se exige.
+Las seis compuertas. La ejecución es de la skill `cerrar-tarea`; acá está **qué** se exige.
 
 | # | Compuerta | Cuándo aplica |
 |---|---|---|
@@ -62,6 +62,7 @@ Las cinco compuertas. La ejecución paso a paso es de la skill `cerrar-tarea`; a
 | 3 | Cero U+2014 y U+2013 | siempre, también en tareas de solo documentación |
 | 4 | Bump de `CACHE_NAME` | cambió un archivo que el SW precachea |
 | 5 | E2E en verde | el cambio toca runtime. Lo responde `pnpm run e2e:check` |
+| 6 | Probado en los tres niveles | igual que la 5 |
 
 Ninguna se salta con `--no-verify`. Si una queda en rojo, se arregla la causa o se reporta sin commitear.
 

@@ -1,7 +1,8 @@
 # Pedido a Claude Design: la tarjeta de crédito
 
-> Revisado: 2026-12-23. **Estado: por pegar.** Se pega primero; después va [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md).
+> Revisado: 2026-12-23. **Estado: por pegar, sin dibujar.** Se pega primero; después va [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md).
 > **Por confirmar:** el punto 6. Claude Design encontró tres choques y nadie ha dicho si acepta lo que propuso.
+> **Le falta un caso:** comprar con la tarjeta después de haber pagado el mes. La app lo corrige en el PR 117 (BUG-043); falta dibujarlo.
 > El texto original se perdió en un chat. Este se rearmó con el pedido anterior y la lista de lo que faltaba.
 
 ```

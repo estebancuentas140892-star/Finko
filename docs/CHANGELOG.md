@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(proceso): REL.2, probar en los tres niveles y pensar cada pedido · 2026-12-23
+
+[`contexto/niveles.md`](contexto/niveles.md), [`RELEVO.md`](RELEVO.md). Sin cambios en la app.
+
+- Dos reglas para las dos cuentas: todo cambio se prueba en Principiante, Intermedio y Avanzado (compuerta 6), y ningún pedido se aplica sin decir qué más toca.
+
 ### feat(anotar): MANO.3 y MANO.4, el + pregunta lo de la sección y "Apunte rápido" en Inicio · 2026-12-23
 
 [ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), fichas [`anotar.md`](contexto/anotar.md) y [`mano.md`](contexto/mano.md). SW v1067.
