@@ -45,12 +45,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Guardar el total de cada fin de mes (NIV.3a, ADR 299)
-
-- **Cuenta:** Esteban, desde el 2026-12-24.
-- **Va en:** terminado, SW v1073 ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). No se ve nada nuevo. Falta que Esteban lo una.
-- **Después:** pedir a Claude Design Análisis completo, con la pestaña "Estadísticas", cuando le toque en la sección 3.
-
 ---
 
 ## 3. Claude Design

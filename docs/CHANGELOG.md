@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(analisis): NIV.3a, Finko guarda el total de cada fin de mes · 2026-12-24
+
+[ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md), ficha [`niveles.md`](contexto/niveles.md). SW v1073. Sin bump de esquema (`cierresMes` nace vacío).
+
+- Una fila por mes: cuentas, metas, reservas, inversión, lo que te deben y lo que debes. La del mes en curso sigue a los datos; al cambiar de mes ya no se toca.
+- En los tres niveles y sin mostrarse: es la historia de la gráfica "¿Crece lo que tengo?" de Avanzado, que espera el diseño de Análisis.
+- Va en el respaldo y, con cuenta, cada mes viaja por separado. Un respaldo de antes abre igual.
+- Pruebas: 16 unitarias y 4 de navegador, una por nivel.
+
 ### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24
 
 [ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1072. Sin bump de esquema.
