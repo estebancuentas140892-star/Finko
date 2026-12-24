@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(anotar): Nu y Nubank son el mismo banco · 2026-12-24
+
+Cierra BUG-058; abre BUG-059 y 060. SW v1076. Ficha: [anotar](contexto/anotar.md).
+
+- "Pagué la tarjeta Nu" **subía** la deuda de la tarjeta guardada como "Nubank": quedaba como una compra con ella. Igual al revés, si se llama "Nu" y se dice "Nubank".
+- "Debo 2 millones de la tarjeta (un banco)" también era una compra si esa tarjeta ya estaba: el BUG-054 solo se había corregido sin nombrar el banco.
+- En "pagué el almuerzo 30 mil, Bancolombia" el banco es con qué se pagó: ya no abona a su tarjeta. "Le pagué a Bancolombia" sí.
+- Pagar la tarjeta de un banco desde otro sale de la cuenta que se dijo.
+
 ### feat(anotar): MANO.5, el + solo registra · 2026-12-24
 
 [ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1075.

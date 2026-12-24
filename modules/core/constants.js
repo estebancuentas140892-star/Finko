@@ -312,7 +312,7 @@ export const BANCOS_CO = [
   { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
   { id: 'Nequi',                iniciales: 'Nq', color: '#ffffff', texto: '#1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
   { id: 'Daviplata',            iniciales: 'Dp', color: '#fe0000', texto: '#ffffff', clase: 'billetera', simbolo: 'b-daviplata' },
-  { id: 'Nubank',               iniciales: 'Nu', color: '#820AD1', texto: '#ffffff', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu'] },
+  { id: 'Nubank',               iniciales: 'Nu', color: '#820AD1', texto: '#ffffff', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
   { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },
 ];
