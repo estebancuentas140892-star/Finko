@@ -48,9 +48,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Adjuntar la foto o el documento de un gasto, una deuda o una cuenta (MEJ.7)
 
 - **Cuenta:** Esteban, desde el 2026-12-23. Rama `claude/project-thread-v2gfc0`, PR en borrador.
-- **Va en:** paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Lo que no se ve ya está en la rama: el almacén reconoce los documentos de una deuda o una cuenta (`fichasDe()`) y los borra con ella (`fichasSueltas()`). Falta todo lo que se ve.
+- **Va en:** **en pausa** desde el 2026-12-24, por pedido de Esteban: irá a Claude Design cuando lo que se está cambiando esté concretado. Paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Lo que no se ve ya está en la rama: el almacén reconoce los documentos de una deuda o una cuenta (`fichasDe()`) y los borra con ella (`fichasSueltas()`). Falta todo lo que se ve.
 - **Base:** el almacén de documentos del lector (`infra/adjuntos.js`, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). No se crea otro.
-- **Se espera:** que Esteban pegue el pedido en su turno y apruebe el diseño.
+- **Se espera:** que Esteban diga cuándo retomar. Antes de pegar el pedido, revisarlo contra lo que haya cambiado.
 - **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
 
 ---
@@ -64,7 +64,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| 4 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después de los que ya esperan y del límite del arriendo | [`adjuntos.md`](relevo/adjuntos.md) |
+| 4 | Adjuntar la foto o el documento (MEJ.7) | en pausa: Esteban irá cuando lo que cambia esté concretado | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
@@ -76,6 +76,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
   1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
   2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
+- **2026-12-24, Claude Design espera:** Esteban irá al lienzo cuando lo que se está cambiando esté concretado. Ningún pedido se pega antes.
 
 ---
 
