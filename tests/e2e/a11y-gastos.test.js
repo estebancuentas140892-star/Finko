@@ -43,7 +43,7 @@ function zonasChicas() {
   const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(visible).filter(e => !letra(e));
   const out = [];
   for (const c of controles) {
-    c.scrollIntoView({ block: 'center', inline: 'nearest' });
+    c.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     const r = c.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;

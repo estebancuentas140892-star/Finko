@@ -45,6 +45,17 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Dólares desde Intermedio (NIV.2e)
+
+- **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 121](https://github.com/estebancuentas140892-star/Finko/pull/121).
+- **Va en:** terminado, SW v1072 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). Falta que Esteban lo pruebe y lo una.
+
+### Guardar el total de cada fin de mes (NIV.3a, ADR 299)
+
+- **Cuenta:** Esteban, desde el 2026-12-24. Sale en su propio PR cuando el 121 esté unido.
+- **Va en:** Finko guarda cada mes lo que tienes y lo que debes, sin mostrarlo, para la gráfica de Avanzado ([propuesta aprobada](relevo/estadisticas-avanzado.md), sección 4).
+- **Después:** pedir a Claude Design Análisis completo, con la pestaña "Estadísticas", cuando le toque en la sección 3.
+
 ---
 
 ## 3. Claude Design
@@ -56,6 +67,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
+| 4 | Análisis, con las estadísticas de Avanzado | propuesta aprobada, sin pedir | [`estadisticas-avanzado.md`](relevo/estadisticas-avanzado.md) |
 
 ---
 
@@ -64,9 +76,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
-  1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
-  2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
+- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
+  1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
 
 ---
 
