@@ -48,9 +48,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Adjuntar la foto o el documento de un gasto, una deuda o una cuenta (MEJ.7)
 
 - **Cuenta:** Esteban, desde el 2026-12-23. Rama `claude/project-thread-v2gfc0`, PR en borrador.
-- **Va en:** paso 1, entender. El plan está propuesto a Esteban; sin código todavía.
+- **Va en:** paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Mientras tanto se programa lo que no se ve: unir un documento a una deuda o una cuenta y borrarlo con ella.
 - **Base:** el almacén de documentos del lector (`infra/adjuntos.js`, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). No se crea otro.
-- **Se espera:** que Esteban elija el plan. Después, el pedido a Claude Design.
+- **Se espera:** que Esteban pegue el pedido en su turno y apruebe el diseño.
 - **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
 
 ### Documentos fáciles de leer (ORD.2)
@@ -69,6 +69,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
+| 4 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después de los que ya esperan y del límite del arriendo | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
