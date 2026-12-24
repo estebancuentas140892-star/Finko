@@ -54,9 +54,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
 - **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
 - **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
-- **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
+- **Se espera:** que Claude Design ordene Inicio (parte 1). Ya leyó el texto 1 completo; no se pega otra vez.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
-- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
+- **Las imágenes** no están en el repositorio: las tiene Esteban, y se envían una por ventana, cuando le toca. Van con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
 ---
 
@@ -68,7 +68,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | entregado el 2026-12-24, por pegar | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | pedido el 2026-12-24, en la parte 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |

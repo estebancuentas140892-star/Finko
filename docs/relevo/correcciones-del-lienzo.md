@@ -1,7 +1,7 @@
 # Pedido a Claude Design: el lienzo ordenado como la app, con el estilo aprobado y las correcciones
 
-> Revisado: 2026-12-24. **Estado: por pegar, es el que sigue.** Se pega en el mismo chat donde el usuario ya trabaja con Claude Design, en vez de escribir "sigue".
-> **Se pega con** las ocho imágenes `hoy-1` a `hoy-7` y `hoy-12` (la app de hoy en los tres niveles, con los mismos datos inventados del lienzo).
+> Revisado: 2026-12-24. **Estado: pedido el 2026-12-24, en la parte 1.** Claude Design ya lo leyó completo: no se pega otra vez.
+> **Las imágenes** `hoy-1` a `hoy-7` y `hoy-12` (la app de hoy en los tres niveles, con los mismos datos inventados del lienzo) se envían una por parte, junto con el "sigue". La parte 1 lleva `hoy-2-inicio`.
 > **Qué va hecho:** la primera parte del texto anterior. Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado (revisado el 2026-12-24, 1:50 p. m., cuando el usuario avisó que Claude Design terminó). Este texto lo reemplaza: ordena las ventanas, pone la plantilla de cuatro filas y lleva solo lo que falta.
 > **La plantilla:** el usuario pidió claro y oscuro, cada tamaño, los tres niveles y la app de hoy, sin una fila interminable de diseños. Por eso cada teléfono sale una sola vez y las columnas son siempre los niveles.
 > **El estilo:** qué se aprobó y sus valores están en [`tres-disenos.md`](tres-disenos.md) y [`estilo/`](estilo/README.md).
