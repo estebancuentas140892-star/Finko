@@ -224,7 +224,7 @@ export const TOPES_RENTA_UVT = {
  *  ("estás cerca del límite"). Antes era 80; subir es menos sensible. */
 export const UMBRAL_ALERTA_RENTA = 0.80;
 
-// ── EL IPC DEL AÑO, PARA EL ARRIENDO (ADR 295) ───────────────────
+// ── EL IPC DEL AÑO, PARA EL ARRIENDO (ADR 297) ───────────────────
 
 /** Lo que más puede subir un arriendo de vivienda al cumplir el año: la
  *  variación del IPC del año calendario anterior, de diciembre a diciembre,

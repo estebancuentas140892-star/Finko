@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ARR.1 (2026-12-24, SW v1068).
+- **Verificado contra**: ARR.1 (2026-12-24, SW v1069).
 
 **Dónde vive**
 
@@ -25,7 +25,7 @@
 | Leer cada servicio | `modules/dominio/documentos/servicios.js` | puro: solo si suman el total |
 | A cuál fijo va cada parte | `modules/dominio/compromisos/logic/reparto.js` | puro |
 | De un lado al otro | `modules/ui/pasar-a-fijos.js` | [ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md); guarda con `pasarGastoAFijo()` y `pasarFijoAGasto()` |
-| El contrato del arriendo | `modules/infra/arriendo.js`, `fijo-vista.js` (`htmlContrato`) | [ADR 295](../DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md); la ficha "Contrato", su hoja y la nota del tope cerca de la fecha |
+| El contrato del arriendo | `modules/infra/arriendo.js`, `fijo-vista.js` (`htmlContrato`) | [ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md); la ficha "Contrato", su hoja y la nota del tope cerca de la fecha |
 | En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md); `pagarFijo({ enMoneda })` guarda la tasa en el pago, nunca en el fijo |
 | Estilos | `styles/fijos.css`, `styles/reparto.css` | capa `captura` |
 

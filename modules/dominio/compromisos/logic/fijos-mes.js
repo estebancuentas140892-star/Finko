@@ -94,7 +94,7 @@ export function pagosHechos(c, gastos = []) {
 
 /**
  * Lo último que se pagó por un periodo antes de una fecha. null sin pagos.
- * El arriendo sube sobre ese valor ([ADR 295](../../../../docs/DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)).
+ * El arriendo sube sobre ese valor ([ADR 297](../../../../docs/DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)).
  */
 export function pagadoAntesDe(c, gastos, fecha) {
   return pagosHechos(c, gastos).filter(p => p.veces === 1 && (p.vence ?? p.fecha) < fecha).at(-1)?.monto ?? null;

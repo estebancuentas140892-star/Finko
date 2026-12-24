@@ -224,7 +224,7 @@ function _aparte(c, s) {
   return partes.join('');
 }
 
-/** Cerca de la fecha del contrato, cuánto puede subir el arriendo (ADR 295). */
+/** Cerca de la fecha del contrato, cuánto puede subir el arriendo (ADR 297). */
 function _textoSubida(a, nivel) {
   const cuando = `<b>${fechaLarga(a.fecha, hoy())}</b>`;
   if (a.tope === null) return `Desde el ${cuando} puede subir. Cuánto, se sabe cerca del ${DIA_DEL_IPC} de enero.`;
@@ -408,7 +408,7 @@ function _guardarCuando() {
   _listo();
 }
 
-/** El mes del contrato del arriendo y si es para vivir (ADR 295). */
+/** El mes del contrato del arriendo y si es para vivir (ADR 297). */
 function _guardarContrato() {
   const d = _elegido;
   if (d.vivienda && !(d.mes && d.anio)) { _decirError(d.mes ? 'Elige el año.' : 'Elige el mes.'); return; }

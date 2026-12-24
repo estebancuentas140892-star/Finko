@@ -7,7 +7,7 @@
  * - htmlPorResolver() y htmlTodos(): tres en Inicio, el resto en la hoja, el
  *   primero con el botón fuerte y nada de dinero con el ojo puesto.
  * - La hoja del límite: subirlo, dejarlo así y deshacer.
- * - El arriendo (ADR 295): cuánto puede subir, la espera del IPC, lo que se
+ * - El arriendo (ADR 297): cuánto puede subir, la espera del IPC, lo que se
  *   debe antes, el valor que ya cambió, el que se cobra, el mes del contrato
  *   y la hoja "Otro valor".
  */
@@ -26,7 +26,7 @@ const HOY = '2026-12-22'; // martes
 const dom = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const limpio = el => el.textContent.replace(/\s+/g, ' ').trim();
 
-// Con el mes del contrato lejos de hoy: el tope del arriendo tiene sus propias pruebas (ADR 295).
+// Con el mes del contrato lejos de hoy: el tope del arriendo tiene sus propias pruebas (ADR 297).
 const fijo = (id, diaPago, monto = 50_000, o = {}) => ({ id, descripcion: id, tipo: 'fijo', categoria: 'Arriendo', contratoDesde: '2024-06', monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-01', ...o });
 const deuda = (id, o = {}) => ({ id, descripcion: id, tipo: 'deuda-entidad', categoria: 'Libre inversión', saldoTotal: 2_000_000, cuotaMensual: 200_000, tasa: 0.2, tasaUnidad: 'EA', diaPago: 30, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01', ...o });
 const limite = (o = {}) => ({ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, ...o });
@@ -98,6 +98,14 @@ describe('pendientesDeInicio()', () => {
     expect(l[1].sub).toContain('Y otro así.');
     expect(l[1].botones.map(b => [b.texto, b.accion])).toEqual([['Ahora no', 'resolver-dejar'], ['Agregar', 'deuda-dato']]);
     expect(claves({ compromisos, config: { dejadoEsteMes: { 'dato:interes:A': '2026-12' } } })).toContain('dato:interes:B');
+  });
+
+  it('cuál deuda pagar primero, solo si hay más de una; "iCloud" no cambia de nombre (ADR 295 D7)', () => {
+    const una = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 })] });
+    expect(una.find(p => p.clave === 'dato:interes:A').sub).toBe('');
+    const dos = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 }), deuda('B', { diaPago: 31 })] });
+    expect(dos.find(p => p.clave === 'dato:interes:A').sub).toContain('cuál deuda pagar primero');
+    expect(lista({ compromisos: [fijo('iCloud', 24, 5_000)] })[0].que).toBe('iCloud');
   });
 
   it('va de lo más urgente a lo que puede esperar', () => {
@@ -204,7 +212,7 @@ describe('revisar un límite', () => {
   });
 });
 
-describe('el arriendo (ADR 295)', () => {
+describe('el arriendo (ADR 297)', () => {
   // Se cumple el 30 de diciembre: sube con el IPC de 2025 (5,10 %).
   const arriendo = (o = {}) => fijo('a1', 30, 1_350_000, { descripcion: 'Arriendo', contratoDesde: '2024-12', ...o });
   const pago = (fecha, monto, o = {}) => ({ id: `g-${fecha}`, compromisoId: 'a1', categoria: 'Arriendo', monto, fecha, ...o });

@@ -190,3 +190,14 @@ test.describe('AHO.4g (ADR 216 D11): "Ya la usé", la hoja corta en tinta y cora
     await expect(form.locator('#aporte-reserva-sale .tviva-sale__s')).toHaveText('Te quedan •••• · es donde la guardas');
   });
 });
+
+test('una reserva que no se repite espera completa y se cierra al usarla (ADR 295 D1)', async ({ page }) => {
+  await ir(page, [LISTA({ recurrente: false, periodoMeses: undefined })]);
+  await expect(page.locator('#sec-apartados')).toContainText('$520.000');
+  await page.locator('.reserva-fila[data-id="r1"] .list-item__detalle').click();
+  await page.locator('#modal-detalle-fila [data-target-action="reiniciar-apartado"]').click();
+  await page.locator('#modal-aporte-apartado [data-usar-si]').click();
+  await expect(page.locator('.reserva-fila[data-id="r1"]')).toHaveCount(0);
+  await expect.poll(async () => Boolean((await estado(page)).apartados[0].usadaEl)).toBe(true);
+  expect((await estado(page)).gastos[0]).toMatchObject({ apartadoId: 'r1', monto: 520_000, sinEfectoSaldo: true });
+});

@@ -23,7 +23,6 @@ import {
   compromisosProximos,
   proximoVencimiento,
   vencidosSinPagar,
-  detectarDeudasDurmiendo,
   detectarFijosSinPagarEsteMes,
 } from '../../modules/dominio/compromisos/logic.js';
 import { eventosDelMes, pendientesDePagoDelMes } from '../../modules/dominio/agenda/logic.js';
@@ -230,17 +229,7 @@ describe('HF.0e - el plan de una reserva arranca el día local de su creación',
 
 // ── E: deudas y alertas ──────────────────────────────────────────
 
-describe('HF.0e - antigüedad de la deuda y vencimientos anteriores al alta', () => {
-  it('una deuda creada la noche del 31 de mayo cumple dos meses el 30 de julio', () => {
-    zona('America/Bogota');
-    const deuda = {
-      id: 'moto', descripcion: 'Préstamo moto', tipo: 'deuda-entidad', saldoTotal: 2_000_000,
-      cuotaMensual: 300_000, frecuencia: 'Mensual', diaPago: 10, activo: true,
-      fechaCreacion: '2026-06-01T02:00:00.000Z',
-    };
-    expect(detectarDeudasDurmiendo([deuda], '2026-07-30').map(d => d.mesesDesdeCreacion)).toEqual([2]);
-  });
-
+describe('HF.0e - vencimientos anteriores al alta', () => {
   it('creado el 10 de agosto de madrugada en Madrid con día de pago 9: no hay mora del 9', () => {
     zona('Europe/Madrid');
     const fijo = compromiso({ frecuencia: 'Mensual', diaPago: 9, fechaCreacion: '2026-08-09T22:30:00.000Z' });

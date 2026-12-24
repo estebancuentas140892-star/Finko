@@ -23,7 +23,6 @@ import {
   recomendarEstrategia,
   recomendarPalanca,
   detectarFijosSinPagarEsteMes,
-  detectarDeudasDurmiendo,
   detectarVencidosCompletos,
   vencidosSinPagar,
   agruparPorDiasRestantes,
@@ -47,7 +46,6 @@ import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGasto
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
-import { renderAlertaDeudasDurmiendo } from '../../modules/dominio/compromisos/views/alertas.js';
 import { otrosDeLaSemana, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
 import { renderResumenExtra, renderImpactoAvalancha, renderComparativaRenegociacion, renderComparativaConsolidacion } from '../../modules/dominio/compromisos/views/estrategia-impacto.js';
 import { renderEstrategiaPago, setEstrategiaUI, renderEntradaPlanSalida, htmlEntradaPlanSalida } from '../../modules/dominio/compromisos/views/estrategia.js';
@@ -1725,120 +1723,6 @@ describe('detectarFijosSinPagarEsteMes', () => {
   });
 });
 
-// ── detectarDeudasDurmiendo ───────────────────────────────────────
-
-describe('detectarDeudasDurmiendo', () => {
-  const deuda = (overrides = {}) => ({
-    id: 'd1', descripcion: 'Credito banco',
-    tipo: 'deuda-entidad', activo: true, diaPago: 5, frecuencia: 'Mensual',
-    saldoTotal: 2_000_000, cuotaMensual: 500_000, tasa: 0.28, tasaUnidad: 'EA',
-    fechaCreacion: '2024-01-01T00:00:00.000Z', // hace mucho
-    ...overrides,
-  });
-
-  it('devuelve [] con lista vacia', () => {
-    expect(detectarDeudasDurmiendo([], '2026-05-19')).toEqual([]);
-  });
-
-  it('devuelve [] si hoyISO es invalido', () => {
-    expect(detectarDeudasDurmiendo([deuda()], 'no-date')).toEqual([]);
-    expect(detectarDeudasDurmiendo([deuda()], null)).toEqual([]);
-  });
-
-  it('detecta deuda antigua con saldo pendiente', () => {
-    // fechaCreacion hace 28 meses → durmiendo
-    const result = detectarDeudasDurmiendo([deuda()], '2026-05-19');
-    expect(result).toHaveLength(1);
-    expect(result[0].severidad).toBe('alta'); // >6 meses
-    expect(result[0].saldoTotal).toBe(2_000_000);
-  });
-
-  it('no incluye deuda reciente (< umbral meses)', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ fechaCreacion: '2026-04-20T00:00:00.000Z' })], '2026-05-19'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('no incluye deuda sin saldoTotal', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ saldoTotal: 0 })], '2026-05-19'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('no incluye deuda inactiva', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ activo: false })], '2026-05-19'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('ignora compromisos que no son deuda', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ tipo: 'fijo' })], '2026-05-19'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('incluye deuda-personal (no solo entidad)', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ tipo: 'deuda-personal' })], '2026-05-19'
-    );
-    expect(result).toHaveLength(1);
-  });
-
-  it('asigna severidad correctamente segun meses', () => {
-    const hoy = '2026-05-19';
-    const d1 = deuda({ id: 'd1', fechaCreacion: '2026-03-01T00:00:00.000Z' });
-    const d2 = deuda({ id: 'd2', fechaCreacion: '2026-01-01T00:00:00.000Z' });
-    const d3 = deuda({ id: 'd3', fechaCreacion: '2025-09-01T00:00:00.000Z' });
-    const r1 = detectarDeudasDurmiendo([d1], hoy);
-    const r2 = detectarDeudasDurmiendo([d2], hoy);
-    const r3 = detectarDeudasDurmiendo([d3], hoy);
-    expect(r1[0].severidad).toBe('baja');
-    expect(r2[0].severidad).toBe('media');
-    expect(r3[0].severidad).toBe('alta');
-  });
-
-  it('sugerencia "liquidar" cuando saldo <= cuota', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ saldoTotal: 400_000, cuotaMensual: 500_000 })], '2026-05-19'
-    );
-    expect(result[0].sugerencia).toBe('liquidar');
-  });
-
-  it('sugerencia "retomar" cuando saldo > cuota', () => {
-    const result = detectarDeudasDurmiendo(
-      [deuda({ saldoTotal: 2_000_000, cuotaMensual: 500_000 })], '2026-05-19'
-    );
-    expect(result[0].sugerencia).toBe('retomar');
-  });
-
-  it('ordena alta → media → baja, y por mayor saldo dentro del nivel', () => {
-    const hoy = '2026-05-19';
-    const compromisos = [
-      deuda({ id: 'd1', saldoTotal: 1_000_000, fechaCreacion: '2026-03-01T00:00:00.000Z' }), // baja
-      deuda({ id: 'd2', saldoTotal: 3_000_000, fechaCreacion: '2025-09-01T00:00:00.000Z' }), // alta
-      deuda({ id: 'd3', saldoTotal: 2_000_000, fechaCreacion: '2025-09-01T00:00:00.000Z' }), // alta
-    ];
-    const result = detectarDeudasDurmiendo(compromisos, hoy);
-    expect(result[0].id).toBe('d2'); // alta + mayor saldo
-    expect(result[1].id).toBe('d3'); // alta + menor saldo
-    expect(result[2].id).toBe('d1'); // baja
-  });
-
-  it('respeta mesesUmbral custom', () => {
-    // fechaCreacion hace 3 meses. Con umbral=4, no incluye.
-    const result = detectarDeudasDurmiendo(
-      [deuda({ fechaCreacion: '2026-02-01T00:00:00.000Z' })],
-      '2026-05-19',
-      { mesesUmbral: 4 }
-    );
-    expect(result).toHaveLength(0);
-  });
-});
-
 // ── detectarVencidosCompletos ─────────────────────────────────────
 
 describe('detectarVencidosCompletos', () => {
@@ -3274,27 +3158,6 @@ describe('renderListaCompromisos() - teja de marca en el ícono', () => {
   });
 });
 
-// ── renderAlertaDeudasDurmiendo() ────────────────────────────────
-
-describe('renderAlertaDeudasDurmiendo() - saldo pendiente (regresión $NaN)', () => {
-  beforeEach(() => {
-    document.body.innerHTML = '<div id="nudge-deudas-durmiendo"></div>';
-    S.compromisos = [];
-  });
-
-  it('muestra el saldoTotal formateado de la deuda, nunca NaN', () => {
-    S.compromisos = [{
-      id: 'd1', descripcion: 'Préstamo moto', tipo: 'deuda-entidad',
-      saldoTotal: 5_800_000, cuotaMensual: 410_000, frecuencia: 'Mensual',
-      diaPago: 2, activo: true, fechaCreacion: '2025-01-15T10:00:00Z',
-    }];
-    renderAlertaDeudasDurmiendo();
-    const html = document.getElementById('nudge-deudas-durmiendo').innerHTML;
-    expect(html).toContain('$5.800.000 pendiente');
-    expect(html).not.toContain('NaN');
-  });
-});
-
 // ── Inicio: lo que viene en el teléfono y la tarjeta de escritorio ─
 
 // happy-dom no tiene viewport real y su `matchMedia` responde contra
@@ -4213,6 +4076,40 @@ describe('estadoPagoMes()', () => {
       { compromisoId: 'deuda-1', fecha: '2026-06-20', monto: 50_000 },
     ];
     expect(estadoPagoMes(g, deuda, '2026-06')).toBe('parcial');
+  });
+
+  // ADR 295 D2 (BUG-043): comprar con la tarjeta después de pagarla no reabre el mes.
+  describe('la tarjeta que se usa después de pagarla', () => {
+    const abono = (fecha, monto = 200_000) => ({ compromisoId: 'deuda-1', fecha, monto, categoria: 'Deudas' });
+    const compra = (fecha, monto = 120_000, extra = {}) => ({ compromisoId: 'deuda-1', fecha, monto, consumoTC: true, cuotas: 1, ...extra });
+    // La compra ya subió la cuota: 200.000 de antes y 120.000 de la compra.
+    const tarjeta = { ...deuda, cuotaMensual: 320_000 };
+
+    it('pagada y después usada: el mes sigue pagado, y el siguiente trae la compra', () => {
+      const g = [abono('2026-06-10'), compra('2026-06-15')];
+      expect(estadoPagoMes(g, tarjeta, '2026-06')).toBe('completo');
+      expect(estadoPagoMes([...g, abono('2026-07-10')], tarjeta, '2026-07')).toBe('parcial');
+    });
+
+    it('usada y después pagada: la compra cuenta', () => {
+      expect(estadoPagoMes([compra('2026-06-05'), abono('2026-06-10')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('el mismo día manda el orden en que se anotaron', () => {
+      expect(estadoPagoMes([abono('2026-06-10'), compra('2026-06-10')], tarjeta, '2026-06')).toBe('completo');
+      expect(estadoPagoMes([compra('2026-06-10'), abono('2026-06-10')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('un abono que no cubría la cuota sigue siendo parcial', () => {
+      expect(estadoPagoMes([abono('2026-06-10', 90_000), compra('2026-06-15')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('en cuotas solo sube la parte del mes; un avance también cuenta', () => {
+      const cuotas = { ...deuda, cuotaMensual: 240_000 };
+      expect(estadoPagoMes([abono('2026-06-10'), compra('2026-06-15', 120_000, { cuotas: 3 })], cuotas, '2026-06')).toBe('completo');
+      const conAvance = { ...deuda, cuotaMensual: 250_000, avances: [{ fecha: '2026-06-20', monto: 600_000, cuota: 50_000 }] };
+      expect(estadoPagoMes([abono('2026-06-10')], conAvance, '2026-06')).toBe('completo');
+    });
   });
 
   it('gasto fijo: cualquier pago vinculado = completo (no tiene cuota parcial)', () => {

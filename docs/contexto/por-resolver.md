@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ARR.1 (2026-12-24, SW v1068).
+- **Verificado contra**: ARR.1 (2026-12-24, SW v1069).
 
 **Dónde vive**
 
@@ -19,7 +19,7 @@
 | La fila "Calendario" | `modules/ui/inicio-mes.js` | `htmlCalendario()` |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }` |
-| El arriendo | `modules/ui/por-resolver.js` (`pendientesDelArriendo()`, `htmlOtroValor()`, `htmlHojaContrato()`), `modules/infra/arriendo.js` | [ADR 295](../DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md); el IPC del año, a mano en `constants.js` |
+| El arriendo | `modules/ui/por-resolver.js` (`pendientesDelArriendo()`, `htmlOtroValor()`, `htmlHojaContrato()`), `modules/infra/arriendo.js` | [ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md); el IPC del año, a mano en `constants.js` |
 | Estilos | `styles/por-resolver.css` | capa `captura` |
 
 **Reglas**
@@ -40,4 +40,5 @@
 
 - 2026-12-22 INI.11 (ADR 284): la lista, la hoja y el Calendario; salen los avisos repetidos de las secciones.
 - 2026-12-23 MEJ.6c ([ADR 292](../DECISIONS/292-tus-recordatorios.md)): tus recordatorios entran con los demás avisos, con "Ver" al Calendario.
-- 2026-12-24 ARR.1 ([ADR 295](../DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)): cuánto puede subir el arriendo, el que se paga y el que se cobra, y el mes del contrato como dato que falta.
+- 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D7): el aviso de la copia abre "Guardar una copia"; "cuál deuda pagar primero" solo con más de una.
+- 2026-12-24 ARR.1 ([ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)): cuánto puede subir el arriendo, el que se paga y el que se cobra, y el mes del contrato como dato que falta.

@@ -27,7 +27,8 @@ export function conArticulo(nombre) {
   return `${articulo} ${sigla ? nombre : nombre[0].toLowerCase() + nombre.slice(1)}`;
 }
 
-export const mayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
+/** Con mayúscula inicial. Una marca que empieza en minúscula ("iCloud") se queda como es. */
+export const mayuscula = t => (/^\p{Ll}\p{Lu}/u.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1));
 export const mesDe = iso => _MESES[Number(iso.slice(5, 7)) - 1];
 export const mesCorto = iso => mesDe(iso).slice(0, 3);
 export const diaDelMes = iso => Number(iso.slice(8, 10));

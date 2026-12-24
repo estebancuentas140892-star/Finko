@@ -109,7 +109,7 @@ Documentación de referencia: [dominios en Vercel](https://vercel.com/docs/conce
 
 Es una tarea mecánica: buscar tres cifras oficiales y agregar una entrada.
 
-**El IPC del año, para el arriendo** ([ADR 295](DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)). Cerca del 8 de enero el [DANE](https://www.dane.gov.co/) publica el IPC de diciembre. Agregar en `IPC_ARRIENDO_POR_ANIO` la variación anual del año que terminó, como decimal (5,10 % es `0.0510`), con la fecha del boletín, y actualizar su `Revisado:`. Mientras falte, Finko dice que la espera y no calcula el tope.
+**El IPC del año, para el arriendo** ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Cerca del 8 de enero el [DANE](https://www.dane.gov.co/) publica el IPC de diciembre. Agregar en `IPC_ARRIENDO_POR_ANIO` la variación anual del año que terminó, como decimal (5,10 % es `0.0510`), con la fecha del boletín, y actualizar su `Revisado:`. Mientras falte, Finko dice que la espera y no calcula el tope.
 
 ---
 

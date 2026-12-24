@@ -91,7 +91,7 @@ function _faltantes(state, hoyISO) {
     ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia' })),
   ];
   const sinInteres = deudas.filter(c => tasaSabida(c) === null)
-    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', para: 'Con ese dato, Finko sabe cuál deuda pagar primero.' }));
+    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
   const sinContrato = _arriendos(state).filter(({ x }) => !mesDelContrato(x)).map(a => ({
     id: a.x.id, de: a.de, que: `el mes en que empezó ${_minuscula(nombreDelArriendo(a))}`, accion: 'resolver-contrato', hoja: 'contrato',
     para: 'Con ese dato, Finko te dice cada año cuánto puede subir.',
@@ -111,7 +111,7 @@ function _faltantes(state, hoyISO) {
   });
 }
 
-// ── EL ARRIENDO (ADR 295) ────────────────────────────────────────
+// ── EL ARRIENDO (ADR 297) ────────────────────────────────────────
 
 /** Los arriendos de vivienda: el que se paga (un fijo) y el que se cobra (un ingreso). */
 function _arriendos(state) {

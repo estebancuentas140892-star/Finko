@@ -14,11 +14,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(inicio): ARR.1, cuánto puede subir el arriendo · 2026-12-24
 
-[ADR 295](DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md), fichas [`por-resolver`](contexto/por-resolver.md) y [`fijos-telefono`](contexto/fijos-telefono.md). SW v1068. Sin el dibujo del lienzo: el usuario eligió las piezas que ya existen.
+[ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md), fichas [`por-resolver`](contexto/por-resolver.md) y [`fijos-telefono`](contexto/fijos-telefono.md). SW v1069. Sin el dibujo del lienzo: el usuario eligió las piezas que ya existen.
 - El IPC del año va a mano en `IPC_ARRIENDO_POR_ANIO` (2025: 5,10 %). El de 2026 entra en enero con la tarjeta E.2-2027.
 - El tope sale de lo último que se pagó antes de la fecha: si el valor ya se cambió por otro lado, no crece con él, y si pasa el tope sale en ámbar.
 - Un nombre con administración, local, oficina, bodega, parqueadero, garaje o consultorio no cuenta como vivienda.
 - Las pruebas de `por-resolver.test.js` fijan `contratoDesde` en su fijo de ejemplo: sin él, cada arriendo pedía el mes del contrato.
+
+### fix(app): seis errores de la revisión como tres personas · 2026-12-23
+
+[ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md). Cierra BUG-040, 043, 045, 048, 049 y 050; abre BUG-052. SW v1068. Sin bump de esquema (`usadaEl` nace vacío).
+
+- Las metas y reservas completas de antes vuelven a contar en "Lo que tienes" hasta tocar "Ya la usé".
+- Lo pagado con una meta o una reserva no sale del ingreso del mes: ni en Principiante, ni en la tasa de ahorro, ni en los límites por grupo.
+- El gasto que deja una meta usada no se deshace desde Movimientos, como el de una reserva.
+- "Más" mide el porcentaje contra el consumo, no contra lo que salió: con tarjeta podía pasar de 100 %.
+- Con "Deudas sin actividad" salen `views/alertas.js`, `detectarDeudasDurmiendo()` y sus 15 pruebas.
 
 ### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
 

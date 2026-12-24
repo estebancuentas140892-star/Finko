@@ -155,7 +155,7 @@ test.describe('AHO.4c (ADR 216 D2): la ficha de una meta con la tarjeta viva', (
     await expect(hoja.locator('.meta-ficha__dato[data-action="meta-fecha"] .meta-ficha__v')).toHaveText(`${diaMes(fecha)} · en 72 días`);
   });
 
-  test('sin fecha, "+ Para cuándo" abre el mismo calendario; la lograda no se aporta', async ({ page }) => {
+  test('sin fecha, "+ Para cuándo" abre el mismo calendario; la lograda no se aporta, se usa', async ({ page }) => {
     const hoja = await abrirFicha(page, [
       VIAJE({ fechaLimite: null, guardadoEn: null, nota: '' }),
       { id: 'm2', nombre: 'Celular', categoria: 'Celular', montoObjetivo: 1_200_000, montoActual: 1_200_000, completada: true, fechaCreacion: '2026-06-01',
@@ -177,6 +177,41 @@ test.describe('AHO.4c (ADR 216 D2): la ficha de una meta con la tarjeta viva', (
     await expect(hoja.locator('.meta-ficha--lograda')).toBeVisible();
     await expect(hoja.locator('.libreta__logro-t')).toHaveText('Lograste tu meta');
     await expect(hoja.locator('.tviva__linea')).toHaveText(/^La lograste el /);
-    await expect(hoja.locator('.meta-ficha__pie, .meta-ficha__mas, [data-action="meta-fecha"]')).toHaveCount(0);
+    await expect(hoja.locator('.meta-ficha__mas, [data-action="meta-fecha"]')).toHaveCount(0);
+    await expect(hoja.locator('.meta-ficha__pie button')).toHaveText(['Ya la usé']); // ADR 295 D1
+  });
+});
+
+test.describe('"Ya la usé" en una meta cumplida (ADR 295 D1)', () => {
+  const CUMPLIDA = VIAJE({ montoActual: 2_500_000, completada: true });
+  const guardado = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
+
+  test('sale de lo que tienes, queda como gasto en Otros y "Deshacer" la devuelve', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [CUMPLIDA] }));
+    await page.goto('/#metas');
+    await page.locator('#sec-metas [data-id="m1"]').first().click();
+    const ficha = page.locator('#modal-detalle-fila');
+    await expect(ficha).toContainText('Cuenta en lo que tienes hasta que la uses.');
+    await ficha.getByRole('button', { name: 'Ya la usé' }).click();
+    await page.getByRole('button', { name: 'Sí, ya lo usé' }).click();
+    await expect.poll(async () => (await guardado(page)).metas[0].usadaEl).toBe(enDias(0));
+    const st = await guardado(page);
+    expect(st.gastos).toHaveLength(1);
+    expect(st.gastos[0]).toMatchObject({ metaId: 'm1', monto: 2_500_000, categoria: 'Otros', sinEfectoSaldo: true });
+    expect(st.cuentas.map(c => c.saldo)).toEqual([500_000, 900_000]);
+
+    await page.locator('.fk-toast').last().getByRole('button', { name: 'Deshacer' }).click();
+    await expect.poll(async () => (await guardado(page)).gastos.length).toBe(0);
+    expect((await guardado(page)).metas[0].usadaEl).toBeUndefined();
+  });
+
+  test('en escritorio, la fila tiene su botón; ya usada, solo dice cuándo', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [CUMPLIDA, VIAJE({ id: 'm2', nombre: 'Computador', montoActual: 2_500_000, completada: true, usadaEl: enDias(-3) })] }));
+    await page.goto('/#metas');
+    const filas = page.locator('#sec-metas [data-action="usar-meta"]');
+    await expect(filas).toHaveCount(1);
+    await expect(filas).toHaveAttribute('data-id', 'm1');
+    await expect(page.locator('#sec-metas')).toContainText('usada el');
   });
 });

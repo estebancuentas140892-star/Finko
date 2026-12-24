@@ -1,6 +1,6 @@
-# ADR 295 - Finko dice cuánto puede subir el arriendo (ARR.1)
+# ADR 297 - Finko dice cuánto puede subir el arriendo (ARR.1)
 
-**Estado:** Aceptada y aplicada (2026-12-24, SW v1068).
+**Estado:** Aceptada y aplicada (2026-12-24, SW v1069).
 **Fecha:** 2026-12-24
 **Autores:** Esteban (pedido del 2026-12-23: que Finko diga cada año cuánto puede subir el arriendo; el IPC del año va a mano cada enero; programarlo con las piezas que ya existen, sin esperar el dibujo). Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Suma** una fila a "Por resolver" del [284](284-los-avisos-viven-en-inicio.md) y una ficha a la del fijo del [277](277-fijos-se-pagan-contandolo.md). **Respeta** el [225](225-inflacion-y-usura-al-dia.md) D5: la inflación mensual sigue sin cifra fija (ver D1). **Usa** la fecha del primer pago del [187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) D4. Especificación: [`relevo/tope-del-arriendo.md`](../relevo/tope-del-arriendo.md).

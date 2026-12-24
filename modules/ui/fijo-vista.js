@@ -201,7 +201,7 @@ export function htmlCuando(d, { hoyISO, compra = false, pagado = '', accion = 'f
 }
 
 /**
- * "¿En qué mes empezó tu contrato?" ([ADR 295](../../docs/DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)):
+ * "¿En qué mes empezó tu contrato?" ([ADR 297](../../docs/DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)):
  * el mes, el año y si es para vivir. Antes de tres años atrás da igual cuál: va en "Antes".
  * @param {{ mes: number, anio: number, vivienda: boolean, dia: number }} d Lo elegido hasta ahora.
  */
@@ -216,7 +216,7 @@ export function htmlContrato(d, { hoyISO, accion }) {
     <p class="fijo-resumen" aria-live="polite">${esc(_resumenContrato(d))}</p>`;
 }
 
-/** La ficha del arriendo: cuándo se cumple el contrato (ADR 295). */
+/** La ficha del arriendo: cuándo se cumple el contrato (ADR 297). */
 function _textoContrato(c) {
   if (c.noEsVivienda) return 'Local u oficina';
   const cumple = seCumple(c);

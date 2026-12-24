@@ -1,5 +1,5 @@
 /**
- * tope-arriendo.test.js - cuánto puede subir el arriendo (ARR.1, ADR 295).
+ * tope-arriendo.test.js - cuánto puede subir el arriendo (ARR.1, ADR 297).
  *
  * Cubre en el navegador, en el teléfono y en los tres niveles:
  * - Principiante: la frase, el valor nuevo y "Actualizar"; se deshace.
@@ -41,7 +41,7 @@ async function abrir(page, estado) {
 const fila = page => page.locator('#panel-atencion-hoy .res-fila[data-clave="arriendo:k1:2026"]');
 const fijo = async page => (await leerEstado(page)).compromisos.find(c => c.id === 'k1');
 
-test.describe('ARR.1 - el tope del arriendo (ADR 295)', () => {
+test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
   test.use({ viewport: { width: 393, height: 852 } });
 
   test('Principiante: la frase, el valor y un toque; se deshace', async ({ page }) => {

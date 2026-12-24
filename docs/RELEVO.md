@@ -45,10 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### El tope del arriendo con el IPC (ARR.1, ADR 295)
+### El tope del arriendo con el IPC (ARR.1, ADR 297)
 
 - **Cuenta:** Esteban, desde el 2026-12-23. [PR 123](https://github.com/estebancuentas140892-star/Finko/pull/123) en borrador.
-- **Va en:** programado y probado en los tres niveles ([ADR 295](DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)). Sin dibujo: el usuario eligió "Por resolver" y la ficha del fijo como ya están.
+- **Va en:** programado y probado en los tres niveles ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Sin dibujo: el usuario eligió "Por resolver" y la ficha del fijo como ya están.
 - **Se espera:** que el usuario lo revise en la vista previa del PR para unirlo. Al unir, se borra este bloque.
 
 ---
@@ -62,13 +62,14 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| 4 | El tope del arriendo con el IPC | no se dibuja: en la app sin dibujo (ADR 295); se borra al unir el PR 123 | [`tope-del-arriendo.md`](relevo/tope-del-arriendo.md) |
+| 4 | El tope del arriendo con el IPC | no se dibuja: en la app sin dibujo (ADR 297); se borra al unir el PR 123 | [`tope-del-arriendo.md`](relevo/tope-del-arriendo.md) |
 
 ---
 
 ## 4. Decidido en el chat y todavía sin ADR
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
+- **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
   1. Pagar en otra moneda sale en los tres niveles, también en Principiante.

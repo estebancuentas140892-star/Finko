@@ -1,5 +1,5 @@
 /**
- * arriendo.test.js - cuánto puede subir un arriendo de vivienda (ADR 295).
+ * arriendo.test.js - cuánto puede subir un arriendo de vivienda (ADR 297).
  *
  * Cubre:
  * - topeDelArriendo(): el valor más el IPC, en pesos enteros hacia abajo.

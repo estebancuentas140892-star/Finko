@@ -39,7 +39,7 @@ import { getEstrategiaUI, htmlEntradaPlanSalida, htmlDeudaPrimero } from './estr
 import { etiquetaCategoriaDeuda } from './formularios.js';
 import { prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { vigilarTejas } from '../../../ui/tejas.js';
-import { vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../../../infra/vencimientos.js';
+import { cuotaDelMes, vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
 import { ve } from '../../../infra/nivel.js';
@@ -754,10 +754,9 @@ function _montosVencidos(prefijoMes) {
  */
 function _faltaDelMes(c, prefijoMes) {
   if (c.tipo === 'fijo') return (Number(c.monto) || 0) * Math.max(1, vencimientosSinPagarDelMes(c, S.gastos ?? [], prefijoMes).length);
-  const cuota = Number(c.cuotaMensual) || 0;
   const saldo = Number(c.saldoTotal) || 0;
-  if (cuota <= 0) return saldo;
-  return Math.min(Math.max(cuota - calcularAbonosDelMes(S.gastos ?? [], c.id, prefijoMes), 0), saldo);
+  if (!((Number(c.cuotaMensual) || 0) > 0)) return saldo;
+  return Math.min(Math.max(cuotaDelMes(c, S.gastos ?? [], prefijoMes) - calcularAbonosDelMes(S.gastos ?? [], c.id, prefijoMes), 0), saldo);
 }
 
 /**

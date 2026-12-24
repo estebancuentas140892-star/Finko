@@ -1,6 +1,6 @@
 /**
  * arriendo.js - cuánto puede subir un arriendo de vivienda al cumplir el año
- * ([ADR 295](../../docs/DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)).
+ * ([ADR 297](../../docs/DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)).
  *
  * Ley 820 de 2003, art. 20: sube una vez al año, cuando se cumple el
  * contrato, y como máximo el IPC del año calendario anterior. Sirve igual al

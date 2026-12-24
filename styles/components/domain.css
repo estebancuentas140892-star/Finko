@@ -1040,7 +1040,8 @@ button.chip:focus-visible {
   color: var(--fk-dom-metas);
 }
 
-.meta-fila__btn:hover { background: var(--fk-dom-metas-bg); }
+button.meta-fila__btn:hover { background: var(--fk-dom-metas-bg); }
+div.meta-fila__btn { cursor: default; }
 
 /* La figura llena al 100% es la misma pieza del carril de Ahorro, a la mitad
    de su caja: en una fila de 52px los 44px del carril no dejan aire. */
