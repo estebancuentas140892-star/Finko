@@ -100,7 +100,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 5. Cómo revisar (sección 6) y que las sumas cuadren en todas las pantallas.
 6. "Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza Contexto. Dime qué otras pantallas se afectan, sin cambiarlas. Detente ahí."
 
-Una sección a la vez. El lienzo solo guarda lo que se va a programar: sin versiones viejas ni páginas de correcciones.
+Una sección a la vez. Si es grande, va por partes: hace la primera, se detiene y sigue cuando el usuario escribe "sigue". Con una sección que ya existe se adjunta una imagen de cómo está hoy, con datos inventados. El lienzo solo guarda lo que se va a programar: sin versiones viejas ni páginas de correcciones.
 
 ---
 

@@ -1,0 +1,69 @@
+# Pedido a Claude Design: Análisis, con las estadísticas de Avanzado
+
+> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Orden en [RELEVO](../RELEVO.md), sección 3.
+> **Se pega con** la imagen `08-analisis` (la app de hoy con datos inventados).
+> **De dónde sale:** la pestaña "Estadísticas" está aprobada en [`estadisticas-avanzado.md`](estadisticas-avanzado.md); el resto es lo que Análisis ya hace.
+> **Al pegarlo se acepta una propuesta:** la salud del dinero se mide con meses terminados, porque hoy cambia de un extremo al otro al empezar el mes (BUG-044).
+
+```
+Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
+Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
+Si no puedes editar este lienzo, dímelo y detente.
+La imagen adjunta es la sección como está hoy, con datos inventados. Sirve para saber qué hay, no para copiar su aspecto ni sus cifras.
+
+QUÉ QUIERO
+Entender en qué se va mi dinero y cómo voy, con gráficas fáciles de leer y sin palabras raras. Y que quien sabe más encuentre sus estadísticas detalladas.
+
+VAMOS POR PARTES
+Haz solo la primera y detente. Cuando te escriba "sigue", haces la siguiente.
+1. "Así va tu mes", de Principiante, y la pestaña "Tus gastos".
+2. La pestaña "Tu situación" y "Tu informe".
+3. La pestaña "Estadísticas", solo para Avanzado.
+
+REGLAS (súmalas a "Contexto")
+- Análisis es para mirar. Lo que hay que resolver sale en Inicio.
+- Nada inventado: sin datos suficientes, dice cuánto falta para poder comparar.
+- El mes en curso se compara con los mismos días del mes pasado, nunca con el mes completo.
+- Cada gráfica se entiende sin el color y dice su conclusión en una frase, arriba.
+- Con los montos ocultos tampoco se ven los porcentajes.
+
+1. TU MES Y TUS GASTOS
+- Principiante: te entró, salió y te queda; en qué se fue; "Fíjate en esto", una sola cosa; y "Ver el análisis completo".
+- Tus gastos: por día, semana, mes o año, con flechas; cuánto lleva; la curva contra el mes anterior en los mismos días, que al tocar un día dice sus valores; las categorías de mayor a menor, y el resto agrupado; "Lo que Finko encontró", dos o tres hallazgos con a dónde ir.
+- Al tocar una categoría: sus gastos, cuánto cambió frente al mes anterior y su límite, si tiene.
+
+2. TU SITUACIÓN Y TU INFORME
+- Salud de tu dinero, de 0 a 100: qué tan bien va, qué la frena y de dónde sale (deuda, dinero disponible, control y ahorro). Se mide con meses terminados. Explica qué hacer para subirla.
+- Lo que realmente tienes: lo que tiene menos lo que debe, con cada parte.
+- Estado de tu renta: los topes de la DIAN, cuánto lleva de cada uno y si está cerca de declarar. Es una guía, no asesoría.
+- Tu informe: un mes o un año, en PDF o en Excel, y qué trae.
+
+3. ESTADÍSTICAS
+Cinco preguntas, en este orden. Cada una con su respuesta en una frase, su gráfica y, al tocarla, de dónde sale.
+- ¿Me queda dinero cada mes? Seis meses: lo que entró, lo que salió y qué parte quedó, en pesos y en porcentaje.
+- ¿Cuánto de lo que gano ya está comprometido? Fijos y cuotas frente al ingreso de un mes.
+- ¿Cuánto me cuestan mis deudas? Los intereses de un mes, en pesos, y cuál cobra más.
+- ¿En qué estoy gastando distinto? Cada categoría frente a su promedio de los últimos meses.
+- ¿Crece lo que tengo? Lo que tiene menos lo que debe, mes a mes, y por qué cambió: cuentas, metas, reservas, inversión, lo que le deben y deudas.
+Reglas de esta pestaña:
+- Solo cuentan los meses terminados. El actual va aparte, como "va en".
+- Al principio hay uno o dos meses, y puede faltar alguno: la gráfica se ve bien así y muestra el hueco.
+- Un mes sin ingresos anotados lo dice. No cuenta como cero.
+- Cada término se explica en una línea: "Flujo de caja: lo que entró menos lo que salió".
+- La inversión no se repite: lleva a Ahorro.
+
+CASOS
+- Vacío, y con pocos días de datos.
+- El primer mes, sin nada con qué comparar.
+- Un mes donde salió más de lo que entró.
+- Una sola categoría, y veinte.
+- Sin deudas, sin ingresos anotados y sin límites.
+- Un gasto enorme que aplasta la gráfica.
+- Una cifra negativa en lo que realmente tiene.
+
+CÓMO REVISAR
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Prueba nombres largos y cifras grandes. Ninguna palabra se parte y ninguna cifra se corta. Usa a las mismas personas y datos del lienzo; lo que inventes, súmalo a "Contexto". Cada cifra debe dar igual en Gastos, Deudas, Ahorro y Movimientos.
+
+AL TERMINAR CADA PARTE
+Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
+```

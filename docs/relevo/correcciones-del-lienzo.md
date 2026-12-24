@@ -1,66 +1,72 @@
-# Pedido a Claude Design: correcciones del lienzo
+# Pedido a Claude Design: el lienzo al día, con el estilo elegido y las correcciones
 
-> Revisado: 2026-12-24. **Estado: en espera.** Se pega cuando quede aprobada la [tarjeta de crédito](tarjeta-de-credito.md).
+> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Va de primero: los demás pedidos se dibujan sobre lo que quede acá.
+> **Cuándo se pega:** al aprobar la propuesta de ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), con sus ajustes. Pegarlo es elegir ese estilo.
+> **Si se queda el estilo de hoy:** se quita la sección "EL ESTILO" y vuelven los colores exactos de Límites y Fondo, que están en la historia de este archivo.
+> **Qué cambió hoy:** se unió el estilo con las correcciones para que cada pantalla se dibuje otra vez una sola vez, y va por partes.
 
 ```
 Trabaja en el lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-
-Antes de cambiar algo, lee completa la página "Contexto" (en Sistema Finko). Esas reglas mandan.
+Antes de cambiar algo, lee completa la página "Contexto", en Sistema Finko. Escríbeme en español sencillo.
+Si no puedes editar este lienzo o abrir el otro, dímelo y detente.
 
 QUÉ QUIERO
-El + según la sección y "Apunte rápido" ya están dibujados en la página Registrar y publicados en la app. No los rehagas. Corrige en la misma pantalla lo que sigue y borra lo que reemplaces. No crees páginas de correcciones ni versiones nuevas.
+Pasar todo lo que ya está dibujado al estilo que aprobé, y corregir de una vez lo que quedó atrasado. La forma de usar cada pantalla, los textos y las cifras no cambian, salvo lo que pido abajo.
 
-QUÉ CORREGIR
+EL ESTILO
+Es el de la página "Propuesta" del lienzo "Finko · Tres diseños": https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S
+- Letra, espacios, hojas, botones, barra de abajo y fondo salen de ahí.
+- Cada sección conserva su color, el de "Un color para cada parte".
+- Finko no puede perder velocidad: una sola letra, un degradado por pantalla, sin vidrio borroso, sin imágenes de fondo y sin movimientos que no paran.
 
-1. Quita "te avisamos" y "Finko te avisa". La regla es "Lo verás en Inicio". Al menos está en:
-   - Fijos, Pantalla principal: "Te avisamos el viernes, un día antes".
-   - Fijos, Crear, cambiar y pausar: tres veces, al pausar un pago y en la ayuda.
-   - Deudas, Agregar, corregir y cambiar de lugar: "Te avisamos antes de cada cuota", dos veces.
-   - Inicio, Resolver lo pendiente: "Te avisamos el viernes".
-   - Inicio, Finko te aconseja, tu fondo, tu semana y volver: tres veces.
-   - Límites, Casos especiales: "Finko te avisa cuando te acerques".
-   - Las pantallas "Tócalo".
-   Búscalo en todo el lienzo. En una pausa, di que no se suma ni sale en Inicio.
+VAMOS POR PARTES
+Haz solo la primera y detente. Cuando te escriba "sigue", haces la siguiente.
+1. Sistema Finko (colores, letra, íconos, piezas y "Contexto") e Inicio.
+2. Registrar y Ubicarse (Más y el buscador).
+3. Día a día y Fijos.
+4. Deudas y Límites.
+5. Primer uso.
 
-2. Color de Límites. En la app, Límites ya lleva arriba su propio amarillo, no el color de Gastos. En claro, degradado de #6b600a a #443c04; en oscuro, de #554c08 a #312b03. La raya de la pestaña y la barra de la portada van en #f5dd4b. Cambia todas las pantallas de Límites y donde Límites salga en Registrar. Actualiza también "Piezas de Límites" y "Un color para cada parte", que todavía dice "Límites lleva arriba el color de Gastos".
+REGLAS NUEVAS PARA "CONTEXTO"
+- "Inicio alerta de lo importante. Cada sección y apartado guarda el historial de lo que se hizo ahí, y ahí se paga, se abona, se aporta, se cobra y se corrige. El + llena los datos de un registro nuevo, a mano, por voz o con el lector. El + no ofrece pagar."
+- "Claude Design se encarga de todo lo que se ve: pantallas, textos, íconos, estados y movimientos. Claude Code, de la lógica y el código. Si a Claude Code le falta un dibujo, lo pide; no lo inventa."
+- "Cada sección se entrega completa: la pantalla principal en los tres niveles, lo que se abre al tocar, cada acción con su resultado y su Deshacer, los casos especiales, el modo oscuro, los tamaños y el Tócalo. Al lado, los colores con su valor, los tamaños y cuánto dura cada movimiento."
+- "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá."
+- Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
+- Punto 8: el fondo cuenta en el disponible solo si está a la mano. Si hay que ir al banco o esperar una fecha, va aparte.
+- Punto 9: el estilo nuevo.
+- Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
 
-3. El botón de una sección vacía abre el + de esa sección. En Límites, "Poner mi primer límite" abre directo el formulario y no "¿Cuál es tu límite?". Corrígelo y muestra también qué abre el botón en Día a día, Fijos y Deudas cuando están vacías.
+QUÉ CORREGIR, EN LA PARTE DONDE SALGA
 
-4. Un solo nombre para lo que no tiene nombre: "Sin nombre". En "Registrar, Casos especiales" y en "Lo que Finko entiende" todavía dice "Gasto sin nombre", y en "Corregir, fijos y dólares", "Ingreso sin nombre".
+En todas
+- Quita "te avisamos" y "Finko te avisa". La regla es "Lo verás en Inicio". Está al menos en Inicio (Resolver lo pendiente, Finko te aconseja, tu fondo, tu semana y volver), Fijos (Pantalla principal; Crear, cambiar y pausar), Deudas (Agregar, corregir y cambiar de lugar), Límites (Casos especiales) y los "Tócalo". Al pausar un pago, di que no se suma ni sale en Inicio.
+- En 320 px los días del calendario miden 39 de ancho y deben medir 44. Siete de 44 suman 308 y caben.
+- Lo que no tiene nombre se llama siempre "Sin nombre". Todavía dice "Gasto sin nombre" e "Ingreso sin nombre" en Registrar.
 
-5. En la primera vez de Día a día dice "o llénalo a mano", pero nada en esa pantalla se llama así. Haz que se entienda qué tocar, sin sumar un paso.
+En Sistema Finko
+- "Los avisos viven en Inicio": en cada sección solo salen las formas de registrar que sirven ahí, no todas.
+- "El mapa de Finko": Registrar todavía dice "Contarle a Finko o llenar a mano".
+- "Ejemplos que cambian": la fila de Inicio lleva los ejemplos de "Apunte rápido".
+- "La regla del dinero": "Guardado" es solo el fondo. Quita "reservas y metas": ese dinero ya salió de la cuenta.
+- "Un color para cada parte": Límites lleva su propio amarillo, no el color de Gastos.
 
-6. En 320 px, los días del calendario miden 39 de ancho y la regla es 44. Siete días de 44 suman 308 y caben. Corrígelo en Registrar, Día a día, Fijos y Deudas.
+En Registrar: el + solo registra
+- Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
+- Deudas: quita "Abonar" y la lista de deudas. Queda "¿A quién le debes?". La segunda forma dice "Foto o PDF".
+- Dentro de una deuda o de un pago fijo, el + es el de su sección, sin nada elegido.
+- Metas, Reservas y Me deben abren directo lo nuevo. Quita "Dinero para una meta", "Dinero para una reserva" y "Me pagaron".
+- Fondo queda igual, con "Guardar" y "Sacar".
+- Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
+- En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
 
-7. Pon al día las páginas de Sistema Finko que describen el + anterior:
-   - "Los avisos viven en Inicio": dice que en todas las secciones se puede escribir, hablar, usar foto y pegar mensajes. Ahora solo salen las formas que sirven en cada una.
-   - "El mapa de Finko": Registrar todavía dice "Contarle a Finko o llenar a mano".
-   - "Ejemplos que cambian": la fila de Inicio debe llevar los ejemplos de "Apunte rápido".
-
-8. "La regla del dinero" y "Color" no coinciden con la app:
-   - "Guardado" es solo el fondo de emergencia. Quita "reservas y metas": ese dinero ya salió de la cuenta, como dice "Contexto".
-   - La portada de Fondo en claro va de #1d6e42 a #0c3d22. El #1f7345 dibujado se lee peor con la letra blanca encima.
-
-9. Actualiza "Contexto":
-   - Punto 8: el fondo cuenta en el disponible solo si está a la mano. Si hay que ir al banco o esperar una fecha, va aparte.
-   - Punto 12: suma "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá".
-   - Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
-   - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
-
-10. El + solo registra. Regla nueva, súmala a "Contexto" con estas palabras:
-   "Inicio alerta de lo importante. Cada sección y apartado guarda el historial de lo que se hizo ahí, y ahí se paga, se abona, se aporta y se corrige. El + llena los datos de un registro nuevo, a mano, por voz o con el lector. El + no ofrece pagar."
-   Corrige en Registrar:
-   - Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
-   - Deudas: quita "Abonar" y la lista de deudas. Queda "¿A quién le debes?". La segunda forma dice "Foto o PDF".
-   - Dentro de una deuda o de un pago fijo: el + es el de su sección, sin nada elegido.
-   - Metas, Reservas y Me deben: abren directo lo nuevo. Quita "Dinero para una meta", "Dinero para una reserva" y "Me pagaron".
-   - Fondo queda igual, con "Guardar" y "Sacar".
-   - Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
-   En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
+En las secciones vacías
+- El botón abre el + de esa sección. En Límites, "Poner mi primer límite" abre "¿Cuál es tu límite?", no el formulario. Muestra también qué abre en Día a día, Fijos y Deudas.
+- En la primera vez de Día a día dice "o llénalo a mano" y nada en esa pantalla se llama así. Haz que se entienda qué tocar, sin sumar un paso.
 
 CÓMO REVISAR
-Mira cada pantalla que cambies en claro y oscuro, en 320, 360, 393 y 430, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren. Prueba de nuevo los "Tócalo" y actualiza las listas de revisión.
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren en todas las pantallas.
 
-AL TERMINAR
-Dime qué pantallas cambiaste, qué cambió en cada una y qué otras se afectan, sin cambiarlas todavía. Después detente. No empieces Ahorro ni otra sección hasta que yo te la pida.
+AL TERMINAR CADA PARTE
+Trabaja en la misma pantalla y borra lo que reemplaces, sin páginas de correcciones ni versiones viejas. Actualiza los "Tócalo" y "Contexto". Dime qué cambió en cada pantalla, qué decidiste y qué otras se afectan. Detente ahí. No empieces Ahorro ni otra sección.
 ```

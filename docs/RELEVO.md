@@ -46,9 +46,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR en borrador, desde el 2026-12-24.
-- **Qué hace:** un prompt por cada pantalla que falta por dibujar, y los que ya existían puestos al día. Solo documentos: la app no cambia.
-- **Toca:** `docs/relevo/`, la sección 3 de este archivo y [METODO](METODO.md), sección 4.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, desde el 2026-12-24.
+- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
+- **Se espera:** que el usuario elija el estilo y los vaya pegando. De ahí en adelante se programa cada sección aprobada en su propio frente.
+- **Las imágenes** de cómo se ve hoy cada sección no van en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
 
 ---
 
@@ -56,18 +57,27 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
+**Primero el estilo, después lo demás.** Todo lo que se dibuje antes habría que dibujarlo otra vez. El estilo se está eligiendo en el PR 127, en su propio lienzo.
+
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
-| 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| 4 | Análisis, con las estadísticas de Avanzado | propuesta aprobada, sin pedir | [`estadisticas-avanzado.md`](relevo/estadisticas-avanzado.md) |
+| 1 | El lienzo al día: estilo elegido y correcciones | por pegar, espera el estilo | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
+| 3 | Ahorro: Fondo, Reservas, Metas e Inversión | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
+| 4 | Mis cuentas | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
+| 5 | Movimientos | por pegar, después del 1 | [`movimientos.md`](relevo/movimientos.md) |
+| 6 | Me deben | por pegar, después del 1 | [`me-deben.md`](relevo/me-deben.md) |
+| 7 | Calendario | por pegar, después del 1 | [`calendario.md`](relevo/calendario.md) |
+| 8 | Análisis, con las estadísticas de Avanzado | por pegar, después del 1 | [`analisis.md`](relevo/analisis.md) |
+| 9 | Ajustes | por pegar, después del 1 | [`ajustes.md`](relevo/ajustes.md) |
+| 10 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
 ## 4. Decidido en el chat y todavía sin ADR
 
 - **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
+- **2026-12-24, Claude Design dibuja y Claude Code programa.** Ya es regla en [METODO](METODO.md), sección 4.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
