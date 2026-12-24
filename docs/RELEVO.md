@@ -49,6 +49,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### El estilo nuevo, en la app (ASP.2, ADR 301)
+- **Rama:** `claude/project-thread-lug3ai`, PR en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:45 p. m.
+- **Qué es:** programar el [estilo aprobado](relevo/estilo/README.md) en el teléfono, con lo que [cambia](relevo/tres-disenos.md) en Inicio y Día a día. Trae los documentos del PR 127.
+- **Ya funciona:** nada visible todavía.
+- **Siguiente paso:** letra, colores y formas en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`) y Día a día (`modules/dominio/gastos/dia.js`).
+- **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
+
 ---
 
 ## 3. Claude Design
