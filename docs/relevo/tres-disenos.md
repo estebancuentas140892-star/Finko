@@ -38,7 +38,7 @@ Sale de [DISENO](../DISENO.md), de la página "Contexto" de "Finko · Rediseño"
 ```
 Trabaja en la propuesta de este lienzo: https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S
 Antes de cambiar algo, lee completa la página "Contexto", en Sistema Finko, del lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Si no puedes abrirla, dímelo y detente. Escríbeme en español sencillo.
+Si no puedes abrirla, dímelo y detente. Si algo de acá choca con ella, dímelo antes de dibujar. Escríbeme en español sencillo.
 
 QUÉ QUIERO
 Ver esta propuesta con los colores y las piezas de Finko. Se queda lo limpio: la letra, las cifras grandes, la barra de abajo y lo fácil de leer. Cambia Inicio y Día a día en las mismas pantallas y borra lo que reemplaces. No cambies textos, cifras, el orden ni lo que ve cada nivel.
@@ -77,5 +77,5 @@ CÓMO REVISAR
 Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Todo texto sobre un degradado con contraste mínimo de 4,5 a 1. Las sumas cuadran en las dos pantallas.
 
 AL TERMINAR
-Actualiza "Comparar" con el Inicio de hoy y el nuevo, lado a lado. Dime en pocas líneas qué cambiaste. Si algo choca con "Contexto", dímelo antes de dibujar. Detente ahí: no empieces otra sección.
+Actualiza "Comparar" con el Inicio de hoy y el nuevo, lado a lado. Dime en pocas líneas qué cambiaste. Detente ahí: no empieces otra sección.
 ```
