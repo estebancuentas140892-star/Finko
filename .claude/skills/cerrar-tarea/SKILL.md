@@ -49,7 +49,7 @@ Formato, tipos y reglas del mensaje: `CONTRIBUTING.md` sección "Commits". Acá 
 
 ## 3. Capturas de lo aprobado
 
-Si cambió una pantalla aprobada: `pnpm capturas` (rehace `docs/capturas/`), mirarlas y subirlas en el mismo PR. Si una sección estrena su diseño, pasa a `APROBADAS` en `scripts/capturas.mjs` y cambia de lista en `docs/OBJETIVO.md` sección 5.
+Si cambió una pantalla aprobada: `pnpm capturas` (rehace `docs/capturas/`), mirarlas y subirlas en el mismo PR. Si una sección estrena su diseño, pasa a `APROBADAS` en `scripts/capturas.mjs` y cambia de lista en `docs/OBJETIVO.md` sección 5. Igual su imagen `hoy-*`: queda solo la nueva.
 
 ---
 

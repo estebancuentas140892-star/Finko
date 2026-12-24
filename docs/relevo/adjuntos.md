@@ -13,7 +13,7 @@ ANTES DE DIBUJAR
 - Lee completa la página "Contexto", en Sistema Finko, y revisa el detalle de un gasto en Día a día, con "Factura" y "Con factura", el de una deuda, con "Extracto", el de una cuenta y la hoja del escáner con "Tus documentos".
 - Lo dibujado y aprobado manda: mismo estilo, componentes, textos y datos de las personas de ejemplo.
 - Si no puedes editar este lienzo, dímelo y detente.
-Trabaja en las mismas pantallas y borra lo que se reemplaza.
+Trabaja en las mismas pantallas y borra lo que se reemplaza. Usa la plantilla de "Contexto": los pasos van en su propia página, junto a Día a día, en claro y oscuro, con máximo cinco teléfonos por fila.
 
 QUÉ SE QUIERE Y PARA QUÉ
 Guardar la foto o el documento de un gasto, una deuda o una cuenta, para tenerlo a mano cuando se necesite: la factura de la nevera por la garantía, el contrato y el pagaré de un préstamo, el certificado del banco. Finko ya guarda los recibos que escanea al registrar; esto es lo mismo, pero desde el gasto, la deuda o la cuenta, y sin leerlos.
@@ -49,5 +49,5 @@ Un gasto sin documentos, adjuntar una foto, el gasto con dos documentos (una fot
 AL TERMINAR
 - Revisa claro y oscuro, 320, 360, 393 y 430 px, letra al 130 % y nombres de archivo largos. Ninguna palabra se parte.
 - Actualiza las versiones para tocar y "Contexto".
-- Dime qué decidiste, qué choca y qué otras pantallas se afectan, sin cambiarlas. Detente y espera mi visto bueno. No empieces otra sección.
+- Dime qué decidiste, qué choca y una lista numerada con lo que cambia en las demás ventanas y lo que se repite en otra. Detente ahí. Si escribo "sigue", apruebo todo: aplícalo en cada una y borra lo anterior. No empieces otra sección.
 ```

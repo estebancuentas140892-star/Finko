@@ -54,7 +54,7 @@ El + no lo ofrece, pero lo entiende. Lo que cambia es que ya no supone que algo 
 
 ## Lo que se aparta del lienzo
 
-El lienzo aprobado dibuja "Pagar" y "Abonar" primero en el + de Fijos y Deudas, y el + de un detalle con la cuota puesta. Se corrige en el siguiente pedido ([correcciones](../relevo/correcciones-del-lienzo.md), punto 10).
+El lienzo aprobado dibuja "Pagar" y "Abonar" primero en el + de Fijos y Deudas, y el + de un detalle con la cuota puesta. Se corrige en el siguiente pedido ([correcciones](../relevo/correcciones-del-lienzo.md), "El + solo registra").
 
 ## Alternativas rechazadas
 

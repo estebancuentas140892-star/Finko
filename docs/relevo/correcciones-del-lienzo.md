@@ -1,66 +1,147 @@
-# Pedido a Claude Design: correcciones del lienzo
+# Pedido a Claude Design: el lienzo ordenado como la app, con el estilo aprobado y las correcciones
 
-> Revisado: 2026-12-24. **Estado: en espera.** Se pega cuando quede aprobada la [tarjeta de crédito](tarjeta-de-credito.md).
+> Revisado: 2026-12-24. **Estado: por pegar, es el que sigue.** Se pega en el mismo chat donde el usuario ya trabaja con Claude Design, en vez de escribir "sigue".
+> **Se pega con** las ocho imágenes `hoy-1` a `hoy-7` y `hoy-12` (la app de hoy en los tres niveles, con los mismos datos inventados del lienzo).
+> **Qué va hecho:** la primera parte del texto anterior. Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado (revisado el 2026-12-24, 1:50 p. m., cuando el usuario avisó que Claude Design terminó). Este texto lo reemplaza: ordena las ventanas, pone la plantilla de cuatro filas y lleva solo lo que falta.
+> **La plantilla:** el usuario pidió claro y oscuro, cada tamaño, los tres niveles y la app de hoy, sin una fila interminable de diseños. Por eso cada teléfono sale una sola vez y las columnas son siempre los niveles.
+> **El estilo:** qué se aprobó y sus valores están en [`tres-disenos.md`](tres-disenos.md) y [`estilo/`](estilo/README.md).
+> **Al pegarlo se acepta una propuesta:** en el + de Día a día, "Lo que más anotas" va antes de "¿Con qué pagaste?". Esa lista ya existe en el lienzo y en la app (`loQueMasAnotas()`): es la idea de "Lo de siempre", y no se dibuja otra vez con otro nombre. "Apunte rápido" no la lleva: el usuario ya lo aprobó así, y es para lo inesperado.
 
 ```
 Trabaja en el lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-
-Antes de cambiar algo, lee completa la página "Contexto" (en Sistema Finko). Esas reglas mandan.
+Este texto está completo y reemplaza los pedidos anteriores de estilo y de correcciones. Sistema Finko e Inicio ya quedaron en el estilo aprobado: no los dibujes otra vez, solo acomódalos como pido aquí.
+Antes de cambiar algo, lee completa la página "Contexto", en Sistema Finko. Escríbeme en español sencillo.
+Si no puedes editar ese lienzo o ver las imágenes adjuntas, dímelo y detente.
 
 QUÉ QUIERO
-El + según la sección y "Apunte rápido" ya están dibujados en la página Registrar y publicados en la app. No los rehagas. Corrige en la misma pantalla lo que sigue y borra lo que reemplaces. No crees páginas de correcciones ni versiones nuevas.
+Abrir una ventana y entenderla de una mirada: cómo está hoy, cómo quedaría, en claro y oscuro, en los tres niveles y en cada tamaño. Todo organizado igual, sin una fila interminable de diseños, sin versiones viejas y sin nada repetido.
 
-QUÉ CORREGIR
+1. LAS VENTANAS, EN EL ORDEN DE LA APP
+Cada ventana es una página del lienzo, con su número:
+1. Primera impresión (hoy "Primer uso")
+2. Inicio
+3. Registrar
+4. Día a día
+5. Fijos
+6. Deudas
+7. Límites
+8. Fondo
+9. Reservas
+10. Metas
+11. Inversión
+12. Más y el buscador (hoy "Ubicarse")
+13. Mis cuentas
+14. Movimientos
+15. Me deben
+16. Calendario
+17. Análisis
+18. Ajustes
+Sistema Finko va al final, sin número, con "Contexto" de primero.
+Las ventanas 8 a 11 y 13 a 18 no las crees todavía: cada una llega con su propio pedido y toma su lugar.
 
-1. Quita "te avisamos" y "Finko te avisa". La regla es "Lo verás en Inicio". Al menos está en:
-   - Fijos, Pantalla principal: "Te avisamos el viernes, un día antes".
-   - Fijos, Crear, cambiar y pausar: tres veces, al pausar un pago y en la ayuda.
-   - Deudas, Agregar, corregir y cambiar de lugar: "Te avisamos antes de cada cuota", dos veces.
-   - Inicio, Resolver lo pendiente: "Te avisamos el viernes".
-   - Inicio, Finko te aconseja, tu fondo, tu semana y volver: tres veces.
-   - Límites, Casos especiales: "Finko te avisa cuando te acerques".
-   - Las pantallas "Tócalo".
-   Búscalo en todo el lienzo. En una pausa, di que no se suma ni sale en Inicio.
+2. LA PLANTILLA: CUATRO FILAS, SIEMPRE LAS MISMAS
+Cada fila lleva a la izquierda un título corto. Las columnas son Principiante, Intermedio y Avanzado, y no cambian de una fila a otra.
+Fila 1. Hoy: la imagen adjunta de esa ventana, tal cual. Es la app de hoy y su número es el de la ventana. No la dibujes.
+Fila 2. Con el cambio, tema claro: los tres niveles, cada uno debajo de su par de hoy y con los mismos datos. A la derecha, de tres a cinco renglones cortos: qué cambia y qué gana la persona.
+Fila 3. Con el cambio, tema oscuro: los mismos tres, debajo de su par claro.
+Fila 4. Tamaños: 320, 360, 393 y 430 px, en tema claro y en el nivel que más datos muestra.
+- Cada teléfono sale una sola vez. Nada queda suelto fuera de las filas.
+- Los tamaños no se repiten por nivel ni por tema. Revisa tú esas combinaciones y dibuja aparte solo la que se vea mal, hasta corregirla.
+- Si una ventana no cambia con el nivel, las columnas son sus pantallas, en el orden en que se usan, como en las imágenes de Primera impresión y de Registrar.
 
-2. Color de Límites. En la app, Límites ya lleva arriba su propio amarillo, no el color de Gastos. En claro, degradado de #6b600a a #443c04; en oscuro, de #554c08 a #312b03. La raya de la pestaña y la barra de la portada van en #f5dd4b. Cambia todas las pantallas de Límites y donde Límites salga en Registrar. Actualiza también "Piezas de Límites" y "Un color para cada parte", que todavía dice "Límites lleva arriba el color de Gastos".
+3. LO QUE SE ABRE AL TOCAR VA EN SU PROPIA PÁGINA
+Justo después de su ventana y con su número:
+- 2.1 Inicio, para tocar: los "Tócalo" de esa ventana, en una fila.
+- 2.2 en adelante: una página por acción, como pagar o abonar. Las columnas son los pasos, hasta ver el resultado y su "Deshacer". Dos filas: tema claro y, debajo, tema oscuro.
+- La última: Casos especiales, con las mismas dos filas. Ahí van la sección vacía, las otras personas, los montos ocultos, el error, los textos largos y cortos y la letra al 130 %.
+Máximo cinco teléfonos por fila. Si hay más, une los que se parecen o ábreles su página.
+Los colores con su valor, las medidas, las piezas, los movimientos y las listas de revisión van solo en Sistema Finko, una vez.
 
-3. El botón de una sección vacía abre el + de esa sección. En Límites, "Poner mi primer límite" abre directo el formulario y no "¿Cuál es tu límite?". Corrígelo y muestra también qué abre el botón en Día a día, Fijos y Deudas cuando están vacías.
+4. UNA SOLA VERSIÓN DE CADA COSA
+- De cada pantalla hay una sola imagen por ventana, nivel, tema y tamaño. La nueva reemplaza a la anterior; nunca queda al lado.
+- Mientras no la apruebe, la ventana nueva lleva el rótulo "Por aprobar" y lo ya aprobado se queda. Cuando escribo "sigue", borras lo anterior y quitas el rótulo.
+- La única pareja es "Hoy" y "Con el cambio". Cuando te diga que una ventana ya está en la app, borra su fila "Hoy". Si después cambia algo ahí, te paso la imagen nueva.
 
-4. Un solo nombre para lo que no tiene nombre: "Sin nombre". En "Registrar, Casos especiales" y en "Lo que Finko entiende" todavía dice "Gasto sin nombre", y en "Corregir, fijos y dólares", "Ingreso sin nombre".
+5. CUANDO UN CAMBIO TOCA OTRA VENTANA
+- Al terminar cada ventana, escríbeme una lista numerada y corta: qué cambia en las demás por lo que hicimos aquí, y qué información se repite en otra, cuál quitarías y por qué.
+- Si escribo "sigue", apruebo la ventana y la lista. Si un número no me gusta, te lo digo.
+- Primero aplicas la lista en cada ventana que ya está en el estilo nuevo: borras lo que había y dejas solo lo nuevo. Si a una no le ha llegado su turno, anótalo en "Contexto", en "Cambios por aplicar", y hazlo cuando le toque. Al aplicarlo, sale de ahí.
+- Después haces la ventana que sigue.
+- Cada dato vive en una sola ventana. Inicio lo resume en un renglón y lleva a donde vive.
+- Si tienes una idea que cambie cómo funciona algo, propónmela antes de dibujarla.
 
-5. En la primera vez de Día a día dice "o llénalo a mano", pero nada en esa pantalla se llama así. Haz que se entienda qué tocar, sin sumar un paso.
+6. EN QUÉ ORDEN
+Haz solo la primera parte y detente. Cuando te escriba "sigue", haces la siguiente.
+Parte 1. Pon a todas las páginas su número y su orden, actualiza "Contexto" y acomoda Inicio en la plantilla, con lo que ya dibujaste. Es la muestra de cómo van a quedar las demás. Hoy Inicio es una sola página con 15 tableros, uno debajo de otro. Quedan así:
+- 2 Inicio: las cuatro filas.
+- 2.1 Inicio, para tocar: los tres "Tócalo".
+- 2.2 Resolver lo pendiente: pagar, deshacer y "Ver opciones" cuando no alcanza.
+- 2.3 Finko te aconseja: el consejo, "Ver por qué" y guardar en el fondo.
+- 2.4 Tu semana y volver después de unos días.
+- 2.5 Casos especiales, con los textos largos y la letra al 130 %.
+- "Colores y tamaños" pasa a Sistema Finko, sin repetir lo que ya está allá.
+Parte 2. Primera impresión.
+Parte 3. Registrar.
+Parte 4. Día a día.
+Parte 5. Fijos.
+Parte 6. Deudas.
+Parte 7. Límites.
+Parte 8. Más y el buscador.
+Todas en el estilo aprobado, el de Inicio y el de la página "Niveles" de "Finko · Tres diseños": https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S (no cambies ese lienzo). Cada una con el color y el degradado de su sección. Día a día se copia de ahí, con su orden y sus textos. En las demás, la forma de usarlas, los textos y las cifras no cambian, salvo lo que pido abajo.
 
-6. En 320 px, los días del calendario miden 39 de ancho y la regla es 44. Siete días de 44 suman 308 y caben. Corrígelo en Registrar, Día a día, Fijos y Deudas.
+7. EN "CONTEXTO"
+- Punto 12: cámbialo por los puntos 1 a 5 de este mensaje. Ya no vale "sin cambiarlas todavía".
+- Agrega la lista "Cambios por aplicar".
+- "Primer uso" y "Ubicarse" pasan a llamarse "Primera impresión" y "Más y el buscador", también en el punto 13.
 
-7. Pon al día las páginas de Sistema Finko que describen el + anterior:
-   - "Los avisos viven en Inicio": dice que en todas las secciones se puede escribir, hablar, usar foto y pegar mensajes. Ahora solo salen las formas que sirven en cada una.
-   - "El mapa de Finko": Registrar todavía dice "Contarle a Finko o llenar a mano".
-   - "Ejemplos que cambian": la fila de Inicio debe llevar los ejemplos de "Apunte rápido".
+8. QUÉ CORREGIR, CADA COSA EN SU VENTANA
 
-8. "La regla del dinero" y "Color" no coinciden con la app:
-   - "Guardado" es solo el fondo de emergencia. Quita "reservas y metas": ese dinero ya salió de la cuenta, como dice "Contexto".
-   - La portada de Fondo en claro va de #1d6e42 a #0c3d22. El #1f7345 dibujado se lee peor con la letra blanca encima.
+En todas
+- Quita "te avisamos" y "Finko te avisa". La regla es "Lo verás en Inicio". Faltan Fijos, Deudas, Límites y sus "Tócalo". Al pausar un pago, di que no se suma ni sale en Inicio.
+- En 320 px los días del calendario deben medir 44 de ancho. Siete de 44 suman 308 y caben.
+- Lo que no tiene nombre se llama siempre "Sin nombre". Todavía dice "Gasto sin nombre" e "Ingreso sin nombre" en Registrar.
+- "Hoy" y "Con el cambio" llevan las mismas cifras. En las deudas de Laura vale lo que calcula la app: le quedan cerca de 17 cuotas de Davivienda. Si sigue igual, pagaría $762.000 en intereses y termina en abril de 2028. Con la avalancha y $100.000 más al mes pagaría $559.000, termina en noviembre de 2027, 5 meses antes, y ahorra cerca de $203.000. La bola de nieve paga $597.000: la avalancha ahorra $38.000 más.
 
-9. Actualiza "Contexto":
-   - Punto 8: el fondo cuenta en el disponible solo si está a la mano. Si hay que ir al banco o esperar una fecha, va aparte.
-   - Punto 12: suma "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá".
-   - Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
-   - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
+En Inicio, solo las cifras del consejo
+- "Podrías ahorrar cerca de $220.000" es $203.000. Después de pagar la cuota de Davivienda, $192.000 es $175.000.
+- En "Ver por qué": "Si sigues igual", $762.000 y abril de 2028. Con la avalancha, $559.000 y noviembre de 2027.
+- Cámbialas en claro, en oscuro, en los tamaños y en los "Tócalo".
 
-10. El + solo registra. Regla nueva, súmala a "Contexto" con estas palabras:
-   "Inicio alerta de lo importante. Cada sección y apartado guarda el historial de lo que se hizo ahí, y ahí se paga, se abona, se aporta y se corrige. El + llena los datos de un registro nuevo, a mano, por voz o con el lector. El + no ofrece pagar."
-   Corrige en Registrar:
-   - Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
-   - Deudas: quita "Abonar" y la lista de deudas. Queda "¿A quién le debes?". La segunda forma dice "Foto o PDF".
-   - Dentro de una deuda o de un pago fijo: el + es el de su sección, sin nada elegido.
-   - Metas, Reservas y Me deben: abren directo lo nuevo. Quita "Dinero para una meta", "Dinero para una reserva" y "Me pagaron".
-   - Fondo queda igual, con "Guardar" y "Sacar".
-   - Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
-   En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
+En Registrar: el + solo registra
+- Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
+- Deudas: quita "Abonar" y la lista de deudas. Queda "¿A quién le debes?". La segunda forma dice "Foto o PDF".
+- Dentro de una deuda o de un pago fijo, el + es el de su sección, sin nada elegido.
+- Metas, Reservas y Me deben abren directo lo nuevo. Quita "Dinero para una meta", "Dinero para una reserva" y "Me pagaron".
+- Fondo queda igual, con "Guardar" y "Sacar".
+- Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
+- En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
+- Interés de una deuda con una entidad: su hoja lleva "Al mes", ya marcada, y "Al año", como ya está en Deudas al corregir. Hay extractos que lo dicen al año (E.A.).
 
-CÓMO REVISAR
-Mira cada pantalla que cambies en claro y oscuro, en 320, 360, 393 y 430, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren. Prueba de nuevo los "Tócalo" y actualiza las listas de revisión.
+En Registrar: "Lo que más anotas"
+Ya está en el + de Día a día: hasta tres gastos que la persona repite, y un toque llena qué fue, cuánto, con qué pagó y la fecha de hoy. Ella revisa y guarda.
+- Ponla antes de "¿Con qué pagaste?", porque ese toque ya trae la cuenta. Que se vea sin bajar la hoja, también en 360 px.
+- Solo registra: no lleva pagos fijos ni deudas.
+- Si todavía no repite nada, no aparece.
+- "Apunte rápido" queda como está, sin esta lista.
 
-AL TERMINAR
-Dime qué pantallas cambiaste, qué cambió en cada una y qué otras se afectan, sin cambiarlas todavía. Después detente. No empieces Ahorro ni otra sección hasta que yo te la pida.
+En Día a día
+Usa el orden y los textos de "Propuesta" y "Niveles" en todas sus páginas.
+- Mercado lleva "Quedan $301.100 de tu límite" y su barra. En Principiante dice "Es donde más se te va", sin barra.
+- En Avanzado falta: Mercado también lleva lo que queda del límite y su barra, junto al "47 %" y "2 gastos".
+- El que se pasó dice cuánto: "Te pasaste $36.000".
+- Las semanas anteriores van sin barritas, y "Ver todo en Movimientos" es un renglón.
+- Con los montos ocultos, la barra del límite tampoco se ve.
+
+En Registrar y en Límites: el límite sugerido
+Lo ya gastado queda por debajo del 80 % de lo que se sugiere, para que ninguno nazca en "Cerca de su límite". Ropa ($189.900 gastados): cambia $200.000 y $210.000 por $240.000. Mercado de Marta ($112.300 gastados): cambia $130.000 por $145.000.
+
+En las secciones vacías
+- El botón abre el + de esa sección. En Límites, "Poner mi primer límite" abre "¿Cuál es tu límite?", no el formulario. Muestra también qué abre en Día a día, Fijos y Deudas.
+- En la primera vez de Día a día dice "o llénalo a mano" y nada en esa pantalla se llama así. Haz que se entienda qué tocar, sin sumar un paso.
+
+9. CÓMO REVISAR
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren en todas las ventanas.
+
+10. AL TERMINAR CADA VENTANA
+Actualiza sus "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué cambió, qué decidiste y la lista numerada de lo que toca en las demás. Detente ahí.
 ```
