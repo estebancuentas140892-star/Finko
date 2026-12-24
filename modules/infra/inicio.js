@@ -32,18 +32,27 @@ const _DIAS_CERCA = 7;
 const _dia = iso => Math.round(Date.UTC(...iso.slice(0, 10).split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0))) / 86_400_000);
 const _iso = dia => new Date(dia * 86_400_000).toISOString().slice(0, 10);
 
-/** Los días de cobro que ya tienen su ingreso anotado: cada anotado cubre el más cercano que siga libre. */
-function _yaLlegaron(i, puntuales, cobros) {
-  const cubiertos = new Set();
+/**
+ * Los días de cobro que ya tienen su ingreso anotado. Cada anotado va con el
+ * más cercano; si ese ya tenía uno, el que entró después es el siguiente, que
+ * se adelantó. Nunca corre más de un cobro: uno de más en marzo no tapa el de hoy.
+ */
+function _yaLlegaron(i, puntuales, cobros, desde) {
   const parecido = p => Math.abs(Number(p.monto) - i.monto) <= i.monto * TOLERANCIA_INGRESO_PARECIDO;
   const suyos = puntuales.filter(p => /^\d{4}-\d{2}-\d{2}/.test(p?.fecha ?? '') && (p.ingresoId ? p.ingresoId === i.id : parecido(p)))
-    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+    .map(p => ({ dia: _dia(p.fecha), suyo: Boolean(p.ingresoId) }))
+    .filter(p => p.dia >= desde)
+    .sort((a, b) => a.dia - b.dia);
+  const llegaron = new Set();
+  const conUno = new Set();
   for (const p of suyos) {
-    const lejos = c => Math.abs(c - _dia(p.fecha));
-    const [cerca] = cobros.filter(c => !cubiertos.has(c)).sort((a, b) => lejos(a) - lejos(b) || a - b);
-    if (cerca !== undefined && (p.ingresoId || lejos(cerca) <= _DIAS_CERCA)) cubiertos.add(cerca);
+    const lejos = c => Math.abs(c - p.dia);
+    let k = cobros.reduce((mejor, c, n) => (lejos(c) < lejos(cobros[mejor]) ? n : mejor), 0);
+    if (conUno.has(k) && p.dia > cobros[k]) k += 1;
+    else conUno.add(k);
+    if (cobros[k] !== undefined && (p.suyo || lejos(cobros[k]) <= _DIAS_CERCA)) llegaron.add(cobros[k]);
   }
-  return cubiertos;
+  return llegaron;
 }
 
 /**
@@ -61,8 +70,8 @@ export function ingresosPorLlegar({ ingresos, ingresosPuntuales, hoyISO, dias })
     .filter(i => i?.id && i.activo !== false && Number(i.monto) > 0 && FRECUENCIAS_DATABLES.includes(i.frecuencia))
     .flatMap((i) => {
       // Desde un año atrás: lo anotado en su día se queda con ese cobro, no con el que viene.
-      const cobros = ocurrenciasEnRango(i, _iso(hoy - 366), _iso(hoy + dias)).map(_dia);
-      const llegaron = _yaLlegaron({ id: i.id, monto: Number(i.monto) }, ingresosPuntuales ?? [], cobros);
+      const cobros = ocurrenciasEnRango(i, _iso(hoy - 400), _iso(hoy + dias)).map(_dia);
+      const llegaron = _yaLlegaron({ id: i.id, monto: Number(i.monto) }, ingresosPuntuales ?? [], cobros, hoy - 366);
       return cobros.filter(c => c >= hoy && !llegaron.has(c)).map(c => ({ monto: Number(i.monto), dias: c - hoy }));
     })
     .sort((a, b) => a.dias - b.dias);

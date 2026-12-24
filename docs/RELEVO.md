@@ -50,9 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### BUG-041: "Te faltan" cuenta el ingreso que llega antes (ADR 302, cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR en borrador, desde el 2026-12-24.
-- **Qué hace:** Inicio deja de decir "Te faltan" si un ingreso anotado llega antes del pago. "Puedes gastar" sigue contando solo el dinero que ya tienes.
-- **Toca:** `inicio.js` y `estado-obligacion.js` (`modules/infra/`) y lo que lee esa cuenta. Solo el cálculo y la frase: el aspecto va en el PR 134.
+- **Rama:** `claude/project-thread-8qjcbd`, [PR 135](https://github.com/estebancuentas140892-star/Finko/pull/135). Última subida: 2026-12-24, 1:58 p. m.
+- **Ya funciona:** terminado y probado en los tres niveles. SW v1078.
+- **Siguiente paso:** que Esteban decida si se publica. Al unirlo, el PR 134 lo trae a su rama.
 
 ---
 

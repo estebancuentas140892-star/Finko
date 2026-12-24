@@ -76,6 +76,24 @@ describe('ingresosPorLlegar() (ADR 302 D3)', () => {
     expect(llegan([sueldo], [anotado('2026-12-22', { ingresoId: 'Otro' })])).toHaveLength(1);
   });
 
+  it('años de sueldos anotados, o uno de más hace meses, no tapan el que viene', () => {
+    const meses = Array.from({ length: 30 }, (_, k) => { const d = new Date(Date.UTC(2026, 10 - k, 28)); return { id: `p${k}`, fecha: d.toISOString().slice(0, 10), monto: 2_000_000, ingresoId: 'Sueldo' }; });
+    expect(llegan([sueldo], meses)).toEqual([[8, 2_000_000]]);
+    expect(llegan([sueldo], [...meses, { id: 'x', fecha: '2026-06-29', monto: 900_000, ingresoId: 'Sueldo' }, { id: 'y', fecha: '2026-03-31', monto: 900_000, ingresoId: 'Sueldo' }])).toEqual([[8, 2_000_000]]);
+    // La prima de cada año, anotada un día después.
+    const prima = ingreso('Prima', 28, 1_000_000, { frecuencia: 'Anual', fechaCreacion: '2024-12-01T10:00:00.000Z' });
+    const cadaAnio = ['2024-12-29', '2025-12-29'].map((fecha, k) => ({ id: `a${k}`, fecha, monto: 1_000_000, ingresoId: 'Prima' }));
+    expect(llegan([prima], cadaAnio)).toEqual([[6, 1_000_000]]);
+  });
+
+  it('la quincena del 30 que pagan el 22 cuenta como la del 30', () => {
+    const quincena = ingreso('Quincena', 15, 1_000_000, { frecuencia: 'Quincenal' });
+    const anotado = fecha => ({ id: fecha, fecha, monto: 1_000_000, ingresoId: 'Quincena' });
+    expect(llegan([quincena], [anotado('2026-12-15')])).toEqual([[8, 1_000_000]]);
+    expect(llegan([quincena], [anotado('2026-12-15'), anotado('2026-12-22')])).toEqual([]);
+    expect(llegan([quincena], [anotado('2026-12-14'), anotado('2026-12-15')])).toHaveLength(1);
+  });
+
   it('anotado sin decir de cuál es: cuenta si se parece y cae cerca', () => {
     const suelto = (fecha, monto) => ({ id: 'p', fecha, monto, ingresoId: null });
     expect(llegan([ingreso('Sueldo', 25, 2_000_000)], [suelto('2026-12-21', 1_950_000)])).toEqual([]);

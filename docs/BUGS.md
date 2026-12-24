@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de contar pagos y tarjetas).
+> Revisado: 2026-12-24 (siete abiertos: tres de anotar, dos de Inversión, uno de Análisis y uno del plan de deudas).
 
 **Para qué sirve este archivo**
 
@@ -39,16 +39,6 @@
 ## Pendientes
 
 Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Ninguno tiene dueño: Esteban elige cuáles se hacen y en qué orden.
-
-### BUG-041 - "Te faltan" en Inicio no cuenta el ingreso que llega antes del pago
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : Ingreso quincenal el 15 y el 30, hoy día 10: Inicio dice "Te faltan $74.500 para tus pagos hasta el 31" y Calendario "Te queda en diciembre $1.656.200".
-- Causa     : la cuenta suma los pagos hasta fin de mes y ningún ingreso. Corregirlo cambia los ADR 230, 270 y 286: necesita ADR.
-- Archivo   : `modules/infra/estado-obligacion.js`, `modules/infra/inicio.js`
-- Función   : `cuantoPuedesGastar()`
-- Líneas    : 269
-- Secciones : Inicio, Calendario, Anotar
 
 ### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
 - Estado    : pendiente

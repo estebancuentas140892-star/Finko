@@ -1,6 +1,6 @@
 # Ficha de contexto: Finko te aconseja
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 > El consejo de Inicio en el celular ([ADR 286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)).
 >
@@ -35,5 +35,6 @@
 
 **Cambios realizados**
 
+- 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes; lo que sobra, no.
 - 2026-12-23 INI.13: avances seguidos y límite que se acerca. Leen los avisos del motor que también usa "Ten cuidado".
 - 2026-12-23 CON.1 (ADR 286): la tarjeta, sus ocho consejos y sus hojas.

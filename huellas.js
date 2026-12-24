@@ -90,7 +90,7 @@ self.HUELLAS = {
   './modules/infra/avisos.js': '7e07c70ce17d',
   './modules/infra/estado-obligacion.js': '631d0b285f84',
   './modules/infra/festivos.js': '41b60b92cfb6',
-  './modules/infra/inicio.js': '01d078ac6db5',
+  './modules/infra/inicio.js': 'fb05df5fb3a0',
   './modules/infra/partes.js': '82febead244e',
   './modules/infra/buscar.js': '62985a6fffd9',
   './modules/infra/ejemplos.js': '4049f1e59a80',
