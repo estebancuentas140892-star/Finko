@@ -317,12 +317,13 @@ function _pintar(html, { foco = true } = {}) {
 
 /**
  * Los documentos guardados, sin los que quedaron sueltos (LEC.5b): los de un
- * gasto que ya no existe se borran aquí, con la base ya abierta, y no al
- * abrir Finko. Así un gasto deshecho a tiempo no pierde su documento.
+ * gasto, una deuda o una cuenta que ya no existe (MEJ.7) se borran aquí, con
+ * la base ya abierta, y no al abrir Finko. Así lo deshecho a tiempo no pierde
+ * su documento.
  */
 async function _listar() {
   const fichas = await listarAdjuntos();
-  const sueltas = new Set(fichasSueltas(fichas, S.gastos));
+  const sueltas = new Set(fichasSueltas(fichas, { gastos: S.gastos, compromisos: S.compromisos, cuentas: S.cuentas }));
   for (const id of sueltas) {
     try {
       await borrarAdjunto(id);
