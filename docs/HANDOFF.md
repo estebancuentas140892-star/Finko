@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: Nu y Nubank son el mismo banco (BUG-058). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: el contexto se carga solo (ADR 300). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,23 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8633/8633 (2026-12-24) |
-| Tests E2E | 1.248/1.248 (2026-12-24, SW v1076). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8662/8662 (2026-12-24) |
+| Tests E2E | 1.251/1.251 (2026-12-24, SW v1077). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **9** (BUG-041, 044, 046, 047, 051, 052, 057, 059 y 060). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **8** (BUG-041, 044, 046, 047, 051, 052, 057 y 060). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El contexto se carga solo - 2026-12-24**
+Qué buscamos, capturas de lo aprobado y avances guardados ([ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md)). La app no cambia.
+
+**El banco con que se paga no es el fijo - 2026-12-24**
+"Mercado con Bancolombia" ya no paga el "Seguro Bancolombia" (BUG-059, 061 y 062). SW v1077.
 
 **Nu y Nubank son el mismo banco - 2026-12-24**
 Pagar, deber y comprar con "la Nu" encuentran su tarjeta (BUG-058). SW v1076.
@@ -37,12 +43,6 @@ Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin p
 
 **Deber, pagar y comprar con la tarjeta - 2026-12-24**
 Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1074.
-
-**El total de cada fin de mes - 2026-12-24**
-Se guarda sin mostrarse, para la gráfica de Avanzado ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). SW v1073.
-
-**Pagar en otra moneda, desde Intermedio - 2026-12-24**
-En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1072.
 
 ---
 

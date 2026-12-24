@@ -168,6 +168,7 @@ pnpm run hooks:on
 1. `scripts/necesita-e2e.js` decide si el cambio obliga a correr E2E: solo si toca `index.html`, `modules/`, `styles/` o `service-worker.js`.
 2. `pnpm run test:e2e`, al salir en verde, corre `scripts/e2e-sello.js`, que guarda en `.e2e-sello.json` la huella del código aprobado.
 3. `.githooks/pre-commit` compara esa huella con la actual y bloquea si no coinciden o si falta el sello.
+4. `FK_AVANCE=1` deja pasar un commit `wip` sin sello, nunca en `main`. El commit normal que siga lo pide ([ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md) D4).
 
 **Decisiones de diseño**
 

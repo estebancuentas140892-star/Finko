@@ -292,3 +292,43 @@ describe('entender: Nu y Nubank son el mismo banco (BUG-058)', () => {
     expect(uno('Debo 2 millones de la tarjeta Nu', { tarjetas: [], deudas: [] })).toMatchObject({ tipo: 'deudas', deTipo: 'deuda-entidad', nombre: 'Nubank', categoria: 'Tarjeta de crédito' });
   });
 });
+
+describe('entender: el banco con que se pagó no es el fijo que se pagó (BUG-059)', () => {
+  const fijo = label => ({ id: label, label, monto: 50000, pendiente: true, marca: null, categoria: null });
+  const con = (...nombres) => ({ fijos: nombres.map(fijo), deudas: [], cuentaDeSiempre: () => null });
+
+  it.each([
+    ['Mercado 50 mil con Bancolombia', 'Seguro Bancolombia', 'b'], ['Mercado 50 mil, Bancolombia', 'Seguro Bancolombia', 'b'],
+    ['Pagué el mercado 50 mil con Bancolombia', 'Seguro Bancolombia', 'b'], ['Pagué el mercado 50 mil desde Bancolombia', 'Bancolombia', 'b'],
+    ['Mercado 50 mil con la tarjeta Bancolombia', 'Cuota de manejo Bancolombia', 'b'], ['Mercado 50 mil con Nequi', 'Cuota de manejo Nequi', 'n'],
+    ['Pagué el mercado 50 mil por Nequi', 'Cuota de manejo Nequi', 'n'], ['Mercado 50 mil en efectivo', 'Arriendo en efectivo', 'e'],
+    ['En efectivo pagué 50 mil de mercado', 'Arriendo en efectivo', 'e'],
+  ])('"%s" es un gasto, aunque "%s" esté en Fijos', (frase, nombre, cuentaId) => {
+    expect(uno(frase, con(nombre))).toMatchObject({ tipo: 'gasto', nombre: 'Mercado', monto: 50000, cuentaId });
+  });
+
+  it.each([
+    'Pagué el seguro 50 mil con Nequi', 'Pagué el seguro Bancolombia 50 mil', 'Pagué el seguro de Bancolombia 50 mil', 'Le pagué 50 mil a Bancolombia', 'Pagué Bancolombia 50 mil', 'Seguro Bancolombia 50 mil',
+  ])('"%s" sí paga el "Seguro Bancolombia"', (frase) => {
+    expect(uno(frase, con('Seguro Bancolombia', 'Arriendo'))).toMatchObject({ tipo: 'pago-fijo', fijoId: 'Seguro Bancolombia' });
+  });
+
+  it('entre dos parecidos, el banco dice cuál; sin él, se pregunta', () => {
+    const DOS = con('Cuota de manejo Bancolombia', 'Cuota de manejo Davivienda');
+    expect(uno('Pagué la cuota de manejo de Davivienda 20 mil', DOS)).toMatchObject({ tipo: 'pago-fijo', fijoId: 'Cuota de manejo Davivienda' });
+    expect(uno('Pagué la cuota de manejo 20 mil con Nequi', DOS)).toMatchObject({ tipo: 'pago-fijo', fijoId: null, cuales: DOS.fijos.map(f => f.id) });
+    const CARROS = ['Carro Davivienda', 'Carro Bancolombia'].map(label => ({ id: label, label }));
+    expect(uno('Pagué el carro 800 mil Bancolombia', { deudas: CARROS })).toMatchObject({ tipo: 'abono', deudaId: 'Carro Bancolombia' });
+  });
+
+  it('"con" gana a "de": el seguro de Bancolombia con Nequi sale de Nequi', () => {
+    expect(uno('Pagué el seguro de Bancolombia 50 mil con Nequi', con('Seguro Bancolombia'))).toMatchObject({ tipo: 'pago-fijo', cuentaId: 'n' });
+    expect(uno('Pagué el seguro de Bancolombia 50 mil con Nequi', con())).toMatchObject({ tipo: 'gasto', cuentaId: 'n' });
+    expect(uno('Seguro de Bancolombia, 50 mil cada mes con Nequi', con())).toMatchObject({ tipo: 'fijos', cuentaId: 'n' });
+    expect(uno('Me llegaron 200 mil a Nequi por Bancolombia', con())).toMatchObject({ tipo: 'ingreso', cuentaId: 'n' });
+  });
+
+  it('con quién se pagó sí lo nombra: "clases con Andrea"', () => {
+    expect(uno('Pagué las clases con Andrea 50 mil', con('Inglés Andrea'))).toMatchObject({ tipo: 'pago-fijo', fijoId: 'Inglés Andrea' });
+  });
+});

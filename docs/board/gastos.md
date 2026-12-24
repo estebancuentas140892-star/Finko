@@ -1,9 +1,9 @@
 # Tablero - Gastos (dominio `gastos`)
 
-> Revisado: 2026-12-20.
+> Revisado: 2026-12-24.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (dominio `gastos`). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
-> **Estado: cuatro tarjetas vivas, GAS.15 (las pantallas del lienzo "Gastos · Rediseño integral", [ADR 190](../DECISIONS/190-el-plan-de-deudas-del-lienzo.md)), GAS.8 (Gastos en el teléfono, cada cosa con su forma y su color), GAS.5 (lo que falta del pedido "Gastos día a día") y GAS.C2 (el arte que falta del comprobante), abajo.** GAS.20 (un papel para cada operación, [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md)) se cerró el 2026-12-01. GAS.14 (la revisión técnica y el motor de deudas, [ADR 189](../DECISIONS/189-revision-tecnica-de-gastos-y-motor-de-deudas.md)) se cerró el 2026-11-22. GAS.13 (la especificación integral, [ADR 188](../DECISIONS/188-gastos-especificacion-integral.md)) se cerró el 2026-11-21. GAS.12 (el pedido "Correcciones de cálculos y vencimientos", [ADR 187](../DECISIONS/187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) se cerró el 2026-11-20. GAS.11 (el pedido "Implementación y correcciones funcionales de Gastos", [ADR 186](../DECISIONS/186-movimientos-encuentra-y-hormiga-por-frecuencia.md)) se cerró el 2026-11-20. GAS.10 (Gastos móvil, cada lugar con una función, [ADR 185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md)) y GAS.9 (Gastos que cuadran, [ADR 183](../DECISIONS/183-gastos-que-cuadran.md)) se cerraron el 2026-11-19. GAS.7 (Gastos en cuatro pestañas, [ADR 179](../DECISIONS/179-gastos-en-cuatro-pestanas.md)) y GAS.6 (Videojuegos) se cerraron el 2026-11-18. GAS.2 completa (GAS.2a, GAS.2b y GAS.2c cerradas, 2026-08-10 y 2026-08-11). Historia en [`contexto/gastos.md`](../contexto/gastos.md) y el CHANGELOG; las decisiones de arquitectura que dejó, en el [ADR 060](../DECISIONS/060-lectura-cross-domain-de-solo-lectura.md) (lectura cross-domain) y el [ADR 062](../DECISIONS/062-toast-de-consecuencia-en-abono-y-aporte.md) (toast de consecuencia).
+> **Estado: tres tarjetas vivas, GAS.8 (Gastos en el teléfono, cada cosa con su forma y su color), GAS.5 (lo que falta del pedido "Gastos día a día") y GAS.C2 (el arte que falta del comprobante), abajo.** GAS.20 (un papel para cada operación, [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md)) se cerró el 2026-12-01. GAS.14 (la revisión técnica y el motor de deudas, [ADR 189](../DECISIONS/189-revision-tecnica-de-gastos-y-motor-de-deudas.md)) se cerró el 2026-11-22. GAS.13 (la especificación integral, [ADR 188](../DECISIONS/188-gastos-especificacion-integral.md)) se cerró el 2026-11-21. GAS.12 (el pedido "Correcciones de cálculos y vencimientos", [ADR 187](../DECISIONS/187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) se cerró el 2026-11-20. GAS.11 (el pedido "Implementación y correcciones funcionales de Gastos", [ADR 186](../DECISIONS/186-movimientos-encuentra-y-hormiga-por-frecuencia.md)) se cerró el 2026-11-20. GAS.10 (Gastos móvil, cada lugar con una función, [ADR 185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md)) y GAS.9 (Gastos que cuadran, [ADR 183](../DECISIONS/183-gastos-que-cuadran.md)) se cerraron el 2026-11-19. GAS.7 (Gastos en cuatro pestañas, [ADR 179](../DECISIONS/179-gastos-en-cuatro-pestanas.md)) y GAS.6 (Videojuegos) se cerraron el 2026-11-18. GAS.2 completa (GAS.2a, GAS.2b y GAS.2c cerradas, 2026-08-10 y 2026-08-11). Historia en [`contexto/gastos.md`](../contexto/gastos.md) y el CHANGELOG; las decisiones de arquitectura que dejó, en el [ADR 060](../DECISIONS/060-lectura-cross-domain-de-solo-lectura.md) (lectura cross-domain) y el [ADR 062](../DECISIONS/062-toast-de-consecuencia-en-abono-y-aporte.md) (toast de consecuencia).
 
 ---
 
@@ -15,17 +15,6 @@
 El detalle completo de las tres rebanadas (plan por pasos, tabla de prioridad del texto, casos de borde) vivió acá hasta el 2026-08-13 y se retiró al purgar tarjetas cerradas: está en `git log -- docs/board/gastos.md`.
 
 ---
-
-### GAS.15 - Las pantallas del lienzo "Gastos · Rediseño integral"
-- Prioridad  : alta
-- Estado     : cerrada (página 8, [ADR 190](../DECISIONS/190-el-plan-de-deudas-del-lienzo.md); 7, [ADR 191](../DECISIONS/191-las-deudas-del-lienzo.md); 6, [ADR 192](../DECISIONS/192-los-resumenes-del-lienzo.md); 3, [ADR 193](../DECISIONS/193-el-gasto-del-lienzo.md); 5, [ADR 194](../DECISIONS/194-el-historial-del-lienzo.md); 4, [ADR 195](../DECISIONS/195-los-fijos-del-lienzo.md); 9, [ADR 196](../DECISIONS/196-los-limites-del-lienzo.md))
-- Área       : code
-- Objetivo   : aplicar las pantallas del lienzo `https://claude.ai/artifact/M8EZZ5L2DrnxqzAZvZAwbJ` que GAS.13 no tenía (solo traía la página 12), una página por rebanada, con commit y push cada una.
-- Secciones  : Gastos (Día a día, Fijos, Deudas, Límites) e Historial
-- Depende de : nada
-- Modelo     : capacidad alta, esfuerzo alto
-
-Cerrada el 2026-11-22: las páginas del lienzo están en la app (GAS.13 y GAS.15a a 15k). La 10 (tema claro) y la 11 (pantallas pequeñas) se cumplen con las mismas pantallas.
 
 ### GAS.8 - Gastos en el teléfono: cada cosa con su forma y su color
 - Prioridad  : alta

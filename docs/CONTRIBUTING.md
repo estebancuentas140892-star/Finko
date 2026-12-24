@@ -10,7 +10,7 @@
 **Lo demás vive en otro lado**
 
 - Reglas de código y patrones técnicos: [`ARCHITECTURE.md`](ARCHITECTURE.md) y la sección 4 de [`/CLAUDE.md`](../CLAUDE.md).
-- Forma de trabajar: sección 2 de [`/CLAUDE.md`](../CLAUDE.md).
+- Forma de trabajar: [`METODO.md`](METODO.md).
 - Constantes legales del año: [`OPERACION.md`](OPERACION.md), runbook 2.
 - Pasos para cerrar una tarea: la skill `cerrar-tarea`.
 
@@ -22,7 +22,7 @@
 2. [`BOARD.md`](BOARD.md): la tarjeta en proceso, o la siguiente a elegir.
 3. La ficha de la sección en [`contexto/`](contexto/README.md) antes de tocarla.
 4. `pnpm test` en verde antes de tocar nada.
-5. Si la tarjeta toca CSS o tokens: [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+5. Si toca CSS o tokens: [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ---
 
@@ -41,6 +41,7 @@ Formato: `tipo(área): descripción corta en español`.
 | `chore` | Mantenimiento (deps, config) |
 | `perf` | Mejora de rendimiento |
 | `a11y` | Accesibilidad |
+| `wip` | Avance a medias, solo en la rama ([`METODO.md`](METODO.md), sección 8) |
 
 ```
 feat(gastos): agregar detector de gastos hormiga

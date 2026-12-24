@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (nueve abiertos: seis de la revisión de la app como tres personas y tres de contar pagos y tarjetas).
+> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de contar pagos y tarjetas).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-055`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-062`.
 
 ---
 
@@ -109,16 +109,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `_enPesos()`, y la de "Apunte rápido" que pone la cuenta dicha
 - Secciones : Anotar, Deudas
 
-### BUG-059 - "Mercado 50 mil con Bancolombia" marca pagado el "Seguro Bancolombia"
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : si un gasto fijo lleva el nombre de un banco, decir que otra cosa se pagó con ese banco sale como el pago de ese fijo. Se ve antes de guardar.
-- Causa     : los fijos se buscan en toda la frase, también en con qué se pagó. En las deudas ya no pasa (BUG-058).
-- Archivo   : `modules/dominio/documentos/apartado.js`
-- Función   : `apartadoDelDictado()`, `porNombre`
-- Líneas    : 552
-- Secciones : Anotar, Fijos
-
 ### BUG-060 - "Tarjeta Davivienda, 800 mil" en el + de Deudas se guarda como un crédito
 - Estado    : pendiente
 - Prioridad : media
@@ -126,5 +116,5 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Causa     : sin "debo" no se reconoce como tarjeta, y queda "Libre inversión".
 - Archivo   : `modules/dominio/documentos/apartado.js`
 - Función   : `apartadoDelDictado()`, `categoria` de la deuda
-- Líneas    : 524-526
+- Líneas    : 537-539
 - Secciones : Anotar, Deudas
