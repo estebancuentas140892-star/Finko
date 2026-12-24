@@ -1,17 +1,19 @@
-# Arquitectura - Finko Claude
+# Arquitectura
 
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-24.
 
-> Documento vivo: se actualiza cuando cambia una capa, entra un dominio o se introduce un patrón nuevo. Historial: `git log -- docs/ARCHITECTURE.md`.
->
-> **Dos mitades:** las secciones 1 a 12 responden **cómo está construido** el sistema. La 13 responde **dónde está cada cosa**: si vienes a arreglar algo y no sabes por dónde empezar, ve directo a la 13.
+**Para qué sirve este archivo**
+
+- **Secciones 1 a 12:** cómo está construida la app.
+- **Sección 13:** dónde está cada cosa. Si vienes a arreglar algo, empieza por ahí.
+- Se actualiza al cambiar una capa o al entrar un dominio o un patrón nuevo. Historia: `git log`.
 
 ## Índice
 
 | Sección | Responde |
 |---|---|
 | [1. Visión general](#1-visión-general) | qué tipo de aplicación es y cómo se reparte en carpetas |
-| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los 19 dominios |
+| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los dominios |
 | [3. Flujo de datos](#3-flujo-de-datos) | la secuencia invariante desde el clic hasta el re-render |
 | [4. Estado - Singleton `S`](#4-estado---singleton-s) | cómo se lee y se muta el estado, y qué está prohibido |
 | [5. Persistencia](#5-persistencia---storagejs) | `localStorage`, el debounce de `save()` y el patrón de migración |
@@ -40,7 +42,7 @@ Navegador
        ├─ core/          → Estado + persistencia + constantes
        ├─ infra/         → Utilidades transversales
        ├─ ui/            → Navegación + eventos + shell
-       └─ dominio/       → Lógica financiera por área (19 dominios)
+       └─ dominio/       → Lógica financiera por área (21 carpetas)
 ```
 
 ---
@@ -168,12 +170,13 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
 | `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)); PDF tipo extracto (ADR 240) | `extracto.js`, `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
-| `logros/` | Sistema de logros y rachas (gamificación) | `view.js` llena la lente `#progreso` (APR.1d) |
+| `logros/` | Sistema de logros y rachas (gamificación) | se guardan en silencio, sin pantalla (ADR 101) |
 | `metas/` | Objetivos de ahorro con fecha límite | |
 | `movimientos/` | Ledger unificado: deriva la actividad de gastos, ingresos puntuales, aportes y transferencias | sin colección propia, es una vista derivada; las acciones de cada fila las delega al dominio dueño según `m.tipo` |
+| `nino/` | La app del niño (ADR 093 D9) | quién está activo lo dice `infra/perfiles.js` |
 | `personales/` | Préstamos que el usuario otorga a terceros ("Me deben") | |
 | `presupuesto/` | Límites de gasto (envelope budgeting) por categoría y por grupo financiero | |
-| `resumen/` | Card de resumen semanal en Inicio (agregación de solo lectura) | |
+| `resumen/` | Panel de avisos de Inicio (solo lectura) | sin `logic.js` |
 | `tesoreria/` | Cuentas bancarias, ingresos, "Distribuir mi ingreso" (sección visible "Mis cuentas") | dividido por subsistema: `logic/`, `views/` y `acciones/` con `cuentas.js`, `ingresos.js`, `distribucion.js` y `transferencias.js` cada una; `logic.js`/`view.js` son barrels |
 
 ---

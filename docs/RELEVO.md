@@ -53,11 +53,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Se espera:** que Esteban pegue el pedido en su turno y apruebe el diseño.
 - **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
 
-### Documentos fáciles de leer (ORD.2)
-
-- **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
-- **Se espera:** decidir si se pone al día con `main` o se cierra.
-
 ---
 
 ## 3. Claude Design
