@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Análisis, con las estadísticas de Avanzado
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** la imagen `08-analisis` (la app de hoy con datos inventados).
 > **De dónde sale:** la pestaña "Estadísticas" está aprobada en [`estadisticas-avanzado.md`](estadisticas-avanzado.md); el resto es lo que Análisis ya hace.
 > **Al pegarlo se acepta una propuesta:** la salud del dinero se mide con meses terminados, porque hoy cambia de un extremo al otro al empezar el mes (BUG-044).
@@ -22,6 +22,7 @@ Haz solo la primera y detente. Cuando te escriba "sigue", haces la siguiente.
 3. La pestaña "Estadísticas", solo para Avanzado.
 
 REGLAS (súmalas a "Contexto")
+- Análisis responde "¿en qué se va mi dinero y cómo voy?".
 - Análisis es para mirar. Lo que hay que resolver sale en Inicio. "Gastos del mes", "Tu patrimonio" e "Indicadores" salieron de Inicio y viven aquí.
 - Nada inventado: sin datos suficientes, dice cuánto falta para poder comparar.
 - El mes en curso se compara con los mismos días del mes pasado, nunca con el mes completo.

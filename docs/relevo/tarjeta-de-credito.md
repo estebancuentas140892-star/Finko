@@ -1,6 +1,6 @@
 # Pedido a Claude Design: la tarjeta de crédito
 
-> Revisado: 2026-12-24. **Estado: por pegar, sin dibujar.** Va después de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), para dibujarla una sola vez con el estilo elegido.
+> Revisado: 2026-12-24. **Estado: por pegar, sin dibujar.** Va después de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), para dibujarla una sola vez con el estilo aprobado.
 > **De dónde sale:** del texto original del usuario, que se había perdido y apareció el 2026-12-24. Las cifras y los casos son los suyos.
 > **Al pegarlo se acepta el punto 12:** las tres soluciones que propuso Claude Design. Nadie las había confirmado.
 > **Lo que se sumó:** pagar es de Deudas y de Inicio, no del + ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)); comprar después de haber pagado (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2) y no decir cuál tarjeta (BUG-057).

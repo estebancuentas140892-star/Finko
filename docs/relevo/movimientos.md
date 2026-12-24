@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Movimientos
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo y la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá salen sus compras, avances y devoluciones.
+> Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá salen sus compras, avances y devoluciones.
 > **Se pega con** la imagen `05-movimientos` (la app de hoy con datos inventados).
 > **Al pegarlo se acepta una propuesta:** Avanzado ve los totales de lo que está filtrado.
 > **Ojo al programar:** la fila de una inversión todavía no existe en la app (BUG-046).
@@ -16,6 +16,7 @@ QUÉ QUIERO
 Movimientos es el historial completo de mi dinero: todo lo que entró, salió o cambió de lugar. Quiero encontrar algo de hace meses en segundos y entender por qué una cuenta subió o bajó.
 
 REGLAS (súmalas a "Contexto")
+- Movimientos responde "¿qué entró, qué salió y cuándo?".
 - Aquí no se crea nada: se llena solo con lo que se hace en las demás secciones.
 - El signo dice qué pasó. Con menos, salió. Con más, entró. Sin signo, no es un gasto: un aporte al fondo, un traslado entre cuentas o una compra con tarjeta de crédito.
 - La compra con tarjeta no resta el día de la compra: resta el día que se paga la tarjeta. El resumen la dice aparte.

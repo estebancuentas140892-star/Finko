@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Mis cuentas
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo y la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá también se ven las tarjetas.
+> Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá también se ven las tarjetas.
 > **Se pega con** la imagen `04-mis-cuentas` (la app de hoy con datos inventados).
 > **Al pegarlo se aceptan dos propuestas:** el + de esta sección pregunta lo suyo (cuenta, ingreso o transferencia), que el [ADR 298](../DECISIONS/298-el-mas-solo-registra.md) dejó para cuando hubiera diseño; y Avanzado ve cuánto se le va en cuota de manejo y 4x1000.
 > **Al programar:** "Agregar cuenta" e "Ingreso fijo" salen de la sección cuando el + pida el cupo de una tarjeta y un ingreso que todavía no llega ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3, MANO.2).
@@ -16,6 +16,7 @@ QUÉ QUIERO
 Abrir Mis cuentas y ver en segundos cuánto dinero tengo y dónde está, y mover, corregir o revisar una cuenta sin buscar.
 
 REGLAS (súmalas a "Contexto")
+- Mis cuentas responde "¿cuánto tengo y dónde está?".
 - El dinero propio y el prestado nunca se suman. Las tarjetas de crédito van en su propio grupo, con el cupo que queda y cuánto debe.
 - Ninguna cuenta queda por debajo de cero.
 - Aquí se mueve, se corrige y se ve el historial. Crear algo nuevo es del +.

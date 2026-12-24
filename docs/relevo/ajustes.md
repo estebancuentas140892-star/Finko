@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Ajustes
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** las dos imágenes `09-ajustes` (la app de hoy con datos inventados).
 > **Ojo:** los textos legales (autorización de datos, qué protege el candado) no se cambian al dibujar. Si uno se ve largo, se propone aparte.
 
@@ -15,6 +15,7 @@ QUÉ QUIERO
 Encontrar cualquier ajuste en un vistazo, y sentir que mis datos están seguros. Ajustes debe ser corto, claro y sin parecer un panel técnico.
 
 REGLAS (súmalas a "Contexto")
+- Ajustes responde "¿cómo quiero mi Finko?".
 - Una fila dice qué es y cómo está ahora: "Recordatorios: apagados". Se cambia con un toque o abre su propia hoja.
 - El nivel cambia cuánto detalle se ve. Nunca borra ni bloquea información, y se puede cambiar cuando se quiera.
 - Los textos legales no se cambian: la autorización de datos, lo que protege el candado y lo que pasa si se olvida el PIN. Si alguno se ve largo, proponme otro aparte.

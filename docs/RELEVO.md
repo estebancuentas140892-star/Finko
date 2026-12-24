@@ -47,8 +47,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, desde el 2026-12-24.
-- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3), y revisados contra los prompts que el usuario ya había dado y contra el lienzo. Solo documentos: la app no cambia.
-- **Se espera:** que el usuario elija el estilo y los vaya pegando. De ahí en adelante se programa cada sección aprobada en su propio frente.
+- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3), y revisados contra los prompts que el usuario ya había dado y contra el lienzo. El 1 ya lleva el estilo que aprobó el 2026-12-24 y lo que cambia en Inicio y Día a día. Solo documentos: la app no cambia.
+- **Se espera:** que el usuario pegue el 1. Los demás van uno por uno, en orden. Cada sección aprobada se programa en su propio frente.
 - **Las imágenes** de cómo se ve hoy cada sección no van en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
 
 ---
@@ -57,11 +57,11 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**Primero el estilo, después lo demás.** Todo lo que se dibuje antes habría que dibujarlo otra vez. El estilo se está eligiendo en el PR 127, en su propio lienzo.
+**Primero el 1, después lo demás.** Lleva todo el lienzo al estilo aprobado el 2026-12-24, que nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S) (PR 127). Lo que se dibuje antes habría que dibujarlo otra vez.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo al día: estilo elegido y correcciones | por pegar, espera el estilo | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1 | El lienzo al día: estilo aprobado y correcciones | por pegar, es el que sigue | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro: Fondo, Reservas, Metas e Inversión | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |

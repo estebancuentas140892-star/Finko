@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Me deben
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** la imagen `06-me-deben` (la app de hoy con datos inventados).
 > **Al pegarlo se aceptan dos propuestas** que hoy no existen: cerrar un préstamo que no van a pagar, y que Avanzado vea cuánto ha ganado en intereses.
 
@@ -15,6 +15,7 @@ QUÉ QUIERO
 Saber quién me debe, cuánto y desde cuándo, y anotar lo que me devuelven con un toque. Que se sienta amable: casi siempre es familia o un amigo.
 
 REGLAS (súmalas a "Contexto")
+- Me deben responde "¿quién me debe, cuánto y desde cuándo?".
 - Me deben es lo que yo presté. Lo que yo debo va en Gastos, en Deudas. Son espejos: se ven parecidos, pero nunca se confunden.
 - Aquí se cobra y se corrige. Anotar un préstamo nuevo es del +, que abre directo.
 - Finko no le escribe a nadie ni cobra por la persona.

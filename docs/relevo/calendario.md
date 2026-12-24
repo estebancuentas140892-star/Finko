@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Calendario
 
-> Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** la imagen `07-calendario` (la app de hoy con datos inventados).
 > **Al pegarlo se aceptan dos propuestas:** el recordatorio nuevo pasa al +, donde hoy no está, y Avanzado ve cómo queda el dinero día a día. En la app, "Nuevo" sigue en la sección hasta programarlo.
 > **Sin resolver:** "Te queda en diciembre" acá y "Puedes gastar" en Inicio se calculan distinto (BUG-041). Es de la lógica y se decide aparte.
@@ -13,9 +13,10 @@ La imagen adjunta es la sección como está hoy, con datos inventados. Sirve par
 No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
-Ver qué pagos vienen, cuándo entra dinero y si alcanza, sin hacer cuentas. Calendario responde "¿qué sigue y cuándo?".
+Ver qué pagos vienen, cuándo entra dinero y si alcanza, sin hacer cuentas.
 
 REGLAS (súmalas a "Contexto")
+- Calendario responde "¿qué sigue y cuándo?". Se llega desde Más y desde su renglón en Inicio, al final de Por resolver.
 - Se llena solo con los fijos, las cuotas, los ingresos y el plan de metas y reservas. Aquí no se crean pagos.
 - Los avisos viven en Inicio. Calendario muestra las fechas.
 - Un recordatorio es para lo que no es un pago: una cita en el banco, renovar el SOAT.
@@ -26,6 +27,7 @@ NO SE PUEDE PERDER
 - El mes completo, y pasar al anterior o al siguiente. Cada día dice si sale un pago, ya se pagó, entra un ingreso, hay un recordatorio o algo se venció. Que se distinga sin depender del color y sin una leyenda larga.
 - La lista por días, ordenada por cuándo llega el siguiente ingreso: qué se paga antes y qué después.
 - Lo que ya se pagó en el mes, plegado.
+- Lo que vuelve otro mes, como "El agua vuelve en enero. Cerca de $61.000, el miércoles 20". Antes salía en Novedades de Inicio y ahora va aquí.
 - Tus recordatorios: qué, qué día, a qué hora, cada cuánto, cuántos días antes, y "A mi calendario" para llevarlo al teléfono.
 
 AL TOCAR UN DÍA
