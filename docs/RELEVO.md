@@ -45,15 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Dólares desde Intermedio (NIV.2e)
-
-- **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 121](https://github.com/estebancuentas140892-star/Finko/pull/121).
-- **Va en:** terminado, SW v1072 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). Falta que Esteban lo pruebe y lo una.
-
 ### Guardar el total de cada fin de mes (NIV.3a, ADR 299)
 
-- **Cuenta:** Esteban, desde el 2026-12-24. Sale en su propio PR cuando el 121 esté unido.
-- **Va en:** Finko guarda cada mes lo que tienes y lo que debes, sin mostrarlo, para la gráfica de Avanzado ([propuesta aprobada](relevo/estadisticas-avanzado.md), sección 4).
+- **Cuenta:** Esteban, desde el 2026-12-24.
+- **Va en:** terminado, SW v1073 ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). No se ve nada nuevo. Falta que Esteban lo una.
 - **Después:** pedir a Claude Design Análisis completo, con la pestaña "Estadísticas", cuando le toque en la sección 3.
 
 ---
