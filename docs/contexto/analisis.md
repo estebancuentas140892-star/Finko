@@ -1,6 +1,6 @@
 # Ficha de contexto: Análisis
 
-> Revisado: 2026-12-23 (ADR 295).
+> Revisado: 2026-12-24 (ADR 299).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -26,6 +26,7 @@
 | Salida prefiltrada del aviso de deudas sin saldo (ficha 16, ADR 090 D1) | `modules/dominio/analisis/logic.js` y `view.js`, `index.js` | `calcularPasivos().deudaSinSaldoId`, accion `analisis-completar-deuda` | |
 | Ancho del viewBox de la sparkline (DSK.9b, ADR 078 D3) | `modules/dominio/analisis/view.js` | `_anchoSparkline()`, consumo en `_renderTendencia()` | 640 desde 1440px, 360 debajo; la caja se acota al mismo valor en responsive.css |
 | Análisis en Principiante, "Así va tu mes" (NIV.1, ADR 230 D7; ADR 266) | `logic.js` / `esencial.js` | `tuMesEnTresRespuestas()`, `consejosDelMes()`; `htmlTuMesEsencial()`, `textoConsejo()`, rama al inicio de `renderAnalisis()` | detalle y riesgos en [`niveles.md`](niveles.md) |
+| El total de cada fin de mes (NIV.3a, ADR 299): lo único que Análisis escribe | `cierre-mes.js` / `index.js` | `cierresAlDia()`, `_guardarCierreDelMes()` | [`niveles.md`](niveles.md) |
 | Orquestador del render (única entrada) | `modules/dominio/analisis/view.js` | `renderAnalisis()` | ~66 |
 | Cómputo consolidado (PERF.2, memoizado) | `modules/dominio/analisis/view.js` | `_calcularDatosAnalisis()`, `_calcularDatosAnalisisMemo` | ~43 |
 | Cómputo diferido del detalle (PERF.3, memoizado) | `modules/dominio/analisis/view.js` | `_calcularDetalleGastos()`, `_calcularDetalleGastosMemo`, `_renderDetalleGastos()` | ~71 |

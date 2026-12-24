@@ -256,7 +256,7 @@ export function fechaQueViene(texto, hoyISO) {
 /** Lo que dice que va a una parte que no es un gasto, un ingreso, un fijo ni una deuda. El primero que calce. */
 const _OTRAS = [
   ['presto', /\b(?:le|les) (?:preste|prestamos)\b|\bpreste\b|\bme debe\b|\bme deben\b/],
-  ['transferir', /\b(?:pase|transferi|movi) .*\b(?:de|desde)\b .*\ba\b|\b(?:retire|saque)\b(?! un (?:credito|prestamo)).*/],
+  ['transferir', /\b(?:pase|transferi|movi) .*\b(?:de|desde)\b .*\ba\b|\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta).*/],
   ['fondo', /\b(?:guard\w+|ahorr\w+|mete|meti|aport\w+|pon|puse|para|al|en)\b.*\b(?:fondo|emergencias?)\b/],
   ['presupuesto', /\b(?:maximo|tope|limite|no (?:mas|gastar mas) de|hasta)\b/],
   ['inversion', /\b(?:inverti|invertir|cdt|acciones|fiducuenta|fiducia|cripto\w*|bitcoin)\b/],
@@ -349,7 +349,7 @@ export function preguntaDicha(texto) {
 export function pareceMensaje(texto) {
   const t = String(texto ?? '');
   return t.length > 60 && /\$\s?\d|\bcodigo\b|\bcódigo\b/i.test(t)
-    && /\b(?:compraste|pagaste|recibiste|transferiste|retiraste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
+    && /\b(?:compraste|pagaste|recibiste|recibimos|hemos recibido|transferiste|retiraste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
 }
 
 /** ¿El mensaje trae un código de seguridad? Nunca se guarda. */
@@ -371,6 +371,9 @@ export function quienPago(texto, personales = []) {
 }
 
 // ── TODO JUNTO ───────────────────────────────────────────────────
+
+/** Con qué se pagó: "con Nequi", "desde la cuenta de Bancolombia", "por la app de Nu". */
+const _DE_DONDE = /\b(?:con|desde|por) (?:(?:la|el|mi) )?(?:(?:cuenta|app|tarjeta(?: de)? debito)(?: de ahorros)? )?(?:de )?\S+/g;
 
 /** Lo dicho en `apartado.js` y cómo se llama aquí. */
 const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingreso-fijo', 'nuevo-fijo': 'fijos', 'nueva-deuda': 'deudas', 'pago-fijo': 'pago-fijo', 'abono': 'abono' };
@@ -440,7 +443,8 @@ function _enPesos(texto, d) {
   const otra = tipo in _OTRA_ELEGIDA ? tipo : (tipo ? '' : otraParteDicha(texto) || (_pasoASuCuenta(texto, cuentas) ? 'transferir' : ''));
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
-  const tarjeta = tarjetaDelDictado(interp, texto, tarjetas);
+  const deDonde = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);
+  const tarjeta = tarjetaDelDictado(interp, texto, tarjetas, Boolean(deDonde));
   // Uno ya pagado este mes solo cuenta si se habla de pagarlo: "agua, 2 mil" es una botella.
   const dicePago = hablaDeUnPago(texto);
   const posibles = tipo === 'pago-fijo' || dicePago ? fijos : fijos.filter(x => x.pendiente !== false);
@@ -451,6 +455,8 @@ function _enPesos(texto, d) {
   const quien = quienPago(texto, personales);
   // "Andrés me pagó 100 mil": es dinero que entra, aunque "pagó" suene a gasto.
   let destino = tipo || _TIPO_DE[analisis.apartado] || 'gasto';
+  // "Pagué la tarjeta" baja la deuda aunque se haya empezado por un gasto (BUG-042).
+  if (tipo === 'gasto' && !d.firme && interp.pagaTarjeta && analisis.apartado === 'abono') destino = 'abono';
   // Eligió "Un ingreso" y contó uno que se repite ("me pagan 3 millones cada
   // mes el 30"): es el ingreso fijo, no dinero que ya llegó.
   if (tipo === 'ingreso' && analisis.apartado === 'ingreso-fijo') destino = 'ingreso-fijo';
@@ -462,6 +468,8 @@ function _enPesos(texto, d) {
   const pago = _pagoOFijoNuevo(texto, { tipo: tipo === 'gasto' && !d.firme ? '' : tipo, destino, dicePago, analisis, monto, fijos: posibles, enFijos: d.enFijos });
   destino = pago?.tipo ?? destino;
   const base = { tipo: destino, texto, monto, fecha: interp.fecha?.valor ?? hoy, fechaDicha: Boolean(interp.fecha) };
+  // "El seguro de Bancolombia con Nequi" salió de Nequi; lo que entra "a Nequi" llega ahí.
+  const cuentaId = (destino !== 'ingreso' && deDonde) || cuentaDicha(texto, cuentas);
 
   if (destino === 'fijos') {
     const dicho = analisis.fijo.marca ? '' : nombreDicho(texto.replace(_CADA_CUANTO, ' '), cuentas) || '';
@@ -469,22 +477,23 @@ function _enPesos(texto, d) {
     const dia = diaDicho(texto) || fijo.frecuencia === 'Quincenal' ? fijo.diaPago : Number(base.fecha.slice(8)) || fijo.diaPago;
     const cuotas = /\bcuotas?\b/.test(normal(texto)) ? cuotasDichasEn(texto) : null;
     return {
-      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || dicho, cuentaId: cuentaDicha(texto, cuentas),
+      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || dicho, cuentaId,
       cuotas: cuotas > 1 ? cuotas : null, yaPago: _YA_PAGO.test(normal(texto)) || null,
     };
   }
   if (destino === 'deudas') return { ...base, ...analisis.deuda, tipo: 'deudas', deTipo: analisis.deuda.tipo, nombre: analisis.deuda.nombre || analisis.deuda.entidadOtra || (analisis.deuda.entidad ?? ''), monto: analisis.deuda.saldo };
   if (destino === 'ingreso-fijo') return { ...base, ...analisis.ingresoFijo };
   if (destino === 'pago-fijo') {
-    const cuentaId = cuentaDicha(texto, cuentas);
     return {
       ...base, fijoId: pago.fijoId, cuales: pago.cuales, marca: analisis.fijo.marca ?? null, nombre: fijos.find(x => x.id === pago.fijoId)?.label ?? (analisis.fijo.nombre || nombreDicho(texto, cuentas) || ''),
       cuentaId, bancoNuevo: cuentaId ? null : bancoSinCuenta(texto, cuentas),
     };
   }
-  if (destino === 'abono') return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '' };
+  if (destino === 'abono') {
+    // "A Davivienda" es a quién se le pagó; "con Davivienda", de dónde salió.
+    return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '', cuentaId: deDonde };
+  }
 
-  const cuentaId = cuentaDicha(texto, cuentas);
   if (destino === 'ingreso') {
     const frecuencia = frecuenciaDicha(texto);
     return {
@@ -498,7 +507,9 @@ function _enPesos(texto, d) {
     };
   }
 
-  const dicho = nombreDicho(texto, cuentas);
+  // La tarjeta que pagó no está en Finko o no debe nada: es un gasto con su nombre.
+  const suNombre = nombreDicho(texto, cuentas);
+  const dicho = interp.pagaTarjeta && (interp.pagaTarjeta.sola || !suNombre) ? interp.pagaTarjeta.nombre : suNombre;
   // "Prime" es Prime Video (ADR 291).
   const nombre = dicho && nombreDelServicio(dicho);
   // La que la persona le puso la última vez gana sobre la de la palabra.

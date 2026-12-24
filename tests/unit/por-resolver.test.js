@@ -7,6 +7,9 @@
  * - htmlPorResolver() y htmlTodos(): tres en Inicio, el resto en la hoja, el
  *   primero con el botón fuerte y nada de dinero con el ojo puesto.
  * - La hoja del límite: subirlo, dejarlo así y deshacer.
+ * - El arriendo (ADR 297): cuánto puede subir, la espera del IPC, lo que se
+ *   debe antes, el valor que ya cambió, el que se cobra, el mes del contrato
+ *   y la hoja "Otro valor".
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,14 +18,16 @@ import { f } from '../../modules/infra/utils.js';
 import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import {
-  MAX_POR_RESOLVER, cuandoVence, htmlLimitePasado, htmlPorResolver, htmlTodos, initPorResolver, limiteQueAlcanza, pendientesDeInicio,
+  MAX_POR_RESOLVER, cuandoVence, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, htmlPorResolver, htmlTodos, initPorResolver, limiteQueAlcanza,
+  pendientesDeInicio, pendientesDelArriendo,
 } from '../../modules/ui/por-resolver.js';
 
 const HOY = '2026-12-22'; // martes
 const dom = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const limpio = el => el.textContent.replace(/\s+/g, ' ').trim();
 
-const fijo = (id, diaPago, monto = 50_000, o = {}) => ({ id, descripcion: id, tipo: 'fijo', categoria: 'Arriendo', monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-01', ...o });
+// Con el mes del contrato lejos de hoy: el tope del arriendo tiene sus propias pruebas (ADR 297).
+const fijo = (id, diaPago, monto = 50_000, o = {}) => ({ id, descripcion: id, tipo: 'fijo', categoria: 'Arriendo', contratoDesde: '2024-06', monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-01', ...o });
 const deuda = (id, o = {}) => ({ id, descripcion: id, tipo: 'deuda-entidad', categoria: 'Libre inversión', saldoTotal: 2_000_000, cuotaMensual: 200_000, tasa: 0.2, tasaUnidad: 'EA', diaPago: 30, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01', ...o });
 const limite = (o = {}) => ({ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, ...o });
 const gasto = (monto, o = {}) => ({ id: 'g1', categoria: 'Restaurantes', monto, fecha: '2026-12-10', ...o });
@@ -204,5 +209,132 @@ describe('revisar un límite', () => {
 
   it('dice cuánto va de cuánto', () => {
     expect(limpio(dom(htmlLimitePasado(limite(), { gastado: 136_000, asignado: 100_000 }, { oculto: false })))).toContain(`Llevas ${f(136_000)} de ${f(100_000)} este mes.`);
+  });
+});
+
+describe('el arriendo (ADR 297)', () => {
+  // Se cumple el 30 de diciembre: sube con el IPC de 2025 (5,10 %).
+  const arriendo = (o = {}) => fijo('a1', 30, 1_350_000, { descripcion: 'Arriendo', contratoDesde: '2024-12', ...o });
+  const pago = (fecha, monto, o = {}) => ({ id: `g-${fecha}`, compromisoId: 'a1', categoria: 'Arriendo', monto, fecha, ...o });
+  const delArriendo = (estado, nivel = 'intermedio') => pendientesDelArriendo({ compromisos: [], gastos: [], config: {}, ...estado }, { hoyISO: HOY, nivel });
+
+  it('cerca de la fecha dice hasta cuánto puede subir, con dos botones', () => {
+    const [p] = delArriendo({ compromisos: [arriendo()] });
+    expect(p).toMatchObject({ clave: 'arriendo:a1:2026', que: 'Tu arriendo', pasa: 'puede subir hasta', cifra: 1_418_850, luego: 'desde el 30 de diciembre' });
+    expect(p.botones.map(b => [b.texto, b.accion])).toEqual([['Otro valor', 'resolver-arriendo'], ['Actualizar', 'resolver-subir-arriendo']]);
+    expect(limpio(dom(htmlPorResolver([p], { oculto: false })))).toContain(`Tu arriendo puede subir hasta ${f(1_418_850)} desde el 30 de diciembre`);
+  });
+
+  it('el nivel cambia cuánto se explica, no el tope', () => {
+    const sub = nivel => delArriendo({ compromisos: [arriendo()] }, nivel)[0].sub;
+    expect(sub('principiante')).toBe('');
+    expect(sub('intermedio')).toBe('Sube 5,10 %, lo que subieron los precios en 2025.');
+    expect(sub('avanzado')).toContain('Ley 820 de 2003');
+    expect(['principiante', 'intermedio', 'avanzado'].map(n => delArriendo({ compromisos: [arriendo()] }, n)[0].cifra)).toEqual([1_418_850, 1_418_850, 1_418_850]);
+  });
+
+  it('antes de que salga el IPC lo espera y no inventa una cifra', () => {
+    const [p] = delArriendo({ compromisos: [arriendo({ contratoDesde: '2025-01', diaPago: 10, fechaCreacion: '2026-12-15' })] });
+    expect(p).toMatchObject({ clave: 'arriendo-espera:a1:2027', pasa: 'puede subir desde el 10 de enero', botones: [{ texto: 'Ahora no', accion: 'resolver-dejar' }] });
+    expect(p.cifra).toBeUndefined();
+    expect(p.sub).toContain('cerca del 8 de enero');
+  });
+
+  it('lo que se debe de antes va primero: mientras falte, el aviso espera', () => {
+    const enero = arriendo({ contratoDesde: '2025-01', diaPago: 5, fechaCreacion: '2026-11-01' });
+    expect(delArriendo({ compromisos: [enero] })).toEqual([]);
+    expect(delArriendo({ compromisos: [enero], gastos: [pago('2026-11-05', 1_350_000), pago('2026-12-05', 1_350_000)] })).toHaveLength(1);
+  });
+
+  it('si el valor ya cambió y no pasa el tope, ya está resuelto; si pasa, pide revisarlo', () => {
+    const gastos = [pago('2026-11-30', 1_350_000)];
+    const cambiado = monto => delArriendo({ compromisos: [arriendo({ monto, fechaCreacion: '2026-11-01' })], gastos });
+    expect(cambiado(1_418_850)).toEqual([]);
+    const [p] = cambiado(1_500_000);
+    expect(p).toMatchObject({ tono: 'ambar', cifra: 1_418_850, botones: [{ texto: 'Revisar', accion: 'resolver-arriendo' }] });
+  });
+
+  it('el que se cobra también, con su nombre; local u oficina, nada', () => {
+    const ingresos = [{ id: 'i1', descripcion: 'Arriendo apartamento', categoria: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 30, activo: true, contratoDesde: '2024-12' }];
+    const [p] = delArriendo({ ingresos });
+    expect(p).toMatchObject({ que: 'El arriendo apartamento', cifra: 945_900, botones: [{ datos: { id: 'i1', de: 'ingreso' } }, { datos: { id: 'i1', de: 'ingreso' } }] });
+    expect(delArriendo({ ingresos: [{ ...ingresos[0], noEsVivienda: true }] })).toEqual([]);
+  });
+
+  it('"Ahora no" lo deja para el mes que viene', () => {
+    expect(delArriendo({ compromisos: [arriendo()], config: { dejadoEsteMes: { 'arriendo:a1:2026': '2026-12' } } })).toEqual([]);
+  });
+
+  it('sin el mes del contrato, lo pide como un dato que falta', () => {
+    const sinMes = arriendo({ contratoDesde: undefined, diaPago: 30 });
+    const p = lista({ compromisos: [sinMes] }).find(x => x.clave === 'dato:contrato:a1');
+    expect(p).toMatchObject({ antes: 'Falta', que: 'el mes en que empezó tu arriendo' });
+    expect(p.botones[1]).toMatchObject({ accion: 'resolver-contrato', datos: { id: 'a1', hoja: 'contrato', de: 'fijo' } });
+  });
+
+  it('la hoja "Otro valor": el tope, y el aviso ámbar si lo escrito lo pasa', () => {
+    const d = { id: 'a1', de: 'fijo', anio: 2026, que: 'Tu arriendo', fecha: '2026-12-30', tope: 1_418_850, monto: 1_350_000 };
+    const hoja = dom(htmlOtroValor(d, { oculto: false, hoyISO: HOY }));
+    expect(limpio(hoja)).toContain(`Lo máximo que permite la ley es ${f(1_418_850)}.`);
+    expect(hoja.querySelector('#resolver-arriendo').value).toBe('1.350.000');
+    expect(hoja.querySelector('#resolver-arriendo-aviso').textContent).toBe('');
+    expect(limpio(dom(htmlPasaLaLey({ monto: 1_500_000, tope: 1_418_850, de: 'fijo' }, { oculto: false })))).toBe(`Es más de lo que permite la ley (${f(1_418_850)}). Puedes mostrarle a tu arrendador la Ley 820 de 2003.`);
+    const oculta = dom(htmlOtroValor({ ...d, monto: 1_500_000 }, { oculto: true, hoyISO: HOY }));
+    expect(oculta.textContent).not.toMatch(/\d\.\d{3}/);
+    expect(oculta.querySelector('#resolver-arriendo').value).toBe('');
+  });
+
+  it('la hoja del contrato: mes, año y si es para vivir', () => {
+    const hoja = dom(htmlHojaContrato({ mes: 2, anio: 2025, vivienda: true, dia: 15 }, { que: 'Tu arriendo', hoyISO: HOY }));
+    expect(limpio(hoja)).toContain('Así Finko sabe cuándo puede subir tu arriendo.');
+    expect(hoja.querySelector('[data-campo="mes"][data-valor="2"]').getAttribute('aria-pressed')).toBe('true');
+    expect(limpio(hoja)).toContain('Se cumple cada 15 de febrero.');
+  });
+});
+
+describe('resolver el arriendo', () => {
+  const antes = {};
+  const tocar = (action, datos = {}) => { const b = document.createElement('button'); Object.assign(b.dataset, { action, ...datos }); dispatch(b, new Event('click')); };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 22, 10));
+    for (const k of ['compromisos', 'ingresos', 'gastos', 'config']) antes[k] = S[k];
+    S.compromisos = [fijo('a1', 30, 1_350_000, { descripcion: 'Arriendo', contratoDesde: '2024-12' })];
+    S.ingresos = []; S.gastos = []; S.config = {};
+    document.body.innerHTML = '<div class="modal-overlay" id="modal-resolver"><div class="modal"><div id="resolver-cuerpo"></div></div></div>';
+    initPorResolver(() => ({ lista: [], oculto: false, juntos: 0 }));
+  });
+  afterEach(() => { vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
+
+  it('"Actualizar" pone el tope y deja resuelto ese año', () => {
+    tocar('resolver-subir-arriendo', { id: 'a1', de: 'fijo' });
+    expect(S.compromisos[0]).toMatchObject({ monto: 1_418_850, aumentoRevisado: 2026 });
+  });
+
+  it('"Otro valor" guarda lo escrito, aunque pase el tope', () => {
+    tocar('resolver-arriendo', { id: 'a1', de: 'fijo' });
+    const campo = document.getElementById('resolver-arriendo');
+    campo.value = '1.500.000';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(document.getElementById('resolver-arriendo-aviso').textContent).toContain('Ley 820 de 2003');
+    tocar('resolver-guardar-arriendo');
+    expect(S.compromisos[0]).toMatchObject({ monto: 1_500_000, aumentoRevisado: 2026 });
+  });
+
+  it('el mes del contrato se elige y se guarda', () => {
+    S.compromisos[0].contratoDesde = undefined;
+    tocar('resolver-contrato', { id: 'a1', de: 'fijo' });
+    tocar('resolver-guardar-contrato');
+    expect(S.compromisos[0].contratoDesde).toBeUndefined();
+    tocar('resolver-contrato-elegir', { campo: 'mes', valor: '3' });
+    tocar('resolver-contrato-elegir', { campo: 'anio', valor: '2025' });
+    tocar('resolver-guardar-contrato');
+    expect(S.compromisos[0]).toMatchObject({ contratoDesde: '2025-03', noEsVivienda: false });
+  });
+
+  it('"Es un local u oficina" lo saca del tope', () => {
+    tocar('resolver-no-vivienda', { id: 'a1', de: 'fijo' });
+    expect(S.compromisos[0].noEsVivienda).toBe(true);
   });
 });

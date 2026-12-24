@@ -6,6 +6,9 @@
  * cualquier dato cambia. Única acción propia: el ojo de privacidad del
  * patrimonio (ANL.2b), que solo alterna el flag de configuración
  * S.config.ocultarSaldo compartido con toda la app (IN.2).
+ *
+ * Lo único que escribe es su propia historia, `S.cierresMes`: el total de cada
+ * fin de mes, sin pantalla todavía (NIV.3a, ADR 299).
  */
 
 import { S, EventBus } from '../../core/state.js';
@@ -19,10 +22,12 @@ import {
   consultarGrafica,
 } from './telefono.js';
 import { primerGastoDe } from './logic.js';
+import { cierresAlDia } from './cierre-mes.js';
 import { hoy } from '../../infra/utils.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { alternarMontosOcultos } from '../../infra/privacidad.js';
 import { verAnalisisCompleto } from './esencial.js';
+import { vigilarCambioDeMes } from '../../infra/mes-bloque.js';
 
 // Secciones cuyos cambios requieren re-analisis.
 // CFG.2a suma `ingresos` e `ingresosPuntuales`: el criterio "Ingresos brutos"
@@ -44,7 +49,24 @@ function _renderReactivo() {
   renderSmart(renderAnalisis, 'analisis');
 }
 
+/**
+ * Deja al día el total del mes en curso (NIV.3a, ADR 299). En los tres
+ * niveles: quien pase a Avanzado encuentra su historia.
+ */
+function _guardarCierreDelMes() {
+  const cierres = cierresAlDia(S, hoy().slice(0, 7));
+  if (cierres === S.cierresMes) return;
+  S.cierresMes = cierres;
+  save();
+}
+
 export function initAnalisis() {
+  // Al abrir, con cada cambio y al volver a la app en otro mes. Con cualquier
+  // cambio, no solo los de SECCIONES_OBSERVADAS: comparar cuesta seis sumas.
+  _guardarCierreDelMes();
+  EventBus.on('state:change', _guardarCierreDelMes);
+  vigilarCambioDeMes(_guardarCierreDelMes);
+
   // Registrar en renderAll para que se actualice con cualquier render global.
   registrarRender(() => renderSmart(renderAnalisis, 'analisis'));
 

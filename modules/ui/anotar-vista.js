@@ -470,8 +470,7 @@ const _archivo = (parteDe, icono, titulo, texto, llega) => `
 /** @param {string} soloFactura A dónde llega, si solo se espera la factura de lo que se está anotando. */
 export const htmlHojaArchivo = soloFactura => `
   <ul class="ano-lista" role="list">
-    ${soloFactura === 'Deudas' ? _archivo('deudas', 'deudas', 'Comprobante del abono', 'Una foto guardada o un PDF', 'Deudas') : _archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
-    ${soloFactura === 'Deudas' ? _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos') : ''}
+    ${soloFactura === 'Deudas' ? _archivo('deudas', 'deudas', 'Recibo o factura', 'Una foto guardada o un PDF', 'Deudas') : _archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
     ${soloFactura ? '' : _archivo('tesoreria', 'entra', 'Colilla de pago', 'El PDF que te da tu empresa', 'Mis cuentas')}
     ${soloFactura ? '' : _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos')}
   </ul>

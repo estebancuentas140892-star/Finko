@@ -1,15 +1,16 @@
 # Guía de la documentación de Finko
 
-> Revisado: 2026-12-23. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
+> Revisado: 2026-12-24. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Empieza aquí
 
 1. [`../README.md`](../README.md): qué es Finko y los comandos para correrla.
-2. [`METODO.md`](METODO.md): cómo trabajamos, de un pedido en el chat a la app.
-3. [`DISENO.md`](DISENO.md): cómo se ve, habla y se comporta Finko.
-4. [`RELEVO.md`](RELEVO.md): qué está haciendo cada cuenta ahora.
-5. [`HANDOFF.md`](HANDOFF.md): dónde está el proyecto hoy y las últimas tareas cerradas.
-6. [`BOARD.md`](BOARD.md): qué falta por hacer.
+2. [`OBJETIVO.md`](OBJETIVO.md): qué buscamos, para qué sirve cada sección, qué está aprobado y qué se descartó.
+3. [`METODO.md`](METODO.md): cómo trabajamos, de un pedido en el chat a la app.
+4. [`DISENO.md`](DISENO.md): cómo se ve, habla y se comporta Finko. Lo aprobado, en imágenes: [`capturas/`](capturas/README.md).
+5. [`RELEVO.md`](RELEVO.md): qué está haciendo cada cuenta ahora.
+6. [`HANDOFF.md`](HANDOFF.md): dónde está el proyecto hoy y las últimas tareas cerradas.
+7. [`BOARD.md`](BOARD.md): qué falta por hacer.
 
 ## Dónde buscar cada cosa
 

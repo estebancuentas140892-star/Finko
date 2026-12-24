@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { markActiveNav } from '../../modules/ui/shell.js';
-import { DE_SIEMPRE, FORMULARIOS, GRUPOS, grandeDe, loQueSeElige, sugeridoEn } from '../../modules/ui/mano-tipos.js';
+import { DE_SIEMPRE, FORMULARIOS, GRUPOS, grandeDe, sugeridoEn } from '../../modules/ui/mano-tipos.js';
 import { TIPOS } from '../../modules/ui/anotar-tipos.js';
 import { PARTES } from '../../modules/infra/partes.js';
 import { htmlLlenarAMano, htmlTodas } from '../../modules/ui/mano-vista.js';
@@ -59,10 +59,12 @@ describe('los formularios de "Llenar a mano"', () => {
     for (const tipo of Object.keys(TIPOS).filter(t => !['ingreso-fijo', 'pago-fijo'].includes(t))) expect(FORMULARIOS).toHaveProperty([tipo]);
   });
 
-  it('un abono se elige desde Deuda', () => {
-    expect(grandeDe('abono')).toBe('deudas');
-    expect(loQueSeElige('deudas')).toBe('abono');
-    expect(loQueSeElige('gasto')).toBeNull();
+  it('pagar, abonar y cobrar se muestran en su parte, pero no se ofrecen (ADR 298)', () => {
+    expect([grandeDe('pago-fijo'), grandeDe('abono'), grandeDe('me-pagaron')]).toEqual(['fijos', 'deudas', 'presto']);
+    const caminos = Object.entries(FORMULARIOS).filter(([, t]) => t.caminos);
+    expect(caminos.map(([tipo]) => tipo)).toEqual(['fondo']);
+    expect(caminos[0][1].caminos.map(c => c.tipo)).toEqual(['fondo', 'fondo-sacar']);
+    for (const tipo of ['metas-aporte', 'apartados-aporte']) expect(FORMULARIOS).not.toHaveProperty([tipo]);
   });
 
   it('la hoja del + pone primero lo sugerido y no lo repite', () => {

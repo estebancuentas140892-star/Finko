@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (quedan siete errores de la revisión de la app como tres personas).
+> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de contar pagos y tarjetas).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-052`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-062`.
 
 ---
 
@@ -49,16 +49,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `cuantoPuedesGastar()`
 - Líneas    : 269
 - Secciones : Inicio, Calendario, Anotar
-
-### BUG-042 - "Pagué la tarjeta de crédito" se guarda como compra con la tarjeta
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : "pagué la tarjeta de crédito 250 mil" sube la deuda $250.000 en vez de bajarla. "pagué la tarjeta 250 mil" queda como "Gasto sin nombre". Con el nombre ("pagué nubank") sí es un abono.
-- Causa     : `_CON_TARJETA` toma "tarjeta de credito" suelto como medio de pago.
-- Archivo   : `modules/dominio/documentos/dictado.js`
-- Función   : `_CON_TARJETA`
-- Líneas    : 625
-- Secciones : Anotar, Deudas
 
 ### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
 - Estado    : pendiente
@@ -109,3 +99,22 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `simularPagoDeuda()` y las que le pasan `cuotaMensual`
 - Líneas    : 33, 81-101 y 53
 - Secciones : Deudas
+
+### BUG-057 - "Con tarjeta de crédito", con dos tarjetas, sale de una cuenta
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : con dos tarjetas en Finko, "almuerzo 30 mil con tarjeta de crédito" descuenta de la cuenta de siempre. Se ve antes de guardar y se puede cambiar. Con una sola tarjeta va bien.
+- Causa     : no elige entre dos (ADR 244 D1), y en vez de preguntar pone la cuenta de siempre.
+- Archivo   : `modules/dominio/documentos/entender.js`, `modules/ui/mano.js`
+- Función   : `_enPesos()`, y la de "Apunte rápido" que pone la cuenta dicha
+- Secciones : Anotar, Deudas
+
+### BUG-060 - "Tarjeta Davivienda, 800 mil" en el + de Deudas se guarda como un crédito
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : en el + de Deudas, una tarjeta dicha con su valor queda como crédito de un banco, así que no sirve para pagar con ella ni avisa si ya está. En Inicio, "debo 800 mil de la tarjeta" va bien. Va con el diseño nuevo de la tarjeta.
+- Causa     : sin "debo" no se reconoce como tarjeta, y queda "Libre inversión".
+- Archivo   : `modules/dominio/documentos/apartado.js`
+- Función   : `apartadoDelDictado()`, `categoria` de la deuda
+- Líneas    : 537-539
+- Secciones : Anotar, Deudas

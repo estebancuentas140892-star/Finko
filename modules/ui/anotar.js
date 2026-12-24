@@ -50,7 +50,7 @@ import { empresaDicha } from '../dominio/documentos/apartado.js';
 import { bancoSinCuenta, cuentaDicha, entender, monedaDicha, pareceMensaje, pesosDelCobro, traeCodigo } from '../dominio/documentos/entender.js';
 import { pagoLeido } from '../dominio/documentos/pago-dicho.js';
 import { MAX_DICTADO } from '../dominio/documentos/dictado.js';
-import { MENSAJES_ERROR, porcentajeDeProgreso, textoDeProgreso } from '../dominio/documentos/view.js';
+import { MENSAJES_ERROR, pareceFijo, porcentajeDeProgreso, textoDeProgreso } from '../dominio/documentos/view.js';
 import { dispatch, registrarAccion } from './actions.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
@@ -64,8 +64,8 @@ import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
-import { FORMAS, deLaSeccion, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa } from './anotar-seccion.js';
-import { abrirMano, borradorDeMano, losQueHay, olvidarBorrador, registrarMano } from './mano.js';
+import { FORMAS, SECCIONES, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa } from './anotar-seccion.js';
+import { abrirMano, borradorDeMano, olvidarBorrador, registrarMano } from './mano.js';
 import { comoQueda, deLaAnotacion, resumen } from './mano-datos.js';
 import { sugeridoEn } from './mano-tipos.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
@@ -90,18 +90,16 @@ const _caja = () => _el('anotar-texto');
 const _nuevo = () => ({
   tipo: '', lugar: '', texto: '', deVoz: false, base: null, mensaje: null, leido: null, adjunto: null, extracto: null,
   firme: false, fijoId: '', modo: '', fallo: '', oido: '', corregido: [], uno: null, repetidoVisto: false, cambio: false, reparto: null, cadaMes: '', antes: null,
-  elegido: null, opcion: '', yaDijo: false,
+  yaDijo: false,
 });
 
 /** Empezar de cero sin salir de donde se abrió. */
-const _otraVez = () => ({ ..._nuevo(), lugar: _e.lugar, elegido: _e.elegido, opcion: _e.opcion });
+const _otraVez = () => ({ ..._nuevo(), lugar: _e.lugar });
 
 /**
  * @typedef {object} EstadoAnotar
  * @property {string} tipo     Lo que la persona eligió; '' deja que Finko decida.
  * @property {string} lugar    La parte donde se tocó el +: su pantalla o, si no tiene, lo que se sugiere.
- * @property {{ tipo: 'abono'|'pago-fijo', id: string }|null} elegido  La deuda o el pago fijo que se estaba viendo.
- * @property {string} opcion   Pagar lo que ya existe o crear lo nuevo, si la persona lo tocó.
  * @property {boolean} yaDijo  Dijo dónde va: no se le avisa que es de otra parte.
  * @property {boolean} firme   La eligió en "¿Dónde va?": Finko ya no la cambia.
  * @property {string} texto    Lo que hay en la caja.
@@ -144,18 +142,18 @@ const _contexto = () => ({
   personalizadas: S.categoriasPersonalizadas ?? [], leido: _e.leido, adjunto: _e.adjunto, cadaMes: _e.cadaMes === 'si',
 });
 
-/** La deuda o el pago fijo elegido, con su nombre y lo que se debe. */
-const _elegido = () => { const de = _e.elegido && losQueHay(_e.elegido.tipo).find(x => x.id === _e.elegido.id); return de ? { ...de, ..._e.elegido, valor: _e.elegido.tipo === 'abono' ? Math.min(de.cuota, de.debe) || null : de.monto } : null; };
+/** ¿Se está en el + de esa sección, sin haber elegido otra cosa? */
+const _enElMasDe = lugar => !_e.tipo && _e.lugar === lugar;
 
-function _entender(texto) {
-  return leerFrase(texto, { tipo: _e.tipo, firme: _e.firme, enFijos: _e.lugar === 'fijos' });
+function _entender(texto, tipo = _e.tipo) {
+  return leerFrase(texto, { tipo, firme: _e.firme, enFijos: _e.lugar === 'fijos' });
 }
 
 /** Una frase con una sola cosa se lee pensando en la sección donde se dijo. */
 function _loDicho() {
   const r = _entender(_e.texto);
   if (r.lista.length !== 1 || _e.tipo || _e.firme) return r;
-  return { ...r, lista: [desdeElLugar(r.lista[0], { texto: _e.texto, lugar: _e.lugar, elegido: _elegido(), conCuenta: cuentaDicha(_e.texto, _cuentas()), releer: t => _entender(t).lista[0] })] };
+  return { ...r, lista: [desdeElLugar(r.lista[0], { texto: _e.texto, lugar: _e.lugar, releer: (t, tipo) => _entender(t, tipo).lista[0] })] };
 }
 
 /** De la frase (o de lo leído) a lo que se anota, con las correcciones encima. */
@@ -267,7 +265,7 @@ function _pantallaDe(a, d) {
   return a.tipo === 'fijos' ? fijo.pantallaDelNuevo(a, { ...d, pregunta: _preguntaCadaMes(a) }) : _pantallaDeOtro(a);
 }
 
-const _seccion = () => (_e.tipo ? null : deLaSeccion(_e.lugar, _e.elegido));
+const _seccion = () => (_e.tipo ? null : SECCIONES[_e.lugar] ?? null);
 const _tituloVacio = () => (_e.tipo ? TIPOS[_e.tipo].elegir : _seccion()?.titulo ?? '¿Qué anotamos?');
 
 /** Sin nada escrito: contarlo en la caja o llenarlo a mano, con lo de este lugar primero (ADR 288). */
@@ -277,19 +275,10 @@ function _pantallaVacia(d) {
   const borrador = _e.tipo ? null : borradorDeMano();
   const primera = !(S.gastos?.length || S.ingresosPuntuales?.length);
   const antes = (borrador ? htmlBorrador(borrador, resumen(borrador)) : '') + (primera ? vista.htmlPista() : '');
-  if (_seccion()) return { titulo, caja: true, pie: [], cuerpo: antes + _laSeccion(d) };
+  if (_seccion()) return { titulo, caja: true, pie: [], cuerpo: antes + htmlDeLaSeccion(_e.lugar, { ...d, seguido: _e.lugar === 'gast' ? _loDeSiempre('gasto', d) : '' }) };
   const sugerido = _e.tipo || sugeridoEn(_e.lugar);
   const donde = !_e.tipo && sugerido !== 'gasto' ? `Estás en ${parte(_e.lugar).nombre}` : '';
   return { titulo, caja: true, pie: [], cuerpo: antes + htmlLlenarAMano({ sugerido, donde }) + _loDeSiempre(_e.tipo || 'gasto', d) };
-}
-
-/** Lo de Día a día, Fijos, Deudas o Límites (ADR 293). */
-function _laSeccion(d) {
-  const dePagar = { fijos: 'pago-fijo', deudas: 'abono' }[_e.lugar];
-  const hay = dePagar ? losQueHay(dePagar) : [];
-  return htmlDeLaSeccion(_e.lugar, {
-    ...d, hay, opcion: _e.opcion, elegido: _elegido(), pendientes: hay.some(x => x.pendiente !== false), seguido: _e.lugar === 'gast' ? _loDeSiempre('gasto', d) : '',
-  });
 }
 
 const _seguidos = d => datos.loQueMasAnotas(S.gastos, d.hoyISO)
@@ -541,7 +530,7 @@ function _pintar({ decir = '', arriba = false } = {}) {
   _pedirTasas();
   const p = _pantalla();
   _el('anotar-titulo').textContent = p.titulo;
-  _overlay().dataset.parte = deLaSeccion(_e.lugar) ? _e.lugar : 'registrar';
+  _overlay().dataset.parte = SECCIONES[_e.lugar] ? _e.lugar : 'registrar';
   _el('anotar-caja').hidden = !p.caja;
   _el('anotar-arriba').innerHTML = p.arriba ?? '';
   const cuerpo = _el('anotar-cuerpo');
@@ -588,19 +577,16 @@ function _pintarCuentas() {
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 /**
- * @param {{ tipo?: string, lugar?: string, elegido?: EstadoAnotar['elegido'], hoja?: string, texto?: string, deVoz?: boolean, fijoId?: string, pegar?: boolean, mensaje?: string, archivo?: File|null, rapido?: boolean, estado?: EstadoAnotar }} [opciones]
+ * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, deVoz?: boolean, fijoId?: string, pegar?: boolean, mensaje?: string, archivo?: File|null, rapido?: boolean, estado?: EstadoAnotar }} [opciones]
  *   `estado`: vuelve a lo que se estaba anotando. `rapido`: abre "Apunte
  *   rápido", que solo llega aquí con lo que él no resuelve: un archivo, un
  *   mensaje o una frase con varias cosas.
  */
-export function abrirAnotar({ tipo = '', lugar = '', elegido = null, hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', deVoz = false, archivo = null, rapido = false, estado = null } = {}) {
+export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', deVoz = false, archivo = null, rapido = false, estado = null } = {}) {
   _registrar();
   if (rapido) { abrirMano({ rapido }); return; }
   _cerrarHoja();
-  _e = estado ?? { ..._nuevo(), tipo, lugar, elegido, texto, deVoz, fijoId };
-  // Un pago que ya está hecho no se ofrece otra vez: quedan los que faltan.
-  const suyo = _elegido();
-  if (!suyo || suyo.pendiente === false) _e.elegido = null;
+  _e = estado ?? { ..._nuevo(), tipo, lugar, texto, deVoz, fijoId };
   _pedidas.clear();
   _caja().value = _e.texto;
   _el('anotar-caja-pie').dataset.hay = '';
@@ -617,7 +603,7 @@ export function abrirAnotar({ tipo = '', lugar = '', elegido = null, hoja = '', 
 /** El ejemplo de la caja, uno distinto cada vez. */
 function _ponerEjemplo() {
   const deAqui = _seccion();
-  _caja().placeholder = deAqui ? ejemploQueToca(`anotar-${_e.elegido?.tipo ?? _e.lugar}`, deAqui.ejemplos) : ejemploQueToca(`anotar-${_e.tipo || 'todo'}`, TIPOS[_e.tipo || 'gasto'].ejemplos);
+  _caja().placeholder = deAqui ? ejemploQueToca(`anotar-${_e.lugar}`, deAqui.ejemplos) : ejemploQueToca(`anotar-${_e.tipo || 'todo'}`, TIPOS[_e.tipo || 'gasto'].ejemplos);
 }
 
 function _soltar() {
@@ -678,15 +664,6 @@ function _alFormulario() {
   const { adjunto } = _e;
   cerrarModal(_overlay());
   abrirMano({ tipo: a.tipo, con: { ...deLaAnotacion(a), ...(adjunto ? { adjunto } : {}) } });
-}
-
-/** Pagar lo que ya existe o crear lo nuevo. Con uno elegido, deja ver los demás. */
-function _abrirOpcion(opcion) {
-  const habia = Boolean(_e.elegido);
-  Object.assign(_e, { opcion, elegido: null });
-  if (habia) { _el('anotar-caja-pie').dataset.hay = ''; _ponerEjemplo(); }
-  _pintar();
-  _el('anotar-cuerpo').querySelector(`[data-action="anotar-opcion"][data-valor="${opcion}"]`)?.focus({ preventScroll: true });
 }
 
 /** "No, es una deuda": lo dicho sí era de aquí. En Día a día basta con releerlo; en las demás falta decir cuál. */
@@ -754,14 +731,21 @@ async function _pegar() {
 }
 
 /** ¿Lo que se lee aquí es la factura o el mensaje de un pago fijo? */
-const _dePago = () => _e.tipo === 'pago-fijo' || (!_e.tipo && _e.lugar === 'fijos');
+const _dePago = () => _e.tipo === 'pago-fijo' || _enElMasDe('fijos');
 
-/** En Deudas, un comprobante o un mensaje de lo que se pagó es un abono, si hay a qué deuda sumarlo. */
-function _abonoDeLoLeido({ nombre, monto, fecha, cuentaId }) {
-  if (_e.tipo || _e.lugar !== 'deudas') return null;
+/**
+ * El abono a la deuda que nombra lo leído. Si no nombra ninguna: con `pagado`
+ * se pregunta a cuál; sin él, null. El mensaje de que se pagó la tarjeta lo es
+ * en cualquier parte, si esa tarjeta está en Finko (BUG-055).
+ * @param {object} leido
+ * @param {{ pagado?: boolean, tarjeta?: { banco: string }|null }} [con] `tarjeta`: la que el mensaje dice que se pagó.
+ */
+function _abonoDeLoLeido({ nombre, monto, fecha, cuentaId }, { pagado = false, tarjeta = null } = {}) {
+  const pago = _entender(tarjeta ? `Pagué la tarjeta ${tarjeta.banco}` : `Aboné ${nombre}`).lista[0];
+  if (_e.lugar !== 'deudas' && !(tarjeta && pago?.tipo === 'abono')) return null;
   const deudas = destinosAbono(S.compromisos);
-  const suya = _e.elegido?.id ?? _entender(`Aboné ${nombre}`).lista[0]?.deudaId ?? (deudas.length === 1 ? deudas[0].id : null);
-  return deudas.length ? { tipo: 'abono', monto, fecha, cuentaId, deudaId: suya, nombre: deudas.find(x => x.id === suya)?.label ?? '' } : null;
+  const suya = deudas.find(x => x.id === pago?.deudaId);
+  return suya || (pagado && deudas.length) ? { tipo: 'abono', monto, fecha, cuentaId, deudaId: suya?.id ?? null, nombre: suya?.label ?? '' } : null;
 }
 
 async function _leerMensaje(texto) {
@@ -785,15 +769,21 @@ async function _leerMensaje(texto) {
     const categoria = propuesta?.categoria ?? null;
     const nombre = p.nota || propuesta?.compra?.negocio || '';
     const pago = propuesta || enOtra ? _pagoDeLoLeido({ empresa: empresaDicha(limpio, { documento: true }), nombre, monto: p.monto, dePago }) : null;
+    // Lo comprado con la tarjeta de crédito no sale de una cuenta (BUG-056).
+    const deCredito = !pago && interpretacion.medioPago?.valor === 'tarjeta-credito';
+    const suTarjeta = deCredito ? _entender(`Compra con la tarjeta de crédito ${interpretacion.banco?.valor ?? ''}`).lista[0]?.cuentaId : null;
     _e.base = {
       ...pago, marca: pago?.marca ?? null,
       tipo: pago ? 'pago-fijo' : propuesta || enOtra ? 'gasto' : 'ingreso', monto: p.monto,
       ...(enOtra ? { moneda: interpretacion.moneda, montoOriginal: monedaDicha(limpio)?.valor ?? interpretacion.total.valor } : {}), nombre, fecha: p.fecha ?? hoy(), categoria,
       ...datos.detalleDe(p.nota, categoria),
-      cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
+      ...(datos.esTarjeta(suTarjeta) ? { cuotas: 1 } : {}),
+      cuentaId: deCredito ? (datos.esTarjeta(suTarjeta) ? suTarjeta : null) : p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
-    if (propuesta) _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) }) ?? _e.base;
+    // Lo comprado con la tarjeta de crédito no la paga: es un gasto.
+    const tarjeta = interpretacion.pagaTarjeta;
+    if (propuesta && !_e.tipo && interpretacion.medioPago?.valor !== 'tarjeta-credito') _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? (tarjeta ? null : cuentaDicha(limpio, _cuentas())) }, { pagado: true, tarjeta }) ?? _e.base;
   }
   _pintar({ decir: 'ya', arriba: true });
 }
@@ -835,7 +825,7 @@ function _llegaArchivo(archivo) {
 /** @param {{ cuentaId?: string|null, fecha?: string }|null} [delPago] Lo que ya dijo el mensaje del banco: con qué y cuándo se pagó. */
 async function _leerArchivo(archivo, delPago = null) {
   _soltar();
-  _e = { ..._otraVez(), tipo: _e.tipo, fijoId: _e.fijoId || (_e.elegido?.tipo === 'pago-fijo' ? _e.elegido.id : ''), modo: 'leyendo' };
+  _e = { ..._otraVez(), tipo: _e.tipo, fijoId: _e.fijoId, modo: 'leyendo' };
   const mio = _e;
   if (!_esPdf(archivo)) _foto = URL.createObjectURL(archivo);
   _lectura = new AbortController();
@@ -864,7 +854,12 @@ function _avanzar(p) {
   if (_el('anotar-frase').textContent !== textoDeProgreso(p)) _el('anotar-frase').textContent = textoDeProgreso(p);
 }
 
-/** De lo leído a lo que se anota: la colilla es un ingreso; la cuenta de un fijo, su pago; lo demás, un gasto. */
+/**
+ * De lo leído a lo que se anota: la colilla es un ingreso; la cuenta de un
+ * fijo, su pago; lo demás, un gasto. En el + de Fijos y en el de Deudas se
+ * registra (ADR 298): el valor que llegó o, si no existe, uno nuevo. Solo un
+ * comprobante dice que ya se pagó.
+ */
 function _tomarLoLeido(leido) {
   const { interpretacion: i, propuesta: p, colilla, nuevoFijo } = leido;
   Object.assign(_e, { leido, adjunto: leido });
@@ -881,17 +876,27 @@ function _tomarLoLeido(leido) {
   if (!i?.total && !i?.establecimiento && !i?.productos?.length) { Object.assign(_e, { modo: 'fallo-archivo', fallo: 'no-se-lee', leido: null, adjunto: null }); return; }
   const nombre = p?.nota || p?.compra?.negocio || i.establecimiento?.valor || '';
   const enOtra = !p && i.moneda && i.moneda !== 'COP' && i.total;
+  const pagado = i.tipo === 'comprobante';
   const monto = p?.monto ?? (enOtra ? pesosDelCobro(leido.lectura?.texto, { rotulados: true }) : null);
   const otra = enOtra ? { moneda: i.moneda, montoOriginal: i.total.valor } : {};
   const pago = leido.servicios.length > 1 ? { fijoId: null, cuales: [] } : _e.fijoId ? { fijoId: _e.fijoId } : _pagoDeLoLeido({ empresa: nuevoFijo, nombre, monto, dePago: _dePago() });
-  if (pago) { _e.base = { tipo: 'pago-fijo', ...pago, ...otra, nombre, monto, fecha: hoy() }; return; }
+  if (pago) {
+    const registra = _enElMasDe('fijos') && !pagado;
+    _e.base = { tipo: 'pago-fijo', ...pago, ...otra, nombre, monto, fecha: hoy(), soloValor: registra, diaPago: nuevoFijo?.['dia-pago'] ?? undefined };
+    if (registra && !pago.fijoId && !pago.cuales.length && leido.servicios.length < 2 && (pareceFijo(i, nuevoFijo) || sueleSerFijo(nombre, monto))) _e.base = { ..._leidoComo('fijos', _e.base), yaPago: false };
+    return;
+  }
   const categoria = datos.categoriaDeSiempre(S.gastos, nombre) ?? p?.categoria ?? null;
   const efectivo = i.medioPago?.valor === 'efectivo' ? _cuentas().find(c => bancoClase(c.banco) === 'efectivo') : null;
   _e.base = {
     tipo: 'gasto', ...otra, nombre, categoria, monto, fecha: p?.fecha ?? i.fecha?.valor ?? hoy(), ...datos.detalleDe(nombre, categoria),
     cuentaId: efectivo?.id ?? datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria),
   };
-  if (!enOtra) _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: efectivo?.id }) ?? _e.base;
+  if (enOtra || !_enElMasDe('deudas')) return;
+  const deQuien = nombre || i.destinatario?.valor || i.banco?.valor || '';
+  // Las cuotas que el papel no dijo se preguntan: aquí no se suponen.
+  _e.base = _abonoDeLoLeido({ ..._e.base, nombre: deQuien, cuentaId: efectivo?.id }, { pagado })
+    ?? { ..._leidoComo('deudas', { ..._e.base, nombre: deQuien }), cuotas: null, cuota: null, diaPago: null };
 }
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
@@ -902,7 +907,7 @@ const _LISTO = '<button type="button" class="ini-boton ini-boton--dinero" data-a
 /** Para la hoja: '' es una que no está en Finko; sin elegir, ninguna. */
 const _elegidaDelFijo = (a) => { const id = _cuentaDelFijo(a); return id === null ? '' : id || undefined; };
 
-const _enDeudas = () => !_e.tipo && _e.lugar === 'deudas' && !_e.texto.trim();
+const _enDeudas = () => _enElMasDe('deudas') && !_e.texto.trim();
 
 /** El contenido de cada hoja. */
 const HOJAS = {
@@ -948,7 +953,7 @@ const HOJAS = {
     return { titulo: `¿Cuánto tienes en ${cuenta.nombre}?`, sub: `Antes de este ${_actual().tipo === 'gasto' ? 'gasto' : 'pago'}.`, cuerpo: vista.htmlHojaDato({ campo: 'saldo', rotulo: 'Tienes', valor: montosOcultos() ? '' : cuenta.saldo }), pie: _LISTO };
   },
   archivo: () => (S.config.avisoFoto ? {
-    titulo: _dePago() ? 'La factura' : _enDeudas() ? 'Tu abono' : 'Una factura',
+    titulo: _dePago() ? 'La factura' : _enDeudas() ? 'Tu deuda' : 'Una factura',
     cuerpo: vista.htmlHojaArchivo(_dePago() || _actual()?.tipo === 'pago-fijo' ? 'Fijos' : _enDeudas() ? 'Deudas' : _e.texto.trim() ? 'Día a día' : ''),
     pie: `<button type="button" class="ano-enlace" data-action="anotar-documentos" id="anotar-documentos" hidden>Tus documentos guardados</button>${vista.boton({ texto: 'Tomar la foto', accion: 'anotar-archivo', datos: { fuente: 'camara' }, icono: 'camara' })}`,
   } : HOJAS.aviso()),
@@ -964,7 +969,7 @@ const HOJAS = {
       pie: `<div class="ano-dias">${vista.boton({ texto: 'Quitar', accion: 'anotar-quitar-foto', principal: false })}${vista.boton({ texto: 'Cambiarla', accion: 'anotar-hoja', datos: { hoja: 'archivo' }, principal: false })}</div>`,
     };
   },
-  cual: () => fijo.hojaCual(_contexto()),
+  cual: () => fijo.hojaCual(_contexto(), { soloValor: Boolean(_actual()?.soloValor) }),
   cuando: () => {
     const { frecuencia, diaPago, fechaInicio, cuotas } = _actual();
     const primero = fechaInicio ?? proximoDespuesDe({ tipo: 'fijo', frecuencia: frecuencia ?? 'Mensual', diaPago }, [], '', hoy()) ?? hoy();
@@ -1037,17 +1042,22 @@ function _poner(campo, valor) {
 /** El foco vuelve a la ficha que se tocó, que se acaba de pintar otra vez. */
 const _enfocar = hoja => (_overlay().querySelector(`[data-hoja="${hoja}"]:not(.mini-hoja)`) ?? _el('anotar-pie').querySelector('button'))?.focus({ preventScroll: true });
 
+/** Lo leído de un mensaje o de un archivo, como otra cosa: queda el valor, el nombre y la cuenta. */
+function _leidoComo(tipo, a) {
+  const nuevoFijo = tipo === 'fijos' && _e.leido?.nuevoFijo ? { ..._e.leido.nuevoFijo } : null;
+  // Lo leído de una factura trae el día con el nombre de su campo.
+  if (nuevoFijo) nuevoFijo.diaPago = nuevoFijo['dia-pago'] ?? undefined;
+  const [otra] = entender({ texto: `${a.nombre} ${a.monto ?? ''}`, tipo, hoy: hoy(), cuentas: _cuentas() }).lista;
+  return { ...otra, ...nuevoFijo, tipo, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: a.nombre, fecha: tipo === 'ingreso' || tipo === 'gasto' ? a.fecha : otra.fecha, cuentaId: a.cuentaId };
+}
+
 /** "¿Dónde va?": con una frase se vuelve a leer; de un mensaje o una foto queda el valor y el nombre. */
 function _ponerTipo(tipo) {
   const a = _sinEstimado(_actual());
   Object.assign(_e, { cadaMes: '', antes: null, yaDijo: true });
   _e.uno = null;
   if (_e.base) {
-    const nuevoFijo = tipo === 'fijos' && _e.leido?.nuevoFijo ? { ..._e.leido.nuevoFijo } : null;
-    // Lo leído de una factura trae el día con el nombre de su campo.
-    if (nuevoFijo) nuevoFijo.diaPago = nuevoFijo['dia-pago'] ?? undefined;
-    const [otra] = entender({ texto: `${a.nombre} ${a.monto ?? ''}`, tipo, hoy: hoy(), cuentas: _cuentas() }).lista;
-    _e.base = { ...otra, ...nuevoFijo, tipo, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: a.nombre, fecha: tipo === 'ingreso' || tipo === 'gasto' ? a.fecha : otra.fecha, cuentaId: a.cuentaId };
+    _e.base = _leidoComo(tipo, a);
     _e.corregido = [];
   } else {
     Object.assign(_e, { tipo, firme: true });
@@ -1294,7 +1304,6 @@ function _registrar() {
     },
     'anotar-cuando-listo': _ponerCuando,
     'anotar-otra-cosa': () => _aMano(),
-    'anotar-opcion': ({ dataset: { valor } }) => _abrirOpcion(valor),
     'anotar-no-es': _noEsEso,
     'mano-seguir-borrador': () => _aMano({ borrador: true }),
     'mano-quitar-borrador': () => { olvidarBorrador(); _pintar(); _el('anotar-titulo').focus({ preventScroll: true }); announce('Descartaste lo que llevabas.'); },

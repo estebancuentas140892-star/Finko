@@ -1,6 +1,7 @@
 /**
  * Una factura con varios servicios en el teléfono (ADR 278): repartirla o
- * guardarla como un solo pago, repartir un total y la foto compartida.
+ * guardarla como un solo pago, repartir un total y la foto compartida. En el +
+ * de Fijos solo deja los valores (ADR 298): para pagarla se empieza en Día a día.
  */
 
 import { test, expect } from '@playwright/test';
@@ -19,10 +20,10 @@ const anotar = page => page.locator('#modal-anotar[data-open]');
 const guardar = page => page.locator('[data-action="reparto-guardar"]');
 const chica = page => page.locator('.mini-hoja:visible');
 
-async function abrir(page) {
+async function abrir(page, hash = 'gast') {
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, ESTADO);
-  await page.goto('/#fijos');
+  await page.goto(`/#${hash}`);
   await page.locator('.nav-item--registrar').click();
   await expect(anotar(page)).toBeVisible();
 }
@@ -64,6 +65,7 @@ test('se reparte: la luz y el agua quedan pagadas, el gas se crea y sale una sol
   expect(new Set(st.gastos.map(g => g.adjuntoId)).size).toBe(1);
 
   // La foto es la misma desde cualquiera de los tres.
+  await page.goto('/#fijos');
   await page.locator('[data-action="fijo-ver"]', { hasText: 'Agua' }).click();
   await page.locator('#modal-fijo [data-hoja="foto"]').click();
   await expect(chica(page)).toContainText('Agua · este pago');
@@ -79,11 +81,29 @@ test('como un solo pago: EPM trae los tres, y la próxima vez no pregunta', asyn
   await expect(anotar(page)).toContainText('La luz y el agua pasan a estar dentro de EPM. Así no se suman dos veces.');
   await guardar(page).click();
   await guardado(page, s => s.gastos.length === 1);
+  await page.goto('/#fijos');
   await expect(page.locator('#sec-compromisos')).toContainText('Sigue EPM, el 22 de enero');
   await page.locator('[data-action="fijo-ver"]', { hasText: 'EPM' }).click();
   await expect(page.locator('#modal-fijo')).toContainText('Lo que trae');
   await page.locator('#modal-fijo [data-action="fijo-borrar"]').click();
   await expect(page.locator('#sec-compromisos')).toContainText('Luz');
+});
+
+test('en el + de Fijos deja los tres valores, sin pagar nada', async ({ page, browser }) => {
+  await abrir(page, 'fijos');
+  await leerFactura(page, browser);
+  await expect(anotar(page)).toContainText('La luz y el agua quedan con su valor. El gas lo puedes crear.');
+  await bien(page);
+  await page.locator('[data-modo="repartir"]').click();
+  await expect(anotar(page)).toContainText('Quedan sus valores en Fijos, sin pagar. Cuando los pagues, los marcas ahí.');
+  await expect(anotar(page)).not.toContainText('Nequi');
+  await expect(guardar(page)).toHaveCount(0);
+  await bien(page);
+  await page.getByRole('button', { name: 'Guardar los valores' }).click();
+  await expect(page.locator('.fk-toast')).toContainText('Guardaste el valor de la luz, el agua y el gas');
+  const st = await guardado(page, s => s.compromisos.length === 3);
+  expect([st.gastos.length, st.cuentas[0].saldo]).toEqual([0, 342_500]);
+  expect(st.compromisos.map(c => c.monto)).toEqual([92_400, 61_000, 38_000]);
 });
 
 test('la misma factura leída otra vez no se suma', async ({ page, browser }) => {

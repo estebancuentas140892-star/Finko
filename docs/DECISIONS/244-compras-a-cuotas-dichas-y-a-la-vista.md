@@ -1,6 +1,6 @@
 # ADR 244 - Compras a cuotas: dichas a Finko y a la vista en la tarjeta
 
-**Estado:** Aceptada y aplicada (2026-12-20, SW v992).
+**Estado:** Aceptada y aplicada (2026-12-20, SW v992). D1 afinado el 2026-12-24 (BUG-053): si el mismo banco tiene cuenta y tarjeta, dicho a secas es la cuenta.
 **Fecha:** 2026-12-20
 **Autores:** pedido de la persona dueña del proyecto ("cómo podríamos implementar cuando se paga por cuotas en un banco"; aprobó registrar la compra a cuotas, que la voz lo entienda y ver lo que falta); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Extiende** el [ADR 051](051-tarjeta-de-credito-producto-integrado.md) (MC.16d ya difiere un consumo a N cuotas) y el [ADR 242](242-cuentale-a-finko.md) (la colilla de lo dicho). **No revierte** el ADR 051 D2: la tarjeta sigue siendo una sola deuda. No toca el ADN.

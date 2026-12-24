@@ -36,6 +36,12 @@ const opcion = (page, tipo) => page.click(`.apu-opcion[data-tipo="${tipo}"]`);
 const boton = page => page.locator('#mano-pie [data-action="mano-guardar"]');
 /** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
 const nombre = async (page, texto) => { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); };
+/** Pega como el celular: con el evento, no tecla por tecla. */
+const pegar = (page, texto) => page.evaluate((t) => {
+  const datosPegados = new window.DataTransfer();
+  datosPegados.setData('text', t);
+  document.getElementById('mano-nombre').dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: datosPegados, bubbles: true, cancelable: true }));
+}, texto);
 const decir = async (page, texto) => {
   await page.click('[data-action="apunte-hablar"]');
   await page.waitForFunction(() => window.__escucha);
@@ -330,5 +336,132 @@ for (const tema of ['light', 'dark']) {
     for (const tipo of ['ingreso', 'transferir', 'presto']) { await opcion(page, tipo); await revisar(tipo); }
     await page.click('[data-action="apunte-hablar"]');
     await revisar('oyendo');
+  });
+}
+
+test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () => {
+  const TARJETA = {
+    id: 't', tipo: 'deuda-entidad', descripcion: 'Nubank', categoria: 'Tarjeta de crédito', saldoTotal: 900000, cuotaMensual: 100000, cupoTotal: 3000000,
+    tasaEA: 0, diaPago: 20, activo: true, fechaCreacion: '2026-11-01',
+  };
+  const NIVELES = ['principiante', 'intermedio', 'avanzado'];
+
+  for (const nivel of NIVELES) {
+    test(`en ${nivel}, pagarla baja la deuda y sale de la cuenta que se dijo`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Pagué la tarjeta de crédito 150 mil con Nequi');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un abono');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 50000]);
+    });
+
+    test(`en ${nivel}, comprar con ella sube la deuda y no toca las cuentas`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Pagué el almuerzo con la Nubank 30 mil');
+      await expect(page.locator('#mano-nombre')).toHaveValue('Almuerzo');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Una cuota');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
+      const st = await datos(page);
+      expect(st.cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
+      expect(st.gastos).toMatchObject([{ monto: 30000, consumoTC: true, compromisoId: 't' }]);
+    });
+
+    test(`en ${nivel}, pegar el mensaje del banco por pagarla baja la deuda (BUG-055)`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await pegar(page, 'Bancolombia le informa pago de Tarjeta de Credito por $150.000 desde cta *5678. 22/12/2026 09:12. Inquietudes al 018000931987.');
+      await expect(page.locator('#anotar-titulo')).toHaveText('Un abono');
+      await page.getByRole('button', { name: 'Revisar y guardar' }).click();
+      await expect(page.locator('#mano-monto')).toHaveValue('150.000');
+      await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toContainText('Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
+    });
+
+    test(`en ${nivel}, "debo 2 millones de la tarjeta" no se anota como compra: avisa que ya está (BUG-054)`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Debo 2 millones de la tarjeta de crédito');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece una deuda');
+      await page.getByRole('button', { name: 'Seguir', exact: true }).click();
+      await expect(page.locator('#mano-monto')).toHaveValue('2.000.000');
+      await expect(page.locator('#mano-nombre')).toHaveValue('Nubank');
+      await expect(page.locator('#modal-mano')).toContainText('Tarjeta Nubank ya está en Deudas');
+      await expect(boton(page)).toHaveText('Guardar otra tarjeta');
+      const st = await datos(page);
+      expect([st.gastos.length, st.compromisos[0].saldoTotal, st.compromisos.length]).toEqual([0, 900000, 1]);
+      await page.getByRole('button', { name: 'Verla' }).click();
+      await expect(page.locator('#modal-mano[data-open]')).toHaveCount(0);
+      await expect(page.locator('.modal-overlay[data-open]')).toContainText('Nubank');
+    });
+
+    test(`en ${nivel}, "con Bancolombia" es la cuenta y "con la Bancolombia", la tarjeta (BUG-053)`, async ({ page }) => {
+      await abrir(page, { compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Almuerzo 30 mil con Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).cuentas[0].saldo).toBe(970000);
+      expect((await datos(page)).compromisos[0].saldoTotal).toBe(900000);
+      await registrar(page);
+      await nombre(page, 'Almuerzo 30 mil con la Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
+      expect((await datos(page)).cuentas[0].saldo).toBe(970000);
+    });
+
+    test(`en ${nivel}, "la tarjeta Nu" es la guardada como Nubank: pagarla la baja y deberla no la sube (BUG-058)`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Debo 2 millones de la tarjeta Nu');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece una deuda');
+      await nombre(page, 'Pagué la tarjeta Nu, 150 mil con Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
+      await registrar(page);
+      await nombre(page, 'Almuerzo 30 mil con la Nu');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(780000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
+    });
+  }
+
+  test('el mensaje de una compra con ella no sale de una cuenta (BUG-056)', async ({ page }) => {
+    const COMPRA = 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.';
+    await abrir(page, { compromisos: [TARJETA] });
+    await pegar(page, COMPRA);
+    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('¿Con qué pagaste?');
+    await page.locator('#modal-anotar').getByRole('button', { name: /Cerrar/ }).first().click();
+    await sembrar(page, estadoBase({ ...BASE, compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }] }));
+    await page.reload();
+    await registrar(page);
+    await pegar(page, COMPRA);
+    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Visa Bancolombia');
+    await page.getByRole('button', { name: 'Guardar gasto' }).click();
+    await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(945900);
+    expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
+  });
+});
+
+for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+  test(`en ${nivel}, el banco con que se pagó no paga el fijo que lleva su nombre (BUG-059)`, async ({ page }) => {
+    const SEGURO = { ...BASE.compromisos[0], id: 's', descripcion: 'Seguro Bancolombia', categoria: 'Seguros', monto: 50000 };
+    await abrir(page, { compromisos: [SEGURO], config: { ...estadoBase().config, nivel } });
+    await nombre(page, 'Mercado 50 mil con Bancolombia');
+    await expect(page.locator('#mano-nombre')).toHaveValue('Mercado');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.compromisoId ?? null])).toEqual([[50000, 'a', null]]);
+    await registrar(page);
+    await nombre(page, 'Pagué el seguro 50 mil con Nequi');
+    await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un pago fijo');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 150000]);
+    expect((await datos(page)).gastos).toHaveLength(2);
+    // Ya pagado, el que sigue también se guarda.
+    await registrar(page);
+    await nombre(page, 'Pagué el seguro 50 mil con Nequi');
+    await expect(page.locator('#mano-cuerpo')).toContainText('ya está pagado. Si guardas, queda como el de');
+    await boton(page).click();
+    await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 100000]);
+    expect((await datos(page)).gastos).toHaveLength(3);
   });
 }

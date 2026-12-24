@@ -13,7 +13,7 @@
  * el formulario lo pregunta. Nada se guarda sin que la persona confirme.
  */
 
-import { valoresDichos } from './dictado.js';
+import { comoNubank, sinConQue, sinValores, valoresDichos } from './dictado.js';
 import { MARCAS, TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
 import { servicioPorNombre } from '../../infra/marcas.js';
 
@@ -229,7 +229,7 @@ export function fijoDicho(frase, { documento = false } = {}) {
 // ── LO QUE SE DEBE: LA DEUDA ────────────────────────────────────
 
 /** Una deuda que nace: lo que se pidió prestado, lo que se fió, lo comprado a cuotas. */
-const _DEBE = /\b(?:le debo|les debo|debo|me prestaron|me presto|me fiaron|me fio|saque un (?:credito|prestamo)|saque (?:credito|prestamo)|pedi un (?:credito|prestamo)|me aprobaron|me desembolsaron|hipoteca|fiado|(?:a|en) (?:\S+ )?cuotas)\b/;
+const _DEBE = /\b(?:le debo|les debo|debo|me prestaron|me presto|me fiaron|me fio|saque un (?:credito|prestamo)|saque (?:credito|prestamo)|pedi un (?:credito|prestamo)|me aprobaron|me desembolsaron|tengo (?:una )?deuda|hipoteca|fiado|(?:a|en) (?:\S+ )?cuotas)\b/;
 
 /** Dinero que va a una deuda que ya existe. */
 const _ABONA = /\b(?:abone|abonamos|abono|abonar|abonarle|le abone)\b/;
@@ -239,7 +239,7 @@ const _ENTIDADES = [
   [/\bbancolombia\b/, 'Bancolombia'], [/\bdavivienda\b/, 'Davivienda'], [/\bbbva\b/, 'BBVA Colombia'],
   [/\bbanco de bogota\b/, 'Banco de Bogotá'], [/\bbanco popular\b/, 'Banco Popular'],
   [/\b(?:colpatria|scotiabank)\b/, 'Scotiabank Colpatria'], [/\b(?:banco de )?occidente\b/, 'Banco de Occidente'],
-  [/\bav villas\b/, 'Banco AV Villas'], [/\bnubank\b/, 'Nubank'], [/\blulo\b/, 'Lulo Bank'], [/\bdaviplata\b/, 'Daviplata'],
+  [/\bav villas\b/, 'Banco AV Villas'], [/\bnu(?:bank)?\b/, 'Nubank'], [/\blulo\b/, 'Lulo Bank'], [/\bdaviplata\b/, 'Daviplata'],
 ];
 
 /** Las que no están en la lista: van en "Otra" con su nombre. */
@@ -361,11 +361,11 @@ const _comun = p => _IGUALES[p] ?? p;
  * @returns {string[]} Sus id.
  */
 export function nombradosEnLaFrase(frase, lista) {
-  const dichas = new Set(frase.split(' ').map(_comun));
+  const dichas = new Set(comoNubank(frase).split(' ').map(_comun));
   let mejor = 0;
   let ids = [];
   for (const item of Array.isArray(lista) ? lista : []) {
-    const palabras = [...new Set(_normal(item.label).split(' ').filter(p => p.length >= 3 && !_UNEN.has(p)).map(_comun))];
+    const palabras = [...new Set(comoNubank(_normal(item.label)).split(' ').filter(p => p.length >= 3 && !_UNEN.has(p)).map(_comun))];
     const valor = palabras.reduce((s, p) => s + (dichas.has(p) ? (_GENERICAS.has(p) ? 1 : 2) : 0), 0);
     if (!valor || valor < mejor) continue;
     if (valor > mejor) { mejor = valor; ids = []; }
@@ -374,10 +374,56 @@ export function nombradosEnLaFrase(frase, lista) {
   return ids;
 }
 
-/** El único que la frase nombra; `null` si no nombra ninguno o empatan dos. */
-export function nombradoEnLaFrase(frase, lista) {
-  const ids = nombradosEnLaFrase(frase, lista);
-  return ids.length === 1 ? ids[0] : null;
+/** "La tarjeta de crédito" no nombra ninguna, ni al "Crédito de vivienda". */
+const _sinDecirTarjeta = frase => frase.replace(/\btarjetas?(?: de credito)?\b/g, ' ');
+
+/** Lo que se dice al pagar un banco sin nombrar otra cosa: "pagué lo de la tarjeta Nu", "le consigné a Nu". */
+const _SOLO_EL_BANCO = /^(?:(?:ya|hoy|ayer|anoche|antier|le|les|pague|pagamos|consigne|lo|la|las|el|mi|a|al|de|del|en|tarjeta|credito|cuota|minimo|saldo|extracto)(?: |$))*$/;
+
+/** Los bancos y billeteras con que se paga. */
+const _CON_QUE_SE_PAGA = [..._ENTIDADES.map(([rx]) => rx), /\bnequi\b/];
+
+/** La frase sin el banco con que se pagó ("el almuerzo 30 mil, Nu"). A quien se le paga ("le pagué a Nu") se queda. */
+function _sinConQueBanco(frase) {
+  return _CON_QUE_SE_PAGA.reduce((queda, rx) => {
+    const banco = rx.exec(queda);
+    const antes = banco && _normal(sinValores(queda.slice(0, banco.index)));
+    if (!banco || _SOLO_EL_BANCO.test(antes) || /\b(?:a|al)$/.test(antes)) return queda;
+    return _sinDecirTarjeta(queda.replace(rx, ' '));
+  }, frase.replace(/\b(?:en )?efectivo\b/, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Los fijos o las deudas de los que habla la frase. El banco con que se pagó
+ * no nombra a ninguno: "mercado con Bancolombia" no es el "Seguro Bancolombia"
+ * (BUG-059). Solo desempata, si otra palabra ya nombró a varios.
+ * @param {string} frase Normalizada.
+ * @param {{ id: string, label: string }[]} lista
+ * @returns {string[]} Sus id.
+ */
+export function dichosPorSuNombre(frase, lista) {
+  const ids = nombradosEnLaFrase(_sinConQueBanco(frase), lista);
+  return ids.length < 2 ? ids : nombradosEnLaFrase(frase, lista.filter(x => ids.includes(x.id)));
+}
+
+/** El único de la lista; `null` si no hay ninguno o empatan dos. */
+const _unico = ids => (ids.length === 1 ? ids[0] : null);
+export const nombradoEnLaFrase = (frase, lista) => _unico(nombradosEnLaFrase(frase, lista));
+
+/**
+ * La tarjeta que se pagó: la que se nombró o la única que debe algo. Entre
+ * varias sin nombrar no se elige: se pregunta (`id: null`).
+ * @param {string} frase Normalizada.
+ * @param {{ sola: boolean }} pago
+ * @param {{ id: string, label: string, tarjeta?: boolean }[]} deudas
+ * @returns {{ id: string|null }|null} `null` si lo que se pagó no es una tarjeta de Finko.
+ */
+function _tarjetaQuePaga(frase, pago, deudas) {
+  const tarjetas = deudas.filter(d => d.tarjeta || /\btarjeta\b/.test(_normal(d.label)));
+  const id = nombradoEnLaFrase(_sinDecirTarjeta(sinConQue(frase)), tarjetas);
+  if (id) return { id };
+  if (!pago.sola || !tarjetas.length) return null;
+  return { id: tarjetas.length === 1 ? tarjetas[0].id : null };
 }
 
 // ── LOS VALORES DE UNA DEUDA ────────────────────────────────────
@@ -417,7 +463,7 @@ export function cuotasDichasEn(texto) {
  *   texto: string,
  *   interp: ReturnType<typeof import('./dictado.js').interpretarDictado>,
  *   fijos?: { id: string, label: string, marca?: string|null }[],
- *   deudas?: { id: string, label: string }[],
+ *   deudas?: { id: string, label: string, tarjeta?: boolean }[],
  *   contexto?: string,
  *   tarjetas?: number,
  *   tipoDeuda?: string,
@@ -463,15 +509,20 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const entidad = _ENTIDADES.find(([rx]) => rx.test(frase))?.[1] ?? null;
   const otra = entidad ? null : _OTRAS_ENTIDADES.exec(frase)?.[1] ?? null;
   const relacion = _RELACION.find(([rx]) => rx.test(frase))?.[1] ?? null;
+  // "Debo 2 millones de la tarjeta" es de una entidad, salvo que se diga a quién (BUG-054).
+  const suya = interp?.debeTarjeta ?? null;
+  const yaEsta = suya && !suya.nueva ? _tarjetaQuePaga(frase, { sola: suya.sola && !entidad && !otra }, deudas) : null;
+  const deTarjeta = Boolean(suya && (entidad || otra || yaEsta || (suya.clara && !relacion && !_persona(texto))));
   // ADR 245 D2: en Deudas la persona ya dijo si es con una entidad o con una persona.
   const conEntidad = tipoDeuda === 'deuda-entidad' || tipoDeuda === 'deuda-personal'
     ? tipoDeuda === 'deuda-entidad'
-    : Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
+    : Boolean(entidad || otra) || deTarjeta || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
   const cuotaDicha = _cuota(frase);
   const cuotasDichas = cuotasDichasEn(frase);
   const montos = interp?.total ? [interp.total.valor, ...(interp.total.alternativas ?? [])] : [];
   const sinCuota = montos.filter(v => v !== cuotaDicha);
-  const saldo = sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);
+  // De una tarjeta que apenas dan, el valor dicho es lo que presta: todavía no se debe.
+  const saldo = suya?.nueva ? null : sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);
   // ADR 253 D2: con una entidad, lo que no se dijo sale lleno para corregir:
   // la cuota es lo que se debe entre las cuotas (12 si no se dijeron) y se
   // paga el día de hoy. Con una persona, sin cuota ni día, "Cuando pueda".
@@ -480,10 +531,10 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const conCuota = conEntidad || Boolean(cuotaDicha || dia);
   const deuda = {
     tipo: conEntidad ? 'deuda-entidad' : 'deuda-personal',
-    nombre: conEntidad ? '' : (_persona(texto) ?? ''),
+    nombre: conEntidad ? (deTarjeta ? deudas.find(d => d.id === yaEsta?.id)?.label ?? (entidad || otra ? '' : suya.nombre) : '') : (_persona(texto) ?? ''),
     entidad: conEntidad ? (entidad ?? (otra ? 'otra' : null)) : null,
     entidadOtra: conEntidad && otra ? _titulo(otra) : '',
-    categoria: conEntidad
+    categoria: deTarjeta ? 'Tarjeta de crédito' : conEntidad
       ? (_CREDITO_POR_PALABRA.find(([rx]) => rx.test(frase))?.[1] ?? 'Libre inversión')
       : (relacion ?? 'Otro'),
     saldo,
@@ -511,11 +562,17 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   // sí" no nombra nada.
   const porEmpresa = fijo.marca ? fijos.filter(x => x.marca === fijo.marca) : [];
   const fraseNombres = fijo.marca === 'claro' ? frase : frase.replace(/\bclaro\b/g, ' ');
-  const porNombre = porEmpresa.length === 1 ? porEmpresa[0].id : nombradoEnLaFrase(fraseNombres, fijos);
+  const porNombre = porEmpresa.length === 1 ? porEmpresa[0].id : _unico(dichosPorSuNombre(fraseNombres, fijos));
   // "Internet con Tigo" no es el pago del internet de Claro.
   const otraEmpresa = fijo.marca && fijos.find(x => x.id === porNombre)?.marca && fijos.find(x => x.id === porNombre).marca !== fijo.marca;
   const fijoId = otraEmpresa ? null : porNombre;
-  const deudaId = nombradoEnLaFrase(fraseNombres, deudas);
+  // Lo que se pagó "con la Nubank" es una compra con ella, no un pago suyo.
+  const deLaDeuda = _ABONA.test(frase) || /\b(?:(?:la|mi) cuota|prestamo|deuda|(?:el|del|al|mi) credito)\b/.test(frase);
+  const pagaTarjeta = interp?.pagaTarjeta && !frecuencia && (interp.pagaTarjeta.conVerbo || !contexto) ? interp.pagaTarjeta : null;
+  const suTarjeta = pagaTarjeta ? _tarjetaQuePaga(frase, pagaTarjeta, deudas) : null;
+  const buscar = interp?.pagaTarjeta ? f => nombradosEnLaFrase(_sinDecirTarjeta(f), deudas) : f => (deLaDeuda ? nombradosEnLaFrase : dichosPorSuNombre)(f, deudas);
+  const deudaId = suTarjeta ? suTarjeta.id
+    : _unico(buscar(sinConQue(fraseNombres))) ?? (deLaDeuda ? _unico(buscar(fraseNombres)) : null);
   const resultado = (apartado) => ({ apartado, fijoId, deudaId, fijo, deuda, ingresoFijo });
 
   // 1. Dinero que entra.
@@ -527,12 +584,16 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   // 2. Una deuda que nace. Lo comprado con tarjeta es un gasto que va con
   // la tarjeta (ADR 051 D2, ADR 244); a cuotas sin decir con qué, también,
   // si hay tarjeta y no se nombró un crédito de almacén.
-  const conTarjeta = Boolean(interp?.conTarjeta)
+  // Lo que se le debe a alguien es de esa persona, y sin ninguna tarjeta en
+  // Finko lo que se debe es una deuda, no un gasto de una cuenta (BUG-054).
+  const loDebe = /\bdebo\b/.test(frase) && (!tarjetas || (!entidad && !otra && Boolean(_persona(texto))));
+  const conTarjeta = (Boolean(interp?.conTarjeta) && !loDebe) || Boolean(suTarjeta)
     || (/\btarjeta\b/.test(frase) && /\b(?:compre|compramos|pague)\b/.test(frase))
     || (tarjetas > 0 && /\b(?:a|en) (?:\S+ )?cuotas\b/.test(frase) && /\b(?:compre|compramos|pague)\b/.test(frase)
       && !/\b(?:sistecredito|addi|almacen|fiado|me fiaron|me fio)\b/.test(frase));
-  if (_DEBE.test(frase) && !conTarjeta && !(deudaId && _ABONA.test(frase))) return resultado('nueva-deuda');
-  // 3. Un abono a una deuda que existe.
+  if ((suya || _DEBE.test(frase)) && !conTarjeta && !(deudaId && _ABONA.test(frase))) return resultado('nueva-deuda');
+  // 3. Un abono a una deuda que existe. Pagar la tarjeta, también (BUG-042).
+  if (suTarjeta) return resultado('abono');
   if (deudas.length && (_ABONA.test(frase) || (deudaId && /\b(?:cuota|pague|pagamos|consigne)\b/.test(frase)))) return resultado('abono');
   // 4. El pago de un fijo que existe.
   if (fijoId) return resultado('pago-fijo');

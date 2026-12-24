@@ -14,6 +14,7 @@ import { icon } from '../infra/icons.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { marcaPorId } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
+import { seMuestra } from '../infra/nivel.js';
 import { esc, f } from '../infra/utils.js';
 import { cambiarFijo, crearFijo, cuentaDelFijo, elQueCubre, fijoPorId, fondoDelPago, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { conArticulo, cuandoSePaga, diaDelMes, fechaLarga, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
@@ -77,12 +78,14 @@ const _htmlLista = (lista, d, { conDia = true } = {}) => `
     </button></li>`).join('')}
   </ul>`;
 
+const _CUAL = soloValor => (soloValor ? '¿Cuál es?' : '¿Cuál pagaste?');
+
 /** "¿Cuál pagaste?": lo que falta este mes y, si no falta nada, los demás. `sin`: los que no se ofrecen. */
-export function hojaCual(d, { sin = [] } = {}) {
+export function hojaCual(d, { sin = [], soloValor = false } = {}) {
   const todos = _losQueHay(d.hoyISO).filter(x => !sin.includes(x.c.id));
   const faltan = todos.filter(x => x.pendiente);
   return {
-    titulo: '¿Cuál pagaste?', cuerpo: _htmlLista(faltan.length ? faltan : todos.filter(x => !x.pago), d),
+    titulo: _CUAL(soloValor), cuerpo: _htmlLista(faltan.length ? faltan : todos.filter(x => !x.pago), d),
     pie: `<div class="ano-dias">${boton({ texto: 'Crear pago fijo', accion: 'anotar-poner', datos: { campo: 'tipo', valor: 'fijos' }, principal: false })}${boton({ texto: 'Solo esta vez', accion: 'anotar-poner', datos: { campo: 'tipo', valor: 'gasto' }, principal: false })}</div>`,
   };
 }
@@ -156,9 +159,10 @@ const _respuesta = (accion, datos, titulo, texto) => `
 
 function _preguntarCual(a, d) {
   const lista = _losQueHay(d.hoyISO).filter(x => a.cuales.includes(x.c.id));
+  const cual = _CUAL(a.soloValor);
   return {
-    titulo: 'Tu pago', decir: '¿Cuál pagaste?', pie: [],
-    cuerpo: _pregunta('¿Cuál pagaste?', `${_htmlLista(lista, d)}<ul class="ano-lista" role="list">${_respuesta('anotar-hoja', { hoja: 'cual' }, 'Otro pago', 'No es ninguno de estos')}</ul>`),
+    titulo: 'Tu pago', decir: cual, pie: [],
+    cuerpo: _pregunta(cual, `${_htmlLista(lista, d)}<ul class="ano-lista" role="list">${_respuesta('anotar-hoja', { hoja: 'cual' }, 'Otro pago', 'No es ninguno de estos')}</ul>`),
   };
 }
 
@@ -193,6 +197,13 @@ function _yaPagado({ c, s, fecha }, d) {
 }
 
 /**
+ * ¿Solo se guarda cuánto llegó? En el + de Fijos nadie ha dicho que lo pagó:
+ * pagarlo está en el fijo (ADR 298).
+ */
+const _soloElValor = (a, { s, monto }) => Boolean(a.soloValor) && !a.enMoneda && s.estado !== 'pagado' && Boolean(s.fecha) && monto > 0;
+const _yaTieneEseValor = ({ c, s, monto }) => !s.estimado && monto === Number(c.monto);
+
+/**
  * La pantalla de un pago fijo: la tarjeta para guardarlo o, si falta algo por
  * saber, la pregunta.
  * @returns {{ titulo: string, cuerpo: string, pie: object[], decir: string }}
@@ -202,7 +213,7 @@ export function pantallaDelPago(a, d) {
   const p = _delPago(a, d);
   if (p.s.estado === 'pagado' && !a.siguiente) return _yaPagado(p, d);
   const nombre = _nombreDelPago(p.c, p.fecha, d.hoyISO);
-  const fichas = [
+  const fichas = _soloElValor(a, p) ? [] : [
     d.cuentas.length ? htmlFichaCuenta({ cuenta: p.cuenta, porFuera: p.cuentaId === null, accion: 'anotar-hoja' }) : '', htmlFichaDeLaFecha(a, { hoyISO: d.hoyISO }),
     htmlFicha(d.adjunto ? 'foto' : 'archivo', `${icon(d.adjunto ? 'check' : 'camara')}<span>${d.adjunto ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: !d.adjunto }),
     a.enMoneda && p.monto > 0 ? htmlFichaDelCobro(a.enMoneda) : '',
@@ -211,10 +222,10 @@ export function pantallaDelPago(a, d) {
     titulo: 'Tu pago fijo', pie: pieDelPago(a, d), decir: p.monto > 0 ? `${nombre}, ${a.enMoneda?.estimado ? 'cerca de ' : ''}${f(p.monto)}.` : `${nombre}. Falta cuánto fue.`,
     cuerpo: `
   <section class="ano-tarjeta" data-parte="fijos" aria-label="Pago fijo que ya tienes">
-    ${_cabeza('Pago fijo que ya tienes', 'cual', 'Cambiar cuál pagaste')}
+    ${_cabeza('Pago fijo que ya tienes', 'cual', a.soloValor ? 'Cambiar cuál es' : 'Cambiar cuál pagaste')}
     ${htmlCuanto({ ...a, monto: p.monto }, d)}
     <p class="ano-nombre"><span>${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</span></p>
-    <div class="ano-fichas">${fichas.join('')}</div>
+    ${fichas.length ? `<div class="ano-fichas">${fichas.join('')}</div>` : ''}
   </section>
   <div id="anotar-si">${siSeGuardaElPago(a, d)}</div>`,
   };
@@ -244,8 +255,13 @@ const _bancoSinAnotar = a => (a.bancoNuevo && !a.cuentaDicha ? [{ icono: 'info',
 const _valorNuevo = (c, monto, d) => Boolean(d.leido) && cambiaCadaMes(c, d.leido.interpretacion) && monto !== Number(c.monto);
 
 export function siSeGuardaElPago(a, d) {
-  const { c, fecha, monto, cuenta, cuentaId } = _delPago(a, d);
+  const p = _delPago(a, d);
+  const { c, fecha, monto, cuenta, cuentaId } = p;
   if (!(monto > 0)) return '';
+  if (_soloElValor(a, p)) {
+    const ya = _yaTieneEseValor(p);
+    return htmlLineas(ya ? '' : 'Si lo guardas', [{ icono: 'recurring', html: `${ya ? 'Ya tiene ese valor en Fijos.' : 'Queda su valor en Fijos, sin pagar.'} Cuando lo pagues, lo marcas ahí.` }]);
+  }
   const problema = _noAlcanza(monto, cuentaId, d);
   if (problema) return _avisoNoAlcanza(problema, d);
   const cuota = cuotaDe(c, fecha);
@@ -266,7 +282,9 @@ function _pieConCuenta(monto, cuentaId, d, guardar) {
 }
 
 export function pieDelPago(a, d) {
-  const { s, monto, cuentaId } = _delPago(a, d);
+  const p = _delPago(a, d);
+  const { s, monto, cuentaId } = p;
+  if (_soloElValor(a, p)) return [_yaTieneEseValor(p) ? { texto: 'Listo', accion: 'anotar-cerrar' } : { texto: 'Guardar el valor', accion: 'anotar-pagar-despues' }];
   const pie = _pieConCuenta(monto, cuentaId, d, { texto: 'Guardar pago', accion: 'anotar-guardar' });
   // Se leyó la factura de uno que cambia: puede que todavía no se haya pagado.
   return d.leido && s.estimado && s.fecha && monto > 0 ? [...pie, { texto: 'Guardar el valor y pagar después', accion: 'anotar-pagar-despues', enlace: true }] : pie;
@@ -348,7 +366,7 @@ export function pantallaDelNuevo(a, d) {
     <div class="ano-fichas">
       ${d.cuentas.length ? htmlFicha('cuenta', contenido) : ''}
       ${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoFijo(a), _primero(a, d.hoyISO)))}</span>`)}
-      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : a.enMoneda || !_EN_PESOS.includes(a.categoria) ? htmlFichaDeLaMoneda(a.enMoneda?.moneda) : ''}
+      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : a.enMoneda || (seMuestra('otra-moneda') && !_EN_PESOS.includes(a.categoria)) ? htmlFichaDeLaMoneda(a.enMoneda?.moneda) : ''}
       ${a.enMoneda && a.yaPago && a.monto > 0 ? htmlFichaDelCobro(a.enMoneda) : ''}
     </div>
   </section>

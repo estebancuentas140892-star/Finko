@@ -13,10 +13,10 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { editar, genId } from '../infra/crud.js';
 import { SERVICIOS, serviciosEn } from '../infra/servicios-publicos.js';
-import { f } from '../infra/utils.js';
-import { cuentaDelFijo, crearFijo, dineroDeHoy, deshacerPago, fijoPorId, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
+import { f, hoy } from '../infra/utils.js';
+import { cambiarFijo, cuentaDelFijo, crearFijo, dineroDeHoy, deshacerPago, fijoPorId, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { conArticulo, lista, mayuscula, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
-import { fondoQueUsa } from '../dominio/compromisos/logic/fijos-mes.js';
+import { fondoQueUsa, situacionDelPago } from '../dominio/compromisos/logic/fijos-mes.js';
 import { cobroGuardado, fijoDelServicio, fijoQueReune, pagosDelCobro, yaAnotado } from '../dominio/compromisos/logic/reparto.js';
 import { OTROS_COBROS } from '../dominio/documentos/servicios.js';
 import { anotarGastos } from '../dominio/gastos/index.js';
@@ -201,13 +201,14 @@ export function nombresSugeridos(r) {
  * Guarda el reparto: devuelve lo que se había anotado de esta factura, pone
  * cada pago y recuerda cómo se guardó.
  * @param {Reparto} r
- * @param {{ fecha: string, cuentas: object[], cuentaId?: string|null }} a
+ * @param {{ fecha: string, cuentas: object[], cuentaId?: string|null, diaPago?: number }} a
  * @param {() => string|null} factura Guarda la foto y da su id.
+ * @param {{ soloValor?: boolean }} [como] `soloValor`: deja en cada fijo cuánto llegó, sin pagarlo (ADR 298).
  * @returns {{ titulo: string, detalle: string, deshacer: () => void }}
  */
-export function guardarReparto(r, a, factura) {
+export function guardarReparto(r, a, factura, { soloValor = false } = {}) {
   const { cuentaId } = cuentasDelReparto(r, a, a.cuentas);
-  const adjuntoId = factura();
+  const adjuntoId = soloValor ? null : factura();
   const cobro = { id: genId(), de: r.empresa, total: r.total, fecha: r.fecha };
   /** Cómo volver atrás, de lo último a lo primero. */
   const atras = [];
@@ -217,12 +218,19 @@ export function guardarReparto(r, a, factura) {
     atras.push(() => editar('compromisos', c.id, antes));
   };
   const pagar = (id, monto, extra = {}) => {
+    if (soloValor) {
+      const { fecha } = situacionDelPago(fijoPorId(id), S.gastos ?? [], { hoyISO: hoy() });
+      atras.push(cambiarFijo(id, { monto, valorDe: fecha }));
+      return;
+    }
     const { gastoId, deshacer } = pagarFijo({ id, monto, cuentaId, fecha: a.fecha, adjuntoId });
     editar('gastos', gastoId, { cobro, ...extra });
     atras.push(deshacer);
   };
   const crear = (d) => {
-    const { id, deshacer } = crearFijo({ frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)), fechaInicio: a.fecha, categoria: 'Servicios públicos', cuentaId, ...d });
+    // Sin pagar, el primero es el día que dice la factura; pagado, hoy.
+    const cuando = soloValor && a.diaPago ? { diaPago: a.diaPago } : { diaPago: Number(a.fecha.slice(8)), fechaInicio: a.fecha };
+    const { id, deshacer } = crearFijo({ frecuencia: 'Mensual', ...cuando, categoria: 'Servicios públicos', cuentaId: cuentaId || null, ...d });
     atras.push(deshacer);
     return id;
   };
@@ -247,6 +255,8 @@ export function guardarReparto(r, a, factura) {
     if (uno && uno.activo !== false && !r.partes.some(p => p.fijoId === unoId)) cambiar(uno, { activo: false });
     for (const p of conMonto(r)) {
       if (p.destino === 'gasto') {
+        // Lo de una sola vez no queda en Fijos: se anota al pagar.
+        if (soloValor) continue;
         const { deshacer } = anotarGastos([{ datos: { monto: p.monto, categoria: 'Servicios públicos', fecha: a.fecha, cuentaId: cuentaId ?? '', nota: p.nombre }, adjuntoId }]);
         editar('gastos', S.gastos.at(-1).id, { cobro });
         atras.push(deshacer);
@@ -257,7 +267,7 @@ export function guardarReparto(r, a, factura) {
     }
   }
   _recordar(r, unoId, atras);
-  return { ..._loQuePaso(r, adentro, cuentaId), deshacer: () => atras.reverse().forEach(volver => volver()) };
+  return { ...(soloValor ? _losValores(r) : _loQuePaso(r, adentro, cuentaId)), deshacer: () => atras.reverse().forEach(volver => volver()) };
 }
 
 function _recordar(r, fijoId, atras) {
@@ -271,6 +281,12 @@ function _recordar(r, fijoId, atras) {
 
 /** "la luz, el agua y otros cobros". */
 export const conArticulos = partes => lista(partes.map(p => (p.nombre === OTROS_COBROS ? OTROS_COBROS.toLowerCase() : conArticulo(p.nombre))));
+
+function _losValores(r) {
+  const partes = r.modo === 'uno' ? [{ nombre: r.empresa }] : conMonto(r).filter(p => p.destino !== 'gasto');
+  const varios = partes.length > 1;
+  return { titulo: `Guardaste el valor de ${partes.length > 3 ? `${partes.length} pagos` : conArticulos(partes)}`, queda: '', detalle: `Cuando ${varios ? 'los pagues, márcalos' : 'lo pagues, márcalo'} con un toque.` };
+}
 
 function _loQuePaso(r, adentro, cuentaId) {
   const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);

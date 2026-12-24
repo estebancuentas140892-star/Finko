@@ -15,7 +15,7 @@
 
 1. Elegir **una** tarjeta de "Pendientes" (o del backlog del usuario si hay una nueva).
 2. Abrir la ficha de su sección en [`contexto/`](contexto/README.md): si el bloque de la funcionalidad existe y está vigente, trabajar desde ahí sin re-explorar el proyecto; si no existe, el primer paso de la tarea es el análisis profundo + escribir el bloque (`/CLAUDE.md` sección 3).
-3. Moverla a "En proceso" con la fecha de inicio.
+3. Abrir su bloque en [`RELEVO.md`](RELEVO.md), con el PR en borrador: ese es el "En proceso".
 4. Trabajarla en una sola sesión cuando sea posible; verificar en la app + tests verdes.
 5. Al cerrar: ejecutar la skill `cerrar-tarea`, que es dueña de la secuencia completa (compuertas, orden de documentos, techos). De esa secuencia, lo que toca a este archivo es **borrar la tarjeta**.
 
@@ -47,18 +47,17 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
 | LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
-| MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Mis cuentas, Fondo | media | dibujo de los datos nuevos |
+| MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Mis cuentas, Fondo | media | nada, ya está dibujado |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
-| GAS.15 | Las pantallas del lienzo "Gastos · Rediseño integral" (páginas 3 a 7 y 9) | Gastos y Deudas | alta | nada |
 | GAS.8 | Gastos en el teléfono: cada cosa con su forma y su color (tablero "Gastos de Finko · Rediseño móvil") | Gastos, Límites y Mis cuentas | alta | nada |
 | GAS.5 | Pedido "Gastos día a día" (Tino con libreta espera el SVG de Esteban) | Gastos y transversal | alta | nada |
 | SUS.1d | Vampiro: lo que pagas sin comprar nada | Transversal | no iniciar | que Esteban elija la superficie (Análisis o Atención hoy) |
 | ANA.2 | Análisis en el escritorio con la estructura del teléfono | Análisis | no iniciar | ANA.1 completa y un tablero de escritorio |
 | NUBE.4 | Bancos: extracto, conciliación y Finko Conectado (absorbe HF.4 y HF.5a) | Transversal | no iniciar | su propio ADR (finanzas abiertas) |
 | A.5 | Dominio custom en Vercel | Mantenimiento | baja | que el usuario tenga el dominio registrado |
-| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 | Mantenimiento | alta (enero 2027) | publicación oficial de los decretos 2027 |
+| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 y el IPC de 2026 | Mantenimiento | alta (enero 2027) | publicación oficial de los decretos 2027 y del boletín del IPC |
 | E.3 | Verificar GMF y otras tasas si hay reforma tributaria | Mantenimiento | baja | que ocurra una reforma |
 ---
 
@@ -94,7 +93,7 @@ _(Anti-duplicado, triaje 2026-07-08: las tres partes del brief "Auditoría UX/UI
 
 ### Gastos (dominio `gastos`)
 
-Cuatro tarjetas: **GAS.15**, las pantallas del lienzo "Gastos · Rediseño integral" ([ADR 190](DECISIONS/190-el-plan-de-deudas-del-lienzo.md)); **GAS.8**, el tablero "Gastos de Finko · Rediseño móvil" ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)); **GAS.5**, lo que falta del pedido "Gastos día a día" ([ADR 161](DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md)), y **GAS.C2**, en pausa desde la factura del [ADR 180](DECISIONS/180-la-pantalla-final-de-registro-es-una-factura.md), el arte que faltaba del comprobante ([ADR 158](DECISIONS/158-el-recibo-de-gasto-es-un-comprobante.md)). Detalle: [`board/gastos.md`](board/gastos.md).
+Tres tarjetas: **GAS.8**, el tablero "Gastos de Finko · Rediseño móvil" ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)); **GAS.5**, lo que falta del pedido "Gastos día a día" ([ADR 161](DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md)), y **GAS.C2**, en pausa desde la factura del [ADR 180](DECISIONS/180-la-pantalla-final-de-registro-es-una-factura.md), el arte que faltaba del comprobante ([ADR 158](DECISIONS/158-el-recibo-de-gasto-es-un-comprobante.md)). Detalle: [`board/gastos.md`](board/gastos.md).
 
 ### Ahorro (dominio `ahorro`)
 
@@ -150,10 +149,10 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 #### E.2-2027 - Actualizar SMMLV + UVT a valores 2027
 - Prioridad  : alta (cuando llegue la fecha)
 - Estado     : pendiente, programada para enero 2027
-- Objetivo   : reemplazar `2027: null` por la entrada completa en `LEGAL_POR_ANIO` con los valores oficiales de Mintrabajo (SMMLV) y DIAN (UVT). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
-- Secciones  : Transversal (constantes legales)
+- Objetivo   : confirmar la entrada 2027 de `LEGAL_POR_ANIO` (cargada con el acuerdo del 15-12-2026) contra el decreto de Mintrabajo y la resolución de la DIAN, con su número. Agregar el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
+- Secciones  : Transversal (constantes legales), Inicio (Por resolver)
 - Archivos   : `modules/core/constants.js`
-- Depende de : publicación oficial de los decretos/resoluciones 2027
+- Depende de : publicación oficial de los decretos/resoluciones 2027 y del IPC de diciembre de 2026
 - Modelo     : Ligero
 
 #### E.3 - Verificar GMF y otras tasas si hay reforma tributaria
@@ -165,4 +164,4 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 - Depende de : que ocurra una reforma
 - Modelo     : Ligero
 
-_(Desde IND.2b ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5) no hay tabla de IPC que cargar cada enero: se borró, y la inflación solo se muestra si llega de una fuente que se consulte sola.)_
+_(La inflación mensual solo se muestra si llega de una fuente que se consulte sola ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5). El IPC anual de `IPC_ARRIENDO_POR_ANIO` es otra cifra: la que fija la ley para el arriendo, una al año ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md) D1).)_

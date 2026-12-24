@@ -2,7 +2,8 @@
  * barra-en-hoja.js - la barra de abajo, con su +, dentro del detalle de una
  * deuda o de un pago fijo (ADR 293). La hoja tapa la barra de la app y deja
  * el fondo sin toques, así que aquí va una copia: sus enlaces cierran la hoja
- * y tocan los de verdad. El + abre con lo que se está viendo ya elegido.
+ * y tocan los de verdad. El + es el de su sección: lo que se ve se paga desde
+ * la misma hoja (ADR 298).
  *
  * La copia existe solo mientras la hoja está abierta: en la app hay un solo
  * botón de Registrar.

@@ -1,20 +1,20 @@
 # Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 > El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
 > **Qué NO buscar acá:** contar algo por voz, foto o mensaje ([`anotar.md`](anotar.md)); los formularios del computador (la ficha de cada sección).
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
-- **Estado actual**  : los doce tipos y sus cinco segundas opciones (abono, sacar del fondo, dinero para una meta o reserva, me pagaron), en el teléfono. "Apunte rápido" abre con el + de Inicio.
-- **Verificado contra**: MANO.3 y MANO.4 (2026-12-23, SW v1067).
+- **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" abre con el + de Inicio.
+- **Verificado contra**: MANO.5 (2026-12-24, SW v1075).
 
 **Dónde vive**
 
 | Pieza | Archivo | Nota |
 |---|---|---|
-| Qué se puede llenar | `modules/ui/mano-tipos.js` | puro: `FORMULARIOS`, `GRUPOS`, `sugeridoEn(lugar)`. Los tipos se llaman como en `anotar-tipos.js` |
+| Qué se puede llenar | `modules/ui/mano-tipos.js` | puro: `FORMULARIOS`, `GRUPOS`, `sugeridoEn(lugar)`. Los tipos se llaman como en `anotar-tipos.js`; `de` dice dentro de cuál se muestra uno que no se ofrece |
 | Las cuentas | `modules/ui/mano-datos.js` | puro: `falta()`, `aviso()`, `detalle()`, `comoQueda()`, `loQueQueda()` al cambiar de tipo, `deLaAnotacion()` desde una frase |
 | Guardar | `modules/ui/mano-guardar.js` | `guardarLoDeMano()` y `sumarALaDeuda()`: devuelven `parte`, `ver` y `deshacer` |
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
@@ -48,3 +48,4 @@
 - 2026-12-23 MANO.3: clases por tipo, el límite de una parte dentro del formulario y "Quedó en ..." en todo ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)).
 - 2026-12-23 MANO.4: "Apunte rápido".
 - 2026-12-23 MK.7: el nombre corto de un servicio se completa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)).
+- 2026-12-24 MANO.5: salen pagar, abonar, aportar y "Me pagaron"; las palabras largas ya no se parten en 320 y 360 px.

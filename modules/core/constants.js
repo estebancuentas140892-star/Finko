@@ -224,6 +224,30 @@ export const TOPES_RENTA_UVT = {
  *  ("estás cerca del límite"). Antes era 80; subir es menos sensible. */
 export const UMBRAL_ALERTA_RENTA = 0.80;
 
+// ── EL IPC DEL AÑO, PARA EL ARRIENDO (ADR 297) ───────────────────
+
+/** Lo que más puede subir un arriendo de vivienda al cumplir el año: la
+ *  variación del IPC del año calendario anterior, de diciembre a diciembre,
+ *  como decimal (0.051 = 5,1 %). Ley 820 de 2003, art. 20.
+ *
+ *  Es una cifra al año que fija la ley, como el salario mínimo: va a mano
+ *  (regla 12). No es la inflación mensual de Inversiones, que sigue sin
+ *  mostrarse hasta tener una fuente que responda (ADR 225).
+ *
+ *  Fuente: DANE, boletín técnico del IPC de diciembre (sale cerca del 8 de
+ *  enero). Revisar: cada enero, al salir el boletín. Sin la cifra del año,
+ *  Finko dice que la espera y no calcula nada.
+ *
+ *  Revisado: 2026-12-24.
+ *  @type {Record<number, number>} */
+export const IPC_ARRIENDO_POR_ANIO = {
+  2025: 0.0510, // DANE, IPC de diciembre de 2025: 5,10 % (boletín del 2026-01-08)
+  // 2026: agregar cuando el DANE publique el boletín de diciembre (enero de 2027).
+};
+
+/** Cerca de este día de enero publica el DANE el IPC del año que terminó. */
+export const DIA_DEL_IPC = 8;
+
 // ── METADATOS DE LA APP ──────────────────────────────────────────
 
 /** Nombre comercial. Usado en títulos, headers, "Acerca de". */
@@ -288,7 +312,7 @@ export const BANCOS_CO = [
   { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
   { id: 'Nequi',                iniciales: 'Nq', color: '#ffffff', texto: '#1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
   { id: 'Daviplata',            iniciales: 'Dp', color: '#fe0000', texto: '#ffffff', clase: 'billetera', simbolo: 'b-daviplata' },
-  { id: 'Nubank',               iniciales: 'Nu', color: '#820AD1', texto: '#ffffff', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu'] },
+  { id: 'Nubank',               iniciales: 'Nu', color: '#820AD1', texto: '#ffffff', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
   { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },
 ];

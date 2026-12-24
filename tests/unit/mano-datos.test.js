@@ -27,6 +27,10 @@ describe('falta()', () => {
     expect(md.falta(m('abono', { id: 'd' }), datos({ compromisos: [DEUDA] }))).toBeNull();
     expect(md.falta(m('presupuesto'), datos()).campo).toBe('cual');
   });
+  it('el fijo que ya se pagó este mes se guarda como el que sigue (BUG-062)', () => {
+    expect(md.falta(m('pago-fijo', { id: 'f' }), datos()).campo).toBe('cual');
+    expect(md.falta(m('pago-fijo', { id: 'f', siguiente: true }), datos())).toBeNull();
+  });
   it('entre cuentas, las dos y distintas', () => {
     expect(md.falta(m('transferir', { cuentaId: null }), datos()).campo).toBe('cuenta');
     expect(md.falta(m('transferir', { destinoId: 'a' }), datos()).campo).toBe('destino');
@@ -77,7 +81,6 @@ describe('comoQueda() y detalle()', () => {
     ['fondo-sacar', {}, 'En tu fondo quedan $200.000.'],
     ['metas', { monto: 600000, hasta: '2027-06-30' }, 'Guarda $100.000 al mes y en junio de 2027 la tienes.'],
     ['apartados', {}, '¿Para cuándo es?'],
-    ['metas-aporte', { id: 'v' }, 'Llevas $300.000 de $1.000.000. Te faltan $700.000.'],
     ['inversion', {}, 'En Bancolombia te quedan $900.000.'],
     ['presto', { nombre: 'Luis' }, 'Luis te debe $100.000.'],
     ['me-pagaron', { id: 'p' }, 'Luis queda a paz y salvo.'],
@@ -117,6 +120,10 @@ describe('cambiar de tipo y seguir desde una frase', () => {
   });
   it('lo que alguien devuelve es un pago de lo que debe', () => {
     expect(md.deLaAnotacion({ tipo: 'ingreso', monto: 1, nombre: 'Luis', personaId: 'p' })).toMatchObject({ tipo: 'me-pagaron', id: 'p' });
+  });
+  it('con qué se pagó un fijo manda sobre la cuenta de siempre (BUG-061)', () => {
+    expect(md.deLaAnotacion({ tipo: 'pago-fijo', monto: 1, fijoId: 'f', cuentaId: 'n' })).toMatchObject({ id: 'f', cuentaId: 'n', cuentaDicha: true });
+    expect(md.deLaAnotacion({ tipo: 'pago-fijo', monto: 1, fijoId: 'f', cuentaId: null })).not.toHaveProperty('cuentaDicha');
   });
   it('el borrador solo existe si se llenó algo', () => {
     expect(md.llevaAlgo(m('gasto', { monto: null, nombre: ' ' }))).toBe(false);
