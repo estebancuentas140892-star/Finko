@@ -82,7 +82,7 @@ export const htmlOpciones = tipo => `
 
 /** Hablar y tomar foto. Sin voz en este navegador, solo la foto. */
 export const htmlFormas = voz => `
-  <div class="apu-formas">${voz ? `<button type="button" class="apu-forma" data-action="apunte-hablar">${icon('micro')}<span>Hablar</span></button>` : ''}<button type="button" class="apu-forma" data-action="apunte-foto">${icon('camara')}<span>Tomar foto</span></button></div>`;
+  <div class="apu-formas juntas-en-dos">${voz ? `<button type="button" class="apu-forma" data-action="apunte-hablar">${icon('micro')}<span>Hablar</span></button>` : ''}<button type="button" class="apu-forma" data-action="apunte-foto">${icon('camara')}<span>Tomar foto</span></button></div>`;
 
 /** Prestar o que presten: las dos son un préstamo, al revés. */
 export const htmlQuienPresto = tipo => `
@@ -101,7 +101,7 @@ export const htmlDeLaTransferencia = ({ fecha, efectivo, sacado, falta: sinOtra 
 
 /** "¿Fue para alguien más?": entonces no es una transferencia. */
 export const htmlParaQuien = () => `
-  <ul class="ano-opciones" role="list">${[['gasto', 'Un gasto', 'Le pagaste algo o se lo regalaste'], ['presto', 'Un préstamo', 'Te lo va a devolver']].map(([tipo, titulo, texto]) => `
+  <ul class="ano-opciones juntas" role="list">${[['gasto', 'Un gasto', 'Le pagaste algo o se lo regalaste'], ['presto', 'Un préstamo', 'Te lo va a devolver']].map(([tipo, titulo, texto]) => `
     <li><button type="button" class="mano-opcion" data-action="apunte-opcion" data-tipo="${tipo}" data-parte="${FORMULARIOS[tipo].parte}"><span class="parte-icono" aria-hidden="true">${_icono(tipo)}</span><span class="mano-textos"><b>${titulo}</b><span>${texto}</span></span></button></li>`).join('')}</ul>`;
 
 /** Lo que Finko cree que es. @param {{ titulo: string, texto: string, parte: string, icono: string, no: string, accion: string }} x */
@@ -118,7 +118,7 @@ export const htmlOyendo = oido => `
     <div id="apunte-oido">${htmlLoOido(oido)}</div>
   </section>`;
 export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}</p>`
-  : `<ul class="apu-ejemplos" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
+  : `<ul class="apu-ejemplos alternan" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
 export const htmlPieOyendo = () => boton({ texto: 'Listo', accion: 'apunte-listo' }) + enlace({ texto: 'Mejor lo escribo', accion: 'apunte-escribir' });
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });

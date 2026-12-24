@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-24 (ADR 302).
+> Revisado: 2026-12-24 (ADR 301 y 302).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -16,6 +16,7 @@
 **Cuatro bloques en orden de urgencia (INI.1, [ADR 149](../DECISIONS/149-inicio-centro-de-atencion-rapida.md)):** Atención hoy, Esta semana, Por completar y Novedades. Los dos nuevos van en los dos anchos con las filas `.atencion-hoy__*` (desde INI.1 esas reglas viven fuera del `@media` en `responsive.css`). Novedad (`TIPOS_NOVEDAD`) nunca entra a "Atención hoy" ni a `#panel-avisos`; `#panel-limites` salió del DOM y `renderPanelLimites()` se retiró con su CSS (`.limites-card`) y su prueba. "Por completar" no pasa por el motor de avisos ni por el interruptor de Ajustes.
 
 **Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284), y debajo va el consejo ([`consejos.md`](consejos.md), ADR 286).**
+- **La portada lleva lo que habla del dinero (ASP.2, [ADR 301](../DECISIONS/301-el-estilo-nuevo.md)):** `#panel-falta` tiene "Te faltan", el plan elegido y el fondo que no está a la mano, igual en los tres niveles. Calendario es el último renglón de la lista. El aspecto entero, en [`aspecto-telefono.md`](aspecto-telefono.md).
 - **Las cifras salen de un solo sitio:** `dineroDeInicio()`, `primeraCifra()` y `pagosDeInicio()` (`infra/inicio.js`, puro). `render.js` pinta el encabezado y `ui/atencion-hoy.js` la lista, los dos con esa misma cuenta: si se toca una, `ahora` más `delMes` tiene que seguir sumando `pagos` (lo cuida `inicio-mes.test.js`).
 - **"Te faltan" lee `minimo` y lo que se puede gastar, `queda`** ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): quien llame a `dineroDeInicio()` para decir que falta pasa también `ingresos` e `ingresosPuntuales`; sin ellos vuelve la alarma falsa.
 - **Sin cifras para mirar (INI.12, [ADR 287](../DECISIONS/287-inicio-es-un-cartel.md)):** nada de gastos del mes, patrimonio ni indicadores. Lo que se sale de control va en "Ten cuidado" (`ui/inicio-cuidado.js`, `cuidadosDeHoy()`, pura), dentro de `#panel-atencion-hoy`. Todo va en filas, también el límite que se acerca (INI.13).
@@ -26,7 +27,7 @@
 - **"Pagar los N" paga el mismo conjunto** que se lista (`pagosPendientesDelMes`, [ADR 151](../DECISIONS/151-el-estado-de-una-obligacion-se-decide-una-vez.md)). En las hojas del pago, un solo mensaje según el caso (`opcionesSiNoAlcanza`) y `_confirmarLote` vuelve a leer `S`.
 - **El ojo** tapa todo: cifras, anchos de "Libre" y "Tu fondo", y la barra del límite.
 - **Si no alcanza (D8):** `ui/inicio-plan.js` es la hoja `#modal-inicio-plan`; las cuentas y los textos, `infra/plan-pagos.js`. Un plan que ya no sirve no se borra: `planVigente()` lo ignora.
-- **`disponible` y `total` no son lo mismo (D9):** `dineroDeInicio()` recibe la suma de las cuentas y devuelve el `disponible` sin el fondo que no está a la mano. `#panel-fondo-aparte` lo muestra y, en Principiante, lleva también "Ver opciones" o el plan.
+- **`disponible` y `total` no son lo mismo (D9):** `dineroDeInicio()` recibe la suma de las cuentas y devuelve el `disponible` sin el fondo que no está a la mano. `htmlFondoAparte()` lo muestra en la portada.
 - **Avanzado:** lo del D10 salió con el ADR 287; `ui/inicio-avanzado.js` quedó sin uso (LIM.1).
 - **La llegada (INI.10, [ADR 271](../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)):** `llegada()` (`ui/primeros-pasos.js`) lee los datos y pone `data-llegada` en `#sec-dash`; `inicio.css` sección 10 esconde lo demás. Los lugares (`ui/lugares.js`) son los mismos en Inicio y en la segunda pantalla del primer uso (`ui/onboarding.js`), con el borrador en `config.primerUso`. Quien agregue una colección a `S` la suma a `llegada()`, o Inicio seguirá en modo llegada.
 - **La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve en ningún ancho**, pero `renderPanelVencidos()` la sigue pintando oculta bajo 1024px. Su E2E (`smoke.test.js`, IN.8e) verifica el mismo caso en la lista y la hoja. Retirar ese código es limpieza pendiente, sin tarjeta.

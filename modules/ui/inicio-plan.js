@@ -63,7 +63,7 @@ export function htmlPregunta(actual = '') {
         ${icon('chevron-right', 'icon ini-chev')}
       </button></li>`).join('');
   return `${_cabeza('¿Puedes usar tu fondo?', actual ? 'Cámbialo si ya no es así.' : 'Te lo preguntamos una sola vez.')}
-    <ul class="ini-hoja__cuerpo" role="list">${filas}</ul>
+    <ul class="ini-hoja__cuerpo juntas" role="list">${filas}</ul>
     <div class="ini-hoja__pie">
       ${actual
     ? '<a class="ini-hoja__enlace" href="#fondo" data-action="ir-a-seccion">Ver mi fondo</a>'
@@ -103,7 +103,7 @@ export function htmlOpciones({ dinero, pago, hoyISO }, elegida = '') {
   return `
     <form id="form-inicio-plan" novalidate>
       ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', con lo que te llega antes' : ''}`)}
-      <div class="ini-hoja__cuerpo" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}${nota}</div>
+      <div class="ini-hoja__cuerpo"><div class="ini-opciones juntas" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}</div>${nota}</div>
       <div class="ini-hoja__pie">
         <button type="submit" class="ini-boton ini-boton--dinero">Guardar mi plan</button>
         <button type="button" class="ini-hoja__enlace" data-action="modal-close">Decidir después</button>

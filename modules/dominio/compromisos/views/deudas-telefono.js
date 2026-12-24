@@ -126,7 +126,7 @@ function _esteMes(m) {
   const [primero, ...otros] = m.porPagar;
   if (primero) {
     return _seccion(_titulo('Este mes') + _laQueToca(primero, vivas))
-      + (otros.length ? _seccion(`${_titulo('También este mes')}<ul class="fijo-filas" role="list">${otros.map(p => _tambien(p, vivas)).join('')}</ul>`) : '');
+      + (otros.length ? _seccion(`${_titulo('También este mes')}<ul class="fijo-filas juntas" role="list">${otros.map(p => _tambien(p, vivas)).join('')}</ul>`) : '');
   }
   const [sigue] = m.deudas.filter(d => d.cuota > 0).map(d => ({ ...d, fecha: proximaFecha(d.c, false, hoy()) })).filter(d => d.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const pago = m.deudas.concat(m.terminadas).some(d => (S.gastos ?? []).some(g => g.compromisoId === d.id && !g.consumoTC && g.fecha.startsWith(hoy().slice(0, 7))));
@@ -217,7 +217,7 @@ function _tejas(m) {
   const alta = [...m.deudas].sort((a, b) => (b.tasaEA ?? 0) - (a.tasaEA ?? 0))[0];
   const tope = usuraHoy();
   const teja = (titulo, valor, nota) => `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${valor.length}">${esc(valor)}</span><span>${esc(nota)}</span></p>`;
-  return `<div class="dia-ritmo">${teja('Intereses al mes', plataDeudas(miles(m.interesDelMes) || m.interesDelMes), 'Lo que te cuesta deber')}${teja('El más alto', porciento(alta.tasaEA), `${mayuscula(enFrase(alta.c, m.deudas.map(d => d.c)))}, al año.${tope ? ` Como guía, el máximo legal de ${mesDe(hoy())} es ${porciento(tope.valor)}.` : ''}`)}</div>`;
+  return `<div class="dia-ritmo juntas-en-dos">${teja('Intereses al mes', plataDeudas(miles(m.interesDelMes) || m.interesDelMes), 'Lo que te cuesta deber')}${teja('El más alto', porciento(alta.tasaEA), `${mayuscula(enFrase(alta.c, m.deudas.map(d => d.c)))}, al año.${tope ? ` Como guía, el máximo legal de ${mesDe(hoy())} es ${porciento(tope.valor)}.` : ''}`)}</div>`;
 }
 
 // ── TUS DEUDAS ───────────────────────────────────────────────────
@@ -281,7 +281,7 @@ export function htmlAbajoDeudas(m = deudasDeHoy()) {
     partes.push(_esteMes(m), _quePagarPrimero(m), _tejas(m));
     partes.push(_seccion(`${_titulo(m.deudas.length > 1 ? 'Tus deudas, en orden' : 'Tu deuda')}<ul class="deu-lista" role="list">${m.orden.map((d, i) => _fila(d, i, m)).join('')}</ul>`));
   }
-  if (m.terminadas.length) partes.push(_seccion(`${m.deudas.length ? _titulo('Ya las terminaste') : ''}<ul class="fijo-renglones" role="list">${m.terminadas.map(_terminada).join('')}</ul>`));
+  if (m.terminadas.length) partes.push(_seccion(`${m.deudas.length ? _titulo('Ya las terminaste') : ''}<ul class="fijo-renglones alternan" role="list">${m.terminadas.map(_terminada).join('')}</ul>`));
   partes.push(_AGREGAR);
   return `<div class="fijo-partes" data-parte="deudas">${partes.join('')}</div>`;
 }

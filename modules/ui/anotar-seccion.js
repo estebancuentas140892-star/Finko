@@ -146,13 +146,13 @@ const _htmlConQue = ({ cuentas, tarjetas, ocultos }) => {
     ...cuentas.map(c => teja(c.id, bancoAvatar(c.banco, c.icono), c.nombre, ocultos ? '' : f(c.saldo ?? 0))),
     ...tarjetas.map(t => teja(TARJETA_PREFIJO + t.id, `<span class="ano-logo" data-parte="deudas">${icon('deudas')}</span>`, t.descripcion || 'Tu tarjeta', 'Se suma a tu deuda')),
   ];
-  return `<section data-parte="gast">${_titulo(todas.length ? '¿Con qué pagaste?' : 'O llénalo a mano')}<div class="mano-tejas">${todas.join('')
+  return `<section data-parte="gast">${_titulo(todas.length ? '¿Con qué pagaste?' : 'O llénalo a mano')}<div class="mano-tejas juntas-en-dos">${todas.join('')
     || `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto"><span class="parte-icono" aria-hidden="true">${icon('edit')}</span><span class="mano-textos"><b>Llenar a mano</b></span></button>`}</div></section>`;
 };
 
 const _INCLUYE = [['todo', 'c-etiqueta', 'Toda la categoría', 'Todo lo que gastas en ella'], ['parte', 'i-analisis', 'Solo una parte', 'Por ejemplo, los domicilios']];
 const _htmlQueIncluye = () => `
-  <section>${_titulo('¿Qué incluye el límite?')}<div class="mano-tejas">${_INCLUYE.map(([solo, dibujo, titulo, texto]) => `
+  <section>${_titulo('¿Qué incluye el límite?')}<div class="mano-tejas juntas-en-dos">${_INCLUYE.map(([solo, dibujo, titulo, texto]) => `
     <button type="button" class="mano-teja mano-teja--alta" data-action="mano-abrir" data-tipo="presupuesto" data-solo="${solo}" data-parte="presupuesto"><span class="parte-icono" aria-hidden="true">${iconoCategoria(dibujo)}</span><b>${titulo}</b><span>${texto}</span></button>`).join('')}</div></section>`;
 
 /**

@@ -750,7 +750,7 @@ export function htmlNovedades(grupos, { telefono = false } = {}) {
       return `<li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${htmlRenglon({ parte: _PARTE_NOVEDAD[g.seccion] ?? 'config', icono: icon(c.icono), titulo: _unidades(esc(c.titulo)), dato: htmlEnLineas(dato), accion: c.cta.accion, href: c.cta.href })}</li>`;
     };
     return `<div class="ini-cabeza"><h2 class="ini-titulo" id="novedades-titulo">Novedades</h2></div>
-    <ul class="ini-renglones" role="list">${grupos.map(fila).join('')}</ul>`;
+    <ul class="ini-renglones alternan" role="list">${grupos.map(fila).join('')}</ul>`;
   }
   return `
     <div class="atencion-hoy__cabeza">

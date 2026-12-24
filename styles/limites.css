@@ -103,7 +103,7 @@
   .lim-parte > span:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
   .lim-parte > .lim-sub { font-size: 0.9375rem; }
   .lim-antes { display: flex; flex-direction: column; gap: 8px; }
-  .lim-antes > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 12px 14px; border-radius: 20px 8px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-size: 1rem; line-height: 1.35; }
+  .lim-antes > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 12px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-size: 1rem; line-height: 1.35; }
   .lim-antes > li > span:not(.lim-teja) { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
   .lim-antes .lim-paso { display: flex; align-items: center; gap: 5px; font-size: 0.9375rem; }
   .lim-antes .lim-paso .icon { --fk-icon-size: 17px; }

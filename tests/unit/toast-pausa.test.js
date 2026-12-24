@@ -62,7 +62,7 @@ describe('lo que dice el aviso', () => {
     expect([...detalle().querySelectorAll('.linea')].map(l => l.textContent)).toEqual(['Debes $5.000.000', 'Bancolombia <b> queda en $3.000.000']);
     vi.runAllTimers();
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: 'Quedó en Fijos.' });
-    expect(detalle().innerHTML).toBe('Quedó en Fijos.');
+    expect(detalle().innerHTML).toBe('Quedó en Fijos');
     vi.runAllTimers();
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: [] });
     expect(detalle()).toBeNull();

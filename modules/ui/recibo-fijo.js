@@ -513,7 +513,7 @@ function _elegirMes() {
         <b>${nombreMes(mes - 1)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${resumenDelMes(p)}</span>${elegido ? icon('check') : ''}
       </button></li>`);
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
 }
 
 function _irAlMes({ anio, mes }) {

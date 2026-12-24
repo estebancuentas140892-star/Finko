@@ -76,6 +76,6 @@ export function htmlCuidado({ filas, limites }, { oculto, propias = [] }) {
   return `
     <section class="ini-cuidado" aria-labelledby="cuidado-t">
       <div class="ini-cabeza"><h2 class="ini-titulo ini-titulo--cuidado" id="cuidado-t">${icon('alert')}Ten cuidado</h2></div>
-      <ul class="ini-renglones" role="list">${renglones.filter(Boolean).map(r => `<li>${r}</li>`).join('')}</ul>
+      <ul class="ini-renglones alternan" role="list">${renglones.filter(Boolean).map(r => `<li>${r}</li>`).join('')}</ul>
     </section>`;
 }

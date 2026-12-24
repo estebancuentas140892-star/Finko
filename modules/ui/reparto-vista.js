@@ -97,7 +97,7 @@ function _elegir(r, soloValor) {
   const rotulo = `Trae ${r.partes.length} ${r.partes.some(p => p.nombre === 'Otros cobros') ? 'cobros' : 'servicios'}`;
   return `${_tarjeta(rotulo, `${_cabeza(rotulo)}${_total('Total de la factura', r.total, r, 0)}${htmlServicios(r.partes)}`)}
   <section><h3 class="ano-titulo">¿Cómo la guardas?</h3>
-  <ul class="ano-lista" role="list" data-parte="fijos">
+  <ul class="ano-lista juntas" role="list" data-parte="fijos">
     ${_modo('repartir', 'Repartirla entre mis pagos', _comoQuedarian(r, soloValor))}
     ${_modo('uno', 'Guardarla como un solo pago', `Queda como ${r.empresa}, con todo adentro.`)}
   </ul></section>
@@ -111,7 +111,7 @@ function _repartir(r, a, d, c, siempre, soloValor) {
   const fila = r.deFactura ? _deLaFactura : _paraMarcar;
   return `${_tarjeta(rotulo, `${_cabeza(rotulo, cambiar)}
     ${_total(c.falta > 0 ? 'Falta repartir' : r.deFactura ? 'Total de la factura' : 'Todo repartido', c.falta > 0 ? c.falta : r.total, r, c.falta)}
-    <ul class="rep-partes" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId), soloValor)).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
+    <ul class="rep-partes juntas" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId), soloValor)).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
     ${c.listo && !soloValor ? _fichas(a, d, c) : ''}`)}
   ${!r.deFactura && !d.adjunto && c.falta > 0 ? `
   <button type="button" class="ano-factura" data-action="anotar-hoja" data-hoja="archivo" data-parte="fijos" aria-haspopup="dialog"><span class="ano-factura__icono" aria-hidden="true">${icon('camara')}</span><span class="ano-factura__textos"><b>Leer la factura</b><span>Así Finko pone cada valor</span></span>${icon('chevron-right')}</button>` : ''}`;

@@ -166,7 +166,7 @@ export function htmlConQue({ cuentas, monto, oculto, varias, volver }) {
   const cortas = cuentas.filter(c => !alcanzan.includes(c));
   return {
     cuerpo: `
-    <ul class="ano-opciones" role="list">
+    <ul class="ano-opciones juntas" role="list">
     ${alcanzan.map(c => _cuenta({ id: c.id, dibujo: bancoAvatar(c.banco, c.icono), nombre: c.nombre, sub: oculto ? '' : `Tienes ${f(c.saldo)}` })).join('')}
     ${varias ? `<li><button type="button" class="ano-opcion" data-action="fijo-repartir"><span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Entre varias cuentas</b><span class="ano-opcion__sub">Una puso una parte y otra el resto</span>${icon('chevron-right')}</button></li>` : ''}
     ${_cuenta({ id: '', dibujo: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span>`, nombre: 'Una que no está en Finko', sub: 'Queda pagado y tus cuentas no cambian' })}

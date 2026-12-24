@@ -212,12 +212,12 @@ export function htmlMas(d, aviso = null) {
     ${aviso ? `<div class="mas-aviso"><span class="mas-aviso__icono">${icon('check')}</span><p><b>${esc(aviso.titulo)}</b>${esc(aviso.texto)}</p></div>` : ''}
     <section class="mas-grupo" aria-labelledby="mas-dinero">
       <h2 class="mas-grupo__titulo" id="mas-dinero">Tu dinero</h2>${_htmlCuentas(d.tesoreria)}
-      <div class="mas-pareja">${_htmlParte('movimientos', d.movimientos, d)}${_htmlParte('personales', d.personales, d)}
+      <div class="mas-pareja juntas-en-dos">${_htmlParte('movimientos', d.movimientos, d)}${_htmlParte('personales', d.personales, d)}
       </div>
     </section>
     <section class="mas-grupo" aria-labelledby="mas-fechas">
       <h2 class="mas-grupo__titulo" id="mas-fechas">Tus fechas y tu resumen</h2>
-      <div class="mas-pareja">${_htmlParte('agenda', d.agenda, d)}${_htmlParte('analisis', d.analisis, d)}
+      <div class="mas-pareja juntas-en-dos">${_htmlParte('agenda', d.agenda, d)}${_htmlParte('analisis', d.analisis, d)}
       </div>
     </section>
     <section class="mas-grupo" aria-labelledby="mas-finko">

@@ -840,7 +840,7 @@ const HOJAS = {
   }),
 };
 
-const _opciones = (campo, lista, elegido) => `<ul class="ano-opciones" role="list">${lista.map(([valor, texto, para]) => hojas.opcion({ accion: _PONER, campo, valor, elegida: valor === elegido, html: `<b>${esc(texto)}</b>${para ? `<span>${esc(para)}</span>` : ''}` })).join('')}</ul>`;
+const _opciones = (campo, lista, elegido) => `<ul class="ano-opciones juntas" role="list">${lista.map(([valor, texto, para]) => hojas.opcion({ accion: _PONER, campo, valor, elegida: valor === elegido, html: `<b>${esc(texto)}</b>${para ? `<span>${esc(para)}</span>` : ''}` })).join('')}</ul>`;
 const _htmlCuando = () => htmlCuando(_cuando, { hoyISO: hoy(), accion: 'mano-cuando' });
 const _htmlMes = () => vista.htmlHojaMes({ anio: _anio, hasta: _m.hasta ?? null, hoyISO: hoy(), sin: { presto: 'No quedamos en una fecha', inversion: 'Sin fecha de salida' }[_m.tipo] ?? 'Todavía no sé' });
 

@@ -1,14 +1,14 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
-> La portada de color, la hoja y los botones redondos del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md)).
+> La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
 > **Qué NO buscar acá:** qué muestra cada sección (su ficha); el computador y el niño, que no cambian.
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
-- **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: portada de Límites (2026-12-23, SW v1062).
+- **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso. La letra, las tarjetas y la barra, en todo el teléfono.
+- **Verificado contra**: ASP.2 (2026-12-24, SW v1079).
 
 **Dónde vive**
 
@@ -16,6 +16,9 @@
 |---|---|---|
 | Todo el aspecto | `styles/aspecto.css` | capa `aspecto`, después de todas las secciones; índice en su cabecera |
 | Los colores | `--fk-portada-*`, `--fk-raya-*`, `--fk-ini-*` | `tokens.css` (oscuro) y `themes.css` (claro) |
+| La letra | `--fk-font-telefono` (`tokens.css`), `assets/fonts/onest-variable.woff2` | `aspecto.css` la pone en las tres variables de letra |
+| La forma de tarjetas y fichas | `--fk-forma-pieza`, `-compacta`, `-ficha`, `-icono` | al principio de `aspecto.css`; ninguna tarjeta escribe su medida |
+| El aviso de lo que pasó | `modules/ui/toast.js`, sección 4b de `aspecto.css` | `detalle` recibe una lista: un dato por línea |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
 | El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
 
@@ -26,6 +29,8 @@
 - No terminar un selector en `:is(…)`, `*` o `:not(…)`: se compara con toda la página y costó un 35 % más de estilo.
 - axe no ve el degradado. Un color nuevo se agrega a `tests/unit/portadas.test.js`.
 - Las reglas llevan `body:not(.kid)`: el niño tiene su propia piel.
+- Los colores de tarjeta e ícono son degradados: van en `background`, nunca en `color` ni en `border-color`.
+- La barra flota: lo que mide sale de `--barra-alto`, y de ahí el final de las listas y la altura de los avisos.
 - La hoja no es un elemento: es el fondo de la página. Lo que siga a la portada no debe llevar un fondo de lado a lado hasta pasar la curva.
 
 **Pendiente**
@@ -35,5 +40,6 @@
 
 **Cambios realizados**
 
+- 2026-12-24 ASP.2 (ADR 301): una sola letra, tarjetas blancas, íconos sobre degradado y la barra que flota.
 - 2026-12-23: Límites deja el color de Día a día y usa el suyo.
 - 2026-12-23 ASP.1 (ADR 285): portada, hoja, botones y Deudas corta en Principiante.

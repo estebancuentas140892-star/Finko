@@ -49,8 +49,8 @@ let _activo = false;
  *   tino?:    string,
  *   accion?:  { texto: string, alTocar: () => void },
  *   enlace?:  { texto: string, alTocar: () => void }|null,
- * }} opciones - `detalle`: con una lista, cada dato va en su línea y sin punto
- *   final (regla del 2026-12-24, docs/DISENO.md). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
+ * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
+ *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
  *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
  *   lado de la acción ("¿Te cobraron más?", ADR 283 y 301).
@@ -67,6 +67,9 @@ function _siguiente() {
   _crear(sig);
 }
 
+/** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
+const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
+
 function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
@@ -75,7 +78,7 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const figura = tino
     ? htmlTinoSol(tino, { tamano: 64, clase: 'fk-toast__tino' })
     : `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
-  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_esc));
+  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_sinPuntoSiEsUnDato).map(_esc));
   toast.innerHTML = `
     ${figura}
     <div class="fk-toast__body">

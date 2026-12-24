@@ -407,6 +407,9 @@
   --fk-forma-boton:    22px 9px 22px 9px;
   --fk-forma-icono:    18px 8px 18px 8px;
   --fk-forma-dia:      10px 4px 10px 4px;
+  /* En el teléfono la punta depende del lugar (ADR 301 D2): aspecto.css, 1b. */
+  --fk-redonda: 26px;
+  --fk-punta:   10px;
 
   /* fondo oscuro del modal overlay */
 

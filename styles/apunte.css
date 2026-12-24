@@ -10,7 +10,7 @@
   .mano[data-pantalla="apunte"] .anotar__titulo { flex: 1 1 auto; font-size: min(1.625rem, 7.4vw); }
   .mano[data-pantalla="apunte"] .mano-arriba { gap: 0; padding: 0 10px 12px; }
   .apu-opciones { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-bottom: 10px; }
-  .apu-opcion { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 62px; padding: 6px 8px; border: 0; border-radius: 20px 8px; background: var(--fk-portada-registrar-boton); color: inherit; font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
+  .apu-opcion { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 62px; padding: 6px 8px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-portada-registrar-boton); color: inherit; font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
   .apu-opcion > b { font-weight: var(--fk-font-semibold); }
   .apu-opcion .parte-icono { width: 28px; height: 28px; border-radius: 10px 4px; background: none; color: inherit; }
   .apu-opcion .parte-icono .icon { --fk-icon-size: 20px; }
@@ -23,7 +23,7 @@
   .apu-valor { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
   .apu-valor > label { font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-medium); }
   .apu-formas { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 12px; }
-  .apu-forma { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 20px 8px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-bold); cursor: pointer; }
+  .apu-forma { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-bold); cursor: pointer; }
   .apu-forma .icon { --fk-icon-size: 21px; flex: none; }
 
   /* ── LOS DATOS ────────────────────────────────────────────── */
@@ -31,7 +31,7 @@
   #apunte-fichas:empty { display: none; }
   .apu-pregunta { margin: 0; padding: 0 8px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; }
   .apu-lados { display: flex; flex-wrap: wrap; gap: 8px; }
-  .apu-lado { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 20px 8px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
+  .apu-lado { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .apu-lado .icon { --fk-icon-size: 20px; stroke-width: 2.6; }
   .apu-lado[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   .mano .ano-ficha.apu-accion { background: var(--fk-pz-suave); box-shadow: none; }
@@ -66,7 +66,7 @@
   #mano-teclas[hidden] { display: none; }
   .mano:has(#mano-teclas:not([hidden])) .anotar__pie { padding-bottom: 8px; }
   .apu-teclas .kp { gap: 6px; }
-  .apu-teclas .kp__k { min-height: 50px; border-radius: 18px 7px; background: var(--fk-pz-suave); box-shadow: none; }
+  .apu-teclas .kp__k { min-height: 50px; border-radius: 16px; background: var(--fk-pz-suave); box-shadow: none; }
   .apu-teclas .kp__k--suave { background: transparent; color: var(--fk-text-primary); }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
   body:has(#modal-mano[data-open][data-pantalla="apunte"]) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }

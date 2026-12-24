@@ -300,7 +300,7 @@
   #sec-dash #panel-atencion-hoy:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
 
   /* La hoja de las opciones. */
-  .modal.ini-hoja { position: relative; border: 0; border-radius: 44px 14px 0 0; background: var(--fk-bg-base); color: var(--fk-text-primary); }
+  .modal.ini-hoja { position: relative; border: 0; border-radius: 40px 40px 0 0; background: var(--fk-bg-base); color: var(--fk-text-primary); }
   .ini-hoja__cerrar.modal__close { position: absolute; top: 18px; right: 20px; z-index: 1; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .ini-hoja__interior { max-height: 88dvh; overflow-y: auto; }
   .ini-hoja__cabeza { padding: 26px 76px 14px 26px; }
@@ -311,6 +311,8 @@
   .ini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 20px 20px; }
   .ini-boton--dinero { min-height: 60px; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); font-size: 1.125rem; }
   .ini-hoja__enlace { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 8px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-semibold); text-decoration: none; cursor: pointer; }
+  .ini-opciones { display: flex; flex-direction: column; gap: 8px; }
+  ul.ini-hoja__cuerpo.juntas { gap: 8px; }
   .ini-opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; margin: 0; padding: 14px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; }
   :is(button, label).ini-opcion { cursor: pointer; }
   .ini-opcion__icono { --fk-icon-size: 26px; flex: none; color: var(--fk-pz-bien-icono); }

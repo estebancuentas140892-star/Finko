@@ -52,7 +52,7 @@ const _ficha = (p) => `<li>${_ir(p, 'ficha-parte', `<span class="parte-icono" ar
 export function htmlFichas(ofrece = seOfreceLugar) {
   return ['Gastos', 'Ahorro', 'Más'].map(grupo => `
       <h3 class="buscar__titulo">${grupo}</h3>
-      <ul class="buscar__fichas" role="list">${PARTES.filter(p => p.grupo === grupo && ofrece(p.id)).map(_ficha).join('')}</ul>`).join('');
+      <ul class="buscar__fichas alternan" role="list">${PARTES.filter(p => p.grupo === grupo && ofrece(p.id)).map(_ficha).join('')}</ul>`).join('');
 }
 
 const _htmlParte = (p) => `<li>${_ir(p, 'buscar-parte', `
@@ -124,7 +124,7 @@ function _htmlNada(texto) {
         ${htmlTinoSol('con-lupa', { tamano: 104 })}
         <h3>No encontramos “${esc(texto)}”</h3>
         <p>Prueba con otra palabra o entra aquí:</p>
-        <ul class="buscar__fichas" role="list">${partesCercanas(texto, { ofrece: seOfreceLugar }).map(_ficha).join('')}</ul>
+        <ul class="buscar__fichas alternan" role="list">${partesCercanas(texto, { ofrece: seOfreceLugar }).map(_ficha).join('')}</ul>
       </div>`;
 }
 
