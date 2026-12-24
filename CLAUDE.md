@@ -22,13 +22,15 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 |---|---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
 | [`docs/RELEVO.md`](docs/RELEVO.md) | **siempre, al arrancar y al parar:** qué está haciendo cada cuenta, pedidos a Claude Design, lo decidido en el chat | tareas sin empezar, historia |
+| [`docs/METODO.md`](docs/METODO.md) | **siempre, al arrancar:** el camino de un cambio, del chat a la app, y quién decide qué | qué se está haciendo hoy |
+| [`docs/DISENO.md`](docs/DISENO.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve, habla y se comporta Finko, y quién manda entre el lienzo y la app | valores exactos, componentes |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |
 | [`docs/BUGS.md`](docs/BUGS.md) | errores abiertos, verificados contra el código | sospechas sin verificar: esas son tarjetas |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | qué cambió y cuándo (mes corriente; meses cerrados en `docs/changelog/`) | por qué se decidió algo |
 | [`docs/DECISIONS/`](docs/DECISIONS/) | **por qué** se decidió algo, con alternativas rechazadas | estado de avance |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | tarea de UI: tokens, componentes, tipografía | los valores exactos: están en `styles/tokens.css` |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | el catálogo: tokens, componentes, reglas con número | los valores exactos: están en `styles/tokens.css` |
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | cómo se propone un cambio y qué se exige antes de commitear | arquitectura, runbooks |
 | [`docs/OPERACION.md`](docs/OPERACION.md) | deploy, dominio, constantes anuales, bump del SW, harness de perf | decisiones, estado |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | **obligatorio antes de tocar dependencias** | otras operaciones |
@@ -48,25 +50,21 @@ Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
 **Al cerrar, reportar para supervisar en la app**, en este orden: (1) qué archivos cambiaron, (2) qué cambió en cada uno, (3) cómo verificarlo en la app paso a paso, (4) qué tests lo cubren. Alcance honesto: lo que quedó fuera se dice.
 
+**Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
+
+**Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. Es el punto único de ejecución; no se improvisa la secuencia.
 
 **Confirmar antes de cambios destructivos.** Eliminar archivos, force push, reescribir historial o borrar tests existentes: siempre confirmar antes.
 
-### Área responsable: Design vs. Code
-
-La clasificación depende de **qué cambia la tarea, no del nombre de la tarea**:
-
-- **Design:** cambios visuales, UX/UI, estilos, assets, interacción visual.
-- **Code:** lógica, datos, arquitectura, eventos, almacenamiento, cálculos, tests.
-- **Ambos:** cuando cambia experiencia y lógica a la vez.
-
-**El ADR es el único sobreviviente del handoff de diseño:** un mockup de Claude Design deja de mandar en cuanto su ADR se acepta; lo que queda como fuente de verdad es el ADR, no el archivo de diseño. Plantilla de tarjeta y detección de mala asignación: skill `triaje-tarea`.
+**Design, Code o ambos** lo decide qué cambia la tarea ([`METODO.md`](docs/METODO.md), sección 4). Un mockup deja de mandar cuando su ADR se acepta ([`DISENO.md`](docs/DISENO.md), sección 1).
 
 ### Estándar de comunicación
 
-Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor. Sustituye por completo la versión anterior de este bloque y deroga el "Bloque de cierre bajo demanda".
+Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor.
 
-**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento. Una idea fuerte vale más que diez explicaciones.
+**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento.
 
 - No narrar el razonamiento. No repetir contexto ya conocido. No resumir lo que el usuario acaba de pegar.
 - Si una frase no cambia una decisión, se elimina.

@@ -28,6 +28,9 @@
 **Seis errores de la revisión - 2026-12-23**
 Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
 
+**Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
+[METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
+
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
@@ -36,9 +39,6 @@ Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo
 
 **Los archivos se juntan al publicar - 2026-12-23**
 Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
-
-**Un relevo entre las dos cuentas - 2026-12-23**
-Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL.1).
 
 ---
 

@@ -31,7 +31,7 @@ Numerar `BUG-001`, `BUG-002`... de forma consecutiva y sin reutilizar números a
 
 ## Pendientes
 
-Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Falta que Esteban elija cuáles se hacen y en qué orden.
+Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Ninguno tiene dueño: Esteban elige cuáles se hacen y en qué orden.
 
 ### BUG-041 - "Te faltan" en Inicio no cuenta el ingreso que llega antes del pago
 - Estado    : pendiente
