@@ -50,12 +50,17 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El estilo nuevo, en la app (ASP.2, ADR 301)
-- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:58 p. m.
-- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo. Trae los documentos del PR 127.
-- **Ya funciona:** nada visible todavía; no se ha tocado `modules/` ni `styles/`.
-- **Siguiente paso:** letra, colores, formas y barra en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`), cuando el PR 135 esté en `main`.
+- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 2:05 p. m.
+- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo: reciben la base, no una forma nueva. Trae los documentos del PR 127 y el cálculo del PR 135.
+- **Ya funciona:** la base en todo el teléfono, en claro y oscuro (letra Onest, colores en degradado, tarjetas con sombra, botones y barra flotante): `styles/tokens.css`, `themes.css` y `aspecto.css`.
+- **Siguiente paso:** Inicio, desde `modules/ui/por-resolver.js` y `modules/ui/atencion-hoy.js`: "Te faltan" a la portada y Calendario como último renglón de Por resolver.
+- **Sin probar:** las pruebas del navegador, los tres niveles y la velocidad.
 - **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
-- **Espera a BUG-041:** "Te faltan" va a contar el ingreso que llega antes del pago. Lo corrige el PR 135 (ADR 302). Cuando esté en `main`, se trae a esta rama antes de llevar "Te faltan" a la portada.
+
+### BUG-041: "Te faltan" cuenta el ingreso que llega antes (ADR 302, cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, [PR 135](https://github.com/estebancuentas140892-star/Finko/pull/135). Última subida: 2026-12-24, 1:58 p. m.
+- **Ya funciona:** terminado y probado en los tres niveles. SW v1078.
+- **Siguiente paso:** que Esteban decida si se publica. Al unirlo, el PR 134 lo trae a su rama.
 
 ---
 

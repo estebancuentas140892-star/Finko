@@ -17,6 +17,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { eliminar, genId, guardar } from '../infra/crud.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
+import { conQueAlcanza, cualesPagos } from '../infra/inicio.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
@@ -203,8 +204,10 @@ function _decirGuardar() {
   const { dinero, oculto } = _deAhora();
   const impide = monto > 0 ? _loQueImpide(_guarda) : '';
   const queda = (dinero?.queda ?? 0) - monto;
+  const falta = monto - (dinero?.minimo ?? 0);
   const lineas = [
-    dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? `Te quedan ${f(queda)}: ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}.` : `Te faltarían ${f(-queda)} para tus pagos hasta el ${dinero.ultimoDia}.` } : null,
+    dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? `Te quedan ${f(queda)}: ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}.`
+      : falta <= 0 ? `Para tus pagos te alcanza con ${conQueAlcanza(dinero)}.` : `Te faltarían ${f(falta)} para tus pagos ${cualesPagos(dinero)}.` } : null,
     { icono: 'ahorro', html: `Siguen en ${esc(cuentas.find(c => c.id === cuentaId).nombre)}. Finko los aparta en tu fondo.` },
   ].filter(Boolean);
   _el('consejo-resultado').innerHTML = impide ? `<p class="deu-aviso">${icon('alert')}<span>${esc(impide)}</span></p>` : monto > 0 ? htmlLineas('', lineas) : '';

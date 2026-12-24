@@ -479,9 +479,11 @@ function _siSeGuardaElIngreso(a, d) {
       { icono: 'personales', html: `${esc(quien.persona)} te debe <b>${esc(f(debe))}</b>. ${a.monto >= debe ? 'Quedaría a paz y salvo.' : `Le quedarían <b>${esc(f(debe - a.monto))}</b>.`}` },
     ]);
   }
+  const repite = _repite(a);
   const antes = a.bancoNuevo ? vista.htmlAviso(`No tienes la cuenta ${a.bancoNuevo}`, `Al guardar, Finko la agrega con estos ${f(a.monto)}.`) : '';
   return antes + vista.htmlSiGuardasElIngreso({
-    nivel: d.nivel, ocultos: d.ocultos, repite: _repite(a), dinero: datos.dineroConEsto(a.monto, { ...S, hoyISO: d.hoyISO }),
+    nivel: d.nivel, ocultos: d.ocultos, repite,
+    dinero: datos.dineroConEsto(a.monto, { ...S, hoyISO: d.hoyISO }, { monto: a.monto, fecha: a.fecha, ingresoId: repite.fijo?.id }),
     proximo: new Intl.DateTimeFormat('es-CO', { month: 'long' }).format(new Date(Number(a.fecha.slice(0, 4)), Number(a.fecha.slice(5, 7)), 1)),
   });
 }

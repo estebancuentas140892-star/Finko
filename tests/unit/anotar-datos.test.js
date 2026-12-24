@@ -4,6 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import * as d from '../../modules/ui/anotar-datos.js';
+import { htmlSiGuardasElIngreso } from '../../modules/ui/anotar-vista.js';
 
 const HOY = '2026-12-22';
 const CUENTAS = [
@@ -20,6 +21,37 @@ describe('lo que más anotas', () => {
   });
   it('no propone los pagos de fijos', () => {
     expect(d.loQueMasAnotas([g('1', 'Luz', 9, '2026-12-01', { compromisoId: 'f' }), g('2', 'Luz', 9, '2026-12-02', { compromisoId: 'f' })], HOY)).toEqual([]);
+  });
+});
+
+describe('dineroConEsto(): un ingreso que se anota ya no se espera (ADR 302)', () => {
+  const sueldo = { id: 'i', descripcion: 'Sueldo', monto: 500000, frecuencia: 'Mensual', diaPago: 26, activo: true };
+  const arriendo = { id: 'arr', tipo: 'fijo', descripcion: 'Arriendo', monto: 1800000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01' };
+  const s = { cuentas: CUENTAS, compromisos: [arriendo], gastos: [], ingresos: [sueldo], ingresosPuntuales: [], hoyISO: HOY };
+  it('antes y después falta lo mismo si es el que se esperaba', () => {
+    const { antes, despues } = d.dineroConEsto(500000, s, { monto: 500000, fecha: HOY, ingresoId: 'i' });
+    expect([antes.minimo, despues.minimo]).toEqual([-300000, -300000]);
+    expect([antes.queda, despues.queda]).toEqual([-800000, -300000]);
+  });
+  it('uno distinto se suma al que se espera', () => {
+    expect(d.dineroConEsto(200000, s, { monto: 200000, fecha: HOY }).despues.minimo).toBe(-100000);
+  });
+  it('un gasto no cambia lo que se espera', () => {
+    expect(d.dineroConEsto(-100000, s).despues.minimo).toBe(-400000);
+  });
+});
+
+describe('"Así te queda", al anotar un ingreso (ADR 302)', () => {
+  const dinero = (o) => ({ antes: { total: 100, minimo: 0, conPagos: true }, despues: { total: 200, pagos: 300, guardado: 0, conPagos: true, llegan: [27], minimoEl: 31, ultimoDia: 31, dias: 10, ...o } });
+  const ver = (o, nivel = 'intermedio') => htmlSiGuardasElIngreso({ nivel, ocultos: false, dinero: dinero(o), repite: {}, proximo: 'enero' }).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  it('sobra, lo cubre un ingreso que llega antes o falta', () => {
+    expect(ver({ queda: 50, minimo: 50 })).toContain('Puedes gastar $50');
+    expect(ver({ queda: -100, minimo: 20 })).toContain('Lo cubre tu ingreso del 27 $100');
+    expect(ver({ queda: -100, minimo: -40 })).toContain('Te faltan $40');
+  });
+  it('en Principiante, si ya alcanza no dice que falta', () => {
+    expect(ver({ queda: -100, minimo: 20 }, 'principiante')).not.toContain('faltan');
+    expect(ver({ queda: -100, minimo: -40 }, 'principiante')).toContain('Para tus pagos de este mes te faltan $40');
   });
 });
 

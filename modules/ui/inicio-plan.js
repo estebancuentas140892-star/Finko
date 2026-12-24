@@ -15,10 +15,9 @@ import { save } from '../core/storage.js';
 import { f, esc, hoy } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { dineroDeInicio, pagosDeInicio } from '../infra/inicio.js';
+import { cualesPagos, dineroDeInicio, ingresosPorLlegar, pagosDeInicio, yaCuentaIngresos } from '../infra/inicio.js';
 import { opcionesParaPagar, pagoQueNoAlcanza, planVigente, recordarEl, textoDelPlan } from '../infra/plan-pagos.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
-import { otrosDeLaSemana } from '../dominio/compromisos/view.js';
 import { registrarAccion } from './actions.js';
 import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -28,9 +27,9 @@ const _hoja = () => document.getElementById('modal-inicio-plan');
 /** Las cifras de Inicio y el pago que no alcanza, con el estado de este momento. */
 function _situacion() {
   const hoyISO = hoy();
-  const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO };
+  const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], ingresos: S.ingresos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [], hoyISO };
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
-  const pago = dinero?.queda < 0 ? pagoQueNoAlcanza(pagosDeInicio(datos), dinero.libre) : null;
+  const pago = dinero?.minimo < 0 ? pagoQueNoAlcanza(pagosDeInicio(datos), dinero.libre, ingresosPorLlegar({ ...datos, dias: dinero.dias - 1 })) : null;
   return { dinero, pago, hoyISO };
 }
 
@@ -87,8 +86,8 @@ export function htmlHastaCuando(hasta, hoyISO) {
     </form>`;
 }
 
-export function htmlOpciones({ dinero, pago, hoyISO, ingreso }, elegida = '') {
-  const opciones = opcionesParaPagar({ dinero, pago, hoyISO, ingreso });
+export function htmlOpciones({ dinero, pago, hoyISO }, elegida = '') {
+  const opciones = opcionesParaPagar({ dinero, pago, hoyISO });
   const sePuede = opciones.filter(o => o.id !== 'no');
   const marcada = sePuede.some(o => o.id === elegida) ? elegida : sePuede[0].id;
   const filas = opciones.map((o) => {
@@ -103,7 +102,7 @@ export function htmlOpciones({ dinero, pago, hoyISO, ingreso }, elegida = '') {
     ? '<p class="ini-hoja__nota">El fondo es para cuando algo no alcanza. Tú decides si es el momento.</p>' : '';
   return `
     <form id="form-inicio-plan" novalidate>
-      ${_cabeza(`Te faltan ${f(-dinero.queda)}`, `Para pagar todo hasta el ${dinero.ultimoDia}`)}
+      ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', con lo que te llega antes' : ''}`)}
       <div class="ini-hoja__cuerpo" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}${nota}</div>
       <div class="ini-hoja__pie">
         <button type="submit" class="ini-boton ini-boton--dinero">Guardar mi plan</button>
@@ -128,9 +127,7 @@ function _pintar(html) {
 function _verOpciones() {
   const s = _situacion();
   if (!s.pago) { cerrarModal(_hoja()); return; }
-  // Lo que entra antes del pago, si Finko lo sabe.
-  const ingreso = otrosDeLaSemana().find(o => o.tipo === 'ingreso' && o.dias <= Math.max(1, s.pago.dias)) ?? null;
-  _pintar(htmlOpciones({ ...s, ingreso }, S.config?.planPagos?.tipo));
+  _pintar(htmlOpciones(s, S.config?.planPagos?.tipo));
 }
 
 function _abrirOpciones() {

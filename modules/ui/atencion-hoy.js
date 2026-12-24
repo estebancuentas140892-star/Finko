@@ -757,7 +757,7 @@ function _enEscritorio() {
 function _deAhora() {
   const hoyISO = hoy();
   const nivel = nivelActual();
-  const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO };
+  const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], ingresos: S.ingresos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [], hoyISO };
   const pagos = pagosDeInicio(datos);
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
   const oculto = montosOcultos('dash');
