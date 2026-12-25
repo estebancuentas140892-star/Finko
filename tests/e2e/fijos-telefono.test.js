@@ -94,7 +94,7 @@ test('se paga con un toque y se deshace', async ({ page }) => {
   await page.locator('#sec-compromisos [data-action="fijo-pagar"][data-id="gym"]').first().click();
   await hoja(page).locator('[data-cuenta="n"]').click();
   await expect(page.locator('.fk-toast')).toContainText('Pagaste el gimnasio');
-  await expect(page.locator('.fk-toast')).toContainText('Nequi queda en $101.000.');
+  await expect(page.locator('.fk-toast')).toContainText('Nequi queda en $101.000');
   await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
   await guardado(page, s => s.gastos.length === 3 && s.cuentas.find(c => c.id === 'n').saldo === 200_000);
 });
@@ -114,7 +114,7 @@ test('si el pago usa el fondo, lo dice antes', async ({ page }) => {
   await expect(page.locator('#fijo-hoja-titulo')).toHaveText('Este pago usa tu fondo');
   await expect(hoja(page)).toContainText('$500.000');
   await hoja(page).getByRole('button', { name: 'Sí, ya lo pagué' }).click();
-  await expect(page.locator('.fk-toast')).toContainText('tu fondo en $1.300.000');
+  await expect(page.locator('.fk-toast')).toContainText('Tu fondo queda en $1.300.000');
 });
 
 test('el detalle se corrige dato por dato: la fecha, el nombre y la pausa', async ({ page }) => {

@@ -77,8 +77,12 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await expect(lista.locator('.res-textos')).toHaveText(['El arriendo venció el 5 de agosto', 'El plan Claro vence hoy', 'El colegio vence mañana']);
     await expect(lista.locator('.res-fila').first()).toHaveClass(/res-fila--rojo/);
     await expect(lista.locator('.res-fila--rojo')).toHaveCount(1);
-    // 3.000.000 menos 2.097.016 de pagos hasta el 31.
-    await expect(lista.locator('a[href="#agenda"]')).toContainText('3 pagos hasta el 31. Te quedan libres $902.984.');
+    // El Calendario cierra la lista: cuántos pagos faltan y cuánto suman (ADR 301 D4).
+    const calendario = lista.locator('a[href="#agenda"]');
+    await expect(calendario).toContainText('3 pagos hasta el 31');
+    await expect(calendario).toContainText('$2.097.016');
+    // 3.000.000 menos los 2.097.016.
+    await expect(page.locator('#saldo-libre')).toContainText('Puedes gastar $902.984 después de pagar');
 
     await lista.locator('[data-action="resolver-todos"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');

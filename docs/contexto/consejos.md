@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.13 (2026-12-23, SW v1059).
+- **Verificado contra**: ASP.2 (2026-12-24, SW v1081).
 
 **Dónde vive**
 
@@ -22,6 +22,7 @@
 
 **Reglas**
 
+- Título y máximo dos líneas, iguales en los tres niveles; el detalle va en `porque` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D6).
 - Uno a la vez, y ninguno más el día en que ya respondió a uno.
 - Sin ritmos del día 1 al 7, ni para quien dejó de anotar.
 - No regaña, no promete un aviso que la app no da y no recomienda bancos.
@@ -35,6 +36,7 @@
 
 **Cambios realizados**
 
+- 2026-12-24 ASP.2 (ADR 301): un dato por línea y el mismo texto en los tres niveles.
 - 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes; lo que sobra, no.
 - 2026-12-23 INI.13: avances seguidos y límite que se acerca. Leen los avisos del motor que también usa "Ten cuidado".
 - 2026-12-23 CON.1 (ADR 286): la tarjeta, sus ocho consejos y sus hojas.

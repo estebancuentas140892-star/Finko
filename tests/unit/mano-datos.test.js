@@ -74,7 +74,7 @@ describe('comoQueda() y detalle()', () => {
   const casos = [
     ['gasto', {}, 'En Bancolombia te quedan $900.000.'],
     ['ingreso', {}, 'Bancolombia sube a $1.100.000.'],
-    ['transferir', { destinoId: md.EFECTIVO_NUEVO }, 'y Efectivo en $100.000.'],
+    ['transferir', { destinoId: md.EFECTIVO_NUEVO }, '. Efectivo queda en $100.000.'],
     ['fijos', { primera: '2026-12-28' }, 'pagas $100.000 desde Bancolombia. Lo verás en Inicio unos días antes.'],
     ['fijos', { yaPago: true }, 'En Bancolombia te quedan $900.000.'],
     ['deudas', {}, 'En total debes $400.000.'],
@@ -92,6 +92,14 @@ describe('comoQueda() y detalle()', () => {
   ];
   const s = datos({ compromisos: [DEUDA], metas: [{ id: 'v', nombre: 'Viaje', montoObjetivo: 1000000, montoActual: 200000 }], personales: [{ id: 'p', persona: 'Luis', monto: 100000, pagado: 0 }] });
   it.each(casos)('%s %o', (tipo, con, frase) => expect(texto(md.comoQueda(m(tipo, con), s, como()))).toContain(frase));
+
+  it('el aviso de lo guardado lleva cada dato en su línea y sin punto', () => {
+    const lineas = (tipo, con = {}) => md.lineasDeComoQueda(m(tipo, con), s, como()).map(texto);
+    expect(lineas('gasto')).toEqual(['En Bancolombia te quedan $900.000']);
+    expect(lineas('transferir', { destinoId: md.EFECTIVO_NUEVO })).toEqual(['Bancolombia queda en $900.000', 'Efectivo queda en $100.000']);
+    expect(lineas('fondo')).toEqual(['Tu fondo queda en $400.000', 'El dinero sigue en Bancolombia']);
+    expect(lineas('ingreso', { cuentaId: '' })).toEqual([]);
+  });
 
   it('sin valor dice cómo va hoy, solo donde ayuda', () => {
     const hoy = { fijos: 'Lo verás en Inicio unos días antes.', deudas: 'Hoy debes $300.000 en total.' };

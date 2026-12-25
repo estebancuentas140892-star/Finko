@@ -25,6 +25,18 @@ export function esc(str) {
 }
 
 /**
+ * Cada dato en su propia línea, sin punto final (regla del 2026-12-24,
+ * `docs/DISENO.md` sección 6). Con uno solo no hay nada que separar.
+ *
+ * @param {string[]} lineas HTML ya escapado.
+ * @returns {string}
+ */
+export const htmlEnLineas = (lineas) => (lineas.length < 2 ? lineas.join('') : lineas.map(t => `<span class="linea">${t}</span>`).join(' '));
+
+/** Una frase o varias, sin punto final y sin las vacías: listas para ir una por línea. */
+export const sinPunto = (frases) => [frases].flat().filter(Boolean).map(t => t.replace(/\.$/, ''));
+
+/**
  * Dice si el texto trae un tramo sin espacios más largo que cualquier palabra
  * común ("Electroencefalograma" tiene 20 letras): un enlace o un código. Ese
  * sí puede partirse para no salirse de su fila; las palabras, no (ADR 199 D2).

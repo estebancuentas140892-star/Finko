@@ -90,7 +90,7 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
 
     const filas = page.locator('#panel-novedades .atencion-hoy__fila');
     await expect(filas).toHaveCount(1);
-    await expect(filas.nth(0)).toContainText('Alcanzaste tu meta Moto');
+    await expect(filas.nth(0)).toContainText('Completaste tu meta: Moto');
     await expect(filas.nth(0).locator('a')).toHaveAttribute('href', '#metas');
     await expect(page.locator('#panel-novedades .ini-limite')).toHaveCount(0);
   });

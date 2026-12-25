@@ -135,7 +135,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 124 | [El niño en el teléfono](124-el-nino-en-el-telefono.md) | Vigente |
 | 125 | [Ahorro abre en el fondo: se retira la casa](125-ahorro-abre-en-el-fondo.md) | Vigente |
 | 126 | [Inicio del adulto en el teléfono](126-inicio-del-adulto-en-el-telefono.md) | Vigente |
-| 127 | [Identidad v3 "Bosque y sol" y Tino en la app del adulto](127-identidad-bosque-y-sol.md) | Vigente |
+| 127 | [Identidad v3 "Bosque y sol" y Tino en la app del adulto](127-identidad-bosque-y-sol.md) | Vigente (en el teléfono, la letra es la del 301) |
 | 128 | [Los frascos se llenan con el café de Tino](128-los-frascos-se-llenan-de-cafe.md) | Vigente |
 | 129 | [Tino, las poses de la ronda 2 en la app del adulto](129-tino-ronda-2-en-el-adulto.md) | Vigente |
 | 130 | [Tino en la bienvenida del adulto y en las novedades](130-tino-en-la-bienvenida-y-las-novedades.md) | Vigente |
@@ -271,7 +271,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
 | 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
-| 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031) |
+| 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031; los tonos del teléfono, en el 301) |
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
 | 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
 | 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
@@ -283,10 +283,10 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
 | 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
 | 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |
-| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155) |
-| 285 | [En el teléfono, cada sección abre con una portada de su color](285-el-aspecto-del-telefono.md) | Vigente (cambia el aspecto del 270, 271, 273 y 275 en adelante) |
-| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270) |
-| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284) |
+| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155; el orden de "Por resolver", en el 301) |
+| 285 | [En el teléfono, cada sección abre con una portada de su color](285-el-aspecto-del-telefono.md) | Vigente (cambia el aspecto del 270, 271, 273 y 275 en adelante; las formas, los botones y la barra, en el 301) |
+| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270; los textos por nivel, en el 301) |
+| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284; el lugar de "Te faltan" y Calendario, en el 301) |
 | 288 | [En el teléfono, el + abre todos los formularios y son uno solo](288-un-solo-formulario-desde-el-mas.md) | Vigente (en el teléfono supera el 148 y sustituye partes del 275; D1 cambiado por el 293 y D4, salvo el fondo, por el 298) |
 | 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
 | 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
@@ -299,5 +299,6 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 298 | [En el teléfono, el + solo registra: lo que ya existe se paga en su sección](298-el-mas-solo-registra.md) | Vigente (supera el 293 D2 y D4 y el 288 D4, salvo el fondo; extiende el 289 D4) |
 | 299 | [Finko guarda el total de cada fin de mes](299-el-total-de-cada-fin-de-mes.md) | Vigente (adelanta los datos del 230 D11, sin bump de schema) |
 | 300 | [El contexto se carga solo, y el avance a medias también se guarda](300-el-contexto-se-carga-solo.md) | Vigente |
+| 301 | [El estilo nuevo en el teléfono: una letra, tarjetas blancas e Inicio con el dinero arriba](301-el-estilo-nuevo.md) | Vigente (en el teléfono cambia el aspecto del 127, 272 y 285, y partes del 284, 286 y 287) |
 | 302 | [Lo que falta cuenta el ingreso que llega antes del pago](302-lo-que-falta-cuenta-lo-que-llega-antes.md) | Vigente (cambia "te faltan" del 230 D15, 270 D3 y D8, 286 y 269; "Puedes gastar" sigue igual) |
 | 303 | [La salud de tu dinero se mide con meses completos](303-la-salud-se-mide-con-meses-completos.md) | Vigente (cambia de dónde salen Liquidez y Control del 038 D1 y el 211 D16; pesos, bandas y aspecto siguen) |

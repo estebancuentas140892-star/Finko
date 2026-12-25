@@ -15,7 +15,7 @@
  *   .fk-toast__cerrar; reusa @keyframes toastIn/toastOut de base.css.
  */
 
-import { esc as _esc } from '../infra/utils.js';
+import { esc as _esc, htmlEnLineas } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 
@@ -43,16 +43,17 @@ let _activo = false;
  *
  * @param {{
  *   titulo:  string,
- *   detalle?: string,
+ *   detalle?: string | string[],
  *   tono?:    'ok' | 'alerta' | 'peligro',
  *   icono?:   string,
  *   tino?:    string,
  *   accion?:  { texto: string, alTocar: () => void },
  *   enlace?:  { texto: string, alTocar: () => void }|null,
- * }} opciones - `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
+ * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
+ *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
- *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer,
- *   debajo del texto ("¿Te cobraron más?", ADR 283).
+ *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
+ *   lado de la acción ("¿Te cobraron más?", ADR 283 y 301).
  */
 export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null, enlace = null }) {
   _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace });
@@ -66,6 +67,9 @@ function _siguiente() {
   _crear(sig);
 }
 
+/** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
+const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
+
 function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
@@ -74,14 +78,14 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const figura = tino
     ? htmlTinoSol(tino, { tamano: 64, clase: 'fk-toast__tino' })
     : `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
+  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_sinPuntoSiEsUnDato).map(_esc));
   toast.innerHTML = `
     ${figura}
     <div class="fk-toast__body">
       <p class="fk-toast__titulo">${_esc(titulo)}</p>
-      ${detalle ? `<p class="fk-toast__detalle">${_esc(detalle)}</p>` : ''}
-      ${enlace ? `<button type="button" class="fk-toast__enlace">${_esc(enlace.texto)}</button>` : ''}
+      ${lineas ? `<p class="fk-toast__detalle">${lineas}</p>` : ''}
     </div>
-    ${accion ? `<button type="button" class="fk-toast__accion">${_esc(accion.texto)}</button>` : ''}
+    ${accion || enlace ? `<div class="fk-toast__pie">${accion ? `<button type="button" class="fk-toast__accion">${_esc(accion.texto)}</button>` : ''}${enlace ? `<button type="button" class="fk-toast__enlace">${_esc(enlace.texto)}</button>` : ''}</div>` : ''}
     <button type="button" class="fk-toast__cerrar" aria-label="Cerrar aviso">&times;</button>`;
 
   document.body.appendChild(toast);

@@ -49,7 +49,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
   test('tres pasos, elige qué cuidar y el otro lunes sabe cómo le fue', async ({ page }) => {
     await abrir(page);
     await expect(tarjeta(page)).toContainText('Tu semana está lista');
-    await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+    await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
     await expect(hoja(page)).toContainText('$245.000');
     await expect(hoja(page)).toContainText('$41.000 menos que la semana anterior');
     await expect(hoja(page)).toContainText('El sábado fue el día de más gasto: $112.000, casi todo en Mercado.');
@@ -77,7 +77,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
     await page.evaluate((s) => localStorage.setItem('fk_v1', JSON.stringify(s)), st);
     await page.clock.setFixedTime(new Date('2026-12-28T10:00:00'));
     await page.reload();
-    await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+    await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
     await boton(page, 'Siguiente').tap();
     await expect(hoja(page)).toContainText('Cuidaste Restaurantes');
     await expect(hoja(page)).toContainText('Bajaste de $77.000 a $38.000');
@@ -85,7 +85,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
 
   test('cerrar a la mitad la deja en Inicio; "Ahora no" la guarda', async ({ page }) => {
     await abrir(page);
-    await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+    await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
     await boton(page, 'Cerrar').tap();
     await expect(tarjeta(page)).toBeVisible();
     await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
@@ -95,7 +95,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
 
   test('con pocos gastos, un solo paso con lo que viene', async ({ page }) => {
     await abrir(page, estado({ gastos: GASTOS.slice(-2) }));
-    await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+    await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
     await expect(hoja(page)).toContainText('Esta semana viene así');
     await expect(hoja(page)).toContainText('Claro');
     await expect(hoja(page)).not.toContainText('de 3');
@@ -124,7 +124,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
         expect(malas).toEqual([]);
       };
       await axe('#panel-semana');
-      await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+      await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
       await page.waitForTimeout(400);
       await axe('#modal-semana');
       await boton(page, 'Siguiente').tap();
@@ -143,7 +143,7 @@ test.describe('SEM.1 - Tu semana con Tino (ADR 269)', () => {
       .filter(e => !e.closest('.sr-only, svg') && e.clientWidth > 0 && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1)
       .map(e => e.className), sel);
     expect(await desborda('#panel-semana')).toEqual([]);
-    await tarjeta(page).getByRole('button', { name: 'Ver mi semana' }).tap();
+    await tarjeta(page).getByRole('button', { name: 'Verla' }).tap();
     expect(await desborda('#modal-semana .modal__body')).toEqual([]);
     for (let i = 0; i < 2; i++) {
       await boton(page, 'Siguiente').tap();

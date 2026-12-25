@@ -123,7 +123,7 @@ export function htmlTarjetaPorDentro({ d, cupo, mes, minimo, total, interes, tra
   }
   const teja = (titulo, valor, nota) => `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${valor.length}">${esc(valor)}</span><span>${esc(nota)}</span></p>`;
   partes.push(_aparte(`Cuánto pagar en ${mes}`, `
-      <div class="dia-ritmo">${minimo > 0 ? teja('Pago mínimo', plata(minimo), 'Lo del mes. Con eso quedas al día') : ''}${teja('Pago total', plata(total), interes > 0 ? `Todo lo que debes, más ${plata(interes)} de interés` : 'Todo lo que debes')}</div>
+      <div class="dia-ritmo juntas-en-dos">${minimo > 0 ? teja('Pago mínimo', plata(minimo), 'Lo del mes. Con eso quedas al día') : ''}${teja('Pago total', plata(total), interes > 0 ? `Todo lo que debes, más ${plata(interes)} de interés` : 'Todo lo que debes')}</div>
       ${minimo > 0 && minimo < total ? `<p>Con el mínimo quedas al día, pero sigues debiendo ${esc(plata(Math.max(0, total - minimo)))}${d.tasaEA === 0 ? '' : ' y pagas interés cada mes'}.</p>` : ''}
       <p>Es un cálculo. El valor exacto está en tu extracto.</p>`));
   if (trae.length && !basico) partes.push(_aparte('Compras por pagar', `<ul class="deu-papelito" role="list">${trae.map(x => `<li><span>${esc(x.nombre)}<span>${esc(x.detalle)}</span></span><b>${esc(plata(x.monto))}</b></li>`).join('')}</ul>`));
@@ -236,7 +236,7 @@ export function htmlPlan(m, { plata, avanzado, oculto }, arriba = '') {
       const filas = [{ nombre: 'Solo las cuotas', que: 'Sin abonar de más.', datos: solo, elegida: false }];
       if (plan.recomendada === 'igual') filas.push({ nombre: 'Abonando de más', que: 'Las dos formas dan el mismo orden.', datos: con, elegida: true });
       else for (const id of ['avalancha', 'bolaNieve']) if (plan.formas[id].completo) filas.push({ nombre: NOMBRE_FORMA[id], que: QUE_HACE[id], datos: plan.formas[id], elegida: id === plan.elegida });
-      partes.push(_aparte('Compara las formas de pagar', `<ul class="deu-comparar" role="list">${filas.map(x => _comparado({ ...x, mayor }, { plata })).join('')}</ul>`));
+      partes.push(_aparte('Compara las formas de pagar', `<ul class="deu-comparar juntas" role="list">${filas.map(x => _comparado({ ...x, mayor }, { plata })).join('')}</ul>`));
     }
   }
   const [uno] = m.orden;

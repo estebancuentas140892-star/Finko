@@ -75,7 +75,7 @@ export function accionesDelReparto(en) {
     if (!soloValor && (c.cuentaId === '' || c.corto > 0)) { en.elegirCuenta(); return; }
     const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura, { soloValor });
     en.cerrar();
-    mostrarToast({ titulo, detalle: `${d.ocultos ? '' : queda}${detalle}`, accion: { texto: 'Deshacer', alTocar: deshacer } });
+    mostrarToast({ titulo, detalle: [d.ocultos ? '' : queda, detalle], accion: { texto: 'Deshacer', alTocar: deshacer } });
   };
   /** "Listo" de la hoja del valor o del pago nuevo. */
   const dato = () => {

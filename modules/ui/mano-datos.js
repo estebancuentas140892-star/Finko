@@ -21,7 +21,7 @@ import { dineroDeInicio } from '../infra/inicio.js';
 import { interesDelPago } from '../infra/interes-deuda.js';
 import { proyectarInversion } from '../infra/portafolio.js';
 import { hijoPorId } from '../infra/taxonomia.js';
-import { diaCorto, esc, f, hoy } from '../infra/utils.js';
+import { diaCorto, esc, f, hoy, sinPunto } from '../infra/utils.js';
 import * as datos from './anotar-datos.js';
 import { fijosParaPagar } from './anotar-fijo.js';
 import { FORMULARIOS, claseDe } from './mano-tipos.js';
@@ -356,12 +356,8 @@ function _comoVa(m, s, d) {
   return gastado ? `Este mes llevas ${esc(f(gastado))} en ${esc(nombreDelLimite(m))}.` : '';
 }
 
-/**
- * La línea que va sobre el botón: cómo queda si se guarda o, sin valor
- * todavía, cómo va hoy.
- * @returns {string}
- */
-export function comoQueda(m, s, d) {
+/** Las frases de cómo queda: una o varias, cada una con un dato. */
+function _consecuencia(m, s, d) {
   if (!(m.monto > 0)) return _comoVa(m, s, d);
   const cuenta = cuentaDe(m, s);
   const x = _elegido(m, s);
@@ -370,19 +366,19 @@ export function comoQueda(m, s, d) {
     case 'gasto': {
       if (datos.esTarjeta(m.cuentaId)) {
         const t = (s.compromisos ?? []).find(c => TARJETA_PREFIJO + c.id === m.cuentaId);
-        return t ? `Tu tarjeta sube a ${esc(d.plata(_n(t.saldoTotal) + m.monto))}. Tus cuentas no cambian.` : '';
+        return t ? [`Tu tarjeta sube a ${esc(d.plata(_n(t.saldoTotal) + m.monto))}.`, 'Tus cuentas no cambian.'] : '';
       }
       return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
     }
     case 'ingreso': return cuenta ? `${esc(cuenta.nombre)} sube a ${esc(d.plata(_n(cuenta.saldo) + m.monto))}.` : m.bancoNuevo ? `Finko agrega tu cuenta ${esc(m.bancoNuevo)} con ${esc(f(m.monto))}.` : '';
     case 'transferir': {
       const destino = destinoDe(m, s);
-      return cuenta && destino && cuenta.id !== destino.id ? `${esc(cuenta.nombre)} queda en ${esc(d.plata(_n(cuenta.saldo) - loQueSale(m, s)))} y ${esc(destino.nombre)} en ${esc(d.plata(_n(destino.saldo) + m.monto))}.` : '';
+      return cuenta && destino && cuenta.id !== destino.id ? [`${esc(cuenta.nombre)} queda en ${esc(d.plata(_n(cuenta.saldo) - loQueSale(m, s)))}.`, `${esc(destino.nombre)} queda en ${esc(d.plata(_n(destino.saldo) + m.monto))}.`] : '';
     }
     case 'fijos': {
       if (m.yaPago) return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
-      if (m.primera === d.hoyISO) return 'Es para hoy. Lo ves en Inicio.';
-      return `${m.primera ? `El ${fechaLarga(m.primera, d.hoyISO)}` : 'Cada vez'} ${m.automatico ? 'se descuentan' : 'pagas'} ${esc(f(m.monto))}${cuenta ? ` ${m.automatico ? 'de' : 'desde'} ${esc(cuenta.nombre)}` : ''}. Lo verás en Inicio unos días antes.`;
+      if (m.primera === d.hoyISO) return ['Es para hoy.', 'Lo ves en Inicio.'];
+      return [`${m.primera ? `El ${fechaLarga(m.primera, d.hoyISO)}` : 'Cada vez'} ${m.automatico ? 'se descuentan' : 'pagas'} ${esc(f(m.monto))}${cuenta ? ` ${m.automatico ? 'de' : 'desde'} ${esc(cuenta.nombre)}` : ''}.`, 'Lo verás en Inicio unos días antes.'];
     }
     case 'deudas': return `En total debes ${esc(d.plata(_VIVOS.abono(s).reduce((t, c) => t + c.debe, 0) + m.monto))}.`;
     case 'pago-fijo': return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
@@ -396,10 +392,10 @@ export function comoQueda(m, s, d) {
       if (!m.categoria) return '';
       const { gastado, restante } = _progresoDelLimite(m, s, d);
       if (!gastado) return 'Lo verás en Inicio cuando te acerques.';
-      return restante >= 0 ? `Este mes llevas ${esc(f(gastado))}. Te quedan ${esc(f(restante))}.` : `Este mes ya llevas ${esc(f(gastado))}. Quedaría pasado.`;
+      return restante >= 0 ? [`Este mes llevas ${esc(f(gastado))}.`, `Te quedan ${esc(f(restante))}.`] : [`Este mes ya llevas ${esc(f(gastado))}.`, 'Quedaría pasado.'];
     }
-    case 'fondo': return `Tu fondo queda en ${esc(d.plata(totalDelFondo(s) + m.monto))}. El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`;
-    case 'fondo-sacar': return `En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}. El dinero sigue en tus cuentas.`;
+    case 'fondo': return [`Tu fondo queda en ${esc(d.plata(totalDelFondo(s) + m.monto))}.`, `El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`];
+    case 'fondo-sacar': return [`En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}.`, 'El dinero sigue en tus cuentas.'];
     case 'apartados': case 'metas':
       return m.hasta ? `Guarda ${esc(f(Math.ceil(_alMes(m))))} al mes y en ${mesYAnio(m.hasta)} ${m.tipo === 'metas' ? 'la' : 'lo'} tienes.` : '¿Para cuándo es? Con la fecha te decimos cuánto guardar al mes.';
     case 'inversion': return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
@@ -409,6 +405,20 @@ export function comoQueda(m, s, d) {
     default: return '';
   }
 }
+
+/**
+ * La línea que va sobre el botón: cómo queda si se guarda o, sin valor
+ * todavía, cómo va hoy.
+ * @returns {string}
+ */
+export const comoQueda = (m, s, d) => [_consecuencia(m, s, d)].flat().join(' ');
+
+/**
+ * Lo mismo, para el aviso de lo que se guardó: cada dato en su línea y sin
+ * punto final (regla del 2026-12-24, `docs/DISENO.md` sección 6).
+ * @returns {string[]}
+ */
+export const lineasDeComoQueda = (m, s, d) => sinPunto(_consecuencia(m, s, d));
 
 // ── CAMBIAR DE TIPO ──────────────────────────────────────────────
 

@@ -39,8 +39,8 @@
   .con-mini .rep-parte__elegir .ini-boton[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
 
   .rep-marca { display: flex; flex: 1 1 9rem; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .rep-casilla { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 11px 5px; }
-  .rep-casilla .icon { --fk-icon-size: 20px; stroke-width: 3; }
+  .rep-casilla { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid currentColor; }
+  .rep-casilla .icon { --fk-icon-size: 18px; stroke-width: 2.8; }
   .rep-marca[aria-checked="true"] .rep-casilla { border-color: var(--parte-fuerte); background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
 
   .rep-otro { flex-wrap: nowrap; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2px currentColor; }

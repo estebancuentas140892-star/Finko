@@ -16,7 +16,7 @@ import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
 import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
-import { f, hoy } from '../infra/utils.js';
+import { f, htmlEnLineas, hoy } from '../infra/utils.js';
 import { fondoDelPago } from '../dominio/compromisos/acciones-fijo.js';
 import {
   anotarCargo, borrarDeuda, cambiarDeuda, cuentaDeLaDeuda, cuotaPendiente, deshacerPagoDeuda, deudaPorId, deudasDeHoy, elegirPlan, loMaximo, pagarDeuda, pagosDeLaDeuda, pasarDeudaAFijos, pasarDeudaAMeDeben, pasarFijoADeudas,
@@ -104,7 +104,7 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   const r = _conElOrden('pago', id, () => pagarDeuda({ id, monto, cuentaId, cargo }));
   if (!r.ok) { _abrirAbono(id, monto); return; }
   const cuenta = (S.cuentas ?? []).find(x => x.id === cuentaId);
-  const queda = !cuenta ? 'Tus cuentas no cambian.' : _oculto() ? '' : `${cuenta.nombre} queda en ${f(cuenta.saldo)}${fondo ? ` y tu fondo en ${f(fondo.queda)}` : ''}.`;
+  const queda = !cuenta ? ['Tus cuentas no cambian'] : _oculto() ? [] : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : [])];
   if (r.saldo <= 0) {
     _celebrar(c, { ...antes, cuentas: queda, deshacer: r.deshacer });
     return;
@@ -113,7 +113,7 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   const esLaCuota = antes.cuota && monto - (cargo?.monto ?? 0) === antes.cuota.monto;
   mostrarToast({
     titulo: esLaCuota ? `Pagaste ${esTarjeta(c) ? `el mínimo ${antes.de}` : `la cuota ${antes.de}`}` : `Abonaste ${antes.a}`,
-    detalle: [_oculto() ? '' : `Debes ${f(r.saldo)}.`, queda].filter(Boolean).join(' '),
+    detalle: [...(_oculto() ? [] : [`Debes ${f(r.saldo)}`]), ...queda],
     enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: '¿Te cobraron más?', alTocar: () => _abrirCargo(r.gastoId) } : null,
     accion: _deshacer(r.deshacer),
   });
@@ -180,7 +180,7 @@ function _decirResultado() {
       a.cuota && capital < a.cuota && saldo > 0 ? { icono: 'info', html: `Todavía faltan ${_plata(a.cuota - capital)} ${a.tarjeta ? 'del mínimo' : 'de la cuota'}.` } : null,
       menos > 0 && saldo > 0 ? { icono: 'agenda', html: `Terminas ${meses(menos)} antes.` } : null,
       cuenta && !_oculto() ? { icono: 'cuentas', html: `${_seguro(cuenta.nombre)} queda en ${f(cuenta.saldo - a.monto)}.` } : null,
-      fondo ? { icono: 'ahorro', html: `Usa ${_plata(fondo.usa)} de tu fondo. Quedaría en ${_plata(fondo.queda)}.` } : null,
+      fondo ? { icono: 'ahorro', html: htmlEnLineas([`Usa ${_plata(fondo.usa)} de tu fondo`, `Quedaría en ${_plata(fondo.queda)}`]) } : null,
       a.tarjeta ? { icono: 'info', html: 'No suma otra vez en tus gastos.' } : null,
     ].filter(Boolean)));
   }
@@ -221,7 +221,7 @@ function _guardarCargo() {
   if (!r.ok) { _el('deuda-cargo-total').textContent = `En esa cuenta faltan ${_plata(r.falta)}.`; campo.focus(); return; }
   _cerrar();
   renderAll();
-  mostrarToast({ titulo: 'Quedó anotado', detalle: _oculto() ? 'Lo de más no baja la deuda.' : `Pagaste ${f(_cargo.monto + monto)} en total. ${f(monto)} no bajan la deuda.`, accion: _deshacer(r.deshacer) });
+  mostrarToast({ titulo: 'Quedó anotado', detalle: _oculto() ? 'Lo de más no baja la deuda.' : [`Pagaste ${f(_cargo.monto + monto)} en total`, `${f(monto)} no bajan la deuda`], accion: _deshacer(r.deshacer) });
 }
 
 // ── EL DETALLE ───────────────────────────────────────────────────
@@ -447,7 +447,7 @@ function _aMeDeben() {
 export function pasarADeudas(id) {
   const nombre = conArticulo(nombreDelFijo(S.compromisos.find(c => c.id === id)));
   const volver = _conElOrden('nueva', id, () => pasarFijoADeudas(id));
-  mostrarToast({ titulo: `Pasaste ${nombre} a Deudas`, detalle: `Sale de Fijos.${_oculto() ? '' : ` Debes ${f(deudaPorId(id).saldoTotal)}.`} Tus cuentas no cambian.`, accion: _deshacer(volver) });
+  mostrarToast({ titulo: `Pasaste ${nombre} a Deudas`, detalle: [...(_oculto() ? [] : [`Debes ${f(deudaPorId(id).saldoTotal)}`]), 'Tus cuentas no cambian'], accion: _deshacer(volver) });
 }
 
 function _borrar() {

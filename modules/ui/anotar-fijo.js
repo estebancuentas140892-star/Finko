@@ -71,7 +71,7 @@ export const fijosParaPagar = (s, hoyISO) => _losQueHay(hoyISO, s).filter(x => !
 
 /** Los fijos para tocar el que se pagó. */
 const _htmlLista = (lista, d, { conDia = true } = {}) => `
-  <ul class="ano-lista" role="list" data-parte="fijos">${lista.map(x => `
+  <ul class="ano-lista juntas" role="list" data-parte="fijos">${lista.map(x => `
     <li><button type="button" class="ano-cual" data-action="anotar-cual" data-id="${esc(x.c.id)}">
       <span class="ano-cual__textos"><b>${logoEnElNombre(marcaDePago(x.c))}${esc(nombreDelFijo(x.c))}</b>${conDia && _cuando(x, d.hoyISO) ? `<span>${_cuando(x, d.hoyISO)}</span>` : ''}</span>
       ${d.ocultos ? '' : `<b class="ano-cual__valor">${esc(_valorDe(x))}</b>`}
@@ -162,7 +162,7 @@ function _preguntarCual(a, d) {
   const cual = _CUAL(a.soloValor);
   return {
     titulo: 'Tu pago', decir: cual, pie: [],
-    cuerpo: _pregunta(cual, `${_htmlLista(lista, d)}<ul class="ano-lista" role="list">${_respuesta('anotar-hoja', { hoja: 'cual' }, 'Otro pago', 'No es ninguno de estos')}</ul>`),
+    cuerpo: _pregunta(cual, `${_htmlLista(lista, d)}<ul class="ano-lista juntas" role="list">${_respuesta('anotar-hoja', { hoja: 'cual' }, 'Otro pago', 'No es ninguno de estos')}</ul>`),
   };
 }
 
@@ -340,7 +340,7 @@ const _cuentaDelNuevo = (a, d) => (a.cuentaId === '' || (!d.cuentas.length && a.
 /** Con qué se paga una compra a cuotas: aparte va en Fijos; con tarjeta, en Deudas. */
 const _preguntarComo = () => ({
   titulo: 'Tu compra', decir: '¿Cómo la pagas?', pie: [],
-  cuerpo: _pregunta('¿Cómo la pagas?', `<ul class="ano-lista" role="list">
+  cuerpo: _pregunta('¿Cómo la pagas?', `<ul class="ano-lista juntas" role="list">
       ${_respuesta('anotar-poner', { campo: 'aparte', valor: '1' }, 'Aparte, al almacén', 'Va en Fijos, como la nevera')}
       ${_respuesta('anotar-compra-tarjeta', {}, 'Con tarjeta de crédito', 'Va en Deudas, dentro de la tarjeta')}
     </ul>`) + htmlLineas('', [{ icono: 'info', html: 'Así no queda anotada dos veces.' }]),

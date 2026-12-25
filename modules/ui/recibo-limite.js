@@ -62,7 +62,7 @@ function _htmlEstado(x, d, pasado) {
 function _htmlPartes(p, x, d, pasado) {
   const partes = partesDelLimite(p, d);
   if (!partes.length) return '';
-  return _parte(pasado ? 'En qué se fue' : 'En qué se va', `<ul class="lim-lista" role="list">${partes.map(y => `
+  return _parte(pasado ? 'En qué se fue' : 'En qué se va', `<ul class="lim-lista alternan" role="list">${partes.map(y => `
     <li class="lim-parte"><span><b>${esc(y.nombre)}</b><b class="lim-parte__monto">${esc(plataLimites(y.gastado))}</b></span>
       ${ocultoLimites() ? '' : `<span class="lim-barra lim-barra--fina" aria-hidden="true"><i style="width:${((y.gastado / x.gastado) * 100).toFixed(1)}%"></i></span>`}
       ${y.limite ? `<span class="lim-sub">Su límite es ${esc(plataLimites(y.limite))}</span>` : ''}</li>`).join('')}</ul>`);
@@ -78,7 +78,7 @@ function _htmlAntes(p, d, pasado) {
     return `<span class="${queda < 0 ? 'lim-paso' : 'lim-sub'}">${queda < 0 ? icon('alert') : ''}${comoVa({ queda, pasado: true })} ${esc(plataLimites(Math.abs(queda)))}</span>`;
   };
   return _parte('Los meses anteriores', `
-    <ul class="lim-antes" role="list">${meses.map(y => `<li><span><b>${nombreMes(y.mes)}${y.anio === d.anio ? '' : ` de ${y.anio}`}</b>${como(y)}</span><b class="lim-parte__monto">${esc(plataLimites(y.gastado))}</b></li>`).join('')}</ul>
+    <ul class="lim-antes juntas" role="list">${meses.map(y => `<li><span><b>${nombreMes(y.mes)}${y.anio === d.anio ? '' : ` de ${y.anio}`}</b>${como(y)}</span><b class="lim-parte__monto">${esc(plataLimites(y.gastado))}</b></li>`).join('')}</ul>
     ${promedio ? `<p class="lim-nota">En promedio gastas cerca de ${esc(plataLimites(promedio))} al mes.</p>` : ''}`);
 }
 
@@ -156,7 +156,7 @@ function _elegirMes() {
         <b>${nombreMes(mes)}${anio === Number(hoy().slice(0, 4)) ? '' : ` de ${anio}`}</b><span>${m.filas.length ? `${comoVa(m)} ${esc(plataLimites(Math.abs(m.queda)))}` : 'Sin límites'}</span>${elegido ? icon('check') : ''}
       </button></li>`);
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
 }
 
 function _verPequenos() {
@@ -168,7 +168,7 @@ function _verPequenos() {
       <p class="lim-estado__cifra"><span class="dia-cifra" style="--n:${plataLimites(r.total).length}">${esc(plataLimites(r.total))}</span></p>
       <p>${r.cuantos} gastos de hasta ${esc(f(r.tope))}. Ya están contados en su categoría.</p>
     </div>
-    <ul class="lim-antes lim-antes--iconos" role="list">${r.grupos.map(x => `<li><span class="lim-teja lim-teja--sin" aria-hidden="true">${iconoDe(x.categoria)}</span><span><b>${esc(x.nombre)}</b><span class="lim-sub">${x.veces === 1 ? 'Una vez' : `${x.veces} veces`}</span></span><b class="lim-parte__monto">${esc(plataLimites(x.total))}</b></li>`).join('')}</ul>`,
+    <ul class="lim-antes lim-antes--iconos juntas" role="list">${r.grupos.map(x => `<li><span class="lim-teja lim-teja--sin" aria-hidden="true">${iconoDe(x.categoria)}</span><span><b>${esc(x.nombre)}</b><span class="lim-sub">${x.veces === 1 ? 'Una vez' : `${x.veces} veces`}</span></span><b class="lim-parte__monto">${esc(plataLimites(x.total))}</b></li>`).join('')}</ul>`,
   r.paraLimite ? boton({ texto: `Ponerle un límite a ${r.paraLimite}`, accion: 'limite-de-pequenos', datos: { categoria: r.paraLimite } }) : '');
 }
 

@@ -113,7 +113,7 @@ function _ritmo(delMes) {
   const { anio, mes } = mesBloque();
   const r = ritmoDelMes(delMes, { anio, mes, hoyISO: hoy() });
   return `
-    <div class="dia-ritmo">
+    <div class="dia-ritmo juntas-en-dos">
       <p><b>Promedio diario</b>${_cifra(plata(r.promedio), 'dia-ritmo__monto')}<span>En ${r.dias === 1 ? 'un día' : `${r.dias} días`} de ${nombreMes(mes).toLowerCase()}</span></p>
       ${r.estimado === null ? '' : `<p><span class="dia-ritmo__frase"><b>Es un estimado.</b> Si sigues gastando igual, llegarías a</span>${_cifra(plata(r.estimado), 'dia-ritmo__monto')}</p>`}
     </div>`;
@@ -200,7 +200,7 @@ function _dia({ fecha, items, total }, nivel) {
       </section>`;
 }
 
-const _dias = (semana, nivel) => `<div class="dia-dias">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
+const _dias = (semana, nivel) => `<div class="dia-dias alternan">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
 
 function _semana(s, { nivel, delMes, oculto }) {
   const abierta = _semanasAbiertas.has(s.clave);
@@ -232,6 +232,6 @@ export function htmlAbajo(sugerencia = '') {
     ${_tituloSemana(s.titulo, s.abierta.cantidad > 1 ? s.abierta.total : 0)}${_dias(s.abierta, nivel)}
     ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.cantidad > 1 ? x.total : 0) + _dias(x, nivel)).join('')}
     ${sugerencia}
-    ${s.plegadas.length ? `${_tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0)}<ul class="dia-semanas" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}</ul>` : ''}
+    ${s.plegadas.length ? `${_tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0)}<ul class="dia-semanas juntas" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}</ul>` : ''}
     <button type="button" class="dia-enlace dia-enlace--fin" data-action="gastos-ver-historial">Ver todo en Movimientos</button>`;
 }

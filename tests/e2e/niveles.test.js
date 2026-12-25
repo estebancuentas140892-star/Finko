@@ -54,7 +54,7 @@ test.describe('teléfono', () => {
     // 1.500.000 menos 200.000 del fondo y 600.000 del arriendo.
     await expect(page.locator('#hero-saldo-label')).toContainText('Puedes gastar');
     await expect(page.locator('#saldo-total')).toHaveText('$700.000');
-    await expect(page.locator('#donde-total')).toHaveText('$1.500.000');
+    await expect(page.locator('#donde-total')).toHaveText('Tienes $1.500.000 en total $200.000 son de tu fondo');
     await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Por resolver');
     // Con el ojo puesto no queda ninguna cifra.
     await page.locator('#sec-dash [data-action$="saldo-visibilidad"]:visible').first().click();

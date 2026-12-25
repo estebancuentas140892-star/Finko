@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -9,6 +9,16 @@
 ---
 
 ## Transversal (afecta varias secciones)
+
+### ASP.3 - Lo que falta del estilo nuevo en Inicio
+- Prioridad  : media
+- Estado     : pendiente, dibujado y aprobado en la ventana 2 del lienzo
+- Área       : code
+- Objetivo   : tres casos que ASP.2 dejó por fuera porque piden lógica nueva ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md), "Lo que falta"): la tarjeta "No se guardó el pago", con lo que la persona alcanzó a escribir; la pregunta "¿Todavía tienes eso?" cuando vuelve después de mucho tiempo; y el primer renglón de quien empieza.
+- Secciones  : Inicio
+- Archivos   : `modules/ui/atencion-hoy.js`, `modules/ui/regreso.js`, `modules/ui/primeros-pasos.js`, `styles/aspecto.css`
+- Depende de : nada
+- Modelo     : ver la skill `elegir-modelo`
 
 ### LIM.1 - Borrar la hamaca y lo que el primer uso dejó sin entrada
 - Prioridad  : baja

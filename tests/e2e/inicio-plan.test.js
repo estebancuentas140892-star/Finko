@@ -22,7 +22,7 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
   });
 
   test('elegir una opción guarda el plan, y Inicio lo dice hasta cambiarlo', async ({ page }) => {
-    await page.locator('#panel-atencion-hoy [data-action="inicio-opciones"]').click();
+    await page.locator('#panel-falta [data-action="inicio-opciones"]').click();
     const hoja = page.locator('#modal-inicio-plan[data-open]');
     await expect(hoja).toBeVisible();
     await expect(hoja).toContainText('Arriendo');
@@ -30,10 +30,10 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     await opcion.click();
     await hoja.locator('.ini-boton--dinero').click();
 
-    await expect(page.locator('#panel-atencion-hoy .ini-plan')).toBeVisible();
+    await expect(page.locator('#panel-falta .ini-caja--plan')).toBeVisible();
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
     await page.reload();
-    await expect(page.locator('#panel-atencion-hoy .ini-plan')).toBeVisible();
+    await expect(page.locator('#panel-falta .ini-caja--plan')).toBeVisible();
   });
 });
 
@@ -48,23 +48,26 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
     }));
     await page.goto('/');
     await page.waitForSelector('#sec-dash.active');
-    return page.locator('#panel-atencion-hoy');
+    // Lo que falta va en la portada, junto al dinero (ADR 301 D3).
+    return page.locator('#panel-falta');
   };
 
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-    test(`en ${nivel}, si llega antes no hay alerta, y el Calendario dice con qué alcanza`, async ({ page }) => {
-      const inicio = await abrir(page, nivel, { diaPago: 25 });
-      await expect(inicio.locator('a[href="#agenda"]')).toContainText('1 pago hasta el 31. Te alcanza con tu ingreso del 25.');
-      await expect(inicio.locator('[data-action="inicio-opciones"]')).toHaveCount(0);
+    test(`en ${nivel}, si llega antes no hay alerta, y la portada dice con qué alcanza`, async ({ page }) => {
+      const falta = await abrir(page, nivel, { diaPago: 25 });
+      await expect(falta).toBeHidden();
+      await expect(page.locator('#saldo-libre')).toContainText('Te alcanza para tus pagos con tu ingreso del 25');
+      await expect(page.locator('#panel-atencion-hoy a[href="#agenda"]')).toContainText('1 pago hasta el 31');
       // Lo que se puede gastar sigue siendo solo lo que ya se tiene.
       await expect(page.locator('#hero-saldo-label')).toContainText(/disponible/i);
       await expect(page.locator('#saldo-total')).toHaveText('$200.000');
     });
 
     test(`en ${nivel}, si llega después sí falta, y la hoja dice lo mismo`, async ({ page }) => {
-      const inicio = await abrir(page, nivel, { diaPago: 30 });
-      await expect(inicio).toContainText('Te faltan $300.000 para tus pagos hasta el 29');
-      await inicio.locator('[data-action="inicio-opciones"]').click();
+      const falta = await abrir(page, nivel, { diaPago: 30 });
+      await expect(falta).toContainText('Te faltan $300.000');
+      await expect(falta).toContainText('para tus pagos hasta el 29');
+      await falta.locator('[data-action="inicio-opciones"]').click();
       const hoja = page.locator('#modal-inicio-plan[data-open]');
       await expect(hoja).toContainText('Te faltan $300.000');
       await expect(hoja).toContainText('Para tus pagos hasta el 29');
@@ -73,8 +76,8 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
   }
 
   test('si llega antes y no alcanza, falta menos', async ({ page }) => {
-    const inicio = await abrir(page, 'principiante', { diaPago: 25, monto: 100_000 });
-    await expect(inicio).toContainText('Te faltan $200.000 para tus pagos hasta el 31');
-    await expect(inicio).toContainText('Ya cuenta lo que te llega antes.');
+    const falta = await abrir(page, 'principiante', { diaPago: 25, monto: 100_000 });
+    await expect(falta).toContainText('Te faltan $200.000');
+    await expect(falta).toContainText('para tus pagos hasta el 31, con lo que te llega antes');
   });
 });

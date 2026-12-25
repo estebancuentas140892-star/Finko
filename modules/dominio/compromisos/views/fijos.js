@@ -231,7 +231,7 @@ function _comparacion(m) {
   const siguiente = mesMas(prefijoMesBloque(), 1);
   const otro = fijosDelBloque(siguiente);
   const teja = (titulo, n, nota) => { const v = plataFijos(n); return `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${v.length}">${esc(v)}</span><span>${esc(nota)}</span></p>`; };
-  return `<div class="dia-ritmo fijo-comparacion">${teja(`Fijos de ${mesDe(prefijoMesBloque())}`, m.falta + m.pagado, 'Lo pagado y lo que falta')}${teja(`Fijos de ${mesDe(siguiente)}`, otro.falta + otro.pagado, puedenCambiar(otro.cambian) || incluyeEstimados(otro.enMoneda) || _pagos(otro.cuantos))}</div>`;
+  return `<div class="dia-ritmo fijo-comparacion juntas-en-dos">${teja(`Fijos de ${mesDe(prefijoMesBloque())}`, m.falta + m.pagado, 'Lo pagado y lo que falta')}${teja(`Fijos de ${mesDe(siguiente)}`, otro.falta + otro.pagado, puedenCambiar(otro.cambian) || incluyeEstimados(otro.enMoneda) || _pagos(otro.cuantos))}</div>`;
 }
 
 const _seccion = (contenido, clase = '') => `<section class="fijo-bloque${clase}">${contenido}</section>`;

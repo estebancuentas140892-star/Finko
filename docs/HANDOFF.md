@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8712/8712 (2026-12-24) |
-| Tests E2E | 1.281/1.281 y uno que no aplica después del 24 (SW v1082). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8759/8759 (2026-12-25) |
+| Tests E2E | 1.281/1.281 y uno que no aplica después del 24 (SW v1082). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -32,6 +32,9 @@
 **"Saqué del fondo" baja el fondo - 2026-12-24**
 Ya no se entiende como un retiro del cajero, y las cuentas no cambian (BUG-064). SW v1082.
 
+**El estilo nuevo en el teléfono - 2026-12-24**
+Una letra, tarjetas blancas, Inicio y Primer uso como los aprobó el usuario ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). SW v1081.
+
 **El retiro del cajero llega a Efectivo - 2026-12-24**
 Por frase o por el mensaje del banco, desde cualquier sección, y no cuenta como gasto (BUG-051). SW v1080.
 
@@ -40,9 +43,6 @@ Liquidez y Control salen de meses completos (BUG-044, [ADR 303](DECISIONS/303-la
 
 **"Te faltan" cuenta lo que llega antes - 2026-12-24**
 Va día por día y suma cada ingreso fijo desde que llega; "Puedes gastar" no cambia (BUG-041, [ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). SW v1078.
-
-**El contexto se carga solo - 2026-12-24**
-Qué buscamos, capturas de lo aprobado y avances guardados ([ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md)). La app no cambia.
 
 ---
 

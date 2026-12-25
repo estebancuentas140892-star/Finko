@@ -66,7 +66,7 @@ import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
 import { FORMAS, SECCIONES, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa } from './anotar-seccion.js';
 import { abrirMano, borradorDeMano, olvidarBorrador, registrarMano } from './mano.js';
-import { comoQueda, deLaAnotacion, resumen } from './mano-datos.js';
+import { deLaAnotacion, lineasDeComoQueda, resumen } from './mano-datos.js';
 import { sugeridoEn } from './mano-tipos.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import { htmlBorrador, htmlLlenarAMano } from './mano-vista.js';
@@ -1132,15 +1132,15 @@ function _guardar() {
 }
 
 const _enTexto = (html) => { const x = document.createElement('template'); x.innerHTML = html; return x.content.textContent; };
-/** Lo que necesita `comoQueda()`: con el ojo cerrado, sin saldos. */
+/** Lo que necesita `lineasDeComoQueda()`: con el ojo cerrado, sin saldos. */
 const _dichos = () => ({ hoyISO: hoy(), nivel: nivelActual(), plata: n => (montosOcultos() ? '$ ••••••' : f(n)) });
 /** "Almuerzo, $22.000. En Nequi te quedan $320.500." */
-const _loAnotado = (a, queda) => [`${a.nombre ? `${a.nombre}, ` : ''}${f(a.monto)}.`, queda].filter(Boolean).join(' ');
+const _loAnotado = (a, queda) => [`${a.nombre ? `${a.nombre}, ` : ''}${f(a.monto)}`, ...queda.map(_enTexto)];
 
 function _guardarGasto(a) {
   const adjuntoId = _e.adjunto ? guardarConElGasto(_e.adjunto) : null;
   const cambio = _e.cambio && _e.leido?.propuesta?.cambio ? { monto: _e.leido.propuesta.cambio, origenId: a.cuentaId, nota: `Cambio de ${a.nombre || 'una compra'}`, intro: 'Pasa el cambio a la cuenta donde quedó.' } : null;
-  const queda = a.partes ? '' : _enTexto(comoQueda({ tipo: 'gasto', monto: a.monto, cuentaId: a.cuentaId }, S, _dichos()));
+  const queda = a.partes ? [] : lineasDeComoQueda({ tipo: 'gasto', monto: a.monto, cuentaId: a.cuentaId }, S, _dichos());
   const { ids: [id], deshacer, sugerir } = anotarGastos([{ datos: _datosDelGasto(a), adjuntoId, partes: a.partes }]);
   if (_e.cadaMes === 'no') noPreguntarMas(a.nombre);
   if (cambio) _irA('abrir-transferencia', cambio); else cerrarModal(_overlay());
@@ -1226,7 +1226,7 @@ function _guardarIngreso(a) {
   }
   if (!a.bancoNuevo && !a.cuentaId) { _abrirHoja(_cuentas().length ? 'cuenta' : 'bancos'); return; }
   const { frecuencia, fijo } = _repite(a);
-  const queda = _enTexto(comoQueda({ tipo: 'ingreso', monto: a.monto, cuentaId: a.bancoNuevo ? null : a.cuentaId, bancoNuevo: a.bancoNuevo }, S, _dichos()));
+  const queda = lineasDeComoQueda({ tipo: 'ingreso', monto: a.monto, cuentaId: a.bancoNuevo ? null : a.cuentaId, bancoNuevo: a.bancoNuevo }, S, _dichos());
   const { deshacer } = anotarIngreso(
     { monto: a.monto, descripcion: a.nombre || 'Ingreso', categoria: a.categoria ?? '', fecha: a.fecha, cuentaId: a.cuentaId ?? '' },
     {

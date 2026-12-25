@@ -1,14 +1,14 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
-> La portada de color, la hoja y los botones redondos del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md)).
+> La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
 > **Qué NO buscar acá:** qué muestra cada sección (su ficha); el computador y el niño, que no cambian.
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
-- **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: portada de Límites (2026-12-23, SW v1062).
+- **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso. La letra, las tarjetas y la barra, en todo el teléfono.
+- **Verificado contra**: ASP.2 (2026-12-24, SW v1081).
 
 **Dónde vive**
 
@@ -16,6 +16,14 @@
 |---|---|---|
 | Todo el aspecto | `styles/aspecto.css` | capa `aspecto`, después de todas las secciones; índice en su cabecera |
 | Los colores | `--fk-portada-*`, `--fk-raya-*`, `--fk-ini-*` | `tokens.css` (oscuro) y `themes.css` (claro) |
+| La letra | `--fk-font-telefono` (`tokens.css`), `assets/fonts/onest-variable.woff2` | `aspecto.css` la pone en las tres variables de letra |
+| La forma de tarjetas y fichas | `--fk-forma-pieza`, `-compacta`, `-ficha`, `-icono` | al principio de `aspecto.css`; ninguna tarjeta escribe su medida |
+| Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
+| La forma de cada ícono de una lista | `--fk-forma-icono`, según cuántos hay | misma sección; `:nth-child(n of …)` salta los renglones con logo |
+| La forma de cada casilla de marcar | clases `casillas` (la lista), `casilla` y `casilla--derecha` | misma sección; solo cuenta quien trae casilla. Sin lista, sale la forma de una sola |
+| El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador |
+| La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
+| El aviso de lo que pasó | `modules/ui/toast.js`, sección 4b de `aspecto.css` | `detalle` recibe una lista: un dato por línea |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
 | El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
 
@@ -24,8 +32,14 @@
 **Riesgos**
 
 - No terminar un selector en `:is(…)`, `*` o `:not(…)`: se compara con toda la página y costó un 35 % más de estilo.
+- Un `:nth-child(n of …)` o un `:has()` también se compara con toda la página si no lleva primero algo que lo descarte (`:is(.alternan > *)…`). Se mide abriendo un formulario grande: `perf:fluidez` no pasa por ahí.
 - axe no ve el degradado. Un color nuevo se agrega a `tests/unit/portadas.test.js`.
 - Las reglas llevan `body:not(.kid)`: el niño tiene su propia piel.
+- Los colores de tarjeta e ícono son degradados: van en `background`, nunca en `color` ni en `border-color`.
+- Una lista nueva de fichas lleva su clase (`juntas`…). Sin ella, cada ficha sale toda redonda, como si estuviera sola.
+- `juntas-en-dos` necesita que el ancho en que pasa a una columna esté en la sección 1b: si cambia la cuadrícula, cambia allá también. Se revisa de 320 a 430 px y con la letra al 130 %, no solo en 393: con un ancho mal puesto, dos fichas quedan con las esquinas de una sola columna.
+- El ícono de una lista nueva solo cambia de forma si el contenedor lleva `alternan` o `juntas`, y usa `border-radius: var(--fk-forma-icono)`.
+- La barra flota: lo que mide sale de `--barra-alto`, y de ahí el final de las listas y la altura de los avisos.
 - La hoja no es un elemento: es el fondo de la página. Lo que siga a la portada no debe llevar un fondo de lado a lado hasta pasar la curva.
 
 **Pendiente**
@@ -35,5 +49,6 @@
 
 **Cambios realizados**
 
+- 2026-12-24 ASP.2 (ADR 301): una sola letra, tarjetas blancas, íconos sobre degradado, la barra que flota, las puntas según el lugar, las casillas según cuántas hay y el primer uso a toda la pantalla.
 - 2026-12-23: Límites deja el color de Día a día y usa el suyo.
 - 2026-12-23 ASP.1 (ADR 285): portada, hoja, botones y Deudas corta en Principiante.

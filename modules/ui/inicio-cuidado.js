@@ -12,11 +12,11 @@
 import { diasHastaFecha, planDeReferencia } from '../infra/bolsas.js';
 import { estimarSalarioMensual } from '../infra/financiero.js';
 import { icon } from '../infra/icons.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, htmlEnLineas } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { fechaVencimientoInversion } from '../dominio/inversiones/logic.js';
-import { htmlLimite, MASCARA } from './inicio-mes.js';
+import { htmlLimite, htmlRenglon, MASCARA } from './inicio-mes.js';
 
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
 export const DIAS_INVERSION_POR_VENCER = 15;
@@ -39,49 +39,43 @@ function _masDeLoQueRecibe(state, hoyISO) {
  *
  * @param {object} state
  * @param {{ hoyISO: string, avisos?: import('../infra/avisos.js').Aviso[] }} datos `avisos`: los del motor, ya sin los que la persona apagó.
- * @returns {{ filas: { clave: string, icono: string, titulo: string, dato: string, href?: string, accion?: string }[], limites: object[] }}
+ * @returns {{ filas: { clave: string, parte?: string, icono: string, titulo: string, dato: string[], href?: string, accion?: string }[], limites: object[] }}
  *   En `dato`, las cifras van con signo de pesos: el ojo las tapa al pintar.
  */
 export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
   const filas = [];
   const mas = _masDeLoQueRecibe(state, hoyISO);
   if (mas) {
-    filas.push({ clave: 'gastas-mas', icono: 'trending-up', titulo: 'Este mes has gastado más de lo que recibes', dato: `Van ${f(mas.gastado)} y recibes ${f(mas.recibe)}.`, href: '#gast' });
+    filas.push({ clave: 'gastas-mas', icono: 'trending-up', titulo: 'Este mes has gastado más de lo que recibes', dato: [`Has gastado ${f(mas.gastado)}`, `Recibes ${f(mas.recibe)}`], href: '#gast' });
   }
   const avances = avisos.find(a => a.tipo === 'avances-seguidos');
   if (avances) {
-    filas.push({ clave: 'avances', icono: 'deudas', titulo: `Llevas ${Number(avances.extra?.cuantos) || 0} avances con tarjeta en tres meses`, dato: `Suman ${f(Number(avances.monto) || 0)}. Es señal de que el mes no alcanza.`, accion: 'compromisos-ver-plan' });
+    filas.push({ clave: 'avances', parte: 'deudas', icono: 'deudas', titulo: `Llevas ${Number(avances.extra?.cuantos) || 0} avances con tarjeta en tres meses`, dato: [`Suman ${f(Number(avances.monto) || 0)}. Es señal de que el mes no alcanza.`], accion: 'compromisos-ver-plan' });
   }
   for (const inv of state.inversiones ?? []) {
     const vence = Number(inv?.monto) > 0 ? fechaVencimientoInversion(inv) : null;
     const dias = vence ? diasHastaFecha(vence, hoyISO) : null;
     if (dias === null || dias < 0 || dias > DIAS_INVERSION_POR_VENCER) continue;
     const cuando = dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`;
-    filas.push({ clave: `inversion:${inv.id}`, icono: 'inversion', titulo: `${_nombreInversion(inv)} ${cuando}`, dato: 'Decide si retiras el dinero. Algunas inversiones se renuevan solas.', href: '#inversion' });
+    filas.push({ clave: `inversion:${inv.id}`, parte: 'inversion', icono: 'inversion', titulo: `${_nombreInversion(inv)} ${cuando}`, dato: ['Decide si retiras el dinero. Algunas inversiones se renuevan solas.'], href: '#inversion' });
   }
   for (const a of state.apartados ?? []) {
     const plan = Number(a?.montoActual) < Number(a?.montoObjetivo) ? planDeReferencia(a, hoyISO) : null;
     if (!plan || plan.delta > -1) continue;
     const n = -plan.delta;
-    filas.push({ clave: `reserva:${a.id}`, icono: 'apartados', titulo: `Tu reserva para ${a.nombre} va atrás`, dato: `Con ${f(plan.cuotaPrevista * n)} quedas al día.`, href: '#apartados' });
+    filas.push({ clave: `reserva:${a.id}`, parte: 'apartados', icono: 'apartados', titulo: `Tu reserva para ${a.nombre} va atrás`, dato: [`Con ${f(plan.cuotaPrevista * n)} quedas al día`], href: '#apartados' });
   }
   return { filas, limites: avisos.filter(a => a.tipo === 'limite-alerta') };
 }
 
-/** El bloque entero, o '' si nada se está saliendo. */
-export function htmlCuidado({ filas, limites }, { oculto }) {
+/** El bloque entero, o '' si nada se está saliendo. `propias`: las categorías que creó la persona. */
+export function htmlCuidado({ filas, limites }, { oculto, propias = [] }) {
   if (!filas.length && !limites.length) return '';
   const dato = t => (oculto ? esc(t).replace(/\$\s?[\d.]*\d/g, MASCARA) : esc(t));
-  const fila = (x) => {
-    const dentro = `${icon(x.icono)}
-      <span class="ini-fila__textos"><span class="ini-nombre">${esc(x.titulo)}</span><span class="ini-fila__dato">${dato(x.dato)}</span></span>
-      <span class="ini-fila__fin">${icon('chevron-right', 'icon ini-chev')}</span>`;
-    return x.accion ? `<button type="button" class="ini-pieza ini-fila" data-action="${x.accion}">${dentro}</button>`
-      : `<a class="ini-pieza ini-fila" href="${x.href}">${dentro}</a>`;
-  };
+  const renglones = [...filas.map(x => htmlRenglon({ ...x, icono: icon(x.icono), titulo: esc(x.titulo), dato: htmlEnLineas(x.dato.map(dato)) })), htmlLimite(limites, { oculto, propias })];
   return `
     <section class="ini-cuidado" aria-labelledby="cuidado-t">
-      <div class="ini-cabeza"><h2 class="ini-titulo" id="cuidado-t">Ten cuidado</h2></div>
-      ${filas.map(fila).join('')}${htmlLimite(limites, { oculto })}
+      <div class="ini-cabeza"><h2 class="ini-titulo ini-titulo--cuidado" id="cuidado-t">${icon('alert')}Ten cuidado</h2></div>
+      <ul class="ini-renglones alternan" role="list">${renglones.filter(Boolean).map(r => `<li>${r}</li>`).join('')}</ul>
     </section>`;
 }

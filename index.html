@@ -850,12 +850,12 @@
             <ul class="cuentas-inicio__lista" id="cuentas-detalle-lista" role="list"></ul>
           </div>
 
-          </div><!-- /.banda-inicio -->
+          <!-- ADR 301 D3: el fondo que no se puede usar hoy (ADR 270 D9) y lo
+               que falta para los pagos, o el plan guardado. Lo llena
+               ui/atencion-hoy.js, solo en el teléfono. -->
+          <div id="panel-falta" class="ini-falta" hidden></div>
 
-          <!-- ADR 270 D8 y D9: el fondo que no se puede usar hoy y, en
-               Principiante, qué hacer con lo que falta (ui/atencion-hoy.js).
-               Solo en el teléfono. -->
-          <div id="panel-fondo-aparte" class="ini-aparte" hidden></div>
+          </div><!-- /.banda-inicio -->
 
           <!-- REGRESO (REG.1, ADR 268): "Qué bueno verte", para quien vuelve
                tras varios días sin anotar. Solo bajo 1024px: ui/regreso.js
@@ -940,11 +940,10 @@
 
           <!-- DÓNDE ESTÁ TU DINERO, en el teléfono (ADR 270 D4). En escritorio lo
                dice #panel-cuentas-detalle. Cuando arriba va lo que puedes
-               gastar, el título es "Tu dinero disponible" con su total. -->
+               gastar, la nota del final dice cuánto hay en total. -->
           <section id="panel-donde" class="ini-donde" aria-labelledby="donde-titulo" hidden>
             <div class="ini-cabeza">
               <h2 class="ini-titulo" id="donde-titulo">Dónde está tu dinero</h2>
-              <span class="ini-cifra" id="donde-total" hidden></span>
               <a class="ini-enlace" href="#tesoreria">Cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
             </div>
           <!-- INI.7a (ADR 184 D1): dos fichas, sin flecha.
@@ -976,6 +975,7 @@
             <div class="hero-inicio__detalle" id="saldo-detalle" hidden></div>
             <a class="hero-inicio__ir-cuentas" href="#tesoreria">Ver mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
           </div>
+          <p class="ini-nota" id="donde-total" hidden></p>
           </section>
 
           <!-- TU SEMANA (SEM.1, ADR 269): de lunes a miércoles, una vez. Solo
