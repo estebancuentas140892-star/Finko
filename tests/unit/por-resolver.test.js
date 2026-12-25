@@ -111,16 +111,16 @@ describe('pendientesDeInicio()', () => {
     const compromisos = [deuda('A', { tasa: null }), deuda('B', { tasa: null }), fijo('Seguro', null)];
     const l = lista({ compromisos });
     expect(l.map(p => p.clave)).toEqual(['dato:cuando:Seguro', 'dato:interes:A']);
-    expect(l[1].sub).toContain('Y otro así.');
+    expect(l[1].lineas).toContain('Y otro así');
     expect(l[1].botones.map(b => [b.texto, b.accion])).toEqual([['Ahora no', 'resolver-dejar'], ['Agregar', 'deuda-dato']]);
     expect(claves({ compromisos, config: { dejadoEsteMes: { 'dato:interes:A': '2026-12' } } })).toContain('dato:interes:B');
   });
 
   it('cuál deuda pagar primero, solo si hay más de una; "iCloud" no cambia de nombre (ADR 295 D7)', () => {
     const una = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 })] });
-    expect(una.find(p => p.clave === 'dato:interes:A').sub).toBe('');
+    expect(una.find(p => p.clave === 'dato:interes:A').lineas).toEqual([]);
     const dos = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 }), deuda('B', { diaPago: 31 })] });
-    expect(dos.find(p => p.clave === 'dato:interes:A').sub).toContain('cuál deuda pagar primero');
+    expect(dos.find(p => p.clave === 'dato:interes:A').lineas.join(' ')).toContain('cuál deuda pagar primero');
     expect(lista({ compromisos: [fijo('iCloud', 24, 5_000)] })[0].que).toBe('iCloud');
   });
 

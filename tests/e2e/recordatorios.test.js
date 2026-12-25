@@ -111,7 +111,7 @@ test.describe('Recordatorios en tu calendario (ADR 292)', () => {
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
     const fila = cosa(page, 'aviso:recordatorio:r1');
     await expect(fila).toContainText('Cita en el banco');
-    await expect(fila).toContainText('hoy, 3:00 p. m.');
+    await expect(fila).toContainText('Hoy, 3:00 p. m.');
     await fila.locator('a[href="#agenda"]').click();
     await page.waitForSelector('#sec-agenda.active', { timeout: 10_000 });
   });

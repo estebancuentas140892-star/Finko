@@ -52,6 +52,32 @@ describe('el aviso con "Deshacer" espera al dedo y al foco', () => {
   });
 });
 
+describe('el aviso que cede su lugar (ADR 309)', () => {
+  const con = (titulo, x) => mostrarToast({ titulo, accion: { texto: 'Deshacer', alTocar: () => {} }, ...x });
+  const titulos = () => [...document.querySelectorAll('.fk-toast:not(.fade) .fk-toast__titulo')].map(e => e.textContent);
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] }); document.body.innerHTML = ''; });
+  afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); });
+
+  it('"Queda para después" se va apenas llega otro, y el que llega dura completo', () => {
+    con('Queda para después', { cede: true });
+    vi.advanceTimersByTime(1_000);
+    con('Pagaste Netflix');
+    vi.advanceTimersByTime(450);
+    expect(titulos()).toEqual(['Pagaste Netflix']);
+    vi.advanceTimersByTime(7_500);
+    expect(titulos()).toEqual(['Pagaste Netflix']);
+  });
+
+  it('los demás conservan su turno', () => {
+    con('Pagaste Netflix');
+    con('Queda para después', { cede: true });
+    vi.advanceTimersByTime(1_000);
+    expect(titulos()).toEqual(['Pagaste Netflix']);
+    vi.advanceTimersByTime(7_500);
+    expect(titulos()).toEqual(['Queda para después']);
+  });
+});
+
 describe('lo que dice el aviso', () => {
   beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] }); document.body.innerHTML = ''; });
   afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); });

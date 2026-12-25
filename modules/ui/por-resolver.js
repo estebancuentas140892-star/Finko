@@ -124,7 +124,7 @@ function _faltantes(state, hoyISO, propias) {
     const mas = lista.length - 1;
     return [{
       clave: `dato:${x.hoja}:${x.id}`, tono: '', parte: x.parte, dibujo: x.dibujo, antes: 'Falta', que: x.que,
-      sub: [x.para, mas > 0 ? `Y ${mas === 1 ? 'otro' : `otros ${mas}`} así.` : ''].filter(Boolean).join(' '),
+      lineas: [x.para, mas > 0 ? `Y ${mas === 1 ? 'otro' : `otros ${mas}`} así` : ''].filter(Boolean),
       botones: [
         { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `dato:${x.hoja}:${x.id}` }, salta: true },
         { texto: 'Agregar', accion: x.accion, datos: { id: x.id, hoja: x.hoja, ...(x.de ? { de: x.de } : {}) }, ventana: true, hace: 'agrega' },
@@ -431,7 +431,7 @@ function _dejarParaDespues(clave) {
   _cambio('config');
   _repintar();
   if (!_hoja()?.hasAttribute('data-open')) _alSiguiente();
-  mostrarToast({ ...dice, accion: { texto: 'Deshacer', alTocar: () => { deshacer(); _elegido = elegido; _cambio('config'); _repintar(); } } });
+  mostrarToast({ ...dice, cede: true, accion: { texto: 'Deshacer', alTocar: () => { deshacer(); _elegido = elegido; _cambio('config'); _repintar(); } } });
 }
 
 /** Se deja para otro mes: vuelve a salir si el mes que viene sigue igual. */
@@ -442,7 +442,7 @@ function _dejar(clave) {
   S.config.dejadoEsteMes = { ...Object.fromEntries(Object.entries(antes).filter(([, m]) => m === mes)), [clave]: mes };
   _cambio('config');
   if (/^(limite|arriendo):/.test(clave)) cerrarModal(_hoja());
-  mostrarToast({ titulo: 'Listo, no te lo recordamos este mes', accion: { texto: 'Deshacer', alTocar: () => { S.config.dejadoEsteMes = antes; _cambio('config'); } } });
+  mostrarToast({ titulo: 'Listo, no te lo recordamos este mes', cede: true, accion: { texto: 'Deshacer', alTocar: () => { S.config.dejadoEsteMes = antes; _cambio('config'); } } });
 }
 
 // ── EL ARRIENDO, EN LA HOJA ──────────────────────────────────────

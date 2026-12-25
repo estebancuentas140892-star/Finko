@@ -37,6 +37,8 @@ const _ICONO_POR_TONO = {
 // predecible como para escalonarlos con timers.
 const _cola = [];
 let _activo = false;
+/** Cierra el que está a la vista, si es de los que ceden su lugar. */
+let _cederLugar = null;
 
 /**
  * Encola un toast. Si ya hay uno visible, este espera su turno.
@@ -49,15 +51,18 @@ let _activo = false;
  *   tino?:    string,
  *   accion?:  { texto: string, alTocar: () => void },
  *   enlace?:  { texto: string, alTocar: () => void }|null,
+ *   cede?:    boolean,
  * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
  *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
  *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
- *   lado de la acción ("¿Te cobraron más?", ADR 283 y 301).
+ *   lado de la acción ("¿Te cobraron más?", ADR 283 y 301). `cede`: se va
+ *   apenas llega otro ("Queda para después" no puede tapar "Pagaste la luz").
  */
-export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null, enlace = null }) {
-  _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace });
-  if (!_activo) _siguiente();
+export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null, enlace = null, cede = false }) {
+  _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace, cede });
+  if (_activo) _cederLugar?.();
+  else _siguiente();
 }
 
 function _siguiente() {
@@ -70,7 +75,7 @@ function _siguiente() {
 /** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
 const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
 
-function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
+function _crear({ titulo, detalle, tono, icono, tino, accion, enlace, cede }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
   toast.setAttribute('role', 'status');
@@ -99,6 +104,7 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const cerrar = () => {
     if (cerrado || !toast.isConnected) return;
     cerrado = true;
+    _cederLugar = null;
     toast.classList.add('fade');
     const onFin = () => {
       if (removido) return; // animationend + fallback no deben avanzar la cola 2 veces
@@ -140,14 +146,15 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   toast.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') seguir(); });
   toast.addEventListener('pointercancel', seguir);
   toast.addEventListener('focusout', (e) => { if (!toast.contains(e.relatedTarget)) setTimeout(seguir, 0); });
-  toast.querySelector('.fk-toast__cerrar').addEventListener('click', () => {
+  const cerrarYa = () => {
     if (timer !== null) clearTimeout(timer);
     cerrar();
-  });
+  };
+  if (cede) _cederLugar = cerrarYa;
+  toast.querySelector('.fk-toast__cerrar').addEventListener('click', cerrarYa);
   for (const [clase, boton] of [['accion', accion], ['enlace', enlace]]) {
     toast.querySelector(`.fk-toast__${clase}`)?.addEventListener('click', () => {
-      if (timer !== null) clearTimeout(timer);
-      cerrar();
+      cerrarYa();
       boton.alTocar();
     });
   }
