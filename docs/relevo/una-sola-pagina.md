@@ -1,6 +1,7 @@
 # Mensaje a Claude Design: una sola página por ventana y las puntas de las fichas
 
-> Revisado: 2026-12-24. **Estado: por pegar.** Claude Design terminó [`despues-de-inicio.md`](despues-de-inicio.md) y el lienzo ya se revisó: lo que salió está en el punto 5.
+> Revisado: 2026-12-24. **Estado: dibujado y revisado.** Inicio y Primera impresión quedaron aprobadas, cada una en una sola página. No se pega otra vez.
+> **Los íconos de una lista cambiaron después:** vale lo que dice el punto 1 de [`registrar.md`](registrar.md).
 > **Se pega con** la imagen `esquinas-antes-y-despues`. El usuario ya aprobó cómo van las puntas (punto 4). **Al pegarlo aprueba Primera impresión,** con estos ajustes.
 > **De dónde salió:** las páginas 2.1 a 2.5 y 1.1 a 1.4 las pidieron nuestros textos. El usuario las vio y quiere una sola página por ventana, que recoja todo.
 

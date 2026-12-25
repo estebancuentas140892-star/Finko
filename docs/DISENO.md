@@ -20,12 +20,12 @@
 
 1. Regla nueva del usuario: se escribe acá el mismo día, y el siguiente pedido la lleva para "Contexto".
 2. Si nació en el lienzo, se trae acá antes de programar ese diseño.
-3. Antes de cada pedido se compara "Contexto" con este archivo. Lo distinto se pide.
+3. Antes de cada pedido se compara "Contexto" con este archivo.
 4. Si se contradicen, decide el usuario.
 
 El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp): lo que se dibujó en otro se trae a este.
 
-**Así se ve hoy la app:** [`capturas/`](capturas/README.md). Se miran antes de programar una pantalla. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
+**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
 ---
 
@@ -33,7 +33,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 - Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
 - **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
-- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos en todas las pantallas.
+- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
 
 ---
 
@@ -75,7 +75,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos llevan la forma del logo y se alternan, uno en espejo del otro.
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos de una lista se alternan: el primero, con la forma del logo; el último, su espejo; si son impares, el del centro es redondo solo a la derecha.
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
@@ -108,7 +108,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 3. Las reglas nuevas, para "Contexto".
 4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren.
-6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista numerada qué cambia en las demás ventanas y qué se repite. Detente ahí."
+6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
 **El lienzo se ordena como la app** (regla del usuario). Cada "ventana" es **una sola página**, sin 2.1:
 

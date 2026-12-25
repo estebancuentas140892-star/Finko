@@ -5,6 +5,7 @@
 > **Al pegarlo se acepta el punto 12:** las tres soluciones que propuso Claude Design. Nadie las había confirmado.
 > **Lo que se sumó:** pagar es de Deudas y de Inicio, no del + ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)); comprar después de haber pagado (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2) y no decir cuál tarjeta (BUG-057).
 > **Lo que se movió:** el límite sugerido y el interés "Al año" pasaron a las correcciones, porque esas pantallas se dibujan otra vez ahí.
+> **Ya va en [`registrar.md`](registrar.md):** quitar "Tarjeta de crédito" de "¿A quién le debes?" (punto 2).
 
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
