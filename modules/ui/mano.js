@@ -22,6 +22,7 @@ import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra, seOfreceLugar } from '../infra/nivel.js';
 import { marcaPorId, nombreDelServicio, servicioPorNombre, tejaMarca } from '../infra/marcas.js';
+import { nombreOrdenado, servicioParecido } from '../infra/nombre-escrito.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
@@ -185,11 +186,34 @@ function _porElNombre(m) {
 function _nombreCompleto() {
   if (_enElApunte()) _soloElNombre();
   if (!['gasto', 'fijos'].includes(_m?.tipo) || _m.nombreCorto === _m.nombre) return;
-  const nombre = nombreDelServicio(_m.nombre, { fijo: _m.tipo === 'fijos' });
-  if (nombre === _m.nombre) return;
-  Object.assign(_m, { nombreCorto: _m.nombre, nombre });
+  const deServicio = nombreDelServicio(_m.nombre, { fijo: _m.tipo === 'fijos' });
+  const nombre = deServicio === _m.nombre ? nombreOrdenado(_m.nombre) : deServicio;
+  _m.parecido = _enElApunte() ? null : servicioParecido(nombre)?.id ?? null;
+  if (nombre !== _m.nombre) _ponerNombre({ nombreCorto: _m.nombre, nombre });
+  _pintarLoDelNombre();
+}
+
+/** Solo lo de debajo del nombre: el botón no se vuelve a pintar, que ya lo están tocando. */
+function _pintarLoDelNombre() {
+  const lugar = _enElApunte() ? null : _el('mano-nombre-si');
+  if (!lugar) return;
+  lugar.innerHTML = vista.htmlAviso(datos.avisoDelNombre(_m, S, _d()));
+  _el('mano-logo').innerHTML = _logoDelNombre();
+}
+
+/** El logo de la suscripción que se escribió: así se ve que Finko la entendió. */
+function _logoDelNombre() {
+  const marca = _m.tipo === 'fijos' && _m.queEs === 'suscripcion' ? marcaPorId(_m.marca) ?? servicioPorNombre(_m.nombre, { fijo: true }) : null;
+  return marca ? tejaMarca(marca) : '';
+}
+
+/** Deja otro nombre en el campo, con lo que ese nombre dice. */
+function _ponerNombre(cambios) {
+  Object.assign(_m, cambios);
   const campo = _el('mano-nombre');
-  if (campo) { campo.value = nombre; _crecer(); }
+  if (!campo) return;
+  campo.value = _m.nombre;
+  _crecer();
 }
 
 const _nuevo = (tipo, con = {}) => _completar({ tipo, monto: null, nombre: '', ...con });
@@ -340,12 +364,12 @@ const _elSugerido = () => (_m.sugerido && _m.categoria === _m.sugerido.categoria
 /** Lo que cambia mientras se escribe. */
 const _htmlSi = (d) => {
   const aviso = datos.aviso(_m, S, d);
-  return _elSugerido() + _enOtraMoneda(d) + (aviso?.frena ? '' : vista.htmlDetalle(datos.usaElFondo(_m, S, d), 'alert') + vista.htmlDetalle(datos.detalle(_m, S, d))) + vista.htmlAviso(aviso) + (aviso ? '' : _siEsFijo(d));
+  return _elSugerido() + _enOtraMoneda(d) + (aviso?.frena ? '' : vista.htmlDetalle(datos.usaElFondo(_m, S, d), 'alert') + vista.htmlDetalle(datos.detalle(_m, S, d))) + (_m.tipo === 'fijos' && aviso?.clave === 'repetido' ? '' : vista.htmlAviso(aviso)) + (aviso ? '' : _siEsFijo(d));
 };
 
 function _htmlPie(d) {
   const aviso = datos.aviso(_m, S, d);
-  return vista.htmlPie(aviso?.frena ? '' : datos.comoQueda(_m, S, d), aviso?.guardar ?? (datos.cambiaSuLimite(_m) ? 'Cambiar límite' : _m.queEs === 'compra' ? 'Guardar compra' : FORMULARIOS[_m.tipo].guardar));
+  return vista.htmlPie(aviso?.frena ? '' : datos.comoQueda(_m, S, d), aviso?.guardar ?? (datos.cambiaSuLimite(_m) ? 'Cambiar límite' : _m.queEs === 'compra' ? 'Guardar compra' : FORMULARIOS[_m.tipo].guardar), _m.tipo === 'fijos' ? 'fijos' : '');
 }
 
 /** Lo último que llegó, para no escribirlo otra vez. */
@@ -360,7 +384,7 @@ function _cuerpo(d) {
   const error = campo => (_p.error?.campo === campo ? _p.error.texto : '');
   const partes = [];
   if (_m.tipo === 'transferir') partes.push(vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S) }, error('cuenta') || error('destino')));
-  if (t.que) partes.push(vista.htmlNombre(_m, error('nombre')));
+  if (t.que) partes.push(vista.htmlNombre(_m, error('nombre'), { logo: _logoDelNombre() }), `<div id="mano-nombre-si">${vista.htmlAviso(datos.avisoDelNombre(_m, S, d))}</div>`);
   if (_m.tipo === 'fijos' && _m.queEs !== 'compra') partes.push(vista.htmlCadaCuanto(_m, cadaCuanto(_m.frecuencia)));
   if (t.cual && _m.tipo === 'presupuesto') {
     partes.push(vista.htmlEnQue(_m, _categorias(d), error('cual')));
@@ -684,6 +708,7 @@ function _pintarCuentas() {
   const d = _d();
   const rapido = _enElApunte();
   _el('mano-si').innerHTML = rapido ? _siDelApunte(d) : _htmlSi(d);
+  _pintarLoDelNombre();
   _el('mano-pie').innerHTML = rapido ? _pieDelApunte(d) : _htmlPie(d);
 }
 
@@ -1003,12 +1028,13 @@ function _terminar(guardar, m = _m) {
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   const elegido = datos.deCuales(m.tipo, S).find(x => x.id === m.id);
   const nombre = elegido?.nombre ?? (rapido && !m.nombre.trim() ? _sinNombre(m) : m.nombre);
-  const que = datos.resumen({ ...m, nombre }).replace(/^[^:]+: /, '');
+  // Un pago fijo dice cómo se llama y cuánto es, cada uno en su línea.
+  const que = m.tipo === 'fijos' ? [nombre, m.monto > 0 ? f(m.monto) : ''] : [datos.resumen({ ...m, nombre }).replace(/^[^:]+: /, '')];
   const r = guardar();
   if (_volver) { _regresar(_volver, S.cuentas.find(c => !antes.has(c.id))?.id); announce('La cuenta quedó agregada.'); return; }
   _p.listo = true;
   cerrarModal(_overlay());
-  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
+  decirDondeQuedo({ detalle: [...que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */
@@ -1076,6 +1102,12 @@ export function registrarMano() {
       _pintar({ arriba: true, foco: '#mano-titulo' });
       announce('Ahora es un pago fijo.');
     },
+    'mano-es-ese': ({ dataset: { si } }) => {
+      if (si) { _ponerNombre({ nombreCorto: _m.nombre, nombre: marcaPorId(_m.parecido).nombre }); _porElNombre(_m); }
+      _m.nombreCorto ??= _m.nombre;
+      _m.parecido = null;
+      _pintar({ foco: '#mano-pie button' });
+    },
     'mano-no-es-fijo': () => { _m.noEsFijo = true; _pintarCuentas(); _el('mano-pie').querySelector('button')?.focus({ preventScroll: true }); },
     'mano-ya-pague': ({ dataset: { id } }) => { _p.listo = true; cerrarModal(_overlay()); _irA('fijo-ver', { id }); },
     'mano-ver-deuda': ({ dataset: { id } }) => { _p.listo = true; cerrarModal(_overlay()); _irA('compromiso-detalle', { id }); },
@@ -1110,7 +1142,7 @@ export function registrarMano() {
       target.parentElement.style.setProperty('--n', vista.anchoDelValor(target.value));
       if (_p.rapido) _pensar(false);
     } else if (target.id === 'mano-nombre') {
-      _m.nombre = target.value.replace(/\n/g, ' ');
+      Object.assign(_m, { nombre: target.value.replace(/\n/g, ' '), parecido: null });
       _porElNombre(_m);
       _crecer();
       if (_p.rapido) _pensar();

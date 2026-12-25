@@ -19,6 +19,7 @@ import { normal } from '../dominio/documentos/entender.js';
 import { costoGMF, retirosGMFDelMes, trasladoMismoBanco } from '../infra/gmf.js';
 import { dineroDeInicio } from '../infra/inicio.js';
 import { interesDelPago } from '../infra/interes-deuda.js';
+import { marcaPorId } from '../infra/marcas.js';
 import { proyectarInversion } from '../infra/portafolio.js';
 import { hijoPorId } from '../infra/taxonomia.js';
 import { diaCorto, esc, f, hoy, sinPunto } from '../infra/utils.js';
@@ -227,7 +228,7 @@ function _yaEsta(m, s, d) {
   }
   if (m.tipo === 'fijos') {
     const c = (s.compromisos ?? []).find(x => x.tipo === 'fijo' && x.activo !== false && _mismo(x.descripcion, m.nombre));
-    return c && { clave: 'repetido', titulo: `${c.descripcion} ya está en Fijos`, texto: `Pagas ${f(_n(c.monto))}.`, guardar: 'Crear otro', botones: [_boton('Ya lo pagué', 'mano-ya-pague', { id: c.id })] };
+    return c && { clave: 'repetido', titulo: `Ya tienes ${c.descripcion} en Fijos`, texto: `Pagas ${d.plata(_n(c.monto))}`, guardar: 'Crear otro', botones: [_boton('Ya lo pagué', 'mano-ya-pague', { id: c.id })] };
   }
   if (m.tipo === 'deudas') {
     const tarjeta = m.aQuien === 'tarjeta';
@@ -251,7 +252,8 @@ function _yaEsta(m, s, d) {
  * @returns {{ clave: string, titulo: string, texto: string, frena?: boolean, suave?: boolean, guardar?: string, botones: object[] }|null}
  */
 export function aviso(m, s, d) {
-  if (!(m.monto > 0)) return null;
+  // Un pago que ya está se dice apenas tiene nombre, sin esperar el valor.
+  if (!(m.monto > 0)) return m.tipo === 'fijos' ? _yaEsta(m, s, d) || null : null;
   const deMas = _sePasa(m, s, d) ?? _noAlcanza(m, s, d);
   if (deMas) return deMas;
   if (m.tipo === 'deudas' && avisoTasaAlta({ tipo: m.aQuien === 'persona' ? 'deuda-personal' : 'deuda-entidad', tasa: tasaDe(m) || '' })) {
@@ -263,6 +265,19 @@ export function aviso(m, s, d) {
     return { clave: 'limite', suave: true, guardar: 'Cambiar límite', titulo: `Ya tienes un límite de ${nombreDelLimite(m)}`, texto: `Es de ${f(antes)} al mes. Si guardas, cambia por este.`, botones: [] };
   }
   return _yaEsta(m, s, d) || null;
+}
+
+/**
+ * Lo que se dice debajo del nombre: que ese pago ya está o que se parece a un
+ * servicio (`m.parecido`, que se mira al salir del campo).
+ * @returns {ReturnType<typeof aviso>}
+ */
+export function avisoDelNombre(m, s, d) {
+  if (!['fijos', 'gasto'].includes(m.tipo)) return null;
+  const ya = m.tipo === 'fijos' && _yaEsta(m, s, d);
+  if (ya) return ya;
+  const marca = m.parecido && marcaPorId(m.parecido);
+  return marca ? { clave: 'parecido', suave: true, titulo: `¿Es ${marca.nombre}?`, texto: 'Así queda con su logo.', botones: [_boton(`Sí, es ${marca.nombre}`, 'mano-es-ese', { si: '1' }), _boton('No', 'mano-es-ese')] } : null;
 }
 
 // ── CÓMO QUEDA ───────────────────────────────────────────────────

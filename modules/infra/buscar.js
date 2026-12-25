@@ -124,7 +124,7 @@ export function personasDe(prestamos, texto) {
 }
 
 /** En cuántas letras se diferencian dos palabras. */
-function _distancia(a, b) {
+export function distancia(a, b) {
   let fila = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const nueva = [i];
@@ -145,7 +145,7 @@ export function partesCercanas(texto, { ofrece = () => true } = {}) {
   const q = llano(texto).slice(0, 30);
   const parecidas = PARTES
     .filter(p => ofrece(p.id))
-    .map(p => ({ p, d: Math.min(...[p.nombre, ...p.palabras].map(w => _distancia(q, llano(w)))) }))
+    .map(p => ({ p, d: Math.min(...[p.nombre, ...p.palabras].map(w => distancia(q, llano(w)))) }))
     .filter(({ d }) => d <= Math.max(1, Math.floor(q.length / 3)))
     .sort((a, b) => a.d - b.d)
     .map(({ p }) => p);

@@ -119,6 +119,7 @@ const CORE_ASSETS = [
   './modules/infra/vencimientos.js',
   './modules/infra/bolsas.js',
   './modules/infra/naturaleza.js',
+  './modules/infra/nombre-escrito.js',
   './modules/infra/portafolio.js',
   './modules/infra/router.js',
   './modules/infra/a11y.js',
