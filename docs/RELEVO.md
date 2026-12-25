@@ -50,11 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Cinco errores: inversión, CDT, tarjeta, nombres largos e ingresos (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 5:40 a. m.
-- **Qué es:** los BUG-046, 047, 057, 066 y 067 (nuevo: en "Nuevo ingreso" las últimas opciones no se alcanzaban con el dedo). Sin diseño nuevo.
-- **Ya funciona:** los cinco. Del 066, las 16 pantallas y sus ventanas con nombres pegados y valores de 12 cifras.
-- **Siguiente paso:** la prueba automática del 066 en `tests/e2e/telefonos.test.js`; después, las del navegador completas y los documentos.
-- **No toca** el encabezado de Inicio: lo tiene el PR 142.
+- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 6:45 a. m.
+- **Qué es:** los BUG-046, 047, 057, 066 y 067 ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). Sin diseño nuevo.
+- **Ya funciona:** todo, probado en los tres niveles, con las pruebas y los documentos al día.
+- **Se espera:** que Esteban diga si se publica. **Siguiente paso:** traer `main`, tomar la versión del SW que siga, borrar este bloque y unir.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

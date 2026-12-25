@@ -1,6 +1,6 @@
 # Ficha de contexto: "¿Qué anotamos?" (Registrar en el teléfono)
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 > La pantalla única para anotar en el celular ([ADR 275](../DECISIONS/275-una-sola-pantalla-para-anotar.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: BUG-064 (2026-12-24, SW v1082).
+- **Verificado contra**: BUG-057 (2026-12-25, SW v1084).
 
 **Dónde vive**
 
@@ -44,7 +44,8 @@
 - La barra copiada va debajo de las hojas chicas del detalle (`z-index` en `mano.css`): encima tapa su botón de guardar.
 - La frase cambia de tipo según la sección solo si da para las dos cosas (`enFijos`, `firme` en `entender()`): un gasto dicho en Deudas sigue siendo un gasto.
 - **Pagar la tarjeta y pagar con la tarjeta** se separan en `pagoDeTarjeta()` (`dictado.js`): ella es lo que se paga, o va después de "con". Lo que sigue a "con" o "desde" (`sinConQue()`) nunca nombra la deuda, salvo que se hable de abonar o de una cuota. Qué tarjeta: `_tarjetaQuePaga()` (`apartado.js`), que nunca elige entre dos. Un banco nombra la deuda o el fijo si es a quien se le paga; con qué se paga solo desempata (`dichosPorSuNombre()`). Nu y Nubank son uno (`comoNubank()`).
-- **Deber la tarjeta** es `deudaDeTarjeta()` (`dictado.js`): "debo... de la tarjeta" no compra nada, y el valor de una que apenas aprobaron es su cupo. Un banco dicho a secas es la cuenta; la tarjeta pide "la", "tarjeta" o cuotas (`tarjetaDelDictado()`).
+- **Deber la tarjeta** es `deudaDeTarjeta()` (`dictado.js`): "debo... de la tarjeta" no compra nada, y el valor de una que apenas aprobaron es su cupo. Un banco dicho a secas es la cuenta; la tarjeta pide "la", "tarjeta" o cuotas (`tarjetasDelDictado()`).
+- **Con cuál tarjeta** (BUG-057): si pudo ser más de una, `entender()` deja `conCual` y ninguna cuenta. La pantalla lo pide (`faltaLaTarjeta()` en `anotar-datos.js`) y no guarda sin eso. Las cuotas dichas esperan a la tarjeta.
 - **El mensaje de que se pagó la tarjeta** trae `pagaTarjeta` (`mensajes.js`): va "a" o "de" la tarjeta; lo comprado va "con" ella. En `anotar.js`, lo comprado con tarjeta de crédito nunca toma la cuenta del banco que escribe.
 - **Sacar dinero del cajero** es `_RETIRO` (`entender.js`) o `retiro` en el mensaje (`mensajes.js`). Viaja como `retiro` hasta `_completar()` (`mano.js`), que pone de qué banco salió y Efectivo como destino, y lo borra. "Retiro" solo no basta: hay retiros espirituales y un pueblo que se llama así.
 - **Sacar del fondo** es `_DEL_FONDO` (`entender.js`), que va antes que `_RETIRO` y lleva a `fondo-sacar` ([`mano.md`](mano.md)): el fondo es parte de las cuentas, así que ninguna cambia. Con "para" o "en" después del fondo es un gasto. `_sePasa()` frena si el fondo está vacío: sin eso quedaría un fondo negativo. Metas, reservas e inversiones: BUG-065.
@@ -54,4 +55,4 @@
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; llenar las cuotas de una deuda desde su papel; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco. 2026-12-24 MANO.5: el + solo registra. 2026-12-24 BUG-058: Nu y Nubank son uno. 2026-12-24 BUG-059: con qué se paga no nombra un fijo. 2026-12-24 BUG-051: el retiro llega a Efectivo. 2026-12-24 BUG-064: "saqué del fondo" baja el fondo.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco. 2026-12-24 MANO.5: el + solo registra. 2026-12-24 BUG-058: Nu y Nubank son uno. 2026-12-24 BUG-059: con qué se paga no nombra un fijo. 2026-12-24 BUG-051: el retiro llega a Efectivo. 2026-12-24 BUG-064: "saqué del fondo" baja el fondo. 2026-12-25 BUG-057: con varias tarjetas se pregunta con cuál.

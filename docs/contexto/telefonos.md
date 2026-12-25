@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio, Gastos y Movimientos en todos los teléfonos
 
-> Revisado: 2026-12-22 (TXT.1).
+> Revisado: 2026-12-25 (casos al límite).
 
 > Cómo se adaptan las pantallas del teléfono al ancho, al alto y a la letra del sistema (iniciativa TEL.1, [ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)). Transversal a Inicio, Gastos y Movimientos: cada sección sigue en su ficha ([`inicio.md`](inicio.md), [`gastos.md`](gastos.md), [`movimientos.md`](movimientos.md)); acá van las reglas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -14,7 +14,7 @@
 - **Estado actual**     : TEL.1 aplicada entera (TEL.1a a 1c, el lienzo "en todos los teléfonos").
 - **Verificado contra** : TXT.1 (2026-12-22, SW v1038).
 
-**Reglas** (ADR 199): el contenido decide (CSS intrínseco); un texto baja de línea antes que achicarse; solo las cifras grandes se achican, de a 1 px y hasta su mínimo; ninguna palabra se parte (`overflow-wrap: normal`; un enlace o código de más de 20 letras sí, con `.fila__nombre--enlace`) y no hay puntos salvo en la barra de pasos; la letra de 22 px o más crece como mucho 15 %; zona de toque de 44 y 8 px entre controles con efectos distintos.
+**Reglas** (ADR 199): el contenido decide (CSS intrínseco); un texto baja de línea antes que achicarse; solo las cifras grandes se achican, de a 1 px y hasta 16 ([ADR 306](../DECISIONS/306-los-casos-al-limite.md) D2); ninguna palabra se parte (`overflow-wrap: normal`; un enlace o código de más de 20 letras sí, con `.fila__nombre--enlace`) y no hay puntos salvo en la barra de pasos; la letra de 22 px o más crece como mucho 15 %; zona de toque de 44 y 8 px entre controles con efectos distintos.
 
 **Dónde vive**
 
@@ -47,10 +47,11 @@
 - Un texto con `white-space: nowrap` dentro de una celda del bento ensancha la portada entera (el mínimo de la columna es el de su contenido).
 - El riel se ajusta al entrar a la sección, al cambiar el ancho y cuando una pestaña cambia de ancho (`ResizeObserver`): la fuente que llega tarde o la letra del sistema que cambia no disparan `resize`.
 - `reset.css` deja `touch-action: pan-x pan-y` en `<html>` y `ui/sin-zoom.js` cancela el pellizco de Safari: la página no se amplía con los dedos (ADR 249).
-- La cifra de la fila flota: `overflow-wrap: break-word` en todo nombre parte palabras comunes a su lado; por eso solo lo lleva el que trae un enlace.
+- La cifra de la fila flota: `overflow-wrap: break-word` en todo nombre parte palabras comunes a su lado; por eso solo lo lleva el que trae un enlace (`traeEnlaceLargo()`, clase `--enlace`).
 - `reset.css` deja `overflow-wrap: break-word` en párrafos: solo parte una palabra si su caja es más angosta que ella, así que basta con que la caja no baje de su palabra más larga.
 
 **Cambios realizados**
+- 2026-12-25 BUG-066 y BUG-067: los casos al límite en toda la app, y "Nuevo ingreso" se desliza en un teléfono bajito.
 - 2026-12-22 TXT.1: un enlace largo baja de renglón en Día a día, Movimientos y la factura del gasto.
 - 2026-12-20 ADR 249: sin pellizco ni doble toque para ampliar ([ADR 249](../DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)).
 - 2026-11-25 TEL.1a: filas, leyenda, barra de abajo y saludo sin puntos ni palabras partidas ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D2 a D4).
@@ -61,6 +62,46 @@
 **Cambios pendientes**
 - Confirmar en el Redmi al 115 % que la letra del sistema llega a 1 rem con `text-scale` (D1).
 - Un recorrido con TalkBack y con un iPhone instalado (la isla y el indicador de verdad).
+
+---
+
+## Casos al límite
+
+- **Objetivo**          : que nada se corte, se monte ni empuje un botón cuando alguien pega un nombre larguísimo o escribe un valor exagerado. Vale para toda la app (regla del usuario, 2026-12-25).
+- **Estado actual**     : aplicada en el teléfono, en las 16 pantallas y en lo que se abre desde ellas ([ADR 306](../DECISIONS/306-los-casos-al-limite.md)). El computador, no: BUG-068 ([`BUGS.md`](../BUGS.md)).
+- **Verificado contra** : BUG-066, SW v1084, 2026-12-25.
+
+**La regla**
+
+| Caso | Qué pasa |
+|---|---|
+| Nombre de la persona, hasta 60 letras (`maxlength`) | Se ve completo y baja los renglones que necesite, sin puntos ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D2) |
+| Una palabra pegada de más de 20 letras | Se parte al llegar al borde. Es la única que puede |
+| Nombre al lado de una cifra, un botón o el ojo | Nunca los tapa ni los empuja: si no caben juntos, la cifra baja a su renglón |
+| Nombre dentro de una ficha | La ficha ocupa todo el renglón y crece hacia abajo |
+| Valor de hasta 12 cifras (`DIGITOS_MAX`) | Cabe en un renglón, sin tocar el ojo ni el borde. La cifra grande se achica; la de una pieza no: la pieza ocupa todo el ancho |
+| Barra o porcentaje | La barra no se sale aunque el límite se pase por mucho. Menos de 1 % dice "menos del 1 %" |
+| Lista | Vacía, con una sola cosa y con treinta |
+| Otros nombres | De una letra, con emojis y vacío ("Sin nombre"). Un valor de $0 |
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Cifra grande que se achica | `modules/infra/cifra-que-cabe.js` | `[data-cabe]`, `.papel__monto` |
+| Pareja de fichas: dos por renglón o una debajo de otra | `modules/infra/utils.js` | `juntasSegun()`, `pideTodoElRenglon()` |
+| "menos del 1 %" | `modules/infra/utils.js` | `parteEnPorciento()` |
+| Iniciales que no parten un emoji | `modules/infra/render.js` | `inicialesDe()` |
+| Datos de prueba y cómo se mide | `tests/e2e/helpers/limite.js` | `semillaAlLimite()`, `semillaRara()`, `problemasAlLimite()` |
+
+**Datos de prueba,** siempre los mismos: `supermercadolaeconomiadelbarriosanantoniodepaduasucursal2026`, "Mantenimiento general de la motocicleta de mi hermana mayor" y $999.999.999.999.
+
+**Cómo se prueba**: `tests/e2e/telefonos.test.js`, "casos al límite", siembra esos datos en todo lo que se puede anotar y recorre las 16 pantallas en los tres niveles, a 320, 360 y 393 px, y las ventanas que abre cada una a 320. Una pantalla nueva se agrega a `TODAS`.
+
+**Riesgos**
+
+- Una fila en flex baja su cifra si el nombre tiene `min-width: min-content`. Un nombre pegado la ensancharía: lleva también un `max-width` definido, que le pone techo a ese mínimo.
+- Las fichas de "¿Con qué pagaste?" y otras cuadrículas van a un solo ancho si **alguna** no cabe: así todas quedan iguales.
 
 ---
 
