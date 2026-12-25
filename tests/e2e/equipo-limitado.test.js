@@ -1,6 +1,6 @@
 /**
  * equipo-limitado.test.js - Finko responde igual en un celular limitado
- * (PERF.20, ADR 312).
+ * (PERF.20, ADR 313).
  *
  * No mide tiempos, que cambian con la máquina: cuenta cuántos elementos
  * recalcula el navegador en cada toque. Con `body:has(...)` eran todos, tres

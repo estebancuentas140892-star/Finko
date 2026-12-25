@@ -19,7 +19,7 @@
   }
 }
 
-/* ── EQUIPO LIMITADO (ADR 312) ─────────────────────────────── */
+/* ── EQUIPO LIMITADO (ADR 313) ─────────────────────────────── */
 /* El mismo diseño, sin movimiento. Lo decide `infra/equipo.js`. */
 html[data-detalle="sencillo"],
 html[data-detalle="sencillo"] *,

@@ -466,7 +466,7 @@ Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso 
 
 ## PERF.20 (2026-12-25): un toque en un celular limitado
 
-**Por qué.** Finko se sentía peor en un Redmi Note 11 que en un iPhone, y se temía que el diseño nuevo lo empeorara ([ADR 312](../../docs/DECISIONS/312-completo-y-sencillo.md)).
+**Por qué.** Finko se sentía peor en un Redmi Note 11 que en un iPhone, y se temía que el diseño nuevo lo empeorara ([ADR 313](../../docs/DECISIONS/313-completo-y-sencillo.md)).
 
 **Cómo se midió.** `perf:fluidez` sobre lo publicado (`scripts/publicar.js`), CPU 6x, 3.000 gastos, 3 rondas. La causa salió de la traza con `invalidationTracking`: `BODY | Affected by :has()`, y de dejar viva una sola regla a la vez.
 

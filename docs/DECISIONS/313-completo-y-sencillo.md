@@ -1,4 +1,4 @@
-# ADR 312 - El diseño completo es el de todos, y el sencillo solo donde hace falta (PERF.20)
+# ADR 313 - El diseño completo es el de todos, y el sencillo solo donde hace falta (PERF.20)
 
 **Estado:** Aceptada (2026-12-25).
 **Fecha:** 2026-12-25

@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { esEquipoLimitado, aplicarDetalle } from '../../modules/infra/equipo.js';
 
-// PERF.20, ADR 312: el diseño completo es el de todos; el sencillo, solo donde
+// PERF.20, ADR 313: el diseño completo es el de todos; el sencillo, solo donde
 // hace falta.
 
 describe('esEquipoLimitado()', () => {

@@ -1,6 +1,6 @@
 /**
  * equipo.js - cuánto detalle aguanta el equipo (PERF.20,
- * [ADR 312](../../docs/DECISIONS/312-completo-y-sencillo.md)).
+ * [ADR 313](../../docs/DECISIONS/313-completo-y-sencillo.md)).
  *
  * El diseño completo es el de todos. Un equipo limitado lleva
  * `data-detalle="sencillo"` en `<html>`: el mismo diseño, sin movimiento y con

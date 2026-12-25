@@ -26,7 +26,7 @@
 | El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador |
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
 | El aviso de lo que pasó | `modules/ui/toast.js`, sección 4b de `aspecto.css` | `detalle` recibe una lista: un dato por línea |
-| Cuánto detalle lleva el equipo | `modules/infra/equipo.js`, `data-detalle` en `<html>`, `styles/a11y.css` | completo para todos; sencillo con 3 GB o menos ([312](../DECISIONS/312-completo-y-sencillo.md) D4) |
+| Cuánto detalle lleva el equipo | `modules/infra/equipo.js`, `data-detalle` en `<html>`, `styles/a11y.css` | completo para todos; sencillo con 3 GB o menos ([313](../DECISIONS/313-completo-y-sencillo.md) D4) |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
 | El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
 
@@ -35,7 +35,7 @@
 **Riesgos**
 
 - No terminar un selector en `:is(…)`, `*` o `:not(…)`: se compara con toda la página y costó un 35 % más de estilo.
-- Ningún `:has()` cuelga de `html`, `body`, `.app-shell` ni `#main-content`: cada toque recalculaba la página entera ([ADR 312](../DECISIONS/312-completo-y-sencillo.md) D1). Lo cuida `estilos-rapidos.test.js`.
+- Ningún `:has()` cuelga de `html`, `body`, `.app-shell` ni `#main-content`: cada toque recalculaba la página entera ([ADR 313](../DECISIONS/313-completo-y-sencillo.md) D1). Lo cuida `estilos-rapidos.test.js`.
 - Un `:nth-child(n of …)` o un `:has()` también se compara con toda la página si no lleva primero algo que lo descarte (`:is(.alternan > *)…`). Se mide abriendo un formulario grande: `perf:fluidez` no pasa por ahí.
 - axe no ve el degradado. Un color nuevo se agrega a `tests/unit/portadas.test.js`.
 - Las reglas llevan `body:not(.kid)`: el niño tiene su propia piel.
@@ -53,7 +53,7 @@
 
 **Cambios realizados**
 
-- 2026-12-25 PERF.20 (ADR 312): un toque ya no recalcula la página entera; el diseño sencillo, en equipos con poca memoria.
+- 2026-12-25 PERF.20 (ADR 313): un toque ya no recalcula la página entera; el diseño sencillo, en equipos con poca memoria.
 - 2026-12-25 ASP.6 (ADR 307): íconos de metal, una moneda para Registrar y la marca que se desliza a la ventana abierta.
 - 2026-12-25 ASP.5 (ADR 305): la barra de abajo de borde a borde, en verde noche, con lo abierto en dorado y el + en crema.
 - 2026-12-25 ASP.4 (ADR 304): Inicio en verde noche; los logos sobre el color de su marca y con la forma de su lugar.
