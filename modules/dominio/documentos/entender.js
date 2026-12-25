@@ -14,6 +14,7 @@
  */
 
 import { BANCOS_CO, TARJETA_PREFIJO } from '../../core/constants.js';
+import { bancoClase } from '../../infra/bancos.js';
 import { nombreDelServicio } from '../../infra/marcas.js';
 import { seMiraOSeOye } from '../../infra/suele-ser-fijo.js';
 import { apartadoDelDictado, cuotasDichasEn, diaDicho, fijoPorSuNombre, frecuenciaDicha, personaDicha } from './apartado.js';
@@ -253,10 +254,18 @@ export function fechaQueViene(texto, hoyISO) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * Sacó dinero de un cajero o de un banco: lo dice ella ("saqué 100 mil") o el
+ * banco ("retiraste"). "Retiro" solo no basta, porque hay retiros espirituales
+ * y un pueblo que se llama así: va con el cajero, con "efectivo" o con el
+ * valor. Lo que cobró el cajero sí es un gasto.
+ */
+const _RETIRO = /\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta)|\b(?:retiraste|sacaste)\b|^(?!.*\b(?:comision|cobro|costo)\b)(?:(?=.*\bretiro\b).*\b(?:cajero|atm|corresponsal)\b|.*(?<!\bel )\bretiro (?:de |en |por )?(?:efectivo|\d+ (?:mil|millon\w*|\d{3}))\b)/;
+
 /** Lo que dice que va a una parte que no es un gasto, un ingreso, un fijo ni una deuda. El primero que calce. */
 const _OTRAS = [
   ['presto', /\b(?:le|les) (?:preste|prestamos)\b|\bpreste\b|\bme debe\b|\bme deben\b/],
-  ['transferir', /\b(?:pase|transferi|movi) .*\b(?:de|desde)\b .*\ba\b|\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta).*/],
+  ['transferir', new RegExp(`\\b(?:pase|transferi|movi) .*\\b(?:de|desde)\\b .*\\ba\\b|${_RETIRO.source}`)],
   ['fondo', /\b(?:guard\w+|ahorr\w+|mete|meti|aport\w+|pon|puse|para|al|en)\b.*\b(?:fondo|emergencias?)\b/],
   ['presupuesto', /\b(?:maximo|tope|limite|no (?:mas|gastar mas) de|hasta)\b/],
   ['inversion', /\b(?:inverti|invertir|cdt|acciones|fiducuenta|fiducia|cripto\w*|bitcoin)\b/],
@@ -305,12 +314,14 @@ function _datosDeOtra(parte, { texto, hoy, cuentas, interp }) {
   if (parte === 'fondo') return { nombre: 'Fondo de emergencia', monto };
   if (parte === 'transferir') {
     const [de, a = ''] = String(texto).split(/\s+a\s+(?!\S*\s*cuotas)/i);
-    const origen = cuentaDicha(de, cuentas);
-    const retiro = /\b(?:retire|saque)\b/.test(normal(texto));
+    // "Saqué 100 mil y los pasé a Nequi": dice a dónde llegó.
+    const retiro = _RETIRO.test(normal(texto)) && !/\b(?:pase|transferi|movi|consigne)\b/.test(normal(texto));
+    // "En efectivo" es como lo recibió, no de dónde salió.
+    const origen = cuentaDicha(de, retiro ? cuentas.filter(c => bancoClase(c.banco) !== 'efectivo') : cuentas);
     const destino = retiro ? null : cuentaDicha(`a ${a}`, cuentas);
     const como = id => cuentas.find(c => c.id === id)?.nombre;
     const nombre = retiro ? 'Retiro en efectivo' : (origen && destino ? `De ${como(origen)} a ${como(destino)}` : 'Entre tus cuentas');
-    return { nombre, monto, cuentaId: origen, destinoId: destino, retiro };
+    return { nombre, monto, fecha: interp.fecha?.valor ?? null, cuentaId: origen, destinoId: destino, retiro };
   }
   return { nombre: _nombreDelPlan(texto), monto, fecha: fechaQueViene(texto, hoy) };
 }
@@ -349,7 +360,7 @@ export function preguntaDicha(texto) {
 export function pareceMensaje(texto) {
   const t = String(texto ?? '');
   return t.length > 60 && /\$\s?\d|\bcodigo\b|\bcódigo\b/i.test(t)
-    && /\b(?:compraste|pagaste|recibiste|recibimos|hemos recibido|transferiste|retiraste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
+    && /\b(?:compraste|pagaste|recibiste|recibimos|hemos recibido|transferiste|retiraste|sacaste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
 }
 
 /** ¿El mensaje trae un código de seguridad? Nunca se guarda. */

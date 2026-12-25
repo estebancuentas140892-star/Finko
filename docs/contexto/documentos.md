@@ -100,7 +100,7 @@
 
 - **Objetivo**          : anotar el pago que avisa el banco (SMS, correo o notificación) sin escribir el monto: la persona pega o comparte el mensaje y Finko propone el gasto, el ingreso, el abono o el pago del fijo ([ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). Nada se lee en segundo plano y el texto no se guarda.
 - **Estado actual**     : aplicado (MEJ.4 y MEJ.4b). Pegar en todos los teléfonos; "Compartir con Finko" solo en Android con la app instalada (iPhone no tiene `share_target`).
-- **Verificado contra** : commit del ADR 255 (2026-12-21). Antes: MEJ.4b.
+- **Verificado contra** : BUG-051 (2026-12-24, SW v1080). Antes: ADR 255, MEJ.4b.
 
 **Dónde vive**
 
@@ -127,7 +127,7 @@
 
 **Cambios pendientes**: afinar las reglas con más mensajes reales con los datos tapados; con dos cuentas del mismo banco, elegirla por los últimos dígitos (las cuentas no los guardan); el abono y el pago del fijo no reciben la cuenta; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
 
-**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG). 2026-12-21 ([ADR 255](../DECISIONS/255-el-mensaje-de-cualquier-empresa.md)): "Un mensaje que te llegó" de cualquier empresa; la que lo manda es quien cobra (`empresaDicha()`).
+**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG). 2026-12-21 ([ADR 255](../DECISIONS/255-el-mensaje-de-cualquier-empresa.md)): "Un mensaje que te llegó" de cualquier empresa; la que lo manda es quien cobra (`empresaDicha()`). 2026-12-24 BUG-051: un retiro abre "Retirar efectivo", no un gasto.
 
 ---
 

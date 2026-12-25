@@ -25,7 +25,7 @@ import { empresaDicha } from './apartado.js';
 const _ENTRA = /\b(?:RECIBISTE|RECIBIO|HAS RECIBIDO|HA RECIBIDO|TE (?:ENVIARON|CONSIGNARON|TRANSFIRIERON|PAGARON|LLEGO|LLEGARON|ABONARON)|CONSIGNACION|CONSIGNARON|ABONO (?:A|EN) TU CUENTA|ABONAMOS|PAGO DE NOMINA|TRANSFERENCIA RECIBIDA|DEPOSITO RECIBIDO)\b/;
 
 /** Dinero que salió. */
-const _SALE = /\b(?:COMPRASTE|COMPRA|PAGASTE|PAGO|RETIRASTE|RETIRO|TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO|DEBITO|DEBITAMOS|CARGO|AVANCE|RECARGASTE|RECARGA)\b/;
+const _SALE = /\b(?:COMPRASTE|COMPRA|PAGASTE|PAGO|RETIRASTE|SACASTE|RETIRO|TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO|DEBITO|DEBITAMOS|CARGO|AVANCE|RECARGASTE|RECARGA)\b/;
 
 /** El pago no se hizo: no hay nada que anotar. */
 const _RECHAZADO = /\b(?:RECHAZAD[AO]|DECLINAD[AO]|NO (?:FUE )?(?:EXITOS[AO]|APROBAD[AO]|PROCESAD[AO])|FALLID[AO]|FONDOS INSUFICIENTES|NO SE PUDO)\b/;
@@ -236,7 +236,8 @@ export function interpretarMensaje({ texto, hoy = '' }) {
   const despues = monto ? n.slice(monto.fin) : n;
   // Un candidato sin letras ("en 1234", la tarjeta) no es un nombre: se sigue buscando.
   const buscar = (rx) => [rx.exec(despues)?.[1], rx.exec(n)?.[1]].find(v => v && /[A-Z]/.test(v)) ?? null;
-  const retiro = /\bRETIR(?:ASTE|O)\b/.test(n);
+  // "Compraste en CC El Retiro" es una compra.
+  const retiro = /\b(?:RETIRASTE|SACASTE)\b/.test(n) || (/\bRETIRO\b/.test(n) && !/\b(?:COMPRASTE|COMPRA|PAGASTE|PAGO|TRANSFERISTE|ENVIASTE)\b/.test(n));
   const transferencia = /\b(?:TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO)\b/.test(n);
 
   const interp = _vacio('recibo');
@@ -275,6 +276,7 @@ export function interpretarMensaje({ texto, hoy = '' }) {
   if (retiro) {
     interp.tipo = total ? 'comprobante' : 'desconocido';
     interp.concepto = _campo('Retiro de efectivo', 'alta', '');
+    interp.retiro = true;
     interp.medioPago = null;
     return interp;
   }

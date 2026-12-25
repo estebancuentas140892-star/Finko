@@ -129,6 +129,9 @@ describe('cambiar de tipo y seguir desde una frase', () => {
   it('de una frase: la fecha de una meta es para cuándo', () => {
     expect(md.deLaAnotacion({ tipo: 'metas', monto: 4000000, nombre: 'Viaje', fecha: '2027-06-30' })).toMatchObject({ tipo: 'metas', hasta: '2027-06-30', nombre: 'Viaje' });
     expect(md.deLaAnotacion({ tipo: 'gasto', monto: 1, nombre: 'Taxi', fecha: HOY })).toMatchObject({ fecha: HOY });
+    // BUG-051: sin esto, el formulario no sabía que el dinero quedó en Efectivo.
+    expect(md.deLaAnotacion({ tipo: 'transferir', monto: 1, retiro: true })).toMatchObject({ retiro: true });
+    expect(md.deLaAnotacion({ tipo: 'transferir', monto: 1, retiro: false })).not.toHaveProperty('retiro');
   });
   it('lo que alguien devuelve es un pago de lo que debe', () => {
     expect(md.deLaAnotacion({ tipo: 'ingreso', monto: 1, nombre: 'Luis', personaId: 'p' })).toMatchObject({ tipo: 'me-pagaron', id: 'p' });
