@@ -1,0 +1,87 @@
+# Mensaje a Claude Design: Día a día, en una sola página, y las casillas de Primera impresión
+
+> Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
+> **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
+> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro` y `otro-lugar-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
+> **Ya aprobado por el usuario:** las casillas y "Otro lugar" ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
+> **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
+> **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
+> **Falta decidir con el usuario:** la app muestra "Gastos fantasma" en Día a día (`_sugerencia()`, en `gastos/view.js`) y el mismo consejo en Inicio. El lienzo solo lo lleva en Inicio, y Claude recomienda dejarlo así.
+
+```
+Sigue la ventana 4, Día a día, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto tres imágenes (la app de hoy, para la fila "Hoy", y cómo quedan las casillas de los bancos, en claro y en oscuro) y un archivo con los logos.
+
+1. PRIMERO, LAS CASILLAS DE PRIMERA IMPRESIÓN
+Ya están aprobadas: se ven en las imágenes. En "¿Dónde tienes tu dinero?" sobra mucho espacio en blanco. Ahora el logo es grande y la casilla lleva su color. Ningún logo va dentro de un cuadro.
+Los colores van en degradado suave, iguales en claro y en oscuro:
+- Nequi: #3A1040 a #1F0020
+- Daviplata: #F5001A, con las puntas rosadas de su logo
+- Bancolombia: #FFE23D a #FFD400, con el nombre en oscuro
+- Davivienda: #D8101B a #880412
+- Efectivo: #1BA852 a #159447
+- Otro lugar: el tono neutro de siempre, con el +
+Los demás nombres van en blanco. Para que se lean, Daviplata y Efectivo se oscurecen hacia abajo, hasta un 24 %.
+- El logo mide 100 al empezar (80 en 320 px) y 60 después de escoger el primero. Las casillas no crecen.
+- En la ficha que ya tiene su valor, el logo va pequeño, sobre su mismo color.
+- Es solo en esta pantalla. Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y como está.
+
+Al tocar "Otro lugar" sube una hoja: "¿En qué otro lugar?". Lleva las mismas casillas, con el logo de 56 y el nombre en blanco, en este orden:
+- Nu: #8F1BDE a #6C05B0
+- Lulo Bank: #2B3450 a #1A2032
+- Banco de Bogotá: #0A458F a #00295C
+- BBVA: #0A20AE a #000F73
+- Scotiabank Colpatria: #ED111B a #D60B15, más oscuro hacia abajo
+- Banco de Occidente: #002D70 a #0654CA
+- Banco Popular: #176579 a #0B3F4D
+- AV Villas: #EC1B30 a #D51226, más oscuro hacia abajo
+- Al final, a lo ancho y con un lápiz: "Otro: escribe el nombre" y, debajo, "Cooperativa, alcancía"
+Al escoger un banco solo se pregunta cuánto hay. "Otro: escribe el nombre" abre lo que ya dibujaste: cómo se llama y cuánto hay. El banco que ya se usó no sale en la hoja, y "Otro lugar" se puede tocar varias veces. En 320 px, un nombre largo baja de renglón.
+
+Hazlo en "1 Primera impresión", sobre los mismos teléfonos: claro, oscuro, tamaños y "Tócalo". Solo hay un teléfono nuevo por tema, la hoja, en "Otras formas de empezar", antes de "Otro lugar: le pone nombre". Escoger Nu se ve en el "Tócalo", y Nu llega con su logo a "Dónde está tu dinero", en Inicio.
+
+2. DÍA A DÍA, EN UNA SOLA PÁGINA
+Responde una pregunta: ¿cuánto llevo y en qué? Aquí va lo que se compra cuando se necesita. Lo que vuelve con fecha va en Fijos.
+Hoy son 65 teléfonos. Quiero abrir la página y entenderla: la tabla de cinco filas del punto 12, con el color y el degradado de Gastos.
+El orden y los textos son los de la página "Niveles" de "Finko · Tres diseños", que ya aprobé: https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S (no cambies ese lienzo). Los mismos datos de Laura y Marta, el martes 22 de diciembre.
+Las filas de tema claro y tema oscuro llevan estos cinco grupos:
+
+A. Los tres niveles, con Laura: Principiante, Intermedio y Avanzado.
+B. Mirar más de cerca: toca Mercado; toca Restaurantes, que se pasó; toca "Otras 5"; una semana abierta; "¿Qué mes quieres ver?".
+C. Cada gasto es un recibo: el almuerzo de Laura; el mercado de Marta, en Principiante; uno con su factura; corregir el valor o el nombre, con el teclado; borró "Cine", con "Deshacer".
+D. Un gasto en dólares: con lo que cobró el banco; con el estimado; en Avanzado, comparado con la TRM.
+E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve gastos, con textos y cifras largas y la letra al 130 %; los montos ocultos; no se guardó el cambio.
+
+- Fila Tamaños: Avanzado, que es el que más datos muestra, en 320, 360, 393 y 430 px.
+- Fila Para tocar: "Los gastos del día a día de Laura", al día. Al anotar un gasto con el +, aparece de primero en Hoy y suben el total, la semana y su categoría.
+- Cambiar la cuenta, la fecha o la categoría abre las mismas hojas de Registrar. No las dibujes otra vez: se ven en el "Tócalo".
+- En "Piezas de Día a día" muestra cómo se acomoda "En qué se va": una sola categoría, dos, dos que casi empatan (las de Daniel) y muchas. Ahí van también el mes sin gastos y Avanzado en los primeros días, todavía sin estimado.
+- El grupo "Pasar un gasto a Fijos" no se borra: pásalo a la página 5 Fijos tal como está. Se actualiza cuando le toque. Aquí queda solo la opción, en el recibo.
+
+3. QUÉ CORREGIR
+- Mercado, en Intermedio y en Avanzado, lleva "Quedan $301.100 de tu límite" y su barra. En Avanzado suma "47 %", y sale "2 gastos": se ven al tocar. En Principiante dice "Es donde más se te va", sin barra.
+- El que se pasó dice cuánto: "Te pasaste $36.000", en ámbar, también dentro de su hoja. Salen "Pasó su límite" y "Pasas tu límite por".
+- Las semanas anteriores van sin barritas, y "Ver todo en Movimientos" es un renglón.
+- Con los montos ocultos, las piezas quedan del mismo tamaño y no se ven la barra ni los porcentajes: la proporción también es un dato.
+- El recibo con factura lleva la ficha "Con factura", que abre la foto. Sale la lista de productos: Finko guarda la foto, no los renglones.
+- En Principiante, el recibo también lleva la categoría, porque decide en qué pieza cae el gasto.
+- En Intermedio y Avanzado, debajo del recibo sigue "Ver todos los datos", solo con texto. Abre el formulario completo.
+- Las piezas de "En qué se va" forman una sola figura: redondas por fuera y en punta entre una y otra, como dice el punto 9.
+- Los íconos de los gastos siguen la regla de las listas, y cada día empieza de nuevo. El de "Ver todo en Movimientos" va solo.
+- Cada dato en su línea y sin punto final: "No has anotado gastos", "Te quedan $301.100 de tu límite". Una explicación sí lo lleva.
+- Aquí no van consejos ni avisos: van en Inicio.
+- En la primera vez, "Anotar un gasto" abre el + de Día a día, el que ya dibujaste en Registrar.
+
+4. CÓMO REVISAR
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte, ninguna cifra se corta y lo que se toca mide 44 o más. Revisa que las sumas cuadren:
+- Las piezas suman $1.286.700, y las semanas también.
+- "Otras 5" suma $191.900.
+- Al borrar "Cine" quedan $1.234.700, y Nequi vuelve a $394.500.
+
+5. AL TERMINAR
+- Borra los tableros viejos de Día a día y deja la página con el rótulo "Por aprobar". Primera impresión sigue aprobada.
+- Actualiza sus piezas, su movimiento y su lista de revisión en Sistema Finko.
+- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas en el punto 9, y saca del punto 14 lo que ya aplicaste.
+- Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Análisis y Límites.
+Detente ahí: no empieces Fijos.
+```

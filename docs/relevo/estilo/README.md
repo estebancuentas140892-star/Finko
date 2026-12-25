@@ -31,7 +31,7 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 
 ## Las casillas de "¿Dónde tienes tu dinero?"
 
-El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en el siguiente pedido, después de Registrar. Así se ve, con lo que sale al tocar "Otro lugar":
+El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en [`dia-a-dia.md`](../dia-a-dia.md). Así se ve, con lo que sale al tocar "Otro lugar":
 
 ![¿Dónde tienes tu dinero?](donde-tienes-tu-dinero.jpg)
 
@@ -47,12 +47,12 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 - **Tamaño:** el logo mide 100 al empezar (80 en 320 px) y 60 después de escoger el primero. Las casillas no crecen.
 - **Para que el nombre se lea,** el fondo de Daviplata y el de Efectivo se oscurecen hacia abajo, hasta un 24 %. En claro y en oscuro son iguales.
 - **Ningún logo va en un cuadro** (regla del usuario, 2026-12-24). En amarillo, las tres franjas de Bancolombia van en un solo tono, porque la amarilla no se vería. El banco también usa su logo en negro ([su página](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/nuevo-logo-bancolombia)).
-- **Los archivos** ya están en `assets/svg/logos/bancos/`: sin su fondo, sirven a cualquier tamaño.
+- **Los archivos** ya están en `assets/svg/logos/bancos/`. Sin su fondo, para Claude Design: [`logos-de-bancos.txt`](logos-de-bancos.txt).
 - **Solo en esta pantalla** (propuesta de Claude). Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y con el color de la sección.
 
 ### Al tocar "Otro lugar"
 
-**Propuesta de Claude, sin aprobar todavía.** Hoy solo pide el nombre y cuánto hay, aunque Finko ya conoce ocho bancos más y tiene sus logos. Con el cambio sube una hoja, "¿En qué otro lugar?":
+**Aprobado por el usuario el 2026-12-24.** Hoy solo pide el nombre y cuánto hay, aunque Finko ya conoce ocho bancos más y tiene sus logos. Con el cambio sube una hoja, "¿En qué otro lugar?":
 
 | Lugar | Fondo de la casilla |
 |---|---|
