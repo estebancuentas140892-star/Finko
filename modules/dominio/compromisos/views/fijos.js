@@ -62,13 +62,13 @@ const _pagos = n => (n === 1 ? '1 pago' : `${n} pagos`);
 /** Cuántos van y qué más hay que saber: un dato en cada renglón. */
 function _cuantos(m) {
   if (!m.cuantos) return [m.hay ? 'Este mes no toca ningún pago' : 'Todavía no hay pagos fijos'];
-  const cambian = m.momento === 'antes' ? '' : `${puedenCambiar(m.cambian)} ${incluyeEstimados(m.enMoneda)}`.trim();
-  if (m.momento === 'despues') return [`${_pagos(m.cuantos)}, sin contar deudas`, cambian];
+  const cambian = m.momento === 'antes' ? [] : [puedenCambiar(m.cambian), incluyeEstimados(m.enMoneda)];
+  if (m.momento === 'despues') return [`${_pagos(m.cuantos)}, sin contar deudas`, ...cambian];
   if (!m.falta && !m.cuantosFaltan) {
     const sigue = m.momento === 'ahora' && m.proximo ? `Sigue ${conArticulo(nombreDelFijo(m.proximo.c))}, el ${fechaLarga(m.proximo.fecha, hoy())}` : '';
     return [`${_pagos(m.hechos)} ${m.hechos === 1 ? 'hecho' : 'hechos'}`, sigue];
   }
-  return [`${m.hechos} de ${m.cuantos} ${m.cuantos === 1 ? 'pagado' : 'pagados'}, sin contar deudas`, cambian];
+  return [`${m.hechos} de ${m.cuantos} ${m.cuantos === 1 ? 'pagado' : 'pagados'}, sin contar deudas`, ...cambian];
 }
 
 /** Lo de arriba: cuánto falta, la fila de hojas y cuántos van. */

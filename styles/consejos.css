@@ -7,15 +7,21 @@
   .cons-parte { margin: 0; padding: 0 6px; font-family: var(--fk-font-display); font-size: 1.1875rem; line-height: 1.3; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
   .cons-filas { margin: 0; padding: 0; list-style: none; }
   .cons-filas li + li { border-top: 1.5px solid var(--fk-pz-borde); }
-  .cons-filas li, .cons-filas button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+  .cons-filas li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
   .cons-filas li { min-height: 60px; padding: 9px 6px; }
   .cons-filas span { min-width: 0; }
-  .cons-filas li > span, .cons-filas button > span { flex: 1 1 11rem; font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); overflow-wrap: break-word; }
+  .cons-filas li > span { flex: 1 1 11rem; font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); overflow-wrap: break-word; }
   .cons-filas span > b { display: block; color: var(--fk-text-primary); font-size: 1.0625rem; }
-  .cons-filas li > b, .cons-filas button > b, .cons-suma b, .cons-barra p b { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .cons-filas--tocar li { padding: 0; }
-  .cons-filas button { width: 100%; min-height: 60px; padding: 9px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .cons-filas button > .icon { --fk-icon-size: 20px; flex: none; }
+  .cons-filas li > b, .cons-suma b, .cons-barra p b { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Una casilla por servicio, con su logo. */
+  .cons-servicios { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .cons-servicios > li { border-radius: var(--fk-forma-ficha); }
+  .cons-servicios button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 68px; padding: 9px 12px; border: 0; border-radius: inherit; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .cons-servicios button > :is(.bank-avatar, .cat-teja) { --bank-avatar-size: 46px; flex: none; width: 46px; height: 46px; border-radius: var(--forma-logo, 14px); }
+  .cons-servicios button > span:not(.bank-avatar, .cat-teja) { flex: 1 1 6rem; min-width: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
+  .cons-servicios button > span > b { display: block; color: var(--fk-text-primary); font-size: 1.0625rem; }
+  .cons-servicios button > b { flex: none; margin-left: auto; font-size: 1.0625rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cons-servicios button > .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-secondary); }
   .cons-compara { color: var(--fk-text-primary); display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 18px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); }
   .cons-compara h3 { margin: 0; font-family: inherit; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .cons-barra { display: flex; flex-direction: column; gap: 5px; }
@@ -28,6 +34,7 @@
   #consejo-cuerpo .ini-hoja__cuerpo > .cons-palabra { padding: 13px 16px 14px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-suave); }
   #consejo-cuerpo .ini-hoja__cuerpo > .cons-nota { font-size: 0.9375rem; color: var(--fk-text-secondary); }
   .cons-suma { color: inherit; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: var(--fk-font-bold); }
+  .cons-suma b { font-size: 1.5rem; }
   .cons-queda:empty { display: none; }
   #consejo-resultado .deu-aviso { margin: 0; font-size: 1rem; line-height: 1.45; }
 }

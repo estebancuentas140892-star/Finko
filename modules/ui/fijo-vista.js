@@ -81,8 +81,9 @@ export function htmlFichaCuenta({ cuenta, partes = 1, porFuera, accion = 'fijo-h
  * @param {string} d.debajo Lo que lo explica (HTML).
  * @param {boolean} d.basico Principiante: solo la cuenta y la fecha.
  * @param {Array} d.personalizadas `S.categoriasPersonalizadas`.
+ * @param {string} [d.cobro] En otra moneda y ya pagado: cómo se corrige lo que cobró el banco.
  */
-export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyISO, momento, cuenta, hayCuentas, basico, proximo, corregible, personalizadas }) {
+export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyISO, momento, cuenta, hayCuentas, basico, proximo, corregible, personalizadas, cobro = '' }) {
   const compra = Number(c.cuotasTotal) > 0;
   const pagado = Boolean(s.pago);
   const fichas = [
@@ -95,7 +96,8 @@ export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyI
   else if (!basico && ['pagado', 'falta', 'vencido'].includes(s.estado) && corregible) fichas.push(htmlFicha('factura', `${icon('camara')}<span>Factura</span>`, { flecha: false, accion: 'fijo-hoja' }));
   if (!basico && !compra && cambiaElValor(c)) fichas.push(htmlFicha('como', `${icon('cambia')}<span>${textoCambia(c)}</span>`, { accion: 'fijo-hoja' }));
   if (esFijoEnOtraMoneda(c)) fichas.push(htmlFichaDeLaMoneda(c.moneda, 'fijo-hoja'));
-  else if (c.categoria === 'Arriendo' && !compra) fichas.push(htmlFicha('contrato', `${icon('doc')}<span>${esc(_textoContrato(c))}</span>`, { accion: 'fijo-hoja' }));
+  if (cobro) fichas.push(htmlFicha('cobro', `${icon('edit')}<span>${esc(cobro)}</span>`, { flecha: false, accion: 'fijo-hoja' }));
+  if (c.categoria === 'Arriendo' && !compra && !esFijoEnOtraMoneda(c)) fichas.push(htmlFicha('contrato', `${icon('doc')}<span>${esc(_textoContrato(c))}</span>`, { accion: 'fijo-hoja' }));
   return `
     <section class="ano-tarjeta dia-recibo" data-parte="fijos" aria-label="${compra ? 'Compra a cuotas' : 'Pago fijo'}">
       <div class="ano-tarjeta__cabeza"><span class="sello" aria-hidden="true">${dibujoDelFijo(c, { pausa: s.estado === 'pausado', personalizadas })}</span><span>${compra ? 'Compra a cuotas' : 'Pago fijo'}</span><button type="button" class="ano-tarjeta__cambiar" data-action="fijo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
@@ -107,11 +109,14 @@ export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyI
 const _aparte = (titulo, cuerpo) => `<section class="fijo-dato">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${cuerpo}</section>`;
 const _par = (rotulo, valor, clase = '') => `<p class="fijo-par${clase}"><span>${rotulo}</span><b>${esc(valor)}</b></p>`;
 
+/** Lo que cambia al pasar algo a Fijos: cada cosa en su renglón. @param {([string, string]|[string])[]} filas */
+export const htmlQueCambia = filas => _aparte('Qué cambia', filas.map(([rotulo, valor]) => (valor ? _par(esc(rotulo), valor) : `<p class="fijo-par">${esc(rotulo)}</p>`)).join(''));
+
 /** Un pago con varios servicios: cuánto fue cada uno. */
 export const htmlLoQueTrae = (servicios, oculto) => _aparte('Lo que trae', htmlServicios(servicios, { oculto: oculto ? SALDO_MASCARA : '' }));
 
-/** Lo que cobraron en otra moneda y a cómo (ADR 280). @param {[string, string][]} filas */
-export const htmlComoSeCobro = (filas, nota) => _aparte('Cómo se cobró', `<div class="moneda-cobro">${filas.map(([rotulo, valor]) => filaPapel(esc(rotulo), valor)).join('')}</div><p>${esc(nota)}</p>`);
+/** Lo que cobraron en otra moneda y a cómo (ADR 280), dentro del papel. @param {[string, string][]} filas */
+export const htmlComoSeCobro = filas => `<div class="fijo-cobro">${filas.map(([rotulo, valor]) => filaPapel(esc(rotulo), valor)).join('')}</div>`;
 
 /** "USD 10 cada vez", para cambiarlo. */
 export const htmlCadaVez = ({ cuanto, pesos }) => `

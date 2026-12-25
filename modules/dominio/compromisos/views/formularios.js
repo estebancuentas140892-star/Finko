@@ -220,7 +220,7 @@ const _PREGUNTA_PLATAFORMA = {
  * pregunta del grupo (el nombre accesible de la pantalla).
  *
  * GAS.10e ([ADR 185](../../../../docs/DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6):
- * las marcas van por grupo ("Series y películas", "Música") cuando la
+ * las marcas van por grupo ("Series, películas y fútbol", "Música") cuando la
  * categoría junta más de uno, y "Sin empresa: escribir el nombre" cierra la
  * lista (en el teléfono, punteado; lleva a su pantalla).
  *

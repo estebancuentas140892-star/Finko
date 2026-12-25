@@ -179,12 +179,9 @@
   .fijo-pie .icon { --fk-icon-size: 20px; }
 
   /* ── PASAR A FIJOS (ADR 279) ──────────────────────────────── */
-  .pasar-cambia { display: flex; flex-direction: column; gap: 8px; }
-  .pasar-lados { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-  .pasar-lados p { display: flex; flex: 1 1 7rem; flex-direction: column; justify-content: space-between; gap: 6px; min-width: min-content; margin: 0; padding: 12px 14px; border-radius: var(--fk-forma-ficha); background: var(--parte); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
-  .pasar-lados p > b { display: flex; align-items: center; gap: 8px; }
-  .pasar-lados p span b { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pasar-lados .icon { --fk-icon-size: 20px; flex: none; align-self: center; }
+  /* Cobrado en otra moneda: cuánto fue y a cómo, dentro del papel. */
+  .fijo-cobro { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding-top: 10px; border-top: 1.5px dashed var(--fk-pz-borde); }
+  .fijo-cobro .ano-papel__fila { margin: 0; }
 
   #fijo-hoja-pie:empty { display: none; }
 

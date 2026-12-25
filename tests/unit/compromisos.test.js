@@ -5743,7 +5743,7 @@ describe('renderFormGastoFijo() - selector de plataforma (SUS.1a)', () => {
   it('GAS.10e (ADR 185 D6): Streaming va por grupos; una categoría de un solo grupo, sin rótulos', () => {
     const div = montar();
     const streaming = div.querySelector('[data-plataforma-grupo="Streaming"]');
-    expect([...streaming.querySelectorAll('.marcas-grupo__t')].map(p => p.textContent)).toEqual(['Series y películas', 'Música']);
+    expect([...streaming.querySelectorAll('.marcas-grupo__t')].map(p => p.textContent)).toEqual(['Series, películas y fútbol', 'Música']);
     const musica = streaming.querySelectorAll('.marcas-grupo__t')[1];
     expect(musica.nextElementSibling.querySelector('[name="marcaId"]').value).toBe('spotify');
     expect(streaming.querySelector('.chip-cat--sin').textContent.trim()).toBe('No está aquí');

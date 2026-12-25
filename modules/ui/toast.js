@@ -39,6 +39,8 @@ const _cola = [];
 let _activo = false;
 /** Desde cuándo un aviso ya se leyó, y le da paso a lo que la persona hizo después. */
 const LEIDO_MS = 2000;
+/** Los que llegan casi a la vez son de lo mismo: cada uno se queda su tiempo. */
+const JUNTOS_MS = 300;
 /** Cierra el que está a la vista, si es de los que ceden su lugar o ya se leyó. */
 let _cederLugar = null;
 
@@ -157,7 +159,15 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace, cede }) {
   // Con el dedo o el foco encima no se va: lo está usando.
   const daPaso = () => { if (timer !== null) cerrarYa(); };
   if (cede) _cederLugar = cerrarYa;
-  else setTimeout(() => { if (!cerrado) _cederLugar = daPaso; }, LEIDO_MS);
+  else {
+    let hayOtro = false;
+    setTimeout(() => { if (!cerrado) _cederLugar = () => { hayOtro = true; }; }, JUNTOS_MS);
+    setTimeout(() => {
+      if (cerrado) return;
+      _cederLugar = daPaso;
+      if (hayOtro) daPaso();
+    }, LEIDO_MS);
+  }
   toast.querySelector('.fk-toast__cerrar').addEventListener('click', cerrarYa);
   for (const [clase, boton] of [['accion', accion], ['enlace', enlace]]) {
     toast.querySelector(`.fk-toast__${clase}`)?.addEventListener('click', () => {
