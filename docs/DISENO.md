@@ -73,7 +73,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Estilo nuevo, aprobado el 2026-12-24 y sin programar.** Todo lo nuevo lo usa: [así se ve](relevo/estilo/README.md) y [qué cambia](relevo/tres-disenos.md). Conserva esta lista, con una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante.
 
-- **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas, con Tino y un trato cercano. Lo distinto nunca complica el uso.
+- **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas, con Tino y un trato cercano. Lo distinto no complica el uso.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y con su nombre o ícono.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
