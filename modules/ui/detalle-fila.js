@@ -87,7 +87,7 @@ export function htmlDetalleFila(d) {
         ${d.subtitulo ? `<p class="detalle-fila__sub">${esc(d.subtitulo)}</p>` : ''}
       </div>
     </div>
-    <p class="detalle-fila__monto ${esc(d.montoClase)}">${esc(d.monto)}</p>
+    <p class="detalle-fila__monto ${esc(d.montoClase)}" data-cabe="tarjeta">${esc(d.monto)}</p>
     ${notas.length ? `<ul class="detalle-fila__notas">${notas.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
     ${normales.length ? `<div class="detalle-fila__acciones">${normales.map(boton).join('')}</div>` : ''}
     ${peligro.length ? `<div class="detalle-fila__peligro">${peligro.map(boton).join('')}</div>` : ''}`;

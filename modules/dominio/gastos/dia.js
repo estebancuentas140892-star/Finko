@@ -15,7 +15,7 @@ import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../infra/render.js';
-import { esc, f, formateadorFecha, hoy } from '../../infra/utils.js';
+import { esc, f, formateadorFecha, hoy, juntasSegun, parteEnPorciento } from '../../infra/utils.js';
 import { acomodo, limiteDeLaCategoria, piezasDelMes, rangoDeLaSemana, ritmoDelMes, semanasDelDia } from './dia-datos.js';
 import { esDelDiaADia, gastosMes, totalGastos } from './logic.js';
 
@@ -73,15 +73,15 @@ function _pieza(p, i, { nivel, oculto, grande, sola }) {
   const monto = plata(p.total);
   const limite = p.categoria ? limiteDeLaCategoria(p.categoria, { presupuestos: S.presupuestos, gastos: S.gastos ?? [], ...mesBloque() }) : null;
   const paso = Boolean(limite && limite.queda < 0);
-  const pct = nivel === 'avanzado' && !oculto && !sola ? `<span class="dia-pieza__pct">${p.pct} %</span>` : '';
+  const pct = nivel === 'avanzado' && !oculto && !sola ? `<span class="dia-pieza__pct">${parteEnPorciento(p.pct, p.total, ' ')}</span>` : '';
   const larga = _palabraLarga(nombre);
   const pie = sola
     ? '<span>Por ahora, todo está aquí. Con más gastos verás cómo se reparte.</span>'
     : grande ? _pieDeLaGrande(p, limite, nivel) : paso ? _PASO : '';
   return `
-      <button type="button" class="dia-pieza${grande ? ' dia-pieza--grande' : ''}${p.categoria ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--p:${larga};--i:${i}"
+      <button type="button" class="dia-pieza${grande ? ' dia-pieza--grande' : ''}${p.categoria ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--p:${larga};--m:${monto.length};--i:${i}"
               data-action="${p.categoria ? 'dia-categoria' : 'dia-otras'}"${p.categoria ? ` data-categoria="${esc(p.categoria)}"` : ''} aria-haspopup="dialog"
-              aria-label="${esc(`${nombre}, ${oculto ? 'monto oculto' : monto}${pct ? `, ${p.pct} por ciento` : ''}${paso ? ', pasó su límite' : ''}. Ver sus gastos`)}">
+              aria-label="${esc(`${nombre}, ${oculto ? 'monto oculto' : monto}${pct ? `, ${p.pct > 0 ? p.pct : 'menos del 1'} por ciento` : ''}${paso ? ', pasó su límite' : ''}. Ver sus gastos`)}">
         <span class="dia-pieza__arriba">
           ${grande && !oculto ? `<span class="parte-icono" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(p.categoria, S.categoriasPersonalizadas ?? []))}</span>` : ''}
           <span class="dia-pieza__nombre"><span>${esc(nombre)}</span>${pct}</span>
@@ -113,7 +113,7 @@ function _ritmo(delMes) {
   const { anio, mes } = mesBloque();
   const r = ritmoDelMes(delMes, { anio, mes, hoyISO: hoy() });
   return `
-    <div class="dia-ritmo juntas-en-dos">
+    <div class="dia-ritmo ${juntasSegun(plata(r.promedio), r.estimado === null ? '' : plata(r.estimado))}">
       <p><b>Promedio diario</b>${_cifra(plata(r.promedio), 'dia-ritmo__monto')}<span>En ${r.dias === 1 ? 'un día' : `${r.dias} días`} de ${nombreMes(mes).toLowerCase()}</span></p>
       ${r.estimado === null ? '' : `<p><span class="dia-ritmo__frase"><b>Es un estimado.</b> Si sigues gastando igual, llegarías a</span>${_cifra(plata(r.estimado), 'dia-ritmo__monto')}</p>`}
     </div>`;

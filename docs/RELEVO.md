@@ -50,10 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 8:30 a. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Hasta Día a día, aprobadas. Claude Design está dibujando Fijos.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 8:45 a. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Claude Design está en Fijos.
 - **Se espera:** que Claude Design termine Fijos, y que Esteban confirme la barra en su celular: ahí se le pasa el 1h.
-- **Siguiente paso:** cuando Claude Design termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). Mientras, escribir [Deudas](relevo/deudas.md) (6). Cada ventana aprobada se programa en su propio frente.
+- **Siguiente paso:** cuando Claude Design termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). Mientras, escribir [Deudas](relevo/deudas.md) (6).
 - **Las imágenes** `hoy-*` las tiene Esteban. Se envía una por ventana.
 
 ---
@@ -86,9 +86,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-25, la parte de arriba de Inicio quedó aprobada en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), con los bancos con su color y "Otro lugar". El lienzo la copia, no al revés.
-- **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde y con el + como moneda. Reemplaza a la del PR 144 (ADR 305).
-- **2026-12-25, se revisa todo al límite:** un nombre larguísimo pegado, un valor exagerado junto al ojo, una lista vacía o enorme ([la regla](contexto/telefonos.md)). En la app, PR 143.
-- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto espera a que su ventana quede dibujada.
+- **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde, con el + como moneda y la ventana actual en dorado, con una luz apenas visible. Reemplaza a la de la app ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)) y se arma en el PR 145 (ADR 307).
+- **2026-12-25, se revisa todo al límite:** un nombre larguísimo pegado, un valor exagerado junto al ojo, una lista vacía o enorme ([la regla](contexto/telefonos.md)). Ya en la app ([ADR 306](DECISIONS/306-los-casos-al-limite.md)).
+- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Un boceto aprobado espera su ventana.
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. En las casillas, el ícono no se mueve: con cuatro, Hablar, Foto, Archivo y Mensaje; con tres, "Foto o PDF".
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.

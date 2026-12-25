@@ -11,7 +11,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, esc as _esc, fechaLegible } from '../../infra/utils.js';
+import { f, esc as _esc, fechaLegible, traeEnlaceLargo } from '../../infra/utils.js';
 import { tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
@@ -122,7 +122,7 @@ function _htmlBanda({ eventos, year, month, hoyISO }) {
           <svg class="icon" aria-hidden="true"><use href="#i-eye${oculto ? '-off' : ''}"/></svg>
         </button>
       </div>
-      <p class="hero-agenda__valor">${oculto ? SALDO_MASCARA : f(Math.abs(queda))}</p>
+      <p class="hero-agenda__valor" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(Math.abs(queda))}</p>
       <div class="cal-banda__pie">
         ${pastilla('entra', 'Entra', entra)}
         ${pastilla('sale', 'Sale', sale)}
@@ -280,7 +280,7 @@ function _htmlEv(e, { dia, m, estado = '', linea, clase = '' }) {
           <span class="cal-ev__teja" aria-hidden="true">${_teja(e)}</span>
           <span class="cal-ev__txt">
             ${cifra ? `<span class="cal-ev__cifra${cls}">${cifra}</span>` : ''}
-            <span class="cal-ev__n">${_esc(e.descripcion || (ingreso ? 'Ingreso' : meta ? 'Meta' : 'Sin nombre'))}</span>
+            <span class="cal-ev__n${traeEnlaceLargo(e.descripcion) ? ' cal-ev__n--enlace' : ''}">${_esc(e.descripcion || (ingreso ? 'Ingreso' : meta ? 'Meta' : 'Sin nombre'))}</span>
             ${estado}
             <span class="cal-ev__l">${linea}</span>
           </span>
@@ -652,13 +652,16 @@ function _htmlTevPago(c, { vencido, pagado, dif, m, abonado, prefijo }) {
             <span class="tev__teja" aria-hidden="true">${_teja(c)}</span>
             <span class="tev__txt">
               <span class="tev__cifra">${m(cuota)}</span>
-              <span class="tev__n">${desc}</span>
+              <span class="${_claseTev(c.descripcion)}">${desc}</span>
               ${est}
               <span class="tev__l">${linea}</span>
             </span>
             <svg class="icon tev__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </button>`;
 }
+
+/** Un nombre pegado (un enlace, sin espacios) baja debajo de su cifra. */
+const _claseTev = nombre => `tev__n${traeEnlaceLargo(nombre) ? ' tev__n--enlace' : ''}`;
 
 /** El estado de un pago sobre el papel: los tonos del papel, no los de la app. */
 const _estTaco = (tono, icono, texto) => `<span class="tev__est${tono ? ` tev__est--${tono}` : ''}"><svg class="icon" aria-hidden="true"><use href="#${icono}"/></svg><span>${texto}</span></span>`;
@@ -672,7 +675,7 @@ function _htmlTevIngreso(ing, m) {
             <span class="tev__teja" aria-hidden="true">${_teja(ing)}</span>
             <div class="tev__txt">
               ${Number(ing.monto) > 0 ? `<span class="tev__cifra tev__cifra--entra">+${m(Number(ing.monto))}</span>` : ''}
-              <p class="tev__n">${desc}</p>
+              <p class="${_claseTev(ing.descripcion)}">${desc}</p>
               <span class="tev__l">Ingreso fijo${cada ? `, ${cada}` : ''}</span>
               ${cuenta ? `<span class="tev__l">Llega a ${_esc(cuenta.nombre)}</span>` : ''}
               <div class="tev__acc">
@@ -690,7 +693,7 @@ function _htmlTevMeta(meta, m) {
             <span class="tev__teja" aria-hidden="true">${_teja(meta)}</span>
             <div class="tev__txt">
               ${Number(meta.monto) > 0 ? `<span class="tev__cifra tev__cifra--meta">${m(Number(meta.monto))}</span>` : ''}
-              <p class="tev__n">${desc}</p>
+              <p class="${_claseTev(meta.descripcion)}">${desc}</p>
               <span class="tev__l">Aporte sugerido a tu meta</span>
               <span class="tev__l">No cuenta en lo que sale</span>
               <div class="tev__acc">

@@ -240,7 +240,7 @@ function _htmlYo() {
   return `
       <div class="config-yo">
         <div class="config-yo__cabeza">
-          <span class="config-yo__inicial" aria-hidden="true">${_esc(nombre.charAt(0).toUpperCase() || '?')}</span>
+          <span class="config-yo__inicial" aria-hidden="true">${_esc([...nombre][0]?.toUpperCase() || '?')}</span>
           <p class="config-yo__nombre" id="config-perfil-title">${_esc(nombre || 'Sin nombre')}</p>
           <button type="button" class="config-yo__editar" data-action="config-nombre" aria-label="Cambiar tu nombre">${icon('edit')}</button>
         </div>

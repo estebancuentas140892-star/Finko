@@ -103,6 +103,9 @@ export function facturaYaAnotada(compra, monto, gastos = []) {
   return gastos.find(g => g.compra?.factura === compra.factura && Number(g.monto) === monto) ?? null;
 }
 
+/** Dijo que pagó con una de sus tarjetas y falta saber con cuál (BUG-057). */
+export const faltaLaTarjeta = a => a.tipo === 'gasto' && a.conCual === true && (a.cuentaId ?? null) === null;
+
 /**
  * Lo que impide guardar un gasto, o null. Uno a la vez, en este orden: el
  * valor, la cuenta que no alcanza (nunca queda en negativo, ADR 163) y el

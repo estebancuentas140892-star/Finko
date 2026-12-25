@@ -11,7 +11,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, esc as _esc, hoy } from '../../infra/utils.js';
+import { f, esc as _esc, fechaLegible, hoy } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
 import { avisosDeHoy } from '../../infra/avisos.js';
 import { horaLegible, textoFaltan } from '../agenda/recordatorios.js';
@@ -28,7 +28,7 @@ import { horaLegible, textoFaltan } from '../agenda/recordatorios.js';
  * INI.1 (ADR 149 D2): los límites, la reserva lista, el respaldo y las
  * suscripciones salen de acá porque los dice "Novedades", en los dos anchos.
  */
-const _TIPOS_SIN_PANEL_PROPIO = ['dia-de-pago', 'prestamo-vencido', 'nube-por-decidir', 'debito-sin-saldo', 'recordatorio'];
+const _TIPOS_SIN_PANEL_PROPIO = ['dia-de-pago', 'prestamo-vencido', 'nube-por-decidir', 'debito-sin-saldo', 'recordatorio', 'inversion-vencida'];
 
 /** Filas visibles antes de resumir el resto en un texto, mismo tope que "Pendientes del mes". */
 const MAX_VISIBLES_AVISOS = 4;
@@ -39,6 +39,7 @@ const _ICONO_POR_TIPO_AVISO = {
   'nube-por-decidir':  () => icon('alert'),
   'debito-sin-saldo':  () => icon('saldo'),
   'recordatorio':      () => icon('bell'),
+  'inversion-vencida': () => icon('inversion'),
 };
 
 /**
@@ -73,6 +74,9 @@ function _filaAviso(a) {
       const sub = dias === 0 && a.extra?.hora ? `Hoy, ${horaLegible(a.extra.hora)}` : textoFaltan(dias).replace(/^./, c => c.toUpperCase());
       return { sub: _esc(sub), badge: 'Recordatorio', clase: 'info' };
     }
+    case 'inversion-vencida':
+      // BUG-047: Finko no sabe si se renovó sola o si ya devolvieron el dinero.
+      return { sub: `Venció el ${fechaLegible(a.extra?.fecha)}. Mira si se renovó o si ya te devolvieron el dinero.`, badge: 'Por decidir', clase: 'info' };
     default:
       return { sub: monto, badge: '', clase: 'info' };
   }

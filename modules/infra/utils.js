@@ -48,6 +48,41 @@ export function traeEnlaceLargo(texto) {
   return /\S{21,}/.test(String(texto ?? ''));
 }
 
+/**
+ * Un porcentaje ya redondeado, sin decir 0 de algo que sí hay (BUG-066).
+ *
+ * @param {number} pct
+ * @param {number} valor
+ * @param {string} [espacio] Lo que va antes del signo.
+ * @returns {string}
+ */
+export function parteEnPorciento(pct, valor, espacio = '') {
+  return pct === 0 && valor > 0 ? `menos del 1${espacio && '\u00a0'}%` : `${pct}${espacio}%`;
+}
+
+/**
+ * Dice si un texto no cabe en una ficha de medio renglón: trae una palabra
+ * larga, mucho nombre o una cifra de miles de millones. La ficha ocupa
+ * entonces todo el renglón, sin partir la palabra ni achicar la cifra (BUG-066).
+ *
+ * @param {string | null | undefined} texto
+ * @param {number} [letras] La palabra más larga que cabe en esa ficha.
+ * @returns {boolean}
+ */
+export function pideTodoElRenglon(texto, letras = 16) {
+  const t = String(texto ?? '');
+  return t.length > 40 || t.split(/\s+/).some(p => p.length > (/^[+-]?\$/.test(p) ? 13 : letras));
+}
+
+/**
+ * La clase de unas fichas que van juntas: dos por renglón, o una debajo de
+ * otra si lo que dice alguna no cabe en media.
+ *
+ * @param {...(string | null | undefined)} textos
+ * @returns {'juntas' | 'juntas-en-dos'}
+ */
+export const juntasSegun = (...textos) => (textos.some(t => pideTodoElRenglon(t)) ? 'juntas' : 'juntas-en-dos');
+
 // ── FORMATO MONEDA ───────────────────────────────────────────────
 
 /**

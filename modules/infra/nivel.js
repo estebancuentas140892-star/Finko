@@ -93,6 +93,8 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  * - `otra-moneda`: que Finko ofrezca pagar en otra moneda (NIV.2e, D17). En
  *   Principiante, solo a quien ya tiene un gasto o un pago así (`seMuestra`).
  *   Lo que se escribe o se dicta en dólares se entiende en todos.
+ * - `nombre-registrar`: la palabra "Registrar" debajo del + (ADR 305 D3). A
+ *   quien empieza le dice qué hace; los demás ven solo el +.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -108,6 +110,7 @@ const _PIEZAS = Object.freeze({
   'impuestos': Object.freeze(['intermedio', 'avanzado']),
   'centavos': Object.freeze(['intermedio', 'avanzado']),
   'otra-moneda': Object.freeze(['intermedio', 'avanzado']),
+  'nombre-registrar': Object.freeze(['principiante']),
 });
 
 /**

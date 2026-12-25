@@ -15,6 +15,7 @@ import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
+import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
@@ -165,7 +166,7 @@ export function htmlCuanto(a, { nivel }, pregunta) {
   const nuevo = a.tipo === 'fijos';
   const valor = a.monto > 0 || !e.buscando
     ? htmlValor(a.monto, nuevo ? '¿Cuánto te cobran en pesos?' : '¿Cuánto te cobraron en pesos?', nuevo ? 'moneda' : 'cobro')
-    : `<p class="ano-valor">${esc(textoEnMoneda(e.montoOriginal, e.moneda))}</p>`;
+    : `<p class="ano-valor" data-cabe="tarjeta">${esc(textoEnMoneda(e.montoOriginal, e.moneda))}</p>`;
   return `<div class="moneda-cuanto">${e.estimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}${valor}${htmlEnMoneda(e, a.monto, nivel)}</div>`;
 }
 
@@ -233,7 +234,7 @@ export function htmlTarjetaDeOtro(a) {
   return `
   <section class="ano-tarjeta" data-parte="${t.parte}" aria-label="${t.rotulo}">
     <div class="ano-tarjeta__cabeza">${_icono(a.tipo)}<span>${t.rotulo}</span>${_cambiar(a.tipo)}</div>
-    ${a.monto > 0 ? `<p class="ano-valor">${esc(f(a.monto))}</p>` : ''}
+    ${a.monto > 0 ? `<p class="ano-valor" data-cabe="tarjeta">${esc(f(a.monto))}</p>` : ''}
     <p class="ano-nombre"><span>${esc(a.nombre || TIPOS[a.tipo].elegir)}</span></p>
     ${detalles.length ? `<p class="ano-tarjeta__detalle">${detalles.map(esc).join('. ')}.</p>` : ''}
   </section>`;
@@ -241,7 +242,7 @@ export function htmlTarjetaDeOtro(a) {
 
 /** Varios gastos de una sola vez. */
 export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
-  const de = a => cuentas.find(c => c.id === a.cuentaId)?.nombre ?? tarjetas.find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion ?? '';
+  const de = a => cuentas.find(c => c.id === a.cuentaId)?.nombre ?? tarjetas.find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion ?? (faltaLaTarjeta(a) ? 'Falta la tarjeta' : '');
   const total = lista.reduce((s, a) => s + (a.monto || 0), 0);
   return `
   <ul class="ano-lista juntas" role="list" data-parte="gast">${lista.map((a, i) => `

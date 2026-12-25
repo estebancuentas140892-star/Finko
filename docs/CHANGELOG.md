@@ -12,6 +12,29 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(telefono): cinco errores: nombres largos, inversiones, CDT vencido, dos tarjetas e ingresos · 2026-12-25
+
+Cierra BUG-046, 047, 057, 066 y 067. SW v1085. [ADR 306](DECISIONS/306-los-casos-al-limite.md). Fichas [telefonos](contexto/telefonos.md) ("Casos al límite"), [inversion](contexto/inversion.md), [movimientos](contexto/movimientos.md), [por-resolver](contexto/por-resolver.md), [anotar](contexto/anotar.md) y [mano](contexto/mano.md).
+
+- **Nombres larguísimos y valores de 12 cifras (066):** las 16 pantallas del teléfono y sus ventanas los muestran completos. El nombre baja de renglón, la cifra baja entera y la grande se achica.
+- La misma revisión, con listas de 30, emojis y nombres vacíos, destapó otros: un emoji salía partido en las iniciales, lo que pesa poco decía "0 %", y el círculo para elegir cuenta no se veía en el tema claro.
+- En el computador, a 1024 px, la página se corría de lado con cualquier dato: la columna del contenido no podía ser más angosta que lo que tenía adentro.
+- **"Nuevo ingreso" (067):** en un teléfono bajito, "Cesantías" y "Otro" quedaban por debajo de la pantalla y no había cómo llegar.
+- **Inversión en Movimientos (046):** poner dinero en una inversión bajaba la cuenta sin explicarlo. Tiene su fila, y lo que pone Distribuir, la suya. Lo que Distribuir puso **antes** de hoy no guardó su cuenta: va sumado en la fila del registro.
+- Al eliminar una inversión, cada parte vuelve a la cuenta de donde salió. Antes todo volvía a la primera.
+- **CDT vencido (047):** la fila dice "Venció el...", Inicio lo pone en Por resolver y el Calendario marca el día. Finko no sabe si se renovó: lo pregunta y se puede dejar para después.
+- **Dos tarjetas de crédito (057):** "almuerzo 30 mil con tarjeta de crédito" salía de la cuenta de siempre. Ahora pide con cuál y no guarda sin eso. "La Visa Bancolombia" ya distingue entre dos tarjetas del mismo banco.
+- Nuevo: BUG-068, los nombres larguísimos en el computador.
+
+### style(aspecto): ASP.5, la barra de abajo en verde noche · 2026-12-25
+
+SW v1084. [ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Va de borde a borde, con el verde de la portada de Inicio en los dos temas. Lo abierto se marca en dorado, no con el color de su sección.
+- El + deja de sobresalir y pasa de amarillo a crema. "Registrar" se lee debajo solo en Principiante; el lector de pantalla lo dice siempre.
+- Había tres recetas de la barra, una encima de otra: queda una, en `aspecto.css`. Los estilos calculados se compararon antes y después de borrar las otras.
+- `a11y-gastos` fallaba a ratos: axe medía el color de las iniciales mientras la pantalla aparecía. Ahora espera a que termine.
+
 ### style(inicio): ASP.4, el dinero junto y los logos con su color · 2026-12-25
 
 SW v1083. [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), fichas [inicio](contexto/inicio.md) y [aspecto-telefono](contexto/aspecto-telefono.md).

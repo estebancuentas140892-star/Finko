@@ -1033,9 +1033,10 @@ async function _leerDictado(texto) {
     // otro, así que el gasto y el ingreso quedan listos los dos.
     const propuesta = dictado.propuestaDelDictado({ ...interpretacion, sentido: 'sale' }, hoy());
     // ADR 244: "a 12 cuotas con la Visa" llega al gasto pagado con esa tarjeta.
-    const tarjeta = propuesta ? dictado.tarjetaDelDictado(interpretacion, limpio, tarjetasConCupo()) : null;
+    const posibles = propuesta ? dictado.tarjetasDelDictado(interpretacion, limpio, tarjetasConCupo()) : [];
+    const tarjeta = posibles.length === 1 ? posibles[0] : null;
     if (tarjeta) Object.assign(propuesta, { cuentaId: TARJETA_PREFIJO + tarjeta.id, tarjeta: tarjeta.descripcion ?? '' });
-    if (propuesta) propuesta.tarjetas = tarjetasConCupo().length;
+    if (propuesta) Object.assign(propuesta, { tarjetas: tarjetasConCupo().length, conCual: posibles.length > 1 });
     const ingreso = mensajes.propuestaDeIngreso({ ...interpretacion, sentido: 'entra' }, hoy());
     const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
     const analisis = apartado.apartadoDelDictado({

@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|ini|pz|text)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const BLANCO = [255, 255, 255];
@@ -66,6 +66,15 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const fondo of [luzDeInicio, velo(t['portada-boton'], luzDeInicio)]) expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
   });
 
+  // ADR 305: la barra de abajo va sobre el mismo verde, y su luz está del
+  // lado de Inicio.
+  it.each(['portada-inicio-luz', 'portada-inicio-1', 'portada-inicio-2'])('los nombres de la barra y el dorado se leen sobre --fk-%s', (fondo) => {
+    for (const tinta of ['barra-tinta', 'barra-aqui']) expect(contraste(rgb(t[tinta]), rgb(t[fondo]))).toBeGreaterThanOrEqual(4.5);
+  });
+  it('el signo del + se lee en su círculo', () => {
+    expect(contraste(rgb(t['portada-inicio-1']), rgb(t['barra-mas']))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each([
     ['el botón principal', 'pz-boton-tinta', 'pz-boton'],
     ['un botón de apoyo', 'pz-tinta', 'pz-suave'],
@@ -81,7 +90,6 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     ['su botón', 'ini-semana-tinta', 'ini-semana-boton'],
     ['"Usaste $X de tu fondo"', 'text-primary', 'ini-repone'],
     ['el enlace a Mis cuentas', 'ini-cuentas', 'ini-papel'],
-    ['la parte encendida de la barra', 'ini-marca', 'ini-barra'],
   ])('%s se lee', (_que, tinta, fondo) => {
     for (const c of puntas(t[fondo])) expect(contraste(rgb(t[tinta]), c)).toBeGreaterThanOrEqual(4.5);
   });

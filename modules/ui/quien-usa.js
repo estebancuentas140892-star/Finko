@@ -41,7 +41,7 @@ function _nombreAdulto() {
 /** Iniciales del adulto (máximo dos), su avatar sin foto. */
 function _iniciales(nombre) {
   const partes = nombre.split(/\s+/).filter(Boolean);
-  return (partes.length > 1 ? partes[0][0] + partes[1][0] : nombre.slice(0, 2)).toUpperCase();
+  return (partes.length > 1 ? [...partes[0]][0] + [...partes[1]][0] : [...nombre].slice(0, 2).join('')).toUpperCase();
 }
 
 /**

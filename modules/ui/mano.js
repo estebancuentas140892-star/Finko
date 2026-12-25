@@ -413,6 +413,7 @@ function _pensar(conValor = true) {
   if (!_p.parece && a.tipo === 'gasto') {
     // "Con la tarjeta de crédito" también dice con qué: no sale de una cuenta.
     if (a.cuentaDicha && !_m.cuentaDicha) Object.assign(_m, { cuentaId: a.cuentaId, cuotas: sabe.esTarjeta(a.cuentaId) ? a.cuotas : null });
+    if (a.conCual && !_m.cuentaDicha) Object.assign(_m, { cuentaId: null, conCual: true, cuotas: a.cuotas });
     if (a.fechaDicha && !_m.fechaDicha) _m.fecha = a.fecha;
   }
   _ponerValor();
@@ -884,7 +885,7 @@ function _poner(campo, valor) {
   if (campo === 'categoria' && !_partesDe(valor).length) _m.soloParte = false;
   if (campo === 'fecha') _m.fechaDicha = true;
   if (campo === 'cuentaId') {
-    Object.assign(_m, { cuentaDicha: true, cuotas: sabe.esTarjeta(valor) ? 1 : null, bancoNuevo: null });
+    Object.assign(_m, { cuentaDicha: true, cuotas: sabe.esTarjeta(valor) ? (_m.conCual && _m.cuotas) || 1 : null, bancoNuevo: null });
     if (valor === _m.destinoId) _m.destinoId = null;
     if (!valor) _m.automatico = false;
     _completar(_m);

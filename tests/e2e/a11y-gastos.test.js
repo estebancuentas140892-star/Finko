@@ -61,8 +61,13 @@ function zonasChicas() {
   return out;
 }
 
+/** Quieta: axe mide mal un color mientras la pantalla todavía está apareciendo. */
+const quieta = page => page.waitForFunction(() => document.getAnimations()
+  .every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity));
+
 async function revisar(page, pantalla, malos) {
   await page.waitForTimeout(250);
+  await quieta(page);
   for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
   for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
 }

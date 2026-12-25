@@ -18,7 +18,7 @@ import { bancoClase } from '../../infra/bancos.js';
 import { nombreDelServicio } from '../../infra/marcas.js';
 import { seMiraOSeOye } from '../../infra/suele-ser-fijo.js';
 import { apartadoDelDictado, cuotasDichasEn, diaDicho, fijoPorSuNombre, frecuenciaDicha, personaDicha } from './apartado.js';
-import { detalleDelDictado, interpretarDictado, montoDicho, sinValores, tarjetaDelDictado } from './dictado.js';
+import { detalleDelDictado, interpretarDictado, montoDicho, sinValores, tarjetasDelDictado } from './dictado.js';
 import { hablaDeUnPago, pagoDicho } from './pago-dicho.js';
 
 /** @typedef {{ id: string, nombre?: string, banco?: string, activa?: boolean, saldo?: number }} Cuenta */
@@ -408,6 +408,7 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
  * @property {string|null} fecha
  * @property {string} [moneda]         Se dijo en dólares o euros: `monto` son los pesos que cobraron, si se dijeron.
  * @property {number} [montoOriginal]  Cuánto, en esa moneda.
+ * @property {boolean} [conCual]       Se pagó con una de varias tarjetas y no se sabe cuál: hay que preguntarlo.
  */
 
 /**
@@ -464,7 +465,8 @@ function _enPesos(texto, d) {
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
   const deDonde = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);
-  const tarjeta = tarjetaDelDictado(interp, texto, tarjetas, Boolean(deDonde));
+  const posiblesTarjetas = tarjetasDelDictado(interp, texto, tarjetas, Boolean(deDonde));
+  const tarjeta = posiblesTarjetas.length === 1 ? posiblesTarjetas[0] : null;
   // Uno ya pagado este mes solo cuenta si se habla de pagarlo: "agua, 2 mil" es una botella.
   const dicePago = hablaDeUnPago(texto);
   const posibles = tipo === 'pago-fijo' || dicePago ? fijos : fijos.filter(x => x.pendiente !== false);
@@ -532,6 +534,10 @@ function _enPesos(texto, d) {
   const dicho = interp.pagaTarjeta && (interp.pagaTarjeta.sola || !suNombre) ? interp.pagaTarjeta.nombre : suNombre;
   // "Prime" es Prime Video (ADR 291).
   const nombre = dicho && nombreDelServicio(dicho);
+  // Con dos tarjetas no se elige por ella ni se pone la cuenta de siempre: se pregunta (BUG-057).
+  // "Con la tarjeta Nequi" es la de su cuenta, si ninguna de crédito es de ahí.
+  const conCual = posiblesTarjetas.length > 1 && !deDonde
+    && (!cuentaId || interp.cuotas > 1 || /\bcredito\b/.test(normal(texto)) || posiblesTarjetas.some(t => cuentaDicha(t.descripcion ?? '', cuentas) === cuentaId));
   // La que la persona le puso la última vez gana sobre la de la palabra.
   const categoria = d.categoriaDeSiempre?.(nombre) ?? d.categoriaDeSiempre?.(dicho) ?? interp.categoria ?? (seMiraOSeOye(nombre) ? 'Entretenimiento' : null);
   return {
@@ -541,10 +547,11 @@ function _enPesos(texto, d) {
     categoria,
     subcategoriaId: categoria === interp.categoria ? interp.subcategoriaId ?? null : null,
     caracter: (categoria === interp.categoria ? interp.caracter : null) ?? detalleDelDictado('', categoria ?? 'Otros').caracter,
-    cuentaId: tarjeta ? TARJETA_PREFIJO + tarjeta.id : cuentaId ?? d.cuentaDeSiempre?.(categoria) ?? null,
-    cuentaDicha: Boolean(tarjeta || cuentaId),
+    cuentaId: tarjeta ? TARJETA_PREFIJO + tarjeta.id : conCual ? null : cuentaId ?? d.cuentaDeSiempre?.(categoria) ?? null,
+    cuentaDicha: Boolean(tarjeta || (cuentaId && !conCual)),
+    ...(conCual ? { conCual } : {}),
     bancoNuevo: tarjeta || cuentaId ? null : bancoSinCuenta(texto, cuentas),
-    cuotas: tarjeta ? interp.cuotas ?? 1 : null,
+    cuotas: tarjeta ? interp.cuotas ?? 1 : conCual ? interp.cuotas ?? null : null,
   };
 }
 

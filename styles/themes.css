@@ -18,7 +18,6 @@ body.light-theme {
      (#f6f7fa), así los -text de dominio siguen sobre 4,5:1. */
   --fk-bg-base:     #f8f7f3;
   --fk-ini-papel:    #f4f6f2;   /* la hoja, y el fondo del teléfono (ADR 285) */
-  --fk-ini-barra:    #ffffff;
   --fk-ini-hoja:     #f4f6f2;
   --fk-ini-hoja-ficha: #ffffff;
   --fk-ini-hoja-suave: #e3eee8;
@@ -31,7 +30,6 @@ body.light-theme {
   --fk-logo-claro:  rgba(23, 32, 29, 0.24);
   --fk-logo-oscuro: transparent;
   --fk-ini-cuentas:  #0e34b9;
-  --fk-ini-marca:    #184e40;
   --fk-ini-apoyo:    #55615b;
   --fk-ini-contorno: #5e7f75;
   --fk-ini-agenda:   #665cd0;

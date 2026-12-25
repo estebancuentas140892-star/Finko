@@ -4,12 +4,12 @@
  *
  * A 320 px "$1.234.567" a 38 px más el ojo mide 261 y la tarjeta da 256; en
  * Inicio "$ 1.020.000" a 56 mide unos 305 y caben 288. Una cifra no baja de
- * línea, así que se achica hasta que cabe, con un mínimo: 28 en la tarjeta
- * del mes, 34 en el monto que se marca y 22 en el saldo de Inicio, donde solo
- * llega uno de billones ("$1.999.999.999.998"): el ojo va a su lado. El tope lo
+ * línea, así que se achica hasta que cabe: cortada no dice nada (BUG-066).
+ * Con 12 cifras queda cerca de 28 px; una suma puede traer más. El tope lo
  * pone el CSS (la letra de 22 px o más crece como mucho 15 %).
  *
- * Cada cifra lleva `data-cabe="tarjeta|saldo|monto"`. Se mide con su valor
+ * Cada cifra lleva `data-cabe="tarjeta|saldo|monto"`; la de un papel, su
+ * clase `papel__monto`. Se mide con su valor
  * final: el saldo cuenta desde 0 al pintarse, y su número final va en
  * `data-cabe-final` del span que cuenta. El tamaño sale de una regla de tres
  * (el ancho de una cifra crece con su letra) y se afina de a 1 px: uno o dos
@@ -18,7 +18,8 @@
  * cambia el tamaño de la ventana o de la letra.
  */
 
-const _MINIMO = { tarjeta: 28, saldo: 22, monto: 34 };
+const _CIFRAS = '[data-cabe], .papel__monto';
+const _MINIMO = 16;
 const _AIRE_OJO = 10;
 /** Margen de la página en el teléfono: la cifra no llega al borde. */
 const _MARGEN_PANTALLA = 16;
@@ -62,13 +63,12 @@ function _noCabe(el, disponible) {
 
 /**
  * Vuelve la cifra a su tamaño del CSS y, si no cabe, la achica hasta que
- * cabe o llega a su mínimo.
+ * cabe.
  *
  * @param {HTMLElement} el
  */
 export function ajustarCifra(el) {
   if (!el?.isConnected || !el.getClientRects().length) return;
-  const minimo = _MINIMO[el.dataset.cabe] ?? 28;
   // Mide con el número final, aunque el conteo vaya por la mitad.
   const contador = el.querySelector('[data-cabe-final]');
   const enCurso = contador?.textContent;
@@ -79,9 +79,9 @@ export function ajustarCifra(el) {
     const disponible = _disponible(el);
     const ancho = _anchoTexto(el);
     if (!(disponible > 0) || ancho <= disponible + 0.5) return;
-    let fs = Math.max(minimo, Math.floor((tope * disponible) / ancho));
+    let fs = Math.max(_MINIMO, Math.floor((tope * disponible) / ancho));
     el.style.fontSize = `${fs}px`;
-    while (fs > minimo && _noCabe(el, disponible)) {
+    while (fs > _MINIMO && _noCabe(el, disponible)) {
       fs -= 1;
       el.style.fontSize = `${fs}px`;
     }
@@ -92,7 +92,7 @@ export function ajustarCifra(el) {
 
 /** Ajusta todas las cifras de `raiz`. */
 export function ajustarCifras(raiz = document) {
-  raiz.querySelectorAll('[data-cabe]').forEach(ajustarCifra);
+  raiz.querySelectorAll(_CIFRAS).forEach(ajustarCifra);
 }
 
 let _pendiente = false;

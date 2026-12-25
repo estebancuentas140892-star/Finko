@@ -104,7 +104,7 @@
 | Resaltado de la entrada de Gastos en las tres lentes (ficha 01) | `modules/ui/shell.js` + `styles/responsive.css` | `GRUPO_GASTOS`, `.nav-item--bloque-activo` | ~29, ~217 |
 | Barra del bloque Ahorro (ficha 04, ADR 104) | `modules/ui/bloque-ahorro.js` | `MODALIDADES_BLOQUE_AHORRO`, `htmlBarraBloqueAhorro()`, `.bloque-tabs--ahorro` | |
 | Isotipo del sidebar ([ADR 103](../DECISIONS/103-el-isotipo-de-finko.md); antes la "F" de NAV2.1b) | `styles/layout.css` + `index.html` | `.sidebar__logo-mark`, `.marca-isotipo`, `#id-isotipo` | ~41 |
-| Pastilla "Registrar" + indicador fijo del bottom nav (NAV2.1c) | `styles/responsive.css` | `.nav-item__fab`, `.nav-item.active::before` (bloque móvil) | ~104, ~136 |
+| La barra y el + ([ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md)) | `styles/aspecto.css`, sección 4 | `.sidebar`, `.nav-item__fab` | |
 | Estilos del primer uso (ADR 271) | `styles/primer-uso.css` | `.primer-uso`, `.pu*` | |
 | Isotipo del wizard (DIS.6/C2; ADR 103) | `modules/ui/onboarding.js`, `infra/icons.js` | `htmlPasoNombre()`, `.pu__marca`, `isotipo()` | ~80 |
 | Isotipo en el perfil de Inicio (DIS.6/C4; ADR 103) | `styles/components/domain.css` + `index.html` | `.perfil-inicio__marca` | ~870 |

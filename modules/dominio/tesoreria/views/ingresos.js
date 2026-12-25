@@ -139,7 +139,7 @@ function _renderEmptyStateIngresos() {
  * @returns {string}
  */
 function _renderIngresoItem(ing, oculto) {
-  const desc = _esc(ing.descripcion);
+  const desc = _esc(ing.descripcion || 'Sin nombre');
   // ADR 135 D2: la línea dice cuándo llega ("Cada mes, el día 1 · el próximo
   // llega en 18 días"). Absorbe la frecuencia, el día de pago (antes una
   // segunda línea con el calendario) y el aviso del próximo cobro, que en el
@@ -596,7 +596,7 @@ function _nombreCuenta(cuentaId) {
  * @returns {string}
  */
 function _renderIngresoPuntualItem(ing, oculto, extra = false) {
-  const desc = _esc(ing.descripcion);
+  const desc = _esc(ing.descripcion || 'Sin nombre');
   const catLabel = ing.categoria ? `${_esc(ing.categoria)} · ` : '';
   const cuentaNom = _nombreCuenta(ing.cuentaId);
   const cuentaStr = cuentaNom ? ` · ${_esc(cuentaNom)}` : '';

@@ -45,7 +45,7 @@ function _cuerpo({ titulo, icono, mes, progreso, aviso }) {
       </div>
     </div>
     <div class="detalle-limite__cifra">
-      <p class="detalle-fila__monto">${f(gastado)}</p>
+      <p class="detalle-fila__monto" data-cabe="tarjeta">${f(gastado)}</p>
       <span class="detalle-limite__tope">de ${f(asignado)}</span>
     </div>
     <div class="progress" role="progressbar" aria-valuenow="${porcentaje}" aria-valuemin="0" aria-valuemax="100"

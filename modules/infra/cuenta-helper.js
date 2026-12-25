@@ -652,8 +652,7 @@ export function htmlOpcionCuenta(c, { marcada = false, saldo, tarjeta = false, s
               <span class="cuenta-pago__nombre">${_esc(nombre)}</span>
               ${tipo ? `<span class="cuenta-pago__tipo">${_esc(tipo)}</span>` : ''}
             </span>
-            <span class="cuenta-pago__saldo">${saldo ?? f(c.saldo ?? 0)}</span>
-            <span class="cuenta-pago__marca" aria-hidden="true"></span>
+            <span class="cuenta-pago__lado"><span class="cuenta-pago__saldo">${saldo ?? f(c.saldo ?? 0)}</span><span class="cuenta-pago__marca" aria-hidden="true"></span></span>
           </label>`;
 }
 
@@ -917,11 +916,11 @@ export function htmlFilasCompletar(activas, orden, usa) {
               <span class="cuenta-pago__nombre">${_esc(nombreCortoCuenta(c))}</span>
               ${tipo ? `<span class="cuenta-pago__tipo">${_esc(tipo)}</span>` : ''}
             </span>
-            <span class="cuenta-multi__cifras">
+            <span class="cuenta-pago__lado"><span class="cuenta-multi__cifras">
               <span class="cuenta-pago__saldo">${f(c.saldo ?? 0)}</span>
               ${uso ? `<span class="cuenta-multi__usa${u > 0 ? '' : ' cuenta-multi__usa--nada'}">${uso}</span>` : ''}
             </span>
-            <span class="cuenta-multi__caja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="cuenta-multi__caja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></span>
           </label>`;
   }).join('');
 }

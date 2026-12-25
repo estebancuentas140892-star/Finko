@@ -6,7 +6,7 @@
  * El HTML que sale de aquí ya va escapado.
  */
 
-import { BANCOS_CO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO } from '../core/constants.js';
+import { BANCOS_CO, CON_CUAL_TARJETA, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO } from '../core/constants.js';
 import { calcularMontoTotalFondo } from '../dominio/ahorro/logic.js';
 import { avisoTasaAlta } from '../dominio/compromisos/logic/modelo.js';
 import { fijosDelMes, fondoQueUsa } from '../dominio/compromisos/logic/fijos-mes.js';
@@ -33,6 +33,7 @@ import { FORMULARIOS, claseDe } from './mano-tipos.js';
  * @property {string} nombre
  * @property {string} fecha
  * @property {string|null} [cuentaId]   '' es una que no está en Finko.
+ * @property {boolean} [conCual]  Pagó con una de varias tarjetas y falta decir cuál.
  * @property {string|null} [destinoId]  A dónde llega (Entre cuentas).
  * @property {boolean} [retiro]   Lo sacó en efectivo: con eso se sabe de dónde salió y a dónde llega.
  * @property {string|null} [categoria]
@@ -174,6 +175,7 @@ export function falta(m, s) {
     if (!cuentaDe(m, s)) return { campo: 'cuenta', texto: 'Elige de qué cuenta salió.' };
     if (!destinoDe(m, s) || m.destinoId === m.cuentaId) return { campo: 'destino', texto: 'Elige a qué cuenta llegó.' };
   }
+  if (datos.faltaLaTarjeta(m)) return { campo: 'cuenta', texto: CON_CUAL_TARJETA };
   if (_SUBEN.has(m.tipo) && !m.cuentaId && !m.bancoNuevo) return { campo: 'cuenta', texto: 'Elige a dónde llegó.' };
   if (m.tipo === 'cuenta' && !m.banco) return { campo: 'banco', texto: 'Elige dónde está ese dinero.' };
   return null;
@@ -368,6 +370,7 @@ function _consecuencia(m, s, d) {
         const t = (s.compromisos ?? []).find(c => TARJETA_PREFIJO + c.id === m.cuentaId);
         return t ? [`Tu tarjeta sube a ${esc(d.plata(_n(t.saldoTotal) + m.monto))}.`, 'Tus cuentas no cambian.'] : '';
       }
+      if (datos.faltaLaTarjeta(m)) return '';
       return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
     }
     case 'ingreso': return cuenta ? `${esc(cuenta.nombre)} sube a ${esc(d.plata(_n(cuenta.saldo) + m.monto))}.` : m.bancoNuevo ? `Finko agrega tu cuenta ${esc(m.bancoNuevo)} con ${esc(f(m.monto))}.` : '';
@@ -433,7 +436,7 @@ const _DE_ALGUIEN = new Set(['deudas', 'presto']);
  */
 export function loQueQueda(m, tipo) {
   const nombre = _DE_ALGUIEN.has(tipo) === _DE_ALGUIEN.has(m.tipo) ? m.nombre : '';
-  const cuentaId = datos.esTarjeta(m.cuentaId) && tipo !== 'gasto' ? undefined : m.cuentaId;
+  const cuentaId = (datos.esTarjeta(m.cuentaId) || datos.faltaLaTarjeta(m)) && tipo !== 'gasto' ? undefined : m.cuentaId;
   // Lo que se puso solo (la cuota, el arriendo de siempre) era de lo otro.
   const monto = m.montoPuesto && m.monto === m.montoPuesto ? null : m.monto;
   return { monto, nombre, fecha: m.fecha, ...(cuentaId === undefined ? {} : { cuentaId }), ...(m.nota ? { nota: m.nota } : {}) };
@@ -448,7 +451,7 @@ export function loQueQueda(m, tipo) {
 export function deLaAnotacion(a) {
   const paraCuando = ['presto', 'metas', 'apartados'].includes(a.tipo);
   const limpio = {
-    tipo: a.personaId ? 'me-pagaron' : a.tipo, monto: a.monto > 0 ? a.monto : null, nombre: a.nombre ?? '', categoria: a.categoria ?? null, cuentaId: a.cuentaId ?? undefined,
+    tipo: a.personaId ? 'me-pagaron' : a.tipo, monto: a.monto > 0 ? a.monto : null, nombre: a.nombre ?? '', categoria: a.categoria ?? null, cuentaId: a.cuentaId ?? (a.conCual ? null : undefined), conCual: a.conCual,
     destinoId: a.destinoId, cuotas: a.cuotas ?? undefined, cuota: a.cuota ?? undefined, diaPago: a.diaPago ?? undefined, frecuencia: a.frecuencia ?? undefined, yaPago: a.yaPago ?? undefined, id: a.deudaId ?? a.personaId ?? a.fijoId ?? undefined,
     ...(['abono', 'pago-fijo'].includes(a.tipo) && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}), ...(a.retiro ? { retiro: true } : {}),
     ...(paraCuando ? { hasta: a.fecha ?? null } : { fecha: a.fecha ?? undefined }), ...(a.bancoNuevo && a.tipo === 'ingreso' ? { bancoNuevo: a.bancoNuevo } : {}),

@@ -36,6 +36,7 @@ import { estadoDistribucion } from '../dominio/tesoreria/logic.js';
 import { estadosDebitosAutomaticos } from '../dominio/agenda/logic.js';
 import { recordatoriosParaAvisar } from '../dominio/agenda/recordatorios.js';
 import { fechaMetaAlcanzada } from '../dominio/metas/logic.js';
+import { fechaVencimientoInversion, nombreDeInversion, yaVencio } from '../dominio/inversiones/logic.js';
 import { progresoCompromiso, aportadoEnPeriodo } from '../dominio/ahorro/logic.js';
 import { diasHastaFecha } from './bolsas.js';
 import { ve, nivelActual } from './nivel.js';
@@ -71,6 +72,8 @@ export const TIPOS_AVISO = Object.freeze([
   'cuota-terminada',
   // MEJ.6c (ADR 292): los recordatorios que la persona puso en el Calendario.
   'recordatorio',
+  // BUG-047: la inversión cuyo plazo ya pasó y sigue anotada igual.
+  'inversion-vencida',
 ]);
 
 /** Severidades de mayor a menor. El orden del array ES el ranking. */
@@ -364,6 +367,30 @@ function _deRecordatorios(recordatorios, hoyISO) {
     seccion:   'agenda',
     extra:     { fecha, hora: r.hora ?? null },
   }));
+}
+
+/**
+ * Las inversiones cuyo plazo ya pasó (BUG-047): hay que ver si se renovó o si
+ * ya devolvieron el dinero. Las que están por vencer van en "Ten cuidado"
+ * (`ui/inicio-cuidado.js`). Severidad media: no despierta el teléfono. Quien
+ * la dejó para después (`dejadas`) no la ve hasta el mes siguiente.
+ */
+function _deInversiones(inversiones, dejadas, hoyISO) {
+  return (Array.isArray(inversiones) ? inversiones : [])
+    .filter(i => Number(i?.monto) > 0 && yaVencio(i, hoyISO) && dejadas?.[`inversion:${i.id}`] !== hoyISO.slice(0, 7))
+    .map((i) => {
+      const fecha = fechaVencimientoInversion(i);
+      return _aviso({
+        tipo:      'inversion-vencida',
+        severidad: 'media',
+        id:        i.id,
+        nombre:    nombreDeInversion(i),
+        dias:      _diasTranscurridos(fecha, hoyISO),
+        sentido:   'atraso',
+        seccion:   'inversion',
+        extra:     { fecha },
+      });
+    });
 }
 
 /**
@@ -726,6 +753,8 @@ export function hayDatosParaRespaldar({
  * @param {object|null} [params.ahorro] `S.ahorro`: el compromiso del fondo (AHO.3, ADR 214).
  *        Sin él no hay `fondo-compromiso`.
  * @param {object[]} [params.recordatorios] `S.recordatorios` (MEJ.6c, ADR 292).
+ * @param {object[]} [params.inversiones] `S.inversiones` (BUG-047).
+ * @param {Record<string, string>|null} [params.dejadas] `S.config.dejadoEsteMes`: lo que la persona dejó para otro mes.
  * @param {string} params.hoyISO         'YYYY-MM-DD' de referencia (inyectable).
  * @returns {Aviso[]} `[]` si `hoyISO` no es una fecha con forma válida.
  */
@@ -746,6 +775,8 @@ export function recolectarAvisos({
   suscripcionesRevisadas = null,
   ahorro       = null,
   recordatorios = [],
+  inversiones  = [],
+  dejadas      = null,
   hoyISO,
 } = {}) {
   const m = _RX_HOY.exec(String(hoyISO ?? ''));
@@ -792,6 +823,7 @@ export function recolectarAvisos({
     ..._deAvances(compromisos, gastos, hoyISO),
     ..._deCuotasTerminadas(compromisos, gastos, hoyISO),
     ..._deRecordatorios(recordatorios, hoyISO),
+    ..._deInversiones(inversiones, dejadas, hoyISO),
   ];
 
   return avisos.sort((a, b) => {
@@ -880,6 +912,8 @@ export function avisosDeHoy(state, hoyISO) {
       suscripcionesRevisadas: state.config?.suscripcionesRevisadas ?? null,
       ahorro:       state.ahorro ?? null,
       recordatorios: state.recordatorios ?? [],
+      inversiones:  state.inversiones ?? [],
+      dejadas:      state.config?.dejadoEsteMes ?? null,
       hoyISO,
     }),
     state.config?.avisosPorSeccion,

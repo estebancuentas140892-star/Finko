@@ -3,7 +3,7 @@
 > Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá salen sus compras, avances y devoluciones.
 > **Se pega con** `hoy-14-movimientos` y `hoy-14-movimientos-al-tocar` (la app de hoy con datos inventados). Es la ventana 14 del lienzo.
 > **Al pegarlo se acepta una propuesta:** Avanzado ve los totales de lo que está filtrado.
-> **Ojo al programar:** la fila de una inversión todavía no existe en la app (BUG-046).
+> **Ojo al programar:** la fila de una inversión ya está en la app desde el 2026-12-25 (`movimientosDesdeInversiones()`): se le pone la forma nueva.
 
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp

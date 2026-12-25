@@ -2912,6 +2912,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   text-align: center;
 }
 .modal--confirm-ficha .modal__title {
+  max-width: 100%;
   font-family: var(--fk-font-display);
   font-size: 1.375rem;
   font-weight: var(--fk-font-extrabold);
@@ -3729,7 +3730,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .papel__k-fila { font-size: 0.9375rem; font-weight: var(--fk-font-medium); color: var(--fk-factura-tinta-2); white-space: nowrap; }
 .papel__fila .papel__puntos { flex: 0 1 34px; min-width: 20px; }
 .papel__k-chico { flex-basis: 100%; font-size: 0.75rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
-.papel__v-fila { font-size: 0.9375rem; font-weight: var(--fk-font-bold); line-height: 1.3; color: var(--fk-factura-tinta); overflow-wrap: break-word; }
+.papel__v-fila { min-width: 0; font-size: 0.9375rem; font-weight: var(--fk-font-bold); line-height: 1.3; color: var(--fk-factura-tinta); overflow-wrap: break-word; }
 .papel__nw { white-space: nowrap; }
 .papel__hueco { display: inline-block; width: 30px; height: 0; margin-inline: 2px; border-bottom: 2px dotted var(--fk-papel-punteado); vertical-align: 0.25em; }
 .papel__l--on .papel__hueco { border-bottom-color: var(--fk-papel-ahora); }
@@ -4204,16 +4205,17 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 .form-papel--tira .papel { display: none; }
 .form-papel--tira .papel-zona { flex: none; overflow: visible; }
 /* Con la tira se desliza la bandeja, con un desvanecido abajo (revisa el
-   ADR 123 D1). */
-.form-papel--tira .papel-teclado {
+   ADR 123 D1). La primera pregunta va sin papel y también se desliza: en un
+   teléfono bajito las últimas opciones quedaban fuera de alcance (BUG-067). */
+:is(.form-papel--tira, .form-papel[data-pregunta-actual="tipo"]) .papel-teclado {
   flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
 }
-.form-papel--tira .papel-teclado::-webkit-scrollbar { display: none; }
-.form-papel--tira .papel-teclado:not(.papel-teclado--fin) {
+:is(.form-papel--tira, .form-papel[data-pregunta-actual="tipo"]) .papel-teclado::-webkit-scrollbar { display: none; }
+:is(.form-papel--tira, .form-papel[data-pregunta-actual="tipo"]) .papel-teclado:not(.papel-teclado--fin) {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
 }
@@ -5508,11 +5510,12 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
   background: var(--fk-hero-capa-suave);
   color: var(--fk-hero-texto);
   font: inherit;
+  max-width: 100%;
   font-size: 0.8125rem;
   font-weight: var(--fk-font-semibold);
   cursor: pointer;
 }
-.tviva__chip .icon { width: 14px; height: 14px; opacity: 0.8; }
+.tviva__chip .icon { flex: none; width: 14px; height: 14px; opacity: 0.8; }
 .tviva :is(.tviva__chip, .tviva__cifra, .papel__l):focus-visible { outline: 2px solid var(--fk-hero-texto); outline-offset: 2px; }
 
 /* Compacta (D3): sin lugar, la figura baja a 80 y la lectura se va. */
@@ -6123,7 +6126,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
    la tasa y el plazo se escriben en la tarjeta con el teclado de Finko. */
 .tviva__pill--tiempo { background: color-mix(in srgb, var(--fk-viva-relleno-inversion) 22%, transparent); color: var(--fk-viva-pill-tiempo); }
 .tviva-barra--tiempo .tviva-barra__s { background: repeating-linear-gradient(135deg, var(--fk-hero-texto) 0 3px, transparent 3px 6px); }
-.tviva__chip--fijo { cursor: default; }
+.tviva__chip--fijo { min-width: 0; max-width: 100%; overflow-wrap: anywhere; cursor: default; }
 .inv-viva__barra:empty, .inv-viva__linea:empty { display: none; }
 .inv-viva__extra { font-weight: var(--fk-font-medium); color: var(--fk-hero-texto-2); }
 .form-papel[data-papel-viva="inversion"]:is([data-viva-fase="que"], [data-viva-fase="escribe"]) #inv-viva-cifra { display: none; }
@@ -6169,7 +6172,12 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
 #form-inversion .inv-teja .teja-op__teja .icon { width: 21px; height: 21px; }
 #form-inversion .inv-teja .teja-op__t { min-width: 0; font-size: 0.9375rem; line-height: 1.2; overflow-wrap: anywhere; }
 .inv-teja__txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.inv-teja__s { font-size: 0.75rem; line-height: 1.3; color: var(--fk-text-secondary); overflow-wrap: anywhere; }
+.inv-teja__s { font-size: 0.75rem; line-height: 1.3; color: var(--fk-text-secondary); }
+/* "Rentabilidad" cabe sin partirse. */
+@media (max-width: 340px) {
+  #form-inversion .inv-teja { gap: 8px; padding-inline: 8px; }
+  #form-inversion .inv-teja .teja-op__teja { width: 32px; height: 32px; }
+}
 #form-inversion .inv-teja:has(:checked) {
   border-color: color-mix(in srgb, var(--fk-dom-inversion) 62%, transparent);
   background: color-mix(in srgb, var(--fk-dom-inversion) 12%, var(--fk-bg-elevated));
@@ -6270,7 +6278,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
    responde (dice qué falta). Con el teclado del teléfono, las teclas se van
    y la acción queda como el botón ancho de siempre.
    ════════════════════════════════════════════════════════════ */
-.kp.kp--accion { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kp.kp--accion { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(min-content, 1fr); }
 .kp > .btn.kp__accion {
   grid-row: 1 / span 4;
   grid-column: 4;
@@ -6279,7 +6287,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 0 4px;
+  padding: 0 2px;
   border: 0;
   border-radius: 14px;
   font-family: var(--fk-font-display);
@@ -6288,7 +6296,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
   line-height: 1.1;
   white-space: normal;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal; /* la columna crece: "Siguiente" no se parte a 320 */
   box-shadow: none;
 }
 .kp > .kp__accion .icon { order: -1; flex: none; width: 24px; height: 24px; }

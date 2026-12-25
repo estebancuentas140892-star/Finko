@@ -10,7 +10,7 @@
 
 import { miles } from '../../../infra/miles.js';
 import { S } from '../../../core/state.js';
-import { f, esc as _esc, fechaLegible } from '../../../infra/utils.js';
+import { f, esc as _esc, fechaLegible, traeEnlaceLargo } from '../../../infra/utils.js';
 import { icon, iconoCategoria } from '../../../infra/icons.js';
 import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
@@ -490,7 +490,7 @@ function _filaNecesidad(it) {
           <label class="checkbox-row distribuir__toggle">
             <span class="distribuir__nec-teja" aria-hidden="true">${_iconoNecesidad(it)}</span>
             <span class="distribuir__nec-textos">
-              <span class="distribuir__nec-linea"><span class="distribuir__nec-nombre">${_esc(it.nombre)}</span><span class="distribuir__nec-monto">${it.pagado ? 'Ya pagado' : f(it.monto)}</span></span>
+              <span class="distribuir__nec-linea"><span class="distribuir__nec-nombre${traeEnlaceLargo(it.nombre) ? ' distribuir__nec-nombre--enlace' : ''}">${_esc(it.nombre)}</span><span class="distribuir__nec-monto">${it.pagado ? 'Ya pagado' : f(it.monto)}</span></span>
               ${sub || notaSub ? `<span class="distribuir__nec-sub">${sub}${notaSub}</span>` : ''}
             </span>
             <input type="checkbox" data-nec-toggle data-nec-tipo="${_esc(it.tipo)}"

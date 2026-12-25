@@ -19,7 +19,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, esc as _esc } from '../../infra/utils.js';
+import { f, esc as _esc, parteEnPorciento } from '../../infra/utils.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { tejaCategoria } from '../../infra/icons.js';
 import { iconoDeCategoriaGasto, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
@@ -442,7 +442,7 @@ export function htmlHojaSituacion(cual, resumen) {
         <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(p.icono, p.dom)}</span>
         <span class="ana-parte__info">
           <span class="ana-parte__linea"><span class="ana-parte__nombre">${p.label}</span><span class="ana-parte__monto">${m(p.valor)}</span></span>
-          <span class="ana-parte__linea"><span class="ana-barra" aria-hidden="true"><span style="width:${p.pct}%"></span></span><span class="ana-parte__pct">${p.pct}%</span></span>
+          <span class="ana-parte__linea"><span class="ana-barra" aria-hidden="true"><span style="width:${p.pct}%"></span></span><span class="ana-parte__pct">${parteEnPorciento(p.pct, p.valor)}</span></span>
         </span>
       </div>`).join('')}
     </div>${aviso}`;
@@ -938,7 +938,7 @@ function _filaCategoria(x, m) {
           <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
           <span class="ana-parte__info">
             <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(x.categoria)}</span><span class="ana-parte__monto">${m(x.total)}</span></span>
-            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${x.pct}%"></span></span><span class="ana-parte__pct">${x.pct}%</span></span>
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${x.pct}%"></span></span><span class="ana-parte__pct">${parteEnPorciento(x.pct, x.total)}</span></span>
           </span>
           <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button></li>`;
@@ -962,7 +962,7 @@ function _htmlEnQueGastas(p, hoyISO, m) {
           <span class="ana-parte__info">
             <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(otras.categoria)}</span><span class="ana-parte__monto">${m(otras.total)}</span></span>
             <span class="ana-parte__otras">${_esc(nombresEnLinea(otras.otras))}</span>
-            <span class="ana-parte__linea"><span class="ana-barra ana-barra--otras" aria-hidden="true"><span style="width:${otras.pct}%"></span></span><span class="ana-parte__pct">${otras.pct}%</span></span>
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--otras" aria-hidden="true"><span style="width:${otras.pct}%"></span></span><span class="ana-parte__pct">${parteEnPorciento(otras.pct, otras.total)}</span></span>
           </span>
           <svg class="icon ana-parte__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button></li>
@@ -1165,7 +1165,7 @@ function _htmlTusGastos({ hoyISO }) {
   const hero = `
     <section class="hero-analisis ana-hero" aria-labelledby="ana-hero-rotulo">
       <p class="ana-hero__rotulo" id="ana-hero-rotulo">${_esc(_rotuloTotal(p, hoyISO))}</p>
-      <p class="ana-hero__total"><span class="ana-hero__monto">${oculto ? SALDO_MASCARA : f(p.total)}</span></p>
+      <p class="ana-hero__total"><span class="ana-hero__monto" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(p.total)}</span></p>
       ${primero ? '' : _htmlPastilla(comparacionPeriodo(p, hoyISO, m))}
       ${grafica}
     </section>`;
@@ -1372,7 +1372,7 @@ function _htmlSubcategorias(c, m) {
           <span class="ana-parte__info">
             <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(s.nombre)}</span><span class="ana-parte__monto">${m(s.total)}</span></span>
             ${sin ? '<span class="ana-parte__sub">"Otra cosa", o anotados antes de las subcategorías</span>' : ''}
-            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${s.pct}%"></span></span><span class="ana-parte__pct">${s.pct}%</span></span>
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${s.pct}%"></span></span><span class="ana-parte__pct">${parteEnPorciento(s.pct, s.total)}</span></span>
           </span>
         </li>`;
   }).join('')}

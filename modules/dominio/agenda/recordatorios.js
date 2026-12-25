@@ -17,6 +17,7 @@
 
 import { ocurrenciasEnMes, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { DIAS_EN_CALENDARIO } from '../../infra/calendario-ics.js';
+import { fechaVencimientoInversion, nombreDeInversion } from '../inversiones/logic.js';
 
 /** Cada cuánto se repite, en el orden de la hoja. `frecuencia` es la del motor de fechas. */
 export const REPETICIONES = Object.freeze([
@@ -113,6 +114,42 @@ export function recordatoriosDelMes(lista, year, month) {
     }
   }
   for (const d of Object.keys(porDia)) porDia[d].sort((a, b) => String(a.hora).localeCompare(String(b.hora)));
+  return porDia;
+}
+
+/** Las inversiones con monto y fecha de vencimiento, cada una con su fecha. */
+function _conVencimiento(inversiones) {
+  return (Array.isArray(inversiones) ? inversiones : [])
+    .filter(i => Number(i?.monto) > 0)
+    .map(inv => ({ inv, fecha: fechaVencimientoInversion(inv) }))
+    .filter(x => x.fecha !== null);
+}
+
+/** Si alguna inversión tiene una fecha que mostrar en el Calendario. */
+export const hayVencimientos = inversiones => _conVencimiento(inversiones).length > 0;
+
+/**
+ * Lo que va en el Calendario además de los pagos: los recordatorios propios y
+ * el día en que vence cada inversión (BUG-047). Ese sale de la inversión, con
+ * `inversionId`: no se guarda, no se cambia acá y no aparece en "Tus
+ * recordatorios".
+ *
+ * @param {Recordatorio[]} lista
+ * @param {object[]} inversiones `S.inversiones`.
+ * @param {number} year
+ * @param {number} month 0 a 11.
+ * @param {string} hoyISO 'YYYY-MM-DD': dice si vence o si ya venció.
+ * @returns {ReturnType<typeof recordatoriosDelMes>}
+ */
+export function avisosDelMes(lista, inversiones, year, month, hoyISO) {
+  const porDia = recordatoriosDelMes(lista, year, month);
+  const prefijo = `${year}-${String(month + 1).padStart(2, '0')}-`;
+  for (const { inv, fecha } of _conVencimiento(inversiones)) {
+    if (!fecha.startsWith(prefijo)) continue;
+    const dia = Number(fecha.slice(8, 10));
+    const vencida = fecha < hoyISO;
+    (porDia[dia] ??= []).unshift({ id: `vence:${inv.id}`, inversionId: inv.id, vencida, concepto: `${nombreDeInversion(inv)} ${vencida ? 'venció' : 'vence'}`, fecha, dia });
+  }
   return porDia;
 }
 

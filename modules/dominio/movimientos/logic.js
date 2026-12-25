@@ -22,10 +22,11 @@ import { bancoClase } from '../../infra/bancos.js';
  * @typedef {Object} Movimiento
  * @property {string} id
  * @property {string} fecha        ISO 8601 (YYYY-MM-DD).
- * @property {'gasto'|'ingreso'|'aporte'|'transferencia'|'abono'|'prestamo'|'recibido'|'ajuste'|'aporte-meta'|'aporte-reserva'|'avance'} tipo
+ * @property {'gasto'|'ingreso'|'aporte'|'transferencia'|'abono'|'prestamo'|'recibido'|'ajuste'|'aporte-meta'|'aporte-reserva'|'avance'|'inversion'} tipo
  *   `prestamo`, `recibido` y `ajuste` (HF.1d-1, ADR 143): lo prestado, el
  *   dinero recibido de una deuda (D.14) y el ajuste a mano del saldo.
  *   `avance` (AVC.1a, ADR 169): el avance de una tarjeta que llegó a una cuenta.
+ *   `inversion` (BUG-046): lo que salió de una cuenta hacia una inversión.
  * @property {string} descripcion
  * @property {number} monto
  * @property {'ingreso'|'egreso'|'neutro'} direccion  'neutro' (MC.17c) es un
@@ -142,7 +143,8 @@ export function claseMovimiento(m) {
     case 'prestamo':       return 'personales';
     case 'aporte-meta':    return 'metas';
     case 'aporte':
-    case 'aporte-reserva': return 'ahorro';
+    case 'aporte-reserva':
+    case 'inversion':      return 'ahorro';
     default:               return m?.dominio ?? 'otros';
   }
 }
@@ -315,6 +317,36 @@ export function movimientosDesdeAportesMetas(metas) {
 /** @param {import('../../core/state.js').Apartado[]} apartados */
 export function movimientosDesdeAportesReservas(apartados) {
   return _movimientosDeBolsas(apartados, 'aporte-reserva');
+}
+
+/**
+ * Lo que salió de una cuenta hacia una inversión (BUG-046, R-HF2). Neutra como
+ * un aporte: el dinero cambió de lugar, no se gastó. Lo que puso "Distribuir mi
+ * ingreso" va en su propia fila, con su fecha y su cuenta; lo demás es lo que
+ * se puso al registrarla. Una que ya se tenía no movió ninguna cuenta y no
+ * tiene fila (ADR 053 I4).
+ *
+ * @param {import('../../core/state.js').Inversion[]} inversiones
+ * @returns {Movimiento[]}
+ */
+export function movimientosDesdeInversiones(inversiones) {
+  if (!Array.isArray(inversiones)) return [];
+  const out = [];
+  for (const inv of inversiones) {
+    if (!inv) continue;
+    const fila = (id, fecha, monto, cuentaId) => ({
+      id, fecha, tipo: 'inversion', monto, cuentaId,
+      descripcion: String(inv.nombre ?? '').trim() || 'Inversión',
+      direccion:   'neutro',
+      icono:       'i-inversion',
+      dominio:     'inversion',
+    });
+    const aportes = (Array.isArray(inv.aportes) ? inv.aportes : []).filter(a => a?.cuentaId && Number(a.monto) > 0);
+    const alRegistrarla = (Number(inv.monto) || 0) - aportes.reduce((t, a) => t + Number(a.monto), 0);
+    if (inv.cuentaId && alRegistrarla > 0) out.push(fila(inv.id, inv.fechaInicio, alRegistrarla, inv.cuentaId));
+    for (const a of aportes) out.push(fila(a.id, a.fecha, Number(a.monto), a.cuentaId));
+  }
+  return out;
 }
 
 /**
@@ -508,6 +540,9 @@ export function movimientosDesdeAjustes(ajustes) {
     }));
 }
 
+/** Lo neutro que sí sale de su cuenta: cambió de lugar sin gastarse. */
+export const SALE_SIN_GASTARSE = new Set(['aporte-meta', 'aporte-reserva', 'inversion']);
+
 /**
  * Lo que las filas dicen que le pasó a una cuenta (R-HF2, ADR 143 D1): entra
  * suma, sale resta; una transferencia resta del origen lo enviado más su
@@ -532,7 +567,7 @@ export function efectoEnCuenta(movimientos, cuentaId) {
       continue;
     }
     // HF.1c (ADR 145 D3): el aporte es neutro en la lista, pero sale de su cuenta.
-    if (m?.tipo === 'aporte-meta' || m?.tipo === 'aporte-reserva') {
+    if (SALE_SIN_GASTARSE.has(m?.tipo)) {
       if (m.cuentaId === cuentaId) total -= monto;
       continue;
     }
@@ -644,7 +679,7 @@ export function filtrarMovimientos(movimientos, { texto, dominio, categoria, sub
  * @param {number} [limite=5]
  * @returns {Movimiento[]}
  */
-export function movimientosRecientes({ gastos, ingresosPuntuales, aportes, transferencias, personales, categoriasPersonalizadas, compromisos, ajustesSaldo, metas, apartados } = {}, limite = 5) {
+export function movimientosRecientes({ gastos, ingresosPuntuales, aportes, transferencias, personales, categoriasPersonalizadas, compromisos, ajustesSaldo, metas, apartados, inversiones } = {}, limite = 5) {
   const todos = [
     ...movimientosDesdeGastos(gastos, categoriasPersonalizadas),
     ...movimientosDesdeIngresosPuntuales(ingresosPuntuales),
@@ -660,6 +695,7 @@ export function movimientosRecientes({ gastos, ingresosPuntuales, aportes, trans
     // HF.1c (ADR 145 D3): los aportes a metas y reservas.
     ...movimientosDesdeAportesMetas(metas),
     ...movimientosDesdeAportesReservas(apartados),
+    ...movimientosDesdeInversiones(inversiones),
   ];
   return todos
     .filter(m => typeof m.fecha === 'string' && m.fecha)
@@ -694,6 +730,7 @@ export const CATEGORIA_POR_TIPO = Object.freeze({
   recibido:      'Préstamo recibido',
   ajuste:        'Ajuste de saldo',
   avance:        'Avance de tarjeta',
+  inversion:     'Inversión',
 });
 
 /**

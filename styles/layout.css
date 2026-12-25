@@ -9,7 +9,7 @@
 
 .app-shell {
   display: grid;
-  grid-template-columns: var(--fk-sidebar-width) 1fr;
+  grid-template-columns: var(--fk-sidebar-width) minmax(0, 1fr);
   /* INT.1c: fila de la barra superior (56px, solo escritorio) + el resto
      para main-content. Bajo 1024px, responsive.css la redefine sin ella:
      el sidebar pasa a barra inferior y la barra superior se oculta. */

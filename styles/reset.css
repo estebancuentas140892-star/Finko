@@ -57,7 +57,8 @@ select {
   color: inherit;
 }
 
-/* Párrafos y encabezados no desborden contenedores */
+/* Una palabra pegada baja al llegar al borde: ningún texto se sale de su caja. */
+body,
 p,
 h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
