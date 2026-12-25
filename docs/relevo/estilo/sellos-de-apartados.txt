@@ -47,9 +47,6 @@ Análisis: #4D5F7D a #222D40
 Ajustes: #6F6B60 a #35332C
 <path d="M3 7.5h8M18.5 7.5H21M14.8 4.9a2.6 2.6 0 1 0 .01 0M3 16.5h2.5M13 16.5h8M9.2 13.9a2.6 2.6 0 1 0 .01 0"/>
 
-Consejo: #1F6B50 a #0F3F2E
-<path d="M9 18h6M10 21.5h4M7 13a6.3 6.3 0 1 1 10 0c-1 1.1-1.8 1.8-1.8 3.5H8.8C8.8 14.8 8 14.1 7 13z"/>
-
 DESPUÉS, LOS BOTONES
 El principal usa el mismo degradado del sello, con su ícono plateado y la letra blanca, igual en claro y en oscuro. El secundario, "Ahora no", usa estos tonos, con un borde de 1,5:
 
@@ -67,7 +64,6 @@ Me deben. Claro: fondo #F1DCEB, letra #4E1145, borde #B883AC. Oscuro: fondo #4E2
 Calendario. Claro: fondo #E0E1F7, letra #2F2878, borde #8D8EC8. Oscuro: fondo #32305C, letra #DDDFFE, borde #7776C3.
 Análisis. Claro: fondo #DEE4EC, letra #222D40, borde #8894A8. Oscuro: fondo #2F3745, letra #DBE2EE, borde #72819A.
 Ajustes. Claro: fondo #E4E3E0, letra #35332C, borde #96938C. Oscuro: fondo #383732, letra #E3E2DE, borde #838077.
-Consejo. Claro: fondo #D5EBE0, letra #0F3F2E, borde #729C8B. Oscuro: fondo #17402F, letra #C9EEDD, borde #4A9A7C.
 
 Verde noche, para lo que no es de ningún apartado. El principal: en claro, de #1F4B44 a #0E2C26; en oscuro, de #2F7564 a #1B4F43. El secundario. Claro: fondo #DBE6E4, letra #0E2C26, borde #7F9993. Oscuro: fondo #283B37, letra #D7E6E2, borde #668882.
 
@@ -76,4 +72,6 @@ Ya se hizo ("Ya lo pagué", "Guardar"): <path d="M4 12.5l5.5 5.5L20 6.5"/>
 Por qué: <path d="M12 3a9 9 0 1 0 .01 0M12 11.5V16M12 8h.01"/>
 Agrega algo: <path d="M12 5v14M5 12h14"/>
 Lleva a otra parte ("Revisar", "Ver mi plan"): <path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>
+Necesidad: <path d="M3 9.5h18l-2 11H5zM7.5 9.5L12 3l4.5 6.5"/>
+Deseo: <path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3C21 15 12 20.5 12 20.5z"/>
 Intentar otra vez: <path d="M20.5 11.5A8.5 8.5 0 1 1 18 6M20.5 3v5h-5"/>

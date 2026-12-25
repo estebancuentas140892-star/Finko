@@ -42,7 +42,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
-- **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
+- **Una sola cuenta del dinero** ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)): *en total* es lo que hay en las cuentas, con el fondo; *libre*, ese total menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Lo que va a reservas, metas e inversiones ya salió de la cuenta.
 
 ---
 
@@ -56,7 +56,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)):
 | **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
 | **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
 
-- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, dónde, y [tres grupos](relevo/barra-de-abajo.md), **una cosa a la vez**: Urgente (un pago vencido), Pendientes (tiene fecha o le falta un dato) y Consejos (lo demás).
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, dónde, y [tres grupos](DECISIONS/309-inicio-por-grupos.md), **una cosa a la vez**: Urgente (un pago vencido), Pendientes (tiene fecha o le falta un dato) y Consejos (lo demás).
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin alertas.
 - **Un consejo al día** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con sus números, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección, lo suyo, con las formas que sirven ahí.
@@ -71,7 +71,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)):
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas de sombra suave, pocas cajas y cifras grandes. [Así se ve](relevo/estilo/README.md).
 
 - **Su firma** es la hoja del logo, en fichas, íconos y casillas.
-- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
+- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y [la barra de abajo](DECISIONS/307-la-barra-con-la-moneda-dorada.md), en verde noche.
 - **Íconos de trazo grueso,** como los de la barra. Cada apartado, su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás y marca Registrar.
 - **Rojo** solo para lo vencido y borrar (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; llena y con opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md), en grupos centrados.

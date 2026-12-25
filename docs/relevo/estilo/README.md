@@ -3,7 +3,7 @@
 > Aprobado por el usuario el 2026-12-24 y programado en el teléfono ([ADR 301](../../DECISIONS/301-el-estilo-nuevo.md)): en la app mandan `styles/tokens.css` y `themes.css`. Sirve para dibujar las ventanas que faltan. Sale del lienzo ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), y queda acá para que las dos cuentas lo vean aunque no puedan abrirlo.
 > Los datos son de Laura, una persona inventada. Qué se decidió: [`tres-disenos.md`](../tres-disenos.md).
 
-**Inicio:** Principiante, Intermedio, Intermedio después de pagar la cuota, Avanzado y oscuro.
+**Inicio,** como quedó publicado el 2026-12-25 ([ADR 308](../../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) y [309](../../DECISIONS/309-inicio-por-grupos.md)): claro, oscuro, con "Consejos" abierto, Principiante y Avanzado. [Todos los casos de su tarjeta](tarjeta-de-inicio.jpg).
 
 ![Inicio](inicio.jpg)
 
