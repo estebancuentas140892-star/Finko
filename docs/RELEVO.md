@@ -49,11 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### "Saqué 100 mil del fondo" (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 141, cuenta de Esteban. Última subida: 2026-12-25, 12:36 a. m.
-- **Qué es:** el BUG-064. La frase bajaba un banco en vez del fondo. Ya funciona en los tres niveles, también con el estilo nuevo.
-- **Siguiente paso:** `pnpm run test:e2e` sobre la unión con la v1081. Publicarlo, con la v1082, lo decide Esteban.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.

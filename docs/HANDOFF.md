@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: sacar del fondo con una frase (BUG-064). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: sacar del fondo con una frase (BUG-064). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
