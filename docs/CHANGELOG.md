@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(estilos): PERF.20, un toque ya no recalcula la página entera · 2026-12-25
+
+SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).
+
+- No era el diseño: una regla con `body:has(...)` recalculaba todo tres veces por toque.
+- "Quitar animaciones" la frenaba más.
+- Diseño sencillo, solo con 3 GB o menos.
+
 ### feat(inicio): INI.14, tres grupos y una cosa a la vez · 2026-12-25
 
 SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](contexto/por-resolver.md), [consejos](contexto/consejos.md) e [inicio](contexto/inicio.md).

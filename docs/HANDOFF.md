@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: Inicio en grupos (INI.14). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: un toque sin recalcular la página (PERF.20). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8893/8893 (2026-12-25) |
-| Tests E2E | 1.338/1.338 y uno que no aplica después del 24 (SW v1087). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8903/8903 (2026-12-25) |
+| Tests E2E | 1.346/1.346 y uno que no aplica después del 24 (SW v1088). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Fluida en un celular limitado - 2026-12-25**
+Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con poca memoria ([ADR 313](DECISIONS/313-completo-y-sencillo.md)). SW v1088.
 
 **Inicio en grupos - 2026-12-25**
 Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en grande y su logo ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
@@ -40,9 +43,6 @@ Arriba en Inicio, el total y una casilla dorada con lo que queda después de los
 
 **Cinco errores - 2026-12-25**
 Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1085.
-
-**La barra de abajo en verde noche - 2026-12-25**
-De borde a borde, con lo abierto en dorado y el + en crema ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)). SW v1084.
 
 ---
 
