@@ -228,7 +228,7 @@ const _yaTermino = c => _renglon({
   p: { c, id: c.id }, dia: _dia(icon('check'), '', 'contorno'), sub: [c.fechaFin ? `Hasta el ${fechaLarga(c.fechaFin, hoy())}` : ''], dicho: `${nombreDelFijo(c)}, ya terminó`,
 });
 
-const _lista = (filas, clase = 'dia-tarjeta alternan casillas') => `<ul class="fijo-lista ${clase}" role="list">${filas.join('')}</ul>`;
+const _lista = (filas, clase = '') => `<ul class="fijo-lista juntas casillas${clase}" role="list">${filas.join('')}</ul>`;
 
 const _vacio = () => `
     <p class="dia-vacio">Anota una sola vez lo que pagas cada mes. Lo verás en Inicio unos días antes.</p>
@@ -238,7 +238,7 @@ const _vacio = () => `
 function _comparacion(m) {
   const siguiente = mesMas(prefijoMesBloque(), 1);
   const otro = fijosDelBloque(siguiente);
-  const teja = (titulo, n, nota) => { const v = plataFijos(n); return `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${v.length}">${esc(v)}</span><span>${esc(nota)}</span></p>`; };
+  const teja = (titulo, n, nota) => { const v = plataFijos(n); return `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${v.length}">${esc(v)}</span><span>${esc(nota.replace(/\.$/, ''))}</span></p>`; };
   return `<div class="dia-ritmo fijo-comparacion ${juntasSegun(plataFijos(m.falta + m.pagado), plataFijos(otro.falta + otro.pagado))}">${teja(`Fijos de ${mesDe(prefijoMesBloque())}`, m.falta + m.pagado, 'Lo pagado y lo que falta')}${teja(`Fijos de ${mesDe(siguiente)}`, otro.falta + otro.pagado, puedenCambiar(otro.cambian) || incluyeEstimados(otro.enMoneda) || _pagos(otro.cuantos))}</div>`;
 }
 
@@ -285,7 +285,7 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
       + _lista(m.pagados.map(x => _pagado(x, { nivel, peso: peso(x.monto) })))));
   }
   if (m.noTocan.length) partes.push(_seccion(`${_titulo(m.momento === 'ahora' ? 'Este mes no tocan' : `En ${mes} no tocan`)}<p class="fijo-nada">No se suman en ${mes}.</p>${_lista(m.noTocan.map(_noToca))}`));
-  if (m.pausados.length) partes.push(_seccion(_titulo('En pausa') + _lista(m.pausados.map(_enPausa), 'fijo-pausas')));
+  if (m.pausados.length) partes.push(_seccion(_titulo('En pausa') + _lista(m.pausados.map(_enPausa), ' fijo-pausas')));
   if (m.terminados.length) partes.push(_seccion(_titulo('Ya terminaron') + _lista(m.terminados.map(_yaTermino))));
   return `<div class="fijo-partes" data-parte="fijos">${partes.join('')}</div>`;
 }
