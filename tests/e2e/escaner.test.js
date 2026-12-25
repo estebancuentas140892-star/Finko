@@ -629,11 +629,11 @@ test.describe('Escanear con la CSP de producción', () => {
   // Sin service worker: así cada pedido pasa por page.route y lleva la cabecera.
   test.use({ serviceWorkers: 'block' });
 
-  test('lee la foto de un recibo: el total, el lugar y la fecha', async ({ page, browser }) => {
+  test('lee la foto de un recibo: el total, el lugar y la fecha', async ({ page, browser, baseURL }) => {
     test.setTimeout(TIEMPO_LECTURA + 30_000);
     const cabeceras = cabecerasDeProduccion();
     expect(cabeceras['content-security-policy']).toContain("'wasm-unsafe-eval'");
-    await page.route('http://localhost:8081/**', async (route) => {
+    await page.route(`${baseURL}/**`, async (route) => {
       const respuesta = await route.fetch();
       await route.fulfill({ response: respuesta, headers: { ...respuesta.headers(), ...cabeceras } });
     });

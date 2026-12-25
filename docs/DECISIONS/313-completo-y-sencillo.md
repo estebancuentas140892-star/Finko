@@ -30,6 +30,8 @@ Las cifras: [`BASELINE.md`](../../scripts/perf/BASELINE.md), PERF.20.
 
 Con "Quitar animaciones" las transiciones no existen, en vez de durar casi nada. Ningún código espera `transitionend`. Las animaciones sí conservan su duración mínima: el aviso de lo guardado espera `animationend`.
 
+De paso, Registrar vuelve a abrir listo para escribir el valor con "Quitar animaciones": antes el campo no quedaba activo.
+
 ### D3. El diseño completo es el de todos
 
 Las sombras no se notan en la medición, y los degradados y los logos con brillo pesan poco al lado de lo que se arregló. No se simplifica nada para todos.

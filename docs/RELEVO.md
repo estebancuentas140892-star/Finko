@@ -49,17 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### PERF.20: fluida también en un celular limitado (cuenta de Esteban)
-- **Rama:** `claude/project-thread-chodj4`, PR 147. Última subida: 2026-12-25, 4:10 p. m. ADR 313, SW v1088.
-- **Qué es:** que Finko responda bien en un Android económico, con el mismo diseño.
-- **Ya funciona:** un toque ya no recalcula la página entera, "Quitar animaciones" ya no la frena y un equipo con poca memoria lleva el diseño sencillo.
-- **Siguiente paso:** todas las pruebas del navegador, y que el usuario apruebe publicarlo.
-- **Sin probar:** en el Redmi Note 11 de verdad.
-
-### DIA.2 y ASP.8: Día a día y los logos (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`. Última subida: 2026-12-25, 4:10 p. m. ADR 310 y 311 (312 es de Fijos), SW v1089.
-- **Ya funciona:** todo. **Siguiente paso:** las pruebas del navegador y publicar, después del PR 147. Sigue Fijos.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
