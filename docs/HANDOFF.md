@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: lo que tienes y lo que puedes gastar (ASP.7). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: Inicio en grupos (INI.14). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8805/8805 (2026-12-25) |
-| Tests E2E | 1.331/1.331 y uno que no aplica después del 24 (SW v1086). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8893/8893 (2026-12-25) |
+| Tests E2E | 1.338/1.338 y uno que no aplica después del 24 (SW v1087). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Inicio en grupos - 2026-12-25**
-Urgente, Pendientes y Consejos, una cosa a la vez y con el sello de su apartado ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
+Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en grande y su logo ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
 
 **Lo que tienes y lo que puedes gastar - 2026-12-25**
 Arriba en Inicio, el total y una casilla dorada con lo que queda después de los pagos ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). SW v1087.

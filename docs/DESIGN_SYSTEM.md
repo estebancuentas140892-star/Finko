@@ -400,7 +400,7 @@ Todos los tamaños de icono salen de esta escala (definida en `styles/tokens.css
 | `--fk-icon-2xl` | 32px | Tejas de la hoja Registrar, icono del hero de saldo |
 | `--fk-icon-3xl` | 48px | Empty states y guías (`.icon--lg`) |
 
-Tejas (contenedor redondeado del glifo de categoría o marca; el glifo de categoría y los íconos de Finko van al ~62% del lado, el logo de una marca llena la teja porque su retícula de 24 ya trae el margen, BR.7): `--fk-teja-md` 32px en superficies compactas (detalle del calendario, picker, hints) y `--fk-teja-lg` 36px en filas de lista, el contexto de reconocimiento primario. En el teléfono, el cuadro de una marca lleva luz, sombra y borde con brillo (`--fk-logo-*`), y su dibujo, el plateado y su propia medida (`--fk-logo-escala`): [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md).
+Tejas (contenedor redondeado del glifo de categoría o marca; el glifo de categoría y los íconos de Finko van al ~62% del lado, el logo de una marca llena la teja porque su retícula de 24 ya trae el margen, BR.7): `--fk-teja-md` 32px en superficies compactas (detalle del calendario, picker, hints) y `--fk-teja-lg` 36px en filas de lista, el contexto de reconocimiento primario. En el teléfono, el cuadro de una marca lleva luz y sombra en los cuatro tonos de su color (`infra/tonos.js`) y un borde con brillo (`--fk-logo-*`), y su dibujo, el plateado y su propia medida (`--fk-logo-escala`): [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md).
 
 Accesibilidad: bajo `prefers-contrast: more` el trazo de toda la familia sube un paso (2.35 → 2.6 en base; ver `styles/a11y.css`) conservando la jerarquía entre escalas.
 

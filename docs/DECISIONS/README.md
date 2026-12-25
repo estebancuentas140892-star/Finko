@@ -310,3 +310,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |
 | 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3) |
 | 311 | [Los logos, parejos, centrados y con brillo](311-los-logos-parejos-y-con-brillo.md) | Vigente (en el teléfono cambia el 025 D5 y extiende el 304 D5 a todas las marcas) |
+| 313 | [El diseño completo es el de todos, y el sencillo solo donde hace falta](313-completo-y-sencillo.md) | Vigente (conserva el aspecto del 285 y el 301) |

@@ -68,7 +68,7 @@ export function cosaDeLaSemana() {
   return {
     clave: 'semana', parte: 'analisis', que: 'Tu semana está lista', lineas: [_fechas(), 'Mírala en un minuto'],
     tino: htmlTinoSol('con-calendario', { tamano: 104, clase: 'semana-tino' }),
-    botones: [{ texto: 'Ahora no', accion: 'cosa-dejar', datos: { clave: 'semana' }, salta: true }, { texto: 'Verla', largo: 'Ver tu semana', accion: 'semana-abrir', ventana: true }],
+    botones: [{ texto: 'Ahora no', accion: 'cosa-dejar', datos: { clave: 'semana' }, salta: true }, { texto: 'Verla', accion: 'semana-abrir', ventana: true }],
   };
 }
 

@@ -49,11 +49,16 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Inicio completo (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, cuenta de Esteban. ADR 308 y 309, tareas ASP.7 e INI.14, SW v1087. Última subida: 2026-12-25, 12:15 p. m.
-- **Qué es:** arriba, el total y "Puedes gastar"; debajo, Urgente, Pendientes y Consejos, con una tarjeta a la vez.
-- **Ya funciona:** todo, revisado en los tres niveles.
-- **Siguiente paso:** pasar todas las pruebas del navegador y publicar. El usuario no quiere copia de prueba: lo mira en la app. Después, Día a día (ventana 4), que va por la mitad, y Fijos.
+### PERF.20: fluida también en un celular limitado (cuenta de Esteban)
+- **Rama:** `claude/project-thread-chodj4`, PR 147. Última subida: 2026-12-25, 4:10 p. m. ADR 313, SW v1088.
+- **Qué es:** que Finko responda bien en un Android económico, con el mismo diseño.
+- **Ya funciona:** un toque ya no recalcula la página entera, "Quitar animaciones" ya no la frena y un equipo con poca memoria lleva el diseño sencillo.
+- **Siguiente paso:** todas las pruebas del navegador, y que el usuario apruebe publicarlo.
+- **Sin probar:** en el Redmi Note 11 de verdad.
+
+### DIA.2 y ASP.8: Día a día y los logos (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`. Última subida: 2026-12-25, 4:10 p. m. ADR 310 y 311 (312 es de Fijos), SW v1089.
+- **Ya funciona:** todo. **Siguiente paso:** las pruebas del navegador y publicar, después del PR 147. Sigue Fijos.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
@@ -89,6 +94,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-25, un apartado a la vez.** Se termina y se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba. Siguen Día a día (va por la mitad) y Fijos. Cada ventana toma en su turno los sellos, los botones y la franja de Inicio ([ADR 309](DECISIONS/309-inicio-por-grupos.md)).
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
 - **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés. Con ella salieron los bancos con su color y "Otro lugar".
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
