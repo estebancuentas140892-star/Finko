@@ -83,7 +83,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--fk-forma-icono);
+    border-radius: 999px;
     background: var(--fk-pz-neutra);
     box-shadow: var(--fk-pz-sombra);
     color: var(--fk-text-primary);

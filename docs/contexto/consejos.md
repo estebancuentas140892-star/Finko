@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ASP.2 (2026-12-24, SW v1079).
+- **Verificado contra**: ASP.2 (2026-12-24, SW v1080).
 
 **Dónde vive**
 
