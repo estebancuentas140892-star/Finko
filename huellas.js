@@ -241,7 +241,7 @@ self.HUELLAS = {
   './modules/dominio/informes/pdf.js': '29d1f4d63742',
   './modules/dominio/documentos/index.js': 'c7d8f0c54ca5',
   './modules/dominio/documentos/colilla.js': 'cf5e0cef2055',
-  './modules/dominio/documentos/entender.js': '9c8b73b23038',
+  './modules/dominio/documentos/entender.js': 'c6ecf7663e60',
   './modules/dominio/documentos/pago-dicho.js': '3297740312fd',
   './modules/dominio/documentos/view.js': '5a0cf0e535d6',
   './modules/dominio/documentos/motor.js': '7930c6fefde5',

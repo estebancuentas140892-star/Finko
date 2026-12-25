@@ -219,12 +219,19 @@ describe('entender: lo que se debe de la tarjeta no es una compra (BUG-054)', ()
     ]) expect(uno(frase), frase).toMatchObject({ tipo: 'transferir', retiro: true, destinoId: null, nombre: 'Retiro en efectivo', ...dice });
   });
 
+  it('sacar un documento o unas copias es un gasto; sacar dinero, no, lo diga una persona o varias (BUG-064)', () => {
+    for (const frase of ['saqué fotocopias 5 mil', 'saqué la cédula 60 mil', 'saqué el pase 300 mil', 'saqué un tiquete 200 mil', 'saqué cita médica 40 mil'])
+      expect(uno(frase).tipo, frase).toBe('gasto');
+    for (const frase of ['sacamos 100 mil del cajero', 'saqué el dinero, 100 mil', 'retiré los 100 mil de Nequi', 'saqué unos 100 mil', 'saqué cien mil pesos'])
+      expect(uno(frase), frase).toMatchObject({ tipo: 'transferir', retiro: true, monto: 100000 });
+  });
+
   it('si dice a dónde lo pasó, llega ahí', () => {
     expect(uno('saqué 100 mil de Bancolombia y los pasé a Nequi')).toMatchObject({ tipo: 'transferir', retiro: false, cuentaId: 'b', destinoId: 'n' });
   });
 
   it('sacar del fondo baja el fondo: no es un retiro del cajero ni un gasto (BUG-064)', () => {
-    for (const frase of ['saqué 100 mil del fondo', 'Ayer saqué 100 mil del fondo', 'retiré 100 mil del fondo de emergencia', 'tomé 100 mil de mi fondo', 'usé 100 mil del fondo', 'voy a sacar 100 mil del fondo'])
+    for (const frase of ['saqué 100 mil del fondo', 'Ayer saqué 100 mil del fondo', 'retiré 100 mil del fondo de emergencia', 'tomé 100 mil de mi fondo', 'usé 100 mil del fondo', 'sacamos 100 mil del fondo', 'voy a sacar 100 mil del fondo'])
       expect(uno(frase), frase).toMatchObject({ tipo: 'fondo-sacar', monto: 100000, nombre: 'Fondo de emergencia' });
     expect(uno('Ayer saqué 100 mil del fondo').fecha).toBe('2026-12-21');
     expect(uno('Ayer guardé 100 mil en el fondo')).toMatchObject({ tipo: 'fondo', fecha: '2026-12-21' });

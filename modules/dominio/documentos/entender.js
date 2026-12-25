@@ -258,16 +258,17 @@ export function fechaQueViene(texto, hoyISO) {
  * Sacó dinero de un cajero o de un banco: lo dice ella ("saqué 100 mil") o el
  * banco ("retiraste"). "Retiro" solo no basta, porque hay retiros espirituales
  * y un pueblo que se llama así: va con el cajero, con "efectivo" o con el
- * valor. Lo que cobró el cajero sí es un gasto.
+ * valor. "Saqué la cédula" o "unas copias" y lo que cobró el cajero sí son
+ * gastos.
  */
-const _RETIRO = /\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta)|\b(?:retiraste|sacaste)\b|^(?!.*\b(?:comision|cobro|costo)\b)(?:(?=.*\bretiro\b).*\b(?:cajero|atm|corresponsal)\b|.*(?<!\bel )\bretiro (?:de |en |por )?(?:efectivo|\d+ (?:mil|millon\w*|\d{3}))\b)/;
+const _RETIRO = /\b(?:retire|saque|retiramos|sacamos)\b(?! (?:(?:foto)?copias?|cita)\b| (?:un[ao]?s?|el|la|los|las|mis?|otr[ao])\b(?! (?:\d|dinero|plata|efectivo|billetes?|pesos|millon|sueldo|salario|quincena|mesada|prima|ahorros)))|\b(?:retiraste|sacaste)\b|^(?!.*\b(?:comision|cobro|costo)\b)(?:(?=.*\bretiro\b).*\b(?:cajero|atm|corresponsal)\b|.*(?<!\bel )\bretiro (?:de |en |por )?(?:efectivo|\d+ (?:mil|millon\w*|\d{3}))\b)/;
 
 /**
  * "Saqué 100 mil del fondo": el fondo es dinero que sigue en sus cuentas, así
  * que baja el fondo y nada sale de un banco. No es el de pensiones ni el de
  * empleados. "Lo usé para el médico" dice en qué se fue: es un gasto.
  */
-const _DEL_FONDO = /^(?!.*\b(?:cajero|atm|corresponsal|pase|transferi|movi|mande|envie)\b)(?!.*\b(?:use|uso|usar)\b.*\bfondo\b.*\b(?:para|en)\b).*\b(?:saque|saco|saca|sacar|retire|retiro|retirar|tome|tomar|cogi|coger|quite|quitar|use|uso|usar)\b.*\bdel? (?:mi |el )?fondo\b(?! (?:del?\b(?! (?:mis? |las? )?emergencias?\b)|nacional|mutuo|voluntario|comun))/;
+const _DEL_FONDO = /^(?!.*\b(?:cajero|atm|corresponsal|pase|transferi|movi|mande|envie)\b)(?!.*\b(?:use|usamos|uso|usar)\b.*\bfondo\b.*\b(?:para|en)\b).*\b(?:saque|sacamos|saco|saca|sacar|retire|retiramos|retiro|retirar|tome|tomamos|tomar|cogi|cogimos|coger|quite|quitamos|quitar|use|usamos|uso|usar)\b.*\bdel? (?:mi |el )?fondo\b(?! (?:del?\b(?! (?:mis? |las? )?emergencias?\b)|nacional|mutuo|voluntario|comun))/;
 
 /** Lo que dice que va a una parte que no es un gasto, un ingreso, un fijo ni una deuda. El primero que calce. */
 const _OTRAS = [

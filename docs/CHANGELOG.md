@@ -20,6 +20,7 @@ Cierra BUG-064. SW v1082. Ficha [anotar](contexto/anotar.md).
 - "Usé 100 mil del fondo para el médico" sigue siendo un gasto: dice en qué se fue. El fondo de pensiones o de empleados no es el de Finko.
 - Con el fondo vacío lo dice y no guarda. Antes habría ofrecido "Usar todo" sobre $0.
 - "Ayer guardé 100 mil en el fondo" guarda la fecha de ayer; antes, la de hoy.
+- "Saqué la cédula" o "unas fotocopias" también pasaban por un retiro: son gastos. "Sacamos" y "retiramos" ya se entienden igual que "saqué".
 - Metas, reservas e inversiones quedan en el BUG-065: todavía no hay dónde sacar de ellas.
 
 ### chore(vercel): las copias de prueba, solo para lo que se va a mirar · 2026-12-24
