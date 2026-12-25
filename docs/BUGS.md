@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (siete abiertos: tres de anotar, dos de Inversión, uno de Análisis y uno del plan de deudas).
+> Revisado: 2026-12-24 (seis abiertos: tres de anotar, dos de Inversión y uno del plan de deudas).
 
 **Para qué sirve este archivo**
 
@@ -39,16 +39,6 @@
 ## Pendientes
 
 Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Ninguno tiene dueño: Esteban elige cuáles se hacen y en qué orden.
-
-### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : El día 2, sin gastos en el mes, Liquidez marca 0 y Control 100. Con un gasto de $2.500 pasan a 100 y 0.
-- Causa     : divide por lo gastado en el mes en curso.
-- Archivo   : `modules/dominio/analisis/logic.js`
-- Función   : `calcularScoreSalud()`
-- Líneas    : 327-400
-- Secciones : Análisis
 
 ### BUG-046 - Invertir desde una cuenta no deja fila en Movimientos
 - Estado    : pendiente

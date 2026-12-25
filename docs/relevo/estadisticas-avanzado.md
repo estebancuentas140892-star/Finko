@@ -36,7 +36,7 @@ La inversión no se repite: su rendimiento, su reparto y su comparación con la 
 
 ## 3. Reglas
 
-- **Solo meses terminados.** El mes en curso va aparte, como "va en". Así el día 2 no dice que todo mejoró (el error que hoy tiene la salud del dinero, BUG-044).
+- **Solo meses terminados.** El mes en curso va aparte, como "va en". Así el día 2 no dice que todo mejoró (el error que tenía la salud del dinero, [ADR 303](../DECISIONS/303-la-salud-se-mide-con-meses-completos.md)).
 - **Nada inventado.** Con menos de dos meses, dice cuánto falta para poder comparar. Un mes sin ingresos anotados lo dice y no cuenta como cero.
 - **Términos con su explicación en una línea** (ADR 230 D8): "Flujo de caja: lo que entró menos lo que salió".
 - Con los montos ocultos, tampoco se ven los porcentajes.

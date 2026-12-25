@@ -3,7 +3,7 @@
 > Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** `hoy-17-analisis` y `hoy-17-analisis-al-tocar` (la app de hoy con datos inventados). Es la ventana 17 del lienzo.
 > **De dónde sale:** la pestaña "Estadísticas" está aprobada en [`estadisticas-avanzado.md`](estadisticas-avanzado.md); el resto es lo que Análisis ya hace.
-> **Al pegarlo se acepta una propuesta:** la salud del dinero se mide con meses terminados, porque hoy cambia de un extremo al otro al empezar el mes (BUG-044).
+> **Ya en la app:** la salud del dinero se mide con meses completos ([ADR 303](../DECISIONS/303-la-salud-se-mide-con-meses-completos.md)).
 
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -35,7 +35,7 @@ REGLAS (súmalas a "Contexto")
 - Al tocar una categoría: sus gastos, cuánto cambió frente al mes anterior y su límite, si tiene.
 
 2. TU SITUACIÓN Y TU INFORME
-- Salud de tu dinero, de 0 a 100: qué tan bien va, qué la frena y de dónde sale (deuda, dinero disponible, control y ahorro). Se mide con meses terminados. Explica qué hacer para subirla.
+- Salud de tu dinero, de 0 a 100: qué tan bien va, qué la frena y de dónde sale (deuda, dinero disponible, control y ahorro). El dinero disponible y el control se miden con meses completos, no con el que va empezando; si todavía no hay, la parte que falta lo dice ("Falta un mes completo de gastos anotados") y no lleva nota. Explica qué hacer para subirla.
 - Lo que realmente tienes: lo que tiene menos lo que debe, con cada parte.
 - Estado de tu renta: los topes de la DIAN, cuánto lleva de cada uno y si está cerca de declarar. Es una guía, no asesoría.
 - Tu informe: un mes o un año, en PDF o en Excel, y qué trae.

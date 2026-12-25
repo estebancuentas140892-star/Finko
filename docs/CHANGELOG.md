@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(analisis): la salud de tu dinero ya no salta al empezar el mes · 2026-12-24
+
+Cierra BUG-044. SW v1079. [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md), ficha [analisis](contexto/analisis.md).
+
+- Liquidez y Control se dividían por lo gastado en el mes en curso: el día 2 pasaban de 0 a 100 con un gasto de $2.500. Ahora salen del promedio de los meses completos.
+- Quien empezó, volvió o dejó de anotar a mitad de mes no cuenta ese mes: parecería que gasta poco.
+- Lo que aún no se puede medir dice qué falta, y el puntaje sale de lo demás.
+- Dos errores del mismo cálculo: sin deudas y con las cuentas en cero, Deuda daba 0; y Control decía medir los límites, que nunca miró.
+
 ### fix(inicio): "Te faltan" cuenta el ingreso que llega antes del pago · 2026-12-24
 
 Cierra BUG-041. SW v1078. [ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md), ficha [por-resolver](contexto/por-resolver.md).
