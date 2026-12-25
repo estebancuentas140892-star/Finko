@@ -208,6 +208,27 @@ describe('entender: lo que se debe de la tarjeta no es una compra (BUG-054)', ()
     expect(uno('saqué 200 mil del cajero', UNA)).toMatchObject({ tipo: 'transferir', monto: 200000 });
   });
 
+  it('sacar dinero de un cajero no es un gasto, lo diga ella o el banco (BUG-051)', () => {
+    for (const [frase, dice] of [
+      ['retiré 200 mil del cajero de Bancolombia', { cuentaId: 'b' }], ['fui al cajero y saqué 100 mil', { cuentaId: null }],
+      ['retiro cajero 200 mil Bancolombia', { cuentaId: 'b' }], ['retiro de 200.000 de Nequi', { cuentaId: 'n' }], ['retiro en efectivo 90 mil', { cuentaId: null }], ['Nequi: Sacaste $50.000 de un cajero', { cuentaId: 'n', monto: 50000 }],
+      ['Bancolombia: Retiraste $200.000 en ALKOSTO', { cuentaId: 'b', monto: 200000 }],
+      // "En efectivo" es como lo recibió, no de dónde salió.
+      ['saqué 80 mil en efectivo', { cuentaId: null }], ['saqué 80 mil en efectivo de Bancolombia', { cuentaId: 'b' }],
+      ['ayer saqué 100 mil del cajero', { fecha: '2026-12-21' }],
+    ]) expect(uno(frase), frase).toMatchObject({ tipo: 'transferir', retiro: true, destinoId: null, nombre: 'Retiro en efectivo', ...dice });
+  });
+
+  it('si dice a dónde lo pasó, llega ahí', () => {
+    expect(uno('saqué 100 mil de Bancolombia y los pasé a Nequi')).toMatchObject({ tipo: 'transferir', retiro: false, cuentaId: 'b', destinoId: 'n' });
+  });
+
+  it('un retiro espiritual, lo que cobró el cajero y lo pagado en El Retiro son gastos', () => {
+    for (const frase of ['retiro espiritual 200 mil', 'retiro espiritual 200 mil en efectivo', 'retiro de 3 días 400 mil', 'comisión por retiro en cajero 7.200', 'pagué 50 mil en El Retiro en efectivo', 'almuerzo en El Retiro 40 mil']) {
+      expect(uno(frase).tipo, frase).toBe('gasto');
+    }
+  });
+
   it('abonar a una tarjeta que no está en Finko pregunta a cuál deuda: no baja el "Crédito"', () => {
     expect(uno('aboné 250 mil a la tarjeta de crédito', { tarjetas: [], deudas: [DEBE[1]] })).toMatchObject({ tipo: 'abono', deudaId: null });
   });

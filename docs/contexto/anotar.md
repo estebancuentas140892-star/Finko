@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: BUG-059 (2026-12-24, SW v1077).
+- **Verificado contra**: BUG-051 (2026-12-24, SW v1080).
 
 **Dónde vive**
 
@@ -46,10 +46,11 @@
 - **Pagar la tarjeta y pagar con la tarjeta** se separan en `pagoDeTarjeta()` (`dictado.js`): ella es lo que se paga, o va después de "con". Lo que sigue a "con" o "desde" (`sinConQue()`) nunca nombra la deuda, salvo que se hable de abonar o de una cuota. Qué tarjeta: `_tarjetaQuePaga()` (`apartado.js`), que nunca elige entre dos. Un banco nombra la deuda o el fijo si es a quien se le paga; con qué se paga solo desempata (`dichosPorSuNombre()`). Nu y Nubank son uno (`comoNubank()`).
 - **Deber la tarjeta** es `deudaDeTarjeta()` (`dictado.js`): "debo... de la tarjeta" no compra nada, y el valor de una que apenas aprobaron es su cupo. Un banco dicho a secas es la cuenta; la tarjeta pide "la", "tarjeta" o cuotas (`tarjetaDelDictado()`).
 - **El mensaje de que se pagó la tarjeta** trae `pagaTarjeta` (`mensajes.js`): va "a" o "de" la tarjeta; lo comprado va "con" ella. En `anotar.js`, lo comprado con tarjeta de crédito nunca toma la cuenta del banco que escribe.
+- **Sacar dinero del cajero** es `_RETIRO` (`entender.js`) o `retiro` en el mensaje (`mensajes.js`). Viaja como `retiro` hasta `_completar()` (`mano.js`), que pone de qué banco salió y Efectivo como destino, y lo borra. "Retiro" solo no basta: hay retiros espirituales y un pueblo que se llama así.
 - Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos. `_enPesos()` lo calcula en `a.enMoneda`; antes de copiar `a` al estado, `_sinEstimado()`, o el estimado pasa por lo que cobraron.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; llenar las cuotas de una deuda desde su papel; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco. 2026-12-24 MANO.5: el + solo registra. 2026-12-24 BUG-058: Nu y Nubank son uno. 2026-12-24 BUG-059: con qué se paga no nombra un fijo.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco. 2026-12-24 MANO.5: el + solo registra. 2026-12-24 BUG-058: Nu y Nubank son uno. 2026-12-24 BUG-059: con qué se paga no nombra un fijo. 2026-12-24 BUG-051: el retiro llega a Efectivo.

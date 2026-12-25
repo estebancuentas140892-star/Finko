@@ -12,6 +12,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### chore(vercel): las copias de prueba, solo para lo que se va a mirar · 2026-12-24
+
+La app no cambia. Reglas en [METODO](METODO.md), sección 8, y [OPERACION](OPERACION.md), runbook 3.
+
+- Vercel publica 100 veces al día y 92 de las últimas 100 eran copias de prueba de las ramas: el PR 138 se unió y no salió hasta un segundo intento.
+- Una rama ya no crea copia al subir. Se pide agregando su nombre en `vercel.json`.
+- Se descartó `ignoreCommand`: una publicación cancelada también gasta cupo.
+
+### fix(anotar): el retiro del cajero llega a Efectivo y no es un gasto · 2026-12-24
+
+Cierra BUG-051. SW v1080. Cumple el [ADR 171](DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D3 en lo que se cuenta con el +. Fichas [anotar](contexto/anotar.md) y [documentos](contexto/documentos.md).
+
+- "Retiré 200 mil del cajero" solo llegaba a Efectivo desde Inicio. En las demás secciones el formulario perdía ese dato y tomaba la primera cuenta distinta: el dinero aparecía en Nequi.
+- El mensaje del banco de un retiro ("Retiraste $200.000") quedaba como gasto: el dinero se contaba dos veces al gastar ese efectivo. En el computador abre "Retirar efectivo".
+- Un retiro nunca sale de Efectivo, aunque sea lo que más se usa. Si no se sabe de qué banco salió, se pregunta.
+- "Ayer saqué 100 mil" ya guarda la fecha de ayer; antes, la de hoy.
+- "Compraste en CC El Retiro" es una compra: el nombre del lugar no la vuelve un retiro.
+- La otra mitad del BUG-051, la cuenta de un fijo en Distribuir, queda en el BUG-063: cambiarla toca el ADR 018. Nuevo: BUG-064.
+
 ### fix(analisis): la salud de tu dinero ya no salta al empezar el mes · 2026-12-24
 
 Cierra BUG-044. SW v1079. [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md), ficha [analisis](contexto/analisis.md).

@@ -101,6 +101,16 @@ describe('interpretarMensaje(): lo que sale', () => {
     const i = leer('Bancolombia: Retiraste $200.000 en cajero de tu cuenta *1234 el 17/12/2026.');
     expect(i.tipo).toBe('comprobante');
     expect(i.concepto.valor).toBe('Retiro de efectivo');
+    expect(i.retiro).toBe(true);
+    for (const otro of ['Nequi: Sacaste $50.000 de un cajero', 'Bancolombia le informa retiro por $200.000 en CAJERO ATM']) {
+      expect(leer(otro), otro).toMatchObject({ retiro: true, sentido: 'sale' });
+    }
+  });
+
+  it('una compra en El Retiro es una compra', () => {
+    for (const texto of ['Bancolombia: Compraste $85.000 en CC EL RETIRO con tu T.Deb *1234', 'Pagaste $30.000 en PANADERIA EL RETIRO', 'Transferiste $20.000 a EL RETIRO SAS']) {
+      expect(leer(texto), texto).not.toHaveProperty('retiro');
+    }
   });
 });
 
@@ -230,6 +240,16 @@ describe('la hoja: pegar y el resultado del mensaje', () => {
     expect(d.querySelector('[data-target-action="nuevo-ingreso-puntual"]')).toBeNull();
     expect(d.querySelector('.escaner__total-valor').textContent).toBe('$45.900');
     expect(d.querySelector('details').open).toBe(false);
+  });
+
+  it('si fue un retiro: solo "Anotar como retiro", con su cuenta y su fecha (BUG-051)', () => {
+    const texto = 'Bancolombia: Retiraste $200.000 en cajero de tu cuenta *1234 el 17/12/2026.';
+    const interpretacion = leer(texto);
+    const propuesta = { ...propuestaDeGasto(interpretacion, HOY), cuentaId: 'b' };
+    const d = div(htmlResultadoMensaje({ texto, interpretacion, propuesta, deudas: 1, fijos: 1 }));
+    expect(d.querySelector('[data-target-action="abrir-retiro"]').dataset).toMatchObject({ monto: '200000', fecha: '2026-12-17', origenId: 'b' });
+    expect(d.querySelector('[data-target-action="nuevo-gasto"]')).toBeNull();
+    expect(d.querySelector('[data-action="escanear-elegir-fijo"], [data-action="escanear-elegir-deuda"]')).toBeNull();
   });
 
   it('si entró dinero: solo "Anotar como ingreso"', () => {

@@ -783,9 +783,12 @@ async function _leerMensaje(texto) {
       cuentaId: deCredito ? (datos.esTarjeta(suTarjeta) ? suTarjeta : null) : p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
+    // Un retiro no es un gasto: el dinero sigue siendo suyo, en Efectivo (BUG-051). De un banco que no está en Finko, se pregunta de cuál salió.
+    const retiro = interpretacion.retiro && propuesta && !pago?.fijoId;
+    if (retiro) _e.base = { tipo: 'transferir', retiro, nombre: 'Retiro en efectivo', monto: p.monto, fecha: p.fecha ?? hoy(), cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (interpretacion.banco ? '' : null) };
     // Lo comprado con la tarjeta de crédito no la paga: es un gasto.
     const tarjeta = interpretacion.pagaTarjeta;
-    if (propuesta && !_e.tipo && interpretacion.medioPago?.valor !== 'tarjeta-credito') _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? (tarjeta ? null : cuentaDicha(limpio, _cuentas())) }, { pagado: true, tarjeta }) ?? _e.base;
+    if (propuesta && !retiro && !_e.tipo && interpretacion.medioPago?.valor !== 'tarjeta-credito') _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? (tarjeta ? null : cuentaDicha(limpio, _cuentas())) }, { pagado: true, tarjeta }) ?? _e.base;
   }
   _pintar({ decir: 'ya', arriba: true });
 }
