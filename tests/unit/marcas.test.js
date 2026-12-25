@@ -406,3 +406,30 @@ describe('un servicio por su nombre corto o mal escrito (ADR 291)', () => {
     expect(todos.filter(a => normalizarAlias(a) !== a)).toEqual([]);
   });
 });
+
+// ── ADR 311: los logos, parejos y con brillo ─────────────────────
+
+describe('el cuadro de una marca en el teléfono (ADR 311)', () => {
+  const conLogo = [...MARCAS, ...BANCOS_CO].filter(m => m.simbolo?.startsWith('b-'));
+
+  it('el dibujo no trae fondo: el color lo pone el cuadro', () => {
+    const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+    for (const { simbolo } of conLogo) {
+      const dibujo = indexHtml.match(new RegExp(`<symbol id="${simbolo}"[^>]*>(.*?)</symbol>`, 's'))?.[1] ?? '';
+      expect(dibujo, simbolo).toMatch(/<(path|circle|polygon)/);
+      expect(dibujo, simbolo).not.toMatch(/<rect[^>]*width="24"[^>]*height="24"/);
+    }
+  });
+
+  it('cada logo lleva su medida; el que es cuadrado, la de siempre', () => {
+    const medida = id => tejaMarca(conLogo.find(m => m.id === id)).match(/--fk-logo-escala:([\d.]+)/)?.[1];
+    expect(medida('netflix')).toBe('0.74');
+    expect(medida('Bancolombia')).toBe('0.84');
+    expect(medida('spotify')).toBeUndefined();
+  });
+
+  it('uno blanco y uno casi negro llevan su propia luz', () => {
+    expect(tejaMarca(conLogo.find(m => m.id === 'deezer'))).toContain('bank-avatar--claro');
+    expect(tejaMarca(conLogo.find(m => m.id === 'uber'))).toContain('bank-avatar--oscuro');
+  });
+});

@@ -211,9 +211,24 @@
   body:not(.kid) .hero-inicio__cuenta > .bank-avatar { border-radius: var(--forma-logo, 32%); }
   :is(.ini-icono, .ano-logo, .dia-logo, .logo-marca) > .bank-avatar:first-child { border-radius: inherit; }
   /* Un fondo blanco se pierde en el tema claro, y uno negro, en el oscuro. */
-  body:not(.kid) .bank-avatar { border-color: transparent; }
-  body:not(.kid) .bank-avatar--claro { border-color: var(--fk-logo-claro); }
-  body:not(.kid) .bank-avatar--oscuro { border-color: var(--fk-logo-oscuro); }
+  /* El cuadro de una marca (ADR 311): su color de claro a oscuro, el dibujo blanco
+     plateado y un borde con brillo. El dibujo y los colores de la marca no cambian. */
+  body:not(.kid) .bank-avatar { --fk-logo-plata: url("#barra-plata"); position: relative; overflow: hidden; isolation: isolate; border: 0; box-shadow: var(--fk-logo-sombra); }
+  body:not(.kid) .bank-avatar::before,
+  body:not(.kid) .bank-avatar::after { position: absolute; inset: 0; border-radius: inherit; content: ''; pointer-events: none; }
+  body:not(.kid) .bank-avatar::before { z-index: -1; background: linear-gradient(145deg, var(--fk-logo-luz), var(--fk-logo-medio) 46%, var(--fk-logo-hondo)); }
+  body:not(.kid) .bank-avatar::after { background: radial-gradient(120% 90% at 20% 0, var(--fk-logo-brillo), transparent 55%); box-shadow: inset 0 1.5px 0 var(--fk-logo-filo), inset 0 -1px 0 var(--fk-logo-pie), inset 0 0 0 1px var(--fk-logo-borde); }
+  body:not(.kid) .bank-avatar--claro { --fk-logo-plata: initial; }
+  body:not(.kid) .bank-avatar--claro::before { background: linear-gradient(145deg, transparent 40%, var(--fk-logo-gris)); }
+  body:not(.kid) .bank-avatar--claro::after { background: none; box-shadow: inset 0 0 0 1px var(--fk-logo-claro); }
+  body:not(.kid) .bank-avatar--oscuro { --fk-logo-medio: var(--fk-logo-oscuro); }
+  body:not(.kid) .dia-logo > .bank-avatar:nth-child(2) { position: absolute; box-shadow: 0 0 0 2px var(--fk-pz-neutra); }
+  /* En una lista el cuadro es pequeño: media sombra, y ninguna en el dibujo, que con treinta renglones pesa. */
+  :is(.logo-marca, .dia-logo, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
+  .ini-icono > .bank-avatar > .bank-avatar__glifo { filter: drop-shadow(0 1.2px 1px var(--fk-logo-relieve)); }
+  body:not(.kid) .bank-avatar__glifo--logo { scale: var(--fk-logo-escala, 0.79); }
+  symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
+  symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 
   /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
      cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.8, los logos parejos y con brillo · 2026-12-25
+
+SW v1088. [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
+
+- Los 53 logos de empresas y bancos ocupan lo mismo y ninguno toca las esquinas.
+- Su cuadro va del color claro al oscuro de la marca, con borde brillante, y lo blanco del dibujo es plateado. Los colores de cada marca no cambian.
+- El archivo de un logo ya no trae fondo: el color lo pone el cuadro.
+
 ### feat(gastos): DIA.2, Día a día con el estilo nuevo · 2026-12-25
 
 SW v1088. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
@@ -400,7 +408,6 @@ Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECI
 - Los pagos que faltan del mes pasan a la fila "Calendario", con lo que queda libre. "Pagar los N" ahora es "Marcar varios pagos juntos", dentro de "Ver todos".
 - "Ahora no" deja un dato que falta o un límite pasado para el mes siguiente.
 - Salen de las secciones los avisos que ya están en Inicio: señales de las pestañas de Gastos, franja de Límites, gasto repetido, necesidad o deseo y el interés que falta. Los que no tienen lugar en Inicio se quedan.
-- Retirados con su CSS: `#modal-avisos-hoy`, "También necesita tu atención", la lista del mes y Tino en la hamaca.
 - Los indicadores de Avanzado achican la cifra en vez de partirla (a 320 px).
 
 ### feat(deudas): DEU.3, por cuál deuda empezar y cuánto baja cada pago · 2026-12-22
@@ -670,9 +677,7 @@ Sin ADR (aplica el 224 y el 246); ficha [`contexto/configuracion.md`](contexto/c
 - Día a día suma Tecnología (recargas = necesidad, apps = deseo) y subcategorías que caían en Otros: cigarrillo, SOAT, terapias, uniformes, pipeta, lavandería, cosas del bebé.
 - Fijos suma Transporte escolar, Parqueadero, Ayuda a la familia y Donaciones; Donaciones es no esencial (Estilo de vida).
 - Deudas suma Negocio y "Jefe o empresa". La natillera sale de Deudas (la deuda que ya la tiene la conserva) y entra a Metas como ahorro.
-- Lo dicho reconoce las palabras nuevas (`_CATEGORIA_POR_PALABRA`, `_SUB_POR_PALABRA`, `_FIJO_POR_PALABRA`, `_RELACION`).
 - Migración v61: una propia con el nombre de una nueva se une a la de Finko (`CATEGORIAS_NUEVAS_V61`).
-- Tests: 10 unitarios nuevos (`categorias-nuevas`), 8 ajustados; 2 E2E ajustados (textos de deuda).
 
 ### feat(gastos): lo que sirve de la factura (hora, pagaste con, factura y NIT) · 2026-12-21
 
@@ -706,7 +711,6 @@ Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017. El inicio de
 - Con un aviso (ya lo anotaste, cuotas sin tarjeta) también se va directo a la factura, con el aviso en la franja.
 - Cambiar de apartado desde la franja cierra esa factura y abre la otra. Cerrar la hoja de la voz suelta lo dicho (`_cancelar`): la franja guarda su copia.
 - Factura del gasto (D3): cambiar el valor desde ella ya no vuelve a preguntar la categoría ni en qué fue (`corrige` en `gastos/telefono.js`).
-- Tests: 1 unitario reescrito (`apartado.test.js`), 3 E2E reescritos y 1 nuevo (`dictado.test.js`, `dictado-apartados.test.js`).
 
 ### style(documentos): textos más cortos en la hoja de contarle a Finko · 2026-12-21
 

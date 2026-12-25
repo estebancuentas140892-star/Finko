@@ -178,6 +178,19 @@ const _BORDE = [
 ];
 
 /**
+ * Cuánto se achica cada logo en el teléfono para que todos ocupen lo mismo (ADR 311):
+ * el dibujo cabe en 12,6 por 12,6 de los 24 del cuadro, sin pasar de 17,4 de ancho ni
+ * de 13 de alto. Lo que no está acá va en 0,79, la de un logo cuadrado.
+ */
+const _ESCALA = {
+  'b-applemusic': 0.7, 'b-netflix': 0.74, 'b-banco-occidente': 0.74, 'b-mcafee': 0.76, 'b-platzi': 0.77,
+  'b-movistar': 0.82, 'b-deezer': 0.82, 'b-crunchyroll': 0.82, 'b-amazonmusic': 0.82, 'b-directv': 0.84, 'b-bancolombia': 0.84,
+  'b-disneyplus': 0.85, 'b-winfutbol': 0.87, 'b-bbva': 0.87, 'b-claro': 0.87, 'b-movilexito': 0.87, 'b-starlink': 0.87, 'b-uber': 0.87,
+  'b-epm': 0.87, 'b-appletv': 0.87, 'b-nubank': 0.87, 'b-vix': 0.87, 'b-duolingo': 0.87, 'b-icloud': 0.91, 'b-lulo-bank': 0.92,
+  'b-microsoft365': 0.93, 'b-youtube': 0.97,
+};
+
+/**
  * Devuelve el HTML de la teja de marca (ADR 025 D1): el glifo oficial del
  * sprite si la entrada tiene `simbolo`, o sus iniciales como fallback,
  * siempre sobre el color de la marca. Con entrada null devuelve la teja
@@ -194,12 +207,12 @@ export function tejaMarca(marca) {
   const texto = marca?.texto ?? '#ffffff';
 
   // BR.7: un logo de marca (`b-*`) llena la teja: su retícula de 24 es la
-  // teja, y el logo ya viene medido para pesar lo mismo que los demás (README
-  // de assets/svg, sección 6). Un ícono de Finko
-  // (`i-*`, ej. Efectivo) conserva su margen.
+  // teja (README de assets/svg, sección 6). En el teléfono se achica según su
+  // forma. Un ícono de Finko (`i-*`, ej. Efectivo) conserva su margen.
   const esLogo = marca?.simbolo?.startsWith('b-');
+  const escala = _ESCALA[marca?.simbolo] ? ` style="--fk-logo-escala:${_ESCALA[marca.simbolo]}"` : '';
   const contenido = marca?.simbolo
-    ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"><use href="#${marca.simbolo}"/></svg>`
+    ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"${escala}><use href="#${marca.simbolo}"/></svg>`
     : (marca?.iniciales ?? '?');
 
   const borde = _BORDE.find(([, hay]) => hay(color))?.[0] ?? '';

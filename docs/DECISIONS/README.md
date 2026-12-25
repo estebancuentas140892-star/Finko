@@ -33,7 +33,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 022 | [Vitrina de logros: card en Ajustes, no sección propia](022-vitrina-de-logros-en-ajustes.md) | Superada |
 | 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente (en el teléfono, los apartados llevan su sello en Inicio: 309) |
 | 024 | [Reorganización de la navegación móvil: botón "Registrar" central y hub "Ahorros"](024-reorganizacion-navegacion-movil.md) | Superada |
-| 025 | [Logotipos oficiales de marca y tejas unificadas](025-logotipos-de-marca-y-tejas.md) | Vigente |
+| 025 | [Logotipos oficiales de marca y tejas unificadas](025-logotipos-de-marca-y-tejas.md) | Vigente (en el teléfono, el 311 cambia D5) |
 | 026 | [Biblioteca oficial de recursos gráficos (assets/svg/ como fuente de verdad)](026-biblioteca-de-recursos-graficos.md) | Vigente |
 | 027 | [Logos de marca a color como excepción al monocromo (`data-fullcolor`)](027-logos-de-marca-a-color-excepcion-monocromo.md) | Vigente |
 | 028 | [Inicio como centro de control financiero (arquitectura de información)](028-inicio-centro-de-control.md) | Vigente |
@@ -309,3 +309,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
 | 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |
 | 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3) |
+| 311 | [Los logos, parejos, centrados y con brillo](311-los-logos-parejos-y-con-brillo.md) | Vigente (en el teléfono cambia el 025 D5 y extiende el 304 D5 a todas las marcas) |
