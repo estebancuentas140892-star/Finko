@@ -15,6 +15,7 @@ import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
+import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
@@ -241,7 +242,7 @@ export function htmlTarjetaDeOtro(a) {
 
 /** Varios gastos de una sola vez. */
 export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
-  const de = a => cuentas.find(c => c.id === a.cuentaId)?.nombre ?? tarjetas.find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion ?? '';
+  const de = a => cuentas.find(c => c.id === a.cuentaId)?.nombre ?? tarjetas.find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion ?? (faltaLaTarjeta(a) ? 'Falta la tarjeta' : '');
   const total = lista.reduce((s, a) => s + (a.monto || 0), 0);
   return `
   <ul class="ano-lista juntas" role="list" data-parte="gast">${lista.map((a, i) => `

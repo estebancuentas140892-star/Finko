@@ -1339,6 +1339,9 @@ export const CATEGORIAS_DEUDA = [
  */
 export const TARJETA_PREFIJO = 'tc:';
 
+/** Lo que se pide cuando se dijo "con tarjeta de crédito" y hay varias (BUG-057): en la hoja del + y en el computador. */
+export const CON_CUAL_TARJETA = 'Tienes varias tarjetas. Elige con cuál pagaste.';
+
 /**
  * A cuántas cuotas se difiere una compra con la tarjeta (MC.16d). Los chips
  * del gasto (columna y teléfono) y lo dicho a Finko (ADR 244) leen la misma

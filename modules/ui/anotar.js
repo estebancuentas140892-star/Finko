@@ -21,7 +21,7 @@
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { TARJETA_PREFIJO } from '../core/constants.js';
+import { CON_CUAL_TARJETA, TARJETA_PREFIJO } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { listarAdjuntos } from '../infra/adjuntos.js';
 import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
@@ -397,6 +397,7 @@ function _siSeGuarda(a, d = _contexto()) {
     return vista.htmlAviso(`${vista.diaCorto(a.fecha, d.hoyISO)} ya anotaste uno igual`, `${datos.nombreDelGasto(problema.igual)}, ${f(a.monto)}.`);
   }
   const lineas = [];
+  if (datos.faltaLaTarjeta(a)) lineas.push({ icono: 'info', html: CON_CUAL_TARJETA });
   if (!a.nombre) lineas.push({ icono: 'info', html: 'Puedes guardarlo así y ponerle nombre después.' });
   if (a.bancoNuevo && !a.cuentaDicha) lineas.push({ icono: 'info', html: `No tienes una cuenta de ${esc(a.bancoNuevo)}. ${a.cuentaId ? 'Revisa con cuál pagaste.' : ''}` });
   if (_e.leido?.lectura?.lector === 'telefono') {
@@ -773,13 +774,13 @@ async function _leerMensaje(texto) {
     const pago = propuesta || enOtra ? _pagoDeLoLeido({ empresa: empresaDicha(limpio, { documento: true }), nombre, monto: p.monto, dePago }) : null;
     // Lo comprado con la tarjeta de crédito no sale de una cuenta (BUG-056).
     const deCredito = !pago && interpretacion.medioPago?.valor === 'tarjeta-credito';
-    const suTarjeta = deCredito ? _entender(`Compra con la tarjeta de crédito ${interpretacion.banco?.valor ?? ''}`).lista[0]?.cuentaId : null;
+    const { cuentaId: suTarjeta = null, conCual } = (deCredito && _entender(`Compra con la tarjeta de crédito ${interpretacion.banco?.valor ?? ''}`).lista[0]) || {};
     _e.base = {
       ...pago, marca: pago?.marca ?? null,
       tipo: pago ? 'pago-fijo' : propuesta || enOtra ? 'gasto' : 'ingreso', monto: p.monto,
       ...(enOtra ? { moneda: interpretacion.moneda, montoOriginal: monedaDicha(limpio)?.valor ?? interpretacion.total.valor } : {}), nombre, fecha: p.fecha ?? hoy(), categoria,
       ...datos.detalleDe(p.nota, categoria),
-      ...(datos.esTarjeta(suTarjeta) ? { cuotas: 1 } : {}),
+      ...(datos.esTarjeta(suTarjeta) ? { cuotas: 1 } : conCual ? { conCual } : {}),
       cuentaId: deCredito ? (datos.esTarjeta(suTarjeta) ? suTarjeta : null) : p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
@@ -1035,7 +1036,11 @@ function _poner(campo, valor) {
   _cerrarHoja();
   if (_e.extracto) { _e.extracto.cuentaId = valor; _pintar(); _enfocar(hoja); return; }
   if (campo === 'tipo') { _ponerTipo(valor); _enfocar('parte'); return; }
-  if (campo === 'cuentaId') _corregir({ cuentaId: valor, bancoNuevo: null, cuentaDicha: true, cuotas: datos.esTarjeta(valor) ? 1 : null });
+  if (campo === 'cuentaId') {
+    // "A 6 cuotas" se dijo antes de saber con cuál.
+    const { conCual, cuotas } = _actual() ?? {};
+    _corregir({ cuentaId: valor, bancoNuevo: null, cuentaDicha: true, cuotas: datos.esTarjeta(valor) ? (conCual && cuotas) || 1 : null });
+  }
   else if (campo === 'bancoNuevo') _corregir({ bancoNuevo: valor });
   else if (campo === 'categoria') _corregir({ categoria: valor, ...datos.detalleDe(_actual()?.nombre, valor) });
   else if (campo === 'personaId') _corregir({ personaId: null });
@@ -1138,6 +1143,7 @@ const _dichos = () => ({ hoyISO: hoy(), nivel: nivelActual(), plata: n => (monto
 const _loAnotado = (a, queda) => [`${a.nombre ? `${a.nombre}, ` : ''}${f(a.monto)}`, ...queda.map(_enTexto)];
 
 function _guardarGasto(a) {
+  if (datos.faltaLaTarjeta(a)) { _abrirHoja('cuenta'); announce(CON_CUAL_TARJETA, 'assertive'); return; }
   const adjuntoId = _e.adjunto ? guardarConElGasto(_e.adjunto) : null;
   const cambio = _e.cambio && _e.leido?.propuesta?.cambio ? { monto: _e.leido.propuesta.cambio, origenId: a.cuentaId, nota: `Cambio de ${a.nombre || 'una compra'}`, intro: 'Pasa el cambio a la cuenta donde quedó.' } : null;
   const queda = a.partes ? [] : lineasDeComoQueda({ tipo: 'gasto', monto: a.monto, cuentaId: a.cuentaId }, S, _dichos());
@@ -1206,6 +1212,12 @@ function _guardarVarios(lista) {
   if (sinValor >= 0) {
     _overlay().querySelector(`[data-action="anotar-abrir-uno"][data-n="${sinValor}"]`)?.focus();
     announce(`Falta cuánto fue ${lista[sinValor].nombre} en pesos.`, 'assertive');
+    return;
+  }
+  const sinTarjeta = lista.findIndex(datos.faltaLaTarjeta);
+  if (sinTarjeta >= 0) {
+    _overlay().querySelector(`[data-action="anotar-abrir-uno"][data-n="${sinTarjeta}"]`)?.click();
+    announce(CON_CUAL_TARJETA, 'assertive');
     return;
   }
   const falta = datos.noAlcanzaParaVarios(lista, _cuentas());

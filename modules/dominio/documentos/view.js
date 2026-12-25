@@ -28,6 +28,7 @@
  * HTML puro: lo pinta y lo conecta `index.js`.
  */
 
+import { CON_CUAL_TARJETA } from '../../core/constants.js';
 import { esc, f, fechaLegible, fechaLocalISO } from '../../infra/utils.js';
 import { miles } from '../../infra/miles.js';
 import { icon } from '../../infra/icons.js';
@@ -540,6 +541,7 @@ function _datosDelRecibo(p) {
     p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
     p.nota ? `data-nota="${esc(p.nota)}"` : '',
     p.cuentaId ? `data-cuenta-id="${esc(p.cuentaId)}"` : '',
+    p.conCual ? 'data-con-cual' : '',
     p.cuotas > 1 ? `data-cuotas="${esc(String(p.cuotas))}"` : '',
   ].filter(Boolean).join(' ');
 }
@@ -1481,7 +1483,7 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
       ? (propuesta.tarjetas > 0
         ? 'Elige con qué tarjeta pagaste y Finko pone las cuotas.'
         : 'Para llevar las cuotas, registra tu tarjeta de crédito en Deudas con su cupo.')
-      : '',
+      : propuesta?.conCual ? CON_CUAL_TARJETA : '',
   ].filter(Boolean);
   const aviso = avisos.length ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${a}</li>`).join('')}</ul>` : '';
   const lista = hallado ? (otros.length ? otros : _otrosSinAnalisis(elegido, { fijos, deudas })) : [];
