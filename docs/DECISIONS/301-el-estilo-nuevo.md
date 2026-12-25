@@ -33,9 +33,10 @@ Regla del usuario (2026-12-24): si todas las puntas miran al mismo lado, pierde 
 - **Los íconos de una lista también son una figura,** según cuántos hay. El primero lleva la forma del logo y el último, su espejo. Con tres, el del centro es una hoja de lado. Con cuatro, los dos del medio son gotas con la punta hacia el de arriba y hacia el de abajo. Con cinco o más, entre las dos gotas van cuadros de cuatro esquinas iguales. Las medidas: [`estilo/`](../relevo/estilo/README.md).
 - **Uno solo** va redondo hacia la tarjeta, y debajo del último queda el mismo espacio que a su izquierda: ninguna punta queda contra una esquina redonda.
 - Se voltea el cuadro de color, nunca el dibujo. Los logos de empresas llevan las cuatro esquinas iguales y no cuentan. En una cuadrícula, los íconos van como un tablero de ajedrez.
+- **Las casillas de marcar siguen la misma tabla,** según cuántas hay, y en espejo si van a la derecha (regla del usuario, 2026-12-24). Miden 28 px, con el mismo borde y el mismo ✓. En "Pagos pendientes" y en los filtros de Movimientos, que esperan su dibujo, cambia la forma y no el tamaño.
 - Los botones siguen redondos.
 
-**Cómo se dice en el código:** el contenedor lleva `juntas` (una debajo de otra), `juntas-en-dos` (dos columnas), `alternan` (una lista sin fichas) o `alternan-sueltos` (varias en un renglón, cada una de su ancho). La cuenta está en un solo sitio, la sección 1b de `aspecto.css`, y ninguna ficha escribe su propia medida.
+**Cómo se dice en el código:** el contenedor lleva `juntas` (una debajo de otra), `juntas-en-dos` (dos columnas), `alternan` (una lista sin fichas) o `alternan-sueltos` (varias en un renglón, cada una de su ancho). Una lista que se marca lleva `casillas`, y cada cuadro, `casilla` (a la derecha, también `casilla--derecha`). La cuenta está en un solo sitio, la sección 1b de `aspecto.css`, y ninguna ficha escribe su propia medida.
 
 ### D3. Lo que acompaña al dinero va con el dinero
 
@@ -97,6 +98,8 @@ Lo que sale después de "Ya la pagué" es una tarjeta: qué se pagó, cómo qued
 | Deslizar Inicio, por cuadro | 1,3 | 1,1 |
 
 Queda igual para quien la usa: lo que sube son unas centésimas. Las esquinas que dependen del lugar cuestan cerca de un 5 % de la cuenta de estilos.
+
+La última prueba encontró que escoger la categoría de un gasto había pasado de 45 a 300 ms: las reglas que cuentan los íconos se comparaban con toda la página. Ahora empiezan por la lista y toma 50.
 
 ## Alternativas descartadas
 

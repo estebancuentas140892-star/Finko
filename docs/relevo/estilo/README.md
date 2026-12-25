@@ -27,6 +27,7 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 
 - Si un renglón entra o sale, las formas se acomodan de nuevo. Se voltea el cuadro, no el dibujo.
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
+- **Las casillas de marcar siguen la misma tabla** (regla del usuario, 2026-12-24), medida sobre su tamaño. Si van a la derecha, en espejo: su lado redondo mira la esquina de la tarjeta.
 - Los logos de bancos y empresas, y el de Efectivo, no cambian. En una cuadrícula, como un tablero de ajedrez.
 
 ## Las casillas de "¿Dónde tienes tu dinero?"

@@ -17,7 +17,7 @@ import { CLASES, CON_MAS_DATOS, CON_OTRA_MONEDA, DE_SIEMPRE, FORMULARIOS, GRUPOS
 
 const _icono = tipo => `<span class="parte-icono" aria-hidden="true">${icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
 const _LO_TUYO = { transferir: 'lo que pasaste', presto: 'lo que te deben', 'me-pagaron': 'lo que te pagaron' };
-const _listo = `<span class="mano-listo" aria-hidden="true">${icon('check')}</span>`;
+const _listo = `<span class="mano-listo casilla casilla--derecha" aria-hidden="true">${icon('check')}</span>`;
 const _datos = con => Object.entries(con).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
 
 // ── ELEGIR QUÉ ES ────────────────────────────────────────────────
