@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio, Gastos y Movimientos en todos los teléfonos
 
-> Revisado: 2026-12-22 (TXT.1).
+> Revisado: 2026-12-25 (casos al límite).
 
 > Cómo se adaptan las pantallas del teléfono al ancho, al alto y a la letra del sistema (iniciativa TEL.1, [ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)). Transversal a Inicio, Gastos y Movimientos: cada sección sigue en su ficha ([`inicio.md`](inicio.md), [`gastos.md`](gastos.md), [`movimientos.md`](movimientos.md)); acá van las reglas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -61,6 +61,31 @@
 **Cambios pendientes**
 - Confirmar en el Redmi al 115 % que la letra del sistema llega a 1 rem con `text-scale` (D1).
 - Un recorrido con TalkBack y con un iPhone instalado (la isla y el indicador de verdad).
+
+---
+
+## Casos al límite
+
+- **Objetivo**          : que nada se corte, se monte ni empuje un botón cuando alguien pega un nombre larguísimo o escribe un valor exagerado. Vale para toda la app (regla del usuario, 2026-12-25).
+- **Estado actual**     : el lienzo la lleva desde el pedido 1f ([`fijos.md`](../relevo/fijos.md)). En la app falla en nueve secciones: BUG-066 ([`BUGS.md`](../BUGS.md)).
+- **Verificado contra** : SW v1082, 2026-12-25.
+
+**La regla**
+
+| Caso | Qué pasa |
+|---|---|
+| Nombre de la persona, hasta 60 letras (`maxlength`) | Se ve completo y baja los renglones que necesite, sin puntos ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D2) |
+| Una palabra pegada de más de 20 letras | Se parte al llegar al borde. Es la única que puede |
+| Nombre al lado de una cifra, un botón o el ojo | Nunca los tapa ni los empuja: si no caben juntos, la cifra baja a su renglón |
+| Nombre dentro de una ficha | La ficha ocupa todo el renglón y crece hacia abajo |
+| Valor de hasta 12 cifras (`DIGITOS_MAX`) | Cabe en un renglón, sin tocar el ojo ni el borde. La cifra grande se achica hasta 28 px; la de una pieza no: la pieza ocupa todo el ancho |
+| Barra o porcentaje | La barra no se sale aunque el límite se pase por mucho. Menos de 1 % dice "menos del 1 %" |
+| Lista | Vacía, con una sola cosa y con treinta |
+| Otros nombres | De una letra, con emojis y vacío ("Sin nombre"). Un valor de $0 |
+
+**Datos de prueba,** siempre los mismos: `supermercadolaeconomiadelbarriosanantoniodepaduasucursal2026`, "Mantenimiento general de la motocicleta de mi hermana mayor" y $999.999.999.999.
+
+**Cómo se prueba**: sembrar esos datos en cuentas, gastos, fijos, deudas, metas, reservas, inversiones y préstamos, y recorrer las 14 secciones en los tres niveles, a 320, 360 y 393 px. Todavía no hay una prueba automática: entra con el arreglo del BUG-066, en `tests/e2e/telefonos.test.js`.
 
 ---
 

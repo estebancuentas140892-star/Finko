@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (siete abiertos: tres de anotar, dos de Inversión, uno del plan de deudas y uno de Distribuir).
+> Revisado: 2026-12-25 (ocho abiertos: tres de anotar, dos de Inversión, uno del plan de deudas, uno de Distribuir y uno de los casos al límite).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-065`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-066`.
 
 ---
 
@@ -108,3 +108,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `otraParteDicha()`
 - Líneas    : 258-300
 - Secciones : Anotar, Ahorro. Va con el diseño nuevo de Ahorro, que dibuja cómo se saca
+
+### BUG-066 - Un valor muy grande o un nombre pegado se sale de su sitio
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : en el teléfono, con 10 cifras ($9.850.000.002) la cifra de arriba se parte en dos renglones en Mis cuentas, Metas y Calendario, y se corta en Me deben y Análisis. Con 12 también se corta en Reservas, Inversión y las piezas de Día a día. Un nombre sin espacios se sale en "Qué pagar primero" (Deudas) y en la fila de Calendario. Inicio, Fijos y Límites aguantan. Visto a 320, 360 y 393 px, en los tres niveles.
+- Causa     : esas cifras no llevan `data-cabe`, así que `cifra-que-cabe.js` no las achica; y esos dos textos no llevan `overflow-wrap: anywhere`.
+- Archivo   : `modules/dominio/tesoreria/views/cuentas.js:129`, `metas/view.js:200`, `agenda/telefono.js:125`, `apartados/view.js:145`, `inversiones/detalle.js:189`, `analisis/telefono.js:1168`, `personales/telefono.js:168`, `gastos/dia.js:89`
+- Función   : la cifra de arriba de cada sección. La regla: [`contexto/telefonos.md`](contexto/telefonos.md), "Casos al límite"
+- Líneas    : las de cada archivo
+- Secciones : Mis cuentas, Metas, Reservas, Inversión, Me deben, Calendario, Análisis, Deudas, Día a día

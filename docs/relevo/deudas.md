@@ -15,6 +15,8 @@
 4. **Al corregir una deuda,** "¿A quién le debes?" se puede cambiar. Quien guardó un fiado como almacén lo pasa a Tienda sin perder sus pagos.
 5. **La tarjeta de un almacén** (Éxito, Falabella, Alkosto) es una tarjeta de crédito: va con las tarjetas, no como Almacén ([`tarjeta-de-credito.md`](tarjeta-de-credito.md)).
 
+6. **Al límite** ([`telefonos.md`](../contexto/telefonos.md)): hoy el texto de "Qué pagar primero" se sale de la pantalla si el nombre de la deuda viene pegado.
+
 ## Cómo está hoy en la app
 
 | Lo que elige la persona | Cómo queda guardado | Qué muestra |

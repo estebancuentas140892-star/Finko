@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `themes.css`), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
+> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-25.
 
 ---
 
@@ -31,7 +31,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 2. Para quién
 
-- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
+- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco.
 - **Los tres niveles** son la misma app con distinta profundidad. El nivel no borra ni bloquea información, ni quita lo que todos saben. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
 
@@ -73,7 +73,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. [Así se ve](relevo/estilo/README.md).
 
-- **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas, con Tino y un trato cercano. Sin complicar el uso.
+- **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas. Sin complicar el uso.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y con su nombre o ícono.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
@@ -96,9 +96,9 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **El nombre de una casilla, en un renglón:** si no cabe, se acorta. Si aun así baja, su ícono no se mueve.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
 - **Los ejemplos cambian** cada vez, y son propios de su sección.
-- Ninguna palabra se parte y ninguna cifra se corta ([cómo](contexto/telefonos.md)).
+- Ninguna palabra se parte y ninguna cifra se corta, tampoco **al límite:** un nombre de 60 letras o un valor de 12 cifras ([la regla](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
-- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y textos largos y cortos.
+- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro, oscuro y al límite.
 
 ---
 
@@ -109,7 +109,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
 3. Las reglas nuevas, para "Contexto".
-4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
+4. Los casos: vacío, con mucho, al límite, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 

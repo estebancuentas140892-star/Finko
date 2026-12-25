@@ -47,7 +47,7 @@ REGLAS NUEVAS (agrégalas a "Contexto")
 Un gasto sin documentos, adjuntar una foto, el gasto con dos documentos (una foto y un PDF), uno visto en grande, quitarlo y deshacer, el PDF que pesa demasiado, el documento que no está en este teléfono y "Tus documentos" con a qué pertenece cada uno.
 
 AL TERMINAR
-- Revisa claro y oscuro, 320, 360, 393 y 430 px, letra al 130 % y nombres de archivo largos. Ninguna palabra se parte.
+- Revisa claro y oscuro, 320, 360, 393 y 430 px, letra al 130 % y nombres de archivo larguísimos: baja como los demás nombres (punto 11 de "Contexto") y el tipo de archivo siempre se ve. Ninguna otra palabra se parte.
 - Cada dato en su línea y sin punto final, máximo dos por ficha o aviso; el resto, al tocar. Una comparación, como "$186.000 de $150.000", es un solo dato.
 - Actualiza las versiones para tocar y "Contexto".
 - Dime qué decidiste, qué choca y una lista numerada con lo que cambia en las demás ventanas y lo que se repite en otra. Detente ahí. Si escribo "sigue", apruebo todo: aplícalo en cada una y borra lo anterior. No empieces otra sección.
