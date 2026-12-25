@@ -137,20 +137,46 @@
   .fijo-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
   .fijo-linea .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-text-primary); }
   .fijo-linea b { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .fijo-meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .fijo-meses li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-size: 0.9375rem; line-height: 1.3; }
-  .fijo-meses li:last-child { background: var(--fk-parte-fijos); box-shadow: none; }
-  .fijo-meses b { font-family: var(--fk-font-display); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
-  .fijo-cuotas { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 6px; }
-  .fijo-cuotas i { box-sizing: border-box; flex: 1 1 16px; max-width: 32px; height: 26px; border-radius: 10px 4px; box-shadow: inset 0 0 0 2px var(--fk-parte-fijos-fuerte); }
-  .fijo-cuotas i[data-lista] { background: var(--fk-parte-fijos-fuerte); }
-  .fijo-anio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding: 0 6px; }
-  .fijo-anio i { display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 9px 4px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-secondary); font-size: 0.875rem; font-style: normal; font-weight: var(--fk-font-bold); }
-  .fijo-anio i[data-toca] { background: var(--fk-parte-fijos-fuerte); box-shadow: none; color: var(--fk-parte-sobre); }
+  /* Las fichas llenan el renglón y van juntas las que quepan. */
+  .dia-recibo[data-parte="fijos"] .ano-ficha { flex: 1 1 auto; }
+  .dia-recibo[data-parte="fijos"] .ano-ficha > .icon:last-child:not(:first-child) { margin-left: auto; }
+  .dia-recibo[data-parte="fijos"] .ano-papel__fecha { margin: -4px 0 0; }
+  .dia-recibo[data-parte="fijos"] .ano-papel__fecha:has(+ :not(.ano-papel__fecha)) { margin-bottom: 4px; }
+  /* En Fijos, lo que va debajo del recibo: cada cosa en su tarjeta blanca. */
+  .fijo-dato { display: flex; flex-direction: column; gap: 7px; padding: 14px 16px 15px; border-radius: 24px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
+  .fijo-dato h3 { margin: 0; font: inherit; font-weight: var(--fk-font-bold); }
+  .fijo-dato p { margin: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.4; }
+  .fijo-dato .fijo-par { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; color: var(--fk-text-primary); font-size: 1rem; }
+  .fijo-par b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .fijo-par--suma { padding-top: 9px; border-top: 1px solid var(--fk-pz-borde); }
+  .fijo-vencio { display: flex; align-items: center; gap: 6px; color: var(--fk-pz-aviso-rojo) !important; font-weight: var(--fk-font-bold); }
+  .fijo-vencio .icon { --fk-icon-size: 18px; flex: none; }
+  .fijo-ultimos { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; gap: 7px 12px; margin: 0; padding: 0; list-style: none; }
+  .fijo-ultimos li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  .fijo-ultimos i { width: var(--v); height: 10px; border-radius: 5px; background: var(--fk-text-secondary); }
+  .fijo-ultimos b { grid-column: 3; font-weight: var(--fk-font-semibold); font-variant-numeric: tabular-nums; text-align: right; }
+  .fijo-ultimos li:last-child { font-weight: var(--fk-font-bold); }
+  .fijo-ultimos li:last-child i { background: var(--fk-sello-fijos); }
+  .fijo-ultimos li:last-child b { font-weight: var(--fk-font-bold); }
+  .fijo-nota { display: flex; gap: 10px; padding: 2px 8px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
+  .fijo-nota > .icon { --fk-icon-size: 20px; flex: none; margin-top: 2px; }
+  .fijo-nota p { margin: 0; padding: 0; }
+  .fijo-nota b { color: var(--fk-text-primary); }
+  .fijo-leer { width: 100%; min-height: 52px; padding-inline: 16px; box-shadow: var(--fk-pz-sombra); }
+
+  .fijo-cuotas { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 2px; }
+  .fijo-cuotas i { box-sizing: border-box; flex: 1 1 14px; height: 15px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--fk-parte-fijos-fuerte); }
+  .fijo-cuotas i:first-child { border-top-left-radius: 9px; border-bottom-left-radius: 9px; }
+  .fijo-cuotas i:last-child { border-top-right-radius: 9px; border-bottom-right-radius: 9px; }
+  .fijo-cuotas i[data-lista] { background: var(--fk-sello-fijos); box-shadow: none; }
+  .fijo-anio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-block: 2px; }
+  .fijo-anio i { display: flex; align-items: center; justify-content: center; min-height: 32px; border-radius: 5px; background: var(--fk-parte-fijos); color: var(--fk-text-primary); font-size: 0.875rem; font-style: normal; font-weight: var(--fk-font-semibold); }
+  .fijo-anio i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+  .fijo-anio i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+  .fijo-anio i[data-toca] { background: var(--fk-sello-fijos); color: var(--fk-gru-tinta); font-weight: var(--fk-font-bold); }
   .fijo-pie { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0 12px; }
   .fijo-pie .ini-hoja__enlace { gap: 8px; }
   .fijo-pie .icon { --fk-icon-size: 20px; }
-  .fijo-pie--deshacer { justify-content: flex-start; gap: 0; }
 
   /* ── PASAR A FIJOS (ADR 279) ──────────────────────────────── */
   .pasar-cambia { display: flex; flex-direction: column; gap: 8px; }
@@ -168,6 +194,27 @@
   .fijo-opciones > button[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   .fijo-opciones--dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(44px, 2.6rem), 1fr)); gap: 6px; }
   .fijo-opciones--dias > button { min-width: 0; min-height: 44px; padding: 0; text-align: center; justify-content: center; }
+  /* Las opciones de Fijos forman una sola figura, y ninguna queda sola en su
+     renglón: `data-reparto` dice cuántas van en cada uno. */
+  .fijo-figura { gap: 4px; }
+  /* Si una palabra no cabe en su parte, la toma de las otras de su renglón. */
+  .fijo-figura > button { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 var(--ancho, 21%); min-width: min-content; min-height: 48px; padding: 4px; border-radius: var(--e1, 6px) var(--e2, 6px) var(--e3, 6px) var(--e4, 6px); box-shadow: var(--fk-pz-sombra); white-space: nowrap; }
+  .fijo-figura[data-reparto="2"] > button { white-space: normal; }
+  .fijo-figura > button > span { overflow-wrap: normal; text-align: center; }
+  .fijo-figura .icon { --fk-icon-size: 18px; flex: none; stroke-width: 2.6; }
+  .fijo-figura > :first-child { --e1: 22px; }
+  .fijo-figura > :last-child { --e3: 22px; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="2-3-2"]) > button { --ancho: 45%; }
+  .fijo-figura[data-reparto="2-3-2"] > :nth-child(n + 3):nth-child(-n + 5), .fijo-figura:is([data-reparto="3"], [data-reparto="3-3"]) > button { --ancho: 28%; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="2-3-2"]) > :nth-child(2), .fijo-figura:is([data-reparto="3"], [data-reparto="3-3"]) > :nth-child(3), .fijo-figura:is([data-reparto="4"], [data-reparto="4-4-4"]) > :nth-child(4) { --e2: 22px; }
+  :is(.fijo-figura[data-reparto="2-3-2"] > :nth-child(6), .fijo-figura[data-reparto="3-3"] > :nth-child(4), .fijo-figura[data-reparto="4-4-4"] > :nth-child(9)) { --e4: 22px; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="3"], [data-reparto="4"]) > :first-child { --e4: 22px; }
+  .fijo-figura > button[aria-pressed="true"], .fijo-dias > button[aria-pressed="true"] { font-weight: var(--fk-font-bold); }
+  .fijo-figura > button[aria-pressed="true"] { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); color: var(--fk-text-primary); }
+  /* Siete columnas, como un calendario. En 320 px cada día mide 44. */
+  .fijo-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-inline: -12px; padding-block: 6px; border-radius: 24px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .fijo-dias > button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .fijo-dias > button[aria-pressed="true"] { background: var(--fk-sello-fijos); color: var(--fk-gru-tinta); }
   .fijo-resumen { margin: 0; padding: 0 4px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
   .fijo-comos { display: flex; flex-direction: column; gap: 8px; }
   .fijo-como { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 12px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
@@ -181,15 +228,14 @@
   .fijo-aviso { margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1.125rem; line-height: 1.5; }
   .fijo-barra { display: flex; gap: 4px; height: 16px; padding: 0 6px; }
   .fijo-barra i { flex: 1 1 0; min-width: 8px; border-radius: 8px 3px; background: var(--fk-pz-bien-icono); }
-  .fijo-barra i + i { background: var(--fk-pz-limite-paso); }
-  .con-mini .fijo-leer { min-height: 52px; background: var(--fk-parte-fijos); color: var(--fk-text-primary); }
+  .fijo-barra i + i { box-sizing: border-box; border: 2px dashed var(--fk-pz-bien-icono); background: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .fijo-hojita { transition: background-color 300ms ease-out; }
-    #modal-fijo .fijo-ficha { animation: dia-baja 280ms ease-out; }
+    #modal-fijo .dia-recibo { animation: dia-baja 280ms ease-out; }
     .fijo-llego { animation: fijo-llega 300ms ease-out; }
-    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button) { transition: transform var(--fk-transition-fast); }
-    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button):active { transform: scale(0.97); }
+    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button, .fijo-dias > button) { transition: transform var(--fk-transition-fast); }
+    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button, .fijo-dias > button):active { transform: scale(0.97); }
   }
 }
 @keyframes fijo-llega { from { background-color: transparent; } }

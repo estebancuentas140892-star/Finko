@@ -11,7 +11,7 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
 import { avisoDeSinTasa, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
-import { icon } from '../infra/icons.js';
+import { icon, sello } from '../infra/icons.js';
 import { marcaDePago } from '../infra/fila-pago.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { textoEnMoneda } from '../infra/monedas.js';
@@ -97,9 +97,9 @@ function _html() {
   if (en) lineas.push({ icono: 'saldo', html: `Son ${esc(textoEnMoneda(en.montoOriginal, en.moneda))} cada vez. ${en.cot ? `Hoy, cerca de <b>${esc(_plata(pesosEstimados(en)))}</b>.` : esc(avisoDeSinTasa(en.moneda))}` });
   if (!en && _p.monto !== g.monto) lineas.push({ icono: 'info', html: `${esteMes ? 'Este mes quedan' : `En ${mesDe(g.fecha)} quedan`} los <b>${esc(_plata(g.monto))}</b> que pagaste. El valor nuevo va desde ${mesDe(_proximo())}.` });
   return `
-    <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="Así quedaría en Fijos">
-      <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
-      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, marca: marcaDePago(ya, _p.nombre), fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: `<span>${icon('check')}Pagado</span>`, valor })}
+    <section class="ano-tarjeta dia-recibo" data-parte="fijos" aria-label="Así quedaría en Fijos">
+      <div class="ano-tarjeta__cabeza">${sello('fijos')}<span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
+      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, marca: marcaDePago(ya, _p.nombre), fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: 'Pagado', valor })}
       ${ya ? '' : `<div class="ano-fichas">${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoQueda(_p), _proximo()))}</span>`, { accion: 'pasar-hoja' })}</div>`}
     </section>
     <section class="pasar-cambia" aria-label="Qué cambia"><h3 class="ano-titulo">Qué cambia</h3>

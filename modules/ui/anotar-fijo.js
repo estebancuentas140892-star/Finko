@@ -385,7 +385,7 @@ export function siSeGuardaElNuevo(a, d) {
   lineas.push(..._bancoSinAnotar(a));
   if (a.monto > 0 && a.yaPago) lineas.push(..._comoQueda(a.monto, d.cuentas.find(c => c.id === cuentaId), d, a.enMoneda?.estimado));
   if (a.cuotas > 1 && a.monto > 0) lineas.push({ icono: 'check', html: `Son ${a.cuotas} cuotas de ${esc(f(a.monto))}: <b>${esc(f(a.monto * a.cuotas))}</b> en total.` });
-  lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Finko te lo recuerda antes de cada pago.' });
+  lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Lo verás en Inicio unos días antes' });
   return htmlDelValor(a, d) + htmlLineas('Si lo guardas', lineas)
     + (typeof a.yaPago === 'boolean' && !d.cadaMes ? `<label class="ano-casilla"><input type="checkbox" id="anotar-ya-pago"${a.yaPago ? ' checked' : ''} /><span>Ya pagué ${a.cuotas > 1 ? 'la primera cuota' : 'el primero'}</span></label>` : '')
     + (d.nivel === 'principiante' ? '' : enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario' }));
