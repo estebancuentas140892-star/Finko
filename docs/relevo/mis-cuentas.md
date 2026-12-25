@@ -3,6 +3,7 @@
 > Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá también se ven las tarjetas.
 > **Se pega con** `hoy-13-mis-cuentas` y `hoy-13-mis-cuentas-al-tocar` (la app de hoy con datos inventados). Es la ventana 13 del lienzo.
 > **Al pegarlo se aceptan dos propuestas:** el + de esta sección pregunta lo suyo (cuenta, ingreso o transferencia), que el [ADR 298](../DECISIONS/298-el-mas-solo-registra.md) dejó para cuando hubiera diseño; y Avanzado ve cuánto se le va en cuota de manejo y 4x1000.
+> **Al agregar una cuenta,** los bancos van con [los más usados primero](estilo/README.md#los-más-usados-primero): cinco y "8 más". Scotiabank Colpatria no sale, y quien ya la tiene la conserva.
 > **Al programar:** "Agregar cuenta" e "Ingreso fijo" salen de la sección cuando el + pida el cupo de una tarjeta y un ingreso que todavía no llega ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3, MANO.2).
 
 ```

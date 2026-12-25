@@ -22,6 +22,7 @@
 > 7. Decidido por el usuario después de aprobarla: lo vencido lleva la franja roja de Inicio y los botones, el color de Fijos ([DISENO](../DISENO.md), sección 5).
 > 8. También después de aprobarla: **los logos, con un solo aspecto** ([cómo son](estilo/README.md#parejos-centrados-y-con-brillo)): del mismo peso, centrados a la vista y con las mismas luces, en los tonos de cada marca. En el dibujo salieron al 100 % de su cuadro y casi tocaban las esquinas. El nombre va en una sola línea: el renglón se abre parejo lo que haga falta. Las tarjetas de los grupos forman una sola figura, y las listas son fichas juntas, no renglones con una línea. La imagen y el archivo de los logos ya son los nuevos. Se programa con Fijos y vale para toda la app.
 > 9. **Cada servicio, en el grupo de lo que presta** ([la tabla](estilo/README.md#en-una-cuadrícula)). Cambia el punto 4 de abajo: "Internet y TV del hogar", con DirecTV y Starlink; "Celular", con los siete operadores; "Series, películas y fútbol"; y "Domicilios y viajes", con Rappi y Uber.
+> 10. **Los más usados primero** ([la regla y el orden](estilo/README.md#los-más-usados-primero)), porque los grupos se sentían llenos. En "¿Cuál suscripción es?", Series muestra cinco y "5 más", y de Inteligencia artificial en adelante son desplegables. También reemplaza "Nube, al lado de Programas" del punto 4. "Celular" y "Internet y TV del hogar" van completos.
 
 ```
 Día a día quedó muy bien. Queda aprobada, con los arreglos de los puntos 1 y 2.

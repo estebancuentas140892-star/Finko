@@ -45,6 +45,8 @@ Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de an
 
 ![Los logos, en sus grupos](logos-de-empresas.jpg)
 
+En oscuro se ven [así](logos-de-empresas-oscuro.jpg).
+
 ![Completo y sencillo](logos-aspecto-moderno.jpg)
 
 - **Una receta para todos:** dos luces arriba, más color a la derecha y sombra abajo, en los tonos de cada marca. Es igual en claro y en oscuro. La receta y los tonos están en [`logos-de-empresas.txt`](logos-de-empresas.txt) y [`logos-de-bancos.txt`](logos-de-bancos.txt).
@@ -95,26 +97,61 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 | Un grupo de uno | las cuatro suaves |
 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
-- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado y se reparten el ancho según sus nombres. Si no caben, uno debajo del otro.
+- **Agrupados por tipo,** cada grupo en su tarjeta, a lo ancho y con su título.
+- **Un grupo de logos de ocho o más no va completo:** [los más usados primero](#los-más-usados-primero). La tabla de arriba, de ocho en adelante, es para los íconos.
 - **Cada servicio, en el grupo de lo que presta** (aprobado el 2026-12-25). Un operador sale en los dos que presta:
 
 | Grupo | Qué lleva |
 |---|---|
 | Internet y TV del hogar | Claro, Movistar, Tigo, ETB, DirecTV y Starlink |
 | Celular | Claro, Movistar, Tigo, ETB, Móvil Éxito, Virgin Mobile y Kalley Móvil |
-| Series, películas y fútbol | Los diez de siempre, con Win+ Fútbol |
+| Series, películas y fútbol | Diez, [en su orden](#los-más-usados-primero), con Win+ Fútbol |
 | Domicilios y viajes | Rappi y Uber |
-| Bancos y billeteras | Los doce, más Mercado Pago y PayPal |
+| Bancos y billeteras | Trece, [en su orden](#los-más-usados-primero), con Mercado Pago y PayPal |
 
 - Música, Inteligencia artificial, Nube, Programas, Videojuegos, Aprender y Servicios públicos quedan igual. Apple no sale en ningún grupo: solo se reconoce al escribirla.
-- **Las tarjetas de los grupos también forman una sola figura** (aprobado el 2026-12-25), como las demás casillas: 24 por fuera, 6 por dentro y 4 entre ellas. También las que van lado a lado, como Nube y Programas. Si una queda debajo de la otra, cada una vuelve a ir a lo ancho y las puntas se acomodan.
+- **Las tarjetas de los grupos también forman una sola figura** (aprobado el 2026-12-25), como las demás casillas: 24 por fuera, 6 por dentro y 4 entre ellas.
 - **Una lista con logos son fichas juntas,** no renglones con una línea: 22 por fuera, 5 por dentro y 4 entre ellas. El cuadro de cada logo sigue la tabla de [las listas](#los-logos-también).
 - **El nombre va en una sola línea** (aprobado el 2026-12-25). Cada puesto mide 88. Si un nombre pasa de 82, su renglón se abre parejo, al nombre más largo más 16, para que los logos queden a la misma distancia: en YouTube Music y Amazon Music, 112. Los renglones del mismo grupo con igual cantidad se abren igual. Si el renglón no cabe, los puestos se cierran hasta dejar 6 entre un nombre y otro. Un nombre nunca se corta.
 - **En dos líneas, solo cuando ni así caben.** Con estos grupos no pasa en ninguno, ni en 320 px con la letra al 130 %.
 - **Los nombres más largos van juntos,** en el renglón con menos logos. En Música: Spotify, Apple Music y Deezer; debajo, YouTube Music y Amazon Music. El orden es fijo: no cambia con el teléfono ni con la letra.
-- **Cuatro bancos van con su nombre corto** en la cuadrícula (aprobado el 2026-12-25): Bogotá, Occidente, Popular y Scotiabank. Con Mercado Pago y PayPal son catorce: van 3, 4, 4 y 3, y donde no caben cuatro nombres, 3, 3, 3, 3 y 2. El nombre completo sigue sirviendo para buscarlos.
-- **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. **Hogar o celular ya se guarda:** es la categoría del gasto fijo, "Internet y TV" o "Celular", y los grupos solo cambian `_GRUPO_MARCAS`. Uber necesita el tag `transporte` en "Suscripciones", dentro de `TAGS_CATEGORIA_AGENDA`, y revisar que un viaje suelto no quede como suscripción. Los nombres cortos de los bancos están en ese mismo archivo, y ahí Scotiabank dice "Colpatria". No hay que medir los nombres en el teléfono: basta una cuadrícula centrada con `repeat(n, minmax(max-content, min(W, 100% / n)))` y 3 px a cada lado del nombre. W es 6,8em (88 con la letra de 13) y 8,6em en el renglón de YouTube Music. Las tarjetas lado a lado, en `flex` con `flex: 1 1 0` y `min-width: min-content`. Si un renglón se sale, pasa a `minmax(0, 1fr)` y sus nombres bajan. Probado en 320, 360, 393 y 430 px, y con la letra al 130 %.
+- **Tres bancos van con su nombre corto** en la cuadrícula (aprobado el 2026-12-25): Bogotá, Occidente y Popular. El nombre completo sigue sirviendo para buscarlos.
+- **"No está aquí"** va al final, en su propia ficha, con el lápiz. Hoy parece un logo más del último grupo.
+- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. **Hogar o celular ya se guarda:** es la categoría del gasto fijo, "Internet y TV" o "Celular", y los grupos solo cambian `_GRUPO_MARCAS`. Uber necesita el tag `transporte` en "Suscripciones", dentro de `TAGS_CATEGORIA_AGENDA`, y revisar que un viaje suelto no quede como suscripción. Los nombres cortos de los bancos están en ese mismo archivo. No hay que medir los nombres en el teléfono: basta una cuadrícula centrada con `repeat(n, minmax(max-content, min(W, 100% / n)))` y 3 px a cada lado del nombre. W es 6,8em (88 con la letra de 13) y 8,6em en el renglón de YouTube Music. Si un renglón se sale, pasa a `minmax(0, 1fr)` y sus nombres bajan. Probado en 320, 360, 393 y 430 px, y con la letra al 130 %.
+
+### Los más usados primero
+
+Aprobado por el usuario el 2026-12-25, porque los grupos se sentían muy llenos. En Suscripciones se ven 10 logos al entrar, en vez de 30.
+
+1. **Un grupo de ocho o más** muestra los cinco más usados y una casilla con cuántos faltan: "8 más". Van en dos renglones de tres. Hasta siete, completo: esconder uno o dos no ayuda.
+2. **Al tocarla se abre ahí mismo,** siempre de a tres por renglón, para que los cinco primeros no se muevan. "Menos", al final, los recoge. Las puntas se acomodan.
+3. **Una página con más de tres grupos** muestra abiertos los dos primeros. Los demás son desplegables: el nombre, debajo lo que traen ("Duolingo y Platzi") y la flecha. Cada uno se abre y se cierra solo.
+4. **La casilla** mide lo mismo que un logo, sigue sus puntas y va en tono neutro, con borde y sin brillo. En claro: #EAF0EA, borde #D5DFD6 y flecha #16423A. En oscuro: #26312E, #3A4743 y #CFE3DA. Lleva la flecha hacia abajo, no el +, que es de Registrar.
+5. **No dice "Más",** porque así se llama la ventana de la barra.
+6. **Un desplegable** mide 52 o más, con el nombre en 15 y lo que trae en 13, en una línea. Forma parte de la misma figura.
+7. **Al corregir algo guardado,** si su logo era de los que no se ven, ocupa el quinto puesto. En Deudas, los bancos que la persona ya tiene van primero.
+
+| Grupo | A la vista | Al abrir |
+|---|---|---|
+| Bancos y billeteras | Nequi, Daviplata, Bancolombia, Davivienda y Nu | BBVA, Bogotá, Popular, AV Villas, Occidente, Lulo Bank, PayPal y Mercado Pago |
+| Series, películas y fútbol | Netflix, Disney+, Prime Video, HBO Max y Apple TV+ | Paramount+, Crunchyroll, YouTube, Win+ Fútbol y ViX |
+
+**De dónde sale el orden:**
+
+- **Bancos, por clientes:** Nequi, 27 millones, y Bancolombia, 16 ([Semana](https://www.semana.com/economia/empresas/articulo/con-27-millones-de-usuarios-nequi-ya-supera-a-bancolombia-en-numero-de-clientes-y-se-prepara-para-operar-como-financiera-independiente/202632/), marzo de 2026); Daviplata, 19 ([Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/colombia/daviplata-suma-19-millones-de-clientes-en-colombia-y-alista-nuevas-funciones-para-el-comercio/), julio de 2025); Nu, 5 ([Rankia](https://www.rankia.co/blog/mejores-cdts/3449454-mejores-bancos-colombia), mayo de 2026). Davivienda, 25,3 (noviembre de 2026), sin aclarar cuántos son de Daviplata: va cuarto, como en "¿Dónde tienes tu dinero?".
+- **De BBVA a AV Villas,** por el ahorro de las personas ([Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/colombia/nubank-y-banco-caja-social-se-pelean-el-top-4-de-cuentas-de-ahorro-en-colombia/), junio de 2025). De los demás no hay un dato comparable. Mercado Pago cierra porque su nombre es el más largo.
+- **Series:** cuota de JustWatch en Colombia ([La República](https://www.larepublica.co/ocio/por-primera-vez-disney-empata-a-netflix-en-cuota-de-mercado-en-el-streaming-4281327), tercer trimestre de 2025, y [Agencia PI](https://www.agenciapi.co/noticia/estilo-de-vida/apple-tv-lidera-el-crecimiento-del-streaming-en-colombia), primer semestre de 2026). No mide YouTube pagado ni Win+.
+
+**Scotiabank Colpatria sale de las opciones.** [Se fue de Colombia](https://www.infobae.com/colombia/2026/04/15/importante-banco-colombiano-se-despide-del-pais-tras-casi-70-anos-asi-anuncio-su-salida-en-redes-sociales/), pasó a llamarse DAVIbank y [sus clientes pasaron a Davivienda](https://www.elcolombiano.com/negocios/clientes-davibank-pasaron-a-davivienda-integracion-novedades-MA43254080) el 1 de noviembre de 2026. Quien ya tenga esa cuenta o esa deuda la conserva, con su logo.
+
+**Falta Banco Caja Social,** cuarto en ahorro: Finko no lo tiene ni hay logo.
+
+**Al programar** (con Fijos):
+
+- La casilla y los desplegables son botones con `aria-expanded`. Al abrir, el foco se queda en su lugar; al recoger, vuelve a la casilla.
+- El orden va en un solo lugar, junto a `MARCAS` y `BANCOS_CO`, en `modules/core/constants.js`.
+- Scotiabank Colpatria conserva su registro en `BANCOS_CO`, para leer lo guardado. Solo sale de las listas donde se escoge: `OTROS_LUGARES` (`modules/ui/lugares.js`) y la entidad de una deuda (`modules/dominio/compromisos/views/formularios.js`).
+- **Se ve** en [la imagen de los logos](#parejos-centrados-y-con-brillo). Probado en 320, 360, 393 y 430 px, con la letra normal y al 130 %, en claro y en oscuro: ningún nombre se corta, baja ni se toca con otro.
 
 ## Las casillas de marcar
 
@@ -166,17 +203,17 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 | Lugar | Fondo de la casilla |
 |---|---|
 | Nu | #8F1BDE a #6C05B0 |
-| Lulo Bank | #2B3450 a #1A2032 |
-| Mercado Pago (propuesta de Claude) | #007AA5 a #005B7D |
-| PayPal (propuesta de Claude) | #0A3FB0 a #002991 |
-| Banco de Bogotá | #0A458F a #00295C |
 | BBVA | #0A20AE a #000F73 |
-| Scotiabank Colpatria | #ED111B a #D60B15, más oscuro hacia abajo |
-| Banco de Occidente | #002D70 a #0654CA |
+| Banco de Bogotá | #0A458F a #00295C |
 | Banco Popular | #176579 a #0B3F4D |
 | AV Villas | #EC1B30 a #D51226, más oscuro hacia abajo |
+| Banco de Occidente | #002D70 a #0654CA |
+| Lulo Bank | #2B3450 a #1A2032 |
+| PayPal (propuesta de Claude) | #0A3FB0 a #002991 |
+| Mercado Pago (propuesta de Claude) | #007AA5 a #005B7D |
 | Otro: escribe el nombre | ficha blanca a lo ancho, con un lápiz |
 
+- **El orden** es el de [los más usados](#los-más-usados-primero), desde el 2026-12-25. Acá van todos: "Otro lugar" ya es el que los abre. Scotiabank Colpatria salió.
 - **Todos los nombres van en blanco,** con el logo de 56 y sin cuadro. En un teléfono angosto el nombre baja de renglón.
 - **Al escoger un banco,** solo se pregunta cuánto hay. "Otro: escribe el nombre" abre lo de hoy: cómo se llama y cuánto hay.
 - **Los que ya se usaron** no salen en la hoja. "Otro lugar" se puede tocar varias veces.
