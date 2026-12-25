@@ -93,7 +93,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide 44 px o más, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
-- **El nombre de una casilla va en un renglón:** si no cabe, se acorta y se explica al tocarla. Una marca baja.
+- **El nombre de una casilla, en un renglón:** si no cabe, se acorta. Si aun así baja, su ícono no se mueve.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
 - **Los ejemplos cambian** cada vez, y son propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta ([cómo](contexto/telefonos.md)).
