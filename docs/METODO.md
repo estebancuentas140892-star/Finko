@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las dos cuentas.
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 9 KB.
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 ---
 
@@ -38,7 +38,7 @@
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Programar | Una parte pequeña a la vez, cada una completa | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
-| 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado | las seis compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las seis compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 7. Mostrar | Decirle al usuario qué cambió, cómo verlo paso a paso y qué no se alcanzó | dio el visto bueno | [CLAUDE.md](../CLAUDE.md), sección 2 |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | la otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |

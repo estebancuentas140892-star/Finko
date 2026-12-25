@@ -2,8 +2,8 @@
 
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
-> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `themes.css`), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-24. Comparado con "Contexto": 2026-12-24.
+> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos, las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
+> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
 
 ---
 
@@ -23,9 +23,9 @@
 3. Antes de cada pedido se compara "Contexto" con este archivo.
 4. Si se contradicen, decide el usuario.
 
-El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp): lo que se dibujó en otro se trae a este.
+El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
-**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
+**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Nadie inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
 ---
 
@@ -40,7 +40,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 3. Cómo se comporta
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo que se anota una vez se refleja donde corresponde.
-- **La persona no llena datos.** Finko los entiende y ella corrige lo que esté mal.
+- **La persona corrige, no llena.**
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se encuentra en máximo dos toques,** sin instrucciones ni tutoriales.
@@ -59,7 +59,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 | **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
 | **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
 
-- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades.
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay y dónde ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
@@ -78,7 +78,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos y casillas de una lista: el primero, con la forma del logo; el último, su espejo; los del medio, [según cuántos hay](relevo/estilo/README.md).
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
-- **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
+- **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
 
@@ -95,7 +95,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
-- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y textos largos y cortos.
+- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---
 
@@ -106,7 +106,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
 3. Las reglas nuevas, para "Contexto".
-4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
+4. Los casos extremos, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 

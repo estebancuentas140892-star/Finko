@@ -15,7 +15,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlPasoNombre } from '../../modules/ui/onboarding.js';
 import {
-  LUGARES, abrirLugar, cuentaDelLugar, faltaEnBorrador, guardarLugares, htmlPasoLugares, leerBorrador, quitarLugar, textoSuma,
+  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -121,6 +121,14 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('[type="submit"]').textContent).toBe('Intentar otra vez');
   });
 
+  it('"Otro lugar" abre más bancos: el que ya se usó no sale y el que falta se escribe', () => {
+    expect(div(htmlPasoLugares(VACIO)).querySelector('[data-action="lugar-otros"]').textContent.trim()).toBe('Otro lugar');
+    const d = div(htmlOtrosLugares([lugar('nu', 5)]));
+    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual(OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'));
+    expect(d.querySelector('.pu-escribir').dataset.lugar).toBe('otro');
+    expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelector('.pu-lugares')).toBeNull();
+  });
+
   it('el nombre de otro lugar se escapa', () => {
     const d = div(htmlPasoLugares({ lugares: [lugar('otro', 5, '<b>x</b>')], abierto: null }));
     expect(d.querySelector('.pu-listo__nombre').textContent).toBe('<b>x</b>');
@@ -134,6 +142,8 @@ describe('guardar los lugares (D3)', () => {
   it('cada lugar es una cuenta con lo que la persona dijo', () => {
     expect(cuentaDelLugar(lugar('nequi', 200_000))).toMatchObject({ nombre: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true });
     expect(cuentaDelLugar(lugar('bancolombia', 1))).toMatchObject({ nombre: 'Bancolombia', tipo: 'Ahorros' });
+    expect(cuentaDelLugar(lugar('nu', 1))).toMatchObject({ nombre: 'Nu', banco: 'Nubank', tipo: 'Nubank' });
+    expect(cuentaDelLugar(lugar('avvillas', 1))).toMatchObject({ nombre: 'AV Villas', banco: 'Banco AV Villas', tipo: 'Ahorros' });
     expect(cuentaDelLugar(lugar('efectivo', 1))).toMatchObject({ nombre: 'Efectivo', tipo: 'Efectivo' });
     expect(cuentaDelLugar(lugar('otro', 1, 'Cooperativa'))).toMatchObject({ nombre: 'Cooperativa', banco: 'Otro', icono: 'c-edificio' });
   });

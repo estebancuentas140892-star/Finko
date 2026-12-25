@@ -1888,8 +1888,7 @@
 #plan-salida-entrada,
 .filtros-bar__mas,
 .lista-ingresos__ver-todos,
-.perfil-inicio__buscar,
-.perfil-inicio__ojo { display: none; }
+.perfil-inicio__buscar { display: none; }
 
 /* ADR 109 D2: una acción que solo existe en la hoja de detalle. La fila la
    lleva para que la hoja la copie, pero no se ve en ningún ancho. */
@@ -2478,10 +2477,9 @@
   #sec-compromisos > .section__header,
   #sec-presupuesto > .section__header { display: none; }
 
-  /* La lupa y el ojo de Inicio: su forma la fija el ADR 126 D1, al final
+  /* La lupa de Inicio: su forma la fija el ADR 126 D1, al final
      del archivo. */
-  .perfil-inicio__acciones > .perfil-inicio__buscar,
-  .perfil-inicio__acciones > .perfil-inicio__ojo { display: flex; }
+  .perfil-inicio__acciones > .perfil-inicio__buscar { display: flex; }
 
   /* ── D7: Mis cuentas no se vuelve una tira de 29 pantallas ────────────
      Se ven los cinco ingresos puntuales más recientes; el resto vive en el
@@ -3446,8 +3444,7 @@
   #sec-dash > .perfil-inicio { align-items: flex-start; }
   #sec-dash > .perfil-inicio > .perfil-inicio__marca { margin-top: 6px; }
   #sec-dash > .perfil-inicio > .perfil-inicio__saludo { margin-top: 2px; }
-  .perfil-inicio__acciones > .perfil-inicio__buscar,
-  .perfil-inicio__acciones > .perfil-inicio__ojo {
+  .perfil-inicio__acciones > .perfil-inicio__buscar {
     width: 44px;
     height: 44px;
     border: none;
@@ -3455,13 +3452,11 @@
     background: none;
     color: var(--fk-text-secondary);
   }
-  .perfil-inicio__acciones > .perfil-inicio__buscar:hover,
-  .perfil-inicio__acciones > .perfil-inicio__ojo:hover {
+  .perfil-inicio__acciones > .perfil-inicio__buscar:hover {
     background: none;
     color: var(--fk-text-primary);
   }
-  .perfil-inicio__acciones > .perfil-inicio__buscar .icon,
-  .perfil-inicio__acciones > .perfil-inicio__ojo .icon { --fk-icon-size: 22px; }
+  .perfil-inicio__acciones > .perfil-inicio__buscar .icon { --fk-icon-size: 22px; }
 
   /* El ojo encendido: un disco de acento detrás del dibujo. Vale para todos
      los ojos de saldo de la app, que son el mismo control (R20, ADR 106 D3). */

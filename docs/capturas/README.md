@@ -1,7 +1,7 @@
 # Así se ve lo aprobado
 
 > Este archivo responde **una sola pregunta: cómo se ve hoy en la app lo que el usuario ya aprobó.** Lo miran las dos cuentas antes de tocar una pantalla.
-> Lo escribe `pnpm capturas` (`scripts/capturas.mjs`): no se edita a mano. Sacado de la versión `finko-v1081`.
+> Lo escribe `pnpm capturas` (`scripts/capturas.mjs`): no se edita a mano. Sacado de la versión `finko-v1083`.
 
 - **Datos inventados,** los mismos en todas: Laura, martes 22 de diciembre de 2026.
 - **Sirven para arreglar una pantalla que ya está,** con sus mismas piezas: la portada de color con la cifra grande, la hoja curva, las filas y los botones redondos. Las reglas están en [DISENO](../DISENO.md).

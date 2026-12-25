@@ -1,6 +1,6 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 > La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso. La letra, las tarjetas y la barra, en todo el teléfono.
-- **Verificado contra**: ASP.2 (2026-12-24, SW v1081).
+- **Verificado contra**: ASP.4 (2026-12-25, SW v1083).
 
 **Dónde vive**
 
@@ -19,7 +19,9 @@
 | La letra | `--fk-font-telefono` (`tokens.css`), `assets/fonts/onest-variable.woff2` | `aspecto.css` la pone en las tres variables de letra |
 | La forma de tarjetas y fichas | `--fk-forma-pieza`, `-compacta`, `-ficha`, `-icono` | al principio de `aspecto.css`; ninguna tarjeta escribe su medida |
 | Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
-| La forma de cada ícono de una lista | `--fk-forma-icono`, según cuántos hay | misma sección; `:nth-child(n of …)` salta los renglones con logo |
+| La forma de cada ícono y cada logo de una lista | `--fk-forma-icono` y `--forma-logo`, según cuántos hay | misma sección; un logo solo, sin lista, lleva las cuatro esquinas iguales |
+| El color de un logo | `fondo` en `BANCOS_CO` y `fondoDeMarca()` (`infra/marcas.js`) | el archivo del banco no trae fondo ([304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md) D5) |
+| La portada de Inicio | `--fk-portada-inicio-luz`, `-1` y `-2` | más oscura que las demás y sin figuras (304 D1) |
 | La forma de cada casilla de marcar | clases `casillas` (la lista), `casilla` y `casilla--derecha` | misma sección; solo cuenta quien trae casilla. Sin lista, sale la forma de una sola |
 | El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador |
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
@@ -49,6 +51,7 @@
 
 **Cambios realizados**
 
+- 2026-12-25 ASP.4 (ADR 304): Inicio en verde noche; los logos sobre el color de su marca y con la forma de su lugar.
 - 2026-12-24 ASP.2 (ADR 301): una sola letra, tarjetas blancas, íconos sobre degradado, la barra que flota, las puntas según el lugar, las casillas según cuántas hay y el primer uso a toda la pantalla.
 - 2026-12-23: Límites deja el color de Día a día y usa el suyo.
 - 2026-12-23 ASP.1 (ADR 285): portada, hoja, botones y Deudas corta en Principiante.

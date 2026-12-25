@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### style(inicio): ASP.4, el dinero junto y los logos con su color · 2026-12-25
+
+SW v1083. [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), fichas [inicio](contexto/inicio.md) y [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- La parte de arriba de Inicio va en verde noche, sin figuras. El saludo queda junto al logo y el ojo, al lado de la cifra: ya no hay dos.
+- Bancos, Efectivo y el fondo suben a esa parte y reemplazan "Dónde está tu dinero". El fondo dice "de ese dinero" porque no se suma aparte.
+- Inicio ya no abre la lista de cuentas: tocar lleva a Mis cuentas o al Fondo. Las pruebas de esa lista se cambiaron por las de la figura nueva.
+- Los logos van sobre el degradado de su marca. El archivo de un banco ya no trae fondo: quien agregue uno llena `fondo` en `BANCOS_CO`.
+- Primer uso: cada lugar lleva el color de su banco y "Otro lugar" ofrece ocho más. Antes, Nu o BBVA quedaban guardados como "Otro", sin logo.
+- Los casos extremos (nombres larguísimos, valores de billones, cero, negativo, oculto) son regla de revisión en [DISENO](DISENO.md), sección 6.
 
 ### fix(anotar): "saqué 100 mil del fondo" baja el fondo · 2026-12-24
 

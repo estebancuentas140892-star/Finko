@@ -51,8 +51,7 @@ function _arriba(el) {
 
 /**
  * Mide y deja `--hamaca-libre` en el panel. Sin panel a la vista (escritorio,
- * días con pagos) no hace nada. Con las cuentas abiertas el saldo crece: se
- * conserva la última medida, así Tino no se achica al abrirlas.
+ * días con pagos) no hace nada.
  */
 export function medirHamaca() {
   const panel = document.getElementById('panel-todo-al-dia');
@@ -61,7 +60,6 @@ export function medirHamaca() {
   const saldo = document.querySelector('#sec-dash .hero-inicio');
   const fab   = document.querySelector('.nav-item--registrar .nav-item__fab');
   if (!mece || !texto || !saldo || !fab || !mece.offsetHeight || !fab.offsetHeight) return;
-  if (document.querySelector('#saldo-fichas [aria-expanded="true"]')) return;
 
   const ancho = anchoLibreHamaca({
     bordeSaldo: _arriba(saldo) + saldo.offsetHeight,
@@ -75,8 +73,7 @@ export function medirHamaca() {
 
 /**
  * Engancha la medición. Se llama una vez desde bootstrap.js. Observa el
- * encabezado y el saldo (crecen con la letra, cambian con el ancho y con las
- * cuentas abiertas), el título y el texto (cambian de líneas, aparecen
+ * encabezado y el saldo (crecen con la letra y cambian con el ancho), el título y el texto (cambian de líneas, aparecen
  * cuando sale Tino) y el alto de la ventana. No observa el dibujo: lo que
  * mide no depende de su tamaño, así que medir nunca vuelve a disparar la
  * medición.
