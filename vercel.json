@@ -1,6 +1,12 @@
 {
   "buildCommand": "node scripts/publicar.js",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "**": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)\\.js",

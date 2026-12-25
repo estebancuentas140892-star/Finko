@@ -125,7 +125,7 @@ Es una tarea mecánica: buscar tres cifras oficiales y agregar una entrada.
 
 Vercel no publica los archivos sueltos: publica `dist/`, que arma `scripts/publicar.js` ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
 
-**Tope:** 100 publicaciones al día, con las copias de prueba de cada rama. Al llegar, Vercel suelta un cupo cada 15 minutos, más o menos (visto el 2026-12-24). Antes de unir a `main`, 15 minutos sin subidas de ninguna rama; después, mirar la versión en la app.
+**Tope:** 100 publicaciones al día. Al llegar, Vercel suelta un cupo cada 15 minutos, más o menos (visto el 2026-12-24). Por eso una rama no crea copia de prueba si no se pide ([METODO](METODO.md), sección 8). Después de unir, mirar la versión en la app.
 
 ---
 
