@@ -77,6 +77,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | "Puedes gastar $0" en grande | "Tu dinero disponible" ([270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | En Inicio, "Libre" con su barra y "Dónde está tu dinero" abajo | Bancos, efectivo y fondo bajo la cifra, sobre [verde noche](relevo/inicio-arriba.md) |
+| Barra de abajo blanca y flotante, con el + amarillo | [Verde noche](relevo/inicio-arriba.md), de borde a borde; el dorado dice dónde estás |
 | Alertas dentro de cada sección | "Por resolver", solo en Inicio ([284](DECISIONS/284-los-avisos-viven-en-inicio.md)) |
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |

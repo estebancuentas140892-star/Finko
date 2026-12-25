@@ -12,7 +12,7 @@
 - La portada con degradado del color de su sección, y encima la hoja con su curva.
 - Tarjetas blancas con sombra suave. Sus puntas se acomodan al lugar ([DISENO](../DISENO.md), sección 5). Los botones son redondos, también el +.
 - Íconos de Finko sobre un degradado suave del color de su sección. Los logos, con la misma forma.
-- La barra de abajo flota, blanca y redonda.
+- La barra de abajo flota, blanca y redonda. **Cambió el 2026-12-25:** verde noche, de borde a borde ([`inicio-arriba.md`](inicio-arriba.md)).
 - Un color para cada parte: el arriendo en cielo (Fijos), el calendario en lila.
 - Todo hecho con CSS: sin imágenes de fondo, sin vidrio borroso y con movimientos de 0,12 a 0,3 segundos.
 
