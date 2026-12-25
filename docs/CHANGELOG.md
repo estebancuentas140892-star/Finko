@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### chore(vercel): las copias de prueba, solo para lo que se va a mirar · 2026-12-24
+
+La app no cambia. Reglas en [METODO](METODO.md), sección 8, y [OPERACION](OPERACION.md), runbook 3.
+
+- Vercel publica 100 veces al día y 92 de las últimas 100 eran copias de prueba de las ramas: el PR 138 se unió y no salió hasta un segundo intento.
+- Una rama ya no crea copia al subir. Se pide agregando su nombre en `vercel.json`.
+- Se descartó `ignoreCommand`: una publicación cancelada también gasta cupo.
+
 ### fix(anotar): el retiro del cajero llega a Efectivo y no es un gasto · 2026-12-24
 
 Cierra BUG-051. SW v1080. Cumple el [ADR 171](DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D3 en lo que se cuenta con el +. Fichas [anotar](contexto/anotar.md) y [documentos](contexto/documentos.md).
