@@ -80,14 +80,16 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await expect.poll(() => cuantas(page)).toEqual([['urgente', 1], ['pendientes', 3], ['consejos', 2]]);
     await expect(ficha(page, 'urgente')).toHaveAttribute('aria-pressed', 'true');
     await expect(cosa(page)).toHaveCount(1);
-    await expect(lista.locator('.gru-cosa__que')).toHaveText('El arriendo venció el 5 de agosto');
+    await expect(lista.locator('.gru-cosa__que')).toHaveText('Arriendo');
+    await expect(lista.locator('.gru-franja')).toHaveText('Venció hace 8 días');
     await expect(lista.locator('.etiqueta-parte')).toHaveText('Fijos');
     // Urgente trae solo una: no hay más por abrir.
     await expect(lista.locator('[data-action="resolver-todos"]')).toHaveCount(0);
 
     await ficha(page, 'pendientes').click();
     await expect(cosa(page)).toHaveCount(1);
-    await expect(lista.locator('.gru-cosa__que')).toHaveText('El plan Claro vence hoy');
+    await expect(lista.locator('.gru-cosa__que')).toHaveText('Plan Claro');
+    await expect(lista.locator('.gru-franja')).toHaveText('Vence hoy');
     await expect(lista.locator('[data-action="resolver-todos"]')).toHaveText('Después siguen 2 más');
     // 3.000.000 menos los 2.097.016.
     await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$902.984');
@@ -109,30 +111,31 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await ficha(page, 'pendientes').click();
     const que = page.locator('#panel-atencion-hoy .gru-cosa__que');
     await cosa(page).getByRole('button', { name: /^Ahora no/ }).click();
-    await expect(que).toHaveText('El colegio vence mañana');
+    await expect(que).toHaveText('Colegio');
     // El aviso no tapa los botones de la que sigue.
     const [aviso, boton] = await Promise.all([page.locator('.fk-toast').boundingBox(), cosa(page).getByRole('button', { name: /^Ahora no/ }).boundingBox()]);
     expect(aviso.y + aviso.height).toBeLessThan(boton.y);
     // Sigue contando, y queda de última en su hoja.
     await expect.poll(() => cuantas(page)).toEqual([['urgente', 1], ['pendientes', 3], ['consejos', 2]]);
     await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
-    await expect(que).toHaveText('El plan Claro vence hoy');
+    await expect(que).toHaveText('Plan Claro');
 
     // Lo que ya venció también se deja: abre el grupo que sigue y al otro día vuelve.
     await ficha(page, 'urgente').click();
     await cosa(page).getByRole('button', { name: /^Ahora no/ }).click();
     await expect(ficha(page, 'pendientes')).toHaveAttribute('aria-pressed', 'true');
-    await expect(que).toHaveText('El plan Claro vence hoy');
+    await expect(que).toHaveText('Plan Claro');
     await expect.poll(async () => (await leerEstado(page)).config.cosasDejadas).toMatchObject({ 'pago:k1': '2026-08-13' });
     await ficha(page, 'urgente').click();
-    await expect(que).toHaveText('El arriendo venció el 5 de agosto');
+    await expect(que).toHaveText('Arriendo');
   });
 
-  test('en Avanzado, la lista del grupo abierto (ADR 309 D5)', async ({ page }) => {
+  test('en Avanzado, debajo de la primera van las que siguen (ADR 309 D5)', async ({ page }) => {
     const st = estado();
     await abrir(page, { ...st, config: { ...st.config, nivel: 'avanzado' } });
     await ficha(page, 'pendientes').click();
     await expect(cosa(page)).toHaveCount(3);
+    await expect(page.locator('#panel-atencion-hoy .gru-cosa')).toHaveCount(1);
     await expect(page.locator('#panel-atencion-hoy .etiqueta-parte')).toHaveText(['Fijos', 'Fijos', 'Mis cuentas']);
     await expect(page.locator('#panel-atencion-hoy a[href="#agenda"]')).toContainText('3 pagos hasta el 31');
   });

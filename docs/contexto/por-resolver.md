@@ -18,7 +18,9 @@
 | Lo pendiente, su orden y sus frases | `modules/ui/por-resolver.js` | `pendientesDeInicio()` devuelve `lista` y `consejos`; aquí viven la hoja `#modal-resolver`, abrir un grupo y "Ahora no" |
 | Lo que conviene vigilar | `modules/ui/inicio-cuidado.js` (`cuidadosDeHoy()`) | por vencer y reserva atrasada, a Pendientes; lo demás, a Consejos |
 | El consejo, Tu semana y las novedades | `consejos.js` (`cosaDelConsejo()`), `semana.js` (`cosaDeLaSemana()`), `atencion-hoy.js` (`cosasDeNovedades()`) | cada uno arma su cosa |
-| El sello de cada apartado | `sello()` en `modules/infra/icons.js`, `styles/ubicarse.css` | `--fk-sello-*` y `sello-*.svg` |
+| La franja que dice cuándo | `cuando` en cada cosa; `franjaDe()` y `haceCuanto()` en `por-resolver.js` | roja si `tono` es `rojo`; ámbar en lo demás. Con ella va `titulo`, el nombre solo |
+| El cuadro de cada cosa | `dibujo` (`tejaDePago()`, `logoDeEntidad()`, `iconoCategoria()`) o `sello()`; `styles/ubicarse.css` | logo, categoría sobre `--fk-sello-*` o `sello-*.svg` |
+| Los botones | `_boton()` en `inicio-grupos.js`, `.res-boton` | tokens `--fk-tono-*`; `hace` dice qué ícono lleva el lleno |
 | De dónde salen los datos | `modules/ui/atencion-hoy.js` | `_deAhora()` junta los datos y `renderAtencionHoy()` pinta |
 | "Calendario": al final de Pendientes o cuando no queda nada | `modules/ui/inicio-mes.js` | `htmlCalendario()` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D4) |
 | "Puedes gastar", "Te faltan" y el plan | `modules/ui/inicio-mes.js` (`htmlCasilla()`, `htmlPlan()`) | van en la portada, en `#panel-falta`: no son de la lista (301 D3, 308 D2) |
@@ -34,6 +36,7 @@
 
 - Un aviso nuevo entra acá con su `parte`, nunca en su sección: rojo es Urgente, con fecha o sin un dato es Pendientes y lo demás es Consejos. La fila de la sección dice el estado ("Venció el viernes 18"), sin pedir nada.
 - El orden de cada grupo es el de la lista que lo arma, y rojo es solo para lo vencido.
+- El último botón de una cosa es el que la resuelve: va lleno y con ícono.
 - Un botón que deja la cosa lleva `salta: true`. Sin él, la tarjeta pone "Ahora no" sola.
 - Cada dato en su línea y sin punto final: `htmlEnLineas()`.
 - Los pagos de la lista y los del Calendario salen de la misma cuenta (`pagosDeInicio()`): si se toca una, la otra también.
@@ -56,4 +59,4 @@
 - 2026-12-24 BUG-041 (ADR 302): "Te faltan" cuenta el ingreso que llega antes del pago.
 - 2026-12-24 ASP.2 (ADR 301): "Te faltan" sube a la portada, Calendario pasa a ser el último renglón y un CDT sin fecha es un dato que falta.
 - 2026-12-25 BUG-047: entra la inversión que ya venció.
-- 2026-12-25 INI.14 (ADR 309): tres grupos, una cosa a la vez y los sellos. Entran el consejo, "Ten cuidado", Novedades y Tu semana.
+- 2026-12-25 INI.14 (ADR 309): tres grupos, una cosa a la vez, la franja que dice cuándo, el valor en grande, los sellos y los botones con el color de su apartado. Entran el consejo, "Ten cuidado", Novedades y Tu semana.

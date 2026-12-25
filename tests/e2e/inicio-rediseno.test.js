@@ -256,7 +256,8 @@ test.describe('INI.7b - los pagos de Inicio (ADR 284 D2, ADR 309)', () => {
     await abrir(page);
     const lista = page.locator('#panel-atencion-hoy');
     await expect.poll(async () => (await cuantas(page)).slice(0, 2)).toEqual([['urgente', 1], ['pendientes', 3]]);
-    await expect(lista.locator('.gru-cosa__que')).toHaveText('El arriendo venció ayer');
+    await expect(lista.locator('.gru-cosa__que')).toHaveText('Arriendo');
+    await expect(lista.locator('.gru-franja')).toHaveText('Venció ayer');
     await expect(lista.locator('.gru-cosa__monto')).toHaveText('$1.350.000');
     await expect(lista.locator('.res-boton')).toHaveText(['Ya lo pagué', 'Ahora no']);
     // Lo que queda: 3.894.400 menos 2.135.916.

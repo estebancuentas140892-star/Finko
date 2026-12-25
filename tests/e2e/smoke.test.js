@@ -576,11 +576,13 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(page.locator('#panel-vencidos')).toBeHidden();
 
     // Cada pago dice cuándo: lo vencido abre Urgente (ADR 309).
-    const cosa = page.locator('#panel-atencion-hoy .res-fila');
+    const cosa = page.locator('#panel-atencion-hoy .gru-cosa');
     await expect(page.locator('.gru-ficha[data-grupo="urgente"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(cosa).toContainText('Visa venció el viernes 13');
+    await expect(cosa.locator('.gru-franja')).toHaveText(/^Venció/);
+    await expect(cosa.locator('.gru-cosa__que')).toContainText('Visa');
     await page.locator('.gru-ficha[data-grupo="pendientes"]').click();
-    await expect(cosa).toContainText('Netflix vence hoy');
+    await expect(cosa.locator('.gru-franja')).toHaveText('Vence hoy');
+    await expect(cosa.locator('.gru-cosa__que')).toHaveText('Netflix');
 
     // Y el lote trae exactamente esos dos.
     await abrirLote(page);

@@ -186,7 +186,8 @@ test.describe('Inicio sin información (SIT.1d, ADR 202 D9)', () => {
       ingresos: [] });
     await page.goto('/#dash');
     const fila = page.locator('#panel-atencion-hoy .gru-cosa');
-    await expect(fila.locator('.gru-cosa__que')).toHaveText(new RegExp(`La administración vence el\\s[a-záéíóú]+\\s${enDiasExactos(2)}`), { timeout: 15_000 });
+    await expect(fila.locator('.gru-franja')).toHaveText('Vence en 2 días', { timeout: 15_000 });
+    await expect(fila.locator('.gru-cosa__que')).toHaveText('Administración');
     await expect(fila.locator('.gru-cosa__monto')).toHaveText('$320.000');
   });
 
@@ -267,7 +268,7 @@ test.describe('Inicio y Tu plan: lo esencial (SIT.2c, ADR 203 D8 y D9)', () => {
       await expect(lista.locator('.gru-cosa')).toBeVisible({ timeout: 15_000 });
       const m = await lista.evaluate(el => ({
         chicos: [...el.querySelectorAll('button, a')].filter(b => b.getBoundingClientRect().height < 44).length,
-        cortados: [...el.querySelectorAll('.gru-cosa__que, .gru-cosa__monto, .gru-cosa__dato, .res-boton, .gru-ficha__nombre')].filter(x => x.scrollWidth > x.clientWidth + 1).length,
+        cortados: [...el.querySelectorAll('.gru-franja, .gru-cosa__que, .gru-cosa__monto, .gru-cosa__dato, .res-boton, .gru-ficha__nombre')].filter(x => x.scrollWidth > x.clientWidth + 1).length,
       }));
       expect(m).toEqual({ chicos: 0, cortados: 0 });
     });

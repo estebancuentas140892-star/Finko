@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 import { PARTES as PARTES_DE_FINKO } from '../../modules/infra/partes.js';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const BLANCO = [255, 255, 255];
@@ -86,7 +86,16 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     const [m1, m2] = ['barra-plata-1', 'barra-plata-2'].map(id => rgb(t[id]));
     for (const n of [0, 0.5, 1]) expect(contraste(sobre(m2, n, m1), sobre(f2, n, f1))).toBeGreaterThanOrEqual(4.5);
   });
-  // ADR 309 D2: el cuadro de un grupo, también el mismo en los dos temas.
+  // ADR 309 D8: los botones de un apartado. El lleno lleva el degradado del sello.
+  it.each(PARTES_CON_SELLO)('los botones de %s se leen, y el suave se separa de su tarjeta', (parte) => {
+    for (const c of puntas(t[`sello-${parte}`])) expect(contraste(rgb(t['gru-tinta']), c)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(rgb(t[`tono-${parte}-tinta`]), rgb(t[`tono-${parte}`]))).toBeGreaterThanOrEqual(7);
+    const [tarjeta] = puntas(t['pz-neutra']);
+    expect(contraste(rgb(t[`tono-${parte}-borde`]), tarjeta)).toBeGreaterThanOrEqual(3);
+    // "Ver por qué" va con esa letra sobre la tarjeta.
+    expect(contraste(rgb(t[`tono-${parte}-tinta`]), tarjeta)).toBeGreaterThanOrEqual(4.5);
+  });
+  // ADR 309 D1: el cuadro de un grupo, también el mismo en los dos temas.
   it.each(['gru-urgente', 'gru-pendientes', 'gru-consejos'])('la letra, el ícono y la marca se leen en --fk-%s, abierto y cerrado', (grupo) => {
     const [m1, m2] = ['barra-plata-1', 'barra-plata-2'].map(id => rgb(t[id]));
     for (const fondo of [grupo, `${grupo}-cerrado`]) {

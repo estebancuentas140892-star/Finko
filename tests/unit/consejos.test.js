@@ -153,7 +153,7 @@ describe('consejoDeHoy(): lo que sobra', () => {
   });
 
   it('Intermedio: cuánto queda por día; Principiante ya lo lee arriba', () => {
-    expect(consejo(estado({ gastos: [] }), { nivel: 'intermedio' })).toMatchObject({ titulo: `Te quedan ${f(435_000)} para 10 días`, lineas: [`Son cerca de ${f(43_500)} por día.`] });
+    expect(consejo(estado({ gastos: [] }), { nivel: 'intermedio' })).toMatchObject({ titulo: 'Puedes gastar por día', monto: 43_500, lineas: [`Te quedan ${f(435_000)} para 10 días`] });
   });
 });
 

@@ -17,7 +17,7 @@ import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { htmlCosa } from '../../modules/ui/inicio-grupos.js';
 import {
-  cuandoVence, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, initPorResolver, limiteQueAlcanza,
+  cuandoVence, franjaDe, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, initPorResolver, limiteQueAlcanza,
   pendientesDeInicio, pendientesDelArriendo,
 } from '../../modules/ui/por-resolver.js';
 
@@ -47,6 +47,10 @@ describe('cuandoVence()', () => {
     expect(cuandoVence(4, HOY)).toBe('vence el sábado 26');
     expect(cuandoVence(-32, HOY)).toBe('venció el 20 de noviembre');
   });
+
+  it('la franja de la tarjeta lo dice en días, y de lejos, en meses', () => {
+    expect([0, 1, 5, -1, -2, -59, -60, -95].map(franjaDe)).toEqual(['Vence hoy', 'Vence mañana', 'Vence en 5 días', 'Venció ayer', 'Venció hace 2 días', 'Venció hace 59 días', 'Venció hace 2 meses', 'Venció hace 3 meses']);
+  });
 });
 
 describe('pendientesDeInicio()', () => {
@@ -63,6 +67,14 @@ describe('pendientesDeInicio()', () => {
     expect(claves({ compromisos })).toEqual(['pago:Claro']);
     const otras = [{ clave: 'aviso:x', urgente: true, botones: [] }];
     expect(claves({ compromisos }, { sinSaldo: ['Claro'], otras })).toEqual(['aviso:x']);
+  });
+
+  it('la tarjeta lleva el nombre solo, y el logo o el ícono de su categoría', () => {
+    const [renta, cuota] = lista({ compromisos: [fijo('Arriendo', 18), deuda('Davivienda', { diaPago: 23 })] });
+    expect(renta).toMatchObject({ titulo: 'Arriendo', cuando: 'Venció hace 4 días' });
+    expect(renta.dibujo).toContain('cat-teja');
+    expect(cuota).toMatchObject({ titulo: 'Cuota de Davivienda', cuando: 'Vence mañana' });
+    expect(cuota.dibujo).toContain('bank-avatar');
   });
 
   it('una cuota se dice en femenino', () => {
@@ -185,7 +197,8 @@ describe('el arriendo (ADR 297)', () => {
     const [p] = delArriendo({ compromisos: [arriendo()] });
     expect(p).toMatchObject({ clave: 'arriendo:a1:2026', que: 'Tu arriendo', pasa: 'puede subir hasta', cifra: 1_418_850, luego: 'desde el 30 de diciembre' });
     expect(p.botones.map(b => [b.texto, b.accion])).toEqual([['Otro valor', 'resolver-arriendo'], ['Actualizar', 'resolver-subir-arriendo']]);
-    expect(limpio(dom(htmlCosa(p, { oculto: false })))).toContain(`Tu arriendo puede subir hasta ${f(1_418_850)} desde el 30 de diciembre`);
+    expect(dom(htmlCosa(p, { oculto: false })).querySelector('.res-boton').getAttribute('aria-label')).toBe(`Actualizar. Tu arriendo puede subir hasta ${f(1_418_850)} desde el 30 de diciembre`);
+    expect(p.dibujo).toContain('cat-teja');
   });
 
   it('el nivel cambia cuánto se explica, no el tope', () => {

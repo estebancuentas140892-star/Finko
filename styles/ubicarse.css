@@ -6,45 +6,33 @@
    ============================================================ */
 
 /* ── EL COLOR DE CADA PARTE ───────────────────────────────────── */
-[data-parte="gast"] { --parte: var(--fk-parte-gast); --parte-fuerte: var(--fk-parte-gast-fuerte); }
-[data-parte="fijos"] { --parte: var(--fk-parte-fijos); --parte-fuerte: var(--fk-parte-fijos-fuerte); }
-[data-parte="deudas"] { --parte: var(--fk-parte-deudas); --parte-fuerte: var(--fk-parte-deudas-fuerte); }
-[data-parte="presupuesto"] { --parte: var(--fk-parte-presupuesto); --parte-fuerte: var(--fk-parte-presupuesto-fuerte); }
-[data-parte="fondo"] { --parte: var(--fk-parte-fondo); --parte-fuerte: var(--fk-parte-fondo-fuerte); }
-[data-parte="apartados"] { --parte: var(--fk-parte-apartados); --parte-fuerte: var(--fk-parte-apartados-fuerte); }
-[data-parte="metas"] { --parte: var(--fk-parte-metas); --parte-fuerte: var(--fk-parte-metas-fuerte); }
-[data-parte="inversion"] { --parte: var(--fk-parte-inversion); --parte-fuerte: var(--fk-parte-inversion-fuerte); }
-[data-parte="tesoreria"] { --parte: var(--fk-parte-tesoreria); --parte-fuerte: var(--fk-parte-tesoreria-fuerte); }
-[data-parte="movimientos"] { --parte: var(--fk-parte-movimientos); --parte-fuerte: var(--fk-parte-movimientos-fuerte); }
-[data-parte="personales"] { --parte: var(--fk-parte-personales); --parte-fuerte: var(--fk-parte-personales-fuerte); }
-[data-parte="agenda"] { --parte: var(--fk-parte-agenda); --parte-fuerte: var(--fk-parte-agenda-fuerte); }
-[data-parte="analisis"] { --parte: var(--fk-parte-analisis); --parte-fuerte: var(--fk-parte-analisis-fuerte); }
-[data-parte="config"], [data-parte="copia"] { --parte: var(--fk-parte-config); --parte-fuerte: var(--fk-parte-config-fuerte); }
+[data-parte="gast"] { --parte: var(--fk-parte-gast); --parte-fuerte: var(--fk-parte-gast-fuerte); --sello: var(--fk-sello-gast); --tono: var(--fk-tono-gast); --tono-tinta: var(--fk-tono-gast-tinta); --tono-borde: var(--fk-tono-gast-borde); }
+[data-parte="fijos"] { --parte: var(--fk-parte-fijos); --parte-fuerte: var(--fk-parte-fijos-fuerte); --sello: var(--fk-sello-fijos); --tono: var(--fk-tono-fijos); --tono-tinta: var(--fk-tono-fijos-tinta); --tono-borde: var(--fk-tono-fijos-borde); }
+[data-parte="deudas"] { --parte: var(--fk-parte-deudas); --parte-fuerte: var(--fk-parte-deudas-fuerte); --sello: var(--fk-sello-deudas); --tono: var(--fk-tono-deudas); --tono-tinta: var(--fk-tono-deudas-tinta); --tono-borde: var(--fk-tono-deudas-borde); }
+[data-parte="presupuesto"] { --parte: var(--fk-parte-presupuesto); --parte-fuerte: var(--fk-parte-presupuesto-fuerte); --sello: var(--fk-sello-presupuesto); --tono: var(--fk-tono-presupuesto); --tono-tinta: var(--fk-tono-presupuesto-tinta); --tono-borde: var(--fk-tono-presupuesto-borde); }
+[data-parte="fondo"] { --parte: var(--fk-parte-fondo); --parte-fuerte: var(--fk-parte-fondo-fuerte); --sello: var(--fk-sello-fondo); --tono: var(--fk-tono-fondo); --tono-tinta: var(--fk-tono-fondo-tinta); --tono-borde: var(--fk-tono-fondo-borde); }
+[data-parte="apartados"] { --parte: var(--fk-parte-apartados); --parte-fuerte: var(--fk-parte-apartados-fuerte); --sello: var(--fk-sello-apartados); --tono: var(--fk-tono-apartados); --tono-tinta: var(--fk-tono-apartados-tinta); --tono-borde: var(--fk-tono-apartados-borde); }
+[data-parte="metas"] { --parte: var(--fk-parte-metas); --parte-fuerte: var(--fk-parte-metas-fuerte); --sello: var(--fk-sello-metas); --tono: var(--fk-tono-metas); --tono-tinta: var(--fk-tono-metas-tinta); --tono-borde: var(--fk-tono-metas-borde); }
+[data-parte="inversion"] { --parte: var(--fk-parte-inversion); --parte-fuerte: var(--fk-parte-inversion-fuerte); --sello: var(--fk-sello-inversion); --tono: var(--fk-tono-inversion); --tono-tinta: var(--fk-tono-inversion-tinta); --tono-borde: var(--fk-tono-inversion-borde); }
+[data-parte="tesoreria"] { --parte: var(--fk-parte-tesoreria); --parte-fuerte: var(--fk-parte-tesoreria-fuerte); --sello: var(--fk-sello-tesoreria); --tono: var(--fk-tono-tesoreria); --tono-tinta: var(--fk-tono-tesoreria-tinta); --tono-borde: var(--fk-tono-tesoreria-borde); }
+[data-parte="movimientos"] { --parte: var(--fk-parte-movimientos); --parte-fuerte: var(--fk-parte-movimientos-fuerte); --sello: var(--fk-sello-movimientos); --tono: var(--fk-tono-movimientos); --tono-tinta: var(--fk-tono-movimientos-tinta); --tono-borde: var(--fk-tono-movimientos-borde); }
+[data-parte="personales"] { --parte: var(--fk-parte-personales); --parte-fuerte: var(--fk-parte-personales-fuerte); --sello: var(--fk-sello-personales); --tono: var(--fk-tono-personales); --tono-tinta: var(--fk-tono-personales-tinta); --tono-borde: var(--fk-tono-personales-borde); }
+[data-parte="agenda"] { --parte: var(--fk-parte-agenda); --parte-fuerte: var(--fk-parte-agenda-fuerte); --sello: var(--fk-sello-agenda); --tono: var(--fk-tono-agenda); --tono-tinta: var(--fk-tono-agenda-tinta); --tono-borde: var(--fk-tono-agenda-borde); }
+[data-parte="analisis"] { --parte: var(--fk-parte-analisis); --parte-fuerte: var(--fk-parte-analisis-fuerte); --sello: var(--fk-sello-analisis); --tono: var(--fk-tono-analisis); --tono-tinta: var(--fk-tono-analisis-tinta); --tono-borde: var(--fk-tono-analisis-borde); }
+[data-parte="config"], [data-parte="copia"] { --parte: var(--fk-parte-config); --parte-fuerte: var(--fk-parte-config-fuerte); --sello: var(--fk-sello-config); --tono: var(--fk-tono-config); --tono-tinta: var(--fk-tono-config-tinta); --tono-borde: var(--fk-tono-config-borde); }
 
 /* El sello de un apartado: su ícono grueso y plateado, sobre su color. Es el
-   mismo en los dos temas. `--lado` dice de qué tamaño va: 34 al lado de su
-   nombre y 46 en el lugar del ícono de un renglón. */
-.sello[data-parte="gast"] { background: var(--fk-sello-gast); }
-.sello[data-parte="fijos"] { background: var(--fk-sello-fijos); }
-.sello[data-parte="deudas"] { background: var(--fk-sello-deudas); }
-.sello[data-parte="presupuesto"] { background: var(--fk-sello-presupuesto); }
-.sello[data-parte="fondo"] { background: var(--fk-sello-fondo); }
-.sello[data-parte="apartados"] { background: var(--fk-sello-apartados); }
-.sello[data-parte="metas"] { background: var(--fk-sello-metas); }
-.sello[data-parte="inversion"] { background: var(--fk-sello-inversion); }
-.sello[data-parte="tesoreria"] { background: var(--fk-sello-tesoreria); }
-.sello[data-parte="movimientos"] { background: var(--fk-sello-movimientos); }
-.sello[data-parte="personales"] { background: var(--fk-sello-personales); }
-.sello[data-parte="agenda"] { background: var(--fk-sello-agenda); }
-.sello[data-parte="analisis"] { background: var(--fk-sello-analisis); }
-.sello[data-parte="config"] { background: var(--fk-sello-config); }
-.sello { --lado: 34px; box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--lado); height: var(--lado); border-radius: 32%; box-shadow: var(--fk-sello-sombra); }
+   mismo en los dos temas. `--lado` dice de qué tamaño va. */
+.sello { --lado: 46px; box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--lado); height: var(--lado); border-radius: 32%; background: var(--sello); box-shadow: var(--fk-sello-sombra); }
 .sello .icon { --fk-icon-size: calc(var(--lado) * 0.58); stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
 
-:is(.res-fila, .ini-fila) > .sello { --lado: 46px; }
+/* En su lugar, el logo de la empresa o el ícono de su categoría sobre el mismo color. */
+.sello > :is(.bank-avatar, .cat-teja) { width: 100%; height: 100%; border-radius: inherit; }
+.sello > .cat-teja { background: none; color: var(--fk-gru-tinta); }
+.sello > .cat-teja .icon { width: 26px; height: 26px; stroke-width: 2.3; }
 
-/* De qué apartado es: su sello y su nombre. */
-.etiqueta-parte { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
+/* De qué apartado es, encima de su nombre. */
+.etiqueta-parte { display: block; color: var(--fk-text-secondary); font-size: 0.84375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); }
 
 /* El ícono de una parte: el fuerte de fondo y el dibujo encima. */
 .parte-icono { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 11px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }

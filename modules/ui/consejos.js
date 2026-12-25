@@ -10,13 +10,14 @@
  * y ese día no sale otro.
  */
 
+import { iconoDeCategoriaGasto } from '../core/constants.js';
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { eliminar, genId, guardar } from '../infra/crud.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
-import { icon } from '../infra/icons.js';
+import { icon, iconoCategoria } from '../infra/icons.js';
 import { conQueAlcanza, cualesPagos } from '../infra/inicio.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
 import { esc, f, hoy, htmlEnLineas } from '../infra/utils.js';
@@ -46,9 +47,11 @@ const _PARTE = { deudas: 'deudas', 'deudas-vencida': 'deudas', avances: 'deudas'
  */
 export function cosaDelConsejo(c) {
   const clave = `consejo:${c.clave}`;
+  const [de, categoria] = c.clave.split(':');
   return {
-    clave, parte: _PARTE[c.clave.split(':')[0]] ?? 'gast', que: c.titulo, lineas: c.lineas, porque: Boolean(c.porque),
-    botones: [{ texto: c.cerrar ?? 'Ahora no', accion: 'cosa-dejar', datos: { clave }, salta: true }, ...(c.boton ? [c.boton] : [])],
+    clave, parte: _PARTE[de] ?? 'gast', dibujo: categoria ? iconoCategoria(iconoDeCategoriaGasto(categoria, S.categoriasPersonalizadas ?? [])) : '', que: c.titulo, monto: c.monto, lineas: c.lineas, porque: Boolean(c.porque && c.boton),
+    // Sin otro botón, "Ver por qué" es el principal.
+    botones: [{ texto: c.cerrar ?? 'Ahora no', accion: 'cosa-dejar', datos: { clave }, salta: true }, ...(c.boton ? [c.boton] : c.porque ? [{ texto: 'Ver por qué', accion: 'consejo-porque', ventana: true, hace: 'porque' }] : [])],
   };
 }
 

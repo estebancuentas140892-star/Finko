@@ -20,9 +20,8 @@
 import { S } from '../../core/state.js';
 import { f, fechaLegible, formateadorFecha, hoy, esc as _esc } from '../../infra/utils.js';
 import { iconoCategoria } from '../../infra/icons.js';
-import { bancoAvatar } from '../../infra/bancos.js';
-import { marcaPorId, tejaMarca } from '../../infra/marcas.js';
-import { BANCOS_CO } from '../../core/constants.js';
+import { bancoAvatar, logoDeEntidad } from '../../infra/bancos.js';
+import { marcaPorId } from '../../infra/marcas.js';
 import { SALDO_MASCARA_CUENTA, tipoDeCuenta } from '../../infra/render.js';
 import { htmlBarraViva, htmlConsecuenciaViva, htmlLineaViva, htmlFichaViva, htmlCifraViva } from '../../ui/tarjeta-viva.js';
 import {
@@ -104,11 +103,7 @@ export function datoFilaInversion(inv) {
  * @returns {string}
  */
 export function tejaInversion(inv) {
-  const id = inv?.entidad;
-  if (id && BANCOS_CO.some(b => b.id === id)) return bancoAvatar(id, null);
-  const marca = id ? marcaPorId(id) : null;
-  if (marca) return tejaMarca(marca);
-  return iconoCategoria('i-inversion', 'icon');
+  return logoDeEntidad(inv?.entidad) || iconoCategoria('i-inversion', 'icon');
 }
 
 function _fila(inv) {

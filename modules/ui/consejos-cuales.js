@@ -217,7 +217,7 @@ function _dePequenos({ state, oculto, hoyISO, va }) {
     lineas: [oculto ? 'Son pequeños, pero suman.'
       : llegaria ? `A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`
         : empieza ? `Desde el día ${DIA_DEL_RITMO} te decimos a cuánto llegarías en ${va.mes}.` : 'Son pequeños, pero suman.'],
-    boton: { texto: 'Ponerle un límite', accion: 'consejo-limite', ventana: true },
+    boton: { texto: 'Ponerle un límite', accion: 'consejo-limite', ventana: true, hace: 'agrega' },
     porque: {
       filas: recientes.slice(0, 6).map(g => ({ nombre: g.descripcion?.trim() || g.nota?.trim() || g.compra?.negocio || categoria, dato: mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`), monto: _n(g.monto) })),
       mas: recientes.length - 6,
@@ -272,7 +272,7 @@ function _deEmergencia({ state, oculto, hoyISO, va, dinero, hayVencidos }) {
   const queda = dinero.queda - guarda;
   const porDia = Math.floor(queda / dinero.dias);
   return {
-    clave: 'emergencia', guarda, boton: { texto: 'Guardarlos', accion: 'consejo-guardar', ventana: true },
+    clave: 'emergencia', guarda, boton: { texto: 'Guardarlos', accion: 'consejo-guardar', ventana: true, hace: 'listo' },
     titulo: oculto ? 'Guarda algo para una emergencia' : `Guarda ${f(guarda)} para una emergencia`,
     lineas: [oculto ? 'Si sigues igual, te sobraría dinero este mes.' : `Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes.`],
     porque: {
@@ -344,7 +344,7 @@ function _deRitmo({ nivel, oculto, hoyISO, va }) {
 function _dePorDia({ nivel, oculto, dinero }) {
   if (nivel !== 'intermedio' || oculto || !dinero?.conPagos || !(dinero.queda > 0) || dinero.dias < 2) return null;
   return {
-    clave: 'por-dia', titulo: `Te quedan ${f(dinero.queda)} para ${dinero.dias} días`, lineas: [`Son cerca de ${f(dinero.porDia)} por día.`],
+    clave: 'por-dia', titulo: 'Puedes gastar por día', monto: dinero.porDia, lineas: [`Te quedan ${f(dinero.queda)} para ${dinero.dias} días`],
     porque: {
       filas: [
         { nombre: dinero.guardado > 0 ? 'Tu dinero libre' : 'Tu dinero disponible', dato: dinero.guardado > 0 ? 'Sin contar tu fondo' : '', monto: dinero.libre },

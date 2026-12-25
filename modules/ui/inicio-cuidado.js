@@ -9,6 +9,7 @@
  */
 
 import { iconoDeCategoriaGasto } from '../core/constants.js';
+import { logoDeEntidad } from '../infra/bancos.js';
 import { diasHastaFecha, planDeReferencia } from '../infra/bolsas.js';
 import { estimarSalarioMensual } from '../infra/financiero.js';
 import { iconoCategoria } from '../infra/icons.js';
@@ -16,6 +17,7 @@ import { f } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
+import { franjaDe } from './por-resolver.js';
 
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
 export const DIAS_INVERSION_POR_VENCER = 15;
@@ -60,7 +62,7 @@ export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
     const dias = vence ? diasHastaFecha(vence, hoyISO) : null;
     if (dias === null || dias < 0 || dias > DIAS_INVERSION_POR_VENCER) continue;
     pendientes.push({
-      clave: `inversion-por-vencer:${inv.id}`, parte: 'inversion', que: nombreDeInversion(inv), pasa: dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`,
+      clave: `inversion-por-vencer:${inv.id}`, parte: 'inversion', dibujo: logoDeEntidad(inv.entidad), titulo: nombreDeInversion(inv), cuando: franjaDe(dias), que: nombreDeInversion(inv), pasa: dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`,
       lineas: ['Decide si retiras el dinero. Algunas inversiones se renuevan solas.'], botones: [{ texto: 'Revisar', accion: 'inversion-detalle', datos: { id: inv.id }, ventana: true }],
     });
   }

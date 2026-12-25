@@ -58,7 +58,8 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
       await expect(falta.locator('button')).toHaveCount(0);
       await expect(falta).toContainText('Te alcanza para tus pagos');
       await expect(falta).toContainText('Con tu ingreso del 25');
-      await expect(page.locator('#panel-atencion-hoy')).toContainText('El arriendo vence el');
+      await expect(page.locator('#panel-atencion-hoy .gru-franja')).toHaveText(/^Vence en \d días$/);
+      await expect(page.locator('#panel-atencion-hoy .gru-cosa__que')).toHaveText('Arriendo');
       // Lo que llega no se promete como dinero para gastar.
       await expect(falta).not.toContainText('Puedes gastar');
       await expect(page.locator('#saldo-total')).toHaveText('$200.000');

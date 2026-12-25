@@ -47,8 +47,9 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
 
   test('Principiante: la frase, el valor y un toque; se deshace', async ({ page }) => {
     await abrir(page, laura('principiante'));
-    await expect(fila(page)).toContainText('Tu arriendo puede subir hasta $1.418.850 desde el 30 de diciembre');
-    await expect(fila(page).locator('.gru-cosa__dato')).toHaveCount(0);
+    await expect(fila(page).locator('.gru-cosa__que')).toHaveText('Tu arriendo puede subir hasta');
+    await expect(fila(page).locator('.gru-cosa__monto')).toHaveText('$1.418.850');
+    await expect(fila(page).locator('.gru-cosa__dato')).toHaveText('Desde el 30 de diciembre');
     await fila(page).locator('[data-action="resolver-subir-arriendo"]').click();
     await expect(page.locator('.fk-toast')).toContainText('Actualizaste tu arriendo');
     await expect.poll(async () => (await fijo(page)).monto).toBe(1_418_850);
@@ -109,7 +110,7 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
     const ingreso = { id: 'i1', descripcion: 'Arriendo apartamento', categoria: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 30, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z', contratoDesde: '2024-12' };
     await abrir(page, laura('intermedio', { compromisos: [], gastos: [], ingresos: [ingreso] }));
     const cobra = cosa(page, 'arriendo:i1:2026');
-    await expect(cobra).toContainText('El arriendo apartamento puede subir hasta $945.900 desde el 30 de diciembre');
+    await expect(cobra).toContainText(/El arriendo apartamento puede subir hasta\s*\$945\.900\s*Desde el 30 de diciembre/);
     await cobra.locator('[data-action="resolver-subir-arriendo"]').click();
     await expect.poll(async () => (await leerEstado(page)).ingresos[0].monto).toBe(945_900);
   });

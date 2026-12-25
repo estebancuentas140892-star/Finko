@@ -348,6 +348,21 @@
   --fk-sello-analisis: linear-gradient(135deg, #4d5f7d, #222d40);
   --fk-sello-config: linear-gradient(135deg, #6f6b60, #35332c);
   --fk-sello-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(22, 66, 58, 0.18);
+  /* El tono suave de cada uno, con su letra y su borde: el botón que no es el principal. */
+  --fk-tono-gast: #532a15; --fk-tono-gast-tinta: #fcdaca; --fk-tono-gast-borde: #b66944;
+  --fk-tono-fijos: #173c4c; --fk-tono-fijos-tinta: #c9e6f2; --fk-tono-fijos-borde: #4a90ad;
+  --fk-tono-deudas: #4a1a33; --fk-tono-deudas-tinta: #f8d5e5; --fk-tono-deudas-borde: #b0608a;
+  --fk-tono-presupuesto: #3d3714; --fk-tono-presupuesto-tinta: #e7e3ca; --fk-tono-presupuesto-borde: #8b8243;
+  --fk-tono-fondo: #1c3f29; --fk-tono-fondo-tinta: #d0ead7; --fk-tono-fondo-borde: #509068;
+  --fk-tono-apartados: #343a19; --fk-tono-apartados-tinta: #dfe6cc; --fk-tono-apartados-borde: #7b874b;
+  --fk-tono-metas: #3f2c56; --fk-tono-metas-tinta: #e8dbfa; --fk-tono-metas-borde: #8f6eb8;
+  --fk-tono-inversion: #1b3e3a; --fk-tono-inversion-tinta: #cfe8e5; --fk-tono-inversion-borde: #4f8d87;
+  --fk-tono-tesoreria: #23355d; --fk-tono-tesoreria-tinta: #d4e2ff; --fk-tono-tesoreria-borde: #5e7ec5;
+  --fk-tono-movimientos: #46321f; --fk-tono-movimientos-tinta: #f0dfd0; --fk-tono-movimientos-borde: #9e7755;
+  --fk-tono-personales: #4e2646; --fk-tono-personales-tinta: #f5d8ee; --fk-tono-personales-borde: #aa649b;
+  --fk-tono-agenda: #32305c; --fk-tono-agenda-tinta: #dddffe; --fk-tono-agenda-borde: #7776c3;
+  --fk-tono-analisis: #2f3745; --fk-tono-analisis-tinta: #dbe2ee; --fk-tono-analisis-borde: #72819a;
+  --fk-tono-config: #383732; --fk-tono-config-tinta: #e3e2de; --fk-tono-config-borde: #838077;
   /* Los grupos de Inicio (ADR 309), iguales en claro y en oscuro. El rojo es solo de lo vencido. */
   --fk-gru-urgente: linear-gradient(135deg, #c8352b, #7a120d);
   --fk-gru-pendientes: linear-gradient(135deg, #a56704, #6a4000);

@@ -375,9 +375,15 @@ Doctrina, no lista de sugerencias: **agregar una animación nueva es agregarla a
 
 ### El sello de un apartado ([ADR 309](DECISIONS/309-inicio-por-grupos.md) D3)
 
-`sello(id)` (`infra/icons.js`): el ícono grueso y plateado del apartado sobre un cuadro con su color (`--fk-sello-<id>`), igual en los dos temas. `--lado` dice de qué tamaño va: 34 px al lado de su nombre, 46 en el lugar del ícono de un renglón y 22 junto a un logo. Por ahora, en Inicio en el teléfono; cada ventana lo toma en su turno. Un dibujo nuevo entra como `assets/svg/iconos/secciones/sello-<id>.svg`, de 24 por 24 y trazo de 2,7.
+`sello(id)` (`infra/icons.js`): el ícono grueso y plateado del apartado sobre un cuadro con su color (`--fk-sello-<id>`), igual en los dos temas. Mide 46 px (`--lado`). En su lugar puede ir el logo de la empresa, que lo llena, o el ícono de su categoría sobre el mismo color. Por ahora, en Inicio en el teléfono; cada ventana lo toma en su turno. Un dibujo nuevo entra como `assets/svg/iconos/secciones/sello-<id>.svg`, de 24 por 24 y trazo de 2,7.
 
 **Los cuadros de los grupos** (`.gru-ficha`): el mismo ícono, suelto, sobre `--fk-gru-<id>`. El abierto lleva la marca dorada de la barra (`--fk-barra-aqui`); el cerrado, `--fk-gru-<id>-cerrado`, que apaga el fondo y no la letra.
+
+### Una cosa de Inicio: franja, valor y botones ([ADR 309](DECISIONS/309-inicio-por-grupos.md) D2 y D8)
+
+- **`.gru-franja`:** dice cuándo, pegada encima de la tarjeta. Roja (`--fk-gru-urgente`) solo si un pago venció; ámbar (`--fk-gru-pendientes`) en lo demás con fecha. Sin fecha no hay franja.
+- **`.gru-cosa__monto`:** el valor, en 32 px. Baja de tamaño con `--n` (cuántas letras tiene) antes de cortarse.
+- **`.res-boton`:** en el tono suave de su apartado (`--fk-tono-<id>`, `-tinta` y `-borde`, uno por tema). `--principal` lo llena con el degradado del sello y lleva un ícono `boton-*`. Toma el color de `data-parte` en cualquier contenedor.
 
 ### Escala de tamaños (tokens `--fk-icon-*`, 2026-07-05)
 

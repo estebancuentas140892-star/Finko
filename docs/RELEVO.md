@@ -49,12 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Inicio completo (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, cuenta de Esteban. ADR 308 y 309, tareas ASP.7 e INI.14. Última subida: 2026-12-25, 11:45 a. m.
-- **Qué es:** arriba, el total y "Puedes gastar"; debajo, Urgente, Pendientes y Consejos, una cosa a la vez y con el sello de su apartado.
-- **Ya funciona:** todo, medido en los tres niveles.
-- **Siguiente paso:** que Esteban lo mire en la copia de prueba y publicarlo. Después, Día a día (ventana 4), que va por la mitad, y Fijos.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.

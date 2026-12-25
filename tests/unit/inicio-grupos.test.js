@@ -84,25 +84,57 @@ describe('el HTML', () => {
     expect(limpio(pintar(grupos({ lista: ['a', 'b', 'c'].map(x => cosa(x)) })).querySelector('.gru-todos'))).toBe('Después siguen 2 más');
   });
 
-  it('la etiqueta dice de qué sección es, con su sello, en todas', () => {
+  it('dice de qué sección es, y sin empresa ni categoría lleva su sello, en todas', () => {
     for (const p of PARTES) {
-      const e = dom(htmlEtiqueta(p.id)).firstElementChild;
+      const e = dom(htmlCosa(cosa('x', { parte: p.id }), { oculto: false })).querySelector('.gru-cosa__cab');
       // Guardar una copia está en Ajustes: lleva el suyo.
       const suyo = p.id === 'copia' ? 'config' : p.id;
-      expect([limpio(e), e.querySelector('.sello').dataset.parte], p.id).toEqual([p.nombre, suyo]);
+      expect([limpio(e.querySelector('.etiqueta-parte')), e.querySelector('.sello').dataset.parte], p.id).toEqual([p.nombre, suyo]);
       expect(INDEX).toContain(`<symbol id="${e.querySelector('use').getAttribute('href').slice(1)}"`);
     }
     expect(htmlEtiqueta('otra')).toBe('');
+    // El logo del banco o el ícono de su categoría le ganan al sello.
+    const logo = '<span class="bank-avatar"></span>';
+    for (const html of [htmlCosa(cosa('x', { dibujo: logo }), { oculto: false }), htmlTodos({ nombre: 'Pendientes', para: '', cosas: [cosa('x', { dibujo: logo })] }, { oculto: false })]) {
+      expect(dom(html).querySelector('.sello > .bank-avatar')).not.toBeNull();
+      expect(dom(html).querySelector('.sello use')).toBeNull();
+    }
+  });
+
+  it('la franja dice cuándo: en rojo lo vencido, en ámbar lo demás y ninguna si no tiene fecha', () => {
+    const franja = o => dom(htmlCosa(cosa('Luz', o), { oculto: false })).querySelector('.gru-franja');
+    expect([limpio(franja({ cuando: 'Venció ayer', tono: 'rojo' })), franja({ cuando: 'Venció ayer', tono: 'rojo' }).dataset.grupo]).toEqual(['Venció ayer', 'urgente']);
+    for (const tono of ['', 'ambar']) expect(franja({ cuando: 'Vence mañana', tono }).dataset.grupo).toBe('pendientes');
+    expect(franja({ tono: 'ambar' })).toBeNull();
+  });
+
+  it('el valor va en grande y aparte del nombre, y sabe cuántas letras tiene para no cortarse', () => {
+    const d = o => dom(htmlCosa(cosa('Luz', o), { oculto: false }));
+    const pago = d({ titulo: 'Luz', monto: 888_888_888_888 });
+    expect(limpio(pago.querySelector('.gru-cosa__que'))).toBe('Luz');
+    expect(pago.querySelector('.gru-cosa__monto').style.getPropertyValue('--n')).toBe(String(f(888_888_888_888).length));
+    expect(d({ monto: 0 }).querySelector('.gru-cosa__monto')).toBeNull();
+    const sube = d({ que: 'El arriendo', pasa: 'puede subir hasta', monto: 0, cifra: 900_000, luego: 'desde el 1 de enero' });
+    expect(['.gru-cosa__que', '.gru-cosa__monto', '.gru-cosa__dato'].map(x => limpio(sube.querySelector(x)))).toEqual(['El arriendo puede subir hasta', f(900_000), 'Desde el 1 de enero']);
   });
 
   it('primero el botón que resuelve y de último "Ahora no"; si ya trae cómo dejarla, no se repite', () => {
     const botones = c => [...dom(htmlCosa(c, { oculto: false })).querySelectorAll('.gru-cosa__botones > *')].map(b => [b.textContent, b.className.match(/res-boton--(\w+)/)?.[1] ?? '']);
-    expect(botones(cosa('Luz'))).toEqual([['Ya lo pagué', 'principal'], ['Ahora no', 'texto']]);
-    expect(botones(consejo('idea'))).toEqual([['Ver', 'principal'], ['Cerrar', 'texto']]);
-    expect(botones(cosa('x', { botones: [{ texto: 'Otro valor', accion: 'a' }, { texto: 'Actualizar', accion: 'b' }] }))).toEqual([['Actualizar', 'principal'], ['Otro valor', 'texto'], ['Ahora no', 'texto']]);
-    expect(botones(cosa('x', { iguales: true, botones: [{ texto: 'Necesidad', accion: 'a' }, { texto: 'Deseo', accion: 'b' }] }))).toEqual([['Necesidad', ''], ['Deseo', ''], ['Ahora no', 'texto']]);
-    // Solo se puede dejar: ese es su botón.
-    expect(botones(cosa('x', { botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', salta: true }] }))).toEqual([['Ahora no', 'principal']]);
+    expect(botones(cosa('Luz'))).toEqual([['Ya lo pagué', 'principal'], ['Ahora no', '']]);
+    expect(botones(consejo('idea'))).toEqual([['Ver', 'principal'], ['Cerrar', '']]);
+    expect(botones(cosa('x', { botones: [{ texto: 'Otro valor', accion: 'a' }, { texto: 'Actualizar', accion: 'b' }] }))).toEqual([['Actualizar', 'principal'], ['Otro valor', ''], ['Ahora no', '']]);
+    // Dos respuestas que valen lo mismo pesan lo mismo.
+    expect(botones(cosa('x', { iguales: true, botones: [{ texto: 'Necesidad', accion: 'a' }, { texto: 'Deseo', accion: 'b' }] }))).toEqual([['Necesidad', 'principal'], ['Deseo', 'principal'], ['Ahora no', '']]);
+    // Solo se puede dejar: no resuelve nada, así que no va lleno.
+    expect(botones(cosa('x', { botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', salta: true }] }))).toEqual([['Ahora no', '']]);
+  });
+
+  it('el botón lleno siempre lleva su ícono, y los demás, ninguno (ADR 309 D8)', () => {
+    const iconos = c => [...dom(htmlCosa(c, { oculto: false })).querySelectorAll('.gru-cosa__botones > *')].map(b => b.querySelector('use')?.getAttribute('href') ?? '');
+    expect(iconos(cosa('Luz', { botones: [{ texto: 'Ya lo pagué', accion: 'a', hace: 'listo' }] }))).toEqual(['#i-boton-listo', '']);
+    // Si no dice qué hace, lleva a otra parte.
+    expect(iconos(cosa('Luz', { botones: [{ texto: 'Ver', href: '#deudas' }] }))).toEqual(['#i-boton-ir', '']);
+    for (const que of ['listo', 'ir', 'agrega', 'porque', 'necesidad', 'deseo']) expect(INDEX).toContain(`<symbol id="i-boton-${que}"`);
   });
 
   it('el nombre del botón empieza por lo que se ve y dice de qué es', () => {
@@ -115,10 +147,11 @@ describe('el HTML', () => {
     expect(dato('Decide si retiras el dinero. Algunas se renuevan solas.')).toMatch(/solas\.$/);
   });
 
-  it('en Avanzado, la lista del grupo abierto; lo que no cabe, en la hoja', () => {
+  it('en Avanzado, debajo de la primera van las que siguen; lo que no cabe, en la hoja', () => {
     const muchos = grupos({ lista: Array.from({ length: MAX_EN_LISTA + 2 }, (_, i) => cosa(`p${i}`)) });
     const d = pintar(muchos, { enLista: true, calendario: '<a href="#agenda">Calendario</a>' });
-    expect(d.querySelectorAll('.res-fila')).toHaveLength(MAX_EN_LISTA);
+    expect(limpio(d.querySelector('.gru-cosa__que'))).toMatch(/^p0/);
+    expect(d.querySelectorAll('.res-fila')).toHaveLength(MAX_EN_LISTA - 1);
     expect(limpio(d.querySelector('.gru-todos'))).toBe('Después siguen 2 más');
     expect(d.querySelectorAll('.res-boton--principal')).toHaveLength(1);
     expect(limpio(d.querySelector('.etiqueta-parte'))).toBe('Fijos');

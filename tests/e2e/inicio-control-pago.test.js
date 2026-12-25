@@ -125,7 +125,8 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
     await expect(hoja).toHaveCount(0);
 
     expect(await gastosPorCompromiso(page)).toEqual({ k1: 1, k3: 1 });
-    await expect(cosa(page, 'pago:')).toContainText('Netflix vence hoy');
+    await expect(cosa(page, 'pago:').locator('.gru-franja')).toHaveText('Vence hoy');
+    await expect(cosa(page, 'pago:').locator('.gru-cosa__que')).toHaveText('Netflix');
   });
 
   test('si un pago entra por otro lado mientras eliges la cuenta, no se registra dos veces', async ({ page }) => {
@@ -165,7 +166,8 @@ test.describe('INI.3 - "Estás al día" (ADR 153 D7, ADR 284 D4)', () => {
       personales: [{ id: 'pe1', persona: 'Juan', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
     }));
     const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('.gru-cosa__que')).toHaveText('Juan acordó pagarte hoy');
+    await expect(lista.locator('.gru-cosa__que')).toHaveText('Juan');
+    await expect(lista.locator('.gru-franja')).toHaveText('Acordó pagarte hoy');
     await expect(lista.locator('.gru-cosa a')).toHaveAttribute('href', '#personales');
     await expect(lista.locator('.res-al-dia')).toHaveCount(0);
   });

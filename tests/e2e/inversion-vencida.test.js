@@ -27,7 +27,8 @@ test.describe('teléfono', () => {
     test(`${nivel}: Inicio lo dice y abre su ficha`, async ({ page }) => {
       await abrir(page, { nivel });
       await cuadro(page, 'pendientes').click();
-      await expect(pendiente(page)).toContainText('CDT Bancolombia venció el viernes');
+      await expect(pendiente(page).locator('.gru-franja')).toHaveText(/^Venció (?:ayer|hace \d+ días)$/);
+      await expect(pendiente(page).locator('.gru-cosa__que')).toHaveText('CDT Bancolombia');
       await pendiente(page).getByRole('button', { name: /^Revisar/ }).click();
       await expect(ficha(page)).toContainText('venció el 18 de dic');
       await expect(ficha(page)).toContainText('Si se renovó');

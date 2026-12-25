@@ -75,7 +75,7 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
 
   test('el límite pasado y la meta alcanzada están en Consejos', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#panel-atencion-hoy')).toContainText('El arriendo');
+    await expect(page.locator('#panel-atencion-hoy .gru-cosa__que')).toHaveText('Arriendo');
     await ficha(page, 'consejos').click();
     const limite = cosa(page, 'limite:');
     await expect(limite).toContainText('Restaurantes pasó su límite por $35.000');

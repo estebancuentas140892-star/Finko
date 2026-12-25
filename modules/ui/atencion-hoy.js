@@ -22,8 +22,9 @@ import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { f, esc, hoy, fechaLegible } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
-import { bancoAvatar } from '../infra/bancos.js';
+import { bancoAvatar, logoDeEntidad } from '../infra/bancos.js';
 import { avisosDeHoy } from '../infra/avisos.js';
+import { tejaDePago } from '../infra/fila-pago.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
 import { repetidos } from '../dominio/gastos/logic.js';
 import { tituloCompromiso } from '../dominio/ahorro/logic.js';
@@ -41,7 +42,7 @@ import { usuraHoy } from '../infra/indicadores.js';
 import { cosaDelFondoUsado, htmlCalendario, htmlCasilla, htmlPlan } from './inicio-mes.js';
 import { enGrupos, htmlGrupos } from './inicio-grupos.js';
 import { pendientesDeHoy } from './por-completar.js';
-import { cuandoVence, grupoElegido, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
+import { cuandoVence, franjaDe, grupoElegido, haceCuanto, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
 import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
 import { cosaDelConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
@@ -714,6 +715,9 @@ function _htmlFila(g, i, prefijo = 'atencion-hoy') {
         <li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${control}</li>`;
 }
 
+/** El logo o el ícono de un pago, por su id. */
+const _logoDelPago = (id) => { const c = (S.compromisos ?? []).find(x => x.id === id); return c ? tejaDePago(c, '', S.categoriasPersonalizadas ?? []) : ''; };
+
 /**
  * Los avisos de hoy que no son un pago, como pendientes de "Por resolver"
  * (ADR 284). El débito sin saldo va con los pagos: esperar es que lo rechacen.
@@ -724,24 +728,25 @@ function _htmlFila(g, i, prefijo = 'atencion-hoy') {
 export function pendientesDeGrupo(g) {
   const { cta } = contenidoGrupo(g);
   const boton = { texto: cta.texto, largo: cta.largo, ...(cta.accion ? { accion: cta.accion } : { href: cta.href }) };
-  const como = (x, que, pasa) => ({ clave: `aviso:${x.id}`, tono: '', parte: _PARTE[g.seccion] ?? 'config', que, pasa, monto: Number(x.monto) || 0, botones: [boton] });
+  const como = (x, que, pasa, cuando, titulo) => ({ clave: `aviso:${x.id}`, tono: '', parte: _PARTE[g.seccion] ?? 'config', que, pasa, cuando, titulo, monto: Number(x.monto) || 0, botones: [boton] });
   const reparto = g.avisos.find(x => x.tipo === 'ingreso-por-distribuir');
   if (reparto) return [como(reparto, reparto.extra?.esHoy ? 'Tu ingreso de hoy' : `Tu ingreso del ${fechaLarga(reparto.extra?.periodoISO, hoy())}`, 'está sin repartir')];
+  // La frase de la lista y, para la tarjeta, lo que dice su franja y su nombre.
   const frase = {
-    debitos: x => [`El pago automático de ${x.nombre}`, `no alcanza con lo que hay en ${x.extra?.cuentaNombre || 'tu cuenta'}`],
-    tesoreria: x => [x.nombre || 'Tu ingreso', 'te llega hoy'],
-    apartados: x => [x.nombre, 'es para hoy. Te falta esto por guardar'],
-    personales: x => [x.nombre, x.sentido === 'atraso' ? `acordó pagarte ${_hace(x.dias)}` : 'acordó pagarte hoy'],
+    debitos: x => [`El pago automático de ${x.nombre}`, `no alcanza con lo que hay en ${x.extra?.cuentaNombre || 'tu cuenta'}`, x.dias === 0 ? 'Se cobra hoy' : x.dias === 1 ? 'Se cobra mañana' : `Se cobra en ${x.dias} días`],
+    tesoreria: x => [x.nombre || 'Tu ingreso', 'te llega hoy', 'Te llega hoy', x.nombre || 'Tu ingreso'],
+    apartados: x => [x.nombre, 'es para hoy. Te falta esto por guardar', 'Es para hoy', `Te falta guardar para ${x.nombre}`],
+    personales: x => [x.nombre, x.sentido === 'atraso' ? `acordó pagarte ${_hace(x.dias)}` : 'acordó pagarte hoy', `Acordó pagarte ${x.sentido === 'atraso' ? haceCuanto(x.dias) : 'hoy'}`, x.nombre],
     nube: () => ['Tu copia en la nube', 'espera que decidas qué hacer'],
-    fondo: x => [tituloCompromiso(x.extra?.frecuencia, hoy()), 'cierra hoy. Te falta esto'],
-    agenda: x => [x.nombre, _cuandoRecordatorio(x).toLowerCase()],
+    fondo: x => [tituloCompromiso(x.extra?.frecuencia, hoy()), 'cierra hoy. Te falta esto', 'Cierra hoy', `Te falta para ${tituloCompromiso(x.extra?.frecuencia, hoy()).replace(/^Tu /, 'tu ')}`],
+    agenda: x => [x.nombre, _cuandoRecordatorio(x).toLowerCase(), _cuandoRecordatorio(x), x.nombre],
   }[g.seccion] ?? (x => [x.nombre, '']);
   // BUG-047: Finko no sabe si se renovó sola. Se puede dejar para otro mes.
   if (g.seccion === 'inversion') {
     return g.avisos.map((x) => {
       const id = x.id.slice('inversion-vencida:'.length);
       return {
-        ...como(x, x.nombre, cuandoVence(-x.dias, hoy())), sub: 'Mira si se renovó o si ya te devolvieron el dinero.',
+        ...como(x, x.nombre, cuandoVence(-x.dias, hoy()), franjaDe(-x.dias), x.nombre), dibujo: logoDeEntidad((S.inversiones ?? []).find(i => i.id === id)?.entidad), sub: 'Mira si se renovó o si ya te devolvieron el dinero.',
         botones: [
           { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `inversion:${id}` }, salta: true },
           { texto: 'Revisar', accion: 'inversion-detalle', datos: { id }, ventana: true },
@@ -749,7 +754,7 @@ export function pendientesDeGrupo(g) {
       };
     });
   }
-  return g.avisos.map(x => ({ ...como(x, ...frase(x)), ...(g.seccion === 'debitos' ? { tono: 'ambar', urgente: true } : {}) }));
+  return g.avisos.map(x => ({ ...como(x, ...frase(x)), ...(g.seccion === 'debitos' ? { tono: 'ambar', urgente: true, dibujo: _logoDelPago(x.id.slice('debito-sin-saldo:'.length)) } : {}) }));
 }
 
 /**

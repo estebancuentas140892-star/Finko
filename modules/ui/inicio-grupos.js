@@ -2,8 +2,9 @@
  * inicio-grupos.js - Inicio en grupos y una cosa a la vez, en el teléfono ([ADR 309](../../docs/DECISIONS/309-inicio-por-grupos.md)).
  *
  * Tres cuadros dicen cuánto hay: Urgente (un pago vencido), Pendientes (lo que
- * tiene fecha o le falta un dato) y Consejos (lo demás). Uno vacío no sale. Debajo va una sola cosa, con la etiqueta de su sección; en Avanzado,
- * la lista del grupo abierto. Lo demás, en "Ver todos".
+ * tiene fecha o le falta un dato) y Consejos (lo demás). Uno vacío no sale.
+ * Debajo va una sola cosa, y en Avanzado la siguen las otras del grupo, en
+ * renglones. Lo demás, en "Ver todos".
  *
  * "Ahora no" pasa a la siguiente. Lo urgente y lo pendiente vuelven al otro
  * día y siguen contando; un consejo no vuelve en una semana. Lo que se dejó va
@@ -17,6 +18,8 @@
  * @property {string} parte       De qué sección es (`infra/partes.js`): su etiqueta y su color.
  * @property {''|'rojo'|'ambar'} [tono] Rojo es solo lo vencido.
  * @property {string} [dibujo]    El logo o el ícono de su categoría, ya en HTML.
+ * @property {string} [cuando]    Lo que dice su franja: "Venció hace 2 días". Solo lo que tiene fecha.
+ * @property {string} [titulo]    Su nombre solo, cuando la franja ya dice lo demás.
  * @property {string} que         La frase, que puede seguir en `pasa`, `cifra` y `luego`.
  * @property {string} [antes]
  * @property {string} [pasa]
@@ -31,13 +34,15 @@
  * @property {string} [tino]      El Tino que la acompaña, ya en HTML.
  * @property {boolean} [porque]   Tiene "Ver por qué".
  * @property {boolean} [iguales]  Ningún botón pesa más que otro.
- * @property {{ texto: string, largo?: string, accion?: string, href?: string, datos?: object, ventana?: boolean, salta?: boolean }[]} botones
- *   El último es el que resuelve. `salta`: la deja para después.
+ * @property {{ texto: string, largo?: string, accion?: string, href?: string, datos?: object, ventana?: boolean, salta?: boolean, hace?: string }[]} botones
+ *   El último es el que resuelve. `salta`: la deja para después. `hace`: su
+ *   ícono (`boton-*` del sprite), si no es llevar a otra parte.
  */
 
 import { icon, sello } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, htmlEnLineas, traeEnlaceLargo } from '../infra/utils.js';
+import { mayuscula } from '../dominio/compromisos/fijos-textos.js';
 import { MASCARA } from './inicio-mes.js';
 
 export const GRUPOS = Object.freeze([
@@ -50,6 +55,8 @@ export const GRUPOS = Object.freeze([
 export const DIAS_SIN_CONSEJO = 7;
 /** Las que se ven de una en Avanzado; el resto, en la hoja. */
 export const MAX_EN_LISTA = 5;
+/** Con más letras entre sus botones, van uno debajo del otro en un celular angosto. */
+const LETRAS_JUNTAS = 21;
 
 const _van = (dia, hoyISO) => Math.round((Date.parse(hoyISO) - Date.parse(dia)) / 86_400_000);
 
@@ -85,14 +92,14 @@ export const grupoAbierto = (grupos, elegido) => grupos.find(g => g.id === elegi
 
 // ── HTML ─────────────────────────────────────────────────────────
 
-/** El sello de una sección. La copia lleva el de Ajustes, donde está. */
-const _sello = id => sello(id === 'copia' ? 'config' : id);
-
-/** De qué sección es: su sello y su nombre. */
+/** De qué sección es. */
 export function htmlEtiqueta(id) {
   const p = parte(id);
-  return p ? `<span class="etiqueta-parte">${_sello(p.id)}<span>${esc(p.nombre)}</span></span>` : '';
+  return p ? `<span class="etiqueta-parte">${esc(p.nombre)}</span>` : '';
 }
+
+/** De qué se trata: el logo de la empresa, el ícono de su categoría o, sin ninguno, el sello de su sección. La copia lleva el de Ajustes, donde está. */
+const _cuadro = c => (c.dibujo ? `<span class="sello" aria-hidden="true">${c.dibujo}</span>` : sello(c.parte === 'copia' ? 'config' : c.parte));
 
 /** Ni la cifra ni el día quedan solos en el renglón de abajo. */
 const _junto = t => esc(t ?? '').replace(/ (\d)/g, '&nbsp;$1');
@@ -108,10 +115,13 @@ function _textos(c, oculto) {
   const que = _tapado([c.antes, c.que].filter(Boolean).map(_junto).join(' '), oculto);
   const pasa = [_junto(c.pasa), c.cifra !== undefined ? `<span class="res-cifra">${m(c.cifra)}</span>` : '', _junto(c.luego)].filter(Boolean).join(' ');
   const frase = [c.antes, c.que, c.pasa, c.cifra !== undefined ? m(c.cifra) : '', c.luego].filter(Boolean).join(' ');
+  // En la tarjeta la cifra va aparte y en grande: lo que sigue de ella baja a los datos.
+  const titulo = c.titulo ? _junto(c.titulo) : [c.antes, c.que, c.pasa, c.cifra === undefined ? c.luego : ''].filter(Boolean).map(_junto).join(' ');
   const lineas = c.llevas ? [`Llevas ${m(c.llevas[0])} de ${m(c.llevas[1])}`] : c.lineas ?? [c.sub].filter(Boolean);
+  const enDatos = l => _tapado(htmlEnLineas(l.map(t => _junto(_sinPunto(t)))), oculto);
   return {
-    que, pasa, frase: _tapado(frase, oculto),
-    datos: _tapado(htmlEnLineas(lineas.map(t => _junto(_sinPunto(t)))), oculto),
+    que, pasa, titulo: _tapado(titulo, oculto), frase: _tapado(frase, oculto),
+    datos: enDatos(lineas), datosTarjeta: enDatos([c.cifra !== undefined && c.luego ? mayuscula(c.luego) : '', ...lineas].filter(Boolean)),
     monto: c.monto > 0 ? `${c.cerca && !oculto ? 'Cerca de ' : ''}${m(c.monto)}` : '',
     barra: c.barra > 0 && !oculto ? `<span class="ini-limite__barra" style="--hasta:${c.barra.toFixed(1)}%" aria-hidden="true"></span>` : '',
   };
@@ -120,9 +130,10 @@ function _textos(c, oculto) {
 function _boton(b, frase, peso) {
   const clase = `ini-boton res-boton${peso ? ` res-boton--${peso}` : ''}`;
   const nombre = esc(b.largo ?? `${b.texto}. ${frase}`);
-  if (b.href) return `<a class="${clase}" href="${esc(b.href)}" aria-label="${nombre}">${esc(b.texto)}</a>`;
+  const texto = `${peso === 'principal' ? icon(`boton-${b.hace ?? 'ir'}`) : ''}${esc(b.texto)}`;
+  if (b.href) return `<a class="${clase}" href="${esc(b.href)}" aria-label="${nombre}">${texto}</a>`;
   const datos = Object.entries(b.datos ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
-  return `<button type="button" class="${clase}" data-action="${b.accion}"${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${esc(b.texto)}</button>`;
+  return `<button type="button" class="${clase}" data-action="${b.accion}"${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${texto}</button>`;
 }
 
 const _PORQUE = '<button type="button" class="gru-porque" data-action="consejo-porque" aria-haspopup="dialog">Ver por qué</button>';
@@ -130,7 +141,22 @@ const _PORQUE = '<button type="button" class="gru-porque" data-action="consejo-p
 /** "Ahora no" para lo que no trae su propia manera de dejarlo. */
 const _conSalida = c => (c.botones.some(b => b.salta) ? c.botones : [{ texto: 'Ahora no', accion: 'cosa-dejar', datos: { clave: c.clave }, salta: true }, ...c.botones]);
 
-/** Una sola cosa: de qué sección es, qué pasa, cuánto y qué se puede hacer. */
+/** Cuándo toca, encima de la tarjeta: en rojo lo vencido y en ámbar lo demás. */
+function _franja(c) {
+  if (!c.cuando) return '';
+  const grupo = c.tono === 'rojo' ? 'urgente' : 'pendientes';
+  return `<p class="gru-franja" data-grupo="${grupo}">${icon(`sello-${grupo}`)}<span>${esc(c.cuando)}</span></p>`;
+}
+
+/** El valor en grande, con cuántas letras tiene para que baje de tamaño antes de cortarse. */
+function _valor(c, oculto) {
+  const n = c.monto > 0 ? c.monto : c.cifra;
+  if (n === undefined || n === 0) return '';
+  const texto = oculto ? MASCARA : f(n);
+  return `<p class="gru-cosa__monto" style="--n:${texto.length}">${c.cerca && !oculto ? '<small>Cerca de</small> ' : ''}${texto}</p>`;
+}
+
+/** Una sola cosa: cuándo toca, de qué se trata, cuánto y qué se puede hacer. */
 export function htmlCosa(c, { oculto }) {
   const t = _textos(c, oculto);
   const botones = _conSalida(c);
@@ -138,18 +164,22 @@ export function htmlCosa(c, { oculto }) {
   const [salidas, otros] = [botones.filter(b => b.salta && b !== resuelve), botones.filter(b => !b.salta && b !== resuelve)];
   // Primero lo que resuelve y de último lo que la deja.
   const enOrden = c.iguales ? [...otros, resuelve, ...salidas] : [resuelve, ...otros, ...salidas];
-  const peso = b => (c.iguales && !b.salta ? '' : b === resuelve ? 'principal' : 'texto');
+  // Lleno lo que resuelve; en el tono suave lo demás. Dos respuestas iguales van las dos llenas.
+  const peso = b => (!b.salta && (c.iguales || b === resuelve) ? 'principal' : '');
+  const largos = enOrden.slice(0, 2).reduce((n, b) => n + b.texto.length, 0) > LETRAS_JUNTAS;
   return `
-    <article class="gru-cosa${c.tino ? ' gru-cosa--tino' : ''}" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">
-      <div class="gru-cosa__cab">${htmlEtiqueta(c.parte)}${c.dibujo ? `<span class="ini-icono" aria-hidden="true">${c.dibujo}</span>` : ''}</div>
-      <h3 class="gru-cosa__que${traeEnlaceLargo(t.frase) ? ' res-enlace' : ''}" tabindex="-1">${[t.que, t.pasa].filter(Boolean).join(' ')}</h3>
-      ${t.monto ? `<p class="gru-cosa__monto">${t.monto}</p>` : ''}${t.barra}${t.datos ? `<p class="gru-cosa__dato">${t.datos}</p>` : ''}${c.porque ? _PORQUE : ''}
-      <div class="gru-cosa__botones">${enOrden.map(b => _boton(b, t.frase, peso(b))).join('')}</div>${c.tino ?? ''}
+    <article class="gru-cosa" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">${_franja(c)}
+      <div class="gru-cosa__hoja${c.tino ? ' gru-cosa__hoja--tino' : ''}">
+      <div class="gru-cosa__cab">${_cuadro(c)}<div class="gru-cosa__nombre">${htmlEtiqueta(c.parte)}<h3 class="gru-cosa__que${traeEnlaceLargo(t.frase) ? ' res-enlace' : ''}" tabindex="-1">${t.titulo}</h3></div></div>
+      ${_valor(c, oculto)}${t.barra}${t.datosTarjeta ? `<p class="gru-cosa__dato">${t.datosTarjeta}</p>` : ''}${c.porque ? _PORQUE : ''}
+      <div class="gru-cosa__botones juntas-en-dos${c.iguales ? ' gru-cosa__botones--iguales' : ''}${largos ? ' gru-cosa__botones--largos' : ''}">${enOrden.map(b => _boton(b, t.frase, peso(b))).join('')}</div>${c.tino ?? ''}
+      </div>
     </article>`;
 }
 
-/** El último botón es el que resuelve; la primera de la lista lo lleva lleno. */
+/** El último botón es el que resuelve; la primera de la lista lo lleva lleno. El que la deja va sin fondo, si no es el único. */
 function _pesoEnFila(c, i, primera) {
+  if (c.botones[i].salta) return c.botones.length > 1 ? 'texto' : '';
   if (i === c.botones.length - 1) return primera && !c.iguales ? 'principal' : '';
   return c.iguales ? '' : 'texto';
 }
@@ -161,15 +191,16 @@ function _fila(c, { oculto, primera }) {
   const monto = t.monto ? `<b class="ini-cifra res-monto">${t.monto.replace('Cerca de ', '<small>Cerca de</small> ')}</b>` : '';
   return `
       <li class="res-fila${c.tono ? ` res-fila--${c.tono}` : ''}${primera ? ' res-fila--primera' : ''}" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">
-        ${c.dibujo ? `<span class="ini-icono" aria-hidden="true">${c.dibujo}</span>` : _sello(c.parte)}
-        <div class="res-textos">${c.dibujo ? htmlEtiqueta(c.parte) : `<span class="etiqueta-parte">${esc(parte(c.parte)?.nombre ?? '')}</span>`}<p${traeEnlaceLargo(t.frase) ? ' class="res-enlace"' : ''}><b class="res-que">${t.que}</b>${t.pasa ? ` <span class="res-pasa${c.fuerte ? ' res-pasa--fuerte' : ''}">${fuerte}<span>${t.pasa}</span></span>` : ''}</p>${t.barra}${monto ? sub : ''}${c.porque ? _PORQUE : ''}</div>
+        ${_cuadro(c)}
+        <div class="res-textos">${htmlEtiqueta(c.parte)}<p${traeEnlaceLargo(t.frase) ? ' class="res-enlace"' : ''}><b class="res-que">${t.que}</b>${t.pasa ? ` <span class="res-pasa${c.fuerte ? ' res-pasa--fuerte' : ''}">${fuerte}<span>${t.pasa}</span></span>` : ''}</p>${t.barra}${monto ? sub : ''}${c.porque ? _PORQUE : ''}</div>
         <div class="res-pie${c.botones.length > 1 ? ' res-pie--dos' : ''}">${monto || sub}<span class="res-botones">${c.botones.map((b, i) => _boton(b, t.frase, _pesoEnFila(c, i, primera))).join('')}</span></div>
       </li>`;
 }
 
-/** Una lista. `alFinal`: el renglón que la cierra. */
-function _lista(cosas, { oculto, alFinal = '' }) {
-  return `<ul class="res-lista" role="list">${cosas.map((c, i) => _fila(c, { oculto, primera: i === 0 })).join('')}${alFinal ? `<li class="res-final">${alFinal}</li>` : ''}</ul>`;
+/** Una lista. `alFinal`: el renglón que la cierra. `sigue`: la primera de todas ya salió arriba, en su tarjeta. */
+function _lista(cosas, { oculto, alFinal = '', sigue = false }) {
+  if (!cosas.length && !alFinal) return '';
+  return `<ul class="res-lista" role="list">${cosas.map((c, i) => _fila(c, { oculto, primera: i === 0 && !sigue })).join('')}${alFinal ? `<li class="res-final">${alFinal}</li>` : ''}</ul>`;
 }
 
 const _ficha = (g, abierto) => `<button type="button" class="gru-ficha" data-grupo="${g.id}" data-action="grupo-abrir" aria-pressed="${g.id === abierto?.id}">${icon(g.icono)}<span class="gru-ficha__nombre">${g.nombre}</span> <b class="gru-ficha__cuantas">${g.cosas.length}</b></button>`;
@@ -179,7 +210,7 @@ const _ficha = (g, abierto) => `<button type="button" class="gru-ficha" data-gru
  *
  * @param {ReturnType<typeof enGrupos>} grupos
  * @param {{ elegido?: string|null, oculto: boolean, enLista?: boolean, primeraVez?: boolean, calendario?: string }} opciones
- *   `enLista`: el grupo abierto muestra varias (Avanzado). `calendario`: el renglón que va cuando no queda nada por ver.
+ *   `enLista`: debajo de la primera van las que siguen (Avanzado). `calendario`: el renglón que va cuando no queda nada por ver.
  */
 export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, primeraVez = false, calendario = '' }) {
   const abierto = grupoAbierto(grupos, elegido);
@@ -199,7 +230,7 @@ export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, pr
   const todos = faltan > 0
     ? `<button type="button" class="gru-todos" data-action="resolver-todos" data-grupo="${abierto.id}" aria-haspopup="dialog" aria-label="${despues}. Ver todos los de ${abierto.nombre}">${despues}${icon('chevron-right')}</button>` : '';
   return `${titulo}${fichas}
-    ${primeraVez ? `<p class="gru-para">${abierto.para}</p>` : ''}${enLista ? _lista(aLaVista, { oculto, alFinal: abierto.id === 'pendientes' && !faltan ? calendario : '' }) : htmlCosa(aLaVista[0], { oculto })}${todos}${alDia ? renglon : ''}`;
+    ${primeraVez ? `<p class="gru-para">${abierto.para}</p>` : ''}${htmlCosa(aLaVista[0], { oculto })}${enLista ? _lista(aLaVista.slice(1), { oculto, sigue: true, alFinal: abierto.id === 'pendientes' && !faltan ? calendario : '' }) : ''}${todos}${alDia ? renglon : ''}`;
 }
 
 /** Todo lo de un grupo, en la hoja. `juntos`: cuántos pagos se pueden marcar de una vez. `calendario`: el renglón que cierra Pendientes. */

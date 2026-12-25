@@ -18,8 +18,10 @@ import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
 import { aumentoDelArriendo, esArriendo, mesDelContrato, seCumple } from '../infra/arriendo.js';
+import { logoDeEntidad } from '../infra/bancos.js';
 import { editar } from '../infra/crud.js';
 import { tejaDePago } from '../infra/fila-pago.js';
+import { conceptoDeGasto } from '../infra/hormiga.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
 import { desdeMiles, miles } from '../infra/miles.js';
@@ -65,6 +67,15 @@ export function cuandoVence(dias, hoyISO) {
   return `${dias < 0 ? 'venció' : 'vence'} el ${dias > -7 ? `${diaSemana(fecha)} ${diaDelMes(fecha)}` : fechaLarga(fecha, hoyISO)}`;
 }
 
+/** Lo mismo en días, para la franja de su tarjeta: "Venció hace 2 días", "Vence mañana". */
+export function franjaDe(dias) {
+  if (dias < 0) return `Venció ${haceCuanto(-dias)}`;
+  return dias === 0 ? 'Vence hoy' : dias === 1 ? 'Vence mañana' : `Vence en ${dias} días`;
+}
+
+/** "ayer", "hace 12 días", "hace 2 meses". */
+export const haceCuanto = dias => (dias === 1 ? 'ayer' : dias < 60 ? `hace ${dias} días` : `hace ${Math.floor(dias / 30)} meses`);
+
 /** Un pago: su nombre dentro de la frase y si se dice "la", "los" o "las". */
 function _nombreDelPago(c, vivas) {
   if (esDeuda(c.tipo)) return esTarjeta(c) ? `el pago mínimo ${deQuien(c, vivas)}` : `la cuota ${deQuien(c, vivas)}`;
@@ -79,8 +90,9 @@ function _pago(p, c, { hoyISO, vivas, descontado, propias }) {
   return {
     clave: `pago:${p.id}`, tono: vencido ? 'rojo' : '', parte: esDeuda(c.tipo) ? 'deudas' : 'fijos', dibujo: tejaDePago(c, '', propias),
     que: mayuscula(nombre), pasa: cuandoVence(p.dias, hoyISO), fuerte: vencido,
+    cuando: franjaDe(p.dias), titulo: esDeuda(c.tipo) ? mayuscula(nombre.replace(/^(?:el|la) /, '')) : mayuscula(nombreDelFijo(c)),
     sub: !vencido && descontado && _mas(hoyISO, p.dias).startsWith(_mesDe(hoyISO)) ? 'Ya está descontado de lo que puedes gastar.' : '',
-    monto: p.monto, cerca, botones: [{ texto, accion: 'inicio-pagar-uno', datos: { id: p.id } }],
+    monto: p.monto, cerca, botones: [{ texto, accion: 'inicio-pagar-uno', datos: { id: p.id }, hace: 'listo' }],
   };
 }
 
@@ -88,22 +100,22 @@ function _pago(p, c, { hoyISO, vivas, descontado, propias }) {
 const _sinPlazo = i => i?.tipo === 'CDT' && Number(i.monto) > 0 && fechaVencimientoInversion(i) === null;
 
 /** Los datos sin los que Finko no puede avisar ni calcular. De cada clase, uno: al ponerlo sigue el otro. */
-function _faltantes(state, hoyISO) {
+function _faltantes(state, hoyISO, propias) {
   const compromisos = compromisosActivos(state.compromisos ?? []);
   const deudas = compromisos.filter(c => esDeuda(c.tipo) && Number(c.saldoTotal) > 0);
   const { noTocan } = fijosDelMes({ compromisos: state.compromisos ?? [], gastos: state.gastos ?? [], prefijoMes: _mesDe(hoyISO), hoyISO });
   const sinDia = [
-    ...noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => ({ id: x.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(x.c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', para: 'Con ese día te decimos cuándo toca pagar.' })),
-    ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => ({ id: x.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(x.c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', dibujo: tejaDePago(x.c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', dibujo: tejaDePago(c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
   ];
   const sinInteres = deudas.filter(c => tasaSabida(c) === null)
-    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', parte: 'deudas', para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
+    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', parte: 'deudas', dibujo: tejaDePago(c, '', propias), para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
   const sinContrato = _arriendos(state).filter(({ x }) => !mesDelContrato(x)).map(a => ({
-    id: a.x.id, de: a.de, que: `el mes en que empezó ${_minuscula(nombreDelArriendo(a))}`, accion: 'resolver-contrato', hoja: 'contrato', parte: a.de === 'fijo' ? 'fijos' : 'tesoreria',
+    id: a.x.id, de: a.de, que: `el mes en que empezó ${_minuscula(nombreDelArriendo(a))}`, accion: 'resolver-contrato', hoja: 'contrato', ..._deQueArriendo(a, propias),
     para: 'Con ese dato, Finko te dice cada año cuánto puede subir.',
   }));
   const sinPlazo = (state.inversiones ?? []).filter(_sinPlazo).map(i => ({
-    id: i.id, que: `la fecha de ${nombreDeInversion(i).replace(/^Tu /, 'tu ')}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion',
+    id: i.id, que: `la fecha de ${nombreDeInversion(i).replace(/^Tu /, 'tu ')}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion', dibujo: logoDeEntidad(i.entidad),
     para: 'Lo verás en Inicio antes de que se cumpla.',
   }));
   return [sinDia, sinInteres, sinContrato, sinPlazo].flatMap((lista) => {
@@ -111,11 +123,11 @@ function _faltantes(state, hoyISO) {
     if (!x) return [];
     const mas = lista.length - 1;
     return [{
-      clave: `dato:${x.hoja}:${x.id}`, tono: '', parte: x.parte, antes: 'Falta', que: x.que,
+      clave: `dato:${x.hoja}:${x.id}`, tono: '', parte: x.parte, dibujo: x.dibujo, antes: 'Falta', que: x.que,
       sub: [x.para, mas > 0 ? `Y ${mas === 1 ? 'otro' : `otros ${mas}`} así.` : ''].filter(Boolean).join(' '),
       botones: [
         { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `dato:${x.hoja}:${x.id}` }, salta: true },
-        { texto: 'Agregar', accion: x.accion, datos: { id: x.id, hoja: x.hoja, ...(x.de ? { de: x.de } : {}) }, ventana: true },
+        { texto: 'Agregar', accion: x.accion, datos: { id: x.id, hoja: x.hoja, ...(x.de ? { de: x.de } : {}) }, ventana: true, hace: 'agrega' },
       ],
     }];
   });
@@ -130,6 +142,9 @@ function _arriendos(state) {
     ...(state.ingresos ?? []).filter(esArriendo).map(x => ({ x, de: 'ingreso' })),
   ];
 }
+
+/** El que se paga es un fijo, con su ícono; el que se cobra, un ingreso. */
+const _deQueArriendo = ({ x, de }, propias) => (de === 'fijo' ? { parte: 'fijos', dibujo: tejaDePago(x, '', propias) } : { parte: 'tesoreria' });
 
 const _minuscula = t => t.replace(/^(Tu|El|La) /, m => m.toLowerCase());
 
@@ -165,6 +180,7 @@ function _esperaElIpc(anio, hoyISO) {
  */
 export function pendientesDelArriendo(state, { hoyISO, nivel }) {
   const gastos = state.gastos ?? [];
+  const propias = state.categoriasPersonalizadas ?? [];
   return _arriendos(state).flatMap((arriendo) => {
     const { x, de } = arriendo;
     const a = _aumento(arriendo, gastos, hoyISO);
@@ -176,19 +192,19 @@ export function pendientesDelArriendo(state, { hoyISO, nivel }) {
     const que = nombreDelArriendo(arriendo);
     const desde = `desde el ${fechaLarga(a.fecha, hoyISO)}`;
     const clave = `${a.tope === null ? 'arriendo-espera' : 'arriendo'}:${x.id}:${a.anio}`;
-    const parte = de === 'fijo' ? 'fijos' : 'tesoreria';
+    const deQue = _deQueArriendo(arriendo, propias);
     if (_dejado(state, clave, hoyISO)) return [];
     if (a.tope === null) {
-      return [{ clave, tono: '', parte, que, pasa: `puede subir ${desde}`, sub: _esperaElIpc(a.anio, hoyISO), botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave }, salta: true }] }];
+      return [{ clave, tono: '', ...deQue, que, pasa: `puede subir ${desde}`, sub: _esperaElIpc(a.anio, hoyISO), botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave }, salta: true }] }];
     }
     const datos = { id: x.id, de };
     const pasa = a.monto > a.tope;
     return [{
-      clave, tono: pasa ? 'ambar' : '', parte, que, pasa: 'puede subir hasta', cifra: a.tope, luego: desde,
+      clave, tono: pasa ? 'ambar' : '', ...deQue, que, pasa: 'puede subir hasta', cifra: a.tope, luego: desde,
       sub: pasa ? `Tienes anotado más que eso. ${de === 'fijo' ? 'Revisa lo que te subieron.' : 'Revisa lo que vas a cobrar.'}` : (_COMO_SE_CALCULA[nivel] ?? _COMO_SE_CALCULA.intermedio)(a),
       botones: pasa
         ? [{ texto: 'Revisar', accion: 'resolver-arriendo', datos, ventana: true }]
-        : [{ texto: 'Otro valor', accion: 'resolver-arriendo', datos, ventana: true }, { texto: 'Actualizar', accion: 'resolver-subir-arriendo', datos }],
+        : [{ texto: 'Otro valor', accion: 'resolver-arriendo', datos, ventana: true }, { texto: 'Actualizar', accion: 'resolver-subir-arriendo', datos, hace: 'listo' }],
     }];
   });
 }
@@ -231,19 +247,19 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
 
   if (usura) {
     vivas.filter(c => tasaSabida(c) > usura.valor && c.interesRevisado !== c.tasa).forEach(c => consejos.push({
-      clave: `interes:${c.id}`, tono: 'ambar', parte: 'deudas', fuerte: true, que: `El interés ${deQuien(c, vivas)}`, pasa: 'parece más alto que el máximo legal',
+      clave: `interes:${c.id}`, tono: 'ambar', parte: 'deudas', dibujo: tejaDePago(c, '', propias), fuerte: true, que: `El interés ${deQuien(c, vivas)}`, pasa: 'parece más alto que el máximo legal',
       botones: [{ texto: 'Revisar', accion: 'compromiso-detalle', datos: { id: c.id }, ventana: true }],
     }));
   }
 
   lista.push(...pendientesDelArriendo(state, { hoyISO, nivel }));
 
-  lista.push(...otras.filter(o => !o.urgente), ..._faltantes(state, hoyISO));
+  lista.push(...otras.filter(o => !o.urgente), ..._faltantes(state, hoyISO, propias));
 
   if (repetido) {
     const datos = { clave: repetido.clave };
     consejos.push({
-      clave: `repetido:${repetido.clave}`, tono: '', parte: 'gast', que: mayuscula(enFrase(repetido.nombre)),
+      clave: `repetido:${repetido.clave}`, tono: '', parte: 'gast', dibujo: tejaDePago({ descripcion: repetido.nombre, categoria: repetido.categoria }, '', propias), que: mayuscula(enFrase(repetido.nombre)),
       pasa: `se repite hace ${repetido.veces} ${repetido.frecuencia === 'Quincenal' ? 'quincenas' : 'meses'}. ¿Es un pago fijo?`,
       sub: nivel === 'principiante' && !state.config?.fijoExplicado ? FIJO_O_DIA : '', monto: repetido.monto, cerca: repetido.varia,
       botones: [{ texto: 'No', largo: `No, ${repetido.nombre} no es un pago fijo`, accion: 'repetido-no', datos, salta: true }, { texto: 'Pasar a Fijos', accion: 'repetido-pasar', datos }],
@@ -255,13 +271,14 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
       const n = p.gastos.length;
       lista.push({
         clave: 'sin-nombre', tono: '', parte: 'gast', que: n === 1 ? 'Un gasto' : `${n} gastos`, pasa: n === 1 ? 'no dice en qué fue' : 'no dicen en qué fueron', monto: p.total,
-        botones: [{ texto: 'Completar', accion: 'editar-gasto', datos: { id: p.gastos[0].id }, ventana: true }],
+        botones: [{ texto: 'Completar', accion: 'editar-gasto', datos: { id: p.gastos[0].id }, ventana: true, hace: 'agrega' }],
       });
     } else {
       const datos = { concepto: p.concepto, etiqueta: p.etiqueta };
+      const { categoria } = (state.gastos ?? []).find(g => conceptoDeGasto(g) === p.concepto) ?? {};
       consejos.push({
-        clave: `gusto:${p.concepto}`, tono: '', parte: 'gast', iguales: true, que: p.etiqueta, pasa: `va ${p.veces} ${p.veces === 1 ? 'vez' : 'veces'} este mes. ¿Fue una necesidad o un deseo?`, monto: p.total,
-        botones: [['necesidad', 'Necesidad'], ['gusto', 'Deseo']].map(([respuesta, texto]) => ({ texto, accion: 'gastos-gusto-o-necesidad', datos: { ...datos, respuesta } })),
+        clave: `gusto:${p.concepto}`, tono: '', parte: 'gast', dibujo: tejaDePago({ descripcion: p.etiqueta, categoria }, '', propias), iguales: true, que: p.etiqueta, pasa: `va ${p.veces} ${p.veces === 1 ? 'vez' : 'veces'} este mes. ¿Fue una necesidad o un deseo?`, monto: p.total,
+        botones: [['necesidad', 'Necesidad', 'necesidad'], ['gusto', 'Deseo', 'deseo']].map(([respuesta, texto, hace]) => ({ texto, accion: 'gastos-gusto-o-necesidad', datos: { ...datos, respuesta }, hace })),
       });
     }
   }

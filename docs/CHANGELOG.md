@@ -19,8 +19,9 @@ SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](c
 - Debajo del dinero salía todo junto. Ahora hay tres cuadros, Urgente, Pendientes y Consejos, con cuántas cosas trae cada uno, y una sola a la vista.
 - Cada cuadro lleva su color y su ícono plateado; el abierto, la marca dorada de la barra.
 - "Ahora no" pasa a la siguiente sin perder nada: lo pendiente vuelve al otro día y un consejo, en una semana. En Avanzado se ve la lista.
-- Cada cosa dice de qué apartado es con su sello: ícono plateado sobre su color, igual en claro y en oscuro.
-- El computador no cambia.
+- Lo que tiene fecha lleva una franja arriba: roja si ya venció, ámbar si viene pronto. El valor va en grande, con el logo del banco o de la empresa.
+- Los botones toman el color de su apartado, y "Ahora no" ya se lee también en claro.
+- Cada apartado tiene su sello: ícono plateado sobre su color. El computador no cambia.
 
 ### feat(inicio): ASP.7, el total en grande y cuánto puedes gastar · 2026-12-25
 
