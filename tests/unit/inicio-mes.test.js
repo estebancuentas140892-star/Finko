@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest';
 import {
   DIAS_A_LA_VISTA, casillaDeInicio, conQueAlcanza, cualesPagos, dineroDeInicio, ingresosPorLlegar, loMasBajo, pagosDeInicio, yaCuentaIngresos,
 } from '../../modules/infra/inicio.js';
-import { htmlCalendario, htmlCasilla, htmlLimite, htmlPlan, htmlUsado } from '../../modules/ui/inicio-mes.js';
+import { cosaDelFondoUsado, htmlCalendario, htmlCasilla, htmlPlan } from '../../modules/ui/inicio-mes.js';
 import { f } from '../../modules/infra/utils.js';
 
 const HOY_ISO = '2026-12-22';
@@ -291,9 +291,9 @@ describe('lo que acompaña al dinero en la portada (ADR 301 D3)', () => {
   it('"Usaste $X de tu fondo" sale mientras en las cuentas hay menos de lo marcado', () => {
     const usado = dinero({ disponible: 100_000, ahorro: fondo(300_000) });
     expect(usado).toMatchObject({ guardado: 100_000, usado: 200_000 });
-    expect(dom(htmlUsado(usado, { oculto: false })).textContent.replace(/\s+/g, ' ')).toContain(`Usaste ${f(200_000)} de tu fondo`);
-    expect(htmlUsado(usado, { oculto: true })).not.toMatch(/\$\s?\d|flex-grow/);
-    expect(htmlUsado(dinero({ ahorro: fondo(300_000) }), { oculto: false })).toBe('');
+    expect(cosaDelFondoUsado(usado)).toMatchObject({ parte: 'fondo', que: `Usaste ${f(200_000)} de tu fondo` });
+    expect(cosaDelFondoUsado(dinero({ ahorro: fondo(300_000) }))).toBeNull();
+    expect(cosaDelFondoUsado(null)).toBeNull();
   });
 
   it('con el ojo puesto la casilla sigue ahí, sin cifras, y el lector oye "Oculto"', () => {
@@ -303,23 +303,5 @@ describe('lo que acompaña al dinero en la portada (ADR 301 D3)', () => {
       expect(dom(html).querySelector('.ini-caja__valor').getAttribute('aria-hidden')).toBe('true');
       expect(dom(html).querySelector('.sr-only').textContent).toBe('Oculto');
     }
-  });
-});
-
-describe('las otras piezas', () => {
-  const aviso = (o = {}) => ({ tipo: 'limite-alerta', nombre: 'Mercado', monto: 300_000, extra: { asignado: 400_000 }, ...o });
-
-  it('htmlLimite(): el más urgente con su barra, y cuántos más hay', () => {
-    const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { oculto: false }));
-    expect([...d.querySelectorAll('.linea')].map(l => l.textContent.replace(/\s+/g, ' '))).toEqual([`${f(300_000)} de ${f(400_000)}`, 'Y 1 límite más']);
-  });
-
-  it('htmlLimite(): cerca del límite, y sin cifras con el ojo puesto', () => {
-    const cerca = aviso();
-    const d = dom(htmlLimite([cerca], { oculto: false }));
-    expect(d.querySelector('.ini-nombre').textContent).toBe('Mercado está cerca de su límite');
-    expect(d.querySelector('.ini-limite__barra').getAttribute('style')).toBe('--hasta:75.0%');
-    expect(htmlLimite([cerca], { oculto: true })).not.toMatch(/\$|--hasta/);
-    expect(htmlLimite([], { oculto: false })).toBe('');
   });
 });

@@ -59,10 +59,10 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 | **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
 | **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
 
-- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto hay, cuánto puedes gastar y dónde está ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
-- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
-- **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
-- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto hay, cuánto puedes gastar y dónde ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). Debajo, [tres grupos](DECISIONS/309-inicio-por-grupos.md) (Urgente, Pendientes y Consejos) y una cosa a la vez, con el sello de su apartado.
+- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)): las secciones van sin alertas.
+- **Un consejo al día** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona. Nunca recomienda un banco.
+- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección.
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
@@ -73,7 +73,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 **Un solo estilo** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/307-la-barra-con-la-moneda-dorada.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). En Inicio va el verde de la barra, con su misma curva abajo ([308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)).
-- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y con su nombre o ícono.
+- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas, con su nombre o su [sello](DECISIONS/309-inicio-por-grupos.md).
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos y casillas de una lista: el primero, con la forma del logo; el último, su espejo; los del medio, [según cuántos hay](relevo/estilo/README.md).
 - **Botones redondos,** uno lleno por pantalla.

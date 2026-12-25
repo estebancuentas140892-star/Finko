@@ -1,15 +1,16 @@
 /**
- * por-resolver.js - "Por resolver" de Inicio en el teléfono ([ADR 284](../../docs/DECISIONS/284-los-avisos-viven-en-inicio.md)).
+ * por-resolver.js - lo que Inicio pide resolver, en el teléfono ([ADR 284](../../docs/DECISIONS/284-los-avisos-viven-en-inicio.md)).
  *
- * Todo lo que espera una decisión de la persona, en una sola lista y en este
- * orden: lo vencido, lo de esta semana, los límites pasados, el interés muy
- * alto, cuánto puede subir el arriendo, los datos que faltan y lo que se
- * repite. Inicio muestra tres; el resto, en "Ver todos". Calendario cierra la
- * lista, y lo que falta para pagar va en la portada ([ADR 301](../../docs/DECISIONS/301-el-estilo-nuevo.md)).
+ * Lo que tiene fecha o le falta un dato, en este orden: lo vencido, lo de esta
+ * semana, cuánto puede subir el arriendo, los demás avisos y los datos que
+ * faltan. Y lo que conviene revisar sin fecha: los límites pasados, el interés
+ * muy alto y lo que se repite, que van en Consejos. Los pinta
+ * `inicio-grupos.js` ([ADR 309](../../docs/DECISIONS/309-inicio-por-grupos.md)).
  * Las secciones ya no avisan: dicen el estado en su propia fila.
  *
  * `pendientesDeInicio()` y los `html*` son puros. Los botones llaman acciones
- * que ya existían; acá solo nacen las de revisar un límite.
+ * que ya existían; acá nacen las de revisar un límite, las del arriendo y las
+ * de abrir un grupo o dejar algo para después.
  */
 
 import { DIA_DEL_IPC, iconoDeCategoriaGasto } from '../core/constants.js';
@@ -23,7 +24,7 @@ import { icon, iconoCategoria } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { tasaSabida } from '../infra/interes-deuda.js';
-import { esc, f, hoy, traeEnlaceLargo } from '../infra/utils.js';
+import { esc, f, hoy } from '../infra/utils.js';
 import { situacionDelFijo } from '../infra/vencimientos.js';
 import { cambiarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { deQuien } from '../dominio/compromisos/deudas-textos.js';
@@ -36,19 +37,19 @@ import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { calcularProgreso, presupuestosActivos } from '../dominio/presupuesto/logic.js';
 import { enFrase, FIJO_O_DIA } from '../infra/suele-ser-fijo.js';
 import { accionRegistrada, registrarAccion } from './actions.js';
+import { dejarConsejo } from './consejos.js';
 import { htmlContrato } from './fijo-vista.js';
+import { dejadasVigentes, htmlTodos } from './inicio-grupos.js';
+import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { dejarSemana } from './semana.js';
 import { mostrarToast } from './toast.js';
 
-/** Los que se ven en Inicio; el resto, en la hoja. */
-export const MAX_POR_RESOLVER = 3;
 /** Un pago entra a la lista cuando faltan estos días o menos. */
 export const DIAS_DE_ESTA_SEMANA = 7;
 
-const MASCARA = '$ ••••••';
 const _mesDe = hoyISO => hoyISO.slice(0, 7);
 const _mas = (hoyISO, dias) => { const [a, m, d] = hoyISO.split('-').map(Number); const x = new Date(a, m - 1, d + dias); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
-const _claseFrase = t => (traeEnlaceLargo(t) ? ' class="res-enlace"' : '');
 
 /** Lo que la persona dejó para otro mes: `{ clave: 'YYYY-MM' }`. */
 const _dejado = (state, clave, hoyISO) => state.config?.dejadoEsteMes?.[clave] === _mesDe(hoyISO);
@@ -92,17 +93,17 @@ function _faltantes(state, hoyISO) {
   const deudas = compromisos.filter(c => esDeuda(c.tipo) && Number(c.saldoTotal) > 0);
   const { noTocan } = fijosDelMes({ compromisos: state.compromisos ?? [], gastos: state.gastos ?? [], prefijoMes: _mesDe(hoyISO), hoyISO });
   const sinDia = [
-    ...noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => ({ id: x.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(x.c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', icono: 'recurring', para: 'Con ese día te decimos cuándo toca pagar.' })),
-    ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', icono: 'deudas', para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => ({ id: x.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(x.c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', para: 'Con ese día te decimos cuándo toca pagar.' })),
   ];
   const sinInteres = deudas.filter(c => tasaSabida(c) === null)
-    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', parte: 'deudas', icono: 'deudas', para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
+    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', parte: 'deudas', para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
   const sinContrato = _arriendos(state).filter(({ x }) => !mesDelContrato(x)).map(a => ({
-    id: a.x.id, de: a.de, que: `el mes en que empezó ${_minuscula(nombreDelArriendo(a))}`, accion: 'resolver-contrato', hoja: 'contrato', parte: a.de === 'fijo' ? 'fijos' : 'tesoreria', icono: 'home',
+    id: a.x.id, de: a.de, que: `el mes en que empezó ${_minuscula(nombreDelArriendo(a))}`, accion: 'resolver-contrato', hoja: 'contrato', parte: a.de === 'fijo' ? 'fijos' : 'tesoreria',
     para: 'Con ese dato, Finko te dice cada año cuánto puede subir.',
   }));
   const sinPlazo = (state.inversiones ?? []).filter(_sinPlazo).map(i => ({
-    id: i.id, que: `la fecha de ${nombreDeInversion(i).replace(/^Tu /, 'tu ')}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion', icono: 'inversion',
+    id: i.id, que: `la fecha de ${nombreDeInversion(i).replace(/^Tu /, 'tu ')}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion',
     para: 'Lo verás en Inicio antes de que se cumpla.',
   }));
   return [sinDia, sinInteres, sinContrato, sinPlazo].flatMap((lista) => {
@@ -110,10 +111,10 @@ function _faltantes(state, hoyISO) {
     if (!x) return [];
     const mas = lista.length - 1;
     return [{
-      clave: `dato:${x.hoja}:${x.id}`, tono: '', parte: x.parte, icono: x.icono, antes: 'Falta', que: x.que,
+      clave: `dato:${x.hoja}:${x.id}`, tono: '', parte: x.parte, antes: 'Falta', que: x.que,
       sub: [x.para, mas > 0 ? `Y ${mas === 1 ? 'otro' : `otros ${mas}`} así.` : ''].filter(Boolean).join(' '),
       botones: [
-        { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `dato:${x.hoja}:${x.id}` } },
+        { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `dato:${x.hoja}:${x.id}` }, salta: true },
         { texto: 'Agregar', accion: x.accion, datos: { id: x.id, hoja: x.hoja, ...(x.de ? { de: x.de } : {}) }, ventana: true },
       ],
     }];
@@ -178,12 +179,12 @@ export function pendientesDelArriendo(state, { hoyISO, nivel }) {
     const parte = de === 'fijo' ? 'fijos' : 'tesoreria';
     if (_dejado(state, clave, hoyISO)) return [];
     if (a.tope === null) {
-      return [{ clave, tono: '', parte, icono: 'home', que, pasa: `puede subir ${desde}`, sub: _esperaElIpc(a.anio, hoyISO), botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave } }] }];
+      return [{ clave, tono: '', parte, que, pasa: `puede subir ${desde}`, sub: _esperaElIpc(a.anio, hoyISO), botones: [{ texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave }, salta: true }] }];
     }
     const datos = { id: x.id, de };
     const pasa = a.monto > a.tope;
     return [{
-      clave, tono: pasa ? 'ambar' : '', parte, icono: 'home', que, pasa: 'puede subir hasta', cifra: a.tope, luego: desde,
+      clave, tono: pasa ? 'ambar' : '', parte, que, pasa: 'puede subir hasta', cifra: a.tope, luego: desde,
       sub: pasa ? `Tienes anotado más que eso. ${de === 'fijo' ? 'Revisa lo que te subieron.' : 'Revisa lo que vas a cobrar.'}` : (_COMO_SE_CALCULA[nivel] ?? _COMO_SE_CALCULA.intermedio)(a),
       botones: pasa
         ? [{ texto: 'Revisar', accion: 'resolver-arriendo', datos, ventana: true }]
@@ -200,15 +201,15 @@ export function pendientesDelArriendo(state, { hoyISO, nivel }) {
  *   usura?: { valor: number }|null, descontado?: boolean, otras?: object[], sinSaldo?: string[], repetido?: object|null, completar?: object[] }} datos
  *   `otras`: los demás avisos de hoy, ya como pendientes. `sinSaldo`: pagos automáticos que ya avisan que la cuenta no
  *   alcanza. `descontado`: arriba se ve lo que puede gastar.
- * @returns {{ clave: string, tono: ''|'rojo'|'ambar', parte: string, icono?: string, dibujo?: string, que: string, pasa?: string, antes?: string,
- *   fuerte?: boolean, sub?: string, monto?: number, cerca?: boolean, iguales?: boolean, botones: object[] }[]}
- *   `parte`: de qué sección es, para su color. `dibujo`: el logo o el ícono de su categoría. `iguales`: ningún botón pesa más que otro.
+ * @returns {{ lista: (import('./inicio-grupos.js').Cosa & { fuerte?: boolean })[], consejos: (import('./inicio-grupos.js').Cosa & { fuerte?: boolean })[] }}
+ *   `consejos`: lo que no tiene fecha. `fuerte`: en la lista lleva la señal de alerta.
  */
 export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, descontado = false, otras = [], sinSaldo = [], repetido = null, completar = [] }) {
   const porId = new Map((state.compromisos ?? []).map(c => [c.id, c]));
   const vivas = compromisosActivos(state.compromisos ?? []).filter(c => esDeuda(c.tipo) && Number(c.saldoTotal) > 0);
   const propias = state.categoriasPersonalizadas ?? [];
   const lista = [];
+  const consejos = [];
 
   for (const p of [...pagos.ahora, ...pagos.delMes, ...pagos.despues]) {
     const c = porId.get(p.id);
@@ -223,14 +224,14 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
     .map(p => ({ p, x: calcularProgreso(p, state.gastos ?? [], anio, mes) }))
     .filter(({ p, x }) => x.estado === 'excedido' && !_dejado(state, `limite:${p.id}`, hoyISO))
     .sort((a, b) => b.x.porcentaje - a.x.porcentaje)
-    .forEach(({ p, x }) => lista.push({
-      clave: `limite:${p.id}`, tono: 'ambar', parte: 'gast', dibujo: iconoCategoria(iconoDeCategoriaGasto(p.categoria, propias)), fuerte: true, que: p.categoria, pasa: 'pasó su límite por', cifra: -x.restante,
+    .forEach(({ p, x }) => consejos.push({
+      clave: `limite:${p.id}`, tono: 'ambar', parte: 'presupuesto', dibujo: iconoCategoria(iconoDeCategoriaGasto(p.categoria, propias)), fuerte: true, que: p.categoria, pasa: 'pasó su límite por', cifra: -x.restante,
       llevas: [x.gastado, x.asignado], botones: [{ texto: 'Revisar', accion: 'resolver-limite', datos: { id: p.id }, ventana: true }],
     }));
 
   if (usura) {
-    vivas.filter(c => tasaSabida(c) > usura.valor && c.interesRevisado !== c.tasa).forEach(c => lista.push({
-      clave: `interes:${c.id}`, tono: 'ambar', parte: 'deudas', icono: 'trending-up', fuerte: true, que: `El interés ${deQuien(c, vivas)}`, pasa: 'parece más alto que el máximo legal',
+    vivas.filter(c => tasaSabida(c) > usura.valor && c.interesRevisado !== c.tasa).forEach(c => consejos.push({
+      clave: `interes:${c.id}`, tono: 'ambar', parte: 'deudas', fuerte: true, que: `El interés ${deQuien(c, vivas)}`, pasa: 'parece más alto que el máximo legal',
       botones: [{ texto: 'Revisar', accion: 'compromiso-detalle', datos: { id: c.id }, ventana: true }],
     }));
   }
@@ -241,11 +242,11 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
 
   if (repetido) {
     const datos = { clave: repetido.clave };
-    lista.push({
-      clave: `repetido:${repetido.clave}`, tono: '', parte: 'gast', icono: 'recurring', que: mayuscula(enFrase(repetido.nombre)),
+    consejos.push({
+      clave: `repetido:${repetido.clave}`, tono: '', parte: 'gast', que: mayuscula(enFrase(repetido.nombre)),
       pasa: `se repite hace ${repetido.veces} ${repetido.frecuencia === 'Quincenal' ? 'quincenas' : 'meses'}. ¿Es un pago fijo?`,
       sub: nivel === 'principiante' && !state.config?.fijoExplicado ? FIJO_O_DIA : '', monto: repetido.monto, cerca: repetido.varia,
-      botones: [{ texto: 'No', largo: `No, ${repetido.nombre} no es un pago fijo`, accion: 'repetido-no', datos }, { texto: 'Pasar a Fijos', accion: 'repetido-pasar', datos }],
+      botones: [{ texto: 'No', largo: `No, ${repetido.nombre} no es un pago fijo`, accion: 'repetido-no', datos, salta: true }, { texto: 'Pasar a Fijos', accion: 'repetido-pasar', datos }],
     });
   }
 
@@ -253,79 +254,21 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
     if (p.tipo === 'gastos-sin-nombre') {
       const n = p.gastos.length;
       lista.push({
-        clave: 'sin-nombre', tono: '', parte: 'gast', icono: 'gastos', que: n === 1 ? 'Un gasto' : `${n} gastos`, pasa: n === 1 ? 'no dice en qué fue' : 'no dicen en qué fueron', monto: p.total,
+        clave: 'sin-nombre', tono: '', parte: 'gast', que: n === 1 ? 'Un gasto' : `${n} gastos`, pasa: n === 1 ? 'no dice en qué fue' : 'no dicen en qué fueron', monto: p.total,
         botones: [{ texto: 'Completar', accion: 'editar-gasto', datos: { id: p.gastos[0].id }, ventana: true }],
       });
     } else {
       const datos = { concepto: p.concepto, etiqueta: p.etiqueta };
-      lista.push({
-        clave: `gusto:${p.concepto}`, tono: '', parte: 'gast', icono: 'gastos', iguales: true, que: p.etiqueta, pasa: `va ${p.veces} ${p.veces === 1 ? 'vez' : 'veces'} este mes. ¿Fue una necesidad o un deseo?`, monto: p.total,
+      consejos.push({
+        clave: `gusto:${p.concepto}`, tono: '', parte: 'gast', iguales: true, que: p.etiqueta, pasa: `va ${p.veces} ${p.veces === 1 ? 'vez' : 'veces'} este mes. ¿Fue una necesidad o un deseo?`, monto: p.total,
         botones: [['necesidad', 'Necesidad'], ['gusto', 'Deseo']].map(([respuesta, texto]) => ({ texto, accion: 'gastos-gusto-o-necesidad', datos: { ...datos, respuesta } })),
       });
     }
   }
-  return lista;
+  return { lista, consejos };
 }
 
 // ── HTML (puro) ──────────────────────────────────────────────────
-
-function _boton(b, frase, peso) {
-  const clase = `ini-boton res-boton${peso ? ` res-boton--${peso}` : ''}`;
-  const nombre = esc(b.largo ?? `${b.texto}. ${frase}`);
-  if (b.href) return `<a class="${clase}" href="${esc(b.href)}" aria-label="${nombre}">${esc(b.texto)}</a>`;
-  const datos = Object.entries(b.datos ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
-  return `<button type="button" class="${clase}" data-action="${b.accion}"${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${esc(b.texto)}</button>`;
-}
-
-/** El último botón es el que resuelve; el primer pendiente lo lleva lleno. */
-function _pesoDelBoton(p, i, principal) {
-  if (i === p.botones.length - 1) return principal && !p.iguales ? 'principal' : '';
-  return p.iguales ? '' : 'texto';
-}
-
-function _fila(p, { oculto, principal }) {
-  const m = n => (oculto ? MASCARA : f(n));
-  const pasa = [p.pasa, p.cifra !== undefined ? m(p.cifra) : ''].filter(Boolean).join(' ');
-  const frase = [p.antes, p.que, pasa, p.luego].filter(Boolean).join(' ');
-  // Ni la cifra ni el día quedan solos en el renglón de abajo.
-  const junto = t => esc(t ?? '').replace(/ (\d)/g, '&nbsp;$1');
-  const conCifra = p.cifra !== undefined ? `${esc(p.pasa)} <span class="res-cifra">${m(p.cifra)}</span>` : junto(p.pasa);
-  const estado = [conCifra, junto(p.luego)].filter(Boolean).join(' ');
-  const texto = p.llevas ? `Llevas ${m(p.llevas[0])} de ${m(p.llevas[1])}` : p.sub ?? '';
-  const sub = texto ? `<p class="res-sub">${esc(texto)}</p>` : '';
-  const monto = p.monto > 0 ? `<b class="ini-cifra res-monto">${p.cerca && !oculto ? '<small>Cerca de</small> ' : ''}${m(p.monto)}</b>` : '';
-  return `
-      <li class="res-fila${p.tono ? ` res-fila--${p.tono}` : ''}${principal ? ' res-fila--primera' : ''}" data-clave="${esc(p.clave)}" data-parte="${esc(p.parte ?? 'gast')}">
-        <span class="ini-icono" aria-hidden="true">${p.dibujo ?? icon(p.icono)}</span>
-        <div class="res-textos"><p${_claseFrase(frase)}><b class="res-que">${esc([p.antes, p.que].filter(Boolean).join(' '))}</b>${estado ? ` <span class="res-pasa${p.fuerte ? ' res-pasa--fuerte' : ''}">${p.fuerte ? icon('alert') : ''}<span>${estado}</span></span>` : ''}</p>${monto ? sub : ''}</div>
-        <div class="res-pie${p.botones.length > 1 ? ' res-pie--dos' : ''}">${monto || sub}<span class="res-botones">${p.botones.map((b, i) => _boton(b, frase, _pesoDelBoton(p, i, principal))).join('')}</span></div>
-      </li>`;
-}
-
-/** Lo vencido que va primero lleva su propia tarjeta; lo demás, una sola. `alFinal`: el renglón de Calendario. */
-function _lista(lista, { oculto, alFinal = '' }) {
-  const filas = lista.map((p, i) => _fila(p, { oculto, principal: i === 0 }));
-  const vencida = lista[0]?.tono === 'rojo' ? filas.shift() : '';
-  const resto = filas.join('') + (alFinal ? `<li class="res-final">${alFinal}</li>` : '');
-  return [vencida && `<ul class="res-lista res-lista--vencida" role="list">${vencida}</ul>`, resto && `<ul class="res-lista" role="list">${resto}</ul>`].filter(Boolean).join('');
-}
-
-/** Lo que se ve en Inicio: tres, o "Estás al día". `calendario`: el renglón que cierra la lista. */
-export function htmlPorResolver(lista, { oculto, calendario = '' }) {
-  if (!lista.length) return `<h2 class="ini-titulo res-al-dia" id="atencion-hoy-titulo"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Estás al día</h2>${_lista([], { oculto, alFinal: calendario })}`;
-  const todos = lista.length > MAX_POR_RESOLVER
-    ? `<button type="button" class="ini-enlace res-todos" data-action="resolver-todos" aria-haspopup="dialog">Ver todos (${lista.length})${icon('chevron-right')}</button>` : '';
-  return `
-    <div class="ini-cabeza"><h2 class="ini-titulo" id="atencion-hoy-titulo">Por resolver</h2>${todos}</div>
-    ${_lista(lista.slice(0, MAX_POR_RESOLVER), { oculto, alFinal: calendario })}`;
-}
-
-/** La lista completa. `juntos`: cuántos pagos se pueden marcar de una vez. */
-export function htmlTodos(lista, { oculto, juntos = 0 }) {
-  return `
-    <header class="ini-hoja__cabeza"><h2 class="ini-hoja__titulo" id="resolver-titulo" tabindex="-1">${lista.length ? 'Por resolver' : 'Estás al día'}</h2><p class="ini-hoja__sub">${lista.length ? 'Lo más urgente va primero.' : 'No queda nada por resolver.'}</p></header>
-    <div class="ini-hoja__cuerpo">${lista.length ? _lista(lista, { oculto }) : ''}${juntos > 1 ? `<button type="button" class="ini-boton ini-boton--borde" data-action="inicio-pagar-lote">Marcar varios pagos juntos</button>` : ''}</div>`;
-}
 
 /** El límite que se propone: lo que lleva, en los diez mil que siguen. */
 export const limiteQueAlcanza = gastado => Math.ceil(gastado / 10_000) * 10_000;
@@ -380,12 +323,18 @@ export function htmlHojaContrato(d, { que, hoyISO }) {
 
 const _hoja = () => document.getElementById('modal-resolver');
 const _cuerpo = () => document.getElementById('resolver-cuerpo');
-/** Da la lista de este momento; la pasa `atencion-hoy.js`. */
-let _deAhora = () => ({ lista: [], oculto: false, juntos: 0 });
-let _conTodos = false;
+/** Lo de este momento y cómo repintarlo; los pasa `atencion-hoy.js`. */
+let _deAhora = () => ({ grupos: [], oculto: false, juntos: 0 });
+let _repintar = () => {};
+/** El grupo que la persona abrió; null, el primero con algo por ver. */
+let _elegido = null;
+/** El grupo que está en la hoja, o null si muestra otra cosa. */
+let _enHoja = null;
 
-function _mostrar(html, conTodos = false) {
-  _conTodos = conTodos;
+export const grupoElegido = () => _elegido;
+
+function _mostrar(html, grupo = null) {
+  _enHoja = grupo;
   _cuerpo().innerHTML = html;
   _cuerpo().scrollTop = 0;
   if (_hoja().hasAttribute('data-open')) document.getElementById('resolver-titulo').focus();
@@ -394,10 +343,10 @@ function _mostrar(html, conTodos = false) {
 
 /** Con la lista abierta, lo resuelto sale también de ella. */
 export function refrescarTodos() {
-  if (!_conTodos || !_hoja()?.hasAttribute('data-open')) return;
-  const { lista, ...op } = _deAhora();
+  if (!_enHoja || !_hoja()?.hasAttribute('data-open')) return;
+  const { grupos, ...op } = _deAhora();
   const enFoco = document.activeElement?.closest('.res-fila')?.dataset.clave;
-  _cuerpo().innerHTML = htmlTodos(lista, op);
+  _cuerpo().innerHTML = htmlTodos(grupos.find(g => g.id === _enHoja), op);
   if (enFoco) (_cuerpo().querySelector(`[data-clave="${CSS.escape(enFoco)}"] .res-boton`) ?? document.getElementById('resolver-titulo')).focus({ preventScroll: true });
 }
 
@@ -425,6 +374,47 @@ function _subirLimite(id) {
     titulo: `${monto > antes.montoMensual ? 'Subiste' : 'Cambiaste'} el límite de ${p.categoria}`, detalle: oculto ? '' : `Ahora es ${f(monto)} al mes.`,
     accion: { texto: 'Deshacer', alTocar: () => { Object.assign(p, antes); _cambio('presupuestos'); } },
   });
+}
+
+const _panel = () => document.getElementById('panel-atencion-hoy');
+
+/** Lo que cambió en Inicio recibe el foco: lo que sigue o, sin nada, "Por hoy es todo". */
+const _alSiguiente = () => _panel()?.querySelector('.gru-cosa__que, .gru-visto .ini-titulo, .res-lista .res-boton')?.focus({ preventScroll: true });
+
+function _abrirGrupo(id) {
+  _elegido = id;
+  S.config.gruposVistos = true;
+  _cambio('config');
+  _repintar();
+  _panel()?.querySelector(`.gru-ficha[data-grupo="${id}"]`)?.focus({ preventScroll: true });
+}
+
+/** Un consejo y "Tu semana" saben hasta cuándo se callan; lo demás se anota acá. Devuelve qué decir y cómo volver atrás. */
+function _anotarDejada(clave, grupo) {
+  if (clave.startsWith('consejo:')) return dejarConsejo(clave.slice('consejo:'.length));
+  if (clave === 'semana') return dejarSemana();
+  const antes = S.config.cosasDejadas ?? {};
+  const { [clave]: _, ...otras } = dejadasVigentes(antes, hoy());
+  S.config.cosasDejadas = { ...otras, [clave]: hoy() };
+  return {
+    ...(grupo.id === 'consejos' ? { titulo: 'Listo, no vuelve en una semana' } : { titulo: 'Queda para después', detalle: `Sigue en ${grupo.nombre}` }),
+    deshacer: () => { S.config.cosasDejadas = antes; },
+  };
+}
+
+/** Pasa a la siguiente. Lo urgente y lo pendiente vuelven mañana. */
+function _dejarParaDespues(clave) {
+  const grupo = _deAhora().grupos.find(g => g.cosas.some(c => c.clave === clave));
+  if (!grupo) return;
+  const elegido = _elegido;
+  const { deshacer, ...dice } = _anotarDejada(clave, grupo);
+  S.config.gruposVistos = true;
+  // Sin nada más por ver en este grupo, sigue el que tenga algo.
+  _elegido = grupo.quedan > 1 ? grupo.id : null;
+  _cambio('config');
+  _repintar();
+  if (!_hoja()?.hasAttribute('data-open')) _alSiguiente();
+  mostrarToast({ ...dice, accion: { texto: 'Deshacer', alTocar: () => { deshacer(); _elegido = elegido; _cambio('config'); _repintar(); } } });
 }
 
 /** Se deja para otro mes: vuelve a salir si el mes que viene sigue igual. */
@@ -458,7 +448,7 @@ function _cambiarArriendo({ id, de }, cambios) {
 
 /** La hoja se cierra si es la de este arriendo; la lista completa se queda y se refresca. */
 function _cerrarSiEsSuya() {
-  if (_hoja()?.hasAttribute('data-open') && !_conTodos) cerrarModal(_hoja());
+  if (_hoja()?.hasAttribute('data-open') && !_enHoja) cerrarModal(_hoja());
 }
 
 function _abrirArriendo(id, de) {
@@ -543,11 +533,15 @@ function _guardarContrato() {
 
 /**
  * Se llama una vez desde `initAtencionHoy()`.
- * @param {() => { lista: object[], oculto: boolean, juntos: number }} deAhora
+ * @param {() => { grupos: ReturnType<typeof import('./inicio-grupos.js').enGrupos>, oculto: boolean, juntos: number }} deAhora
+ * @param {() => void} repintar
  */
-export function initPorResolver(deAhora) {
+export function initPorResolver(deAhora, repintar) {
   _deAhora = deAhora;
-  registrarAccion('resolver-todos', () => { const { lista, ...op } = _deAhora(); _mostrar(htmlTodos(lista, op), true); });
+  _repintar = repintar;
+  registrarAccion('resolver-todos', (el) => { const { grupos, ...op } = _deAhora(); _mostrar(htmlTodos(grupos.find(g => g.id === el.dataset.grupo), op), el.dataset.grupo); });
+  registrarAccion('grupo-abrir', el => _abrirGrupo(el.dataset.grupo));
+  registrarAccion('cosa-dejar', el => _dejarParaDespues(el.dataset.clave));
   registrarAccion('resolver-limite', el => _abrirLimite(el.dataset.id));
   registrarAccion('resolver-subir', el => _subirLimite(el.dataset.id));
   registrarAccion('resolver-gastos', (el) => { cerrarModal(_hoja()); accionRegistrada('dia-categoria')?.(el); });
@@ -560,9 +554,14 @@ export function initPorResolver(deAhora) {
   registrarAccion('resolver-contrato-elegir', el => _elegirContrato(el.dataset));
   registrarAccion('resolver-guardar-contrato', _guardarContrato);
   _hoja()?.addEventListener('input', (e) => { if (e.target.id === 'resolver-arriendo') _avisarSiPasa(); });
+  // Al volver a Inicio se abre lo más importante, y ya se sabe qué es cada grupo.
+  window.addEventListener('hashchange', () => {
+    _elegido = null;
+    if (!S.config.gruposVistos && _panel()?.querySelector('.gru-para')) { S.config.gruposVistos = true; _cambio('config'); }
+  });
   // Resolver algo desde la lista abre su hoja o su aviso: esta se quita antes.
   _hoja()?.addEventListener('click', (e) => {
     const accion = e.target.closest('[data-action]')?.dataset.action ?? '';
-    if (e.target.closest('a') || !/^(resolver-|modal-close|$)/.test(accion)) cerrarModal(_hoja());
+    if (e.target.closest('a') || !/^(resolver-|cosa-dejar|modal-close|$)/.test(accion)) cerrarModal(_hoja());
   }, true);
 }

@@ -1,9 +1,9 @@
 /**
  * consejos.js - "Finko te aconseja" en Inicio, en el teléfono ([ADR 286](../../docs/DECISIONS/286-finko-te-aconseja-en-inicio.md)).
  *
- * Una tarjeta debajo de "Por resolver", con un consejo a la vez, y su hoja:
- * por qué se lo dice, guardar para una emergencia, ponerle un límite a una
- * categoría y ver los servicios de video. Cuál toca lo decide
+ * Un consejo a la vez, en el grupo Consejos ([ADR 309](../../docs/DECISIONS/309-inicio-por-grupos.md)),
+ * y su hoja: por qué se lo dice, guardar para una emergencia, ponerle un
+ * límite a una categoría y ver los servicios de video. Cuál toca lo decide
  * `consejos-cuales.js`; acá están el HTML y lo que hace cada botón.
  *
  * "Ahora no" lo calla una semana (`S.config.consejosDejados`, `{ clave: día }`)
@@ -36,30 +36,20 @@ import { mostrarToast } from './toast.js';
 /** Un texto con su día junto: "hasta el 31" no deja el 31 solo en otro renglón. */
 const _texto = t => esc(t).replace(/\bel (\d)/g, 'el&nbsp;$1');
 
-function _boton({ texto, accion, href, ventana }) {
-  const clase = 'ini-boton res-boton';
-  return href ? `<a class="${clase}" href="${esc(href)}">${esc(texto)}</a>`
-    : `<button type="button" class="${clase}" data-action="${accion}"${ventana ? ' aria-haspopup="dialog"' : ''}>${esc(texto)}</button>`;
-}
+/** De qué sección habla cada consejo. */
+const _PARTE = { deudas: 'deudas', 'deudas-vencida': 'deudas', avances: 'deudas', video: 'fijos', limite: 'presupuesto', emergencia: 'fondo' };
 
 /**
- * La tarjeta: un título corto y su explicación, igual en los tres niveles.
+ * El consejo como una cosa de Inicio, igual en los tres niveles.
  * @param {ReturnType<typeof import('./consejos-cuales.js').consejoDeHoy>} c
- * @param {{ dejado?: boolean }} [d] `dejado`: acaba de decir "Ahora no".
+ * @returns {import('./inicio-grupos.js').Cosa}
  */
-export function htmlConsejo(c, { dejado = false } = {}) {
-  if (dejado) {
-    return `
-    <div class="cons-dejado" role="status"><p>Listo. Este consejo no vuelve en una semana.</p><button type="button" class="cons-enlace cons-enlace--verde" data-action="consejo-deshacer">Deshacer</button></div>`;
-  }
-  if (!c) return '';
-  return `
-    <section class="cons-tarjeta" aria-labelledby="consejo-t">
-      <h2 class="cons-cabeza" id="consejo-t" tabindex="-1"><span class="cons-icono" aria-hidden="true">${icon('lightbulb')}</span>Finko te aconseja</h2>
-      <p class="cons-titulo">${esc(c.titulo)}</p>
-      <p class="cons-texto">${htmlEnLineas(c.lineas.map(_texto))}</p>
-      <div class="cons-botones">${c.boton ? _boton(c.boton) : ''}<span>${c.porque ? '<button type="button" class="cons-enlace cons-enlace--verde" data-action="consejo-porque" aria-haspopup="dialog">Ver por qué</button>' : ''}<button type="button" class="cons-enlace" data-action="consejo-dejar">${esc(c.cerrar ?? 'Ahora no')}</button></span></div>
-    </section>`;
+export function cosaDelConsejo(c) {
+  const clave = `consejo:${c.clave}`;
+  return {
+    clave, parte: _PARTE[c.clave.split(':')[0]] ?? 'gast', que: c.titulo, lineas: c.lineas, porque: Boolean(c.porque),
+    botones: [{ texto: c.cerrar ?? 'Ahora no', accion: 'cosa-dejar', datos: { clave }, salta: true }, ...(c.boton ? [c.boton] : [])],
+  };
 }
 
 const _cabeza = (titulo, sub = '') => `<header class="ini-hoja__cabeza"><h2 class="ini-hoja__titulo" id="consejo-titulo" tabindex="-1">${esc(titulo)}</h2>${sub ? `<p class="ini-hoja__sub">${esc(sub)}</p>` : ''}</header>`;
@@ -127,16 +117,11 @@ const _hoja = () => document.getElementById('modal-consejo');
 const _cuerpo = () => document.getElementById('consejo-cuerpo');
 const _el = id => document.getElementById(id);
 
-/** Lo que pasa `atencion-hoy.js`: el consejo de este momento con sus cifras, y cómo repintar Inicio. */
+/** Lo que pasa `atencion-hoy.js`: el consejo de este momento con sus cifras. */
 let _deAhora = () => ({ consejo: null, dinero: null, oculto: false });
-let _repintar = () => {};
-/** Lo que se dejó recién: `{ antes }`, para deshacer. Al salir de Inicio la línea se va. */
-let _dejado = null;
 /** Lo que se está guardando en la hoja. */
 let _guarda = null;
 let _limite = null;
-
-export const consejoRecienDejado = () => Boolean(_dejado);
 
 const _cambio = (section) => { save(); EventBus.emit('state:change', { section }); };
 
@@ -155,24 +140,10 @@ function _responder(clave) {
 }
 const _volver = (antes) => { if (antes) S.config.consejosDejados = antes; else delete S.config.consejosDejados; };
 
-function _dejar() {
-  const { consejo } = _deAhora();
-  if (!consejo) return;
-  const antes = _responder(consejo.clave);
-  _dejado = consejo.buena ? null : { antes };
-  _cambio('config');
-  _repintar();
-  if (_dejado) document.querySelector('[data-action="consejo-deshacer"]')?.focus({ preventScroll: true });
-  else announce('Listo, lo cerramos.');
-}
-
-function _deshacerDejar() {
-  if (!_dejado) return;
-  _volver(_dejado.antes);
-  _dejado = null;
-  _cambio('config');
-  _repintar();
-  _el('consejo-t')?.focus({ preventScroll: true });
+/** "Ahora no": qué se le dice y cómo volver atrás. Una buena noticia se cierra y ya. */
+export function dejarConsejo(clave) {
+  const antes = _responder(clave);
+  return { titulo: clave.startsWith('menos:') ? 'Listo, lo cerramos' : 'Listo, no vuelve en una semana', deshacer: () => _volver(antes) };
 }
 
 // ── GUARDAR PARA UNA EMERGENCIA ──────────────────────────────────
@@ -280,16 +251,12 @@ function _guardarLimite() {
 /**
  * Se llama una vez desde `initAtencionHoy()`.
  * @param {typeof _deAhora} deAhora
- * @param {() => void} repintar
  */
-export function initConsejos(deAhora, repintar) {
+export function initConsejos(deAhora) {
   _deAhora = deAhora;
-  _repintar = repintar;
   const cerrarY = (nombre, el) => { cerrarModal(_hoja()); accionRegistrada(nombre)?.(el); };
   const acciones = {
     'consejo-porque': () => { const { consejo, oculto } = _deAhora(); if (consejo?.porque) _mostrar(htmlPorque(consejo, { oculto })); },
-    'consejo-dejar': _dejar,
-    'consejo-deshacer': _deshacerDejar,
     'consejo-plan': el => cerrarY('deuda-plan', el),
     'consejo-guardar': _abrirGuardar,
     'consejo-guardar-listo': _guardarFondo,
@@ -314,5 +281,4 @@ export function initConsejos(deAhora, repintar) {
     e.preventDefault();
     alEntrar();
   });
-  window.addEventListener('hashchange', () => { if (_dejado) { _dejado = null; _repintar(); } });
 }

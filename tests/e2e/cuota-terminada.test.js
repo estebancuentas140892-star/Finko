@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, sembrarSiVacio, estadoBase } from './helpers/estado.js';
+import { cosa, ficha } from './helpers/inicio.js';
 
 const HOY = new Date('2027-01-03T10:00:00');
 const CREADA = '2026-01-01T00:00:00.000Z';
@@ -31,7 +32,7 @@ const estado = (page) => page.evaluate(async () => {
 test.describe('CUO.2 - la cuota baja al terminar una compra', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('baja una vez la parte de la compra pagada y Novedades lo dice', async ({ page }) => {
+  test('baja una vez la parte de la compra pagada y Consejos lo dice', async ({ page }) => {
     await page.clock.setFixedTime(HOY);
     await sembrarSiVacio(page, estadoBase({ compromisos: [VISA], gastos: [NEVERA, TV] }));
     await page.goto('/#dash');
@@ -42,7 +43,8 @@ test.describe('CUO.2 - la cuota baja al terminar una compra', () => {
     expect(st.gastos.find(g => g.id === 'g1').cuotaTerminada).toBe('2027-01-03');
     expect(st.gastos.find(g => g.id === 'g2').cuotaTerminada).toBeUndefined();
 
-    const fila = page.locator('#panel-novedades [data-seccion="cuotas"]');
+    await ficha(page, 'consejos').click();
+    const fila = cosa(page, 'novedad:');
     await expect(fila).toContainText('Terminaste de pagar Nevera');
     await expect(fila).toContainText('La cuota de Visa Bancolombia bajó $200.000: ahora es de $120.000');
 
@@ -60,6 +62,6 @@ test.describe('CUO.2 - la cuota baja al terminar una compra', () => {
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
     expect((await estado(page)).compromisos[0].cuotaMensual).toBe(120_000);
-    await expect(page.locator('#panel-novedades [data-seccion="cuotas"]')).toHaveCount(0);
+    await expect(page.locator('#sec-dash')).not.toContainText('Terminaste de pagar');
   });
 });

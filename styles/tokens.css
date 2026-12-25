@@ -330,6 +330,33 @@
   --fk-parte-config-fuerte: #f6edd7;
   --fk-parte-sobre: #0d1211;   /* el ícono sobre el fuerte */
 
+  /* ── EL SELLO DE CADA APARTADO (ADR 309) ───────────────────────
+     El cuadro con su color y su ícono plateado, igual en claro y en oscuro.
+     El color es el de su portada en claro. */
+  --fk-sello-gast: linear-gradient(135deg, #ae4f1a, #682a0c);
+  --fk-sello-fijos: linear-gradient(135deg, #12719b, #0a4359);
+  --fk-sello-deudas: linear-gradient(135deg, #94235a, #560a31);
+  --fk-sello-presupuesto: linear-gradient(135deg, #766907, #443c04);
+  --fk-sello-fondo: linear-gradient(135deg, #1f7a49, #0c3d22);
+  --fk-sello-apartados: linear-gradient(135deg, #5e6c18, #2a330a);
+  --fk-sello-metas: linear-gradient(135deg, #753bad, #361656);
+  --fk-sello-inversion: linear-gradient(135deg, #107069, #063b38);
+  --fk-sello-tesoreria: linear-gradient(135deg, #3059c2, #132a66);
+  --fk-sello-movimientos: linear-gradient(135deg, #7a4d1f, #3d2203);
+  --fk-sello-personales: linear-gradient(135deg, #a23090, #4e1145);
+  --fk-sello-agenda: linear-gradient(135deg, #6057c4, #2f2878);
+  --fk-sello-analisis: linear-gradient(135deg, #4d5f7d, #222d40);
+  --fk-sello-config: linear-gradient(135deg, #6f6b60, #35332c);
+  --fk-sello-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(22, 66, 58, 0.18);
+  /* Los grupos de Inicio (ADR 309), iguales en claro y en oscuro. El rojo es solo de lo vencido. */
+  --fk-gru-urgente: linear-gradient(135deg, #c8352b, #7a120d);
+  --fk-gru-pendientes: linear-gradient(135deg, #a56704, #6a4000);
+  --fk-gru-consejos: linear-gradient(135deg, #1f7a5c, #0c4331);
+  --fk-gru-urgente-cerrado: linear-gradient(135deg, #7d3a35, #4d1c19);
+  --fk-gru-pendientes-cerrado: linear-gradient(135deg, #7a5a22, #4a3410);
+  --fk-gru-consejos-cerrado: linear-gradient(135deg, #2c5a49, #173a2e);
+  --fk-gru-tinta: #ffffff;
+
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
      va texto blanco, salvo en Registrar, que en claro lo lleva oscuro. */
@@ -393,12 +420,10 @@
   --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
   --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
   --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
-  --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* la fila de lo vencido */
-  --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* la franja de Tu semana */
+  --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* un fijo vencido y un aviso de error */
+  --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* "Qué bueno verte" */
   --fk-ini-semana-boton: #6e3e14;
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
-  --fk-ini-repone: linear-gradient(155deg, #17402f, #113225);         /* "Usaste $X de tu fondo" */
-  --fk-ini-repone-tinta: #a9f3c0;
   --fk-logo-claro: transparent;                 /* borde de un logo de fondo blanco */
   --fk-logo-oscuro: rgba(255, 255, 255, 0.28);  /* y de uno de fondo negro */
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */

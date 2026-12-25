@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Inicio en grupos - 2026-12-25**
+Urgente, Pendientes y Consejos, una cosa a la vez y con el sello de su apartado ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
+
 **Lo que tienes y lo que puedes gastar - 2026-12-25**
 Arriba en Inicio, el total y una casilla dorada con lo que queda después de los pagos ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). SW v1087.
 
@@ -40,9 +43,6 @@ Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT 
 
 **La barra de abajo en verde noche - 2026-12-25**
 De borde a borde, con lo abierto en dorado y el + en crema ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)). SW v1084.
-
-**La parte de arriba de Inicio y los logos - 2026-12-25**
-Todo lo del dinero junto, sobre verde noche; los bancos, con el color de su marca ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)). SW v1083.
 
 ---
 

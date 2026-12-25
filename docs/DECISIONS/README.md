@@ -31,7 +31,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 020 | [El fondo de emergencia es un marcador de liquidez, no una caja con cuenta](020-fondo-marcador-de-liquidez.md) | Vigente |
 | 021 | [Recordatorios de aporte: un evento de "día de ingreso" que lleva al asistente](021-recordatorio-dia-de-ingreso.md) | Vigente |
 | 022 | [Vitrina de logros: card en Ajustes, no sección propia](022-vitrina-de-logros-en-ajustes.md) | Superada |
-| 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente |
+| 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente (en el teléfono, los apartados llevan su sello en Inicio: 309) |
 | 024 | [Reorganización de la navegación móvil: botón "Registrar" central y hub "Ahorros"](024-reorganizacion-navegacion-movil.md) | Superada |
 | 025 | [Logotipos oficiales de marca y tejas unificadas](025-logotipos-de-marca-y-tejas.md) | Vigente |
 | 026 | [Biblioteca oficial de recursos gráficos (assets/svg/ como fuente de verdad)](026-biblioteca-de-recursos-graficos.md) | Vigente |
@@ -268,7 +268,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 266 | [Análisis sencillo para Principiante](266-analisis-sencillo-para-principiante.md) | Vigente (cambia el 230 D7) |
 | 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
 | 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
-| 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
+| 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1; su tarjeta va en Consejos, 309) |
 | 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (D2 cambia con el 308; la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15; el lugar de las cuentas, D4, en el 304) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
 | 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031; los tonos del teléfono, en el 301) |
@@ -283,10 +283,10 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
 | 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
 | 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |
-| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155; el orden de "Por resolver", en el 301) |
+| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155; la lista única pasa a tres grupos en el 309) |
 | 285 | [En el teléfono, cada sección abre con una portada de su color](285-el-aspecto-del-telefono.md) | Vigente (cambia el aspecto del 270, 271, 273 y 275 en adelante; las formas, los botones y la barra, en el 301) |
-| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270; los textos por nivel, en el 301) |
-| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284; el lugar de "Te faltan" y Calendario, en el 301) |
+| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270; los textos por nivel, en el 301; dónde y cómo se ve, en el 309) |
+| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284; "Te faltan", en el 308; "Ten cuidado" y Novedades, en el 309) |
 | 288 | [En el teléfono, el + abre todos los formularios y son uno solo](288-un-solo-formulario-desde-el-mas.md) | Vigente (en el teléfono supera el 148 y sustituye partes del 275; D1 cambiado por el 293 y D4, salvo el fondo, por el 298) |
 | 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
 | 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
@@ -307,3 +307,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 306 | [Un nombre larguísimo o un valor exagerado se ven completos](306-los-casos-al-limite.md) | Vigente (cambia el mínimo de las cifras del 199 D9 y extiende sus D2 a D4 a toda la app) |
 | 307 | [La barra de abajo, con íconos de metal y una moneda](307-la-barra-con-la-moneda-dorada.md) | Vigente (sustituye cómo se ve la barra del 305) |
 | 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
+| 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |

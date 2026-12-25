@@ -1,12 +1,12 @@
 /**
  * atencion-hoy.js - lo que Inicio reúne de los avisos del motor.
  *
- * En el teléfono arma "Por resolver" ([ADR 284](../../docs/DECISIONS/284-los-avisos-viven-en-inicio.md)):
- * junta los pagos, lo que falta, los avisos de hoy y los datos a medias, y se
- * los pasa a `ui/por-resolver.js`, que los ordena y los pinta. Debajo van el
- * plan guardado y lo que queda por pagar. En los dos anchos pinta
- * "Novedades": lo que no pide nada hoy sino que conviene saber (una reserva o
- * una meta que se completó, el respaldo, las suscripciones; ADR 149 D2).
+ * En el teléfono junta los pagos, lo que falta, los avisos de hoy, los datos a
+ * medias, el consejo y las novedades, y los reparte en Urgente, Pendientes y
+ * Consejos, una cosa a la vez ([ADR 309](../../docs/DECISIONS/309-inicio-por-grupos.md)).
+ * En escritorio pinta "Novedades": lo que no pide nada hoy sino que conviene
+ * saber (una reserva o una meta que se completó, el respaldo, las
+ * suscripciones; ADR 149 D2).
  *
  * - La clase de un aviso es su sección de origen (`seccion` del motor), la
  *   misma granularidad del interruptor de Ajustes (CFG.3c).
@@ -20,7 +20,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { f, esc, htmlEnLineas, hoy, fechaLegible } from '../infra/utils.js';
+import { f, esc, hoy, fechaLegible } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { avisosDeHoy } from '../infra/avisos.js';
@@ -38,14 +38,16 @@ import { nivelActual } from '../infra/nivel.js';
 import { casillaDeInicio, dineroDeInicio, pagosDeInicio } from '../infra/inicio.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
-import { htmlCalendario, htmlCasilla, htmlPlan, htmlRenglon, htmlUsado } from './inicio-mes.js';
+import { cosaDelFondoUsado, htmlCalendario, htmlCasilla, htmlPlan } from './inicio-mes.js';
+import { enGrupos, htmlGrupos } from './inicio-grupos.js';
 import { pendientesDeHoy } from './por-completar.js';
-import { cuandoVence, htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
+import { cuandoVence, grupoElegido, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
 import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
-import { consejoRecienDejado, htmlConsejo, initConsejos } from './consejos.js';
+import { cosaDelConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
-import { cuidadosDeHoy, htmlCuidado } from './inicio-cuidado.js';
+import { cuidadosDeHoy } from './inicio-cuidado.js';
+import { cosaDeLaSemana } from './semana.js';
 import { horaLegible } from '../dominio/agenda/recordatorios.js';
 
 /**
@@ -86,8 +88,11 @@ const _DOM_POR_SECCION = {
   inversion:   'inversion',
 };
 
-/** El color de cada novedad en el teléfono: el de su sección (ADR 272). */
-const _PARTE_NOVEDAD = { metas: 'metas', apartados: 'apartados', suscripciones: 'fijos', cuotas: 'deudas', avances: 'deudas', presupuesto: 'presupuesto' };
+/** De qué sección es cada aviso en el teléfono: su etiqueta y su color (ADR 272). */
+const _PARTE = {
+  metas: 'metas', apartados: 'apartados', suscripciones: 'fijos', cuotas: 'deudas', tesoreria: 'tesoreria', debitos: 'fijos',
+  personales: 'personales', fondo: 'fondo', agenda: 'agenda', inversion: 'inversion', respaldo: 'copia', nube: 'copia',
+};
 
 /** La severidad dicha con palabras: la hoja la muestra, el lector la oye. */
 const _SEVERIDAD_TEXTO = {
@@ -717,9 +722,9 @@ function _htmlFila(g, i, prefijo = 'atencion-hoy') {
  * @returns {ReturnType<typeof pendientesDeInicio>}
  */
 export function pendientesDeGrupo(g) {
-  const { icono, cta } = contenidoGrupo(g);
+  const { cta } = contenidoGrupo(g);
   const boton = { texto: cta.texto, largo: cta.largo, ...(cta.accion ? { accion: cta.accion } : { href: cta.href }) };
-  const como = (x, que, pasa) => ({ clave: `aviso:${x.id}`, tono: '', icono, que, pasa, monto: Number(x.monto) || 0, botones: [boton] });
+  const como = (x, que, pasa) => ({ clave: `aviso:${x.id}`, tono: '', parte: _PARTE[g.seccion] ?? 'config', que, pasa, monto: Number(x.monto) || 0, botones: [boton] });
   const reparto = g.avisos.find(x => x.tipo === 'ingreso-por-distribuir');
   if (reparto) return [como(reparto, reparto.extra?.esHoy ? 'Tu ingreso de hoy' : `Tu ingreso del ${fechaLarga(reparto.extra?.periodoISO, hoy())}`, 'está sin repartir')];
   const frase = {
@@ -736,9 +741,9 @@ export function pendientesDeGrupo(g) {
     return g.avisos.map((x) => {
       const id = x.id.slice('inversion-vencida:'.length);
       return {
-        ...como(x, x.nombre, cuandoVence(-x.dias, hoy())), parte: 'inversion', icono: 'inversion', sub: 'Mira si se renovó o si ya te devolvieron el dinero.',
+        ...como(x, x.nombre, cuandoVence(-x.dias, hoy())), sub: 'Mira si se renovó o si ya te devolvieron el dinero.',
         botones: [
-          { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `inversion:${id}` } },
+          { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `inversion:${id}` }, salta: true },
           { texto: 'Revisar', accion: 'inversion-detalle', datos: { id }, ventana: true },
         ],
       };
@@ -748,25 +753,32 @@ export function pendientesDeGrupo(g) {
 }
 
 /**
- * HTML de "Novedades" (ADR 149 D2). Puro respecto al estado. Sin destacado ni
- * urgencia escrita: nada de esto es para hoy, así que todas las clases van
- * como filas que se tocan enteras, sin tope (son seis clases como mucho). Sin
- * novedades no hay bloque: quien llama oculta la celda.
+ * Las novedades como cosas de Inicio, en el teléfono. Los límites y los avances
+ * van con lo que se está saliendo (`inicio-cuidado.js`), y las suscripciones
+ * callan si el consejo ya habla de ellas.
+ */
+export function cosasDeNovedades(grupos, { consejo = null, hoyISO }) {
+  const yaDicho = consejo?.clave === 'video' || dejadosVigentes(S.config?.consejosDejados, hoyISO).video;
+  return grupos.filter(g => !['presupuesto', 'avances'].includes(g.seccion) && !(yaDicho && g.seccion === 'suscripciones')).map((g) => {
+    const c = contenidoGrupo(g);
+    const clave = `novedad:${g.avisos.map(a => a.id).sort().join('|')}`;
+    return {
+      clave, parte: _PARTE[g.seccion] ?? 'config', que: c.titulo, lineas: [c.detalle, c.estado?.texto].filter(Boolean),
+      botones: [{ texto: 'Cerrar', accion: 'cosa-dejar', datos: { clave }, salta: true }, { texto: c.cta.texto, largo: c.cta.largo, ...(c.cta.accion ? { accion: c.cta.accion } : { href: c.cta.href }) }],
+    };
+  });
+}
+
+/**
+ * HTML de "Novedades" en escritorio (ADR 149 D2). Puro respecto al estado. Sin
+ * destacado ni urgencia escrita: nada de esto es para hoy, así que todas las
+ * clases van como filas que se tocan enteras, sin tope (son seis clases como
+ * mucho). Sin novedades no hay bloque: quien llama oculta la celda.
  *
  * @param {ReturnType<typeof gruposNovedades>} grupos
- * @param {{ telefono?: boolean }} [opciones] - en el teléfono, los renglones de Inicio (ADR 301)
  * @returns {string}
  */
-export function htmlNovedades(grupos, { telefono = false } = {}) {
-  if (telefono) {
-    const fila = (g) => {
-      const c = contenidoGrupo(g);
-      const dato = [c.detalle, c.estado?.texto].filter(Boolean).map(t => _unidades(esc(t)));
-      return `<li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${htmlRenglon({ parte: _PARTE_NOVEDAD[g.seccion] ?? 'config', icono: icon(c.icono), titulo: _unidades(esc(c.titulo)), dato: htmlEnLineas(dato), accion: c.cta.accion, href: c.cta.href })}</li>`;
-    };
-    return `<div class="ini-cabeza"><h2 class="ini-titulo" id="novedades-titulo">Novedades</h2></div>
-    <ul class="ini-renglones alternan" role="list">${grupos.map(fila).join('')}</ul>`;
-  }
+export function htmlNovedades(grupos) {
   return `
     <div class="atencion-hoy__cabeza">
       <h2 class="atencion-hoy__titulo" id="novedades-titulo">Novedades</h2>
@@ -791,10 +803,11 @@ function _deAhora() {
   const oculto = montosOcultos('dash');
   const avisos = avisosDeHoy(S, hoyISO);
   const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisos)).filter(g => g.seccion !== 'compromisos');
-  const lista = pendientesDeInicio(S, {
+  const cuidado = cuidadosDeHoy(S, { hoyISO, avisos });
+  const pendientes = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, usura: usuraHoy(),
     descontado: !oculto && nivel === 'principiante' && casillaDeInicio(dinero) === 'gastar',
-    otras: grupos.flatMap(pendientesDeGrupo),
+    otras: [...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes],
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
     // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
@@ -803,7 +816,18 @@ function _deAhora() {
   const consejo = consejoDeHoy(S, { hoyISO, nivel, oculto, dinero, hayVencidos: pagos.ahora.some(p => p.dias < 0), avisos, deudas: deudasDeHoy });
   // Si el consejo ya habla de esos gastos, la pregunta por ellos espera.
   const yaDicho = new Set((consejo?.conceptos ?? []).map(c => `gusto:${c}`));
-  return { lista: lista.filter(p => !yaDicho.has(p.clave)), oculto, juntos: pagos.ahora.length, nivel, dinero, cuantos: pagosDelMes(pagos), consejo, cuidado: cuidadosDeHoy(S, { hoyISO, avisos }) };
+  // Lo que ya dice el consejo no se repite como aviso.
+  const _loDiceElConsejo = c => (c.clave === 'avances' && consejo?.clave === 'avances') || (c.parte === 'presupuesto' && consejo?.clave.startsWith('limite:') && c.que.startsWith(`${consejo.clave.slice('limite:'.length)} `));
+  const consejos = [
+    ...pendientes.consejos.filter(c => !yaDicho.has(c.clave)), ...cuidado.consejos.filter(c => !_loDiceElConsejo(c)), cosaDelFondoUsado(dinero),
+    consejo && cosaDelConsejo(consejo), ...cosasDeNovedades(gruposNovedades(avisos), { consejo, hoyISO }), cosaDeLaSemana(),
+  ].filter(Boolean);
+  const conPagos = datos.compromisos.some(c => c.activo !== false);
+  const sinFechas = pendientes.lista.some(c => /^dato:(?:cuando|dia):/.test(c.clave));
+  return {
+    grupos: enGrupos({ lista: pendientes.lista, consejos, dejadas: S.config?.cosasDejadas, hoyISO }),
+    oculto, juntos: pagos.ahora.length, nivel, dinero, consejo, calendario: conPagos ? htmlCalendario(dinero, pagosDelMes(pagos), { oculto, sinFechas }) : '',
+  };
 }
 
 /** Lo último que se pintó: sin cambios no se toca, y el foco se queda donde estaba. */
@@ -813,8 +837,8 @@ let _pintado = null;
 const pagosDelMes = ({ ahora, delMes }) => ahora.length + delMes.length;
 
 /**
- * "Por resolver", "Ten cuidado" y el consejo, en `#panel-atencion-hoy`. Sin cuentas
- * y sin pendientes no hay nada que decir: manda la guía del hero (IN.9e). En
+ * Los grupos de Inicio, en `#panel-atencion-hoy`. Sin cuentas y sin nada
+ * pendiente no hay nada que decir: manda la guía del hero (IN.9e). En
  * escritorio no se pinta. No-op si el contenedor no existe.
  */
 export function renderAtencionHoy() {
@@ -822,30 +846,23 @@ export function renderAtencionHoy() {
   if (!el) return;
   const ahora = _enEscritorio() ? null : _deAhora();
   const hayCuentas = (S.cuentas ?? []).some(c => c.activa !== false);
-  if (!ahora || (!ahora.lista.length && !hayCuentas && !(S.compromisos ?? []).length)) {
+  if (!ahora || (!ahora.grupos.some(g => g.id !== 'consejos') && !hayCuentas && !(S.compromisos ?? []).length)) {
     _pintado = null;
     el.innerHTML = '';
     el.hidden = true;
     return;
   }
   el.hidden = false;
-  const { lista, oculto, dinero, cuantos } = ahora;
-  const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
+  const { grupos, oculto, nivel, calendario } = ahora;
   // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; una
   // línea dice qué va a mostrar.
-  const explica = `
-    <div class="ini-cabeza"><h2 class="ini-titulo" id="atencion-hoy-titulo">Por resolver</h2></div>
+  const html = `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${grupos.length || calendario ? htmlGrupos(grupos, {
+    elegido: grupoElegido(), oculto, calendario, enLista: nivel === 'avanzado', primeraVez: !S.config?.gruposVistos,
+  }) : `<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>
     <div class="atencion-hoy__explica">
       ${icon('agenda')}
       <p class="atencion-hoy__explica-t">Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.</p>
-    </div>`;
-  const sinFechas = lista.some(p => /^dato:(?:cuando|dia):/.test(p.clave));
-  const calendario = conPagos ? htmlCalendario(dinero, cuantos, { oculto, sinFechas }) : '';
-  const html = [
-    `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${lista.length || conPagos ? htmlPorResolver(lista, { oculto, calendario }) : explica}${htmlUsado(dinero, { oculto })}</section>`,
-    htmlCuidado(ahora.cuidado, { oculto, propias: S.categoriasPersonalizadas }),
-    htmlConsejo(ahora.consejo, { dejado: consejoRecienDejado() }),
-  ].join('');
+    </div>`}</section>`;
   if (_pintado?.el !== el || _pintado.html !== html || !el.firstChild) {
     el.innerHTML = html;
     _pintado = { el, html };
@@ -853,23 +870,13 @@ export function renderAtencionHoy() {
   refrescarTodos();
 }
 
-/**
- * Pinta "Novedades" en `#panel-novedades`, en los dos anchos (ADR 149 D2).
- * Sin novedades la celda se oculta: nada de tarjetas vacías. No-op si el
- * contenedor no existe.
- */
+/** Pinta "Novedades" en `#panel-novedades`, en escritorio. Sin novedades la celda se oculta: nada de tarjetas vacías. */
 export function renderNovedades() {
   const el = document.getElementById('panel-novedades');
   if (!el) return;
-  let grupos = gruposNovedades(avisosDeHoy(S, hoy()));
-  if (!_enEscritorio()) {
-    // Si el consejo ya habla de los servicios que paga, no se le dice dos veces.
-    const yaDicho = grupos.some(g => g.seccion === 'suscripciones') && (_deAhora().consejo?.clave === 'video' || dejadosVigentes(S.config?.consejosDejados, hoy()).video);
-    // Los límites y los avances van en "Ten cuidado" (ADR 287).
-    grupos = grupos.filter(g => !['presupuesto', 'avances'].includes(g.seccion) && !(yaDicho && g.seccion === 'suscripciones'));
-  }
+  const grupos = _enEscritorio() ? gruposNovedades(avisosDeHoy(S, hoy())) : [];
   el.hidden = grupos.length === 0;
-  el.innerHTML = grupos.length ? htmlNovedades(grupos, { telefono: !_enEscritorio() }) : '';
+  el.innerHTML = grupos.length ? htmlNovedades(grupos) : '';
 }
 
 /**
@@ -904,8 +911,8 @@ function _render() {
 
 /** Se llama una vez desde bootstrap.js. */
 export function initAtencionHoy() {
-  initPorResolver(_deAhora);
-  initConsejos(_deAhora, renderAtencionHoy);
+  initPorResolver(_deAhora, renderAtencionHoy);
+  initConsejos(_deAhora);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
   EventBus.on('state:change', () => programarRender(_render));

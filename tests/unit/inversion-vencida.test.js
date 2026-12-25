@@ -87,17 +87,17 @@ describe('el motor de avisos', () => {
 describe('Inicio en el teléfono', () => {
   it('Por resolver dice cuándo venció, y se revisa o se deja para después', () => {
     expect(_pendientes(_estado([CDT]))).toEqual([expect.objectContaining({
-      que: 'CDT Bancolombia', pasa: 'venció el viernes 18', parte: 'inversion', icono: 'inversion', monto: 0,
+      que: 'CDT Bancolombia', pasa: 'venció el viernes 18', parte: 'inversion', monto: 0,
       botones: [
-        { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: 'inversion:i' } },
+        { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: 'inversion:i' }, salta: true },
         { texto: 'Revisar', accion: 'inversion-detalle', datos: { id: 'i' }, ventana: true },
       ],
     })]);
   });
 
-  it('cada una sale en un solo lugar: la de hoy en "Ten cuidado", la vencida en "Por resolver"', () => {
+  it('cada una sale en un solo lugar: la de hoy y la vencida, las dos en Pendientes', () => {
     const state = _estado([CDT, DE_HOY]);
-    expect(cuidadosDeHoy(state, { hoyISO: HOY }).filas.map(x => x.titulo)).toEqual(['Tu CDT vence hoy']);
+    expect(cuidadosDeHoy(state, { hoyISO: HOY }).pendientes.map(c => `${c.que} ${c.pasa}`)).toEqual(['Tu CDT vence hoy']);
     expect(_pendientes(state).map(p => p.que)).toEqual(['CDT Bancolombia']);
   });
 });

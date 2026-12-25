@@ -58,7 +58,7 @@ test.describe('teléfono', () => {
     await expect(dorada.locator('.ini-caja__valor')).toHaveText('$700.000');
     await expect(dorada).toContainText('Son $70.000 para cada día, hasta el 31');
     await expect(page.locator('#saldo-partes b')).toHaveText('$200.000');
-    await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Por resolver');
+    await expect(page.locator('#panel-atencion-hoy .gru-cosa__que')).toContainText('El arriendo vence');
     // Con el ojo puesto no queda ninguna cifra.
     await page.locator('#sec-dash [data-action$="saldo-visibilidad"]:visible').first().click();
     await expect(page.locator('#saldo-total')).toHaveText('$••••••');

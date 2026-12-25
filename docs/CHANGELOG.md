@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.14, tres grupos y una cosa a la vez · 2026-12-25
+
+SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](contexto/por-resolver.md), [consejos](contexto/consejos.md) e [inicio](contexto/inicio.md).
+
+- Debajo del dinero salía todo junto. Ahora hay tres cuadros, Urgente, Pendientes y Consejos, con cuántas cosas trae cada uno, y una sola a la vista.
+- Cada cuadro lleva su color y su ícono plateado; el abierto, la marca dorada de la barra.
+- "Ahora no" pasa a la siguiente sin perder nada: lo pendiente vuelve al otro día y un consejo, en una semana. En Avanzado se ve la lista.
+- Cada cosa dice de qué apartado es con su sello: ícono plateado sobre su color, igual en claro y en oscuro.
+- El computador no cambia.
+
 ### feat(inicio): ASP.7, el total en grande y cuánto puedes gastar · 2026-12-25
 
 SW v1087. [ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), fichas [inicio](contexto/inicio.md), [aspecto-telefono](contexto/aspecto-telefono.md), [niveles](contexto/niveles.md) y [por-resolver](contexto/por-resolver.md).

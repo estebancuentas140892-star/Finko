@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { cosa, cuantas } from './helpers/inicio.js';
 import { abrirLote } from './helpers/lote.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
@@ -39,6 +40,7 @@ const fijo = (id, descripcion, monto, diaPago, categoria = 'Servicios') => ({
 function estado(extra = {}) {
   return estadoBase({
     perfil: { nombre: 'Linay Muñoz', smmlv: 1750905 },
+    config: { nivel: 'intermedio' },
     cuentas: CUENTAS,
     compromisos: [
       fijo('k1', 'Arriendo', 1_350_000, 15, 'Vivienda'),
@@ -123,7 +125,7 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
     await expect(hoja).toHaveCount(0);
 
     expect(await gastosPorCompromiso(page)).toEqual({ k1: 1, k3: 1 });
-    await expect(page.locator('#panel-atencion-hoy .res-textos')).toHaveText(['Netflix vence hoy']);
+    await expect(cosa(page, 'pago:')).toContainText('Netflix vence hoy');
   });
 
   test('si un pago entra por otro lado mientras eliges la cuenta, no se registra dos veces', async ({ page }) => {
@@ -149,8 +151,8 @@ test.describe('INI.3 - "Estás al día" (ADR 153 D7, ADR 284 D4)', () => {
 
   test('con pagos hoy no sale', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(3);
-    await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Por resolver');
+    await expect.poll(async () => (await cuantas(page)).slice(0, 2)).toEqual([['urgente', 1], ['pendientes', 2]]);
+    await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Lo que hay para hoy');
   });
 
   test('sin más pagos este mes pero con algo para hoy (me deben), todavía hay algo por resolver', async ({ page }) => {
@@ -163,8 +165,8 @@ test.describe('INI.3 - "Estás al día" (ADR 153 D7, ADR 284 D4)', () => {
       personales: [{ id: 'pe1', persona: 'Juan', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
     }));
     const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('.res-textos')).toHaveText(['Juan acordó pagarte hoy']);
-    await expect(lista.locator('.res-fila a')).toHaveAttribute('href', '#personales');
-    await expect(lista.locator('a[href="#agenda"]')).toContainText('No quedan pagos hasta el 30');
+    await expect(lista.locator('.gru-cosa__que')).toHaveText('Juan acordó pagarte hoy');
+    await expect(lista.locator('.gru-cosa a')).toHaveAttribute('href', '#personales');
+    await expect(lista.locator('.res-al-dia')).toHaveCount(0);
   });
 });

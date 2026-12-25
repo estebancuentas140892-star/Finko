@@ -343,10 +343,8 @@
   }
   .hero-inicio__fichas-mas { background: var(--fk-bg-elevated); color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 
-  #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { margin: 0; padding: 0; background: none; }
-
   /* ── 8. TINO Y LOS CONSEJOS ───────────────────────────────── */
-  #sec-dash :is(#panel-regreso, #panel-semana).regreso:not([hidden]) {
+  #sec-dash #panel-regreso.regreso:not([hidden]) {
     margin: 8px 0 0;
     padding: 16px 16px 16px 14px;
     border: 0;
@@ -369,7 +367,6 @@
   .ini-limite__barra { height: 10px; margin: 5px 0 3px; border-radius: 5px; background: linear-gradient(var(--fk-pz-limite), var(--fk-pz-limite)) left / var(--hasta) 100% no-repeat, var(--fk-pz-suave); }
 
   /* ── 9. LO DE SIEMPRE, CON ESTAS FORMAS ───────────────────── */
-  #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
   #sec-dash .atencion-hoy__cabeza { min-height: 0; margin: 0; padding: 10px 0 0 10px; }
   #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__explica) {
     border: 0;

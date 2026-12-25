@@ -373,6 +373,12 @@ Doctrina, no lista de sugerencias: **agregar una animación nueva es agregarla a
 - **Estado de migración:** navegación (ID.1) y resto de la UI estructural (ID.2) redibujadas; categorías con tinte por dominio quedan para ID.3 (ahí se retiran los catálogos de emoji y se actualiza el guardarraíl TX.4). Mientras tanto los **emojis** siguen en categorías de dominio, logros, celebraciones y tips, con su regla de consistencia vigente: la misma etiqueta compartida entre catálogos usa el mismo emoji en toda la app.
 - **Iconos chicos:** `.icon--sm` (16px) para iconos en línea con texto xs/sm (subtítulos, badges, selectores de opción), evita que el `.icon` base (20px) domine una etiqueta pequeña.
 
+### El sello de un apartado ([ADR 309](DECISIONS/309-inicio-por-grupos.md) D3)
+
+`sello(id)` (`infra/icons.js`): el ícono grueso y plateado del apartado sobre un cuadro con su color (`--fk-sello-<id>`), igual en los dos temas. `--lado` dice de qué tamaño va: 34 px al lado de su nombre, 46 en el lugar del ícono de un renglón y 22 junto a un logo. Por ahora, en Inicio en el teléfono; cada ventana lo toma en su turno. Un dibujo nuevo entra como `assets/svg/iconos/secciones/sello-<id>.svg`, de 24 por 24 y trazo de 2,7.
+
+**Los cuadros de los grupos** (`.gru-ficha`): el mismo ícono, suelto, sobre `--fk-gru-<id>`. El abierto lleva la marca dorada de la barra (`--fk-barra-aqui`); el cerrado, `--fk-gru-<id>-cerrado`, que apaga el fondo y no la letra.
+
 ### Escala de tamaños (tokens `--fk-icon-*`, 2026-07-05)
 
 Todos los tamaños de icono salen de esta escala (definida en `styles/tokens.css`); ningún componente declara un tamaño suelto. El trazo efectivo de un icono de línea es `stroke × (tamaño / 24)`: por eso el piso es 16px (bajo eso el trazo baja de ~1.5px y pierde nitidez en pantallas 1x o de baja resolución).

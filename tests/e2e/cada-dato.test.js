@@ -30,6 +30,7 @@ const enDias = (n) => Math.min(hoy.getDate() + n, 28);
 const creada = '2026-01-01T00:00:00.000Z';
 
 export const ESCENARIO_LARGO = {
+  config: { nivel: 'intermedio' },
   version: 1,
   perfil: { nombre: 'María Fernanda', smmlv: 1750905 },
   onboarded: true,
@@ -184,19 +185,18 @@ test.describe('Inicio sin información (SIT.1d, ADR 202 D9)', () => {
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Administración', monto: 320_000, frecuencia: 'Mensual', diaPago: enDiasExactos(2), categoria: 'Arriendo', activo: true, fechaCreacion: iso(hoy) }],
       ingresos: [] });
     await page.goto('/#dash');
-    const fila = page.locator('#panel-atencion-hoy .res-fila');
-    await expect(fila.locator('.res-textos')).toHaveText(new RegExp(`La administración vence el\\s[a-záéíóú]+\\s${enDiasExactos(2)}`), { timeout: 15_000 });
-    await expect(fila.locator('.res-monto')).toHaveText('$320.000');
+    const fila = page.locator('#panel-atencion-hoy .gru-cosa');
+    await expect(fila.locator('.gru-cosa__que')).toHaveText(new RegExp(`La administración vence el\\s[a-záéíóú]+\\s${enDiasExactos(2)}`), { timeout: 15_000 });
+    await expect(fila.locator('.gru-cosa__monto')).toHaveText('$320.000');
   });
 
-  test('con un pago hoy y nada más: su botón, el enlace al Calendario y ningún "Estás al día"', async ({ page }) => {
+  test('con un pago hoy y nada más: sus botones y ningún "Estás al día"', async ({ page }) => {
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta], ingresos: [],
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 38_900, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: iso(hoy) }] });
     await page.goto('/#dash');
     const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('.res-boton')).toHaveText('Ya lo pagué', { timeout: 15_000 });
-    await expect(lista.locator('.res-monto')).toHaveText('$38.900');
-    await expect(lista.locator('.ini-fila')).toHaveAttribute('href', '#agenda');
+    await expect(lista.locator('.res-boton')).toHaveText(['Ya lo pagué', 'Ahora no'], { timeout: 15_000 });
+    await expect(lista.locator('.gru-cosa__monto')).toHaveText('$38.900');
     await expect(lista.locator('.res-al-dia')).toHaveCount(0);
   });
 });
@@ -257,30 +257,31 @@ test.describe('Inicio y Tu plan: lo esencial (SIT.2c, ADR 203 D8 y D9)', () => {
   const fijoHoy = (id, descripcion, monto) => ({ id, tipo: 'fijo', descripcion, monto, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: '2026-01-01' });
 
   for (const raiz of ['16px', '20.8px']) {
-    test(`con la raíz a ${raiz}, cada pendiente se lee entero y se toca en 44 o más (ADR 284)`, async ({ page }) => {
+    test(`con la raíz a ${raiz}, lo que hay para hoy se lee entero y se toca en 44 o más (ADR 309)`, async ({ page }) => {
       await page.addInitScript((tam) => {
         document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = tam; });
       }, raiz);
       await sembrar(page, ESCENARIO_LARGO);
       await page.goto('/#dash');
       const lista = page.locator('#panel-atencion-hoy');
-      await expect(lista.locator('.res-fila').first()).toBeVisible({ timeout: 15_000 });
+      await expect(lista.locator('.gru-cosa')).toBeVisible({ timeout: 15_000 });
       const m = await lista.evaluate(el => ({
-        chicos: [...el.querySelectorAll('.res-boton')].filter(b => b.getBoundingClientRect().height < 44).length,
-        cortados: [...el.querySelectorAll('.res-textos p, .res-monto, .res-boton')].filter(x => x.scrollWidth > x.clientWidth + 1).length,
+        chicos: [...el.querySelectorAll('button, a')].filter(b => b.getBoundingClientRect().height < 44).length,
+        cortados: [...el.querySelectorAll('.gru-cosa__que, .gru-cosa__monto, .gru-cosa__dato, .res-boton, .gru-ficha__nombre')].filter(x => x.scrollWidth > x.clientWidth + 1).length,
       }));
       expect(m).toEqual({ chicos: 0, cortados: 0 });
     });
   }
 
-  test('con cinco pagos para hoy: tres a la vista y los cinco en "Ver todos"', async ({ page }) => {
+  test('con cinco pagos para hoy: uno a la vista y los cinco en "Ver todos"', async ({ page }) => {
     const nuevo = (...datos) => ({ ...fijoHoy(...datos), fechaCreacion: iso(hoy) });
     await sembrar(page, { ...ESCENARIO_LARGO, compromisos: [
       nuevo('a', 'Netflix', 38_900), nuevo('b', 'Spotify', 16_900), nuevo('c', 'Gimnasio Bodytech', 129_900),
       nuevo('d', 'Plan Claro Hogar internet y TV', 139_900), nuevo('e', 'Administración conjunto residencial', 320_000),
     ] });
     await page.goto('/#dash');
-    await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(3, { timeout: 15_000 });
+    await expect(page.locator('#panel-atencion-hoy .gru-cosa')).toHaveCount(1, { timeout: 15_000 });
+    await page.locator('.gru-ficha[data-grupo="pendientes"]').click();
     await page.locator('[data-action="resolver-todos"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');
     await expect(hoja.locator('[data-action="inicio-pagar-uno"]')).toHaveCount(5);

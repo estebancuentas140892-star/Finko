@@ -22,7 +22,7 @@ import {
   pendientesDeGrupo,
   esNovedad,
   gruposNovedades,
-  htmlNovedades,
+  cosasDeNovedades, htmlNovedades,
   ordenarGruposAtencion,
 } from '../../modules/ui/atencion-hoy.js';
 import { recolectarAvisos } from '../../modules/infra/avisos.js';
@@ -409,10 +409,18 @@ describe('Novedades (INI.1, ADR 149 D2)', () => {
     expect(d.querySelector('.atencion-hoy__icono').dataset.dom).toBe('metas');
   });
 
-  it('en el teléfono son renglones de Inicio, con el color de su sección (ADR 301)', () => {
-    const d = div(htmlNovedades(gruposNovedades([listo, respaldo, meta('<b>Moto', 2)]), { telefono: true }));
-    expect([...d.querySelectorAll('.ini-renglones > [data-seccion] > .ini-fila')].map(x => x.dataset.parte)).toEqual(['apartados', 'config', 'metas']);
-    expect(d.querySelector('[data-seccion="metas"] a').getAttribute('href')).toBe('#metas');
-    expect(d.querySelector('[data-seccion="metas"] .ini-nombre').textContent).toBe('Completaste tu meta: <b>Moto');
+  it('en el teléfono son cosas de Consejos, cada una con su sección (ADR 309)', () => {
+    const cosas = cosasDeNovedades(gruposNovedades([listo, respaldo, meta('<b>Moto', 2)]), { hoyISO: '2026-12-22' });
+    expect(cosas.map(c => c.parte)).toEqual(['apartados', 'copia', 'metas']);
+    expect(cosas[2]).toMatchObject({ que: 'Completaste tu meta: <b>Moto', botones: [{ texto: 'Cerrar', accion: 'cosa-dejar', salta: true }, { href: '#metas' }] });
+    // Otra meta completada es otra novedad, aunque la primera se haya cerrado.
+    expect(cosas[2].clave).not.toBe(cosasDeNovedades(gruposNovedades([meta('Viaje', 1)]), { hoyISO: '2026-12-22' })[0].clave);
+  });
+
+  it('un límite y las suscripciones no se dicen dos veces', () => {
+    const g = seccion => ({ seccion, avisos: [{ id: seccion, tipo: 'suscripciones-varias', extra: { nombres: [], cuantas: 3 } }] });
+    expect(cosasDeNovedades([{ ...g('presupuesto') }, { ...g('avances') }], { hoyISO: '2026-12-22' })).toEqual([]);
+    expect(cosasDeNovedades([g('suscripciones')], { consejo: { clave: 'video' }, hoyISO: '2026-12-22' })).toEqual([]);
+    expect(cosasDeNovedades([g('suscripciones')], { hoyISO: '2026-12-22' })).toHaveLength(1);
   });
 });

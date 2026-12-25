@@ -21,6 +21,31 @@
 [data-parte="analisis"] { --parte: var(--fk-parte-analisis); --parte-fuerte: var(--fk-parte-analisis-fuerte); }
 [data-parte="config"], [data-parte="copia"] { --parte: var(--fk-parte-config); --parte-fuerte: var(--fk-parte-config-fuerte); }
 
+/* El sello de un apartado: su ícono grueso y plateado, sobre su color. Es el
+   mismo en los dos temas. `--lado` dice de qué tamaño va: 34 al lado de su
+   nombre y 46 en el lugar del ícono de un renglón. */
+.sello[data-parte="gast"] { background: var(--fk-sello-gast); }
+.sello[data-parte="fijos"] { background: var(--fk-sello-fijos); }
+.sello[data-parte="deudas"] { background: var(--fk-sello-deudas); }
+.sello[data-parte="presupuesto"] { background: var(--fk-sello-presupuesto); }
+.sello[data-parte="fondo"] { background: var(--fk-sello-fondo); }
+.sello[data-parte="apartados"] { background: var(--fk-sello-apartados); }
+.sello[data-parte="metas"] { background: var(--fk-sello-metas); }
+.sello[data-parte="inversion"] { background: var(--fk-sello-inversion); }
+.sello[data-parte="tesoreria"] { background: var(--fk-sello-tesoreria); }
+.sello[data-parte="movimientos"] { background: var(--fk-sello-movimientos); }
+.sello[data-parte="personales"] { background: var(--fk-sello-personales); }
+.sello[data-parte="agenda"] { background: var(--fk-sello-agenda); }
+.sello[data-parte="analisis"] { background: var(--fk-sello-analisis); }
+.sello[data-parte="config"] { background: var(--fk-sello-config); }
+.sello { --lado: 34px; box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--lado); height: var(--lado); border-radius: 32%; box-shadow: var(--fk-sello-sombra); }
+.sello .icon { --fk-icon-size: calc(var(--lado) * 0.58); stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+
+:is(.res-fila, .ini-fila) > .sello { --lado: 46px; }
+
+/* De qué apartado es: su sello y su nombre. */
+.etiqueta-parte { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
+
 /* El ícono de una parte: el fuerte de fondo y el dibujo encima. */
 .parte-icono { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 11px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
 .parte-icono .icon { --fk-icon-size: 17px; --fk-icon-dot: currentColor; }

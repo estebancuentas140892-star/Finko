@@ -355,16 +355,7 @@ function _dePorDia({ nivel, oculto, dinero }) {
   };
 }
 
-function _dePocosDatos({ va, hayDonde }) {
-  if (va.anota || !hayDonde) return null;
-  return {
-    clave: 'pocos', titulo: 'Todavía no podemos aconsejarte',
-    lineas: ['Falta anotar en qué gastas. Con una semana de gastos te decimos qué te conviene.'],
-    boton: { texto: 'Anotar un gasto', accion: 'nuevo-gasto', ventana: true },
-  };
-}
-
-const _EN_ORDEN = [_deDeudas, _deAvances, _dePequenos, _deVideo, _deLimite, _deEmergencia, _deMenos, _deRitmo, _dePorDia, _dePocosDatos];
+const _EN_ORDEN = [_deDeudas, _deAvances, _dePequenos, _deVideo, _deLimite, _deEmergencia, _deMenos, _deRitmo, _dePorDia];
 
 /**
  * El consejo de hoy, o null. Avanzado solo se entera de lo que cambió en su plan.
@@ -378,8 +369,7 @@ export function consejoDeHoy(state, { hoyISO, nivel = nivelActual(state.config),
   // Uno a la vez: si hoy ya respondió a uno, el siguiente es otro día.
   if (Object.values(dejados).includes(hoyISO)) return null;
   const va = comoVaElMes(state.gastos, hoyISO);
-  const hayDonde = (state.cuentas ?? []).some(c => c.activa !== false);
-  const con = { state, hoyISO, nivel, oculto, dinero, hayVencidos, avisos, deudas, va, hayDonde };
+  const con = { state, hoyISO, nivel, oculto, dinero, hayVencidos, avisos, deudas, va };
   for (const cual of nivel === 'avanzado' ? [_deDeudas] : _EN_ORDEN) {
     const consejo = cual(con);
     if (consejo && !dejados[consejo.clave]) return consejo;

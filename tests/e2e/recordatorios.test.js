@@ -7,7 +7,7 @@
  *   en el mes y la fila en el taco del día.
  * - "Agregar a mi calendario" descarga el .ics: una fecha por evento, sus
  *   alarmas, sin regla de repetición (como los pagos, ADR 237).
- * - Un recordatorio de hoy sale en Por resolver de Inicio.
+ * - Un recordatorio de hoy sale en los Pendientes de Inicio.
  * - A 320, 360, 375, 393 y 430 px, y con la letra al 130 %, nada se sale de
  *   la hoja ni de "Tus recordatorios", y los botones miden al menos 44 px.
  *
@@ -17,6 +17,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { sembrar, sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
+import { cosa } from './helpers/inicio.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -96,10 +97,10 @@ test.describe('Recordatorios en tu calendario (ADR 292)', () => {
     await expect(page.locator('#modal-dia-calendario .tev--recordatorio .tev__n')).toHaveText('Llamar al banco');
   });
 
-  test('uno de hoy sale en Por resolver de Inicio y lleva al Calendario', async ({ page }) => {
+  test('uno de hoy sale en los Pendientes de Inicio y lleva al Calendario', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 340_000, activa: true, fechaCreacion: hoyISO }],
-      // Con dos gastos, Inicio ya no muestra los primeros pasos sino Por resolver.
+      // Con dos gastos, Inicio ya no muestra los primeros pasos sino sus grupos.
       gastos: [
         { id: 'g1', categoria: 'Café', monto: 4_500, fecha: hoyISO, cuentaId: 'c1' },
         { id: 'g2', categoria: 'Restaurantes', monto: 18_000, fecha: hoyISO, cuentaId: 'c1' },
@@ -108,7 +109,7 @@ test.describe('Recordatorios en tu calendario (ADR 292)', () => {
     }));
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-    const fila = page.locator('.res-fila[data-clave="aviso:recordatorio:r1"]');
+    const fila = cosa(page, 'aviso:recordatorio:r1');
     await expect(fila).toContainText('Cita en el banco');
     await expect(fila).toContainText('hoy, 3:00 p. m.');
     await fila.locator('a[href="#agenda"]').click();

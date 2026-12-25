@@ -6,9 +6,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { PARTES as PARTES_DE_FINKO } from '../../modules/infra/partes.js';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const BLANCO = [255, 255, 255];
@@ -27,6 +28,8 @@ const oscuro = tokens('tokens.css');
 const claro = { ...oscuro, ...tokens('themes.css') };
 const HOJAS = Number(css('aspecto.css').match(/fill-opacity='([.\d]+)'/)[1]);
 const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas', 'tesoreria', 'fondo', 'apartados', 'metas', 'inversion', 'personales'];
+
+const PARTES_CON_SELLO = PARTES_DE_FINKO.map(p => p.id).filter(id => id !== 'copia');
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t) => {
   it.each(PARTES)('%s: el texto se lee en todo el degradado', (parte) => {
@@ -76,6 +79,24 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const tinta of ['barra-tinta', 'barra-aqui']) expect(contraste(rgb(t[tinta]), rgb(t[fondo]))).toBeGreaterThanOrEqual(4.5);
     for (const metal of ['barra-plata-1', 'barra-plata-2', 'barra-oro-1', 'barra-oro-2']) expect(contraste(rgb(t[metal]), rgb(t[fondo]))).toBeGreaterThanOrEqual(3);
   });
+  // ADR 309: el sello de un apartado es el mismo en los dos temas.
+  it.each(PARTES_CON_SELLO)('el ícono del sello de %s se distingue', (parte) => {
+    // Los dos degradados bajan hacia el mismo lado: se comparan en el mismo punto.
+    const [f1, f2] = puntas(t[`sello-${parte}`]);
+    const [m1, m2] = ['barra-plata-1', 'barra-plata-2'].map(id => rgb(t[id]));
+    for (const n of [0, 0.5, 1]) expect(contraste(sobre(m2, n, m1), sobre(f2, n, f1))).toBeGreaterThanOrEqual(4.5);
+  });
+  // ADR 309 D2: el cuadro de un grupo, también el mismo en los dos temas.
+  it.each(['gru-urgente', 'gru-pendientes', 'gru-consejos'])('la letra, el ícono y la marca se leen en --fk-%s, abierto y cerrado', (grupo) => {
+    const [m1, m2] = ['barra-plata-1', 'barra-plata-2'].map(id => rgb(t[id]));
+    for (const fondo of [grupo, `${grupo}-cerrado`]) {
+      const [f1, f2] = puntas(t[fondo]);
+      for (const c of [f1, f2]) expect(contraste(rgb(t['gru-tinta']), c)).toBeGreaterThanOrEqual(4.5);
+      // El ícono va arriba a la izquierda y llega al 40 % del degradado; la marca, al 30 %.
+      for (const n of [0, 0.5, 1]) expect(contraste(sobre(m2, n, m1), sobre(f2, n * 0.4, f1))).toBeGreaterThanOrEqual(3);
+      expect(contraste(rgb(t['barra-aqui']), sobre(f2, 0.3, f1))).toBeGreaterThanOrEqual(3);
+    }
+  });
   it.each(['barra-moneda-1', 'barra-moneda-2', 'barra-moneda-3'])('el + se distingue sobre --fk-%s', (oro) => {
     expect(contraste(rgb(t['barra-mas']), rgb(t[oro]))).toBeGreaterThanOrEqual(3);
   });
@@ -93,7 +114,6 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     ['un consejo', 'text-primary', 'pz-bien'],
     ['Tu semana', 'text-primary', 'ini-semana'],
     ['su botón', 'ini-semana-tinta', 'ini-semana-boton'],
-    ['"Usaste $X de tu fondo"', 'text-primary', 'ini-repone'],
     ['el enlace a Mis cuentas', 'ini-cuentas', 'ini-papel'],
   ])('%s se lee', (_que, tinta, fondo) => {
     for (const c of puntas(t[fondo])) expect(contraste(rgb(t[tinta]), c)).toBeGreaterThanOrEqual(4.5);

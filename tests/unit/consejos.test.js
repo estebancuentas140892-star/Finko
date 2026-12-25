@@ -20,7 +20,8 @@ import { miles } from '../../modules/dominio/compromisos/deudas-textos.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { comoVaElMes, consejoDeHoy, cuantoGuardar, dejadosVigentes, limiteParaEmpezar } from '../../modules/ui/consejos-cuales.js';
 import { mostrarToast } from '../../modules/ui/toast.js';
-import { htmlConsejo, htmlPorque, htmlVideo, initConsejos } from '../../modules/ui/consejos.js';
+import { htmlCosa } from '../../modules/ui/inicio-grupos.js';
+import { cosaDelConsejo, dejarConsejo, htmlPorque, htmlVideo, initConsejos } from '../../modules/ui/consejos.js';
 
 vi.mock('../../modules/ui/toast.js', () => ({ mostrarToast: vi.fn() }));
 
@@ -144,10 +145,10 @@ describe('consejoDeHoy(): lo que sobra', () => {
     expect(consejo(fondo({ fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 } }))).toBeNull();
   });
 
-  it('quien no anota no recibe cuentas inventadas: se le dice qué falta', () => {
-    expect(consejo(estado({ gastos: [] }))).toMatchObject({ clave: 'pocos', titulo: 'Todavía no podemos aconsejarte', boton: { accion: 'nuevo-gasto' } });
+  it('quien no anota no recibe cuentas inventadas ni un consejo vacío (ADR 309 D6)', () => {
+    expect(consejo(estado({ gastos: [] }))).toBeNull();
     // Dejó de anotar hace diez días: no es que gaste poco.
-    expect(consejo(estado({ gastos: [gasto('Mercado', 90_000, '2026-11-20'), gasto('Mercado', 90_000, '2026-12-12')] })).clave).toBe('pocos');
+    expect(consejo(estado({ gastos: [gasto('Mercado', 90_000, '2026-11-20'), gasto('Mercado', 90_000, '2026-12-12')] }))).toBeNull();
     expect(comoVaElMes([gasto('Mercado', 1, '2026-12-12'), gasto('Mercado', 1, '2026-12-21')], HOY)).toMatchObject({ anota: true, conRitmo: false });
   });
 
@@ -174,7 +175,7 @@ describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
     expect(consejo(estado(), { avisos: [ropa(100_000)] }).clave).toBe('emergencia');
     expect(consejo(estado(), { hoyISO: '2026-12-31', avisos: [ropa()] })?.clave).not.toBe('limite:Ropa');
     const o = consejo(estado(), { oculto: true, avisos: [ropa()] });
-    expect(htmlConsejo(o) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
+    expect(htmlCosa(cosaDelConsejo(o), { oculto: true }) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
   });
 });
 
@@ -191,19 +192,20 @@ describe('"Ahora no"', () => {
 });
 
 describe('el HTML', () => {
-  it('un título corto, una explicación corta y sus tres botones', () => {
+  const tarjeta = c => dom(htmlCosa(cosaDelConsejo(c), { oculto: false }));
+
+  it('un título corto, una explicación corta, de qué sección es y sus tres botones', () => {
     const c = consejo(estado());
-    const d = dom(htmlConsejo(c));
-    expect(d.querySelector('.cons-titulo').textContent).toBe(c.titulo);
-    expect(d.querySelector('.cons-texto').textContent).toBe(c.lineas[0]);
-    expect(d.querySelector('.linea')).toBeNull();
-    expect([...d.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Guardarlos', 'Ver por qué', 'Ahora no']);
-    expect(htmlConsejo(null)).toBe('');
+    const d = tarjeta(c);
+    expect(limpio(d.querySelector('.gru-cosa__que'))).toBe(c.titulo);
+    expect(limpio(d.querySelector('.gru-cosa__dato'))).toBe(c.lineas[0].replace(/\.$/, ''));
+    expect(d.querySelector('.sello').dataset.parte).toBe('fondo');
+    expect([...d.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Ver por qué', 'Guardarlos', 'Ahora no']);
   });
 
   it('con dos datos, cada uno va en su línea', () => {
-    const d = dom(htmlConsejo({ clave: 'x', titulo: 'Gastaste menos', lineas: [`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`] }));
-    expect([...d.querySelectorAll('.cons-texto .linea')].map(l => l.textContent)).toEqual([`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`]);
+    const d = tarjeta({ clave: 'x', titulo: 'Gastaste menos', lineas: [`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`] });
+    expect([...d.querySelectorAll('.gru-cosa__dato .linea')].map(limpio)).toEqual([`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`]);
   });
 
   it('con el ojo puesto no sale ninguna cifra, en ningún consejo', () => {
@@ -212,7 +214,7 @@ describe('el HTML', () => {
     for (const st of casos) {
       for (const nivel of ['principiante', 'intermedio']) {
         const c = consejo(st, { nivel, oculto: true });
-        expect(htmlConsejo(c), c.clave).not.toMatch(/\$\s?\d/);
+        expect(htmlCosa(cosaDelConsejo(c), { oculto: true }), c.clave).not.toMatch(/\$\s?\d/);
         expect(htmlPorque(c, { oculto: true }), c.clave).not.toMatch(/\$\s?\d|width:/);
       }
     }
@@ -237,10 +239,9 @@ describe('los botones', () => {
   beforeEach(() => {
     vi.useFakeTimers({ now: new Date(`${HOY}T10:00:00`) });
     antes = { ...S };
-    document.body.innerHTML = '<div id="inicio"></div><div class="modal-overlay" id="modal-consejo"><div class="modal"><div id="consejo-cuerpo"></div></div></div>';
+    document.body.innerHTML = '<div class="modal-overlay" id="modal-consejo"><div class="modal"><div id="consejo-cuerpo"></div></div></div>';
     Object.assign(S, estado());
-    const pintar = () => { document.getElementById('inicio').innerHTML = htmlConsejo(consejo(S)); };
-    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, ingresos: S.ingresos, hoyISO: HOY }), oculto: false }), pintar);
+    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, ingresos: S.ingresos, hoyISO: HOY }), oculto: false }));
   });
   afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
 
@@ -290,9 +291,11 @@ describe('los botones', () => {
   });
 
   it('"Ahora no" y deshacer', () => {
-    toca('consejo-dejar');
+    const { titulo, deshacer: volver } = dejarConsejo('emergencia');
+    expect(titulo).toBe('Listo, no vuelve en una semana');
     expect(S.config.consejosDejados).toEqual({ emergencia: HOY });
-    toca('consejo-deshacer');
+    volver();
     expect(S.config.consejosDejados).toBeUndefined();
+    expect(dejarConsejo('menos:Café').titulo).toBe('Listo, lo cerramos');
   });
 });

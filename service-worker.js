@@ -252,6 +252,7 @@ const CORE_ASSETS = [
   './modules/ui/inicio-avanzado.js',
   './modules/ui/inicio-cuidado.js',
   './modules/ui/inicio-mes.js',
+  './modules/ui/inicio-grupos.js',
   './modules/ui/inicio-plan.js',
   './modules/ui/por-resolver.js',
   './modules/ui/consejos.js',

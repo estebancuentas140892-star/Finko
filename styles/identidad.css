@@ -11111,7 +11111,7 @@ label.config-accion { cursor: pointer; }
   
   /* REG.1 (ADR 268): "Qué bueno verte" y la hoja "Ponte al día". Las filas
      parten el valor o las respuestas a otra línea antes que desbordarse. */
-  :is(#panel-regreso, #panel-semana).regreso {
+  #panel-regreso.regreso {
     margin-top: var(--fk-space-3);
     padding: 16px;
     border: 1px solid var(--fk-border-subtle);
@@ -11119,7 +11119,7 @@ label.config-accion { cursor: pointer; }
     background: var(--fk-bg-surface);
     box-shadow: var(--fk-shadow-sm);
   }
-  :is(#panel-regreso, #panel-semana)[hidden] { display: none; }
+  #panel-regreso[hidden] { display: none; }
   /* Un solo Tino y una sola cosa por hacer: la guía espera a que se atienda. */
   #panel-regreso:not([hidden]) + #panel-primeros-pasos { display: none; }
   .regreso__cabeza { display: flex; align-items: center; gap: 14px; }

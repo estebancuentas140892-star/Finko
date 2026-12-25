@@ -13,6 +13,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { cosa, ficha } from './helpers/inicio.js';
 
 const CREADA = '2025-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: CREADA };
@@ -111,7 +112,8 @@ test.describe('REC.2: el gasto que se repite, por su concepto', () => {
       config: { ultimaVersionVista: 9999 },
     }));
     await page.goto('/#dash');
-    const sug = page.locator('#panel-atencion-hoy .res-fila[data-clave^="repetido:"]');
+    await ficha(page, 'consejos').click();
+    const sug = cosa(page, 'repetido:');
     await expect(sug).toContainText('Netflix se repite hace 4 meses. ¿Es un pago fijo?', { timeout: 10_000 });
     await sug.getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect.poll(async () => (await leerEstado(page)).compromisos.map(c => [c.descripcion, c.monto, c.diaPago])).toEqual([['Netflix', 45_000, 12]]);

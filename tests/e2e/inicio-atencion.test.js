@@ -3,10 +3,8 @@
  * (INI.1, ADR 149).
  *
  * Cubre en el navegador:
- * - El orden de la pantalla en el teléfono (ADR 270 D7, ADR 284): por
- *   resolver, dónde está tu dinero, Novedades y los gastos del mes.
- * - Lo que pide una decisión (también el límite pasado) está en "Por
- *   resolver"; "Novedades" dice lo que solo conviene saber.
+ * - Lo que pide una decisión y lo que solo conviene saber van en los grupos
+ *   del teléfono (ADR 309); Novedades y Por completar, en el computador.
  * - D3: desde Inicio se abre el gasto sin nombre y se contesta la pregunta de
  *   gusto o necesidad; al resolverse, la fila se va.
  * - Sin nada por completar ni novedades, no hay tarjetas vacías.
@@ -18,6 +16,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { cosa, ficha, verTodos } from './helpers/inicio.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
 // GAS.9c (ADR 183 D3): sin pagos, lo que vence desde la creación está vencido;
@@ -30,6 +29,7 @@ const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo
  *  Otros sin nombre, tres domicilios sin contestar y una meta alcanzada hace dos días. */
 function completo() {
   return estadoBase({
+    config: { nivel: 'intermedio' },
     perfil: { nombre: 'Laura', smmlv: 1750905 },
     cuentas: [CUENTA],
     compromisos: [
@@ -63,41 +63,30 @@ async function abrir(page, estado = completo()) {
 test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  /** La lista completa de "Por resolver". */
-  async function todos(page) {
-    await page.locator('[data-action="resolver-todos"]').click();
-    return page.locator('#modal-resolver[data-open]');
-  }
-
-  test('el orden: dónde está tu dinero, por resolver y Novedades (ADR 284, ADR 287, ADR 304)', async ({ page }) => {
+  test('debajo del dinero solo van los grupos (ADR 309, ADR 304)', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#panel-novedades')).toBeVisible();
-    await expect(page.locator('#panel-por-completar')).toBeHidden();
-    const tops = await page.evaluate(() => ['#saldo-partes', '#panel-atencion-hoy', '#panel-novedades']
+    for (const id of ['#panel-novedades', '#panel-por-completar']) await expect(page.locator(id)).toBeHidden();
+    const tops = await page.evaluate(() => ['#saldo-partes', '#panel-atencion-hoy']
       .map(s => document.querySelector(s).getBoundingClientRect().top));
-    expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+    expect(tops[0]).toBeLessThan(tops[1]);
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(sobra).toBe(0);
   });
 
-  test('lo que pide una decisión está en Por resolver; la meta alcanzada, en Novedades', async ({ page }) => {
+  test('el límite pasado y la meta alcanzada están en Consejos', async ({ page }) => {
     await abrir(page);
-    const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista).toContainText('El arriendo');
-    await expect(lista).toContainText('Restaurantes pasó su límite por $35.000');
-    await expect(lista).toContainText('Llevas $135.000 de $100.000');
-    await expect(lista).not.toContainText('Moto');
-
-    const filas = page.locator('#panel-novedades .atencion-hoy__fila');
-    await expect(filas).toHaveCount(1);
-    await expect(filas.nth(0)).toContainText('Completaste tu meta: Moto');
-    await expect(filas.nth(0).locator('a')).toHaveAttribute('href', '#metas');
-    await expect(page.locator('#panel-novedades .ini-limite')).toHaveCount(0);
+    await expect(page.locator('#panel-atencion-hoy')).toContainText('El arriendo');
+    await ficha(page, 'consejos').click();
+    const limite = cosa(page, 'limite:');
+    await expect(limite).toContainText('Restaurantes pasó su límite por $35.000');
+    await expect(limite).toContainText('Llevas $135.000 de $100.000');
+    const hoja = await verTodos(page, 'consejos');
+    await expect(hoja.locator('.res-fila', { hasText: 'Completaste tu meta: Moto' }).locator('a')).toHaveAttribute('href', '#metas');
   });
 
   test('"Completar" abre el gasto sin nombre y, con nota, la fila pasa al siguiente (D3)', async ({ page }) => {
     await abrir(page);
-    const hoja = await todos(page);
+    const hoja = await verTodos(page, 'pendientes');
     await expect(hoja).toContainText('2 gastos no dicen en qué fueron');
     await hoja.locator('[data-action="editar-gasto"]').click();
     await expect(page.locator('#modal-resolver[data-open]')).toHaveCount(0);
@@ -109,27 +98,28 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     });
     await page.locator('#modal-gasto [type="submit"]').evaluate(b => b.click());
     await expect(page.locator('#modal-gasto')).not.toHaveAttribute('data-open', '');
-    await expect(await todos(page)).toContainText('Un gasto no dice en qué fue');
+    await expect(await verTodos(page, 'pendientes')).toContainText('Un gasto no dice en qué fue');
   });
 
   test('la pregunta de gusto o necesidad se contesta desde Inicio y se va (D3)', async ({ page }) => {
     await abrir(page);
-    const hoja = await todos(page);
+    const hoja = await verTodos(page, 'consejos');
     await expect(hoja).toContainText('Domicilio va 3 veces este mes. ¿Fue una necesidad o un deseo?');
     await hoja.locator('[data-respuesta="necesidad"]').click();
-    const otra = await todos(page);
+    await expect(hoja).toHaveCount(0);
+    const otra = await verTodos(page, 'consejos');
+    await expect(otra).toContainText('Restaurantes pasó su límite');
     await expect(otra).not.toContainText('Domicilio');
-    await expect(otra).toContainText('2 gastos');
   });
 
-  test('en los tres niveles no hay gastos del mes ni indicadores; lo que se sale, en "Ten cuidado" (ADR 287)', async ({ page }) => {
+  test('en los tres niveles no hay gastos del mes ni indicadores; lo que se sale, en Consejos (ADR 287, ADR 309)', async ({ page }) => {
     const estado = completo();
     estado.gastos = [...(estado.gastos ?? []), { id: 'tope', categoria: 'Ropa', descripcion: 'Tenis', monto: 85000, fecha: '2026-11-15', cuentaId: CUENTA.id, necesidad: 'necesidad' }];
     estado.presupuestos = [{ id: 'pr', categoria: 'Ropa', montoMensual: 100_000, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z' }];
     for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
       await abrir(page, { ...estado, config: { ...estado.config, nivel } });
-      await expect(page.locator('.ini-cuidado')).toContainText('Ropa está cerca de su límite');
-      await expect(page.locator('#panel-novedades')).not.toContainText('Ropa');
+      await ficha(page, 'consejos').click();
+      await expect(cosa(page, 'limite-alerta:')).toContainText('Ropa está cerca de su límite');
       await expect(page.locator('#sec-dash')).not.toContainText(/Gastos del mes|Tu patrimonio|Indicadores|Saldo libre proyectado/);
       await expect(page.locator('#saldo-partes')).toBeVisible();
     }
