@@ -60,7 +60,7 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 - "Ver el análisis completo" es estado del módulo (`_verCompleto`) y se apaga al salir de `#analisis` en el `hashchange`. Si Análisis gana otra forma de entrar sin cambiar el hash, revisar que no quede abierto.
 - Ocultar una pestaña de un par (`.bloque-tabs__par`) lo deja de una columna con `:has(> [hidden])` en `identidad.css`; una pestaña nueva con pieza en otro riel necesita la misma regla o deja hueco.
 - Un enlace nuevo a un lugar con pieza (hoy solo `#inversion`) debe llevar `data-pieza` o preguntar `seOfreceLugar()`; si no, Principiante lo ve.
-- "Puedes gastar" depende de que los fijos y las deudas estén anotados: sin ellos, es el saldo entero. Usa el motor de "Pagar los N" con el último día del mes como "hoy"; si ese motor cambia, la cifra cambia con él.
+- "Puedes gastar" depende de que los fijos y las deudas estén anotados: en el teléfono, sin pagos por descontar no sale ([ADR 308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D2). Es igual en los tres niveles; Principiante lee además cuánto es por día. Usa el motor de "Pagar los N" con el último día del mes como "hoy"; si ese motor cambia, la cifra cambia con él.
 - "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
 
 **Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2d y NIV.3 a NIV.5).

@@ -5,6 +5,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { cosa, ficha } from './helpers/inicio.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -83,10 +84,11 @@ test.describe('Al anotar', () => {
 });
 
 test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
-  const repetido = page => page.locator('#panel-atencion-hoy .res-fila[data-clave^="repetido:"]');
-  const enInicio = async (page) => {
+  const repetido = page => cosa(page, 'repetido:');
+  const enInicio = async (page, grupo = 'consejos') => {
     await page.evaluate(() => { location.hash = '#dash'; });
     await expect(page.locator('#sec-dash.active')).toBeVisible();
+    if (grupo) await ficha(page, grupo).click();
   };
 
   test('"Pasar a Fijos" mueve el pago de este mes; los de antes se quedan', async ({ page }) => {
@@ -94,7 +96,7 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     await enInicio(page);
     const tarjeta = repetido(page);
     await expect(tarjeta).toContainText('Internet se repite hace 3 meses. ¿Es un pago fijo?');
-    await expect(tarjeta.locator('.res-monto')).toHaveText('$62.000');
+    await expect(tarjeta.locator('.gru-cosa__monto')).toHaveText('$62.000');
     await tarjeta.getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect(aviso(page)).toContainText('Sale de Día a día y queda pagado en Fijos. Tu cuenta no cambia.');
     await expect(tarjeta).toHaveCount(0);
@@ -142,7 +144,7 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     await abrir(page, estado(REPETIDO, 'avanzado'));
     await page.reload();
     await expect(page.locator('.dia-cabeza')).toBeVisible();
-    await enInicio(page);
+    await enInicio(page, null);
     await expect(repetido(page)).toHaveCount(0);
   });
 });

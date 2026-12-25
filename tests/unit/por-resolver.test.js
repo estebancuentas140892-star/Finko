@@ -1,11 +1,9 @@
 /**
- * por-resolver.test.js - "Por resolver" de Inicio en el teléfono (ADR 284).
+ * por-resolver.test.js - lo que Inicio pide resolver, en el teléfono (ADR 284 y 309).
  *
  * Cubre:
  * - pendientesDeInicio(): qué entra, en qué orden y con qué botón; lo que se
  *   dejó para otro mes; un dato que falta por clase.
- * - htmlPorResolver() y htmlTodos(): tres en Inicio, el resto en la hoja, el
- *   primero con el botón fuerte y nada de dinero con el ojo puesto.
  * - La hoja del límite: subirlo, dejarlo así y deshacer.
  * - El arriendo (ADR 297): cuánto puede subir, la espera del IPC, lo que se
  *   debe antes, el valor que ya cambió, el que se cobra, el mes del contrato
@@ -17,8 +15,9 @@ import { S } from '../../modules/core/state.js';
 import { f } from '../../modules/infra/utils.js';
 import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
 import { dispatch } from '../../modules/ui/actions.js';
+import { htmlCosa } from '../../modules/ui/inicio-grupos.js';
 import {
-  MAX_POR_RESOLVER, cuandoVence, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, htmlPorResolver, htmlTodos, initPorResolver, limiteQueAlcanza,
+  cuandoVence, franjaDe, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, initPorResolver, limiteQueAlcanza,
   pendientesDeInicio, pendientesDelArriendo,
 } from '../../modules/ui/por-resolver.js';
 
@@ -32,10 +31,13 @@ const deuda = (id, o = {}) => ({ id, descripcion: id, tipo: 'deuda-entidad', cat
 const limite = (o = {}) => ({ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, ...o });
 const gasto = (monto, o = {}) => ({ id: 'g1', categoria: 'Restaurantes', monto, fecha: '2026-12-10', ...o });
 
-function lista(estado = {}, { nivel = 'intermedio', disponible = 9_000_000, ...o } = {}) {
+/** Lo que tiene fecha o le falta un dato, y lo que va en Consejos. */
+function todo(estado = {}, { nivel = 'intermedio', disponible = 9_000_000, ...o } = {}) {
   const datos = { compromisos: [], gastos: [], ...estado, hoyISO: HOY };
   return pendientesDeInicio(estado, { hoyISO: HOY, nivel, pagos: pagosDeInicio(datos), dinero: dineroDeInicio({ disponible, ...datos }), ...o });
 }
+const lista = (...x) => todo(...x).lista;
+const consejos = (...x) => todo(...x).consejos;
 const claves = (...x) => lista(...x).map(p => p.clave);
 
 describe('cuandoVence()', () => {
@@ -44,6 +46,10 @@ describe('cuandoVence()', () => {
     expect(cuandoVence(-4, HOY)).toBe('venció el viernes 18');
     expect(cuandoVence(4, HOY)).toBe('vence el sábado 26');
     expect(cuandoVence(-32, HOY)).toBe('venció el 20 de noviembre');
+  });
+
+  it('la franja de la tarjeta lo dice en días, y de lejos, en meses', () => {
+    expect([0, 1, 5, -1, -2, -59, -60, -95].map(franjaDe)).toEqual(['Vence hoy', 'Vence mañana', 'Vence en 5 días', 'Venció ayer', 'Venció hace 2 días', 'Venció hace 59 días', 'Venció hace 2 meses', 'Venció hace 3 meses']);
   });
 });
 
@@ -63,6 +69,14 @@ describe('pendientesDeInicio()', () => {
     expect(claves({ compromisos }, { sinSaldo: ['Claro'], otras })).toEqual(['aviso:x']);
   });
 
+  it('la tarjeta lleva el nombre solo, y el logo o el ícono de su categoría', () => {
+    const [renta, cuota] = lista({ compromisos: [fijo('Arriendo', 18), deuda('Davivienda', { diaPago: 23 })] });
+    expect(renta).toMatchObject({ titulo: 'Arriendo', cuando: 'Venció hace 4 días' });
+    expect(renta.dibujo).toContain('cat-teja');
+    expect(cuota).toMatchObject({ titulo: 'Cuota de Davivienda', cuando: 'Vence mañana' });
+    expect(cuota.dibujo).toContain('bank-avatar');
+  });
+
   it('una cuota se dice en femenino', () => {
     const [cuota] = lista({ compromisos: [deuda('Davivienda', { diaPago: 23 })] });
     expect(cuota).toMatchObject({ que: expect.stringMatching(/^La cuota /), pasa: 'vence mañana', botones: [{ texto: 'Ya la pagué' }] });
@@ -80,96 +94,55 @@ describe('pendientesDeInicio()', () => {
 
   it('un límite pasado, hasta que se sube o se deja para otro mes', () => {
     const estado = { presupuestos: [limite()], gastos: [gasto(136_000)] };
-    expect(lista(estado)[0]).toMatchObject({ clave: 'limite:p1', tono: 'ambar', que: 'Restaurantes', cifra: 36_000, llevas: [136_000, 100_000] });
-    expect(lista({ ...estado, config: { dejadoEsteMes: { 'limite:p1': '2026-12' } } })).toEqual([]);
-    expect(lista({ ...estado, config: { dejadoEsteMes: { 'limite:p1': '2026-11' } } })).toHaveLength(1);
-    expect(lista({ ...estado, gastos: [gasto(90_000)] })).toEqual([]);
+    expect(consejos(estado)[0]).toMatchObject({ clave: 'limite:p1', tono: 'ambar', parte: 'presupuesto', que: 'Restaurantes', cifra: 36_000, llevas: [136_000, 100_000] });
+    expect(consejos({ ...estado, config: { dejadoEsteMes: { 'limite:p1': '2026-12' } } })).toEqual([]);
+    expect(consejos({ ...estado, config: { dejadoEsteMes: { 'limite:p1': '2026-11' } } })).toHaveLength(1);
+    expect(consejos({ ...estado, gastos: [gasto(90_000)] })).toEqual([]);
   });
 
   it('el interés sobre el máximo legal, solo si hoy se sabe ese máximo', () => {
     const compromisos = [deuda('Rápido', { tasa: 0.6 })];
-    expect(claves({ compromisos })).toEqual([]);
-    expect(claves({ compromisos }, { usura: { valor: 0.25 } })).toEqual(['interes:Rápido']);
-    expect(claves({ compromisos: [{ ...compromisos[0], interesRevisado: 0.6 }] }, { usura: { valor: 0.25 } })).toEqual([]);
+    expect(consejos({ compromisos })).toEqual([]);
+    expect(consejos({ compromisos }, { usura: { valor: 0.25 } }).map(p => p.clave)).toEqual(['interes:Rápido']);
+    expect(consejos({ compromisos: [{ ...compromisos[0], interesRevisado: 0.6 }] }, { usura: { valor: 0.25 } })).toEqual([]);
   });
 
   it('de los datos que faltan sale uno por clase; "Ahora no" pasa al siguiente', () => {
     const compromisos = [deuda('A', { tasa: null }), deuda('B', { tasa: null }), fijo('Seguro', null)];
     const l = lista({ compromisos });
     expect(l.map(p => p.clave)).toEqual(['dato:cuando:Seguro', 'dato:interes:A']);
-    expect(l[1].sub).toContain('Y otro así.');
+    expect(l[1].lineas).toContain('Y otro así');
     expect(l[1].botones.map(b => [b.texto, b.accion])).toEqual([['Ahora no', 'resolver-dejar'], ['Agregar', 'deuda-dato']]);
     expect(claves({ compromisos, config: { dejadoEsteMes: { 'dato:interes:A': '2026-12' } } })).toContain('dato:interes:B');
   });
 
   it('cuál deuda pagar primero, solo si hay más de una; "iCloud" no cambia de nombre (ADR 295 D7)', () => {
     const una = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 })] });
-    expect(una.find(p => p.clave === 'dato:interes:A').sub).toBe('');
+    expect(una.find(p => p.clave === 'dato:interes:A').lineas).toEqual([]);
     const dos = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 }), deuda('B', { diaPago: 31 })] });
-    expect(dos.find(p => p.clave === 'dato:interes:A').sub).toContain('cuál deuda pagar primero');
+    expect(dos.find(p => p.clave === 'dato:interes:A').lineas.join(' ')).toContain('cuál deuda pagar primero');
     expect(lista({ compromisos: [fijo('iCloud', 24, 5_000)] })[0].que).toBe('iCloud');
   });
 
   it('va de lo más urgente a lo que puede esperar', () => {
     const estado = { compromisos: [fijo('Vencido', 18, 900_000), deuda('A', { tasa: null, diaPago: 31 })], presupuestos: [limite()], gastos: [gasto(136_000)] };
-    expect(claves(estado, {
+    const { lista: conFecha, consejos: sinFecha } = todo(estado, {
       disponible: 100_000,
       otras: [{ clave: 'aviso:Ana', botones: [] }, { clave: 'aviso:debito', urgente: true, botones: [] }],
       repetido: { clave: 'gym', nombre: 'Gimnasio', veces: 3, frecuencia: 'Mensual', monto: 80_000 },
       completar: [{ tipo: 'gastos-sin-nombre', gastos: [gasto(5_000)], total: 5_000 }],
-    })).toEqual(['pago:Vencido', 'aviso:debito', 'limite:p1', 'aviso:Ana', 'dato:interes:A', 'repetido:gym', 'sin-nombre']);
+    });
+    expect(conFecha.map(p => p.clave)).toEqual(['pago:Vencido', 'aviso:debito', 'aviso:Ana', 'dato:interes:A', 'sin-nombre']);
+    expect(sinFecha.map(p => p.clave)).toEqual(['limite:p1', 'repetido:gym']);
   });
 
   it('la pregunta de un gasto que se repite trae sus dos respuestas', () => {
-    const [p] = lista({}, { completar: [{ tipo: 'pregunta', concepto: 'cafe', etiqueta: 'Café', veces: 4, total: 30_000 }] });
+    const [p] = consejos({}, { completar: [{ tipo: 'pregunta', concepto: 'cafe', etiqueta: 'Café', veces: 4, total: 30_000 }] });
     expect(p.botones.map(b => [b.texto, b.datos.respuesta])).toEqual([['Necesidad', 'necesidad'], ['Deseo', 'gusto']]);
   });
 
   it('sin nada, nada', () => {
-    expect(lista()).toEqual([]);
-  });
-});
-
-describe('la lista', () => {
-  const cinco = () => lista({ compromisos: [18, 19, 20, 21, 22].map(d => fijo(`f${d}`, d)) });
-
-  it('en Inicio van tres y el botón dice cuántos son; el primero lleva el botón fuerte', () => {
-    const d = dom(htmlPorResolver(cinco(), { oculto: false }));
-    expect(d.querySelectorAll('.res-fila')).toHaveLength(MAX_POR_RESOLVER);
-    expect(limpio(d.querySelector('[data-action="resolver-todos"]'))).toBe('Ver todos (5)');
-    expect(d.querySelectorAll('.res-boton--principal')).toHaveLength(1);
-    expect(d.querySelector('.res-fila .res-boton--principal')).not.toBeNull();
-    expect(dom(htmlPorResolver(cinco().slice(0, 3), { oculto: false })).querySelector('[data-action="resolver-todos"]')).toBeNull();
-  });
-
-  it('el nombre del botón empieza por lo que se ve y dice de qué es', () => {
-    const b = dom(htmlPorResolver(cinco(), { oculto: false })).querySelector('.res-boton');
-    expect(b.getAttribute('aria-label')).toBe('Ya lo pagué. F18 venció el viernes 18');
-  });
-
-  it('sin pendientes, "Estás al día"', () => {
-    expect(limpio(dom(htmlPorResolver([], { oculto: false })))).toBe('Estás al día');
-    expect(limpio(dom(htmlTodos([], { oculto: false })))).toContain('No queda nada por resolver.');
-  });
-
-  it('la hoja los trae todos y ofrece marcar varios pagos juntos', () => {
-    const d = dom(htmlTodos(cinco(), { oculto: false, juntos: 5 }));
-    expect(d.querySelectorAll('.res-fila')).toHaveLength(5);
-    expect(d.querySelector('[data-action="inicio-pagar-lote"]')).not.toBeNull();
-    expect(dom(htmlTodos(cinco(), { oculto: false, juntos: 1 })).querySelector('[data-action="inicio-pagar-lote"]')).toBeNull();
-  });
-
-  it('con el ojo puesto no hay ninguna cifra, tampoco en lo que oye el lector', () => {
-    const todo = lista({ compromisos: [fijo('Arriendo', 18, 900_000)], presupuestos: [limite()], gastos: [gasto(136_000)] }, { disponible: 1_000 });
-    expect(todo).toHaveLength(2);
-    expect(htmlPorResolver(todo, { oculto: true })).not.toMatch(/\$\s?\d/);
-    expect(htmlLimitePasado(limite(), { gastado: 136_000, asignado: 100_000 }, { oculto: true })).not.toMatch(/\d{3}/);
-  });
-
-  it('los nombres de la persona se escapan', () => {
-    const d = dom(htmlPorResolver(lista({ compromisos: [fijo('<img src=x>', 22)] }), { oculto: false }));
-    expect(d.querySelector('img')).toBeNull();
-    expect(d.textContent).toContain('<img src=x>');
+    expect(todo()).toEqual({ lista: [], consejos: [] });
   });
 });
 
@@ -183,7 +156,7 @@ describe('revisar un límite', () => {
     for (const k of ['presupuestos', 'gastos', 'config']) antes[k] = S[k];
     S.presupuestos = [limite()]; S.gastos = [gasto(136_000)]; S.config = {};
     document.body.innerHTML = '<div class="modal-overlay" id="modal-resolver"><div class="modal"><div id="resolver-cuerpo"></div></div></div>';
-    initPorResolver(() => ({ lista: [], oculto: false, juntos: 0 }));
+    initPorResolver(() => ({ grupos: [], oculto: false, juntos: 0 }), () => {});
   });
   afterEach(() => { vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
 
@@ -224,7 +197,8 @@ describe('el arriendo (ADR 297)', () => {
     const [p] = delArriendo({ compromisos: [arriendo()] });
     expect(p).toMatchObject({ clave: 'arriendo:a1:2026', que: 'Tu arriendo', pasa: 'puede subir hasta', cifra: 1_418_850, luego: 'desde el 30 de diciembre' });
     expect(p.botones.map(b => [b.texto, b.accion])).toEqual([['Otro valor', 'resolver-arriendo'], ['Actualizar', 'resolver-subir-arriendo']]);
-    expect(limpio(dom(htmlPorResolver([p], { oculto: false })))).toContain(`Tu arriendo puede subir hasta ${f(1_418_850)} desde el 30 de diciembre`);
+    expect(dom(htmlCosa(p, { oculto: false })).querySelector('.res-boton').getAttribute('aria-label')).toBe(`Actualizar. Tu arriendo puede subir hasta ${f(1_418_850)} desde el 30 de diciembre`);
+    expect(p.dibujo).toContain('cat-teja');
   });
 
   it('el nivel cambia cuánto se explica, no el tope', () => {
@@ -305,7 +279,7 @@ describe('resolver el arriendo', () => {
     S.compromisos = [fijo('a1', 30, 1_350_000, { descripcion: 'Arriendo', contratoDesde: '2024-12' })];
     S.ingresos = []; S.gastos = []; S.config = {};
     document.body.innerHTML = '<div class="modal-overlay" id="modal-resolver"><div class="modal"><div id="resolver-cuerpo"></div></div></div>';
-    initPorResolver(() => ({ lista: [], oculto: false, juntos: 0 }));
+    initPorResolver(() => ({ grupos: [], oculto: false, juntos: 0 }), () => {});
   });
   afterEach(() => { vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
 

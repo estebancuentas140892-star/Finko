@@ -1,27 +1,25 @@
 /**
- * inicio-cuidado.test.js - "Ten cuidado" en Inicio (ADR 287).
+ * inicio-cuidado.test.js - lo que se está saliendo, en Inicio (ADR 287 y 309).
  */
 import { describe, expect, it } from 'vitest';
-import { cuidadosDeHoy, htmlCuidado } from '../../modules/ui/inicio-cuidado.js';
+import { cuidadosDeHoy } from '../../modules/ui/inicio-cuidado.js';
 import { frasesDeCuentas } from '../../modules/dominio/analisis/telefono.js';
 import { f } from '../../modules/infra/utils.js';
 
 const hoyISO = '2026-12-22';
 const gasto = (monto, x = {}) => ({ id: `g${monto}`, categoria: 'Mercado', monto, fecha: '2026-12-10', cuentaId: 'a', ...x });
 const sueldo = (monto) => ({ id: 'i', descripcion: 'Sueldo', monto, frecuencia: 'Mensual', activo: true });
-const claves = (state, avisos = []) => cuidadosDeHoy(state, { hoyISO, avisos }).filas.map(x => x.clave);
-const limite = { tipo: 'limite-alerta', nombre: 'Ropa', monto: 85_000, extra: { asignado: 100_000 } };
+const claves = (state, avisos = []) => { const c = cuidadosDeHoy(state, { hoyISO, avisos }); return [...c.pendientes, ...c.consejos].map(x => x.clave); };
+const limite = { id: 'limite-alerta:p', tipo: 'limite-alerta', nombre: 'Ropa', monto: 85_000, extra: { asignado: 100_000 } };
 
 describe('cuidadosDeHoy()', () => {
-  it('sin nada que se salga no hay bloque', () => {
-    const c = cuidadosDeHoy({}, { hoyISO });
-    expect(c).toEqual({ filas: [], limites: [] });
-    expect(htmlCuidado(c, { oculto: false })).toBe('');
+  it('sin nada que se salga, nada', () => {
+    expect(cuidadosDeHoy({}, { hoyISO })).toEqual({ pendientes: [], consejos: [] });
   });
 
   it('gastar más de lo que recibe: con sueldo, solo lo de este mes, y cuenta lo que entró una vez', () => {
     const state = { ingresos: [sueldo(1_000_000)], gastos: [gasto(1_200_000), gasto(900_000, { fecha: '2026-11-10' })] };
-    expect(cuidadosDeHoy(state, { hoyISO }).filas[0]).toMatchObject({ clave: 'gastas-mas', dato: [`Has gastado ${f(1_200_000)}`, `Recibes ${f(1_000_000)}`] });
+    expect(cuidadosDeHoy(state, { hoyISO }).consejos[0]).toMatchObject({ clave: 'gastas-mas', lineas: [`Has gastado ${f(1_200_000)}`, `Recibes ${f(1_000_000)}`] });
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-12-15' }] })).toEqual([]);
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-11-15' }] })).toEqual(['gastas-mas']);
     expect(claves({ ...state, ingresos: [] })).toEqual([]);
@@ -30,8 +28,8 @@ describe('cuidadosDeHoy()', () => {
 
   it('una inversión entra quince días antes de vencer y sale al pasar la fecha', () => {
     const cdt = (fechaInicio) => ({ inversiones: [{ id: 'v', tipo: 'CDT', nombre: 'CDT', monto: 1, plazoMeses: 6, fechaInicio }] });
-    expect(cuidadosDeHoy(cdt('2026-07-04'), { hoyISO }).filas[0].titulo).toBe('Tu CDT vence el 4 de enero');
-    expect(cuidadosDeHoy(cdt('2026-06-22'), { hoyISO }).filas[0].titulo).toBe('Tu CDT vence hoy');
+    expect(cuidadosDeHoy(cdt('2026-07-04'), { hoyISO }).pendientes[0]).toMatchObject({ clave: 'inversion-por-vencer:v', parte: 'inversion', que: 'Tu CDT', pasa: 'vence el 4 de enero' });
+    expect(cuidadosDeHoy(cdt('2026-06-22'), { hoyISO }).pendientes[0].pasa).toBe('vence hoy');
     expect(claves(cdt('2026-07-07'))).toEqual([]);
     expect(claves(cdt('2026-06-21'))).toEqual([]);
   });
@@ -45,18 +43,10 @@ describe('cuidadosDeHoy()', () => {
   it('los avances y el límite que se acerca salen de los avisos del motor', () => {
     const avances = { tipo: 'avances-seguidos', monto: 800_000, extra: { cuantos: 2 } };
     const c = cuidadosDeHoy({}, { hoyISO, avisos: [avances, limite, { tipo: 'limite-excedido', nombre: 'Café' }] });
-    expect(c.filas.map(x => x.clave)).toEqual(['avances']);
-    expect(c.limites).toEqual([limite]);
-  });
-});
-
-describe('htmlCuidado()', () => {
-  const filas = [{ clave: 'x', icono: 'saldo', titulo: '<b>CDT</b> vence hoy', dato: ['Has gastado $1.200.000', 'Recibes $900'], href: '#gast' }];
-  it('escapa los nombres y, con el ojo puesto, tapa cada cifra', () => {
-    expect(htmlCuidado({ filas, limites: [] }, { oculto: false })).toContain('&lt;b&gt;CDT');
-    const oculto = htmlCuidado({ filas, limites: [limite] }, { oculto: true });
-    expect(oculto).not.toMatch(/\$\s?\d/);
-    expect(oculto).toContain('Ropa está cerca de su límite');
+    expect(c.pendientes).toEqual([]);
+    expect(c.consejos).toMatchObject([{ clave: 'avances', parte: 'deudas' }, { clave: 'limite-alerta:p', parte: 'presupuesto', que: 'Ropa está cerca de su límite', llevas: [85_000, 100_000], barra: 85 }]);
+    // Avisar no pide nada: se puede cerrar.
+    expect(c.consejos.every(x => x.botones[0].salta)).toBe(true);
   });
 });
 

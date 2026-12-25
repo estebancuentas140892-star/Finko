@@ -112,3 +112,14 @@ export function emptyArt(id) {
     <use href="#i-${id}" class="empty-art__icon" x="36" y="36" width="48" height="48"/>
   </svg>`;
 }
+
+/**
+ * El sello de un apartado (ADR 309): su ícono grueso y plateado sobre el color
+ * de su portada. El color lo pone `.sello[data-parte]` en `styles/ubicarse.css`.
+ *
+ * @param {string} id - el `id` de `infra/partes.js` ('fijos', 'metas'...)
+ * @returns {string}
+ */
+export function sello(id) {
+  return `<span class="sello" data-parte="${id}" aria-hidden="true">${icon(`sello-${id}`)}</span>`;
+}

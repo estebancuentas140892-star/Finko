@@ -763,6 +763,14 @@ export function createInitialState() {
        */
       dejadoEsteMes: {},
       /**
+       * Lo que la persona dejó con "Ahora no" en Inicio (ADR 309 D4):
+       * `{ clave: 'YYYY-MM-DD' }`. Lo urgente y lo pendiente vuelven al otro
+       * día; un consejo, a la semana. `gruposVistos`: ya sabe qué es cada
+       * grupo. Sin bump de schema: ausentes se leen como nada dejado.
+       */
+      cosasDejadas: {},
+      gruposVistos: false,
+      /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
        * privacidad, no cifrado: `fk_v1` sigue en texto plano.

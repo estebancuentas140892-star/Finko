@@ -2,20 +2,20 @@
  * inicio-mes.test.js - Inicio en el teléfono (INI.9, ADR 270).
  *
  * Cubre:
- * - dineroDeInicio(): disponible, guardado, libre, pagos y lo que queda.
- * - primeraCifra(): cuándo Principiante lee "Puedes gastar" (D2).
+ * - dineroDeInicio(): total, guardado, libre, pagos y lo que queda.
+ * - casillaDeInicio(): qué dice la casilla dorada (ADR 308 D2).
  * - pagosDeInicio(): lo de ahora, lo del mes y lo del otro mes, y que la
  *   lista suma lo mismo que se descontó (D3).
  * - Lo que falta, con los ingresos que llegan antes (ADR 302).
- * - Las piezas de ui/inicio-mes.js: lo que falta, el plan, el fondo aparte y el
- *   usado, el Calendario y el límite que se acerca, también con el ojo puesto.
+ * - Las piezas de ui/inicio-mes.js: la casilla dorada, el plan, el fondo usado,
+ *   el Calendario y el límite que se acerca, también con el ojo puesto.
  */
 
 import { describe, it, expect } from 'vitest';
 import {
-  DIAS_A_LA_VISTA, conQueAlcanza, cualesPagos, dineroDeInicio, ingresosPorLlegar, loMasBajo, pagosDeInicio, primeraCifra, yaCuentaIngresos,
+  DIAS_A_LA_VISTA, casillaDeInicio, conQueAlcanza, cualesPagos, dineroDeInicio, ingresosPorLlegar, loMasBajo, pagosDeInicio, yaCuentaIngresos,
 } from '../../modules/infra/inicio.js';
-import { htmlCalendario, htmlFalta, htmlFondoAparte, htmlLimite, htmlPlan, htmlUsado } from '../../modules/ui/inicio-mes.js';
+import { cosaDelFondoUsado, htmlCalendario, htmlCasilla, htmlPlan } from '../../modules/ui/inicio-mes.js';
 import { f } from '../../modules/infra/utils.js';
 
 const HOY_ISO = '2026-12-22';
@@ -31,7 +31,7 @@ const dinero = (o = {}) => dineroDeInicio({ disponible: 1_000_000, compromisos: 
 describe('dineroDeInicio()', () => {
   it('libre = disponible - fondo; queda = libre - pagos hasta fin de mes', () => {
     const d = dinero({ ahorro: fondo(300_000), compromisos: [fijo('Arriendo', 28, 450_000)] });
-    expect(d).toMatchObject({ disponible: 1_000_000, guardado: 300_000, libre: 700_000, pagos: 450_000, queda: 250_000, ultimoDia: 31, conPagos: true });
+    expect(d).toMatchObject({ total: 1_000_000, guardado: 300_000, libre: 700_000, pagos: 450_000, queda: 250_000, ultimoDia: 31, conPagos: true });
   });
 
   it('el fondo cuenta con sus aportes, y nunca más que el dinero que hay', () => {
@@ -153,25 +153,28 @@ describe('lo que falta, con lo que llega antes (ADR 302)', () => {
   });
 });
 
-describe('primeraCifra() (ADR 270 D2)', () => {
-  const conPago = dinero({ compromisos: [fijo('Luz', 28, 100_000)] });
-  it('Principiante lee lo que puede gastar solo si le queda algo', () => {
-    expect(primeraCifra(conPago, 'principiante')).toBe('gastar');
-    expect(primeraCifra(dinero({ compromisos: [fijo('Arriendo', 28, 1_000_000)] }), 'principiante')).toBe('disponible');
+describe('casillaDeInicio() (ADR 308 D2)', () => {
+  const con = (monto, o = {}) => casillaDeInicio(dinero({ compromisos: [fijo('Arriendo', 28, monto)], ...o }));
+
+  it('dice lo que se puede gastar solo si queda algo: nunca "Puedes gastar $0"', () => {
+    expect(con(100_000)).toBe('gastar');
+    expect(con(1_000_000)).toBe('alcanza');
+    expect(con(1_000_001)).toBe('falta');
   });
 
   it('lo guardado en el fondo no se promete como dinero para gastar', () => {
-    expect(primeraCifra(dinero({ ahorro: fondo(950_000), compromisos: [fijo('Luz', 28, 100_000)] }), 'principiante')).toBe('disponible');
+    expect(con(100_000, { ahorro: fondo(950_000) })).toBe('falta');
   });
 
-  it('sin fijos ni deudas anotados no promete nada', () => {
-    expect(primeraCifra(dinero(), 'principiante')).toBe('disponible');
+  it('con un ingreso que llega antes, alcanza (ADR 302)', () => {
+    expect(con(1_300_000, { ingresos: [ingreso('Sueldo', 25, 2_000_000)] })).toBe('alcanza');
   });
 
-  it('en los otros niveles va el dinero disponible', () => {
-    expect(primeraCifra(conPago, 'intermedio')).toBe('disponible');
-    expect(primeraCifra(conPago, 'avanzado')).toBe('disponible');
-    expect(primeraCifra(null, 'principiante')).toBe('disponible');
+  it('sin pagos por descontar no sale: repetiría el total', () => {
+    expect(casillaDeInicio(dinero())).toBe('');
+    expect(con(100_000, { gastos: [{ id: 'g', monto: 100_000, fecha: '2026-12-20', compromisoId: 'Arriendo' }] })).toBe('');
+    expect(casillaDeInicio(dinero({ disponible: -50_000 }))).toBe('');
+    expect(casillaDeInicio(null)).toBe('');
   });
 });
 
@@ -244,20 +247,39 @@ describe('lo que acompaña al dinero en la portada (ADR 301 D3)', () => {
   const conArriendo = (o = {}) => dinero({ disponible: 500_000, compromisos: [fijo('Arriendo', 31, 900_000)], ...o });
   const sueldo = (diaPago, monto) => ({ ingresos: [{ id: 'i', descripcion: 'Sueldo', monto, frecuencia: 'Mensual', diaPago, activo: true }] });
 
-  it('"Te faltan" dice cuánto, para qué y, con fondo, que es sin tocarlo', () => {
-    const d = dom(htmlFalta(conArriendo(), { oculto: false }));
-    expect(d.querySelector('.ini-caja__titulo').textContent).toBe(`Te faltan ${f(400_000)}`);
-    expect(d.querySelector('p').textContent.replace(/\s+/g, ' ')).toBe('para tus pagos hasta el 31');
-    expect(d.querySelector('button').dataset.action).toBe('inicio-opciones');
-    expect(lineas(dom(htmlFalta(conArriendo({ ahorro: fondo(200_000) }), { oculto: false })))).toEqual(['para tus pagos hasta el 31,', 'sin tocar tu fondo']);
+  const casilla = (d, o = {}) => dom(htmlCasilla(d, { oculto: false, ...o }));
+  const partes = d => ['titulo', 'valor', 'pie', 'boton'].map(k => d.querySelector(`.ini-caja__${k}`)?.textContent.replace(/\s+/g, ' ').trim() ?? '');
+
+  it('"Puedes gastar" dice cuánto y después de qué; Principiante, además, cuánto es por día', () => {
+    const d = dinero({ compromisos: [fijo('Arriendo', 28, 300_000)] });
+    expect(partes(casilla(d))).toEqual(['Puedes gastar', f(700_000), '', '']);
+    expect(casilla(d).querySelector('p').textContent).toBe('Después de tus pagos');
+    expect(partes(casilla(d, { porDia: true }))[2]).toBe(`Son ${f(70_000)} para cada día, hasta el 31`);
+    const conFondo = dinero({ compromisos: [fijo('Arriendo', 28, 300_000)], ahorro: fondo(200_000) });
+    expect(lineas(casilla(conFondo))).toEqual(['Después de tus pagos,', 'sin tu fondo']);
+    // El último día del mes no hay "cada día".
+    expect(partes(casilla(dinero({ compromisos: [fijo('Arriendo', 31, 300_000)], hoyISO: '2026-12-31' }), { porDia: true }))[2]).toBe('');
   });
 
-  it('cuenta el ingreso que llega antes: si alcanza no sale, y si no, lo dice (ADR 302)', () => {
-    expect(htmlFalta(conArriendo(sueldo(30, 2_000_000)), { oculto: false })).toBe('');
-    const d = dom(htmlFalta(conArriendo(sueldo(30, 100_000)), { oculto: false }));
-    expect(d.querySelector('.ini-caja__titulo').textContent).toBe(`Te faltan ${f(300_000)}`);
-    expect(lineas(d)).toEqual(['para tus pagos hasta el 31,', 'con lo que te llega antes']);
-    expect(htmlFalta(null, { oculto: false })).toBe('');
+  it('"Te faltan" dice cuánto, para qué y, con fondo, que es sin tocarlo', () => {
+    const d = casilla(conArriendo());
+    expect(partes(d)).toEqual(['Te faltan', f(400_000), '', 'Ver opciones']);
+    expect(d.querySelector('p').textContent.replace(/\s+/g, ' ')).toBe('Para tus pagos hasta el 31');
+    expect(d.querySelector('button').dataset.action).toBe('inicio-opciones');
+    expect(lineas(casilla(conArriendo({ ahorro: fondo(200_000) })))).toEqual(['Para tus pagos hasta el 31,', 'sin tocar tu fondo']);
+  });
+
+  it('cuenta el ingreso que llega antes: si alcanza lo dice, y si no, falta menos (ADR 302)', () => {
+    const alcanza = casilla(conArriendo(sueldo(30, 2_000_000)));
+    expect(partes(alcanza)).toEqual(['Te alcanza para tus pagos', '', '', '']);
+    expect(alcanza.querySelector('p').textContent.replace(/\s+/g, ' ')).toBe('Con tu ingreso del 30');
+    const justo = casilla(dinero({ compromisos: [fijo('Arriendo', 28, 1_000_000)] }));
+    expect(partes(justo)).toEqual(['Te alcanza justo', '', '', '']);
+    expect(justo.querySelector('p').textContent.replace(/\s+/g, ' ')).toBe('Para tus pagos hasta el 31');
+    const d = casilla(conArriendo(sueldo(30, 100_000)));
+    expect(partes(d).slice(0, 2)).toEqual(['Te faltan', f(300_000)]);
+    expect(lineas(d)).toEqual(['Para tus pagos hasta el 31,', 'con lo que te llega antes']);
+    expect(htmlCasilla(null, { oculto: false })).toBe('');
   });
 
   it('el plan guardado ocupa su lugar, y lo que escribió la persona se escapa', () => {
@@ -266,41 +288,20 @@ describe('lo que acompaña al dinero en la portada (ADR 301 D3)', () => {
     expect(d.querySelector('button').getAttribute('aria-label')).toBe('Cambiar tu plan');
   });
 
-  it('el fondo que no está a la mano va aparte', () => {
-    const aparte = acceso => dinero({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 300_000, ...acceso }, aportes: [] } });
-    expect(dom(htmlFondoAparte(aparte({ acceso: 'banco' }), { oculto: false })).textContent).toContain('Hay que ir para sacarlo');
-    expect(dom(htmlFondoAparte(aparte({ acceso: 'fecha', accesoHasta: '2027-03-15' }), { oculto: false })).textContent).toContain('Hasta el 15 de marzo');
-    expect(htmlFondoAparte(aparte({ acceso: 'mano' }), { oculto: false })).toBe('');
-  });
-
   it('"Usaste $X de tu fondo" sale mientras en las cuentas hay menos de lo marcado', () => {
     const usado = dinero({ disponible: 100_000, ahorro: fondo(300_000) });
     expect(usado).toMatchObject({ guardado: 100_000, usado: 200_000 });
-    expect(dom(htmlUsado(usado, { oculto: false })).textContent.replace(/\s+/g, ' ')).toContain(`Usaste ${f(200_000)} de tu fondo`);
-    expect(htmlUsado(usado, { oculto: true })).not.toMatch(/\$\s?\d|flex-grow/);
-    expect(htmlUsado(dinero({ ahorro: fondo(300_000) }), { oculto: false })).toBe('');
+    expect(cosaDelFondoUsado(usado)).toMatchObject({ parte: 'fondo', que: `Usaste ${f(200_000)} de tu fondo` });
+    expect(cosaDelFondoUsado(dinero({ ahorro: fondo(300_000) }))).toBeNull();
+    expect(cosaDelFondoUsado(null)).toBeNull();
   });
 
-  it('con el ojo puesto no hay cifras', () => {
-    const todo = conArriendo({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 300_000, acceso: 'banco' }, aportes: [] } });
-    expect(htmlFalta(todo, { oculto: true }) + htmlFondoAparte(todo, { oculto: true })).not.toMatch(/\$\s?\d/);
-  });
-});
-
-describe('las otras piezas', () => {
-  const aviso = (o = {}) => ({ tipo: 'limite-alerta', nombre: 'Mercado', monto: 300_000, extra: { asignado: 400_000 }, ...o });
-
-  it('htmlLimite(): el más urgente con su barra, y cuántos más hay', () => {
-    const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { oculto: false }));
-    expect([...d.querySelectorAll('.linea')].map(l => l.textContent.replace(/\s+/g, ' '))).toEqual([`${f(300_000)} de ${f(400_000)}`, 'Y 1 límite más']);
-  });
-
-  it('htmlLimite(): cerca del límite, y sin cifras con el ojo puesto', () => {
-    const cerca = aviso();
-    const d = dom(htmlLimite([cerca], { oculto: false }));
-    expect(d.querySelector('.ini-nombre').textContent).toBe('Mercado está cerca de su límite');
-    expect(d.querySelector('.ini-limite__barra').getAttribute('style')).toBe('--hasta:75.0%');
-    expect(htmlLimite([cerca], { oculto: true })).not.toMatch(/\$|--hasta/);
-    expect(htmlLimite([], { oculto: false })).toBe('');
+  it('con el ojo puesto la casilla sigue ahí, sin cifras, y el lector oye "Oculto"', () => {
+    for (const d of [conArriendo({ ahorro: fondo(300_000) }), dinero({ compromisos: [fijo('Arriendo', 28, 300_000)] })]) {
+      const html = htmlCasilla(d, { oculto: true, porDia: true });
+      expect(html).not.toMatch(/\$\s?\d/);
+      expect(dom(html).querySelector('.ini-caja__valor').getAttribute('aria-hidden')).toBe('true');
+      expect(dom(html).querySelector('.sr-only').textContent).toBe('Oculto');
+    }
   });
 });

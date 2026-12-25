@@ -10,7 +10,7 @@
  */
 
 import { BANCOS_CO } from '../core/constants.js';
-import { tejaMarca } from './marcas.js';
+import { marcaPorId, tejaMarca } from './marcas.js';
 
 /** Emoji por clase de entidad, para usar en contextos donde no cabe el avatar
  *  con color (ej. un <option> nativo de un <select>). */
@@ -46,6 +46,12 @@ export function bancoAvatar(bancoId, icono = null) {
   // MK.2: el render de la teja vive en infra/marcas.js (una sola fuente);
   // con banco desconocido, tejaMarca(null) devuelve la teja gris con "?".
   return tejaMarca(marca);
+}
+
+/** El logo del banco o la plataforma donde está algo; '' si no dice dónde o no se conoce. */
+export function logoDeEntidad(id) {
+  if (!id) return '';
+  return BANCOS_CO.some(b => b.id === id) ? bancoAvatar(id) : (m => (m ? tejaMarca(m) : ''))(marcaPorId(id));
 }
 
 /**

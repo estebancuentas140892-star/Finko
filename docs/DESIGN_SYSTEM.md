@@ -275,7 +275,7 @@ Pesos: `--fk-font-light` (300) a `--fk-font-extrabold` (800). Altura de línea: 
 | `--fk-radius-2xl` | `32px` | Hojas y la banda de marca de Inicio |
 | `--fk-radius-full` | `9999px` | Botones (píldora, ADR 127 D3), pills, badges, avatares |
 
-**Piezas del teléfono ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D7):** esquinas desiguales (`--fk-forma-pieza`, `-compacta`, `-ficha`, `-boton`, `-icono`, `-dia`, de mayor a menor) y un color por significado (`--fk-pz-vencido`, `-fecha`, `-bien`, `-girasol`, `-dinero`), siempre con ícono o palabra. En el teléfono las esquinas dependen del lugar de cada ficha y de cada ícono: el contenedor lleva `juntas`, `juntas-en-dos` o `alternan` ([ADR 301](DECISIONS/301-el-estilo-nuevo.md) D2).
+**Piezas del teléfono ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D7):** esquinas desiguales (`--fk-forma-pieza`, `-compacta`, `-ficha`, `-boton`, `-icono`, de mayor a menor) y un color por significado (`--fk-pz-vencido`, `-fecha`, `-bien`, `-girasol`, `-dinero`), siempre con ícono o palabra. En el teléfono las esquinas dependen del lugar de cada ficha y de cada ícono: el contenedor lleva `juntas`, `juntas-en-dos` o `alternan` ([ADR 301](DECISIONS/301-el-estilo-nuevo.md) D2).
 
 **Radio protagonista:** el bloque protagonista de una sección usa `--fk-radius-xl`; todo panel secundario, `--fk-radius-lg`. La tarjeta de identidad (26px) sobre paneles de 18px es intención, no deriva.
 
@@ -372,6 +372,18 @@ Doctrina, no lista de sugerencias: **agregar una animación nueva es agregarla a
 - **Sprite:** inline en `index.html` (`<symbol id="i-*">`, `currentColor`), consumido vía `icon('i-*')` de `infra/icons.js`. Los atributos `fill` atraviesan `<use>` sin CSS adicional, así que el duotono se tiñe solo con el color del contexto (nav activa, tarjetas de dominio, empty states).
 - **Estado de migración:** navegación (ID.1) y resto de la UI estructural (ID.2) redibujadas; categorías con tinte por dominio quedan para ID.3 (ahí se retiran los catálogos de emoji y se actualiza el guardarraíl TX.4). Mientras tanto los **emojis** siguen en categorías de dominio, logros, celebraciones y tips, con su regla de consistencia vigente: la misma etiqueta compartida entre catálogos usa el mismo emoji en toda la app.
 - **Iconos chicos:** `.icon--sm` (16px) para iconos en línea con texto xs/sm (subtítulos, badges, selectores de opción), evita que el `.icon` base (20px) domine una etiqueta pequeña.
+
+### El sello de un apartado ([ADR 309](DECISIONS/309-inicio-por-grupos.md) D3)
+
+`sello(id)` (`infra/icons.js`): el ícono grueso y plateado del apartado sobre un cuadro con su color (`--fk-sello-<id>`), igual en los dos temas. Mide 46 px (`--lado`). En su lugar puede ir el logo de la empresa, que lo llena, o el ícono de su categoría sobre el mismo color. Por ahora, en Inicio en el teléfono; cada ventana lo toma en su turno. Un dibujo nuevo entra como `assets/svg/iconos/secciones/sello-<id>.svg`, de 24 por 24 y trazo de 2,7.
+
+**Los cuadros de los grupos** (`.gru-ficha`): el mismo ícono, suelto, sobre `--fk-gru-<id>`. El abierto lleva la marca dorada de la barra (`--fk-barra-aqui`); el cerrado, `--fk-gru-<id>-cerrado`, que apaga el fondo y no la letra.
+
+### Una cosa de Inicio: franja, valor y botones ([ADR 309](DECISIONS/309-inicio-por-grupos.md) D2 y D8)
+
+- **`.gru-franja`:** dice cuándo, pegada encima de la tarjeta. Roja (`--fk-gru-urgente`) solo si un pago venció; ámbar (`--fk-gru-pendientes`) en lo demás con fecha. Sin fecha no hay franja.
+- **`.gru-cosa__monto`:** el valor, en 32 px. Baja de tamaño con `--n` (cuántas letras tiene) antes de cortarse.
+- **`.res-boton`:** en el tono suave de su apartado (`--fk-tono-<id>`, `-tinta` y `-borde`, uno por tema). `--principal` lo llena con el degradado del sello y lleva un ícono `boton-*`. Toma el color de `data-parte` en cualquier contenedor.
 
 ### Escala de tamaños (tokens `--fk-icon-*`, 2026-07-05)
 
