@@ -65,7 +65,7 @@ describe('htmlPrimerosPasos()', () => {
     const fila = d.querySelector('button');
     expect(fila.dataset).toMatchObject({ action: 'editar-gasto', id: 'g1' });
     expect(fila.querySelector('.ini-nombre').textContent).toBe('Almuerzo');
-    expect(fila.querySelector('.ini-fila__dato').textContent).toBe('Hoy, desde Nequi');
+    expect(fila.querySelector('.ini-fila__dato').textContent).toBe('Hoy Desde Nequi');
     expect(fila.querySelector('.ini-cifra').textContent).toBe('$20.000');
     expect(htmlPrimerosPasos(st, { hoyISO: HOY, oculto: true })).not.toContain('20.000');
   });
@@ -99,7 +99,7 @@ describe('la propuesta de ver más detalle (ADR 271 D7)', () => {
 
   it('sale con doce gastos y dos semanas de uso', () => {
     expect(tocaMasDetalle(con(), HOY)).toBe(true);
-    expect(htmlPrimerosPasos(con(), { hoyISO: HOY })).toContain('Ya anotaste 12 gastos.');
+    expect(htmlPrimerosPasos(con(), { hoyISO: HOY })).toContain('Ya anotaste 12 gastos</span>');
   });
 
   it('no sale antes, ni después de responder, ni en otro nivel', () => {

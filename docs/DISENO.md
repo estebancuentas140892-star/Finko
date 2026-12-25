@@ -70,7 +70,7 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 
 ## 5. Cómo se ve
 
-**Estilo nuevo, aprobado el 2026-12-24 y sin programar.** Todo lo nuevo lo usa: [así se ve](relevo/estilo/README.md) y [qué cambia](relevo/tres-disenos.md). Conserva esta lista, con una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. La app sigue con el de hoy hasta programarlo completo.
+**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. [Así se ve](relevo/estilo/README.md). Las ventanas sin dibujo tienen esa base, no una forma nueva ([OBJETIVO](OBJETIVO.md), sección 5).
 
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone en otra sección y cuáles ya la tienen: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.

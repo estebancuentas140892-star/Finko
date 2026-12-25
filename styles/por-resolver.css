@@ -13,7 +13,8 @@
   .res-fila--primera { row-gap: 12px; padding-top: 16px; }
   .res-fila + .res-fila,
   .res-final { border-top: 1px solid var(--fk-pz-borde); }
-  .res-final:first-child { border-top: 0; }
+  .res-final:first-child { padding-top: 5px; border-top: 0; }
+  .res-final:last-child { padding-bottom: 5px; }
   .res-textos { flex: 1 1 0; min-width: 0; }
   .res-textos p { margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; hyphens: none; }
   .res-textos .res-enlace { overflow-wrap: anywhere; }

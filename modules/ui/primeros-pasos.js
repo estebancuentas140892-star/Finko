@@ -19,15 +19,15 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { iconoDeCategoriaGasto, tonoDeCategoria } from '../core/constants.js';
+import { iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { icon, tejaCategoria } from '../infra/icons.js';
+import { icon, iconoCategoria } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { elegirNivel, nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { diasEntre } from '../infra/cotizaciones.js';
-import { esc, f, fechaLegible, hoy } from '../infra/utils.js';
+import { esc, f, fechaLegible, hoy, htmlEnLineas } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
 import { htmlTejasLugares } from './lugares.js';
 import { mostrarToast } from './toast.js';
@@ -70,7 +70,7 @@ function _htmlEmpezar(state) {
     ? ['Anota el dinero que te llegue', 'Tu pago, una venta o un regalo.', 'nuevo-ingreso-puntual', 'Anotar un ingreso']
     : ['Anota tu primer gasto', 'Un café, el bus o el almuerzo.', 'nuevo-gasto', 'Anotar un gasto'];
   return `
-      <div class="ini-empezar">
+      <div class="ini-empezar${enCero ? ' ini-empezar--ingreso' : ''}">
         ${htmlTinoSol('anota', { tamano: 104, clase: 'ini-empezar__tino' })}
         <div class="ini-empezar__textos">
           <h2 class="ini-empezar__titulo" id="primeros-pasos-t">${titulo}</h2>
@@ -86,14 +86,16 @@ function _htmlPrimerGasto(state, { oculto, hoyISO }) {
   const cuando = g.fecha === hoyISO ? 'Hoy' : fechaLegible(g.fecha);
   return `
       <h2 class="ini-titulo ini-primer__titulo" id="primeros-pasos-t">Tu primer gasto</h2>
-      <button type="button" class="ini-pieza ini-fila ini-primer" data-action="editar-gasto" data-id="${esc(g.id)}">
-        ${tejaCategoria(iconoDeCategoriaGasto(g.categoria, state.categoriasPersonalizadas), 'gastos', tonoDeCategoria(g.categoria))}
-        <span class="ini-fila__textos">
-          <span class="ini-nombre">${esc(g.nota || g.compra?.negocio || g.categoria)}</span>
-          <span class="ini-fila__dato">${cuando}${cuenta ? `, desde ${esc(cuenta.nombre)}` : ''}</span>
-        </span>
-        <span class="ini-fila__fin"><span class="ini-cifra">${oculto ? SALDO_MASCARA_CUENTA : f(g.monto)}</span></span>
-      </button>
+      <ul class="ini-renglones alternan" role="list"><li>
+        <button type="button" class="ini-fila" data-parte="gast" data-action="editar-gasto" data-id="${esc(g.id)}">
+          <span class="ini-icono" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(g.categoria, state.categoriasPersonalizadas))}</span>
+          <span class="ini-fila__textos">
+            <span class="ini-nombre">${esc(g.nota || g.compra?.negocio || g.categoria)}</span>
+            <span class="ini-fila__dato">${htmlEnLineas([cuando, ...(cuenta ? [`Desde ${esc(cuenta.nombre)}`] : [])])}</span>
+          </span>
+          <span class="ini-fila__fin"><span class="ini-cifra">${oculto ? SALDO_MASCARA_CUENTA : f(g.monto)}</span></span>
+        </button>
+      </li></ul>
       <p class="ini-primer__nota">${icon('info')}<span>Si algo quedó mal, toca el gasto y corrígelo.</span></p>`;
 }
 
@@ -113,10 +115,10 @@ export function tocaMasDetalle(state, hoyISO) {
 function _htmlMasDetalle(state) {
   return `
       <div class="ini-detalle">
-        ${icon('lightbulb')}
+        <span class="ini-icono" aria-hidden="true">${icon('lightbulb')}</span>
         <div>
           <h2 class="ini-detalle__titulo" id="primeros-pasos-t">¿Quieres ver más detalle?</h2>
-          <p>Ya anotaste ${state.gastos.length} gastos. Puedes ver límites, metas y comparaciones.</p>
+          <p>${htmlEnLineas([`Ya anotaste ${state.gastos.length} gastos`, 'Puedes ver límites, metas y comparaciones'])}</p>
         </div>
         <div class="ini-detalle__botones">
           <button type="button" class="ini-boton" data-action="mas-detalle" data-probar>Probar</button>
