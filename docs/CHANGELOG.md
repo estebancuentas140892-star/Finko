@@ -26,6 +26,15 @@ Cierra BUG-046, 047, 057, 066 y 067. SW v1085. [ADR 306](DECISIONS/306-los-casos
 - **Dos tarjetas de crédito (057):** "almuerzo 30 mil con tarjeta de crédito" salía de la cuenta de siempre. Ahora pide con cuál y no guarda sin eso. "La Visa Bancolombia" ya distingue entre dos tarjetas del mismo banco.
 - Nuevo: BUG-068, los nombres larguísimos en el computador.
 
+### style(aspecto): ASP.5, la barra de abajo en verde noche · 2026-12-25
+
+SW v1084. [ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Va de borde a borde, con el verde de la portada de Inicio en los dos temas. Lo abierto se marca en dorado, no con el color de su sección.
+- El + deja de sobresalir y pasa de amarillo a crema. "Registrar" se lee debajo solo en Principiante; el lector de pantalla lo dice siempre.
+- Había tres recetas de la barra, una encima de otra: queda una, en `aspecto.css`. Los estilos calculados se compararon antes y después de borrar las otras.
+- `a11y-gastos` fallaba a ratos: axe medía el color de las iniciales mientras la pantalla aparecía. Ahora espera a que termine.
+
 ### style(inicio): ASP.4, el dinero junto y los logos con su color · 2026-12-25
 
 SW v1083. [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), fichas [inicio](contexto/inicio.md) y [aspecto-telefono](contexto/aspecto-telefono.md).

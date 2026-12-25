@@ -1,6 +1,6 @@
 # ADR 305 - La barra de abajo, en verde noche y de borde a borde
 
-**Estado:** Propuesta. El usuario la escogió en un boceto el 2026-12-25; falta que la apruebe en la copia de prueba.
+**Estado:** Aceptada. El usuario la escogió en un boceto, la vio en una copia de prueba y aprobó publicarla el 2026-12-25.
 **Fecha:** 2026-12-25
 **Autores:** Esteban (la escogió entre varios bocetos). Claude Opus 5.6 (bocetos e implementación).
 **Relación:** en el teléfono **cambia** la barra que flota del [301](301-el-estilo-nuevo.md) D1; el + amarillo que sobresale del [270](270-inicio-por-niveles-en-el-telefono.md) D7, y el color de cada sección en la barra del [272](272-un-color-para-cada-parte.md). **Sustituye** la ficha detrás del ícono del [126](126-inicio-del-adulto-en-el-telefono.md) D8. **Conserva** los cinco puestos y lo que se marca en cada ventana, lo que hace el + ([293](293-el-mas-pregunta-lo-de-la-seccion.md), [298](298-el-mas-solo-registra.md)), el amarillo de "Apunte rápido", el computador y el perfil niño.
