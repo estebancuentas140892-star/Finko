@@ -19,6 +19,7 @@
 > 4. (Las que siguen son detalles que encontró Claude.) En el formulario de una deuda la ficha dice "Un banco" y su casilla, "Banco": queda "Banco" (`ficha`, en `CLASES.aQuien`).
 > 5. "¿Cuál suscripción es?" casi toca la × en 393 px: revisarlo en 320 px y con la letra al 130 %, que el lienzo no muestra.
 > 6. 16 empresas no tienen logo en la app, como Roblox: van con sus iniciales sobre su color.
+> 7. Decidido por el usuario después de aprobarla: lo vencido lleva la franja roja de Inicio y los botones, el color de Fijos ([DISENO](../DISENO.md), sección 5).
 
 ```
 Día a día quedó muy bien. Queda aprobada, con los arreglos de los puntos 1 y 2.

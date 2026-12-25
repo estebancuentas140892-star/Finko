@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.**
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
-> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (sección 1), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
+> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (sección 1), las piezas ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-25.
 
 ---
@@ -72,12 +72,13 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)):
 
 - **Su firma** es la hoja del logo, en fichas, íconos y casillas.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
-- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Inicio, en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás (ventana o grupo) y marca Registrar.
+- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás (ventana o grupo) y marca Registrar.
 - **Rojo** solo para lo vencido y borrar (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md). En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
-- **Botones:** uno lleno por pantalla, con el degradado de su apartado y siempre con su ícono plateado. El secundario va junto, como otra casilla, en un [tono suave](relevo/estilo/botones-de-apartados.jpg) con borde. Sin apartado, en verde noche. Cada ventana toma íconos y botones en su turno.
-- **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
-- **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
+- **Botones:** uno lleno por pantalla, con el degradado de su apartado y siempre con su ícono plateado. El secundario va junto, como otra casilla, en un [tono suave](relevo/estilo/botones-de-apartados.jpg) con borde. Sin apartado, en verde noche. Cada ventana cambia en su turno.
+- **Un pago** ([así se ve](relevo/estilo/tarjeta-de-inicio.jpg)): una franja dice cuándo, roja si venció y ámbar si vence pronto. El valor, en grande; el nombre, encima. En Inicio; luego, en Fijos, Deudas y Calendario.
+- **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales. En Inicio, el ícono de su categoría sobre el color del apartado.
+- **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Sin fondo y con la forma del espacio: vertical (2 a 3) junto a un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
 - **No va:** vidrio borroso, brillos (salvo la barra), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
@@ -111,7 +112,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 
 **El lienzo se ordena como la app** (regla del usuario). Cada "ventana" es **una sola página**, sin 2.1:
 
-- **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
+- **El orden:** de 1 Primera impresión a 18 Ajustes ([la lista](relevo/correcciones-del-lienzo.md)). Sistema Finko, al final.
 - **Adentro, cinco filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (en claro); Para tocar. Cada teléfono sale una vez.
 - **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
 - **Una sola imagen vigente** de cada pantalla, también en `capturas/`.
@@ -124,6 +125,6 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 ## 8. Al recibir un diseño aprobado
 
 1. Mirarlo completo, con sus casos y el "Tócalo".
-2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
+2. Decir **antes** de programar qué contradice de la app o de este archivo.
 3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué.
