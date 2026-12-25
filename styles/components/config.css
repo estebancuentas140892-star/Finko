@@ -713,7 +713,8 @@
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(var(--fk-header-height) + var(--fk-space-3) + env(safe-area-inset-bottom, 0px));
-  z-index: var(--fk-z-toast);
+  /* Debajo de toda hoja, también de las que no pasan por `abrirModal()`. */
+  z-index: calc(var(--fk-z-modal-overlay) - 1);
   display: flex;
   align-items: center;
   gap: var(--fk-space-3);
@@ -732,8 +733,10 @@
 }
 
 /* Con una hoja abierta el aviso se esconde: en Safari del iPhone quedaba
-   encima de sus botones ("Con una entidad", "Seguir") y no se podían tocar. */
-body:has(.modal-overlay[data-open]) .install-banner {
+   encima de sus botones ("Con una entidad", "Seguir") y no se podían tocar.
+   `abrirModal()` deja el fondo `inert`. No con `body:has(...)`: recalculaba la
+   página entera tres veces en cada toque (PERF.20). */
+.app-shell[inert] ~ .install-banner {
   display: none;
 }
 

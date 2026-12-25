@@ -11,9 +11,24 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* `none`, no una duración mínima: con ella cada elemento que cambia
+       arranca una transición de todas sus propiedades, y quitar el movimiento
+       dejaba a Finko más lento (PERF.20). */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── EQUIPO LIMITADO (ADR 313) ─────────────────────────────── */
+/* El mismo diseño, sin movimiento. Lo decide `infra/equipo.js`. */
+html[data-detalle="sencillo"],
+html[data-detalle="sencillo"] *,
+html[data-detalle="sencillo"] *::before,
+html[data-detalle="sencillo"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 /* ── MÁS CONTRASTE (prefers-contrast: more) ────────────────── */

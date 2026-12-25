@@ -1,19 +1,21 @@
 # Mensaje a Claude Design: la barra de abajo y el Inicio nuevo
 
-> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario quiere que la parte de arriba de Inicio (puntos 2 a 4) diga en grande lo que puede gastar, y el total en las casillas: falta que escoja cómo. Lo demás está listo. La barra ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)), la parte de arriba ([308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)) y los tres grupos ([309](../DECISIONS/309-inicio-por-grupos.md)) ya están publicados, y el texto lleva las medidas de la app.
-> **Se pega con** siete imágenes: [`inicio.jpg`](estilo/inicio.jpg), [`tarjeta-de-inicio.jpg`](estilo/tarjeta-de-inicio.jpg), [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg), [`botones-de-apartados.jpg`](estilo/botones-de-apartados.jpg), [`logos-de-empresas.jpg`](estilo/logos-de-empresas.jpg), [`logos-de-empresas-oscuro.jpg`](estilo/logos-de-empresas-oscuro.jpg) y [`logos-aspecto-moderno.jpg`](estilo/logos-aspecto-moderno.jpg); y tres archivos: [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt), [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt) y [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt).
-> **Las dos primeras imágenes** son fotos de la app publicada (SW v1087), con datos inventados.
+> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó la parte de arriba con "Puedes gastar" en grande y "En total tienes" en la primera casilla; **falta que confirme las frases** de los puntos 2 a 4. La barra ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)) y los tres grupos ([309](../DECISIONS/309-inicio-por-grupos.md)) ya están publicados. La parte de arriba publicada es todavía la del [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), con el total en grande: la nueva se programa aparte. El texto lleva las medidas de la app.
+> **Se pega con** ocho imágenes: [`arriba-en-inicio.jpg`](estilo/arriba-en-inicio.jpg), [`inicio.jpg`](estilo/inicio.jpg), [`tarjeta-de-inicio.jpg`](estilo/tarjeta-de-inicio.jpg), [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg), [`botones-de-apartados.jpg`](estilo/botones-de-apartados.jpg), [`logos-de-empresas.jpg`](estilo/logos-de-empresas.jpg), [`logos-de-empresas-oscuro.jpg`](estilo/logos-de-empresas-oscuro.jpg) y [`logos-aspecto-moderno.jpg`](estilo/logos-aspecto-moderno.jpg); y tres archivos: [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt), [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt) y [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt).
+> **La primera imagen** es la parte de arriba que aprobó el usuario, con los datos del lienzo; los tres casos de abajo los completó Claude. Las dos siguientes son fotos de la app publicada (SW v1087), con datos inventados: ahí la parte de arriba es la anterior.
 
 **Lo que pidió el usuario**
 
 - **La barra:** que parezca parte del teléfono y no un cuadro encerrado, que los nombres se lean bien y que se note de una dónde está.
-- **Arriba:** el mismo aspecto de la barra, que el dinero con pagos pendientes no se llame "disponible", que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
+- **Arriba:** el mismo aspecto de la barra, que lo primero y más grande sea lo que de verdad puede gastar, que el total quede en las casillas, que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
+- **Lo que se escribe:** que nada dé a entender que Finko ya pagó o descontó. Cada frase guía: dice qué hacer o qué significa el número.
 - **En el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga a qué apartado pertenece cada cosa. Que lo vencido se note, con el valor de protagonista y el logo del banco o de la empresa.
 - **Los íconos:** los gruesos de la barra, en toda la app. El sello, para los apartados; el ícono solo, con brillo, para lo demás.
 - **Los logos:** parejos, centrados, con el mismo aspecto moderno y las mismas puntas, y cada servicio en el grupo de lo que presta. Que los grupos no se sientan llenos: primero los más usados.
 
 **Lo que propuso Claude y el usuario no ha confirmado**
 
+- Las frases de la parte de arriba, y que sin pagos anotados lo grande sea el total: Finko todavía no sabe cuánto puede gastar.
 - Que Fijos conserve sus flechas en círculo, porque el calendario del boceto es el de Calendario, y que el sello vaya con su nombre, sin pastilla. Así están en la app.
 - Que en una lista con logos la categoría conserve su cuadro.
 - El color de las casillas de Mercado Pago y PayPal en Primera impresión, y que se anoten en pesos.
@@ -27,11 +29,13 @@
 
 ```
 Tres cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la ventana 2, Inicio: la de arriba y la del medio. Ya están publicadas: desde hoy se dibuja sobre esta versión, no sobre la anterior, y si algo del lienzo es distinto, manda la app. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 7, 8, 9 y 12. Te adjunto siete imágenes, en claro y en oscuro: la app publicada, la tarjeta de Inicio con sus casos, los sellos de los apartados, sus botones, los logos en sus grupos y el aspecto de los logos. Las dos primeras son fotos de la app: copia su aspecto, pero conserva los datos del lienzo. Tres archivos traen los dibujos y los colores. Las medidas que siguen son de un teléfono de 393 px.
+Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la ventana 2, Inicio: la de arriba y la del medio. La barra y la parte del medio ya están publicadas: desde hoy se dibuja sobre esa versión, no sobre la anterior, y si algo del lienzo es distinto, manda la app. La de arriba cambia una vez más, como en la imagen "arriba-en-inicio". Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 7, 8, 9 y 12. Te adjunto ocho imágenes: la parte de arriba nueva; la app publicada, en claro y en oscuro; la tarjeta de Inicio con sus casos; los sellos de los apartados; sus botones; los logos en sus grupos, en claro y en oscuro; y el aspecto de los logos. "inicio" y "tarjeta-de-inicio" son fotos de la app: copia su aspecto, menos la parte de arriba, que ahí es la anterior. En todas, conserva los datos del lienzo. Tres archivos traen los dibujos y los colores. Las medidas que siguen son de un teléfono de 393 px.
 
 Tres casos de Inicio que ya dibujaste todavía no están en la app. Se conservan, como dicen los puntos 4 y 5: el pago que no se guardó, "¿Todavía tienes eso?" y el primer renglón de quien empieza.
 
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
+
+Una regla nueva, para todo lo que se escribe en Finko: ninguna frase puede dar a entender que Finko pagó, descontó o movió dinero. Finko solo anota y guía. Cada frase dice qué hacer, "Deja $45.000 para tus pagos", o qué significa el número, "Contando tu fondo". Nunca "Ya descontamos tus pagos" ni "Ya está descontado". Lo que hizo la persona o su banco sí se dice así: "Pagaste la cuota", "El banco lo descuenta solo".
 
 1. LA BARRA DE ABAJO
 - Ya no flota: es parte del teléfono. Va de borde a borde y pegada al fondo. El verde llega hasta el borde, también en la franja de gestos. Mide 82 de alto, más esa franja, o 12 si el teléfono no la tiene.
@@ -54,30 +58,35 @@ No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "T�
 Hace juego con la barra. Es la misma en los tres niveles.
 - El fondo es el mismo degradado de la barra. Abajo termina con sus dos puntas curvas, de 28, como las de arriba de la barra, con la misma línea fina, #5D8A7E, y una sombra suave: ya no sube la hoja clara sobre él.
 - Primer renglón: el logo de Finko, el saludo, la lupa y el círculo con la letra. La lupa va plateada y gruesa, como los íconos de la barra, de 30 y sin círculo detrás. El círculo con la letra es una moneda dorada de 40, como la de Registrar.
-- "Tienes en total", en #F3C03C, de 16 y en 600. Debajo, la cifra: de 47, en 700, con un plateado que baja de #FFFFFF a #C3CBC7. Crece con el teléfono: es el 12 % de su ancho, hasta 52. El ojo va a la derecha, de 30, plateado y sin círculo.
-- Debajo, una sola figura con casillas juntas, a 12 de los bordes (8 en 320 px) y con 4 entre ellas. Por fuera, puntas de 26; entre ellas, de 5:
-  Arriba, a lo ancho, la casilla dorada, #F3C03C al 15 %. A la izquierda, "Puedes gastar", en blanco, de 17 y en 600, y debajo "Después de tus pagos", de 15. A la derecha, el valor, de 23, en 700 y en #F3C03C.
-  Abajo, dónde está el dinero, con blanco al 11 %: el nombre a la izquierda, de 15; el logo a la derecha, de 26; y el valor debajo, de 21 y en 700.
-- Las casillas de abajo siempre suman la cifra grande y abren Mis cuentas.
+- "Puedes gastar", en #F3C03C, de 16 y en 600. Debajo, la cifra: de 47, en 700, con un plateado que baja de #FFFFFF a #C3CBC7. Crece con el teléfono: es el 12 % de su ancho, hasta 52. El ojo va a la derecha, de 30, plateado y sin círculo.
+- Debajo de la cifra, la frase que guía, en blanco suave, de 16, con los valores en 700 y blanco pleno: "Deja $45.000 para tus pagos hasta el 31". Es una explicación: si no cabe, baja completa a otro renglón.
+- Después, una sola figura con casillas juntas, a 12 de los bordes (8 en 320 px) y con 4 entre ellas, todas con blanco al 11 %. Por fuera, puntas de 26; entre ellas, de 5:
+  La primera, a lo ancho: a la izquierda, "En total tienes", en blanco, de 17 y en 600, y debajo "Contando lo de tus pagos", de 15. A la derecha, el valor, de 23 y en 700, en blanco. Ya no hay una casilla dorada.
+  Debajo, dónde está el dinero: el nombre a la izquierda, de 15; el logo a la derecha, de 26; y el valor debajo, de 21 y en 700.
+- Las casillas de abajo siempre suman "En total tienes". Abren Mis cuentas, menos la del fondo.
 
 3. DÓNDE ESTÁ EL DINERO, SEGÚN CADA PERSONA
 - Bancos y efectivo: "Bancos", con sus logos, y "Efectivo", con su moneda. Si es un solo banco, lleva su nombre. Hasta tres logos; con más, dos y "+3".
 - Dos bancos, sin efectivo, como Daniel: una casilla para cada uno. Bancolombia, $5.300.000, y Davivienda, $1.850.000.
 - Un solo lugar: una casilla a lo ancho, con el logo, "Todo está en Bancolombia" y la flecha. No repite el valor. Si es efectivo, "Todo está en efectivo".
 - Tres bancos o más, sin efectivo: a lo ancho, con los logos y "Todo está en tus 3 bancos".
-- Con fondo, como Laura: a lo ancho y al final de la figura, "De ese dinero, en tu fondo" y su valor. Abre Fondo. La casilla dorada dice entonces "Después de tus pagos," y, en otro renglón, "sin tu fondo".
+- Con fondo, como Laura: a lo ancho y al final de la figura, "De ese dinero, en tu fondo" y su valor. Abre Fondo. Entonces, debajo de "En total tienes" dice "Contando tu fondo".
 - Un fondo que no está a la mano ya no va en su propia caja: suma en el total y sale en esa misma casilla, con un renglón más: "En un CDT hasta el 15 de marzo", "Hay que ir al banco para sacarlo" o "Todavía no se puede usar". Al tocarla se cambia la respuesta. Nunca cuenta en lo que se puede gastar.
 
-4. LA CASILLA DORADA, SEGÚN CADA CASO
-- En Principiante, como Marta: debajo de "Después de tus pagos" va un renglón más, "Son $43.500 para cada día, hasta el 31". Con los montos ocultos ese renglón no sale. Se quitan los cuadritos con los días.
-- No alcanza, como Laura: en su mismo lugar, la misma casilla dorada: el ícono del billete, "Te faltan" con $852.500 y, en dos renglones, "Para tus pagos hasta el 31," y "sin tocar tu fondo". Debajo, a lo ancho, "Ver opciones": redondo, de 44 y en blanco transparente. Si cuenta un ingreso que llega antes, el segundo renglón dice "con lo que te llega antes y sin tocar tu fondo".
-- El plan guardado ocupa ese mismo lugar: "Tu plan: usar el fondo", "Cubres $852.500 y luego lo repones" y "Cambiar", con un chulo en #A5EBBD.
-- Alcanza justo: "Te alcanza justo" y "Para tus pagos hasta el 31". Si alcanza por un ingreso que llega antes: "Te alcanza para tus pagos" y "Con tu ingreso del 30". Las dos, sin cifra. Nunca se lee "Puedes gastar $0".
-- Sin pagos por descontar no sale, porque repetiría el total. Es el caso de Camilo, el de Laura cuando ya pagó todo y el de Daniel mientras le falten las fechas de sus cuotas. La figura cierra sola, con sus puntas de arriba redondas.
-- Montos ocultos, como Elena: se tapan la cifra grande y las de todas las casillas. Nada se mueve de su sitio y los logos sí se ven.
-- Camilo, recién llegado: "Tienes en total $200.000" y "Todo está en Nequi", en vez de "En Nequi". Con $0 es igual.
-- Camilo, cuando vuelve: "El 10 de diciembre tenías" ocupa el lugar de "Tienes en total", con "Todo está en Nequi" debajo. Al quedar al día, "Tienes en total $120.000".
-- Al límite, con María: "Puedes gastar" y su valor van en dos renglones, y cada casilla ocupa el suyo. La cifra grande se achica y nunca toca el ojo.
+4. LO QUE VA EN GRANDE, SEGÚN CADA CASO
+En grande va lo que la persona puede gastar o lo que le falta. Si no hay ninguno de los dos, va el total, con "En total tienes" en dorado, y la primera casilla no sale, porque lo repetiría: la figura empieza en dónde está el dinero, con sus puntas de arriba redondas.
+- En Principiante, como Marta: "Puedes gastar $435.000", "Son $43.500 para cada día" y, en otro renglón, "Deja $45.000 para tus pagos hasta el 31". Se quitan los cuadritos con los días.
+- No alcanza, como Laura: "Te faltan", en dorado, y $852.500 en grande. Debajo, "Para tus pagos hasta el 31, sin tocar tu fondo" y "Ver opciones": un botón a lo ancho, redondo, de 48, lleno en #F3C03C y con la letra en #16423A. Después, "En total tienes", "Contando tu fondo", con $3.307.500. Si cuenta un ingreso que llega antes: "Para tus pagos hasta el 31, con lo que te llega antes y sin tocar tu fondo". Si no tiene fondo, dice solo "Para tus pagos hasta el 31", y "En total tienes" va sin renglón debajo.
+- Con el plan guardado siguen "Te faltan" y la cifra. En el lugar de la frase y del botón va el plan, con un chulo en #A5EBBD: "Tu plan: usar el fondo", debajo "Luego lo repones", y "Cambiar" a la derecha, redondo, de 44 y en blanco transparente. Si no cabe, "Cambiar" baja a su propio renglón.
+- Con un fondo y sin pagos pendientes: "Puedes gastar" y "Sin contar tu fondo".
+- Ya marcó todos sus pagos del mes, sin fondo: "Puedes gastar", con el total, y "Ya marcaste tus pagos de este mes". La primera casilla no sale.
+- Alcanza justo: el total en grande y "Te alcanza justo para tus pagos hasta el 31". Si alcanza por un ingreso que llega antes: "Te alcanza para tus pagos con tu ingreso del 30". Nunca se lee "Puedes gastar $0".
+- Todo lo que tiene es de su fondo, como Laura cuando ya pagó: "En total tienes $1.547.500" y "Todo es de tu fondo". La casilla del fondo no sale, porque lo repetiría.
+- No tiene pagos anotados, como Camilo recién llegado: "En total tienes $200.000" y "Anota tus pagos y sabrás cuánto puedes gastar", con su flecha: abre el + en Fijos. Debajo, "Todo está en Nequi". Con $0 es igual. Finko todavía no sabe cuánto puede gastar, y no lo inventa.
+- A sus pagos les falta la fecha, como Daniel: "En total tienes $7.150.000" y "Pon la fecha de tus cuotas y sabrás cuánto puedes gastar", con su flecha.
+- Montos ocultos, como Elena: se tapan la cifra grande, los valores de la frase y los de todas las casillas. "Son $43.500 para cada día" no sale. Nada más se mueve de su sitio y los logos sí se ven.
+- Camilo, cuando vuelve: "El 10 de diciembre tenías", la cifra y "Todo está en Nequi" debajo. Al quedar al día, "En total tienes $120.000".
+- Al límite, con María: la cifra grande se achica y nunca toca el ojo. "En total tienes" y su valor van en dos renglones, y cada casilla ocupa el suyo.
 
 5. LA PARTE DEL MEDIO DE INICIO, POR GRUPOS
 En el lienzo todavía salen todos los avisos y los consejos de una, y eso abruma. Ahora van en tres grupos y se ve una sola cosa a la vez. "Por resolver", "Ten cuidado", "Finko te aconseja", "Tu semana" y "Novedades" dejan de ser bloques con título: lo que decían pasa a su grupo.
@@ -114,7 +123,7 @@ Los botones:
 - Dos respuestas que valen igual, "Necesidad" y "Deseo", miden lo mismo y van las dos llenas, con una canasta y un corazón. "Ahora no" va debajo.
 - El principal lleva el degradado de su apartado, el mismo del sello, una luz fina en el borde de arriba, la letra blanca y siempre su ícono plateado, de 21: un chulo si es algo que ya se hizo, una i en "Ver por qué", un + si agrega y una flecha si lleva a otra parte. Si hay otro principal, "Ver por qué" va solo, en letra del color del apartado, encima de los botones.
 - "Ahora no" lleva un tono suave del mismo color, con borde y la letra en ese color. En claro, el fondo es claro y la letra, oscura; en oscuro, al revés. Todos los tonos y los íconos están en el archivo.
-- Lo que no es de ningún apartado lleva sus botones en verde noche. El rojo queda solo para lo vencido y para borrar: por eso el vino de Deudas va siempre con su ícono. Los botones de la parte de arriba no cambian.
+- Lo que no es de ningún apartado lleva sus botones en verde noche. El rojo queda solo para lo vencido y para borrar: por eso el vino de Deudas va siempre con su ícono. "Ver opciones", arriba, es el único dorado.
 - El principal dice lo mismo de hoy: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla".
 
 Lo que sigue:
@@ -127,6 +136,7 @@ Lo que sigue:
 
 Cada persona, con sus mismos datos:
 - Laura. Urgente, 1: la cuota de Davivienda. Pendientes, 3: el arriendo, el CDT y la reserva para la matrícula. Consejos, 3: Restaurantes pasó su límite, el ahorro en intereses y Tu semana. Abre Urgente.
+- Marta: su tarjeta del celular ya no dice "Ya está descontado de lo que puedes gastar". Queda "Deja este dinero listo para ese día".
 - Laura, al pagar Davivienda: Urgente se va y abre Pendientes, con el arriendo. Al pagarlo, quedan 2, y "Usaste $852.500 de tu fondo" entra a Consejos.
 - Laura, en el teléfono del error: Urgente, 1, la cuota de su tía, con "Intentar otra vez". Pendientes, 3: el gas, el CDT y la reserva.
 - Marta. Pendientes, 1: el celular. Consejos, 2: guardar $50.000 y Tu semana.
@@ -171,7 +181,7 @@ Los logos de empresas y bancos, en todo el lienzo, como en las imágenes "logos-
 - Cambian en Inicio, Registrar, Día a día y Fijos, en sus "Tócalo" y en "Piezas". Los bancos con "8 más" salen donde se escoge la entidad de una deuda o de una cuenta nueva. Las casillas de "¿Dónde tienes tu dinero?" y de "¿En qué otro lugar?" conservan su aspecto: ahí el logo va suelto, sobre el color de su casilla.
 - En las fotos de la app todavía se ven los de antes: usa los nuevos.
 
-El dorado dice dónde estás, en la barra y en los grupos de Inicio, y marca Registrar y lo que se puede gastar.
+El dorado dice dónde estás, en la barra y en los grupos de Inicio, y marca Registrar, el nombre de la cifra grande y "Ver opciones".
 
 De los íconos, los sellos y los botones, por ahora cambia solo Inicio, y en "Piezas" van los catorce sellos y sus botones. Más, los encabezados, los demás íconos y los botones de las otras ventanas cambian cuando le llegue el turno a cada una, con el color de su apartado. También la franja: la misma irá en Fijos, Deudas y Calendario: anótalo en "Cambios por aplicar".
 
@@ -179,26 +189,26 @@ De los íconos, los sellos y los botones, por ahora cambia solo Inicio, y en "Pi
 - La barra: en todos los teléfonos que hoy la llevan, de 1 Primera impresión a 5 Fijos, y en sus "Tócalo".
 - La parte de arriba: en toda la ventana 2; en "Llegar a Inicio", de 1 Primera impresión; en "Ya guardado, con Deshacer y Anotar otro", de 3 Registrar; y en todo "Tócalo" que pase por Inicio. El verde de Primera impresión pasa a ser este mismo.
 - La parte del medio: en los mismos teléfonos. En los "Tócalo" de Inicio se puede cambiar de grupo, resolver, dejar para después y abrir "Ver todos".
-- La 1 y la 2 ya están en la app: borra su fila "Hoy", si todavía la tienen. La de las demás ventanas no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
+- La 1 y la 2 ya están en la app, y la parte de arriba nueva se programa ya: borra su fila "Hoy", si todavía la tienen. La de las demás ventanas no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
 - Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta, los sellos y los botones. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
 
 8. CÓMO REVISAR
 En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra, de los grupos y de los logos caben en un renglón y ninguno toca al de al lado. "Pendientes" es el que más se aprieta: míralo en 320 px y con la letra al 130 %. Lo que cuenta cada casilla es igual a lo que se cuenta en su lista. Las sumas:
 - Laura: $3.212.500 y $95.000 suman $3.307.500. Sus pagos son $1.760.000 y su fondo, $2.400.000: le faltan $852.500.
-- Laura, al pagar Davivienda: $2.802.500 y $95.000 suman $2.897.500, y le siguen faltando $852.500. Al pagar el arriendo: $1.452.500 y $95.000 suman $1.547.500, todo de su fondo, y la casilla dorada no sale.
-- Laura, en el teléfono del error: $3.307.500, menos $2.400.000 del fondo y $10.400 de pagos, da $897.100.
+- Laura, al pagar Davivienda: $2.802.500 y $95.000 suman $2.897.500, y le siguen faltando $852.500. Al pagar el arriendo: $1.452.500 y $95.000 suman $1.547.500, todo de su fondo: sale "Todo es de tu fondo".
+- Laura, en el teléfono del error: $3.307.500, menos $2.400.000 del fondo y $10.400 de pagos, da $897.100: "Puedes gastar $897.100", "Deja $10.400 para tus pagos hasta el 31" y, en la primera casilla, $3.307.500, "Contando tu fondo".
 - Marta: $420.000 y $60.000 suman $480.000. Menos $45.000 del celular, $435.000: $43.500 por día. Cuando guarda $50.000 en su fondo, $385.000: $38.500 por día.
-- Daniel: $5.300.000 y $1.850.000 suman $7.150.000.
+- Daniel: $5.300.000 y $1.850.000 suman $7.150.000, que es la cifra grande.
 - María: $999.000.000.000 y $999.999.999 suman $999.999.999.999. Menos $888.888.888.888 del fondo y $14.450.000 de pagos, $111.096.661.111.
 
 9. AL TERMINAR
 - Borra lo que reemplazaste. Las ventanas aprobadas siguen aprobadas.
 - En "Contexto":
-  Punto 4, el orden: "cuánto dinero tiene, cuánto puede gastar y dónde está", y si no alcanza, "cuánto le falta" en el lugar de "Puedes gastar". Después, tres grupos: Urgente, Pendientes y Consejos, con una sola cosa a la vez. Sale lo de "Por resolver muestra hasta tres".
+  Punto 4, el orden: "cuánto puede gastar, cuánto dejar para sus pagos, cuánto tiene en total y dónde está", y si no alcanza, "cuánto le falta" en el lugar de "Puedes gastar". Después, tres grupos: Urgente, Pendientes y Consejos, con una sola cosa a la vez. Sale lo de "Por resolver muestra hasta tres".
   Punto 5: "Los avisos viven en Inicio, cada uno con el nombre y el color de su apartado. Una franja dice cuándo: roja si ya venció, ámbar si vence pronto. El valor es el protagonista, y el cuadrito lleva el logo del banco o de la empresa; si no hay, el ícono de su categoría; si tampoco, el sello".
   Punto 7: el consejo sale en el grupo Consejos.
-  Punto 8: la cifra grande de Inicio es "Tienes en total" en los tres niveles. "Puedes gastar" es ese total, menos el fondo y los pagos hasta fin de mes. En Inicio ya no se dice "disponible".
-  Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde, pegada al fondo y con las puntas de arriba curvas. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, las puntas de abajo curvas, la lupa y el ojo plateados y lo que se puede gastar en dorado". Corrige también lo que dice del verde de Inicio y Primera impresión, que ya no lleva la luz en la esquina.
+  Punto 8: la cifra grande de Inicio es "Puedes gastar" en los tres niveles, y "En total tienes" va en la primera casilla. "Puedes gastar" es ese total, menos el fondo y los pagos hasta fin de mes. Si Finko no conoce los pagos, va el total y pide anotarlos. En Inicio ya no se dice "disponible". Suma la regla nueva: "Ninguna frase da a entender que Finko pagó, descontó o movió dinero: dice qué hacer o qué significa el número".
+  Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde, pegada al fondo y con las puntas de arriba curvas. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, las puntas de abajo curvas, la lupa y el ojo plateados y, en dorado, el nombre de la cifra grande". Corrige también lo que dice del verde de Inicio y Primera impresión, que ya no lleva la luz en la esquina.
   Punto 9, al lado de "Cada parte tiene su color": "Los íconos van en línea gruesa, sin relleno. Cada apartado tiene su sello: el ícono plateado sobre su color, igual en Más y en su encabezado. Las categorías llevan el ícono solo, con brillo en su color. El botón lleno va en el degradado de su apartado, siempre con su ícono plateado, y el secundario, junto a él, en un tono suave del mismo color, con borde; lo que no es de ningún apartado, en verde noche; el rojo, solo para lo vencido y para borrar. En Inicio, cada grupo es una casilla en degradado de su color, con el ícono plateado y el texto en blanco; la abierta lleva la marca dorada de la barra, y en las otras se apaga solo el fondo".
   Punto 9, donde habla de los logos: "Todos los logos de empresas y bancos comparten un aspecto: ocupan un espacio parecido, van centrados a la vista, con dos luces arriba, más color a la derecha y sombra abajo en los tonos de la marca, y el dibujo blanco en plateado. El diseño completo es el original; en un celular limitado se ve una versión sencilla, con los mismos tonos. En grupo, sus puntas siguen la tabla y el nombre va en una sola línea: el renglón se abre si hace falta; uno solo va en cuadro. Las tarjetas de los grupos forman una sola figura, y las listas son fichas juntas. Cada servicio va en el grupo de lo que presta. Un grupo de ocho o más muestra los cinco más usados y cuántos faltan, y se abre ahí mismo; con más de tres grupos en una página, los dos primeros van abiertos y los demás son desplegables". Sale lo del borde de las marcas de fondo blanco o negro.
   Punto 12: en Inicio, el conjunto "Finko te aconseja" pasa a llamarse "Consejos".

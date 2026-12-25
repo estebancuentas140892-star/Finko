@@ -72,6 +72,9 @@ function showSection(hash) {
     const el = document.getElementById(sectionId);
     if (el) el.classList.toggle('active', sectionId === targetId);
   }
+  // Para lo que vive fuera de las secciones (los avisos). Va como clase y no
+  // con `body:has(...)`, que recalcula la página entera (ADR 313 D1).
+  document.body.classList.toggle('en-inicio', targetId === 'sec-dash');
   return targetId;
 }
 

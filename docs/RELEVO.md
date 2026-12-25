@@ -51,11 +51,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 4:50 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 5:05 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3).
-- **Se espera:** que decida si arriba, en Inicio, va en grande lo que puede gastar. Con eso se corrige el 1h y lo pega.
+- **Se espera:** que confirme las frases de arriba en Inicio; con eso pega el 1h, ya corregido. Y [la lista de frases](relevo/frases-que-confunden.md) que cambian en la app.
 - **Siguiente paso:** revisar el lienzo contra la app. No se entrega otra ventana hasta que Fijos esté en la app.
-- **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
+- **Las imágenes** `hoy-*` las tiene Esteban.
 
 ---
 
@@ -72,7 +72,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1d y 1e | Registrar (3), Día a día (4) y el teclado que hace cuentas | **aprobado, falta en la app** | [1d](relevo/registrar.md) y [1e](relevo/dia-a-dia.md) |
 | 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | **aprobado, falta en la app** | [`fijos.md`](relevo/fijos.md) |
 | 1g | La parte de arriba de Inicio (2), en verde noche | dibujado; lo cambia el 1h | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
-| 1h | La barra de abajo y el Inicio nuevo (2) | en la app; **no pegar:** cambia la parte de arriba | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
+| 1h | La barra de abajo y el Inicio nuevo (2) | corregido; **no pegar** hasta que confirme las frases | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
 | 1i | Deudas (6), con lo fiado y el almacén | guardado hasta publicar Fijos | [`deudas.md`](relevo/deudas.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar | [`ahorro.md`](relevo/ahorro.md) |
@@ -89,12 +89,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-25, un apartado a la vez.** Se termina y se publica antes de abrir otro, y el usuario lo mira en la app: no quiere copia de prueba. Siguen Día a día (va por la mitad), Registrar y Fijos. Cada ventana toma en su turno los sellos, los botones y la franja de Inicio ([ADR 309](DECISIONS/309-inicio-por-grupos.md)).
-- **2026-12-25, la barra e Inicio quedaron aprobados y publicados** ([307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), [308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) y 309). El lienzo los copia, no al revés.
+- **2026-12-25, arriba en Inicio, "Puedes gastar" va en grande** y el total, en la primera casilla ([así se ve](relevo/estilo/arriba-en-inicio.jpg)). Y ninguna frase da a entender que Finko movió dinero ([DISENO](DISENO.md), 3).
+- **2026-12-25, la barra y los grupos de Inicio, publicados** ([307](DECISIONS/307-la-barra-con-la-moneda-dorada.md) y 309). El lienzo los copia.
 - **2026-12-25, logos y servicios:** un solo aspecto, cada uno en el grupo de lo que presta y los más usados primero, sin Scotiabank ([cómo son](relevo/estilo/README.md)). El aspecto entra con Día a día (PR 148), y los grupos, con Fijos, que quedó aprobada con tres mejoras ([`fijos.md`](relevo/fijos.md)).
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona.
-- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, el teclado con cuentas) espera a que su ventana quede dibujada.
-- **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
-- **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
+- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, el teclado) espera su dibujo.
+- **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano.
+- **2026-12-23, por decidir:** contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
   2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.

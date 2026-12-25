@@ -74,7 +74,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 | Antes | Hoy manda |
 |---|---|
-| "Puedes gastar $0" o "Tu dinero disponible" en grande | "Tienes en total" y, debajo, cuánto puedes gastar ([308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)) |
+| El total, "$0" o "disponible" en grande | "Puedes gastar" en grande y, en la primera casilla, "En total tienes" |
+| Frases como "ya descontamos tus pagos" | Finko no mueve dinero: dice qué hacer ([DISENO](DISENO.md), 3) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | "Dónde está tu dinero" abajo en Inicio, y hojas claras sobre el verde | Todo junto a la cifra, sobre el verde de la barra ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
 | Alertas dentro de cada sección, o todas juntas en Inicio | En Inicio, tres grupos y una a la vez ([309](DECISIONS/309-inicio-por-grupos.md)) |
