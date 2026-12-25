@@ -50,10 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 9:19 p. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio y Primera impresión están aprobadas; Registrar, dibujada y revisada.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 9:25 p. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Inicio y Primera impresión, aprobadas; Registrar, revisada.
 - **Se espera:** que Esteban pegue el 1e. Al pegarlo aprueba Registrar y el teclado.
-- **Siguiente paso:** cuando Claude Design termine Día a día, revisarla contra [`dia-a-dia.md`](relevo/dia-a-dia.md). Mientras, escribir Fijos, con las cuadrículas de logos. Cada ventana aprobada se programa en su propio frente.
+- **Siguiente paso:** cuando Claude Design termine Día a día, revisarla contra [`dia-a-dia.md`](relevo/dia-a-dia.md). Al aprobarla se pega Fijos (1f). Mientras, escribir Deudas (6). Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** `hoy-*` las tiene Esteban. Se envía una por ventana.
 
 ---
@@ -66,11 +66,12 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | partes 1 y 2 dibujadas; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | aprobado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
-| 1c | Una sola página por ventana y las puntas de las fichas, en Inicio y Primera impresión | aprobado | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
+| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | va por partes, una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1b | Ajustes de Inicio, cada dato en su línea y Primera impresión (1) | aprobado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1c | Una sola página por ventana y las puntas de las fichas | aprobado | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
 | 1d | Registrar (3) en una sola página, y los íconos de Inicio | dibujado, por aprobar | [`registrar.md`](relevo/registrar.md) |
-| 1e | Día a día (4), las casillas y "Otro lugar" en Primera impresión, y el teclado que hace cuentas | por pegar, completo | [`dia-a-dia.md`](relevo/dia-a-dia.md) |
+| 1e | Día a día (4), las casillas de Primera impresión y el teclado que hace cuentas | por pegar, completo | [`dia-a-dia.md`](relevo/dia-a-dia.md) |
+| 1f | Fijos (5), y escoger el logo al crear un pago | por pegar, después del 1e | [`fijos.md`](relevo/fijos.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |

@@ -1,0 +1,91 @@
+# Mensaje a Claude Design: Fijos, en una sola página, con los logos al crear un pago
+
+> Revisado: 2026-12-24. **Estado: completo, en espera.** Se pega cuando Día a día esté dibujada y el usuario la apruebe. Es la parte 5 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`dia-a-dia.md`](dia-a-dia.md): si de esa revisión sale un arreglo, se suma al comienzo.
+> **Se pega con** las imágenes `hoy-5-fijos` y `logos-de-empresas`, y el archivo [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt), porque el lienzo no tiene esos logos.
+> **Ya aprobado por el usuario:** el estilo y el orden de los logos en una cuadrícula ([`estilo/`](estilo/README.md)). **Pegarlo aprueba una propuesta de Claude:** hoy, en el teléfono, el + de Fijos pide escribir el nombre ("¿Qué suscripción es? Ejemplo: Spotify"), y los logos solo salen en el formulario completo. Con este pedido se escoge el logo y el nombre queda puesto. Sirve a la regla "la persona corrige, no llena".
+> **De dónde salió:** la página de Fijos tiene más de cien teléfonos en el estilo anterior. Quedan 34 por tema. Lo que no lleva teléfono propio se ve en los "Tócalo" y en "Piezas de Fijos".
+> **Lo que se corrigió al comparar con la app:** lo que descuenta el banco se confirma con un toque ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md), alternativas); la factura que entra por el + deja sus valores sin pagar ([298](../DECISIONS/298-el-mas-solo-registra.md) D3); faltaban el contrato del arriendo ([297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)), los vencidos con varios pagos sin marcar (277 D9), "Ya terminaron" y "Ver todos los datos". `hoy-5-fijos` se sacó otra vez, con la nevera en su cuota y las clases en pausa: ahora da las mismas cifras del lienzo.
+> **Al programar:** el paso de los logos va en `modules/ui/mano*.js`, antes del formulario, con `marcasDeCategoriaAgenda()`. Las empresas de luz, agua y gas necesitan decir qué servicio prestan: hoy las 16 llevan la misma etiqueta. Tres textos de la app prometen un aviso y se cambian: "Finko te lo recuerda antes" (`fijo-vista.js` y la sección vacía de `views/fijos.js`) y "te avisamos" (`recibo-fijo.js`). La sección vacía de hoy trae seis atajos: quedan solo el texto y el botón ([289](../DECISIONS/289-la-seccion-no-repite-el-mas.md)).
+
+```
+Día a día quedó muy bien. Queda aprobada.
+
+Sigue la ventana 5, Fijos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 6, 9, 10, 12 y 14. Te adjunto dos imágenes (la app de hoy, para la fila "Hoy", y los logos en las listas y en las cuadrículas) y un archivo con los logos de las empresas.
+
+1. FIJOS, EN UNA SOLA PÁGINA
+Responde una pregunta: ¿qué me falta pagar? Aquí va lo que vuelve con fecha: arriendo, servicios, suscripciones. En esta ventana se paga, se corrige y se pausa. Lo que se compra cuando se necesita va en Día a día.
+Hoy son más de cien teléfonos. Quiero abrir la página y entenderla: la tabla de cinco filas del punto 12, en el estilo aprobado y con el color y el degradado de Fijos.
+La forma de usarla, los textos y las cifras no cambian, salvo lo que pido abajo. Los mismos datos de Laura y Marta, el martes 22 de diciembre.
+Las filas de tema claro y tema oscuro llevan estos ocho grupos:
+
+A. Los tres niveles, con Laura: Principiante, Intermedio y Avanzado.
+B. Pagar: el arriendo por dentro; "Este pago usa tu fondo"; todo pagado, con "Deshacer"; la luz de enero, "Cuánto llegó", con el teclado que hace cuentas; la luz por dentro, ya pagada, con sus últimos tres meses.
+C. Crear uno: "¿Cuál suscripción es?"; "¿Qué servicio es?"; "¿Qué empresa es?"; el plan del celular, que quedó en Fijos; una compra a cuotas, "¿Cómo la pagas?".
+D. Cambiarlo: "Cómo es este pago"; "¿Cuándo se paga?", con el agua cada 2 meses; la nevera por dentro, cuota 7 de 12; "¿En qué mes empezó tu contrato?", del arriendo; las clases de inglés, en pausa.
+E. Una factura con luz, agua y gas: lo que trae y cómo guardarla; repartida en tres; ya guardada en Fijos; el mensaje del banco, que solo trae el total.
+F. Lo que llega de otra ventana: "Tus servicios de video", desde "Verlos" en Inicio; "Pasar a Fijos", desde un gasto, con lo que cambia; ya en Fijos, con "Deshacer"; "Era solo esta vez", que lo devuelve a Día a día.
+G. Cuando cobran en dólares, con Marta: Netflix por pagar, con su estimado; "¿Cuánto te cobraron?"; ya pagado, por dentro.
+H. Casos especiales: la sección vacía; dos vencidos; trece pagos, con textos y cifras largas y la letra al 130 %; los montos ocultos; no se guardó el pago.
+
+- Fila Tamaños: Avanzado, que es el que más datos muestra, en 320, 360, 393 y 430 px.
+- Fila Para tocar, tres: "Los pagos fijos de Laura", que paga, crea, corrige, pausa y cambia de mes; "Una factura con luz, agua y gas"; y "Marta paga Netflix, que se cobra en dólares". El de "Paga la luz" se une al primero.
+- Lo que ya está en 3 Registrar no se repite aquí: el + de Fijos, "Pagué la luz", la foto y el mensaje de un solo pago. Las hojas para cambiar la cuenta o la fecha se ven en los "Tócalo".
+
+2. AL CREAR, SE ESCOGE EN VEZ DE ESCRIBIR
+Hoy el + de Fijos pregunta "¿Qué quieres crear?" y después hay que escribir el nombre. Ahora el segundo paso muestra las opciones: un toque, y el formulario se abre con el nombre, el logo y lo que Finko ya sabe. Son dos pasos antes del formulario, nunca más.
+- Suscripción: "¿Cuál suscripción es?", una sola página que baja. Une "¿Cuál plataforma?" y "¿Cuál servicio?", las dos de la imagen. Series y películas, 10. Música, 5. Inteligencia artificial, 3. Nube, 2, al lado de Programas, 2. Videojuegos, 3. Aprender, 2, al lado de Domicilios, 1.
+- Servicio: "¿Qué servicio es?", con los íconos de Finko: Luz, Agua, Gas, Internet, Celular y Televisión. La luz, el agua y el gas entran con "Cambia cada mes" ya marcado.
+- Otro pago: "¿Qué pagas?", igual, con Administración, Colegio, Gimnasio, Seguro, Medicina prepagada y Compra a cuotas. Se ve en el "Tócalo".
+- Arriendo abre directo el formulario, con ese nombre puesto.
+- "¿Qué empresa es?" no es un paso: es una ficha del formulario, opcional, para que el pago muestre su logo. Dibújala con el celular: Operadores (Claro, Movistar, Tigo y ETB) y Operadores virtuales (Móvil Éxito, Virgin Mobile y Kalley Móvil). Con la luz, el agua o el gas salen solo las empresas de ese servicio.
+- "No está aquí", al final y en su propio renglón, abre el formulario para escribir el nombre.
+- El orden y la forma de los logos y de los íconos son los de la imagen y del punto 9: cada grupo centrado y ninguno solo en su renglón. El arte está en el archivo: úsalo tal cual. Si una empresa no tiene logo, van sus iniciales sobre su color.
+- Al guardar, el logo sigue en la lista, en el pago por dentro y en Inicio.
+El "Tócalo" de 3 Registrar pasa por estos mismos pasos.
+
+3. QUÉ CORREGIR EN FIJOS
+Lo que dice
+- Finko no puede avisar si está cerrado. Salen "Te avisamos el viernes, un día antes", "No se suma ni te avisamos" y "No te avisamos hasta que lo reactives". Queda "Lo verás en Inicio unos días antes" y, en pausa, "No se suma ni sale en Inicio". También en la ayuda de "?".
+- Sale "Ya está descontado de lo que puedes gastar".
+- Lo que descuenta el banco lo confirma la persona, porque Finko no está conectado al banco. Antes de la fecha no lleva botón: "El banco lo descuenta solo" y, debajo, "Ese día lo confirmas con un toque". Ese día, el botón dice "Ya lo descontaron". Cambia "Finko lo anota ese día, sin que hagas nada".
+- Lo vencido va de primero, con el título "Vencido", y es lo único en rojo. Si el mismo pago lleva varios meses, sale una sola vez: "3 pagos sin marcar" y, debajo, "Este es el más viejo".
+- Cada dato en su línea y sin punto final: "Cada 2 meses" y, debajo, "Vuelve en enero"; "En 2 días" y, debajo, "El banco lo descuenta solo". Una explicación sí lleva punto.
+
+Lo que falta
+- El arriendo por dentro lleva la ficha "Contrato: cada 26 de junio". Al tocarla, pregunta el mes y el año en que empezó, y si es "Para vivir" o "Local u oficina". Debajo dice "Se cumple cada 26 de junio. Desde ahí puede subir una vez al año."
+- En "Piezas de Por resolver", de Sistema Finko, agrega el aviso de Inicio que sale de ahí: "Tu arriendo puede subir hasta $1.418.850" y, debajo, "Desde el 30 de diciembre", con "Otro valor" y "Actualizar". No cambies los teléfonos de Inicio: a Laura todavía no le toca.
+- En "Corregir", desde Intermedio, debajo del nombre y el valor sigue "Ver todos los datos", solo con texto. Abre el formulario completo.
+- Al final de la lista, "Ya terminaron": lo que tuvo un último pago, como una compra a cuotas que acabó. Va en "Piezas de Fijos".
+- "Tus servicios de video", de Elena: Netflix $44.900, Disney+ $38.900 y HBO Max $31.900. Suman $115.700 al mes. Tocar uno abre ese pago, donde puede pausarlo.
+
+Las formas
+- El cuadro con el día sigue la tabla de los íconos, según cuántos hay en cada lista. El botón redondo con ✓, a la derecha, pasa a ser la casilla de marcar, en espejo.
+- El logo de la empresa sigue delante del nombre, sin cuadro blanco: la fecha conserva su lugar, porque dice qué pagar primero.
+- Las hojas del mes, arriba, forman una sola figura, como un renglón de la cuadrícula: la primera redonda a la izquierda, la última a la derecha y las demás suaves. Con más de ocho van pequeñas y sin ✓.
+- Lo que está en pausa conserva su borde punteado.
+- Con los montos ocultos tampoco se ven los porcentajes de Avanzado: la proporción también es un dato.
+- La sección vacía lleva una frase y un botón, "Agregar un pago fijo", que abre el + de Fijos, el que ya dibujaste en Registrar.
+
+La factura con varios servicios
+- Una factura que entra por el + no paga nada: deja cuánto llegó de cada servicio. "Queda pagada" pasa a "Queda su valor", y el botón dice "Guardar los valores". Debajo: "Quedan sus valores en Fijos, sin pagar" y "Cuando los pagues, los marcas ahí".
+- El mensaje del banco sí dice que se pagó: ahí sigue "Guardar los 3 pagos".
+
+Otra moneda
+- "Me lo cobran en otra moneda" sale desde Intermedio. En Principiante, solo a quien ya la usa, como Marta.
+
+4. CÓMO REVISAR
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte, ninguna cifra se corta y lo que se toca mide 44 o más, también los días del calendario en 320. Revisa que las sumas cuadren:
+- Diciembre: $1.350.000 por pagar y $447.700 pagados suman $1.797.700. Enero: $1.860.400, con la luz cerca de $89.000 y el agua cerca de $61.000.
+- Si paga el arriendo, salen $907.500 de lo libre y $442.500 del fondo, que queda en $1.957.500. Bancolombia queda en $1.520.000.
+- La luz de enero es una sola y vale $95.000, como en Registrar. Al pagarla quedan $1.771.400 por pagar, y Nequi en $247.500.
+- La factura: luz $95.000, agua $61.000 y gas $38.000 suman $194.000. Con sus valores guardados, enero queda en $1.904.400, con 8 pagos. Con el mensaje del banco quedan pagados los tres: faltan $1.710.400, y Bancolombia queda en $2.676.000.
+- Con el plan del celular, de $55.000, faltan $1.405.000 y van 5 de 7 pagados.
+
+5. AL TERMINAR
+- Borra los tableros viejos de Fijos y deja la página con el rótulo "Por aprobar". Día a día sigue aprobada.
+- Actualiza sus piezas, su movimiento, las búsquedas que llegan a Fijos y su lista de revisión en Sistema Finko.
+- En "Contexto": Día a día aprobada y Fijos en el punto 13; en el punto 6, que en Fijos se escoge el logo en vez de escribir y que lo que descuenta el banco se confirma con un toque; y saca del punto 14 lo que ya aplicaste.
+- Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Inicio, Registrar y Deudas.
+Detente ahí: no empieces Deudas.
+```

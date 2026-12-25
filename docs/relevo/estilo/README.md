@@ -76,7 +76,8 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
 - **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Al programar:** es el paso de la empresa al crear un pago fijo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
+- **Los logos,** para Claude Design: [`logos-de-empresas.txt`](logos-de-empresas.txt), sacados de `assets/svg/logos/`.
+- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
 
 ## Las casillas de marcar
 
