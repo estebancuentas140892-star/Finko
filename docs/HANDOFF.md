@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: la parte de arriba de Inicio (ASP.4). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: la barra de abajo (ASP.5). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8752/8752 (2026-12-25) |
-| Tests E2E | 1.277/1.277 y uno que no aplica después del 24 (SW v1083). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8758/8758 (2026-12-25) |
+| Tests E2E | 1.278/1.278 y uno que no aplica después del 24 (SW v1084). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La barra de abajo en verde noche - 2026-12-25**
+De borde a borde, con lo abierto en dorado y el + en crema ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)). SW v1084.
 
 **La parte de arriba de Inicio y los logos - 2026-12-25**
 Todo lo del dinero junto, sobre verde noche; los bancos, con el color de su marca ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)). SW v1083.
@@ -40,9 +43,6 @@ Una letra, tarjetas blancas, Inicio y Primer uso como los aprobó el usuario ([A
 
 **El retiro del cajero llega a Efectivo - 2026-12-24**
 Por frase o por el mensaje del banco, desde cualquier sección, y no cuenta como gasto (BUG-051). SW v1080.
-
-**La salud no salta al empezar el mes - 2026-12-24**
-Liquidez y Control salen de meses completos (BUG-044, [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md)). SW v1079.
 
 ---
 
