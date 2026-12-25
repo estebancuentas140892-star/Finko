@@ -59,11 +59,11 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
 ### La barra con la moneda dorada (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, en un PR nuevo, ADR 307. Última subida: 2026-12-25, 8:35 a. m.
-- **Qué es:** reemplaza la barra del ADR 305. Sin esquinas redondas, como parte del teléfono; Registrar es una moneda dorada y la ventana actual se ilumina con una luz apenas visible. El usuario la escogió en bocetos.
-- **Ya funciona:** nada todavía.
-- **Siguiente paso:** la sección 4 de `styles/aspecto.css` y, en `index.html`, los íconos de la barra que se rellenan.
-- **Se espera:** que el usuario la vea en la copia de prueba y diga si se publica.
+- **Rama:** `claude/project-thread-lug3ai`, PR 145, [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md). Última subida: 2026-12-25, 8:55 a. m.
+- **Qué es:** reemplaza la barra del ADR 305: íconos de metal, una moneda para Registrar y una marca sobre la ventana abierta.
+- **Ya funciona:** todo, medido en los tres niveles. Está en la copia de prueba.
+- **Siguiente paso:** con su visto bueno, quitar la rama de `vercel.json`, sellar las pruebas y unir.
+- **Se espera:** que el usuario diga si se publica.
 
 ---
 

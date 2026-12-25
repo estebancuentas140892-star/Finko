@@ -25,7 +25,7 @@
 | Receta visual de cada componente (13 apartados) | `styles/identidad.css` | índice en su cabecera | 1 |
 | Tarjeta de identidad (5 heroes) | `styles/identidad.css` | `.hero-gastos, .hero-compromisos, ...` | ~230 |
 | Banda de marca de Inicio (móvil y escritorio) | `styles/identidad.css` | `#sec-dash .perfil-inicio`, `.banda-inicio` | ~330 |
-| Barra de abajo y el + ([ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md)) | `styles/aspecto.css`, sección 4 | `.sidebar .nav-item__fab` | |
+| Barra de abajo y la moneda ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)) | `styles/aspecto.css`, sección 4 | `.sidebar .nav-item__fab` | |
 
 **Riesgos**
 

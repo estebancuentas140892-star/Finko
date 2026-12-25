@@ -70,7 +70,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 ## 5. Cómo se ve
 
-**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/305-la-barra-de-abajo-verde-noche.md) en verde noche. [Así se ve](relevo/estilo/README.md).
+**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/307-la-barra-con-la-moneda-dorada.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
@@ -80,7 +80,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
-- **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
+- **No va:** vidrio borroso, brillos (salvo la barra), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
 

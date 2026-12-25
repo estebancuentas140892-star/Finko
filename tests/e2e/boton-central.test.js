@@ -279,7 +279,7 @@ test('la marca se para sobre la ventana abierta, con su ícono en dorado', async
     await expect.poll(() => page.evaluate((d) => {
       const fila = document.querySelector('#sidebar [role="group"]');
       const marca = getComputedStyle(fila, '::after');
-      const centro = fila.getBoundingClientRect().left + new DOMMatrix(marca.transform).m41 + parseFloat(marca.width) / 2;
+      const centro = fila.getBoundingClientRect().left + new window.DOMMatrix(marca.transform).m41 + parseFloat(marca.width) / 2;
       const enlace = [...document.querySelectorAll(`#sidebar [data-section="${d}"]`)].find(e => e.checkVisibility()).getBoundingClientRect();
       return marca.opacity === '1' && Math.abs(centro - (enlace.left + enlace.width / 2)) < 1;
     }, dueno), hash).toBe(true);
