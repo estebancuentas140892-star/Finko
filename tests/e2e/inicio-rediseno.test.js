@@ -115,12 +115,14 @@ test.describe('el saldo y dónde está (ADR 152 D2, ADR 270 D4 y D7)', () => {
       await expect(page.locator('#saldo-lado-bancos')).toHaveAttribute('aria-label', 'Bancos $3.894.400. Ver tus cuentas de banco');
       await expect(page.locator('#saldo-lado-efectivo')).toHaveAttribute('aria-label', 'Efectivo $120.000. Ver tu efectivo');
       const medidas = await page.evaluate(() => {
+        const tarjeta = document.querySelector('#saldo-fichas').getBoundingClientRect();
         const b = document.querySelector('#saldo-lado-bancos').getBoundingClientRect();
         const e = document.querySelector('#saldo-lado-efectivo').getBoundingClientRect();
         const entero = (s) => { const m = document.querySelector(s); return m.scrollWidth <= m.clientWidth; };
         return {
-          izquierda: b.left,
-          derecha: window.innerWidth - e.right,
+          izquierda: tarjeta.left,
+          derecha: window.innerWidth - tarjeta.right,
+          adentro: Math.min(b.left - tarjeta.left, tarjeta.right - e.right),
           espacio: b.top === e.top ? e.left - b.right : e.top - b.bottom,
           mismaLinea: b.top === e.top,
           alto: Math.min(b.height, e.height),
@@ -128,11 +130,12 @@ test.describe('el saldo y dónde está (ADR 152 D2, ADR 270 D4 y D7)', () => {
           flecha: document.querySelector('#saldo-fichas use[href="#i-chevron-down"]') === null,
         };
       });
-      const lado = ancho === 320 ? 8 : 10;
+      const lado = ancho === 320 ? 8 : 12;
       expect(medidas.izquierda).toBeCloseTo(lado, 0);
       expect(medidas.derecha).toBeCloseTo(lado, 0);
-      // Sin aire: los separa una línea, no el hueco entre dos piezas (ADR 285 D2).
-      expect(medidas.espacio).toBeCloseTo(0, 0);
+      // Una sola tarjeta con los dos adentro (ADR 301), sin montarse.
+      expect(medidas.adentro).toBeGreaterThanOrEqual(12);
+      expect(medidas.espacio).toBeGreaterThanOrEqual(0);
       if (ancho === 390) expect(medidas.mismaLinea).toBe(true);
       expect(medidas.alto).toBeGreaterThanOrEqual(52);
       expect(medidas.enteros).toBe(true);
@@ -212,8 +215,10 @@ test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
     await expect(lista.locator('.res-textos')).toHaveText(['El arriendo venció ayer', 'El plan Claro vence hoy', 'Netflix vence hoy']);
     await expect(lista.locator('.res-monto')).toHaveText(['$1.350.000', '$65.000', '$38.900']);
     await expect(lista.locator('.res-boton')).toHaveText(['Ya lo pagué', 'Ya lo pagué', 'Ya lo pagué']);
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('4 pagos hasta el 30');
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('$2.135.916');
     // Lo que queda: 3.894.400 menos 2.135.916.
-    await expect(lista.locator('a[href="#agenda"]')).toContainText('4 pagos hasta el 30. Te quedan libres $1.758.484.');
+    await expect(page.locator('#saldo-libre')).toContainText('Puedes gastar $1.758.484 después de pagar');
     const m = await page.evaluate(() => ({
       altos: [...document.querySelectorAll('#panel-atencion-hoy :is(a, button)')].map(b => Math.round(b.getBoundingClientRect().height)),
       sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,

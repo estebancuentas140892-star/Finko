@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-(portada-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|ini|pz|text)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const BLANCO = [255, 255, 255];
@@ -38,5 +38,44 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t
 
   it('Registrar: el título se lee en todo el degradado', () => {
     for (const n of [1, 2]) expect(contraste(rgb(t['portada-registrar-tinta']), rgb(t[`portada-registrar-${n}`]))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+/** Los colores de un degradado, o el único que hay. */
+const puntas = (valor) => valor.match(/#[0-9a-f]{6}/gi).map(rgb);
+/** Con su opacidad, si la trae: "rgba(0, 0, 0, 0.2)". */
+const velo = (valor, abajo) => { const [r, g, b, a] = valor.match(/[\d.]+/g).map(Number); return sobre([r, g, b], a, abajo); };
+
+describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nuevo, tema %s (ADR 301)', (_, t) => {
+  const portada = [1, 2].map((n) => sobre(BLANCO, HOJAS, rgb(t[`portada-inicio-${n}`])));
+  const caja = portada.map((c) => velo(t['ini-falta'], c));
+
+  it.each([
+    ['"Te faltan" en la portada', 'ini-falta-tinta', caja],
+    ['el plan guardado en la portada', 'ini-plan-tinta', caja],
+    ['el texto de esa caja', 'portada-tinta', caja],
+    ['su botón', 'portada-tinta', caja.map((c) => velo(t['portada-boton'], c))],
+  ])('%s se lee', (_que, tinta, fondos) => {
+    for (const fondo of fondos) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each([
+    ['el botón principal', 'pz-boton-tinta', 'pz-boton'],
+    ['un botón de apoyo', 'pz-tinta', 'pz-suave'],
+    ['"venció el viernes 18"', 'pz-aviso-rojo', 'ini-vencido'],
+    ['lo vencido', 'text-primary', 'ini-vencido'],
+    ['"pasó su límite"', 'pz-limite-paso', 'pz-neutra'],
+    ['un dato en su tarjeta', 'ini-apoyo', 'pz-neutra'],
+    ['un dato en la hoja', 'ini-apoyo', 'ini-papel'],
+    ['un dato de lo vencido', 'ini-apoyo', 'ini-vencido'],
+    ['"Finko te aconseja"', 'pz-bien-icono', 'pz-bien'],
+    ['un consejo', 'text-primary', 'pz-bien'],
+    ['Tu semana', 'text-primary', 'ini-semana'],
+    ['su botón', 'ini-semana-tinta', 'ini-semana-boton'],
+    ['"Usaste $X de tu fondo"', 'text-primary', 'ini-repone'],
+    ['el enlace a Mis cuentas', 'ini-cuentas', 'ini-papel'],
+    ['la parte encendida de la barra', 'ini-marca', 'ini-barra'],
+  ])('%s se lee', (_que, tinta, fondo) => {
+    for (const c of puntas(t[fondo])) expect(contraste(rgb(t[tinta]), c)).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -8,6 +8,7 @@
   ul.res-lista { margin: 0; padding: 0 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
   ul.res-lista--vencida { background: var(--fk-ini-vencido); }
   .res-lista--vencida + .res-lista { margin-top: 2px; }
+  .ini-hoja__cuerpo > .res-lista + .res-lista { margin-top: -4px; }
   .res-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; color: var(--fk-text-primary); }
   .res-fila--primera { row-gap: 12px; padding-top: 16px; }
   .res-fila + .res-fila,

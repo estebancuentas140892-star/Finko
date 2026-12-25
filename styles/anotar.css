@@ -193,12 +193,12 @@
 
   /* ── LAS HOJAS CHICAS ─────────────────────────────────────── */
   .con-mini .mini-hoja { position: absolute; inset: 0; }
-  .con-mini .mini-hoja__panel { max-height: 92%; border-radius: 44px 14px 0 0; background: var(--fk-bg-base); }
+  .con-mini .mini-hoja__panel { max-height: 92%; border-radius: 40px 40px 0 0; background: var(--fk-bg-base); }
   .con-mini .mini-hoja__cab { align-items: flex-start; padding: 20px 18px 8px 24px; border: 0; }
   .con-mini .mini-hoja__titulos { padding-block: 6px 0; }
   .con-mini .mini-hoja__t { font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: break-word; white-space: normal; }
   .con-mini .mini-hoja__sub { font-size: 1rem; line-height: 1.4; }
-  .con-mini .mini-hoja__cerrar { flex: none; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
+  .con-mini .mini-hoja__cerrar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .con-mini .mini-hoja__cuerpo { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 8px 18px 14px; overflow-y: auto; }
   .con-mini .mini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
   .con-mini .ficha-parte[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); }

@@ -19,6 +19,9 @@ body.light-theme {
   --fk-bg-base:     #f8f7f3;
   --fk-ini-papel:    #f4f6f2;   /* la hoja, y el fondo del teléfono (ADR 285) */
   --fk-ini-barra:    #ffffff;
+  --fk-ini-hoja:     #f4f6f2;
+  --fk-ini-hoja-ficha: #ffffff;
+  --fk-ini-hoja-suave: #e3eee8;
   --fk-ini-vencido:  linear-gradient(160deg, #ffebe6, #ffddd3);
   --fk-ini-semana:   linear-gradient(155deg, #fceee2, #f8dfcc);
   --fk-ini-semana-boton: #ffdbbf;

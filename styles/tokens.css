@@ -378,6 +378,9 @@
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
   --fk-ini-barra: #232d2a;          /* la barra de abajo */
+  --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
+  --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
+  --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
   --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* la fila de lo vencido */
   --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* la franja de Tu semana */
   --fk-ini-semana-boton: #6e3e14;

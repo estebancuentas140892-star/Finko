@@ -384,6 +384,11 @@
   body:not(.kid) .ini-parte--fondo { align-items: flex-end; margin-left: auto; text-align: right; }
   body:not(.kid) .ini-parte:not(.ini-parte--fondo) > span::before { width: 11px; height: 11px; border-radius: 5px 2px 5px 2px; background: var(--fk-pz-girasol); content: ''; }
   body:not(.kid) .ini-parte .icon { color: inherit; }
+  /* Con la letra grande no caben lado a lado: un renglón para cada uno. */
+  .ini-partes { container-type: inline-size; }
+  @container (max-width: 16rem) {
+    body:not(.kid) .ini-parte { flex: 1 0 100%; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; }
+  }
 
   /* Lo que falta, el plan o el fondo que no está a la mano: siguen siendo parte de la portada. */
   .ini-falta:not([hidden]) { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; color: var(--fk-portada-tinta); --fk-border-focus: var(--fk-portada-tinta); }
@@ -421,6 +426,7 @@
   .ini-icono { --fk-icon-size: 24px; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: var(--parte, var(--fk-pz-aviso)); color: var(--parte-fuerte, var(--fk-pz-limite-paso)); }
   .ini-icono > .bank-avatar,
   .ini-icono > .cat-teja { width: 100%; height: 100%; border-radius: inherit; }
+  .ini-icono:has(> .bank-avatar) { border-radius: 14px; }
   .ini-icono > .cat-teja { background: none; color: inherit; }
   .ini-icono > .cat-teja .icon { width: 24px; height: 24px; }
 
@@ -434,6 +440,10 @@
   .ini-fila__fin .ini-cifra { font-size: 1.125rem; letter-spacing: -0.03em; }
   .ini-fila__fin .ini-chev { --fk-icon-size: 20px; color: var(--fk-text-secondary); }
   body:not(.kid) .ini-limite__barra { margin: 6px 0 4px; border-radius: 7px 3px 7px 3px; background: linear-gradient(var(--fk-pz-limite), var(--fk-pz-limite)) left / var(--hasta) 100% no-repeat, var(--fk-pz-borde); }
+
+  /* La hoja que sube, con sus tarjetas: en oscuro, un tono más claras. */
+  .modal.ini-hoja,
+  .con-mini .mini-hoja__panel { --fk-bg-base: var(--fk-ini-hoja); --fk-pz-neutra: var(--fk-ini-hoja-ficha); --fk-pz-suave: var(--fk-ini-hoja-suave); }
 
   .ini-usado { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; padding: 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-repone); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font-size: 0.9375rem; line-height: 1.35; text-decoration: none; }
   .ini-usado__que { display: flex; align-items: center; gap: 12px; font-size: 1rem; line-height: 1.3; }
@@ -453,6 +463,8 @@
   body:not(.kid) .hero-inicio__fichas > .bank-avatar,
   body:not(.kid) .hero-inicio__fichas-mas,
   body:not(.kid) .hero-inicio__teja-efectivo { width: 34px; height: 34px; border-radius: 11px; box-shadow: 0 0 0 1px var(--fk-pz-borde); }
+  body:not(.kid) .hero-inicio__fichas:has(> :nth-child(3)) > * { width: 28px; height: 28px; border-radius: 9px; }
+  body:not(.kid) .hero-inicio__fichas-mas { font-size: 0.8125rem; }
 
   /* Cuando no caben lado a lado, cada uno llena su renglón: el nombre a la
      izquierda y la cifra a la derecha. Del enlace queda la flecha. */
