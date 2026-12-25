@@ -51,7 +51,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 12:30 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 12:35 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Fijos ya está aprobada.
 - **Se espera:** que se publique el Inicio nuevo (la barra ya está) y que el usuario confirme los [sellos](relevo/estilo/sellos-de-apartados.jpg).
 - **Siguiente paso:** con el Inicio publicado, corregir [`barra-de-abajo.md`](relevo/barra-de-abajo.md), sacar su imagen y dársela al usuario. No se entrega otra ventana hasta que Fijos esté en la app.

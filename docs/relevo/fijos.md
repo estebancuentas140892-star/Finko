@@ -20,7 +20,7 @@
 > 5. "¿Cuál suscripción es?" casi toca la × en 393 px: revisarlo en 320 px y con la letra al 130 %, que el lienzo no muestra.
 > 6. 16 empresas no tienen logo en la app, como Roblox: van con sus iniciales sobre su color.
 > 7. Decidido por el usuario después de aprobarla: lo vencido lleva la franja roja de Inicio y los botones, el color de Fijos ([DISENO](../DISENO.md), sección 5).
-> 8. También después de aprobarla: **los logos, parejos, centrados y con brillo** ([cómo son](estilo/README.md#parejos-centrados-y-con-brillo)). En el dibujo salieron al 100 % de su cuadro, aunque el archivo pedía 70 %, y casi tocaban las esquinas. Los grupos y las puntas quedan como están: diez van 3, 4 y 3. La imagen y el archivo de los logos ya son los nuevos. Se programa con Fijos y vale para toda la app.
+> 8. También después de aprobarla: **los logos, parejos, centrados y con brillo** ([cómo son](estilo/README.md#parejos-centrados-y-con-brillo)). En el dibujo salieron al 100 % de su cuadro, aunque el archivo pedía 70 %, y casi tocaban las esquinas. Los grupos y las puntas quedan como están: diez van 3, 4 y 3. Los nombres que ocupan dos líneas van juntos, en el último renglón: en Música, Spotify, Apple Music y Deezer arriba; YouTube Music y Amazon Music debajo. La imagen y el archivo de los logos ya son los nuevos. Se programa con Fijos y vale para toda la app.
 
 ```
 Día a día quedó muy bien. Queda aprobada, con los arreglos de los puntos 1 y 2.

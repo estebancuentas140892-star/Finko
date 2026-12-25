@@ -46,7 +46,8 @@ Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de an
 ![Los logos de empresas y bancos](logos-de-empresas.jpg)
 
 - **Del mismo peso:** el dibujo ocupa el área de un cuadro de 12,6 dentro de uno de 24, sin pasar de 17,4 de ancho ni de 13 de alto. En un cuadro de 54 son 28, 39 y 29.
-- **Centrados según su dibujo,** no según su archivo. Los 53 ya están medidos: 41 en [`logos-de-empresas.txt`](logos-de-empresas.txt) y 12 en [`logos-de-bancos.txt`](logos-de-bancos.txt).
+- **Centrados a la vista:** primero según los bordes de su dibujo, no de su archivo. Si el dibujo pesa más de un lado, se corre hasta que se vea en el centro. El usuario lo notó en Apple Music, y se revisaron todos. Ya vienen corridos ocho, entre 1,4 y 2,7 px en un cuadro de 54: Apple Music y Nequi, a la izquierda; Starlink, a la derecha; Apple, iCloud y PlayStation, hacia arriba; Deezer y Banco Popular, hacia abajo. Las palabras no se corren: el ojo las lee por sus bordes.
+- **Los 53 ya están medidos:** 41 en [`logos-de-empresas.txt`](logos-de-empresas.txt) y 12 en [`logos-de-bancos.txt`](logos-de-bancos.txt). Para uno nuevo, se corre el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al mismo lado y se alejan: más de 0,6 la tinta y de 0,5 la silueta, sobre 24.
 - **El cuadro:** el color de la marca, de claro a oscuro, con sombra suave y borde con brillo. Los valores están al comienzo del primer archivo. Es igual en claro y en oscuro.
 - **El dibujo blanco** lleva el plateado de los íconos, de #FFFFFF a #B9BFBC. La forma y los demás colores de la marca no cambian.
 - **Las esquinas** siguen las tablas de esta página. Un logo solo va en un cuadro, con las cuatro iguales.
@@ -89,9 +90,10 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 | Un grupo de uno | las cuatro suaves |
 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
-- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado.
+- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado; si los nombres se tocan, como en 320 px con la letra al 130 %, uno debajo del otro.
+- **Los nombres que ocupan dos líneas van juntos,** en el último renglón del grupo (aprobado el 2026-12-25). Así los de arriba no dejan un espacio vacío debajo. En Música: Spotify, Apple Music y Deezer; debajo, YouTube Music y Amazon Music. Los demás conservan su orden. En un grupo de un solo renglón no cambia nada.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
+- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. Cuáles ocupan dos líneas depende del ancho y del tamaño de letra: se miden al abrir, y otra vez si la pantalla cambia. Se cambia el orden en la página, no solo a la vista, para que el lector de pantalla siga el mismo.
 
 ## Las casillas de marcar
 
