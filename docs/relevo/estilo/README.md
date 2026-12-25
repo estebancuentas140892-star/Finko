@@ -29,6 +29,24 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
 - Los logos de bancos y empresas, y el de Efectivo, no cambian. En una cuadrícula, como un tablero de ajedrez.
 
+## Las casillas de "¿Dónde tienes tu dinero?"
+
+El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en el siguiente pedido, después de Registrar.
+
+| Lugar | Fondo de la casilla | Nombre | Logo |
+|---|---|---|---|
+| Nequi | #3A1040 a #1F0020 | blanco | en su cuadro blanco |
+| Daviplata | rojo #F5001A, con las puntas rosadas de su logo | blanco | solo el dibujo, en blanco |
+| Bancolombia | #FFE23D a #FFD400 | oscuro | en su cuadro blanco |
+| Davivienda | #D8101B a #880412 | blanco | solo el dibujo, en blanco |
+| Efectivo | #1BA852 a #159447 | blanco | solo el dibujo, en blanco |
+| Otro lugar | el tono neutro de hoy | el de siempre | el + |
+
+- **Tamaño:** el logo mide 100 al empezar (80 en 320 px) y 60 después de escoger el primero. Las casillas no crecen.
+- **Para que el nombre se lea,** el fondo de Daviplata y el de Efectivo se oscurecen hacia abajo, hasta un 24 %. En claro y en oscuro son iguales.
+- **Los archivos** ya están en `assets/svg/logos/bancos/`: sin su fondo, sirven a cualquier tamaño.
+- **Solo en esta pantalla** (propuesta de Claude). Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y con el color de la sección.
+
 ## Valores
 
 - **Letra:** Onest, una sola, de 400 a 800. Licencia abierta (OFL). La del lienzo pesa 19 KB y le falta el signo €.
