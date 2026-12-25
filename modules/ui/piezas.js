@@ -21,6 +21,9 @@ export function sincronizarPiezas(raiz = document, state = S) {
   for (const el of raiz.querySelectorAll('[data-pieza]')) {
     el.hidden = !seMuestra(el.dataset.pieza, state);
   }
+  // Con su nombre debajo, la moneda de la barra se achica (`aspecto.css`). Va
+  // como clase y no con `body:has(...)`: ver PERF.20 en scripts/perf/BASELINE.md.
+  document.body.classList.toggle('con-nombre-registrar', seMuestra('nombre-registrar', state));
 }
 
 /** Engancha la sincronización al render global y al cambio de nivel. */

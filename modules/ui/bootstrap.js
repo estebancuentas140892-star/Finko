@@ -7,7 +7,8 @@
  * 1c. capturarEnlaceDeAcceso() - guarda la sesión que trae el enlace del correo de
  *                          la nube (NUBE.1) y limpia el hash antes del router.
  * 2. initAcciones()    - registra delegación data-action en document.
- * 3. initShell()     - aplica tema guardado.
+ * 3. aplicarDetalle() - en un equipo limitado, el diseño sencillo (ADR 313).
+ *    initShell()     - aplica tema guardado.
  * 3b. initBloqueGastos() e initBloqueAhorro() - inyectan la franja de lentes
  *                          del bloque Gastos y la fila de chips del bloque
  *                          Ahorro, que markActiveNav necesita en el DOM desde
@@ -33,6 +34,7 @@
 import { loadData, initFlushOnHide } from '../core/storage.js';
 import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
+import { aplicarDetalle } from '../infra/equipo.js';
 import { initShell, markActiveNav, initSidebarCollapse } from './shell.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
@@ -143,6 +145,7 @@ const _indicadoresAlDia = () => actualizarIndicadores().then(() => EventBus.emit
 setTimeout(_indicadoresAlDia, 0);
 window.addEventListener('online', _indicadoresAlDia);
 
+aplicarDetalle();
 initShell();
 initSidebarCollapse();
 // La franja de lentes del bloque Gastos (ADR 069) se inyecta ANTES del
