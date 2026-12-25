@@ -23,11 +23,12 @@
  * categoría de gasto fijo y cuál es la que un registro guardó en `marcaId`.
  * Leen el catálogo con la forma de dos niveles del ADR 064.
  *
- * Capa infra: importa de core y de su hermana `taxonomia.js`. Sin DOM, sin estado.
+ * Capa infra: importa de core y de sus hermanas `taxonomia.js` y `tonos.js`. Sin DOM, sin estado.
  */
 
 import { MARCAS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
 import { hijosDeCategoria, hijoPorId } from './taxonomia.js';
+import { tonosDeMarca } from './tonos.js';
 
 /**
  * Normaliza un texto libre para el match por alias: minúsculas, sin tildes
@@ -170,12 +171,15 @@ export function marcaEnCategoriaAgenda(id, categoria) {
 /** El fondo de una marca, para CSS: su degradado si lo tiene, o su color. */
 export const fondoDeMarca = (marca) => (marca?.fondo ? `linear-gradient(${marca.fondo}) border-box` : marca?.color ?? '#6B7280');
 
-/** Un fondo casi blanco se pierde en el tema claro, y uno casi negro, en el oscuro: llevan un borde fino. */
-const _canales = color => [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
-const _BORDE = [
-  [' bank-avatar--claro', color => Math.min(..._canales(color)) >= 0xf0],
-  [' bank-avatar--oscuro', color => Math.max(..._canales(color)) <= 0x40],
-];
+/** Los tonos de cada color, para CSS. Se calculan una vez: en una lista se repiten. */
+const _TONOS = new Map();
+function _tonos(color) {
+  if (!_TONOS.has(color)) {
+    const t = tonosDeMarca(color);
+    _TONOS.set(color, `--marca-color:${t.color};--marca-luz:${t.luz};--marca-base:${t.base};--marca-hondo:${t.hondo}`);
+  }
+  return _TONOS.get(color);
+}
 
 /**
  * Cuánto se achica cada logo en el teléfono para que todos ocupen lo mismo (ADR 311):
@@ -183,10 +187,10 @@ const _BORDE = [
  * de 13 de alto. Lo que no está acá va en 0,79, la de un logo cuadrado.
  */
 const _ESCALA = {
-  'b-applemusic': 0.7, 'b-netflix': 0.74, 'b-banco-occidente': 0.74, 'b-mcafee': 0.76, 'b-platzi': 0.77,
-  'b-movistar': 0.82, 'b-deezer': 0.82, 'b-crunchyroll': 0.82, 'b-amazonmusic': 0.82, 'b-directv': 0.84, 'b-bancolombia': 0.84,
+  'b-applemusic': 0.7, 'b-netflix': 0.74, 'b-banco-occidente': 0.74, 'b-platzi': 0.77,
+  'b-movistar': 0.82, 'b-deezer': 0.82, 'b-crunchyroll': 0.82, 'b-amazonmusic': 0.82, 'b-bancolombia': 0.84,
   'b-disneyplus': 0.85, 'b-winfutbol': 0.87, 'b-bbva': 0.87, 'b-claro': 0.87, 'b-movilexito': 0.87, 'b-starlink': 0.87, 'b-uber': 0.87,
-  'b-epm': 0.87, 'b-appletv': 0.87, 'b-nubank': 0.87, 'b-vix': 0.87, 'b-duolingo': 0.87, 'b-icloud': 0.91, 'b-lulo-bank': 0.92,
+  'b-epm': 0.87, 'b-appletv': 0.87, 'b-nubank': 0.87, 'b-vix': 0.87, 'b-duolingo': 1, 'b-icloud': 0.91, 'b-lulo-bank': 0.92,
   'b-microsoft365': 0.93, 'b-youtube': 0.97,
 };
 
@@ -225,8 +229,8 @@ export function tejaMarca(marca) {
     ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"${medida ? ` style="${medida}"` : ''}><use href="#${marca.simbolo}"/></svg>`
     : (marca?.iniciales ?? '?');
 
-  const borde = _BORDE.find(([, hay]) => hay(color))?.[0] ?? '';
-  return `<span class="bank-avatar${borde}"
-               style="background:${fondoDeMarca(marca)};color:${texto}"
+  // Un cuadro blanco lleva un borde fino: si no, se pierde en el tema claro.
+  return `<span class="bank-avatar${color.toLowerCase() === '#ffffff' ? ' bank-avatar--claro' : ''}"
+               style="background:${fondoDeMarca(marca)};color:${texto};${_tonos(color)}"
                aria-hidden="true">${contenido}</span>`;
 }

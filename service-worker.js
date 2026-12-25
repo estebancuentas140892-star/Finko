@@ -95,6 +95,7 @@ const CORE_ASSETS = [
   './modules/infra/crud.js',
   './modules/infra/adjuntos.js',
   './modules/infra/taxonomia.js',
+  './modules/infra/tonos.js',
   './modules/infra/cuenta-helper.js',
   './modules/infra/pago-compromiso.js',
   './modules/infra/interes-deuda.js',

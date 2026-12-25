@@ -21,20 +21,28 @@ El dibujo cabe en un cuadro de 12,6 por lado dentro de los 24 de su cuadro, sin 
 
 ### D2. El cuadro tiene luz
 
-- El color de la marca va de claro (arriba a la izquierda) a oscuro (abajo a la derecha), con un borde fino que brilla. Es igual en los dos temas.
-- Uno blanco se queda blanco, con un borde suave. Uno casi negro se aclara un poco en el medio, para que no se pierda en el tema oscuro.
-- Lo blanco del dibujo lleva el plateado de la barra. **La forma y los demás colores de la marca no cambian.**
+- Dos luces arriba, más color a la derecha y sombra abajo, con un borde fino que brilla. Igual en los dos temas.
+- Cada marca usa cuatro tonos: su **color**, la **luz**, el **fondo** y la **sombra**. No se anotan: `tonosDeMarca()` (`infra/tonos.js`) los saca de su color, así una marca nueva los tiene sin hacer nada. Un amarillo oscuro se vería verde, y por eso gira hacia el naranja.
+- Uno blanco se queda blanco, con un borde suave. Uno negro lleva las luces de un gris muy oscuro.
+- Lo blanco del dibujo lleva el plateado de la barra, sin sombra propia. **La forma y los demás colores de la marca no cambian.**
 - Sin logo, van las iniciales sobre el mismo cuadro.
 
 ### D3. El archivo trae solo el dibujo
 
-Salió el rectángulo de fondo de 22 logos: repetía el `color` del catálogo y tapaba la luz. El de Disney+, que era un degradado, pasó a su `fondo`.
+Salió el rectángulo de fondo de 22 logos: repetía el `color` del catálogo y tapaba la luz. El de Disney+, que era un degradado, también: su luz ya la pone el cuadro.
+
+Tres dibujos cambiaron: **McAfee**, blanco sobre su rojo; **DirecTV**, el que entregó el usuario, sobre su azul; y **Duolingo**, también del usuario, que llena el cuadro completo.
 
 ### D4. Dónde vale
 
 En todos los logos de empresas y bancos del teléfono: Inicio, Gastos, Movimientos, Mis cuentas y Registrar. No cambian las casillas de "¿Dónde tienes tu dinero?", donde el logo va suelto sobre su color, ni el perfil de niño.
 
-En una lista el cuadro es pequeño: lleva la mitad de la sombra, y su dibujo ninguna, para que treinta renglones bajen igual de rápido en un Android económico.
+En una lista el cuadro es pequeño y lleva la mitad de la sombra. Un celular limitado (`data-detalle="sencillo"`, ADR 313) lleva la versión sencilla: un solo degradado, sin sombra ni brillo.
+
+### D5. Lo que se apartó del dibujo
+
+- Spotify, Bancolombia y las demás marcas claras sin logo conservan su letra oscura: en blanco no se leería.
+- Los tonos calculados se alejan máximo 11 de 255 de los dibujados. A la vista son iguales.
 
 ## Alternativas rechazadas
 
@@ -42,8 +50,10 @@ En una lista el cuadro es pequeño: lleva la mitad de la sombra, y su dibujo nin
 |---|---|
 | Un solo tamaño para todos | los anchos, como Uber o Claro, quedaban más pequeños que los cuadrados |
 | Cambiar la medida en cada archivo | cambiaba también el computador y las casillas del primer uso, donde el logo va en grande |
+| Anotar los cuatro tonos de cada marca | son 53 marcas y 212 colores que se pueden equivocar, y una marca nueva se quedaría sin luz |
+| Un solo degradado de lado a lado, con sombra en el dibujo | se probó primero; se veía plano al lado de los sellos |
 | Pintar los logos de un solo color, como los sellos | la gente reconoce una marca por su color |
 
 ## Cómo se verifica
 
-`tests/unit/marcas.test.js`: ningún dibujo trae fondo, cada logo lleva su medida, y uno blanco o casi negro, su propia luz. A la vista: Inicio, Fijos y Mis cuentas, en claro y en oscuro.
+`tests/unit/marcas.test.js`: ningún dibujo trae fondo, cada logo lleva su medida y sus tonos. `tests/unit/tonos.test.js`: los tonos calculados contra los aprobados. A la vista: Inicio, Fijos y Mis cuentas, en claro y en oscuro.

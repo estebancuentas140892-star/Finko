@@ -432,7 +432,7 @@ export const MARCAS = [
   // Streaming de video
   { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix', 'netflis', 'netflics', 'neflix', 'neflis', 'nesflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
   { id: 'primevideo',   nombre: 'Prime Video',   aliases: ['prime video', 'amazon prime', 'prime', 'primevideo', 'prime de amazon', 'amazon video', 'praim'], aSolas: ['amazon'], categorias: ['streaming'], color: '#0c7aff', texto: '#ffffff', iniciales: 'PV', simbolo: 'b-primevideo' },
-  { id: 'disneyplus',   nombre: 'Disney+',       aliases: ['disney', 'disnei', 'dysney', 'disni'],                                categorias: ['streaming'], color: '#0f5a69', texto: '#ffffff', fondo: '180deg, #0a3a4f, #0f5a69 37%, #34aab0', iniciales: 'D+', simbolo: 'b-disneyplus' },
+  { id: 'disneyplus',   nombre: 'Disney+',       aliases: ['disney', 'disnei', 'dysney', 'disni'],                                categorias: ['streaming'], color: '#0f5a69', texto: '#ffffff', iniciales: 'D+', simbolo: 'b-disneyplus' },
   { id: 'hbomax',       nombre: 'HBO Max',       aliases: ['hbo', 'hbomax'], aSolas: ['max'],                                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'HB', simbolo: 'b-hbomax' },
   { id: 'youtube',      nombre: 'YouTube',       aliases: ['youtube', 'you tube', 'youtub', 'yutube', 'yutub', 'yutu', 'yt'],                               categorias: ['streaming'], color: '#FF0000', texto: '#ffffff', iniciales: 'YT', simbolo: 'b-youtube' },
   { id: 'paramountplus', nombre: 'Paramount+',   aliases: ['paramount', 'paramont', 'paramaunt'],                             categorias: ['streaming'], color: '#0064ff', texto: '#ffffff', iniciales: 'P+', simbolo: 'b-paramountplus' },
@@ -464,8 +464,8 @@ export const MARCAS = [
   // y el software que se renueva cada año (sin "microsoft": Xbox también lo es).
   { id: 'roblox',       nombre: 'Roblox',        aliases: ['roblox'],                                categorias: ['gaming'],    color: '#1B1B1B', texto: '#ffffff', iniciales: 'RB' },
   { id: 'microsoft365', nombre: 'Microsoft 365', aliases: ['microsoft 365', 'office 365', 'microsoft office'], aSolas: ['office'], categorias: ['software'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'M3', simbolo: 'b-microsoft365' },
-  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee', 'macafee', 'mc afee'],                                categorias: ['software'],  color: '#ffffff', texto: '#bf2528', iniciales: 'MC', simbolo: 'b-mcafee' },
-  { id: 'duolingo',     nombre: 'Duolingo',      aliases: ['duolingo', 'dualingo'],                              categorias: ['educacion'], color: '#58CC02', texto: '#ffffff', iniciales: 'DU', simbolo: 'b-duolingo' },
+  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee', 'macafee', 'mc afee'],                                categorias: ['software'],  color: '#d9140e', texto: '#ffffff', iniciales: 'MC', simbolo: 'b-mcafee' },
+  { id: 'duolingo',     nombre: 'Duolingo',      aliases: ['duolingo', 'dualingo'],                              categorias: ['educacion'], color: '#50c800', texto: '#1a1a1a', iniciales: 'DU', simbolo: 'b-duolingo' },
   { id: 'platzi',       nombre: 'Platzi',        aliases: ['platzi'],                                categorias: ['educacion'], color: '#121F3D', texto: '#98CA3F', iniciales: 'PL', simbolo: 'b-platzi' },
   // GF.1 (ADR 167 D5): las empresas colombianas de los gastos fijos. Las que
   // no tienen `simbolo` van con iniciales hasta tener su archivo (regla de
@@ -502,7 +502,7 @@ export const MARCAS = [
   // MK.3a (ADR 172 D5): plataformas de inversión, para "¿Dónde la tienes?" (MK.3b).
   { id: 'trii',         nombre: 'trii',          aliases: ['trii'],                                  categorias: ['inversion'], color: '#5B2DE1', texto: '#ffffff', iniciales: 'TR' },
   { id: 'wenia',        nombre: 'Wenia',         aliases: ['wenia'],                                 categorias: ['inversion'], color: '#000000', texto: '#FDDA24', iniciales: 'WE' },
-  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv', 'directv go', 'dgo'],                  categorias: ['tv'],        color: '#ffffff', texto: '#005f99', iniciales: 'DT', simbolo: 'b-directv' },
+  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv', 'directv go', 'dgo'],                  categorias: ['tv'],        color: '#031742', texto: '#ffffff', iniciales: 'DT', simbolo: 'b-directv' },
   { id: 'starlink',     nombre: 'Starlink',      aliases: ['starlink', 'star link', 'estarlink'],                              categorias: ['internet'],  color: '#000000', texto: '#ffffff', iniciales: 'SL', simbolo: 'b-starlink' },
   // Streaming de fútbol colombiano
   { id: 'winfutbol',    nombre: 'Win+ Fútbol',   aliases: ['win futbol', 'win sports', 'winplay', 'win play', 'win', 'win mas', 'win plus', 'win mas futbol', 'win plus futbol', 'win sport', 'winsports', 'winmas'], categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'W+', simbolo: 'b-winfutbol' },

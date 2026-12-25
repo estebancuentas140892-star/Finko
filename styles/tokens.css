@@ -443,17 +443,9 @@
   --fk-ini-semana-boton: #6e3e14;
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
   /* El cuadro de una marca (ADR 311): luz arriba, sombra abajo y un borde con brillo. */
-  --fk-logo-luz: rgba(255, 255, 255, 0.26);
-  --fk-logo-medio: transparent;
-  --fk-logo-oscuro: rgba(255, 255, 255, 0.08);  /* el medio de uno casi negro, para que no se pierda */
-  --fk-logo-hondo: rgba(0, 0, 0, 0.42);
-  --fk-logo-gris: #dbe3de;                      /* la sombra de uno blanco */
-  --fk-logo-brillo: rgba(255, 255, 255, 0.25);
-  --fk-logo-filo: rgba(255, 255, 255, 0.45);
-  --fk-logo-borde: rgba(255, 255, 255, 0.14);
-  --fk-logo-pie: rgba(0, 0, 0, 0.2);
+  --fk-logo-filo: rgba(255, 255, 255, 0.35);
+  --fk-logo-borde: rgba(255, 255, 255, 0.12);
   --fk-logo-claro: rgba(22, 66, 58, 0.17);      /* el borde de uno blanco */
-  --fk-logo-relieve: rgba(0, 0, 0, 0.33);
   --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */

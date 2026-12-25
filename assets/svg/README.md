@@ -229,7 +229,8 @@ puerta como trazo desnudo, ventana como chispa.
   `_ESCALA` (`modules/infra/marcas.js`): la menor entre 12,6 / √(ancho x alto),
   17,4 / ancho y 13 / alto. Si el dibujo pesa más de un lado, se corre con `_CORRIDO`:
   el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al
-  mismo lado y se alejan más de 0,6 y de 0,5, sobre 24.
+  mismo lado y se alejan más de 0,6 y de 0,5, sobre 24. Los tonos del cuadro salen solos
+  del `color` del catálogo (`infra/tonos.js`).
 
 ### 6b. Logos a color (`data-fullcolor="true"`, excepción al monocromo)
 
@@ -240,8 +241,8 @@ catálogo se pinta del color del propio fondo del logo. Reglas duras:
 
 - **El archivo va sin fondo** (ADR 304 D5 y 311 D3). El fondo es lo que solo
   rellena (un cuadrado o un círculo detrás del logo, liso o con degradado): su
-  color va en `color` y, si es un degradado, en `fondo`, en `MARCAS` o
-  `BANCOS_CO`. El logo es lo que identifica la marca (letras, isotipo, curvas) y
+  color va en `color`, en `MARCAS` o `BANCOS_CO`; el degradado de las casillas del
+  primer uso, en `fondo`. Solo Duolingo llena el cuadro: su dibujo es la cara completa. El logo es lo que identifica la marca (letras, isotipo, curvas) y
   sigue la medida de arriba. Así la teja toma cualquier forma, le puede dar luz
   y la marca se puede usar en grande.
 - **Fidelidad absoluta al original,** en el archivo: cero contornos, bordes, sombras, brillos,
