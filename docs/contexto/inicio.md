@@ -146,6 +146,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-24 ASP.2 (ADR 301): la portada lleva lo que falta, lo urgente en su tarjeta y la llegada a toda la pantalla.
 - 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D5): "Qué bueno verte" gana a los primeros pasos (`#sec-dash[data-llegada]`).
 - 2026-12-22 INI.11 ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)): "Por resolver" reemplaza la lista del mes y la hamaca.

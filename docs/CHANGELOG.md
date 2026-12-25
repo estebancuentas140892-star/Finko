@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.2, el estilo nuevo en el teléfono · 2026-12-24
+
+SW v1080. [ADR 301](DECISIONS/301-el-estilo-nuevo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Una sola letra (Onest), tarjetas blancas con sombra, botones redondos y la barra de abajo que flota, en todo el teléfono. Los íconos de Finko van sobre un degradado del color de su sección.
+- Inicio: "Te faltan" sube a la portada, lo más urgente va en su propia tarjeta con el único botón lleno, y Calendario es el último renglón de "Por resolver".
+- Cada dato va en su línea, también en los avisos de pagar, guardar y anotar.
+- Las esquinas dependen del lugar: las fichas juntas forman una sola figura, y los íconos de una lista cambian de forma según cuántos hay. Quien agregue una lista pone la clase en el contenedor, no en cada ficha.
+- Primer uso: los lugares y las tarjetas de llegada llenan la pantalla. El monto que se escribe ya no queda tapado al aparecer "Suman".
+- Un selector que termina en `*` o `:not(…)` se compara con toda la página: costó un 35 % más de estilo hasta quitarlo.
+
 ### fix(analisis): la salud de tu dinero ya no salta al empezar el mes · 2026-12-24
 
 Cierra BUG-044. SW v1079. [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md), ficha [analisis](contexto/analisis.md).

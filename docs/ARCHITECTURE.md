@@ -350,7 +350,7 @@ Lenguaje de iconografía **propio**, "Finko Icons v2: trazo cálido con chispa" 
 
 ### 8.2 Tipografía
 
-En el teléfono, **Onest** (`onest-variable.woff2`, `--fk-font-telefono`, ADR 301). En el computador y el perfil niño, **Inter** y Plus Jakarta Sans. Todas self-hosted en `assets/fonts/`. Los montos usan `font-variant-numeric: tabular-nums` con la misma letra, no una fuente monoespaciada aparte. Detalle completo en [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+En el teléfono, **Onest** (`--fk-font-telefono`, ADR 301); en el computador y el perfil niño, **Inter** y Plus Jakarta Sans. Self-hosted en `assets/fonts/`. Los montos usan `font-variant-numeric: tabular-nums` con la misma letra. Detalle en [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ---
 

@@ -3,13 +3,13 @@
 **Estado:** Aceptada y programada en la rama de ASP.2. Rige en la app cuando el usuario apruebe publicarla.
 **Fecha:** 2026-12-24
 **Autores:** Esteban (aprobó el estilo y pidió programarlo), con los lienzos de Claude Design. Claude Opus 5.6 (implementación).
-**Relación:** en el teléfono **cambia** la letra del [127](127-identidad-bosque-y-sol.md); las formas, los botones y la barra del [285](285-el-aspecto-del-telefono.md); los tonos del [272](272-un-color-para-cada-parte.md); el orden de "Por resolver" y el saldo proyectado del [284](284-los-avisos-viven-en-inicio.md) (D5); los textos por nivel del [286](286-finko-te-aconseja-en-inicio.md) (D6), y el lugar de "Te faltan" y Calendario del [287](287-inicio-es-un-cartel.md) (D3). **Conserva** todas las cuentas ([270](270-inicio-por-niveles-en-el-telefono.md), [302](302-lo-que-falta-cuenta-lo-que-llega-antes.md)), el orden y los umbrales de los consejos (286), el computador y el perfil niño.
+**Relación:** en el teléfono **cambia** la letra del [127](127-identidad-bosque-y-sol.md); las formas, los botones y la barra del [285](285-el-aspecto-del-telefono.md); los tonos del [272](272-un-color-para-cada-parte.md); el orden de "Por resolver" y el saldo proyectado del [284](284-los-avisos-viven-en-inicio.md) (D5); los textos por nivel del [286](286-finko-te-aconseja-en-inicio.md) (D6), el lugar de "Te faltan" y Calendario del [287](287-inicio-es-un-cartel.md) (D3), y el dibujo del primer uso del [271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md). **Conserva** todas las cuentas ([270](270-inicio-por-niveles-en-el-telefono.md), [302](302-lo-que-falta-cuenta-lo-que-llega-antes.md)), el orden y los umbrales de los consejos (286), el computador y el perfil niño.
 
 ---
 
 ## Contexto
 
-El usuario aprobó el 2026-12-24 un estilo para todo Finko ([qué se aprobó](../relevo/tres-disenos.md), [cómo se ve](../relevo/estilo/README.md)). Claude Design dejó en ese estilo la base común (Sistema Finko) e Inicio. Las demás ventanas esperan su dibujo.
+El usuario aprobó el 2026-12-24 un estilo para todo Finko ([qué se aprobó](../relevo/tres-disenos.md), [cómo se ve](../relevo/estilo/README.md)). Claude Design dejó en ese estilo la base común (Sistema Finko), Inicio y Primera impresión. Las demás ventanas esperan su dibujo.
 
 ## Decisión
 
@@ -30,10 +30,12 @@ Regla del usuario (2026-12-24): si todas las puntas miran al mismo lado, pierde 
 - **Una sola, o una tarjeta con varios renglones:** toda redonda. **Las sueltas de distinto ancho,** también.
 - **La que ya tiene su valor y trae opciones debajo,** como Nequi en el primer uso: redonda arriba y en punta abajo.
 - **Una barra partida:** redonda en los extremos y en punta donde se parte.
-- **Los íconos de una lista se turnan:** uno con la forma del logo y el siguiente en espejo. Se voltea el cuadro de color, nunca el dibujo. Los logos de empresas llevan las cuatro esquinas iguales y no cuentan.
+- **Los íconos de una lista también son una figura,** según cuántos hay. El primero lleva la forma del logo y el último, su espejo. Con tres, el del centro es una hoja de lado. Con cuatro, los dos del medio son gotas con la punta hacia el de arriba y hacia el de abajo. Con cinco o más, entre las dos gotas van cuadros de cuatro esquinas iguales. Las medidas: [`estilo/`](../relevo/estilo/README.md).
+- **Uno solo** va redondo hacia la tarjeta, y debajo del último queda el mismo espacio que a su izquierda: ninguna punta queda contra una esquina redonda.
+- Se voltea el cuadro de color, nunca el dibujo. Los logos de empresas llevan las cuatro esquinas iguales y no cuentan. En una cuadrícula, los íconos van como un tablero de ajedrez.
 - Los botones siguen redondos.
 
-**Cómo se dice en el código:** el contenedor lleva `juntas` (una debajo de otra), `juntas-en-dos` (dos columnas) o `alternan` (una lista sin fichas). La cuenta está en un solo sitio, la sección 1b de `aspecto.css`, y ninguna ficha escribe su propia medida.
+**Cómo se dice en el código:** el contenedor lleva `juntas` (una debajo de otra), `juntas-en-dos` (dos columnas), `alternan` (una lista sin fichas) o `alternan-sueltos` (varias en un renglón, cada una de su ancho). La cuenta está en un solo sitio, la sección 1b de `aspecto.css`, y ninguna ficha escribe su propia medida.
 
 ### D3. Lo que acompaña al dinero va con el dinero
 
@@ -55,6 +57,13 @@ Regla del usuario: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.00
 
 Lo que sale después de "Ya la pagué" es una tarjeta: qué se pagó, cómo quedó cada cosa y "Deshacer". Es la misma en toda la app.
 
+### D8. El primer uso llena la pantalla
+
+- **El nombre y la cifra van sobre la portada,** que toma el espacio que sobre. No quedan huecos abajo.
+- **"¿Dónde tienes tu dinero?":** dos columnas en todos los teléfonos, con el logo arriba. Al empezar llenan la pantalla; después de escoger la primera, se achican.
+- **La llegada a Inicio** es una sola tarjeta a todo el alto, con Tino y un botón: durazno si hay dinero, verde si las cuentas están en cero.
+- **El monto que se escribe siempre se ve,** con su pregunta, también cuando aparece "Suman".
+
 ## Lo que se apartó del lienzo
 
 | En el lienzo | En la app | Por qué |
@@ -67,8 +76,9 @@ Lo que sale después de "Ya la pagué" es una tarjeta: qué se pagó, cómo qued
 
 ## Lo que falta
 
-- **Las ventanas sin dibujo:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes tienen la base, no una forma nueva.
+- **Las ventanas sin dibujo:** Registrar y Gastos conservan su orden de antes. Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes tienen la base, no una forma nueva.
 - **Tres casos especiales del lienzo de Inicio:** la tarjeta "No se guardó el pago", la pregunta "¿Todavía tienes eso?" después de mucho tiempo y el primer renglón de quien empieza. Hoy siguen como estaban.
+- **Las casillas de los bancos con el color de su logo,** que el usuario escogió después: esperan su dibujo ([`estilo/`](../relevo/estilo/README.md)).
 - **Verlo en un iPhone y un Android reales.**
 
 ## Velocidad
@@ -94,10 +104,11 @@ Queda igual para quien la usa: lo que sube son unas centésimas. Las esquinas qu
 |---|---|
 | Publicar Inicio nuevo y dejar el resto con la letra y las tarjetas de antes | Se ven dos aplicaciones distintas al cambiar de sección |
 | Inventar la forma nueva de las ventanas que no tienen dibujo | El dibujo lo hace Claude Design y lo aprueba el usuario |
+| Íconos que solo se turnan, uno derecho y otro en espejo | Con un número impar, el último quedaba con la punta contra la esquina redonda de la tarjeta |
 | Una segunda letra para las cifras | Dos estilos en la misma línea y otra letra que descargar |
 
 ## Consecuencias
 
-- Todo vive en `styles/aspecto.css`, solo bajo 1024 px y fuera del perfil niño: el computador y el niño se compararon imagen por imagen y no cambian. Los colores, en `tokens.css` y `themes.css`.
+- Todo vive en `styles/aspecto.css`, solo bajo 1024 px y fuera del perfil niño: el computador y el niño se compararon imagen por imagen y no cambian, salvo las tarjetas del primer uso en el computador, que cambian el borde por una sombra. Los colores, en `tokens.css` y `themes.css`.
 - Un texto de dos datos se escribe con `htmlEnLineas()`; un aviso los recibe como lista en `detalle`.
 - Un renglón nuevo de Inicio usa `.ini-renglones` con `.ini-icono` y su `data-parte`.

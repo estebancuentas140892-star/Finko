@@ -50,11 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El estilo nuevo, en la app (ASP.2, ADR 301)
-- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 6:15 p. m.
-- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo: reciben la base, no una forma nueva.
-- **Ya funciona:** la base en todo el teléfono, en claro y oscuro, e Inicio completo en los tres niveles, con cada dato en su línea, también en los avisos de pagar y guardar. Pruebas rápidas en verde.
-- **Siguiente paso:** pasar y poner al día las pruebas del navegador (`pnpm run test:e2e`), medir la velocidad (`scripts/perf/fluidez.js`) y escribir el ADR 301.
-- **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
+- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 8:00 p. m. SW v1080.
+- **Qué es:** el [estilo aprobado](relevo/estilo/README.md) en el teléfono: la base, Inicio y Primera impresión. Las demás ventanas reciben la base y esperan su dibujo.
+- **Ya funciona:** todo lo anterior, en los tres niveles, en claro y oscuro ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)).
+- **Siguiente paso:** Esteban lo ve y decide si se publica. Al unir: borrar este bloque y, en la sección 4, la línea del estilo nuevo.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
