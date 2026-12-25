@@ -34,6 +34,7 @@ import { FORMULARIOS, claseDe } from './mano-tipos.js';
  * @property {string} fecha
  * @property {string|null} [cuentaId]   '' es una que no está en Finko.
  * @property {string|null} [destinoId]  A dónde llega (Entre cuentas).
+ * @property {boolean} [retiro]   Lo sacó en efectivo: con eso se sabe de dónde salió y a dónde llega.
  * @property {string|null} [categoria]
  * @property {string} [id]        La deuda, el fijo, la meta, la reserva o el préstamo que ya existe.
  * @property {string|null} [hasta] Para cuándo: el último día del mes elegido.
@@ -448,7 +449,7 @@ export function deLaAnotacion(a) {
   const limpio = {
     tipo: a.personaId ? 'me-pagaron' : a.tipo, monto: a.monto > 0 ? a.monto : null, nombre: a.nombre ?? '', categoria: a.categoria ?? null, cuentaId: a.cuentaId ?? undefined,
     destinoId: a.destinoId, cuotas: a.cuotas ?? undefined, cuota: a.cuota ?? undefined, diaPago: a.diaPago ?? undefined, frecuencia: a.frecuencia ?? undefined, yaPago: a.yaPago ?? undefined, id: a.deudaId ?? a.personaId ?? a.fijoId ?? undefined,
-    ...(['abono', 'pago-fijo'].includes(a.tipo) && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}),
+    ...(['abono', 'pago-fijo'].includes(a.tipo) && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}), ...(a.retiro ? { retiro: true } : {}),
     ...(paraCuando ? { hasta: a.fecha ?? null } : { fecha: a.fecha ?? undefined }), ...(a.bancoNuevo && a.tipo === 'ingreso' ? { bancoNuevo: a.bancoNuevo } : {}),
     ...(a.moneda ? { moneda: a.moneda, montoOriginal: a.montoOriginal, pesosDichos: a.monto > 0 && !a.enMoneda?.estimado } : {}),
     ...(a.categoria ? { categoriaDicha: true } : {}), ...(a.frecuencia ? { repiteDicho: true } : {}),

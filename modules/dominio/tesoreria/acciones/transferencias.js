@@ -16,7 +16,7 @@ import { guardar, editar } from '../../../infra/crud.js';
 import { registrarAccion } from '../../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../../ui/modales.js';
 import { confirmar } from '../../../ui/confirm.js';
-import { mensajeSinSaldo } from '../../../infra/cuenta-helper.js';
+import { mensajeSinSaldo, resolverCuenta } from '../../../infra/cuenta-helper.js';
 import { deshacerConConfirmacion } from '../../../ui/deshacer-movimiento.js';
 import { updSaldo } from '../../../infra/render.js';
 import { announce } from '../../../infra/a11y.js';
@@ -30,6 +30,7 @@ import {
   normalizarTransferencia,
   calcularTransferencia,
   notaTransferencia,
+  cuentasDeRetiro,
   cuentaEfectivoNueva,
   EFECTIVO_NUEVO,
 } from '../logic/transferencias.js';
@@ -142,6 +143,8 @@ function _esRetiro() {
 
 /** Abre "Retirar efectivo" (MC.20a, ADR 171 D3): la misma hoja, otro formulario. */
 function _abrirRetiro(el) {
+  // Quien solo tiene Efectivo primero agrega de dónde salió.
+  if (!cuentasDeRetiro(S.cuentas ?? []).origenes.length) { resolverCuenta([], 'anotar el retiro'); return; }
   _abrirTransferencia({ retiro: true, desde: el?.dataset });
 }
 
@@ -156,8 +159,8 @@ function _marcarCuenta(form, nombre, id) {
 /**
  * Abre el modal de transferencia en modo creación; con `retiro`, el de
  * "Retirar efectivo" (MC.20a). LEC.7: el cambio de un recibo la abre con
- * `desde` (los `data-*` del botón): `monto`, `origenId`, `destinoId`, `nota`
- * e `intro`.
+ * `desde` (los `data-*` del botón): `monto`, `fecha`, `origenId`, `destinoId`,
+ * `nota` e `intro`.
  * @param {{ retiro?: boolean, desde?: DOMStringMap|null }} [opciones]
  */
 function _abrirTransferencia({ retiro = false, desde = null } = {}) {
@@ -171,9 +174,9 @@ function _abrirTransferencia({ retiro = false, desde = null } = {}) {
     const form = body.querySelector('#form-transferencia');
     if (form) {
       // La fecha por defecto es hoy (se puede cambiar), mismo patrón que el
-      // ingreso puntual.
+      // ingreso puntual. Un mensaje del banco trae la suya.
       const inputFecha = form.querySelector('[name="fecha"]');
-      if (inputFecha) inputFecha.value = hoy();
+      if (inputFecha) inputFecha.value = desde?.fecha ?? hoy();
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         _guardarTransferencia();

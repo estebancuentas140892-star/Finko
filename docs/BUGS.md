@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (seis abiertos: tres de anotar, dos de Inversión y uno del plan de deudas).
+> Revisado: 2026-12-24 (siete abiertos: tres de anotar, dos de Inversión, uno del plan de deudas y uno de Distribuir).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-062`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-064`.
 
 ---
 
@@ -59,16 +59,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `fechaVencimientoInversion()`
 - Líneas    : 591
 - Secciones : Inversión, Inicio, Calendario
-
-### BUG-051 - Retirar del cajero suma a otra cuenta, y Distribuir ignora la cuenta de un fijo
-- Estado    : pendiente
-- Prioridad : media
-- Problema  : "retiré 200 mil del cajero de Bancolombia" llega a Nequi, no a Efectivo. Y Distribuir paga un fijo desde la cuenta del ingreso aunque el fijo tenga otra elegida.
-- Causa     : el formulario no recibe `retiro` y toma la primera cuenta distinta; `distribucion.js` no lee `cuentaPagoId`.
-- Archivo   : `modules/ui/mano.js`, `modules/ui/mano-datos.js`, `modules/dominio/tesoreria/acciones/distribucion.js`
-- Función   : `_completar()`, `deLaAnotacion()`
-- Líneas    : 89-91, 366-376
-- Secciones : Anotar, Mis cuentas, Fijos
 
 ### BUG-052 - El plan de deudas cree que la cuota de la tarjeta sube para siempre
 - Estado    : pendiente
@@ -98,3 +88,23 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `apartadoDelDictado()`, `categoria` de la deuda
 - Líneas    : 537-539
 - Secciones : Anotar, Deudas
+
+### BUG-063 - Distribuir paga un fijo con otra cuenta
+- Estado    : pendiente. Lo decide el usuario: cambia el [ADR 018](DECISIONS/018-asistente-distribuir-ingreso.md) (R2), que saca todo de la cuenta del ingreso
+- Prioridad : media
+- Problema  : "Distribuir mi ingreso" paga los fijos marcados desde la cuenta donde llegó el sueldo, aunque el fijo se pague con otra o el banco lo descuente solo de otra. Pagarlo desde su ficha sí usa la suya.
+- Causa     : el ADR 018 es anterior a la cuenta de cada fijo (ADR 277): `_aplicarNecesidad()` no lee `cuentaPagoId` ni `cuentaDebitoId`.
+- Archivo   : `modules/dominio/tesoreria/acciones/distribucion.js`
+- Función   : `_aplicarNecesidad()`, `_confirmarDistribucion()`
+- Líneas    : 877-887, 1073
+- Secciones : Mis cuentas, Fijos. Va con el diseño nuevo de Mis cuentas, que redibuja Distribuir
+
+### BUG-064 - "Saqué 100 mil del fondo" se entiende como un retiro del cajero
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : esa frase propone pasar el dinero de una cuenta a Efectivo, y el fondo queda igual. Lo mismo con una meta o una inversión.
+- Causa     : `_RETIRO` calza con "saqué" sin mirar de dónde; "Sacar" del fondo solo existe llenándolo a mano (`fondo-sacar`).
+- Archivo   : `modules/dominio/documentos/entender.js`
+- Función   : `otraParteDicha()`, `_datosDeOtra()`
+- Líneas    : 257-275, 303-325
+- Secciones : Anotar, Ahorro

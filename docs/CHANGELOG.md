@@ -23,6 +23,17 @@ SW v1080. [ADR 301](DECISIONS/301-el-estilo-nuevo.md), ficha [aspecto-telefono](
 - Primer uso: los lugares y las tarjetas de llegada llenan la pantalla. El monto que se escribe ya no queda tapado al aparecer "Suman".
 - Un selector que termina en `*` o `:not(…)` se compara con toda la página: costó un 35 % más de estilo hasta quitarlo.
 
+### fix(anotar): el retiro del cajero llega a Efectivo y no es un gasto · 2026-12-24
+
+Cierra BUG-051. SW v1080. Cumple el [ADR 171](DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D3 en lo que se cuenta con el +. Fichas [anotar](contexto/anotar.md) y [documentos](contexto/documentos.md).
+
+- "Retiré 200 mil del cajero" solo llegaba a Efectivo desde Inicio. En las demás secciones el formulario perdía ese dato y tomaba la primera cuenta distinta: el dinero aparecía en Nequi.
+- El mensaje del banco de un retiro ("Retiraste $200.000") quedaba como gasto: el dinero se contaba dos veces al gastar ese efectivo. En el computador abre "Retirar efectivo".
+- Un retiro nunca sale de Efectivo, aunque sea lo que más se usa. Si no se sabe de qué banco salió, se pregunta.
+- "Ayer saqué 100 mil" ya guarda la fecha de ayer; antes, la de hoy.
+- "Compraste en CC El Retiro" es una compra: el nombre del lugar no la vuelve un retiro.
+- La otra mitad del BUG-051, la cuenta de un fijo en Distribuir, queda en el BUG-063: cambiarla toca el ADR 018. Nuevo: BUG-064.
+
 ### fix(analisis): la salud de tu dinero ya no salta al empezar el mes · 2026-12-24
 
 Cierra BUG-044. SW v1079. [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md), ficha [analisis](contexto/analisis.md).
