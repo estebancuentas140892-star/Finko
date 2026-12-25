@@ -29,7 +29,7 @@
   .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
 
   /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
-  body:not(.kid):has(:is(#sec-dash, #sec-gast, #sec-compromisos, #sec-presupuesto).active) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  body:not(.kid).aviso-arriba .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
 
   /* ── UNA COSA ─────────────────────────────────────────────── */
   /* Con fecha son dos piezas: la franja que dice cuándo y, pegada, la tarjeta. */

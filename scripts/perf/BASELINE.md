@@ -461,3 +461,42 @@ Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso 
 **Cuánto comprimir** (lista para usar, otra corrida): tal cual, 1.314; sin comentarios ni espacios, 1.190; con nombres cortos además, 1.201. Los nombres cortos no abren antes y vuelven ilegible un error, así que no se usan.
 
 **En producción** (SW v1065): 931 KB el código y 194 KB los estilos, como los comprime Vercel. Abre sin red después de la primera visita.
+
+---
+
+## PERF.20 (2026-12-25): un toque en un celular limitado
+
+**Por qué.** Finko se sentía peor en un Redmi Note 11 que en un iPhone, y se temía que el diseño nuevo lo empeorara ([ADR 313](../../docs/DECISIONS/313-completo-y-sencillo.md)).
+
+**Cómo se midió.** `perf:fluidez` sobre lo publicado (`scripts/publicar.js`), CPU 6x, 3.000 gastos, 3 rondas. La causa salió de la traza con `invalidationTracking`: `BODY | Affected by :has()`, y de dejar viva una sola regla a la vez.
+
+| Interacción (ms) | INP antes | INP después | respuesta antes | respuesta después |
+|---|---|---|---|---|
+| tab Gastos | 64 | 80 | 614 | 329 |
+| tab Ahorro | 56 | 72 | 554 | 267 |
+| tab Inicio | 48 | 56 | 539 | 303 |
+| tab Gastos (otra) | 48 | 56 | 506 | 220 |
+| abrir Registrar | 656 | 232 | 634 | 216 |
+| cerrar Registrar | 184 | 136 | 175 | 120 |
+| abrir Más | 56 | 48 | 590 | 174 |
+| Más a Análisis | 48 | 56 | 623 | 318 |
+| tab Inicio (otra) | 56 | 56 | 622 | 241 |
+
+**Arranque** (ms bloqueados): 2737 antes, 1865 después.
+
+**Elementos recalculados** al cambiar de ventana (600 gastos): de 1.920 a 3.811, tres o cuatro veces por toque; después, menos de 300 una vez. Movimientos, 1.931: son sus propias filas.
+
+**Con "Quitar animaciones"** (estilo por toque, ms, 600 gastos): Gastos 1.285, Inicio 775 y Registrar 1.058. Solo con el arreglo de `:has()`, 471, 1.004 y 1.061. Con `transition: none`, 40, 58 y 118.
+
+**Cuánto pesa el diseño** (pintar la ventana, ms, sin freno y sin tarjeta gráfica, medianas de 4):
+
+| Variante | Inicio nuevo | Gastos con los logos nuevos |
+|---|---|---|
+| completo | 21,5 | 31,6 |
+| sin sombras | 21,2 | 30,9 |
+| sin degradados | 16,5 | 24,9 |
+| todo plano | 8,0 | 16,3 |
+
+Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin freno, eran unos 60 ms por toque en el hilo principal; quedó en unos 15.
+
+**El diseño sencillo** (estilo por toque, ms, CPU 6x): Gastos de 107 a 49, Inicio de 148 a 79, Registrar de 123 a 114.

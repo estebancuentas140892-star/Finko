@@ -14,15 +14,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(aspecto): ASP.8, los logos parejos y con brillo · 2026-12-25
 
-SW v1088. [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
+SW v1089. [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
 
 - Los 53 logos de empresas y bancos ocupan lo mismo y ninguno toca las esquinas.
-- Su cuadro va del color claro al oscuro de la marca, con borde brillante, y lo blanco del dibujo es plateado. Los colores de cada marca no cambian.
+- Su cuadro tiene luz y sombra del color de la marca, con borde brillante, y lo blanco del dibujo es plateado. McAfee, DirecTV y Duolingo cambian de dibujo.
 - El archivo de un logo ya no trae fondo: el color lo pone el cuadro.
 
 ### feat(gastos): DIA.2, Día a día con el estilo nuevo · 2026-12-25
 
-SW v1088. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
+SW v1089. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
 
 - Las categorías forman una sola figura: la que más lleva, a lo ancho y con cuánto queda de su límite. La que se pasó dice cuánto, en una franja ámbar.
 - La semana es una tarjeta por días. Cada gasto muestra en qué fue y, en su esquina, con qué se pagó.

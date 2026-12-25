@@ -50,7 +50,7 @@
 
 **Cambios realizados**:
 
-- 2026-12-25 (**ASP.8**, [ADR 311](../DECISIONS/311-los-logos-parejos-y-con-brillo.md)): en el teléfono, cada logo con su medida (`_ESCALA`), su cuadro con luz en cuatro tonos (`infra/tonos.js` los saca de su color; el aspecto, en `aspecto.css`) y lo blanco, plateado. Ningún archivo trae fondo. SW v1088.
+- 2026-12-25 (**ASP.8**, [ADR 311](../DECISIONS/311-los-logos-parejos-y-con-brillo.md)): en el teléfono, cada logo con su medida (`_ESCALA`), su cuadro con luz en cuatro tonos (`infra/tonos.js` los saca de su color; el aspecto, en `aspecto.css`) y lo blanco, plateado. Ningún archivo trae fondo. SW v1089.
 - 2026-12-25 (**ASP.4**, ADR 304 D5): los logos van sobre el degradado de su marca y su cuadro toma la forma de su lugar en la lista. SW v1083.
 - 2026-12-22 (**MK.6**): EPM, ETB, DirecTV, Starlink y nueve empresas más con su logo; HBO Max, el completo. SW v1052.
 - 2026-11-16 (**BR.7b**): los archivos pesan lo mismo (superficie de 16x16, tope de 20, corrección por tinta). SW v733.

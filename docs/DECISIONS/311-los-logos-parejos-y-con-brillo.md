@@ -1,6 +1,6 @@
 # ADR 311 - Los logos, parejos, centrados y con brillo
 
-**Estado:** Aceptada y aplicada (2026-12-25, SW v1088).
+**Estado:** Aceptada y aplicada (2026-12-25, SW v1089).
 **Fecha:** 2026-12-25
 **Autores:** el usuario (vio que unos logos tocaban las esquinas y otros quedaban pequeños, y aprobó el aspecto nuevo) y Claude Opus 5.6.
 **Relación:** en el teléfono **cambia** el [025](025-logotipos-de-marca-y-tejas.md) D5 (ni sombras ni brillos) y la medida de los logos de la sección 6 de [`assets/svg/README.md`](../../assets/svg/README.md). **Extiende** a todas las marcas el [304](304-la-portada-de-inicio-verde-noche.md) D5 (el archivo trae solo el dibujo; el color lo pone el cuadro). **Conserva** las formas del [301](301-el-estilo-nuevo.md). El computador no cambia.

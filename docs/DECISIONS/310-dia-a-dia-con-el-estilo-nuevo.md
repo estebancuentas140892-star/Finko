@@ -1,6 +1,6 @@
 # ADR 310 - Día a día con el estilo nuevo: una figura, tarjetas y sus sellos
 
-**Estado:** Aceptada y aplicada (2026-12-25, SW v1088).
+**Estado:** Aceptada y aplicada (2026-12-25, SW v1089).
 **Fecha:** 2026-12-25
 **Autores:** el usuario (aprobó el dibujo el 2026-12-25 y los sellos y botones ese mismo día), Claude Design (lo dibujó) y Claude Opus 5.6 (lo programó).
 **Relación:** solo en el teléfono, **cambia** el acomodo, las frases y la forma de la semana del [276](276-dia-a-dia-por-piezas.md) (D1 a D4 y D7) y saca de esta ventana "Gastos fantasma" ([182](182-gastos-cada-cosa-con-su-forma-y-su-color.md) D3). **Usa** el estilo del [301](301-el-estilo-nuevo.md) y los sellos y botones del [309](309-inicio-por-grupos.md). El computador no cambia.

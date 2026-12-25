@@ -42,6 +42,9 @@ const REDIRECTS = new Map([
 
 const DEFAULT_HASH = 'dash';
 
+/** Donde el aviso de lo recién hecho sale arriba: abajo taparía los botones. */
+const AVISO_ARRIBA = new Set(['sec-dash', 'sec-gast', 'sec-compromisos', 'sec-presupuesto']);
+
 function currentHash() {
   return location.hash.slice(1) || DEFAULT_HASH;
 }
@@ -72,6 +75,9 @@ function showSection(hash) {
     const el = document.getElementById(sectionId);
     if (el) el.classList.toggle('active', sectionId === targetId);
   }
+  // Para lo que vive fuera de las secciones (los avisos). Va como clase y no
+  // con `body:has(...)`, que recalcula la página entera (ADR 313 D1).
+  document.body.classList.toggle('aviso-arriba', AVISO_ARRIBA.has(targetId));
   return targetId;
 }
 
