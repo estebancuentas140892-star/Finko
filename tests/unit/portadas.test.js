@@ -66,13 +66,13 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const fondo of [luzDeInicio, velo(t['portada-boton'], luzDeInicio)]) expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
   });
 
-  // ADR 305: la barra de abajo va sobre el mismo verde, y su luz está del
-  // lado de Inicio.
-  it.each(['portada-inicio-luz', 'portada-inicio-1', 'portada-inicio-2'])('los nombres de la barra y el dorado se leen sobre --fk-%s', (fondo) => {
+  // ADR 307: la barra de abajo es la misma en los dos temas.
+  it.each(['barra-1', 'barra-2', 'barra-3'])('los nombres y los íconos de la barra se leen sobre --fk-%s', (fondo) => {
     for (const tinta of ['barra-tinta', 'barra-aqui']) expect(contraste(rgb(t[tinta]), rgb(t[fondo]))).toBeGreaterThanOrEqual(4.5);
+    for (const metal of ['barra-plata-1', 'barra-plata-2', 'barra-oro-1', 'barra-oro-2']) expect(contraste(rgb(t[metal]), rgb(t[fondo]))).toBeGreaterThanOrEqual(3);
   });
-  it('el signo del + se lee en su círculo', () => {
-    expect(contraste(rgb(t['portada-inicio-1']), rgb(t['barra-mas']))).toBeGreaterThanOrEqual(4.5);
+  it.each(['barra-moneda-1', 'barra-moneda-2', 'barra-moneda-3'])('el + se distingue sobre --fk-%s', (oro) => {
+    expect(contraste(rgb(t['barra-mas']), rgb(t[oro]))).toBeGreaterThanOrEqual(3);
   });
 
   it.each([

@@ -363,9 +363,23 @@
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-tinta: #ffffff;
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
-  --fk-barra-tinta: #b9d0c7;       /* la barra de abajo: lo que no está abierto */
+  --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */
+  --fk-barra-2: #143c35;
+  --fk-barra-3: #0e2c26;
+  --fk-barra-linea: #5d8a7e;       /* su borde de arriba */
+  --fk-barra-sombra: rgba(15, 48, 41, 0.12);
+  --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
-  --fk-barra-mas: #fffdf5;         /* el + */
+  --fk-barra-luz: rgba(224, 184, 80, 0.1);
+  --fk-barra-moneda-1: #ffe08a;    /* Registrar, una moneda */
+  --fk-barra-moneda-2: #f3c03c;
+  --fk-barra-moneda-3: #d79f1c;
+  --fk-barra-aro: rgba(255, 243, 196, 0.67);
+  --fk-barra-mas: #16423a;         /* su signo + */
+  --fk-barra-plata-1: #ffffff;     /* los íconos, de arriba a abajo */
+  --fk-barra-plata-2: #b9bfbc;
+  --fk-barra-oro-1: #ffdc7a;       /* el de la ventana abierta */
+  --fk-barra-oro-2: #e0a92a;
   --fk-portada-mas-1: #26382f;
   --fk-portada-mas-2: #141d1a;
   --fk-raya-gast: #f6b98c;          /* la pestaña de ahora y las barras, sobre la portada */

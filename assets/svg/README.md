@@ -48,7 +48,7 @@ que cada release que cambie recursos bumpea `CACHE_NAME` (`service-worker.js`).
 assets/svg/
 ├── README.md              → este estándar
 ├── iconos/                → identidad Finko: monocromos, theming por CSS
-│   ├── secciones/         → 14 símbolos de navegación (home, gastos, metas...)
+│   ├── secciones/         → 18 símbolos de navegación (home, gastos, metas...); los 4 `barra-*` son los de la barra del teléfono (ADR 307)
 │   ├── simbolos/          → 13 símbolos semánticos (alert, info, trophy, saldo...)
 │   ├── utilitarios/       → 11 glifos monolínea (x, edit, trash, search, eye...)
 │   └── categorias/        → 43 glifos de categorías (mercado, bus, salud...)

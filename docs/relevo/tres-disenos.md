@@ -12,7 +12,7 @@
 - La portada con degradado del color de su sección, y encima la hoja con su curva.
 - Tarjetas blancas con sombra suave y la forma del logo. Lo que se toca es redondo, también el +.
 - Íconos de Finko sobre un degradado suave del color de su sección. Los logos, con la misma forma.
-- La barra de abajo flotaba, blanca y redonda. Hoy va en verde noche ([ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md)).
+- La barra de abajo flotaba, blanca y redonda. Hoy es verde noche, con una moneda ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)).
 - Un color para cada parte: el arriendo en cielo (Fijos), el calendario en lila.
 - Todo hecho con CSS: sin imágenes de fondo, sin vidrio borroso y con movimientos de 0,12 a 0,3 segundos.
 

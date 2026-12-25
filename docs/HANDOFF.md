@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: cinco errores (BUG-046, 047, 057, 066 y 067). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: la barra con la moneda dorada (ASP.6). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8801/8801 (2026-12-25) |
-| Tests E2E | 1.329/1.329 y uno que no aplica después del 24 (SW v1085). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8805/8805 (2026-12-25) |
+| Tests E2E | 1.331/1.331 y uno que no aplica después del 24 (SW v1086). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La barra con la moneda dorada - 2026-12-25**
+Íconos de metal, Registrar es una moneda y lo abierto se ilumina ([ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). SW v1086.
 
 **Cinco errores - 2026-12-25**
 Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1085.
@@ -40,9 +43,6 @@ Todo lo del dinero junto, sobre verde noche; los bancos, con el color de su marc
 
 **"Saqué del fondo" baja el fondo - 2026-12-24**
 Ya no se entiende como un retiro del cajero, y las cuentas no cambian (BUG-064). SW v1082.
-
-**El estilo nuevo en el teléfono - 2026-12-24**
-Una letra, tarjetas blancas, Inicio y Primer uso como los aprobó el usuario ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). SW v1081.
 
 ---
 

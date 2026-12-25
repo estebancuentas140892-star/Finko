@@ -89,6 +89,8 @@ test('de lo escrito a todos los datos, la pregunta sigue; "es de una cuenta" tam
 test('el mensaje del banco con dos tarjetas suyas: también pregunta', async ({ page }) => {
   await abrir(page, { dos: 'Mastercard Bancolombia' });
   await page.click('.nav-item--registrar');
+  // La hoja se pinta un momento después del toque; con el equipo cargado, el pegado llegaba antes.
+  await page.locator('#mano-nombre').waitFor();
   await page.evaluate((t) => {
     const pegado = new window.DataTransfer();
     pegado.setData('text', t);
