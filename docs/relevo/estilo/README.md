@@ -31,21 +31,45 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 
 ## Las casillas de "¿Dónde tienes tu dinero?"
 
-El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en el siguiente pedido, después de Registrar.
+El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en el siguiente pedido, después de Registrar. Así se ve, con lo que sale al tocar "Otro lugar":
+
+![¿Dónde tienes tu dinero?](donde-tienes-tu-dinero.jpg)
 
 | Lugar | Fondo de la casilla | Nombre | Logo |
 |---|---|---|---|
-| Nequi | #3A1040 a #1F0020 | blanco | en su cuadro blanco |
+| Nequi | #3A1040 a #1F0020 | blanco | solo el dibujo: la N blanca y su punto #FE0086 |
 | Daviplata | rojo #F5001A, con las puntas rosadas de su logo | blanco | solo el dibujo, en blanco |
-| Bancolombia | #FFE23D a #FFD400 | oscuro | en su cuadro blanco |
+| Bancolombia | #FFE23D a #FFD400 | oscuro | solo el dibujo, en #1D1A14 |
 | Davivienda | #D8101B a #880412 | blanco | solo el dibujo, en blanco |
 | Efectivo | #1BA852 a #159447 | blanco | solo el dibujo, en blanco |
 | Otro lugar | el tono neutro de hoy | el de siempre | el + |
 
 - **Tamaño:** el logo mide 100 al empezar (80 en 320 px) y 60 después de escoger el primero. Las casillas no crecen.
 - **Para que el nombre se lea,** el fondo de Daviplata y el de Efectivo se oscurecen hacia abajo, hasta un 24 %. En claro y en oscuro son iguales.
+- **Ningún logo va en un cuadro** (regla del usuario, 2026-12-24). En amarillo, las tres franjas de Bancolombia van en un solo tono, porque la amarilla no se vería. El banco también usa su logo en negro ([su página](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/nuevo-logo-bancolombia)).
 - **Los archivos** ya están en `assets/svg/logos/bancos/`: sin su fondo, sirven a cualquier tamaño.
 - **Solo en esta pantalla** (propuesta de Claude). Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y con el color de la sección.
+
+### Al tocar "Otro lugar"
+
+**Propuesta de Claude, sin aprobar todavía.** Hoy solo pide el nombre y cuánto hay, aunque Finko ya conoce ocho bancos más y tiene sus logos. Con el cambio sube una hoja, "¿En qué otro lugar?":
+
+| Lugar | Fondo de la casilla |
+|---|---|
+| Nu | #8F1BDE a #6C05B0 |
+| Lulo Bank | #2B3450 a #1A2032 |
+| Banco de Bogotá | #0A458F a #00295C |
+| BBVA | #0A20AE a #000F73 |
+| Scotiabank Colpatria | #ED111B a #D60B15, más oscuro hacia abajo |
+| Banco de Occidente | #002D70 a #0654CA |
+| Banco Popular | #176579 a #0B3F4D |
+| AV Villas | #EC1B30 a #D51226, más oscuro hacia abajo |
+| Otro: escribe el nombre | ficha blanca a lo ancho, con un lápiz |
+
+- **Todos los nombres van en blanco,** con el logo de 56 y sin cuadro. En un teléfono angosto el nombre baja de renglón.
+- **Al escoger un banco,** solo se pregunta cuánto hay. "Otro: escribe el nombre" abre lo de hoy: cómo se llama y cuánto hay.
+- **Los que ya se usaron** no salen en la hoja. "Otro lugar" se puede tocar varias veces.
+- **Al programar:** `LUGARES`, `leerBorrador()` y `cuentaDelLugar()`, en `modules/ui/lugares.js`. La cuenta se guarda con su banco de `BANCOS_CO` (Nu es `Nubank`; BBVA, `BBVA Colombia`; AV Villas, `Banco AV Villas`), y no como `Otro`. Así Mis cuentas muestra su logo.
 
 ## Valores
 
