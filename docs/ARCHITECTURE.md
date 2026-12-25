@@ -350,7 +350,7 @@ Lenguaje de iconografía **propio**, "Finko Icons v2: trazo cálido con chispa" 
 
 ### 8.2 Tipografía
 
-Una sola fuente: **Inter Variable**, self-hosted (`assets/fonts/inter-variable.woff2`, pesos 100-900 en un archivo). Los montos usan `font-variant-numeric: tabular-nums` con Inter, no una fuente monoespaciada aparte. Detalle completo en [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+En el teléfono, **Onest** (`--fk-font-telefono`, ADR 301); en el computador y el perfil niño, **Inter** y Plus Jakarta Sans. Self-hosted en `assets/fonts/`. Los montos van con la misma letra y `tabular-nums`, salvo las cifras grandes del teléfono. Detalle en [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ---
 

@@ -133,7 +133,7 @@ function _ejemplo(id) {
 
 /** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
 export function htmlTejasLugares(usados = []) {
-  return `<div class="pu-lugares">${LUGARES
+  return `<div class="pu-lugares juntas-en-dos">${LUGARES
     .filter(l => l.id === 'otro' || !usados.some(u => u.id === l.id))
     .map(l => `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${l.id}">${_teja(l.id)}<span>${l.nombre}</span></button>`)
     .join('')}</div>`;

@@ -28,7 +28,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
-| [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | secciones sin diseño nuevo, ni el estilo aprobado que falta programar (OBJETIVO, sección 5) |
+| [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | la forma de las secciones sin diseño propio (OBJETIVO, sección 5) |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |

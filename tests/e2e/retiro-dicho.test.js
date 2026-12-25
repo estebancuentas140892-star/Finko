@@ -40,7 +40,7 @@ test.describe('teléfono', () => {
     test(`${nivel}, en ${lugar}: "retiré del cajero" llega a Efectivo y no suma en gastos`, async ({ page }) => {
       await abrir(page, { nivel, lugar, gastos: ALMUERZOS });
       await contar(page, 'retiré 200 mil del cajero');
-      await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000 y Efectivo en $250.000.');
+      await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000. Efectivo queda en $250.000.');
       await guardar(page);
       await expect.poll(() => saldos(page)).toEqual({ Bancolombia: 800_000, Nequi: 200_000, Efectivo: 250_000 });
       const { gastos, transferencias } = await leerEstado(page);
@@ -52,7 +52,7 @@ test.describe('teléfono', () => {
   test('sin una cuenta Efectivo, la crea; Deshacer la quita', async ({ page }) => {
     await abrir(page, { cuentas: [BANCOLOMBIA, NEQUI] });
     await contar(page, 'saqué 100 mil de Nequi');
-    await expect(page.locator('#mano-queda')).toHaveText('Nequi queda en $100.000 y Efectivo en $100.000.');
+    await expect(page.locator('#mano-queda')).toHaveText('Nequi queda en $100.000. Efectivo queda en $100.000.');
     await guardar(page);
     await expect.poll(() => saldos(page)).toEqual({ Bancolombia: 1_000_000, Nequi: 100_000, Efectivo: 100_000 });
     await page.getByRole('button', { name: 'Deshacer' }).click();
@@ -64,7 +64,7 @@ test.describe('teléfono', () => {
       const DEUDA = { id: 'd', tipo: 'deuda-entidad', descripcion: 'Crédito', saldoTotal: 2_000_000, cuotaMensual: 200_000, diaPago: 5, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-01-01' };
       await abrir(page, { lugar, compromisos: [DEUDA] });
       await contar(page, MENSAJE);
-      await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000 y Efectivo en $250.000.');
+      await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000. Efectivo queda en $250.000.');
       await guardar(page);
       await expect.poll(() => saldos(page)).toEqual({ Bancolombia: 800_000, Nequi: 200_000, Efectivo: 250_000 });
       const { gastos, transferencias, compromisos } = await leerEstado(page);

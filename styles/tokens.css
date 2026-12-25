@@ -264,11 +264,13 @@
   --fk-bg-active:      rgba(255, 255, 255, 0.085);
   --fk-bg-glass:       rgba(17, 24, 22, 0.78);
   --fk-bg-overlay:     rgba(2, 6, 5, 0.66);   /* ── PIEZAS (ADR 270 D7) ───────────────────────────────────────
-     Un color plano por lo que la pieza dice; el texto va en
-     --fk-text-primary salvo en las de dinero y vencido, que lo llevan en
-     blanco. Los tonos claros están en themes.css. */
+     Un color por lo que la pieza dice; el texto va en --fk-text-primary
+     salvo en las de dinero y vencido, que lo llevan en blanco. Los de más
+     superficie son un degradado suave (ADR 301): van en `background`, nunca
+     en `color`. Los tonos claros están en themes.css. */
   --fk-pz-neutra:        #1c2422;
-  --fk-pz-borde:         transparent;
+  --fk-pz-borde:         #2e3835;   /* la raya entre renglones */
+  --fk-pz-sombra:        0 1px 2px rgba(0, 0, 0, 0.25), 0 5px 16px rgba(0, 0, 0, 0.22);   /* la tarjeta sobre la página */
   --fk-pz-dinero:        #184e40;
   --fk-pz-dinero-2:      #cfe3d9;   /* texto de apoyo sobre dinero */
   --fk-pz-dinero-capa:   #2c6a58;   /* los días del mes sobre dinero */
@@ -278,52 +280,55 @@
   --fk-pz-vencido-tinta: #8e1420;   /* texto del botón blanco sobre vencido */
   --fk-pz-girasol:       #f3c13c;
   --fk-pz-girasol-tinta: #17201d;
-  --fk-pz-aviso:         #4a3c0e;
-  --fk-pz-bien:          #1f3a32;
-  --fk-pz-bien-icono:    #8fe3bd;
+  --fk-pz-aviso:         linear-gradient(150deg, #574815, #40340c);
+  --fk-pz-bien:          linear-gradient(155deg, #22392f, #1a2d26);
+  --fk-pz-bien-icono:    #8fe3c0;
+  --fk-pz-bien-sobre:    #1a2d26;   /* el dibujo sobre `bien-icono` */
+  --fk-pz-bien-teja:     linear-gradient(150deg, #23805f, #175a45);   /* el ícono de Finko te aconseja; el dibujo va en blanco */
+  --fk-pz-bien-boton:    #335546;   /* su botón */
   --fk-pz-fecha-dia:     #dcf4fd;   /* el día con pago, sobre dinero */
   --fk-pz-entra:         #1f4a3c;
-  --fk-pz-suave:         #2c3633;   /* el botón de apoyo */
+  --fk-pz-suave:         #24382f;   /* el botón de apoyo */
   --fk-pz-efectivo:      #15803d;   /* la teja del efectivo */
-  --fk-pz-limite:        #f3b740;
-  --fk-pz-limite-paso:   #ffe08a;   /* pasado: ámbar; el rojo es de lo vencido */
-  --fk-pz-aviso-rojo:    #ff8a93;   /* el ícono de lo vencido, sobre la página */
+  --fk-pz-limite:        #d9a03a;
+  --fk-pz-limite-paso:   #ffd27a;   /* pasado: ámbar; el rojo es de lo vencido */
+  --fk-pz-aviso-rojo:    #ffb0aa;   /* el ícono de lo vencido, sobre la página */
 
   /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────────────
      Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
      nunca va solo: siempre con su nombre o su ícono. `-fuerte` es para el
      ícono y la figura. El rojo sigue siendo solo de lo vencido. */
-  --fk-parte-gast: #733f00;   /* durazno */
+  --fk-parte-gast: linear-gradient(150deg, #8a4b0b, #693700);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
-  --fk-dia-pieza: #4e2e0b;     /* una pieza de Día a día */
+  --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
   --fk-dia-suave: #33220f;     /* las demás juntas, y lo que falta de una barra */
   --fk-dia-contorno: #a5662a;  /* las piezas que faltan */
   --fk-dia-raya: #2c3633;
-  --fk-parte-fijos: #026c86;   /* cielo */
+  --fk-parte-fijos: linear-gradient(150deg, #0a7894, #035a70);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
-  --fk-parte-deudas: #682337;   /* rosado */
+  --fk-parte-deudas: linear-gradient(150deg, #7a2c43, #581b2d);   /* rosado */
   --fk-parte-deudas-fuerte: #feb7b9;
-  --fk-parte-presupuesto: #6a6908;   /* amarillo */
+  --fk-parte-presupuesto: linear-gradient(150deg, #75740c, #5a5906);   /* amarillo */
   --fk-parte-presupuesto-fuerte: #f5dd4b;
-  --fk-parte-fondo: #057350;   /* verde */
+  --fk-parte-fondo: linear-gradient(150deg, #0b7f5a, #045c40);   /* verde */
   --fk-parte-fondo-fuerte: #9dfda1;
-  --fk-parte-apartados: #182e00;   /* oliva */
+  --fk-parte-apartados: linear-gradient(150deg, #26420a, #142600);   /* oliva */
   --fk-parte-apartados-fuerte: #a5bc74;
-  --fk-parte-metas: #3e104a;   /* morado */
+  --fk-parte-metas: linear-gradient(150deg, #4f1b5e, #350c40);   /* morado */
   --fk-parte-metas-fuerte: #c090d5;
-  --fk-parte-inversion: #00454a;   /* turquesa */
+  --fk-parte-inversion: linear-gradient(150deg, #00565c, #003b3f);   /* turquesa */
   --fk-parte-inversion-fuerte: #43e0cc;
-  --fk-parte-tesoreria: #11186e;   /* azul */
-  --fk-parte-tesoreria-fuerte: #7392f6;
-  --fk-parte-movimientos: #4a3607;   /* café */
+  --fk-parte-tesoreria: linear-gradient(150deg, #15127a, #0a0756);   /* azul */
+  --fk-parte-tesoreria-fuerte: #627fe1;
+  --fk-parte-movimientos: linear-gradient(150deg, #5a430d, #3f2d05);   /* café */
   --fk-parte-movimientos-fuerte: #be8d68;
-  --fk-parte-personales: #76257b;   /* fucsia */
+  --fk-parte-personales: linear-gradient(150deg, #862f8c, #671f6c);   /* fucsia */
   --fk-parte-personales-fuerte: #f299fd;
-  --fk-parte-agenda: #495bad;   /* lila */
+  --fk-parte-agenda: linear-gradient(150deg, #5566b8, #3f4f98);   /* lila */
   --fk-parte-agenda-fuerte: #d6ceff;
-  --fk-parte-analisis: #4d5256;   /* gris azul */
+  --fk-parte-analisis: linear-gradient(150deg, #5a6064, #43484b);   /* gris azul */
   --fk-parte-analisis-fuerte: #a8b4c5;
-  --fk-parte-config: #22211f;   /* arena */
+  --fk-parte-config: linear-gradient(150deg, #2e2d2a, #1e1d1b);   /* arena */
   --fk-parte-config-fuerte: #f6edd7;
   --fk-parte-sobre: #0d1211;   /* el ícono sobre el fuerte */
 
@@ -355,11 +360,10 @@
   --fk-portada-registrar-1: #6a5212;
   --fk-portada-registrar-2: #3d2f08;
   --fk-portada-registrar-tinta: #ffffff;
-  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.14);
+  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-tinta: #ffffff;
-  --fk-portada-tinta-2: rgba(255, 255, 255, 0.88);
-  --fk-portada-boton: rgba(255, 255, 255, 0.14);
-  --fk-mas-1: #ffd659;
+  --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  --fk-mas-1: #ffda6b;
   --fk-mas-2: #f3b62c;
   --fk-portada-mas-1: #26382f;
   --fk-portada-mas-2: #141d1a;
@@ -373,14 +377,31 @@
   --fk-lim-pequenos: #7a3f1c;       /* la teja de los gastos pequeños */
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
-  --fk-ini-barra: #18211e;          /* la barra de abajo */
-  --fk-ini-vencido: #3b1a1d;        /* la fila de lo vencido */
-  --fk-ini-semana: #3a2f0e;         /* la franja de Tu semana */
+  --fk-ini-barra: #232d2a;          /* la barra de abajo */
+  --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
+  --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
+  --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
+  --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* la fila de lo vencido */
+  --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* la franja de Tu semana */
+  --fk-ini-semana-boton: #6e3e14;
+  --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
+  --fk-ini-repone: linear-gradient(155deg, #17402f, #113225);         /* "Usaste $X de tu fondo" */
+  --fk-ini-repone-tinta: #a9f3c0;
+  --fk-ini-libre: linear-gradient(90deg, #ffda6b, #f3bc3a);           /* la barra de la portada */
+  --fk-ini-guardado: linear-gradient(90deg, #a5e3be, #79cb9b);
+  --fk-ini-falta: rgba(0, 0, 0, 0.2);                                 /* "Te faltan", sobre la portada */
+  --fk-ini-falta-tinta: #ffe08a;
+  --fk-ini-plan-tinta: #a5ebbd;     /* el plan guardado y el fondo aparte, sobre la portada */
+  --fk-ini-filo: rgba(255, 255, 255, 0.25);
+  --fk-ini-dia-pago: linear-gradient(150deg, #e2f6fe, #bfe7f8);       /* el día de un pago, sobre la portada */
+  --fk-ini-cuentas: #9db4fa;        /* el enlace a Mis cuentas */
+  --fk-ini-marca: #5bdcb0;          /* Inicio, encendido en la barra */
+  --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
   --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
-  --fk-ini-agenda: #dce0ff;         /* el ícono del calendario */
-  --fk-pz-boton: #2bd49a;           /* el botón principal */
-  --fk-pz-boton-tinta: #0d1f18;
-  --fk-pz-tinta: #eef3f0;           /* el texto de un botón de apoyo */
+  --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */
+  --fk-pz-boton: linear-gradient(180deg, #4be0ae, #2bd49a);   /* el botón principal */
+  --fk-pz-boton-tinta: #0d1f19;
+  --fk-pz-tinta: #a9e8cf;           /* el texto de un botón de apoyo */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */
   --fk-forma-pieza:    44px 14px 44px 14px;
@@ -389,6 +410,9 @@
   --fk-forma-boton:    22px 9px 22px 9px;
   --fk-forma-icono:    18px 8px 18px 8px;
   --fk-forma-dia:      10px 4px 10px 4px;
+  /* En el teléfono la punta depende del lugar (ADR 301 D2): aspecto.css, 1b. */
+  --fk-redonda: 26px;
+  --fk-punta:   10px;
 
   /* fondo oscuro del modal overlay */
 
@@ -569,6 +593,8 @@
   /* Las cifras de dinero usan --fk-font-mono en 41 sitios: apunta a la
      display, con cifras tabulares (base.css). */
   --fk-font-mono: var(--fk-font-display);
+  /* En el teléfono, una sola letra (ADR 301): aspecto.css la pone en las tres. */
+  --fk-font-telefono: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Escala de texto (base 16px) */
   --fk-text-xs:   0.75rem;    /* 12px */

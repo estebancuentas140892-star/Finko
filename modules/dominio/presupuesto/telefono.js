@@ -138,7 +138,7 @@ function _tusLimites(m, d) {
     sub: x.parteDe ? `Parte de ${x.parteDe}${x.yaSumada ? ', ya está sumada ahí' : ''}` : '',
     mas: nivel === 'avanzado' ? _partesDeLaFila(x.p, d) + _mesesDeLaFila(x.p, d) : '',
   }, nivel)).join('') + _filaPequenos(d);
-  return filas ? `<section class="lim-bloque" aria-labelledby="lim-tus"><div class="dia-titulo"><h2 id="lim-tus">Tus límites</h2></div><ul class="lim-lista" role="list">${filas}</ul></section>` : '';
+  return filas ? `<section class="lim-bloque" aria-labelledby="lim-tus"><div class="dia-titulo"><h2 id="lim-tus">Tus límites</h2></div><ul class="lim-lista alternan" role="list">${filas}</ul></section>` : '';
 }
 
 /** Sin ninguno: qué es un límite y por cuál empezar. */
@@ -169,7 +169,7 @@ function _sinLimite(lista, pasado) {
     <section class="lim-bloque" aria-labelledby="lim-sin">
       <div class="dia-titulo"><h2 id="lim-sin">Sin límite</h2>${sobran ? `<button type="button" class="dia-enlace lim-ver" data-action="limite-ver-todas" aria-expanded="${_todas}">${_todas ? 'Ver menos' : `Ver todas (${lista.length})`}</button>` : ''}</div>
       ${pasado ? '' : '<p class="lim-lead">Lo que llevas este mes. Toca una para ponerle un límite.</p>'}
-      <ul class="lim-lista" role="list">${ver.map(fila).join('')}</ul>
+      <ul class="lim-lista alternan" role="list">${ver.map(fila).join('')}</ul>
     </section>`;
 }
 

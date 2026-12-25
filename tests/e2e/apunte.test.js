@@ -61,7 +61,7 @@ test('abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre
   await boton(page).click();
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
   await expect(page.locator('.fk-toast')).toContainText('Quedó en Día a día');
-  await expect(page.locator('.fk-toast')).toContainText('Sin nombre, $18.000.');
+  await expect(page.locator('.fk-toast')).toContainText('Sin nombre, $18.000');
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
   await expect(page.locator('#mano-titulo')).toHaveText('Apunte rápido');
@@ -105,9 +105,9 @@ test('una transferencia mueve el dinero y no cuenta como gasto', async ({ page }
   await teclas(page, '2', '0', '0', '000');
   await opcion(page, 'transferir');
   await expect(page.locator('#mano-si')).toContainText('Solo cambia de lugar. No cuenta como gasto ni como ingreso.');
-  await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000 y Nequi en $400.000.');
+  await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000. Nequi queda en $400.000.');
   await boton(page).click();
-  await expect(page.locator('.fk-toast')).toContainText('De Bancolombia a Nequi, $200.000.');
+  await expect(page.locator('.fk-toast')).toContainText('De Bancolombia a Nequi, $200.000');
   await expect.poll(async () => { const s = await datos(page); return [...s.cuentas.map(c => c.saldo), s.gastos.length]; }).toEqual([800000, 400000, 0]);
 });
 
@@ -116,7 +116,7 @@ test('sacar efectivo crea la cuenta Efectivo, y Deshacer la quita', async ({ pag
   await teclas(page, '1', '0', '0', '000');
   await opcion(page, 'transferir');
   await page.click('[data-action="apunte-efectivo"]');
-  await expect(page.locator('#mano-queda')).toContainText('Efectivo en $100.000');
+  await expect(page.locator('#mano-queda')).toContainText('Efectivo queda en $100.000');
   await boton(page).click();
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.saldo])).toEqual([['Bancolombia', 900000], ['Nequi', 200000], ['Efectivo', 100000]]);
   await page.getByRole('button', { name: 'Deshacer' }).click();
@@ -133,7 +133,7 @@ test('con una sola cuenta pregunta a dónde pasó, y la otra se agrega ahí mism
   await page.click('[data-hoja="otraCuenta"]');
   await expect(page.locator('#mano-mini')).toContainText('¿Cuál es la otra cuenta?');
   await page.locator('#mano-mini').getByRole('button', { name: 'Daviplata' }).click();
-  await expect(page.locator('#mano-queda')).toHaveText('Nequi queda en $150.000 y Daviplata en $50.000.');
+  await expect(page.locator('#mano-queda')).toHaveText('Nequi queda en $150.000. Daviplata queda en $50.000.');
   await boton(page).click();
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.banco, c.saldo])).toEqual([['Nequi', 'Nequi', 150000], ['Daviplata', 'Daviplata', 50000]]);
 });

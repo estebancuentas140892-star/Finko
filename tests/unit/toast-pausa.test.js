@@ -1,5 +1,6 @@
 /**
- * toast-pausa.test.js - el aviso con "Deshacer" espera (TEL.1c, ADR 199 D16).
+ * toast-pausa.test.js - el aviso con "Deshacer" espera (TEL.1c, ADR 199 D16)
+ * y dice cada dato en su línea (ADR 301 D7).
  *
  * En el teléfono no hay puntero encima: el aviso se pausa mientras el dedo o
  * el foco están en él y sigue al soltar.
@@ -48,5 +49,30 @@ describe('el aviso con "Deshacer" espera al dedo y al foco', () => {
     boton.dispatchEvent(new window.FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
     vi.advanceTimersByTime(8_100);
     expect(aviso().classList.contains('fade')).toBe(true);
+  });
+});
+
+describe('lo que dice el aviso', () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] }); document.body.innerHTML = ''; });
+  afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); });
+  const detalle = () => aviso().querySelector('.fk-toast__detalle');
+
+  it('dos datos van en dos líneas; uno solo, de corrido', () => {
+    mostrarToast({ titulo: 'Pagaste la cuota', detalle: ['Debes $5.000.000', '', 'Bancolombia <b> queda en $3.000.000'] });
+    expect([...detalle().querySelectorAll('.linea')].map(l => l.textContent)).toEqual(['Debes $5.000.000', 'Bancolombia <b> queda en $3.000.000']);
+    vi.runAllTimers();
+    mostrarToast({ titulo: 'Pagaste la cuota', detalle: 'Quedó en Fijos.' });
+    expect(detalle().innerHTML).toBe('Quedó en Fijos');
+    vi.runAllTimers();
+    mostrarToast({ titulo: 'Pagaste la cuota', detalle: [] });
+    expect(detalle()).toBeNull();
+  });
+
+  it('"Deshacer" va primero y al lado lo otro que se puede hacer', () => {
+    const cobraron = vi.fn();
+    mostrarToast({ titulo: 'Pagaste la cuota', accion: { texto: 'Deshacer', alTocar: () => {} }, enlace: { texto: '¿Te cobraron más?', alTocar: cobraron } });
+    expect([...aviso().querySelectorAll('.fk-toast__pie button')].map(b => b.textContent)).toEqual(['Deshacer', '¿Te cobraron más?']);
+    aviso().querySelector('.fk-toast__enlace').click();
+    expect(cobraron).toHaveBeenCalledOnce();
   });
 });

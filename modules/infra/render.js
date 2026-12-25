@@ -9,7 +9,7 @@
  */
 
 import { S } from '../core/state.js';
-import { f, esc as _esc, hoy } from './utils.js';
+import { f, esc as _esc, hoy, htmlEnLineas } from './utils.js';
 import { countUp, stopCount } from './animate.js';
 import { ajustarCifra } from './cifra-que-cabe.js';
 import { bancoAvatar, bancoClase } from './bancos.js';
@@ -203,8 +203,7 @@ function _pintarLibre(dinero, { primera, nivel, oculto }) {
   let html = '';
   if (dinero && _enEscritorio()) html = oculto || !ve('puedes-gastar') ? '' : _libreEscritorio(dinero);
   else if (dinero && primera === 'gastar') html = _diasQueQuedan(dinero);
-  else if (dinero && nivel === 'principiante') html = oculto ? '' : _fraseDeTuDinero(dinero);
-  else if (dinero) html = _partesDeTuDinero(dinero, oculto);
+  else if (dinero) html = `${oculto ? '' : _fraseDeTuDinero(dinero, nivel)}${nivel === 'principiante' ? '' : _partesDeTuDinero(dinero, oculto)}`;
   el.innerHTML = html;
   el.hidden = !html;
 }
@@ -231,24 +230,31 @@ function _diasQueQuedan({ dias, porDia, ultimoDia }) {
   const cuadros = Array.from({ length: dias }, (_, i) =>
     `<i${i === 0 ? ' class="es-hoy"' : conPago.has(i) ? ' class="con-pago"' : ''}>${ultimoDia - dias + 1 + i}</i>`).join('');
   return `<span class="ini-dias${dias > 14 ? ' ini-dias--muchos' : ''}" aria-hidden="true">${cuadros}</span>
-       <span class="ini-dias__frase">${dias > 1 ? `Son ${f(porDia)} para cada día, hasta el ${ultimoDia}` : 'Hoy es el último día del mes'}</span>`;
+       <span class="ini-dias__frase">${dias > 1 ? `Son <b>${f(porDia)}</b> para cada día, hasta el&nbsp;${ultimoDia}` : 'Hoy es el último día del mes'}</span>`;
 }
 
-function _fraseDeTuDinero({ total, guardado, aLaMano, pagos, queda, ultimoDia }) {
+/**
+ * Lo que se dice debajo de la cifra. El fondo, solo en Principiante: los
+ * demás lo ven en su barra. Lo que falta va en su caja (`ui/inicio-mes.js`).
+ */
+function _fraseDeTuDinero(dinero, nivel) {
+  const { total, guardado, aLaMano, pagos, queda, minimo, ultimoDia } = dinero;
   const partes = [];
-  if (guardado > 0 && aLaMano) partes.push(guardado >= total ? 'Todo ese dinero es de tu fondo.' : `De ese dinero, ${f(guardado)} son de tu fondo.`);
-  // Lo que falta está en "Por resolver" (ADR 284).
-  if (queda >= 0 && pagos > 0) partes.push(`Te alcanza justo para tus pagos hasta el ${ultimoDia}.`);
-  return partes.length ? `<span class="ini-frase">${partes.join(' ')}</span>` : '';
+  if (nivel === 'principiante' && guardado > 0 && aLaMano) partes.push(guardado >= total ? 'Todo ese dinero es de tu fondo' : `De ese dinero, <b>${f(guardado)}</b> son de tu fondo`);
+  if (pagos > 0 && queda > 0) partes.push(`Puedes gastar <b>${f(queda)}</b> después de pagar`);
+  else if (pagos > 0 && queda === 0) partes.push(`Te alcanza justo para tus pagos hasta el&nbsp;${ultimoDia}`);
+  else if (pagos > 0 && minimo >= 0) partes.push(`Te alcanza para tus pagos con ${conQueAlcanza(dinero).replace(/ (\d)/, '&nbsp;$1')}`);
+  return partes.length ? `<span class="ini-frase">${htmlEnLineas(partes)}</span>` : '';
 }
 
 /** Libre y fondo: una barra con el ancho de cada parte y, debajo, sus montos. Sin fondo a la mano, nada: todo es libre. */
 function _partesDeTuDinero({ libre, guardado, aLaMano }, oculto) {
   if (guardado <= 0 || !aLaMano) return '';
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
-  // Con los montos tapados, el ancho tampoco los dice.
-  const ancho = (n) => (oculto ? 1 : Math.max(1, Math.round(n)));
-  return `<span class="ini-barra" aria-hidden="true"><i style="flex-grow:${ancho(libre)}"></i><i style="flex-grow:${ancho(guardado)}"></i></span>
+  const ancho = (n) => Math.max(1, Math.round(n));
+  // Con los montos tapados no hay barra: el ancho también los dice.
+  const barra = oculto ? '' : `<span class="ini-barra" aria-hidden="true">${libre > 0 ? `<i style="flex-grow:${ancho(libre)}"></i>` : ''}<i class="ini-barra__fondo" style="flex-grow:${ancho(guardado)}"></i></span>`;
+  return `${barra}
     <span class="ini-partes">
       <span class="ini-parte"><span>Libre</span><b>${m(libre)}</b></span>
       <a class="ini-parte ini-parte--fondo" href="#fondo"><span><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg>Tu fondo</span><b>${m(guardado)}</b></a>
@@ -275,19 +281,19 @@ function _pintarRotulo(label, texto) {
 
 /**
  * "Dónde está tu dinero", en el teléfono (ADR 270 D4). Cuando arriba va lo
- * que puedes gastar, esta pieza dice el total: las dos cifras se leen.
+ * que puedes gastar, una nota debajo dice el total: las dos cifras se leen.
  */
-function _pintarDonde(visible, conTotal, total) {
+function _pintarDonde(visible, conTotal, dinero) {
   const panel = document.getElementById('panel-donde');
   if (!panel) return;
   panel.hidden = !visible;
-  const titulo = document.getElementById('donde-titulo');
-  const suma = document.getElementById('donde-total');
-  if (titulo) titulo.textContent = conTotal ? 'Tu dinero disponible' : 'Dónde está tu dinero';
-  if (suma) {
-    suma.hidden = !conTotal;
-    suma.textContent = conTotal ? f(total) : '';
-  }
+  const nota = document.getElementById('donde-total');
+  if (!nota) return;
+  nota.hidden = !conTotal;
+  nota.innerHTML = conTotal ? htmlEnLineas([
+    `Tienes ${f(dinero.disponible)} en total`,
+    dinero.guardado > 0 && dinero.aLaMano ? `${f(dinero.guardado)} son de tu fondo` : '',
+  ].filter(Boolean)) : '';
 }
 
 /**
@@ -370,7 +376,7 @@ export function updSaldo() {
   const valor = document.getElementById('saldo-total');
 
   _pintarLibre(dinero, { primera, nivel, oculto });
-  _pintarDonde(enTelefono && !sinCuentas, cifraGrande !== disponible, disponible);
+  _pintarDonde(enTelefono && !sinCuentas, cifraGrande !== disponible, dinero);
   const hero = valor?.closest('.hero-inicio');
   // La pieza verde es de Principiante; en los otros la cifra va suelta.
   hero?.classList.toggle('hero-inicio--pieza', nivel === 'principiante' && !sinCuentas);

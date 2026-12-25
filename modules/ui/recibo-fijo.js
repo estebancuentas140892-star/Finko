@@ -155,7 +155,7 @@ export function avisarPago({ id, cuentaId, fondo = null, deshacer }, { desdeAnot
   const cuenta = (S.cuentas ?? []).find(x => x.id === cuentaId);
   mostrarToast({
     titulo: `Pagaste ${conArticulo(nombreDelFijo(fijoPorId(id)))}`,
-    detalle: !cuenta ? 'Quedó en Fijos. Tus cuentas no cambian.' : _oculto() ? 'Quedó en Fijos.' : `${cuenta.nombre} queda en ${f(cuenta.saldo)}${fondo ? ` y tu fondo en ${f(fondo.queda)}` : ''}.${desdeAnotar ? ' Quedó en Fijos.' : ''}`,
+    detalle: !cuenta ? ['Quedó en Fijos', 'Tus cuentas no cambian'] : _oculto() ? 'Quedó en Fijos.' : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : []), ...(desdeAnotar ? ['Quedó en Fijos'] : [])],
     accion: { texto: 'Deshacer', alTocar: deshacer },
   });
 }
@@ -513,7 +513,7 @@ function _elegirMes() {
         <b>${nombreMes(mes - 1)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${resumenDelMes(p)}</span>${elegido ? icon('check') : ''}
       </button></li>`);
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
 }
 
 function _irAlMes({ anio, mes }) {

@@ -7,15 +7,15 @@
  * - pagosDeInicio(): lo de ahora, lo del mes y lo del otro mes, y que la
  *   lista suma lo mismo que se descontó (D3).
  * - Lo que falta, con los ingresos que llegan antes (ADR 302).
- * - Las piezas de ui/inicio-mes.js: el Calendario, el límite que se acerca y
- *   los gastos del mes, con el ojo puesto y por nivel.
+ * - Las piezas de ui/inicio-mes.js: lo que falta, el plan, el fondo aparte y el
+ *   usado, el Calendario y el límite que se acerca, también con el ojo puesto.
  */
 
 import { describe, it, expect } from 'vitest';
 import {
   DIAS_A_LA_VISTA, conQueAlcanza, cualesPagos, dineroDeInicio, ingresosPorLlegar, loMasBajo, pagosDeInicio, primeraCifra, yaCuentaIngresos,
 } from '../../modules/infra/inicio.js';
-import { htmlCalendario, htmlLimite } from '../../modules/ui/inicio-mes.js';
+import { htmlCalendario, htmlFalta, htmlFondoAparte, htmlLimite, htmlPlan, htmlUsado } from '../../modules/ui/inicio-mes.js';
 import { f } from '../../modules/infra/utils.js';
 
 const HOY_ISO = '2026-12-22';
@@ -216,41 +216,74 @@ describe('pagosDeInicio() (ADR 270 D3)', () => {
   });
 });
 
-describe('htmlCalendario() (ADR 284 D5)', () => {
-  const plata = (queda, pagos = 100_000) => ({ pagos, queda, minimo: queda, llegan: [], dias: 10, ultimoDia: 31 });
+describe('htmlCalendario() (ADR 301 D4)', () => {
+  const plata = (pagos = 100_000) => ({ pagos, ultimoDia: 31 });
   const texto = html => dom(html).textContent.replace(/\s+/g, ' ').trim();
+  const cal = (dinero, cuantos, o = {}) => htmlCalendario(dinero, cuantos, { oculto: false, ...o });
 
-  it('cuántos pagos faltan, cuánto suman y lo que queda', () => {
-    const d = dom(htmlCalendario(plata(50_000), 2, { nivel: 'intermedio', oculto: false }));
+  it('cuántos pagos faltan y cuánto suman; con uno solo, su valor ya está arriba', () => {
+    const d = dom(cal(plata(), 2));
     expect(d.querySelector('a').getAttribute('href')).toBe('#agenda');
-    expect(d.querySelector('.ini-fila__dato').textContent).toBe(`2 pagos hasta el 31. Te quedan libres ${f(50_000)}.`);
+    expect(texto(d.querySelector('.ini-fila__dato').outerHTML)).toBe('2 pagos hasta el 31');
     expect(d.querySelector('.ini-cifra').textContent).toBe(f(100_000));
-    expect(texto(htmlCalendario(plata(0), 1, { nivel: 'intermedio', oculto: false }))).toContain('1 pago hasta el 31. Te alcanza justo.');
+    expect(texto(cal(plata(), 1))).toBe('Calendario1 pago hasta el 31');
   });
 
-  it('si falta, o si ya se lee arriba, solo cuenta los pagos', () => {
-    expect(dom(htmlCalendario(plata(-50_000), 2, { nivel: 'intermedio', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe('2 pagos hasta el 31');
-    expect(dom(htmlCalendario(plata(50_000), 2, { nivel: 'principiante', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe('2 pagos hasta el 31');
-  });
-
-  it('si alcanza con un ingreso que llega antes, lo dice en los tres niveles, y no con el ojo puesto (ADR 302 D4)', () => {
-    const d = { ...plata(-50_000), minimo: 20_000, llegan: [25] };
-    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-      expect(dom(htmlCalendario(d, 2, { nivel, oculto: false })).querySelector('.ini-fila__dato').textContent, nivel).toBe('2 pagos hasta el 31. Te alcanza con tu ingreso del 25.');
-      expect(texto(htmlCalendario(d, 2, { nivel, oculto: true })), nivel).not.toContain('Te alcanza');
-    }
-  });
-
-  it('sin pagos lo dice', () => {
-    expect(texto(htmlCalendario(plata(50_000, 0), 0, { nivel: 'intermedio', oculto: false }))).toBe('CalendarioNo quedan pagos hasta el 31');
-  });
-
-  it('Avanzado lee la misma fila (ADR 287)', () => {
-    expect(dom(htmlCalendario(plata(50_000), 2, { nivel: 'avanzado', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe(`2 pagos hasta el 31. Te quedan libres ${f(50_000)}.`);
+  it('sin pagos lo dice, y si a uno le falta el día no dice que no queda ninguno', () => {
+    expect(texto(cal(plata(0), 0))).toBe('CalendarioNo quedan pagos hasta el 31');
+    expect(texto(cal(plata(0), 0, { sinFechas: true }))).toBe('CalendarioTus fechas de pago');
   });
 
   it('con el ojo puesto no hay cifras', () => {
-    for (const nivel of ['principiante', 'intermedio', 'avanzado']) expect(htmlCalendario(plata(50_000), 2, { nivel, oculto: true }), nivel).not.toMatch(/\$\s?\d/);
+    expect(cal(plata(), 2, { oculto: true })).not.toMatch(/\$\s?\d/);
+  });
+});
+
+describe('lo que acompaña al dinero en la portada (ADR 301 D3)', () => {
+  const lineas = d => [...d.querySelectorAll('.linea')].map(l => l.textContent.replace(/\s+/g, ' '));
+  const conArriendo = (o = {}) => dinero({ disponible: 500_000, compromisos: [fijo('Arriendo', 31, 900_000)], ...o });
+  const sueldo = (diaPago, monto) => ({ ingresos: [{ id: 'i', descripcion: 'Sueldo', monto, frecuencia: 'Mensual', diaPago, activo: true }] });
+
+  it('"Te faltan" dice cuánto, para qué y, con fondo, que es sin tocarlo', () => {
+    const d = dom(htmlFalta(conArriendo(), { oculto: false }));
+    expect(d.querySelector('.ini-caja__titulo').textContent).toBe(`Te faltan ${f(400_000)}`);
+    expect(d.querySelector('p').textContent.replace(/\s+/g, ' ')).toBe('para tus pagos hasta el 31');
+    expect(d.querySelector('button').dataset.action).toBe('inicio-opciones');
+    expect(lineas(dom(htmlFalta(conArriendo({ ahorro: fondo(200_000) }), { oculto: false })))).toEqual(['para tus pagos hasta el 31,', 'sin tocar tu fondo']);
+  });
+
+  it('cuenta el ingreso que llega antes: si alcanza no sale, y si no, lo dice (ADR 302)', () => {
+    expect(htmlFalta(conArriendo(sueldo(30, 2_000_000)), { oculto: false })).toBe('');
+    const d = dom(htmlFalta(conArriendo(sueldo(30, 100_000)), { oculto: false }));
+    expect(d.querySelector('.ini-caja__titulo').textContent).toBe(`Te faltan ${f(300_000)}`);
+    expect(lineas(d)).toEqual(['para tus pagos hasta el 31,', 'con lo que te llega antes']);
+    expect(htmlFalta(null, { oculto: false })).toBe('');
+  });
+
+  it('el plan guardado ocupa su lugar, y lo que escribió la persona se escapa', () => {
+    const d = dom(htmlPlan({ titulo: 'Usarás tu fondo', texto: '<img src=x>' }));
+    expect(d.querySelector('img')).toBeNull();
+    expect(d.querySelector('button').getAttribute('aria-label')).toBe('Cambiar tu plan');
+  });
+
+  it('el fondo que no está a la mano va aparte', () => {
+    const aparte = acceso => dinero({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 300_000, ...acceso }, aportes: [] } });
+    expect(dom(htmlFondoAparte(aparte({ acceso: 'banco' }), { oculto: false })).textContent).toContain('Hay que ir para sacarlo');
+    expect(dom(htmlFondoAparte(aparte({ acceso: 'fecha', accesoHasta: '2027-03-15' }), { oculto: false })).textContent).toContain('Hasta el 15 de marzo');
+    expect(htmlFondoAparte(aparte({ acceso: 'mano' }), { oculto: false })).toBe('');
+  });
+
+  it('"Usaste $X de tu fondo" sale mientras en las cuentas hay menos de lo marcado', () => {
+    const usado = dinero({ disponible: 100_000, ahorro: fondo(300_000) });
+    expect(usado).toMatchObject({ guardado: 100_000, usado: 200_000 });
+    expect(dom(htmlUsado(usado, { oculto: false })).textContent.replace(/\s+/g, ' ')).toContain(`Usaste ${f(200_000)} de tu fondo`);
+    expect(htmlUsado(usado, { oculto: true })).not.toMatch(/\$\s?\d|flex-grow/);
+    expect(htmlUsado(dinero({ ahorro: fondo(300_000) }), { oculto: false })).toBe('');
+  });
+
+  it('con el ojo puesto no hay cifras', () => {
+    const todo = conArriendo({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 300_000, acceso: 'banco' }, aportes: [] } });
+    expect(htmlFalta(todo, { oculto: true }) + htmlFondoAparte(todo, { oculto: true })).not.toMatch(/\$\s?\d/);
   });
 });
 
@@ -259,7 +292,7 @@ describe('las otras piezas', () => {
 
   it('htmlLimite(): el más urgente con su barra, y cuántos más hay', () => {
     const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { oculto: false }));
-    expect(d.querySelector('.ini-fila__dato').textContent).toBe(`${f(300_000)} de ${f(400_000)}. Y 1 límite más.`);
+    expect([...d.querySelectorAll('.linea')].map(l => l.textContent.replace(/\s+/g, ' '))).toEqual([`${f(300_000)} de ${f(400_000)}`, 'Y 1 límite más']);
   });
 
   it('htmlLimite(): cerca del límite, y sin cifras con el ojo puesto', () => {

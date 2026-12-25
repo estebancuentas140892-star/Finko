@@ -81,7 +81,7 @@ function _casilla({ nombre, id, valor, marcada, n, dato, figura = '', sub = fals
         <label class="mov-opcion${sub ? ' mov-opcion--sub' : ''}${cero}" for="${id}">
           <input type="checkbox" class="mov-opcion__casilla" id="${id}" data-${dato}="${_esc(valor)}"${marcada ? ' checked' : ''}${parcial ? ' data-parcial' : ''}
                  aria-label="${_esc(nombre)}, ${_cuantos(n)}" />
-          <span class="mov-caja" aria-hidden="true">${_icono('i-check')}</span>
+          <span class="mov-caja casilla" aria-hidden="true">${_icono('i-check')}</span>
           ${figura}
           <span class="mov-opcion__nombre"><span>${_esc(nombre)}</span>${detalle ? `<small>${_esc(detalle)}</small>` : ''}</span>
           <span class="mov-opcion__n" aria-hidden="true">${n.toLocaleString('es-CO')}</span>
@@ -131,11 +131,12 @@ function _panelPeriodo(f, movs) {
 }
 
 function _panelTipos(f, movs) {
-  return opcionesDe(movs, f, 'tipos').map(o => _casilla({
+  const filas = opcionesDe(movs, f, 'tipos').map(o => _casilla({
     nombre: o.nombre, id: `mov-tipo-${o.valor}`, valor: o.valor, dato: 'tipo', n: o.n,
     marcada: f.tipos.includes(o.valor),
     figura: tejaCategoria(o.extra.icono, o.extra.dom === 'neutro' ? '' : o.extra.dom),
   })).join('');
+  return `<div class="mov-hoja__lista casillas">${filas}</div>`;
 }
 
 function _panelCategorias(f, movs) {
@@ -154,7 +155,7 @@ function _panelCategorias(f, movs) {
     })).join('') : '';
     return cat + subs;
   }).join('');
-  return `${_buscadorLista('Buscar categoría', opciones.length)}<div class="mov-hoja__lista">${filas || '<p class="mov-hoja__nota">Ninguna categoría con ese nombre.</p>'}</div>`;
+  return `${_buscadorLista('Buscar categoría', opciones.length)}<div class="mov-hoja__lista casillas">${filas || '<p class="mov-hoja__nota">Ninguna categoría con ese nombre.</p>'}</div>`;
 }
 
 function _panelEstado(f, movs) {
@@ -180,7 +181,7 @@ function _panelCuentas(f, movs) {
   return `
       <div class="mov-seg" role="radiogroup" aria-label="Dirección del dinero">${seg}
       </div>
-      ${_buscadorLista('Buscar cuenta', opciones.length)}<div class="mov-hoja__lista">${filas}</div>`;
+      ${_buscadorLista('Buscar cuenta', opciones.length)}<div class="mov-hoja__lista casillas">${filas}</div>`;
 }
 
 function _panelLista(f, movs, clave) {
@@ -199,7 +200,7 @@ function _panelLista(f, movs, clave) {
   }).join('');
   const rotulo = esEmpresa ? 'Buscar empresa' : 'Buscar persona';
   const vacio = esEmpresa ? 'Ningún pago tiene empresa o entidad todavía.' : 'Ningún movimiento tiene persona todavía.';
-  return `${_buscadorLista(rotulo, opciones.length)}<div class="mov-hoja__lista">${filas || `<p class="mov-hoja__nota">${opciones.length ? 'Nadie con ese nombre.' : vacio}</p>`}</div>`;
+  return `${_buscadorLista(rotulo, opciones.length)}<div class="mov-hoja__lista casillas">${filas || `<p class="mov-hoja__nota">${opciones.length ? 'Nadie con ese nombre.' : vacio}</p>`}</div>`;
 }
 
 function _panelValor(f, movs) {

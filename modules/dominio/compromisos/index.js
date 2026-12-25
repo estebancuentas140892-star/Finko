@@ -2351,7 +2351,7 @@ function _guardarAvance() {
     titulo:  `Avance de ${f(avance.monto)} a ${cuenta?.nombre ?? 'tu cuenta'}`,
     detalle: montosOcultos(ojoDePorPagar())
       ? `Queda en ${tarjeta.descripcion}.`
-      : `${tarjeta.descripcion} queda en ${f(r.tarjeta.saldoTotal)}. Te cuesta unos ${f(Math.round(costo / 100) * 100)}.`,
+      : [`${tarjeta.descripcion} queda en ${f(r.tarjeta.saldoTotal)}`, `Te cuesta unos ${f(Math.round(costo / 100) * 100)}`],
   });
 }
 

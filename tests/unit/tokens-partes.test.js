@@ -9,10 +9,13 @@ import { PARTES } from '../../modules/infra/partes.js';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
 
-/** Los `--fk-parte-*` de un archivo, como { 'gast': '#...', 'gast-fuerte': '#...' }. */
+/**
+ * Los `--fk-parte-*` de un archivo, cada uno con sus colores: dos si es un
+ * degradado ({ 'gast': ['#...', '#...'], 'gast-fuerte': ['#...'] }).
+ */
 function colores(archivo) {
-  const filas = css(archivo).matchAll(/--fk-parte-([a-z-]+):\s*(#[0-9a-f]{6})/g);
-  return Object.fromEntries([...filas].map(([, id, color]) => [id, color]));
+  const filas = css(archivo).matchAll(/--fk-parte-([a-z-]+):\s*([^;]+);/g);
+  return Object.fromEntries([...filas].map(([, id, valor]) => [id, valor.match(/#[0-9a-f]{6}/g)]));
 }
 
 function luz(color) {
@@ -37,15 +40,20 @@ describe.each([
   const c = colores(archivo);
 
   it('cada parte tiene su fondo y su fuerte, y ninguno se repite', () => {
-    const todos = ids.flatMap((id) => [c[id], c[`${id}-fuerte`]]);
     expect(ids).toHaveLength(14);
-    expect(todos.every(Boolean)).toBe(true);
-    expect(new Set(todos).size).toBe(28);
+    for (const id of ids) {
+      expect(c[id], id).toHaveLength(2);
+      expect(c[`${id}-fuerte`], id).toHaveLength(1);
+    }
+    expect(new Set(ids.flatMap((id) => [...c[id], ...c[`${id}-fuerte`]])).size).toBe(42);
   });
 
   it.each(ids)('%s: se lee el texto y se distingue el ícono', (id) => {
-    expect(contraste(c[id], texto)).toBeGreaterThanOrEqual(4.5);
-    expect(contraste(c[`${id}-fuerte`], c.sobre)).toBeGreaterThanOrEqual(3);
-    expect(contraste(c[`${id}-fuerte`], c[id])).toBeGreaterThanOrEqual(3);
+    const [fuerte] = c[`${id}-fuerte`];
+    expect(contraste(fuerte, c.sobre[0])).toBeGreaterThanOrEqual(3);
+    for (const fondo of c[id]) {
+      expect(contraste(fondo, texto)).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(fuerte, fondo)).toBeGreaterThanOrEqual(3);
+    }
   });
 });

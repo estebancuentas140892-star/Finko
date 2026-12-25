@@ -134,7 +134,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
       <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
         <label>
           <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
-          <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+          <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
           <span>${t.casilla}</span>
         </label>
         ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
@@ -269,7 +269,11 @@ function _alEscribir(e) {
   document.getElementById('lugar-cero').hidden = lugar.monto !== 0;
   const suma = document.getElementById('lugares-suma');
   suma.textContent = textoSuma(b);
-  suma.closest('.pu-suma').hidden = !suma.textContent;
+  const renglon = suma.closest('.pu-suma');
+  const aparece = renglon.hidden && !!suma.textContent;
+  renglon.hidden = !suma.textContent;
+  // El pie crece hacia arriba: la hoja sube lo mismo y el monto no queda tapado.
+  if (aparece) _overlay().scrollTop += renglon.offsetHeight;
 }
 
 function _enviarLugares() {

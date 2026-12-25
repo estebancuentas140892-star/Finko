@@ -21,7 +21,7 @@ describe('cuidadosDeHoy()', () => {
 
   it('gastar más de lo que recibe: con sueldo, solo lo de este mes, y cuenta lo que entró una vez', () => {
     const state = { ingresos: [sueldo(1_000_000)], gastos: [gasto(1_200_000), gasto(900_000, { fecha: '2026-11-10' })] };
-    expect(cuidadosDeHoy(state, { hoyISO }).filas[0]).toMatchObject({ clave: 'gastas-mas', dato: `Van ${f(1_200_000)} y recibes ${f(1_000_000)}.` });
+    expect(cuidadosDeHoy(state, { hoyISO }).filas[0]).toMatchObject({ clave: 'gastas-mas', dato: [`Has gastado ${f(1_200_000)}`, `Recibes ${f(1_000_000)}`] });
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-12-15' }] })).toEqual([]);
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-11-15' }] })).toEqual(['gastas-mas']);
     expect(claves({ ...state, ingresos: [] })).toEqual([]);
@@ -51,7 +51,7 @@ describe('cuidadosDeHoy()', () => {
 });
 
 describe('htmlCuidado()', () => {
-  const filas = [{ clave: 'x', icono: 'saldo', titulo: '<b>CDT</b> vence hoy', dato: 'Van $1.200.000 y recibes $900', href: '#gast' }];
+  const filas = [{ clave: 'x', icono: 'saldo', titulo: '<b>CDT</b> vence hoy', dato: ['Has gastado $1.200.000', 'Recibes $900'], href: '#gast' }];
   it('escapa los nombres y, con el ojo puesto, tapa cada cifra', () => {
     expect(htmlCuidado({ filas, limites: [] }, { oculto: false })).toContain('&lt;b&gt;CDT');
     const oculto = htmlCuidado({ filas, limites: [limite] }, { oculto: true });

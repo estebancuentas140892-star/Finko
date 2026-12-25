@@ -147,14 +147,14 @@ export function renderFormPagoLote(pendientes, marcados = null, { papel = false 
         <span class="lote-row__sub lote-row__sub--${sub.tono}">${sub.texto}</span>
       </span>
       <span class="lote-row__amount">${f(Number(p.monto) || 0)}</span>
-      <span class="lote-row__caja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <span class="lote-row__caja casilla casilla--derecha" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
     </label>`;
   }).join('');
 
   if (papel) return _htmlLotePapel(items);
 
   return `
-    <div class="lote-lista" role="group" aria-label="Pagos">${items}</div>
+    <div class="lote-lista casillas" role="group" aria-label="Pagos">${items}</div>
     <div class="modal__footer modal__footer--principal lote-pie-caja">
       <div class="lote-pie" aria-live="polite">
         <span class="lote-pie__textos">
@@ -185,7 +185,7 @@ function _htmlLotePapel(items) {
           <div class="papel__hoja">
           ${htmlFacturaSello('Pagos')}
           ${corte('puntos')}
-          <div class="lote-lista lote-lista--papel" role="group" aria-label="Pagos">${items}</div>
+          <div class="lote-lista lote-lista--papel casillas" role="group" aria-label="Pagos">${items}</div>
           ${corte('guiones')}
           <div class="papel__cifra papel__cifra--quieta" data-role="lote-cifra" aria-live="polite"></div>
           <div data-role="lote-sale-caja" hidden>

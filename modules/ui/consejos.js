@@ -19,7 +19,7 @@ import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
 import { conQueAlcanza, cualesPagos } from '../infra/inicio.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
-import { esc, f, hoy } from '../infra/utils.js';
+import { esc, f, hoy, htmlEnLineas } from '../infra/utils.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { calcularMontoTotalFondo, calcularObjetivoFondo, calcularProgresoFondo } from '../dominio/ahorro/logic.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
@@ -43,23 +43,22 @@ function _boton({ texto, accion, href, ventana }) {
 }
 
 /**
- * La tarjeta. Principiante lee un título y su explicación; los demás, una frase.
+ * La tarjeta: un título corto y su explicación, igual en los tres niveles.
  * @param {ReturnType<typeof import('./consejos-cuales.js').consejoDeHoy>} c
- * @param {{ nivel: string, dejado?: boolean }} d `dejado`: acaba de decir "Ahora no".
+ * @param {{ dejado?: boolean }} [d] `dejado`: acaba de decir "Ahora no".
  */
-export function htmlConsejo(c, { nivel, dejado = false }) {
+export function htmlConsejo(c, { dejado = false } = {}) {
   if (dejado) {
     return `
-    <div class="cons-dejado" role="status"><p>Listo. Este consejo no vuelve en una semana.</p><button type="button" class="cons-enlace" data-action="consejo-deshacer">Deshacer</button></div>`;
+    <div class="cons-dejado" role="status"><p>Listo. Este consejo no vuelve en una semana.</p><button type="button" class="cons-enlace cons-enlace--verde" data-action="consejo-deshacer">Deshacer</button></div>`;
   }
   if (!c) return '';
-  const largo = nivel === 'principiante' && c.titulo;
-  const textos = largo ? `<p class="cons-titulo">${esc(c.titulo)}</p>${c.parrafos.map(p => `<p>${_texto(p)}</p>`).join('')}` : `<p class="cons-frase">${esc(c.frase)}</p>`;
   return `
-    <section class="cons-tarjeta${c.buena ? ' cons-tarjeta--buena' : ''}" aria-labelledby="consejo-t">
+    <section class="cons-tarjeta" aria-labelledby="consejo-t">
       <h2 class="cons-cabeza" id="consejo-t" tabindex="-1"><span class="cons-icono" aria-hidden="true">${icon('lightbulb')}</span>Finko te aconseja</h2>
-      <div class="cons-textos">${textos}</div>
-      <div class="cons-botones">${c.boton ? _boton(c.boton) : ''}<span>${c.porque ? '<button type="button" class="cons-enlace cons-enlace--raya" data-action="consejo-porque" aria-haspopup="dialog">Ver por qué</button>' : ''}<button type="button" class="cons-enlace" data-action="consejo-dejar">${esc(c.cerrar ?? 'Ahora no')}</button></span></div>
+      <p class="cons-titulo">${esc(c.titulo)}</p>
+      <p class="cons-texto">${htmlEnLineas(c.lineas.map(_texto))}</p>
+      <div class="cons-botones">${c.boton ? _boton(c.boton) : ''}<span>${c.porque ? '<button type="button" class="cons-enlace cons-enlace--verde" data-action="consejo-porque" aria-haspopup="dialog">Ver por qué</button>' : ''}<button type="button" class="cons-enlace" data-action="consejo-dejar">${esc(c.cerrar ?? 'Ahora no')}</button></span></div>
     </section>`;
 }
 
@@ -80,7 +79,7 @@ export function htmlPorque(c, { oculto }) {
   const html = `
     ${_cabeza('Por qué te lo decimos')}
     <div class="ini-hoja__cuerpo">
-      ${filas.length ? `<h3 class="cons-parte">Lo que vimos</h3><ul class="cons-filas" role="list">${filas.map(x => `<li><span><b>${esc(x.nombre)}</b>${x.dato ? `<span>${esc(x.dato)}</span>` : ''}</span><b>${f(x.monto)}</b></li>`).join('')}</ul>${mas > 0 ? `<p>Y ${mas} más.</p>` : ''}` : ''}
+      ${filas.length ? `<h3 class="cons-parte">Lo que vimos</h3><ul class="cons-filas" role="list">${filas.map(x => `<li><span><b>${esc(x.nombre)}</b>${x.dato ? `<span>${htmlEnLineas([x.dato].flat().map(esc))}</span>` : ''}</span><b>${f(x.monto)}</b></li>`).join('')}</ul>${mas > 0 ? `<p>Y ${mas} más.</p>` : ''}` : ''}
       ${compara ? _comparacion(compara, oculto) : ''}
       ${textos.map(t => `<p>${_texto(t)}</p>`).join('')}
       ${aviso ? `<p><b>${esc(aviso)}</b></p>` : ''}
@@ -206,7 +205,7 @@ function _decirGuardar() {
   const queda = (dinero?.queda ?? 0) - monto;
   const falta = monto - (dinero?.minimo ?? 0);
   const lineas = [
-    dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? `Te quedan ${f(queda)}: ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}.`
+    dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? htmlEnLineas([`Te quedan ${f(queda)}`, `Son ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}`])
       : falta <= 0 ? `Para tus pagos te alcanza con ${conQueAlcanza(dinero)}.` : `Te faltarían ${f(falta)} para tus pagos ${cualesPagos(dinero)}.` } : null,
     { icono: 'ahorro', html: `Siguen en ${esc(cuentas.find(c => c.id === cuentaId).nombre)}. Finko los aparta en tu fondo.` },
   ].filter(Boolean);
@@ -273,7 +272,7 @@ function _guardarLimite() {
   cerrarModal(_hoja());
   const queda = monto - gastado;
   mostrarToast({
-    titulo: `${categoria} ya tiene límite`, detalle: _deAhora().oculto ? '' : `Son ${f(monto)} al mes.${queda >= 0 ? ` Te quedan ${f(queda)}.` : ''}`,
+    titulo: `${categoria} ya tiene límite`, detalle: _deAhora().oculto ? '' : [`Son ${f(monto)} al mes`, ...(queda >= 0 ? [`Te quedan ${f(queda)}`] : [])],
     accion: { texto: 'Deshacer', alTocar: () => { _volver(antes); eliminar('presupuestos', id); } },
   });
 }

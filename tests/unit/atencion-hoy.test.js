@@ -391,22 +391,28 @@ describe('Novedades (INI.1, ADR 149 D2)', () => {
       .toEqual(['#presupuesto', '#apartados', '#config', '#metas']);
   });
 
-  it('la meta alcanzada dice cuál, cuánto reuniste y cuándo; lleva a Metas', () => {
+  it('la meta completa dice cuál y cuánto tienes; lleva a Metas', () => {
     const c = contenidoGrupo({ seccion: 'metas', severidad: 'baja', avisos: [meta('Moto', 2)] });
-    expect(c.titulo).toBe('Alcanzaste tu meta Moto');
-    expect(c.detalle).toBe(`Reuniste ${f(2_000_000)} hace 2 días`);
+    expect(c.titulo).toBe('Completaste tu meta: Moto');
+    expect(c.detalle).toBe(`Ya tienes los ${f(2_000_000)}`);
     expect(c.cta).toMatchObject({ texto: 'Ver', href: '#metas' });
-    expect(contenidoGrupo({ seccion: 'metas', severidad: 'baja', avisos: [meta('Moto', 0)] }).detalle).toBe(`Reuniste ${f(2_000_000)} hoy`);
   });
 
   it('con varias metas, cuenta cuántas y nombra la última', () => {
     const c = contenidoGrupo({ seccion: 'metas', severidad: 'baja', avisos: [meta('Moto', 1), meta('Viaje', 5)] });
-    expect(c.titulo).toBe('Alcanzaste 2 metas');
+    expect(c.titulo).toBe('Completaste 2 metas');
     expect(c.detalle).toBe('La última, Moto, hace 1 día');
   });
 
   it('la teja de la meta es de Metas', () => {
     const d = div(htmlNovedades(gruposNovedades([meta('Moto', 2)])));
     expect(d.querySelector('.atencion-hoy__icono').dataset.dom).toBe('metas');
+  });
+
+  it('en el teléfono son renglones de Inicio, con el color de su sección (ADR 301)', () => {
+    const d = div(htmlNovedades(gruposNovedades([listo, respaldo, meta('<b>Moto', 2)]), { telefono: true }));
+    expect([...d.querySelectorAll('.ini-renglones > [data-seccion] > .ini-fila')].map(x => x.dataset.parte)).toEqual(['apartados', 'config', 'metas']);
+    expect(d.querySelector('[data-seccion="metas"] a').getAttribute('href')).toBe('#metas');
+    expect(d.querySelector('[data-seccion="metas"] .ini-nombre').textContent).toBe('Completaste tu meta: <b>Moto');
   });
 });

@@ -140,7 +140,7 @@ export function logoDelGasto(g, nombre, personalizadas) {
 export const htmlSeguido = (titulo, lista, partida, accion = 'anotar-seguido') => (lista.length ? `
   <section data-parte="${partida}">
     <h3 class="ano-titulo">${titulo}</h3>
-    <ul class="ano-lista" role="list">${_seguido(lista, accion)}</ul>
+    <ul class="ano-lista juntas" role="list">${_seguido(lista, accion)}</ul>
   </section>` : '');
 
 /** Lo primero que ve quien no ha anotado nada. */
@@ -244,7 +244,7 @@ export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
   const de = a => cuentas.find(c => c.id === a.cuentaId)?.nombre ?? tarjetas.find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion ?? '';
   const total = lista.reduce((s, a) => s + (a.monto || 0), 0);
   return `
-  <ul class="ano-lista" role="list" data-parte="gast">${lista.map((a, i) => `
+  <ul class="ano-lista juntas" role="list" data-parte="gast">${lista.map((a, i) => `
     <li><button type="button" class="ano-varios" data-action="anotar-abrir-uno" data-n="${i}">
       <span class="parte-icono" aria-hidden="true">${icon('gastos')}</span>
       <span class="ano-varios__textos"><b>${logoEnElNombre(marcaPorNombre(a.nombre))}${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([a.enMoneda ? textoEnMoneda(a.montoOriginal, a.moneda) : '', de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
@@ -308,7 +308,7 @@ export function htmlSiGuardasElIngreso({ nivel, ocultos, dinero, repite, proximo
   const que = falta ? 'Te faltan' : despues.queda < 0 ? `Lo cubre ${conQueAlcanza(despues)}` : 'Puedes gastar';
   return `
   <h3 class="ano-titulo">Así te queda</h3>
-  <div class="ano-queda">
+  <div class="ano-queda juntas-en-dos">
     <p class="ano-queda__pagos"><span>${icon('agenda')}Para tus pagos</span>${_saldo(despues.pagos, ocultos)}</p>
     <p class="ano-queda__gastar"><span>${icon(falta ? 'alert' : 'check')}${que}</span>${_saldo(falta ? -despues.minimo : Math.abs(despues.queda), ocultos)}</p>
   </div>
@@ -417,7 +417,7 @@ export const htmlHojaParte = elegido => `
 
 export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion, porFuera = false }) {
   return `
-  <ul class="ano-opciones" role="list">
+  <ul class="ano-opciones juntas" role="list">
     ${cuentas.map(c => opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
     ${tarjetas.map(t => opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
     ${otra ? `<li><button type="button" class="ano-opcion" data-action="${otra}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar otra cuenta</b></button></li>` : ''}
@@ -427,7 +427,7 @@ export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, acci
 
 /** Dónde llegó el dinero cuando la cuenta todavía no está en Finko. */
 export const htmlHojaBancos = ({ accion, campo = 'bancoNuevo', elegido = '', otro = false } = {}) => `
-  <ul class="ano-opciones" role="list">${BANCOS_CO.filter(b => otro || b.id !== 'Otro').map(b => opcion({ accion, campo, valor: b.id, elegida: b.id === elegido, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
+  <ul class="ano-opciones juntas" role="list">${BANCOS_CO.filter(b => otro || b.id !== 'Otro').map(b => opcion({ accion, campo, valor: b.id, elegida: b.id === elegido, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
 
 export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'anotar-poner' }) => `
   <div class="ano-dias">
@@ -438,14 +438,14 @@ export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'an
   ${calendario}`;
 
 export const htmlHojaCategoria = ({ categorias, elegida, accion = 'anotar-poner' }) => `
-  <div class="ano-categorias">${categorias.map(c => `
+  <div class="ano-categorias juntas-en-dos">${categorias.map(c => `
     <button type="button" class="ano-categoria" data-action="${accion}" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === elegida}">${iconoCategoria(c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}
   </div>`;
 
 export function htmlHojaRepite({ elegida, frecuencia, accion }) {
   const opciones = [['', 'Solo esta vez', ''], ['Mensual', 'Cada mes', ''], ['Quincenal', 'Cada quincena', 'El 15 y el último día del mes']];
   if (frecuencia && !opciones.some(([v]) => v === frecuencia)) opciones.push([frecuencia, cadaCuanto(frecuencia), '']);
-  return `<ul class="ano-opciones" role="list">${opciones.map(([valor, texto, sub]) => opcion({ accion, campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
+  return `<ul class="ano-opciones juntas" role="list">${opciones.map(([valor, texto, sub]) => opcion({ accion, campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
 }
 
 export const htmlHojaCuotas = (elegida, accion = 'anotar-poner') => `
@@ -472,7 +472,7 @@ const _archivo = (parteDe, icono, titulo, texto, llega) => `
 /** Qué archivos lee Finko y a dónde llega cada uno. */
 /** @param {string} soloFactura A dónde llega, si solo se espera la factura de lo que se está anotando. */
 export const htmlHojaArchivo = soloFactura => `
-  <ul class="ano-lista" role="list">
+  <ul class="ano-lista juntas" role="list">
     ${soloFactura === 'Deudas' ? _archivo('deudas', 'deudas', 'Recibo o factura', 'Una foto guardada o un PDF', 'Deudas') : _archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
     ${soloFactura ? '' : _archivo('tesoreria', 'entra', 'Colilla de pago', 'El PDF que te da tu empresa', 'Mis cuentas')}
     ${soloFactura ? '' : _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos')}

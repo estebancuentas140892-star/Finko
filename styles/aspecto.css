@@ -1,15 +1,16 @@
 /* ============================================================
-   FINKO - EL ASPECTO DEL TELÉFONO (ADR 285)
+   FINKO - EL ASPECTO DEL TELÉFONO (ADR 285 y 301)
    Cada sección abre con una portada: un degradado del color de su
    parte, con el nombre y la cifra en grande. Encima sube una hoja
-   clara de bordes curvos con todo lo demás, sin tantas cajas. Lo que
-   informa conserva la forma de las piezas; lo que se toca es redondo.
+   clara de bordes curvos con tarjetas blancas de sombra suave. Las
+   puntas van solo entre dos fichas juntas; los botones son redondos.
+   Una sola letra, Onest, y la barra de abajo flota.
 
    Es una capa aparte: sin su línea en main.css, el teléfono vuelve a
    las piezas de antes. Los colores están en tokens.css y themes.css
    (`--fk-portada-*`). Nada de vidrio borroso ni movimiento continuo.
 
-   1. Formas y colores   2. La portada    3. Botones
+   1. Formas y colores   1b. Las puntas   2. La portada    3. Botones
    4. La barra de abajo  5. Inicio        6. Las pestañas de Gastos
    7. Fijos y Deudas     8. Día a día     9. Más y buscar
    10. Registrar         11. Primer uso   12. Movimiento
@@ -19,13 +20,25 @@
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */
   body:not(.kid) {
     --fk-bg-base: var(--fk-ini-papel);
-    --fk-forma-pieza: 26px 10px 26px 10px;
-    --fk-forma-compacta: 26px 10px 26px 10px;
-    --fk-forma-ficha: 22px 9px 22px 9px;
-    --fk-forma-icono: 16px 6px 16px 6px;
+    --fk-forma-pieza: var(--fk-redonda);
+    --fk-forma-compacta: var(--fk-redonda);
+    --fk-forma-ficha: 22px;
+    --fk-forma-icono: 35% 13% 35% 13%;
+    --fk-forma-espejo: 13% 35% 13% 35%;
     --fk-forma-boton: 999px;
-    /* Dos hojas del logo, casi transparentes, a la derecha de la portada. */
-    --portada-hojas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='430' fill='%23fff' fill-opacity='.055'%3E%3Cpath d='M170 0h96a34 34 0 0 1 34 34v16a120 120 0 0 1-120 120H84a34 34 0 0 1-34-34v-16A120 120 0 0 1 170 0zM184 182h62a24 24 0 0 1 24 24v12a84 84 0 0 1-84 84h-62a24 24 0 0 1-24-24v-12a84 84 0 0 1 84-84zM230 314h60a30 30 0 0 1 30 30v20a100 100 0 0 1-100 100h-60a30 30 0 0 1-30-30v-20a100 100 0 0 1 100-100z'/%3E%3C/svg%3E");
+    --fk-font-sans: var(--fk-font-telefono);
+    --fk-font-display: var(--fk-font-telefono);
+    --fk-font-mono: var(--fk-font-telefono);
+    --fk-font-bold: 600;
+    --fk-font-extrabold: 700;
+    --fk-text-secondary: var(--fk-ini-apoyo);
+    /* La barra flota: lo que mide (70) más el aire de abajo. De aquí salen el
+       final de las listas y la altura de los avisos. */
+    --barra-alto: 70px;
+    --fk-header-height: 86px;
+    --fk-fin-de-lista: calc(var(--fk-header-height) + 35px + var(--fk-zona-abajo));
+    /* La hoja del logo, casi transparente, en dos sitios de la portada. */
+    --portada-hojas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='170' fill='%23fff' fill-opacity='.07'%3E%3Cpath d='M120 0h96a34 34 0 0 1 34 34v16a120 120 0 0 1-120 120H34a34 34 0 0 1-34-34v-16A120 120 0 0 1 120 0z'/%3E%3C/svg%3E");
   }
   body:not(.kid) #sec-dash { --portada-1: var(--fk-portada-inicio-1); --portada-2: var(--fk-portada-inicio-2); }
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
@@ -33,6 +46,175 @@
   body:not(.kid) #sec-compromisos[data-lente="deuda"] { --portada-1: var(--fk-portada-deudas-1); --portada-2: var(--fk-portada-deudas-2); }
   body:not(.kid) #sec-presupuesto { --portada-1: var(--fk-portada-presupuesto-1); --portada-2: var(--fk-portada-presupuesto-2); }
   body:not(.kid) #sec-mas { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
+
+  /* ── 1b. LAS PUNTAS, SEGÚN EL LUGAR (ADR 301 D2) ──────────────
+     Las fichas que van juntas forman una sola figura: redonda por fuera,
+     como la hoja, y en punta entre una y otra. Una sola va toda redonda. El
+     contenedor lo dice con una clase:
+     - `juntas`: una debajo de otra.
+     - `juntas-en-dos`: en dos columnas, o en una si no caben.
+     - `alternan`: una lista de renglones, sin fichas. Solo cuentan sus íconos.
+     - `alternan-sueltos`: varias en un renglón, cada una de su ancho. */
+  .juntas > *,
+  .juntas-en-dos > * {
+    --arriba: var(--fk-punta);
+    --abajo: var(--fk-punta);
+    --en-una: var(--arriba) var(--arriba) var(--abajo) var(--abajo);
+    --figura: var(--en-una);
+    --fk-forma-pieza: var(--figura);
+    --fk-forma-compacta: var(--figura);
+    --fk-forma-ficha: var(--figura);
+  }
+  .juntas > :first-child,
+  .juntas-en-dos > :first-child { --arriba: var(--fk-redonda); }
+  .juntas > :last-child,
+  .juntas-en-dos > :last-child { --abajo: var(--fk-redonda); }
+
+  /* En dos columnas cada esquina de afuera es de otra ficha, y la impar del
+     final ocupa el renglón. */
+  .juntas-en-dos { container-type: inline-size; }
+  .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); }
+  .juntas-en-dos > :first-child { --e1: var(--fk-redonda); }
+  .juntas-en-dos > :nth-child(2),
+  .juntas-en-dos > :only-child { --e2: var(--fk-redonda); }
+  .juntas-en-dos > :last-child { --e3: var(--fk-redonda); }
+  .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --e4: var(--fk-redonda); }
+  .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--fk-redonda); grid-column: 1 / -1; }
+  /* Desde qué ancho caben dos: dos veces el mínimo de su cuadrícula, más los
+     8 px de en medio. Si cambia allá, cambia acá. En una sola columna, los
+     íconos se turnan y el último queda redondo hacia su esquina. */
+  @container (max-width: calc(16rem + 7.5px)) {
+    .apu-formas > * { --figura: var(--en-una); }
+  }
+  @container (max-width: calc(17.4rem + 7.5px)) {
+    .mas-pareja > * { --figura: var(--en-una); }
+    .juntas-en-dos.mas-pareja > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+  }
+  @container (max-width: calc(18rem + 7.5px)) {
+    .mano-tejas > * { --figura: var(--en-una); }
+    .juntas-en-dos.mano-tejas > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+  }
+  @container (max-width: calc(18.5rem + 7.5px)) {
+    .ano-categorias > * { --figura: var(--en-una); }
+    .juntas-en-dos.ano-categorias > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+  }
+  @container (max-width: calc(19rem + 7.5px)) {
+    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); }
+  }
+  @media (min-width: 375px) {
+    @container (max-width: calc(12.4rem + 159.5px)) {
+      .mano-tejas--clases > * { --figura: var(--en-una); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    }
+  }
+  @media (max-width: 374.98px) {
+    @container (max-width: calc(12.4rem + 135.5px)) {
+      .mano-tejas--clases > * { --figura: var(--en-una); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    }
+  }
+  /* Y desde cuál caben tres, en una tableta. */
+  @container (min-width: calc(27rem + 16px)) {
+    .mano-tejas > * { --figura: var(--fk-redonda); grid-column: auto; }
+  }
+  @container (min-width: calc(27.75rem + 16px)) {
+    .ano-categorias > * { --figura: var(--fk-redonda); grid-column: auto; }
+  }
+
+  /* La que está elegida arriba y las demás debajo son una sola figura. */
+  .mano-sugerido { border-radius: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); }
+  .mano-sugerido + .mano-tejas > * { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
+
+  /* Las que no tienen un contenedor propio. */
+  .res-lista + .res-lista, .ini-caja + .ini-caja,
+  .mano-camino + .mano-camino, .copia-fila + .copia-fila, .mas-renglon + .mas-renglon, .dia-dato + .dia-dato { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
+  .res-lista:has(+ .res-lista), .ini-caja:has(+ .ini-caja),
+  .mano-camino:has(+ .mano-camino), .copia-fila:has(+ .copia-fila), .mas-renglon:has(+ .mas-renglon), .dia-dato:has(+ .dia-dato),
+  .mas-cuentas { border-bottom-right-radius: var(--fk-punta); border-bottom-left-radius: var(--fk-punta); }
+  .mas-cuentas + .mas-pareja > .mas-parte { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
+
+  /* Dónde está el dinero: la que ya tiene su valor deja la punta hacia las
+     opciones de abajo, aunque sea la única. Con más de una, la última cierra. */
+  .pu-listo, .pu-abierto { --fk-forma-compacta: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); --fk-forma-pieza: var(--fk-forma-compacta); }
+  :is(.pu-listo, .pu-abierto) + .pu-listo,
+  :is(.pu-listo, .pu-abierto) + .pu-abierto { --fk-forma-compacta: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
+  :is(.pu-listo, .pu-abierto) + .pu-listo:has(+ .pu-listo, + .pu-abierto),
+  :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
+  .pu > .pu-lugares { margin-top: 10px; }
+
+  /* En qué se va: cada pieza toma las esquinas del borde que toca. */
+  .dia-piezas .dia-pieza,
+  body:not(.kid) .dia-piezas--vacias i { border-radius: var(--fk-punta); }
+  .dia-piezas--una > .dia-pieza { border-radius: var(--fk-redonda); }
+  .dia-piezas > .dia-columna:first-child > :first-child,
+  .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); }
+  .dia-piezas > .dia-columna:last-child > :first-child,
+  .dia-piezas--arriba > .dia-columna > :first-child,
+  .dia-piezas--iguales > .dia-pieza:nth-child(2):nth-last-child(odd),
+  .dia-piezas--iguales > .dia-pieza:first-child:nth-last-child(odd) { border-top-right-radius: var(--fk-redonda); }
+  .dia-piezas > .dia-columna:last-child > :last-child,
+  .dia-fila-piezas > .dia-pieza:last-child,
+  .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); }
+  .dia-piezas--lado > .dia-columna:first-child > :last-child,
+  .dia-fila-piezas > .dia-pieza:first-child,
+  .dia-piezas--iguales > .dia-pieza:nth-last-child(2) { border-bottom-left-radius: var(--fk-redonda); }
+  @container (max-width: 17rem) {
+    .dia-piezas--lado > .dia-columna > .dia-pieza,
+    .dia-piezas--iguales > .dia-pieza { border-radius: var(--fk-punta); }
+    .dia-piezas--lado > .dia-columna:first-child > .dia-pieza:first-child,
+    .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); border-top-right-radius: var(--fk-redonda); }
+    .dia-piezas--lado > .dia-columna:last-child > .dia-pieza:last-child,
+    .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); border-bottom-left-radius: var(--fk-redonda); }
+  }
+
+  /* Una barra partida: redonda en los extremos y en punta donde se parte. */
+  .ini-barra i, .ini-usado__barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
+  .ini-barra i:first-child, .ini-usado__barra i:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+  .ini-barra i:last-child, .ini-usado__barra i:last-child, .mas-cuentas__barra i:last-child, .fijo-barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+  .rep-barra > i, .fijo-hojas .fijo-hojita, body:not(.kid) .ini-dias i { border-radius: 4px; }
+  .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child, body:not(.kid) .ini-dias i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+  .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child, body:not(.kid) .ini-dias i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+  /* Los cuadros de los íconos de una lista son una figura: el primero lleva la
+     forma del logo, el último su espejo, y entre los dos, según cuántos sean:
+     con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
+     arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
+     esquinas suaves. Uno solo va redondo hacia la tarjeta. Un logo no cuenta.
+     La lista va primero, dentro de `:is(… > *)`: así solo se cuentan sus
+     hijos. Al final del selector, se contaba en toda la página y cambiar de
+     paso en un formulario tardaba siete veces más. */
+  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono { border-radius: var(--fk-forma-icono); }
+  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: 24%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))):nth-last-child(1 of :not(:has(.bank-avatar))),
+  .juntas-en-dos > :only-child,
+  .regreso--linea { --fk-forma-icono: 35% 13% 13% 35%; }
+  /* En una cuadrícula, o sueltos en renglones, van como un tablero de ajedrez. */
+  .alternan-sueltos > :nth-child(even),
+  .juntas-en-dos > :nth-child(4n + 2),
+  .juntas-en-dos > :nth-child(4n + 3) { --fk-forma-icono: var(--fk-forma-espejo); }
+
+  /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
+     cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
+     mire la esquina de la tarjeta. Solo cuenta quien trae casilla. */
+  .casillas > * { --c1: 24%; --c2: 24%; --c3: 24%; --c4: 24%; }
+  :is(.casillas > *):nth-child(2 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 35%; --c4: 35%; }
+  :is(.casillas > *):nth-last-child(2 of :has(.casilla)) { --c1: 35%; --c2: 35%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-child(1 of :has(.casilla)) { --c1: 35%; --c2: 13%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-last-child(1 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 13%; --c4: 35%; }
+  :is(.casillas > *):nth-child(2 of :has(.casilla)):nth-last-child(2 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-child(1 of :has(.casilla)):nth-last-child(1 of :has(.casilla)) { --c1: 35%; --c2: 13%; --c3: 13%; --c4: 35%; }
+  body:not(.kid) .casilla { border-radius: var(--c1, 35%) var(--c2, 13%) var(--c3, 13%) var(--c4, 35%); }
+  body:not(.kid) .casilla--derecha { border-radius: var(--c2, 13%) var(--c1, 35%) var(--c4, 35%) var(--c3, 13%); }
 
   /* ── 2. LA PORTADA ────────────────────────────────────────────
      `.portada` es el último bloque de arriba, y él la dibuja: `::before` es
@@ -58,7 +240,8 @@
     margin-left: -50vw;
     background:
       var(--portada-hojas) right 0 top calc(var(--portada-sube) - var(--hojas-suben, 40px)) no-repeat,
-      linear-gradient(0deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px)));
+      var(--portada-hojas) left -90px top calc(var(--portada-sube) + 210px - var(--hojas-suben, 40px)) no-repeat,
+      linear-gradient(350deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px)));
     content: '';
     pointer-events: none;
   }
@@ -87,10 +270,16 @@
   body:not(.kid) .pu > .pu__volver,
   body:not(.kid) .pu > .pu__titulo {
     --fk-text-primary: var(--fk-portada-tinta);
-    --fk-text-secondary: var(--fk-portada-tinta-2);
+    --fk-text-secondary: var(--fk-portada-tinta);
     --fk-border-focus: var(--fk-portada-tinta);
     color: var(--fk-portada-tinta);
   }
+
+  /* Las cifras grandes, con el ancho propio de cada número: en Onest, el 1 de
+     ancho fijo deja huecos. En las listas siguen de ancho fijo. */
+  body:not(.kid) #sec-dash .hero-inicio__valor,
+  body:not(.kid) .ini-cifra,
+  body:not(.kid) .dia-cifra { font-variant-numeric: proportional-nums; font-feature-settings: normal; }
 
   /* ── 3. BOTONES ───────────────────────────────────────────── */
   body:not(.kid) .boton-cab,
@@ -107,105 +296,256 @@
   body:not(.kid) .bloque-gastos__ojo[aria-pressed="true"],
   body:not(.kid) #sec-mas .section__ojo[aria-pressed="true"] { background: var(--fk-portada-tinta); color: var(--portada-2); }
   body:not(.kid) #sec-dash .perfil-inicio__acciones > .perfil-inicio__avatar-btn { background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
-  body:not(.kid) .ini-boton--dinero,
-  body:not(.kid) .res-boton--principal.ini-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
+  body:not(.kid) .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .ini-boton--borde,
-  body:not(.kid) .ini-boton--linea,
-  body:not(.kid) .ini-plan .ini-boton,
-  body:not(.kid) .ini-aparte > .ini-boton,
-  body:not(.kid) .res-boton.ini-boton:not(.res-boton--principal),
+  body:not(.kid) .res-boton.ini-boton,
   body:not(.kid) .deu-plan-boton,
   body:not(.kid) .fijo-suave {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px var(--fk-ini-contorno);
+    background: var(--fk-pz-suave);
+    box-shadow: none;
     color: var(--fk-pz-tinta);
   }
+  body:not(.kid) .res-boton--principal.ini-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
+  body:not(.kid) .res-boton--texto.ini-boton { background: none; color: var(--fk-text-primary); }
+  body:not(.kid) .cons-tarjeta .res-boton.ini-boton { background: var(--fk-pz-bien-boton); }
 
-  /* ── 4. LA BARRA DE ABAJO ─────────────────────────────────── */
+  /* ── 4. LA BARRA DE ABAJO ─────────────────────────────────────
+     Flota sobre la página: a 8 px de los lados en 320 y a 12 desde 360. */
   body:not(.kid) .sidebar {
-    border-top: 0;
+    right: var(--barra-lado);
+    bottom: var(--barra-aire);
+    left: var(--barra-lado);
+    --barra-lado: clamp(8px, 10vw - 24px, 12px);
+    --barra-aire: max(16px, calc(var(--fk-zona-abajo) - 8px));
+    width: auto;
+    max-width: 480px;
+    height: var(--barra-alto);
+    margin-inline: auto;
+    padding: 0 clamp(3px, 10vw - 25px, 8px);
+    border: 0;
+    border-radius: 36px;
     background: var(--fk-ini-barra);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: 0 -12px 28px -20px rgba(23, 32, 29, 0.45);
+    box-shadow: var(--fk-pz-sombra);
   }
-  body:not(.kid) .sidebar .nav-item { color: var(--fk-text-secondary); }
-  body:not(.kid) .sidebar .nav-item::before { top: 0; width: 30px; height: 4px; border-radius: 0 0 4px 4px; background: var(--fk-nav-text); }
+  /* Flota, así que no ocupa un renglón al final: su lugar ya está en el final de las listas. */
+  body:not(.kid) > .app-shell { grid-template-rows: 1fr 0; }
+  body:not(.kid) .sidebar .nav-item {
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0 0 10px;
+    color: var(--fk-text-secondary);
+    font-size: min(0.8125rem, 4.8vw);
+  }
+  body:not(.kid) .sidebar .nav-item::before { content: none; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 25px; }
+  body:not(.kid) .sidebar .nav-item[data-section="dash"] { --fk-nav-text: var(--fk-ini-marca); }
+  body:not(.kid) .sidebar .nav-item[data-section="gast"] { --fk-nav-text: var(--fk-parte-gast-fuerte); }
+  body:not(.kid) .sidebar .nav-item[data-section="ahorro"] { --fk-nav-text: var(--fk-parte-fondo-fuerte); }
+  body:not(.kid) .sidebar .nav-item[data-section="mas"] { --fk-nav-text: var(--fk-text-primary); }
   body:not(.kid) .sidebar .nav-item.active,
   body:not(.kid) .sidebar .nav-item[aria-current="page"],
   body:not(.kid) .sidebar .nav-item--bloque-activo { color: var(--fk-nav-text); }
-  body:not(.kid) .sidebar .nav-item--registrar { color: var(--fk-text-primary); }
+  body:not(.kid) .sidebar .nav-item.active .nav-item__label,
+  body:not(.kid) .sidebar .nav-item[aria-current="page"] .nav-item__label,
+  body:not(.kid) .sidebar .nav-item--bloque-activo .nav-item__label { font-weight: var(--fk-font-extrabold); }
+  /* La barra mide lo mismo aunque la letra crezca: el + sobresale hacia arriba. */
+  body:not(.kid) .sidebar .nav-group > div { align-content: end; }
+  body:not(.kid) .sidebar .nav-item--registrar { margin-top: -22px; padding-inline: 4px; color: var(--fk-text-primary); }
   body:not(.kid) .sidebar .nav-item__fab {
-    width: 62px;
-    height: 58px;
-    margin-top: -30px;
-    border-radius: 28px 10px 28px 10px;
+    width: 60px;
+    height: 60px;
+    margin-top: 0;
+    border-radius: 50%;
     background: linear-gradient(150deg, var(--fk-mas-1), var(--fk-mas-2));
-    box-shadow: 0 0 0 6px var(--fk-ini-barra);
+    box-shadow: none;
   }
-  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 29px; }
+  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 30px; stroke-width: 2.8; }
+  /* La copia que va dentro del detalle de una deuda o un fijo. */
+  body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: calc(100% - 2 * var(--barra-lado)); margin: 24px auto var(--barra-aire); }
+
+  /* ── 4b. LO QUE PASÓ (ADR 301 D7) ─────────────────────────────
+     El aviso después de guardar o pagar: la tarjeta menta del diseño, sobre
+     la barra, con lo que cambió arriba y lo que se puede hacer debajo. */
+  body:not(.kid) .fk-toast {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+    width: auto;
+    max-width: 440px;
+    padding: 14px 8px 14px 14px;
+    border: 0;
+    border-radius: var(--fk-forma-pieza);
+    background: var(--fk-pz-bien);
+    box-shadow: var(--fk-shadow-lg);
+    color: var(--fk-text-primary);
+  }
+  body:not(.kid) .fk-toast--alerta { background: var(--fk-pz-aviso); }
+  body:not(.kid) .fk-toast--peligro { background: var(--fk-ini-vencido); }
+  body:not(.kid) .fk-toast__icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: start;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    border-radius: 16px 6px 16px 6px;
+    background: var(--fk-pz-bien-teja);
+    color: var(--fk-pz-sobre);
+  }
+  body:not(.kid) .fk-toast--alerta .fk-toast__icono { background: var(--fk-pz-limite-paso); color: var(--fk-ini-papel); }
+  body:not(.kid) .fk-toast--peligro .fk-toast__icono { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
+  body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 24px; width: 24px; height: 24px; }
+  body:not(.kid) .fk-toast__titulo { font-size: 1rem; line-height: 1.3; }
+  body:not(.kid) .fk-toast__detalle { color: inherit; font-size: 0.9375rem; line-height: 1.35; }
+  body:not(.kid) .fk-toast .fk-toast__cerrar { align-self: start; grid-area: 1 / 3; margin: 0; color: inherit; }
+  body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 0 16px; margin-bottom: -10px; }
+  body:not(.kid) .fk-toast__pie > button { margin: 0; padding: 0; color: inherit; font-size: 0.9375rem; }
+  body:not(.kid) .fk-toast__pie > .fk-toast__accion { color: var(--fk-pz-bien-icono); }
 
   /* ── 5. INICIO ────────────────────────────────────────────── */
+  body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.875rem, 19vw); }
+  body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
-  body:not(.kid) #sec-dash .banda-inicio { --hojas-suben: 100px; --degrada-antes: 60px; display: block; min-height: 0; margin: 0; padding: 0 0 24px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  body:not(.kid) #sec-dash .banda-inicio { --hojas-suben: 100px; --degrada-antes: 60px; display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
   body:not(.kid) #sec-dash .bento--dash > :not(.banda-inicio) { position: relative; z-index: 1; }
-  body:not(.kid) #sec-dash .bento--dash > .banda-inicio + * { margin-top: 0; }
   body:not(.kid) #sec-dash .hero-inicio,
-  body:not(.kid) #sec-dash .hero-inicio--pieza { gap: 4px; margin: 0; padding: 18px 10px 0; background: none; border-radius: 0; text-align: center; }
-  body:not(.kid) #sec-dash .hero-inicio__label { font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
-  body:not(.kid) #sec-dash .hero-inicio__valor { text-align: center; }
-  body:not(.kid) #sec-dash .hero-inicio__libre { margin-top: 2px; text-align: center; color: var(--fk-portada-tinta); }
-  body:not(.kid) .ini-frase { font-size: 1rem; color: var(--fk-text-secondary); }
-  body:not(.kid) .ini-dias { margin-top: 12px; }
-  body:not(.kid) .ini-dias__frase { margin-top: 14px; }
+  body:not(.kid) #sec-dash .hero-inicio--pieza { gap: 2px; margin: 0; padding: 16px 6px 0; background: none; border-radius: 0; text-align: center; }
+  body:not(.kid) #sec-dash .hero-inicio__label { font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
+  body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.1; letter-spacing: -0.05em; text-align: center; }
+  body:not(.kid) #sec-dash .hero-inicio__libre { margin: 0; font-size: 1rem; text-align: center; color: var(--fk-portada-tinta); }
+  body:not(.kid) .hero-inicio__libre b { font-weight: var(--fk-font-extrabold); white-space: nowrap; }
+  body:not(.kid) .ini-frase { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  body:not(.kid) .ini-dias { grid-template-columns: repeat(auto-fit, minmax(22px, 1fr)); margin-top: 10px; }
+  body:not(.kid) .ini-dias i { height: 34px; background: var(--fk-ini-falta); font-size: min(0.9375rem, 4.5vw); font-weight: var(--fk-font-semibold); }
+  body:not(.kid) .ini-dias .es-hoy { background: var(--fk-ini-libre); color: var(--fk-pz-girasol-tinta); }
+  body:not(.kid) .ini-dias .con-pago { background: var(--fk-ini-dia-pago); color: var(--fk-pz-girasol-tinta); }
+  body:not(.kid) .ini-dias__frase { margin-top: 8px; font-weight: var(--fk-font-regular); }
   .ini-barra { display: flex; gap: 4px; height: 12px; margin-top: 12px; }
-  .ini-barra i { flex: 1 0 0; min-width: 6px; border-radius: 6px; background: var(--fk-pz-girasol); }
-  .ini-barra i + i { background: var(--fk-pz-dinero-queda); }
-  body:not(.kid) .ini-partes { justify-content: space-between; gap: 0 12px; margin: 6px 0 0; }
-  body:not(.kid) .ini-parte { flex: 0 1 auto; min-width: 0; min-height: 52px; padding: 4px 0; border-radius: 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); text-align: left; }
+  .ini-barra i { flex: 1 0 0; min-width: 6px; background: var(--fk-ini-libre); }
+  .ini-barra .ini-barra__fondo { background: var(--fk-ini-guardado); }
+  body:not(.kid) .ini-partes { justify-content: space-between; gap: 0 16px; margin: 4px 0 0; }
+  body:not(.kid) .ini-parte { flex: 0 1 auto; min-width: 0; min-height: 50px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); text-align: left; }
+  body:not(.kid) .ini-parte > span { font-weight: var(--fk-font-regular); }
+  body:not(.kid) .ini-parte > b { font-size: min(1.3125rem, 7.8vw); letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
   body:not(.kid) .ini-parte--fondo { align-items: flex-end; margin-left: auto; text-align: right; }
-  body:not(.kid) .ini-parte:not(.ini-parte--fondo) > span::before { width: 11px; height: 11px; border-radius: 4px 1.5px; background: var(--fk-pz-girasol); content: ''; }
-  body:not(.kid) .ini-parte .icon { color: var(--fk-pz-dinero-queda); }
+  body:not(.kid) .ini-parte:not(.ini-parte--fondo) > span::before { width: 11px; height: 11px; border-radius: 5px 2px 5px 2px; background: var(--fk-pz-girasol); content: ''; }
+  body:not(.kid) .ini-parte .icon { color: inherit; }
+  /* Con la letra grande no caben lado a lado: un renglón para cada uno. */
+  .ini-partes { container-type: inline-size; }
+  @container (max-width: 16rem) {
+    body:not(.kid) .ini-parte { flex: 1 0 100%; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; }
+  }
 
-  /* La hoja: títulos más grandes y renglones en vez de cajas. */
+  /* Lo que falta, el plan o el fondo que no está a la mano: siguen siendo parte de la portada. */
+  .ini-falta:not([hidden]) { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; color: var(--fk-portada-tinta); --fk-border-focus: var(--fk-portada-tinta); }
+  .ini-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 10px 10px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-ini-falta); }
+  .ini-caja__textos { flex: 999 1 11.875rem; min-width: 0; }
+  .ini-caja__titulo { display: flex; align-items: center; gap: 7px; margin: 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-extrabold); letter-spacing: -0.01em; color: var(--fk-ini-falta-tinta); }
+  .ini-caja--plan .ini-caja__titulo { color: var(--fk-ini-plan-tinta); }
+  .ini-caja__titulo .icon { --fk-icon-size: 21px; flex: none; }
+  .ini-caja__textos p { margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; }
+  .ini-caja__boton { flex: 1 0 auto; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: inherit; font: inherit; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; white-space: nowrap; cursor: pointer; }
+  .ini-fondo { display: flex; align-items: center; gap: 12px; width: calc(100% - 12px); min-height: 54px; margin: -4px 6px 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--fk-ini-filo); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ini-fondo > .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-ini-plan-tinta); }
+  .ini-fondo__textos { flex: 1 1 8rem; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
+  .ini-fondo__textos > b { display: block; font-size: 1rem; font-weight: var(--fk-font-semibold); }
+
+  /* Cada dato en su línea. */
+  .linea { display: block; }
+
+  /* La hoja: cada bloque, con su título y una tarjeta de renglones. */
+  body:not(.kid) #sec-dash #panel-atencion-hoy:not([hidden]) { gap: 14px; }
+  .ini-parte-hoja,
+  body:not(.kid) .ini-cuidado,
+  body:not(.kid) #panel-donde:not([hidden]),
+  body:not(.kid) #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 6px; }
+  body:not(.kid) .ini-cabeza,
+  body:not(.kid) #sec-dash .atencion-hoy__cabeza { min-height: 44px; padding: 0 2px 0 6px; }
   body:not(.kid) .ini-titulo,
-  body:not(.kid) #sec-dash .atencion-hoy__titulo { font-size: 1.4375rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
-  body:not(.kid) ul.res-lista { padding: 0; border-radius: 0; background: none; box-shadow: none; }
-  body:not(.kid) .res-fila { gap: 14px; padding: 18px 10px; }
-  body:not(.kid) .res-fila + .res-fila { border-top: 0; background: linear-gradient(var(--fk-pz-borde), var(--fk-pz-borde)) center top / calc(100% - 20px) 1.5px no-repeat; }
-  body:not(.kid) .res-lista > .res-fila--rojo:first-child { margin: 2px 0 6px; padding-block: 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-vencido); }
-  body:not(.kid) .res-lista > .res-fila--rojo:first-child + .res-fila { background: none; }
-  body:not(.kid) .res-icono { --fk-icon-size: 24px; width: 46px; height: 46px; }
-  body:not(.kid) .res-monto.ini-cifra { font-size: 1.5rem; }
+  body:not(.kid) #sec-dash .atencion-hoy__titulo { font-size: 1.3125rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.025em; }
+  .ini-titulo--cuidado { display: flex; align-items: center; gap: 8px; }
+  .ini-titulo--cuidado .icon { --fk-icon-size: 23px; flex: none; color: var(--fk-pz-limite); }
+  body:not(.kid) .ini-enlace { padding: 0; color: var(--fk-ini-cuentas); }
+  body:not(.kid) .ini-enlace .icon { --fk-icon-size: 20px; }
+  body:not(.kid) .ini-nota { margin: 0 6px; font-size: 0.9375rem; }
 
-  body:not(.kid) #sec-dash .ini-fila:not(.ini-fila--fondo) { min-height: 78px; padding: 12px 6px 12px 10px; border-radius: 0; background: none; box-shadow: inset 0 1.5px 0 var(--fk-pz-borde); gap: 4px 14px; }
-  body:not(.kid) #sec-dash .ini-cuidado .ini-cabeza + .ini-fila { box-shadow: none; }
-  body:not(.kid) #sec-dash .ini-cuidado .ini-fila > .icon:first-child { align-self: flex-start; }
-  body:not(.kid) #sec-dash .ini-fila > .icon:first-child { --fk-icon-size: 24px; box-sizing: content-box; padding: 11px; border-radius: var(--fk-forma-icono); background: var(--fk-parte-agenda); color: var(--fk-ini-agenda); }
-  body:not(.kid) #sec-dash .ini-cuidado .ini-fila > .icon:first-child,
-  body:not(.kid) #sec-dash .ini-fila--semana > .icon:first-child { background: var(--fk-pz-aviso); color: var(--fk-pz-limite-paso); }
-  body:not(.kid) #sec-dash .ini-fila--fondo > .icon:first-child { padding: 0; background: none; }
+  .ini-icono { --fk-icon-size: 24px; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: var(--parte, var(--fk-pz-aviso)); color: var(--parte-fuerte, var(--fk-pz-limite-paso)); }
+  .ini-icono > .bank-avatar,
+  .ini-icono > .cat-teja { width: 100%; height: 100%; border-radius: inherit; }
+  .ini-icono:has(> .bank-avatar) { border-radius: 14px; }
+  .ini-icono > .cat-teja { background: none; color: inherit; }
+  .ini-icono > .cat-teja .icon { width: 24px; height: 24px; }
+  .ini-detalle > .ini-icono { background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
 
-  body:not(.kid) .hero-inicio__fichas-banda:not([hidden]) { gap: 0; padding: 4px 0; }
-  body:not(.kid) .hero-inicio__lado:not([hidden]) { min-height: 66px; padding: 8px 12px 8px 8px; border-radius: 0; background: none; box-shadow: none; }
-  body:not(.kid) .hero-inicio__lado:not([hidden]) + .hero-inicio__lado { padding-left: 16px; box-shadow: inset 1.5px 0 0 var(--fk-pz-borde); }
+  ul.ini-renglones { margin: 0; padding: 5px 10px 5px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
+  .ini-renglones > li + li { border-top: 1px solid var(--fk-pz-borde); }
+  .ini-fila { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 62px; margin: 0; padding: 9px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .ini-fila__textos { display: flex; flex: 1 1 7rem; flex-direction: column; min-width: 0; }
+  .ini-fila .ini-nombre { display: block; overflow: visible; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); text-wrap: balance; -webkit-line-clamp: none; }
+  .ini-fila__dato { font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); text-wrap: pretty; }
+  .ini-fila__fin { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
+  .ini-fila__fin .ini-cifra { font-size: 1.125rem; letter-spacing: -0.03em; }
+  .ini-fila__fin .ini-chev { --fk-icon-size: 20px; color: var(--fk-text-secondary); }
+  body:not(.kid) .ini-limite__barra { margin: 6px 0 4px; border-radius: 7px 3px 7px 3px; background: linear-gradient(var(--fk-pz-limite), var(--fk-pz-limite)) left / var(--hasta) 100% no-repeat, var(--fk-pz-borde); }
+
+  /* La hoja que sube, con sus tarjetas: en oscuro, un tono más claras. */
+  .modal.ini-hoja,
+  .con-mini .mini-hoja__panel { --fk-bg-base: var(--fk-ini-hoja); --fk-pz-neutra: var(--fk-ini-hoja-ficha); --fk-pz-suave: var(--fk-ini-hoja-suave); }
+
+  .ini-usado { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; padding: 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-repone); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font-size: 0.9375rem; line-height: 1.35; text-decoration: none; }
+  .ini-usado__que { display: flex; align-items: center; gap: 12px; font-size: 1rem; line-height: 1.3; }
+  .ini-usado__que > b { flex: 1; min-width: 0; font-weight: var(--fk-font-semibold); }
+  .ini-usado__barra { display: flex; gap: 4px; height: 12px; }
+  .ini-usado__barra i { box-sizing: border-box; flex: 1 0 0; min-width: 10px; background: var(--parte-fuerte); }
+  .ini-usado__barra .ini-usado__falta { border: 2px dashed var(--parte-fuerte); background: none; }
+
+  /* Dónde está: bancos a un lado y efectivo al otro. */
+  body:not(.kid) .hero-inicio__fichas-banda:not([hidden]) { justify-content: space-between; gap: 4px 12px; padding: 6px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: none; gap: 12px; min-height: 56px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
   body:not(.kid) .hero-inicio__lado[aria-expanded="true"] .hero-inicio__lado-rotulo { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); text-decoration: underline; text-underline-offset: 3px; }
-  body:not(.kid) .hero-inicio__lado-rotulo { font-size: 0.9375rem; }
-  body:not(.kid) .hero-inicio__lado-monto { font-size: 1.125rem; font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) #panel-donde:not([hidden]) { gap: 0; }
+  body:not(.kid) .hero-inicio__lado-rotulo { font-size: 0.9375rem; line-height: 1.25; }
+  body:not(.kid) .hero-inicio__lado-monto { font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
+  body:not(.kid) .hero-inicio__fichas { gap: 4px; }
+  body:not(.kid) .hero-inicio__fichas > * + * { margin-left: 0; }
+  body:not(.kid) .hero-inicio__fichas > .bank-avatar,
+  body:not(.kid) .hero-inicio__fichas-mas,
+  body:not(.kid) .hero-inicio__teja-efectivo { width: 34px; height: 34px; border-radius: 11px; box-shadow: 0 0 0 1px var(--fk-pz-borde); }
+  body:not(.kid) .hero-inicio__fichas:has(> :nth-child(3)) > * { width: 28px; height: 28px; border-radius: 9px; }
+  body:not(.kid) .hero-inicio__fichas-mas { font-size: 0.8125rem; }
 
-  /* Tu semana: una franja de lado a lado, con la fecha en grande. */
-  body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden], .regreso--linea),
-  body:not(.kid) #sec-dash #panel-semana.regreso:not([hidden], .regreso--linea) { margin: 0 calc(-1 * var(--ini-lado)); padding: 20px 14px 20px 20px; border-radius: 0; background: var(--fk-ini-semana); }
-  body:not(.kid) #sec-dash #panel-semana.regreso:not([hidden], .regreso--linea) { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
-  body:not(.kid) #panel-semana .regreso__textos { flex: 1 1 11.5rem; }
-  body:not(.kid) #panel-semana .regreso__botones { gap: 6px; margin-top: 10px; }
-  .semana-fecha { display: flex; flex: none; max-width: 5.5rem; flex-direction: column; align-items: center; font-size: 0.8125rem; line-height: 1.3; font-weight: var(--fk-font-semibold); text-align: center; color: var(--fk-text-primary); }
-  .semana-fecha b { font-family: var(--fk-font-display); font-size: 2.875rem; line-height: 1.05; font-weight: var(--fk-font-extrabold); letter-spacing: -0.04em; }
-  body:not(.kid) #sec-dash .regreso .btn { flex: none; min-height: 44px; padding: 6px 18px; }
-  body:not(.kid) #sec-dash .regreso .btn-primary { background: none; box-shadow: inset 0 0 0 1.5px var(--fk-ini-contorno); color: var(--fk-pz-tinta); }
-  body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 8px; }
-  /* Avanzado: el saldo proyectado va suave; la portada ya es verde. */
+  /* Cuando no caben lado a lado, cada uno llena su renglón: el nombre a la
+     izquierda y la cifra a la derecha. Del enlace queda la flecha. */
+  body:not(.kid) #panel-donde { container-type: inline-size; }
+  @container (max-width: 19rem) {
+    body:not(.kid) #panel-donde .ini-cabeza { flex-wrap: nowrap; }
+    body:not(.kid) #panel-donde .ini-enlace { justify-content: flex-end; min-width: 44px; font-size: 0; }
+  }
+  @container (max-width: 16.5rem) {
+    body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
+    body:not(.kid) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
+  }
+  @container (max-width: 21.5rem) {
+    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) > .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
+    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
+  }
+
+  /* Tu semana y el regreso: una tarjeta cálida, con Tino en la esquina. */
+  body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden]),
+  body:not(.kid) #sec-dash #panel-semana.regreso:not([hidden], .regreso--linea) { margin: 0; padding: 14px 12px 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-semana); box-shadow: var(--fk-pz-sombra); }
+  body:not(.kid) #sec-dash #panel-semana.regreso:not([hidden], .regreso--linea) { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 0 12px; padding: 12px 8px 0 16px; }
+  body:not(.kid) #panel-semana .regreso__textos { flex: 1 1 0; align-self: center; min-width: 0; padding-bottom: 8px; }
+  body:not(.kid) #panel-semana .regreso__botones { gap: 0 12px; margin-top: 6px; }
+  #panel-semana .semana-tino { --tino-sol: clamp(76px, 26.5vw, 104px); flex: none; }
+  body:not(.kid) #sec-dash .regreso .regreso__titulo { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }
+  body:not(.kid) #sec-dash .regreso .regreso__d { font-size: 0.9375rem; }
+  body:not(.kid) #sec-dash .regreso .btn { flex: none; min-height: 44px; padding: 6px 18px; font-family: inherit; font-weight: var(--fk-font-semibold); }
+  body:not(.kid) #sec-dash .regreso .btn-primary { background: var(--fk-ini-semana-boton); color: var(--fk-ini-semana-tinta); }
+  body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 4px; font-weight: var(--fk-font-medium); }
+  body:not(.kid) #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { padding: 5px 10px 5px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
 
   /* ── 6. LAS PESTAÑAS DE GASTOS ────────────────────────────────
      Texto con una raya debajo. La barra va del color de arriba de la
@@ -264,7 +604,7 @@
   body:not(.kid) .fijo-grande--vencido,
   body:not(.kid) .fijo-fila--vencida { background: var(--fk-ini-vencido); box-shadow: none; color: var(--fk-text-primary); }
   body:not(.kid) .fijo-grande--vencido .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
-  body:not(.kid) .fijo-grande--vencido .fijo-grande__cuando { align-self: flex-start; align-items: center; padding: 3px 11px 3px 8px; border-radius: 12px 5px; background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
+  body:not(.kid) .fijo-grande--vencido .fijo-grande__cuando { align-self: flex-start; align-items: center; padding: 3px 11px 3px 8px; border-radius: 10px; background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   body:not(.kid) .fijo-fila:not(.fijo-fila--vencida) .fijo-dia--blanca { background: none; }
   body:not(.kid) .fijo-monto { font-weight: var(--fk-font-extrabold); }
 
@@ -296,7 +636,6 @@
 
   /* ── 8. DÍA A DÍA ─────────────────────────────────────────── */
   body:not(.kid) .dia-pieza:not(.dia-pieza--grande),
-  body:not(.kid) .dia-piezas--vacias i { border-radius: 22px 9px; }
 
   /* ── 9. MÁS Y BUSCAR ──────────────────────────────────────── */
   body:not(.kid) #sec-mas > .section__header { position: relative; z-index: 1; }
@@ -318,7 +657,7 @@
   body:not(.kid) .anotar__cab { padding-bottom: 10px; color: var(--fk-portada-registrar-tinta); }
   body:not(.kid) .anotar__cab > .boton-cab { background: var(--fk-portada-registrar-boton); box-shadow: none; color: var(--fk-portada-registrar-tinta); }
   body:not(.kid) .anotar__cuerpo { display: flex; flex-direction: column; padding: 0; }
-  body:not(.kid) .anotar__cuerpo > .ano-caja { flex: none; margin: 0 10px 18px; border-radius: 30px 12px; box-shadow: none; }
+  body:not(.kid) .anotar__cuerpo > .ano-caja { flex: none; margin: 0 10px 18px; border-radius: var(--fk-forma-compacta); box-shadow: none; }
   body:not(.kid) .ano-caja:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
   .anotar__resto { padding: 0 10px 16px; }
   body:not(.kid) .anotar__resto { flex: 1 0 auto; padding-top: 10px; border-radius: 40px 40px 0 0; background: var(--fk-bg-base); }
@@ -354,6 +693,33 @@
   body:not(.kid) .pu__titulo.portada { max-width: none; padding: 2px 10px 14px; }
   body:not(.kid) .pu__titulo.portada { --hojas-suben: 80px; --degrada-antes: 60px; }
   body:not(.kid) .pu__tino { margin-bottom: 0; }
+  /* El nombre: lo que sobra de pantalla es de la portada, no un hueco abajo. */
+  body:not(.kid) .pu:has(> .pu-nombre) > .pu__saludo,
+  body:not(.kid) .pu:has(> .pu-nombre) > .pu-nombre { margin-top: auto; }
+  body:not(.kid) .pu:has(> .pu-nombre) > .pu__pie { margin-top: 0; }
+  body:not(.kid) .pu-nombre label,
+  body:not(.kid) .pu-abierto label { color: inherit; }
+  body:not(.kid) .pu-nombre .pu-falta,
+  body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
+  body:not(.kid) .pu-casilla--falta { box-shadow: none; }
+  body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
+  body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
+  /* Los lugares: el logo arriba, y entre todos llenan la pantalla. */
+  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
+  body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(5))) { max-height: 340px; }
+  body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(3))) { max-height: 168px; }
+  body:not(.kid) .pu > .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; font-size: min(1rem, 6vw); text-align: center; }
+  body:not(.kid) .pu > .pu-lugares .pu-teja > .bank-avatar,
+  body:not(.kid) .pu > .pu-lugares .pu-teja--otro { width: 48px; height: 48px; border-radius: 13px; }
+  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja > .bank-avatar,
+  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja--otro { width: 60px; height: 60px; border-radius: 16px; }
+  body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
+  body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
+  body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
+  body:not(.kid) .pu-monto input { scroll-margin-top: 2.6rem; }
+  body:not(.kid) .pu-campo__texto { border-bottom: 3px solid var(--fk-pz-girasol); }
+  body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
+  body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
