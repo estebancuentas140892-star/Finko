@@ -207,6 +207,7 @@ function _sePasa(m, s, d) {
   const x = _elegido(m, s);
   const tope = m.tipo === 'abono' && x ? _loMaximo(m, s) : m.tipo === 'me-pagaron' && x ? x.debe : m.tipo === 'fondo-sacar' ? totalDelFondo(s) : null;
   if (tope === null || !(m.monto > tope)) return null;
+  if (m.tipo === 'fondo-sacar' && !(tope > 0)) return { clave: 'pasa', frena: true, titulo: 'Tu fondo está vacío', texto: 'Todavía no hay dinero para sacar.', botones: [] };
   const frase = m.tipo === 'abono' ? `Debes ${d.plata(tope)}` : m.tipo === 'me-pagaron' ? `${x.nombre} te debe ${d.plata(tope)}` : `En tu fondo tienes ${d.plata(tope)}`;
   return { clave: 'pasa', frena: true, titulo: frase, texto: 'Escribe un valor menor.', botones: [_boton('Usar todo', 'mano-poner', { campo: 'monto', valor: tope })] };
 }
