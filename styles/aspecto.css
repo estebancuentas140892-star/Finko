@@ -88,18 +88,18 @@
   }
   @container (max-width: calc(17.4rem + 7.5px)) {
     .mas-pareja > * { --figura: var(--en-una); }
-    .juntas-en-dos.mas-pareja > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .juntas-en-dos.mas-pareja > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
   }
   @container (max-width: calc(18rem + 7.5px)) {
     .mano-tejas > * { --figura: var(--en-una); }
-    .juntas-en-dos.mano-tejas > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .juntas-en-dos.mano-tejas > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
   }
   @container (max-width: calc(18.5rem + 7.5px)) {
     .ano-categorias > * { --figura: var(--en-una); }
-    .juntas-en-dos.ano-categorias > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .juntas-en-dos.ano-categorias > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
   }
   @container (max-width: calc(19rem + 7.5px)) {
     .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); }
@@ -107,15 +107,15 @@
   @media (min-width: 375px) {
     @container (max-width: calc(12.4rem + 159.5px)) {
       .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
     }
   }
   @media (max-width: 374.98px) {
     @container (max-width: calc(12.4rem + 135.5px)) {
       .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
     }
   }
   /* Y desde cuál caben tres, en una tableta. */

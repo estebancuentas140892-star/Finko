@@ -98,4 +98,11 @@ describe('vercel.json - publica dist/', () => {
     expect(buildCommand).toBe('node scripts/publicar.js');
     expect(outputDirectory).toBe('dist');
   });
+
+  it('publica main, y una rama solo crea copia de prueba si se pide (METODO, sección 8)', () => {
+    const { deploymentEnabled } = JSON.parse(leer('vercel.json', RAIZ)).git;
+    expect(deploymentEnabled.main).toBe(true);
+    // Dos asteriscos: con uno, Vercel (minimatch) no cubre los nombres con "/".
+    expect(deploymentEnabled['**']).toBe(false);
+  });
 });

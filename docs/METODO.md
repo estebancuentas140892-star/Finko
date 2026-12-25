@@ -129,6 +129,7 @@ Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en G
    ```
    Se guarda sin esperar las pruebas del navegador (las rápidas de lo que se tocó, sí). No sirve en `main`, y el commit que cierra la tarea las pide todas. En una copia nueva, antes: `pnpm run hooks:on`.
 2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función, y la fecha con la hora.
+3. **La copia de prueba,** el enlace de Vercel para ver un cambio, no se crea sola: gastaba el cupo del día para publicar. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true` y se sube. Se quita cuando ya lo miró, siempre antes de unir (regla del usuario, 2026-12-24).
 
 **Para seguir lo que dejó la otra cuenta**
 
