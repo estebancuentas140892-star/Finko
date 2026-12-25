@@ -1,7 +1,7 @@
 /**
  * infra/tonos.js - los cuatro tonos del cuadro de una marca (ADR 311): su
  * color, la luz, el fondo y la sombra. Salen de su color en OKLCH, donde subir
- * la claridad no cambia el tono. Puro.
+ * la claridad no cambia el tono. También si una letra blanca se lee encima. Puro.
  */
 
 const _lineal = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -58,4 +58,10 @@ export function tonosDeMarca(color) {
     base: _aHex(L * (amarillo ? 0.86 : 0.82), C * 0.92, giro),
     hondo: _aHex(L * 0.5, C * 0.62, giro),
   };
+}
+
+/** ¿Se lee una letra blanca sobre ese color, a 4,5 a 1? @param {string} hex */
+export function blancoSeLee(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) >= 4.5;
 }

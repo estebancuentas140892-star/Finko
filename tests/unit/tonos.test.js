@@ -1,6 +1,6 @@
 /** infra/tonos.js: los cuatro tonos del cuadro de una marca (ADR 311). */
 import { describe, it, expect } from 'vitest';
-import { tonosDeMarca } from '../../modules/infra/tonos.js';
+import { blancoSeLee, tonosDeMarca } from '../../modules/infra/tonos.js';
 import { MARCAS, BANCOS_CO } from '../../modules/core/constants.js';
 
 const canales = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -36,6 +36,11 @@ describe('tonosDeMarca', () => {
       const { luz, base, hondo } = tonosDeMarca(color);
       expect([luz, base, hondo].every((v, i) => cerca(v, esperados[i])), `${color}: ${luz} ${base} ${hondo}`).toBe(true);
     }
+  });
+
+  it('las iniciales van en blanco donde se leen', () => {
+    expect(['#d9140e', '#eb6608', '#65a518'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([true, true, true]);
+    expect(['#fdb924', '#f8ea1c', '#ffffff'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([false, false, false]);
   });
 
   it('un blanco se queda blanco y un negro sin color igual tiene luz', () => {

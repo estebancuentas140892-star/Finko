@@ -41,7 +41,7 @@ En una lista el cuadro es pequeño y lleva la mitad de la sombra. Un celular lim
 
 ### D5. Lo que se apartó del dibujo
 
-- Spotify, Bancolombia y las demás marcas claras sin logo conservan su letra oscura: en blanco no se leería.
+- Smart Fit y Spinning Center, que no tienen logo y son amarillas, conservan sus iniciales oscuras: en blanco no se leerían.
 - Los tonos calculados se alejan máximo 11 de 255 de los dibujados. A la vista son iguales.
 
 ## Alternativas rechazadas

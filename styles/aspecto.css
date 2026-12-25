@@ -215,7 +215,7 @@
      sombra abajo, en los cuatro tonos que trae cada una (infra/tonos.js). Igual en
      los dos temas. Lo blanco del dibujo va plateado; sus demás colores no cambian.
      Todo el aspecto está en estas líneas. */
-  body:not(.kid) .bank-avatar { --fk-logo-plata: url("#barra-plata"); position: relative; overflow: hidden; isolation: isolate; border: 0; box-shadow: var(--fk-logo-sombra); }
+  body:not(.kid) .bank-avatar { --fk-logo-plata: url("#barra-plata"); --fk-logo-letra: var(--marca-letra); position: relative; overflow: hidden; isolation: isolate; border: 0; box-shadow: var(--fk-logo-sombra); }
   body:not(.kid) .bank-avatar::before,
   body:not(.kid) .bank-avatar::after { position: absolute; inset: 0; border-radius: inherit; content: ''; pointer-events: none; }
   body:not(.kid) .bank-avatar::before {
