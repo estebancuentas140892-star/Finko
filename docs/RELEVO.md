@@ -51,7 +51,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 9:00 a. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Claude Design está en Fijos.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Va en Fijos.
 - **Se espera:** que Claude Design termine Fijos, y que Esteban confirme la barra en su celular: ahí se le pasa el 1h.
 - **Siguiente paso:** cuando Claude Design termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). Con lo que salga se completa el punto 1 de Deudas.
 - **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
