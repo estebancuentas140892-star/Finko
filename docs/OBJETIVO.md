@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de todo lo que pidió en las dos cuentas, en el chat y en Claude Design. **Quien lo lee no le pide que lo repita.**
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), cómo trabajamos ([METODO](METODO.md)) ni qué se hace hoy ([RELEVO](RELEVO.md)). Techo: 9 KB.
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 **Contenido:** 1. Para qué existe. 2. Cómo sabemos que va bien. 3. Para qué sirve cada sección. 4. Lo que ya se descartó. 5. Qué está aprobado y qué falta. 6. Cómo leer lo que pide.
 
@@ -76,6 +76,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 |---|---|
 | "Puedes gastar $0" en grande | "Tu dinero disponible" ([270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
+| En Inicio, "Libre" con su barra y "Dónde está tu dinero" abajo | Bancos, efectivo y fondo bajo la cifra, sobre [verde noche](relevo/inicio-arriba.md) |
 | Alertas dentro de cada sección | "Por resolver", solo en Inicio ([284](DECISIONS/284-los-avisos-viven-en-inicio.md)) |
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |

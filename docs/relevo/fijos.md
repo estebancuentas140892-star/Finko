@@ -6,6 +6,7 @@
 > **Las casillas de "¿A quién le debes?"** (2026-12-25): el usuario vio que "Almacén o tienda" ocupaba dos renglones, y decidió cuatro opciones, porque el almacén da crédito y la tienda fía. **Lo que propone Claude** y él todavía no confirma: "Otra entidad" en vez de "Otra", que al lado de "Tienda" se lee como otra tienda; y sin los títulos "A una entidad" y "A una persona". La muestra: [`a-quien-le-debes.jpg`](estilo/a-quien-le-debes.jpg).
 > **Las formas de contarlo** (2026-12-25): el usuario aprobó el ícono siempre a la misma altura, cuatro casillas donde hoy hay cuatro y, donde hay tres, "Foto o PDF". **Lo que propone Claude:** "Foto" en vez de "Tomar foto" cuando hay cuatro, porque en 360 y 320 px "Tomar foto" se parte. La muestra: [`nombres-cortos.jpg`](estilo/nombres-cortos.jpg).
 > **Los casos al límite** (2026-12-25): el usuario pidió mirar qué pasa con un nombre larguísimo pegado o un valor exagerado al lado del ojo, en todas las pantallas. La regla completa está en [`contexto/telefonos.md`](../contexto/telefonos.md) y en el texto va resumida, con los mismos datos de prueba para todas las ventanas. Probado en los "Tócalo" y en la app: lo que falló en el lienzo va en el punto 1; lo que falla en la app es el BUG-066 ([`BUGS.md`](../BUGS.md)). La muestra: [`nombre-al-limite.jpg`](estilo/nombre-al-limite.jpg).
+> **Lo de Inicio** (el nombre pegado y el saludo cortado) pasó a [`inicio-arriba.md`](inicio-arriba.md), que cambia esa parte.
 > **De dónde salió:** la página de Fijos tiene más de cien teléfonos en el estilo anterior. Quedan 34 por tema. Lo que no lleva teléfono propio se ve en los "Tócalo" y en "Piezas de Fijos".
 > **Lo que se corrigió al comparar con la app:** lo que descuenta el banco se confirma con un toque ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md), alternativas); la factura que entra por el + deja sus valores sin pagar ([298](../DECISIONS/298-el-mas-solo-registra.md) D3); faltaban el contrato del arriendo ([297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)), los vencidos con varios pagos sin marcar (277 D9), "Ya terminaron" y "Ver todos los datos". `hoy-5-fijos` se sacó otra vez, con la nevera en su cuota y las clases en pausa: ahora da las mismas cifras del lienzo.
 > **Al programar:** el paso de los logos va en `modules/ui/mano*.js`, antes del formulario, con `marcasDeCategoriaAgenda()`. Las empresas de luz, agua y gas necesitan decir qué servicio prestan: hoy las 16 llevan la misma etiqueta. Tres textos de la app prometen un aviso y se cambian: "Finko te lo recuerda antes" (`fijo-vista.js` y la sección vacía de `views/fijos.js`) y "te avisamos" (`recibo-fijo.js`). La sección vacía de hoy trae seis atajos: quedan solo el texto y el botón ([289](../DECISIONS/289-la-seccion-no-repite-el-mas.md)).
@@ -28,12 +29,10 @@ Alguien va a pegar un nombre larguísimo o a escribir un valor exagerado, y Fink
 - Una lista se revisa vacía, con una sola cosa y con treinta. También un nombre de una letra, uno con emojis, uno vacío ("Sin nombre") y un valor de $0.
 
 Los datos de prueba son siempre los mismos: "supermercadolaeconomiadelbarriosanantoniodepaduasucursal2026", "Mantenimiento general de la motocicleta de mi hermana mayor" y un total de $999.999.999.999. Las sumas también cuadran ahí.
-Cada ventana lleva un solo teléfono "Al límite", en sus casos especiales, en 360 px y con la letra al 130 %. En Primera impresión, Inicio, Registrar y Día a día ya existe, con textos y cifras largas: cámbiale el nombre y los datos, sin agregar otro.
+Cada ventana lleva un solo teléfono "Al límite", en sus casos especiales, en 360 px y con la letra al 130 %. En Primera impresión, Inicio, Registrar y Día a día ya existe, con textos y cifras largas: cámbiale el nombre y los datos, si no los tiene ya, sin agregar otro.
 
 Lo que se dañó al probarlo en los "Tócalo":
 - En Día a día, el nombre pegado se sale de la pantalla y pasa por encima de su valor, en la lista y en el recibo.
-- En Inicio pasa lo mismo, debajo de la cifra y en "Dónde está tu dinero".
-- El saludo dice "Hola, María de." Si el nombre completo no cabe, va solo el primero: "Hola, María."
 - Si la pieza más grande de Día a día se pasó de su límite, "Te pasaste" sale con la cifra enorme. Va del mismo tamaño que en las demás piezas.
 - El teclado del dinero solo deja escribir 9 cifras. Son 12.
 
