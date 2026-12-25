@@ -37,7 +37,7 @@
 - Las reglas llevan `body:not(.kid)`: el niño tiene su propia piel.
 - Los colores de tarjeta e ícono son degradados: van en `background`, nunca en `color` ni en `border-color`.
 - Una lista nueva de fichas lleva su clase (`juntas`…). Sin ella, cada ficha sale toda redonda, como si estuviera sola.
-- `juntas-en-dos` necesita que el ancho en que pasa a una columna esté en la sección 1b: si cambia la cuadrícula, cambia allá también.
+- `juntas-en-dos` necesita que el ancho en que pasa a una columna esté en la sección 1b: si cambia la cuadrícula, cambia allá también. Se revisa de 320 a 430 px y con la letra al 130 %, no solo en 393: con un ancho mal puesto, dos fichas quedan con las esquinas de una sola columna.
 - El ícono de una lista nueva solo cambia de forma si el contenedor lleva `alternan` o `juntas`, y usa `border-radius: var(--fk-forma-icono)`.
 - La barra flota: lo que mide sale de `--barra-alto`, y de ahí el final de las listas y la altura de los avisos.
 - La hoja no es un elemento: es el fondo de la página. Lo que siga a la portada no debe llevar un fondo de lado a lado hasta pasar la curva.
