@@ -193,6 +193,8 @@ const CORE_ASSETS = [
   './modules/ui/mano.js',
   './modules/ui/apunte.js',
   './modules/ui/lo-dicho.js',
+  './modules/ui/cuadricula.js',
+  './modules/ui/mano-cual.js',
   './modules/ui/mano-tipos.js',
   './modules/ui/mano-datos.js',
   './modules/ui/mano-guardar.js',

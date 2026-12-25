@@ -32,7 +32,7 @@ import {
   BANCOS_CO,
   iconoDeCategoriaGasto,
 } from '../../../core/constants.js';
-import { marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infra/marcas.js';
+import { gruposDeCategoria, marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infra/marcas.js';
 import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
@@ -194,22 +194,6 @@ export const DIAS_SEMANA_FIJO = Object.freeze([
 ]);
 
 /** La pregunta del selector de plataforma, por categoría (SUS.1a, GF.1). */
-/** GAS.10e (ADR 185 D6): el rótulo de cada grupo de marcas, por etiqueta. */
-const _GRUPO_MARCAS = {
-  streaming: 'Series y películas',
-  musica:    'Música',
-  telefonia: 'Operadores',
-  tv:        'Televisión',
-  internet:  'Internet satelital',
-  movil:     'Operadores virtuales',
-  ia:        'Inteligencia artificial',
-  nube:      'Nube',
-  software:  'Programas',
-  gaming:    'Videojuegos',
-  educacion: 'Aprender',
-  domicilios: 'Domicilios',
-};
-
 const _PREGUNTA_PLATAFORMA = {
   'Servicios públicos': '¿Qué empresa es?',
   'Internet y TV':      '¿Qué empresa es?',
@@ -257,13 +241,10 @@ function _gruposPlataforma() {
           </label>`;
     // GAS.10e (ADR 185 D6): por grupo, en el orden de las etiquetas de la
     // categoría; cada marca, en el primero que la nombra.
-    const tags = TAGS_CATEGORIA_AGENDA[cat];
-    const grupos = tags
-      .map(tag => ({ tag, marcas: marcas.filter(m => (m.categorias ?? []).find(t => tags.includes(t)) === tag) }))
-      .filter(g => g.marcas.length > 0);
+    const grupos = gruposDeCategoria(cat);
     const chips = grupos.length > 1
       ? grupos.map(g => `
-          <p class="marcas-grupo__t" aria-hidden="true">${_esc(_GRUPO_MARCAS[g.tag] ?? g.tag)}</p>${g.marcas.map(chip).join('')}`).join('')
+          <p class="marcas-grupo__t" aria-hidden="true">${_esc(g.titulo)}</p>${g.marcas.map(chip).join('')}`).join('')
       : marcas.map(chip).join('');
     return `
       <fieldset class="subcategoria-fieldset" data-plataforma-grupo="${_esc(cat)}" data-plataforma-pregunta="${_esc(pregunta)}" hidden disabled>

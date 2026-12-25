@@ -408,7 +408,7 @@ export function guardarElNuevo(a, d, factura) {
   // Lo pagado ayer es el primero: si no, cubriría el del mes que viene.
   const desde = d.cadaMes ? elQueCubre(a.fecha, a) : a.fechaInicio ?? (a.yaPago && Number(a.fecha.slice(8)) === a.diaPago ? a.fecha : null);
   const { id, deshacer } = crearFijo({
-    nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca,
+    nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca, conSuNombre: a.conSuNombre,
     automatico: Boolean(a.automatico && cuentaId), montoVariable: a.cambia, cuentaId: cuentaId || null, cuotasTotal: a.cuotas > 1 ? a.cuotas : null, fechaInicio: desde, enMoneda: a.enMoneda,
   });
   const c = fijoPorId(id);

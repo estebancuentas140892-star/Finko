@@ -111,10 +111,11 @@ export const FORMULARIOS = Object.freeze({
 /** Lo que se puede crear en Fijos y a quién se le puede deber (ADR 293). @type {Readonly<Record<string, Readonly<Record<string, Clase>>>>} */
 export const CLASES = Object.freeze({
   queEs: {
-    servicio: { nombre: 'Servicio', ficha: 'Servicio', para: 'Luz, agua, gas o internet', icono: 'i-lightbulb', que: '¿Qué servicio es?', falta: 'Escribe qué servicio es.', ejemplo: 'Luz', categoria: 'Servicios públicos' },
-    suscripcion: { nombre: 'Suscripción', ficha: 'Suscripción', para: 'Películas, música o gimnasio', icono: 'c-streaming', que: '¿Qué suscripción es?', falta: 'Escribe qué suscripción es.', ejemplo: 'Spotify', categoria: 'Suscripciones' },
+    servicio: { nombre: 'Servicio', ficha: 'Servicio', para: 'Luz, agua, gas, internet o celular', icono: 'i-lightbulb', que: '¿Qué servicio es?', falta: 'Escribe qué servicio es.', ejemplo: 'Luz', categoria: 'Servicios públicos' },
+    suscripcion: { nombre: 'Suscripción', ficha: 'Suscripción', para: 'Películas, música o juegos', icono: 'c-streaming', que: '¿Qué suscripción es?', falta: 'Escribe qué suscripción es.', ejemplo: 'Spotify', categoria: 'Suscripciones' },
     arriendo: { nombre: 'Arriendo', ficha: 'Arriendo', para: 'Casa, cuarto o local', icono: 'i-home', que: '¿Qué arriendas?', falta: 'Escribe qué arriendas.', ejemplo: 'Arriendo de la casa', categoria: 'Arriendo' },
-    otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Seguro, colegio o transporte', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
+    otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Colegio, gimnasio o seguro', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
+    compra: { nombre: 'Compra a cuotas', ficha: 'Compra a cuotas', para: 'La que pagas aparte, al almacén', icono: 'i-bolsa', que: '¿Qué compraste?', cuanto: '¿De cuánto es la cuota?', falta: 'Escribe qué compraste.', ejemplo: 'Lavadora', categoria: null },
   },
   aQuien: {
     banco: { nombre: 'Banco', ficha: 'Un banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },

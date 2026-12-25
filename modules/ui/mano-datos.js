@@ -42,7 +42,9 @@ import { FORMULARIOS, claseDe } from './mano-tipos.js';
  * @property {number|null} [diaPago]
  * @property {string} [frecuencia]
  * @property {'persona'|'banco'|'tarjeta'|'almacen'|'otra'} [aQuien]
- * @property {'servicio'|'suscripcion'|'arriendo'|'otro'} [queEs]
+ * @property {'servicio'|'suscripcion'|'arriendo'|'otro'|'compra'} [queEs]
+ * @property {{ nombre?: string, categoria?: string }} [escogido] Lo que se tocó en la cuadrícula: dice su categoría mientras se llame así.
+ * @property {string|null} [marca]   La empresa que cobra (`MARCAS`).
  * @property {boolean} [soloParte]  El límite es de una sola parte de su categoría: `subcategoriaId`.
  * @property {string|null} [subcategoriaId]
  * @property {number|null} [cuota]
@@ -168,6 +170,7 @@ export function falta(m, s) {
   const sinValor = m.tipo === 'cuenta' ? m.monto === null : !(m.monto > 0) && !(m.tipo === 'fijos' && m.moneda && !m.yaPago);
   if (sinValor) return { campo: 'monto', texto: t.faltaValor };
   if (t.que && t.faltaNombre && !m.nombre.trim() && !(m.tipo === 'cuenta' && m.banco)) return { campo: 'nombre', texto: claseDe(m)?.falta ?? t.faltaNombre };
+  if (m.queEs === 'compra' && m.tipo === 'fijos' && !(m.cuotas > 1)) return { campo: 'cuotas', texto: 'Elige cuántas cuotas son.' };
   // `siguiente`: el fijo de este mes ya está pagado y va el que sigue; no está entre los que faltan.
   if (t.cual && !(m.tipo === 'presupuesto' ? m.categoria : m.siguiente || _elegido(m, s))) return { campo: 'cual', texto: t.faltaNombre };
   if (m.tipo === 'presupuesto' && m.soloParte && !m.subcategoriaId) return { campo: 'parte', texto: 'Elige cuál parte.' };
@@ -308,6 +311,7 @@ export function detalle(m, s, d) {
       return partes.length ? partes.join(' ') : 'Solo cambia de lugar. Tienes el mismo dinero.';
     }
     case 'fijos': {
+      if (m.queEs === 'compra') return m.cuotas > 1 && m.monto > 0 ? `Son ${m.cuotas} cuotas de ${esc(f(m.monto))}: ${_b(f(m.monto * m.cuotas))} en total.` : '';
       if (cambiaCadaVez(m)) return 'Como cambia cada vez, Finko te pregunta cuánto llegó.';
       if (d.nivel === 'principiante' || (m.frecuencia ?? 'Mensual') !== 'Mensual') return '';
       const mes = fijosDelMes({ compromisos: s.compromisos, gastos: s.gastos, prefijoMes: d.hoyISO.slice(0, 7), hoyISO: d.hoyISO });

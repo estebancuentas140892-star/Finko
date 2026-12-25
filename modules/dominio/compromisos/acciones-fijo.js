@@ -179,12 +179,12 @@ export function borrarFijo(id) {
 
 /**
  * Crea un fijo con lo que se contó. El primero es su próximo día de pago.
- * @param {{ nombre: string, monto: number, frecuencia?: string|null, diaPago: number, categoria?: string|null, marca?: string|null,
+ * @param {{ nombre: string, monto: number, frecuencia?: string|null, diaPago: number, categoria?: string|null, marca?: string|null, conSuNombre?: boolean,
  *   cuentaId?: string|null, cuotasTotal?: number|null, fechaInicio?: string|null, automatico?: boolean, montoVariable?: boolean,
  *   enMoneda?: import('../../infra/cobro-textos.js').EnMoneda|null }} d `enMoneda`: lo cobran en otra moneda y `monto` son sus pesos.
  * @returns {{ id: string, deshacer: () => void }}
  */
-export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null, marca = null, cuentaId = null, cuotasTotal = null, fechaInicio = null, automatico, montoVariable, enMoneda = null }) {
+export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null, marca = null, conSuNombre = false, cuentaId = null, cuotasTotal = null, fechaInicio = null, automatico, montoVariable, enMoneda = null }) {
   const propias = (S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo');
   const c = {
     ...normalizarCompromiso({
@@ -193,8 +193,8 @@ export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null
     }, propias),
     cuentaPagoId: automatico ? null : cuentaId,
   };
-  // El nombre es el que la persona dijo, no el de su categoría.
-  if (nombre && !c.marcaId) Object.assign(c, { descripcion: nombre, nota: '' });
+  // El nombre es el que la persona dijo, no el de su categoría ni el de la empresa que escogió aparte.
+  if (nombre && (!c.marcaId || conSuNombre)) Object.assign(c, { descripcion: nombre, nota: '' });
   if (montoVariable !== undefined) c.montoVariable = montoVariable;
   if (cuotasTotal > 0) c.cuotasTotal = cuotasTotal;
   if (enMoneda) Object.assign(c, fijoEnMoneda({ ...enMoneda, monto }));

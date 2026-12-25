@@ -450,8 +450,8 @@ export function htmlHojaRepite({ elegida, frecuencia, accion }) {
   return `<ul class="ano-opciones juntas" role="list">${opciones.map(([valor, texto, sub]) => opcion({ accion, campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
 }
 
-export const htmlHojaCuotas = (elegida, accion = 'anotar-poner') => `
-  <div class="ano-dias ano-dias--cuotas">${[1, 2, 3, 6, 12, 18, 24, 36, 48].map(n => `
+export const htmlHojaCuotas = (elegida, accion = 'anotar-poner', desde = 1) => `
+  <div class="ano-dias ano-dias--cuotas">${[1, 2, 3, 6, 12, 18, 24, 36, 48].filter(n => n >= desde).map(n => `
     <button type="button" class="ini-boton" data-action="${accion}" data-campo="cuotas" data-valor="${n}" aria-pressed="${n === elegida}" aria-label="${n === 1 ? 'Una cuota' : `${n} cuotas`}">${n}</button>`).join('')}
   </div>`;
 

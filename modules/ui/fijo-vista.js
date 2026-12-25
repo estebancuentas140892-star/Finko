@@ -12,6 +12,7 @@ import { icon, iconoCategoria } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { SALDO_MASCARA } from '../infra/render.js';
+import { iconoDelServicio, serviciosEn } from '../infra/servicios-publicos.js';
 import { iconoDeCategoriaGasto } from '../core/constants.js';
 import { esc, f, htmlEnLineas, sinPunto } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, franjaDe, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
@@ -58,11 +59,9 @@ export function htmlPapelFijo({ nombre, marca = null, fecha, estado = '', valor,
 export function dibujoDelFijo(c, { pausa = false, personalizadas = [] } = {}) {
   if (pausa) return icon('pausa');
   if (Number(c.cuotasTotal) > 0) return icon('bolsa');
-  const servicio = c.categoria === 'Servicios públicos' && _SERVICIO.find(([como]) => como.test(c.descripcion ?? ''));
-  return servicio ? icon(servicio[1]) : iconoCategoria(c.icono || iconoDeCategoriaGasto(c.categoria, personalizadas));
+  const [servicio] = c.categoria === 'Servicios públicos' ? serviciosEn(c.descripcion) : [];
+  return servicio ? icon(iconoDelServicio(c.descripcion)) : iconoCategoria(c.icono || iconoDeCategoriaGasto(c.categoria, personalizadas));
 }
-
-const _SERVICIO = [[/\b(luz|energía|energia)\b/i, 'lightbulb'], [/\bagua\b/i, 'gota'], [/\bgas\b/i, 'llama']];
 
 const _fija = contenido => `<span class="ano-ficha">${contenido}</span>`;
 

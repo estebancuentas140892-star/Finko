@@ -389,6 +389,9 @@ export const ESPACIOS_AHORRO = {
  *   aSolas    - opcional (ADR 291): nombres cortos que también son otra cosa
  *               ("max", "amazon"). Solo cuentan si son el nombre completo de
  *               un gasto fijo: `servicioPorNombre(nombre, { fijo: true })`.
+ *   servicios - opcional (ADR 312): cuáles cobra una empresa de servicios
+ *               públicos (`clave` de infra/servicios-publicos.js). Al crear
+ *               "Agua" solo salen las que cobran el agua.
  *   color     - fondo de la teja (color oficial de la marca).
  *   texto     - color del glifo o las iniciales encima.
  *   iniciales - fallback visual cuando no hay glifo (ADR 025 D2).
@@ -423,12 +426,12 @@ export const ESPACIOS_AHORRO = {
  * dentro de un tag es también el orden del selector de plataforma.
  */
 export const MARCAS = [
-  // Música
+  // Música: los nombres largos van al final, en el mismo renglón de la cuadrícula (ADR 312)
   { id: 'spotify',      nombre: 'Spotify',       aliases: ['spotify', 'spotifi', 'espotify', 'espotifi', 'espotifai', 'spotifay', 'spoti'],                               categorias: ['musica'],    color: '#1ed760', texto: '#121212', iniciales: 'S',  simbolo: 'b-spotify' },
-  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music', 'youtube musica', 'yutub music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
   { id: 'applemusic',   nombre: 'Apple Music',   aliases: ['apple music', 'aple music'],                           categorias: ['musica'],    color: '#FA243C', texto: '#ffffff', iniciales: 'AM', simbolo: 'b-applemusic' },
-  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
   { id: 'deezer',       nombre: 'Deezer',        aliases: ['deezer', 'dezer'],                                categorias: ['musica'],    color: '#ffffff', texto: '#000000', iniciales: 'DZ', simbolo: 'b-deezer' },
+  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music', 'youtube musica', 'yutub music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
+  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
   // Streaming de video
   { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix', 'netflis', 'netflics', 'neflix', 'neflis', 'nesflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
   { id: 'primevideo',   nombre: 'Prime Video',   aliases: ['prime video', 'amazon prime', 'prime', 'primevideo', 'prime de amazon', 'amazon video', 'praim'], aSolas: ['amazon'], categorias: ['streaming'], color: '#0c7aff', texto: '#ffffff', iniciales: 'PV', simbolo: 'b-primevideo' },
@@ -475,22 +478,22 @@ export const MARCAS = [
   // Aliases solo de frase propia: "bolivar", "estado" o "compensar" a secas
   // pintarían la teja en textos que no hablan de la empresa.
   // Servicios públicos, de más a menos usuarios
-  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], color: '#008237', texto: '#ffffff', iniciales: 'EP', simbolo: 'b-epm' },
-  { id: 'enel',         nombre: 'Enel',          aliases: ['enel', 'codensa'],                       categorias: ['servicios'], color: '#E70066', texto: '#ffffff', iniciales: 'EN' },
-  { id: 'vanti',        nombre: 'Vanti',         aliases: ['vanti'],                                 categorias: ['servicios'], color: '#00315C', texto: '#ffffff', iniciales: 'VA' },
-  { id: 'eaab',         nombre: 'Acueducto de Bogotá', aliases: ['acueducto de bogota', 'eaab'],     categorias: ['servicios'], color: '#008AC8', texto: '#1a1a1a', iniciales: 'AB' },
-  { id: 'emcali',       nombre: 'Emcali',        aliases: ['emcali'],                                categorias: ['servicios'], color: '#D20A11', texto: '#ffffff', iniciales: 'EM' },
-  { id: 'aire',         nombre: 'Air-e',         aliases: ['air e'],                                 categorias: ['servicios'], color: '#0056B4', texto: '#ffffff', iniciales: 'AE' },
-  { id: 'afinia',       nombre: 'Afinia',        aliases: ['afinia'],                                categorias: ['servicios'], color: '#1275BB', texto: '#ffffff', iniciales: 'AF' },
-  { id: 'celsia',       nombre: 'Celsia',        aliases: ['celsia'],                                categorias: ['servicios'], color: '#D8782C', texto: '#1a1a1a', iniciales: 'CE' },
-  { id: 'triplea',      nombre: 'Triple A',      aliases: ['triple a'],                              categorias: ['servicios'], color: '#0B7BBA', texto: '#ffffff', iniciales: 'AA' },
-  { id: 'gascaribe',    nombre: 'Gases del Caribe', aliases: ['gases del caribe', 'gascaribe'],      categorias: ['servicios'], color: '#244B95', texto: '#ffffff', iniciales: 'GC' },
-  { id: 'gdo',          nombre: 'Gases de Occidente', aliases: ['gases de occidente', 'gdo'],        categorias: ['servicios'], color: '#1C7AB9', texto: '#ffffff', iniciales: 'GO' },
-  { id: 'efigas',       nombre: 'Efigas',        aliases: ['efigas'],                                categorias: ['servicios'], color: '#0571CC', texto: '#ffffff', iniciales: 'EF' },
-  { id: 'surtigas',     nombre: 'Surtigas',      aliases: ['surtigas'],                              categorias: ['servicios'], color: '#007ABC', texto: '#ffffff', iniciales: 'SG' },
-  { id: 'alcanos',      nombre: 'Alcanos',       aliases: ['alcanos'],                               categorias: ['servicios'], color: '#003B71', texto: '#ffffff', iniciales: 'AL' },
-  { id: 'essa',         nombre: 'ESSA',          aliases: ['essa'],                                  categorias: ['servicios'], color: '#1A97D4', texto: '#1a1a1a', iniciales: 'ES' },
-  { id: 'chec',         nombre: 'CHEC',          aliases: ['chec'],                                  categorias: ['servicios'], color: '#007934', texto: '#ffffff', iniciales: 'CH' },
+  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], servicios: ['luz', 'agua', 'gas'], color: '#008237', texto: '#ffffff', iniciales: 'EP', simbolo: 'b-epm' },
+  { id: 'enel',         nombre: 'Enel',          aliases: ['enel', 'codensa'],                       categorias: ['servicios'], servicios: ['luz'], color: '#E70066', texto: '#ffffff', iniciales: 'EN' },
+  { id: 'vanti',        nombre: 'Vanti',         aliases: ['vanti'],                                 categorias: ['servicios'], servicios: ['gas'], color: '#00315C', texto: '#ffffff', iniciales: 'VA' },
+  { id: 'eaab',         nombre: 'Acueducto de Bogotá', aliases: ['acueducto de bogota', 'eaab'],     categorias: ['servicios'], servicios: ['agua'], color: '#008AC8', texto: '#1a1a1a', iniciales: 'AB' },
+  { id: 'emcali',       nombre: 'Emcali',        aliases: ['emcali'],                                categorias: ['servicios'], servicios: ['luz', 'agua'], color: '#D20A11', texto: '#ffffff', iniciales: 'EM' },
+  { id: 'aire',         nombre: 'Air-e',         aliases: ['air e'],                                 categorias: ['servicios'], servicios: ['luz'], color: '#0056B4', texto: '#ffffff', iniciales: 'AE' },
+  { id: 'afinia',       nombre: 'Afinia',        aliases: ['afinia'],                                categorias: ['servicios'], servicios: ['luz'], color: '#1275BB', texto: '#ffffff', iniciales: 'AF' },
+  { id: 'celsia',       nombre: 'Celsia',        aliases: ['celsia'],                                categorias: ['servicios'], servicios: ['luz'], color: '#D8782C', texto: '#1a1a1a', iniciales: 'CE' },
+  { id: 'triplea',      nombre: 'Triple A',      aliases: ['triple a'],                              categorias: ['servicios'], servicios: ['agua'], color: '#0B7BBA', texto: '#ffffff', iniciales: 'AA' },
+  { id: 'gascaribe',    nombre: 'Gases del Caribe', aliases: ['gases del caribe', 'gascaribe'],      categorias: ['servicios'], servicios: ['gas'], color: '#244B95', texto: '#ffffff', iniciales: 'GC' },
+  { id: 'gdo',          nombre: 'Gases de Occidente', aliases: ['gases de occidente', 'gdo'],        categorias: ['servicios'], servicios: ['gas'], color: '#1C7AB9', texto: '#ffffff', iniciales: 'GO' },
+  { id: 'efigas',       nombre: 'Efigas',        aliases: ['efigas'],                                categorias: ['servicios'], servicios: ['gas'], color: '#0571CC', texto: '#ffffff', iniciales: 'EF' },
+  { id: 'surtigas',     nombre: 'Surtigas',      aliases: ['surtigas'],                              categorias: ['servicios'], servicios: ['gas'], color: '#007ABC', texto: '#ffffff', iniciales: 'SG' },
+  { id: 'alcanos',      nombre: 'Alcanos',       aliases: ['alcanos'],                               categorias: ['servicios'], servicios: ['gas'], color: '#003B71', texto: '#ffffff', iniciales: 'AL' },
+  { id: 'essa',         nombre: 'ESSA',          aliases: ['essa'],                                  categorias: ['servicios'], servicios: ['luz'], color: '#1A97D4', texto: '#1a1a1a', iniciales: 'ES' },
+  { id: 'chec',         nombre: 'CHEC',          aliases: ['chec'],                                  categorias: ['servicios'], servicios: ['luz'], color: '#007934', texto: '#ffffff', iniciales: 'CH' },
   // Internet y TV (Claro, Movistar y Tigo, arriba, venden los dos)
   { id: 'etb',          nombre: 'ETB',           aliases: ['etb'],                                   categorias: ['telefonia'], color: '#ffffff', texto: '#00537f', iniciales: 'ET', simbolo: 'b-etb' },
   // MK.3a (ADR 172 D1 y D4): operadores solo móviles, con tag propio para que

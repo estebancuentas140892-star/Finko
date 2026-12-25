@@ -12,6 +12,7 @@
   .mano .anotar__titulo { flex: 0 1 auto; font-size: 1.5rem; letter-spacing: -0.025em; }
   .mano .anotar__titulo:focus { outline: none; }
   .mano[data-pantalla="todas"] .anotar__titulo { font-size: min(1.9375rem, 8vw); }
+  .mano[data-pantalla="cual"] .anotar__titulo { font-size: min(1.5rem, max(5.7vw, 1.1rem)); }
   .mano .anotar__cab > .boton-cab:last-child { margin-left: auto; }
   .mano-cambiar { flex: none; min-height: 44px; padding: 4px 14px; border: 0; border-radius: 999px; background: var(--fk-pz-suave); color: inherit; font: inherit; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .mano-cambiar[hidden] { display: none; }
@@ -148,6 +149,37 @@
   .mano-anio > button { justify-content: center; min-width: 48px; }
   .mano-anio > b { font-family: var(--fk-font-display); font-size: 1.375rem; }
   .mano :is(.mano-anio, .ano-dias) button:disabled { opacity: 0.4; cursor: default; }
+
+  /* ── LA CUADRÍCULA: escoger en vez de escribir (ADR 312) ──── */
+  /* Las tarjetas de los grupos forman una sola figura. */
+  .cuadros { display: flex; flex-direction: column; gap: 4px; }
+  .cuadros__par { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cuadros__par > .cuadro { flex: 1 1 0; min-width: min-content; }
+  .cuadro { padding: 12px 8px 8px; border-radius: 6px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .cuadros > :first-child { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+  .cuadros > :last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+  .cuadro__titulo { margin: 0 0 4px; padding-inline: 8px; color: var(--fk-text-primary); font-family: inherit; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); letter-spacing: 0; }
+  /* El nombre va en una línea: si es más largo que su puesto, el renglón se abre. */
+  .cuadricula__renglon { display: grid; grid-template-columns: repeat(var(--n), minmax(max-content, min(var(--puesto, 6.8em), 100% / var(--n)))); justify-content: center; font-size: 0.8125rem; }
+  .cuadricula__renglon--largo { --puesto: 8.6em; }
+  .cuadricula__uno { --curva: 36%; --punta: 12%; --suave: 24%; --fk-forma-icono: var(--suave); --forma-logo: var(--fk-forma-icono); display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 6px 3px 8px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; line-height: 1.25; text-align: center; white-space: nowrap; cursor: pointer; }
+  .cuadricula__uno[data-forma="arriba-izq"] { --fk-forma-icono: var(--curva) var(--curva) var(--punta) var(--curva); }
+  .cuadricula__uno[data-forma="arriba-der"] { --fk-forma-icono: var(--curva) var(--curva) var(--curva) var(--punta); }
+  .cuadricula__uno[data-forma="abajo-izq"] { --fk-forma-icono: var(--curva) var(--punta) var(--curva) var(--curva); }
+  .cuadricula__uno[data-forma="abajo-der"] { --fk-forma-icono: var(--punta) var(--curva) var(--curva) var(--curva); }
+  .cuadricula__uno[data-forma="izq"] { --fk-forma-icono: var(--curva) var(--punta) var(--punta) var(--curva); }
+  .cuadricula__uno[data-forma="der"] { --fk-forma-icono: var(--punta) var(--curva) var(--curva) var(--punta); }
+  .cuadricula__uno > .bank-avatar { flex: none; width: 54px; height: 54px; border-radius: var(--fk-forma-icono); font-size: 1rem; }
+  .cuadricula__uno > .parte-icono { flex: none; width: 48px; height: 48px; }
+  .cuadricula__uno > .parte-icono .icon { --fk-icon-size: 27px; }
+  .cuadricula__uno[aria-pressed="true"] { font-weight: var(--fk-font-bold); }
+  .cuadricula__uno[aria-pressed="true"] > .bank-avatar { outline: 2.5px solid var(--parte-fuerte); outline-offset: 2px; }
+  .cuadricula__renglon--baja { grid-template-columns: repeat(var(--n), minmax(0, min(var(--puesto, 100%), 100% / var(--n)))); }
+  .cuadricula__renglon--baja > .cuadricula__uno { white-space: normal; }
+  .cuadro--otra { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 10px 14px 10px 12px; border: 0; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .cuadro--otra > .parte-icono { --fk-forma-icono: 13% 35% 13% 35%; flex: none; width: 42px; height: 42px; }
+  .cuadro--otra > .icon { --fk-icon-size: 18px; flex: none; }
+  .cuadro--otra .mano-textos > span { color: var(--fk-text-secondary); }
 
   /* Las formas de contarlo, en la caja del +: caben en un renglón o pasan al otro. */
   .ano-formas { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; padding: 4px 6px 8px 0; }

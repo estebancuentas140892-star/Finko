@@ -23,10 +23,14 @@
  * categoría de gasto fijo y cuál es la que un registro guardó en `marcaId`.
  * Leen el catálogo con la forma de dos niveles del ADR 064.
  *
- * Capa infra: importa de core y de su hermana `taxonomia.js`. Sin DOM, sin estado.
+ * `empresasDelPago()` (ADR 312) dice qué empresas cobran un pago fijo, por grupos.
+ *
+ * Capa infra: importa de core y de sus hermanas `taxonomia.js` y
+ * `servicios-publicos.js`. Sin DOM, sin estado.
  */
 
 import { MARCAS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
+import { serviciosEn } from './servicios-publicos.js';
 import { hijosDeCategoria, hijoPorId } from './taxonomia.js';
 
 /**
@@ -165,6 +169,57 @@ export function marcaPorId(id) {
  */
 export function marcaEnCategoriaAgenda(id, categoria) {
   return !!id && marcasDeCategoriaAgenda(categoria).some(m => m.id === id);
+}
+
+/** El rótulo de cada grupo de marcas, por su etiqueta (ADR 185 D6). */
+export const GRUPO_DE_MARCAS = Object.freeze({
+  streaming: 'Series y películas',
+  musica:    'Música',
+  telefonia: 'Operadores',
+  tv:        'Televisión',
+  internet:  'Internet satelital',
+  movil:     'Operadores virtuales',
+  ia:        'Inteligencia artificial',
+  nube:      'Nube',
+  software:  'Programas',
+  gaming:    'Videojuegos',
+  educacion: 'Aprender',
+  domicilios: 'Domicilios',
+});
+
+/** Las marcas de una etiqueta, con su rótulo. */
+export const grupoDeMarcas = tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: hijosDeCategoria(MARCAS, tag) });
+
+/** Las que se ofrecen en un solo grupo: en el hogar, el operador, la televisión y el internet satelital. */
+const _EN_UN_GRUPO = { 'Internet y TV': 'Internet y TV del hogar' };
+
+/**
+ * Las marcas que ofrece una categoría de gasto fijo, por grupos. Una marca con
+ * dos etiquetas de la categoría sale una sola vez, en la primera.
+ *
+ * @param {string} categoria
+ * @returns {Array<{ titulo: string, marcas: typeof MARCAS }>}
+ */
+export function gruposDeCategoria(categoria) {
+  const marcas = marcasDeCategoriaAgenda(categoria);
+  if (_EN_UN_GRUPO[categoria]) return [{ titulo: _EN_UN_GRUPO[categoria], marcas }];
+  const tags = TAGS_CATEGORIA_AGENDA[categoria] ?? [];
+  return tags
+    .map(tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: marcas.filter(m => m.categorias.find(t => tags.includes(t)) === tag) }))
+    .filter(g => g.marcas.length > 0);
+}
+
+/**
+ * Las empresas que cobran un pago fijo, por grupos (ADR 312): del agua, solo
+ * las que la cobran. Sin empresas para esa categoría: arreglo vacío.
+ *
+ * @param {{ nombre?: string, categoria?: string|null }} pago
+ */
+export function empresasDelPago({ nombre = '', categoria = '' }) {
+  const servicios = serviciosEn(nombre);
+  return gruposDeCategoria(categoria)
+    .map(g => ({ ...g, marcas: g.marcas.filter(m => !m.servicios || !servicios.length || servicios.every(s => m.servicios.includes(s))) }))
+    .filter(g => g.marcas.length > 0);
 }
 
 /** El fondo de una marca, para CSS: su degradado si lo tiene, o su color. */
