@@ -51,12 +51,17 @@ Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de an
 - **El cuadro:** el color de la marca, de claro a oscuro, con sombra suave y borde con brillo. Los valores están al comienzo del primer archivo. Es igual en claro y en oscuro.
 - **El dibujo blanco** lleva el plateado de los íconos, de #FFFFFF a #B9BFBC. La forma y los demás colores de la marca no cambian.
 - **Las esquinas** siguen las tablas de esta página. Un logo solo va en un cuadro, con las cuatro iguales.
+- **Un logo que trae su propio recuadro llena el cuadro,** de borde a borde. Dentro de uno blanco parecían dos cuadros, uno en otro. Lo notó el usuario en DirecTV el 2026-12-25; se revisaron los 53 y es el único. Falta su visto bueno al dibujo:
+
+![DirecTV, antes y ahora](logo-de-directv.jpg)
+
+- **DirecTV:** es su mismo dibujo, recortado en cuadro donde pasa la franja, con dos azules como los suyos y la franja en plateado. No lleva fondo ni sombra del dibujo; sí el brillo, el borde y la sombra del cuadro.
 - **No cambian** las casillas de "¿Dónde tienes tu dinero?": ahí el logo va suelto, sobre su color.
 
 **Al programar:**
 
 1. Contradice dos reglas del [README de los logos](../../../assets/svg/README.md), sección 6: la medida (BR.7b, hoy 16 y 20) y "cero sombras y brillos" (6b, del [ADR 025](../../DECISIONS/025-logotipos-de-marca-y-tejas.md) D5). Va en un ADR nuevo, y esa sección se corrige.
-2. El brillo, la sombra y el plateado los pone la app. Los archivos de `assets/svg/logos/` conservan el dibujo oficial: solo cambia su medida. Si una marca objeta, se le quita el efecto sin tocar su archivo.
+2. El brillo, la sombra y el plateado los pone la app. Los archivos de `assets/svg/logos/` conservan el dibujo oficial: solo cambia su medida. La excepción es `telecom/directv.svg`, que se reemplaza por el nuevo: pesa 1,2 KB en vez de 6,8 y lleva tres degradados en vez de diez. Si una marca objeta, se le quita el efecto sin tocar su archivo.
 3. Las que no tienen logo llevan sus iniciales sobre el mismo cuadro.
 4. La sombra del dibujo se mide en un Android económico, con la hoja de logos completa. Si se siente lenta, sale esa sombra y queda la del cuadro.
 
@@ -90,10 +95,15 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 | Un grupo de uno | las cuatro suaves |
 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
-- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado; si los nombres se tocan, como en 320 px con la letra al 130 %, uno debajo del otro.
-- **Los nombres que ocupan dos líneas van juntos,** en el último renglón del grupo (aprobado el 2026-12-25). Así los de arriba no dejan un espacio vacío debajo. En Música: Spotify, Apple Music y Deezer; debajo, YouTube Music y Amazon Music. Los demás conservan su orden. En un grupo de un solo renglón no cambia nada.
+- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado y se reparten el ancho según sus nombres. Si no caben, uno debajo del otro.
+- **Las tarjetas de los grupos también forman una sola figura** (aprobado el 2026-12-25), como las demás casillas: 24 por fuera, 6 por dentro y 4 entre ellas. También las que van lado a lado, como Nube y Programas o Aprender y Domicilios.
+- **Una lista con logos son fichas juntas,** no renglones con una línea: 22 por fuera, 5 por dentro y 4 entre ellas. El cuadro de cada logo sigue la tabla de [las listas](#los-logos-también).
+- **El nombre va en una sola línea** (aprobado el 2026-12-25). Cada puesto mide 88. Si un nombre pasa de 82, su renglón se abre parejo, al nombre más largo más 16, para que los logos queden a la misma distancia: en YouTube Music y Amazon Music, 112. Los renglones del mismo grupo con igual cantidad se abren igual. Si el renglón no cabe, los puestos se cierran hasta dejar 6 entre un nombre y otro. Un nombre nunca se corta.
+- **En dos líneas, solo cuando ni así caben.** Pasa en un caso: Operadores virtuales, en 320 px con la letra al 130 %.
+- **Los nombres más largos van juntos,** en el renglón con menos logos. En Música: Spotify, Apple Music y Deezer; debajo, YouTube Music y Amazon Music. El orden es fijo: no cambia con el teléfono ni con la letra.
+- **Cuatro bancos van con su nombre corto** en la cuadrícula (aprobado el 2026-12-25): Bogotá, Occidente, Popular y Scotiabank. Así los doce van 4, 4 y 4. El nombre completo sigue sirviendo para buscarlos.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. Cuáles ocupan dos líneas depende del ancho y del tamaño de letra: se miden al abrir, y otra vez si la pantalla cambia. Se cambia el orden en la página, no solo a la vista, para que el lector de pantalla siga el mismo.
+- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. Los nombres cortos de los bancos están en ese mismo archivo, y ahí Scotiabank dice "Colpatria". No hay que medir los nombres en el teléfono: basta una cuadrícula centrada con `repeat(n, minmax(max-content, min(W, 100% / n)))` y 3 px a cada lado del nombre. W es 6,8em (88 con la letra de 13) y 8,6em en el renglón de YouTube Music. Las tarjetas lado a lado, en `flex` con `flex: 1 1 0` y `min-width: min-content`. Si un renglón se sale, pasa a `minmax(0, 1fr)` y sus nombres bajan. Probado en 320, 360, 393 y 430 px, y con la letra al 130 %.
 
 ## Las casillas de marcar
 
