@@ -3,7 +3,7 @@
 > Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
 > **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
 > **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro` y `teclado-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
-> **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y dos signos en Principiante. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase encima del teclado, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo. La muestra: [`teclado-con-cuentas.jpg`](estilo/teclado-con-cuentas.jpg), por aprobar.
+> **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y los cuatro signos en los tres niveles. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase encima del teclado, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo. La muestra: [`teclado-con-cuentas.jpg`](estilo/teclado-con-cuentas.jpg), por aprobar.
 > **Ya aprobado por el usuario:** las casillas y "Otro lugar" ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
@@ -43,9 +43,9 @@ Hazlo en "1 Primera impresión", sobre los mismos teléfonos: claro, oscuro, tam
 
 2. EL TECLADO TAMBIÉN HACE CUENTAS
 A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toca salir a la calculadora. Ahora se hace en el mismo teclado donde se escribe el valor. Así queda en las imágenes "teclado-claro" y "teclado-oscuro".
-- A la derecha de los números va una columna, en un tono suave, con ÷, ×, − y +, de arriba abajo. En Principiante solo van − y +, cada una del alto de dos teclas.
+- A la derecha de los números va una columna, en un tono suave, con ÷, ×, − y +, de arriba abajo. Es igual en los tres niveles.
 - No hay tecla "=". La cuenta toma el lugar de "¿Cuánto fue?": "88.000 ÷ 4". Debajo, el resultado en grande: "$22.000". Nada se mueve de sitio. Cambia con cada tecla, y "Guardar" usa ese total. Donde hoy el valor también se lee en palabras, se lee el total.
-- Si la persona no hace ninguna cuenta, todo se ve como hoy.
+- Si la persona no hace ninguna cuenta, lo demás se ve como hoy.
 - "000" y borrar siguen en su lugar. Borrar quita lo último, también un signo; mantenerlo oprimido borra todo. Si toca otro signo, cambia el que estaba.
 - Una cuenta a medias no estorba: "40.000 +" vale $40.000 y se puede guardar.
 - Al tocar × o ÷ después de sumar o restar, la cuenta se recoge en su resultado: "40.000 + 6.500" pasa a "46.500 × 2". Así siempre da lo que la persona está viendo.
@@ -58,7 +58,7 @@ A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toc
 
 Hazlo en "3 Registrar": agrega la columna en los teléfonos que ya muestran el teclado, en claro, oscuro, tamaños y "Tócalo". Lo nuevo va en un solo grupo, al final, con el rótulo "Por aprobar":
 I. Hacer una cuenta: Marta suma dos compras, "78.300 + 34.000", en Principiante; Laura divide el almuerzo entre cuatro, "88.000 ÷ 4", en Intermedio; una cuenta que da menos de cero.
-Cambia también el teclado en los "Tócalo" de Inicio. En Sistema Finko deja una sola pieza, con sus tres formas: Principiante, desde Intermedio, y sin cuentas.
+Cambia también el teclado en los "Tócalo" de Inicio. En Sistema Finko deja una sola pieza, con sus dos formas: con signos y sin signos.
 
 3. DÍA A DÍA, EN UNA SOLA PÁGINA
 Responde una pregunta: ¿cuánto llevo y en qué? Aquí va lo que se compra cuando se necesita. Lo que vuelve con fecha va en Fijos.
