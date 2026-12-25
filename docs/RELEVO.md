@@ -90,7 +90,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-25, un apartado a la vez.** Se termina y se publica antes de abrir otro, y el usuario lo mira en la app: no quiere copia de prueba. Siguen Día a día (va por la mitad), Registrar y Fijos. Cada ventana toma en su turno los sellos, los botones y la franja de Inicio ([ADR 309](DECISIONS/309-inicio-por-grupos.md)).
 - **2026-12-25, la barra e Inicio quedaron aprobados y publicados** ([307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), [308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) y 309). El lienzo los copia, no al revés.
-- **2026-12-25, logos y servicios:** un solo aspecto para todos, y cada uno en el grupo de lo que presta ([cómo son](relevo/estilo/README.md)). Entran con Fijos, que quedó aprobada con tres mejoras ([`fijos.md`](relevo/fijos.md)).
+- **2026-12-25, logos y servicios:** un solo aspecto para todos, y cada uno en el grupo de lo que presta ([cómo son](relevo/estilo/README.md)). El aspecto entra con Día a día (PR 148), y los grupos, con Fijos, que quedó aprobada con tres mejoras ([`fijos.md`](relevo/fijos.md)).
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.

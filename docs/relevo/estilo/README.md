@@ -41,7 +41,7 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la qu
 
 ### Parejos, centrados y con brillo
 
-Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Fijos. El aspecto sale de una imagen de McAfee que le gustó por moderna: quiso los mismos detalles en todos.
+Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Día a día (ADR 311). El aspecto sale de una imagen de McAfee que le gustó por moderna: quiso los mismos detalles en todos.
 
 ![Los logos, en sus grupos](logos-de-empresas.jpg)
 

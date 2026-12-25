@@ -23,7 +23,7 @@
 - La barra blanca que flotaba, que es la que todavía tiene el lienzo, y el encabezado que Claude Design dibujó con [`inicio-arriba.md`](inicio-arriba.md). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba.
 - "Por resolver", "Ten cuidado", "Finko te aconseja", "Tu semana" y "Novedades" como bloques: lo que decían pasa a los tres grupos.
 
-**Lo que el lienzo lleva adelantado** son los tres casos de ASP.3, que ya estaban dibujados, y los logos: en la app entran con Fijos, y acá van de una para que el lienzo no se dibuje con los de antes.
+**Lo que el lienzo lleva adelantado** son los tres casos de ASP.3, que ya estaban dibujados, y los logos: en la app entran con Día a día (PR 148), y acá van de una para que el lienzo no se dibuje con los de antes.
 
 ```
 Tres cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -165,7 +165,7 @@ Los logos de empresas y bancos, en todo el lienzo, como en las imágenes "logos-
 - "¿En qué otro lugar?", en Primera impresión, suma dos casillas después de Lulo Bank: Mercado Pago, #007AA5 a #005B7D, y PayPal, #0A3FB0 a #002991, con el logo suelto y el nombre en blanco. Se anotan en pesos, como las demás.
 - Un logo solo, como el de la tarjeta de Inicio, va en un cuadro con las cuatro puntas iguales.
 - Cambian en Inicio, Registrar, Día a día y Fijos, en sus "Tócalo" y en "Piezas". Las casillas de "¿Dónde tienes tu dinero?" y de "¿En qué otro lugar?" conservan su aspecto: ahí el logo va suelto, sobre el color de su casilla.
-- En la app entran con Fijos: en las fotos de la app todavía se ven los de antes. El lienzo los lleva adelantados.
+- En las fotos de la app todavía se ven los de antes: usa los nuevos.
 
 El dorado dice dónde estás, en la barra y en los grupos de Inicio, y marca Registrar y lo que se puede gastar.
 
