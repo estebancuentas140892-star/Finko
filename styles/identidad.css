@@ -671,14 +671,13 @@
   .sidebar .nav-item__fab .icon { --fk-icon-size: 26px; stroke-width: 2.6; }
   .sidebar .nav-item--registrar:active .nav-item__fab { transform: scale(0.92); }
 
-  /* Lo que flota sobre la barra (avisos, versión nueva, instalar) sube lo
-     que sobresale "Registrar", para no tapar el botón. El niño tiene su
-     propia barra y su propia altura (nino.css). */
+  /* Lo que flota sobre la barra: avisos, versión nueva e instalar. El niño
+     tiene su propia barra y su propia altura (nino.css). */
   body:not(.kid) .fk-toast,
   body:not(.kid) .logro-toast,
   body:not(.kid) .sw-aviso,
   body:not(.kid) .install-banner {
-    bottom: calc(var(--fk-header-height) + 34px + env(safe-area-inset-bottom, 0px)); /* 26 del círculo + 8 de aire */
+    bottom: calc(var(--fk-header-height) + 12px + var(--fk-zona-abajo));
   }
 }
 

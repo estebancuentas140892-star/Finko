@@ -59,10 +59,10 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
 ### La barra de abajo en verde noche (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, en un PR nuevo, ADR 305. Última subida: 2026-12-25, 5:55 a. m.
+- **Rama:** `claude/project-thread-lug3ai`, PR 144, ADR 305. Última subida: 2026-12-25, 5:52 a. m.
 - **Qué es:** la barra del teléfono pasa a ir de borde a borde, en verde noche, con la ventana actual en dorado y el + en crema. El usuario la escogió en un boceto y pidió programarla.
-- **Ya funciona:** nada todavía.
-- **Siguiente paso:** la sección 4 de `styles/aspecto.css` y, de ahí, `--fk-header-height` y `--fk-fin-de-lista`.
+- **Ya funciona:** la barra completa, medida en 16 ventanas de 320 a 768 px, en los tres niveles, claro y oscuro.
+- **Siguiente paso:** cuando la apruebe, el ADR 305 y las fichas, quitar la rama de `vercel.json` y unir.
 - **Se espera:** que el usuario la vea en la copia de prueba y diga si se publica.
 
 ---

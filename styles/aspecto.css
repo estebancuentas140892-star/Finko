@@ -4,7 +4,7 @@
    parte, con el nombre y la cifra en grande. Encima sube una hoja
    clara de bordes curvos con tarjetas blancas de sombra suave. Las
    puntas van solo entre dos fichas juntas; los botones son redondos.
-   Una sola letra, Onest, y la barra de abajo flota.
+   Una sola letra, Onest, y la barra de abajo va de borde a borde.
 
    Es una capa aparte: sin su línea en main.css, el teléfono vuelve a
    las piezas de antes. Los colores están en tokens.css y themes.css
@@ -32,14 +32,20 @@
     --fk-font-bold: 600;
     --fk-font-extrabold: 700;
     --fk-text-secondary: var(--fk-ini-apoyo);
-    /* La barra flota: lo que mide (70) más el aire de abajo. De aquí salen el
-       final de las listas y la altura de los avisos. */
-    --barra-alto: 70px;
-    --fk-header-height: 86px;
-    --fk-fin-de-lista: calc(var(--fk-header-height) + 35px + var(--fk-zona-abajo));
+    /* Lo que mide la barra de abajo, sin la franja de gestos. De aquí salen
+       el final de las listas y la altura de los avisos; de `--barra-mas`, el
+       tamaño del +, y de `--barra-mas-abajo`, a qué altura queda. */
+    --barra-alto: 76px;
+    --barra-letra: min(0.8125rem, 15px);
+    --barra-mas: 46px;
+    --barra-mas-abajo: 15px;
+    --fk-header-height: var(--barra-alto);
+    --fk-fin-de-lista: calc(var(--barra-alto) + 16px + var(--fk-zona-abajo));
     /* La hoja del logo, casi transparente, en dos sitios de la portada. */
     --portada-hojas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='170' fill='%23fff' fill-opacity='.07'%3E%3Cpath d='M120 0h96a34 34 0 0 1 34 34v16a120 120 0 0 1-120 120H34a34 34 0 0 1-34-34v-16A120 120 0 0 1 120 0z'/%3E%3C/svg%3E");
   }
+  /* Con su nombre debajo, el + se achica para que quepan los dos. */
+  body:not(.kid):has(#sidebar [data-pieza="nombre-registrar"]:not([hidden])) { --barra-mas: 40px; --barra-mas-abajo: calc(16px + 1.2 * var(--barra-letra)); }
   body:not(.kid) #sec-dash { --portada-1: var(--fk-portada-inicio-1); --portada-2: var(--fk-portada-inicio-2); }
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
   body:not(.kid) #sec-compromisos { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
@@ -326,61 +332,57 @@
   body:not(.kid) .res-boton--texto.ini-boton { background: none; color: var(--fk-text-primary); }
   body:not(.kid) .cons-tarjeta .res-boton.ini-boton { background: var(--fk-pz-bien-boton); }
 
-  /* ── 4. LA BARRA DE ABAJO ─────────────────────────────────────
-     Flota sobre la página: a 8 px de los lados en 320 y a 12 desde 360. */
+  /* ── 4. LA BARRA DE ABAJO (ADR 305) ────────────────────────────
+     De borde a borde y en verde noche, igual en los dos temas: el verde llega
+     hasta el final de la pantalla, debajo de la franja de gestos. Nada
+     sobresale, y el dorado dice dónde está la persona. */
   body:not(.kid) .sidebar {
-    right: var(--barra-lado);
-    bottom: var(--barra-aire);
-    left: var(--barra-lado);
-    --barra-lado: clamp(8px, 10vw - 24px, 12px);
-    --barra-aire: max(16px, calc(var(--fk-zona-abajo) - 8px));
+    --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
-    max-width: 480px;
-    height: var(--barra-alto);
-    margin-inline: auto;
-    padding: 0 clamp(3px, 10vw - 25px, 8px);
+    height: calc(var(--barra-alto) + var(--fk-zona-abajo));
+    padding: 0 clamp(4px, 10vw - 28px, 8px) var(--fk-zona-abajo);
     border: 0;
-    border-radius: 36px;
-    background: var(--fk-ini-barra);
+    border-radius: 28px 28px 0 0;
+    background: radial-gradient(circle at 0% 100%, var(--fk-portada-inicio-luz), var(--fk-portada-inicio-1) 40%, var(--fk-portada-inicio-2));
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: var(--fk-pz-sombra);
   }
-  /* Flota, así que no ocupa un renglón al final: su lugar ya está en el final de las listas. */
+  /* Su lugar ya está en el final de las listas: no ocupa un renglón más. */
   body:not(.kid) > .app-shell { grid-template-rows: 1fr 0; }
+  body:not(.kid) .sidebar__nav { width: 100%; max-width: 480px; margin-inline: auto; }
+  /* Cinco puestos iguales; el del centro crece solo si "Registrar" no cabe. */
+  body:not(.kid) .sidebar .nav-group:first-child > [role="group"] { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(2, minmax(0, 1fr)); }
   body:not(.kid) .sidebar .nav-item {
     justify-content: flex-end;
-    gap: 4px;
-    padding: 0 0 10px;
-    color: var(--fk-text-secondary);
-    font-size: min(0.8125rem, 4.8vw);
+    gap: 6px;
+    padding: 0 0 13px;
+    color: var(--fk-barra-tinta);
+    font-size: var(--barra-letra);
   }
   body:not(.kid) .sidebar .nav-item::before { content: none; }
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 25px; }
-  body:not(.kid) .sidebar .nav-item[data-section="dash"] { --fk-nav-text: var(--fk-ini-marca); }
-  body:not(.kid) .sidebar .nav-item[data-section="gast"] { --fk-nav-text: var(--fk-parte-gast-fuerte); }
-  body:not(.kid) .sidebar .nav-item[data-section="ahorro"] { --fk-nav-text: var(--fk-parte-fondo-fuerte); }
-  body:not(.kid) .sidebar .nav-item[data-section="mas"] { --fk-nav-text: var(--fk-text-primary); }
+  body:not(.kid) .sidebar .nav-item__label { flex: none; line-height: 1.2; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 24px; --fk-icon-dot: currentColor; }
   body:not(.kid) .sidebar .nav-item.active,
   body:not(.kid) .sidebar .nav-item[aria-current="page"],
-  body:not(.kid) .sidebar .nav-item--bloque-activo { color: var(--fk-nav-text); }
-  body:not(.kid) .sidebar .nav-item.active .nav-item__label,
-  body:not(.kid) .sidebar .nav-item[aria-current="page"] .nav-item__label,
-  body:not(.kid) .sidebar .nav-item--bloque-activo .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  /* La barra mide lo mismo aunque la letra crezca: el + sobresale hacia arriba. */
-  body:not(.kid) .sidebar .nav-group > div { align-content: end; }
-  body:not(.kid) .sidebar .nav-item--registrar { margin-top: -22px; padding-inline: 4px; color: var(--fk-text-primary); }
+  body:not(.kid) .sidebar .nav-item--bloque-activo { color: var(--fk-barra-aqui); }
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { stroke-width: 2.3; }
+  /* El +: solo, al centro. En Principiante, con su nombre a la altura de los
+     otros. */
+  body:not(.kid) .sidebar .nav-item--registrar { gap: 3px; padding: 0 0 var(--barra-mas-abajo); }
+  body:not(.kid) .sidebar .nav-item--registrar:has(> .nav-item__label:not([hidden])) { padding-bottom: 13px; }
   body:not(.kid) .sidebar .nav-item__fab {
-    width: 60px;
-    height: 60px;
+    width: var(--barra-mas);
+    height: var(--barra-mas);
     margin-top: 0;
     border-radius: 50%;
-    background: linear-gradient(150deg, var(--fk-mas-1), var(--fk-mas-2));
+    background: var(--fk-barra-mas);
     box-shadow: none;
+    color: var(--fk-portada-inicio-1);
   }
-  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 30px; stroke-width: 2.8; }
+  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 26px; stroke-width: 2.6; }
   /* La copia que va dentro del detalle de una deuda o un fijo. */
-  body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: calc(100% - 2 * var(--barra-lado)); margin: 24px auto var(--barra-aire); }
+  body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: 100%; }
 
   /* ── 4b. LO QUE PASÓ (ADR 301 D7) ─────────────────────────────
      El aviso después de guardar o pagar: la tarjeta menta del diseño, sobre
