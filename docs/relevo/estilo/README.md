@@ -29,6 +29,20 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
 - Los logos de bancos y empresas, y el de Efectivo, no cambian. En una cuadrícula, como un tablero de ajedrez.
 
+## Lo que se marca
+
+El usuario lo notó el 2026-12-24: la punta de la casilla casi toca la esquina redonda de su ficha. **Propuesta de Claude, por aprobar:** lo que se marca es un control y se ve igual en toda la app, sin puntas.
+
+![Lo que se marca](casillas-de-marcar.jpg)
+
+| Para... | Forma | Ejemplo |
+|---|---|---|
+| escoger una sola | círculo de 26, con ✓ al escogerla | "Usar una parte del fondo" o "Esperar un ingreso" |
+| aceptar, o marcar varias | cuadro de 26 a 28, con las cuatro puntas de 8 | "Acepto los términos", los movimientos de un extracto |
+
+- **Por qué dos formas:** dicen sin palabras si se puede marcar más de una. La app ya lo hace así en los filtros de Movimientos (`.mov-caja` y `.mov-caja--radio`, en `styles/identidad.css`).
+- Los íconos y las fichas siguen con sus puntas.
+
 ## Las casillas de "¿Dónde tienes tu dinero?"
 
 El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del logo, para que no quede espacio en blanco. **Falta dibujarlo en Claude Design:** va en [`dia-a-dia.md`](../dia-a-dia.md). Así se ve, con lo que sale al tocar "Otro lugar":

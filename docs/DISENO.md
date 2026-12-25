@@ -76,11 +76,12 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [su ficha](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos de una lista: el primero, con la forma del logo; el último, su espejo; los del medio, [según cuántos hay](relevo/estilo/README.md).
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos de una lista cambian [según cuántos hay](relevo/estilo/README.md).
+- **Lo que se marca** no lleva puntas: círculo si se escoge una; cuadro suave si se acepta o se marcan varias.
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Van juntas las fichas que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
-- **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
+- **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
@@ -125,7 +126,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirarlo completo, con sus casos especiales y el "Tócalo".
+1. Mirarlo completo, con sus casos y el "Tócalo".
 2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
 3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.

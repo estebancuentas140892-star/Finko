@@ -50,9 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:07 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:13 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio y Primera impresión están aprobadas, dibujadas y revisadas contra la app.
-- **Se espera:** que Esteban pegue el 1d, con las imágenes `hoy-3-registrar` y `formas-de-los-iconos`.
+- **Se espera:** que Claude Design termine Registrar (1d), y que Esteban apruebe el teclado y lo que se marca ([`estilo/`](relevo/estilo/README.md)).
 - **Siguiente paso:** cuando avise que terminó, revisar Registrar contra ese texto y sumarle al 1e lo que salga. Después, escribir Fijos. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** `hoy-*` las tiene Esteban. Se envía una por ventana.
 
@@ -69,7 +69,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | partes 1 y 2 dibujadas; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | aprobado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
 | 1c | Una sola página por ventana y las puntas de las fichas, en Inicio y Primera impresión | aprobado | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
-| 1d | Registrar (3) en una sola página, y los íconos de Inicio | por pegar | [`registrar.md`](relevo/registrar.md) |
+| 1d | Registrar (3) en una sola página, y los íconos de Inicio | pedido | [`registrar.md`](relevo/registrar.md) |
 | 1e | Día a día (4), las casillas y "Otro lugar" en Primera impresión, y el teclado que hace cuentas | por pegar, después del 1d | [`dia-a-dia.md`](relevo/dia-a-dia.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |

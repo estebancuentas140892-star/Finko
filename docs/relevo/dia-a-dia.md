@@ -2,8 +2,9 @@
 
 > Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
 > **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
-> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro` y `teclado-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
+> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro`, `teclado-oscuro` y `casillas-de-marcar`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
 > **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y los cuatro signos en los tres niveles. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase encima del teclado, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo. La muestra: [`teclado-con-cuentas.jpg`](estilo/teclado-con-cuentas.jpg), por aprobar.
+> **Lo que se marca** ([`estilo/`](estilo/README.md)): el usuario notó que la punta choca con la esquina. Círculo o cuadro es propuesta de Claude, por aprobar.
 > **Ya aprobado por el usuario:** las casillas y "Otro lugar" ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
@@ -11,7 +12,7 @@
 
 ```
 Sigue la ventana 4, Día a día, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto cinco imágenes (la app de hoy, para la fila "Hoy"; las casillas de los bancos y el teclado, cada uno en claro y en oscuro) y un archivo con los logos.
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto seis imágenes (la app de hoy, para la fila "Hoy"; las casillas de los bancos y el teclado, cada uno en claro y en oscuro; y lo que se marca) y un archivo con los logos.
 
 1. PRIMERO, LAS CASILLAS DE PRIMERA IMPRESIÓN
 Ya están aprobadas: se ven en las imágenes. En "¿Dónde tienes tu dinero?" sobra mucho espacio en blanco. Ahora el logo es grande y la casilla lleva su color. Ningún logo va dentro de un cuadro.
@@ -60,7 +61,13 @@ Hazlo en "3 Registrar": agrega la columna en los teléfonos que ya muestran el t
 I. Hacer una cuenta: Marta suma dos compras, "78.300 + 34.000", en Principiante; Laura divide el almuerzo entre cuatro, "88.000 ÷ 4", en Intermedio; una cuenta que da menos de cero.
 Cambia también el teclado en los "Tócalo" de Inicio. En Sistema Finko deja una sola pieza, con sus dos formas: con signos y sin signos.
 
-3. DÍA A DÍA, EN UNA SOLA PÁGINA
+3. LO QUE SE MARCA, SIN PUNTAS
+En "Usar una parte del fondo", la punta de la casilla casi toca la esquina redonda de su ficha. Lo que se marca es un control, así que se ve igual en toda la app, como en la imagen "casillas-de-marcar":
+- Para escoger una sola opción, un círculo de 26, con ✓ al escogerla. Así van "Usar una parte del fondo" y "Esperar un ingreso", y en Registrar las cuentas de "¿Con qué pagaste?".
+- Para aceptar, o marcar varias, un cuadro de 26 a 28 con las cuatro puntas iguales, de 8. Así van "Acepto los términos" y los movimientos de un extracto.
+Cámbialo en Primera impresión, Inicio y Registrar, sobre los mismos teléfonos y en sus "Tócalo", y en Sistema Finko. Los íconos y las fichas siguen con sus puntas. Las opciones que se llenan de color al escogerlas, como "Gasto" o "Al mes", quedan como están.
+
+4. DÍA A DÍA, EN UNA SOLA PÁGINA
 Responde una pregunta: ¿cuánto llevo y en qué? Aquí va lo que se compra cuando se necesita. Lo que vuelve con fecha va en Fijos.
 Hoy son 65 teléfonos. Quiero abrir la página y entenderla: la tabla de cinco filas del punto 12, con el color y el degradado de Gastos.
 El orden y los textos son los de la página "Niveles" de "Finko · Tres diseños", que ya aprobé: https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S (no cambies ese lienzo). Los mismos datos de Laura y Marta, el martes 22 de diciembre.
@@ -78,7 +85,7 @@ E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve
 - En "Piezas de Día a día" muestra cómo se acomoda "En qué se va": una sola categoría, dos, dos que casi empatan (las de Daniel) y muchas. Ahí van también el mes sin gastos y Avanzado en los primeros días, todavía sin estimado.
 - El grupo "Pasar un gasto a Fijos" no se borra: pásalo a la página 5 Fijos tal como está. Se actualiza cuando le toque. Aquí queda solo la opción, en el recibo.
 
-4. QUÉ CORREGIR EN DÍA A DÍA
+5. QUÉ CORREGIR EN DÍA A DÍA
 - Mercado, en Intermedio y en Avanzado, lleva "Quedan $301.100 de tu límite" y su barra. En Avanzado suma "47 %", y sale "2 gastos": se ven al tocar. En Principiante dice "Es donde más se te va", sin barra.
 - El que se pasó dice cuánto: "Te pasaste $36.000", en ámbar, también dentro de su hoja. Salen "Pasó su límite" y "Pasas tu límite por".
 - Las semanas anteriores van sin barritas, y "Ver todo en Movimientos" es un renglón.
@@ -92,16 +99,16 @@ E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve
 - Aquí no van consejos ni avisos: van en Inicio.
 - En la primera vez, "Anotar un gasto" abre el + de Día a día, el que ya dibujaste en Registrar.
 
-5. CÓMO REVISAR
+6. CÓMO REVISAR
 Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte, ninguna cifra se corta y lo que se toca mide 44 o más. Revisa que las sumas cuadren:
 - Las piezas suman $1.286.700, y las semanas también.
 - "Otras 5" suma $191.900.
 - Al borrar "Cine" quedan $1.234.700, y Nequi vuelve a $394.500.
 
-6. AL TERMINAR
+7. AL TERMINAR
 - Borra los tableros viejos de Día a día y deja la página con el rótulo "Por aprobar". Primera impresión sigue aprobada.
 - Actualiza sus piezas, su movimiento y su lista de revisión en Sistema Finko.
-- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas en el punto 9, el teclado que hace cuentas en el punto 6, y saca del punto 14 lo que ya aplicaste.
+- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas y lo que se marca en el punto 9, el teclado que hace cuentas en el punto 6, y saca del punto 14 lo que ya aplicaste.
 - Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Análisis y Límites.
 Detente ahí: no empieces Fijos.
 ```
