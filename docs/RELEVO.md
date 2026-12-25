@@ -50,9 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Tres errores: inversión, CDT y tarjeta (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, cuenta de Esteban. Última subida: 2026-12-25, 1:10 a. m.
+- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 1:21 a. m.
 - **Qué es:** los BUG-046, 047 y 057, uno por uno. Sin diseño nuevo.
-- **Siguiente paso:** `movimientosDesdeInversiones()` (BUG-046).
+- **Ya funciona:** el 046 (la inversión tiene su fila en Movimientos) y el 047 (el CDT vencido lo dicen Inversión, Inicio y Calendario).
+- **Siguiente paso:** `_enPesos()` de `documentos/entender.js` (BUG-057). Faltan las pruebas del navegador completas.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

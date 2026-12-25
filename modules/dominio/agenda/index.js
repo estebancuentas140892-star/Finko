@@ -597,12 +597,12 @@ export function initAgenda() {
     new MutationObserver(() => {
       if (!('open' in hojaDia.dataset)) _alCerrarHojaDia();
     }).observe(hojaDia, { attributes: true, attributeFilter: ['data-open'] });
-    // Lo que abre otra hoja (aportar a una meta, distribuir) cierra antes la
+    // Lo que abre otra hoja (aportar a una meta, distribuir, una inversión) cierra antes la
     // del día: dos hojas no se apilan, y esta, última en el documento,
     // taparía a la nueva. Va en captura, antes de que la acción corra.
     hojaDia.addEventListener('click', (e) => {
       const accion = e.target.closest?.('[data-action]')?.dataset.action;
-      if (accion === 'abonar-meta' || accion === 'agenda-distribuir-ingreso') cerrarModal(hojaDia);
+      if (['abonar-meta', 'agenda-distribuir-ingreso', 'inversion-detalle'].includes(accion)) cerrarModal(hojaDia);
     }, true);
   }
 
@@ -642,9 +642,9 @@ export function initAgenda() {
   EventBus.on('state:change', ({ section }) => {
     // MT.6d: el plan de aportes de una meta (generado/regenerado por Metas)
     // también se pinta acá, así que un cambio de metas repinta el calendario.
-    // MEJ.6c: y los recordatorios propios.
+    // MEJ.6c: y los recordatorios propios. BUG-047: y el día en que vence una inversión.
     if (section === 'compromisos' || section === 'ingresos' || section === 'gastos' || section === 'metas'
-      || section === 'recordatorios') {
+      || section === 'recordatorios' || section === 'inversiones') {
       programarRender(_renderReactivo);
     }
   });

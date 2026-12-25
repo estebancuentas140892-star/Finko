@@ -623,6 +623,23 @@ export function fechaVencimientoInversion(inv) {
 }
 
 /**
+ * Si su plazo ya pasó (BUG-047). El día en que vence todavía no.
+ *
+ * @param {object} inv
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {boolean}
+ */
+export function yaVencio(inv, hoyISO) {
+  const vence = fechaVencimientoInversion(inv);
+  return vence !== null && vence < hoyISO;
+}
+
+/** Cómo se nombra en una frase: sin un nombre propio se lee "Tu CDT". */
+export function nombreDeInversion({ nombre, tipo } = {}) {
+  return /^cdt$/i.test(nombre || tipo || '') ? 'Tu CDT' : nombre || tipo || 'Tu inversión';
+}
+
+/**
  * El momento en el que está el usuario (DIS.17, arquitectura O).
  *
  * La cabecera de la sección deja de ser un total y pasa a ser la etapa: lo que
