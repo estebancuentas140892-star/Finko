@@ -3407,10 +3407,10 @@ body:not(.light-theme) .cov__fill {
   .medeben-total > .medeben-barra { align-self: stretch; margin-top: var(--fk-space-3); }
 
   .medeben-grupo { margin-top: var(--fk-space-6); }
-  .medeben-grupo__cabeza { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--fk-space-3); padding: 0 var(--fk-space-1) var(--fk-space-2); }
+  .medeben-grupo__cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--fk-space-3); padding: 0 var(--fk-space-1) var(--fk-space-2); }
   .medeben-grupo__titulo { margin: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
   .medeben-grupo__titulo--pasado { color: var(--fk-text-secondary); }
-  .medeben-grupo__suma { margin: 0; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
+  .medeben-grupo__suma { margin: 0 0 0 auto; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
 
   .medeben-lista {
     margin: 0;
@@ -3447,7 +3447,7 @@ body:not(.light-theme) .cov__fill {
     overflow-wrap: anywhere;
   }
   .medeben-fila__linea { font-size: var(--fk-text-sm); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
-  .medeben-fila__monto { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+  .medeben-fila__monto { font-weight: var(--fk-font-bold); white-space: nowrap; color: var(--fk-text-primary); }
   .medeben-fila__detalle { margin-top: var(--fk-space-1); }
   .medeben-fila__cuando--atencion { color: var(--fk-warning-text); font-weight: var(--fk-font-medium); }
   .medeben-fila__cuando--peligro { color: var(--fk-danger-text); font-weight: var(--fk-font-medium); }

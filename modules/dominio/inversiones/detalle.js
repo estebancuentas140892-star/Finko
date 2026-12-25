@@ -113,7 +113,7 @@ export function tejaInversion(inv) {
 
 function _fila(inv) {
   const id = _esc(inv.id);
-  const nombre = _esc(inv.nombre);
+  const nombre = _esc(inv.nombre || 'Sin nombre');
   const conMarca = Boolean(inv.entidad) && !tejaInversion(inv).includes('i-inversion');
   return `
     <article class="inv-fila list-item--detalle" data-id="${id}" data-dom="inversion">
@@ -211,7 +211,7 @@ export function htmlInversionTelefono(inversiones) {
  */
 export function htmlDetalleInversion(inv) {
   const id = _esc(inv.id);
-  const nombre = _esc(inv.nombre);
+  const nombre = _esc(inv.nombre || 'Sin nombre');
   const monto = Number(inv.monto) || 0;
   const proy = proyectarInversion(inv);
   const vence = fechaVencimientoInversion(inv);

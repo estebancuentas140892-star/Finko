@@ -60,7 +60,7 @@
   .dia-piezas--arriba > .dia-columna { flex: 1 0 auto; min-height: 228px; }
   .dia-piezas--una { min-height: 260px; }
   .dia-fila-piezas { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dia-fila-piezas > .dia-pieza { flex: var(--parte-de) 1 max(7.5rem, calc(var(--p) * 0.62rem + 26px)); }
+  .dia-fila-piezas > .dia-pieza { flex: var(--parte-de) 1 max(7.5rem, calc(var(--p) * 0.62rem + 26px), calc(var(--m, 0) * 0.68rem + 26px)); }
   .dia-pieza { box-sizing: border-box; display: flex; flex: var(--parte-de) 1 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 60px; padding: 8px 12px; border: 0; border-radius: var(--fk-forma-boton); background: var(--fk-dia-pieza); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   .dia-pieza--grande { justify-content: space-between; gap: 14px; padding: 16px; border-radius: var(--fk-forma-compacta); background: var(--fk-parte-gast); }
   .dia-pieza--otras { background: var(--fk-dia-suave); }
@@ -76,7 +76,7 @@
   .dia-pieza--grande .parte-icono { width: 40px; height: 40px; border-radius: 15px 6px; background: var(--fk-parte-gast-fuerte); }
   .dia-pieza--grande .parte-icono .icon { --fk-icon-size: 22px; }
   .dia-pieza--grande .dia-pieza__nombre { font-family: var(--fk-font-display); font-size: 1.25rem; letter-spacing: -0.015em; }
-  .dia-pieza--grande .dia-pieza__monto { font-size: 1.75rem; }
+  .dia-pieza--grande .dia-pieza__monto { font-size: min(1.75rem, calc((100cqi - 48px) / var(--n, 8) * 1.72)); }
   /* En la columna angosta, el nombre y la cifra bajan un poco antes que partirse. */
   .dia-piezas--lado .dia-pieza--grande .dia-pieza__nombre { font-size: min(1.25rem, calc((44cqi - 36px) / var(--p) * 1.75)); }
   .dia-piezas--lado .dia-pieza--grande .dia-pieza__monto { font-size: min(1.75rem, calc((44cqi - 36px) / var(--n, 8) * 1.72)); }
@@ -97,9 +97,11 @@
     .dia-piezas--iguales { grid-template-columns: 1fr; }
   }
   .dia-ritmo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 8px; margin-top: 8px; }
+  .dia-ritmo.juntas { grid-template-columns: 1fr; }
   .dia-ritmo p { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; margin: 0; padding: 14px 16px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
   .dia-ritmo b { color: var(--fk-text-primary); }
   .dia-ritmo__monto { color: var(--fk-text-primary); font-size: min(1.5rem, calc((50cqi - 40px) / var(--n) * 1.72)); letter-spacing: -0.035em; }
+  .dia-ritmo.juntas .dia-ritmo__monto { font-size: min(1.5rem, calc((100cqi - 40px) / var(--n) * 1.72)); }
 
   /* ── DÍA POR DÍA ──────────────────────────────────────────── */
   .dia-dias { display: flex; flex-direction: column; gap: 14px; padding: 6px 2px 0; }
@@ -125,8 +127,8 @@
   .dia-gasto__monto { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dia-semanas { display: flex; flex-direction: column; gap: 8px; margin-inline: -8px; }
   .dia-semanas .dia-dias { padding: 14px 10px 6px; }
-  .dia-semana { box-sizing: border-box; display: flex; align-items: center; gap: 4px 10px; width: 100%; min-height: 66px; padding: 10px 14px 10px 16px; border: 0; border-radius: var(--fk-forma-ficha); background: linear-gradient(to right, var(--fk-dia-suave) var(--llega), var(--fk-pz-neutra) var(--llega)); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
-  .dia-semana__textos { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
+  .dia-semana { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 66px; padding: 10px 14px 10px 16px; border: 0; border-radius: var(--fk-forma-ficha); background: linear-gradient(to right, var(--fk-dia-suave) var(--llega), var(--fk-pz-neutra) var(--llega)); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .dia-semana__textos { display: flex; flex: 1 1 5rem; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
   .dia-semana__textos b { font-size: 1.0625rem; }
   .dia-semana__textos > span { color: var(--fk-text-secondary); }
   .dia-semana__total { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }

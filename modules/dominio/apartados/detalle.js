@@ -98,7 +98,7 @@ function _barra(pct, planPct, clase) {
 export function htmlFilaReserva(apartado, oculto) {
   const hoyISO = hoy();
   const id     = _esc(apartado.id);
-  const nombre = _esc(apartado.nombre ?? 'Reserva');
+  const nombre = _esc(apartado.nombre || 'Reserva');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const acumulado = Number(apartado.montoActual) || 0;
   const objetivo  = Number(apartado.montoObjetivo) || 0;
@@ -153,7 +153,7 @@ export function htmlDetalleApartado(apartado) {
   const oculto = montosOcultos('apartados');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const id     = _esc(apartado.id);
-  const nombre = _esc(apartado.nombre ?? 'Reserva');
+  const nombre = _esc(apartado.nombre || 'Reserva');
   const acumulado = Number(apartado.montoActual) || 0;
   const objetivo  = Number(apartado.montoObjetivo) || 0;
   const listo  = estaListoParaReiniciar(apartado);

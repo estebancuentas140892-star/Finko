@@ -17,7 +17,7 @@ import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc, tiempoRelativo } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
 import { paraQueSirve } from '../../core/constants.js';
-import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
+import { SALDO_MASCARA, SALDO_MASCARA_CUENTA, inicialesDe } from '../../infra/render.js';
 import {
   calcularPendiente, estadoPrestamo, porcentajePagado, calcularResumen, agruparPersonalesPorUrgencia,
   historialAbonos, tieneInteres,
@@ -29,8 +29,7 @@ import { bancoAvatar } from '../../infra/bancos.js';
 
 /** Las iniciales de una persona ("Andrés Gómez" → "AG"). */
 export function inicialesPersona(nombre) {
-  return String(nombre ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
-    .map(p => p.charAt(0).toUpperCase()).join('');
+  return inicialesDe(String(nombre ?? ''));
 }
 
 /** "Para el mercado" a mitad de frase: "para el mercado". */
@@ -93,7 +92,7 @@ export function cuandoPrestamo(prestamo, hoy = new Date()) {
  */
 function _fila(p, hoy, m) {
   const id        = _esc(p.id);
-  const persona   = _esc(p.persona);
+  const persona   = _esc(p.persona || 'Sin nombre');
   const motivo    = (p.motivo ?? '').trim();
   const pendiente = calcularPendiente(p, hoy);
   const liquidado = pendiente <= 0;
@@ -107,7 +106,7 @@ function _fila(p, hoy, m) {
             <span class="medeben-fila__teja medeben-fila__teja--pagado" aria-hidden="true">${icon('check')}</span>
             <span class="medeben-fila__textos">
               <span class="medeben-fila__nombre">${persona}</span>
-              <span class="medeben-fila__linea"><strong class="medeben-fila__monto">${m(p.monto)}</strong> · te pagó todo</span>
+              <span class="medeben-fila__linea"><strong class="medeben-fila__monto" data-cabe="monto">${m(p.monto)}</strong> · te pagó todo</span>
             </span>
             <span class="medeben-fila__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </button>
@@ -132,7 +131,7 @@ function _fila(p, hoy, m) {
             <span class="medeben-fila__teja medeben-fila__teja--ini" aria-hidden="true">${_esc(inicialesPersona(p.persona))}</span>
             <span class="medeben-fila__textos">
               <span class="medeben-fila__nombre">${persona}</span>
-              <span class="medeben-fila__linea"><strong class="medeben-fila__monto">${m(pendiente)}</strong> por cobrar${abonado ? ` · de ${m(p.monto)}` : ''}</span>
+              <span class="medeben-fila__linea"><strong class="medeben-fila__monto" data-cabe="monto">${m(pendiente)}</strong> por cobrar${abonado ? ` · de ${m(p.monto)}` : ''}</span>
               ${abonado ? `<span class="medeben-barra medeben-barra--fila" aria-hidden="true"><span style="width:${pct}%"></span></span>` : ''}
               <span class="medeben-fila__linea medeben-fila__detalle">${detalle}</span>${seguimiento}
             </span>

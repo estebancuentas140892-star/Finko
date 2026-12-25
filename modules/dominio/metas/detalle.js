@@ -142,7 +142,7 @@ export function planMeta(ahorro, enCero, m) {
  */
 export function htmlFilaMeta(meta, frecuencia, oculto) {
   const id     = _esc(meta.id);
-  const nombre = _esc(meta.nombre ?? 'Meta');
+  const nombre = _esc(meta.nombre || 'Meta');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const nw     = (n) => `<span class="nw">${m(n)}</span>`;
   const { porcentaje, faltante, completada } = calcularProgreso(meta);
@@ -201,7 +201,7 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
  */
 export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy()) {
   const id     = _esc(meta.id);
-  const nombre = _esc(meta.nombre ?? 'Meta');
+  const nombre = _esc(meta.nombre || 'Meta');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const nw     = (n) => `<span class="nw">${m(n)}</span>`;
   const { porcentaje, faltante } = calcularProgreso(meta);
@@ -322,7 +322,7 @@ function _masMeta(id, texto, paso) {
  * (el plan en una línea, o el antes y el después al cambiar la fecha).
  */
 function _tarjetaFicha(meta, cumplida, porcentaje, m, debajo) {
-  const nombre = String(meta.nombre ?? 'Meta');
+  const nombre = String(meta.nombre || 'Meta');
   const objetivo = Number(meta.montoObjetivo) || 0;
   const cifra = m(Number(meta.montoActual) || 0);
   // El porcentaje no es plata: se dice con el ojo cerrado (D13).
@@ -347,7 +347,7 @@ function _cabFicha(meta, papelera) {
   return `
     <div class="ficha-fijo__cab ficha-deuda__cab" data-meta-id="${id}">
       <div class="ficha-fijo__cab-txt">
-        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(String(meta.nombre ?? 'Meta'))}</h2>
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(String(meta.nombre || 'Meta'))}</h2>
       </div>${papelera ? `
       <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="metas" data-action="registrar-abrir" data-target-action="eliminar-meta" data-id="${id}" aria-label="Eliminar esta meta">${_icono('i-trash')}</button>` : ''}
     </div>`;

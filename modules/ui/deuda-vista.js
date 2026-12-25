@@ -9,7 +9,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
 import { miles as conPuntos } from '../infra/miles.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, juntasSegun } from '../infra/utils.js';
 import {
   NOMBRE_FORMA, QUE_HACE, aQuien, cuandoVence, cuotasQueFaltan, deQuien, enFrase, fechaConAnio, mayuscula, mesDe, mesYAnio, meses, miles, nombreDeuda, porciento,
 } from '../dominio/compromisos/deudas-textos.js';
@@ -123,7 +123,7 @@ export function htmlTarjetaPorDentro({ d, cupo, mes, minimo, total, interes, tra
   }
   const teja = (titulo, valor, nota) => `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${valor.length}">${esc(valor)}</span><span>${esc(nota)}</span></p>`;
   partes.push(_aparte(`Cuánto pagar en ${mes}`, `
-      <div class="dia-ritmo juntas-en-dos">${minimo > 0 ? teja('Pago mínimo', plata(minimo), 'Lo del mes. Con eso quedas al día') : ''}${teja('Pago total', plata(total), interes > 0 ? `Todo lo que debes, más ${plata(interes)} de interés` : 'Todo lo que debes')}</div>
+      <div class="dia-ritmo ${juntasSegun(plata(minimo), plata(total))}">${minimo > 0 ? teja('Pago mínimo', plata(minimo), 'Lo del mes. Con eso quedas al día') : ''}${teja('Pago total', plata(total), interes > 0 ? `Todo lo que debes, más ${plata(interes)} de interés` : 'Todo lo que debes')}</div>
       ${minimo > 0 && minimo < total ? `<p>Con el mínimo quedas al día, pero sigues debiendo ${esc(plata(Math.max(0, total - minimo)))}${d.tasaEA === 0 ? '' : ' y pagas interés cada mes'}.</p>` : ''}
       <p>Es un cálculo. El valor exacto está en tu extracto.</p>`));
   if (trae.length && !basico) partes.push(_aparte('Compras por pagar', `<ul class="deu-papelito" role="list">${trae.map(x => `<li><span>${esc(x.nombre)}<span>${esc(x.detalle)}</span></span><b>${esc(plata(x.monto))}</b></li>`).join('')}</ul>`));

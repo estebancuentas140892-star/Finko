@@ -1394,10 +1394,7 @@
        `align-items: stretch` es su valor de fábrica.
 
    El umbral es 1280 y no 1024: a 1024 la tarjeta 2-up cae a 402px, apenas
-   44 más que la de móvil, y esa franja además ya arrastra un desbordamiento
-   horizontal propio del armazón (medido: la sección llega a 1085 con el
-   viewport en 1024, y pasa igual en Gastos y en Por pagar sin tocar nada).
-   No es de esta tarjeta y no se arregla acá, pero no conviene sumarle. */
+   44 más que la de móvil. */
 @media (min-width: 1280px) {
 
   #lista-personales .personales-lista {

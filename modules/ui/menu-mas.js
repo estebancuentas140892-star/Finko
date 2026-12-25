@@ -12,7 +12,7 @@
  */
 
 import { S, EventBus } from '../core/state.js';
-import { f, esc, hoy, formateadorFecha, pideTodoElRenglon } from '../infra/utils.js';
+import { f, esc, hoy, formateadorFecha, juntasSegun } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -190,7 +190,7 @@ function _htmlParte(id, linea, d) {
 
 /** Dos partes en un renglón, o una debajo de otra si lo que dicen no cabe en media. */
 const _htmlPareja = (ids, d) => `
-      <div class="mas-pareja ${ids.some(id => pideTodoElRenglon(d[id])) ? 'juntas' : 'juntas-en-dos'}">${ids.map(id => _htmlParte(id, d[id], d)).join('')}
+      <div class="mas-pareja ${juntasSegun(...ids.map(id => d[id]))}">${ids.map(id => _htmlParte(id, d[id], d)).join('')}
       </div>`;
 
 function _htmlCuentas(t) {

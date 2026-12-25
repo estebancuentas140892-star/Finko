@@ -733,7 +733,7 @@ function _inyectarPanel() {
       const titulo = panel.querySelector('.config-yo__nombre');
       const inicial = panel.querySelector('.config-yo__inicial');
       if (titulo) titulo.textContent = nombre;
-      if (inicial) inicial.textContent = nombre.charAt(0).toUpperCase();
+      if (inicial) inicial.textContent = ([...nombre][0] ?? '').toUpperCase();
     }
     _confirmarGuardado('config-perfil-ok');
     announce('Perfil actualizado.');

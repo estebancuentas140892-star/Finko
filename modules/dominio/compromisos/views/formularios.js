@@ -15,6 +15,7 @@ import { catalogoMonedas, MONEDA_BASE } from '../../../infra/monedas.js';
 import { seMuestra } from '../../../infra/nivel.js';
 import { codigosGuardados } from '../../../infra/cotizaciones.js';
 import { S } from '../../../core/state.js';
+import { inicialesDe } from '../../../infra/render.js';
 import { f, esc as _esc, hoy } from '../../../infra/utils.js';
 import {
   FRECUENCIAS,
@@ -1060,8 +1061,7 @@ const _sugierePersonas = () => atributoSugerencias(fuentesPersonas(S.compromisos
 
 /** Las iniciales de un nombre ("Juan Diego" → "JD"). */
 export function inicialesNombre(nombre) {
-  return String(nombre ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
-    .map(p => p.charAt(0).toUpperCase()).join('');
+  return inicialesDe(String(nombre ?? ''));
 }
 
 /**

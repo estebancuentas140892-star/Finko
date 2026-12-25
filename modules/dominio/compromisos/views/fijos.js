@@ -15,7 +15,7 @@ import { esFijoEnOtraMoneda, textoEnMoneda } from '../../../infra/monedas.js';
 import { nivelActual } from '../../../infra/nivel.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
-import { esc, f, hoy } from '../../../infra/utils.js';
+import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import {
   cadaCuanto, conArticulo, cuandoToca, diaDelMes, diaSemana, diaSemanaCorto, fechaLarga, incluyeEstimados, mesCorto, mesDe, nombreDelFijo, puedenCambiar, textoCambia,
 } from '../fijos-textos.js';
@@ -160,7 +160,7 @@ function _porPagar(p) {
         <li class="fijo-fila${p.dias < 0 ? ' fijo-fila--vencida' : ''}">
           <button type="button" class="fijo-fila__abre" ${_abrir(p, _dicho(p, cuando))}>
             ${_dia(diaDelMes(p.fecha), `<span>${p.dias < 0 ? mesCorto(p.fecha) : diaSemanaCorto(p.fecha)}</span>`, 'blanca')}
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b><span>${esc([cuando, _enSuMoneda(p.c), detalle].filter(Boolean).join('. '))}</span></span>
+            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)};--m:${valor.length}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b><span>${esc([cuando, _enSuMoneda(p.c), detalle].filter(Boolean).join('. '))}</span></span>
           </button>
           ${deUnaVez ? `<button type="button" class="fijo-casilla" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(p.estimado ? `Anotar cuánto llegó: ${nombre}` : `Ya lo pagué: ${nombre}`)}">${icon(p.estimado ? 'edit' : 'check')}</button>` : ''}
         </li>`;
@@ -231,7 +231,7 @@ function _comparacion(m) {
   const siguiente = mesMas(prefijoMesBloque(), 1);
   const otro = fijosDelBloque(siguiente);
   const teja = (titulo, n, nota) => { const v = plataFijos(n); return `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${v.length}">${esc(v)}</span><span>${esc(nota)}</span></p>`; };
-  return `<div class="dia-ritmo fijo-comparacion juntas-en-dos">${teja(`Fijos de ${mesDe(prefijoMesBloque())}`, m.falta + m.pagado, 'Lo pagado y lo que falta')}${teja(`Fijos de ${mesDe(siguiente)}`, otro.falta + otro.pagado, puedenCambiar(otro.cambian) || incluyeEstimados(otro.enMoneda) || _pagos(otro.cuantos))}</div>`;
+  return `<div class="dia-ritmo fijo-comparacion ${juntasSegun(plataFijos(m.falta + m.pagado), plataFijos(otro.falta + otro.pagado))}">${teja(`Fijos de ${mesDe(prefijoMesBloque())}`, m.falta + m.pagado, 'Lo pagado y lo que falta')}${teja(`Fijos de ${mesDe(siguiente)}`, otro.falta + otro.pagado, puedenCambiar(otro.cambian) || incluyeEstimados(otro.enMoneda) || _pagos(otro.cuantos))}</div>`;
 }
 
 const _seccion = (contenido, clase = '') => `<section class="fijo-bloque${clase}">${contenido}</section>`;
