@@ -344,8 +344,6 @@
     border: 0;
     border-radius: 28px 28px 0 0;
     background: radial-gradient(circle at 0% 100%, var(--fk-portada-inicio-luz), var(--fk-portada-inicio-1) 40%, var(--fk-portada-inicio-2));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
   /* Su lugar ya está en el final de las listas: no ocupa un renglón más. */
   body:not(.kid) > .app-shell { grid-template-rows: 1fr 0; }
@@ -356,6 +354,7 @@
     justify-content: flex-end;
     gap: 6px;
     padding: 0 0 13px;
+    background: none;
     color: var(--fk-barra-tinta);
     font-size: var(--barra-letra);
   }
@@ -374,11 +373,10 @@
   body:not(.kid) .sidebar .nav-item__fab {
     width: var(--barra-mas);
     height: var(--barra-mas);
-    margin-top: 0;
     border-radius: 50%;
     background: var(--fk-barra-mas);
-    box-shadow: none;
     color: var(--fk-portada-inicio-1);
+    transition: transform var(--fk-transition-fast);
   }
   body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 26px; stroke-width: 2.6; }
   /* La copia que va dentro del detalle de una deuda o un fijo. */
