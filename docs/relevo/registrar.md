@@ -3,7 +3,7 @@
 > Revisado: 2026-12-24. **Estado: por pegar.** Es la parte 3 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`una-sola-pagina.md`](una-sola-pagina.md), ya dibujado y revisado.
 > **Se pega con** las imágenes `hoy-3-registrar` y `formas-de-los-iconos`. **Pegarlo no aprueba Registrar:** el usuario lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Registrar tiene más de 30 tableros y más de 200 teléfonos, en el estilo anterior. Nada se pierde: lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Registrar".
-> **Lo que pidió el usuario al ver Inicio:** que el ícono de Calendario no termine en punta contra la esquina redonda de la tarjeta, y un diseño central cuando son tres. No le gustó todo redondo. Escogió una forma para cada cantidad, de dos a cinco o más ([`estilo/`](estilo/README.md)). El ícono solo y el espacio de 14 son propuesta de Claude.
+> **Lo que pidió el usuario al ver Inicio:** que el ícono de Calendario no termine en punta contra la esquina redonda de la tarjeta, y un diseño central cuando son tres. No le gustó todo redondo. Aprobó una forma para cada cantidad, de dos a cinco o más ([`estilo/`](estilo/README.md)). El ícono solo y el espacio de 14 son propuesta de Claude.
 > **Lo que se sumó al comparar con la app:** ninguna cuenta queda en negativo, así que sale "Guardar así" ([ADR 163](../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)); la tarjeta de crédito no se agrega desde Deudas; y otra moneda se ofrece desde Intermedio.
 
 ```
@@ -14,11 +14,11 @@ Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9
 
 1. PRIMERO, UN ARREGLO PEQUEÑO EN INICIO
 En "Por resolver", el ícono de Calendario termina en punta casi tocando la esquina redonda de la tarjeta. La imagen muestra cómo está y cómo quedaría.
-Las formas dependen de cuántos íconos hay en la lista. La imagen las muestra todas, y son las mismas curvas de siempre:
+Las formas dependen de cuántos íconos hay en la lista. La imagen las muestra todas:
 - El primero lleva la forma del logo y el último, su espejo. Con dos, solo esos: "Ten cuidado" ya está bien.
 - Tres, como aquí: el del centro, Restaurantes, en punta a la izquierda y redondo a la derecha.
-- Cuatro: el segundo es redondo, menos abajo a la izquierda. El tercero es igual, volteado hacia arriba: redondo, menos arriba a la izquierda.
-- Cinco o más: igual que cuatro, y entre esos dos van cuadros con las cuatro esquinas en punta.
+- Cuatro: los dos del centro son redondos, con una sola punta, a la izquierda. La del segundo mira al de arriba, y la del tercero, al de abajo.
+- Cinco o más: igual que cuatro, y los que van entre esos dos llevan las cuatro esquinas iguales y suaves: 11, la mitad entre la redonda (16) y la punta (6).
 - Uno solo, como "Tu semana está lista": redondo a la izquierda, junto a la tarjeta, y en punta a la derecha.
 - Si un renglón entra o sale de la lista, las formas se acomodan de nuevo. En una cuadrícula siguen como un tablero de ajedrez.
 - Debajo del último ícono queda el mismo espacio que a su izquierda: 14. Hoy Calendario tiene 9.

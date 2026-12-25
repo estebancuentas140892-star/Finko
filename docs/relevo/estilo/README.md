@@ -13,16 +13,16 @@
 
 ## La forma de los íconos de una lista
 
-Regla del usuario (2026-12-24), posterior al lienzo de arriba. Son las mismas dos curvas del ícono, 16 (redonda) y 6 (en punta), y ninguna punta queda contra la esquina redonda de la tarjeta. En orden: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda.
+Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda mide 16 y la punta, 6. Las puntas se miran entre vecinos, y ninguna queda contra la esquina redonda de la tarjeta. En orden: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda.
 
 | Lugar en la lista | Forma |
 |---|---|
 | El primero | 16 6 16 6, la del logo |
 | El último | 6 16 6 16, su espejo |
 | Tres: el del centro | 6 16 16 6 |
-| Cuatro: el segundo | 16 16 16 6 |
-| Cuatro: el tercero, el segundo volteado hacia arriba | 6 16 16 16 |
-| Cinco o más: los que van entre el segundo y el penúltimo | 6 6 6 6 |
+| Cuatro o más: el segundo, con su punta hacia el primero | 6 16 16 16 |
+| Cuatro o más: el penúltimo, con su punta hacia el último | 16 16 16 6 |
+| Cinco o más: los que van entre esos dos | 11 11 11 11 |
 | Uno solo (propuesta de Claude) | 16 6 6 16 |
 
 - Si un renglón entra o sale, las formas se acomodan de nuevo. Se voltea el cuadro, no el dibujo.
