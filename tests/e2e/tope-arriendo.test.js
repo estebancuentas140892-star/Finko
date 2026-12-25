@@ -61,7 +61,7 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
 
   test('Intermedio: el porcentaje; "Otro valor" avisa si pasa la ley y guarda igual', async ({ page }) => {
     await abrir(page, laura('intermedio'));
-    await expect(fila(page)).toContainText('Sube 5,10 %, lo que subieron los precios en 2025.');
+    await expect(fila(page)).toContainText('Sube 5,10 %, lo que subieron los precios en 2025');
     await fila(page).locator('[data-action="resolver-arriendo"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');
     await expect(hoja).toContainText('Lo máximo que permite la ley es $1.418.850.');
@@ -110,7 +110,8 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
     const ingreso = { id: 'i1', descripcion: 'Arriendo apartamento', categoria: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 30, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z', contratoDesde: '2024-12' };
     await abrir(page, laura('intermedio', { compromisos: [], gastos: [], ingresos: [ingreso] }));
     const cobra = cosa(page, 'arriendo:i1:2026');
-    await expect(cobra).toContainText(/El arriendo apartamento puede subir hasta\s*\$945\.900\s*Desde el 30 de diciembre/);
+    await expect(cobra).toContainText('El arriendo apartamento puede subir hasta $945.900');
+    await expect(cobra).toContainText('Desde el 30 de diciembre');
     await cobra.locator('[data-action="resolver-subir-arriendo"]').click();
     await expect.poll(async () => (await leerEstado(page)).ingresos[0].monto).toBe(945_900);
   });

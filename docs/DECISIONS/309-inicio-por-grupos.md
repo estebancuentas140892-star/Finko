@@ -63,7 +63,7 @@ La tarjeta dice, en este orden:
 | Un consejo o una novedad | No vuelve en una semana |
 | Un dato que falta, una inversión vencida | Calla el mes, como antes |
 
-- Siempre sale el aviso con "Deshacer". En Inicio va arriba: abajo tapaba los botones de la cosa que sigue.
+- Siempre sale el aviso con "Deshacer". En Inicio va arriba: abajo tapaba los botones de la cosa que sigue. Y cede su lugar: si enseguida se paga otra cosa, sale de una "Pagaste..." con su "Deshacer" (`cede`, en `ui/toast.js`).
 - Al dejar o resolver lo último de un grupo se abre el siguiente. Si ya se vio todo: "Por hoy es todo", y los cuadros siguen arriba.
 - Se guarda en `config.cosasDejadas` (`{ clave: día }`), sin cambiar el esquema.
 

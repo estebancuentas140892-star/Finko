@@ -10,7 +10,7 @@
   .gru-fichas, .gru-cosa__botones { --fk-punta: 5px; }
   .gru-fichas { display: flex; gap: 4px; }
   /* Cerrado se apaga solo el fondo: la letra, el número y el ícono se leen igual. */
-  .gru-ficha { position: relative; box-sizing: border-box; display: grid; flex: 1 1 0; grid-template-columns: auto 1fr; align-items: center; gap: 5px 6px; min-width: min-content; min-height: 72px; margin: 0; padding: 12px min(12px, 4.1cqi) 10px; border: 0; border-radius: var(--fk-punta); background: var(--cerrado); color: var(--fk-gru-tinta); font: inherit; text-align: left; cursor: pointer; }
+  .gru-ficha { position: relative; box-sizing: border-box; display: grid; flex: 1 1 0; grid-template-columns: 25px 1fr; align-items: center; gap: 5px 6px; min-width: min-content; min-height: 72px; margin: 0; padding: 12px min(12px, 4.1cqi) 10px; border: 0; border-radius: var(--fk-punta); background: var(--cerrado); color: var(--fk-gru-tinta); font: inherit; text-align: left; cursor: pointer; }
   .gru-ficha[data-grupo="urgente"] { --abierto: var(--fk-gru-urgente); --cerrado: var(--fk-gru-urgente-cerrado); }
   .gru-ficha[data-grupo="pendientes"] { --abierto: var(--fk-gru-pendientes); --cerrado: var(--fk-gru-pendientes-cerrado); }
   .gru-ficha[data-grupo="consejos"] { --abierto: var(--fk-gru-consejos); --cerrado: var(--fk-gru-consejos-cerrado); }
@@ -22,7 +22,7 @@
   .gru-ficha > .icon { --fk-icon-size: 25px; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
   .gru-ficha__cuantas { order: 1; font-size: 1.25rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); text-align: right; }
   /* Con la letra grande crece hasta donde caben los tres en un renglón. */
-  .gru-ficha__nombre { grid-column: 1 / -1; order: 2; white-space: nowrap; font-size: min(0.9375rem, 5.1cqi); line-height: 1.25; font-weight: var(--fk-font-bold); }
+  .gru-ficha__nombre { grid-column: 1 / -1; order: 2; min-width: min-content; white-space: nowrap; font-size: min(0.9375rem, 5.1cqi); line-height: 1.25; font-weight: var(--fk-font-bold); }
   /* Uno solo no necesita dos renglones. */
   .gru-ficha:only-child { grid-template-columns: auto auto 1fr; min-height: 56px; padding-inline: 16px; }
   .gru-ficha:only-child > .gru-ficha__nombre { grid-column: auto; order: 0; font-size: 1.0625rem; }
