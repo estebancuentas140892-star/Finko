@@ -54,7 +54,7 @@
 - Riesgo     : la cuarta columna ya la ocupa "Siguiente" o "Listo" (`.kp--accion`), que pasa encima del teclado, a lo ancho; el campo `data-miles` solo admite cifras, así que la cuenta va aparte; `centavosActivos()` cambia "000" por la coma
 - Secciones  : todas las que piden dinero
 - Archivos   : `modules/ui/teclado-finko.js` (`aplicarTecla`, `htmlTecladoFinko`, `montarTecladoFinko`), `modules/ui/teclado-flotante.js`, `styles/components/captura.css`, `styles/apunte.css`
-- Depende de : que el usuario apruebe el dibujo
+- Depende de : nada. El dibujo quedó aprobado el 2026-12-25 (Registrar, "Hacer una cuenta")
 - Aceptación : pruebas de la cuenta (a medias, menos de cero, entre cero, × después de sumar) y teclas de 44 o más en 320 px, en los tres niveles
 - Modelo     : ver la skill `elegir-modelo`
 

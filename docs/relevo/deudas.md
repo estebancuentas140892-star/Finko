@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: Deudas, en una sola página, con lo fiado y el almacén
 
-> Revisado: 2026-12-25. **Estado: escrito, no pegar todavía.** Va después de que el usuario apruebe [`fijos.md`](fijos.md) y pegue [`barra-de-abajo.md`](barra-de-abajo.md). **Falta el punto 1,** con lo que salga al revisar Fijos. Es la parte 6 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza.
+> Revisado: 2026-12-25. **Estado: guardado, no pegar todavía.** Va cuando Registrar y Día a día estén publicados, el usuario apruebe [`fijos.md`](fijos.md) y esté pegado [`barra-de-abajo.md`](barra-de-abajo.md). **Falta el punto 1,** con lo que salga al revisar Fijos. Es la parte 6 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza.
 > **Se pega con** la imagen `hoy-6-deudas`. Se saca otra vez ese día, porque la de ahora lleva la barra anterior.
 > **Pegarlo aprueba una propuesta de Claude:** en Intermedio y Avanzado, la lista de deudas sube y queda antes de comparar las dos formas de pagar, igual que en Principiante. Hoy hay que pasar una pantalla entera de avalancha y bola de nieve para llegar a "Tus deudas". La lista ya trae el orden: es la respuesta. La comparación es el porqué.
 > **Ya aprobado por el usuario:** Banco, Almacén, Tienda y Otra, más la persona (2026-12-25): el almacén da crédito y la tienda fía. Los formularios de Almacén y de Tienda ya están dibujados en Registrar. En Principiante sale la frase "Te conviene la avalancha" y queda "Ver mi plan" ("Contexto", punto 14).

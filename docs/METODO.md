@@ -15,8 +15,6 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder.
-
 ---
 
 ## 2. Al abrir una sesión
@@ -25,7 +23,7 @@
 2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Leer la ficha de la sección en [`contexto/`](contexto/README.md).
 4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
-5. **Si dice "sigamos",** este es el orden: lo que quedó a medias ([RELEVO](RELEVO.md), sección 2), el siguiente pedido de Claude Design (sección 3) y la tarjeta más alta de [BOARD](BOARD.md) que no dependa de nada.
+5. **Si dice "sigamos",** este es el orden: lo que quedó a medias ([RELEVO](RELEVO.md), sección 2), lo aprobado que falta en la app, el siguiente pedido de Claude Design (sección 3) y la tarjeta más alta de [BOARD](BOARD.md) que no dependa de nada.
 
 ---
 
@@ -45,6 +43,12 @@
 
 Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 6. Ningún otro se salta.
 
+**El diseño y la app van a la par** (regla del usuario, 2026-12-25):
+
+1. **Una ventana a la vez:** se dibuja, se aprueba, se programa, se prueba y se publica. Mientras Claude Design dibuja una, se programa la anterior. Hasta publicar esa, no se pide otra ni se adelanta su texto.
+2. **Un cambio pequeño no espera su ventana:** boceto, copia de prueba y a la app.
+3. **Claude Design se entera:** lo que cambió en la app por fuera del lienzo se le pasa en un texto corto, con capturas de la app publicada, antes de pedirle otra ventana.
+
 ---
 
 ## 4. Quién hace qué
@@ -57,13 +61,12 @@ Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco 
 
 | Quién | De qué se encarga |
 |---|---|
-| **Claude Design** | Toda la parte gráfica: pantallas, textos, estilos, íconos, estados, movimientos y la forma de usarlo |
+| **Claude Design** | Pantallas, textos, estilos, íconos, estados, movimientos y la forma de usarlo |
 | **Claude Code** | Toda la lógica y el código: datos, cálculos, eventos, guardado y pruebas. También escribe los pedidos para Claude Design |
 | **El usuario** | Pega el pedido, lo revisa y lo aprueba. Dibuja a Tino |
 
 - **Claude Code no inventa pantallas.** Si falta un dibujo, escribe el pedido ([DISENO](DISENO.md), sección 7) y adelanta lo que no se ve.
 - **Sin pedido:** un arreglo que deja la pantalla como fue aprobada (algo que no cabe, un color que no se lee, una palabra mal escrita).
-- Una tarea que cambia la experiencia y la lógica pasa por los dos: primero el dibujo aprobado, después el código.
 
 ---
 
@@ -73,10 +76,8 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 - Español sencillo, de tú, sin palabras técnicas. Primero el resultado y después el detalle.
 - Listas, números y tablas cortas en vez de párrafos largos. También en los documentos.
-- Una decisión a la vez, con opciones claras y una recomendada.
-- Si algo falló, no se probó o quedó por fuera, se dice.
 
-**Cómo se le entrega algo** (regla del usuario, 2026-12-24: explicar todo otra vez es lo que quiere evitar):
+**Cómo se le entrega algo**:
 
 1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte. Él no tiene que decir "agrégale esto".
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.

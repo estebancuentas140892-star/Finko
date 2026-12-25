@@ -94,7 +94,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 - **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio y Primer uso.
-- **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Registrar, Gastos (sus cuatro apartados), Más y Buscar.
+- **Con dibujo aprobado, faltan en la app:** Día a día y Registrar.
+- **Esperan su dibujo:** Fijos, Deudas, Límites, Más y Buscar.
 - **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
 - **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
 

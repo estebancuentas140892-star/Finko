@@ -1,7 +1,7 @@
 # Mensaje a Claude Design: la barra de abajo y la parte de arriba de Inicio
 
-> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó los dos bocetos (2026-12-25) y ahora los va a ver en su celular, en una copia de prueba. Se le pasa cuando los confirme y Claude Design termine [`fijos.md`](fijos.md).
-> **Se pega con** la imagen `barra-y-encabezado`, que se saca de esa copia de prueba.
+> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó los dos bocetos (2026-12-25). Se le pasa cuando los dos estén publicados y Claude Design termine [`fijos.md`](fijos.md), antes de pedir otra ventana: así dibuja sobre la app de hoy.
+> **Se pega con** la imagen `barra-y-encabezado`, que se saca de la app publicada.
 > **Lo que pidió el usuario, la barra:** que parezca parte del teléfono y no un cuadro encerrado, que los nombres se lean bien, otro botón del centro y que se note de una dónde está: esa ventana en dorado, con una luz apenas visible, y las demás en plateado, con íconos gruesos.
 > **Lo que pidió el usuario, arriba:** el mismo aspecto de la barra, que el dinero con pagos pendientes no se llame "disponible", que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
 > **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba.
@@ -11,7 +11,7 @@
 
 ```
 Dos cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Son la barra de abajo, que es la misma en todas las ventanas, y la parte de arriba de la ventana 2, Inicio. Ya los vi en mi teléfono y quedan aprobados. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 8, 9 y 12. Te adjunto una imagen de cómo se ven en la app.
+Son la barra de abajo, que es la misma en todas las ventanas, y la parte de arriba de la ventana 2, Inicio. Ya están en la app: desde hoy se dibuja sobre esta versión, no sobre la anterior. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 8, 9 y 12. Te adjunto una imagen de cómo se ven en la app.
 
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
 
