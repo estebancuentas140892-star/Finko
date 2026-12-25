@@ -4,14 +4,14 @@
 > **Se pega con** la imagen `barra-e-inicio`, que se saca de la app publicada, en claro y en oscuro, la imagen [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg) y el archivo [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt).
 > **Lo que pidió el usuario, la barra:** que parezca parte del teléfono y no un cuadro encerrado, que los nombres se lean bien, otro botón del centro y que se note de una dónde está: esa ventana en dorado, con una luz apenas visible, y las demás en plateado, con íconos gruesos.
 > **Lo que pidió el usuario, arriba:** el mismo aspecto de la barra, que el dinero con pagos pendientes no se llame "disponible", que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
-> **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez.
+> **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez. Después pidió que las casillas de los grupos hicieran juego con la barra y los sellos, y escogió la A de tres: su color en degradado, el ícono plateado suelto y la marca dorada en la abierta.
 > **Los íconos** (2026-12-25): le gustaron los de la barra y los quiso en toda la app. Escogió el sello para los apartados y el ícono solo, con brillo, para lo demás. **Propuesta de Claude, por confirmar:** los ocho sellos que el boceto no traía; que Fijos conserve sus flechas en círculo, porque el calendario del boceto es el de Calendario; que el sello reemplace la pastilla, porque sobre su mismo color se pierde; y que en una lista con logos la categoría conserve su cuadro.
 > **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba. En el medio, "Por resolver" ([284](../DECISIONS/284-los-avisos-viven-en-inicio.md)), "Ten cuidado" ([287](../DECISIONS/287-inicio-es-un-cartel.md)), "Finko te aconseja" ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) y Novedades dejan de ser bloques: lo que decían pasa a los tres grupos.
 > **Las formas, los grosores, las medidas y los colores son los de los bocetos aprobados.** Se arman en el PR 145. Si en la copia de prueba algo queda distinto, se corrige acá antes de pasarle el texto.
 > **Propuesta de Claude, por confirmar en la copia de prueba,** porque el boceto no lo muestra: la ficha del fondo, "Te faltan" y el plan en el lugar de la casilla, "Te alcanza", lo de cada día en Principiante, los montos ocultos y el recién llegado. También, que Primera impresión tome este verde.
 > **Propuesta de Claude para los grupos,** porque el boceto solo muestra a Daniel: en cuál va cada cosa, el orden de los consejos, un solo aviso cuando el consejo habla de lo mismo, dónde quedan "Ver todos" y Calendario, y que "Todavía no podemos aconsejarte" no salga. El sello toma los colores de la portada de cada apartado (`--fk-portada-*`, los del tema claro). Movimientos, Calendario, Análisis y Ajustes no tienen portada propia: sus colores salen de `--fk-parte-*-fuerte`.
 > **"Pendientes" es la palabra que más se aprieta.** Medida con Onest a 15, en 320 px ocupa 80 de los 99 de su casilla. Por eso el relleno baja cuando no cabe.
-> **Ya programado en el PR 145, sin publicar** (2026-12-25): el texto lleva lo que quedó allá. **Frente al boceto cambian** el ámbar lleno, que va con texto café oscuro y no blanco; el nombre de las casillas, de 15 y no de 13; el logo en la esquina de la tarjeta; y en Avanzado, hasta cinco renglones. Falta que el usuario lo vea en la copia de prueba.
+> **Ya programado en el PR 145, sin publicar** (2026-12-25): el texto lleva lo que quedó allá. **Las casillas de los grupos** cambiaron ese mismo día por las de la A. **Frente a los bocetos cambian** el ámbar abierto, que empieza en #A56704 y no en #B87606, porque la letra blanca no se leía bien (3,7 a 1; ahora, 4,6); las casillas cerradas, que apagan solo el fondo y no la letra ni el ícono; el nombre de las casillas, de 15 y no de 13; el logo en la esquina de la tarjeta; y en Avanzado, hasta cinco renglones. Falta que el usuario lo vea en la copia de prueba.
 > **La luz de la moneda y de la ventana actual** es la excepción a "sin brillos" ([DISENO](../DISENO.md), sección 5): apenas se nota, sin resplandor, porque una más fuerte le molestó a la vista.
 
 ```
@@ -76,8 +76,14 @@ Los tres grupos:
 
 Las casillas:
 - Van debajo de la parte de arriba, lado a lado, como una sola figura: 4 entre ellas, puntas de 22 por fuera y de 5 por dentro. Una sola, a lo ancho y con las cuatro redondas.
-- Adentro, el ícono de 23 a la izquierda, cuántas cosas hay a la derecha, de 18 y en negrilla, y el nombre debajo, en 600 y en un solo renglón. El nombre crece con el ancho: 15 en 320 px. El espacio a los lados es de 12, o menos si no cabe.
-- La que está abierta va llena con su color fuerte: rojo con texto blanco, ámbar con texto café oscuro y verde con texto blanco. Las otras, pálidas, con el texto en su tono oscuro. Usa los colores de la imagen, en claro y en oscuro.
+- Adentro, el ícono de 25 a la izquierda, suelto y sin sello; cuántas cosas hay a la derecha, de 19 y en 700; y el nombre debajo, en 600 y en un solo renglón. El nombre crece con el ancho: 15 en 320 px. El espacio a los lados es de 12, o menos si no cabe.
+- El ícono va como los de la barra: línea de 2,7, puntas redondas y el plateado de los sellos, de #FFFFFF a #B9C4BF. En un cuadro de 24 por 24:
+  Urgente: <path d="M12 3l10 18H2zM12 10v4.5M12 17.7h.01"/>
+  Pendientes: <path d="M12 3a9 9 0 1 0 .01 0M12 7.5V12l3 2"/>
+  Consejos: <path d="M9 17.5h6M10 21.5h4M7 13a6 6 0 1 1 10 0c-1 1-2 2-2 4H9c0-2-1-3-2-4z"/>
+- La que está abierta lleva su color fuerte, en degradado de 135 grados: Urgente, de #C8352B a #7A120D; Pendientes, de #A56704 a #6A4000; Consejos, de #1F7A5C a #0C4331. En el centro de su borde de arriba, la misma marca dorada de la barra: #F3C03C, de 38 por 5. Quiere decir lo mismo: estás aquí. Al cambiar de grupo se desliza igual.
+- En las cerradas se apaga solo el fondo: Urgente, de #7D3A35 a #4D1C19; Pendientes, de #7A5A22 a #4A3410; Consejos, de #2C5A49 a #173A2E. No llevan marca.
+- El nombre y el número van siempre en blanco, y el ícono siempre plateado, también en las cerradas. Los colores son los mismos en claro y en oscuro.
 - Un grupo vacío no aparece. Al entrar se abre el más importante de los que hay.
 - La primera vez que se abre cada grupo, un renglón debajo de las casillas dice qué es: "Esto ya se venció", "Esto tiene fecha o le falta un dato", "Esto te ayuda a decidir". No vuelve a salir.
 
@@ -118,7 +124,7 @@ El ícono solo, para lo demás:
 - En una lista, donde el ícono de una categoría va al lado de logos, conserva su cuadro suave y su forma, para que ningún renglón quede disparejo.
 - Un dibujo con mucho detalle, como la hormiga o la palmera, se simplifica.
 
-Lo que no cambia: los logos de bancos y empresas. El dorado es solo de la ventana actual y de Registrar.
+Lo que no cambia: los logos de bancos y empresas. El dorado dice dónde estás, en la barra y en los grupos de Inicio, y marca Registrar.
 
 Por ahora cambia solo Inicio, y en "Piezas" van los quince sellos. Más, los encabezados y los demás íconos cambian cuando le llegue el turno a su ventana: anótalo en "Cambios por aplicar".
 
@@ -146,7 +152,7 @@ En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y n
   Punto 7: el consejo sale en el grupo Consejos.
   Punto 8: la cifra grande de Inicio es "Tienes en total" en los tres niveles. "Puedes gastar" es ese total, menos el fondo y los pagos hasta fin de mes. En Inicio ya no se dice "disponible".
   Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde, pegada al fondo y con las puntas de arriba curvas. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, las puntas de abajo curvas, la lupa y el ojo plateados y lo que se puede gastar en dorado". Corrige también lo que dice del verde de Inicio y Primera impresión, que ya no lleva la luz en la esquina.
-  Punto 9, al lado de "Cada parte tiene su color": "Los íconos van en línea gruesa, sin relleno. Cada apartado tiene su sello: el ícono plateado sobre su color, igual en Inicio, en Más y en su encabezado. Los botones y las categorías llevan el ícono solo, con brillo en su color".
+  Punto 9, al lado de "Cada parte tiene su color": "Los íconos van en línea gruesa, sin relleno. Cada apartado tiene su sello: el ícono plateado sobre su color, igual en Inicio, en Más y en su encabezado. Los botones y las categorías llevan el ícono solo, con brillo en su color. En Inicio, cada grupo es una casilla en degradado de su color, con el ícono plateado y el texto en blanco; la abierta lleva la marca dorada de la barra, y en las otras se apaga solo el fondo".
   Punto 12: en Inicio, el conjunto "Finko te aconseja" pasa a llamarse "Consejos".
 - Dime en una lista corta y numerada qué cambiaste y si algo no cuadró. Detente ahí.
 ```
