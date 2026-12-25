@@ -41,31 +41,29 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la qu
 
 ### Parejos, centrados y con brillo
 
-Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Fijos.
+Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Fijos. El aspecto sale de una imagen de McAfee que le gustó por moderna: quiso los mismos detalles en todos.
 
-**Puede cambiar:** hay una [propuesta](logos-propuesta.md) para el brillo y para los grupos, con otro dibujo de McAfee, DirecTV y Duolingo. Falta que el usuario la apruebe.
+![Los logos, en sus grupos](logos-de-empresas.jpg)
 
-![Los logos de empresas y bancos](logos-de-empresas.jpg)
+![Completo y sencillo](logos-aspecto-moderno.jpg)
 
+- **Una receta para todos:** dos luces arriba, más color a la derecha y sombra abajo, en los tonos de cada marca. Es igual en claro y en oscuro. La receta y los tonos están en [`logos-de-empresas.txt`](logos-de-empresas.txt) y [`logos-de-bancos.txt`](logos-de-bancos.txt).
+- **Completo,** el original de Finko. **Sencillo,** para celulares limitados: un degradado con los mismos tonos y sin sombra. El diseño completo manda, y de ahí se adapta a cada celular.
 - **Del mismo peso:** el dibujo ocupa el área de un cuadro de 12,6 dentro de uno de 24, sin pasar de 17,4 de ancho ni de 13 de alto. En un cuadro de 54 son 28, 39 y 29.
-- **Centrados a la vista:** primero según los bordes de su dibujo, no de su archivo. Si el dibujo pesa más de un lado, se corre hasta que se vea en el centro. El usuario lo notó en Apple Music, y se revisaron todos. Ya vienen corridos ocho, entre 1,4 y 2,7 px en un cuadro de 54: Apple Music y Nequi, a la izquierda; Starlink, a la derecha; Apple, iCloud y PlayStation, hacia arriba; Deezer y Banco Popular, hacia abajo. Las palabras no se corren: el ojo las lee por sus bordes.
-- **Los 53 ya están medidos:** 41 en [`logos-de-empresas.txt`](logos-de-empresas.txt) y 12 en [`logos-de-bancos.txt`](logos-de-bancos.txt). Para uno nuevo, se corre el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al mismo lado y se alejan: más de 0,6 la tinta y de 0,5 la silueta, sobre 24.
-- **El cuadro:** el color de la marca, de claro a oscuro, con sombra suave y borde con brillo. Los valores están al comienzo del primer archivo. Es igual en claro y en oscuro.
-- **El dibujo blanco** lleva el plateado de los íconos, de #FFFFFF a #B9BFBC. La forma y los demás colores de la marca no cambian.
+- **Centrados a la vista:** primero según los bordes de su dibujo, no de su archivo. Si el dibujo pesa más de un lado, se corre hasta que se vea en el centro. Ya vienen corridos ocho, entre 1,4 y 2,7 px en un cuadro de 54: Apple Music y Nequi, a la izquierda; Starlink, a la derecha; Apple, iCloud y PlayStation, hacia arriba; Deezer y Banco Popular, hacia abajo. Las palabras no se corren: el ojo las lee por sus bordes.
+- **Los 53 ya están medidos.** Para uno nuevo, se corre el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al mismo lado y se alejan: más de 0,6 la tinta y de 0,5 la silueta, sobre 24.
+- **El dibujo blanco** lleva el plateado de los íconos, de #FFFFFF a #B9BFBC, y no lleva sombra. La forma y los demás colores de la marca no cambian.
+- **Tres dibujos nuevos:** McAfee, en blanco y con el doblez gris de su escudo; DirecTV y Duolingo, los que hizo el usuario. DirecTV, a la medida de los demás; Duolingo llena el cuadro.
+- **Ningún logo va en un cuadro dentro de otro.** Pasaba con DirecTV.
 - **Las esquinas** siguen las tablas de esta página. Un logo solo va en un cuadro, con las cuatro iguales.
-- **Un logo que trae su propio recuadro llena el cuadro,** de borde a borde. Dentro de uno blanco parecían dos cuadros, uno en otro. Lo notó el usuario en DirecTV el 2026-12-25; se revisaron los 53 y es el único. Falta su visto bueno al dibujo:
-
-![DirecTV, antes y ahora](logo-de-directv.jpg)
-
-- **DirecTV:** es su mismo dibujo, recortado en cuadro donde pasa la franja, con dos azules como los suyos y la franja en plateado. No lleva fondo ni sombra del dibujo; sí el brillo, el borde y la sombra del cuadro.
 - **No cambian** las casillas de "¿Dónde tienes tu dinero?": ahí el logo va suelto, sobre su color.
 
 **Al programar:**
 
 1. Contradice dos reglas del [README de los logos](../../../assets/svg/README.md), sección 6: la medida (BR.7b, hoy 16 y 20) y "cero sombras y brillos" (6b, del [ADR 025](../../DECISIONS/025-logotipos-de-marca-y-tejas.md) D5). Va en un ADR nuevo, y esa sección se corrige.
-2. El brillo, la sombra y el plateado los pone la app. Los archivos de `assets/svg/logos/` conservan el dibujo oficial: solo cambia su medida. La excepción es `telecom/directv.svg`, que se reemplaza por el nuevo: pesa 1,2 KB en vez de 6,8 y lleva tres degradados en vez de diez. Si una marca objeta, se le quita el efecto sin tocar su archivo.
-3. Las que no tienen logo llevan sus iniciales sobre el mismo cuadro.
-4. La sombra del dibujo se mide en un Android económico, con la hoja de logos completa. Si se siente lenta, sale esa sombra y queda la del cuadro.
+2. Las luces, la sombra y el plateado los pone la app. Los archivos de `assets/svg/logos/` conservan el dibujo oficial: solo cambia su medida. Tres se reemplazan por los nuevos: McAfee, DirecTV y Duolingo. A Disney+ se le quita su fondo. Si una marca objeta, se le quita el efecto sin tocar su archivo.
+3. Las que no tienen logo llevan sus iniciales sobre el mismo cuadro. Los tonos de una marca nueva, en OKLCH: la luz sube 0,15 la claridad, sin pasar de 0,94, y si la marca es muy oscura, 0,27; el fondo la baja al 82 % y la sombra, al 50 %. En los amarillos, esas dos giran 11 grados hacia el naranja, para que no se vean verdes.
+4. Cuándo sale la versión sencilla lo define quien mide la rapidez en celulares limitados. En el navegador de pruebas, no en un celular, pintar los 53 toma 17 ms con la completa y 6 con la sencilla.
 
 ### En una cuadrícula
 
@@ -98,14 +96,25 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
 - **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado y se reparten el ancho según sus nombres. Si no caben, uno debajo del otro.
-- **Las tarjetas de los grupos también forman una sola figura** (aprobado el 2026-12-25), como las demás casillas: 24 por fuera, 6 por dentro y 4 entre ellas. También las que van lado a lado, como Nube y Programas o Aprender y Domicilios.
+- **Cada servicio, en el grupo de lo que presta** (aprobado el 2026-12-25). Un operador sale en los dos que presta:
+
+| Grupo | Qué lleva |
+|---|---|
+| Internet y TV del hogar | Claro, Movistar, Tigo, ETB, DirecTV y Starlink |
+| Celular | Claro, Movistar, Tigo, ETB, Móvil Éxito, Virgin Mobile y Kalley Móvil |
+| Series, películas y fútbol | Los diez de siempre, con Win+ Fútbol |
+| Domicilios y viajes | Rappi y Uber |
+| Bancos y billeteras | Los doce, más Mercado Pago y PayPal |
+
+- Música, Inteligencia artificial, Nube, Programas, Videojuegos, Aprender y Servicios públicos quedan igual. Apple no sale en ningún grupo: solo se reconoce al escribirla.
+- **Las tarjetas de los grupos también forman una sola figura** (aprobado el 2026-12-25), como las demás casillas: 24 por fuera, 6 por dentro y 4 entre ellas. También las que van lado a lado, como Nube y Programas. Si una queda debajo de la otra, cada una vuelve a ir a lo ancho y las puntas se acomodan.
 - **Una lista con logos son fichas juntas,** no renglones con una línea: 22 por fuera, 5 por dentro y 4 entre ellas. El cuadro de cada logo sigue la tabla de [las listas](#los-logos-también).
 - **El nombre va en una sola línea** (aprobado el 2026-12-25). Cada puesto mide 88. Si un nombre pasa de 82, su renglón se abre parejo, al nombre más largo más 16, para que los logos queden a la misma distancia: en YouTube Music y Amazon Music, 112. Los renglones del mismo grupo con igual cantidad se abren igual. Si el renglón no cabe, los puestos se cierran hasta dejar 6 entre un nombre y otro. Un nombre nunca se corta.
-- **En dos líneas, solo cuando ni así caben.** Pasa en un caso: Operadores virtuales, en 320 px con la letra al 130 %.
+- **En dos líneas, solo cuando ni así caben.** Con estos grupos no pasa en ninguno, ni en 320 px con la letra al 130 %.
 - **Los nombres más largos van juntos,** en el renglón con menos logos. En Música: Spotify, Apple Music y Deezer; debajo, YouTube Music y Amazon Music. El orden es fijo: no cambia con el teléfono ni con la letra.
-- **Cuatro bancos van con su nombre corto** en la cuadrícula (aprobado el 2026-12-25): Bogotá, Occidente, Popular y Scotiabank. Así los doce van 4, 4 y 4. El nombre completo sigue sirviendo para buscarlos.
+- **Cuatro bancos van con su nombre corto** en la cuadrícula (aprobado el 2026-12-25): Bogotá, Occidente, Popular y Scotiabank. Con Mercado Pago y PayPal son catorce: van 3, 4, 4 y 3, y donde no caben cuatro nombres, 3, 3, 3, 3 y 2. El nombre completo sigue sirviendo para buscarlos.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. Los nombres cortos de los bancos están en ese mismo archivo, y ahí Scotiabank dice "Colpatria". No hay que medir los nombres en el teléfono: basta una cuadrícula centrada con `repeat(n, minmax(max-content, min(W, 100% / n)))` y 3 px a cada lado del nombre. W es 6,8em (88 con la letra de 13) y 8,6em en el renglón de YouTube Music. Las tarjetas lado a lado, en `flex` con `flex: 1 1 0` y `min-width: min-content`. Si un renglón se sale, pasa a `minmax(0, 1fr)` y sus nombres bajan. Probado en 320, 360, 393 y 430 px, y con la letra al 130 %.
+- **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura. **Hogar o celular ya se guarda:** es la categoría del gasto fijo, "Internet y TV" o "Celular", y los grupos solo cambian `_GRUPO_MARCAS`. Uber necesita el tag `transporte` en "Suscripciones", dentro de `TAGS_CATEGORIA_AGENDA`, y revisar que un viaje suelto no quede como suscripción. Los nombres cortos de los bancos están en ese mismo archivo, y ahí Scotiabank dice "Colpatria". No hay que medir los nombres en el teléfono: basta una cuadrícula centrada con `repeat(n, minmax(max-content, min(W, 100% / n)))` y 3 px a cada lado del nombre. W es 6,8em (88 con la letra de 13) y 8,6em en el renglón de YouTube Music. Las tarjetas lado a lado, en `flex` con `flex: 1 1 0` y `min-width: min-content`. Si un renglón se sale, pasa a `minmax(0, 1fr)` y sus nombres bajan. Probado en 320, 360, 393 y 430 px, y con la letra al 130 %.
 
 ## Las casillas de marcar
 
@@ -158,6 +167,8 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 |---|---|
 | Nu | #8F1BDE a #6C05B0 |
 | Lulo Bank | #2B3450 a #1A2032 |
+| Mercado Pago (propuesta de Claude) | #007AA5 a #005B7D |
+| PayPal (propuesta de Claude) | #0A3FB0 a #002991 |
 | Banco de Bogotá | #0A458F a #00295C |
 | BBVA | #0A20AE a #000F73 |
 | Scotiabank Colpatria | #ED111B a #D60B15, más oscuro hacia abajo |
@@ -169,6 +180,7 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 - **Todos los nombres van en blanco,** con el logo de 56 y sin cuadro. En un teléfono angosto el nombre baja de renglón.
 - **Al escoger un banco,** solo se pregunta cuánto hay. "Otro: escribe el nombre" abre lo de hoy: cómo se llama y cuánto hay.
 - **Los que ya se usaron** no salen en la hoja. "Otro lugar" se puede tocar varias veces.
+- **Mercado Pago y PayPal** entran con los bancos (aprobado el 2026-12-25). Se anotan en pesos, como las demás: el saldo en dólares de PayPal es otra tarea (propuesta de Claude). Hay que agregarlos a `BANCOS_CO`, con clase `billetera`, y a `LUGARES`.
 - **Al programar:** `LUGARES`, `leerBorrador()` y `cuentaDelLugar()`, en `modules/ui/lugares.js`. La cuenta se guarda con su banco de `BANCOS_CO` (Nu es `Nubank`; BBVA, `BBVA Colombia`; AV Villas, `Banco AV Villas`), y no como `Otro`. Así Mis cuentas muestra su logo.
 
 ## Valores

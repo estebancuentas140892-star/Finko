@@ -68,17 +68,17 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave, pocas cajas y cifras grandes. [Así se ve](relevo/estilo/README.md).
+**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas de sombra suave, pocas cajas y cifras grandes. [Así se ve](relevo/estilo/README.md).
 
 - **Su firma** es la hoja del logo, en fichas, íconos y casillas.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
-- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás (ventana o grupo) y marca Registrar.
+- **Íconos de trazo grueso,** como los de la barra. Cada apartado, su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás y marca Registrar.
 - **Rojo** solo para lo vencido y borrar (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md), en grupos centrados.
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; llena y con opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md), en grupos centrados.
 - **Botones:** uno lleno por pantalla, con el degradado de su apartado y con su ícono plateado. El secundario va junto, como otra casilla, en un [tono suave](relevo/estilo/botones-de-apartados.jpg) con borde. Sin apartado, en verde noche.
-- **Un pago** ([así se ve](relevo/estilo/tarjeta-de-inicio.jpg)): una franja dice cuándo, roja si venció y ámbar si vence pronto. El valor, en grande; el nombre, encima. En Inicio; luego, en Fijos, Deudas y Calendario.
-- **Logos** de empresas y bancos ([así se ven](relevo/estilo/logos-de-empresas.jpg)): del mismo peso, centrados a la vista, sobre su color y con brillo. El nombre, en una sola línea. Si falta ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)), las iniciales. En Inicio, el ícono de su categoría.
-- **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Sin fondo y con la forma del espacio: vertical (2 a 3) junto a un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
+- **Un pago** ([así se ve](relevo/estilo/tarjeta-de-inicio.jpg)): una franja dice cuándo, roja si venció y ámbar si vence pronto. El valor, en grande; el nombre, encima. En Inicio; luego, Fijos, Deudas y Calendario.
+- **Logos** de empresas y bancos ([así se ven](relevo/estilo/logos-de-empresas.jpg)): un solo aspecto, de igual peso y centrados, en el grupo de lo que prestan. El nombre, en una línea. En celulares limitados, su versión sencilla. Si falta ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)), las iniciales. En Inicio, el ícono de su categoría.
+- **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Sin fondo y con la forma del espacio: vertical (2 a 3) junto a un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja espacio y describe la idea.
 - **No va:** vidrio borroso, otros brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
