@@ -27,7 +27,7 @@ import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import {
-  calcularScoreSalud, clasificarScore, repartirPorcentajes,
+  calcularScoreSalud, clasificarScore, loQueFaltaMedir, repartirPorcentajes,
   PERIODOS_ANALISIS, rangoPeriodo, moverPeriodo, datosPeriodo,
   hallazgosDelPeriodo, hormigaEnRango, datosCategoria, SIN_DETALLE, primerGastoDe,
   esCuentaEfectivo,
@@ -74,7 +74,7 @@ export function aLaSiguienteBanda(score) {
 export const FACTORES_TELEFONO = [
   { key: 'deuda',    label: 'Deuda',    desc: 'Cuánto pesan tus deudas' },
   { key: 'liquidez', label: 'Liquidez', desc: 'Dinero disponible para el mes' },
-  { key: 'control',  label: 'Control',  desc: 'Gastos dentro de tus límites' },
+  { key: 'control',  label: 'Control',  desc: 'Qué tan parejo gastas cada mes' },
   { key: 'ahorro',   label: 'Ahorro',   desc: 'Fondo y aportes' },
 ];
 
@@ -142,12 +142,13 @@ export function loQueFrena(banda, factors) {
         : 'Lo que más la frena es tu fondo de emergencia.';
     return { frase, salida };
   }
-  return { frase: `Lo que más la frena ${peor.key === 'control' ? 'son' : 'es'} ${_LO_QUE[peor.key]}.`, salida };
+  return { frase: `Lo que más la frena es ${_LO_QUE[peor.key]}.`, salida };
 }
 
-/** El factor más bajo (el primero, si empatan). */
+/** El factor más bajo de los que ya se midieron (el primero, si empatan). */
 function _peorFactor(factors) {
-  return FACTORES_TELEFONO.reduce((min, x) => (factors[x.key] < factors[min.key] ? x : min), FACTORES_TELEFONO[0]);
+  return FACTORES_TELEFONO.filter(x => factors[x.key] !== null)
+    .reduce((min, x) => (factors[x.key] < factors[min.key] ? x : min));
 }
 
 /** Cada factor dicho como cosa, para "Lo que más la frena es ...". */
@@ -155,7 +156,7 @@ const _LO_QUE = {
   ahorro:   'tu fondo de emergencia',
   deuda:    'lo que pesan tus deudas',
   liquidez: 'el dinero disponible para el mes',
-  control:  'los gastos que pasan sus límites',
+  control:  'lo mucho que cambian tus gastos de un mes a otro',
 };
 
 /** A dónde ir a mejorar cada factor. */
@@ -319,12 +320,18 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
   const tramos = _BANDAS.map((b, i) => `<span class="ana-escala__tramo ana-escala__tramo--${b.banda}" style="flex-grow:${(_BANDAS[i + 1]?.desde ?? 100) - b.desde}"></span>`).join('');
   // Los factores en la tarjeta: el más bajo en ámbar, salvo en la banda más alta.
   const bajo = banda === 'excelente' ? null : _peorFactor(score.factors).key;
-  const factores = FACTORES_TELEFONO.map(x => `
+  // El que todavía no se puede medir lo dice, sin inventar un número (ADR 303).
+  const factores = FACTORES_TELEFONO.map((x) => {
+    const n = score.factors[x.key];
+    const cifra = n === null ? '' : `<span class="ana-factor__valor">${n}<span class="sr-only"> de 100</span></span>`;
+    const barra = n === null ? '' : `
+              <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${n}%"></span></span>`;
+    return `
             <li class="ana-factor${x.key === bajo ? ' ana-factor--bajo' : ''}">
-              <span class="ana-factor__linea"><span class="ana-factor__nombre">${x.label}</span><span class="ana-factor__valor">${score.factors[x.key]}<span class="sr-only"> de 100</span></span></span>
-              <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${score.factors[x.key]}%"></span></span>
-              <span class="ana-factor__desc">${x.desc}</span>
-            </li>`).join('');
+              <span class="ana-factor__linea"><span class="ana-factor__nombre">${x.label}</span>${cifra}</span>${barra}
+              <span class="ana-factor__desc">${n === null ? loQueFaltaMedir(x.key, resumen.mesesCompletos) : x.desc}</span>
+            </li>`;
+  }).join('');
   const salud = `
     <section class="ana-tarjeta ana-salud" aria-labelledby="ana-salud-titulo">
       <div class="ana-tarjeta__cuerpo">

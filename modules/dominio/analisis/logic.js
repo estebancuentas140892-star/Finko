@@ -238,8 +238,10 @@ export function proyeccionMultiHorizonte(patrimonioActual, ahorroMensual) {
  *   activos: { totalCuentas: number, totalMetas: number, totalApartados: number, totalInversiones: number, totalPorCobrar: number, prestamosSinCuenta: number, total: number },
  *   pasivos: { total: number, cantidadDeudas: number, deudasSinSaldo: number },
  *   patrimonioNeto: number,
- *   volatilidad: number,
- * }}
+ *   mesesCompletos: number,
+ *   gastoPromedio: number|null,
+ *   volatilidad: number|null,
+ * }} `gastoPromedio` es `null` sin un mes completo, y `volatilidad`, sin dos.
  */
 export function generarResumen(gastos, compromisos, cuentas, anio, mes, metas = [], apartados = [], inversiones = [], personales = [], topeHormiga = undefined, personalizadas = [], aprendidos = undefined) {
   // ADR 139 D2: Análisis mira el consumo. El abono a una deuda sigue en
@@ -259,10 +261,11 @@ export function generarResumen(gastos, compromisos, cuentas, anio, mes, metas = 
   const pasivos        = calcularPasivos(compromisos);
   const patrimonioNeto = calcularPatrimonioNeto(activos.total, pasivos.total);
 
-  // Volatilidad: std dev de gastos últimos 12 meses (para score de salud)
-  const serieMeses = serieGastosMensual(consumo, anio, mes, 12);
-  const gastosMontos = serieMeses.map(s => s.total);
-  const volatilidad = calcularVolatilidad(gastosMontos);
+  // Lo que mide la salud del dinero sale de meses completos (ADR 303): el que
+  // va empezando no dice cuánto se gasta en un mes.
+  const totales       = mesesCompletos(consumo, anio, mes).map(m => m.total);
+  const gastoPromedio = totales.length > 0 ? totales.reduce((acc, v) => acc + v, 0) / totales.length : null;
+  const volatilidad   = totales.length > 1 ? calcularVolatilidad(totales) : null;
 
   return {
     gastoMes,
@@ -274,6 +277,8 @@ export function generarResumen(gastos, compromisos, cuentas, anio, mes, metas = 
     activos,
     pasivos,
     patrimonioNeto,
+    mesesCompletos: totales.length,
+    gastoPromedio,
     volatilidad,
   };
 }
@@ -296,105 +301,119 @@ export function calcularVolatilidad(valores) {
 }
 
 /**
+ * Días que hay, por lo menos, entre el primer y el último gasto de un mes que
+ * se anotó completo: tres semanas.
+ */
+const _DIAS_MES_COMPLETO = 20;
+
+/**
+ * Los meses terminados que se anotaron completos, del más antiguo al más
+ * reciente (ADR 303). El mes en curso no cuenta, porque va a medias. Tampoco
+ * uno en que la persona empezó, volvió o dejó de anotar a mitad de camino: con
+ * pocos días anotados parecería que gasta poco.
+ *
+ * @param {import('../../core/state.js').Gasto[]} gastos
+ * @param {number} anio - del mes en curso.
+ * @param {number} mes  - el mes en curso, 1-12.
+ * @param {number} [mesesAtras=12]
+ * @returns {Array<{anio:number, mes:number, total:number, label:string}>}
+ */
+export function mesesCompletos(gastos, anio, mes, mesesAtras = 12) {
+  const consumo = gastosDeConsumo(gastos);
+  return serieGastosMensual(consumo, anio, mes, mesesAtras + 1)
+    .slice(0, -1)
+    .filter((s) => {
+      if (s.total <= 0) return false;
+      const dias = gastosMes(consumo, s.anio, s.mes).map(g => Number(g.fecha.slice(8, 10)));
+      return Math.max(...dias) - Math.min(...dias) >= _DIAS_MES_COMPLETO;
+    });
+}
+
+/** Los factores de la salud: cómo se llaman y cuánto pesan, con y sin el ahorro. */
+const _FACTORES_SALUD = [
+  { key: 'deuda',    label: 'Deuda',    peso: 30, pesoSinAhorro: 40 },
+  { key: 'liquidez', label: 'Liquidez', peso: 25, pesoSinAhorro: 35 },
+  { key: 'control',  label: 'Control',  peso: 20, pesoSinAhorro: 25 },
+  { key: 'ahorro',   label: 'Ahorro',   peso: 25, pesoSinAhorro: 0 },
+];
+
+/**
  * Calcula el score de salud financiera (0-100) como promedio ponderado de factores.
  *
- * Modo 3 factores (ahorroData = null, comportamiento legacy):
- *   - Ratio deuda-activos (40 %): 0 → 100, 1 → 50, 2+ → 0
- *   - Ratio de liquidez (35 %): 6+ meses cubiertos → 100, 3 → 50, < 1 → 0
- *   - Control de gastos (25 %): volatilidad baja → 100, alta → 0
+ * - Deuda: lo que debe frente a lo que tiene. Sin deudas, 100.
+ * - Liquidez: cuántos meses como los suyos cubre lo que hay en las cuentas.
+ *   Seis o más, 100.
+ * - Control: qué tan parejo es lo que gasta de un mes a otro.
+ * - Ahorro (solo con `ahorroData`): fondo completado 100, activo 50, sin fondo 0.
  *
- * Modo 4 factores (ahorroData provisto, J.1c):
- *   - Deuda (30 %), Liquidez (25 %), Control (20 %), Ahorro (25 %)
- *   - Ahorro: fondo completado → 100, fondo activo → 50, sin fondo → 0
- *
- * La separación backward-compat permite que los tests legacy existentes
- * sigan pasando sin cambios (llaman sin ahorroData).
+ * Liquidez y Control salen de meses completos (ADR 303). Mientras no los haya
+ * valen `null`, y el score se reparte entre los factores que sí se conocen: no
+ * se inventa una nota.
  *
  * @param {{
  *   activos: {total: number},
  *   pasivos: {total: number},
  *   saldoCuentas: number,
- *   gastosMes: number,
- *   volatilidad: number,
+ *   gastoPromedio: number|null,
+ *   volatilidad: number|null,
  * }} resumen - Objeto generado por generarResumen().
  * @param {{ activo: boolean, completado: boolean } | null} [ahorroData=null]
- *   Estado del fondo de emergencia. null = modo 3 factores.
+ *   Estado del fondo de emergencia. null = sin el factor Ahorro.
  * @returns {{
  *   score: number,
- *   factors: {deuda: number, liquidez: number, control: number, ahorro?: number},
+ *   factors: {deuda: number, liquidez: number|null, control: number|null, ahorro?: number},
  *   explicacion: string,
  * }}
  */
 export function calcularScoreSalud(resumen, ahorroData = null) {
-  const con4 = ahorroData !== null;
+  const lista = _FACTORES_SALUD.filter(x => ahorroData !== null || x.pesoSinAhorro > 0);
 
   if (!resumen) {
-    return con4
-      ? { score: 0, factors: { deuda: 0, liquidez: 0, control: 0, ahorro: 0 }, explicacion: 'Sin datos para calcular.' }
-      : { score: 0, factors: { deuda: 0, liquidez: 0, control: 0 },            explicacion: 'Sin datos para calcular.' };
+    return {
+      score: 0,
+      factors: Object.fromEntries(lista.map(x => [x.key, 0])),
+      explicacion: 'Sin datos para calcular.',
+    };
   }
 
   const activos = resumen.activos?.total ?? 0;
   const pasivos = resumen.pasivos?.total ?? 0;
-  const saldoCuentas = resumen.saldoCuentas ?? 0;
-  // generarResumen() expone "gastoMes" (sin s); tests legacy lo llaman "gastosMes".
-  // Aceptamos ambos para no romper fixtures ni el flujo real.
-  const gasteMes = resumen.gastoMes ?? resumen.gastosMes ?? 1;
-  const volatilidad = resumen.volatilidad ?? 0;
+  const gasto = resumen.gastoPromedio > 0 ? resumen.gastoPromedio : null;
+  const variacion = resumen.volatilidad ?? null;
+  const de0a100 = (n) => Math.max(0, Math.min(100, n));
 
-  // Factor 1: Ratio deuda-activos
-  const ratioDeuda = activos > 0 ? pasivos / activos : 1;
-  const scoreDeuda = Math.max(0, 100 - ratioDeuda * 100);
+  const puntos = {
+    deuda:    pasivos <= 0 ? 100 : activos > 0 ? de0a100(100 - (pasivos / activos) * 100) : 0,
+    liquidez: gasto === null ? null : de0a100(((resumen.saldoCuentas ?? 0) / gasto / 6) * 100),
+    control:  gasto === null || variacion === null ? null : de0a100(100 - (variacion / gasto) * 100),
+    ahorro:   ahorroData?.completado ? 100 : ahorroData?.activo ? 50 : 0,
+  };
 
-  // Factor 2: Ratio liquidez
-  const mesesRunway = gasteMes > 0 ? saldoCuentas / gasteMes : 0;
-  const scoreLiquidez = Math.min(100, Math.max(0, (mesesRunway / 6) * 100));
-
-  // Factor 3: Control de gastos
-  const coeficienteVariacion = gasteMes > 0 ? volatilidad / gasteMes : 0;
-  const scoreControl = Math.max(0, Math.min(100, 100 - coeficienteVariacion * 100));
-
-  if (con4) {
-    // Modo 4 factores: Deuda 30 %, Liquidez 25 %, Control 20 %, Ahorro 25 %
-    const scoreAhorro = ahorroData.completado ? 100 : ahorroData.activo ? 50 : 0;
-    const score =
-      scoreDeuda   * 0.30 +
-      scoreLiquidez * 0.25 +
-      scoreControl  * 0.20 +
-      scoreAhorro   * 0.25;
-    return {
-      score: Math.round(score),
-      factors: {
-        deuda:    Math.round(scoreDeuda),
-        liquidez: Math.round(scoreLiquidez),
-        control:  Math.round(scoreControl),
-        ahorro:   Math.round(scoreAhorro),
-      },
-      explicacion:
-        `Deuda ${Math.round(scoreDeuda)}/100 • ` +
-        `Liquidez ${Math.round(scoreLiquidez)}/100 • ` +
-        `Control ${Math.round(scoreControl)}/100 • ` +
-        `Ahorro ${Math.round(scoreAhorro)}/100`,
-    };
-  }
-
-  // Modo 3 factores (legacy): Deuda 40 %, Liquidez 35 %, Control 25 %
-  const score =
-    scoreDeuda   * 0.40 +
-    scoreLiquidez * 0.35 +
-    scoreControl  * 0.25;
+  const peso = (x) => (ahorroData === null ? x.pesoSinAhorro : x.peso);
+  const medidos = lista.filter(x => puntos[x.key] !== null);
+  const total = medidos.reduce((acc, x) => acc + peso(x), 0);
+  const suma = medidos.reduce((acc, x) => acc + puntos[x.key] * peso(x), 0);
 
   return {
-    score: Math.round(score),
-    factors: {
-      deuda:    Math.round(scoreDeuda),
-      liquidez: Math.round(scoreLiquidez),
-      control:  Math.round(scoreControl),
-    },
-    explicacion:
-      `Deuda ${Math.round(scoreDeuda)}/100 • ` +
-      `Liquidez ${Math.round(scoreLiquidez)}/100 • Control ${Math.round(scoreControl)}/100`,
+    score: Math.round(suma / total),
+    factors: Object.fromEntries(lista.map(x => [x.key, puntos[x.key] === null ? null : Math.round(puntos[x.key])])),
+    explicacion: lista
+      .map(x => `${x.label} ${puntos[x.key] === null ? 'sin medir' : `${Math.round(puntos[x.key])}/100`}`)
+      .join(' • '),
   };
+}
+
+/**
+ * Qué falta para poder medir un factor: Liquidez pide un mes completo de
+ * gastos y Control, dos, porque compara uno con otro (ADR 303).
+ *
+ * @param {string} factor
+ * @param {number} completos - cuántos meses completos hay.
+ * @returns {string}
+ */
+export function loQueFaltaMedir(factor, completos) {
+  if (factor !== 'control') return 'Falta un mes completo de gastos anotados';
+  return completos > 0 ? 'Falta otro mes completo de gastos anotados' : 'Faltan dos meses completos de gastos anotados';
 }
 
 /**
