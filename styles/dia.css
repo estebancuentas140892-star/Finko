@@ -10,10 +10,11 @@
      Un riel sobre la portada: la que se ve va en blanco, con la letra del color
      oscuro de su parte. Siempre en un renglón: la letra crece hasta donde caben
      las cuatro. No llevan avisos, que van en Inicio (ADR 284). */
-  .bloque-gastos .bloque-tabs { flex-wrap: nowrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-1); box-shadow: none; }
+  .bloque-gastos .bloque-tabs { flex-wrap: wrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-1); box-shadow: none; }
   .bloque-gastos .bloque-tabs::after { position: absolute; inset: 6px 12px 0; border-radius: 26px; background: var(--fk-portada-riel); content: ''; pointer-events: none; }
-  .bloque-gastos .bloque-tabs__par { display: contents; }
-  .bloque-gastos .bloque-tabs__tab { position: relative; z-index: 1; flex: 1 1 auto; min-height: 44px; padding: 6px 2px; border-radius: 22px; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: min(1rem, 5vw); line-height: 1.2; font-weight: var(--fk-font-medium); white-space: nowrap; }
+  /* Con la letra grande, dos y dos: la letra no se achica (ADR 276). */
+  .bloque-gastos .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 0; }
+  .bloque-gastos .bloque-tabs__tab { position: relative; z-index: 1; flex: 1 1 auto; min-height: 44px; padding: 6px; border-radius: 22px; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-medium); white-space: nowrap; }
   .bloque-gastos .bloque-tabs__tab.active { background: var(--fk-portada-tinta); box-shadow: none; color: var(--portada-2); font-weight: var(--fk-font-bold); }
   .bloque-gastos .bloque-tabs__tab::before, .bloque-gastos .bloque-tabs__tab.active::after { content: none; }
   .bloque-gastos .bloque-tabs__tab:focus-visible { outline: 3px solid var(--fk-portada-tinta); outline-offset: 2px; }
