@@ -106,6 +106,7 @@ const CORE_ASSETS = [
   './modules/infra/memo.js',
   './modules/infra/hormiga.js',
   './modules/infra/nivel.js',
+  './modules/infra/equipo.js',
   './modules/infra/pendientes.js',
   './modules/infra/ruta-aprende.js',
   './modules/infra/ilustraciones.js',

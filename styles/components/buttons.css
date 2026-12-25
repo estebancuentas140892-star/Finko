@@ -32,7 +32,7 @@
 }
 
 /* Press: feedback táctil universal (antes solo en hover:none).
-   a11y.css reduce la transición a 0.01ms bajo prefers-reduced-motion. */
+   a11y.css quita la transición bajo prefers-reduced-motion. */
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
