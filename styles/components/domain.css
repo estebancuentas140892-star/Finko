@@ -1906,8 +1906,7 @@ div.meta-fila__btn { cursor: default; }
 .perfil-inicio__nombre[hidden] { display: none; }
 
 .perfil-inicio__ajustes,
-.perfil-inicio__buscar,
-.perfil-inicio__ojo {
+.perfil-inicio__buscar {
   width: var(--fk-space-10);
   height: var(--fk-space-10);
   border-radius: var(--fk-radius-md);
@@ -1923,14 +1922,12 @@ div.meta-fila__btn { cursor: default; }
     color var(--fk-transition-fast);
 }
 .perfil-inicio__ajustes:hover,
-.perfil-inicio__buscar:hover,
-.perfil-inicio__ojo:hover {
+.perfil-inicio__buscar:hover {
   background: var(--fk-bg-elevated);
   color: var(--fk-text-primary);
 }
 .perfil-inicio__ajustes .icon,
-.perfil-inicio__buscar .icon,
-.perfil-inicio__ojo .icon { --fk-icon-size: var(--fk-icon-md); }
+.perfil-inicio__buscar .icon { --fk-icon-size: var(--fk-icon-md); }
 
 /* ════════════════════════════════════════════════════════════
    HERO-INICIO (IN.8b, ADR 034 D2/D3) - saldo centrado protagonista.
@@ -2102,18 +2099,6 @@ div.meta-fila__btn { cursor: default; }
   flex-shrink: 0;
 }
 .hero-inicio__pill-icon .icon { --fk-icon-size: 0.75rem; }
-
-.hero-inicio__detalle {
-  list-style: none;
-  margin: var(--fk-space-2) 0 0;
-  padding: var(--fk-space-4) 0 0;
-  border-top: 1px solid var(--fk-border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-3);
-  text-align: left;
-}
-.hero-inicio__detalle[hidden] { display: none; }
 
 /* Entrada suave al expandir (ADR 033 D4: solo opacity + transform, nunca
    height animado). prefers-reduced-motion la apaga. */

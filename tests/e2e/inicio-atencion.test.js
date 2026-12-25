@@ -69,11 +69,11 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     return page.locator('#modal-resolver[data-open]');
   }
 
-  test('el orden: por resolver, dónde está tu dinero y Novedades (ADR 284, ADR 287)', async ({ page }) => {
+  test('el orden: dónde está tu dinero, por resolver y Novedades (ADR 284, ADR 287, ADR 304)', async ({ page }) => {
     await abrir(page);
     await expect(page.locator('#panel-novedades')).toBeVisible();
     await expect(page.locator('#panel-por-completar')).toBeHidden();
-    const tops = await page.evaluate(() => ['#panel-atencion-hoy', '#panel-donde', '#panel-novedades']
+    const tops = await page.evaluate(() => ['#saldo-partes', '#panel-atencion-hoy', '#panel-novedades']
       .map(s => document.querySelector(s).getBoundingClientRect().top));
     expect([...tops].sort((a, b) => a - b)).toEqual(tops);
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -131,7 +131,7 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
       await expect(page.locator('.ini-cuidado')).toContainText('Ropa está cerca de su límite');
       await expect(page.locator('#panel-novedades')).not.toContainText('Ropa');
       await expect(page.locator('#sec-dash')).not.toContainText(/Gastos del mes|Tu patrimonio|Indicadores|Saldo libre proyectado/);
-      await expect(page.locator('#saldo-fichas')).toBeVisible();
+      await expect(page.locator('#saldo-partes')).toBeVisible();
     }
   });
 

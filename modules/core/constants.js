@@ -281,6 +281,8 @@ export const VIGENCIA_2026 = VIGENCIA;
  *   iniciales - letras para la teja visual (max 2 chars); fallback cuando no hay glifo.
  *   color     - fondo de la teja (color corporativo).
  *   texto     - color del glifo o las iniciales encima (#ffffff o #1a1a1a según contraste).
+ *   fondo     - opcional (ADR 301 D2): el color en degradado, tal como va dentro de
+ *               `linear-gradient(…)`. Los logos de los bancos no traen fondo propio.
  *   clase     - familia de la entidad: 'efectivo' | 'banco' | 'billetera' | 'otro'.
  *               Maneja qué campos muestra el formulario de cuenta (tipos de
  *               cuenta compatibles, 4x1000, cuota de manejo). Ver TIPOS_POR_CLASE.
@@ -301,19 +303,19 @@ export const VIGENCIA_2026 = VIGENCIA;
  * un logo a color, el archivo trae sus propios fill).
  */
 export const BANCOS_CO = [
-  { id: 'Efectivo',             iniciales: '💵', color: '#16a34a', texto: '#ffffff', clase: 'efectivo', simbolo: 'i-saldo'  },
-  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffffff', texto: '#1a1a1a', clase: 'banco',     simbolo: 'b-bancolombia' },
-  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', clase: 'banco',     simbolo: 'b-davivienda' },
-  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', clase: 'banco',     simbolo: 'b-banco-bogota' },
-  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', clase: 'banco',     simbolo: 'b-bbva', aliases: ['bbva'] },
-  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', clase: 'banco',     simbolo: 'b-banco-popular' },
-  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', aliases: ['scotiabank', 'colpatria'] },
-  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', clase: 'banco',     simbolo: 'b-banco-occidente' },
-  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
-  { id: 'Nequi',                iniciales: 'Nq', color: '#ffffff', texto: '#1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
-  { id: 'Daviplata',            iniciales: 'Dp', color: '#fe0000', texto: '#ffffff', clase: 'billetera', simbolo: 'b-daviplata' },
-  { id: 'Nubank',               iniciales: 'Nu', color: '#820AD1', texto: '#ffffff', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
-  { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
+  { id: 'Efectivo',             iniciales: '💵', color: '#159447', texto: '#ffffff', fondo: '150deg, #1ba852, #159447', clase: 'efectivo', simbolo: 'i-saldo'  },
+  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffd400', texto: '#1d1a14', fondo: '150deg, #ffe23d, #ffd400', clase: 'banco',     simbolo: 'b-bancolombia' },
+  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', fondo: '150deg, #d8101b, #d30f1a 41%, #880412', clase: 'banco',     simbolo: 'b-davivienda' },
+  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', fondo: '150deg, #0a458f, #00295c', clase: 'banco',     simbolo: 'b-banco-bogota' },
+  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', fondo: '150deg, #0a20ae, #000f73', clase: 'banco',     simbolo: 'b-bbva', aliases: ['bbva'] },
+  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', fondo: '150deg, #176579, #0b3f4d', clase: 'banco',     simbolo: 'b-banco-popular' },
+  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', aliases: ['scotiabank', 'colpatria'] },
+  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente' },
+  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
+  { id: 'Nequi',                iniciales: 'Nq', color: '#1f0020', texto: '#ffffff', fondo: '150deg, #3a1040, #1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
+  { id: 'Daviplata',            iniciales: 'Dp', color: '#f5001a', texto: '#ffffff', fondo: '45deg, #fe5291, #f5001a 16%, #f5001a 68%, #fe599d', clase: 'billetera', simbolo: 'b-daviplata' },
+  { id: 'Nubank',               iniciales: 'Nu', color: '#6c05b0', texto: '#ffffff', fondo: '150deg, #8f1bde, #6c05b0', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
+  { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', fondo: '150deg, #2b3450, #1a2032', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },
 ];
 

@@ -33,7 +33,7 @@ import { registrarAccion } from './actions.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, textoSuma,
+  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -55,6 +55,11 @@ export function initOnboarding() {
     if (el?.closest('#onboarding')) _tocarLugar(id);
     else _abrirDesdeInicio(id);
   });
+  registrarAccion('lugar-otros', (el) => {
+    if (el?.closest('#onboarding')) _abrirOtros();
+    else _abrirDesdeInicio();
+  });
+  registrarAccion('lugar-otros-cerrar', _cerrarOtros);
   registrarAccion('lugar-quitar', (el) => {
     _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
     _pintarLugares();
@@ -62,6 +67,7 @@ export function initOnboarding() {
   document.addEventListener('input', _alEscribir);
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('#onboarding .pu-otros')) { _cerrarOtros(); return; }
     if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
     e.preventDefault();
     e.target.form.requestSubmit();
@@ -235,22 +241,43 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
   );
 }
 
-function _tocarLugar(id) {
+/** Lo que se empezó a escribir y quedó sin nombre o sin monto se termina antes de seguir. */
+function _quedaAMedias() {
   const b = _borrador();
-  // Lo que se empezó a escribir y quedó sin nombre o sin monto se termina antes de seguir.
   const falta = faltaEnBorrador(b);
   const abierto = b.lugares.find(l => l.id === b.abierto);
-  if (falta && (abierto.monto !== null || abierto.nombre.trim())) { _pintarLugares({ falta }); return; }
-  _anotarBorrador(abrirLugar(b, id));
+  if (!falta || (abierto.monto === null && !abierto.nombre.trim())) return false;
+  _pintarLugares({ falta });
+  return true;
+}
+
+function _tocarLugar(id) {
+  if (_quedaAMedias()) return;
+  _anotarBorrador(abrirLugar(_borrador(), id));
   _pintarLugares();
 }
 
-/** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto. */
+/** "Otro lugar": más bancos en una hoja, sobre la misma pantalla. */
+function _abrirOtros() {
+  if (_quedaAMedias()) return;
+  document.getElementById('onboarding-hoja').innerHTML = htmlOtrosLugares(_borrador().lugares);
+  document.getElementById('form-lugares').setAttribute('inert', '');
+  document.getElementById('otros-titulo').focus();
+}
+
+function _cerrarOtros() {
+  document.getElementById('onboarding-hoja').innerHTML = '';
+  document.getElementById('form-lugares').removeAttribute('inert');
+  document.querySelector('#onboarding [data-action="lugar-otros"]')?.focus();
+}
+
+/** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto, o la hoja de los demás. */
 function _abrirDesdeInicio(id) {
   _desdeInicio = true;
-  _anotarBorrador(abrirLugar(_borrador(), id));
+  if (id) _anotarBorrador(abrirLugar(_borrador(), id));
   _abrir();
   _pintarLugares();
+  if (!id) _abrirOtros();
 }
 
 function _alEscribir(e) {

@@ -203,6 +203,34 @@ describe('Principiante con más ayuda, Avanzado con menos avisos (D15 y D16)', (
     vi.useRealTimers();
   });
 
+  it('en el teléfono, bancos y efectivo suman siempre la cifra, y debajo va el fondo', () => {
+    const pantalla = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true });
+    document.body.innerHTML = '<p id="saldo-total"></p><p id="saldo-en-total" hidden></p><div id="saldo-partes" hidden></div>';
+    const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Efectivo' ? 'Efectivo' : 'Ahorros', saldo, activa: true });
+    const ver = (cuentas, o = {}) => {
+      Object.assign(S, { cuentas, compromisos: [], ahorro: {}, config: { nivel: 'intermedio' }, ...o });
+      updSaldo();
+      return [...document.querySelectorAll('.ini-parte')].map(e => `${e.querySelector('span:not(.ini-parte__cab)').textContent.replace(/\s+/g, ' ')}|${e.querySelector('b').textContent}`);
+    };
+    const fondo = (montoActual, o = {}) => ({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual, ...o }, aportes: [] } });
+    const [banco, nequi, efectivo] = [cuenta('c1', 'Bancolombia', 900_000), cuenta('c2', 'Nequi', 100_000), cuenta('c3', 'Efectivo', 50_000)];
+    expect(ver([banco, nequi, efectivo])).toEqual(['Bancos|$1.000.000', 'Efectivo|$50.000']);
+    expect(ver([banco, nequi, efectivo], fondo(200_000))).toEqual(['Bancos|$1.000.000', 'Efectivo|$50.000', 'De ese dinero, en tu fondo|$200.000']);
+    // Con un solo banco se dice cuál, y un lado sin cuentas no sale.
+    expect(ver([nequi])).toEqual(['Nequi|$100.000']);
+    expect(ver([cuenta('c1', 'Bancolombia', -300_000), efectivo])).toEqual(['Bancolombia|-$300.000', 'Efectivo|$50.000']);
+    // Un nombre que no cabe en la ficha no la estira.
+    expect(ver([cuenta('c1', 'Cooperativa de Ahorro y Crédito del Oriente', 10_000)])).toEqual(['Bancos|$10.000']);
+    // Lo que está en un CDT no se cuenta: sale del banco y, si allá no alcanza, del efectivo.
+    const cdt = { acceso: 'fecha', accesoHasta: '2099-01-01' };
+    expect(ver([banco, nequi, efectivo], fondo(200_000, cdt))).toEqual(['Bancos|$800.000', 'Efectivo|$50.000']);
+    expect(ver([nequi, efectivo], fondo(120_000, cdt))).toEqual(['Nequi|$0', 'Efectivo|$30.000']);
+    // El ojo tapa todos los montos.
+    expect(ver([banco, efectivo], { ...fondo(200_000), config: { nivel: 'intermedio', ocultarSaldo: true } }).join()).not.toMatch(/\d/);
+    Object.assign(S, { cuentas: [], ahorro: {}, config: {} });
+    pantalla.mockRestore();
+  });
+
   it('en el teléfono, la frase bajo la cifra dice cada dato en su línea (ADR 301 y 302)', () => {
     vi.useFakeTimers({ now: new Date('2026-12-22T10:00:00') });
     const pantalla = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true });
@@ -219,10 +247,10 @@ describe('Principiante con más ayuda, Avanzado con menos avisos (D15 y D16)', (
     const fondo = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 }, aportes: [] };
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', tipo: 'Nequi', saldo: 1_000_000, activa: true }];
     const con = { compromisos: arriendo(300_000), ahorro: fondo };
-    // Principiante lee "Puedes gastar" en la cifra grande, con sus días; si falta, qué parte es del fondo.
+    // Principiante lee "Puedes gastar" en la cifra grande, con sus días.
     expect(frase('principiante', con)).toEqual([]);
     expect(libre.querySelector('.ini-dias__frase').textContent.replace(/\s+/g, ' ')).toBe('Son $50.000 para cada día, hasta el 31');
-    expect(frase('principiante', { compromisos: arriendo(800_000) })).toEqual(['De ese dinero, $200.000 son de tu fondo', 'Te alcanza justo para tus pagos hasta el 31']);
+    expect(frase('principiante', { compromisos: arriendo(800_000) })).toEqual(['Te alcanza justo para tus pagos hasta el 31']);
     expect(frase('intermedio', con)).toEqual(['Puedes gastar $500.000 después de pagar']);
     // Lo que falta va en su caja, no aquí; con un sueldo que llega antes, sí alcanza.
     expect(frase('avanzado', { compromisos: arriendo(1_300_000) })).toEqual([]);

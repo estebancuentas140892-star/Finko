@@ -169,7 +169,7 @@ export function htmlCuentasAvanzado(cuentas, { oculto, conFondo = '' }) {
         <span class="ini-fila__fin">${oculto || lista.length < 2 ? '' : `<span class="ini-cuenta__parte">${_pct(Math.max(0, Number(c.saldo) || 0), total)} %</span>`}
         <span class="ini-cifra">${oculto ? MASCARA : f(Number(c.saldo) || 0)}</span></span></li>`).join('');
   const mas = lista.length - MAX_CUENTAS;
-  return `<div class="ini-pieza ini-cuentas">${barra}<ul role="list">${filas}</ul>${mas > 0 ? `<a class="ini-enlace" href="#tesoreria">Ver ${mas} más${icon('chevron-right')}</a>` : ''}</div>`;
+  return `<div class="ini-pieza ini-cuentas">${barra}<ul class="alternan" role="list">${filas}</ul>${mas > 0 ? `<a class="ini-enlace" href="#tesoreria">Ver ${mas} más${icon('chevron-right')}</a>` : ''}</div>`;
 }
 
 // ── DOM ──────────────────────────────────────────────────────────

@@ -240,6 +240,9 @@ catálogo se pinta del color del propio fondo del logo. Reglas duras:
   Si el logo venía **recortado** del fondo (huecos que dejaban ver la teja, como
   Apple TV+ o ChatGPT), el hueco se dibuja con su color y el fondo pasa a ser
   un rectángulo lleno. El `color` de la teja en `constants.js` es el del fondo.
+- **Los bancos van sin fondo** (ADR 304 D5): el archivo trae solo la marca, y el
+  color, liso y en degradado, va en `color` y `fondo` de `BANCOS_CO`. Así la
+  teja toma cualquier forma y la marca se puede usar en grande.
 - **Fidelidad absoluta al original:** cero contornos, bordes, sombras, brillos,
   efectos o reinterpretaciones que no estén en el diseño oficial. Si el logo
   necesita contraste con el fondo de la app, se ajusta el **contenedor** (color

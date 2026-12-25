@@ -47,7 +47,8 @@ function _disponible(el) {
   const der = Math.min(r.left + caja.clientLeft + caja.clientWidth - pr, pantalla - _MARGEN_PANTALLA);
   let ancho = der - izq;
   const ojo = el.nextElementSibling;
-  if (ojo && /(^|\s|_)ojo\b|__ojo|tarjeta-ojo/.test(ojo.className) && ojo.getClientRects().length) {
+  const alLado = ojo?.getClientRects().length && ojo.getBoundingClientRect().bottom > el.getBoundingClientRect().top;
+  if (alLado && /(^|\s|_)ojo\b|__ojo|tarjeta-ojo/.test(ojo.className)) {
     // El ojo va en la misma línea: su ancho, su aire y el espacio en blanco
     // que el HTML deja entre los dos (≈ 0,3 em de la letra de la caja).
     ancho -= ojo.getBoundingClientRect().width + _AIRE_OJO + parseFloat(cs.fontSize) * 0.3;

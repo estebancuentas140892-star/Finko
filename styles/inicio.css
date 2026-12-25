@@ -50,8 +50,12 @@
     margin: 0;
     padding: calc(14px + env(safe-area-inset-top, 0px)) 0 0 4px;
   }
-  /* El saludo va con la cifra: "Hola, Laura. Tu dinero disponible". */
-  #sec-dash .perfil-inicio__saludo { display: none; }
+  /* El saludo va junto al logo, de corrido: baja de renglón si no cabe. */
+  #sec-dash .perfil-inicio__saludo { flex: 1; min-width: 0; margin: 0; font-size: min(1rem, 4.9vw); line-height: 1.25; overflow-wrap: break-word; }
+  #sec-dash .perfil-inicio__saludo > p { display: inline; margin: 0; font: inherit; letter-spacing: 0; overflow-wrap: inherit; color: inherit; }
+  #sec-dash .perfil-inicio__saludo > .perfil-inicio__nombre { display: inline-block; max-width: 100%; font-weight: var(--fk-font-semibold); }
+  #sec-dash .perfil-inicio__saludo > [hidden],
+  #sec-dash[data-llegada="lugares"] .perfil-inicio__saludo > p { display: none; } /* ahí saluda Tino */
   #sec-dash > .perfil-inicio > .perfil-inicio__marca {
     width: 40px;
     height: 40px;
@@ -74,7 +78,6 @@
     box-shadow: var(--fk-pz-sombra);
     color: var(--fk-text-primary);
   }
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo[aria-pressed="true"] { background: var(--fk-pz-bien); }
   #sec-dash .perfil-inicio__acciones > .perfil-inicio__avatar-btn {
     background: var(--fk-pz-girasol);
     box-shadow: none;
@@ -87,14 +90,18 @@
     background: none;
     color: inherit;
     font-family: var(--fk-font-display);
-    font-size: 1.0625rem;
+    font-size: min(1.0625rem, 18px); /* dos letras anchas caben en el círculo */
     font-weight: var(--fk-font-extrabold);
   }
   #sec-dash .perfil-inicio__avatar-disco .icon { color: inherit; }
 
   /* ── 3. LA CIFRA ──────────────────────────────────────────── */
+  /* La cifra y, a su lado, el ojo que la esconde. Lo demás, a todo el ancho. */
   #sec-dash .hero-inicio {
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
     gap: 6px;
     min-width: 0;
     padding: 14px 10px 6px;
@@ -105,6 +112,25 @@
     overflow: visible;
     text-align: left;
   }
+  #sec-dash .hero-inicio > * { grid-column: 1 / -1; }
+  #sec-dash .hero-inicio > .hero-inicio__valor { grid-column: 1; }
+  #sec-dash .hero-inicio > .hero-inicio__ojo {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fk-portada-boton);
+    color: var(--fk-portada-tinta);
+  }
+  #sec-dash .hero-inicio > .hero-inicio__ojo:not([hidden]) { display: flex; }
+  #sec-dash .hero-inicio > .hero-inicio__ojo::after { content: none; } /* ya mide 44 px */
   #sec-dash .hero-inicio:hover { transform: none; }
   #sec-dash .hero-inicio > .decor,
   #sec-dash .hero-inicio__desc { display: none; }
@@ -172,27 +198,34 @@
   .ini-dias__frase { display: block; margin-top: 10px; font-weight: var(--fk-font-semibold); }
   .ini-frase { display: block; }
 
-  /* Los demás niveles: Libre y Tu fondo, cada uno con el ancho de su parte. */
-  .ini-partes { display: flex; flex-wrap: wrap; gap: 8px; margin-inline: -10px; }
+  /* Bancos, Efectivo y el fondo: una sola figura, del ancho de las tarjetas
+     de abajo. Si los dos montos no caben lado a lado, una ficha por renglón. */
+  .ini-partes { --minimo: 9rem; display: grid; gap: 8px; }
+  .ini-partes.juntas-en-dos { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--minimo)), 1fr)); }
+  .ini-partes--largas { --minimo: 14.5rem; }
   .ini-parte {
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
-    justify-content: center;
-    gap: 1px;
-    min-width: 128px;
-    min-height: 66px;
-    padding: 9px 13px;
+    justify-content: space-between;
+    gap: 3px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 9px 12px;
     border-radius: var(--fk-forma-ficha);
-    background: var(--fk-pz-neutra);
-    box-shadow: var(--fk-pz-sombra);
-    color: var(--fk-text-primary);
+    background: var(--fk-portada-boton);
+    color: inherit;
     text-decoration: none;
   }
-  .ini-parte > span { display: flex; align-items: center; gap: 6px; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); }
-  .ini-parte > b { font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
-  .ini-parte--fondo { background: var(--fk-parte-fondo); box-shadow: none; }
-  .ini-parte .icon { --fk-icon-size: 18px; flex: none; color: var(--fk-parte-fondo-fuerte); }
+  .ini-parte span { min-width: 0; font-size: 0.9375rem; line-height: 1.3; overflow-wrap: break-word; }
+  .ini-parte > b { font-size: min(1.25rem, 7.2vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
+  .ini-parte__cab { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 26px; }
+  .ini-parte__logos { display: flex; flex: none; gap: 3px; }
+  .ini-parte--fondo { flex-flow: row wrap; align-items: center; justify-content: space-between; align-content: center; gap: 0 12px; min-height: 48px; }
+  .ini-parte--fondo > span { flex: 1 1 8rem; }
+  /* En la llegada lo dice "En Nequi". */
+  #sec-dash[data-llegada] :is(#saldo-partes, #saldo-en-total) { display: none; }
+  /* Sin lo que se puede gastar arriba, la frase de los pagos cierra. */
+  #sec-dash .hero-inicio:not(.hero-inicio--gastar) > .hero-inicio__libre { order: 1; }
 
   /* ── 4. PIEZAS Y FILAS ────────────────────────────────────── */
   .ini-cabeza {
@@ -326,34 +359,9 @@
   .ini-campo { display: flex; flex-direction: column; gap: 6px; font-weight: var(--fk-font-semibold); }
   .ini-campo .input { min-height: 56px; font-size: 1.0625rem; }
 
-  /* ── 7. DÓNDE ESTÁ TU DINERO ──────────────────────────────── */
-  #panel-donde:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
-  .hero-inicio__fichas-banda:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero-inicio__lado:not([hidden]) {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: 10px;
-    min-height: 60px;
-    padding: 8px 14px;
-    border: 0;
-    border-radius: var(--fk-forma-ficha);
-    background: var(--fk-pz-neutra);
-    box-shadow: var(--fk-pz-sombra);
-    color: var(--fk-text-primary);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .hero-inicio__lado[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--fk-text-primary); }
-  .hero-inicio__lado-textos { display: flex; flex-direction: column; min-width: 0; }
-  .hero-inicio__lado-rotulo { font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
-  .hero-inicio__lado-monto { font-family: var(--fk-font-display); font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hero-inicio__fichas { display: flex; flex: none; }
-  .hero-inicio__fichas:empty { display: none; }
-  .hero-inicio__fichas > .bank-avatar,
-  .hero-inicio__fichas-mas,
-  .hero-inicio__teja-efectivo {
+  /* ── 7. LOS LOGOS DE TUS CUENTAS ───────────────────────────── */
+  .ini-parte__logos > .bank-avatar,
+  .hero-inicio__fichas-mas {
     box-sizing: border-box;
     display: inline-flex;
     flex: none;
@@ -366,23 +374,7 @@
     box-shadow: 0 0 0 2px var(--fk-pz-neutra);
     font-size: 10px;
   }
-  .hero-inicio__fichas > * + * { margin-left: -8px; }
   .hero-inicio__fichas-mas { background: var(--fk-bg-elevated); color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
-  .hero-inicio__teja-efectivo { background: var(--fk-pz-efectivo); color: var(--fk-pz-sobre); }
-  .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
-
-  .hero-inicio__detalle-caja:not([hidden]) { display: block; padding: 6px 0 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
-  .hero-inicio__detalle { margin: 0; padding: 0; border: 0; }
-  .hero-inicio__grupo { margin: 0; padding: 10px 18px 2px; font-size: 0.875rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
-  .hero-inicio__grupo-lista { margin: 0; padding: 0; list-style: none; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 60px; padding: 8px 18px; border: 0; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta > .bank-avatar { flex: none; width: 36px; height: 36px; border-radius: 12px; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-textos { display: flex; flex: 1 1 7.5rem; flex-direction: column; min-width: 0; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-nombre { overflow: visible; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); white-space: normal; overflow-wrap: break-word; color: inherit; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-tipo { margin: 0; font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-saldo { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); white-space: nowrap; color: inherit; }
-  .hero-inicio__ir-cuentas { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 18px; font-size: 1rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); text-decoration: none; }
-  .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
 
   #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { margin: 0; padding: 0; background: none; }
 
@@ -437,9 +429,7 @@
   .ini-lugares__pregunta > h2 { max-width: 12em; margin: 0 0 10px; font-family: var(--fk-font-display); font-size: 1.875rem; line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; color: inherit; }
   .ini-lugares__pregunta > p { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: inherit; }
   /* Las mismas de la primera vez. 556px: la portada de arriba y la barra de abajo. */
-  .ini-lugares .pu-lugares { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, calc((100dvh - 556px) / 3)); }
-  .ini-lugares .pu-lugar { flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; font-size: min(1rem, 6vw); text-align: center; }
-  .ini-lugares .pu-teja > .bank-avatar, .ini-lugares .pu-teja--otro { width: 48px; height: 48px; }
+  .ini-lugares .pu-lugares { grid-auto-rows: minmax(92px, calc((100dvh - 556px) / 3)); }
 
   /* Con cuentas y nada más: la cifra se toma su espacio y dice dónde está. */
   .ini-en-donde:not([hidden]) { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: inherit; }

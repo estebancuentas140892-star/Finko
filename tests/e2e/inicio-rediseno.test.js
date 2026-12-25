@@ -3,10 +3,8 @@
  * hojas del pago (INI.2, ADR 152; la pantalla, según el ADR 270).
  *
  * Cubre en el navegador lo que los unitarios no pueden medir:
- * - ADR 270 D7: el saludo y el saldo alineados con las piezas, y "Dónde está
- *   tu dinero" con Bancos y Efectivo, cada uno abriendo su grupo.
- * - D2 (INI.2a): las cuentas abiertas con su tipo debajo del nombre y "Ver mis
- *   cuentas" al pie.
+ * - ADR 304: la cifra con su ojo al lado y, debajo, Bancos, Efectivo y el
+ *   fondo en una sola figura; con nombres y valores al límite, nada choca.
  * - ADR 284: cada pago con su botón y "Ver todos", con el lote al pie.
  * - D5 (INI.2c): la hoja "Pagos para hoy", tarjetas que se tocan enteras.
  * - D6 (INI.2d): "¿Desde qué cuenta pagas?", el aviso de lo que falta, volver
@@ -60,120 +58,111 @@ async function abrir(page, st = estado()) {
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 }
 
-test.describe('el saldo y dónde está (ADR 152 D2, ADR 270 D4 y D7)', () => {
+/** Los saldos del estado vivo de la app, en el orden de las cuentas. */
+const saldosDe = page => page.evaluate(async () => (await import('/modules/core/state.js')).S.cuentas.map(c => c.saldo));
+
+test.describe('la parte de arriba de Inicio (ADR 304)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('el saludo y el saldo empiezan donde el texto de las piezas; sin efectivo, solo Bancos', async ({ page }) => {
+  const EFECTIVO = { id: 'c4', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 120_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
+  const FONDO = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 800_000 }, aportes: [] };
+  const partes = page => page.locator('#saldo-partes .ini-parte');
+
+  test('el saludo va junto al logo, y el rótulo y la cifra empiezan en el mismo borde; sin efectivo, solo Bancos', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#hero-saldo-label')).toHaveText('Hola, Linay Muñoz. Tu dinero disponible');
+    await expect(page.locator('#saludo-franja')).toHaveText('Buenos días,');
+    await expect(page.locator('#saludo-inicio')).toHaveText('Linay Muñoz');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Tu dinero disponible');
     await expect(page.locator('#saldo-total')).toHaveText('$3.894.400');
-    await expect(page.locator('#saldo-bancos')).toHaveText('$3.894.400');
-    await expect(page.locator('#saldo-lado-efectivo')).toBeHidden();
-    await expect(page.locator('#donde-titulo')).toHaveText('Dónde está tu dinero');
+    await expect(partes(page)).toHaveCount(1);
+    await expect(partes(page)).toContainText('Bancos');
+    await expect(partes(page).locator('b')).toHaveText('$3.894.400');
+    await expect(page.locator('#sec-dash')).not.toContainText('Dónde está tu dinero', { useInnerText: true });
 
     const m = await page.evaluate(() => {
       const caja = (s) => document.querySelector(s).getBoundingClientRect();
       const cifra = document.querySelector('#saldo-total .hero-inicio__cifra');
       return {
-        izquierdas: ['#hero-saldo-label', '#saldo-total', '#atencion-hoy-titulo', '#donde-titulo'].map(s => Math.round(caja(s).left)),
-        dentro: cifra.getBoundingClientRect().right <= window.innerWidth,
+        izquierdas: ['#hero-saldo-label', '#saldo-total'].map(s => Math.round(caja(s).left)),
+        logoYSaludo: caja('#saludo-inicio').left > caja('.perfil-inicio__marca').right && caja('#saludo-inicio').top < caja('.perfil-inicio__marca').bottom,
+        dentro: cifra.getBoundingClientRect().right <= caja('#saldo-ojo').left,
         tam: parseFloat(getComputedStyle(cifra).fontSize),
       };
     });
     expect(new Set(m.izquierdas).size).toBe(1);
+    expect(m.logoYSaludo).toBe(true);
     expect(m.dentro).toBe(true);
-    expect(m.tam).toBeGreaterThanOrEqual(56);
+    expect(m.tam).toBeGreaterThanOrEqual(48);
   });
 
-  test('las cuentas abiertas dicen su tipo y llevan a Mis cuentas', async ({ page }) => {
-    await abrir(page);
-    await page.click('#saldo-lado-bancos');
-    const filas = page.locator('#saldo-detalle .hero-inicio__cuenta');
-    await expect(filas).toHaveCount(3);
-    await expect(filas.nth(0).locator('.hero-inicio__cuenta-tipo')).toHaveText('Ahorros');
-    await expect(filas.nth(2).locator('.hero-inicio__cuenta-tipo')).toHaveText('Depósito de bajo monto');
-    await expect(filas.nth(2).locator('.hero-inicio__cuenta-saldo')).toHaveText('$340.000');
-    const ir = page.locator('#saldo-detalle-caja .hero-inicio__ir-cuentas');
-    await expect(ir).toHaveText('Ver mis cuentas');
-    await expect(ir).toHaveAttribute('href', '#tesoreria');
-    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(sobra).toBe(0);
-  });
-
-  // INI.7a (ADR 184 D1) y ADR 270 D4: Bancos y Efectivo con su monto, que
-  // suman el saldo. Cada uno abre su grupo. Lado a lado si caben; si no, uno
-  // debajo del otro, siempre con los montos enteros.
   for (const ancho of [390, 360, 320]) {
-    test(`a ${ancho}, Bancos y Efectivo enteros, y cada uno abre su grupo`, async ({ page }) => {
+    test(`a ${ancho}, Bancos y Efectivo suman la cifra, y el fondo va debajo a lo ancho`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 844 });
-      const efectivo = { id: 'c4', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 120_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
-      await abrir(page, estado({ cuentas: [...CUENTAS, efectivo] }));
+      await abrir(page, estado({ cuentas: [...CUENTAS, EFECTIVO], ahorro: FONDO }));
       await expect(page.locator('#saldo-total')).toHaveText('$4.014.400');
-      await expect(page.locator('#saldo-bancos')).toHaveText('$3.894.400');
-      await expect(page.locator('#saldo-efectivo')).toHaveText('$120.000');
-      await expect(page.locator('#saldo-detalle-fichas .bank-avatar')).toHaveCount(3);
-      await expect(page.locator('#saldo-lado-bancos')).toHaveAttribute('aria-label', 'Bancos $3.894.400. Ver tus cuentas de banco');
-      await expect(page.locator('#saldo-lado-efectivo')).toHaveAttribute('aria-label', 'Efectivo $120.000. Ver tu efectivo');
-      const medidas = await page.evaluate(() => {
-        const tarjeta = document.querySelector('#saldo-fichas').getBoundingClientRect();
-        const b = document.querySelector('#saldo-lado-bancos').getBoundingClientRect();
-        const e = document.querySelector('#saldo-lado-efectivo').getBoundingClientRect();
-        const entero = (s) => { const m = document.querySelector(s); return m.scrollWidth <= m.clientWidth; };
+      await expect(partes(page).locator('b')).toHaveText(['$3.894.400', '$120.000', '$800.000']);
+      await expect(partes(page).nth(0).locator('.bank-avatar')).toHaveCount(3);
+      const m = await page.evaluate(() => {
+        const [b, e, f] = [...document.querySelectorAll('#saldo-partes .ini-parte')].map(x => x.getBoundingClientRect());
+        const junto = b.top === e.top;
         return {
-          izquierda: tarjeta.left,
-          derecha: window.innerWidth - tarjeta.right,
-          adentro: Math.min(b.left - tarjeta.left, tarjeta.right - e.right),
-          espacio: b.top === e.top ? e.left - b.right : e.top - b.bottom,
-          mismaLinea: b.top === e.top,
-          alto: Math.min(b.height, e.height),
-          enteros: entero('#saldo-bancos') && entero('#saldo-efectivo'),
-          flecha: document.querySelector('#saldo-fichas use[href="#i-chevron-down"]') === null,
+          bordes: [b.left, window.innerWidth - e.right],
+          espacios: [junto ? e.left - b.right : e.top - b.bottom, f.top - e.bottom],
+          fondoALoAncho: Math.abs(f.left - b.left) < 1 && Math.abs(f.right - e.right) < 1,
+          alto: Math.min(b.height, e.height, f.height),
+          enteros: [...document.querySelectorAll('#saldo-partes b, #saldo-partes .ini-parte__cab > span')].every(x => x.scrollWidth <= x.clientWidth || !x.clientWidth),
+          sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
       const lado = ancho === 320 ? 8 : 12;
-      expect(medidas.izquierda).toBeCloseTo(lado, 0);
-      expect(medidas.derecha).toBeCloseTo(lado, 0);
-      // Una sola tarjeta con los dos adentro (ADR 301), sin montarse.
-      expect(medidas.adentro).toBeGreaterThanOrEqual(12);
-      expect(medidas.espacio).toBeGreaterThanOrEqual(0);
-      if (ancho === 390) expect(medidas.mismaLinea).toBe(true);
-      expect(medidas.alto).toBeGreaterThanOrEqual(52);
-      expect(medidas.enteros).toBe(true);
-      expect(medidas.flecha).toBe(true);
-
-      await page.click('#saldo-lado-efectivo');
-      await expect(page.locator('#saldo-lado-efectivo')).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator('#saldo-detalle .hero-inicio__grupo')).toHaveText(['En efectivo']);
-      await expect(page.locator('#saldo-detalle .hero-inicio__cuenta-saldo')).toHaveText(['$120.000']);
-      await expect(page.locator('#saldo-detalle .hero-inicio__cuenta-tipo')).toHaveText(['Lo que llevas encima']);
-      await page.click('#saldo-lado-bancos');
-      await expect(page.locator('#saldo-lado-efectivo')).toHaveAttribute('aria-expanded', 'false');
-      await expect(page.locator('#saldo-detalle .hero-inicio__grupo')).toHaveText(['En bancos · 3 cuentas']);
-      await expect(page.locator('#saldo-detalle .hero-inicio__cuenta')).toHaveCount(3);
-      await page.click('#saldo-lado-bancos');
-      await expect(page.locator('#saldo-detalle-caja')).toBeHidden();
+      for (const borde of m.bordes) expect(borde).toBeCloseTo(lado, 0);
+      for (const espacio of m.espacios) expect(espacio).toBeCloseTo(8, 0);
+      expect(m.fondoALoAncho).toBe(true);
+      expect(m.alto).toBeGreaterThanOrEqual(44);
+      expect(m.enteros).toBe(true);
+      expect(m.sobra).toBe(0);
     });
   }
 
-  test('a 320, las cifras largas caben enteras', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    const cuentas = [
-      { ...CUENTAS[1], saldo: 128_450_900 },
-      { id: 'c4', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 2_380_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' },
-    ];
-    await abrir(page, estado({ cuentas }));
-    await expect(page.locator('#saldo-bancos')).toHaveText('$128.450.900');
-    const m = await page.evaluate(() => {
-      const caja = (s) => document.querySelector(s).getBoundingClientRect();
-      const entero = (s) => { const x = document.querySelector(s); return x.scrollWidth <= x.clientWidth; };
-      return {
-        dentro: caja('#saldo-lado-bancos').left >= 0 && caja('#saldo-lado-efectivo').right <= window.innerWidth,
-        enteros: entero('#saldo-bancos') && entero('#saldo-efectivo'),
-        sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      };
-    });
-    expect(m).toEqual({ dentro: true, enteros: true, sobra: 0 });
+  test('cada parte lleva a su sección: las cuentas a Mis cuentas y el fondo a Fondo', async ({ page }) => {
+    await abrir(page, estado({ cuentas: [...CUENTAS, EFECTIVO], ahorro: FONDO }));
+    await partes(page).nth(1).click();
+    await page.waitForSelector('#sec-tesoreria.active');
+    await page.goBack();
+    await page.waitForSelector('#sec-dash.active');
+    await partes(page).nth(2).click();
+    await page.waitForSelector('#sec-fondo.active');
   });
+
+  // Los casos extremos (DISENO, sección 6): un nombre pegado, valores enormes
+  // y cinco bancos, con la letra del sistema al 130 %.
+  for (const ancho of [320, 393]) {
+    test(`a ${ancho} con la letra al 130 %, un nombre larguísimo y valores exagerados no tocan el ojo ni se salen`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 700 });
+      await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; }));
+      const cuentas = ['Bancolombia', 'Nequi', 'Davivienda', 'Banco de Bogotá', 'Daviplata'].map((banco, i) => (
+        { id: `b${i}`, nombre: banco, banco, tipo: 'Ahorros', saldo: 199_999_999_999, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' }));
+      await abrir(page, estado({
+        perfil: { nombre: 'Mariadelosangelesfernandarestrepovillegas', smmlv: 1750905 },
+        cuentas: [...cuentas, { ...EFECTIVO, saldo: 99_999_999_999 }], ahorro: FONDO, compromisos: [],
+      }));
+      await expect(page.locator('#saldo-total')).toHaveText('$1.099.999.999.994');
+      await expect(page.locator('#saludo-inicio')).toBeHidden();
+      await expect(page.locator('#saludo-franja')).toHaveText('Buenos días');
+      await expect(partes(page).nth(0).locator('.hero-inicio__fichas-mas')).toHaveText('+3');
+      await page.waitForTimeout(200);
+      const m = await page.evaluate(() => {
+        const caja = (s) => document.querySelector(s).getBoundingClientRect();
+        return {
+          cifraYOjo: caja('#saldo-total .hero-inicio__cifra').right <= caja('#saldo-ojo').left + 1,
+          ojoDentro: caja('#saldo-ojo').right <= window.innerWidth,
+          enteros: [...document.querySelectorAll('#saldo-partes b')].every(x => x.getBoundingClientRect().right <= x.closest('.ini-parte').getBoundingClientRect().right),
+          sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(m).toEqual({ cifraYOjo: true, ojoDentro: true, enteros: true, sobra: 0 });
+    });
+  }
 
   test('a 320px el saldo de mil millones cabe', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
@@ -349,8 +338,9 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
     await expect(hoja).not.toHaveAttribute('data-open', '');
     await expect(page.locator('.modal--cuenta-pago')).toHaveCount(0);
     await expect(page.locator('#panel-atencion-hoy')).not.toContainText('pagos para hoy');
-    await page.click('#saldo-lado-bancos');
-    await expect(page.locator('#saldo-detalle .hero-inicio__cuenta').nth(1)).toContainText('$726.600');
+    // Bancolombia queda en $726.600; las tres suman esto.
+    await expect(page.locator('#saldo-partes b').first()).toHaveText('$2.440.500');
+    expect(await saldosDe(page)).toEqual([1_373_900, 726_600, 340_000]);
   });
 });
 
@@ -384,10 +374,8 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
     await pagar.click();
     await expect(hoja).toHaveCount(0);
     // INI.6a (ADR 181 D1): el pago sale de los bancos y la ficha lo dice.
-    await expect(page.locator('#saldo-bancos')).toHaveText('$2.440.500');
-    await page.click('#saldo-lado-bancos');
-    const saldos = page.locator('#saldo-detalle .hero-inicio__cuenta-saldo');
-    await expect(saldos).toHaveText(['$0', '$2.180.500', '$260.000']);
+    await expect(page.locator('#saldo-partes b').first()).toHaveText('$2.440.500');
+    expect(await saldosDe(page)).toEqual([0, 2_180_500, 260_000]);
   });
 
   test('volver desde "Completa el pago" regresa a la cuenta con Bogotá marcada', async ({ page }) => {

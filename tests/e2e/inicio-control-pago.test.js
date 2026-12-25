@@ -1,12 +1,9 @@
 /**
- * inicio-control-pago.test.js - Inicio: el desplegable de cuentas, "Estás al
- * día" y el control del pago (INI.3, ADR 153).
+ * inicio-control-pago.test.js - Inicio: "Estás al día" y el control del pago
+ * (INI.3, ADR 153). El desplegable de cuentas salió con el ADR 304.
  *
  * Cubre en el navegador:
- * - D2: el desplegable de cuentas se cierra al navegar, al tocar fuera y con
- *   Escape; al volver a Inicio no sigue abierto.
- * - D3: en las hojas del pago y en el desplegable, la entidad arriba y el tipo
- *   debajo, sin repetirlo ("Banco de Bogotá" / "Cuenta de ahorros").
+ * - D3: en las hojas del pago, la entidad arriba y el tipo debajo, sin repetirlo ("Banco de Bogotá" / "Cuenta de ahorros").
  * - D4: un solo mensaje cuando la cuenta no alcanza, según el caso; si ni
  *   sumando todas alcanza, el botón se apaga.
  * - D6: lo desmarcado no se paga y nada se paga dos veces (si el pago entró
@@ -65,67 +62,6 @@ const gastosPorCompromiso = (page) => page.evaluate(async () => {
   const cuenta = {};
   for (const g of S.gastos) if (g.compromisoId) cuenta[g.compromisoId] = (cuenta[g.compromisoId] ?? 0) + 1;
   return cuenta;
-});
-
-test.describe('INI.3 - el desplegable de cuentas (ADR 153 D2)', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
-
-  const ficha = (page) => page.locator('#saldo-lado-bancos');
-  const caja = (page) => page.locator('#saldo-detalle-caja');
-
-  test('se cierra al navegar y no sigue abierto al volver a Inicio', async ({ page }) => {
-    await abrir(page);
-    await ficha(page).click();
-    await expect(caja(page)).toBeVisible();
-    await expect(ficha(page)).toHaveAttribute('aria-expanded', 'true');
-    await page.evaluate(() => { location.hash = '#tesoreria'; });
-    await page.waitForSelector('#sec-tesoreria.active');
-    await page.evaluate(() => { location.hash = '#dash'; });
-    await page.waitForSelector('#sec-dash.active');
-    await expect(caja(page)).toBeHidden();
-    await expect(ficha(page)).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  test('"Ver mis cuentas" lleva a Mis cuentas y deja el desplegable cerrado', async ({ page }) => {
-    await abrir(page);
-    await ficha(page).click();
-    await caja(page).locator('.hero-inicio__ir-cuentas').click();
-    await page.waitForSelector('#sec-tesoreria.active');
-    await page.goBack();
-    await page.waitForSelector('#sec-dash.active');
-    await expect(caja(page)).toBeHidden();
-  });
-
-  test('tocar dentro lo deja abierto; tocar fuera o abrir otra acción lo cierra', async ({ page }) => {
-    await abrir(page);
-    await ficha(page).click();
-    await caja(page).locator('.hero-inicio__cuenta').first().click();
-    await expect(caja(page)).toBeVisible();
-    await page.locator('#hero-saldo-label').click();
-    await expect(caja(page)).toBeHidden();
-
-    await ficha(page).click();
-    await expect(caja(page)).toBeVisible();
-    await abrirLote(page);
-    await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
-    await expect(caja(page)).toBeHidden();
-  });
-
-  test('Escape lo cierra y devuelve el foco a la ficha', async ({ page }) => {
-    await abrir(page);
-    await ficha(page).click();
-    await page.keyboard.press('Escape');
-    await expect(caja(page)).toBeHidden();
-    await expect(ficha(page)).toBeFocused();
-  });
-
-  test('las cuentas abiertas dicen la entidad y su tipo, sin repetirlo', async ({ page }) => {
-    await abrir(page);
-    await ficha(page).click();
-    const filas = caja(page).locator('.hero-inicio__cuenta');
-    await expect(filas.locator('.hero-inicio__cuenta-nombre')).toHaveText(['Banco de Bogotá', 'Bancolombia', 'Nequi']);
-    await expect(filas.locator('.hero-inicio__cuenta-tipo')).toHaveText(['Ahorros', 'Corriente', 'Depósito de bajo monto']);
-  });
 });
 
 test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {

@@ -194,7 +194,7 @@ function _dia({ fecha, items, total }, nivel) {
         <span class="dia-hoja${nombre === 'Hoy' ? ' dia-hoja--hoy' : ''}" aria-hidden="true">${Number(fecha.slice(8))}<span>${_semanaDe(fecha, 'short')}</span></span>
         <div class="dia-dia__cuerpo">
           <h3>${nombre}${items.length > 1 ? `<span>${esc(plata(total))}</span>` : ''}</h3>
-          ${items.length ? `<ul role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos.</p>'}
+          ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos.</p>'}
           ${corto ? `<button type="button" class="dia-enlace dia-enlace--mas" data-action="gastos-dia-mas" data-fecha="${fecha}">Ver ${items.length - FILAS_POR_DIA} más${icon('chevron-down')}</button>` : ''}
         </div>
       </section>`;

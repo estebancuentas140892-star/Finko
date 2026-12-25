@@ -1,6 +1,6 @@
 # Índice de decisiones (ADR)
 
-> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-24.
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-25.
 > Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
 
 Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
@@ -42,7 +42,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 031 | [Identidad de color por sección (dos capas: identidad + semántica)](031-identidad-de-color-por-seccion.md) | Vigente |
 | 032 | [Logros v2: niveles progresivos, niveles de usuario y regla anti-gaming](032-logros-v2-niveles-y-habitos.md) | Vigente |
 | 033 | [Dirección Visual premium (superficie, riqueza visual y movimiento)](033-direccion-visual-premium.md) | Propuesta o parcial |
-| 034 | [Inicio v2: revisión del ADR 028 (dashboard como pantalla de decisión)](034-inicio-v2.md) | Vigente |
+| 034 | [Inicio v2: revisión del ADR 028 (dashboard como pantalla de decisión)](034-inicio-v2.md) | Vigente (en el teléfono, el detalle por cuenta del D4 sale con el 304) |
 | 035 | [Mis cuentas v2 (rediseño de la pantalla de Tesorería)](035-mis-cuentas-v2.md) | Vigente |
 | 036 | [Deudas v2 (rediseño visual de la sección Deudas)](036-deudas-v2-visual.md) | Vigente |
 | 037 | [Calendario v2 (rediseño visual de la sección Calendario)](037-calendario-v2-visual.md) | Vigente |
@@ -114,7 +114,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 103 | [El isotipo de Finko](103-el-isotipo-de-finko.md) | Vigente |
 | 104 | [Una sola barra para ir de lado](104-una-sola-barra-para-ir-de-lado.md) | Vigente |
 | 105 | [Movimientos: los filtros en una fila](105-movimientos-los-filtros-en-una-fila.md) | Vigente |
-| 106 | [Un encabezado, tres niveles](106-un-encabezado-tres-niveles.md) | Vigente |
+| 106 | [Un encabezado, tres niveles](106-un-encabezado-tres-niveles.md) | Vigente (el ojo de Inicio, al lado de la cifra con el 304) |
 | 107 | [El peso de cada cosa: botones, avisos y vacíos](107-el-peso-de-cada-cosa.md) | Vigente |
 | 108 | ["Más" dice cómo está cada destino](108-mas-dice-como-esta-cada-destino.md) | Superada por el [ADR 273](273-ubicarse-mas-y-buscar.md) |
 | 109 | [Mis cuentas en filas con hoja](109-mis-cuentas-en-filas-con-hoja.md) | Vigente |
@@ -134,7 +134,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 123 | [La hoja de formulario completa](123-la-hoja-de-formulario-completa.md) | Vigente |
 | 124 | [El niño en el teléfono](124-el-nino-en-el-telefono.md) | Vigente |
 | 125 | [Ahorro abre en el fondo: se retira la casa](125-ahorro-abre-en-el-fondo.md) | Vigente |
-| 126 | [Inicio del adulto en el teléfono](126-inicio-del-adulto-en-el-telefono.md) | Vigente |
+| 126 | [Inicio del adulto en el teléfono](126-inicio-del-adulto-en-el-telefono.md) | Vigente (la fila de arriba y las cuentas, en el 304) |
 | 127 | [Identidad v3 "Bosque y sol" y Tino en la app del adulto](127-identidad-bosque-y-sol.md) | Vigente (en el teléfono, la letra es la del 301) |
 | 128 | [Los frascos se llenan con el café de Tino](128-los-frascos-se-llenan-de-cafe.md) | Vigente |
 | 129 | [Tino, las poses de la ronda 2 en la app del adulto](129-tino-ronda-2-en-el-adulto.md) | Vigente |
@@ -161,7 +161,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 150 | [Estados de pago y logos en Inicio, y la hoja para elegir la cuenta del pago](150-estados-de-pago-y-logos-en-inicio.md) | Vigente |
 | 151 | [El estado de una obligación se decide una vez](151-el-estado-de-una-obligacion-se-decide-una-vez.md) | Vigente |
 | 152 | [Inicio, rediseño: el saldo al centro, "Atención hoy" resumida y el pago en hojas](152-inicio-rediseno-saldo-al-centro-y-pago-en-hojas.md) | Vigente |
-| 153 | [Inicio: el desplegable de cuentas se cierra solo y el pago queda en manos del usuario](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) | Vigente |
+| 153 | [Inicio: el desplegable de cuentas se cierra solo y el pago queda en manos del usuario](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) | Vigente (D2 y D3 sustituidos por el 304; el pago sigue) |
 | 154 | [Deshacer un movimiento: quitarlo como si nunca se hubiera registrado](154-deshacer-un-movimiento.md) | Vigente |
 | 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Superado por el 284 |
 | 156 | [Registrar gasto en el teléfono: la hoja del tablero integral y lo que la hacía fallar](156-registrar-gasto-en-el-telefono-tablero-integral.md) | Vigente |
@@ -188,10 +188,10 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 178 | [Elegir es seguir en el gasto fijo](178-elegir-es-seguir-en-el-gasto-fijo.md) | Vigente |
 | 179 | [Gastos en cuatro pestañas: Día a día, Fijos, Deudas y Límites](179-gastos-en-cuatro-pestanas.md) | Vigente |
 | 180 | [La pantalla final de registro es una factura](180-la-pantalla-final-de-registro-es-una-factura.md) | Vigente |
-| 181 | [Inicio en el teléfono: bancos y efectivo, la hamaca que cabe, la luna quieta y la junta sin raya](181-inicio-bancos-y-efectivo-y-la-hamaca-que-cabe.md) | Vigente |
+| 181 | [Inicio en el teléfono: bancos y efectivo, la hamaca que cabe, la luna quieta y la junta sin raya](181-inicio-bancos-y-efectivo-y-la-hamaca-que-cabe.md) | Vigente (D1 sustituido por el 304) |
 | 182 | [Gastos en el teléfono: cada cosa con su forma y su color](182-gastos-cada-cosa-con-su-forma-y-su-color.md) | Vigente |
 | 183 | [Gastos que cuadran: navegación, resúmenes, vencimientos, tarjetas y límites](183-gastos-que-cuadran.md) | Vigente |
-| 184 | [Inicio en el teléfono: dos fichas en la banda y "Atención hoy" en filas](184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) | Vigente |
+| 184 | [Inicio en el teléfono: dos fichas en la banda y "Atención hoy" en filas](184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) | Vigente (D1 sustituido por el 304) |
 | 185 | [Gastos en el teléfono: cada lugar con una sola función](185-gastos-movil-cada-lugar-con-una-funcion.md) | Vigente |
 | 186 | [Movimientos encuentra, hormiga es lo que se repite y lo importante cabe en cualquier teléfono](186-movimientos-encuentra-y-hormiga-por-frecuencia.md) | Vigente |
 | 187 | [Cada pestaña con su cifra y cada vencimiento con su pago](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) | Vigente |
@@ -208,7 +208,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 198 | [Gastos accesible](198-gastos-accesibles.md) | Vigente |
 | 199 | [Inicio, Gastos y Movimientos en todos los teléfonos](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) | Vigente |
 | 200 | [Movimientos: buscar y filtrar sin perder la lista](200-movimientos-buscar-y-filtrar.md) | Vigente |
-| 201 | [Inicio: el desplegable de bancos no corre la banda](201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md) | Vigente |
+| 201 | [Inicio: el desplegable de bancos no corre la banda](201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md) | Superada (el 304 retira el desplegable) |
 | 202 | [Cada dato en su sitio (Inicio y Gastos en el teléfono)](202-cada-dato-en-su-sitio.md) | Vigente |
 | 203 | [Lo esencial en la fila, el resto en la factura (Inicio y Gastos en el teléfono)](203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) | Vigente |
 | 204 | [Movimientos con la fila de Día a día (teléfono)](204-movimientos-con-la-fila-de-dia-a-dia.md) | Vigente |
@@ -269,7 +269,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
 | 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
 | 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
-| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
+| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15; el lugar de las cuentas, D4, en el 304) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
 | 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031; los tonos del teléfono, en el 301) |
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
@@ -302,3 +302,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 301 | [El estilo nuevo en el teléfono: una letra, tarjetas blancas e Inicio con el dinero arriba](301-el-estilo-nuevo.md) | Vigente (en el teléfono cambia el aspecto del 127, 272 y 285, y partes del 284, 286 y 287) |
 | 302 | [Lo que falta cuenta el ingreso que llega antes del pago](302-lo-que-falta-cuenta-lo-que-llega-antes.md) | Vigente (cambia "te faltan" del 230 D15, 270 D3 y D8, 286 y 269; "Puedes gastar" sigue igual) |
 | 303 | [La salud de tu dinero se mide con meses completos](303-la-salud-se-mide-con-meses-completos.md) | Vigente (cambia de dónde salen Liquidez y Control del 038 D1 y el 211 D16; pesos, bandas y aspecto siguen) |
+| 304 | [La parte de arriba de Inicio: verde noche, con todo lo del dinero junto, y los logos con el color de su marca](304-la-portada-de-inicio-verde-noche.md) | Vigente (en el teléfono sustituye el desplegable de cuentas del 034, 153, 181, 184 y 201, y cambia partes del 106, 126, 270, 271, 285, 287 y 301) |
