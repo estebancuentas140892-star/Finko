@@ -11097,13 +11097,19 @@ label.config-accion { cursor: pointer; }
   .ana-vacio--periodo .ana-vacio__texto { max-width: none; }
   .ana-vacio--periodo .ana-vacio__boton { grid-column: 1 / -1; justify-self: stretch; margin-top: var(--fk-space-3); }
   /* Con la letra grande en un teléfono angosto cede el dibujo, no la letra
-     (D6): Tino a 44 de ancho (sin sol es más alto que ancho, ADR 220) y menos
+     (D6): Tino a 40 de ancho (sin sol es más alto que ancho, ADR 220) y menos
      aire arriba, para que el botón quede sobre la barra. */
   :is(.mov-vacio--telefono, .ana-vacio--nunca) { container: consulta / inline-size; }
   @container consulta (max-width: 17em) {
-    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 44px; }
+    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 40px; }
     .ana-vacio--nunca { padding-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
+    .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-1); }
+  }
+  /* En un teléfono bajito, igual: el botón no queda debajo de la barra. */
+  @media (max-height: 680px) {
+    .ana-vacio--nunca { padding-top: var(--fk-space-2); }
+    .ana-vacio--nunca .ana-vacio__titulo,
     .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
   }
     #panel-primeros-pasos[hidden] { display: none; }

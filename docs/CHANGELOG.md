@@ -19,6 +19,7 @@ SW v1086. [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), fichas [asp
 - Va de borde a borde, con su curva en las puntas de arriba y una línea clara que la sigue. Los íconos son de metal, con cuatro dibujos propios.
 - Registrar es una moneda. En Principiante mide 48 px y no 56, para que quepa su nombre.
 - La ventana abierta lleva una marca y una luz que se corren al cambiar, y su ícono en dorado. Las otras no se apagan.
+- En celulares pequeños, la barra tapaba el botón de Fijos, Deudas, Movimientos y Análisis cuando están vacías. Ahora cabe.
 - Con "reducir movimiento", cada cambio de tamaño tarda cerca de un segundo en pintarse. Ya pasaba antes; queda sin tocar.
 
 ### fix(telefono): cinco errores: nombres largos, inversiones, CDT vencido, dos tarjetas e ingresos · 2026-12-25
