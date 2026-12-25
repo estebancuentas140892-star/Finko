@@ -1,6 +1,6 @@
 # Pedido a Claude Design: el lienzo ordenado como la app, con el estilo aprobado y las correcciones
 
-> Revisado: 2026-12-24. **Estado: pedido el 2026-12-24, partes 1 y 2 dibujadas.** Claude Design ya lo leyó completo: no se pega otra vez. La parte 3 la reemplaza [`registrar.md`](registrar.md), la 4, [`dia-a-dia.md`](dia-a-dia.md), y la 5, [`fijos.md`](fijos.md). La 6 se prepara en [`deudas.md`](deudas.md).
+> Revisado: 2026-12-24. **Estado: pedido el 2026-12-24, partes 1 y 2 dibujadas.** Claude Design ya lo leyó completo: no se pega otra vez. La parte 3 la reemplaza [`registrar.md`](registrar.md), la 4, [`dia-a-dia.md`](dia-a-dia.md), y la 5, [`fijos.md`](fijos.md). La 6, [`deudas.md`](deudas.md).
 > **El punto 3 ya no vale:** no hay páginas aparte. Cada ventana es una sola página ([`una-sola-pagina.md`](una-sola-pagina.md)).
 > **Las imágenes** `hoy-1` a `hoy-7` y `hoy-12` (la app de hoy en los tres niveles, con los mismos datos inventados del lienzo) se envían una por parte, junto con el "sigue". La parte 1 lleva `hoy-2-inicio`.
 > **Qué va hecho:** la primera parte del texto anterior. Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado (revisado el 2026-12-24, 1:50 p. m., cuando el usuario avisó que Claude Design terminó). Este texto lo reemplaza: ordena las ventanas, pone la plantilla de cuatro filas y lleva solo lo que falta.
