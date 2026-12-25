@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: Fijos, en una sola página, con los logos al crear un pago
 
-> Revisado: 2026-12-25. **Estado: dibujado y revisado; falta que el usuario lo apruebe.** Al pegarlo, el usuario aprobó Día a día. Es la parte 5 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`dia-a-dia.md`](dia-a-dia.md), y los arreglos que salieron de revisarla van en los puntos 1 y 2.
+> Revisado: 2026-12-25. **Estado: aprobado el 2026-12-25, con las mejoras 1 a 3 de "Al revisarlo". Falta en la app.** Al pegarlo, el usuario aprobó Día a día. Es la parte 5 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`dia-a-dia.md`](dia-a-dia.md), y los arreglos que salieron de revisarla van en los puntos 1 y 2.
 > **Se pega con** las imágenes `hoy-5-fijos`, `logos-de-empresas`, `a-quien-le-debes-claro`, `a-quien-le-debes-oscuro`, `nombres-cortos-en-las-casillas` y `nombre-al-limite`, y el archivo [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt), porque el lienzo no tiene esos logos.
 > **Ya aprobado por el usuario:** el estilo y el orden de los logos en una cuadrícula ([`estilo/`](estilo/README.md)). **Pegarlo aprueba una propuesta de Claude:** hoy, en el teléfono, el + de Fijos pide escribir el nombre ("¿Qué suscripción es? Ejemplo: Spotify"), y los logos solo salen en el formulario completo. Con este pedido se escoge el logo y el nombre queda puesto. Sirve a la regla "la persona corrige, no llena".
 > **Las casillas de "¿A quién le debes?"** (2026-12-25): el usuario vio que "Almacén o tienda" ocupaba dos renglones, y decidió cuatro opciones, porque el almacén da crédito y la tienda fía. **Lo que propone Claude** y él todavía no confirma: "Otra entidad" en vez de "Otra", que al lado de "Tienda" se lee como otra tienda; y sin los títulos "A una entidad" y "A una persona". La muestra: [`a-quien-le-debes.jpg`](estilo/a-quien-le-debes.jpg).
@@ -16,7 +16,7 @@
 > 1. "Ya tienes Arriendo en Fijos" queda detrás del botón, con el teclado abierto: solo se ve "Crear otro", sin saber por qué. Va debajo del nombre.
 > 2. "¿Cuándo se paga?": "Año" queda solo en un renglón. Las siete opciones van 2, 3 y 2, como una sola figura. También los meses y los años del contrato.
 > 3. "Quedó en Fijos" dice "Plan del celular, $55.000" en un renglón: son dos datos, van en dos. La explicación de "Pausaste el gimnasio" ocupa tres: se acorta.
-> 4. En el formulario de una deuda la ficha dice "Un banco" y su casilla, "Banco": queda "Banco" (`ficha`, en `CLASES.aQuien`).
+> 4. (Las que siguen son detalles que encontró Claude.) En el formulario de una deuda la ficha dice "Un banco" y su casilla, "Banco": queda "Banco" (`ficha`, en `CLASES.aQuien`).
 > 5. "¿Cuál suscripción es?" casi toca la × en 393 px: revisarlo en 320 px y con la letra al 130 %, que el lienzo no muestra.
 > 6. 16 empresas no tienen logo en la app, como Roblox: van con sus iniciales sobre su color.
 

@@ -51,9 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 11:15 a. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Fijos ya está dibujada y revisada.
-- **Se espera:** que el usuario apruebe Fijos, y que el PR 145 publique la barra y el Inicio nuevo.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 11:25 a. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Fijos ya está aprobada.
+- **Se espera:** que el PR 145 publique la barra y el Inicio nuevo, y que el usuario confirme los [sellos](relevo/estilo/sellos-de-apartados.jpg).
 - **Siguiente paso:** con eso publicado, corregir [`barra-de-abajo.md`](relevo/barra-de-abajo.md), sacar su imagen y dársela al usuario. No se entrega otra ventana hasta que Fijos esté en la app.
 - **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
 
@@ -70,7 +70,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | va por partes | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b y 1c | Primera impresión (1) e Inicio (2) | en la app; faltan tres casos (ASP.3) | [1b](relevo/despues-de-inicio.md) y [1c](relevo/una-sola-pagina.md) |
 | 1d y 1e | Registrar (3), Día a día (4) y el teclado que hace cuentas | **aprobado, falta en la app** | [1d](relevo/registrar.md) y [1e](relevo/dia-a-dia.md) |
-| 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | dibujado y revisado, por aprobar | [`fijos.md`](relevo/fijos.md) |
+| 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | **aprobado, falta en la app** | [`fijos.md`](relevo/fijos.md) |
 | 1g | La parte de arriba de Inicio (2), en verde noche | dibujado; lo cambia el 1h | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
 | 1h | La barra de abajo y el Inicio nuevo (2) | se pega cuando esté en la app | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
 | 1i | Deudas (6), con lo fiado y el almacén | guardado hasta publicar Fijos | [`deudas.md`](relevo/deudas.md) |
@@ -88,12 +88,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, tres bocetos aprobados** ([cómo son](relevo/barra-de-abajo.md)), que se arman en el PR 145 (ADR 307): la barra "Moneda dorada"; arriba en Inicio, "Tienes en total" y "Puedes gastar", que cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md); y en el medio, "Las dos juntas": Urgente, Pendientes y Consejos, una cosa a la vez y con la etiqueta de su apartado.
+- **2026-12-25, tres bocetos aprobados** ([cómo son](relevo/barra-de-abajo.md)), que se arman en el PR 145 (ADR 307): la barra "Moneda dorada"; arriba en Inicio, "Tienes en total" y "Puedes gastar", que cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md); y en el medio, "Las dos juntas": Urgente, Pendientes y Consejos, una cosa a la vez y con el sello de su apartado.
+- **2026-12-25, los íconos** ([DISENO](DISENO.md), sección 5): trazo grueso en toda la app y un sello para cada apartado. Primero en Inicio. Al programarlos cambia el [ADR 023](DECISIONS/023-lenguaje-de-iconografia-propio.md).
+- **2026-12-25, Fijos aprobada,** con tres mejoras ("Al revisarlo", en [`fijos.md`](relevo/fijos.md)).
 - **2026-12-25, un apartado a la vez:** se termina y se publica antes de abrir otro ([METODO](METODO.md), sección 3). El orden: barra, Inicio, Día a día, Registrar, Fijos.
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. El resto, en [`fijos.md`](relevo/fijos.md).
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
   2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.

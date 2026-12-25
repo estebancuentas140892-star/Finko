@@ -48,8 +48,8 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Primer uso** | ¿Cómo empiezo? | Nombre y primera cuenta, en dos pantallas cortas | Preguntar el nivel, tutoriales |
 | **Barra, Más y Buscar** | ¿Dónde está lo que busco? | Llegar a todo en dos toques | Instrucciones |
 | **El +** | ¿Qué quiero anotar? | Un registro nuevo: a mano, por voz, con foto o con el mensaje del banco. En Inicio, "Apunte rápido" para lo inesperado | Pagar, abonar, aportar, cobrar |
-| **Gastos: Día a día** | *¿Cuánto llevo y en qué?* | Lo que se compra cuando se necesita | Lo que vuelve con fecha |
-| **Gastos: Fijos** | *¿Qué me falta pagar?* | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado, gasolina o restaurantes, aunque se repitan |
+| **Gastos: Día a día** | ¿Cuánto llevo y en qué? | Lo que se compra cuando se necesita | Lo que vuelve con fecha |
+| **Gastos: Fijos** | ¿Qué me falta pagar? | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado, gasolina o restaurantes, aunque se repitan |
 | **Gastos: Deudas** | ¿Cuánto debo, qué pago ahora y cuándo termino? | Entidades y personas, numeradas por cuál pagar primero, y lo ya pagado | Agregar una tarjeta de crédito a mano: su deuda sale sola al usarla |
 | **Gastos: Límites** | ¿Cuánto me queda para gastar? | Lo máximo que quiere gastar por categoría en el mes | Avisos: van en Inicio |
 | **Ahorro: Fondo** | *¿Cuántos meses aguanto si pasa algo?* | Dinero para emergencias. Sigue en sus cuentas | *Compras que ya se esperan* |
@@ -94,7 +94,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 - **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio y Primer uso.
-- **Con dibujo aprobado, faltan en la app:** Día a día y Registrar. **Por aprobar:** Fijos.
+- **Con dibujo aprobado, faltan en la app:** Día a día, Registrar y Fijos.
 - **Esperan su dibujo:** Deudas, Límites, Más y Buscar.
 - **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
 - **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.

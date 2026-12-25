@@ -31,7 +31,6 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 2. Para quién
 
-- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco.
 - **Los tres niveles** son la misma app con distinta profundidad. El nivel no borra ni bloquea información, ni quita lo que todos saben. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
 
@@ -40,10 +39,8 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 3. Cómo se comporta
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo que se anota una vez se refleja donde corresponde.
-- **La persona corrige, no llena.**
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
-- **Todo se encuentra en máximo dos toques,** sin tutoriales.
 - **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
 - **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
 
@@ -63,7 +60,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin alertas.
 - **Un consejo al día** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con sus números, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección, lo suyo, con las formas que sirven ahí.
-- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
+- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Excepción: guardar y sacar del fondo, mientras no se pueda en su sección.
 - **El teclado del dinero hace cuentas** (sin programar): ÷, ×, − y + en todo nivel. Sin "=": se ve la cuenta y vale el total.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
@@ -73,9 +70,9 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave. [Así se ve](relevo/estilo/README.md).
 
-- **Que no parezca una app más:** la hoja del logo es su firma en fichas, íconos y casillas.
+- **Su firma** es la hoja del logo, en fichas, íconos y casillas: que no parezca una app más.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
-- **La etiqueta de cada apartado:** su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), su ícono y su nombre, iguales en Inicio, en Más y en su encabezado. Cada ventana la toma en su turno.
+- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Inicio, en Más y en su encabezado. Botones y categorías, el ícono solo, con brillo en su color. El dorado es de la ventana actual y de Registrar. Cada ventana los toma en su turno.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md). En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
 - **Botones redondos,** uno lleno por pantalla. Pocas cajas y cifras grandes.
@@ -93,7 +90,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
 - **El nombre de una casilla, en un renglón:** si no cabe, se acorta. Si aun así baja, su ícono no se mueve.
-- **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
+- **Sin huecos,** y sin achicar la letra o lo que se toca.
 - **Los ejemplos cambian** cada vez, y son propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta, tampoco **al límite:** un nombre de 60 letras o un valor de 12 cifras ([la regla](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
