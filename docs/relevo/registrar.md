@@ -1,24 +1,26 @@
 # Mensaje a Claude Design: Registrar, en una sola página
 
 > Revisado: 2026-12-24. **Estado: por pegar.** Es la parte 3 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`una-sola-pagina.md`](una-sola-pagina.md), ya dibujado y revisado.
-> **Se pega con** las imágenes `hoy-3-registrar` e `iconos-de-una-lista`. **Pegarlo no aprueba Registrar:** el usuario lo revisa cuando esté dibujado.
+> **Se pega con** las imágenes `hoy-3-registrar` y `formas-de-los-iconos`. **Pegarlo no aprueba Registrar:** el usuario lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Registrar tiene más de 30 tableros y más de 200 teléfonos, en el estilo anterior. Nada se pierde: lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Registrar".
-> **Lo que pidió el usuario al ver Inicio:** que el ícono de Calendario no termine en punta contra la esquina redonda de la tarjeta, y un diseño central cuando son tres. No le gustó todo redondo: quiere que combine con las esquinas. **Falta que escoja el centro;** el punto 1 lleva la recomendada (redondo solo a la derecha).
+> **Lo que pidió el usuario al ver Inicio:** que el ícono de Calendario no termine en punta contra la esquina redonda de la tarjeta, y un diseño central cuando son tres. No le gustó todo redondo. Escogió una forma para cada cantidad, de dos a cinco o más ([`estilo/`](estilo/README.md)). El ícono solo y el espacio de 14 son propuesta de Claude.
 > **Lo que se sumó al comparar con la app:** ninguna cuenta queda en negativo, así que sale "Guardar así" ([ADR 163](../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)); la tarjeta de crédito no se agrega desde Deudas; y otra moneda se ofrece desde Intermedio.
 
 ```
 Inicio y Primera impresión quedaron muy bien: una sola página cada una, y se entienden de una mirada. Las dos están aprobadas.
 
-Sigue la ventana 3, Registrar. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto dos imágenes: la app de hoy, para la fila "Hoy", y un arreglo de los íconos.
+Sigue la ventana 3, Registrar, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto dos imágenes: la app de hoy, para la fila "Hoy", y un arreglo de los íconos.
 
 1. PRIMERO, UN ARREGLO PEQUEÑO EN INICIO
 En "Por resolver", el ícono de Calendario termina en punta casi tocando la esquina redonda de la tarjeta. La imagen muestra cómo está y cómo quedaría.
-- Los íconos de una lista forman una figura: la mitad de abajo es el espejo de la mitad de arriba. Si son impares, el del centro va en punta a la izquierda y redondo a la derecha.
-- Con tres, como aquí: el arriendo con la forma del logo, Restaurantes con las dos puntas a la izquierda y Calendario en espejo. Las mismas curvas de siempre, sin ninguna forma nueva.
-- Con dos o con cuatro se alternan, como ya los dibujaste. "Ten cuidado" está bien.
-- Con cinco: forma del logo, espejo, el del centro, forma del logo y espejo.
+Las formas dependen de cuántos íconos hay en la lista. La imagen las muestra todas, y son las mismas curvas de siempre:
+- El primero lleva la forma del logo y el último, su espejo. Con dos, solo esos: "Ten cuidado" ya está bien.
+- Tres, como aquí: el del centro, Restaurantes, en punta a la izquierda y redondo a la derecha.
+- Cuatro: el segundo es redondo, menos abajo a la izquierda. El tercero es igual, volteado hacia arriba: redondo, menos arriba a la izquierda.
+- Cinco o más: igual que cuatro, y entre esos dos van cuadros con las cuatro esquinas en punta.
 - Uno solo, como "Tu semana está lista": redondo a la izquierda, junto a la tarjeta, y en punta a la derecha.
-- Si un renglón sale de la lista, las formas se acomodan de nuevo. En una cuadrícula siguen como un tablero de ajedrez.
+- Si un renglón entra o sale de la lista, las formas se acomodan de nuevo. En una cuadrícula siguen como un tablero de ajedrez.
 - Debajo del último ícono queda el mismo espacio que a su izquierda: 14. Hoy Calendario tiene 9.
 Hazlo en "2 Inicio", sobre los mismos teléfonos: claro, oscuro, tamaños y "Tócalo". Cámbialo en el punto 9 de "Contexto" y úsalo en todas las ventanas.
 
