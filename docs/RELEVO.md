@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:08 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:07 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio y Primera impresión están aprobadas, dibujadas y revisadas contra la app.
 - **Se espera:** que Esteban pegue el 1d, con las imágenes `hoy-3-registrar` y `formas-de-los-iconos`.
 - **Siguiente paso:** cuando avise que terminó, revisar Registrar contra ese texto y sumarle al 1e lo que salga. Después, escribir Fijos. Cada ventana aprobada se programa en su propio frente.

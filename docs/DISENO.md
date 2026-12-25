@@ -32,7 +32,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 2. Para quién
 
 - Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
-- **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información, ni quita lo que cualquiera sabe usar. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
+- **Los tres niveles** son la misma app con distinta profundidad. El nivel no borra ni bloquea información, ni quita lo que todos saben. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
 
 ---
@@ -64,7 +64,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
-- **El teclado del dinero hace cuentas** (sin programar): ÷, ×, − y + en los tres niveles. Sin "=": se ve la cuenta y se guarda el total.
+- **El teclado del dinero hace cuentas** (sin programar): ÷, ×, − y + en todo nivel. Sin "=": se ve la cuenta y vale el total.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
 ---
