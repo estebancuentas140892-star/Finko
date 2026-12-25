@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `themes.css`), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-24. Comparado con "Contexto": 2026-12-24.
+> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
 
 ---
 
@@ -43,7 +43,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 - **La persona no llena datos.** Finko los entiende y ella corrige lo que esté mal.
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
-- **Todo se encuentra en máximo dos toques,** sin instrucciones ni tutoriales.
+- **Todo se encuentra en máximo dos toques,** sin tutoriales.
 - **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
 - **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
 
@@ -71,7 +71,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 ## 5. Cómo se ve
 
-**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. [Así se ve](relevo/estilo/README.md). Lo que no tiene dibujo lleva esa base.
+**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. [Así se ve](relevo/estilo/README.md).
 
 - **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas, con Tino y un trato cercano. Sin complicar el uso.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)).
@@ -79,7 +79,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md): en espejo a la derecha. En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
 - **Botones redondos,** uno lleno por pantalla.
-- **Pocas cajas y cifras grandes.** Las fichas que quepan van juntas.
+- **Pocas cajas y cifras grandes.**
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
@@ -93,6 +93,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide 44 px o más, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
+- **El nombre de una casilla va en un renglón:** si no cabe, se acorta y se explica al tocarla. Una marca baja.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
 - **Los ejemplos cambian** cada vez, y son propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta ([cómo](contexto/telefonos.md)).

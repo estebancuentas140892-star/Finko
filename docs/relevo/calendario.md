@@ -34,7 +34,7 @@ AL TOCAR UN DÍA
 Lo de ese día, con lo que entra y lo que sale. Cada cosa abre su detalle en su sección, y ahí se paga. Lo que cobran en otra moneda dice "Cerca de $35.000". En un día que no ha pasado se puede agregar un recordatorio.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué tiene fecha?": un recordatorio, un pago fijo o un ingreso. El recordatorio es nuevo en el +: dibújalo con las mismas piezas de Registrar, y que al escribir "cita en el banco el martes a las 9" se llene solo. Los ejemplos cambian cada vez que se abre.
+Pregunta "¿Qué tiene fecha?": Recordatorio, a lo ancho, y debajo Pago fijo e Ingreso, cada nombre en un solo renglón. El recordatorio es nuevo en el +: dibújalo con las mismas piezas de Registrar, y que al escribir "cita en el banco el martes a las 9" se llene solo. Los ejemplos cambian cada vez que se abre.
 
 CASOS
 - Vacío: que se entienda para qué sirve, sin mostrar un mes en blanco.

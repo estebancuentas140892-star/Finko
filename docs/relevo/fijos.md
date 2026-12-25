@@ -1,17 +1,19 @@
 # Mensaje a Claude Design: Fijos, en una sola página, con los logos al crear un pago
 
-> Revisado: 2026-12-24. **Estado: completo, en espera.** Se pega cuando Día a día esté dibujada y el usuario la apruebe. Es la parte 5 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`dia-a-dia.md`](dia-a-dia.md): si de esa revisión sale un arreglo, se suma al comienzo.
-> **Se pega con** las imágenes `hoy-5-fijos` y `logos-de-empresas`, y el archivo [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt), porque el lienzo no tiene esos logos.
+> Revisado: 2026-12-25. **Estado: completo, en espera.** Se pega cuando Día a día esté dibujada y el usuario la apruebe. Es la parte 5 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`dia-a-dia.md`](dia-a-dia.md): si de esa revisión sale un arreglo, se suma al comienzo.
+> **Se pega con** las imágenes `hoy-5-fijos`, `logos-de-empresas`, `a-quien-le-debes-claro`, `a-quien-le-debes-oscuro` y `nombres-cortos-en-las-casillas`, y el archivo [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt), porque el lienzo no tiene esos logos.
 > **Ya aprobado por el usuario:** el estilo y el orden de los logos en una cuadrícula ([`estilo/`](estilo/README.md)). **Pegarlo aprueba una propuesta de Claude:** hoy, en el teléfono, el + de Fijos pide escribir el nombre ("¿Qué suscripción es? Ejemplo: Spotify"), y los logos solo salen en el formulario completo. Con este pedido se escoge el logo y el nombre queda puesto. Sirve a la regla "la persona corrige, no llena".
+> **Las casillas de "¿A quién le debes?"** (2026-12-25): el usuario vio que "Almacén o tienda" ocupaba dos renglones, y decidió cuatro opciones, porque el almacén da crédito y la tienda fía. **Lo que propone Claude** y él todavía no confirma: "Otra entidad" en vez de "Otra", que al lado de "Tienda" se lee como otra tienda; sin los títulos "A una entidad" y "A una persona"; y los nombres cortos de las demás casillas. La muestra: [`a-quien-le-debes.jpg`](estilo/a-quien-le-debes.jpg).
 > **De dónde salió:** la página de Fijos tiene más de cien teléfonos en el estilo anterior. Quedan 34 por tema. Lo que no lleva teléfono propio se ve en los "Tócalo" y en "Piezas de Fijos".
 > **Lo que se corrigió al comparar con la app:** lo que descuenta el banco se confirma con un toque ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md), alternativas); la factura que entra por el + deja sus valores sin pagar ([298](../DECISIONS/298-el-mas-solo-registra.md) D3); faltaban el contrato del arriendo ([297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)), los vencidos con varios pagos sin marcar (277 D9), "Ya terminaron" y "Ver todos los datos". `hoy-5-fijos` se sacó otra vez, con la nevera en su cuota y las clases en pausa: ahora da las mismas cifras del lienzo.
 > **Al programar:** el paso de los logos va en `modules/ui/mano*.js`, antes del formulario, con `marcasDeCategoriaAgenda()`. Las empresas de luz, agua y gas necesitan decir qué servicio prestan: hoy las 16 llevan la misma etiqueta. Tres textos de la app prometen un aviso y se cambian: "Finko te lo recuerda antes" (`fijo-vista.js` y la sección vacía de `views/fijos.js`) y "te avisamos" (`recibo-fijo.js`). La sección vacía de hoy trae seis atajos: quedan solo el texto y el botón ([289](../DECISIONS/289-la-seccion-no-repite-el-mas.md)).
+> **Al programar "¿A quién le debes?"** (`CLASES.aQuien` y `GRUPOS_DE_CLASES`, en `modules/ui/mano-tipos.js`): nada cambia de esquema. **Almacén** es lo que hoy guarda "Almacén o tienda": `deuda-entidad` con la categoría `Compra a cuotas`; lo ya guardado queda igual. **Tienda** es `deuda-personal` con la categoría `Fiado`, que ya existe ([ADR 015](../DECISIONS/015-categorias-de-deuda-dos-dimensiones.md), decisión 6) y ya es donde queda "me fiaron 45 mil en la tienda". Hoy el mismo fiado, hecho con la casilla, queda como crédito: pide su interés ("Falta su interés") y deja a "Ver mi plan" sin comparar. Con `Fiado` no pide nada. Hay que enseñarle `tienda` a `enUnaFecha()`, `deLaAnotacion()` y `_VIVOS.abono` (`mano-datos.js`), y a `deudas()` (`mano-guardar.js`), que hoy solo miran si es `persona`. "Cuotas que faltan" ya se guarda (`cuotasRestantes`), pero el + no la pide; y el interés no deja decir "No tiene", así que una compra sin interés queda como dato que falta.
 
 ```
 Día a día quedó muy bien. Queda aprobada.
 
 Sigue la ventana 5, Fijos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 6, 9, 10, 12 y 14. Te adjunto dos imágenes (la app de hoy, para la fila "Hoy", y los logos en las listas y en las cuadrículas) y un archivo con los logos de las empresas.
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 6, 9, 10, 12 y 14. Te adjunto cinco imágenes (la app de hoy, para la fila "Hoy"; los logos en las listas y en las cuadrículas; "¿A quién le debes?", en claro y en oscuro; y los nombres cortos de las casillas) y un archivo con los logos de las empresas.
 
 1. FIJOS, EN UNA SOLA PÁGINA
 Responde una pregunta: ¿qué me falta pagar? Aquí va lo que vuelve con fecha: arriendo, servicios, suscripciones. En esta ventana se paga, se corrige y se pausa. Lo que se compra cuando se necesita va en Día a día.
@@ -36,7 +38,7 @@ H. Casos especiales: la sección vacía; dos vencidos; trece pagos, con textos y
 Hoy el + de Fijos pregunta "¿Qué quieres crear?" y después hay que escribir el nombre. Ahora el segundo paso muestra las opciones: un toque, y el formulario se abre con el nombre, el logo y lo que Finko ya sabe. Son dos pasos antes del formulario, nunca más.
 - Suscripción: "¿Cuál suscripción es?", una sola página que baja. Une "¿Cuál plataforma?" y "¿Cuál servicio?", las dos de la imagen. Series y películas, 10. Música, 5. Inteligencia artificial, 3. Nube, 2, al lado de Programas, 2. Videojuegos, 3. Aprender, 2, al lado de Domicilios, 1.
 - Servicio: "¿Qué servicio es?", con los íconos de Finko: Luz, Agua, Gas, Internet, Celular y Televisión. La luz, el agua y el gas entran con "Cambia cada mes" ya marcado.
-- Otro pago: "¿Qué pagas?", igual, con Administración, Colegio, Gimnasio, Seguro, Medicina prepagada y Compra a cuotas. Se ve en el "Tócalo".
+- Otro pago: "¿Qué pagas?", igual, con Administración, Colegio, Gimnasio, Seguro, Prepagada y A cuotas. El formulario dice el nombre completo: "Medicina prepagada", "Compra a cuotas". Se ve en el "Tócalo".
 - Arriendo abre directo el formulario, con ese nombre puesto.
 - "¿Qué empresa es?" no es un paso: es una ficha del formulario, opcional, para que el pago muestre su logo. Dibújala con el celular: Operadores (Claro, Movistar, Tigo y ETB) y Operadores virtuales (Móvil Éxito, Virgin Mobile y Kalley Móvil). Con la luz, el agua o el gas salen solo las empresas de ese servicio.
 - "No está aquí", al final y en su propio renglón, abre el formulario para escribir el nombre.
@@ -46,7 +48,24 @@ Hoy el + de Fijos pregunta "¿Qué quieres crear?" y después hay que escribir e
 - Al guardar, el logo sigue en la lista, en el pago por dentro y en Inicio.
 El "Tócalo" de 3 Registrar pasa por estos mismos pasos.
 
-3. QUÉ CORREGIR EN FIJOS
+3. LOS NOMBRES DE LAS CASILLAS, EN REGISTRAR
+Una regla para todo el lienzo: el nombre de una casilla va en un solo renglón, para que su ícono quede a la misma altura que los demás. Si no cabe, se busca un nombre más corto, y la explicación pasa a la pantalla siguiente. Nunca se achica la letra. El nombre de una marca no se cambia: baja, sin mover su logo. Súmala al punto 10 de "Contexto".
+Si en un teléfono angosto o con la letra al 130 % un nombre corto tampoco cabe: cuatro casillas pasan a dos y dos; tres, a una a lo ancho y dos debajo; y una cuadrícula de seis, a dos por renglón.
+
+"¿A quién le debes?", como en la imagen
+- Cuatro opciones, dos y dos, como en "¿Qué quieres crear?": Banco y Almacén arriba; Tienda y Otra entidad debajo. Cierra "Una persona", a lo ancho, con "Familia, amigos o vecinos". Las cinco forman una sola figura, y salen los títulos "A una entidad" y "A una persona". En 320 px queda igual, sin pasar a una columna.
+- Almacén es un crédito: "¿En qué almacén?" y, en "¿Cómo la pagas?", la cuota de cada mes, las cuotas que faltan, el día de pago y el interés, que puede decir "No tiene". Debajo dice cuándo termina. Lleva la bolsa de compras.
+- Tienda es un fiado: "¿En qué tienda?", cuánto debe y cuándo piensa pagarlo, o "Sin fecha". No pregunta cuotas ni interés: "Es fiado: sin cuotas ni interés". Lleva el ícono de la tienda.
+- Si le vuelven a fiar en la misma tienda, Finko ofrece sumarlo a lo que ya debe.
+- Si escribe o dice "me fiaron 45 mil en la tienda", queda como Tienda. "Saqué una nevera a cuotas en el almacén" queda como Almacén. Suma los dos ejemplos.
+- Dibuja los dos formularios en "Llenar a mano": son teléfonos nuevos.
+
+Las demás casillas
+- Las formas de contarlo: en Día a día, "Hablar", "Foto", "Archivo" y "Mensaje". En Fijos, "Factura", "Hablar" y "Mensaje". En Deudas, "Hablar", "Foto o PDF" y "Mensaje". El lector de pantalla conserva el nombre largo: "Tomar una foto", "Subir una foto o un PDF", "Foto o PDF de la factura", "Pegar un mensaje". La hoja que se abre también lo explica.
+- En el fondo, "¿Para cuántos meses?" pasa a "Meses" y su valor, a "3". Cuánto suman ya lo dice la línea de abajo.
+Cámbialo sobre los mismos teléfonos de 3 Registrar: claro, oscuro, tamaños y "Tócalo".
+
+4. QUÉ CORREGIR EN FIJOS
 Lo que dice
 - Finko no puede avisar si está cerrado. Salen "Te avisamos el viernes, un día antes", "No se suma ni te avisamos" y "No te avisamos hasta que lo reactives". Queda "Lo verás en Inicio unos días antes" y, en pausa, "No se suma ni sale en Inicio". También en la ayuda de "?".
 - Sale "Ya está descontado de lo que puedes gastar".
@@ -76,18 +95,19 @@ La factura con varios servicios
 Otra moneda
 - "Me lo cobran en otra moneda" sale desde Intermedio. En Principiante, solo a quien ya la usa, como Marta.
 
-4. CÓMO REVISAR
+5. CÓMO REVISAR
 Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte, ninguna cifra se corta y lo que se toca mide 44 o más, también los días del calendario en 320. Revisa que las sumas cuadren:
 - Diciembre: $1.350.000 por pagar y $447.700 pagados suman $1.797.700. Enero: $1.860.400, con la luz cerca de $89.000 y el agua cerca de $61.000.
 - Si paga el arriendo, salen $907.500 de lo libre y $442.500 del fondo, que queda en $1.957.500. Bancolombia queda en $1.520.000.
 - La luz de enero es una sola y vale $95.000, como en Registrar. Al pagarla quedan $1.771.400 por pagar, y Nequi en $247.500.
 - La factura: luz $95.000, agua $61.000 y gas $38.000 suman $194.000. Con sus valores guardados, enero queda en $1.904.400, con 8 pagos. Con el mensaje del banco quedan pagados los tres: faltan $1.710.400, y Bancolombia queda en $2.676.000.
 - Con el plan del celular, de $55.000, faltan $1.405.000 y van 5 de 7 pagados.
+- Las deudas nuevas de Laura: con el almacén, de $900.000 en 6 cuotas de $150.000, que termina en junio de 2027, en total debe $7.766.000. Con el fiado de $45.000, $6.911.000. Cada una se cuenta sin la otra.
 
-5. AL TERMINAR
+6. AL TERMINAR
 - Borra los tableros viejos de Fijos y deja la página con el rótulo "Por aprobar". Día a día sigue aprobada.
 - Actualiza sus piezas, su movimiento, las búsquedas que llegan a Fijos y su lista de revisión en Sistema Finko.
-- En "Contexto": Día a día aprobada y Fijos en el punto 13; en el punto 6, que en Fijos se escoge el logo en vez de escribir y que lo que descuenta el banco se confirma con un toque; y saca del punto 14 lo que ya aplicaste.
+- En "Contexto": Día a día aprobada y Fijos en el punto 13; en el punto 6, que en Fijos se escoge el logo en vez de escribir y que lo que descuenta el banco se confirma con un toque; y saca del punto 14 lo que ya aplicaste. Anota en el 14, para 6 Deudas: lo fiado en una tienda dice "Sin interés" y nunca sale como un dato que falta.
 - Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Inicio, Registrar y Deudas.
 Detente ahí: no empieces Deudas.
 ```

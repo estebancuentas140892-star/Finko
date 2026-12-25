@@ -34,7 +34,7 @@ AL TOCAR UNA CUENTA
 Su saldo y cómo corregirlo, el 4x1000, la cuota de manejo y su día, la llave o el número con "Copiar", ver sus movimientos, archivarla o eliminarla. Se corrige tocando el dato.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven aquí.
+Pregunta "¿Qué quieres agregar?": Cuenta, a lo ancho, y debajo Ingreso y Transferencia, cada nombre en un solo renglón. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven aquí.
 
 CASOS
 - Vacía: Finko ayuda a poner la primera cuenta, empezando por la que más usa.
