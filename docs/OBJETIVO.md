@@ -30,7 +30,7 @@ Una pantalla o una función está lista cuando cumple esto:
 5. El mismo número da igual en todas las secciones, y las sumas cuadran.
 6. Se porta como en la vida real y no inventa nada.
 7. Quien vuelve después de días encuentra algo útil, sin regaños.
-8. Se ve moderna y abre rápido, también en un Android económico.
+8. Se ve estética y propia, no como una app más, y abre rápido, también en un Android económico.
 9. Sirve a tres personas: quien se desanima, quien anota todo y quien sabe mucho.
 10. Parece la misma app: usa las piezas que ya existen y no repite una función.
 

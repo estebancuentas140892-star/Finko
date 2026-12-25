@@ -29,19 +29,27 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
 - Los logos de bancos y empresas, y el de Efectivo, no cambian. En una cuadrícula, como un tablero de ajedrez.
 
-## Lo que se marca
+## Las casillas de marcar
 
-El usuario lo notó el 2026-12-24: la punta de la casilla casi toca la esquina redonda de su ficha. **Propuesta de Claude, por aprobar:** lo que se marca es un control y se ve igual en toda la app, sin puntas.
+Aprobado por el usuario el 2026-12-24. La punta de la casilla casi tocaba la esquina redonda de su ficha. Ahora siguen la misma tabla de los íconos, según cuántas hay. A la derecha de la ficha van en espejo.
 
-![Lo que se marca](casillas-de-marcar.jpg)
+![Las casillas de marcar](casillas-de-marcar.jpg)
 
-| Para... | Forma | Ejemplo |
+La curva redonda mide 10 y la punta, 4. En el mismo orden:
+
+| Lugar en el grupo | A la izquierda | A la derecha |
 |---|---|---|
-| escoger una sola | círculo de 26, con ✓ al escogerla | "Usar una parte del fondo" o "Esperar un ingreso" |
-| aceptar, o marcar varias | cuadro de 26 a 28, con las cuatro puntas de 8 | "Acepto los términos", los movimientos de un extracto |
+| La primera | 10 4 10 4 | 4 10 4 10 |
+| La última | 4 10 4 10 | 10 4 10 4 |
+| Tres: la del centro | 4 10 10 4 | 10 4 4 10 |
+| Cuatro o más: la segunda | 4 10 10 10 | 10 4 10 10 |
+| Cuatro o más: la penúltima | 10 10 10 4 | 10 10 4 10 |
+| Cinco o más: las que van entre esas dos | 7 7 7 7 | 7 7 7 7 |
+| Una sola, como "Acepto los términos" | 10 4 4 10 | 4 10 10 4 |
 
-- **Por qué dos formas:** dicen sin palabras si se puede marcar más de una. La app ya lo hace así en los filtros de Movimientos (`.mov-caja` y `.mov-caja--radio`, en `styles/identidad.css`).
-- Los íconos y las fichas siguen con sus puntas.
+- **Lo demás no cambia de una a otra:** mide de 26 a 28, con el mismo borde y el mismo ✓. Así se reconoce siempre que es para marcar.
+- Se voltea el cuadro, no el ✓. Si una opción entra o sale, las formas se acomodan de nuevo.
+- **Al programar:** el lector de pantalla sigue diciendo si se escoge una (`radio`) o varias (`checkbox`). Hoy la app usa círculo y cuadro en los filtros de Movimientos (`.mov-caja`, en `styles/identidad.css`): pasan a esta forma.
 
 ## Las casillas de "¿Dónde tienes tu dinero?"
 
