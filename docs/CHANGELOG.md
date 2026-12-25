@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(anotar): "saqué 100 mil del fondo" baja el fondo · 2026-12-24
+
+Cierra BUG-064. SW v1082. Ficha [anotar](contexto/anotar.md).
+
+- Se entendía como un retiro del cajero: proponía pasar dinero de un banco a Efectivo y el fondo quedaba igual. Ahora baja el fondo y las cuentas no cambian, porque ese dinero sigue en ellas.
+- "Usé 100 mil del fondo para el médico" sigue siendo un gasto: dice en qué se fue. El fondo de pensiones o de empleados no es el de Finko.
+- Con el fondo vacío lo dice y no guarda. Antes habría ofrecido "Usar todo" sobre $0.
+- "Ayer guardé 100 mil en el fondo" guarda la fecha de ayer; antes, la de hoy.
+- Metas, reservas e inversiones quedan en el BUG-065: todavía no hay dónde sacar de ellas.
+
 ### chore(vercel): las copias de prueba, solo para lo que se va a mirar · 2026-12-24
 
 La app no cambia. Reglas en [METODO](METODO.md), sección 8, y [OPERACION](OPERACION.md), runbook 3.

@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-064`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-065`.
 
 ---
 
@@ -99,12 +99,12 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Líneas    : 877-887, 1073
 - Secciones : Mis cuentas, Fijos. Va con el diseño nuevo de Mis cuentas, que redibuja Distribuir
 
-### BUG-064 - "Saqué 100 mil del fondo" se entiende como un retiro del cajero
+### BUG-065 - "Saqué 100 mil de la meta" se entiende como un retiro del cajero
 - Estado    : pendiente
-- Prioridad : media
-- Problema  : esa frase propone pasar el dinero de una cuenta a Efectivo, y el fondo queda igual. Lo mismo con una meta o una inversión.
-- Causa     : `_RETIRO` calza con "saqué" sin mirar de dónde; "Sacar" del fondo solo existe llenándolo a mano (`fondo-sacar`).
+- Prioridad : baja
+- Problema  : sacar de una meta, una reserva, una inversión o un fondo de afuera (pensiones, empleados), dicho con una frase, propone pasar el dinero de una cuenta a Efectivo. Se ve antes de guardar.
+- Causa     : `_RETIRO` calza con "saqué" sin mirar de dónde, y esas partes no tienen un formulario para sacar.
 - Archivo   : `modules/dominio/documentos/entender.js`
-- Función   : `otraParteDicha()`, `_datosDeOtra()`
-- Líneas    : 257-275, 303-325
-- Secciones : Anotar, Ahorro
+- Función   : `otraParteDicha()`
+- Líneas    : 258-300
+- Secciones : Anotar, Ahorro. Va con el diseño nuevo de Ahorro, que dibuja cómo se saca

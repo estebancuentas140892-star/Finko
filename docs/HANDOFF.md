@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: el retiro del cajero llega a Efectivo (BUG-051). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: sacar del fondo con una frase (BUG-064). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8707/8707 (2026-12-24) |
+| Tests unitarios + integración | 8711/8711 (2026-12-24) |
 | Tests E2E | 1.276/1.276 y uno que no aplica después del 24 (SW v1080). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-046, 047, 052, 057, 060, 063 y 064). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **7** (BUG-046, 047, 052, 057, 060, 063 y 065). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Saqué del fondo" baja el fondo - 2026-12-24**
+Ya no se entiende como un retiro del cajero, y las cuentas no cambian (BUG-064). SW v1082.
 
 **El retiro del cajero llega a Efectivo - 2026-12-24**
 Por frase o por el mensaje del banco, desde cualquier sección, y no cuenta como gasto (BUG-051). SW v1080.
@@ -40,9 +43,6 @@ Va día por día y suma cada ingreso fijo desde que llega; "Puedes gastar" no ca
 
 **El contexto se carga solo - 2026-12-24**
 Qué buscamos, capturas de lo aprobado y avances guardados ([ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md)). La app no cambia.
-
-**El banco con que se paga no es el fijo - 2026-12-24**
-"Mercado con Bancolombia" ya no paga el "Seguro Bancolombia" (BUG-059, 061 y 062). SW v1077.
 
 ---
 
