@@ -262,8 +262,16 @@ export function fechaQueViene(texto, hoyISO) {
  */
 const _RETIRO = /\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta)|\b(?:retiraste|sacaste)\b|^(?!.*\b(?:comision|cobro|costo)\b)(?:(?=.*\bretiro\b).*\b(?:cajero|atm|corresponsal)\b|.*(?<!\bel )\bretiro (?:de |en |por )?(?:efectivo|\d+ (?:mil|millon\w*|\d{3}))\b)/;
 
+/**
+ * "Saqué 100 mil del fondo": el fondo es dinero que sigue en sus cuentas, así
+ * que baja el fondo y nada sale de un banco. No es el de pensiones ni el de
+ * empleados. "Lo usé para el médico" dice en qué se fue: es un gasto.
+ */
+const _DEL_FONDO = /^(?!.*\b(?:cajero|atm|corresponsal|pase|transferi|movi|mande|envie)\b)(?!.*\b(?:use|uso|usar)\b.*\bfondo\b.*\b(?:para|en)\b).*\b(?:saque|saco|saca|sacar|retire|retiro|retirar|tome|tomar|cogi|coger|quite|quitar|use|uso|usar)\b.*\bdel? (?:mi |el )?fondo\b(?! (?:del?\b(?! (?:mis? |las? )?emergencias?\b)|nacional|mutuo|voluntario|comun))/;
+
 /** Lo que dice que va a una parte que no es un gasto, un ingreso, un fijo ni una deuda. El primero que calce. */
 const _OTRAS = [
+  ['fondo-sacar', _DEL_FONDO],
   ['presto', /\b(?:le|les) (?:preste|prestamos)\b|\bpreste\b|\bme debe\b|\bme deben\b/],
   ['transferir', new RegExp(`\\b(?:pase|transferi|movi) .*\\b(?:de|desde)\\b .*\\ba\\b|${_RETIRO.source}`)],
   ['fondo', /\b(?:guard\w+|ahorr\w+|mete|meti|aport\w+|pon|puse|para|al|en)\b.*\b(?:fondo|emergencias?)\b/],
@@ -311,7 +319,7 @@ function _datosDeOtra(parte, { texto, hoy, cuentas, interp }) {
   const monto = interp.total?.valor ?? null;
   if (parte === 'presto') return { nombre: _deQuien(texto), monto, fecha: fechaQueViene(texto, hoy) };
   if (parte === 'presupuesto') return { nombre: interp.categoria ?? '', monto, categoria: interp.categoria };
-  if (parte === 'fondo') return { nombre: 'Fondo de emergencia', monto };
+  if (parte === 'fondo' || parte === 'fondo-sacar') return { nombre: 'Fondo de emergencia', monto, fecha: interp.fecha?.valor ?? null };
   if (parte === 'transferir') {
     const [de, a = ''] = String(texto).split(/\s+a\s+(?!\S*\s*cuotas)/i);
     // "Saqué 100 mil y los pasé a Nequi": dice a dónde llegó.
@@ -392,7 +400,7 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
 /**
  * @typedef {object} Anotacion
  * @property {string} tipo  'gasto', 'ingreso', 'ingreso-fijo', 'fijos',
- *   'deudas', 'pago-fijo', 'abono', 'presto', 'fondo', 'presupuesto',
+ *   'deudas', 'pago-fijo', 'abono', 'presto', 'fondo', 'fondo-sacar', 'presupuesto',
  *   'metas', 'apartados', 'inversion' o 'transferir'.
  * @property {number|null} monto
  * @property {string} nombre
@@ -451,7 +459,7 @@ function _enPesos(texto, d) {
   const { hoy, cuentas = [], tarjetas = [], fijos = [], deudas = [], personales = [], tipo = '' } = d;
   const interp = interpretarDictado({ texto, hoy, categoriaDelLugar: d.categoriaDelLugar });
   const monto = interp.total?.valor ?? null;
-  const otra = tipo in _OTRA_ELEGIDA ? tipo : (tipo ? '' : otraParteDicha(texto) || (_pasoASuCuenta(texto, cuentas) ? 'transferir' : ''));
+  const otra = tipo in _OTRA_ELEGIDA ? (tipo === 'fondo' && _DEL_FONDO.test(normal(texto)) ? 'fondo-sacar' : tipo) : (tipo ? '' : otraParteDicha(texto) || (_pasoASuCuenta(texto, cuentas) ? 'transferir' : ''));
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
   const deDonde = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);

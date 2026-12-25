@@ -65,6 +65,9 @@ export const TIPOS = Object.freeze({
     parte: 'fondo', elegir: 'Guardar para el fondo', titulo: 'Para tu fondo', rotulo: 'Se guarda en tu fondo',
     ejemplos: ['"Guardé 100 mil en el fondo"', '"50 mil para emergencias"'],
   },
+  'fondo-sacar': {
+    parte: 'fondo', elegir: 'Sacar del fondo', titulo: 'De tu fondo', rotulo: 'Sale de tu fondo', icono: 'sale', ejemplos: [],
+  },
   transferir: {
     parte: 'movimientos', elegir: 'Pasé dinero entre cuentas', titulo: 'Entre tus cuentas', rotulo: 'No es un gasto', icono: 'transferencia',
     ejemplos: ['"Pasé 200 mil de Bancolombia a Nequi"', '"Saqué 100 mil del cajero"'],

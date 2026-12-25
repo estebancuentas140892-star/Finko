@@ -53,6 +53,10 @@ describe('aviso()', () => {
     for (const x of [m('abono', { id: 'd', monto: 300001 }), m('me-pagaron', { id: 'p', monto: 50001 }), m('fondo-sacar', { monto: 300001 })]) expect(md.aviso(x, s, como()), x.tipo).toMatchObject({ clave: 'pasa', frena: true });
     expect(md.aviso(m('abono', { id: 'd', monto: 300000 }), s, como())).toBeNull();
   });
+  it('de un fondo vacío no hay qué sacar, y no ofrece "Usar todo" (BUG-064)', () => {
+    const vacio = datos({ ahorro: { fondoEmergencia: { activo: false, montoActual: 0 }, aportes: [] } });
+    expect(md.aviso(m('fondo-sacar', { monto: 100000 }), vacio, como())).toMatchObject({ clave: 'pasa', frena: true, titulo: 'Tu fondo está vacío', botones: [] });
+  });
   it('lo repetido avisa sin frenar', () => {
     const s = datos({ compromisos: [DEUDA, { id: 'i', tipo: 'fijo', descripcion: 'Internet', monto: 90000, activo: true }], presupuestos: [{ id: 'l', categoria: 'Café', montoMensual: 40000 }] });
     expect(md.aviso(m('fijos', { nombre: 'internet' }), s, como())).toMatchObject({ guardar: 'Crear otro' });

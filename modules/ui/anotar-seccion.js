@@ -116,7 +116,7 @@ export function desdeElLugar(a, { texto, lugar, releer }) {
 /** Cada tipo, después de "Esto parece". */
 export const UNO = {
   gasto: 'un gasto', ingreso: 'un ingreso', 'ingreso-fijo': 'un ingreso', fijos: 'un pago fijo', 'pago-fijo': 'un pago fijo', deudas: 'una deuda', abono: 'un abono', presto: 'un préstamo', 'me-pagaron': 'un pago que te hicieron',
-  presupuesto: 'un límite', fondo: 'dinero para tu fondo', transferir: 'una transferencia', metas: 'una meta', apartados: 'una reserva', inversion: 'una inversión',
+  presupuesto: 'un límite', fondo: 'dinero para tu fondo', 'fondo-sacar': 'dinero que sacas de tu fondo', transferir: 'una transferencia', metas: 'una meta', apartados: 'una reserva', inversion: 'una inversión',
 };
 
 /**
@@ -131,7 +131,7 @@ export function htmlEsOtraCosa(a, lugar) {
   return `
   <section class="ano-parece" data-parte="${donde.id}">
     <span class="parte-icono" aria-hidden="true">${icon(TIPOS[a.tipo].icono ?? donde.icono)}</span>
-    <div><h3>Esto parece ${UNO[a.personaId ? 'me-pagaron' : a.tipo]}</h3><p>Se guarda en ${queda}. Tú sigues en ${parte(lugar).nombre}.</p>
+    <div><h3>Esto parece ${UNO[a.personaId ? 'me-pagaron' : a.tipo]}</h3><p>${a.tipo === 'fondo-sacar' ? 'Tus cuentas no cambian' : `Se guarda en ${queda}`}. Tú sigues en ${parte(lugar).nombre}.</p>
       <button type="button" class="ano-enlace ano-enlace--izquierda" data-action="anotar-no-es">No, es ${s.no}</button></div>
   </section>`;
 }
