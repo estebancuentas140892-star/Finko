@@ -174,25 +174,21 @@ export function marcaEnCategoriaAgenda(id, categoria) {
 
 /** El rótulo de cada grupo de marcas, por su etiqueta (ADR 185 D6). */
 export const GRUPO_DE_MARCAS = Object.freeze({
-  streaming: 'Series y películas',
+  streaming: 'Series, películas y fútbol',
   musica:    'Música',
-  telefonia: 'Operadores',
-  tv:        'Televisión',
-  internet:  'Internet satelital',
-  movil:     'Operadores virtuales',
   ia:        'Inteligencia artificial',
   nube:      'Nube',
   software:  'Programas',
   gaming:    'Videojuegos',
   educacion: 'Aprender',
-  domicilios: 'Domicilios',
+  domicilios: 'Domicilios y viajes',
 });
 
 /** Las marcas de una etiqueta, con su rótulo. */
 export const grupoDeMarcas = tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: hijosDeCategoria(MARCAS, tag) });
 
-/** Las que se ofrecen en un solo grupo: en el hogar, el operador, la televisión y el internet satelital. */
-const _EN_UN_GRUPO = { 'Internet y TV': 'Internet y TV del hogar' };
+/** Las que se ofrecen en un solo grupo: un operador sale en los dos que presta. */
+const _EN_UN_GRUPO = { 'Internet y TV': 'Internet y TV del hogar', Celular: 'Celular' };
 
 /**
  * Las marcas que ofrece una categoría de gasto fijo, por grupos. Una marca con

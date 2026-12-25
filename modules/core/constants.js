@@ -458,8 +458,8 @@ export const MARCAS = [
   { id: 'movistar',     nombre: 'Movistar',      aliases: ['movistar', 'mobistar', 'moviestar'],                              categorias: ['telefonia'], color: '#019DF4', texto: '#ffffff', iniciales: 'M',  simbolo: 'b-movistar' },
   { id: 'tigo',         nombre: 'Tigo',          aliases: ['tigo'],                                  categorias: ['telefonia'], color: '#27348b', texto: '#ffffff', iniciales: 'TG', simbolo: 'b-tigo' },
   // Transporte y domicilios
-  { id: 'uber',         nombre: 'Uber',          aliases: ['uber'],                                  categorias: ['transporte'], color: '#000000', texto: '#ffffff', iniciales: 'U',  simbolo: 'b-uber' },
   { id: 'rappi',        nombre: 'Rappi',         aliases: ['rappi', 'rappipro', 'rappy'],                     categorias: ['domicilios'], color: '#f04e46', texto: '#ffffff', iniciales: 'R',  simbolo: 'b-rappi' },
+  { id: 'uber',         nombre: 'Uber',          aliases: ['uber'],                                  categorias: ['transporte', 'domicilios'], color: '#000000', texto: '#ffffff', iniciales: 'U',  simbolo: 'b-uber' },
   // Gaming y educación
   { id: 'playstation',  nombre: 'PlayStation',   aliases: ['playstation', 'play station', 'ps plus', 'playstation plus', 'pleiestation', 'psn'], categorias: ['gaming'],   color: '#0070D1', texto: '#ffffff', iniciales: 'PS', simbolo: 'b-playstation' },
   { id: 'xbox',         nombre: 'Xbox',          aliases: ['xbox', 'game pass', 'gamepass', 'x box'],         categorias: ['gaming'],    color: '#0f7c10', texto: '#ffffff', iniciales: 'XB', simbolo: 'b-xbox' },

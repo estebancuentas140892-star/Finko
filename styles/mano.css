@@ -154,7 +154,7 @@
   /* Las tarjetas de los grupos forman una sola figura. */
   .cuadros { display: flex; flex-direction: column; gap: 4px; }
   .cuadros__par { display: flex; flex-wrap: wrap; gap: 4px; }
-  .cuadros__par > .cuadro { flex: 1 1 0; min-width: min-content; }
+  .cuadros__par > .cuadro { display: flex; flex: 1 1 0; flex-direction: column; justify-content: space-between; min-width: min-content; }
   .cuadro { padding: 12px 8px 8px; border-radius: 6px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .cuadros > :first-child { border-top-left-radius: 24px; border-top-right-radius: 24px; }
   .cuadros > :last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
