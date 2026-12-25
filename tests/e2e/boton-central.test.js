@@ -254,7 +254,7 @@ for (const ancho of [320, 360, 430]) {
   });
 }
 
-// ── LA BARRA DE ABAJO (ADR 305) ──────────────────────────────────
+// ── LA BARRA DE ABAJO (ADR 307) ──────────────────────────────────
 
 test('la barra va de borde a borde y solo Principiante lee "Registrar"', async ({ page }) => {
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
@@ -267,5 +267,23 @@ test('la barra va de borde a borde y solo Principiante lee "Registrar"', async (
     const mas = await page.locator('#sidebar .nav-item__fab').boundingBox();
     expect(mas.y, 'el + no sobresale').toBeGreaterThan(barra.y);
     await expect(page.locator('#sidebar .nav-item--bloque-activo, #sidebar .nav-item.active').first()).toHaveCSS('color', 'rgb(243, 192, 60)');
+  }
+});
+
+test('la marca se para sobre la ventana abierta, con su ícono en dorado', async ({ page }) => {
+  await abrirEn(page, 'gast');
+  await page.click('#modal-anotar [data-action="modal-close"]');
+  for (const [hash, dueno] of [['dash', 'dash'], ['deudas', 'gast'], ['metas', 'ahorro'], ['agenda', 'mas']]) {
+    await page.evaluate((h) => { location.hash = `#${h}`; }, hash);
+    await expect(page.locator(`#sec-${{ deudas: 'compromisos' }[hash] ?? hash}`)).toHaveClass(/active/);
+    await expect.poll(() => page.evaluate((d) => {
+      const fila = document.querySelector('#sidebar [role="group"]');
+      const marca = getComputedStyle(fila, '::after');
+      const centro = fila.getBoundingClientRect().left + new DOMMatrix(marca.transform).m41 + parseFloat(marca.width) / 2;
+      const enlace = [...document.querySelectorAll(`#sidebar [data-section="${d}"]`)].find(e => e.checkVisibility()).getBoundingClientRect();
+      return marca.opacity === '1' && Math.abs(centro - (enlace.left + enlace.width / 2)) < 1;
+    }, dueno), hash).toBe(true);
+    const metal = await page.evaluate(() => [...document.querySelectorAll('#sidebar .nav-item__icon')].filter(e => e.checkVisibility()).map(e => [e.closest('.nav-item').dataset.section, getComputedStyle(e).stroke.includes('barra-oro'), [...e.children].filter(u => getComputedStyle(u).display !== 'none').map(u => u.getAttribute('href')).join()]));
+    expect(metal, hash).toEqual([['dash', 'inicio'], ['gast', 'gastos'], ['ahorro', 'ahorro'], ['mas', 'mas']].map(([sec, dibujo]) => [sec, sec === dueno, `#i-barra-${dibujo}`]));
   }
 });

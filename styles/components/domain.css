@@ -4801,7 +4801,7 @@ button.chip--gastos.chip--active {
   #proposito-gast { display: none; }
   .gastos-empty--primera {
     /* El halo rodea el +: su tamaño y su altura salen de aspecto.css. */
-    --gastos-guia-boton: calc(var(--fk-zona-abajo) + var(--barra-mas-abajo));
+    --gastos-guia-boton: calc(var(--barra-pie) + var(--barra-mas-abajo));
     padding: var(--fk-space-8) 0 0;
     border: 0;
     background: none;
@@ -4821,7 +4821,7 @@ button.chip--gastos.chip--active {
     left: 50%;
     z-index: calc(var(--fk-z-sidebar) + 1);
     pointer-events: none;
-    color: var(--fk-barra-mas);
+    color: var(--fk-barra-aqui);
   }
   /* El halo late alrededor del círculo del botón central. */
   .gastos-empty__guia--halo {

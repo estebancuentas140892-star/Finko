@@ -157,6 +157,8 @@
     transform: scale(1.1);
   }
 }
+/* El dibujo de la barra del teléfono (ADR 307): lo enciende aspecto.css. */
+.nav-item__trazo { display: none; }
 /* Ícono SVG de navegación (Parte 3C). 24px es el estándar de navegación
    de Material 3 y Apple HIG: la ruta de orientación principal, legible
    de un vistazo en sidebar y bottom-nav móvil. El tamaño viaja por

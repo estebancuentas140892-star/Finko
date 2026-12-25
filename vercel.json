@@ -4,6 +4,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
+      "claude/project-thread-lug3ai": true,
       "**": false
     }
   },
