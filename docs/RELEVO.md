@@ -49,11 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### La salud de tu dinero, al empezar el mes (BUG-044, ADR 303) (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 137. Última subida: 2026-12-24, 6:50 p. m.
-- **Ya funciona:** completo, probado en los tres niveles y con todas las pruebas en verde. Lleva el SW v1079.
-- **Se espera:** que Esteban diga si se publica. Al unirlo se borra este bloque.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
