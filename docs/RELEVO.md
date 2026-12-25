@@ -49,11 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### El retiro del cajero llega a Efectivo (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 138, cuenta de Esteban. Última subida: 2026-12-24, 7:55 p. m.
-- **Qué es:** el BUG-051. **Ya funciona** y está probado en los tres niveles: por frase y por mensaje del banco.
-- **Se espera:** que el usuario lo publique. Al unir: esta es la v1080 del SW; el PR 134 también la espera y le toca la siguiente.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
