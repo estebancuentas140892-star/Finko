@@ -3,7 +3,7 @@
 > **Para qué sirve este archivo:** es la lista de lo que hoy dice la app y lo que diría, según la regla de [DISENO](../DISENO.md), sección 3. Se revisó toda la app el 2026-12-25 (SW v1088).
 > **Estado: propuesta.** El usuario no la ha confirmado y en la app no se ha cambiado nada. Al publicarla, se borra este archivo.
 
-**La regla:** Finko anota y guía. Cada frase dice qué hacer o qué significa el número. Lo que hizo la persona o su banco sí se dice así.
+**La regla:** Finko anota y guía. Cada frase explica de dónde sale el número o qué hacer, para que la persona sepa cuánto tiene de verdad disponible. Lo que hizo la persona o su banco sí se dice así.
 
 ---
 
@@ -11,16 +11,16 @@
 
 | Dónde | Hoy | Propuesta | Archivo |
 |---|---|---|---|
-| Inicio, un pago que viene, en Principiante | "Ya está descontado de lo que puedes gastar." | "Deja este dinero listo para ese día" | `ui/por-resolver.js:94` |
+| Inicio, un pago que viene, en Principiante | "Ya está descontado de lo que puedes gastar." | "Deja este dinero listo para ese día." | `ui/por-resolver.js:94` |
 | Fijos, Deudas y Calendario: el botón que confirma | "Pagar $410.000", "Pagar los 2" | "Ya lo pagué", "Ya los pagué" | `infra/cuenta-helper.js` (`_botonPagarCuenta`), `compromisos/views/lote.js`, `lista.js`, `dashboard.js`, `agenda/telefono.js`, `agenda/view.js` |
 | La hoja de ese botón | "¿Desde qué cuenta pagas?", "Total a pagar" | "¿De qué cuenta lo pagaste?", "Pagaste en total" | `infra/cuenta-helper.js`, `compromisos/views/lote.js` |
 | Deudas: abrir y guardar un abono | "Abonar $200.000" | "Anotar abono" y, al final, "Guardar abono", como en el + | `compromisos/views/detalle.js:448`, `lista.js`, `formularios.js` |
 | Mis cuentas, mover entre cuentas | "Transferir $200.000", "Retirar $200.000" | "Guardar transferencia", "Guardar retiro" | `tesoreria/acciones/transferencias.js` (`_actualizarBotonTransferir`) |
-| El 4x1000 | "Se descontarán $800 de 4x1000" | "Tu banco te cobra $800 de 4x1000" | `tesoreria/acciones/transferencias.js:121` |
+| El 4x1000 | "Se descontarán $800 de 4x1000" | "Tu banco te cobra $800 de 4x1000, además de los $200.000." | `tesoreria/acciones/transferencias.js:121` |
 | Un fijo o una deuda que cobra el banco | "Activar pago automático", "Pago automático desde Nequi" | "El banco lo descuenta solo", como ya dice Fijos en el + | `infra/cuenta-helper.js:162`, `agenda/telefono.js:248`, `compromisos/views/detalle.js` |
-| La hoja de lo que el banco ya cobró | "Movimientos automáticos", "Total a mover", "Confirmar 2 movimientos" | "Lo que tu banco cobra o recibe solo", "Suman $135.000", "Sí, ya pasaron" | `index.html:1816`, `agenda/index.js`, `agenda/view.js` |
-| Un préstamo o una inversión | "Se descontará de esa cuenta", "Finko se la descuenta" | "Lo anotamos como salida de esa cuenta" | `personales/view.js:500` y `587`, `inversiones/view.js:601` y `768` |
-| Repartir el ingreso, al terminar | "Movido a otras cuentas" | "Para pasar a otras cuentas" y, debajo, "Hazlo en la app de tu banco" | `tesoreria/views/distribucion.js:340` |
+| La hoja de lo que el banco ya cobró | "Movimientos automáticos", "Total a mover", "Confirmar 2 movimientos" | "Lo que tu banco cobra o recibe solo", "Suman $135.000", "Sí, ya pasaron". Arriba: "Marca los que ya viste en tu banco." | `index.html:1816`, `agenda/index.js`, `agenda/view.js` |
+| Un préstamo o una inversión | "Se descontará de esa cuenta", "Finko se la descuenta" | "En Finko esa cuenta baja, porque ya entregaste ese dinero. Cuando te paguen, vuelve a subir." En una inversión: "porque ya lo invertiste." | `personales/view.js:500` y `587`, `inversiones/view.js:601` y `768` |
+| Repartir el ingreso, al terminar | "Movido a otras cuentas" | "Para pasar a otras cuentas" y, debajo, "Hazlo en la app de tu banco: Finko solo lo anota." | `tesoreria/views/distribucion.js:340` |
 
 **Solo lo oye quien usa el lector de pantalla,** y cambia igual:
 

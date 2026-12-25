@@ -39,7 +39,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan como afuera. Lo que se anota una vez se refleja donde corresponde.
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
-- **Nunca parece que movió dinero.** Finko anota y guía: no paga, descuenta ni transfiere. Cada frase dice qué hacer ("Deja $45.000 para tus pagos") o qué significa el número ("Contando tu fondo"), nunca "Ya descontamos tus pagos". Lo de la persona o su banco sí: "Pagaste la cuota".
+- **Nunca parece que movió dinero.** Finko anota y guía: no paga, descuenta ni transfiere. Cada frase explica de dónde sale el número ("Es lo que te queda al descontar tus pagos") o qué hacer, nunca "Ya descontamos tus pagos". Lo de la persona o su banco sí: "Pagaste la cuota".
 - **No promete avisos.** Se escribe "Lo verás en Inicio", nunca "te avisamos": quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer,** y siempre se ve qué pasó.
 - **Una sola cuenta del dinero** ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)): *en total* es lo de las cuentas, con el fondo; *puedes gastar*, ese total menos el fondo y los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). En Inicio va en grande lo que puede gastar o le falta; el total, en la primera casilla (sin programar). Lo que va a reservas, metas e inversiones ya salió de la cuenta.
