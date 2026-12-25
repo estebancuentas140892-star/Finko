@@ -20,7 +20,7 @@ Hazlo en las ventanas que ya existen (Inicio, Registrar, Día a día, Fijos y De
 - Aparece en "¿Con qué pagaste?" en todas partes: Día a día, Fijos, la factura, el mensaje del banco y el apunte rápido de Inicio.
 - Al pagar con ella, el gasto cuenta en su categoría, tus cuentas no bajan y lo que debes sube solo.
 - Pagar la tarjeta baja la cuenta y lo que debes. Las compras no se cuentan otra vez como gasto.
-- El cupo nunca se suma a tu dinero disponible.
+- El cupo nunca se suma a lo que tienes en total.
 
 2. QUÍTALA DE "AGREGAR UNA DEUDA"
 - En "¿A quién le debes?" queda: Banco, Almacén o tienda, Otra, y A una persona. Sale "Tarjeta de crédito" en el + de Deudas, en "Agregar" y en el sistema de Registrar.

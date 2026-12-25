@@ -52,7 +52,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 9:00 a. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Va en Fijos.
-- **Se espera:** que Claude Design termine Fijos, y que Esteban confirme la barra en su celular: ahí se le pasa el 1h.
+- **Se espera:** que Claude Design termine Fijos, y que Esteban confirme la barra y el encabezado en su celular: ahí se le pasa el 1h.
 - **Siguiente paso:** cuando Claude Design termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). Con lo que salga se completa el punto 1 de Deudas.
 - **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
 
@@ -69,8 +69,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | va por partes | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b a 1e | Primera impresión (1), Inicio (2), Registrar (3), Día a día (4) y el teclado que hace cuentas | aprobado | [1b](relevo/despues-de-inicio.md), [1c](relevo/una-sola-pagina.md), [1d](relevo/registrar.md) y [1e](relevo/dia-a-dia.md) |
 | 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | pedido | [`fijos.md`](relevo/fijos.md) |
-| 1g | La parte de arriba de Inicio (2), en verde noche | dibujado, por revisar | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
-| 1h | La barra de abajo, "Moneda dorada" | espera la copia de prueba y el 1f | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
+| 1g | La parte de arriba de Inicio (2), en verde noche | dibujado; lo cambia el 1h | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
+| 1h | La barra de abajo y la parte de arriba de Inicio (2) | espera la copia de prueba y el 1f | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
 | 1i | Deudas (6), con lo fiado y el almacén | escrito, después del 1f y el 1h | [`deudas.md`](relevo/deudas.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
@@ -86,9 +86,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, la parte de arriba de Inicio quedó aprobada en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), con los bancos con su color y "Otro lugar". El lienzo la copia, no al revés.
+- **2026-12-25, la parte de arriba de Inicio** hace juego con la barra: "Tienes en total" en grande, "Puedes gastar" en una casilla dorada y los bancos debajo, igual en los tres niveles ([cómo es](relevo/barra-de-abajo.md)). Boceto aprobado. Cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), que conserva los logos con su color y "Otro lugar".
 - **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde, con el + como moneda y la ventana actual en dorado. Boceto aprobado tal cual. Reemplaza a la de la app ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)) y se arma en el PR 145 (ADR 307).
-- **2026-12-25, se revisa todo al límite:** un nombre larguísimo pegado, un valor exagerado junto al ojo, una lista vacía o enorme ([la regla](contexto/telefonos.md)). Ya en la app ([ADR 306](DECISIONS/306-los-casos-al-limite.md)).
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Un boceto espera su ventana.
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. En las casillas, el ícono no se mueve: con cuatro, Hablar, Foto, Archivo y Mensaje; con tres, "Foto o PDF".
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.

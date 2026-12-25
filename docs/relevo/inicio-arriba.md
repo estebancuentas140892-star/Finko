@@ -1,11 +1,10 @@
 # Mensaje a Claude Design: la parte de arriba de Inicio
 
-> Revisado: 2026-12-25. **Estado: pegado y dibujado. Falta revisarlo completo,** con los tamaños y los "Tócalo", cuando Claude Design termine Fijos. Es un cambio dentro de la ventana 2, Inicio, que ya estaba aprobada.
+> Revisado: 2026-12-25. **Estado: pegado y dibujado, pero ya no se revisa:** el usuario cambió esta parte el mismo día, y la nueva va en [`barra-de-abajo.md`](barra-de-abajo.md). Se borra cuando esa se pegue. Es un cambio dentro de la ventana 2, Inicio, que ya estaba aprobada.
 > **Se pega con** la imagen `inicio-arriba` ([`inicio-arriba.jpg`](estilo/inicio-arriba.jpg)).
 > **Ya aprobado por el usuario** (2026-12-25), que lo vio en la copia de prueba: el verde noche, el saludo junto al logo, el ojo al lado de la cifra, y Bancos, Efectivo y el fondo en una sola figura, en vez de "Dónde está tu dinero". Ya está en la app ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)).
 > **De dónde salen las medidas y los casos:** de esa rama, probada en los tres niveles, en claro y en oscuro, a 320, 360, 393 y 430 px y con la letra al 130 %. Ahí Efectivo lleva un billete en su ficha; el lienzo y el resto de la app llevan la moneda, y así va en la imagen.
 > **Lo que deja de verse en Inicio:** "Libre" y su barra. La cuenta sigue igual por dentro, y sale al pagar con el fondo y en Fijos.
-> **No incluye** la barra de abajo, que va aparte: [`barra-de-abajo.md`](barra-de-abajo.md).
 
 ```
 Un cambio en la ventana 2, Inicio, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp

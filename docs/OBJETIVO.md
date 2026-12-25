@@ -74,7 +74,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 | Antes | Hoy manda |
 |---|---|
-| "Puedes gastar $0" en grande | "Tu dinero disponible" ([270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)) |
+| "Puedes gastar $0", o "disponible" con pagos por hacer | "Tienes en total" y, aparte, [cuánto puede gastar](relevo/barra-de-abajo.md) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | En Inicio, "Libre" con su barra, "Dónde está tu dinero" abajo y hojas claras sobre el verde | Todo junto a la cifra, sobre verde noche liso ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
 | Barra de abajo blanca y flotante | Pegada al borde del teléfono, en [verde noche](relevo/barra-de-abajo.md) |
