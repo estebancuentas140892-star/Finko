@@ -321,9 +321,9 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     expect(despues.y).toBe(antes.y);
   });
 
-  test('móvil: el detalle por cuenta expande, respeta la máscara y no persiste (IN.8c, ADR 034 D4)', async ({ page }) => {
-    // IN.9c (ADR 057 D3) acota el acordeón a móvil: desde 1024px el detalle
-    // vive en su columna propia y el pill no se pinta. El ancho se declara.
+  test('móvil: Bancos y Efectivo van en la portada, llevan a Mis cuentas y el ojo los tapa (ADR 304)', async ({ page }) => {
+    // IN.9c (ADR 057 D3): desde 1024px las cuentas viven en su columna. El
+    // ancho se declara.
     await page.setViewportSize({ width: 390, height: 844 });
     await sembrarSiVacio(page, {
       version: 1,
@@ -334,7 +334,6 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
         { id: 'c2', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 350000, activa: true },
       ],
       ingresos: [],
-      // Con dos gastos ya pasó la llegada (ADR 271 D5) y se ve dónde está el dinero.
       gastos: ['g1', 'g2'].map(id => ({ id, categoria: 'Mercado', monto: 10_000, fecha: '2026-01-05', cuentaId: 'c1' })),
       compromisos: [],
       metas: [],
@@ -342,40 +341,32 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await page.goto('/');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
-    // Colapsado por defecto: la ficha parte el saldo en Bancos y Efectivo
-    // (INI.6a, ADR 181 D1) y el conteo de escritorio se calla en el teléfono.
-    await expect(page.locator('#saldo-detalle')).toBeHidden();
-    await expect(page.locator('#saldo-bancos')).toHaveText('$1.450.000');
-    await expect(page.locator('#saldo-efectivo')).toHaveText('$350.000');
-    await expect(page.locator('#saldo-detalle-fichas .bank-avatar')).toHaveCount(1);
+    // El dinero partido en dos (INI.6a, ADR 181 D1): el único banco dice su
+    // nombre, y el conteo de escritorio se calla en el teléfono.
+    const partes = page.locator('#saldo-partes .ini-parte');
+    await expect(partes).toHaveCount(2);
+    await expect(partes.nth(0)).toContainText('Bancolombia');
+    await expect(partes.nth(0).locator('b')).toHaveText('$1.450.000');
+    await expect(partes.nth(0).locator('.bank-avatar')).toHaveCount(1);
+    await expect(partes.nth(1)).toContainText('Efectivo');
+    await expect(partes.nth(1).locator('b')).toHaveText('$350.000');
     await expect(page.locator('#saldo-desc')).toBeHidden();
 
-    // Expandir (INI.7a, ADR 184 D1): cada ficha abre su grupo, una fila por
-    // cuenta con su saldo, y la salida a Mis cuentas.
-    await page.click('#saldo-lado-efectivo');
-    await expect(page.locator('#saldo-detalle .hero-inicio__grupo')).toHaveText(['En efectivo']);
-    await expect(page.locator('#saldo-detalle')).toContainText('$350.000');
-    await page.click('#saldo-lado-bancos');
-    await expect(page.locator('#saldo-detalle .hero-inicio__grupo')).toHaveText(['En bancos · 1 cuenta']);
-    await expect(page.locator('#saldo-detalle .hero-inicio__cuenta')).toHaveCount(1);
-    await expect(page.locator('#saldo-detalle')).toContainText('Bancolombia');
-    await expect(page.locator('#saldo-detalle')).toContainText('$1.450.000');
-    await expect(page.locator('#saldo-detalle-caja .hero-inicio__ir-cuentas')).toHaveAttribute('href', '#tesoreria');
-
-    // El ojo enmascara total Y detalle juntos (extensión IN.2). En el
-    // teléfono vive en el encabezado, junto a la lupa (ADR 106 D3).
-    await page.click('.perfil-inicio__ojo');
+    // Un solo ojo, al lado de la cifra: tapa el total y las partes, y así
+    // sigue al volver a abrir.
+    await page.click('#saldo-ojo');
     await expect(page.locator('#saldo-total')).toHaveText('$••••••');
-    await expect(page.locator('#saldo-detalle')).not.toContainText('1.450.000');
-    await page.click('.perfil-inicio__ojo');
-    await expect(page.locator('#saldo-detalle')).toContainText('$1.450.000');
-
-    // Estado solo de UI: tras recargar vuelve colapsado (no se persiste).
+    await expect(partes.locator('b')).toHaveText(['••••', '••••']);
+    await expect(page.locator('#sec-dash')).not.toContainText('1.450.000');
     await page.waitForTimeout(400);
     await page.reload();
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-    await expect(page.locator('#saldo-detalle')).toBeHidden();
-    await expect(page.locator('#saldo-lado-bancos')).toHaveAttribute('aria-expanded', 'false');
+    await expect(partes.locator('b')).toHaveText(['••••', '••••']);
+    await page.click('#saldo-ojo');
+    await expect(partes.nth(0).locator('b')).toHaveText('$1.450.000');
+
+    await partes.nth(0).click();
+    await page.waitForSelector('#sec-tesoreria.active');
   });
 
   test('escritorio: el detalle por cuenta es columna propia y el mismo ojo la cubre (IN.9c, ADR 057 D3)', async ({ page }) => {
@@ -414,9 +405,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(panel).toContainText('Bancolombia');
     await expect(panel).toContainText('$1.450.000');
 
-    // El acordeón no existe acá, y el conteo del hero convive con la columna.
-    await expect(page.locator('#saldo-fichas')).toBeHidden();
-    await expect(page.locator('#saldo-detalle')).toBeHidden();
+    // Las fichas del teléfono no salen acá, y el conteo del hero convive con la columna.
+    await expect(page.locator('#saldo-partes')).toBeHidden();
     await expect(page.locator('#saldo-desc')).toHaveText('efectivo + 1 cuenta bancaria');
 
     // DSK.1b (ADR 070 D6): hero y columna dejan de ser dos celdas y pasan a
@@ -487,7 +477,7 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(panel).toContainText('$1.450.000');
   });
 
-  test('móvil: la banda de escritorio no existe, el saldo va suelto sobre el fondo y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 270 D7)', async ({ page }) => {
+  test('móvil: la banda de escritorio no existe, el saldo va suelto sobre el fondo y el ojo va al lado de la cifra (DSK.1b, ADR 070 D6, ADR 270 D7, ADR 304)', async ({ page }) => {
     // Contracara del test anterior: bajo 1024px `.banda-inicio` es la portada
     // (ADR 285), sin las dos columnas ni la caja del computador.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -526,22 +516,22 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     expect(hero.decor).toBe('none');
     expect(hero.fondo).toBe('none');
 
-    // El ojo no se movió del DOM: sigue siendo hermano de la etiqueta, no un
-    // hijo suyo. En el teléfono se calla y manda el del encabezado, junto a
-    // la lupa (ADR 106 D3): un solo lugar para el ojo en toda la app.
-    const ojoEsHijoDelLabel = await page.locator('#saldo-ojo')
-      .evaluate(el => el.parentElement.id === 'hero-saldo-label');
-    expect(ojoEsHijoDelLabel).toBe(false);
-    await expect(page.locator('#saldo-ojo')).toBeHidden();
-    await expect(page.locator('.perfil-inicio__ojo')).toBeVisible();
+    // ADR 304: un solo ojo, al lado de la cifra que tapa y a su altura. El
+    // encabezado se queda con la lupa.
+    await expect(page.locator('#sec-dash [data-action="saldo-visibilidad"]')).toHaveCount(1);
+    // Los dos a la vez: medidos por separado, la letra que termina de cargar los corre.
+    const [ojo, cifra] = await page.evaluate(() => ['saldo-ojo', 'saldo-total'].map(id => document.getElementById(id).getBoundingClientRect().toJSON()));
+    expect(ojo.x).toBeGreaterThanOrEqual(cifra.x + cifra.width);
+    expect(ojo.x - (cifra.x + cifra.width)).toBeLessThan(20);
+    expect(Math.abs((ojo.y + ojo.height / 2) - (cifra.y + cifra.height / 2))).toBeLessThan(12);
+    expect(Math.min(ojo.width, ojo.height)).toBeGreaterThanOrEqual(44);
     const altoLabel = await page.locator('#hero-saldo-label')
       .evaluate(el => Math.round(el.getBoundingClientRect().height));
     expect(altoLabel).toBeLessThan(32);
 
-    // Y la columna de escritorio sigue sin existir acá: el detalle es el
-    // acordeón de siempre.
+    // Y la columna de escritorio sigue sin existir acá.
     await expect(page.locator('#panel-cuentas-detalle')).toBeHidden();
-    await expect(page.locator('#saldo-fichas')).toBeVisible();
+    await expect(page.locator('#saldo-partes')).toBeVisible();
   });
 
   test('Pendientes del mes en móvil: lo vencido y lo de hoy viven en los pagos del mes (IN.8e, ADR 270 D3)', async ({ page }) => {
@@ -6284,7 +6274,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
 
     const orden = await page.evaluate(() => {
       const wrap = document.querySelector('.atencion-hoy__avisos');
-      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-donde, #panel-avisos';
+      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-avisos';
       return {
         avisosEsContents: getComputedStyle(wrap).display === 'contents',
         secuencia: [...document.querySelectorAll(sel)].map(c => c.id),
@@ -6292,7 +6282,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
     });
     expect(orden.avisosEsContents).toBe(true);
     expect(orden.secuencia).toEqual([
-      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-donde',
+      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos',
     ]);
   });
 });

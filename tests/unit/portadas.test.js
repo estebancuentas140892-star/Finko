@@ -59,6 +59,13 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const fondo of fondos) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(4.5);
   });
 
+  // ADR 304: la luz de arriba es lo más claro de Inicio, y ahí van el saludo,
+  // el ojo y las fichas de Bancos y Efectivo.
+  it('lo que va sobre la luz de Inicio se lee, también en su ficha', () => {
+    const luzDeInicio = rgb(t['portada-inicio-luz']);
+    for (const fondo of [luzDeInicio, velo(t['portada-boton'], luzDeInicio)]) expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each([
     ['el botón principal', 'pz-boton-tinta', 'pz-boton'],
     ['un botón de apoyo', 'pz-tinta', 'pz-suave'],

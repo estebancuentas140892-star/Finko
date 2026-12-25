@@ -399,11 +399,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 28, activo: true }],
     }));
     await page.goto('/#dash');
-    // ADR 270 D1: el nombre va con la cifra ("Hola, María. Tu dinero...") y, si
-    // es largo, solo el primero.
-    const nombre = page.locator('#hero-saldo-label');
+    // ADR 304: el nombre va en el saludo, junto al logo, y si es largo, solo
+    // el primero.
+    const nombre = page.locator('#saludo-inicio');
     await expect(nombre).toBeVisible({ timeout: 10_000 });
-    await expect(nombre).toHaveText('Hola, María. Tu dinero disponible');
+    await expect(nombre).toHaveText('María');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Tu dinero disponible');
     // TEL.1a (ADR 199 D2, supera el ADR 126 D1): el nombre va entero y, si no
     // cabe, baja de línea; ninguna palabra se parte ni se corta con puntos.
     expect(await nombre.evaluate(el => getComputedStyle(el).textOverflow)).not.toBe('ellipsis');

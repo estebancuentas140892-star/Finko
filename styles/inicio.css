@@ -90,7 +90,7 @@
     background: none;
     color: inherit;
     font-family: var(--fk-font-display);
-    font-size: 1.0625rem;
+    font-size: min(1.0625rem, 18px); /* dos letras anchas caben en el círculo */
     font-weight: var(--fk-font-extrabold);
   }
   #sec-dash .perfil-inicio__avatar-disco .icon { color: inherit; }
@@ -363,34 +363,9 @@
   .ini-campo { display: flex; flex-direction: column; gap: 6px; font-weight: var(--fk-font-semibold); }
   .ini-campo .input { min-height: 56px; font-size: 1.0625rem; }
 
-  /* ── 7. DÓNDE ESTÁ TU DINERO ──────────────────────────────── */
-  #panel-donde:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
-  .hero-inicio__fichas-banda:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero-inicio__lado:not([hidden]) {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: 10px;
-    min-height: 60px;
-    padding: 8px 14px;
-    border: 0;
-    border-radius: var(--fk-forma-ficha);
-    background: var(--fk-pz-neutra);
-    box-shadow: var(--fk-pz-sombra);
-    color: var(--fk-text-primary);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .hero-inicio__lado[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--fk-text-primary); }
-  .hero-inicio__lado-textos { display: flex; flex-direction: column; min-width: 0; }
-  .hero-inicio__lado-rotulo { font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
-  .hero-inicio__lado-monto { font-family: var(--fk-font-display); font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hero-inicio__fichas { display: flex; flex: none; }
-  .hero-inicio__fichas:empty { display: none; }
-  .hero-inicio__fichas > .bank-avatar,
-  .hero-inicio__fichas-mas,
-  .hero-inicio__teja-efectivo {
+  /* ── 7. LOS LOGOS DE TUS CUENTAS ───────────────────────────── */
+  .ini-parte__logos > .bank-avatar,
+  .hero-inicio__fichas-mas {
     box-sizing: border-box;
     display: inline-flex;
     flex: none;
@@ -403,23 +378,7 @@
     box-shadow: 0 0 0 2px var(--fk-pz-neutra);
     font-size: 10px;
   }
-  .hero-inicio__fichas > * + * { margin-left: -8px; }
   .hero-inicio__fichas-mas { background: var(--fk-bg-elevated); color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
-  .hero-inicio__teja-efectivo { background: var(--fk-pz-efectivo); color: var(--fk-pz-sobre); }
-  .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
-
-  .hero-inicio__detalle-caja:not([hidden]) { display: block; padding: 6px 0 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
-  .hero-inicio__detalle { margin: 0; padding: 0; border: 0; }
-  .hero-inicio__grupo { margin: 0; padding: 10px 18px 2px; font-size: 0.875rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
-  .hero-inicio__grupo-lista { margin: 0; padding: 0; list-style: none; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 60px; padding: 8px 18px; border: 0; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta > .bank-avatar { flex: none; width: 36px; height: 36px; border-radius: 12px; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-textos { display: flex; flex: 1 1 7.5rem; flex-direction: column; min-width: 0; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-nombre { overflow: visible; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); white-space: normal; overflow-wrap: break-word; color: inherit; }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-tipo { margin: 0; font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
-  .hero-inicio__detalle-caja .hero-inicio__cuenta-saldo { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); white-space: nowrap; color: inherit; }
-  .hero-inicio__ir-cuentas { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 18px; font-size: 1rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); text-decoration: none; }
-  .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
 
   #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { margin: 0; padding: 0; background: none; }
 

@@ -58,14 +58,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
-### Los logos y los bancos, y la parte de arriba de Inicio (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, PR 142 en borrador. Última subida: 2026-12-25, 1:50 a. m.
-- **Qué es:** los logos con el color de su marca, los bancos en grande y "¿En qué otro lugar?"; y en Inicio, el verde noche, el saludo junto al logo, el ojo al lado del número, y Bancos, Efectivo y el fondo en una figura en vez de "Dónde está tu dinero".
-- **Ya funciona:** todo en el teléfono. Lo de Inicio, visto en los tres niveles con los casos extremos.
-- **Se espera:** que el usuario apruebe Inicio en la copia de prueba y que Claude Design termine Día a día.
-- **Siguiente paso:** quitar la rama de `vercel.json` cuando la mire, borrar lo que quedó sin uso (`_pintarLado()` y `alternarDetalleCuentas()`, en `infra/render.js`), actualizar sus pruebas del navegador y escribir su ADR.
-- **Sin probar:** el computador y las pruebas del navegador.
-
 ---
 
 ## 3. Claude Design
@@ -91,8 +83,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, la parte de arriba de Inicio ("G. Noche") se programa sin esperar el dibujo,** como copia de prueba. Falta que la apruebe.
-- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (logos en listas, bancos con su color, "Otro lugar", teclado con cuentas) espera a que su ventana quede dibujada.
+- **2026-12-25, la parte de arriba de Inicio quedó aprobada en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)). El lienzo la copia, no al revés. Con ella salieron los bancos con su color y "Otro lugar".
+- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.

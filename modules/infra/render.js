@@ -40,55 +40,6 @@ const _renders = [];
 let _prevSaldo = null;
 
 /**
- * Detalle por cuenta del hero expandido o no (IN.8c, ADR 034 D4).
- * Estado SOLO de UI en memoria: colapsado en cada apertura de la app,
- * decisión explícita del ADR (no persistir hasta que el uso real lo pida).
- */
-let _detalleCuentasAbierto = false;
-
-/**
- * Qué grupo muestra el detalle abierto (INI.7a, ADR 184 D1): cada ficha de la
- * banda abre el suyo. Sin lado, el primero que tenga cuentas.
- * @type {'bancos'|'efectivo'|null}
- */
-let _ladoAbierto = null;
-
-/**
- * Alterna el detalle por cuenta del hero y re-renderiza el saldo.
- * La invoca la acción `saldo-detalle` (actions.js) con el lado de la ficha
- * tocada: la misma ficha lo cierra; la otra cambia de grupo sin cerrarlo.
- *
- * @param {'bancos'|'efectivo'|null} [lado]
- */
-export function alternarDetalleCuentas(lado = null) {
-  const pedido = lado === 'bancos' || lado === 'efectivo' ? lado : null;
-  const actual = _ladoVisible(repartoBancosEfectivo(S.cuentas));
-  if (_detalleCuentasAbierto && (pedido === null || pedido === actual)) {
-    _detalleCuentasAbierto = false;
-    _ladoAbierto = null;
-  } else {
-    _detalleCuentasAbierto = true;
-    _ladoAbierto = pedido;
-  }
-  updSaldo();
-}
-
-/**
- * Cierra el detalle por cuenta si estaba abierto (INI.3, ADR 153 D2): al
- * navegar, al tocar fuera o con Escape. Así nunca sigue abierto al volver a
- * Inicio. Los listeners viven en `ui/actions.js`, junto a la acción que lo abre.
- *
- * @returns {boolean} true si estaba abierto y se cerró.
- */
-export function cerrarDetalleCuentas() {
-  if (!_detalleCuentasAbierto) return false;
-  _detalleCuentasAbierto = false;
-  _ladoAbierto = null;
-  updSaldo();
-  return true;
-}
-
-/**
  * Registra una función de render de dominio para que `renderAll` la invoque.
  * Cada dominio llama a esto en su `index.js` durante el bootstrap.
  *
@@ -266,21 +217,22 @@ const _logosDeBancos = cuentas => fichasCuentas(cuentas, cuentas.length > FICHAS
  * @returns {string} HTML.
  */
 function _partesDeTuDinero({ bancos, efectivo }, { total, disponible, guardado, aLaMano }, oculto) {
-  const m = n => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  // Los puntos no se leen: el lector oye "Oculto", como en la cifra grande.
+  const cifra = n => (oculto ? `<b aria-hidden="true">${SALDO_MASCARA_CUENTA}</b><span class="sr-only">Oculto</span>` : `<b>${f(n)}</b>`);
   const aparte = total - disponible;
   const delBanco = Math.min(aparte, Math.max(0, bancos.total));
-  const lado = (rotulo, logos, monto) => `<a class="ini-parte" href="#tesoreria">
+  const lado = ([rotulo, logos, monto]) => `<a class="ini-parte" href="#tesoreria">
       <span class="ini-parte__cab"><span>${_esc(rotulo)}</span><span class="ini-parte__logos" aria-hidden="true">${logos}</span></span>
-      <b>${monto}</b>
+      ${cifra(monto)}
     </a>`;
   const lados = [
-    bancos.cuentas.length && [_rotuloDeBancos(bancos.cuentas), _logosDeBancos(bancos.cuentas), m(bancos.total - delBanco)],
-    efectivo.cuentas.length && ['Efectivo', '<span class="hero-inicio__teja-efectivo"><svg class="icon"><use href="#c-billete"/></svg></span>', m(efectivo.total - (aparte - delBanco))],
+    bancos.cuentas.length && [_rotuloDeBancos(bancos.cuentas), _logosDeBancos(bancos.cuentas), bancos.total - delBanco],
+    efectivo.cuentas.length && ['Efectivo', bancoAvatar('Efectivo'), efectivo.total - (aparte - delBanco)],
   ].filter(Boolean);
   const fondo = guardado > 0 && aLaMano
-    ? `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span><b>${m(guardado)}</b></a>` : '';
-  const largas = lados.some(([, , monto]) => monto.length >= _MONTO_LARGO) ? ' ini-partes--largas' : '';
-  return `<div class="ini-partes ${lados.length > 1 ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.map(l => lado(...l)).join('')}${fondo}</div>`;
+    ? `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span>${cifra(guardado)}</a>` : '';
+  const largas = !oculto && lados.some(([, , monto]) => f(monto).length >= _MONTO_LARGO) ? ' ini-partes--largas' : '';
+  return `<div class="ini-partes ${lados.length > 1 ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.map(lado).join('')}${fondo}</div>`;
 }
 
 /** Lo que dice la cifra. El saludo va arriba, junto al logo. */
@@ -332,7 +284,6 @@ export function updSaldo() {
   const primera = enTelefono && !oculto ? primeraCifra(dinero, nivel) : 'disponible';
   // D9: en el teléfono, el fondo que no se puede usar hoy va en su pieza.
   const disponible = enTelefono && dinero ? dinero.disponible : totalCuentas;
-  const aparte = totalCuentas - disponible;
   const cifraGrande = primera === 'gastar' ? dinero.queda : disponible;
 
   const elSaldo = document.getElementById('saldo-total');
@@ -418,45 +369,9 @@ export function updSaldo() {
     cintaValor.textContent = oculto ? SALDO_MASCARA : f(totalCuentas);
   }
 
-  // Detalle por cuenta. En móvil es el acordeón del hero (IN.8c, ADR 034 D4):
-  // a 390px expandir es la única forma de mostrar las cuentas sin sacar al
-  // usuario de la pantalla. Desde 1024px hay una columna libre al lado, así
-  // que el mismo contenido vive ahí y deja de ser un estado (IN.9c, ADR 057
-  // D3, regla R80). Las dos listas se llenan desde el mismo `oculto`: la
-  // máscara del ojo cubre total Y detalle juntos (extensión de IN.2), y el
-  // saldo real de cada cuenta no toca el DOM en ninguna de las dos.
-  const detalle = document.getElementById('saldo-detalle');
-  // INI.6a (ADR 181 D1): el dinero partido en Bancos y Efectivo. Los dos
-  // lados suman el total del hero: cada cuenta cae en uno solo.
-  // INI.7a (ADR 184 D1): cada lado es su propia ficha en la banda y abre su
-  // grupo. Un lado que se quedó sin cuentas no puede seguir abierto.
-  const reparto  = repartoBancosEfectivo(S.cuentas);
-  const enFicha  = !sinCuentas && enTelefono;
-  const lado = _ladoVisible(reparto);
-  const abierto = _detalleCuentasAbierto && enFicha;
-  const banda = document.getElementById('saldo-fichas');
-  if (banda) {
-    banda.hidden = !enFicha;
-    // Lo que hay que ir a sacar está en el banco: la ficha tampoco lo cuenta.
-    _pintarLado('bancos', { ...reparto.bancos, total: Math.max(0, reparto.bancos.total - aparte) }, oculto, enFicha, abierto && lado === 'bancos');
-    _pintarLado('efectivo', reparto.efectivo, oculto, enFicha, abierto && lado === 'efectivo');
-    const fichas = document.getElementById('saldo-detalle-fichas');
-    if (fichas) fichas.innerHTML = enFicha ? fichasCuentas(reparto.bancos.cuentas) : '';
-  }
-  const caja = document.getElementById('saldo-detalle-caja');
-  if (caja) caja.hidden = !abierto;
-  if (detalle) {
-    if (!abierto) {
-      detalle.hidden = true;
-      detalle.innerHTML = '';
-    } else {
-      detalle.hidden = false;
-      detalle.innerHTML = _detalleAgrupado(reparto, oculto, lado);
-    }
-  }
-
-  // Columna propia de escritorio (IN.9c). Vacía su lista al ocultarse por el
-  // mismo motivo que el acordeón: nada de saldos en un DOM que no se ve.
+  // Columna propia de escritorio (IN.9c, ADR 057 D3). Vacía su lista al
+  // ocultarse: nada de saldos en un DOM que no se ve. En el teléfono lo dice
+  // la figura de la portada (`_partesDeTuDinero`).
   const panelCuentas = document.getElementById('panel-cuentas-detalle');
   if (panelCuentas) {
     const visible = !enTelefono && !sinCuentas;
@@ -465,13 +380,8 @@ export function updSaldo() {
     if (lista) lista.innerHTML = visible ? _filasCuentas(cuentasActivas, oculto) : '';
   }
 
-  // "efectivo + N cuentas bancarias": se oculta solo cuando el acordeón está
-  // expandido, que es cuando lo repite. En escritorio el detalle vive al lado
-  // y no ocupa el sitio del conteo, así que los dos conviven.
-  if (desc && !sinCuentas) {
-    desc.hidden = abierto;
-    if (!abierto) desc.textContent = _descCuentas(cuentasActivas);
-  }
+  // "efectivo + N cuentas bancarias": se ve en escritorio.
+  if (desc && !sinCuentas) desc.textContent = _descCuentas(cuentasActivas);
 }
 
 /**
@@ -561,36 +471,17 @@ function _repartoCierreInicio() {
 }
 
 /**
- * Filas del detalle por cuenta: teja del banco + nombre + saldo. Las comparten
- * el acordeón de móvil y la columna de escritorio, así que la máscara de
- * privacidad se decide en un solo sitio (PI4 del informe de Inicio).
+ * Filas de la columna de escritorio: teja del banco + nombre + saldo, con la
+ * máscara de privacidad.
  *
  * @param {import('../core/state.js').Cuenta[]} cuentas - activas.
  * @param {boolean} oculto - `S.config.ocultarSaldo`.
  * @returns {string} HTML de los `<li>`.
  */
-function _filasCuentas(cuentas, oculto, conTipo = false) {
+function _filasCuentas(cuentas, oculto) {
   return cuentas.map(c => {
     const bancoId  = _bancoDeTeja(c);
     const saldoTxt = oculto ? SALDO_MASCARA_CUENTA : f(c.saldo ?? 0);
-    // INI.2a (ADR 152 D2): en el teléfono el nombre lleva debajo su tipo.
-    // INI.3 (ADR 153 D3): y por eso se reduce a la entidad, sin repetirlo.
-    // INI.7a (ADR 184 D1): el efectivo dice qué es, como el tablero.
-    const tipo = conTipo ? (tipoDeCuenta(c) || (esCuentaEfectivo(c) ? 'Lo que llevas encima' : '')) : '';
-    // SIT.1c (ADR 202 D7): en el teléfono, la fila de dato: el saldo flota
-    // arriba a la derecha, el nombre usa todo el ancho desde su segundo
-    // renglón y el tipo va en el suyo.
-    if (conTipo) {
-      return `
-      <li class="hero-inicio__cuenta hero-inicio__cuenta--fila">
-        ${bancoAvatar(bancoId, c.icono)}
-        <span class="hero-inicio__cuenta-textos fila__texto">
-          <span class="fila__der"><span class="hero-inicio__cuenta-saldo fila__cifra">${saldoTxt}</span></span>
-          <span class="hero-inicio__cuenta-nombre fila__nombre">${_esc(nombreCortoCuenta(c))}</span>
-          ${tipo ? `<span class="hero-inicio__cuenta-tipo fila__dato">${_esc(tipo)}</span>` : ''}
-        </span>
-      </li>`;
-    }
     return `
       <li class="hero-inicio__cuenta">
         ${bancoAvatar(bancoId, c.icono)}
@@ -603,88 +494,6 @@ function _filasCuentas(cuentas, oculto, conTipo = false) {
 /** Cuentas viejas sin `banco` pero de efectivo caen a la teja Efectivo. */
 function _bancoDeTeja(c) {
   return c.banco ?? (esCuentaEfectivo(c) ? 'Efectivo' : undefined);
-}
-
-/**
- * El grupo que muestra el detalle (INI.7a, ADR 184 D1): el de la ficha que lo
- * abrió o, sin ficha o si ese lado se quedó sin cuentas, el primero que tenga.
- *
- * @param {ReturnType<typeof repartoBancosEfectivo>} reparto
- * @returns {'bancos'|'efectivo'}
- */
-function _ladoVisible(reparto) {
-  if (_ladoAbierto && reparto[_ladoAbierto].cuentas.length) return _ladoAbierto;
-  return reparto.bancos.cuentas.length ? 'bancos' : 'efectivo';
-}
-
-/**
- * Una ficha de la banda (INI.6a, ADR 181 D1; INI.7a, ADR 184 D1): sin cuentas
- * de ese lado no se pinta; con el ojo puesto, el monto real no toca el DOM.
- * Su nombre accesible dice lo que se ve y lo que hace.
- *
- * @param {'bancos'|'efectivo'} lado
- * @param {{ total: number, cuentas: object[] }} datos
- * @param {boolean} oculto
- * @param {boolean} enFicha - las fichas se ven (hay cuentas y es el teléfono).
- * @param {boolean} abierto - esta ficha tiene su grupo abierto.
- */
-function _pintarLado(lado, { total, cuentas }, oculto, enFicha, abierto) {
-  const ficha = document.getElementById(`saldo-lado-${lado}`);
-  const monto = document.getElementById(`saldo-${lado}`);
-  const visible = enFicha && cuentas.length > 0;
-  const texto = !visible ? '' : oculto ? SALDO_MASCARA_CUENTA : f(total);
-  if (monto) {
-    monto.textContent = texto;
-    // Cifras largas (de diez caracteres para arriba): la ficha baja su letra.
-    monto.classList.toggle('hero-inicio__lado-monto--largo', !oculto && texto.length > 10);
-  }
-  if (!ficha) return;
-  // Con una sola cuenta de ese lado, la ficha dice cuál es ("Nequi").
-  const rotulo = ficha.querySelector('.hero-inicio__lado-rotulo');
-  const unica = lado === 'bancos' && cuentas.length === 1 ? nombreCortoCuenta(cuentas[0]) : '';
-  if (rotulo && lado === 'bancos') rotulo.textContent = unica || 'Bancos';
-  ficha.hidden = !visible;
-  ficha.setAttribute('aria-expanded', String(abierto));
-  ficha.setAttribute('aria-label', _nombreFicha(lado, total, oculto, abierto, unica));
-}
-
-/**
- * Nombre accesible de una ficha: su rótulo con su monto y lo que hace. Con el
- * ojo puesto, el monto se dice oculto.
- *
- * @param {'bancos'|'efectivo'} lado
- * @param {number} total
- * @param {boolean} oculto
- * @param {boolean} abierto
- * @param {string} [unica] el nombre de la única cuenta de ese lado.
- * @returns {string}
- */
-function _nombreFicha(lado, total, oculto, abierto, unica = '') {
-  const monto = oculto ? 'oculto' : f(total);
-  if (lado === 'bancos') {
-    return `${unica || 'Bancos'} ${monto}. ${abierto ? 'Ocultar tus cuentas de banco' : 'Ver tus cuentas de banco'}`;
-  }
-  return `Efectivo ${monto}. ${abierto ? 'Ocultar tu efectivo' : 'Ver tu efectivo'}`;
-}
-
-/**
- * Las cuentas del grupo abierto (INI.7a, ADR 184 D1): "En bancos · N
- * cuentas" o "En efectivo", con sus filas.
- *
- * @param {ReturnType<typeof repartoBancosEfectivo>} reparto
- * @param {boolean} oculto
- * @param {'bancos'|'efectivo'} lado
- * @returns {string} HTML.
- */
-function _detalleAgrupado(reparto, oculto, lado) {
-  const { cuentas } = reparto[lado];
-  const n = cuentas.length;
-  const titulo = lado === 'bancos'
-    ? `En bancos · ${n === 1 ? '1 cuenta' : `${n} cuentas`}`
-    : 'En efectivo';
-  return `
-    <p class="hero-inicio__grupo">${titulo}</p>
-    <ul class="hero-inicio__grupo-lista alternan" role="list">${_filasCuentas(cuentas, oculto, true)}</ul>`;
 }
 
 /** Tejas que caben en la ficha de cuentas antes del "+N". */

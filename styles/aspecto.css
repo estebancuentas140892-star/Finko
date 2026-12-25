@@ -479,7 +479,6 @@
   body:not(.kid) #sec-dash #panel-atencion-hoy:not([hidden]) { gap: 14px; }
   .ini-parte-hoja,
   body:not(.kid) .ini-cuidado,
-  body:not(.kid) #panel-donde:not([hidden]),
   body:not(.kid) #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 6px; }
   body:not(.kid) .ini-cabeza,
   body:not(.kid) #sec-dash .atencion-hoy__cabeza { min-height: 44px; padding: 0 2px 0 6px; }
@@ -519,36 +518,6 @@
   .ini-usado__barra { display: flex; gap: 4px; height: 12px; }
   .ini-usado__barra i { box-sizing: border-box; flex: 1 0 0; min-width: 10px; background: var(--parte-fuerte); }
   .ini-usado__barra .ini-usado__falta { border: 2px dashed var(--parte-fuerte); background: none; }
-
-  /* Dónde está: bancos a un lado y efectivo al otro. */
-  body:not(.kid) .hero-inicio__fichas-banda:not([hidden]) { justify-content: space-between; gap: 4px 12px; padding: 6px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
-  body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: none; gap: 12px; min-height: 56px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-  body:not(.kid) .hero-inicio__lado[aria-expanded="true"] .hero-inicio__lado-rotulo { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); text-decoration: underline; text-underline-offset: 3px; }
-  body:not(.kid) .hero-inicio__lado-rotulo { font-size: 0.9375rem; line-height: 1.25; }
-  body:not(.kid) .hero-inicio__lado-monto { font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
-  body:not(.kid) .hero-inicio__fichas { gap: 4px; }
-  body:not(.kid) .hero-inicio__fichas > * + * { margin-left: 0; }
-  body:not(.kid) .hero-inicio__fichas > .bank-avatar,
-  body:not(.kid) .hero-inicio__fichas-mas,
-  body:not(.kid) .hero-inicio__teja-efectivo { width: 34px; height: 34px; border-radius: 11px; box-shadow: 0 0 0 1px var(--fk-pz-borde); }
-  body:not(.kid) .hero-inicio__fichas:has(> :nth-child(3)) > * { width: 28px; height: 28px; border-radius: 9px; }
-  body:not(.kid) .hero-inicio__fichas-mas { font-size: 0.8125rem; }
-
-  /* Cuando no caben lado a lado, cada uno llena su renglón: el nombre a la
-     izquierda y la cifra a la derecha. Del enlace queda la flecha. */
-  body:not(.kid) #panel-donde { container-type: inline-size; }
-  @container (max-width: 19rem) {
-    body:not(.kid) #panel-donde .ini-cabeza { flex-wrap: nowrap; }
-    body:not(.kid) #panel-donde .ini-enlace { justify-content: flex-end; min-width: 44px; font-size: 0; }
-  }
-  @container (max-width: 16.5rem) {
-    body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
-    body:not(.kid) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
-  }
-  @container (max-width: 21.5rem) {
-    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) > .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
-    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
-  }
 
   /* Tu semana y el regreso: una tarjeta cálida, con Tino en la esquina. */
   body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden]),
@@ -759,6 +728,7 @@
      leería el fondo de la página: con una imagen propia, vacía, lo deja para
      revisión. El contraste real lo mide tests/unit/portadas.test.js. */
   body:not(.kid) #sec-mas > .section__header,
+  body:not(.kid) .perfil-inicio__saludo,
   body:not(.kid) .ini-lugares__saludo,
   body:not(.kid) .pu__saludo,
   body:not(.kid) .pu__volver { background-image: linear-gradient(transparent, transparent); }
