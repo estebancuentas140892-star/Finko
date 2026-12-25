@@ -18,7 +18,7 @@ import { anotarPagadoPorFuera, aplicarPagosCompromisos } from '../../infra/pago-
 import { updSaldo } from '../../infra/render.js';
 import { situacionDelFijo } from '../../infra/vencimientos.js';
 import { hoy } from '../../infra/utils.js';
-import { cambiaElValor, fondoQueUsa, pagosHechos, promedioDePagos } from './logic/fijos-mes.js';
+import { cambiaElValor, fondoQueUsa, pagosHechos, promedioDePagos, situacionDelPago } from './logic/fijos-mes.js';
 import { pausasAlReactivar, pausasConNueva } from './logic/etapas.js';
 import { normalizarCompromiso } from './logic/modelo.js';
 
@@ -57,17 +57,25 @@ export function pagarFijo({ id, monto, cuentaId, fecha = hoy(), adjuntoId = null
   const c = fijoPorId(id);
   const cuenta = _activas().find(x => x.id === cuentaId);
   if (cuentaId && !((Number(cuenta?.saldo) || 0) >= monto)) return { ok: false, falta: monto - (Number(cuenta?.saldo) || 0) };
-  const antes = { monto: c.monto, valorDe: c.valorDe ?? null };
+  const antes = { monto: c.monto, valorDe: c.valorDe ?? null, ...(c.factura ? { factura: c.factura } : {}) };
+  const espera = situacionDelPago(c, S.gastos ?? [], { hoyISO: hoy() }).factura;
+  const foto = adjuntoId ?? espera?.adjuntoId ?? null;
   let gastoId;
   if (cuentaId) {
-    aplicarPagosCompromisos([{ comp: c, fecha, partes: [{ cuentaId, monto }], periodos: veces, adjuntoId }]);
+    aplicarPagosCompromisos([{ comp: c, fecha, partes: [{ cuentaId, monto }], periodos: veces, adjuntoId: foto }]);
     gastoId = S.gastos.at(-1).id;
   } else {
-    gastoId = anotarPagadoPorFuera(c, fecha, { monto, adjuntoId, periodos: veces });
+    gastoId = anotarPagadoPorFuera(c, fecha, { monto, adjuntoId: foto, periodos: veces });
   }
   // ADR 280 D4: sale lo que cobró el banco; la tasa es la de ese día, y el fijo sigue con la suya.
   const cobro = enMoneda ?? _loDeSiempre(c, veces);
   if (cobro) editar('gastos', gastoId, cambioDelCobro(cobro));
+  // La factura que lo esperaba se va con el pago (ADR 312).
+  if (espera) {
+    const { cobro: de, servicios } = espera;
+    if (de) editar('gastos', gastoId, { cobro: de, ...(servicios ? { servicios } : {}) });
+    editar('compromisos', id, { factura: null });
+  }
   if (cambiaElValor(c)) editar('compromisos', id, { monto: promedioDePagos(pagosHechos(c, S.gastos)), valorDe: null });
   else if (valorNuevo) editar('compromisos', id, { monto });
   updSaldo();

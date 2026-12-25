@@ -91,7 +91,7 @@ export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyI
   ];
   // En este orden van juntas las cortas.
   if (!basico && !compra) fichas.push(htmlFicha('como', `${icon(c.debitoAutomatico ? 'recurring' : 'persona')}<span>${c.debitoAutomatico ? 'Se descuenta solo' : 'Lo pago yo'}</span>`, { accion: 'fijo-hoja' }));
-  if (!basico && s.pago?.adjuntoId) fichas.push(htmlFicha('foto', `${icon('check')}<span>Con factura</span>`, { flecha: false, accion: 'fijo-hoja' }));
+  if (!basico && (s.pago ?? s.factura)?.adjuntoId) fichas.push(htmlFicha('foto', `${icon('check')}<span>Con factura</span>`, { flecha: false, accion: 'fijo-hoja' }));
   else if (!basico && ['pagado', 'falta', 'vencido'].includes(s.estado) && corregible) fichas.push(htmlFicha('factura', `${icon('camara')}<span>Factura</span>`, { flecha: false, accion: 'fijo-hoja' }));
   if (!basico && !compra && cambiaElValor(c)) fichas.push(htmlFicha('como', `${icon('cambia')}<span>${textoCambia(c)}</span>`, { accion: 'fijo-hoja' }));
   if (esFijoEnOtraMoneda(c)) fichas.push(htmlFichaDeLaMoneda(c.moneda, 'fijo-hoja'));

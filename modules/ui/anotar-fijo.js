@@ -290,10 +290,11 @@ export function pieDelPago(a, d) {
   return d.leido && s.estimado && s.fecha && monto > 0 ? [...pie, { texto: 'Guardar el valor y pagar después', accion: 'anotar-pagar-despues', enlace: true }] : pie;
 }
 
-/** Deja en el fijo lo que llegó, sin pagarlo. */
-export function guardarElValor(a, d) {
+/** Deja en el fijo lo que llegó, con su factura y sin pagarlo. @param {() => string|null} factura Guarda la foto y da su id. */
+export function guardarElValor(a, d, factura) {
   const { c, s, monto } = _delPago(a, d);
-  return { id: c.id, deshacer: cambiarFijo(c.id, { monto, valorDe: s.fecha }) };
+  const adjuntoId = factura();
+  return { id: c.id, deshacer: cambiarFijo(c.id, { monto, valorDe: s.fecha, ...(adjuntoId ? { factura: { vence: s.fecha, adjuntoId } } : {}) }) };
 }
 
 /**
@@ -414,6 +415,8 @@ export function guardarElNuevo(a, d, factura) {
   const c = fijoPorId(id);
   const pago = a.yaPago ? pagarFijo({ id, monto: a.monto, cuentaId, fecha: a.fecha, adjuntoId: factura(), enMoneda: a.enMoneda }) : null;
   const proximo = proximoDespuesDe(c, S.gastos ?? [], '', d.hoyISO);
+  const foto = a.yaPago ? null : factura();
+  if (foto && proximo) cambiarFijo(id, { factura: { vence: situacionDelPago(c, S.gastos ?? [], { hoyISO: d.hoyISO }).fecha ?? proximo, adjuntoId: foto } });
   return {
     id, titulo: `${pago ? 'Agregaste y pagaste' : 'Agregaste'} ${conArticulo(nombreDelFijo(c))}`, detalle: `${pago && proximo ? `Vuelve el ${fechaLarga(proximo, d.hoyISO)}` : cuandoSePaga(c, proximo)}.`,
     deshacer: () => { pago?.deshacer(); deshacer(); },

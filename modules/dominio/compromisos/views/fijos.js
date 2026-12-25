@@ -19,7 +19,7 @@ import { esc, f, hoy, htmlEnLineas, juntasSegun } from '../../../infra/utils.js'
 import {
   cadaCuanto, conArticulo, cuandoToca, diaDelMes, diaSemana, diaSemanaCorto, fechaLarga, franjaDe, incluyeEstimados, mesCorto, mesDe, nombreDelFijo, puedenCambiar, textoCambia,
 } from '../fijos-textos.js';
-import { cambiaElValor, fijosDelMes, mesMas } from '../logic/fijos-mes.js';
+import { cambiaElValor, esEstimado, fijosDelMes, mesMas } from '../logic/fijos-mes.js';
 
 /** Con más hojas que estas, van chicas y sin dibujo. */
 const HOJAS_GRANDES = 8;
@@ -215,7 +215,7 @@ function _noToca(x) {
   const vuelve = x.fecha ? `Vuelve en ${mesDe(x.fecha)}` : 'Ponle el día en que se paga';
   return _renglon({
     p: x, dia: x.fecha ? _dia(diaDelMes(x.fecha), `<span>${mesCorto(x.fecha)}</span>`, 'contorno') : _dia(icon('agenda'), '', 'contorno'),
-    sub: [cadaCuanto(x.c), vuelve], valor: plataFijos(monto), cerca: (cambiaElValor(x.c) || esFijoEnOtraMoneda(x.c)) && !montosOcultos('fijos'), dicho: `${nombreDelFijo(x.c)}, ${vuelve.toLowerCase()}`,
+    sub: [cadaCuanto(x.c), vuelve], valor: plataFijos(monto), cerca: (esEstimado(x.c, x.fecha) || esFijoEnOtraMoneda(x.c)) && !montosOcultos('fijos'), dicho: `${nombreDelFijo(x.c)}, ${vuelve.toLowerCase()}`,
   });
 }
 

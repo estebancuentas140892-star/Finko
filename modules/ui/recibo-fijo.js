@@ -346,13 +346,13 @@ function _abrirHoja(nombre, origen) {
   if (!c) return;
   const s = _situacion(c);
   // Una factura que falta por pagar se lee: de ella sale cuánto llegó.
-  if (nombre === 'factura' && !s.pago) { _leerFactura(c.id); return; }
+  if (nombre === 'factura' && !s.pago && !s.factura) { _leerFactura(c.id); return; }
   _cerrarHoja();
   _el('fijo-mini').innerHTML = htmlMiniHoja({ id: 'fijo-hoja-chica', ...HOJAS[nombre](c, s) });
   _mini().dataset.hoja = nombre;
   abrirMiniHoja(_mini(), { origen, alCerrar: () => { _soltarFoto(); _el('fijo-mini').replaceChildren(); } });
   if (nombre === 'cuando' || nombre === 'como') _mini().querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
-  if (nombre === 'foto') _verFactura(s.pago);
+  if (nombre === 'foto') _verFactura(s.pago ?? { ...s.factura, id: c.id });
 }
 
 const _leerFactura = id => _irA('fijo-anotar', { como: 'foto', id });
@@ -444,8 +444,12 @@ function _guardarCorregido() {
   _listo();
 }
 
-/** El gasto del pago que se está viendo. */
-const _elPago = () => S.gastos.find(g => g.id === _situacion(fijoPorId(_visto.id)).pago.id);
+/** El pago que se está viendo: su gasto o, si falta pagarlo, el fijo que lo espera. */
+function _elPago() {
+  const fijo = fijoPorId(_visto.id);
+  const { pago, fecha } = _situacion(fijo);
+  return pago ? { gasto: S.gastos.find(g => g.id === pago.id) } : { fijo, vence: fecha };
+}
 
 function _ponerFactura(archivo) {
   if (!archivo) return;
@@ -457,7 +461,7 @@ function _quitarFactura() {
   const pago = _elPago();
   const volver = ponerFoto(pago, null);
   _listo();
-  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'Lo que pagaste sigue igual', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
+  mostrarToast({ titulo: 'Quitaste la factura', detalle: pago.gasto ? 'Lo que pagaste sigue igual' : 'El pago sigue igual', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
 }
 
 // ── PAUSAR, REACTIVAR, BORRAR Y DEVOLVER UN PAGO ─────────────────

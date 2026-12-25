@@ -272,13 +272,13 @@ function _decirQueCambio(otroMonto, deshacer) {
 
 function _ponerFactura(archivo) {
   if (!archivo) return;
-  ponerFoto(_gasto(), guardarConElGasto({ archivo }));
+  ponerFoto({ gasto: _gasto() }, guardarConElGasto({ archivo }));
   _listo();
 }
 
 function _quitarFactura() {
   const id = _id;
-  const volver = ponerFoto(_gasto(), null);
+  const volver = ponerFoto({ gasto: _gasto() }, null);
   _listo();
   mostrarToast({ titulo: 'Quitaste la factura', detalle: 'El gasto sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_id === id && _overlay().hasAttribute('data-open')) abrirRecibo(id); } } });
 }

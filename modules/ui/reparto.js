@@ -16,7 +16,7 @@ import { SERVICIOS, serviciosEn } from '../infra/servicios-publicos.js';
 import { f, hoy } from '../infra/utils.js';
 import { cambiarFijo, cuentaDelFijo, crearFijo, dineroDeHoy, deshacerPago, fijoPorId, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { conArticulo, lista, mayuscula, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
-import { fondoQueUsa, situacionDelPago } from '../dominio/compromisos/logic/fijos-mes.js';
+import { fondoQueUsa, situacionDelPago, venceLoQueLlega } from '../dominio/compromisos/logic/fijos-mes.js';
 import { cobroGuardado, fijoDelServicio, fijoQueReune, pagosDelCobro, yaAnotado } from '../dominio/compromisos/logic/reparto.js';
 import { OTROS_COBROS } from '../dominio/documentos/servicios.js';
 import { anotarGastos } from '../dominio/gastos/index.js';
@@ -133,15 +133,30 @@ export const pagosDeLaFactura = cobro => pagosDelCobro(cobro.id, S.gastos ?? [])
   return { id: g.id, nombre: c ? nombreDelFijo(c) : g.nota || g.descripcion || OTROS_COBROS, monto: Number(g.monto) || 0 };
 });
 
+/** Los pagos que todavía esperan con esa factura (ADR 312). */
+const _esperan = cobro => _fijos().filter(c => cobro?.id && c.factura?.cobro?.id === cobro.id);
+
+/** Los de una factura repartida: los que ya se pagaron y los que faltan. */
+export const pagosDeEsaFoto = cobro => [...pagosDeLaFactura(cobro), ..._esperan(cobro).map(c => ({ id: c.id, nombre: nombreDelFijo(c), monto: Number(c.monto) || 0 }))];
+
 /**
- * Pone o quita la foto de un pago. La de una factura repartida es una sola:
- * cambia en todos sus pagos.
+ * Pone o quita la foto de un pago, hecho o por hacer. La de una factura
+ * repartida es una sola: cambia en todos sus pagos.
+ * @param {{ gasto?: object, fijo?: object, vence?: string }} de El gasto o, si falta pagarlo, el fijo y su vencimiento.
+ * @param {string|null} adjuntoId
  * @returns {() => void} Cómo volver atrás.
  */
-export function ponerFoto(gasto, adjuntoId) {
-  const antes = (gasto.cobro ? pagosDelCobro(gasto.cobro.id, S.gastos ?? []) : [gasto]).map(g => ({ id: g.id, adjuntoId: g.adjuntoId ?? null }));
-  antes.forEach(({ id }) => editar('gastos', id, { adjuntoId }));
-  return () => antes.forEach(g => editar('gastos', g.id, { adjuntoId: g.adjuntoId }));
+export function ponerFoto({ gasto = null, fijo = null, vence = '' }, adjuntoId) {
+  const cobro = gasto?.cobro ?? fijo?.factura?.cobro ?? null;
+  const pagados = cobro ? pagosDelCobro(cobro.id, S.gastos ?? []) : gasto ? [gasto] : [];
+  const esperan = cobro ? _esperan(cobro) : fijo ? [fijo] : [];
+  const antes = [
+    ...pagados.map(g => ['gastos', g.id, { adjuntoId: g.adjuntoId ?? null }]),
+    ...esperan.map(c => ['compromisos', c.id, { factura: c.factura ?? null }]),
+  ];
+  pagados.forEach(g => editar('gastos', g.id, { adjuntoId }));
+  esperan.forEach(c => editar('compromisos', c.id, { factura: c.factura || adjuntoId ? { vence, ...c.factura, adjuntoId } : null }));
+  return () => antes.forEach(([donde, id, cambios]) => editar(donde, id, cambios));
 }
 
 /** "la luz, el agua y el gas", de una factura que ya se guardó. */
@@ -203,12 +218,12 @@ export function nombresSugeridos(r) {
  * @param {Reparto} r
  * @param {{ fecha: string, cuentas: object[], cuentaId?: string|null, diaPago?: number }} a
  * @param {() => string|null} factura Guarda la foto y da su id.
- * @param {{ soloValor?: boolean }} [como] `soloValor`: deja en cada fijo cuánto llegó, sin pagarlo (ADR 298).
+ * @param {{ soloValor?: boolean }} [como] `soloValor`: deja en cada fijo cuánto llegó y su factura, sin pagarlo (ADR 298 y 312).
  * @returns {{ titulo: string, detalle: string, deshacer: () => void }}
  */
 export function guardarReparto(r, a, factura, { soloValor = false } = {}) {
   const { cuentaId } = cuentasDelReparto(r, a, a.cuentas);
-  const adjuntoId = soloValor ? null : factura();
+  const adjuntoId = factura();
   const cobro = { id: genId(), de: r.empresa, total: r.total, fecha: r.fecha };
   /** Cómo volver atrás, de lo último a lo primero. */
   const atras = [];
@@ -219,8 +234,8 @@ export function guardarReparto(r, a, factura, { soloValor = false } = {}) {
   };
   const pagar = (id, monto, extra = {}) => {
     if (soloValor) {
-      const { fecha } = situacionDelPago(fijoPorId(id), S.gastos ?? [], { hoyISO: hoy() });
-      atras.push(cambiarFijo(id, { monto, valorDe: fecha }));
+      const fecha = venceLoQueLlega(situacionDelPago(fijoPorId(id), S.gastos ?? [], { hoyISO: hoy() }));
+      atras.push(cambiarFijo(id, { monto, valorDe: fecha, factura: { vence: fecha, adjuntoId, cobro, ...extra } }));
       return;
     }
     const { gastoId, deshacer } = pagarFijo({ id, monto, cuentaId, fecha: a.fecha, adjuntoId });
@@ -282,10 +297,12 @@ function _recordar(r, fijoId, atras) {
 /** "la luz, el agua y otros cobros". */
 export const conArticulos = partes => lista(partes.map(p => (p.nombre === OTROS_COBROS ? OTROS_COBROS.toLowerCase() : conArticulo(p.nombre))));
 
+const _suma = partes => partes.reduce((s, p) => s + p.monto, 0);
+
 function _losValores(r) {
   const partes = r.modo === 'uno' ? [{ nombre: r.empresa }] : conMonto(r).filter(p => p.destino !== 'gasto');
   const varios = partes.length > 1;
-  return { titulo: `Guardaste el valor de ${partes.length > 3 ? `${partes.length} pagos` : conArticulos(partes)}`, queda: '', detalle: `Cuando ${varios ? 'los pagues, márcalos' : 'lo pagues, márcalo'} con un toque.` };
+  return { titulo: varios ? `Guardaste los valores de ${r.empresa}` : `Guardaste el valor de ${conArticulos(partes)}`, queda: '', detalle: [varios ? `Son ${f(_suma(partes))}` : '', `${varios ? 'Quedan' : 'Queda'} en Fijos, sin pagar`] };
 }
 
 function _loQuePaso(r, adentro, cuentaId) {
