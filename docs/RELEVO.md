@@ -51,9 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 4:07 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 4:41 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3).
-- **Se espera:** que el usuario pegue el 1h, [`barra-de-abajo.md`](relevo/barra-de-abajo.md), con sus imágenes, y diga cómo quedó.
+- **Se espera:** que apruebe [los más usados primero](relevo/estilo/mas-usados-propuesta.md). Con eso se corrige el 1h y lo pega.
 - **Siguiente paso:** revisar el lienzo contra la app. No se entrega otra ventana hasta que Fijos esté en la app.
 - **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
 
