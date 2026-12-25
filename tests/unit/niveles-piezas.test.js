@@ -205,59 +205,53 @@ describe('Principiante con más ayuda, Avanzado con menos avisos (D15 y D16)', (
 
   it('en el teléfono, bancos y efectivo suman siempre la cifra, y debajo va el fondo', () => {
     const pantalla = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true });
-    document.body.innerHTML = '<p id="saldo-total"></p><p id="saldo-en-total" hidden></p><div id="saldo-partes" hidden></div>';
+    document.body.innerHTML = '<p id="saldo-total"></p><div id="saldo-partes" hidden></div>';
     const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Efectivo' ? 'Efectivo' : 'Ahorros', saldo, activa: true });
     const ver = (cuentas, o = {}) => {
       Object.assign(S, { cuentas, compromisos: [], ahorro: {}, config: { nivel: 'intermedio' }, ...o });
       updSaldo();
-      return [...document.querySelectorAll('.ini-parte')].map(e => `${e.querySelector('span:not(.ini-parte__cab)').textContent.replace(/\s+/g, ' ')}|${e.querySelector('b').textContent}`);
+      return [...document.querySelectorAll('.ini-parte')].map(e => [(e.querySelector('.ini-parte__cab > span') ?? [...e.children].find(h => h.tagName === 'SPAN' && !h.className)).textContent.replace(/\s+/g, ' '), e.querySelector('b')?.textContent].filter(Boolean).join('|'));
     };
     const fondo = (montoActual, o = {}) => ({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual, ...o }, aportes: [] } });
     const [banco, nequi, efectivo] = [cuenta('c1', 'Bancolombia', 900_000), cuenta('c2', 'Nequi', 100_000), cuenta('c3', 'Efectivo', 50_000)];
     expect(ver([banco, nequi, efectivo])).toEqual(['Bancos|$1.000.000', 'Efectivo|$50.000']);
     expect(ver([banco, nequi, efectivo], fondo(200_000))).toEqual(['Bancos|$1.000.000', 'Efectivo|$50.000', 'De ese dinero, en tu fondo|$200.000']);
-    // Con un solo banco se dice cuál, y un lado sin cuentas no sale.
-    expect(ver([nequi])).toEqual(['Nequi|$100.000']);
+    // Dos bancos, uno en cada ficha; dos cuentas del mismo banco son un solo lugar (ADR 308 D3).
+    expect(ver([banco, nequi])).toEqual(['Bancolombia|$900.000', 'Nequi|$100.000']);
+    expect(ver([banco, cuenta('c4', 'Bancolombia', 1), nequi], fondo(200_000))).toEqual(['Bancolombia|$900.001', 'Nequi|$100.000', 'De ese dinero, en tu fondo|$200.000']);
+    // Todo en un lugar, o en tres bancos o más: un renglón, sin repetir el total.
+    expect(ver([nequi])).toEqual(['Todo está en Nequi']);
+    expect(ver([banco, cuenta('c4', 'Bancolombia', 1)])).toEqual(['Todo está en Bancolombia']);
+    expect(ver([efectivo])).toEqual(['Todo está en efectivo']);
+    expect(ver([banco, nequi, cuenta('c4', 'Davivienda', 1)])).toEqual(['Todo está en tus 3 bancos']);
+    expect(ver([{ ...nequi, nombre: 'Cooperativa del Oriente', banco: 'Otro' }])).toEqual(['Todo está en Cooperativa del Oriente']);
     expect(ver([cuenta('c1', 'Bancolombia', -300_000), efectivo])).toEqual(['Bancolombia|-$300.000', 'Efectivo|$50.000']);
     // Un nombre que no cabe en la ficha no la estira.
-    expect(ver([cuenta('c1', 'Cooperativa de Ahorro y Crédito del Oriente', 10_000)])).toEqual(['Bancos|$10.000']);
-    // Lo que está en un CDT no se cuenta: sale del banco y, si allá no alcanza, del efectivo.
-    const cdt = { acceso: 'fecha', accesoHasta: '2099-01-01' };
-    expect(ver([banco, nequi, efectivo], fondo(200_000, cdt))).toEqual(['Bancos|$800.000', 'Efectivo|$50.000']);
-    expect(ver([nequi, efectivo], fondo(120_000, cdt))).toEqual(['Nequi|$0', 'Efectivo|$30.000']);
+    expect(ver([cuenta('c1', 'Cooperativa de Ahorro y Crédito del Oriente', 10_000), efectivo])).toEqual(['Bancos|$10.000', 'Efectivo|$50.000']);
+    // El fondo que no está a la mano también es parte del total: dice por qué y deja cambiarlo.
+    expect(ver([banco, nequi, efectivo], fondo(200_000, { acceso: 'fecha', accesoHasta: '2099-01-01' }))).toEqual(['Bancos|$1.000.000', 'Efectivo|$50.000', 'De ese dinero, en tu fondoEn un CDT hasta el 1 de enero de 2099|$200.000']);
+    expect(document.querySelector('.ini-parte--fondo').dataset.action).toBe('inicio-fondo-acceso');
+    expect(ver([nequi], fondo(20_000, { acceso: 'banco' }))[1]).toBe('De ese dinero, en tu fondoHay que ir al banco para sacarlo|$20.000');
     // El ojo tapa todos los montos.
     expect(ver([banco, efectivo], { ...fondo(200_000), config: { nivel: 'intermedio', ocultarSaldo: true } }).join()).not.toMatch(/\d/);
     Object.assign(S, { cuentas: [], ahorro: {}, config: {} });
     pantalla.mockRestore();
   });
 
-  it('en el teléfono, la frase bajo la cifra dice cada dato en su línea (ADR 301 y 302)', () => {
-    vi.useFakeTimers({ now: new Date('2026-12-22T10:00:00') });
+  it('en el teléfono el total va en grande en los tres niveles, y la línea del computador no sale (ADR 308 D1)', () => {
     const pantalla = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true });
-    document.body.innerHTML = '<p id="saldo-total"></p><p id="saldo-libre" hidden></p>';
-    const libre = document.getElementById('saldo-libre');
-    const frase = (nivel, o) => {
-      Object.assign(S, { config: { nivel }, ...o });
-      updSaldo();
-      const caja = libre.querySelector('.ini-frase');
-      const lineas = [...(caja?.querySelectorAll('.linea') ?? [])];
-      return (lineas.length ? lineas : caja ? [caja] : []).map(l => l.textContent.replace(/\s+/g, ' ').trim());
-    };
-    const arriendo = monto => [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01' }];
-    const fondo = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 }, aportes: [] };
+    document.body.innerHTML = '<p id="hero-saldo-label"></p><p id="saldo-total"></p><p id="saldo-libre" hidden></p>';
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', tipo: 'Nequi', saldo: 1_000_000, activa: true }];
-    const con = { compromisos: arriendo(300_000), ahorro: fondo };
-    // Principiante lee "Puedes gastar" en la cifra grande, con sus días.
-    expect(frase('principiante', con)).toEqual([]);
-    expect(libre.querySelector('.ini-dias__frase').textContent.replace(/\s+/g, ' ')).toBe('Son $50.000 para cada día, hasta el 31');
-    expect(frase('principiante', { compromisos: arriendo(800_000) })).toEqual(['Te alcanza justo para tus pagos hasta el 31']);
-    expect(frase('intermedio', con)).toEqual(['Puedes gastar $500.000 después de pagar']);
-    // Lo que falta va en su caja, no aquí; con un sueldo que llega antes, sí alcanza.
-    expect(frase('avanzado', { compromisos: arriendo(1_300_000) })).toEqual([]);
-    expect(frase('avanzado', { ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 27, activo: true }] })).toEqual(['Te alcanza para tus pagos con tu ingreso del 27']);
+    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 300_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01' }];
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      S.config = { nivel };
+      updSaldo();
+      expect(document.getElementById('hero-saldo-label').textContent).toBe('Tienes en total');
+      expect(document.getElementById('saldo-total').textContent).toBe('$1.000.000');
+      expect(document.getElementById('saldo-libre').hidden).toBe(true);
+    }
     pantalla.mockRestore();
-    Object.assign(S, { cuentas: [], compromisos: [], ingresos: [], ahorro: { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] } });
-    vi.useRealTimers();
+    Object.assign(S, { cuentas: [], compromisos: [], config: {} });
   });
 
   it('deudaPrimero dice lo mismo que la recomendación del motor', () => {

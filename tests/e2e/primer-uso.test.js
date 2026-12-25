@@ -43,7 +43,8 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
     await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
     await expect(page.locator('#sec-dash')).toContainText('$480.000');
-    await expect(page.locator('#hero-en-donde')).toContainText('En 2 lugares');
+    // Dónde está, con la misma figura de siempre (ADR 308 D3).
+    await expect(page.locator('#saldo-partes .ini-parte')).toContainText(['Nequi', 'Efectivo']);
     await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
 
     await expect.poll(async () => (await leerEstado(page)).cuentas.map(c => [c.nombre, c.saldo]))

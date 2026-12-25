@@ -262,7 +262,7 @@ describe('los avisos', () => {
   it('en el teléfono va a Por resolver con su nombre, cuándo y "Ver" al Calendario', () => {
     const avisos = recolectarAvisos({ recordatorios: [rec({ id: 'r2', concepto: 'Cita médica', fecha: '2026-12-18', hora: '15:00', repeticion: 'una-vez' })], hoyISO: '2026-12-18' });
     const [p] = pendientesDeGrupo(gruposAtencionHoy(avisos)[0]);
-    expect(p).toMatchObject({ clave: 'aviso:recordatorio:r2', icono: 'bell', que: 'Cita médica', pasa: 'hoy, 3:00 p. m.', monto: 0 });
+    expect(p).toMatchObject({ clave: 'aviso:recordatorio:r2', que: 'Cita médica', pasa: 'hoy, 3:00 p. m.', monto: 0 });
     expect(p.botones).toEqual([{ texto: 'Ver', largo: 'Ver el recordatorio Cita médica', href: '#agenda' }]);
   });
 

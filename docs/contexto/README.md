@@ -109,8 +109,8 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Calendario | [`calendario.md`](calendario.md) | activa (calendario mensual, CAL.2 leyenda dinámica) |
 | Deudas | [`deudas.md`](deudas.md) | activa (registro de deudas, D.14 acreditar cuenta de origen) |
 | Deudas en el teléfono | [`deudas-telefono.md`](deudas-telefono.md) | activa (ADR 283: qué pagar, por cuál empezar, cuánto baja) |
-| Por resolver (avisos en Inicio, teléfono) | [`por-resolver.md`](por-resolver.md) | activa (ADR 284: una lista, lo urgente primero) |
-| Finko te aconseja (Inicio, teléfono) | [`consejos.md`](consejos.md) | activa (ADR 286: un consejo a la vez) |
+| Por resolver (avisos en Inicio, teléfono) | [`por-resolver.md`](por-resolver.md) | activa (ADR 309: tres grupos y una cosa a la vez) |
+| Finko te aconseja (Inicio, teléfono) | [`consejos.md`](consejos.md) | activa (ADR 286: un consejo a la vez; va en el grupo Consejos, ADR 309) |
 | Aspecto del teléfono (portadas) | [`aspecto-telefono.md`](aspecto-telefono.md) | activa (ADR 285: portada de color, hoja y botones redondos) |
 | Mis cuentas | [`mis-cuentas.md`](mis-cuentas.md) | activa (cuentas, MC.14 datos de transferencia) |
 | Apartados | [`apartados.md`](apartados.md) | activa (aportar a un apartado, AP.5a monto prellenado) |

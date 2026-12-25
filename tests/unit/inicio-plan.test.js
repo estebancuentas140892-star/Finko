@@ -10,7 +10,6 @@ import {
   planVigente, recordarEl, textoDelPlan,
 } from '../../modules/infra/plan-pagos.js';
 import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
-import { htmlFondoAparte } from '../../modules/ui/inicio-mes.js';
 import { htmlOpciones, htmlPregunta, initInicioPlan, planDeInicio } from '../../modules/ui/inicio-plan.js';
 import { dispatch } from '../../modules/ui/actions.js';
 
@@ -47,10 +46,10 @@ describe('festivos de Colombia', () => {
 });
 
 describe('las cuentas', () => {
-  it('sin responder, el fondo cuenta; en el banco o con fecha, va aparte', () => {
-    expect(dinero()).toMatchObject({ disponible: 3307500, libre: 907500, aLaMano: true, acceso: '' });
+  it('el fondo cuenta en el total y nunca en lo que se puede gastar, esté a la mano o no (ADR 308 D3)', () => {
+    expect(dinero()).toMatchObject({ total: 3307500, libre: 907500, aLaMano: true, acceso: '' });
     for (const acceso of ['banco', 'fecha']) {
-      expect(dinero({ acceso })).toMatchObject({ total: 3307500, disponible: 907500, guardado: 2400000, aLaMano: false, queda: -852500 });
+      expect(dinero({ acceso })).toMatchObject({ total: 3307500, guardado: 2400000, aLaMano: false, queda: -852500 });
     }
   });
   it('cuando llega la fecha del CDT se vuelve a preguntar', () => {
@@ -132,13 +131,7 @@ describe('el plan', () => {
   });
 });
 
-describe('el fondo aparte', () => {
-  it('dice dónde está; a la mano no hay pieza', () => {
-    expect(htmlFondoAparte(dinero({ acceso: 'mano' }), { oculto: false })).toBe('');
-    expect(htmlFondoAparte(dinero({ acceso: 'banco' }), { oculto: false })).toContain('Fondo en el banco');
-    expect(htmlFondoAparte(dinero({ acceso: 'fecha', accesoHasta: '2027-03-15' }), { oculto: false })).toContain('Hasta el 15 de marzo');
-    expect(htmlFondoAparte(dinero({ acceso: 'banco' }), { oculto: true })).not.toContain('2.400.000');
-  });
+describe('dónde está el fondo', () => {
   it('la pregunta marca la respuesta que ya había', () => {
     expect(htmlPregunta()).toContain('una sola vez');
     expect(htmlPregunta('banco')).toMatch(/data-acceso="banco" aria-current="true"/);

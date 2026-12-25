@@ -44,7 +44,6 @@ function montarHero() {
       <p class="hero-inicio__label" id="hero-saldo-label">Tu dinero disponible hoy</p>
       <p class="hero-inicio__valor" id="saldo-total">$0</p>
       <p class="sr-only" id="saldo-oculto-sr" hidden>Oculto</p>
-      <p class="ini-total" id="saldo-en-total" hidden></p>
       <div id="saldo-partes" hidden></div>
       <p class="hero-inicio__desc" id="saldo-desc">efectivo + cuentas bancarias</p>
       <div id="hero-guia-saldo" hidden></div>
@@ -274,7 +273,7 @@ describe('updSaldo() - Bancos y Efectivo en la portada (móvil)', () => {
   const elPartes = () => document.getElementById('saldo-partes');
   const elDesc   = () => document.getElementById('saldo-desc');
   const fichas = () => [...elPartes().querySelectorAll('.ini-parte')].map(a =>
-    [a.querySelector('span span, span').textContent, a.querySelector('b').textContent]);
+    [(a.querySelector('.ini-parte__cab > span') ?? [...a.children].find(h => h.tagName === 'SPAN' && !h.className)).textContent, a.querySelector('b')?.textContent].filter(Boolean));
 
   afterEach(restaurarAncho);
 
@@ -340,24 +339,26 @@ describe('updSaldo() - Bancos y Efectivo en la portada (móvil)', () => {
     expect(elSaldo().textContent).toBe('$2.485.000');
   });
 
-  it('sin efectivo, solo la ficha del banco, con su nombre si es el único; sin bancos, solo la de Efectivo', () => {
+  it('todo en un lugar: se dice cuál, con su logo, sin repetir el total (ADR 308 D3)', () => {
     S.cuentas = [cuenta(100_000, { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros' })];
     updSaldo();
-    expect(fichas()).toEqual([['Nequi', '$100.000']]);
+    expect(fichas()).toEqual([['Todo está en Nequi']]);
+    expect(elPartes().querySelectorAll('.bank-avatar')).toHaveLength(1);
 
     S.cuentas = [cuenta(40_000, { id: 'c3', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo' })];
     updSaldo();
-    expect(fichas()).toEqual([['Efectivo', '$40.000']]);
+    expect(fichas()).toEqual([['Todo está en efectivo']]);
     expect(elPartes().querySelector('.bank-avatar use').getAttribute('href')).toBe('#i-saldo');
   });
 
   // Con el tipo fuera de la ficha, el nombre autogenerado se reduce a la
   // entidad (INI.3, ADR 153 D3); un nombre propio se respeta.
   it('el único banco se dice por su entidad, o por el nombre que le puso la persona', () => {
-    S.cuentas = [cuenta(1, { id: 'b', nombre: 'Banco de Bogotá Ahorros', banco: 'Banco de Bogotá', tipo: 'Ahorros' })];
+    const efectivo = cuenta(1, { id: 'e', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo' });
+    S.cuentas = [cuenta(1, { id: 'b', nombre: 'Banco de Bogotá Ahorros', banco: 'Banco de Bogotá', tipo: 'Ahorros' }), efectivo];
     updSaldo();
     expect(fichas()[0][0]).toBe('Banco de Bogotá');
-    S.cuentas = [cuenta(1, { id: 'd', nombre: 'Nómina', banco: 'Davivienda', tipo: 'Corriente' })];
+    S.cuentas = [cuenta(1, { id: 'd', nombre: 'Nómina', banco: 'Davivienda', tipo: 'Corriente' }), efectivo];
     updSaldo();
     expect(fichas()[0][0]).toBe('Nómina');
   });
@@ -371,6 +372,10 @@ describe('updSaldo() - Bancos y Efectivo en la portada (móvil)', () => {
     ];
     updSaldo();
     expect(fichas()[0]).toEqual(['Bancolombia', '$128.450.900']);
+    expect(largas()).toBe(true);
+    // Tampoco cabe al lado una palabra larguísima.
+    S.cuentas = ['Electroencefalografistas', 'Nequi'].map((nombre, i) => cuenta(1, { id: `c${i}`, nombre, banco: i ? nombre : 'Otro', tipo: 'Ahorros' }));
+    updSaldo();
     expect(largas()).toBe(true);
   });
 
@@ -402,7 +407,7 @@ describe('updSaldo() - Bancos y Efectivo en la portada (móvil)', () => {
   });
 
   it('el nombre de la cuenta se escapa (sin inyección de HTML)', () => {
-    S.cuentas = [cuenta(100, { id: 'c1', nombre: '<img src=x>', banco: 'Nequi', tipo: 'Ahorros' })];
+    S.cuentas = [cuenta(100, { id: 'c1', nombre: '<img src=x>', banco: 'Otro', tipo: 'Ahorros' })];
     updSaldo();
     expect(elPartes().querySelector('img')).toBeNull();
     expect(elPartes().innerHTML).toContain('&lt;img');

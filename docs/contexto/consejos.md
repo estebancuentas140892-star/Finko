@@ -1,6 +1,6 @@
 # Ficha de contexto: Finko te aconseja
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 > El consejo de Inicio en el celular ([ADR 286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)).
 >
@@ -8,14 +8,14 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ASP.2 (2026-12-24, SW v1081).
+- **Verificado contra**: INI.14 (2026-12-25, SW v1087).
 
 **Dónde vive**
 
 | Pieza | Archivo | Nota |
 |---|---|---|
 | Cuál sale, sus textos y sus cifras | `modules/ui/consejos-cuales.js` | puro; el orden está en `_EN_ORDEN` |
-| La tarjeta, la hoja `#modal-consejo` y los botones | `modules/ui/consejos.js` | acciones `consejo-*` |
+| La hoja `#modal-consejo` y los botones | `modules/ui/consejos.js` | acciones `consejo-*`; `cosaDelConsejo()` lo pasa a la tarjeta de Inicio, que pinta [`por-resolver.md`](por-resolver.md) |
 | Cuándo se pinta | `modules/ui/atencion-hoy.js` | `_deAhora()` lo calcula con las cifras de Inicio |
 | Lo que se dejó | `config.consejosDejados` | `{ clave: 'YYYY-MM-DD' }`, una semana |
 | Estilos | `styles/consejos.css` | capa `captura` |
@@ -36,7 +36,8 @@
 
 **Cambios realizados**
 
+- 2026-12-25 INI.14 ([ADR 309](../DECISIONS/309-inicio-por-grupos.md)): va en el grupo Consejos; sin consejo no sale nada y Deshacer está en el aviso.
 - 2026-12-24 ASP.2 (ADR 301): un dato por línea y el mismo texto en los tres niveles.
 - 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes; lo que sobra, no.
-- 2026-12-23 INI.13: avances seguidos y límite que se acerca. Leen los avisos del motor que también usa "Ten cuidado".
+- 2026-12-23 INI.13: avances seguidos y límite que se acerca. Leen los avisos del motor que también usa `inicio-cuidado.js`.
 - 2026-12-23 CON.1 (ADR 286): la tarjeta, sus ocho consejos y sus hojas.

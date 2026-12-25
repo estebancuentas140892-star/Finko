@@ -1,14 +1,83 @@
 /*
- * por-resolver.css - "Por resolver" de Inicio y su hoja, en el teléfono (ADR 284).
+ * por-resolver.css - los grupos de Inicio y su hoja, en el teléfono (ADR 309).
  *
- * Una sola pieza con todo lo pendiente. Rojo solo para lo vencido; ámbar para
- * lo que se pasó o no alcanza. El primero lleva el botón fuerte.
+ * Tres cuadros en un renglón y, debajo, una sola cosa con la etiqueta de su
+ * sección. Rojo solo para lo vencido; ámbar para lo que tiene fecha cerca.
  */
 @media (max-width: 1023.98px) {
+  /* ── LOS CUADROS ──────────────────────────────────────────── */
+  .gru-marco { container-type: inline-size; }
+  .gru-fichas, .gru-cosa__botones { --fk-punta: 5px; }
+  .gru-fichas { display: flex; gap: 4px; }
+  /* Cerrado se apaga solo el fondo: la letra, el número y el ícono se leen igual. */
+  .gru-ficha { position: relative; box-sizing: border-box; display: grid; flex: 1 1 0; grid-template-columns: 25px 1fr; align-items: center; gap: 5px 6px; min-width: min-content; min-height: 72px; margin: 0; padding: 12px min(12px, 4.1cqi) 10px; border: 0; border-radius: var(--fk-punta); background: var(--cerrado); color: var(--fk-gru-tinta); font: inherit; text-align: left; cursor: pointer; }
+  .gru-ficha[data-grupo="urgente"] { --abierto: var(--fk-gru-urgente); --cerrado: var(--fk-gru-urgente-cerrado); }
+  .gru-ficha[data-grupo="pendientes"] { --abierto: var(--fk-gru-pendientes); --cerrado: var(--fk-gru-pendientes-cerrado); }
+  .gru-ficha[data-grupo="consejos"] { --abierto: var(--fk-gru-consejos); --cerrado: var(--fk-gru-consejos-cerrado); }
+  /* El abierto lleva su color entero y la marca de la barra de abajo. */
+  .gru-ficha[aria-pressed="true"] { background: var(--abierto); }
+  .gru-ficha[aria-pressed="true"]::before { position: absolute; top: 0; left: calc(50% - 19px); width: 38px; height: 5px; border-radius: 0 0 5px 5px; background: var(--fk-barra-aqui); content: ''; }
+  .gru-ficha:first-child { border-top-left-radius: var(--fk-redonda); border-bottom-left-radius: var(--fk-redonda); }
+  .gru-ficha:last-child { border-top-right-radius: var(--fk-redonda); border-bottom-right-radius: var(--fk-redonda); }
+  .gru-ficha > .icon { --fk-icon-size: 25px; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+  .gru-ficha__cuantas { order: 1; font-size: 1.25rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); text-align: right; }
+  /* Con la letra grande crece hasta donde caben los tres en un renglón. */
+  .gru-ficha__nombre { grid-column: 1 / -1; order: 2; min-width: min-content; white-space: nowrap; font-size: min(0.9375rem, 5.1cqi); line-height: 1.25; font-weight: var(--fk-font-bold); }
+  /* Uno solo no necesita dos renglones. */
+  .gru-ficha:only-child { grid-template-columns: auto auto 1fr; min-height: 56px; padding-inline: 16px; }
+  .gru-ficha:only-child > .gru-ficha__nombre { grid-column: auto; order: 0; font-size: 1.0625rem; }
+  .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
+
+  /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
+  body:not(.kid).en-inicio .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+
+  /* ── UNA COSA ─────────────────────────────────────────────── */
+  /* Con fecha son dos piezas: la franja que dice cuándo y, pegada, la tarjeta. */
+  .gru-cosa { --fk-punta: 5px; display: flex; flex-direction: column; gap: 4px; color: var(--fk-text-primary); }
+  .gru-franja { display: flex; align-items: center; gap: 9px; box-sizing: border-box; min-height: 40px; margin: 0; padding: 8px 16px; border-radius: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); background: var(--fk-gru-pendientes); color: var(--fk-gru-tinta); font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-extrabold); }
+  .gru-franja[data-grupo="urgente"] { background: var(--fk-gru-urgente); }
+  .gru-franja > .icon { --fk-icon-size: 21px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+  .gru-franja > span { min-width: 0; text-wrap: balance; overflow-wrap: break-word; }
+  .gru-cosa__hoja { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; border-radius: var(--fk-redonda); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .gru-franja + .gru-cosa__hoja { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
+  .gru-cosa__hoja > * { max-width: 100%; }
+  .gru-cosa__cab { display: flex; align-items: center; gap: 12px; align-self: stretch; }
+  .gru-cosa__nombre { flex: 1 1 0; min-width: 0; }
+  .gru-cosa__que { margin: 0; font-family: inherit; font-size: 1.1875rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; outline: none; }
+  .gru-cosa__que.res-enlace { overflow-wrap: anywhere; }
+  /* Con un valor, el valor es el que manda. */
+  .gru-cosa__hoja:has(> .gru-cosa__monto) .gru-cosa__que { font-size: 1.0625rem; letter-spacing: -0.01em; }
+  /* Baja de tamaño antes de cortarse: `--n` es cuántas letras tiene. */
+  .gru-cosa__monto { margin: 8px 0 0; color: inherit; font-size: min(2rem, calc(100cqi / var(--n) * 1.72)); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: proportional-nums; }
+  .gru-cosa__monto small { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-secondary); }
+  .gru-cosa__dato { margin: 6px 0 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; text-wrap: pretty; overflow-wrap: break-word; }
+  .gru-cosa .ini-limite__barra { align-self: stretch; margin: 10px 0 2px; }
+  .gru-porque { min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--tono-tinta); font: inherit; font-size: 1rem; font-weight: var(--fk-font-bold); text-align: left; cursor: pointer; }
+  /* Los botones son una sola figura: el lleno, más ancho, y al lado el que la deja. */
+  .gru-cosa__botones { display: grid; grid-template-columns: minmax(max-content, 1.45fr) minmax(max-content, 1fr); gap: 4px; align-self: stretch; margin-top: 14px; }
+  .gru-cosa__botones--iguales { grid-template-columns: repeat(2, 1fr); }
+  .gru-porque + .gru-cosa__botones { margin-top: 4px; }
+  .gru-cosa__botones > .res-boton.ini-boton { min-height: 48px; padding-inline: 12px; border-radius: var(--figura); }
+  /* Con la letra grande o un nombre largo, uno debajo del otro. Sus puntas cambian en el mismo ancho: `aspecto.css`, 1b. */
+  @container (max-width: 15.5rem) {
+    .gru-cosa__botones { grid-template-columns: 1fr; }
+  }
+  @container (max-width: 18.5rem) {
+    .gru-cosa__botones--largos { grid-template-columns: 1fr; }
+  }
+  /* Tino se para sobre los botones. */
+  .gru-cosa__hoja--tino { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .gru-cosa__hoja--tino > * { grid-column: 1; }
+  .gru-cosa__hoja--tino > .gru-cosa__botones { grid-column: 1 / -1; }
+  .gru-cosa__hoja--tino > .semana-tino { --tino-sol: 100px; grid-area: 1 / 2 / span 3; align-self: end; margin-bottom: -14px; }
+  .gru-todos { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px 8px 18px; border: 0; border-radius: 999px; background: var(--fk-pz-suave); color: var(--fk-pz-tinta); font: inherit; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
+  .gru-todos .icon { --fk-icon-size: 20px; flex: none; }
+  .gru-visto { display: flex; flex-direction: column; gap: 2px; }
+  .gru-visto > p { margin: 0 6px 4px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
+  .gru-visto .ini-titulo { margin: 0; outline: none; }
+
+  /* ── LA LISTA: en Avanzado y en la hoja ───────────────────── */
   ul.res-lista { margin: 0; padding: 0 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
-  ul.res-lista--vencida { background: var(--fk-ini-vencido); }
-  .res-lista--vencida + .res-lista { margin-top: 2px; }
-  .ini-hoja__cuerpo > .res-lista + .res-lista { margin-top: -4px; }
   .res-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; color: var(--fk-text-primary); }
   .res-fila--primera { row-gap: 12px; padding-top: 16px; }
   .res-fila + .res-fila,
@@ -16,6 +85,7 @@
   .res-final:first-child { padding-top: 5px; border-top: 0; }
   .res-final:last-child { padding-bottom: 5px; }
   .res-textos { flex: 1 1 0; min-width: 0; }
+  .res-textos .gru-porque { display: block; }
   .res-textos p { margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; hyphens: none; }
   .res-textos .res-enlace { overflow-wrap: anywhere; }
   .res-que { display: block; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-bold); text-wrap: balance; }
@@ -35,11 +105,12 @@
   .res-fila--primera .res-monto.ini-cifra { font-size: min(1.875rem, 9vw); line-height: 1.1; }
   .res-monto small { font-family: var(--fk-font-sans); font-size: 0.875rem; font-weight: var(--fk-font-regular); letter-spacing: 0; }
   .res-botones { display: flex; flex: 1 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
-  .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; background: var(--fk-pz-suave); color: var(--fk-pz-tinta); font-weight: var(--fk-font-bold); text-decoration: none; }
+  /* Del color de su apartado: lleno el que resuelve, con su ícono, y en su tono suave los demás. */
+  .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 18px; background: var(--tono); box-shadow: inset 0 0 0 1.5px var(--tono-borde); color: var(--tono-tinta); font-size: 0.9375rem; font-weight: var(--fk-font-bold); text-decoration: none; }
+  .res-boton > .icon { --fk-icon-size: 20px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
   .res-pie .res-boton--principal.ini-boton { min-height: 50px; padding-inline: min(26px, 5.5vw); }
-  .res-pie .res-boton--texto.ini-boton { padding-inline: 6px; }
-  .res-boton--principal.ini-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
-  .res-todos { border: 0; background: none; font-family: inherit; cursor: pointer; }
+  .res-boton--texto.ini-boton { padding-inline: 6px; background: none; box-shadow: none; color: var(--fk-text-primary); }
+  .res-boton--principal.ini-boton { background: var(--sello); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
   .res-al-dia { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px 0 6px; }
   .ini-hecho { --fk-icon-size: 21px; display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 13px 5px 13px 5px; background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
   /* El arriendo (ADR 297): lo escrito pasa lo que permite la ley. */

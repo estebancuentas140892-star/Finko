@@ -17,6 +17,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, leerEstado, sembrar } from './helpers/estado.js';
+import { cosa } from './helpers/inicio.js';
 
 const HOY = new Date('2026-12-22T10:00:00');
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 5_000_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
@@ -38,7 +39,7 @@ async function abrir(page, estado) {
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 }
 
-const fila = page => page.locator('#panel-atencion-hoy .res-fila[data-clave="arriendo:k1:2026"]');
+const fila = page => cosa(page, 'arriendo:k1:2026');
 const fijo = async page => (await leerEstado(page)).compromisos.find(c => c.id === 'k1');
 
 test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
@@ -46,8 +47,9 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
 
   test('Principiante: la frase, el valor y un toque; se deshace', async ({ page }) => {
     await abrir(page, laura('principiante'));
-    await expect(fila(page)).toContainText('Tu arriendo puede subir hasta $1.418.850 desde el 30 de diciembre');
-    await expect(fila(page).locator('.res-sub')).toHaveCount(0);
+    await expect(fila(page).locator('.gru-cosa__que')).toHaveText('Tu arriendo puede subir hasta');
+    await expect(fila(page).locator('.gru-cosa__monto')).toHaveText('$1.418.850');
+    await expect(fila(page).locator('.gru-cosa__dato')).toHaveText('Desde el 30 de diciembre');
     await fila(page).locator('[data-action="resolver-subir-arriendo"]').click();
     await expect(page.locator('.fk-toast')).toContainText('Actualizaste tu arriendo');
     await expect.poll(async () => (await fijo(page)).monto).toBe(1_418_850);
@@ -59,7 +61,7 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
 
   test('Intermedio: el porcentaje; "Otro valor" avisa si pasa la ley y guarda igual', async ({ page }) => {
     await abrir(page, laura('intermedio'));
-    await expect(fila(page)).toContainText('Sube 5,10 %, lo que subieron los precios en 2025.');
+    await expect(fila(page)).toContainText('Sube 5,10 %, lo que subieron los precios en 2025');
     await fila(page).locator('[data-action="resolver-arriendo"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');
     await expect(hoja).toContainText('Lo máximo que permite la ley es $1.418.850.');
@@ -92,7 +94,7 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
 
   test('sin el mes del contrato, lo pide una vez y lo guarda', async ({ page }) => {
     await abrir(page, laura('intermedio', { compromisos: [{ ...ARRIENDO, contratoDesde: undefined }] }));
-    const falta = page.locator('#panel-atencion-hoy .res-fila[data-clave="dato:contrato:k1"]');
+    const falta = cosa(page, 'dato:contrato:k1');
     await expect(falta).toContainText('Falta el mes en que empezó tu arriendo');
     await falta.locator('[data-action="resolver-contrato"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');
@@ -107,8 +109,9 @@ test.describe('ARR.1 - el tope del arriendo (ADR 297)', () => {
   test('el arriendo que se cobra, con su nombre', async ({ page }) => {
     const ingreso = { id: 'i1', descripcion: 'Arriendo apartamento', categoria: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 30, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z', contratoDesde: '2024-12' };
     await abrir(page, laura('intermedio', { compromisos: [], gastos: [], ingresos: [ingreso] }));
-    const cobra = page.locator('#panel-atencion-hoy .res-fila[data-clave="arriendo:i1:2026"]');
-    await expect(cobra).toContainText('El arriendo apartamento puede subir hasta $945.900 desde el 30 de diciembre');
+    const cobra = cosa(page, 'arriendo:i1:2026');
+    await expect(cobra).toContainText('El arriendo apartamento puede subir hasta $945.900');
+    await expect(cobra).toContainText('Desde el 30 de diciembre');
     await cobra.locator('[data-action="resolver-subir-arriendo"]').click();
     await expect.poll(async () => (await leerEstado(page)).ingresos[0].monto).toBe(945_900);
   });

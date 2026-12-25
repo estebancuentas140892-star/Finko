@@ -164,44 +164,11 @@
     color: inherit;
   }
 
-  /* Principiante: todo dentro de una pieza verde. */
-  #sec-dash .hero-inicio--pieza {
-    gap: 8px;
-    margin-top: 14px;
-    padding: 22px var(--ini-adentro) 20px;
-    border-radius: var(--fk-forma-pieza);
-    background: var(--fk-pz-dinero);
-    color: var(--fk-pz-sobre);
-  }
-  #sec-dash .hero-inicio--pieza :is(.hero-inicio__label, .hero-inicio__valor) { color: var(--fk-pz-sobre); }
-  #sec-dash .hero-inicio--pieza .hero-inicio__label { font-weight: var(--fk-font-semibold); }
-  .ini-dias {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
-    gap: 4px;
-  }
-  .ini-dias i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 48px;
-    height: 44px;
-    border-radius: var(--fk-forma-dia);
-    background: var(--fk-pz-dinero-capa);
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: var(--fk-font-bold);
-  }
-  .ini-dias--muchos i { height: 32px; }
-  .ini-dias .es-hoy { background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
-  .ini-dias .con-pago { background: var(--fk-pz-fecha-dia); color: var(--fk-pz-girasol-tinta); }
-  .ini-dias__frase { display: block; margin-top: 10px; font-weight: var(--fk-font-semibold); }
-  .ini-frase { display: block; }
-
   /* Bancos, Efectivo y el fondo: una sola figura, del ancho de las tarjetas
      de abajo. Si los dos montos no caben lado a lado, una ficha por renglón. */
   .ini-partes { --minimo: 9rem; display: grid; gap: 8px; }
-  .ini-partes.juntas-en-dos { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--minimo)), 1fr)); }
+  /* Nunca más de dos por renglón: cada una mide al menos casi la mitad. */
+  .ini-partes.juntas-en-dos { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--minimo), 50% - 3px)), 1fr)); }
   .ini-partes--largas { --minimo: 14.5rem; }
   .ini-parte {
     display: flex;
@@ -222,10 +189,10 @@
   .ini-parte__logos { display: flex; flex: none; gap: 3px; }
   .ini-parte--fondo { flex-flow: row wrap; align-items: center; justify-content: space-between; align-content: center; gap: 0 12px; min-height: 48px; }
   .ini-parte--fondo > span { flex: 1 1 8rem; }
-  /* En la llegada lo dice "En Nequi". */
-  #sec-dash[data-llegada] :is(#saldo-partes, #saldo-en-total) { display: none; }
-  /* Sin lo que se puede gastar arriba, la frase de los pagos cierra. */
-  #sec-dash .hero-inicio:not(.hero-inicio--gastar) > .hero-inicio__libre { order: 1; }
+  /* Todo en un lugar: el logo, dónde está y a dónde lleva. */
+  .ini-parte--todo { flex-direction: row; align-items: center; justify-content: flex-start; gap: 11px; min-height: 54px; padding: 10px 16px 10px 12px; font-weight: var(--fk-font-semibold); }
+  .ini-parte--todo > span:not(.ini-parte__logos) { flex: 1; }
+  .ini-parte--todo > .icon { --fk-icon-size: 20px; flex: none; stroke-width: 2.6; }
 
   /* ── 4. PIEZAS Y FILAS ────────────────────────────────────── */
   .ini-cabeza {
@@ -376,10 +343,8 @@
   }
   .hero-inicio__fichas-mas { background: var(--fk-bg-elevated); color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 
-  #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { margin: 0; padding: 0; background: none; }
-
   /* ── 8. TINO Y LOS CONSEJOS ───────────────────────────────── */
-  #sec-dash :is(#panel-regreso, #panel-semana).regreso:not([hidden]) {
+  #sec-dash #panel-regreso.regreso:not([hidden]) {
     margin: 8px 0 0;
     padding: 16px 16px 16px 14px;
     border: 0;
@@ -402,7 +367,6 @@
   .ini-limite__barra { height: 10px; margin: 5px 0 3px; border-radius: 5px; background: linear-gradient(var(--fk-pz-limite), var(--fk-pz-limite)) left / var(--hasta) 100% no-repeat, var(--fk-pz-suave); }
 
   /* ── 9. LO DE SIEMPRE, CON ESTAS FORMAS ───────────────────── */
-  #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
   #sec-dash .atencion-hoy__cabeza { min-height: 0; margin: 0; padding: 10px 0 0 10px; }
   #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__explica) {
     border: 0;
@@ -431,11 +395,6 @@
   /* Las mismas de la primera vez. 556px: la portada de arriba y la barra de abajo. */
   .ini-lugares .pu-lugares { grid-auto-rows: minmax(92px, calc((100dvh - 556px) / 3)); }
 
-  /* Con cuentas y nada más: la cifra se toma su espacio y dice dónde está. */
-  .ini-en-donde:not([hidden]) { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: inherit; }
-  .ini-en-donde > :last-child { min-width: 0; overflow-wrap: break-word; }
-  .ini-donde__logos { display: flex; flex: none; gap: 4px; }
-  .ini-donde__logos > .bank-avatar { width: 30px; height: 30px; border-radius: 9px; }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */
   #sec-dash[data-llegada="empezar"].active { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100dvh - 121px); }
