@@ -51,7 +51,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 9:10 a. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 9:05 a. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Va en Fijos.
 - **Se espera:** que Claude Design termine Fijos. Mientras, el PR 145 lleva a la app la barra, el encabezado y después Día a día.
 - **Siguiente paso:** cuando termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). No se adelantan más textos.
@@ -89,7 +89,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-25, la parte de arriba de Inicio** hace juego con la barra: "Tienes en total" en grande, "Puedes gastar" en una casilla dorada y los bancos debajo, igual en los tres niveles ([cómo es](relevo/barra-de-abajo.md)). Boceto aprobado. Cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), que conserva los logos con su color y "Otro lugar".
-- **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde, con el + como moneda y la ventana actual en dorado. Boceto aprobado tal cual. Se arma en el PR 145 (ADR 307).
+- **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde, con el + como moneda y la ventana actual en dorado. Boceto aprobado. Se arma en el PR 145 (ADR 307).
 - **2026-12-25, el diseño y la app van a la par:** una ventana a la vez, los cambios pequeños se publican sin esperar, y Claude Design recibe lo que cambió antes de dibujar otra ([METODO](METODO.md), sección 3).
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. El resto, en [`fijos.md`](relevo/fijos.md).
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
