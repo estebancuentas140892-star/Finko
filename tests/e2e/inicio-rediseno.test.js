@@ -226,7 +226,8 @@ test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
     }));
     for (const alto of m.altos) expect(alto).toBeGreaterThanOrEqual(44);
     expect(m.sobra).toBe(0);
-    expect(m.cifras).toContain('tabular-nums');
+    // En Onest, el 1 de ancho fijo deja huecos en una cifra grande (ADR 301 D1).
+    expect(m.cifras).toBe('proportional-nums');
 
     await lista.getByRole('button', { name: 'Ver todos (4)' }).click();
     const hoja = page.locator('#modal-resolver[data-open]');

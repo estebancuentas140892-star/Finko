@@ -152,21 +152,37 @@
      forma del logo, el último su espejo, y entre los dos, según cuántos sean:
      con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
      arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
-     esquinas suaves. Uno solo va redondo hacia la tarjeta. Un logo no cuenta. */
+     esquinas suaves. Uno solo va redondo hacia la tarjeta. Un logo no cuenta.
+     La lista va primero, dentro de `:is(… > *)`: así solo se cuentan sus
+     hijos. Al final del selector, se contaba en toda la página y cambiar de
+     paso en un formulario tardaba siete veces más. */
   .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono { border-radius: var(--fk-forma-icono); }
   :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: 24%; }
-  :is(.alternan, .juntas, .res-lista) > :nth-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 35%; }
-  :is(.alternan, .juntas, .res-lista) > :nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 35% 35% 13%; }
-  :is(.alternan, .juntas, .res-lista) > :nth-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 13% 35% 13%; }
-  :is(.alternan, .juntas, .res-lista) > :nth-last-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: var(--fk-forma-espejo); }
-  :is(.alternan, .juntas, .res-lista) > :nth-child(2 of :not(:has(.bank-avatar))):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 13%; }
-  :is(.alternan, .juntas, .res-lista) > :nth-child(1 of :not(:has(.bank-avatar))):nth-last-child(1 of :not(:has(.bank-avatar))),
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))):nth-last-child(1 of :not(:has(.bank-avatar))),
   .juntas-en-dos > :only-child,
   .regreso--linea { --fk-forma-icono: 35% 13% 13% 35%; }
   /* En una cuadrícula, o sueltos en renglones, van como un tablero de ajedrez. */
   .alternan-sueltos > :nth-child(even),
   .juntas-en-dos > :nth-child(4n + 2),
   .juntas-en-dos > :nth-child(4n + 3) { --fk-forma-icono: var(--fk-forma-espejo); }
+
+  /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
+     cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
+     mire la esquina de la tarjeta. Solo cuenta quien trae casilla. */
+  .casillas > * { --c1: 24%; --c2: 24%; --c3: 24%; --c4: 24%; }
+  :is(.casillas > *):nth-child(2 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 35%; --c4: 35%; }
+  :is(.casillas > *):nth-last-child(2 of :has(.casilla)) { --c1: 35%; --c2: 35%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-child(1 of :has(.casilla)) { --c1: 35%; --c2: 13%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-last-child(1 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 13%; --c4: 35%; }
+  :is(.casillas > *):nth-child(2 of :has(.casilla)):nth-last-child(2 of :has(.casilla)) { --c1: 13%; --c2: 35%; --c3: 35%; --c4: 13%; }
+  :is(.casillas > *):nth-child(1 of :has(.casilla)):nth-last-child(1 of :has(.casilla)) { --c1: 35%; --c2: 13%; --c3: 13%; --c4: 35%; }
+  body:not(.kid) .casilla { border-radius: var(--c1, 35%) var(--c2, 13%) var(--c3, 13%) var(--c4, 35%); }
+  body:not(.kid) .casilla--derecha { border-radius: var(--c2, 13%) var(--c1, 35%) var(--c4, 35%) var(--c3, 13%); }
 
   /* ── 2. LA PORTADA ────────────────────────────────────────────
      `.portada` es el último bloque de arriba, y él la dibuja: `::before` es

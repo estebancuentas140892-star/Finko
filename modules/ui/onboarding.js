@@ -134,7 +134,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
       <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
         <label>
           <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
-          <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+          <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
           <span>${t.casilla}</span>
         </label>
         ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}

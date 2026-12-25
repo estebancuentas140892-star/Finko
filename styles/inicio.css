@@ -320,8 +320,8 @@
   .ini-opcion__textos > b { font-size: 1.0625rem; line-height: 1.25; }
   .ini-opcion__textos > span { color: var(--fk-text-secondary); overflow-wrap: break-word; }
   .ini-opcion--elegir, .ini-opcion--no { align-items: flex-start; }
-  .ini-opcion__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--fk-forma-dia); box-shadow: inset 0 0 0 2px var(--fk-text-secondary); color: transparent; }
-  .ini-opcion__marca .icon { --fk-icon-size: 18px; }
+  .ini-opcion__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; box-shadow: inset 0 0 0 2px var(--fk-text-secondary); color: transparent; }
+  .ini-opcion__marca .icon { --fk-icon-size: 18px; stroke-width: 2.8; }
   .ini-opcion:has(:checked), .ini-opcion--actual { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); }
   :checked ~ .ini-opcion__marca { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
   .ini-opcion:has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }

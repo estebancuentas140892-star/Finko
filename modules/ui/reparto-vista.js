@@ -60,7 +60,7 @@ function _deLaFactura(p, c, siempre, soloValor) {
 const _paraMarcar = (p, c, siempre) => `
       <li class="rep-parte">
         <button type="button" class="rep-marca" role="checkbox" aria-checked="${p.monto > 0}" data-action="reparto-marcar" data-k="${p.k}">
-          <span class="rep-casilla" aria-hidden="true">${p.monto > 0 ? icon('check') : ''}</span>
+          <span class="rep-casilla casilla" aria-hidden="true">${p.monto > 0 ? icon('check') : ''}</span>
           <span class="rep-parte__textos"><b>${esc(p.nombre)}</b><span>${esc(_como(p, c, siempre))}</span></span>
         </button>${p.monto > 0 ? _editar(p) : ''}
       </li>`;
@@ -111,7 +111,7 @@ function _repartir(r, a, d, c, siempre, soloValor) {
   const fila = r.deFactura ? _deLaFactura : _paraMarcar;
   return `${_tarjeta(rotulo, `${_cabeza(rotulo, cambiar)}
     ${_total(c.falta > 0 ? 'Falta repartir' : r.deFactura ? 'Total de la factura' : 'Todo repartido', c.falta > 0 ? c.falta : r.total, r, c.falta)}
-    <ul class="rep-partes juntas" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId), soloValor)).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
+    <ul class="rep-partes juntas casillas" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId), soloValor)).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
     ${c.listo && !soloValor ? _fichas(a, d, c) : ''}`)}
   ${!r.deFactura && !d.adjunto && c.falta > 0 ? `
   <button type="button" class="ano-factura" data-action="anotar-hoja" data-hoja="archivo" data-parte="fijos" aria-haspopup="dialog"><span class="ano-factura__icono" aria-hidden="true">${icon('camara')}</span><span class="ano-factura__textos"><b>Leer la factura</b><span>Así Finko pone cada valor</span></span>${icon('chevron-right')}</button>` : ''}`;

@@ -96,14 +96,14 @@ export function htmlOpciones({ dinero, pago, hoyISO }, elegida = '') {
     return o.id === 'no'
       ? `<div class="ini-opcion ini-opcion--no">${dentro}</div>`
       : `<label class="ini-opcion ini-opcion--elegir"><input type="radio" class="sr-only" name="plan" value="${o.id}"${o.id === marcada ? ' checked' : ''}>${dentro}
-        <span class="ini-opcion__marca" aria-hidden="true">${icon('check')}</span></label>`;
+        <span class="ini-opcion__marca casilla casilla--derecha" aria-hidden="true">${icon('check')}</span></label>`;
   }).join('');
   const nota = sePuede.some(o => o.id === 'fondo')
     ? '<p class="ini-hoja__nota">El fondo es para cuando algo no alcanza. Tú decides si es el momento.</p>' : '';
   return `
     <form id="form-inicio-plan" novalidate>
       ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', con lo que te llega antes' : ''}`)}
-      <div class="ini-hoja__cuerpo"><div class="ini-opciones juntas" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}</div>${nota}</div>
+      <div class="ini-hoja__cuerpo"><div class="ini-opciones juntas casillas" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}</div>${nota}</div>
       <div class="ini-hoja__pie">
         <button type="submit" class="ini-boton ini-boton--dinero">Guardar mi plan</button>
         <button type="button" class="ini-hoja__enlace" data-action="modal-close">Decidir después</button>

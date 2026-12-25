@@ -1,6 +1,6 @@
 # ADR 301 - El estilo nuevo en el teléfono: una letra, tarjetas blancas e Inicio con el dinero arriba
 
-**Estado:** Aceptada y programada en la rama de ASP.2. Rige en la app cuando el usuario apruebe publicarla.
+**Estado:** Aceptada. El usuario aprobó publicarla el 2026-12-24.
 **Fecha:** 2026-12-24
 **Autores:** Esteban (aprobó el estilo y pidió programarlo), con los lienzos de Claude Design. Claude Opus 5.6 (implementación).
 **Relación:** en el teléfono **cambia** la letra del [127](127-identidad-bosque-y-sol.md); las formas, los botones y la barra del [285](285-el-aspecto-del-telefono.md); los tonos del [272](272-un-color-para-cada-parte.md); el orden de "Por resolver" y el saldo proyectado del [284](284-los-avisos-viven-en-inicio.md) (D5); los textos por nivel del [286](286-finko-te-aconseja-en-inicio.md) (D6), el lugar de "Te faltan" y Calendario del [287](287-inicio-es-un-cartel.md) (D3), y el dibujo del primer uso del [271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md). **Conserva** todas las cuentas ([270](270-inicio-por-niveles-en-el-telefono.md), [302](302-lo-que-falta-cuenta-lo-que-llega-antes.md)), el orden y los umbrales de los consejos (286), el computador y el perfil niño.
@@ -15,7 +15,7 @@ El usuario aprobó el 2026-12-24 un estilo para todo Finko ([qué se aprobó](..
 
 ### D1. La base llega a todo el teléfono
 
-- **Una sola letra,** Onest. Los números van con la misma, y la cifra grande no cambia de letra.
+- **Una sola letra,** Onest. Los números van con la misma, y la cifra grande no cambia de letra. En las cifras grandes cada número ocupa su propio ancho: con el ancho fijo, el 1 deja huecos. En las listas siguen de ancho fijo.
 - **Tarjetas blancas** con sombra suave, sin borde. Los íconos de Finko van sobre un degradado del color de su sección.
 - **Los botones son redondos,** con uno solo lleno por pantalla.
 - **La barra de abajo flota,** blanca y redonda.
@@ -77,7 +77,7 @@ Lo que sale después de "Ya la pagué" es una tarjeta: qué se pagó, cómo qued
 ## Lo que falta
 
 - **Las ventanas sin dibujo:** Registrar y Gastos conservan su orden de antes. Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes tienen la base, no una forma nueva.
-- **Tres casos especiales del lienzo de Inicio:** la tarjeta "No se guardó el pago", la pregunta "¿Todavía tienes eso?" después de mucho tiempo y el primer renglón de quien empieza. Hoy siguen como estaban.
+- **Tres casos especiales del lienzo de Inicio:** la tarjeta "No se guardó el pago", la pregunta "¿Todavía tienes eso?" después de mucho tiempo y el primer renglón de quien empieza. Hoy siguen como estaban (ASP.3 en el [tablero](../BOARD.md)).
 - **Las casillas de los bancos con el color de su logo,** que el usuario escogió después: esperan su dibujo ([`estilo/`](../relevo/estilo/README.md)).
 - **Verlo en un iPhone y un Android reales.**
 

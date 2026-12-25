@@ -244,13 +244,11 @@ function _resumen(d, n) {
 }
 
 const _como = (campo, valor, dibujo, titulo, texto, elegido) => `
-    <button type="button" class="fijo-como" data-action="fijo-como" data-campo="${campo}" data-valor="${valor}" aria-pressed="${elegido}">${icon(dibujo)}<span class="fijo-como__textos"><b>${titulo}</b><span>${texto}</span></span><span class="fijo-como__marca" aria-hidden="true">${icon('check')}</span></button>`;
+    <button type="button" class="fijo-como" data-action="fijo-como" data-campo="${campo}" data-valor="${valor}" aria-pressed="${elegido}">${icon(dibujo)}<span class="fijo-como__textos"><b>${titulo}</b><span>${texto}</span></span><span class="fijo-como__marca casilla casilla--derecha" aria-hidden="true">${icon('check')}</span></button>`;
 
 /** "Cómo es este pago": quién lo paga y si cambia. */
 export const htmlComo = ({ automatico, cambia, mensual }) => `
     <h4 class="ano-titulo">¿Quién lo paga?</h4>
-    ${_como('automatico', '', 'personales', 'Lo pago yo', 'Finko te lo recuerda antes.', !automatico)}
-    ${_como('automatico', '1', 'cuentas', 'El banco lo descuenta solo', 'Ese día lo confirmas con un toque.', automatico)}
+    <div class="fijo-comos juntas casillas">${_como('automatico', '', 'personales', 'Lo pago yo', 'Finko te lo recuerda antes.', !automatico)}${_como('automatico', '1', 'cuentas', 'El banco lo descuenta solo', 'Ese día lo confirmas con un toque.', automatico)}</div>
     <h4 class="ano-titulo">¿Cuánto llega?</h4>
-    ${_como('cambia', '', 'check', 'Siempre lo mismo', 'Como el arriendo.', !cambia)}
-    ${_como('cambia', '1', 'cambia', mensual ? 'Cambia cada mes' : 'Cambia cada vez', 'Como la luz. Finko te pregunta cuánto llegó.', cambia)}`;
+    <div class="fijo-comos juntas casillas">${_como('cambia', '', 'check', 'Siempre lo mismo', 'Como el arriendo.', !cambia)}${_como('cambia', '1', 'cambia', mensual ? 'Cambia cada mes' : 'Cambia cada vez', 'Como la luz. Finko te pregunta cuánto llegó.', cambia)}</div>`;

@@ -31,6 +31,7 @@
 **Riesgos**
 
 - No terminar un selector en `:is(…)`, `*` o `:not(…)`: se compara con toda la página y costó un 35 % más de estilo.
+- Un `:nth-child(n of …)` o un `:has()` también se compara con toda la página si no lleva primero algo que lo descarte (`:is(.alternan > *)…`). Se mide abriendo un formulario grande: `perf:fluidez` no pasa por ahí.
 - axe no ve el degradado. Un color nuevo se agrega a `tests/unit/portadas.test.js`.
 - Las reglas llevan `body:not(.kid)`: el niño tiene su propia piel.
 - Los colores de tarjeta e ícono son degradados: van en `background`, nunca en `color` ni en `border-color`.

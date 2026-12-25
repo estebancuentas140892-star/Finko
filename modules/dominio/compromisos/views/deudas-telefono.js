@@ -153,7 +153,7 @@ function _forma(id, m) {
   return `
       <div class="deu-forma" data-elegida="${elegida}">
         <button type="button" class="deu-forma__elige" aria-pressed="${elegida}" data-action="deuda-forma" data-forma="${id}">
-          <span class="deu-forma__marca" aria-hidden="true">${icon('check')}</span><b>${NOMBRE_FORMA[id]}</b>${m.plan.recomendada === id ? '<span class="deu-forma__pastilla">Recomendada</span>' : ''}
+          <span class="deu-forma__marca casilla" aria-hidden="true">${icon('check')}</span><b>${NOMBRE_FORMA[id]}</b>${m.plan.recomendada === id ? '<span class="deu-forma__pastilla">Recomendada</span>' : ''}
         </button>
         <p>${QUE_HACE[id]}</p>
         ${_loQueDa(m.plan.formas[id], m)}
@@ -178,7 +178,7 @@ function _formas(m) {
   const otra = recomendada === 'avalancha' ? 'bolaNieve' : 'avalancha';
   const lasDos = _ve().lasDosFormas || _vista.otraForma || plan.elegida !== recomendada;
   const formas = plan.recomendada === 'igual' ? `<div class="deu-forma">${_loQueDa(plan.con, m)}</div>`
-    : `<div class="deu-formas" role="group" aria-label="Forma de pagar">${_forma(recomendada, m)}${lasDos ? _forma(otra, m) : ''}</div>
+    : `<div class="deu-formas casillas" role="group" aria-label="Forma de pagar">${_forma(recomendada, m)}${lasDos ? _forma(otra, m) : ''}</div>
       ${_ve().lasDosFormas || plan.elegida !== recomendada ? '' : `<button type="button" class="dia-enlace deu-enlace" data-action="deuda-otra-forma" aria-expanded="${_vista.otraForma}">${_vista.otraForma ? 'Ocultar la otra forma' : 'Ver la otra forma'}</button>`}`;
   const suma = _ve().corta && plan.solo && plan.con.completo ? `<p>Aquí ya sumamos ${plataDeudas(m.extra)} más cada mes.</p>` : '';
   return `
