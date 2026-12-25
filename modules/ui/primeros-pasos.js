@@ -20,7 +20,6 @@
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { iconoDeCategoriaGasto } from '../core/constants.js';
-import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { elegirNivel, nivelActual } from '../infra/nivel.js';
@@ -54,13 +53,6 @@ export function llegada(state = S) {
   if (algoMas || gastos > 1) return null;
   if (_activas(state).length === 0) return gastos ? null : 'lugares';
   return gastos ? 'primer-gasto' : 'empezar';
-}
-
-/** "En Nequi", o "En 3 lugares", con sus logos: va al pie de la pieza verde. */
-export function htmlEnDonde(cuentas) {
-  if (!cuentas.length) return '';
-  const logos = cuentas.slice(0, 3).map(c => bancoAvatar(c.banco, c.icono)).join('');
-  return `<span class="ini-donde__logos" aria-hidden="true">${logos}</span><span>En ${cuentas.length === 1 ? esc(cuentas[0].nombre) : `${cuentas.length} lugares`}</span>`;
 }
 
 /** Lo primero que conviene anotar. */
@@ -153,11 +145,6 @@ export function renderPrimerosPasos() {
   if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlTejasLugares() : '';
   const nombre = document.getElementById('hero-lugares-nombre');
   if (nombre) nombre.textContent = S.perfil?.nombre ? `Hola, ${S.perfil.nombre}` : 'Hola';
-  const donde = document.getElementById('hero-en-donde');
-  if (donde) {
-    donde.innerHTML = momento ? htmlEnDonde(_activas(S)) : '';
-    donde.hidden = !donde.innerHTML;
-  }
 
   const el = document.getElementById('panel-primeros-pasos');
   if (!el) return;

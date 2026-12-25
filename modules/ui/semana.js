@@ -1,7 +1,8 @@
 /**
- * semana.js - "Tu semana con Tino": la tarjeta del lunes en Inicio y su hoja
- * de tres pasos (SEM.1, [ADR 269](../../docs/DECISIONS/269-tu-semana-con-tino.md)):
- * cómo te fue, lo que hiciste bien y lo que sigue.
+ * semana.js - "Tu semana con Tino": lo del lunes en Inicio y su hoja de tres
+ * pasos (SEM.1, [ADR 269](../../docs/DECISIONS/269-tu-semana-con-tino.md)):
+ * cómo te fue, lo que hiciste bien y lo que sigue. En Inicio va en el grupo
+ * Consejos ([ADR 309](../../docs/DECISIONS/309-inicio-por-grupos.md)).
  *
  * Los datos se calculan al abrir (`infra/semana.js`) y no cambian mientras la
  * hoja está abierta. Un paso sin nada que decir no sale. Llegar al último
@@ -16,10 +17,9 @@ import { save } from '../core/storage.js';
 import { esc, f, hoy, fechaLocalISO } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { ingresosPorLlegar, loMasBajo } from '../infra/inicio.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { nivelActual } from '../infra/nivel.js';
 import { regresoPendiente } from '../infra/regreso.js';
 import {
   semanaPendiente, resumenSemana, loBueno, comoTeFue, opcionesParaCuidar, pagosDeLaSemana, lunesDe,
@@ -27,10 +27,8 @@ import {
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic.js';
 import { llegada } from './primeros-pasos.js';
 import { registrarAccion } from './actions.js';
-import { htmlRenglon } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
-const MQ_TELEFONO = '(max-width: 1023.98px)';
 const _DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 const _INICIALES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
@@ -44,15 +42,15 @@ let _paso = 0;
 const _m = (n) => (montosOcultos('dash') ? SALDO_MASCARA_CUENTA : f(n));
 const _overlay = () => document.getElementById('modal-semana');
 
-/** ¿Está la tarjeta en Inicio? "Atención hoy" la mira para no repetir a Tino. */
-export function semanaALaVista() {
+/** ¿Toca hoy? De lunes a miércoles, una vez. */
+function _tocaHoy() {
   return llegada(S) === null
     && semanaPendiente(S, hoy())
     // Quien acaba de atender "Qué bueno verte" no recibe otra tarjeta ese día.
     && regresoPendiente(S, hoy()) === null && fechaLocalISO(S.config?.regresoVisto) !== hoy();
 }
 
-// ── LA TARJETA ───────────────────────────────────────────────────
+// ── EN INICIO ────────────────────────────────────────────────────
 
 /** La semana que pasó: "Del 14 al 20 de diciembre". */
 function _fechas() {
@@ -64,33 +62,14 @@ function _fechas() {
   return `Del ${inicio.getDate()}${inicio.getMonth() === fin.getMonth() ? '' : ` de ${mes(inicio)}`} al ${fin.getDate()} de ${mes(fin)}`;
 }
 
-const _htmlTarjeta = () => `
-      <div class="regreso__textos">
-        <p class="regreso__d">${_fechas()}</p>
-        <h2 class="regreso__titulo" id="semana-t">Tu semana está lista</h2>
-        <p class="regreso__d">Mírala en un minuto.</p>
-        <div class="regreso__botones">
-          <button type="button" class="btn btn-primary" data-action="semana-abrir" aria-haspopup="dialog">Verla</button>
-          <button type="button" class="btn btn-secondary" data-action="semana-ahora-no">Ahora no</button>
-        </div>
-      </div>
-      ${htmlTinoSol('con-calendario', { tamano: 104, clase: 'semana-tino' })}`;
-
-/** En Avanzado, una sola línea (ADR 270 D10). */
-const _HTML_LINEA = () => htmlRenglon({ parte: 'gast', icono: icon('agenda'), titulo: '<span id="semana-t">Tu semana está lista</span>', accion: 'semana-abrir', ventana: true });
-
-/** Pinta `#panel-semana` en el teléfono; sin nada que decir queda oculta. */
-export function renderSemana() {
-  const el = document.getElementById('panel-semana');
-  if (!el) return;
-  const toca = window.matchMedia?.(MQ_TELEFONO).matches === true && semanaALaVista();
-  const enLinea = nivelActual() === 'avanzado';
-  el.hidden = !toca;
-  if (!toca) el.innerHTML = '';
-  else if (!el.innerHTML || el.classList.contains('regreso--linea') !== enLinea) el.innerHTML = enLinea ? _HTML_LINEA() : _htmlTarjeta();
-  el.classList.toggle('regreso--linea', enLinea);
-  if (toca) el.setAttribute('aria-labelledby', 'semana-t');
-  else el.removeAttribute('aria-labelledby');
+/** "Tu semana está lista" como una cosa de Inicio, o null si hoy no toca. */
+export function cosaDeLaSemana() {
+  if (!_tocaHoy()) return null;
+  return {
+    clave: 'semana', parte: 'analisis', que: 'Tu semana está lista', lineas: [_fechas(), 'Mírala en un minuto'],
+    tino: htmlTinoSol('con-calendario', { tamano: 104, clase: 'semana-tino' }),
+    botones: [{ texto: 'Ahora no', accion: 'cosa-dejar', datos: { clave: 'semana' }, salta: true }, { texto: 'Verla', accion: 'semana-abrir', ventana: true }],
+  };
 }
 
 // ── LOS PASOS ────────────────────────────────────────────────────
@@ -242,6 +221,13 @@ function _guardarEnConfig(cambios) {
 
 const _atendida = () => _guardarEnConfig({ semanaVista: lunesDe(hoy()) });
 
+/** "Ahora no": qué se le dice y cómo volver atrás. */
+export function dejarSemana() {
+  const antes = S.config.semanaVista ?? null;
+  S.config.semanaVista = lunesDe(hoy());
+  return { titulo: 'Listo, la próxima llega el lunes', deshacer: () => { S.config.semanaVista = antes; } };
+}
+
 function _calcular() {
   const resumen = resumenSemana(S.gastos, hoy());
   const opciones = opcionesParaCuidar(resumen, S.categoriasPersonalizadas);
@@ -293,18 +279,9 @@ function _cuidar(e) {
   _prometer();
 }
 
-/** Identidad estable para el coalescer de renders (PERF.6). */
-function _render() {
-  renderSemana();
-}
-
 /** Se llama una vez desde bootstrap.js. */
 export function initSemana() {
-  registrarRender(_render);
-  EventBus.on('state:change', () => programarRender(_render));
-  window.matchMedia?.(MQ_TELEFONO).addEventListener?.('change', () => programarRender(_render));
   registrarAccion('semana-abrir', _abrir);
-  registrarAccion('semana-ahora-no', _atendida);
   registrarAccion('semana-siguiente', () => _mover(1));
   registrarAccion('semana-atras', () => _mover(-1));
   registrarAccion('semana-listo', () => cerrarModal(_overlay()));

@@ -5,6 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { cosa, ficha as cuadro } from './helpers/inicio.js';
 
 const CUENTAS = [{ id: 'b', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01' }];
 // Venció el 18 de diciembre de 2026.
@@ -16,16 +17,18 @@ async function abrir(page, { nivel = 'principiante', lugar = 'dash' } = {}) {
   await page.goto(`/#${lugar}`);
   await page.waitForSelector(`#sec-${lugar}.active`, { timeout: 10_000 });
 }
-const pendiente = page => page.locator('#panel-atencion-hoy .res-fila', { hasText: 'CDT Bancolombia' });
+const pendiente = page => cosa(page, 'aviso:inversion-vencida:');
 const ficha = page => page.locator('#modal-detalle-fila[data-open]');
 
 test.describe('teléfono', () => {
   test.use({ viewport: { width: 360, height: 780 }, hasTouch: true });
 
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-    test(`${nivel}: Por resolver lo dice y abre su ficha`, async ({ page }) => {
+    test(`${nivel}: Inicio lo dice y abre su ficha`, async ({ page }) => {
       await abrir(page, { nivel });
-      await expect(pendiente(page)).toContainText('venció el viernes');
+      await cuadro(page, 'pendientes').click();
+      await expect(pendiente(page).locator('.gru-franja')).toHaveText(/^Venció (?:ayer|hace \d+ días)$/);
+      await expect(pendiente(page).locator('.gru-cosa__que')).toHaveText('CDT Bancolombia');
       await pendiente(page).getByRole('button', { name: /^Revisar/ }).click();
       await expect(ficha(page)).toContainText('venció el 18 de dic');
       await expect(ficha(page)).toContainText('Si se renovó');

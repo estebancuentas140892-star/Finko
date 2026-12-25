@@ -1,23 +1,7 @@
 /*
- * consejos.css - "Finko te aconseja" en Inicio y su hoja, en el teléfono (ADR 286).
- *
- * Una tarjeta en menta, el color de Finko, con un botón suave: lo que hay que
- * resolver sigue mandando.
+ * consejos.css - la hoja de los consejos de Inicio, en el teléfono (ADR 286).
  */
 @media (max-width: 1023.98px) {
-  .cons-tarjeta { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 10px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
-  .cons-cabeza { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--fk-pz-bien-icono); font-family: inherit; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-extrabold); letter-spacing: 0; outline: none; }
-  .cons-icono { --fk-icon-size: 21px; display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 13px 5px 13px 5px; background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
-  .cons-tarjeta p { margin: 0; color: inherit; overflow-wrap: break-word; }
-  .cons-tarjeta .cons-titulo { margin-top: 4px; font-size: 1.25rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; }
-  .cons-tarjeta .cons-texto { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
-  .cons-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 2px; }
-  .cons-botones > span { display: flex; flex-wrap: wrap; gap: 0 4px; margin-left: -6px; }
-  .cons-enlace { min-height: 44px; padding: 6px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-medium); white-space: nowrap; cursor: pointer; }
-  .cons-enlace--verde { color: var(--fk-pz-bien-icono); font-weight: var(--fk-font-bold); }
-  .cons-dejado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 4px 10px 4px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); box-shadow: var(--fk-pz-sombra); }
-  .cons-dejado p { flex: 1 1 12rem; margin: 0; padding: 8px 0; color: var(--fk-text-primary); font-size: 0.9375rem; line-height: 1.35; }
-
   /* ── LA HOJA ──────────────────────────────────────────────── */
   #consejo-cuerpo .ini-hoja__cuerpo > p { margin: 0; color: var(--fk-text-primary); padding: 0 6px; font-size: 1rem; line-height: 1.45; }
   .cons-parte { margin: 0; padding: 0 6px; font-family: var(--fk-font-display); font-size: 1.1875rem; line-height: 1.3; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }

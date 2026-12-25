@@ -74,11 +74,10 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 | Antes | Hoy manda |
 |---|---|
-| "Puedes gastar $0", o "disponible" con pagos por hacer | "Tienes en total" y, aparte, [cuánto puede gastar](relevo/barra-de-abajo.md) |
+| "Puedes gastar $0" o "Tu dinero disponible" en grande | "Tienes en total" y, debajo, cuánto puedes gastar ([308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
-| En Inicio, "Libre" con su barra, "Dónde está tu dinero" abajo y hojas claras sobre el verde | Todo junto a la cifra, sobre verde noche liso ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
-| Barra de abajo blanca y flotante | Pegada al borde del teléfono, en [verde noche](relevo/barra-de-abajo.md) |
-| Alertas en cada sección, o todas de una en Inicio | [Tres grupos](relevo/barra-de-abajo.md) en Inicio, una cosa a la vez |
+| "Dónde está tu dinero" abajo en Inicio, y hojas claras sobre el verde | Todo junto a la cifra, sobre el verde de la barra ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
+| Alertas dentro de cada sección, o todas juntas en Inicio | En Inicio, tres grupos y una a la vez ([309](DECISIONS/309-inicio-por-grupos.md)) |
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |

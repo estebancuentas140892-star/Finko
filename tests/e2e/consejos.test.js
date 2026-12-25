@@ -1,6 +1,7 @@
-/** "Finko te aconseja" en Inicio, en el teléfono (ADR 286): el consejo, su porqué y sus botones. */
+/** El consejo del día en Inicio, en el teléfono (ADR 286, ADR 309): su porqué, sus botones y dejarlo. */
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
+import { cosa, ficha } from './helpers/inicio.js';
 
 test.use({ hasTouch: true, isMobile: true });
 
@@ -21,7 +22,8 @@ test.beforeEach(async ({ page }) => {
 test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await sembrar(page, marta());
   await page.goto('/#dash');
-  const tarjeta = page.locator('.cons-tarjeta');
+  await ficha(page, 'consejos').click();
+  const tarjeta = cosa(page, 'consejo:');
   await expect(tarjeta).toContainText('Guarda $50.000 para una emergencia');
   await tarjeta.getByRole('button', { name: 'Ver por qué' }).click();
   const hoja = page.locator('#modal-consejo[data-open]');
@@ -41,18 +43,18 @@ test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await expect(tarjeta).toContainText('Guarda $50.000');
 });
 
-test('"Ahora no" lo quita, deja el foco en Deshacer y se puede devolver', async ({ page }) => {
+test('"Ahora no" lo quita y se puede devolver', async ({ page }) => {
   await sembrar(page, marta());
   await page.goto('/#dash');
-  await page.locator('.cons-tarjeta').getByRole('button', { name: 'Ahora no' }).click();
-  await expect(page.locator('.cons-tarjeta')).toHaveCount(0);
-  const deshacer = page.locator('[data-action="consejo-deshacer"]');
-  await expect(deshacer).toBeFocused();
-  // El repintado que sigue al guardado no se lleva el foco.
+  await ficha(page, 'consejos').click();
+  await cosa(page, 'consejo:').getByRole('button', { name: 'Ahora no' }).click();
+  await expect(cosa(page, 'consejo:')).toHaveCount(0);
+  const deshacer = page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' });
+  // El repintado que sigue al guardado no se lleva el aviso.
   await page.waitForTimeout(400);
-  await expect(deshacer).toBeFocused();
   await deshacer.click();
-  await expect(page.locator('.cons-tarjeta')).toBeVisible();
+  await ficha(page, 'consejos').click();
+  await expect(cosa(page, 'consejo:')).toBeVisible();
 });
 
 test('en el computador no hay consejo', async ({ page }) => {
@@ -60,5 +62,5 @@ test('en el computador no hay consejo', async ({ page }) => {
   await sembrar(page, marta());
   await page.goto('/#dash');
   await expect(page.locator('#sec-dash.active')).toBeVisible();
-  await expect(page.locator('.cons-tarjeta')).toHaveCount(0);
+  await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
 });

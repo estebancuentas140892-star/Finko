@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { cosa } from './helpers/inicio.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
 const CREADA = '2025-01-01T00:00:00.000Z';
@@ -130,7 +131,8 @@ test.describe('MOV.3 - deshacer en el teléfono (ADR 154)', () => {
 
     await page.evaluate(() => { location.hash = '#dash'; });
     await page.waitForSelector('#sec-dash.active');
-    await expect(page.locator('#panel-atencion-hoy .res-textos')).toHaveText(['Netflix vence hoy']);
+    await expect(cosa(page, 'pago:').locator('.gru-franja')).toHaveText('Vence hoy');
+    await expect(cosa(page, 'pago:').locator('.gru-cosa__que')).toHaveText('Netflix');
   });
 
   test('una transferencia se deshace desde su hoja: vuelven los dos saldos', async ({ page }) => {
