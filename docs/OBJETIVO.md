@@ -82,7 +82,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
-| Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
+| Límite pasado en rojo | En ámbar. Rojo solo para lo vencido y para borrar |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
 | Preguntar el nivel al empezar | Todos empiezan en Principiante ([271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)) |
 | Tino en la hamaca, guía de tres pasos, rachas, puntos | Fuera |

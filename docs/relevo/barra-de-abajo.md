@@ -1,10 +1,10 @@
 # Mensaje a Claude Design: la barra de abajo y el Inicio nuevo
 
 > Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó los tres bocetos (2026-12-25): la barra, la parte de arriba de Inicio e Inicio por grupos. Se le pasa cuando los tres estén publicados, antes de pedir otra ventana: así dibuja sobre la app de hoy.
-> **Se pega con** la imagen `barra-e-inicio`, que se saca de la app publicada, en claro y en oscuro, la imagen [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg) y el archivo [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt).
+> **Se pega con** la imagen `barra-e-inicio`, que se saca de la app publicada, en claro y en oscuro, las imágenes [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg) y [`botones-de-apartados.jpg`](estilo/botones-de-apartados.jpg) y el archivo [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt).
 > **Lo que pidió el usuario, la barra:** que parezca parte del teléfono y no un cuadro encerrado, que los nombres se lean bien, otro botón del centro y que se note de una dónde está: esa ventana en dorado, con una luz apenas visible, y las demás en plateado, con íconos gruesos.
 > **Lo que pidió el usuario, arriba:** el mismo aspecto de la barra, que el dinero con pagos pendientes no se llame "disponible", que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
-> **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez. Después pidió que las casillas de los grupos hicieran juego con la barra y los sellos, y escogió la A de tres: su color en degradado, el ícono plateado suelto y la marca dorada en la abierta.
+> **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez. Después pidió que las casillas de los grupos hicieran juego con la barra y los sellos, y escogió la A de tres: su color en degradado, el ícono plateado suelto y la marca dorada en la abierta. También los botones de la tarjeta: del color de su apartado, y "Ahora no" en un tono suave del mismo color, porque en claro casi no se veía ([así quedan todos](estilo/botones-de-apartados.jpg)).
 > **Los íconos** (2026-12-25): le gustaron los de la barra y los quiso en toda la app. Escogió el sello para los apartados y el ícono solo, con brillo, para lo demás. **Propuesta de Claude, por confirmar:** los ocho sellos que el boceto no traía; que Fijos conserve sus flechas en círculo, porque el calendario del boceto es el de Calendario; que el sello reemplace la pastilla, porque sobre su mismo color se pierde; y que en una lista con logos la categoría conserve su cuadro.
 > **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba. En el medio, "Por resolver" ([284](../DECISIONS/284-los-avisos-viven-en-inicio.md)), "Ten cuidado" ([287](../DECISIONS/287-inicio-es-un-cartel.md)), "Finko te aconseja" ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) y Novedades dejan de ser bloques: lo que decían pasa a los tres grupos.
 > **Las formas, los grosores, las medidas y los colores son los de los bocetos aprobados.** Se arman en el PR 145. Si en la copia de prueba algo queda distinto, se corrige acá antes de pasarle el texto.
@@ -16,7 +16,7 @@
 
 ```
 Tres cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la ventana 2, Inicio: la de arriba y la del medio. Ya están en la app: desde hoy se dibuja sobre esta versión, no sobre la anterior. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 7, 8, 9 y 12. Te adjunto dos imágenes, en claro y en oscuro: cómo se ven en la app, y los sellos de los apartados, con un archivo que trae sus dibujos.
+Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la ventana 2, Inicio: la de arriba y la del medio. Ya están en la app: desde hoy se dibuja sobre esta versión, no sobre la anterior. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 7, 8, 9 y 12. Te adjunto tres imágenes, en claro y en oscuro: cómo se ven en la app, los sellos de los apartados y sus botones. Un archivo trae los dibujos y los colores.
 
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
 
@@ -88,8 +88,12 @@ Las casillas:
 - La primera vez que se abre cada grupo, un renglón debajo de las casillas dice qué es: "Esto ya se venció", "Esto tiene fecha o le falta un dato", "Esto te ayuda a decidir". No vuelve a salir.
 
 La tarjeta, una sola y blanca:
-- Arriba a la izquierda, el sello del apartado con su nombre (punto 6), y a la derecha, en la esquina, el logo de la empresa o el ícono de su categoría. Después el título, de 17,5 y en 700; su dato, en su línea; el botón lleno y, al lado, "Ahora no", solo con texto.
-- El botón es el que ya tenía cada cosa: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista.
+- Arriba a la izquierda, el sello del apartado con su nombre (punto 6), y a la derecha, en la esquina, el logo de la empresa o el ícono de su categoría. Después el título, de 17,5 y en 700; su dato, en su línea; y los dos botones.
+- Los botones son dos casillas juntas, a lo ancho: 48 de alto, 4 entre ellas, puntas de 22 por fuera y de 5 por dentro, y la letra de 15 en 600. El principal es más ancho, 1,45 a 1. Si no caben lado a lado, van uno debajo del otro, el principal arriba, y las puntas redondas pasan a ser las de arriba y las de abajo.
+- El principal lleva el degradado de su apartado, el mismo del sello, una luz fina en el borde de arriba, la letra blanca y siempre su ícono plateado, de 21: un chulo si es algo que ya se hizo, una i en "Ver por qué", un + si agrega y una flecha si lleva a otra parte.
+- "Ahora no" lleva un tono suave del mismo color, con borde y la letra en ese color. En claro, el fondo es claro y la letra, oscura; en oscuro, al revés. Todos los tonos y los íconos están en el archivo.
+- Lo que no es de ningún apartado lleva sus botones en verde noche. El rojo queda solo para lo vencido y para borrar: por eso el vino de Deudas va siempre con su ícono. Los botones de la parte de arriba no cambian.
+- El principal dice lo mismo de hoy: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista.
 - Debajo, si hay más: "Después sigue 1 más" o "Después siguen 2 más", con su flecha. Al tocarlo se abre "Ver todos", la misma hoja de hoy, con lo de ese grupo. En la de Pendientes, Calendario queda de último, con cuántos pagos faltan y cuánto suman.
 - Al resolver algo, sigue lo siguiente. Al terminar un grupo se abre el que sigue. Sin nada: "Todo al día" y "No tienes nada por resolver".
 - "Ahora no", en Urgente y Pendientes, lo guarda por hoy: se abre lo siguiente, pero la casilla lo sigue contando y al tocarla vuelve a salir. Un dato que falta no vuelve en todo el mes. En Consejos no vuelve en una semana, y el botón dice "Cerrar" si solo informa.
@@ -119,21 +123,21 @@ El sello, solo para los apartados:
 - En la tarjeta de Inicio va de 34, con el nombre del apartado a su derecha, de 15 y en 700, sin pastilla de color detrás.
 - La cuota de Davivienda y el ahorro en intereses llevan Deudas; el arriendo y el celular, Fijos; el CDT, Inversión; la matrícula, Reservas; Restaurantes y Ropa, Límites; el viaje de Elena, Metas; guardar $50.000, Fondo.
 
-El ícono solo, para lo demás:
-- Los botones y las categorías de gastos llevan el mismo trazo grueso, sin cuadrito, con un brillo suave de su propio color. En oscuro, de su tono claro, para que se lea.
+El ícono solo, para lo demás. El de un botón lleno va plateado, como en el punto 5:
+- Las categorías de gastos llevan el mismo trazo grueso, sin cuadrito, con un brillo suave de su propio color. En oscuro, de su tono claro, para que se lea.
 - En una lista, donde el ícono de una categoría va al lado de logos, conserva su cuadro suave y su forma, para que ningún renglón quede disparejo.
 - Un dibujo con mucho detalle, como la hormiga o la palmera, se simplifica.
 
 Lo que no cambia: los logos de bancos y empresas. El dorado dice dónde estás, en la barra y en los grupos de Inicio, y marca Registrar.
 
-Por ahora cambia solo Inicio, y en "Piezas" van los quince sellos. Más, los encabezados y los demás íconos cambian cuando le llegue el turno a su ventana: anótalo en "Cambios por aplicar".
+Por ahora cambia solo Inicio, y en "Piezas" van los quince sellos y sus botones. Más, los encabezados, los demás íconos y los botones de las otras ventanas cambian cuando le llegue el turno a cada una, con el color de su apartado: anótalo en "Cambios por aplicar".
 
 7. DÓNDE CAMBIA
 - La barra: en todos los teléfonos que hoy la llevan, de 1 Primera impresión a 5 Fijos, y en sus "Tócalo".
 - La parte de arriba: en toda la ventana 2; en "Llegar a Inicio", de 1 Primera impresión; en "Ya guardado, con Deshacer y Anotar otro", de 3 Registrar; y en todo "Tócalo" que pase por Inicio. El verde de Primera impresión pasa a ser este mismo.
 - La parte del medio: en los mismos teléfonos. En los "Tócalo" de Inicio se puede cambiar de grupo, resolver, dejar para después y abrir "Ver todos".
 - La fila "Hoy" no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
-- Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta y los sellos. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
+- Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta, los sellos y los botones. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
 
 8. CÓMO REVISAR
 En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra y de los grupos caben en un renglón y ninguno toca al de al lado. "Pendientes" es el que más se aprieta: míralo en 320 px y con la letra al 130 %, que en 393 px llega a 19. Lo que cuenta cada casilla es igual a lo que se cuenta en su lista. Las sumas:
@@ -152,7 +156,7 @@ En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y n
   Punto 7: el consejo sale en el grupo Consejos.
   Punto 8: la cifra grande de Inicio es "Tienes en total" en los tres niveles. "Puedes gastar" es ese total, menos el fondo y los pagos hasta fin de mes. En Inicio ya no se dice "disponible".
   Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde, pegada al fondo y con las puntas de arriba curvas. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, las puntas de abajo curvas, la lupa y el ojo plateados y lo que se puede gastar en dorado". Corrige también lo que dice del verde de Inicio y Primera impresión, que ya no lleva la luz en la esquina.
-  Punto 9, al lado de "Cada parte tiene su color": "Los íconos van en línea gruesa, sin relleno. Cada apartado tiene su sello: el ícono plateado sobre su color, igual en Inicio, en Más y en su encabezado. Los botones y las categorías llevan el ícono solo, con brillo en su color. En Inicio, cada grupo es una casilla en degradado de su color, con el ícono plateado y el texto en blanco; la abierta lleva la marca dorada de la barra, y en las otras se apaga solo el fondo".
+  Punto 9, al lado de "Cada parte tiene su color": "Los íconos van en línea gruesa, sin relleno. Cada apartado tiene su sello: el ícono plateado sobre su color, igual en Inicio, en Más y en su encabezado. Las categorías llevan el ícono solo, con brillo en su color. El botón lleno va en el degradado de su apartado, siempre con su ícono plateado, y el secundario, junto a él, en un tono suave del mismo color, con borde; lo que no es de ningún apartado, en verde noche; el rojo, solo para lo vencido y para borrar. En Inicio, cada grupo es una casilla en degradado de su color, con el ícono plateado y el texto en blanco; la abierta lleva la marca dorada de la barra, y en las otras se apaga solo el fondo".
   Punto 12: en Inicio, el conjunto "Finko te aconseja" pasa a llamarse "Consejos".
 - Dime en una lista corta y numerada qué cambiaste y si algo no cuadró. Detente ahí.
 ```
