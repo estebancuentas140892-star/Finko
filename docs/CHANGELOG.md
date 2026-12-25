@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.6, la barra de abajo con la moneda dorada · 2026-12-25
+
+SW v1086. [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [identidad](contexto/identidad.md).
+
+- Va de borde a borde, con su curva en las puntas de arriba y una línea clara que la sigue. Los íconos son de metal, con cuatro dibujos propios.
+- Registrar es una moneda. En Principiante mide 48 px y no 56, para que quepa su nombre.
+- La ventana abierta lleva una marca y una luz que se corren al cambiar, y su ícono en dorado. Las otras no se apagan.
+- Con "reducir movimiento", cada cambio de tamaño tarda cerca de un segundo en pintarse. Ya pasaba antes; queda sin tocar.
+
 ### fix(telefono): cinco errores: nombres largos, inversiones, CDT vencido, dos tarjetas e ingresos · 2026-12-25
 
 Cierra BUG-046, 047, 057, 066 y 067. SW v1085. [ADR 306](DECISIONS/306-los-casos-al-limite.md). Fichas [telefonos](contexto/telefonos.md) ("Casos al límite"), [inversion](contexto/inversion.md), [movimientos](contexto/movimientos.md), [por-resolver](contexto/por-resolver.md), [anotar](contexto/anotar.md) y [mano](contexto/mano.md).

@@ -58,13 +58,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
-### La barra con la moneda dorada (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, PR 145, [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md). Última subida: 2026-12-25, 8:55 a. m.
-- **Qué es:** reemplaza la barra del ADR 305: íconos de metal, una moneda para Registrar y una marca sobre la ventana abierta.
-- **Ya funciona:** todo, medido en los tres niveles. Está en la copia de prueba.
-- **Siguiente paso:** con su visto bueno, quitar la rama de `vercel.json`, sellar las pruebas y unir.
-- **Se espera:** que el usuario diga si se publica.
-
 ---
 
 ## 3. Claude Design
@@ -90,7 +83,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)). El lienzo las copia, no al revés. Con ella salieron los bancos con su color y "Otro lugar".
+- **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
+- **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés. Con ella salieron los bancos con su color y "Otro lugar".
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.

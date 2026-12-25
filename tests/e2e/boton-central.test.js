@@ -270,6 +270,25 @@ test('la barra va de borde a borde y solo Principiante lee "Registrar"', async (
   }
 });
 
+test('la curva de la barra no corta la marca de Inicio ni la de Más', async ({ page }) => {
+  await abrirEn(page, 'gast');
+  await page.click('#modal-anotar [data-action="modal-close"]');
+  await expect(page.locator('#sidebar')).toHaveCSS('border-radius', '28px 28px 0px 0px');
+  for (const ancho of [320, 360, 393, 430]) {
+    await page.setViewportSize({ width: ancho, height: 780 });
+    for (const seccion of ['dash', 'mas']) {
+      await page.evaluate((h) => { location.hash = `#${h}`; }, seccion);
+      // La marca mide 38 de ancho: a 25 px del borde, la curva ya va plana.
+      await expect.poll(() => page.evaluate(() => {
+        const fila = document.querySelector('#sidebar [role="group"]');
+        const marca = getComputedStyle(fila, '::after');
+        const centro = fila.getBoundingClientRect().left + new window.DOMMatrix(marca.transform).m41 + parseFloat(marca.width) / 2;
+        return Math.round(Math.min(centro, window.innerWidth - centro)) - 19;
+      }), `${seccion} a ${ancho}`).toBe(25);
+    }
+  }
+});
+
 test('la marca se para sobre la ventana abierta, con su ícono en dorado', async ({ page }) => {
   await abrirEn(page, 'gast');
   await page.click('#modal-anotar [data-action="modal-close"]');
@@ -280,8 +299,8 @@ test('la marca se para sobre la ventana abierta, con su ícono en dorado', async
       const fila = document.querySelector('#sidebar [role="group"]');
       const marca = getComputedStyle(fila, '::after');
       const centro = fila.getBoundingClientRect().left + new window.DOMMatrix(marca.transform).m41 + parseFloat(marca.width) / 2;
-      const enlace = [...document.querySelectorAll(`#sidebar [data-section="${d}"]`)].find(e => e.checkVisibility()).getBoundingClientRect();
-      return marca.opacity === '1' && Math.abs(centro - (enlace.left + enlace.width / 2)) < 1;
+      const icono = [...document.querySelectorAll(`#sidebar [data-section="${d}"] .nav-item__icon`)].find(e => e.checkVisibility()).getBoundingClientRect();
+      return marca.opacity === '1' && Math.abs(centro - (icono.left + icono.width / 2)) < 1;
     }, dueno), hash).toBe(true);
     const metal = await page.evaluate(() => [...document.querySelectorAll('#sidebar .nav-item__icon')].filter(e => e.checkVisibility()).map(e => [e.closest('.nav-item').dataset.section, getComputedStyle(e).stroke.includes('barra-oro'), [...e.children].filter(u => getComputedStyle(u).display !== 'none').map(u => u.getAttribute('href')).join()]));
     expect(metal, hash).toEqual([['dash', 'inicio'], ['gast', 'gastos'], ['ahorro', 'ahorro'], ['mas', 'mas']].map(([sec, dibujo]) => [sec, sec === dueno, `#i-barra-${dibujo}`]));
