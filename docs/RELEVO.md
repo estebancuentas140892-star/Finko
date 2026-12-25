@@ -49,6 +49,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Tres errores: inversión, CDT y tarjeta (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, cuenta de Esteban. Última subida: 2026-12-25, 1:10 a. m.
+- **Qué es:** los BUG-046, 047 y 057, uno por uno. Sin diseño nuevo.
+- **Siguiente paso:** `movimientosDesdeInversiones()` (BUG-046).
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
