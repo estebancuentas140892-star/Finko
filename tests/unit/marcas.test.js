@@ -428,6 +428,14 @@ describe('el cuadro de una marca en el teléfono (ADR 311)', () => {
     expect(medida('spotify')).toBeUndefined();
   });
 
+  it('el que pesa más de un lado se corre hasta verse en el centro', () => {
+    const corrido = id => tejaMarca(conLogo.find(m => m.id === id)).match(/--fk-logo-corrido:([^;"]+)/)?.[1];
+    expect(corrido('applemusic')).toBe('-3% 0');
+    expect(corrido('Nequi')).toBe('-4.9% 0');
+    expect(corrido('deezer')).toBe('0 4%');
+    expect(corrido('spotify')).toBeUndefined();
+  });
+
   it('uno blanco y uno casi negro llevan su propia luz', () => {
     expect(tejaMarca(conLogo.find(m => m.id === 'deezer'))).toContain('bank-avatar--claro');
     expect(tejaMarca(conLogo.find(m => m.id === 'uber'))).toContain('bank-avatar--oscuro');

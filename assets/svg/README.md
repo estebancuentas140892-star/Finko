@@ -227,7 +227,9 @@ puerta como trazo desnudo, ventana como chispa.
 - **En el teléfono la app los achica y les da luz** ([ADR 311](../../docs/DECISIONS/311-los-logos-parejos-y-con-brillo.md)):
   el archivo no trae nada de eso. Un logo que no sea cuadrado lleva su medida en
   `_ESCALA` (`modules/infra/marcas.js`): la menor entre 12,6 / √(ancho x alto),
-  17,4 / ancho y 13 / alto.
+  17,4 / ancho y 13 / alto. Si el dibujo pesa más de un lado, se corre con `_CORRIDO`:
+  el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al
+  mismo lado y se alejan más de 0,6 y de 0,5, sobre 24.
 
 ### 6b. Logos a color (`data-fullcolor="true"`, excepción al monocromo)
 

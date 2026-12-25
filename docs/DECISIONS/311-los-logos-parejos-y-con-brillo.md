@@ -17,6 +17,8 @@ Con los sellos plateados del [309](309-inicio-por-grupos.md), los logos se veía
 
 El dibujo cabe en un cuadro de 12,6 por lado dentro de los 24 de su cuadro, sin pasar de 17,4 de ancho ni de 13 de alto. Cuánto se achica cada uno está en `_ESCALA` (`infra/marcas.js`); el que no sale ahí va en 0,79.
 
+**Centrados a la vista:** ocho pesan más de un lado (Apple Music, Nequi, Starlink, Apple, iCloud, PlayStation, Deezer y Banco Popular) y se corren entre 1,4 y 2,7 px en un cuadro de 54, hasta que se ven en el centro. Está en `_CORRIDO`. Una palabra no se corre: el ojo la lee por sus bordes.
+
 ### D2. El cuadro tiene luz
 
 - El color de la marca va de claro (arriba a la izquierda) a oscuro (abajo a la derecha), con un borde fino que brilla. Es igual en los dos temas.

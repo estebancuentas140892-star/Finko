@@ -191,6 +191,15 @@ const _ESCALA = {
 };
 
 /**
+ * Los que pesan más de un lado se corren hasta que se ven en el centro (ADR 311): `x y`, en
+ * partes del cuadro. La nota de Apple Music, por ejemplo, tiene la bandera a la derecha.
+ */
+const _CORRIDO = {
+  'b-applemusic': '-3% 0', 'b-nequi': '-4.9% 0', 'b-starlink': '3.5% 0', 'b-apple': '0 -3.8%',
+  'b-icloud': '0 -2.7%', 'b-playstation': '0 -2.7%', 'b-deezer': '0 4%', 'b-banco-popular': '0 2.6%',
+};
+
+/**
  * Devuelve el HTML de la teja de marca (ADR 025 D1): el glifo oficial del
  * sprite si la entrada tiene `simbolo`, o sus iniciales como fallback,
  * siempre sobre el color de la marca. Con entrada null devuelve la teja
@@ -210,9 +219,10 @@ export function tejaMarca(marca) {
   // teja (README de assets/svg, sección 6). En el teléfono se achica según su
   // forma. Un ícono de Finko (`i-*`, ej. Efectivo) conserva su margen.
   const esLogo = marca?.simbolo?.startsWith('b-');
-  const escala = _ESCALA[marca?.simbolo] ? ` style="--fk-logo-escala:${_ESCALA[marca.simbolo]}"` : '';
+  const medida = [['escala', _ESCALA[marca?.simbolo]], ['corrido', _CORRIDO[marca?.simbolo]]]
+    .filter(([, valor]) => valor).map(([cual, valor]) => `--fk-logo-${cual}:${valor}`).join(';');
   const contenido = marca?.simbolo
-    ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"${escala}><use href="#${marca.simbolo}"/></svg>`
+    ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"${medida ? ` style="${medida}"` : ''}><use href="#${marca.simbolo}"/></svg>`
     : (marca?.iniciales ?? '?');
 
   const borde = _BORDE.find(([, hay]) => hay(color))?.[0] ?? '';

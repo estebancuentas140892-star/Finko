@@ -226,7 +226,7 @@
   /* En una lista el cuadro es pequeño: media sombra, y ninguna en el dibujo, que con treinta renglones pesa. */
   :is(.logo-marca, .dia-logo, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
   .ini-icono > .bank-avatar > .bank-avatar__glifo { filter: drop-shadow(0 1.2px 1px var(--fk-logo-relieve)); }
-  body:not(.kid) .bank-avatar__glifo--logo { scale: var(--fk-logo-escala, 0.79); }
+  body:not(.kid) .bank-avatar__glifo--logo { translate: var(--fk-logo-corrido, 0); scale: var(--fk-logo-escala, 0.79); }
   symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
   symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 
