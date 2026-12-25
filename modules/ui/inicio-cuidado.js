@@ -15,9 +15,8 @@ import { estimarSalarioMensual } from '../infra/financiero.js';
 import { iconoCategoria } from '../infra/icons.js';
 import { f } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
-import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
+import { fechaLarga, franjaDe } from '../dominio/compromisos/fijos-textos.js';
 import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
-import { franjaDe } from './por-resolver.js';
 
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
 export const DIAS_INVERSION_POR_VENCER = 15;

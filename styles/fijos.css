@@ -27,7 +27,7 @@
   .fijo-nada { margin: 0; padding: 0 10px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
   .fijo-nombre { overflow-wrap: anywhere; }
   .fijo-partes ul { margin: 0; padding: 0; list-style: none; }
-  .fijo-partes :is(button):focus-visible, .fijo-empezar button:focus-visible, .fijo-otro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  .fijo-partes button:focus-visible, .fijo-empezar button:focus-visible, .fijo-otro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
 
   .fijo-grande { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 14px 18px; border-radius: var(--fk-forma-pieza); background: var(--parte); color: var(--fk-text-primary); }
   .fijo-grande__abre { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -80,6 +80,42 @@
   .fijo-empezar { display: flex; flex-wrap: wrap; gap: 8px; }
   .fijo-empezar .icon { --fk-icon-size: 21px; --fk-icon-dot: currentColor; }
   .fijo-otro { width: 100%; margin-top: 8px; }
+
+  /* ── LA LISTA DE FIJOS (ADR 312) ──────────────────────────────
+     Lo que sigue o se venció es la tarjeta de Inicio (`gru-cosa`), con el día en
+     un cuadro. Lo demás son renglones en una tarjeta blanca. */
+  .fijo-toca__abre { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .fijo-toca__abre > .fijo-textos { flex: 1 1 0; }
+  .fijo-toca__abre .fijo-nombre { font-size: 1.1875rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  .fijo-toca .fijo-calendario { flex: none; min-width: 74px; min-height: 76px; padding: 4px 8px; border-radius: 35% 13% 13% 35%; background: var(--fk-fijo-hoja); font-size: 0.875rem; }
+  .fijo-toca .fijo-calendario b { font-size: 2.25rem; }
+  .fijo-toca :is(.fijo-textos > span, .gru-cosa__dato) { color: var(--fk-text-secondary); }
+  .fijo-toca .gru-cosa__dato .icon { --fk-icon-size: 18px; margin-right: 6px; vertical-align: -3px; }
+  .fijo-toca .ini-boton { align-self: stretch; margin-top: 14px; }
+
+  .fijo-partes .fijo-titulo { margin-top: 0; }
+  .fijo-partes .fijo-lista { padding-block: 0; }
+  .fijo-lista > .fijo-renglon { flex-wrap: nowrap; gap: 6px; }
+  .fijo-lista > .fijo-renglon + .fijo-renglon { border-top: 1px solid var(--fk-pz-borde); }
+  .fijo-lista .fijo-renglon__abre { gap: 4px 12px; min-height: 72px; padding-block: 12px; }
+  .fijo-lista .fijo-renglon__valor b { font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); }
+  .fijo-lista .fijo-textos > span { color: var(--fk-text-secondary); }
+  .fijo-lista .fijo-nombre { font-size: 1rem; }
+  .fijo-lista .fijo-monto { font-size: 1.0625rem; }
+  .fijo-lista .fijo-dia { min-width: 50px; min-height: 50px; padding: 2px 4px; border-radius: var(--fk-forma-icono); background: var(--fk-fijo-hoja); font-size: 1.1875rem; }
+  .fijo-lista .fijo-dia > span { font-size: 0.875rem; font-weight: var(--fk-font-medium); }
+  .fijo-lista .fijo-dia .icon { --fk-icon-size: 17px; }
+  .fijo-lista .fijo-dia--contorno { background: none; }
+  .fijo-lista .fijo-dia--vencida { background: var(--fk-gru-urgente); color: var(--fk-gru-tinta); }
+  .fijo-renglon--vencido .fijo-textos > .fijo-monto + span { color: var(--fk-pz-aviso-rojo); font-weight: var(--fk-font-bold); }
+  /* La casilla se ve de 28 y se toca de 48. */
+  .fijo-marcar { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .fijo-marcar .casilla { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--fk-text-secondary); }
+  .fijo-pausas { display: flex; flex-direction: column; gap: 8px; }
+  .fijo-pausas > .fijo-renglon { flex-wrap: wrap; padding: 4px 14px; border: 2px dashed var(--fk-text-secondary); border-radius: var(--fk-redonda); }
+  .fijo-lista.fijo-pausas > .fijo-renglon + .fijo-renglon { border-top: 2px dashed var(--fk-text-secondary); }
+  .fijo-pausas .fijo-renglon__abre { flex: 1 1 9rem; }
+  .fijo-reactivar { flex: 1 0 auto; max-width: 100%; margin-block: 6px; }
 
   /* ── EL DETALLE ───────────────────────────────────────────── */
   #modal-fijo .mini-hoja { position: fixed; }

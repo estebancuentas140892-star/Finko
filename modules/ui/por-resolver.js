@@ -30,7 +30,7 @@ import { esc, f, hoy } from '../infra/utils.js';
 import { situacionDelFijo } from '../infra/vencimientos.js';
 import { cambiarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { deQuien } from '../dominio/compromisos/deudas-textos.js';
-import { conArticulo, diaDelMes, diaSemana, fechaLarga, mayuscula, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
+import { conArticulo, diaDelMes, diaSemana, fechaLarga, franjaDe, mayuscula, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { esTarjeta } from '../dominio/compromisos/logic/deudas-plan.js';
 import { esEstimado, fijosDelMes, pagadoAntesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { compromisosActivos, esDeuda } from '../dominio/compromisos/logic/modelo.js';
@@ -66,15 +66,6 @@ export function cuandoVence(dias, hoyISO) {
   const fecha = _mas(hoyISO, dias);
   return `${dias < 0 ? 'venció' : 'vence'} el ${dias > -7 ? `${diaSemana(fecha)} ${diaDelMes(fecha)}` : fechaLarga(fecha, hoyISO)}`;
 }
-
-/** Lo mismo en días, para la franja de su tarjeta: "Venció hace 2 días", "Vence mañana". */
-export function franjaDe(dias) {
-  if (dias < 0) return `Venció ${haceCuanto(-dias)}`;
-  return dias === 0 ? 'Vence hoy' : dias === 1 ? 'Vence mañana' : `Vence en ${dias} días`;
-}
-
-/** "ayer", "hace 12 días", "hace 2 meses". */
-export const haceCuanto = dias => (dias === 1 ? 'ayer' : dias < 60 ? `hace ${dias} días` : `hace ${Math.floor(dias / 30)} meses`);
 
 /** Un pago: su nombre dentro de la frase y si se dice "la", "los" o "las". */
 function _nombreDelPago(c, vivas) {

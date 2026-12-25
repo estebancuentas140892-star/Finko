@@ -17,9 +17,10 @@ import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { htmlCosa } from '../../modules/ui/inicio-grupos.js';
 import {
-  cuandoVence, franjaDe, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, initPorResolver, limiteQueAlcanza,
+  cuandoVence, htmlHojaContrato, htmlLimitePasado, htmlOtroValor, htmlPasaLaLey, initPorResolver, limiteQueAlcanza,
   pendientesDeInicio, pendientesDelArriendo,
 } from '../../modules/ui/por-resolver.js';
+import { franjaDe } from '../../modules/dominio/compromisos/fijos-textos.js';
 
 const HOY = '2026-12-22'; // martes
 const dom = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };

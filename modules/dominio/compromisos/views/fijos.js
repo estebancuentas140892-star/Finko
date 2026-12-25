@@ -8,23 +8,23 @@
 
 import { S } from '../../../core/state.js';
 import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
-import { icon, iconoCategoria } from '../../../infra/icons.js';
+import { icon } from '../../../infra/icons.js';
 import { mesBloque, nombreMes, prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { avisoDeTasaVieja, cobroDelFijo, lineaDelCobro, queEsLaTrm } from '../../../infra/cobro-textos.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../../../infra/monedas.js';
 import { nivelActual } from '../../../infra/nivel.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
-import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
+import { esc, f, hoy, htmlEnLineas, juntasSegun } from '../../../infra/utils.js';
 import {
-  cadaCuanto, conArticulo, cuandoToca, diaDelMes, diaSemana, diaSemanaCorto, fechaLarga, incluyeEstimados, mesCorto, mesDe, nombreDelFijo, puedenCambiar, textoCambia,
+  cadaCuanto, conArticulo, cuandoToca, diaDelMes, diaSemana, diaSemanaCorto, fechaLarga, franjaDe, incluyeEstimados, mesCorto, mesDe, nombreDelFijo, puedenCambiar, textoCambia,
 } from '../fijos-textos.js';
 import { cambiaElValor, fijosDelMes, mesMas } from '../logic/fijos-mes.js';
 
 /** Con más hojas que estas, van chicas y sin dibujo. */
 const HOJAS_GRANDES = 8;
-/** Lo que casi todo el mundo paga cada mes, para empezar con un toque. */
-const PARA_EMPEZAR = [['Arriendo', 'i-home'], ['Luz', 'i-lightbulb'], ['Agua', 'i-gota'], ['Internet', 'c-internet'], ['Celular', 'c-telefono'], ['Gimnasio', 'c-pesa']];
+/** Lo vencido va en su tarjeta; con más que estos, los demás siguen en una lista. */
+const VENCIDOS_EN_TARJETA = 3;
 
 export const plataFijos = n => (montosOcultos('fijos') ? SALDO_MASCARA : f(n));
 
@@ -59,15 +59,16 @@ function _hojas(m) {
 
 const _pagos = n => (n === 1 ? '1 pago' : `${n} pagos`);
 
+/** Cuántos van y qué más hay que saber: un dato en cada renglón. */
 function _cuantos(m) {
-  if (!m.cuantos) return m.hay ? 'Este mes no toca ningún pago' : 'Todavía no hay pagos fijos';
-  if (m.momento === 'despues') return `${_pagos(m.cuantos)}, sin contar deudas. ${puedenCambiar(m.cambian)} ${incluyeEstimados(m.enMoneda)}`.trim();
+  if (!m.cuantos) return [m.hay ? 'Este mes no toca ningún pago' : 'Todavía no hay pagos fijos'];
+  const cambian = m.momento === 'antes' ? '' : `${puedenCambiar(m.cambian)} ${incluyeEstimados(m.enMoneda)}`.trim();
+  if (m.momento === 'despues') return [`${_pagos(m.cuantos)}, sin contar deudas`, cambian];
   if (!m.falta && !m.cuantosFaltan) {
-    const sigue = m.momento === 'ahora' && m.proximo ? ` Sigue ${conArticulo(nombreDelFijo(m.proximo.c))}, el ${fechaLarga(m.proximo.fecha, hoy())}.` : '';
-    return `${_pagos(m.hechos)} ${m.hechos === 1 ? 'hecho' : 'hechos'}.${sigue}`;
+    const sigue = m.momento === 'ahora' && m.proximo ? `Sigue ${conArticulo(nombreDelFijo(m.proximo.c))}, el ${fechaLarga(m.proximo.fecha, hoy())}` : '';
+    return [`${_pagos(m.hechos)} ${m.hechos === 1 ? 'hecho' : 'hechos'}`, sigue];
   }
-  const cambian = m.momento === 'ahora' ? `${puedenCambiar(m.cambian)} ${incluyeEstimados(m.enMoneda)}`.trim() : '';
-  return `${m.hechos} de ${m.cuantos} ${m.cuantos === 1 ? 'pagado' : 'pagados'}, sin contar deudas${cambian ? `. ${cambian}` : ''}`;
+  return [`${m.hechos} de ${m.cuantos} ${m.cuantos === 1 ? 'pagado' : 'pagados'}, sin contar deudas`, cambian];
 }
 
 /** Lo de arriba: cuánto falta, la fila de hojas y cuántos van. */
@@ -82,7 +83,7 @@ export function htmlArribaFijos(m = fijosDelBloque()) {
       <p class="dia-cabeza__mes">${listo ? 'Tus fijos de' : m.momento === 'antes' ? 'Quedó sin pagar en' : 'Falta pagar en'} ${boton}</p>
       <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
       ${_hojas(m)}
-      <p class="dia-cabeza__cuantos">${esc(_cuantos({ ...m, cuantosFaltan: m.cuantos - m.hechos }))}</p>
+      <p class="dia-cabeza__cuantos">${htmlEnLineas(_cuantos({ ...m, cuantosFaltan: m.cuantos - m.hechos }).filter(Boolean).map(t => esc(t.replace(/\.$/, ''))))}</p>
     </div>`;
 }
 
@@ -113,67 +114,78 @@ function _unoPorFijo(vencidos) {
 /** Mirando un mes que ya pasó, lo que se marca queda con fecha de ese mes. */
 const _delMesVisto = () => (prefijoMesBloque() < hoy().slice(0, 7) ? ` data-mes="${prefijoMesBloque()}"` : '');
 
-/** El pago que sigue, o el que se venció, en grande. */
-function _grande(p, { conMonto, nivel }) {
-  const vencido = p.dias < 0;
-  const cuando = cuandoToca(p.fecha, hoy());
-  const { cerca, valor } = _monto(p);
-  const cobro = _enSuMoneda(p.c) ? cobroDelFijo(p.c) : null;
-  const trm = cobro && queEsLaTrm(cobro.cot, nivel);
-  const notas = [
-    cobro ? `${icon('saldo')}<span>${esc(lineaDelCobro({ ...cobro, estimado: true }, nivel))}</span>` : '',
-    cobro?.vieja ? `${icon('sin-internet')}<span>${esc(avisoDeTasaVieja(cobro.moneda))}</span>` : '',
-    trm ? `<span>${trm}</span>` : '',
-    p.sinMarcar > 1 ? `<span>${_sinMarcar(p)}. Este es el más viejo.</span>` : '',
-    p.estimado && nivel !== 'principiante' ? `${icon('cambia')}<span>${textoCambia(p.c)}</span>` : '',
-    p.automatico && !vencido ? `${icon('cuentas')}<span>${p.dias > 0 ? 'El banco lo descuenta solo. Ese día confirmas con un toque.' : 'El banco lo descuenta solo'}</span>` : '',
-    _esUltima(p.cuota) ? '<span>Es la última cuota. Después ya no vuelve.</span>' : p.cuota ? `<span>${_cuota(p.cuota)}</span>` : '',
-  ].filter(Boolean);
-  const confirma = p.automatico && p.dias <= 0;
-  const texto = p.estimado ? 'Anotar cuánto llegó' : confirma ? 'Ya lo descontaron' : 'Ya lo pagué';
-  return `
-      <section class="fijo-grande${vencido ? ' fijo-grande--vencido' : ''}">
-        <button type="button" class="fijo-grande__abre" ${_abrir(p, _dicho(p, cuando))}>
-          <span class="fijo-grande__textos">
-            <b class="fijo-nombre" style="--p:${_palabraLarga(nombreDelFijo(p.c))}">${logoEnElNombre(marcaDePago(p.c))}${esc(nombreDelFijo(p.c))}</b>
-            <span class="fijo-grande__cuando">${vencido ? icon('alert') : ''}<span>${esc(cuando)}</span></span>
-            ${conMonto || p.estimado || p.enMoneda ? `<span class="fijo-grande__monto">${cerca ? 'Cerca de' : ''}<b class="dia-cifra" style="--n:${valor.length}">${esc(valor)}</b></span>` : ''}
-            ${notas.map(n => `<span class="fijo-grande__nota">${n}</span>`).join('')}
-          </span>
-          <span class="fijo-calendario" aria-hidden="true"><span>${p.fecha.slice(0, 7) === hoy().slice(0, 7) || p.dias > 0 ? diaSemana(p.fecha) : mesDe(p.fecha)}</span><b>${diaDelMes(p.fecha)}</b></span>
-        </button>
-        ${p.automatico && p.dias > 0 ? '' : `<button type="button" class="ini-boton ini-boton--dinero" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(`${texto}: ${nombreDelFijo(p.c)}`)}">${texto}</button>`}
-      </section>`;
-}
+const _nombre = c => `<b class="fijo-nombre">${logoEnElNombre(marcaDePago(c))}${esc(nombreDelFijo(c))}</b>`;
 
 const _sinMarcar = p => `${p.sinMarcar} pagos sin marcar`;
 
-/** Un pago que falta, en su renglón celeste con el botón de una vez. */
+/** Qué dice el botón: uno que cambia primero pregunta cuánto llegó; uno que descuenta el banco se confirma. */
+const _paraPagar = p => (p.estimado ? 'Anotar cuánto llegó' : p.automatico && p.dias <= 0 ? 'Ya lo descontaron' : 'Ya lo pagué');
+
+/** Antes de su fecha, uno que descuenta el banco no se marca. */
+const _sePuedePagar = p => !(p.automatico && p.dias > 0);
+
+/** Con otra moneda: a cuánto está, si el dato es viejo y qué es la TRM. */
+function _otraMoneda(p, nivel) {
+  const cobro = _enSuMoneda(p.c) ? cobroDelFijo(p.c) : null;
+  if (!cobro) return [];
+  const trm = queEsLaTrm(cobro.cot, nivel);
+  return [esc(lineaDelCobro({ ...cobro, estimado: true }, nivel)), cobro.vieja ? `${icon('sin-internet')}${esc(avisoDeTasaVieja(cobro.moneda))}` : '', trm].filter(Boolean);
+}
+
+/**
+ * El pago que sigue, o uno que se venció: cuándo, encima; el día, el nombre y el
+ * valor en grande (ADR 312 D1). `lleno`: es el botón que manda en la pantalla.
+ */
+function _tarjeta(p, { conMonto, nivel, lleno = true }) {
+  const vencido = p.dias < 0;
+  const { cerca, valor } = _monto(p);
+  const nombre = nombreDelFijo(p.c);
+  const datos = [
+    ...(p.sinMarcar > 1 ? [_sinMarcar(p), 'Este es el más viejo'] : []),
+    ...(p.automatico && !vencido ? ['El banco lo descuenta solo', p.dias > 0 ? 'Ese día lo confirmas con un toque' : ''] : []),
+    ...(_esUltima(p.cuota) ? ['Es la última cuota', 'Después ya no vuelve'] : [_cuota(p.cuota)]),
+    p.estimado && nivel !== 'principiante' ? textoCambia(p.c) : '',
+  ].filter(Boolean).map(esc);
+  const notas = _otraMoneda(p, nivel);
+  if (nivel === 'principiante' && !vencido && !p.automatico && p.dias > 1) notas.push('Lo verás en Inicio unos días antes');
+  const texto = _paraPagar(p);
+  return `
+      <article class="gru-cosa fijo-toca">
+        <p class="gru-franja" data-grupo="${vencido ? 'urgente' : 'pendientes'}">${icon(vencido ? 'sello-urgente' : 'sello-pendientes')}<span>${esc(franjaDe(p.dias))}</span></p>
+        <div class="gru-cosa__hoja">
+          <button type="button" class="fijo-toca__abre" ${_abrir(p, _dicho(p, franjaDe(p.dias)))}>
+            <span class="fijo-calendario" aria-hidden="true"><span>${p.fecha.slice(0, 7) === hoy().slice(0, 7) || !vencido ? diaSemana(p.fecha) : mesDe(p.fecha)}</span><b>${diaDelMes(p.fecha)}</b></span>
+            <span class="fijo-textos">${_nombre(p.c)}${datos.map(d => `<span>${d}</span>`).join('')}</span>
+          </button>
+          ${conMonto || p.estimado || p.enMoneda ? `<p class="gru-cosa__monto" style="--n:${valor.length}">${cerca ? '<small>Cerca de</small> ' : ''}${esc(valor)}</p>` : ''}
+          ${notas.length ? `<p class="gru-cosa__dato">${htmlEnLineas(notas)}</p>` : ''}
+          ${_sePuedePagar(p) ? `<button type="button" class="ini-boton ini-boton--${lleno ? 'parte' : 'tono'}" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(`${texto}: ${nombre}`)}">${lleno ? icon(p.estimado ? 'boton-agrega' : 'boton-listo') : ''}${texto}</button>` : ''}
+        </div>
+      </article>`;
+}
+
+/** Un pago que falta, en su renglón, con la casilla para marcarlo de una vez. */
 function _porPagar(p) {
   const nombre = nombreDelFijo(p.c);
   const cuando = cuandoToca(p.fecha, hoy());
   const { cerca, valor } = _monto(p);
   const cada = p.c.frecuencia && !['Mensual', 'Semanal', 'Quincenal', 'Diario'].includes(p.c.frecuencia) ? cadaCuanto(p.c) : '';
-  const detalle = p.sinMarcar > 1 ? _sinMarcar(p) : p.automatico ? 'El banco lo descuenta solo' : _esUltima(p.cuota) ? 'Última cuota' : _cuota(p.cuota) || cada;
-  const deUnaVez = !(p.automatico && p.dias > 0);
-  return `
-        <li class="fijo-fila${p.dias < 0 ? ' fijo-fila--vencida' : ''}">
-          <button type="button" class="fijo-fila__abre" ${_abrir(p, _dicho(p, cuando))}>
-            ${_dia(diaDelMes(p.fecha), `<span>${p.dias < 0 ? mesCorto(p.fecha) : diaSemanaCorto(p.fecha)}</span>`, 'blanca')}
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)};--m:${valor.length}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b><span>${esc([cuando, _enSuMoneda(p.c), detalle].filter(Boolean).join('. '))}</span></span>
-          </button>
-          ${deUnaVez ? `<button type="button" class="fijo-casilla" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(p.estimado ? `Anotar cuánto llegó: ${nombre}` : `Ya lo pagué: ${nombre}`)}">${icon(p.estimado ? 'edit' : 'check')}</button>` : ''}
-        </li>`;
+  const detalle = p.sinMarcar > 1 ? _sinMarcar(p) : p.automatico ? 'El banco lo descuenta solo' : _enSuMoneda(p.c) || (_esUltima(p.cuota) ? 'Última cuota' : _cuota(p.cuota)) || cada;
+  return _renglon({
+    p, dia: _dia(diaDelMes(p.fecha), `<span>${p.dias < 0 ? mesCorto(p.fecha) : diaSemanaCorto(p.fecha)}</span>`, p.dias < 0 ? 'vencida' : ''), dicho: _dicho(p, cuando),
+    monto: `<b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b>`, sub: [cuando, detalle], clase: p.dias < 0 ? ' fijo-renglon--vencido' : '',
+    despues: _sePuedePagar(p) ? `<button type="button" class="fijo-marcar" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(`${_paraPagar(p)}: ${nombre}`)}"><span class="casilla casilla--derecha"></span></button>` : '',
+  });
 }
 
-/** Un renglón con raya: lo pagado, lo que no toca y lo que viene. */
-function _renglon({ p, dia, sub = '', valor, cerca = false, debajo = '', dicho, extra = '', despues = '' }) {
+/** Un renglón: el día, el nombre, hasta dos datos y, al final, el valor o lo que se puede hacer. */
+function _renglon({ p, dia = '', monto = '', sub = [], valor, cerca = false, debajo = '', dicho, extra = '', despues = '', clase = '' }) {
   const nombre = nombreDelFijo(p.c);
   return `
-        <li class="fijo-renglon">
+        <li class="fijo-renglon${clase}">
           <button type="button" class="fijo-renglon__abre" ${_abrir(p, dicho, extra)}>
             ${dia}
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>
+            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}">${_nombre(p.c)}${monto}${sub.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</span>
             ${valor ? `<span class="fijo-renglon__valor">${cerca ? '<span>Cerca de</span>' : ''}<b>${esc(valor)}</b>${debajo ? `<span>${debajo}</span>` : ''}</span>` : ''}
           </button>${despues}
         </li>`;
@@ -186,14 +198,14 @@ function _pagado(x, { nivel, peso }) {
     ? d.monto === 0 ? `Igual que en ${mesDe(d.mes)}` : `${f(Math.abs(d.monto))} ${d.monto < 0 ? 'menos' : 'más'} que en ${mesDe(d.mes)}` : '';
   const sub = [
     x.enOtroMes ? `Pagado el ${fechaLarga(x.enOtroMes, hoy())}` : '',
-    _esUltima(x.cuota) ? 'Última cuota. Ya terminaste.' : _cuota(x.cuota),
+    _esUltima(x.cuota) ? 'Última cuota' : _cuota(x.cuota),
     x.pago.veces > 1 ? `${x.pago.veces} pagos juntos` : '',
     x.pago.enMoneda && !oculto ? textoEnMoneda(x.pago.enMoneda.montoOriginal, x.pago.enMoneda.moneda) : '',
     x.automatico ? 'Se descontó solo' : '',
     comparado || (cambiaElValor(x.c) ? textoCambia(x.c) : ''),
   ].find(Boolean) ?? '';
   return _renglon({
-    p: x, dia: _dia(diaDelMes(x.fecha ?? x.pago.fecha), icon('check'), 'pagada'), sub, debajo: peso, valor: plataFijos(x.monto), extra: ` data-pago="${esc(x.pago.id)}"`,
+    p: x, dia: _dia(diaDelMes(x.fecha ?? x.pago.fecha), icon('check')), sub: [sub, _esUltima(x.cuota) && sub === 'Última cuota' ? 'Ya terminaste' : ''], debajo: peso, valor: plataFijos(x.monto), extra: ` data-pago="${esc(x.pago.id)}"`,
     dicho: `${nombreDelFijo(x.c)}, ${oculto ? 'monto oculto' : f(x.monto)}, pagado el ${diaDelMes(x.pago.fecha)}`,
   });
 }
@@ -203,28 +215,24 @@ function _noToca(x) {
   const vuelve = x.fecha ? `Vuelve en ${mesDe(x.fecha)}` : 'Ponle el día en que se paga';
   return _renglon({
     p: x, dia: x.fecha ? _dia(diaDelMes(x.fecha), `<span>${mesCorto(x.fecha)}</span>`, 'contorno') : _dia(icon('agenda'), '', 'contorno'),
-    sub: `${cadaCuanto(x.c)}. ${vuelve}`, valor: plataFijos(monto), cerca: (cambiaElValor(x.c) || esFijoEnOtraMoneda(x.c)) && !montosOcultos('fijos'), dicho: `${nombreDelFijo(x.c)}, ${vuelve.toLowerCase()}`,
+    sub: [cadaCuanto(x.c), vuelve], valor: plataFijos(monto), cerca: (cambiaElValor(x.c) || esFijoEnOtraMoneda(x.c)) && !montosOcultos('fijos'), dicho: `${nombreDelFijo(x.c)}, ${vuelve.toLowerCase()}`,
   });
 }
 
 const _enPausa = c => _renglon({
-  p: { c, id: c.id }, dia: _dia(icon('pausa'), '', 'pausa'), sub: `${_enSuMoneda(c) || plataFijos(Number(c.monto) || 0)} ${cadaCuanto(c).toLowerCase()}`, dicho: `${nombreDelFijo(c)}, en pausa`,
-  despues: `<button type="button" class="ini-boton fijo-suave" data-action="fijo-reactivar-ya" data-id="${esc(c.id)}" aria-label="${esc(`Reactivar ${nombreDelFijo(c)}`)}">Reactivar</button>`,
+  p: { c, id: c.id }, sub: [`${_enSuMoneda(c) || plataFijos(Number(c.monto) || 0)} ${cadaCuanto(c).toLowerCase()}`], dicho: `${nombreDelFijo(c)}, en pausa`,
+  despues: `<button type="button" class="ini-boton ini-boton--tono fijo-reactivar" data-action="fijo-reactivar-ya" data-id="${esc(c.id)}" aria-label="${esc(`Reactivar ${nombreDelFijo(c)}`)}">Reactivar</button>`,
 });
 
 const _yaTermino = c => _renglon({
-  p: { c, id: c.id }, dia: _dia(icon('check'), '', 'contorno'), sub: c.fechaFin ? `Hasta el ${fechaLarga(c.fechaFin, hoy())}` : '', dicho: `${nombreDelFijo(c)}, ya terminó`,
+  p: { c, id: c.id }, dia: _dia(icon('check'), '', 'contorno'), sub: [c.fechaFin ? `Hasta el ${fechaLarga(c.fechaFin, hoy())}` : ''], dicho: `${nombreDelFijo(c)}, ya terminó`,
 });
 
-const _lista = (filas, clase = 'fijo-renglones') => `<ul class="${clase}" role="list">${filas.join('')}</ul>`;
+const _lista = (filas, clase = 'dia-tarjeta alternan casillas') => `<ul class="fijo-lista ${clase}" role="list">${filas.join('')}</ul>`;
 
-function _vacio() {
-  return `
-    <p class="dia-vacio fijo-vacio">Anota una sola vez lo que pagas cada mes. Finko te lo recuerda antes de cada fecha.</p>
-    <h2 class="fijo-pregunta">¿Con cuál empiezas?</h2>
-    <div class="fijo-empezar">${PARA_EMPEZAR.map(([nombre, dibujo]) => `<button type="button" class="ficha-parte" data-action="fijo-agregar" data-nombre="${nombre}" aria-haspopup="dialog">${iconoCategoria(dibujo)}<span>${nombre}</span></button>`).join('')}</div>
-    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="fijo-agregar" aria-haspopup="dialog">Anotar otro pago</button>`;
-}
+const _vacio = () => `
+    <p class="dia-vacio">Anota una sola vez lo que pagas cada mes. Lo verás en Inicio unos días antes.</p>
+    <button type="button" class="ini-boton ini-boton--parte dia-vacio__boton" data-action="registrar-segun-seccion">${icon('boton-agrega')}<span>Agregar un pago fijo</span></button>`;
 
 /** Avanzado: cuánto suman los fijos de este mes y del que sigue. */
 function _comparacion(m) {
@@ -244,19 +252,21 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
   const varios = m.cuantos - m.hechos > 1;
   const suma = m.falta + m.pagado;
   const conPeso = nivel === 'avanzado' && !montosOcultos('fijos') && suma > 0;
-  const peso = monto => (conPeso ? `${Math.round((monto / suma) * 100)} %` : '');
+  const peso = (monto) => { const n = Math.round((monto / suma) * 100); return conPeso ? (n < 1 ? 'menos del 1 %' : `${n} %`) : ''; };
   const partes = [];
 
   if (m.vencidos.length) {
-    const [primero, ...otros] = _unoPorFijo(m.vencidos);
-    partes.push(_seccion(_titulo('Vencido') + _grande(primero, { conMonto: varios, nivel }) + (otros.length ? _lista(otros.map(_porPagar), 'fijo-filas') : '')));
+    const vencidos = _unoPorFijo(m.vencidos);
+    const cuantos = vencidos.length > VENCIDOS_EN_TARJETA ? 1 : vencidos.length;
+    const resto = vencidos.slice(cuantos);
+    partes.push(_seccion(_titulo('Vencido') + vencidos.slice(0, cuantos).map((p, i) => _tarjeta(p, { conMonto: varios, nivel, lleno: i === 0 })).join('') + (resto.length ? _lista(resto.map(_porPagar)) : '')));
   }
   if (m.momento === 'ahora') {
     const [primero, ...tambien] = m.semana;
-    const nada = !primero && m.vencidos.length ? `<p class="fijo-nada">No tienes nada más por pagar${m.despues.length ? ' esta semana' : ''}.</p>` : '';
-    if (primero || nada) partes.push(_seccion(_titulo('Esta semana') + (primero ? _grande(primero, { conMonto: varios, nivel }) : nada)));
-    if (tambien.length) partes.push(_seccion(_titulo('También esta semana') + _lista(tambien.map(_porPagar), 'fijo-filas')));
-    if (m.despues.length) partes.push(_seccion(_titulo(`Después, en ${mes}`) + _lista(m.despues.map(_porPagar), 'fijo-filas')));
+    const nada = !primero && m.vencidos.length ? `<p class="fijo-nada">No tienes nada más por pagar${m.despues.length ? ' esta semana' : ''}</p>` : '';
+    if (primero || nada) partes.push(_seccion(_titulo('Esta semana') + (primero ? _tarjeta(primero, { conMonto: varios, nivel, lleno: !m.vencidos.length }) : nada)));
+    if (tambien.length) partes.push(_seccion(_titulo('También esta semana') + _lista(tambien.map(_porPagar))));
+    if (m.despues.length) partes.push(_seccion(_titulo(`Después, en ${mes}`) + _lista(m.despues.map(_porPagar))));
   }
   if (nivel === 'avanzado' && m.momento !== 'antes' && suma > 0) partes.push(_comparacion(m));
   if (m.momento !== 'ahora') {
@@ -265,7 +275,7 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
       partes.push(_seccion(_titulo('Lo que viene') + _lista(vienen.map((p) => {
         const { cerca, valor } = _monto(p);
         const sub = _enSuMoneda(p.c) || (p.automatico ? 'El banco lo descuenta solo' : _cuota(p.cuota) || (p.estimado ? textoCambia(p.c) : p.c.frecuencia && p.c.frecuencia !== 'Mensual' ? cadaCuanto(p.c) : ''));
-        return _renglon({ p, dia: _dia(diaDelMes(p.fecha), `<span>${diaSemanaCorto(p.fecha)}</span>`, 'pagada'), sub, valor, cerca, dicho: _dicho(p, `el ${fechaLarga(p.fecha, hoy())}`), extra: ` data-mes="${p.fecha.slice(0, 7)}"` });
+        return _renglon({ p, dia: _dia(diaDelMes(p.fecha), `<span>${diaSemanaCorto(p.fecha)}</span>`), sub: [sub], valor, cerca, dicho: _dicho(p, `el ${fechaLarga(p.fecha, hoy())}`), extra: ` data-mes="${p.fecha.slice(0, 7)}"` });
       }))));
     }
   }
@@ -275,7 +285,7 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
       + _lista(m.pagados.map(x => _pagado(x, { nivel, peso: peso(x.monto) })))));
   }
   if (m.noTocan.length) partes.push(_seccion(`${_titulo(m.momento === 'ahora' ? 'Este mes no tocan' : `En ${mes} no tocan`)}<p class="fijo-nada">No se suman en ${mes}.</p>${_lista(m.noTocan.map(_noToca))}`));
-  if (m.pausados.length) partes.push(_seccion(_titulo('En pausa') + _lista(m.pausados.map(_enPausa))));
+  if (m.pausados.length) partes.push(_seccion(_titulo('En pausa') + _lista(m.pausados.map(_enPausa), 'fijo-pausas')));
   if (m.terminados.length) partes.push(_seccion(_titulo('Ya terminaron') + _lista(m.terminados.map(_yaTermino))));
   return `<div class="fijo-partes" data-parte="fijos">${partes.join('')}</div>`;
 }
