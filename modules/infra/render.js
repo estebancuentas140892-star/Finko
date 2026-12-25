@@ -676,7 +676,7 @@ function _detalleAgrupado(reparto, oculto, lado) {
     : 'En efectivo';
   return `
     <p class="hero-inicio__grupo">${titulo}</p>
-    <ul class="hero-inicio__grupo-lista" role="list">${_filasCuentas(cuentas, oculto, true)}</ul>`;
+    <ul class="hero-inicio__grupo-lista alternan" role="list">${_filasCuentas(cuentas, oculto, true)}</ul>`;
 }
 
 /** Tejas que caben en la ficha de cuentas antes del "+N". */

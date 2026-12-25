@@ -74,6 +74,11 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu-lugar { display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 8px 8px 8px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
 .pu .pu-lugar:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pu-lugar:active { transform: scale(0.98); }
+/* El logo de un lugar trae su fondo en `--marca` (infra/marcas.js). El dibujo
+   de una marca deja margen en su cuadro: crece un cuarto para llenarlo. */
+.pu-lugar__logo { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 13px; background: var(--marca, var(--fk-bg-elevated)); color: var(--marca-tinta, currentColor); }
+.pu-lugar__logo > .icon { --fk-icon-size: 26px; }
+.pu-lugar__logo > .pu-lugar__marca { width: 100%; height: 100%; }
 .pu-teja { display: flex; flex: none; align-items: center; justify-content: center; }
 .pu-teja > .bank-avatar { width: 42px; height: 42px; border-radius: 13px; }
 .pu-teja--otro { width: 42px; height: 42px; border-radius: 13px; background: var(--fk-bg-elevated); }
@@ -115,6 +120,12 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu-codigo { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
 .pu-codigo label { font-size: 1rem; color: var(--fk-text-secondary); }
 .pu-codigo input { box-sizing: border-box; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 3px solid var(--fk-pz-bien-icono); border-radius: 0; background: none; color: inherit; font-family: var(--fk-font-display); font-size: 1.75rem; font-weight: var(--fk-font-extrabold); letter-spacing: 0.06em; text-transform: uppercase; }
+/* "¿En qué otro lugar?": más bancos y, al final, el que se escribe. */
+.pu-otros h2:focus { outline: none; }
+.pu-escribir { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 16px 10px 14px; border: 0; border-radius: var(--fk-redonda); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+.pu-escribir__icono { --fk-icon-size: 22px; display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 24%; background: var(--fk-bg-hover); }
+.pu-escribir b { display: block; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); }
+.pu-escribir b + span { font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); }
 .pu-hoja__ayuda { margin: 0; padding: 0 6px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {

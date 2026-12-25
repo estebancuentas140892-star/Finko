@@ -28,6 +28,8 @@ body.light-theme {
   --fk-ini-semana-tinta: #6b2f0e;
   --fk-ini-repone:   linear-gradient(155deg, #e9fbec, #cdf5d5);
   --fk-ini-repone-tinta: #14663c;
+  --fk-logo-claro:  rgba(23, 32, 29, 0.24);
+  --fk-logo-oscuro: transparent;
   --fk-ini-guardado: linear-gradient(90deg, #b9f2c9, #8fe0ac);
   --fk-ini-cuentas:  #0e34b9;
   --fk-ini-marca:    #184e40;

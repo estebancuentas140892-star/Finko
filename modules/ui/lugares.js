@@ -17,28 +17,45 @@
 import { S, EventBus } from '../core/state.js';
 import { _flushNow, estadoCuota } from '../core/storage.js';
 import { guardar } from '../infra/crud.js';
+import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
+import { fondoDeMarca } from '../infra/marcas.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 
-/** Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO. */
+/**
+ * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO; `sombra`:
+ * su color se oscurece hacia abajo para que el nombre en blanco se lea.
+ */
 export const LUGARES = Object.freeze([
   { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi' },
-  { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata' },
+  { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata', sombra: true },
   { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia' },
   { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda' },
-  { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo' },
+  { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo', sombra: true },
   { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
+]);
+
+/** Los que salen al tocar "Otro lugar". */
+export const OTROS_LUGARES = Object.freeze([
+  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
+  { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank' },
+  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá' },
+  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
+  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', sombra: true },
+  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente' },
+  { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular' },
+  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas', sombra: true },
 ]);
 
 /** Largo máximo del nombre de "Otro lugar". */
 const NOMBRE_LUGAR_MAX = 40;
 
 // "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3.
-const _base = (id) => LUGARES.find(l => l.id === String(id).split('-')[0]) ?? null;
+const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
 // ── EL BORRADOR (puro) ───────────────────────────────────────────
@@ -99,7 +116,7 @@ export function quitarLugar(b, id) {
 export function cuentaDelLugar(lugar) {
   const { nombre, banco } = _base(lugar.id);
   // Un banco pide tipo; de ahorros es la que casi todos tienen y se cambia en Mis cuentas.
-  const tipo = banco === 'Bancolombia' || banco === 'Davivienda' ? 'Ahorros' : banco === 'Otro' ? 'Otro' : '';
+  const tipo = banco === 'Otro' ? 'Otro' : BANCOS_CO.find(b => b.id === banco).clase === 'banco' ? 'Ahorros' : '';
   return normalizarCuenta({
     banco, tipo, saldo: lugar.monto,
     nombre: _esOtro(lugar.id) ? lugar.nombre : nombre,
@@ -127,16 +144,41 @@ const _FALTA = {
 /** El ejemplo del nombre, uno por lugar: repintar no lo cambia (ADR 273 D6). */
 const _ejemplos = new Map();
 function _ejemplo(id) {
-  if (!_ejemplos.has(id)) _ejemplos.set(id, ejemploQueToca('lugar', ['alcancía', 'Nu', 'cooperativa']));
+  if (!_ejemplos.has(id)) _ejemplos.set(id, ejemploQueToca('lugar', ['alcancía', 'cooperativa', 'fondo de empleados']));
   return _ejemplos.get(id);
 }
 
+/** Un lugar para tocar: en el teléfono, su logo grande sobre su color. */
+function _htmlLugar({ id, nombre, banco, sombra }) {
+  const marca = BANCOS_CO.find(b => b.id === banco);
+  return `<button type="button" class="pu-lugar${sombra ? ' pu-lugar--sombra' : ''}" data-action="lugar-abrir" data-lugar="${id}" style="--marca:${fondoDeMarca(marca)};--marca-tinta:${marca.texto}">
+      <span class="pu-lugar__logo" aria-hidden="true"><svg class="icon${marca.clase === 'efectivo' ? '' : ' pu-lugar__marca'}"><use href="#${marca.simbolo}"/></svg></span><span>${nombre}</span></button>`;
+}
+
+const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
+
 /** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
 export function htmlTejasLugares(usados = []) {
-  return `<div class="pu-lugares juntas-en-dos">${LUGARES
-    .filter(l => l.id === 'otro' || !usados.some(u => u.id === l.id))
-    .map(l => `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${l.id}">${_teja(l.id)}<span>${l.nombre}</span></button>`)
-    .join('')}</div>`;
+  return `<div class="pu-lugares juntas-en-dos">${_sinUsar(LUGARES.filter(l => l.id !== 'otro'), usados).map(_htmlLugar).join('')}
+      <button type="button" class="pu-lugar pu-lugar--otro" data-action="lugar-otros"><span class="pu-lugar__logo" aria-hidden="true">${icon('plus')}</span><span>Otro lugar</span></button></div>`;
+}
+
+/** La hoja de "Otro lugar": más bancos y, al final, el que se escribe. */
+export function htmlOtrosLugares(usados = []) {
+  const bancos = _sinUsar(OTROS_LUGARES, usados);
+  return `
+    <div class="pu-velo" data-action="lugar-otros-cerrar"></div>
+    <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
+      <div class="pu-hoja__cabeza">
+        <h2 id="otros-titulo" tabindex="-1">¿En qué otro lugar?</h2>
+        <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
+      </div>
+      ${bancos.length ? `<div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}</div>` : ''}
+      <button type="button" class="pu-escribir" data-action="lugar-abrir" data-lugar="otro">
+        <span class="pu-escribir__icono" aria-hidden="true">${icon('edit')}</span>
+        <span><b>Otro: escribe el nombre</b><span>Cooperativa, alcancía</span></span>
+      </button>
+    </section>`;
 }
 
 function _htmlListo(l) {
@@ -208,7 +250,8 @@ export function htmlPasoLugares(b, { volver = 'Tu nombre', falta = null, fallo =
       <div class="pu__salidas">
         <button type="button" class="pu-enlace" data-action="onboarding-despues">Lo hago después</button>
       </div>
-    </form>`;
+    </form>
+    <div id="onboarding-hoja"></div>`;
 }
 
 // ── GUARDAR ──────────────────────────────────────────────────────

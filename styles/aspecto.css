@@ -73,7 +73,7 @@
   /* En dos columnas cada esquina de afuera es de otra ficha, y la impar del
      final ocupa el renglón. */
   .juntas-en-dos { container-type: inline-size; }
-  .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); }
+  .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); --fk-forma-icono: var(--icono-en-dos); }
   .juntas-en-dos > :first-child { --e1: var(--fk-redonda); }
   .juntas-en-dos > :nth-child(2),
   .juntas-en-dos > :only-child { --e2: var(--fk-redonda); }
@@ -82,48 +82,38 @@
   .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--fk-redonda); grid-column: 1 / -1; }
   /* Desde qué ancho caben dos: dos veces el mínimo de su cuadrícula, más los
      8 px de en medio. Si cambia allá, cambia acá. En una sola columna, los
-     íconos se turnan y el último queda redondo hacia su esquina. */
+     íconos llevan la forma de una lista. */
   @container (max-width: calc(16rem + 7.5px)) {
-    .apu-formas > * { --figura: var(--en-una); }
+    .apu-formas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(17.4rem + 7.5px)) {
-    .mas-pareja > * { --figura: var(--en-una); }
-    .juntas-en-dos.mas-pareja > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .mas-pareja > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(18rem + 7.5px)) {
-    .mano-tejas > * { --figura: var(--en-una); }
-    .juntas-en-dos.mano-tejas > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .mano-tejas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(18.5rem + 7.5px)) {
-    .ano-categorias > * { --figura: var(--en-una); }
-    .juntas-en-dos.ano-categorias > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .ano-categorias > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(19rem + 7.5px)) {
-    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); }
+    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @media (min-width: 375px) {
     @container (max-width: calc(12.4rem + 159.5px)) {
-      .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .mano-tejas--clases > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
     }
   }
   @media (max-width: 374.98px) {
     @container (max-width: calc(12.4rem + 135.5px)) {
-      .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .mano-tejas--clases > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
     }
   }
   /* Y desde cuál caben tres, en una tableta. */
   @container (min-width: calc(27rem + 16px)) {
-    .mano-tejas > * { --figura: var(--fk-redonda); grid-column: auto; }
+    .mano-tejas > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
   @container (min-width: calc(27.75rem + 16px)) {
-    .ano-categorias > * { --figura: var(--fk-redonda); grid-column: auto; }
+    .ano-categorias > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
 
   /* La que está elegida arriba y las demás debajo son una sola figura. */
@@ -180,28 +170,49 @@
   .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child, body:not(.kid) .ini-dias i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
   .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child, body:not(.kid) .ini-dias i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
 
-  /* Los cuadros de los íconos de una lista son una figura: el primero lleva la
-     forma del logo, el último su espejo, y entre los dos, según cuántos sean:
-     con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
+  /* Los cuadros de los íconos y de los logos también son una figura. En una
+     lista, el primero lleva la forma del logo y el último, su espejo; entre los
+     dos, con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
      arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
-     esquinas suaves. Uno solo va redondo hacia la tarjeta. Un logo no cuenta.
-     La lista va primero, dentro de `:is(… > *)`: así solo se cuentan sus
-     hijos. Al final del selector, se contaba en toda la página y cambiar de
-     paso en un formulario tardaba siete veces más. */
-  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono { border-radius: var(--fk-forma-icono); }
-  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: 24%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 35%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 13% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: var(--fk-forma-espejo); }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))):nth-last-child(1 of :not(:has(.bank-avatar))),
-  .juntas-en-dos > :only-child,
-  .regreso--linea { --fk-forma-icono: 35% 13% 13% 35%; }
-  /* En una cuadrícula, o sueltos en renglones, van como un tablero de ajedrez. */
-  .alternan-sueltos > :nth-child(even),
-  .juntas-en-dos > :nth-child(4n + 2),
-  .juntas-en-dos > :nth-child(4n + 3) { --fk-forma-icono: var(--fk-forma-espejo); }
+     esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
+     dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
+  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
+  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
+  :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
+  .regreso--linea { --icono-lista: 35% 13% 13% 35%; --fk-forma-icono: var(--icono-lista); }
+  /* En dos columnas, cada esquina del grupo lleva tres curvas y su punta hacia
+     el centro; los de en medio, las cuatro suaves. En un solo renglón van
+     redondos por fuera, y el que cierra solo, redondo abajo. */
+  .juntas-en-dos > * { --icono-en-dos: 24%; }
+  .juntas-en-dos > :nth-last-child(2),
+  .juntas-en-dos > :last-child { --icono-en-dos: 13% 35% 35% 35%; }
+  .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --icono-en-dos: 35% 13% 35% 35%; }
+  .juntas-en-dos > :last-child:nth-child(odd) { --icono-en-dos: 13% 13% 35% 35%; }
+  .juntas-en-dos > :first-child { --icono-en-dos: 35% 35% 13% 35%; }
+  .juntas-en-dos > :nth-child(2) { --icono-en-dos: 35% 35% 35% 13%; }
+  .juntas-en-dos > :first-child:nth-last-child(2),
+  .juntas-en-dos > :first-child:last-child { --icono-en-dos: 35% 13% 13% 35%; }
+  .juntas-en-dos > :nth-child(2):last-child { --icono-en-dos: 13% 35% 35% 13%; }
+  .alternan-sueltos > :nth-child(even) { --fk-forma-icono: var(--fk-forma-espejo); }
+
+  /* El cuadro de un logo toma la forma de su lugar; solo, sin lista, lleva las
+     cuatro esquinas iguales. La marca de adentro no se voltea ni se recorta. */
+  .alternan > *, .juntas > *, .res-lista > *,
+  .alternan-sueltos > *, .juntas-en-dos > * { --forma-logo: var(--fk-forma-icono); }
+  .ini-icono:has(> .bank-avatar), .ano-logo, .dia-logo, .logo-marca,
+  :is(.ano-opcion, .ano-cuenta, .ano-ficha, .mano-lado, .ini-cuenta) > .bank-avatar,
+  body:not(.kid) .hero-inicio__cuenta > .bank-avatar { border-radius: var(--forma-logo, 32%); }
+  :is(.ini-icono, .ano-logo, .dia-logo, .logo-marca) > .bank-avatar:first-child { border-radius: inherit; }
+  /* Un fondo blanco se pierde en el tema claro, y uno negro, en el oscuro. */
+  body:not(.kid) .bank-avatar { border-color: transparent; }
+  body:not(.kid) .bank-avatar--claro { border-color: var(--fk-logo-claro); }
+  body:not(.kid) .bank-avatar--oscuro { border-color: var(--fk-logo-oscuro); }
 
   /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
      cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
@@ -476,7 +487,6 @@
   .ini-icono { --fk-icon-size: 24px; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: var(--parte, var(--fk-pz-aviso)); color: var(--parte-fuerte, var(--fk-pz-limite-paso)); }
   .ini-icono > .bank-avatar,
   .ini-icono > .cat-teja { width: 100%; height: 100%; border-radius: inherit; }
-  .ini-icono:has(> .bank-avatar) { border-radius: 14px; }
   .ini-icono > .cat-teja { background: none; color: inherit; }
   .ini-icono > .cat-teja .icon { width: 24px; height: 24px; }
   .ini-detalle > .ini-icono { background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
@@ -704,15 +714,21 @@
   body:not(.kid) .pu-casilla--falta { box-shadow: none; }
   body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
   body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
-  /* Los lugares: el logo arriba, y entre todos llenan la pantalla. */
-  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
+  /* Los lugares: cada casilla lleva el color de su banco y el logo arriba, sin
+     cuadro. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 60px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(5))) { max-height: 340px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(3))) { max-height: 168px; }
-  body:not(.kid) .pu > .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; font-size: min(1rem, 6vw); text-align: center; }
-  body:not(.kid) .pu > .pu-lugares .pu-teja > .bank-avatar,
-  body:not(.kid) .pu > .pu-lugares .pu-teja--otro { width: 48px; height: 48px; border-radius: 13px; }
-  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja > .bank-avatar,
-  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja--otro { width: 60px; height: 60px; border-radius: 16px; }
+  body:not(.kid) .pu > .portada + .pu-lugares { --logo: clamp(80px, 27.4vw - 7.7px, 100px); }
+  body:not(.kid) .pu-hoja .pu-lugares { --logo: 56px; grid-auto-rows: minmax(100px, auto); }
+  body:not(.kid) .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 4px; min-height: 92px; padding: 8px 6px; background: var(--lugar-sombra, linear-gradient(transparent, transparent)), var(--marca, var(--fk-bg-elevated)); color: var(--marca-tinta, var(--fk-text-primary)); font-size: min(1rem, 6vw); text-align: center; }
+  body:not(.kid) .pu-lugar--sombra { --lugar-sombra: linear-gradient(transparent 45%, var(--fk-marca-sombra)); }
+  body:not(.kid) .pu-lugares .pu-lugar__logo { position: relative; flex: 0 1 var(--logo); width: var(--logo); min-height: 0; border-radius: 0; background: none; }
+  /* Absoluto: si la casilla queda baja, el dibujo se encoge con su espacio. */
+  body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --sale: -8%; position: absolute; top: calc(-1 * var(--sale)); left: calc(-1 * var(--sale)); width: calc(100% + 2 * var(--sale)); height: calc(100% + 2 * var(--sale)); }
+  body:not(.kid) .pu-lugares .pu-lugar__logo > .pu-lugar__marca { --sale: 12.5%; }
+  body:not(.kid) .pu-lugar--otro .pu-lugar__logo > .icon { --sale: -24%; }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
@@ -721,6 +737,7 @@
   body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
   body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
+  body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
   /* La misma pregunta en Inicio, para quien la dejó para después. */

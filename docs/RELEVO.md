@@ -58,6 +58,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
+### Los logos y los bancos con su color (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, PR en borrador. Última subida: 2026-12-25, 12:40 a. m.
+- **Qué es:** los logos con el color de su marca y la forma de los íconos, y en "¿Dónde tienes tu dinero?", los bancos en grande y "¿En qué otro lugar?" con ocho más.
+- **Ya funciona:** todo eso en el teléfono, visto en claro y oscuro, a 320 y 393 px.
+- **Siguiente paso:** esperar a que Claude Design termine Día a día, comparar y seguir con `_gruposPlataforma()`, en `compromisos/views/formularios.js`.
+- **Sin probar:** los tres niveles, el computador y las pruebas del navegador.
+
 ---
 
 ## 3. Claude Design
@@ -84,9 +91,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (logos en listas, bancos con su color, "Otro lugar", teclado con cuentas) espera a que su ventana quede dibujada.
-- **2026-12-24, un solo lienzo, ordenado como la app.** Cada ventana lleva las mismas cuatro filas (hoy, claro, oscuro y tamaños), con los tres niveles. Nada de una fila interminable de diseños. Lo que cambia en una se corrige en las demás, y de cada pantalla queda una sola imagen vigente. Ya es regla en [DISENO](DISENO.md), sección 7.
-- **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
-- **2026-12-24, Claude Design dibuja y Claude Code programa.** Ya es regla en [METODO](METODO.md), sección 4.
+- **2026-12-24, un solo lienzo, ordenado como la app.** Ya es regla en [DISENO](DISENO.md), sección 7.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.

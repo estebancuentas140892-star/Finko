@@ -441,9 +441,7 @@
   .ini-lugares__pregunta > h2 { max-width: 12em; margin: 0 0 10px; font-family: var(--fk-font-display); font-size: 1.875rem; line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; color: inherit; }
   .ini-lugares__pregunta > p { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: inherit; }
   /* Las mismas de la primera vez. 556px: la portada de arriba y la barra de abajo. */
-  .ini-lugares .pu-lugares { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, calc((100dvh - 556px) / 3)); }
-  .ini-lugares .pu-lugar { flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; font-size: min(1rem, 6vw); text-align: center; }
-  .ini-lugares .pu-teja > .bank-avatar, .ini-lugares .pu-teja--otro { width: 48px; height: 48px; }
+  .ini-lugares .pu-lugares { grid-auto-rows: minmax(92px, calc((100dvh - 556px) / 3)); }
 
   /* Con cuentas y nada más: la cifra se toma su espacio y dice dónde está. */
   .ini-en-donde:not([hidden]) { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: inherit; }

@@ -387,6 +387,9 @@
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
   --fk-ini-repone: linear-gradient(155deg, #17402f, #113225);         /* "Usaste $X de tu fondo" */
   --fk-ini-repone-tinta: #a9f3c0;
+  --fk-logo-claro: transparent;                 /* borde de un logo de fondo blanco */
+  --fk-logo-oscuro: rgba(255, 255, 255, 0.28);  /* y de uno de fondo negro */
+  --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-libre: linear-gradient(90deg, #ffda6b, #f3bc3a);           /* la barra de la portada */
   --fk-ini-guardado: linear-gradient(90deg, #a5e3be, #79cb9b);
   --fk-ini-falta: rgba(0, 0, 0, 0.2);                                 /* "Te faltan", sobre la portada */
