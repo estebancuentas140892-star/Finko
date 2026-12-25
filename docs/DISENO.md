@@ -72,13 +72,13 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)):
 
 - **Su firma** es la hoja del logo, en fichas, íconos y casillas.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
-- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Inicio, en Más y en su encabezado. Categorías, el ícono solo, con brillo en su color. El dorado dice dónde estás (ventana o grupo) y marca Registrar.
-- **Rojo** solo para lo vencido y para borrar (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
+- **Íconos de trazo grueso,** como los de la barra. Cada apartado lleva su [sello](relevo/estilo/sellos-de-apartados.jpg), plateado sobre su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), y su nombre: iguales en Inicio, en Más y en su encabezado. Categorías: el ícono solo, con brillo. El dorado dice dónde estás (ventana o grupo) y marca Registrar.
+- **Rojo** solo para lo vencido y borrar (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md). En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
 - **Botones:** uno lleno por pantalla, con el degradado de su apartado y siempre con su ícono plateado. El secundario va junto, como otra casilla, en un [tono suave](relevo/estilo/botones-de-apartados.jpg) con borde. Sin apartado, en verde noche. Cada ventana toma íconos y botones en su turno.
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
-- **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
+- **No va:** vidrio borroso, brillos (salvo la barra), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
 

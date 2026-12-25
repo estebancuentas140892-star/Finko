@@ -1,7 +1,7 @@
 Los sellos y los botones de los apartados de Finko
 
 PRIMERO, LOS SELLOS
-Cuadro de 24 por 24, sin relleno, trazo de 2,7 con puntas y uniones redondas. El trazo lleva el plateado: de #FFFFFF, arriba a la izquierda, a #B9C4BF, abajo a la derecha.
+Cuadro de 24 por 24, sin relleno, trazo de 2,7 con puntas y uniones redondas. El trazo lleva el plateado: de #FFFFFF, arriba a la izquierda, a #B9BFBC, abajo a la derecha.
 El fondo es un degradado de 135 grados, del primer color al segundo. Son los mismos en claro y en oscuro.
 Cada renglón: nombre, primer color, segundo color y dibujo.
 

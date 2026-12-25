@@ -7,11 +7,11 @@
 > **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez. Después pidió que las casillas de los grupos hicieran juego con la barra y los sellos, y escogió la A de tres: su color en degradado, el ícono plateado suelto y la marca dorada en la abierta. También los botones de la tarjeta: del color de su apartado, y "Ahora no" en un tono suave del mismo color, porque en claro casi no se veía ([así quedan todos](estilo/botones-de-apartados.jpg)).
 > **Los íconos** (2026-12-25): le gustaron los de la barra y los quiso en toda la app. Escogió el sello para los apartados y el ícono solo, con brillo, para lo demás. **Propuesta de Claude, por confirmar:** los ocho sellos que el boceto no traía; que Fijos conserve sus flechas en círculo, porque el calendario del boceto es el de Calendario; que el sello reemplace la pastilla, porque sobre su mismo color se pierde; y que en una lista con logos la categoría conserve su cuadro.
 > **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba. En el medio, "Por resolver" ([284](../DECISIONS/284-los-avisos-viven-en-inicio.md)), "Ten cuidado" ([287](../DECISIONS/287-inicio-es-un-cartel.md)), "Finko te aconseja" ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) y Novedades dejan de ser bloques: lo que decían pasa a los tres grupos.
-> **Las formas, los grosores, las medidas y los colores son los de los bocetos aprobados.** Se arman en el PR 145. Si en la copia de prueba algo queda distinto, se corrige acá antes de pasarle el texto.
+> **La barra ya está publicada** ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)) y el punto 1 lleva sus medidas finales. Lo demás sale de los bocetos aprobados: si al publicarlo queda distinto, se corrige acá antes de pasarle el texto.
 > **Propuesta de Claude, por confirmar en la copia de prueba,** porque el boceto no lo muestra: la ficha del fondo, "Te faltan" y el plan en el lugar de la casilla, "Te alcanza", lo de cada día en Principiante, los montos ocultos y el recién llegado. También, que Primera impresión tome este verde.
 > **Propuesta de Claude para los grupos,** porque el boceto solo muestra a Daniel: en cuál va cada cosa, el orden de los consejos, un solo aviso cuando el consejo habla de lo mismo, dónde quedan "Ver todos" y Calendario, y que "Todavía no podemos aconsejarte" no salga. El sello toma los colores de la portada de cada apartado (`--fk-portada-*`, los del tema claro). Movimientos, Calendario, Análisis y Ajustes no tienen portada propia: sus colores salen de `--fk-parte-*-fuerte`.
 > **"Pendientes" es la palabra que más se aprieta.** Medida con Onest a 15, en 320 px ocupa 80 de los 99 de su casilla. Por eso el relleno baja cuando no cabe.
-> **Ya programado en el PR 145, sin publicar** (2026-12-25): el texto lleva lo que quedó allá. **Las casillas de los grupos** cambiaron ese mismo día por las de la A. **Frente a los bocetos cambian** el ámbar abierto, que empieza en #A56704 y no en #B87606, porque la letra blanca no se leía bien (3,7 a 1; ahora, 4,6); las casillas cerradas, que apagan solo el fondo y no la letra ni el ícono; el nombre de las casillas, de 15 y no de 13; el logo en la esquina de la tarjeta; y en Avanzado, hasta cinco renglones. Falta que el usuario lo vea en la copia de prueba.
+> **El Inicio nuevo está programado, sin publicar** (2026-12-25): el texto lleva lo que quedó allá. **Las casillas de los grupos** cambiaron ese mismo día por las de la A. **Frente a los bocetos cambian** el ámbar abierto, que empieza en #A56704 y no en #B87606, porque la letra blanca no se leía bien (3,7 a 1; ahora, 4,6); las casillas cerradas, que apagan solo el fondo y no la letra ni el ícono; el nombre de las casillas, de 15 y no de 13; el logo en la esquina de la tarjeta; y en Avanzado, hasta cinco renglones. Falta que el usuario lo vea en la copia de prueba.
 > **La luz de la moneda y de la ventana actual** es la excepción a "sin brillos" ([DISENO](../DISENO.md), sección 5): apenas se nota, sin resplandor, porque una más fuerte le molestó a la vista.
 
 ```
@@ -21,19 +21,19 @@ Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
 
 1. LA BARRA DE ABAJO
-- Ya no flota: es parte del teléfono. Va de borde a borde y pegada al fondo. El verde llega hasta el borde, también en la franja de gestos. Mide 82 de alto, más esa franja.
+- Ya no flota: es parte del teléfono. Va de borde a borde y pegada al fondo. El verde llega hasta el borde, también en la franja de gestos. Mide 82 de alto, más esa franja, o 12 si el teléfono no la tiene.
 - Solo sus dos puntas de arriba son curvas, de 28, y la línea fina sigue la curva.
 - Es verde noche, más claro a la izquierda: linear-gradient(100deg, #1F4B44, #143C35 38%, #0E2C26). Arriba lleva una línea fina, #5D8A7E, y una sombra suave. Igual en claro y en oscuro.
-- Cinco puestos del mismo ancho: Inicio, Gastos, Registrar, Ahorro y Más. El ícono es de 32, de línea gruesa y pareja, con un degradado plateado que baja de #FFFFFF, arriba a la izquierda, a #B9BFBC. El nombre va en blanco pleno, de 13,5 y en 600.
+- Cinco puestos del mismo ancho: Inicio, Gastos, Registrar, Ahorro y Más. El ícono es de 32, de línea gruesa y pareja, con un degradado plateado que baja de #FFFFFF, arriba a la izquierda, a #B9BFBC. El nombre va en blanco pleno, de 13,5 y en 700.
 - Los íconos son estos. Van en línea, nunca rellenos, y sin el punto verde. Úsalos tal cual, en un cuadro de 24 por 24, con trazo de 2,7 y puntas redondas:
   Inicio: <path d="M2.5 12L12 3l9.5 9M5 10.5V21h14V10.5M9.5 21v-6.5h5V21"/>
   Gastos: <path d="M5 2.5h14v19l-3.5-2.3L12 21.5l-3.5-2.3L5 21.5zM9 8h6M9 13h3.5"/>
   Ahorro: <path d="M7.5 2.5h9V7h-9zM7.5 7L5 10v11.5h14V10l-2.5-3M9 14.5h6"/>
   Más: <path d="M4.5 12h.01M12 12h.01M19.5 12h.01" stroke-width="5.2"/>
-- Donde está la persona, todo en dorado: el mismo ícono en línea, con un degradado de #FFDC7A a #E0A92A; el nombre en #F3C03C y en 700; y una marca del mismo #F3C03C pegada al borde de arriba, de 38 por 5. Debajo de la marca cae una luz que apenas se nota, sin resplandor. Al cambiar de ventana, la marca y su luz se deslizan en 0,3 segundos. Para que la curva no corte la marca, en Inicio y en Más el ícono, el nombre y la marca se corren un poco hacia el centro: 12 en 320 px y 5 en 393. Lo que se abre desde Más marca Más. Ya no toma el color de cada sección.
+- Donde está la persona, todo en dorado: el mismo ícono en línea, con un degradado de #FFDC7A a #E0A92A; el nombre en #F3C03C; y una marca del mismo #F3C03C pegada al borde de arriba, de 38 por 5. Debajo de la marca cae una luz que apenas se nota, sin resplandor. Al cambiar de ventana, la marca y su luz se deslizan en 0,35 segundos. Para que la curva no corte la marca, en Inicio y en Más el ícono, el nombre y la marca se corren un poco hacia el centro: 12 en 320 px y 5 en 393. Lo que se abre desde Más marca Más. Ya no toma el color de cada sección.
 - Registrar es una moneda dorada: un círculo de 56, radial-gradient(circle at 35% 28%, #FFE08A, #F3C03C 55%, #D79F1C), con un aro claro de 3 por dentro y sin luz alrededor. El + mide 28, con trazo de 2,8, en #16423A. No sobresale de la barra. Solo en Principiante lleva escrito "Registrar", a la altura de los otros nombres, y ahí la moneda mide 48. Lo que se toca es todo el puesto.
 - Con la letra al 130 %, los nombres crecen hasta 15 y la barra mide lo mismo.
-- El aviso con "Deshacer" queda 12 por encima. La última ficha de una lista termina 16 antes de la barra: nunca la tapa.
+- El aviso con "Deshacer" queda 12 por encima, menos en Inicio, donde sale arriba (punto 5). La última ficha de una lista termina 16 antes de la barra: nunca la tapa.
 - No sale donde hoy no sale, como en las preguntas del comienzo o con el + abierto.
 - Si el teléfono pide menos movimiento, la marca cambia de puesto sin deslizarse.
 
@@ -77,7 +77,7 @@ Los tres grupos:
 Las casillas:
 - Van debajo de la parte de arriba, lado a lado, como una sola figura: 4 entre ellas, puntas de 22 por fuera y de 5 por dentro. Una sola, a lo ancho y con las cuatro redondas.
 - Adentro, el ícono de 25 a la izquierda, suelto y sin sello; cuántas cosas hay a la derecha, de 19 y en 700; y el nombre debajo, en 600 y en un solo renglón. El nombre crece con el ancho: 15 en 320 px. El espacio a los lados es de 12, o menos si no cabe.
-- El ícono va como los de la barra: línea de 2,7, puntas redondas y el plateado de los sellos, de #FFFFFF a #B9C4BF. En un cuadro de 24 por 24:
+- El ícono va como los de la barra: línea de 2,7, puntas redondas y el mismo plateado, de #FFFFFF a #B9BFBC. En un cuadro de 24 por 24:
   Urgente: <path d="M12 3l10 18H2zM12 10v4.5M12 17.7h.01"/>
   Pendientes: <path d="M12 3a9 9 0 1 0 .01 0M12 7.5V12l3 2"/>
   Consejos: <path d="M9 17.5h6M10 21.5h4M7 13a6 6 0 1 1 10 0c-1 1-2 2-2 4H9c0-2-1-3-2-4z"/>
@@ -93,13 +93,13 @@ La tarjeta, una sola y blanca:
 - El principal lleva el degradado de su apartado, el mismo del sello, una luz fina en el borde de arriba, la letra blanca y siempre su ícono plateado, de 21: un chulo si es algo que ya se hizo, una i en "Ver por qué", un + si agrega y una flecha si lleva a otra parte.
 - "Ahora no" lleva un tono suave del mismo color, con borde y la letra en ese color. En claro, el fondo es claro y la letra, oscura; en oscuro, al revés. Todos los tonos y los íconos están en el archivo.
 - Lo que no es de ningún apartado lleva sus botones en verde noche. El rojo queda solo para lo vencido y para borrar: por eso el vino de Deudas va siempre con su ícono. Los botones de la parte de arriba no cambian.
-- El principal dice lo mismo de hoy: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista.
+- El principal dice lo mismo de hoy: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista, y es el principal si no hay otro.
 - Debajo, si hay más: "Después sigue 1 más" o "Después siguen 2 más", con su flecha. Al tocarlo se abre "Ver todos", la misma hoja de hoy, con lo de ese grupo. En la de Pendientes, Calendario queda de último, con cuántos pagos faltan y cuánto suman.
 - Al resolver algo, sigue lo siguiente. Al terminar un grupo se abre el que sigue. Sin nada: "Todo al día" y "No tienes nada por resolver".
 - "Ahora no", en Urgente y Pendientes, lo guarda por hoy: se abre lo siguiente, pero la casilla lo sigue contando y al tocarla vuelve a salir. Un dato que falta no vuelve en todo el mes. En Consejos no vuelve en una semana, y el botón dice "Cerrar" si solo informa.
-- Al dejar algo sale "Queda para después", con "Deshacer", en el aviso de siempre, encima de la barra. Si dejó todo: "Por hoy es todo" y "Lo que dejaste sigue arriba, para cuando quieras", con Calendario debajo.
-- "Pagaste la cuota de Davivienda", con "Deshacer", y "No se guardó el pago" salen encima de las casillas.
-- En Avanzado se ven hasta cinco cosas del grupo abierto, en la misma tarjeta: la primera con su botón y las demás en renglones con su flecha. Cada renglón lleva su sello, más pequeño.
+- Al dejar algo sale "Queda para después", con "Deshacer". Si dejó todo: "Por hoy es todo" y "Lo que dejaste sigue arriba, para cuando quieras", con Calendario debajo.
+- En Inicio, el aviso con "Deshacer" sale arriba de la pantalla: abajo tapaba los botones de lo que sigue. Vale para "Queda para después" y para "Pagaste la cuota de Davivienda". "No se guardó el pago" sale encima de las casillas.
+- En Avanzado se ven hasta cinco cosas del grupo abierto, en la misma tarjeta: la primera con su botón lleno y las demás en renglones, con su sello más pequeño. En esos renglones y en "Ver todos", el botón va en el tono suave con borde: así no se juntan cinco colores fuertes.
 
 Cada persona, con sus mismos datos:
 - Laura. Urgente, 1: la cuota de Davivienda. Pendientes, 3: el arriendo, el CDT y la reserva para la matrícula. Consejos, 3: Restaurantes pasó su límite, el ahorro en intereses y Tu semana. Abre Urgente.
