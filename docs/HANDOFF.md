@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: "Te faltan" cuenta lo que llega antes (ADR 302). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: la salud no salta al empezar el mes (ADR 303). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8685/8685 (2026-12-24) |
-| Tests E2E | 1.258/1.258 (2026-12-24, SW v1078). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8702/8702 (2026-12-24) |
+| Tests E2E | 1.264/1.264 (2026-12-24, SW v1079). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-044, 046, 047, 051, 052, 057 y 060). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **6** (BUG-046, 047, 051, 052, 057 y 060). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La salud no salta al empezar el mes - 2026-12-24**
+Liquidez y Control salen de meses completos (BUG-044, [ADR 303](DECISIONS/303-la-salud-se-mide-con-meses-completos.md)). SW v1079.
 
 **"Te faltan" cuenta lo que llega antes - 2026-12-24**
 Va día por día y suma cada ingreso fijo desde que llega; "Puedes gastar" no cambia (BUG-041, [ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). SW v1078.
@@ -40,9 +43,6 @@ Qué buscamos, capturas de lo aprobado y avances guardados ([ADR 300](DECISIONS/
 
 **Nu y Nubank son el mismo banco - 2026-12-24**
 Pagar, deber y comprar con "la Nu" encuentran su tarjeta (BUG-058). SW v1076.
-
-**El + solo registra - 2026-12-24**
-Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1075.
 
 ---
 
