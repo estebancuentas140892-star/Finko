@@ -80,18 +80,50 @@
   .juntas-en-dos > :last-child { --e3: var(--fk-redonda); }
   .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --e4: var(--fk-redonda); }
   .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--fk-redonda); grid-column: 1 / -1; }
-  /* Desde qué ancho caben dos (y tres, en una tableta) lo dice cada cuadrícula. */
-  @container (max-width: calc(18rem + 7px)) {
-    .mano-tejas > *, .mas-pareja > *, .apu-formas > * { --figura: var(--en-una); }
+  /* Desde qué ancho caben dos: dos veces el mínimo de su cuadrícula, más los
+     8 px de en medio. Si cambia allá, cambia acá. En una sola columna, los
+     íconos se turnan y el último queda redondo hacia su esquina. */
+  @container (max-width: calc(16rem + 7.5px)) {
+    .apu-formas > * { --figura: var(--en-una); }
   }
-  @container (max-width: calc(19rem + 7px)) {
-    .dia-ritmo > *, .ano-queda > *, .ano-categorias > * { --figura: var(--en-una); }
+  @container (max-width: calc(17.4rem + 7.5px)) {
+    .mas-pareja > * { --figura: var(--en-una); }
+    .juntas-en-dos.mas-pareja > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
   }
-  @container (max-width: calc(12.4rem + 159px)) {
-    .mano-tejas--clases > * { --figura: var(--en-una); }
+  @container (max-width: calc(18rem + 7.5px)) {
+    .mano-tejas > * { --figura: var(--en-una); }
+    .juntas-en-dos.mano-tejas > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
   }
+  @container (max-width: calc(18.5rem + 7.5px)) {
+    .ano-categorias > * { --figura: var(--en-una); }
+    .juntas-en-dos.ano-categorias > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+  }
+  @container (max-width: calc(19rem + 7.5px)) {
+    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); }
+  }
+  @media (min-width: 375px) {
+    @container (max-width: calc(12.4rem + 159.5px)) {
+      .mano-tejas--clases > * { --figura: var(--en-una); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    }
+  }
+  @media (max-width: 374.98px) {
+    @container (max-width: calc(12.4rem + 135.5px)) {
+      .mano-tejas--clases > * { --figura: var(--en-una); }
+      .juntas-en-dos.mano-tejas--clases > :nth-child(odd) { --fk-forma-icono: 35% 13% 35% 13%; }
+      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    }
+  }
+  /* Y desde cuál caben tres, en una tableta. */
   @container (min-width: calc(27rem + 16px)) {
-    .mano-tejas > *, .ano-categorias > * { --figura: var(--fk-redonda); grid-column: auto; }
+    .mano-tejas > * { --figura: var(--fk-redonda); grid-column: auto; }
+  }
+  @container (min-width: calc(27.75rem + 16px)) {
+    .ano-categorias > * { --figura: var(--fk-redonda); grid-column: auto; }
   }
 
   /* La que está elegida arriba y las demás debajo son una sola figura. */

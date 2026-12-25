@@ -175,7 +175,7 @@
   html[data-teclado] .mano .anotar__pie > .ini-boton { min-height: 52px; }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 374.98px) {
   .mano-tejas--clases { --junto: 64px; }
   .mano-tejas--clases > .mano-teja { gap: 8px; padding-inline: 10px; }
   .mano-tejas--clases .parte-icono { width: 36px; height: 36px; }
