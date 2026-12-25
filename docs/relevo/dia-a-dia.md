@@ -2,8 +2,8 @@
 
 > Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
 > **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
-> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro` y `otro-lugar-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
-> **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y dos signos en Principiante. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase debajo, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo.
+> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro` y `teclado-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
+> **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y dos signos en Principiante. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase encima del teclado, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo. La muestra: [`teclado-con-cuentas.jpg`](estilo/teclado-con-cuentas.jpg), por aprobar.
 > **Ya aprobado por el usuario:** las casillas y "Otro lugar" ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
@@ -11,7 +11,7 @@
 
 ```
 Sigue la ventana 4, Día a día, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto tres imágenes (la app de hoy, para la fila "Hoy", y cómo quedan las casillas de los bancos, en claro y en oscuro) y un archivo con los logos.
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto cinco imágenes (la app de hoy, para la fila "Hoy"; las casillas de los bancos y el teclado, cada uno en claro y en oscuro) y un archivo con los logos.
 
 1. PRIMERO, LAS CASILLAS DE PRIMERA IMPRESIÓN
 Ya están aprobadas: se ven en las imágenes. En "¿Dónde tienes tu dinero?" sobra mucho espacio en blanco. Ahora el logo es grande y la casilla lleva su color. Ningún logo va dentro de un cuadro.
@@ -42,9 +42,9 @@ Al escoger un banco solo se pregunta cuánto hay. "Otro: escribe el nombre" abre
 Hazlo en "1 Primera impresión", sobre los mismos teléfonos: claro, oscuro, tamaños y "Tócalo". Solo hay un teléfono nuevo por tema, la hoja, en "Otras formas de empezar", antes de "Otro lugar: le pone nombre". Escoger Nu se ve en el "Tócalo", y Nu llega con su logo a "Dónde está tu dinero", en Inicio.
 
 2. EL TECLADO TAMBIÉN HACE CUENTAS
-A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toca salir a la calculadora. Ahora se hace en el mismo teclado donde se escribe el valor.
+A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toca salir a la calculadora. Ahora se hace en el mismo teclado donde se escribe el valor. Así queda en las imágenes "teclado-claro" y "teclado-oscuro".
 - A la derecha de los números va una columna, en un tono suave, con ÷, ×, − y +, de arriba abajo. En Principiante solo van − y +, cada una del alto de dos teclas.
-- No hay tecla "=". Arriba queda la cuenta, pequeña: "88.000 ÷ 4". Debajo, el resultado en grande: "$22.000". Y debajo, cómo se lee: "Veintidós mil pesos". Cambia con cada tecla, y "Guardar" usa ese total.
+- No hay tecla "=". La cuenta toma el lugar de "¿Cuánto fue?": "88.000 ÷ 4". Debajo, el resultado en grande: "$22.000". Nada se mueve de sitio. Cambia con cada tecla, y "Guardar" usa ese total. Donde hoy el valor también se lee en palabras, se lee el total.
 - Si la persona no hace ninguna cuenta, todo se ve como hoy.
 - "000" y borrar siguen en su lugar. Borrar quita lo último, también un signo; mantenerlo oprimido borra todo. Si toca otro signo, cambia el que estaba.
 - Una cuenta a medias no estorba: "40.000 +" vale $40.000 y se puede guardar.
@@ -52,7 +52,7 @@ A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toc
 - Ningún número empieza en cero, así que no se puede dividir entre cero. Una división se redondea al peso.
 - Si da menos de cero, "Guardar" se apaga y dice "La cuenta da menos de cero", en ámbar.
 - Una cuenta larga baja a un segundo renglón. Si tampoco cabe, lo primero se recoge en su resultado. Ninguna cifra se corta.
-- "Guardar", "Siguiente" o "Listo" van debajo del teclado, a lo ancho, nunca al lado.
+- "Guardar" sigue a lo ancho, encima del teclado. "Siguiente" y "Listo" pasan a ese mismo lugar: nunca van en la columna de los signos.
 - Es para todo lo que es dinero: gastos, ingresos, pagos, abonos, metas y límites. El interés, las cuotas y los días siguen con su teclado, sin esa columna.
 - En 320 px cada tecla mide 44 o más.
 

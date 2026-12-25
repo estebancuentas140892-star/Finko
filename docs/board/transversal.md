@@ -41,7 +41,7 @@
 - Estado     : requiere ADR (cambia D3 del [142](../DECISIONS/142-formularios-por-tarea.md), D5 del 218 y D3 del [219](../DECISIONS/219-captura-guiada.md)); el dibujo va en [`relevo/dia-a-dia.md`](../relevo/dia-a-dia.md), punto 2
 - Área       : ambos
 - Objetivo   : sumar, restar, multiplicar y dividir donde se escribe el valor, sin salir a la calculadora. En Principiante, solo + y -. Se guarda el total, no la cuenta
-- Riesgo     : la cuarta columna ya la ocupa "Siguiente" o "Listo" (`.kp--accion`), que pasa debajo; el campo `data-miles` solo admite cifras, así que la cuenta va aparte; `centavosActivos()` cambia "000" por la coma
+- Riesgo     : la cuarta columna ya la ocupa "Siguiente" o "Listo" (`.kp--accion`), que pasa encima del teclado, a lo ancho; el campo `data-miles` solo admite cifras, así que la cuenta va aparte; `centavosActivos()` cambia "000" por la coma
 - Secciones  : todas las que piden dinero
 - Archivos   : `modules/ui/teclado-finko.js` (`aplicarTecla`, `htmlTecladoFinko`, `montarTecladoFinko`), `modules/ui/teclado-flotante.js`, `styles/components/captura.css`, `styles/apunte.css`
 - Depende de : que el usuario apruebe el dibujo
