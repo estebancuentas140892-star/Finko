@@ -31,7 +31,7 @@
   .res-pie { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0; }
   .res-pie .res-sub { flex: 999 1 9.375rem; min-width: 0; text-wrap: balance; }
   .res-pie--dos .res-sub { flex-basis: auto; }
-  .res-monto.ini-cifra { flex: 999 0 auto; margin: 0; font-size: 1.5rem; letter-spacing: -0.03em; }
+  .res-monto.ini-cifra { flex: 999 1 auto; min-width: min-content; margin: 0; white-space: normal; font-size: 1.5rem; letter-spacing: -0.03em; }
   .res-fila--primera .res-monto.ini-cifra { font-size: min(1.875rem, 9vw); line-height: 1.1; }
   .res-monto small { font-family: var(--fk-font-sans); font-size: 0.875rem; font-weight: var(--fk-font-regular); letter-spacing: 0; }
   .res-botones { display: flex; flex: 1 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }

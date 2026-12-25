@@ -1165,7 +1165,7 @@ function _htmlTusGastos({ hoyISO }) {
   const hero = `
     <section class="hero-analisis ana-hero" aria-labelledby="ana-hero-rotulo">
       <p class="ana-hero__rotulo" id="ana-hero-rotulo">${_esc(_rotuloTotal(p, hoyISO))}</p>
-      <p class="ana-hero__total"><span class="ana-hero__monto">${oculto ? SALDO_MASCARA : f(p.total)}</span></p>
+      <p class="ana-hero__total"><span class="ana-hero__monto" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(p.total)}</span></p>
       ${primero ? '' : _htmlPastilla(comparacionPeriodo(p, hoyISO, m))}
       ${grafica}
     </section>`;

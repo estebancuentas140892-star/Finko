@@ -12,7 +12,7 @@
  */
 
 import { S, EventBus } from '../core/state.js';
-import { f, esc, hoy, formateadorFecha } from '../infra/utils.js';
+import { f, esc, hoy, formateadorFecha, pideTodoElRenglon } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -188,6 +188,11 @@ function _htmlParte(id, linea, d) {
         </a>`;
 }
 
+/** Dos partes en un renglón, o una debajo de otra si lo que dicen no cabe en media. */
+const _htmlPareja = (ids, d) => `
+      <div class="mas-pareja ${ids.some(id => pideTodoElRenglon(d[id])) ? 'juntas' : 'juntas-en-dos'}">${ids.map(id => _htmlParte(id, d[id], d)).join('')}
+      </div>`;
+
 function _htmlCuentas(t) {
   if (t.vacia) {
     return `
@@ -198,7 +203,7 @@ function _htmlCuentas(t) {
   return `
       <a class="mas-parte mas-cuentas" data-parte="tesoreria" href="#tesoreria">
         <span class="mas-cuentas__cabeza"><span class="mas-parte__nombre">Mis cuentas</span><span class="mas-cuentas__cuales">${esc(t.cuales)}</span></span>
-        <span class="mas-cuentas__total">${t.total}</span>
+        <span class="mas-cuentas__total" data-cabe="tarjeta">${t.total}</span>
         ${t.barra.length ? `<span class="mas-cuentas__barra" aria-hidden="true">${t.barra.map(p => `<i style="flex-grow:${p}"></i>`).join('')}</span>` : ''}
         ${t.reparto ? `<span class="mas-parte__linea">${esc(t.reparto)}</span>` : ''}
       </a>`;
@@ -211,14 +216,10 @@ export function htmlMas(d, aviso = null) {
     <button type="button" class="mas-buscar portada" data-action="buscar-abrir" aria-haspopup="dialog">${icon('search')}<span>Busca en todo Finko</span></button>
     ${aviso ? `<div class="mas-aviso"><span class="mas-aviso__icono">${icon('check')}</span><p><b>${esc(aviso.titulo)}</b>${esc(aviso.texto)}</p></div>` : ''}
     <section class="mas-grupo" aria-labelledby="mas-dinero">
-      <h2 class="mas-grupo__titulo" id="mas-dinero">Tu dinero</h2>${_htmlCuentas(d.tesoreria)}
-      <div class="mas-pareja juntas-en-dos">${_htmlParte('movimientos', d.movimientos, d)}${_htmlParte('personales', d.personales, d)}
-      </div>
+      <h2 class="mas-grupo__titulo" id="mas-dinero">Tu dinero</h2>${_htmlCuentas(d.tesoreria)}${_htmlPareja(['movimientos', 'personales'], d)}
     </section>
     <section class="mas-grupo" aria-labelledby="mas-fechas">
-      <h2 class="mas-grupo__titulo" id="mas-fechas">Tus fechas y tu resumen</h2>
-      <div class="mas-pareja juntas-en-dos">${_htmlParte('agenda', d.agenda, d)}${_htmlParte('analisis', d.analisis, d)}
-      </div>
+      <h2 class="mas-grupo__titulo" id="mas-fechas">Tus fechas y tu resumen</h2>${_htmlPareja(['agenda', 'analisis'], d)}
     </section>
     <section class="mas-grupo" aria-labelledby="mas-finko">
       <h2 class="mas-grupo__titulo" id="mas-finko">Tú y Finko</h2>

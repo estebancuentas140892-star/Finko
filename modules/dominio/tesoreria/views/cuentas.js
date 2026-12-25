@@ -126,7 +126,7 @@ export function renderHeroTesoreria() {
       <svg class="decor decor--bottom-right" aria-hidden="true"><use href="#d-onda"/></svg>
       ${ojoHtml}
       <p class="hero-tesoreria__label">${label}</p>
-      <p class="hero-tesoreria__valor">${totalTxt}</p>
+      <p class="hero-tesoreria__valor" data-cabe="tarjeta">${totalTxt}</p>
       ${compoHtml}
       ${resumenHtml}
       ${cuantasHtml}

@@ -706,7 +706,7 @@ function _renderEntrada(entrada) {
     return `<div class="movimientos-dia" role="presentation"><span>${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-dia__total">${entrada.total}</span>` : ''}</div>`;
   }
   return entrada.tipo === 'divisor'
-    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</div>`
+    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span><span class="movimientos-mes__lado">${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</span></div>`
     : _renderMovimientoItem(entrada.mov);
 }
 

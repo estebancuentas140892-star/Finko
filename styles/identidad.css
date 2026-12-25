@@ -67,6 +67,8 @@
 .list-item__value {
   letter-spacing: -0.025em;
 }
+/* No baja de renglón: `cifra-que-cabe.js` la achica hasta que cabe. */
+[data-cabe] { white-space: nowrap; }
 
 /* ════════════════════════════════════════════════════════════
    2. BOTONES (D3)
@@ -2072,11 +2074,7 @@ body:not(.light-theme) .cov__fill {
     margin: 0;
     font-weight: var(--fk-font-bold);
     color: var(--fk-text-primary);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
+    overflow-wrap: break-word;
   }
   .reserva-fila__dato { margin: 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
   .reserva-fila__dato strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
@@ -2231,11 +2229,7 @@ body:not(.light-theme) .cov__fill {
     margin: 0;
     font-weight: var(--fk-font-bold);
     color: var(--fk-text-primary);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
+    overflow-wrap: break-word;
   }
   .meta-linea__dato,
   .meta-linea__plan { margin: 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
@@ -2388,11 +2382,7 @@ body:not(.light-theme) .cov__fill {
     margin: 0;
     font-weight: var(--fk-font-bold);
     color: var(--fk-text-primary);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
+    overflow-wrap: break-word;
   }
   .inv-fila__dato { margin: 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
   .inv-fila__dato strong { color: var(--fk-text-primary); }
@@ -3343,9 +3333,10 @@ body:not(.light-theme) .cov__fill {
   color: var(--fk-text-secondary);
 }
 .distribuir__nec-textos { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-.distribuir__nec-linea { display: flex; align-items: baseline; gap: var(--fk-space-2); }
-.distribuir__nec-nombre { flex: 1; min-width: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); overflow-wrap: anywhere; }
-.distribuir__fila--necesidad .distribuir__nec-monto { font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
+.distribuir__nec-linea { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--fk-space-2); }
+.distribuir__nec-nombre { flex: 1 1 6rem; min-width: min-content; font-size: var(--fk-text-base); font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
+.distribuir__nec-nombre--enlace { min-width: 0; flex-basis: 100%; }
+.distribuir__fila--necesidad .distribuir__nec-monto { margin-inline-start: auto; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
 .distribuir__nec-sub { font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
 .distribuir__fila--necesidad + .distribuir__fila--necesidad { border-top: 1px solid var(--fk-border-subtle); }
 .distribuir__fila--necesidad .distribuir__toggle input[type="checkbox"] { flex: none; width: 22px; height: 22px; }
@@ -3451,10 +3442,6 @@ body:not(.light-theme) .cov__fill {
   .medeben-fila--pagado .medeben-fila__abrir { align-items: center; }
   .medeben-fila__textos { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
   .medeben-fila__nombre {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2; /* el nombre largo, en dos renglones como mucho */
     font-weight: var(--fk-font-semibold);
     color: var(--fk-text-primary);
     overflow-wrap: anywhere;
@@ -6243,7 +6230,7 @@ label.config-accion { cursor: pointer; }
     font-weight: var(--fk-font-semibold);
     line-height: 1.25;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
   }
   .agregar-cuenta__entidad--on .agregar-cuenta__entidad-nombre { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
   .agregar-cuenta__sin { margin: 0; font-size: var(--fk-text-sm); color: var(--fk-text-muted); }
@@ -7873,7 +7860,7 @@ label.config-accion { cursor: pointer; }
     gap: var(--fk-space-3);
     padding: var(--fk-space-3);
   }
-  #lista-movimientos .mov-fila .list-item__body { flex: 1 1 0; min-width: auto; }
+  #lista-movimientos .mov-fila .list-item__body { flex: 1 1 0; min-width: auto; max-width: 100%; }
   #lista-movimientos .mov-fila .list-item__meta { margin-left: auto; }
 }
 
@@ -7894,7 +7881,6 @@ label.config-accion { cursor: pointer; }
   font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--fk-text-muted);
-  overflow-wrap: normal;
 }
 .mov-coincide {
   padding: 0 1px;
@@ -8343,7 +8329,7 @@ label.config-accion { cursor: pointer; }
   }
   /* Un enlace o un código sin espacios baja de renglón en vez de salirse. Solo
      él: junto a la cifra que flota, `break-word` partiría palabras comunes. */
-  .fila__nombre--enlace { overflow-wrap: break-word; }
+  .fila__nombre--enlace { clear: right; overflow-wrap: break-word; }
   .fila__dato {
     margin-block-start: 3px;
     font-size: 0.8125rem;
@@ -8558,7 +8544,6 @@ label.config-accion { cursor: pointer; }
     line-height: 1.125rem;
     color: var(--fk-text-secondary);
     text-wrap: pretty;
-    overflow-wrap: normal;
   }
   .plan-salida__nombre::before {
     content: '';
@@ -8685,7 +8670,7 @@ label.config-accion { cursor: pointer; }
     gap: 6px;
   }
   .fila__cuenta .fila-gasto__logo { flex: none; margin: 1px 0 0; vertical-align: 0; }
-  .fila__cuenta-t { min-width: 0; text-wrap: pretty; overflow-wrap: normal; }
+  .fila__cuenta-t { min-width: 0; text-wrap: pretty; overflow-wrap: break-word; }
 
   /* D3: "Hoy, jueves 26" en un solo rótulo. */
   #lista-gastos .gastos-dia__label .gastos-dia__extra {
@@ -9721,8 +9706,10 @@ label.config-accion { cursor: pointer; }
   }
   .cal-ev__cifra--entra { color: var(--fk-success-text); }
   .cal-ev__cifra--meta { font-weight: var(--fk-font-bold); color: var(--fk-dom-metas-text); }
-  .cal-ev__n { display: block; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.33; text-wrap: pretty; color: var(--fk-text-primary); }
+  /* Junto a la cifra que flota, partir palabras cortaría las comunes: solo la pegada (como en Movimientos). */
+  .cal-ev__n { overflow-wrap: normal; display: block; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.33; text-wrap: pretty; color: var(--fk-text-primary); }
   .cal-ev__l { display: block; font-size: 0.8125rem; line-height: 1.38; text-wrap: pretty; color: var(--fk-text-secondary); }
+  .cal-ev__n--enlace { clear: right; overflow-wrap: break-word; }
   .cal-ev--meta .cal-ev__n { font-weight: var(--fk-font-medium); }
   .cal-ev--pagado :is(.cal-ev__n, .cal-ev__cifra) { color: var(--fk-text-secondary); }
 
@@ -9959,6 +9946,9 @@ label.config-accion { cursor: pointer; }
     text-wrap: pretty;
     color: var(--fk-papel-tinta);
   }
+  /* Al lado de la cifra una palabra no se parte; un nombre pegado baja. */
+  .tev__cifra ~ .tev__n { overflow-wrap: normal; }
+  .tev__cifra ~ .tev__n--enlace { clear: right; overflow-wrap: break-word; }
   .tev--meta .tev__n { font-weight: var(--fk-font-semibold); }
   .tev__l { display: block; font-size: 0.8125rem; line-height: 1.38; text-wrap: pretty; color: var(--fk-papel-tinta-2); }
   .tev__est {
@@ -10596,7 +10586,7 @@ label.config-accion { cursor: pointer; }
     line-height: 1;
     color: var(--fk-dom-metas-text);
   }
-  .meta-sig__tx { flex: 1 1 10.5em; min-width: 0; }
+  .meta-sig__tx { flex: 1 1 10.5em; min-width: min-content; }
   .meta-sig__tx > p { margin: 0; }
   .meta-sig__cuando {
     font-size: 0.75rem;
@@ -10623,6 +10613,7 @@ label.config-accion { cursor: pointer; }
     line-height: 1.15;
     color: var(--fk-text-primary);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .meta-sig__k { display: block; font-family: var(--fk-font-sans); font-size: 0.8125rem; font-weight: var(--fk-font-regular); color: var(--fk-text-secondary); }
   .meta-sig__tx > .meta-sig__linea { margin-top: 6px; font-size: 0.875rem; color: var(--fk-text-secondary); }
@@ -10665,7 +10656,7 @@ label.config-accion { cursor: pointer; }
   .meta-sig__aportar:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 3px; }
 
   /* Las filas: la silueta de 56 en su teja, sin barra. */
-  #lista-metas .meta-linea { gap: 10px; min-height: 72px; padding: 12px 10px 12px 12px; }
+  #lista-metas .meta-linea { flex-wrap: wrap; gap: 4px 10px; min-height: 72px; padding: 12px 10px 12px 12px; }
   #lista-metas .meta-linea__teja {
     width: 56px;
     height: 56px;
@@ -10674,16 +10665,12 @@ label.config-accion { cursor: pointer; }
     color: var(--fk-dom-metas);
   }
   #lista-metas .meta-linea--cumplida .meta-linea__teja { color: var(--fk-dom-ahorro); }
-  #lista-metas .meta-linea__info { gap: 2px; }
+  /* El monto baja solo si no caben 6em de nombre, como en Inversión. */
+  #lista-metas .meta-linea__info { gap: 2px; min-width: min(6em, 100%); flex-basis: 0; }
   #lista-metas .meta-linea__nombre {
-    display: block;
-    overflow: visible;
-    -webkit-line-clamp: unset;
-    line-clamp: none;
     font-size: 0.9375rem;
     font-weight: var(--fk-font-semibold);
     line-height: 1.3;
-    overflow-wrap: break-word;
   }
   #lista-metas .meta-linea__dato,
   #lista-metas .meta-linea__plan { font-size: 0.8125rem; line-height: 1.35; }

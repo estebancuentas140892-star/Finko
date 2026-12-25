@@ -240,7 +240,7 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
       </div>
     </div>
     <div class="detalle-gasto__monto">
-      <p class="detalle-fila__monto">${m(Number(gasto.monto) || 0)}</p>
+      <p class="detalle-fila__monto" data-cabe="tarjeta">${m(Number(gasto.monto) || 0)}</p>
       <p class="detalle-fila__cuando">${_esc(cuandoGasto(gasto.fecha))}</p>
     </div>
     <dl class="detalle-gasto__datos">${datos}

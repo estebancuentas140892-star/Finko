@@ -247,13 +247,8 @@
   :is(button, a).ini-pieza:active,
   .ini-boton:active { transform: scale(0.98); }
   :is(.ini-pieza, .ini-boton) { transition: transform var(--fk-transition-fast); }
-  /* Dos renglones para el nombre; entero, en su ficha. */
   .ini-nombre {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     margin: 0;
-    overflow: hidden;
     overflow-wrap: break-word;
     hyphens: none;
     font-size: 1.0625rem;
@@ -304,7 +299,7 @@
   .ini-hoja__cerrar.modal__close { position: absolute; top: 18px; right: 20px; z-index: 1; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .ini-hoja__interior { max-height: 88dvh; overflow-y: auto; }
   .ini-hoja__cabeza { padding: 26px 76px 14px 26px; }
-  .ini-hoja__titulo { margin: 0 0 4px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; outline: none; }
+  .ini-hoja__titulo { margin: 0 0 4px; font-family: var(--fk-font-display); font-size: min(1.625rem, 7vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; outline: none; }
   .ini-hoja__sub { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--fk-text-secondary); }
   .ini-hoja__cuerpo { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 2px 20px 14px; list-style: none; }
   .ini-hoja__nota { margin: 0 6px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }

@@ -127,7 +127,7 @@ function _htmlRecibo(g) {
       <div class="ano-papel"><div class="ano-papel__hoja">
         <p class="ano-nombre"><span>${logoEnElNombre(marcaPorNombre(nombreDelGasto(g)))}${esc(nombreDelGasto(g))}</span></p>
         ${enMoneda && g.cobroEstimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}
-        <p class="ano-valor">${esc(plata(g.monto))}</p>
+        <p class="ano-valor" data-cabe="tarjeta">${esc(plata(g.monto))}</p>
         ${enMoneda ? `<div class="moneda-filas">${filasDelCobro(g, nivel).map(([rotulo, valor]) => vista.filaPapel(esc(rotulo), valor)).join('')}</div>` : ''}
       </div></div>
       <div class="ano-fichas">${vista.htmlFichaDeLaCuenta(a, d)}${vista.htmlFichaDeLaFecha(a, d)}${vista.htmlFichaDeLaCategoria(a, d)}${factura}${enMoneda ? vista.htmlFichaDelCobro({ estimado: g.cobroEstimado }, d.accion) : ''}</div>

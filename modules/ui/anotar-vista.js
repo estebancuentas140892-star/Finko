@@ -166,7 +166,7 @@ export function htmlCuanto(a, { nivel }, pregunta) {
   const nuevo = a.tipo === 'fijos';
   const valor = a.monto > 0 || !e.buscando
     ? htmlValor(a.monto, nuevo ? '¿Cuánto te cobran en pesos?' : '¿Cuánto te cobraron en pesos?', nuevo ? 'moneda' : 'cobro')
-    : `<p class="ano-valor">${esc(textoEnMoneda(e.montoOriginal, e.moneda))}</p>`;
+    : `<p class="ano-valor" data-cabe="tarjeta">${esc(textoEnMoneda(e.montoOriginal, e.moneda))}</p>`;
   return `<div class="moneda-cuanto">${e.estimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}${valor}${htmlEnMoneda(e, a.monto, nivel)}</div>`;
 }
 
@@ -234,7 +234,7 @@ export function htmlTarjetaDeOtro(a) {
   return `
   <section class="ano-tarjeta" data-parte="${t.parte}" aria-label="${t.rotulo}">
     <div class="ano-tarjeta__cabeza">${_icono(a.tipo)}<span>${t.rotulo}</span>${_cambiar(a.tipo)}</div>
-    ${a.monto > 0 ? `<p class="ano-valor">${esc(f(a.monto))}</p>` : ''}
+    ${a.monto > 0 ? `<p class="ano-valor" data-cabe="tarjeta">${esc(f(a.monto))}</p>` : ''}
     <p class="ano-nombre"><span>${esc(a.nombre || TIPOS[a.tipo].elegir)}</span></p>
     ${detalles.length ? `<p class="ano-tarjeta__detalle">${detalles.map(esc).join('. ')}.</p>` : ''}
   </section>`;

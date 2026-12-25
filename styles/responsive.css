@@ -2095,14 +2095,12 @@
      larga (min-width: auto); si esa palabra y el monto no caben juntos, el
      monto baja a su renglón, a la derecha. Título y detalle bajan de línea,
      nunca con puntos ni palabras partidas (supera el 5rem del ADR 117 D4). */
-  .list-item--detalle .list-item__body { flex: 1 1 0; min-width: auto; }
+  .list-item--detalle .list-item__body { flex: 1 1 0; min-width: auto; max-width: 100%; }
   .gastos-dia .list-item--detalle:has(.list-item__meta),
   #lista-movimientos .list-item--detalle,
   #lista-ingresos .list-item--detalle,
   #lista-ingresos-puntuales .list-item--detalle { flex-wrap: wrap; }
   .list-item--detalle .list-item__meta { margin-left: auto; }
-  .list-item--detalle .list-item__title,
-  .list-item--detalle .list-item__subtitle { overflow-wrap: normal; }
   .list-item--detalle .list-item__meta { flex-shrink: 0; align-items: flex-end; }
   #lista-movimientos .list-item:not(:has(.list-item__action)):not(.list-item--nuevo)::after {
     content: none;
@@ -2256,6 +2254,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* A 320 px "Repetir este gasto" no cabe en media ficha: baja de renglón. */
+  .detalle-gasto__acciones .btn { white-space: normal; line-height: 1.2; }
   .detalle-gasto__ver {
     display: flex;
     align-items: center;
@@ -2621,6 +2621,7 @@
   /* El panel deja de ser una caja dentro de la hoja: la hoja ya lo enmarca,
      y sin su borde y su relleno el pie llega de borde a borde. */
   #modal-distribuir .distribuir-ingreso {
+    min-width: 0; /* un fieldset mide lo que su palabra más larga */
     margin: 0;
     padding: 0;
     border: 0;
@@ -2661,6 +2662,7 @@
   }
   .distribuir__que {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--fk-space-3);
     padding: var(--fk-space-2) var(--fk-space-2) var(--fk-space-2) var(--fk-space-4);
@@ -3285,10 +3287,6 @@
     font-weight: var(--fk-font-bold);
   }
   .hoja-perfil__titulo {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
     margin: 0;
     font-size: var(--fk-text-xl);
     line-height: 26px;

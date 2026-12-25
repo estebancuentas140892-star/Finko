@@ -49,11 +49,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Tres errores: inversión, CDT y tarjeta (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 1:21 a. m.
-- **Qué es:** los BUG-046, 047 y 057, uno por uno. Sin diseño nuevo.
-- **Ya funciona:** el 046 (la inversión tiene su fila en Movimientos) y el 047 (el CDT vencido lo dicen Inversión, Inicio y Calendario).
-- **Siguiente paso:** `_enPesos()` de `documentos/entender.js` (BUG-057). Faltan las pruebas del navegador completas.
+### Cinco errores: inversión, CDT, tarjeta, nombres largos e ingresos (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 5:40 a. m.
+- **Qué es:** los BUG-046, 047, 057, 066 y 067 (nuevo: en "Nuevo ingreso" las últimas opciones no se alcanzaban con el dedo). Sin diseño nuevo.
+- **Ya funciona:** los cinco. Del 066, las 16 pantallas y sus ventanas con nombres pegados y valores de 12 cifras.
+- **Siguiente paso:** la prueba automática del 066 en `tests/e2e/telefonos.test.js`; después, las del navegador completas y los documentos.
+- **No toca** el encabezado de Inicio: lo tiene el PR 142.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

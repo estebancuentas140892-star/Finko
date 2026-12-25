@@ -13,7 +13,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, pideTodoElRenglon } from '../infra/utils.js';
 import { normal } from '../dominio/documentos/entender.js';
 import { TIPOS } from './anotar-tipos.js';
 import { htmlClases } from './mano-vista.js';
@@ -142,11 +142,13 @@ const _titulo = texto => `<h3 class="ano-titulo">${texto}</h3>`;
 /** "¿Con qué pagaste?": tocar una cuenta abre el gasto con ella puesta. */
 const _htmlConQue = ({ cuentas, tarjetas, ocultos }) => {
   const teja = (id, dibujo, nombre, sub) => `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto" data-cuenta="${esc(id)}">${dibujo}<span class="mano-textos"><b>${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span></button>`;
+  const _LETRAS = 11; // "Bancolombia" cabe en media ficha; una palabra más larga, no.
+  const largas = [...cuentas.flatMap(c => [c.nombre, ocultos ? '' : f(c.saldo ?? 0)]), ...tarjetas.map(t => t.descripcion)].some(t => pideTodoElRenglon(t, _LETRAS));
   const todas = [
     ...cuentas.map(c => teja(c.id, bancoAvatar(c.banco, c.icono), c.nombre, ocultos ? '' : f(c.saldo ?? 0))),
     ...tarjetas.map(t => teja(TARJETA_PREFIJO + t.id, `<span class="ano-logo" data-parte="deudas">${icon('deudas')}</span>`, t.descripcion || 'Tu tarjeta', 'Se suma a tu deuda')),
   ];
-  return `<section data-parte="gast">${_titulo(todas.length ? '¿Con qué pagaste?' : 'O llénalo a mano')}<div class="mano-tejas juntas-en-dos">${todas.join('')
+  return `<section data-parte="gast">${_titulo(todas.length ? '¿Con qué pagaste?' : 'O llénalo a mano')}<div class="mano-tejas ${largas ? 'juntas' : 'mano-tejas--cuentas juntas-en-dos'}">${todas.join('')
     || `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto"><span class="parte-icono" aria-hidden="true">${icon('edit')}</span><span class="mano-textos"><b>Llenar a mano</b></span></button>`}</div></section>`;
 };
 

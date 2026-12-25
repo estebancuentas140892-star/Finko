@@ -142,7 +142,7 @@ function _renderListaTelefono({ listas, proximas, adelante, sinFecha }, activos,
   return `
     <section class="reservas-resumen" aria-labelledby="reservas-resumen-titulo">
       <h2 class="reservas-resumen__rotulo" id="reservas-resumen-titulo">Tienes reservado</h2>
-      <p class="reservas-resumen__total">${m(total)}</p>
+      <p class="reservas-resumen__total" data-cabe="tarjeta">${m(total)}</p>
       ${pastilla}
     </section>
     ${gruposHtml}

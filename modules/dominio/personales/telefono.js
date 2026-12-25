@@ -165,7 +165,7 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
   const total = `
     <section class="medeben-total" aria-label="Te deben">
       <p class="medeben-total__rotulo">Te deben</p>
-      <p class="medeben-total__cifra">${oculto ? SALDO_MASCARA : f(r.totalPendiente)}</p>
+      <p class="medeben-total__cifra" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(r.totalPendiente)}</p>
       <p class="medeben-total__chip"><span>Te han devuelto <strong>${m(r.totalCobrado)}</strong> de ${m(r.totalPrestado)}</span></p>
       <span class="medeben-barra" aria-hidden="true"><span style="width:${pctDevuelto}%"></span></span>
       ${quienes}

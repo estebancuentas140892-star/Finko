@@ -240,6 +240,7 @@ form:not(.config-form) .form-group:not(:first-child) {
   user-select: none;
 }
 .checkbox-row input[type="checkbox"] {
+  flex: none;
   width: 18px;
   height: 18px;
   accent-color: var(--fk-accent);
@@ -322,6 +323,7 @@ form:not(.config-form) .form-group:not(:first-child) {
 }
 .distribuir__fila {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--fk-space-2);
@@ -331,14 +333,16 @@ form:not(.config-form) .form-group:not(:first-child) {
 .distribuir-ingreso__destinos .distribuir__hint {
   margin-top: 0;
 }
+/* Si el nombre no cabe al lado, el valor baja completo (BUG-066). */
 .distribuir__toggle {
-  flex: 1;
-  min-width: 0;
+  flex: 999 1 7rem;
+  min-width: min-content;
 }
+.distribuir__toggle > span { max-width: calc(min(100vw, 30rem) - 8rem); }
 /* flex-basis fija (no auto) para que gane sobre el `width: 100%` de .input en
    el contexto flex; si no, el monto se estira y aplasta el nombre del destino. */
 .distribuir__monto {
-  flex: 0 0 9rem;
+  flex: 1 0 9rem;
 }
 .distribuir__monto:disabled {
   opacity: 0.5;

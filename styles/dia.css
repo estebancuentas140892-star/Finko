@@ -120,7 +120,7 @@
   .dia-logo--marca > .bank-avatar + .bank-avatar { position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 6px; box-shadow: 0 0 0 2px var(--fk-bg-base); font-size: 0.4375rem; }
   .dia-logo.ano-logo { align-items: center; justify-content: center; background: var(--fk-dia-pieza); }
   .dia-gasto__textos { display: flex; flex: 1 1 max(6rem, calc(var(--p, 0) * 0.62rem)); flex-direction: column; gap: 1px; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
-  .dia-gasto__textos b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
+  .dia-gasto__textos b { font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
   .dia-gasto__textos > span { color: var(--fk-text-secondary); }
   .dia-gasto__monto { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .dia-semanas { display: flex; flex-direction: column; gap: 8px; margin-inline: -8px; }

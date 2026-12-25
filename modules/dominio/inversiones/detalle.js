@@ -188,7 +188,7 @@ export function htmlInversionTelefono(inversiones) {
   return `
     <section class="reservas-resumen" aria-labelledby="inv-resumen-titulo">
       <h2 class="reservas-resumen__rotulo" id="inv-resumen-titulo">Pusiste a crecer</h2>
-      <p class="reservas-resumen__total">${_m(total)}</p>
+      <p class="reservas-resumen__total" data-cabe="tarjeta">${_m(total)}</p>
       ${pastilla}
     </section>
     ${etapa}
@@ -225,7 +225,7 @@ export function htmlDetalleInversion(inv) {
     const ancho = Math.round((monto / escala) * 10000) / 100;
     cifra = `
     <p class="detalle-inv__rotulo">${vencida ? `Venció en ${mesCorto(vence)}. Con lo que ganó serían` : `Al vencer${vence ? `, en ${mesCorto(vence)},` : ''} tendrías`}</p>
-    <p class="detalle-fila__monto">${_m(proy.valorFuturo)}</p>
+    <p class="detalle-fila__monto" data-cabe="tarjeta">${_m(proy.valorFuturo)}</p>
     <span class="inv-barra" aria-hidden="true"><span data-seg="0" style="width:${ancho}%"></span><span data-seg="tiempo" style="width:${Math.round((100 - ancho) * 100) / 100}%"></span></span>
     <ul class="inv-leyenda" role="list">
       <li><i data-seg="0"></i><span>Lo pusiste tú</span><strong>${_m(monto)}</strong></li>
@@ -235,7 +235,7 @@ export function htmlDetalleInversion(inv) {
   } else {
     cifra = `
     <p class="detalle-inv__rotulo">Lo que pusiste</p>
-    <p class="detalle-fila__monto">${_m(monto)}</p>
+    <p class="detalle-fila__monto" data-cabe="tarjeta">${_m(monto)}</p>
     <p class="detalle-inv__nota">${Number(inv.tasaEA) > 0
       ? 'Agrega el plazo y Finko calcula cuánto tendrías al final.'
       : 'Es de las que suben o bajan: no tiene una ganancia fija que calcular.'}</p>`;

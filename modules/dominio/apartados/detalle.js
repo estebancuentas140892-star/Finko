@@ -227,7 +227,7 @@ export function htmlDetalleApartado(apartado) {
       </div>
     </div>
     <div class="detalle-limite__cifra">
-      <p class="detalle-fila__monto">${m(acumulado)}</p>
+      <p class="detalle-fila__monto" data-cabe="tarjeta">${m(acumulado)}</p>
       <span class="detalle-limite__tope">de ${m(objetivo)}</span>
     </div>
     ${_barra(pct, listo ? null : planPct, 'detalle-reserva__barra')}
