@@ -40,7 +40,9 @@ Hoy el + de Fijos pregunta "¿Qué quieres crear?" y después hay que escribir e
 - Arriendo abre directo el formulario, con ese nombre puesto.
 - "¿Qué empresa es?" no es un paso: es una ficha del formulario, opcional, para que el pago muestre su logo. Dibújala con el celular: Operadores (Claro, Movistar, Tigo y ETB) y Operadores virtuales (Móvil Éxito, Virgin Mobile y Kalley Móvil). Con la luz, el agua o el gas salen solo las empresas de ese servicio.
 - "No está aquí", al final y en su propio renglón, abre el formulario para escribir el nombre.
-- El orden y la forma de los logos y de los íconos son los de la imagen y del punto 9: cada grupo centrado y ninguno solo en su renglón. El arte está en el archivo: úsalo tal cual. Si una empresa no tiene logo, van sus iniciales sobre su color.
+- Los logos y los íconos van como en la imagen: cada grupo centrado y ninguno solo en su renglón. Cinco: 3 y 2. Seis: 3 y 3. Siete: 2, 3 y 2. Ocho: 4 y 4. Diez: 3, 4 y 3. Donde no caben cuatro nombres, diez van 2, 3, 3 y 2.
+- Las esquinas del grupo llevan una sola punta, hacia el centro. Los que sobresalen a los lados van redondos por fuera y en punta hacia adentro. Si el punto 9 de "Contexto" dice otra cosa, corrígelo así.
+- El arte está en el archivo: úsalo tal cual. Si una empresa no tiene logo, van sus iniciales sobre su color.
 - Al guardar, el logo sigue en la lista, en el pago por dentro y en Inicio.
 El "Tócalo" de 3 Registrar pasa por estos mismos pasos.
 

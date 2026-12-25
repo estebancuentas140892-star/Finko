@@ -67,7 +67,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | va por partes, una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Ajustes de Inicio, cada dato en su línea y Primera impresión (1) | aprobado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1b | Ajustes de Inicio y Primera impresión (1) | aprobado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
 | 1c | Una sola página por ventana y las puntas de las fichas | aprobado | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
 | 1d | Registrar (3) en una sola página, y los íconos de Inicio | dibujado, por aprobar | [`registrar.md`](relevo/registrar.md) |
 | 1e | Día a día (4), las casillas de Primera impresión y el teclado que hace cuentas | por pegar, completo | [`dia-a-dia.md`](relevo/dia-a-dia.md) |
