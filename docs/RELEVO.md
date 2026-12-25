@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:16 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 8:36 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio y Primera impresión están aprobadas, dibujadas y revisadas contra la app.
 - **Se espera:** que Claude Design termine Registrar (1d), y que Esteban apruebe el teclado ([`dia-a-dia.md`](relevo/dia-a-dia.md)).
 - **Siguiente paso:** cuando avise que terminó, revisar Registrar contra ese texto y sumarle al 1e lo que salga. Después, escribir Fijos. Cada ventana aprobada se programa en su propio frente.
@@ -87,7 +87,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-24, el teclado del dinero hace cuentas** ([DISENO](DISENO.md), sección 4), igual en los tres niveles. Tasas, cuotas y días, no. Va en el pedido 1e.
 - **2026-12-24, estético y propio,** no una app más ([DISENO](DISENO.md), sección 5).
-- **2026-12-24, las fichas no apuntan todas al mismo lado:** su forma se acomoda al lugar ([DISENO](DISENO.md), sección 5). El usuario aprobó la regla con dos cambios: una ficha llena, con opciones debajo, va en punta abajo, y los íconos de una lista y las casillas de marcar cambian de forma según cuántos hay ([`estilo/`](relevo/estilo/README.md)).
+- **2026-12-24, las fichas no apuntan todas al mismo lado:** su forma se acomoda al lugar ([DISENO](DISENO.md), sección 5). El usuario aprobó la regla con dos cambios: una ficha llena, con opciones debajo, va en punta abajo, y los íconos, los logos y las casillas de marcar cambian de forma según cuántos hay ([`estilo/`](relevo/estilo/README.md)).
 - **2026-12-24, una sola página por ventana** ([DISENO](DISENO.md), sección 7). Se borran las páginas sueltas y lo reemplazado, no lo aprobado que falta programar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.

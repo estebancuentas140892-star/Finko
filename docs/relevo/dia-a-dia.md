@@ -2,16 +2,16 @@
 
 > Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
 > **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
-> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro`, `teclado-oscuro` y `casillas-de-marcar`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
+> **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro`, `otro-lugar-oscuro`, `teclado-claro`, `teclado-oscuro`, `casillas-de-marcar`, `logos-en-listas` y `logos-de-empresas`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
 > **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y los cuatro signos en los tres niveles. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase encima del teclado, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo. La muestra: [`teclado-con-cuentas.jpg`](estilo/teclado-con-cuentas.jpg), por aprobar.
-> **Ya aprobado por el usuario:** las casillas de los bancos, "Otro lugar" y las casillas de marcar ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
+> **Ya aprobado por el usuario:** las casillas de los bancos, "Otro lugar", las casillas de marcar y los logos en las listas ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
 > **Falta decidir con el usuario:** la app muestra "Gastos fantasma" en Día a día (`_sugerencia()`, en `gastos/view.js`) y el mismo consejo en Inicio. El lienzo solo lo lleva en Inicio, y Claude recomienda dejarlo así.
 
 ```
 Sigue la ventana 4, Día a día, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto seis imágenes (la app de hoy, para la fila "Hoy"; las casillas de los bancos y el teclado, cada uno en claro y en oscuro; y las casillas de marcar) y un archivo con los logos.
+Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 9, 10, 12 y 14. Te adjunto ocho imágenes (la app de hoy, para la fila "Hoy"; las casillas de los bancos y el teclado, cada uno en claro y en oscuro; las casillas de marcar; y los logos en las listas, con los de bancos y los de empresas) y un archivo con los logos.
 
 1. PRIMERO, LAS CASILLAS DE PRIMERA IMPRESIÓN
 Ya están aprobadas: se ven en las imágenes. En "¿Dónde tienes tu dinero?" sobra mucho espacio en blanco. Ahora el logo es grande y la casilla lleva su color. Ningún logo va dentro de un cuadro.
@@ -25,7 +25,7 @@ Los colores van en degradado suave, iguales en claro y en oscuro:
 Los demás nombres van en blanco. Para que se lean, Daviplata y Efectivo se oscurecen hacia abajo, hasta un 24 %.
 - El logo mide 100 al empezar (80 en 320 px) y 60 después de escoger el primero. Las casillas no crecen.
 - En la ficha que ya tiene su valor, el logo va pequeño, sobre su mismo color.
-- Es solo en esta pantalla. Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y como está.
+- El tamaño grande es solo de esta pantalla. Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño: cómo queda está en el punto 3.
 
 Al tocar "Otro lugar" sube una hoja: "¿En qué otro lugar?". Lleva las mismas casillas, con el logo de 56 y el nombre en blanco, en este orden:
 - Nu: #8F1BDE a #6C05B0
@@ -60,7 +60,7 @@ Hazlo en "3 Registrar": agrega la columna en los teléfonos que ya muestran el t
 I. Hacer una cuenta: Marta suma dos compras, "78.300 + 34.000", en Principiante; Laura divide el almuerzo entre cuatro, "88.000 ÷ 4", en Intermedio; una cuenta que da menos de cero.
 Cambia también el teclado en los "Tócalo" de Inicio. En Sistema Finko deja una sola pieza, con sus dos formas: con signos y sin signos.
 
-3. LAS CASILLAS DE MARCAR
+3. LAS CASILLAS DE MARCAR Y LOS LOGOS DE UNA LISTA
 Una regla para todo el lienzo: Finko se ve estético y propio, no como una app más. Su firma es la hoja del logo, en las fichas, los íconos y las casillas. La acompañan Tino, cuando tiene un propósito, y un trato cercano. Lo distinto nunca complica el uso. Súmala al comienzo del punto 9 de "Contexto".
 Ahora las casillas. En "Usar una parte del fondo", la punta casi toca la esquina redonda de su ficha. Desde hoy cambian de forma según cuántas hay, como los íconos de una lista. Ya está aprobado: así quedan en la imagen "casillas-de-marcar". La curva mide 10 y la punta, 4, en el orden de siempre: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda.
 A la derecha de la ficha, en espejo:
@@ -74,7 +74,13 @@ A la izquierda, la misma tabla de los íconos:
 - Con cuatro o más, la segunda: 4 10 10 10. La penúltima: 10 10 10 4. Las que quedan entre esas dos: 7 7 7 7.
 - Una sola, como "Acepto los términos": 10 4 4 10.
 El tamaño, de 26 a 28, el borde y el ✓ son iguales en todas, y el ✓ no se voltea. Si una opción entra o sale, las formas se acomodan de nuevo.
-Cámbialo en Primera impresión, Inicio y Registrar, sobre los mismos teléfonos y en sus "Tócalo", y en Sistema Finko. Las opciones que se llenan de color al escogerlas, como "Gasto" o "Al mes", quedan como están.
+Los logos también, desde hoy. Cambia lo que decía el punto 9 de "Contexto": en una lista, el cuadro que lleva el logo de un banco, de una empresa o de Efectivo sigue la misma tabla de los íconos, según cuántos hay. Ya está aprobado: así quedan en las imágenes "logos-en-listas" y "logos-de-empresas".
+- En un cuadro de 34, la curva mide 12; la punta, 4; y las del medio, 8. Con una casilla de marcar a la derecha, los dos quedan en espejo.
+- El dibujo de la marca no se deforma, no se recorta y no se voltea.
+- El fondo es el color de la marca. Nequi, Bancolombia, Daviplata, Davivienda, Efectivo y Nu usan los colores y los dibujos del punto 1: Nequi y Bancolombia ya no van en un cuadro blanco, en ninguna ventana.
+- Una marca de fondo blanco, como ETB o Win+ Fútbol, conserva sus colores y lleva un borde de 1 px, #17201D al 24 %, en claro. Una de fondo negro, como HBO Max, y Nequi llevan un borde de 1 px, blanco al 28 %, en oscuro.
+- Donde el logo va solo, como en la ficha que escoge la cuenta, conserva sus cuatro esquinas iguales, con el mismo color.
+Cambia las casillas y los logos en Primera impresión, Inicio y Registrar, sobre los mismos teléfonos y en sus "Tócalo", y en Sistema Finko. Las opciones que se llenan de color al escogerlas, como "Gasto" o "Al mes", quedan como están.
 
 4. DÍA A DÍA, EN UNA SOLA PÁGINA
 Responde una pregunta: ¿cuánto llevo y en qué? Aquí va lo que se compra cuando se necesita. Lo que vuelve con fecha va en Fijos.
@@ -103,7 +109,7 @@ E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve
 - En Principiante, el recibo también lleva la categoría, porque decide en qué pieza cae el gasto.
 - En Intermedio y Avanzado, debajo del recibo sigue "Ver todos los datos", solo con texto. Abre el formulario completo.
 - Las piezas de "En qué se va" forman una sola figura: redondas por fuera y en punta entre una y otra, como dice el punto 9.
-- Los íconos de los gastos siguen la regla de las listas, y cada día empieza de nuevo. El de "Ver todo en Movimientos" va solo.
+- Los íconos y los logos de los gastos siguen la regla de las listas, y cada día empieza de nuevo. El de "Ver todo en Movimientos" va solo.
 - Cada dato en su línea y sin punto final: "No has anotado gastos", "Te quedan $301.100 de tu límite". Una explicación sí lo lleva.
 - Aquí no van consejos ni avisos: van en Inicio.
 - En la primera vez, "Anotar un gasto" abre el + de Día a día, el que ya dibujaste en Registrar.
@@ -117,7 +123,7 @@ Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna pala
 7. AL TERMINAR
 - Borra los tableros viejos de Día a día y deja la página con el rótulo "Por aprobar". Primera impresión sigue aprobada.
 - Actualiza sus piezas, su movimiento y su lista de revisión en Sistema Finko.
-- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas de los bancos y la forma de las de marcar en el punto 9, el teclado que hace cuentas en el punto 6, y saca del punto 14 lo que ya aplicaste.
+- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas de los bancos y la forma de las de marcar y de los logos en el punto 9, el teclado que hace cuentas en el punto 6, y saca del punto 14 lo que ya aplicaste.
 - Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Análisis y Límites.
 Detente ahí: no empieces Fijos.
 ```

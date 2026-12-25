@@ -27,7 +27,22 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 
 - Si un renglón entra o sale, las formas se acomodan de nuevo. Se voltea el cuadro, no el dibujo.
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
-- Los logos de bancos y empresas, y el de Efectivo, no cambian. En una cuadrícula, como un tablero de ajedrez.
+- En una cuadrícula, como un tablero de ajedrez.
+
+### Los logos también
+
+Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la que los logos no cambiaban. En una lista, el cuadro que lleva el logo de un banco, de una empresa o de Efectivo sigue la misma tabla. El dibujo de la marca no se deforma ni se recorta.
+
+![Los logos en las listas](logos-en-listas.jpg)
+
+- **Cuadro de 34:** la curva mide 12; la punta, 4; y las del medio, 8. Con la casilla de marcar a la derecha queda en espejo.
+- **El fondo es el color de la marca,** el mismo de "¿Dónde tienes tu dinero?". Nequi y Bancolombia dejan el cuadro blanco en toda la app, porque en el tema claro no se vería la forma.
+- **Marcas de fondo blanco** (ETB, Win+ Fútbol, ViX, DirecTV): conservan sus colores y llevan un borde de 1 px, #17201D al 24 %, en el tema claro. **De fondo negro** (HBO Max, Uber) **y Nequi:** borde de 1 px, blanco al 28 %, en el oscuro. Propuesta de Claude, ya dibujada:
+
+![Los logos de empresas](logos-de-empresas.jpg)
+
+- **Donde el logo va solo,** como en la ficha que escoge la cuenta, conserva sus cuatro esquinas iguales y lleva el mismo color.
+- **Al programar:** el color de Nequi y el de Bancolombia cambian en `BANCOS_CO` (`modules/core/constants.js`), hoy `#ffffff`, y sus archivos pasan a ir sin fondo.
 
 ## Las casillas de marcar
 
@@ -70,7 +85,7 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 - **Para que el nombre se lea,** el fondo de Daviplata y el de Efectivo se oscurecen hacia abajo, hasta un 24 %. En claro y en oscuro son iguales.
 - **Ningún logo va en un cuadro** (regla del usuario, 2026-12-24). En amarillo, las tres franjas de Bancolombia van en un solo tono, porque la amarilla no se vería. El banco también usa su logo en negro ([su página](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/nuevo-logo-bancolombia)).
 - **Los archivos** ya están en `assets/svg/logos/bancos/`. Sin su fondo, para Claude Design: [`logos-de-bancos.txt`](logos-de-bancos.txt).
-- **Solo en esta pantalla** (propuesta de Claude). Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño y con el color de la sección.
+- **El tamaño grande es solo de esta pantalla.** Donde el logo va junto a una cifra, como en "¿Con qué pagaste?", sigue pequeño, con el mismo color y [la forma de las listas](#los-logos-también).
 
 ### Al tocar "Otro lugar"
 
