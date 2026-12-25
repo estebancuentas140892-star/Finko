@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: la barra con la moneda dorada (ASP.6). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: lo que tienes y lo que puedes gastar (ASP.7). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Lo que tienes y lo que puedes gastar - 2026-12-25**
+Arriba en Inicio, el total y una casilla dorada con lo que queda después de los pagos ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). SW v1087.
+
 **La barra con la moneda dorada - 2026-12-25**
 Íconos de metal, Registrar es una moneda y lo abierto se ilumina ([ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). SW v1086.
 
@@ -40,9 +43,6 @@ De borde a borde, con lo abierto en dorado y el + en crema ([ADR 305](DECISIONS/
 
 **La parte de arriba de Inicio y los logos - 2026-12-25**
 Todo lo del dinero junto, sobre verde noche; los bancos, con el color de su marca ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)). SW v1083.
-
-**"Saqué del fondo" baja el fondo - 2026-12-24**
-Ya no se entiende como un retiro del cajero, y las cuentas no cambian (BUG-064). SW v1082.
 
 ---
 

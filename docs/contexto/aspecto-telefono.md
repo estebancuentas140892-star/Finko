@@ -21,7 +21,7 @@
 | Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
 | La forma de cada ícono y cada logo de una lista | `--fk-forma-icono` y `--forma-logo`, según cuántos hay | misma sección; un logo solo, sin lista, lleva las cuatro esquinas iguales |
 | El color de un logo | `fondo` en `BANCOS_CO` y `fondoDeMarca()` (`infra/marcas.js`) | el archivo del banco no trae fondo ([304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md) D5) |
-| La portada de Inicio | `--fk-barra-1` a `-3`, los de la barra | termina recta, con su línea y sin la hoja curva ([308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
+| La portada de Inicio | `--fk-barra-1` a `-3`, los de la barra | termina con la misma curva y la misma línea de la barra (`--barra-curva`), sin la hoja que sube ([308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
 | La forma de cada casilla de marcar | clases `casillas` (la lista), `casilla` y `casilla--derecha` | misma sección; solo cuenta quien trae casilla. Sin lista, sale la forma de una sola |
 | El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador |
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |

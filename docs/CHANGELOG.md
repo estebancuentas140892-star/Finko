@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): ASP.7, el total en grande y cuánto puedes gastar · 2026-12-25
+
+SW v1087. [ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), fichas [inicio](contexto/inicio.md), [aspecto-telefono](contexto/aspecto-telefono.md), [niveles](contexto/niveles.md) y [por-resolver](contexto/por-resolver.md).
+
+- "Tu dinero disponible" contaba dinero que ya tenía dueño. Arriba va lo que tienes en total y, en una casilla dorada, lo que puedes gastar o lo que te falta.
+- Bancos, efectivo y fondo forman una sola figura con la casilla. Un solo banco ya no repite el total: "Todo está en Nequi".
+- El fondo que no está a la mano ahora cuenta en el total, con su nota. En lo que puedes gastar, nunca.
+- El fondo de arriba lleva el verde de la barra y su misma curva en las puntas de abajo.
+- Principiante lee también cuánto es para cada día. Salen los cuadros de los días.
+
 ### style(aspecto): ASP.6, la barra de abajo con la moneda dorada · 2026-12-25
 
 SW v1086. [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [identidad](contexto/identidad.md).
