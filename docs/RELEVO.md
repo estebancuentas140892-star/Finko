@@ -50,11 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El retiro del cajero llega a Efectivo (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, cuenta de Esteban. Última subida: 2026-12-24, 7:35 p. m.
-- **Qué es:** el BUG-051. Desde el + de una sección, "retiré 200 mil del cajero" suma a Nequi; y el mensaje del banco de un retiro queda como gasto.
-- **Ya funciona:** el retiro por frase y por mensaje, en teléfono y computador, con sus pruebas (`retiro-dicho.test.js`).
-- **Siguiente paso:** pasar toda la suite del navegador y cerrar los documentos. El PR 134 toca `ui/mano.js`: los cambios son pequeños.
-- **Queda por fuera:** qué cuenta usa Distribuir para un fijo. Cambia el ADR 018 (R2): lo decide el usuario.
+- **Rama:** `claude/project-thread-8qjcbd`, PR 138, cuenta de Esteban. Última subida: 2026-12-24, 7:55 p. m.
+- **Qué es:** el BUG-051. **Ya funciona** y está probado en los tres niveles: por frase y por mensaje del banco.
+- **Se espera:** que el usuario lo publique. Al unir: esta es la v1080 del SW; el PR 134 también la espera y le toca la siguiente.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
