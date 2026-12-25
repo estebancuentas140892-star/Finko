@@ -288,6 +288,9 @@
   --fk-pz-bien-boton:    #335546;   /* su botón */
   --fk-pz-entra:         #1f4a3c;
   --fk-pz-suave:         #24382f;   /* el botón de apoyo */
+  --fk-pz-mas:           #26312e;   /* "5 más" entre los logos */
+  --fk-pz-mas-borde:     #3a4743;
+  --fk-pz-mas-tinta:     #cfe3da;
   --fk-pz-limite:        #d9a03a;
   --fk-pz-limite-paso:   #ffd27a;   /* pasado: ámbar; el rojo es de lo vencido */
   --fk-pz-aviso-rojo:    #ffb0aa;   /* el ícono de lo vencido, sobre la página */

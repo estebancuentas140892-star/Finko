@@ -529,6 +529,16 @@ export const MARCAS = [
 ];
 
 /**
+ * Con cuáles empieza cada grupo de marcas: las más usadas en Colombia (ADR 312).
+ * Lo que no está acá sigue el orden de `MARCAS`. De dónde sale cada puesto:
+ * docs/relevo/estilo/README.md, "Los más usados primero".
+ */
+export const MAS_USADOS = Object.freeze({
+  streaming: ['netflix', 'disneyplus', 'primevideo', 'hbomax', 'appletv', 'paramountplus', 'crunchyroll', 'youtube', 'winfutbol', 'vix'],
+  nube:      ['google', 'icloud'],
+});
+
+/**
  * Tipos de cuenta soportados en el módulo de tesorería.
  *
  * "Inversión" se eliminó en v11: las inversiones reales (CDT, fondos, acciones,

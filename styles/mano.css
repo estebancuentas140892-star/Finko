@@ -159,8 +159,6 @@
   /* ── LA CUADRÍCULA: escoger en vez de escribir (ADR 312) ──── */
   /* Las tarjetas de los grupos forman una sola figura. */
   .cuadros { display: flex; flex-direction: column; gap: 4px; }
-  .cuadros__par { display: flex; flex-wrap: wrap; gap: 4px; }
-  .cuadros__par > .cuadro { display: flex; flex: 1 1 0; flex-direction: column; justify-content: space-between; min-width: min-content; }
   .cuadro { padding: 12px 8px 8px; border-radius: 6px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .cuadros > :first-child { border-top-left-radius: 24px; border-top-right-radius: 24px; }
   .cuadros > :last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
@@ -182,10 +180,22 @@
   .cuadricula__uno[aria-pressed="true"] > .bank-avatar { outline: 2.5px solid var(--parte-fuerte); outline-offset: 2px; }
   .cuadricula__renglon--baja { grid-template-columns: repeat(var(--n), minmax(0, min(var(--puesto, 100%), 100% / var(--n)))); }
   .cuadricula__renglon--baja > .cuadricula__uno { white-space: normal; }
-  .cuadro--otra { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 10px 14px 10px 12px; border: 0; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
-  .cuadro--otra > .parte-icono { --fk-forma-icono: 13% 35% 13% 35%; flex: none; width: 42px; height: 42px; }
-  .cuadro--otra > .icon { --fk-icon-size: 18px; flex: none; }
-  .cuadro--otra .mano-textos > span { color: var(--fk-text-secondary); }
+  /* "5 más" y "Menos": del tamaño de un logo, sin color, para no competir con ellos. */
+  .cuadricula__flecha { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border: 1px solid var(--fk-pz-mas-borde); border-radius: var(--fk-forma-icono); background: var(--fk-pz-mas); color: var(--fk-pz-mas-tinta); }
+  /* Un grupo recogido: su nombre, lo que trae y la flecha. */
+  .cuadro--recogido { padding-top: 0; padding-bottom: 0; }
+  .cuadro--recogido > .cuadro__titulo { margin: 0; padding: 0; }
+  .cuadro--recogido > .cuadro__titulo > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .cuadro--recogido .mano-textos { font-size: 0.8125rem; font-weight: var(--fk-font-regular); }
+  .cuadro--recogido .mano-textos > b { font-size: 1rem; font-weight: var(--fk-font-semibold); }
+  .cuadro--recogido .mano-textos > span { color: var(--fk-text-secondary); }
+  .cuadro--recogido .icon { --fk-icon-size: 20px; flex: none; }
+  .cuadro--recogido [aria-expanded="true"] > .mano-textos > span { display: none; }
+  .cuadro--recogido [aria-expanded="true"] > .icon { transform: rotate(180deg); }
+  .cuadro__adentro { padding-bottom: 8px; }
+  .cuadro--otra { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 18px; border: 0; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .cuadro--otra > .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-pz-mas-tinta); }
+  .cuadro--otra > b { font-weight: var(--fk-font-semibold); }
 
   /* Las formas de contarlo, en la caja del +: caben en un renglón o pasan al otro. */
   .ano-formas { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; padding: 4px 6px 8px 0; }

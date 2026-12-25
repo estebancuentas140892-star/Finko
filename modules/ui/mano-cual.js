@@ -57,7 +57,7 @@ export function htmlCual(clase) {
       nombre: p.nombre, dibujo: `<span class="parte-icono" aria-hidden="true">${iconoCategoria(p.icono)}</span>`,
       datos: p.nombre === 'A cuotas' ? 'data-action="mano-abrir" data-tipo="fijos" data-clase="compra"' : _datos(clase, { nombre: p.queda ?? p.nombre, categoria: p.categoria }),
     })) }];
-  return htmlCuadricula(grupos, { datos: _datos(clase), texto: 'Escribe el nombre' });
+  return htmlCuadricula(grupos, { datos: _datos(clase), dicho: 'Escribe el nombre' });
 }
 
 /** Con qué se paga una compra a cuotas: aparte va en Fijos; con tarjeta, en Deudas. */
@@ -83,5 +83,5 @@ export function htmlEmpresas(pago, { accion, elegida = null }) {
   return htmlCuadricula(grupos.map(g => ({
     titulo: grupos.length > 1 ? g.titulo : '',
     opciones: g.marcas.map(m => ({ ..._deMarca(m, poner(m.id)), elegido: m.id === elegida })),
-  })), { datos: poner(''), texto: 'Queda sin logo' });
+  })), { datos: poner(''), dicho: 'Queda sin logo' });
 }

@@ -29,7 +29,7 @@
  * `servicios-publicos.js`. Sin DOM, sin estado.
  */
 
-import { MARCAS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
+import { MARCAS, MAS_USADOS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
 import { serviciosEn } from './servicios-publicos.js';
 import { hijosDeCategoria, hijoPorId } from './taxonomia.js';
 import { blancoSeLee, tonosDeMarca } from './tonos.js';
@@ -184,8 +184,16 @@ export const GRUPO_DE_MARCAS = Object.freeze({
   domicilios: 'Domicilios y viajes',
 });
 
+/** Las más usadas primero; las demás, en su orden. */
+function _porUso(tag, marcas) {
+  const orden = MAS_USADOS[tag];
+  if (!orden) return marcas;
+  const puesto = m => (orden.includes(m.id) ? orden.indexOf(m.id) : orden.length);
+  return [...marcas].sort((a, b) => puesto(a) - puesto(b));
+}
+
 /** Las marcas de una etiqueta, con su rótulo. */
-export const grupoDeMarcas = tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: hijosDeCategoria(MARCAS, tag) });
+export const grupoDeMarcas = tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: _porUso(tag, hijosDeCategoria(MARCAS, tag)) });
 
 /** Las que se ofrecen en un solo grupo: un operador sale en los dos que presta. */
 const _EN_UN_GRUPO = { 'Internet y TV': 'Internet y TV del hogar', Celular: 'Celular' };
@@ -202,7 +210,7 @@ export function gruposDeCategoria(categoria) {
   if (_EN_UN_GRUPO[categoria]) return [{ titulo: _EN_UN_GRUPO[categoria], marcas }];
   const tags = TAGS_CATEGORIA_AGENDA[categoria] ?? [];
   return tags
-    .map(tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: marcas.filter(m => m.categorias.find(t => tags.includes(t)) === tag) }))
+    .map(tag => ({ titulo: GRUPO_DE_MARCAS[tag] ?? '', marcas: _porUso(tag, marcas.filter(m => m.categorias.find(t => tags.includes(t)) === tag)) }))
     .filter(g => g.marcas.length > 0);
 }
 

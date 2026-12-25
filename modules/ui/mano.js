@@ -44,7 +44,7 @@ import { UNO } from './anotar-seccion.js';
 import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
-import { acomodarCuadricula } from './cuadricula.js';
+import { abrirEnLaCuadricula, acomodarCuadricula } from './cuadricula.js';
 import { hojaMoneda } from './en-moneda.js';
 import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
@@ -1119,6 +1119,7 @@ export function registrarMano() {
       _pintar({ foco: '#mano-pie .ini-boton' });
     },
     'mano-guardar': _guardar,
+    'cuadricula-abrir': abrirEnLaCuadricula,
     'apunte-opcion': ({ dataset: { tipo } }) => _otraOpcion(tipo),
     'apunte-hablar': _hablar,
     'apunte-listo': () => _escucha?.terminar(),
