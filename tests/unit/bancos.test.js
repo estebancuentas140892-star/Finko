@@ -40,7 +40,7 @@ describe('bancoAvatar - teja de marca (ADR 025)', () => {
   it('la teja lleva los colores corporativos como estilo inline', () => {
     const html = bancoAvatar('Nequi');
     expect(html).toContain('background:linear-gradient(150deg, #3a1040, #1f0020)');
-    expect(html).toContain('color:#ffffff');
+    expect(html).toContain('color:var(--fk-logo-letra,#ffffff)');
   });
 
   it('banco desconocido devuelve la teja generica con "?" y gris', () => {

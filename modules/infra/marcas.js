@@ -28,7 +28,7 @@
 
 import { MARCAS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
 import { hijosDeCategoria, hijoPorId } from './taxonomia.js';
-import { tonosDeMarca } from './tonos.js';
+import { blancoSeLee, tonosDeMarca } from './tonos.js';
 
 /**
  * Normaliza un texto libre para el match por alias: minúsculas, sin tildes
@@ -176,7 +176,7 @@ const _TONOS = new Map();
 function _tonos(color) {
   if (!_TONOS.has(color)) {
     const t = tonosDeMarca(color);
-    _TONOS.set(color, `--marca-color:${t.color};--marca-luz:${t.luz};--marca-base:${t.base};--marca-hondo:${t.hondo}`);
+    _TONOS.set(color, `--marca-color:${t.color};--marca-luz:${t.luz};--marca-base:${t.base};--marca-hondo:${t.hondo}${blancoSeLee(t.base) ? ';--marca-letra:#ffffff' : ''}`);
   }
   return _TONOS.get(color);
 }
@@ -231,6 +231,6 @@ export function tejaMarca(marca) {
 
   // Un cuadro blanco lleva un borde fino: si no, se pierde en el tema claro.
   return `<span class="bank-avatar${color.toLowerCase() === '#ffffff' ? ' bank-avatar--claro' : ''}"
-               style="background:${fondoDeMarca(marca)};color:${texto};${_tonos(color)}"
+               style="background:${fondoDeMarca(marca)};color:var(--fk-logo-letra,${texto});${_tonos(color)}"
                aria-hidden="true">${contenido}</span>`;
 }
