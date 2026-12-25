@@ -253,3 +253,19 @@ for (const ancho of [320, 360, 430]) {
     }
   });
 }
+
+// ── LA BARRA DE ABAJO (ADR 305) ──────────────────────────────────
+
+test('la barra va de borde a borde y solo Principiante lee "Registrar"', async ({ page }) => {
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    await abrirEn(page, 'gast', { config: { nivel } });
+    await page.click('#modal-anotar [data-action="modal-close"]');
+    const barra = await page.locator('#sidebar').boundingBox();
+    expect([barra.x, barra.width, barra.y + barra.height], nivel).toEqual([0, 390, 844]);
+    await expect(page.locator('#sidebar .nav-item--registrar .nav-item__label')).toBeVisible({ visible: nivel === 'principiante' });
+    await expect(page.locator('#sidebar .nav-item--registrar')).toHaveAccessibleName(/^Registrar/);
+    const mas = await page.locator('#sidebar .nav-item__fab').boundingBox();
+    expect(mas.y, 'el + no sobresale').toBeGreaterThan(barra.y);
+    await expect(page.locator('#sidebar .nav-item--bloque-activo, #sidebar .nav-item.active').first()).toHaveCSS('color', 'rgb(243, 192, 60)');
+  }
+});
