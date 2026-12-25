@@ -37,16 +37,31 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la qu
 
 - **Cuadro de 34:** la curva mide 12; la punta, 4; y las del medio, 8. Con la casilla de marcar a la derecha queda en espejo.
 - **El fondo es el color de la marca,** el mismo de "¿Dónde tienes tu dinero?". Nequi y Bancolombia dejan el cuadro blanco en toda la app, porque en el tema claro no se vería la forma.
-- **Marcas de fondo blanco** (ETB, Win+ Fútbol, ViX, DirecTV): conservan sus colores y llevan un borde de 1 px, #17201D al 24 %, en el tema claro. **De fondo negro** (HBO Max, Uber) **y Nequi:** borde de 1 px, blanco al 28 %, en el oscuro. Propuesta de Claude. Se ven en la imagen de [la cuadrícula](#en-una-cuadrícula).
-
 - **Donde el logo va solo,** como en la ficha que escoge la cuenta, conserva sus cuatro esquinas iguales y lleva el mismo color.
-- **Al programar:** el color de Nequi y el de Bancolombia cambian en `BANCOS_CO` (`modules/core/constants.js`), hoy `#ffffff`, y sus archivos pasan a ir sin fondo.
+
+### Parejos, centrados y con brillo
+
+Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Fijos.
+
+![Los logos de empresas y bancos](logos-de-empresas.jpg)
+
+- **Del mismo peso:** el dibujo ocupa el área de un cuadro de 12,6 dentro de uno de 24, sin pasar de 17,4 de ancho ni de 13 de alto. En un cuadro de 54 son 28, 39 y 29.
+- **Centrados según su dibujo,** no según su archivo. Los 53 ya están medidos: 41 en [`logos-de-empresas.txt`](logos-de-empresas.txt) y 12 en [`logos-de-bancos.txt`](logos-de-bancos.txt).
+- **El cuadro:** el color de la marca, de claro a oscuro, con sombra suave y borde con brillo. Los valores están al comienzo del primer archivo. Es igual en claro y en oscuro.
+- **El dibujo blanco** lleva el plateado de los íconos, de #FFFFFF a #B9BFBC. La forma y los demás colores de la marca no cambian.
+- **Las esquinas** siguen las tablas de esta página. Un logo solo va en un cuadro, con las cuatro iguales.
+- **No cambian** las casillas de "¿Dónde tienes tu dinero?": ahí el logo va suelto, sobre su color.
+
+**Al programar:**
+
+1. Contradice dos reglas del [README de los logos](../../../assets/svg/README.md), sección 6: la medida (BR.7b, hoy 16 y 20) y "cero sombras y brillos" (6b, del [ADR 025](../../DECISIONS/025-logotipos-de-marca-y-tejas.md) D5). Va en un ADR nuevo, y esa sección se corrige.
+2. El brillo, la sombra y el plateado los pone la app. Los archivos de `assets/svg/logos/` conservan el dibujo oficial: solo cambia su medida. Si una marca objeta, se le quita el efecto sin tocar su archivo.
+3. Las que no tienen logo llevan sus iniciales sobre el mismo cuadro.
+4. La sombra del dibujo se mide en un Android económico, con la hoja de logos completa. Si se siente lenta, sale esa sombra y queda la del cuadro.
 
 ### En una cuadrícula
 
-Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que se veía mezclado. Vale para logos y para íconos: cada grupo forma una sola figura, como las fichas.
-
-![Los logos de empresas, en lista y en cuadrícula](logos-de-empresas.jpg)
+Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que se veía mezclado. Vale para logos y para íconos: cada grupo forma una sola figura, como las fichas. Se ve en [la imagen de los logos](#parejos-centrados-y-con-brillo).
 
 **Cuántos van en cada renglón** (aprobado el 2026-12-24). El grupo va centrado y ninguno queda solo:
 
@@ -76,7 +91,6 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
 - **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
-- **Los logos,** para Claude Design: [`logos-de-empresas.txt`](logos-de-empresas.txt), sacados de `assets/svg/logos/`.
 - **Al programar:** hoy solo salen en el formulario completo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
 
 ## Las casillas de marcar

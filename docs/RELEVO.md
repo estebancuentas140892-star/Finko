@@ -51,7 +51,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 11:49 a. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131), cuenta de Esteban. Última subida: 2026-12-25, 12:30 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Fijos ya está aprobada.
 - **Se espera:** que se publique el Inicio nuevo (la barra ya está) y que el usuario confirme los [sellos](relevo/estilo/sellos-de-apartados.jpg).
 - **Siguiente paso:** con el Inicio publicado, corregir [`barra-de-abajo.md`](relevo/barra-de-abajo.md), sacar su imagen y dársela al usuario. No se entrega otra ventana hasta que Fijos esté en la app.
@@ -89,10 +89,10 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-25, tres bocetos aprobados** ([cómo son](relevo/barra-de-abajo.md)): la barra "Moneda dorada", ya publicada ([ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)); arriba en Inicio, "Tienes en total" y "Puedes gastar"; y en el medio, "Las dos juntas": Urgente, Pendientes y Consejos, una cosa a la vez, con casillas a color y el sello del apartado.
-- **2026-12-25, los íconos y los botones** ([DISENO](DISENO.md), sección 5): trazo grueso, un sello para cada apartado y sus botones de ese color. Un pago lleva franja y su valor en grande. Primero en Inicio. Cambian el [ADR 023](DECISIONS/023-lenguaje-de-iconografia-propio.md).
+- **2026-12-25, íconos, botones y logos** ([DISENO](DISENO.md), sección 5): trazo grueso, un sello para cada apartado y sus botones de ese color. Un pago lleva franja y su valor en grande. Primero en Inicio. Los logos, parejos y con brillo, con Fijos. Cambian el [ADR 023](DECISIONS/023-lenguaje-de-iconografia-propio.md) y el 025.
 - **2026-12-25, Fijos aprobada,** con tres mejoras ("Al revisarlo", en [`fijos.md`](relevo/fijos.md)).
 - **2026-12-25, un apartado a la vez:** se termina y se publica antes de abrir otro ([METODO](METODO.md), sección 3). El orden: barra, Inicio, Día a día, Registrar, Fijos.
-- **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. El resto, en [`fijos.md`](relevo/fijos.md).
+- **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
