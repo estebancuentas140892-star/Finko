@@ -50,8 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### "Saqué 100 mil del fondo" (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 141, cuenta de Esteban. Última subida: 2026-12-24, 9:10 p. m.
+- **Rama:** `claude/project-thread-8qjcbd`, PR 141, cuenta de Esteban. Última subida: 2026-12-24, 9:30 p. m.
 - **Qué es:** el BUG-064. La frase bajaba un banco en vez del fondo. Ya funciona en los tres niveles, con sus pruebas.
+- **Probado:** 8.712 rápidas y las 1.282 del navegador, sobre la v1080.
 - **Siguiente paso:** con el PR 134 en `main`, unir `main` a la rama, `node scripts/huellas.js` (queda la v1082) y todas las pruebas. Publicarlo lo decide Esteban.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
