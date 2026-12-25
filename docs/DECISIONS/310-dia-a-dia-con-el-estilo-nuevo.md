@@ -42,7 +42,7 @@ La ventana ya respondía "¿cuánto llevo y en qué?" con piezas, pero seguía c
 
 ### D6. Las pestañas de Gastos, en un riel
 
-La que se ve va en blanco, con la letra del color oscuro de su parte. Vale para las cuatro ventanas, con sus cuatro nombres siempre en un renglón. No llevan avisos ([284](284-los-avisos-viven-en-inicio.md)).
+La que se ve va en blanco, con la letra del color oscuro de su parte. Vale para las cuatro ventanas, con sus nombres en un renglón. Con la letra muy grande pasan a dos y dos, sin achicarse ([276](276-dia-a-dia-por-piezas.md)). No llevan avisos ([284](284-los-avisos-viven-en-inicio.md)).
 
 ### D7. El sello y los botones, con el color de su apartado
 
@@ -51,6 +51,10 @@ El recibo lleva el sello de Día a día. Sus botones ("Anotar un gasto", "Guarda
 ### D8. Los meses, con su casilla
 
 "¿Qué mes quieres ver?" es la misma lista en Día a día, Fijos y Límites (`htmlOpcionMes()`), con la casilla de marcar a la derecha. Antes cada una armaba la suya.
+
+### D9. Un aviso ya leído da paso al siguiente
+
+Un aviso con "Deshacer" dura 8 segundos y hacía esperar al de lo que la persona acababa de hacer. Ahora, si hace otra cosa, el anterior se va apenas cumple 2 segundos a la vista. Con el dedo encima se queda. Los que llegan a la vez conservan cada uno su tiempo (`ui/toast.js`).
 
 ## Lo que se apartó del lienzo
 
@@ -70,4 +74,4 @@ El recibo lleva el sello de Día a día. Sus botones ("Anotar un gasto", "Guarda
 
 ## Cómo se verifica
 
-`tests/unit/dia-a-dia.test.js`, `gastos-pestanas.test.js` y `recibo-gasto.test.js`; `tests/e2e/dia-a-dia.test.js` toca las piezas, corrige y deshace, borra, pone una factura, cambia de mes y mide en 320 px con la letra grande.
+`tests/unit/dia-a-dia.test.js`, `gastos-pestanas.test.js` y `recibo-gasto.test.js`; `tests/e2e/dia-a-dia.test.js` toca las piezas, corrige y deshace, borra, pone una factura, cambia de mes y mide en 320 px con la letra grande. `tests/unit/toast-pausa.test.js` cubre el paso entre avisos.
