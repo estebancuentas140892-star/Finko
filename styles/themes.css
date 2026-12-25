@@ -28,7 +28,8 @@ body.light-theme {
   --fk-ini-semana-tinta: #6b2f0e;
   --fk-ini-repone:   linear-gradient(155deg, #e9fbec, #cdf5d5);
   --fk-ini-repone-tinta: #14663c;
-  --fk-ini-guardado: linear-gradient(90deg, #b9f2c9, #8fe0ac);
+  --fk-logo-claro:  rgba(23, 32, 29, 0.24);
+  --fk-logo-oscuro: transparent;
   --fk-ini-cuentas:  #0e34b9;
   --fk-ini-marca:    #184e40;
   --fk-ini-apoyo:    #55615b;
@@ -100,8 +101,9 @@ body.light-theme {
   --fk-parte-sobre: #ffffff;
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────── */
-  --fk-portada-inicio-1: #1f7a5a;
-  --fk-portada-inicio-2: #0f4335;
+  --fk-portada-inicio-luz: #25564f;
+  --fk-portada-inicio-1: #16423a;
+  --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #ae4f1a;
   --fk-portada-gast-2: #682a0c;
   --fk-portada-fijos-1: #12719b;

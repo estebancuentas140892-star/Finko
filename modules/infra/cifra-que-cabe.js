@@ -5,7 +5,8 @@
  * A 320 px "$1.234.567" a 38 px más el ojo mide 261 y la tarjeta da 256; en
  * Inicio "$ 1.020.000" a 56 mide unos 305 y caben 288. Una cifra no baja de
  * línea, así que se achica hasta que cabe, con un mínimo: 28 en la tarjeta
- * del mes y 34 en el saldo de Inicio y en el monto que se marca. El tope lo
+ * del mes, 34 en el monto que se marca y 22 en el saldo de Inicio, donde solo
+ * llega uno de billones ("$1.999.999.999.998"): el ojo va a su lado. El tope lo
  * pone el CSS (la letra de 22 px o más crece como mucho 15 %).
  *
  * Cada cifra lleva `data-cabe="tarjeta|saldo|monto"`. Se mide con su valor
@@ -17,7 +18,7 @@
  * cambia el tamaño de la ventana o de la letra.
  */
 
-const _MINIMO = { tarjeta: 28, saldo: 34, monto: 34 };
+const _MINIMO = { tarjeta: 28, saldo: 22, monto: 34 };
 const _AIRE_OJO = 10;
 /** Margen de la página en el teléfono: la cifra no llega al borde. */
 const _MARGEN_PANTALLA = 16;
@@ -45,7 +46,8 @@ function _disponible(el) {
   const der = Math.min(r.left + caja.clientLeft + caja.clientWidth - pr, pantalla - _MARGEN_PANTALLA);
   let ancho = der - izq;
   const ojo = el.nextElementSibling;
-  if (ojo && /(^|\s|_)ojo\b|__ojo|tarjeta-ojo/.test(ojo.className) && ojo.getClientRects().length) {
+  const alLado = ojo?.getClientRects().length && ojo.getBoundingClientRect().bottom > el.getBoundingClientRect().top;
+  if (alLado && /(^|\s|_)ojo\b|__ojo|tarjeta-ojo/.test(ojo.className)) {
     // El ojo va en la misma línea: su ancho, su aire y el espacio en blanco
     // que el HTML deja entre los dos (≈ 0,3 em de la letra de la caja).
     ancho -= ojo.getBoundingClientRect().width + _AIRE_OJO + parseFloat(cs.fontSize) * 0.3;

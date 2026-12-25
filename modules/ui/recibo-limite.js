@@ -91,7 +91,7 @@ export function abrirLimite(id) {
   _id = id;
   const pasado = limitesDelMes(d).pasado;
   const suyos = gastosDelLimite(p, d);
-  const gastos = suyos.length ? _parte(suyos.length === 1 ? 'Un gasto' : `${suyos.length} gastos`, `<ul class="dia-lista" role="list">${suyos.map(g => htmlFilaGasto(g, diaCorto(g.fecha, hoy()))).join('')}</ul>`) : '';
+  const gastos = suyos.length ? _parte(suyos.length === 1 ? 'Un gasto' : `${suyos.length} gastos`, `<ul class="dia-lista alternan" role="list">${suyos.map(g => htmlFilaGasto(g, diaCorto(g.fecha, hoy()))).join('')}</ul>`) : '';
   _mostrar(x.nombre, _htmlEstado(x, d, pasado) + _htmlPartes(p, x, d, pasado) + gastos + _htmlAntes(p, d, pasado), pasado ? ''
     : boton({ texto: 'Cambiar límite', accion: 'limite-cambiar' }) + `<button type="button" class="ini-hoja__enlace lim-quitar" data-action="limite-quitar">${icon('trash')}<span>Quitar límite</span></button>`);
   return true;

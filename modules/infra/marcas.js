@@ -167,6 +167,16 @@ export function marcaEnCategoriaAgenda(id, categoria) {
   return !!id && marcasDeCategoriaAgenda(categoria).some(m => m.id === id);
 }
 
+/** El fondo de una marca, para CSS: su degradado si lo tiene, o su color. */
+export const fondoDeMarca = (marca) => (marca?.fondo ? `linear-gradient(${marca.fondo}) border-box` : marca?.color ?? '#6B7280');
+
+/** Un fondo casi blanco se pierde en el tema claro, y uno casi negro, en el oscuro: llevan un borde fino. */
+const _canales = color => [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+const _BORDE = [
+  [' bank-avatar--claro', color => Math.min(..._canales(color)) >= 0xf0],
+  [' bank-avatar--oscuro', color => Math.max(..._canales(color)) <= 0x40],
+];
+
 /**
  * Devuelve el HTML de la teja de marca (ADR 025 D1): el glifo oficial del
  * sprite si la entrada tiene `simbolo`, o sus iniciales como fallback,
@@ -184,15 +194,16 @@ export function tejaMarca(marca) {
   const texto = marca?.texto ?? '#ffffff';
 
   // BR.7: un logo de marca (`b-*`) llena la teja: su retícula de 24 es la
-  // teja, con el fondo de borde a borde y el logo ya medido para pesar lo
-  // mismo que los demás (README de assets/svg, sección 6). Un ícono de Finko
+  // teja, y el logo ya viene medido para pesar lo mismo que los demás (README
+  // de assets/svg, sección 6). Un ícono de Finko
   // (`i-*`, ej. Efectivo) conserva su margen.
   const esLogo = marca?.simbolo?.startsWith('b-');
   const contenido = marca?.simbolo
     ? `<svg class="icon bank-avatar__glifo${esLogo ? ' bank-avatar__glifo--logo' : ''}"><use href="#${marca.simbolo}"/></svg>`
     : (marca?.iniciales ?? '?');
 
-  return `<span class="bank-avatar"
-               style="background:${color};color:${texto}"
+  const borde = _BORDE.find(([, hay]) => hay(color))?.[0] ?? '';
+  return `<span class="bank-avatar${borde}"
+               style="background:${fondoDeMarca(marca)};color:${texto}"
                aria-hidden="true">${contenido}</span>`;
 }

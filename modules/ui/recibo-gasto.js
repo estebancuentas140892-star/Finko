@@ -76,13 +76,13 @@ function _abrirCategoria(categoria) {
   const parte = nivelActual() === 'avanzado' && !montosOcultos('gast') ? `<span>${Math.round((total / totalGastos(delMes)) * 100)} % del mes</span>` : '';
   _mostrar(categoria, `
     <div class="dia-resumen"><p class="dia-resumen__total"><b>${esc(plata(total))}</b>${parte}</p>${_elLimite(categoria)}</div>
-    <ul class="dia-lista" role="list">${suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()))).join('')}</ul>`);
+    <ul class="dia-lista alternan" role="list">${suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()))).join('')}</ul>`);
 }
 
 function _abrirOtras() {
   const { otras = [] } = piezasDelMes(gastosDelDia()).find(p => !p.categoria) ?? {};
   _mostrar(`Otras ${otras.length}`, `
-    <ul class="dia-lista" role="list">${otras.map(o => `
+    <ul class="dia-lista alternan" role="list">${otras.map(o => `
       <li><button type="button" class="dia-gasto dia-otra" data-action="dia-categoria" data-categoria="${esc(o.categoria)}">
         <span class="dia-otra__icono" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(o.categoria, S.categoriasPersonalizadas ?? []))}</span>
         <span class="dia-gasto__textos"><b>${esc(o.categoria)}</b></span>

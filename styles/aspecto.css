@@ -73,7 +73,7 @@
   /* En dos columnas cada esquina de afuera es de otra ficha, y la impar del
      final ocupa el renglón. */
   .juntas-en-dos { container-type: inline-size; }
-  .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); }
+  .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); --fk-forma-icono: var(--icono-en-dos); }
   .juntas-en-dos > :first-child { --e1: var(--fk-redonda); }
   .juntas-en-dos > :nth-child(2),
   .juntas-en-dos > :only-child { --e2: var(--fk-redonda); }
@@ -82,48 +82,44 @@
   .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--fk-redonda); grid-column: 1 / -1; }
   /* Desde qué ancho caben dos: dos veces el mínimo de su cuadrícula, más los
      8 px de en medio. Si cambia allá, cambia acá. En una sola columna, los
-     íconos se turnan y el último queda redondo hacia su esquina. */
+     íconos llevan la forma de una lista. */
   @container (max-width: calc(16rem + 7.5px)) {
-    .apu-formas > * { --figura: var(--en-una); }
+    .apu-formas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(17.4rem + 7.5px)) {
-    .mas-pareja > * { --figura: var(--en-una); }
-    .juntas-en-dos.mas-pareja > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mas-pareja > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .mas-pareja > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(18rem + 7.5px)) {
-    .mano-tejas > * { --figura: var(--en-una); }
-    .juntas-en-dos.mano-tejas > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.mano-tejas > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .ini-partes > * { --figura: var(--en-una); }
+  }
+  @container (max-width: calc(29rem + 7.5px)) {
+    .ini-partes--largas > * { --figura: var(--en-una); }
+  }
+  @container (max-width: calc(18rem + 7.5px)) {
+    .mano-tejas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(18.5rem + 7.5px)) {
-    .ano-categorias > * { --figura: var(--en-una); }
-    .juntas-en-dos.ano-categorias > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-    .juntas-en-dos.ano-categorias > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+    .ano-categorias > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @container (max-width: calc(19rem + 7.5px)) {
-    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); }
+    .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
   @media (min-width: 375px) {
     @container (max-width: calc(12.4rem + 159.5px)) {
-      .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .mano-tejas--clases > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
     }
   }
   @media (max-width: 374.98px) {
     @container (max-width: calc(12.4rem + 135.5px)) {
-      .mano-tejas--clases > * { --figura: var(--en-una); }
-      .juntas-en-dos.mano-tejas--clases > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
-      .juntas-en-dos.mano-tejas--clases > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+      .mano-tejas--clases > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
     }
   }
   /* Y desde cuál caben tres, en una tableta. */
   @container (min-width: calc(27rem + 16px)) {
-    .mano-tejas > * { --figura: var(--fk-redonda); grid-column: auto; }
+    .mano-tejas > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
   @container (min-width: calc(27.75rem + 16px)) {
-    .ano-categorias > * { --figura: var(--fk-redonda); grid-column: auto; }
+    .ano-categorias > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
 
   /* La que está elegida arriba y las demás debajo son una sola figura. */
@@ -180,28 +176,49 @@
   .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child, body:not(.kid) .ini-dias i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
   .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child, body:not(.kid) .ini-dias i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
 
-  /* Los cuadros de los íconos de una lista son una figura: el primero lleva la
-     forma del logo, el último su espejo, y entre los dos, según cuántos sean:
-     con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
+  /* Los cuadros de los íconos y de los logos también son una figura. En una
+     lista, el primero lleva la forma del logo y el último, su espejo; entre los
+     dos, con tres, una hoja de lado; con cuatro, dos gotas cuya punta mira al de
      arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
-     esquinas suaves. Uno solo va redondo hacia la tarjeta. Un logo no cuenta.
-     La lista va primero, dentro de `:is(… > *)`: así solo se cuentan sus
-     hijos. Al final del selector, se contaba en toda la página y cambiar de
-     paso en un formulario tardaba siete veces más. */
-  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono { border-radius: var(--fk-forma-icono); }
-  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: 24%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 35%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: 35% 13% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-last-child(1 of :not(:has(.bank-avatar))) { --fk-forma-icono: var(--fk-forma-espejo); }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(2 of :not(:has(.bank-avatar))):nth-last-child(2 of :not(:has(.bank-avatar))) { --fk-forma-icono: 13% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *):nth-child(1 of :not(:has(.bank-avatar))):nth-last-child(1 of :not(:has(.bank-avatar))),
-  .juntas-en-dos > :only-child,
-  .regreso--linea { --fk-forma-icono: 35% 13% 13% 35%; }
-  /* En una cuadrícula, o sueltos en renglones, van como un tablero de ajedrez. */
-  .alternan-sueltos > :nth-child(even),
-  .juntas-en-dos > :nth-child(4n + 2),
-  .juntas-en-dos > :nth-child(4n + 3) { --fk-forma-icono: var(--fk-forma-espejo); }
+     esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
+     dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
+  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
+  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
+  :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
+  .regreso--linea { --icono-lista: 35% 13% 13% 35%; --fk-forma-icono: var(--icono-lista); }
+  /* En dos columnas, cada esquina del grupo lleva tres curvas y su punta hacia
+     el centro; los de en medio, las cuatro suaves. En un solo renglón van
+     redondos por fuera, y el que cierra solo, redondo abajo. */
+  .juntas-en-dos > * { --icono-en-dos: 24%; }
+  .juntas-en-dos > :nth-last-child(2),
+  .juntas-en-dos > :last-child { --icono-en-dos: 13% 35% 35% 35%; }
+  .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --icono-en-dos: 35% 13% 35% 35%; }
+  .juntas-en-dos > :last-child:nth-child(odd) { --icono-en-dos: 13% 13% 35% 35%; }
+  .juntas-en-dos > :first-child { --icono-en-dos: 35% 35% 13% 35%; }
+  .juntas-en-dos > :nth-child(2) { --icono-en-dos: 35% 35% 35% 13%; }
+  .juntas-en-dos > :first-child:nth-last-child(2),
+  .juntas-en-dos > :first-child:last-child { --icono-en-dos: 35% 13% 13% 35%; }
+  .juntas-en-dos > :nth-child(2):last-child { --icono-en-dos: 13% 35% 35% 13%; }
+  .alternan-sueltos > :nth-child(even) { --fk-forma-icono: var(--fk-forma-espejo); }
+
+  /* El cuadro de un logo toma la forma de su lugar; solo, sin lista, lleva las
+     cuatro esquinas iguales. La marca de adentro no se voltea ni se recorta. */
+  .alternan > *, .juntas > *, .res-lista > *,
+  .alternan-sueltos > *, .juntas-en-dos > * { --forma-logo: var(--fk-forma-icono); }
+  .ini-icono:has(> .bank-avatar), .ano-logo, .dia-logo, .logo-marca,
+  :is(.ano-opcion, .ano-cuenta, .ano-ficha, .mano-lado, .ini-cuenta) > .bank-avatar,
+  body:not(.kid) .hero-inicio__cuenta > .bank-avatar { border-radius: var(--forma-logo, 32%); }
+  :is(.ini-icono, .ano-logo, .dia-logo, .logo-marca) > .bank-avatar:first-child { border-radius: inherit; }
+  /* Un fondo blanco se pierde en el tema claro, y uno negro, en el oscuro. */
+  body:not(.kid) .bank-avatar { border-color: transparent; }
+  body:not(.kid) .bank-avatar--claro { border-color: var(--fk-logo-claro); }
+  body:not(.kid) .bank-avatar--oscuro { border-color: var(--fk-logo-oscuro); }
 
   /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
      cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
@@ -292,7 +309,7 @@
     box-shadow: none;
     color: var(--fk-portada-tinta);
   }
-  body:not(.kid) .perfil-inicio__ojo[aria-pressed="true"],
+  body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__ojo[aria-pressed="true"],
   body:not(.kid) .bloque-gastos__ojo[aria-pressed="true"],
   body:not(.kid) #sec-mas .section__ojo[aria-pressed="true"] { background: var(--fk-portada-tinta); color: var(--portada-2); }
   body:not(.kid) #sec-dash .perfil-inicio__acciones > .perfil-inicio__avatar-btn { background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
@@ -410,36 +427,37 @@
   body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.875rem, 19vw); }
   body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
-  body:not(.kid) #sec-dash .banda-inicio { --hojas-suben: 100px; --degrada-antes: 60px; display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  /* Verde noche: una luz que baja de la esquina de arriba, sin hojas encima.
+     62px: el encabezado, que va antes de la banda. */
+  body:not(.kid) #sec-dash .banda-inicio::before { background: radial-gradient(circle max(500px, 125vw) at 100% calc(var(--portada-sube) - 62px - env(safe-area-inset-top, 0px)), var(--fk-portada-inicio-luz), var(--portada-1) 40%, var(--portada-2)); }
   body:not(.kid) #sec-dash .bento--dash > :not(.banda-inicio) { position: relative; z-index: 1; }
   body:not(.kid) #sec-dash .hero-inicio,
-  body:not(.kid) #sec-dash .hero-inicio--pieza { gap: 2px; margin: 0; padding: 16px 6px 0; background: none; border-radius: 0; text-align: center; }
+  body:not(.kid) #sec-dash .hero-inicio--pieza { gap: 2px 10px; margin: 0; padding: 18px 10px 0; background: none; border-radius: 0; }
   body:not(.kid) #sec-dash .hero-inicio__label { font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
-  body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.1; letter-spacing: -0.05em; text-align: center; }
-  body:not(.kid) #sec-dash .hero-inicio__libre { margin: 0; font-size: 1rem; text-align: center; color: var(--fk-portada-tinta); }
+  body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.1; letter-spacing: -0.05em; }
+  body:not(.kid) #sec-dash .hero-inicio__libre { margin: 0; font-size: 1rem; color: var(--fk-portada-tinta); }
   body:not(.kid) .hero-inicio__libre b { font-weight: var(--fk-font-extrabold); white-space: nowrap; }
-  body:not(.kid) .ini-frase { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  body:not(.kid) .ini-frase { margin: 8px 0 0; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+  body:not(.kid) .ini-partes { margin: 12px -10px 0; }
+  body:not(.kid) .ini-total { margin: 14px 0 -4px; font-size: 1rem; line-height: 1.4; }
+  body:not(.kid) .ini-parte .ini-parte__logos > * { width: 26px; height: 26px; border-radius: 8px; box-shadow: none; font-size: 0.75rem; }
+  body:not(.kid) .ini-parte .hero-inicio__fichas-mas { background: var(--fk-portada-boton); color: inherit; }
+  /* Tres logos se achican para que "Bancos" no se parta. */
+  @container (max-width: 23rem) {
+    body:not(.kid) .ini-parte .ini-parte__logos:has(> :nth-child(3)) { gap: 2px; }
+    body:not(.kid) .ini-parte .ini-parte__logos:has(> :nth-child(3)) > * { width: 22px; height: 22px; border-radius: 7px; font-size: 0.6875rem; }
+  }
+  @container (max-width: 20rem) {
+    body:not(.kid) .ini-parte__cab { gap: 4px; }
+    body:not(.kid) .ini-parte .ini-parte__logos > * { width: 22px; height: 22px; border-radius: 7px; }
+    body:not(.kid) .ini-parte .ini-parte__logos:has(> :nth-child(3)) > * { width: 20px; height: 20px; border-radius: 6px; }
+  }
   body:not(.kid) .ini-dias { grid-template-columns: repeat(auto-fit, minmax(22px, 1fr)); margin-top: 10px; }
   body:not(.kid) .ini-dias i { height: 34px; background: var(--fk-ini-falta); font-size: min(0.9375rem, 4.5vw); font-weight: var(--fk-font-semibold); }
   body:not(.kid) .ini-dias .es-hoy { background: var(--fk-ini-libre); color: var(--fk-pz-girasol-tinta); }
   body:not(.kid) .ini-dias .con-pago { background: var(--fk-ini-dia-pago); color: var(--fk-pz-girasol-tinta); }
   body:not(.kid) .ini-dias__frase { margin-top: 8px; font-weight: var(--fk-font-regular); }
-  .ini-barra { display: flex; gap: 4px; height: 12px; margin-top: 12px; }
-  .ini-barra i { flex: 1 0 0; min-width: 6px; background: var(--fk-ini-libre); }
-  .ini-barra .ini-barra__fondo { background: var(--fk-ini-guardado); }
-  body:not(.kid) .ini-partes { justify-content: space-between; gap: 0 16px; margin: 4px 0 0; }
-  body:not(.kid) .ini-parte { flex: 0 1 auto; min-width: 0; min-height: 50px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); text-align: left; }
-  body:not(.kid) .ini-parte > span { font-weight: var(--fk-font-regular); }
-  body:not(.kid) .ini-parte > b { font-size: min(1.3125rem, 7.8vw); letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
-  body:not(.kid) .ini-parte--fondo { align-items: flex-end; margin-left: auto; text-align: right; }
-  body:not(.kid) .ini-parte:not(.ini-parte--fondo) > span::before { width: 11px; height: 11px; border-radius: 5px 2px 5px 2px; background: var(--fk-pz-girasol); content: ''; }
-  body:not(.kid) .ini-parte .icon { color: inherit; }
-  /* Con la letra grande no caben lado a lado: un renglón para cada uno. */
-  .ini-partes { container-type: inline-size; }
-  @container (max-width: 16rem) {
-    body:not(.kid) .ini-parte { flex: 1 0 100%; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; }
-  }
-
   /* Lo que falta, el plan o el fondo que no está a la mano: siguen siendo parte de la portada. */
   .ini-falta:not([hidden]) { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; color: var(--fk-portada-tinta); --fk-border-focus: var(--fk-portada-tinta); }
   .ini-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 10px 10px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-ini-falta); }
@@ -461,7 +479,6 @@
   body:not(.kid) #sec-dash #panel-atencion-hoy:not([hidden]) { gap: 14px; }
   .ini-parte-hoja,
   body:not(.kid) .ini-cuidado,
-  body:not(.kid) #panel-donde:not([hidden]),
   body:not(.kid) #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 6px; }
   body:not(.kid) .ini-cabeza,
   body:not(.kid) #sec-dash .atencion-hoy__cabeza { min-height: 44px; padding: 0 2px 0 6px; }
@@ -476,7 +493,6 @@
   .ini-icono { --fk-icon-size: 24px; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; background: var(--parte, var(--fk-pz-aviso)); color: var(--parte-fuerte, var(--fk-pz-limite-paso)); }
   .ini-icono > .bank-avatar,
   .ini-icono > .cat-teja { width: 100%; height: 100%; border-radius: inherit; }
-  .ini-icono:has(> .bank-avatar) { border-radius: 14px; }
   .ini-icono > .cat-teja { background: none; color: inherit; }
   .ini-icono > .cat-teja .icon { width: 24px; height: 24px; }
   .ini-detalle > .ini-icono { background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
@@ -502,36 +518,6 @@
   .ini-usado__barra { display: flex; gap: 4px; height: 12px; }
   .ini-usado__barra i { box-sizing: border-box; flex: 1 0 0; min-width: 10px; background: var(--parte-fuerte); }
   .ini-usado__barra .ini-usado__falta { border: 2px dashed var(--parte-fuerte); background: none; }
-
-  /* Dónde está: bancos a un lado y efectivo al otro. */
-  body:not(.kid) .hero-inicio__fichas-banda:not([hidden]) { justify-content: space-between; gap: 4px 12px; padding: 6px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
-  body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: none; gap: 12px; min-height: 56px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-  body:not(.kid) .hero-inicio__lado[aria-expanded="true"] .hero-inicio__lado-rotulo { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); text-decoration: underline; text-underline-offset: 3px; }
-  body:not(.kid) .hero-inicio__lado-rotulo { font-size: 0.9375rem; line-height: 1.25; }
-  body:not(.kid) .hero-inicio__lado-monto { font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; font-variant-numeric: proportional-nums; }
-  body:not(.kid) .hero-inicio__fichas { gap: 4px; }
-  body:not(.kid) .hero-inicio__fichas > * + * { margin-left: 0; }
-  body:not(.kid) .hero-inicio__fichas > .bank-avatar,
-  body:not(.kid) .hero-inicio__fichas-mas,
-  body:not(.kid) .hero-inicio__teja-efectivo { width: 34px; height: 34px; border-radius: 11px; box-shadow: 0 0 0 1px var(--fk-pz-borde); }
-  body:not(.kid) .hero-inicio__fichas:has(> :nth-child(3)) > * { width: 28px; height: 28px; border-radius: 9px; }
-  body:not(.kid) .hero-inicio__fichas-mas { font-size: 0.8125rem; }
-
-  /* Cuando no caben lado a lado, cada uno llena su renglón: el nombre a la
-     izquierda y la cifra a la derecha. Del enlace queda la flecha. */
-  body:not(.kid) #panel-donde { container-type: inline-size; }
-  @container (max-width: 19rem) {
-    body:not(.kid) #panel-donde .ini-cabeza { flex-wrap: nowrap; }
-    body:not(.kid) #panel-donde .ini-enlace { justify-content: flex-end; min-width: 44px; font-size: 0; }
-  }
-  @container (max-width: 16.5rem) {
-    body:not(.kid) .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
-    body:not(.kid) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
-  }
-  @container (max-width: 21.5rem) {
-    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) > .hero-inicio__lado:not([hidden]) { flex: 1 0 100%; }
-    body:not(.kid) .hero-inicio__fichas-banda:has(.hero-inicio__fichas > :nth-child(2)) .hero-inicio__lado-textos { flex: 1; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
-  }
 
   /* Tu semana y el regreso: una tarjeta cálida, con Tino en la esquina. */
   body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden]),
@@ -704,15 +690,21 @@
   body:not(.kid) .pu-casilla--falta { box-shadow: none; }
   body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
   body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
-  /* Los lugares: el logo arriba, y entre todos llenan la pantalla. */
-  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
+  /* Los lugares: cada casilla lleva el color de su banco y el logo arriba, sin
+     cuadro. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 60px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(5))) { max-height: 340px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(3))) { max-height: 168px; }
-  body:not(.kid) .pu > .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; padding: 10px 6px; font-size: min(1rem, 6vw); text-align: center; }
-  body:not(.kid) .pu > .pu-lugares .pu-teja > .bank-avatar,
-  body:not(.kid) .pu > .pu-lugares .pu-teja--otro { width: 48px; height: 48px; border-radius: 13px; }
-  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja > .bank-avatar,
-  body:not(.kid) .pu > .portada + .pu-lugares .pu-teja--otro { width: 60px; height: 60px; border-radius: 16px; }
+  body:not(.kid) .pu > .portada + .pu-lugares { --logo: clamp(80px, 27.4vw - 7.7px, 100px); }
+  body:not(.kid) .pu-hoja .pu-lugares { --logo: 56px; grid-auto-rows: minmax(100px, auto); }
+  body:not(.kid) .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 4px; min-height: 92px; padding: 8px 6px; background: var(--lugar-sombra, linear-gradient(transparent, transparent)), var(--marca, var(--fk-bg-elevated)); color: var(--marca-tinta, var(--fk-text-primary)); font-size: min(1rem, 6vw); text-align: center; }
+  body:not(.kid) .pu-lugar--sombra { --lugar-sombra: linear-gradient(transparent 45%, var(--fk-marca-sombra)); }
+  body:not(.kid) .pu-lugares .pu-lugar__logo { position: relative; flex: 0 1 var(--logo); width: var(--logo); min-height: 0; border-radius: 0; background: none; }
+  /* Absoluto: si la casilla queda baja, el dibujo se encoge con su espacio. */
+  body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --sale: -8%; position: absolute; top: calc(-1 * var(--sale)); left: calc(-1 * var(--sale)); width: calc(100% + 2 * var(--sale)); height: calc(100% + 2 * var(--sale)); }
+  body:not(.kid) .pu-lugares .pu-lugar__logo > .pu-lugar__marca { --sale: 12.5%; }
+  body:not(.kid) .pu-lugar--otro .pu-lugar__logo > .icon { --sale: -24%; }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
@@ -721,21 +713,22 @@
   body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
   body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
+  body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
   /* La misma pregunta en Inicio, para quien la dejó para después. */
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::before,
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::after { content: none; }
-  body:not(.kid) .ini-lugares__pregunta { --portada-aire: 8px; --hojas-suben: 220px; --degrada-antes: 200px; padding: 6px 10px 18px; border-radius: 0; background: none; }
+  body:not(.kid) .ini-lugares__pregunta { --portada-aire: 8px; --portada-hojas: none; --degrada-antes: 200px; padding: 6px 10px 18px; border-radius: 0; background: none; }
   body:not(.kid) .ini-lugares__pregunta ~ * { position: relative; z-index: 1; margin-top: 14px; }
   body:not(.kid) .ini-lugares__saludo > .tino-sol { margin-bottom: 0; }
   body:not(.kid) #sec-dash[data-llegada] .hero-inicio--pieza { min-height: 0; gap: 10px; padding-block: 26px 10px; }
-  body:not(.kid) .ini-en-donde:not([hidden]) { justify-content: center; }
 
   /* El degradado lo pinta otro bloque, así que quien mide el contraste (axe)
      leería el fondo de la página: con una imagen propia, vacía, lo deja para
      revisión. El contraste real lo mide tests/unit/portadas.test.js. */
   body:not(.kid) #sec-mas > .section__header,
+  body:not(.kid) .perfil-inicio__saludo,
   body:not(.kid) .ini-lugares__saludo,
   body:not(.kid) .pu__saludo,
   body:not(.kid) .pu__volver { background-image: linear-gradient(transparent, transparent); }
