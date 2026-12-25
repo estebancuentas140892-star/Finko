@@ -91,7 +91,7 @@ function _pago(p, c, { hoyISO, vivas, descontado, propias }) {
     clave: `pago:${p.id}`, tono: vencido ? 'rojo' : '', parte: esDeuda(c.tipo) ? 'deudas' : 'fijos', dibujo: tejaDePago(c, '', propias),
     que: mayuscula(nombre), pasa: cuandoVence(p.dias, hoyISO), fuerte: vencido,
     cuando: franjaDe(p.dias), titulo: esDeuda(c.tipo) ? mayuscula(nombre.replace(/^(?:el|la) /, '')) : mayuscula(nombreDelFijo(c)),
-    sub: !vencido && descontado && _mas(hoyISO, p.dias).startsWith(_mesDe(hoyISO)) ? 'Ya está descontado de lo que puedes gastar.' : '',
+    sub: !vencido && descontado && _mas(hoyISO, p.dias).startsWith(_mesDe(hoyISO)) ? 'Es parte de lo que dejas para tus pagos' : '',
     monto: p.monto, cerca, botones: [{ texto, accion: 'inicio-pagar-uno', datos: { id: p.id }, hace: 'listo' }],
   };
 }

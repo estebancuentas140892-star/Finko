@@ -133,7 +133,7 @@ export function opcionesParaPagar({ dinero, pago, hoyISO }) {
   const llega = guardado > 0 && !bloqueado ? 'Si llega antes del pago, no tocas el fondo.' : 'Si llega antes del pago, alcanzas a pagar.';
   opciones.push({
     id: 'esperar', icono: 'arrow-left', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
-    texto: `${llega} Te lo recordamos aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
+    texto: `${llega} Lo verás aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
   });
 
   if (bloqueado || !alcanza) {
@@ -180,7 +180,7 @@ export function textoDelPlan(plan, { dinero, pago, hoyISO }) {
       : { titulo: 'Tu plan: usar el fondo', texto: `Cubres ${f(usa)} y luego lo repones.${aun}` };
   }
   if (plan.tipo === 'esperar') {
-    return { titulo: 'Tu plan: esperar un ingreso', texto: `Te faltan ${f(-dinero.minimo)}. Te lo recordamos aquí ${_elDia(plan.hasta, hoyISO)}.` };
+    return { titulo: 'Tu plan: esperar un ingreso', texto: `Lo verás aquí ${_elDia(plan.hasta, hoyISO)}` };
   }
   return { titulo: 'Tu plan: acordar otra fecha', texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''}. Después, toca el pago y cámbiale la fecha.` };
 }

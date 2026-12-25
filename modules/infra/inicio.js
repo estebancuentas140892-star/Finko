@@ -149,18 +149,35 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
 }
 
 /**
- * Qué dice la casilla dorada de la portada (ADR 308 D2), igual en los tres
- * niveles: cuánto queda después de los pagos, cuánto falta, o que alcanza sin
- * que sobre. Sin pagos por descontar no sale: repetiría el total. Así nunca se
- * lee "Puedes gastar $0".
+ * Lo que va en grande en la portada (ADR 314), igual en los tres niveles: lo que
+ * se puede gastar o, si no alcanza, lo que falta. Cuando alcanza sin que sobre,
+ * lo dice en palabras: nunca se lee "Puedes gastar $0". Sin nada que gastar ni
+ * que pagar queda el total.
  *
  * @param {ReturnType<typeof dineroDeInicio>} dinero
- * @returns {'gastar'|'falta'|'alcanza'|''}
+ * @returns {'gastar'|'falta'|'alcanza'|'total'}
  */
-export function casillaDeInicio(dinero) {
-  if (!(dinero?.pagos > 0)) return '';
-  if (dinero.minimo < 0) return 'falta';
-  return dinero.queda > 0 ? 'gastar' : 'alcanza';
+export function portadaDeInicio(dinero) {
+  if (dinero?.pagos > 0 && dinero.minimo < 0) return 'falta';
+  if (dinero?.queda > 0) return 'gastar';
+  return dinero?.pagos > 0 ? 'alcanza' : 'total';
+}
+
+/** Hasta cuándo son los pagos del mes: "hasta el 31" o, el último día, "de hoy". */
+export const hastaFinDeMes = ({ ultimoDia, dias }) => (dias > 1 ? `hasta el ${ultimoDia}` : 'de hoy');
+
+/**
+ * El rótulo y la cifra grande de la portada. Sin `monto`, `frase` ocupa su lugar.
+ * @param {ReturnType<typeof dineroDeInicio>} dinero
+ * @returns {{ rotulo: string, monto?: number, frase?: string }}
+ */
+export function cifraDeInicio(dinero) {
+  switch (portadaDeInicio(dinero)) {
+    case 'gastar': return { rotulo: 'Puedes gastar', monto: dinero.queda };
+    case 'falta': return { rotulo: 'Te faltan', monto: -dinero.minimo };
+    case 'alcanza': return { rotulo: `Para tus pagos ${hastaFinDeMes(dinero)}`, frase: dinero.queda === 0 ? 'Te alcanza justo' : 'Te alcanza' };
+    default: return { rotulo: 'En total tienes', monto: dinero?.total ?? 0 };
+  }
 }
 
 /**

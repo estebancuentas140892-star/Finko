@@ -449,7 +449,6 @@
   --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
-  --fk-ini-casilla: rgba(243, 192, 60, 0.15);    /* la casilla dorada de la portada */
   --fk-ini-capa: rgba(255, 255, 255, 0.11);      /* y las de bancos, efectivo y fondo */
   --fk-ini-apoyo-portada: #dbe7e1;               /* su texto de apoyo */
   --fk-ini-cifra-2: #c3cbc7;                     /* donde termina el blanco del total */

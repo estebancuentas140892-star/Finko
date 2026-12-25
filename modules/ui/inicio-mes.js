@@ -1,8 +1,8 @@
 /**
  * ui/inicio-mes.js - las piezas del mes en Inicio, en el teléfono (INI.9, [ADR 270](../../docs/DECISIONS/270-inicio-por-niveles-en-el-telefono.md); desde el ADR 284, sin la lista de pagos).
  *
- * En la portada, la casilla dorada: lo que se puede gastar, lo que falta o el
- * plan guardado (ADR 308); en la hoja, lo que queda por pagar. Lo que hay que
+ * En la portada, lo que va debajo de la cifra: cuánto dejar para los pagos, las
+ * opciones o el plan guardado (ADR 314); en la hoja, lo que queda por pagar. Lo que hay que
  * hacer vive en `ui/por-resolver.js`. Las cifras salen de `infra/inicio.js`, la
  * misma cuenta del encabezado.
  *
@@ -11,59 +11,42 @@
  */
 
 import { f, esc, htmlEnLineas } from '../infra/utils.js';
-import { icon, iconoCategoria, sello } from '../infra/icons.js';
-import { casillaDeInicio, conQueAlcanza, cualesPagos, yaCuentaIngresos } from '../infra/inicio.js';
+import { icon, sello } from '../infra/icons.js';
+import { conQueAlcanza, cualesPagos, hastaFinDeMes, portadaDeInicio, yaCuentaIngresos } from '../infra/inicio.js';
 
 export const MASCARA = '$ ••••••';
 
-/**
- * La casilla dorada de la portada (ADR 308 D2): una sola, encima de los bancos.
- * Dice cuánto queda, cuánto falta, que alcanza o el plan guardado.
- */
-const _casilla = ({ tono, icono = '', titulo, texto, valor = '', pie = '', boton = '', nombre = '' }) => `
-    <section class="ini-caja ini-caja--${tono}">
-      <div class="ini-caja__textos"><h2 class="ini-caja__titulo">${icono}<span>${titulo}</span></h2>${texto ? `<p>${texto}</p>` : ''}</div>${valor}
-      ${pie && `<p class="ini-caja__pie">${pie}</p>`}${boton && `<button type="button" class="ini-caja__boton" data-action="inicio-opciones" aria-haspopup="dialog"${nombre && ` aria-label="${nombre}"`}>${boton}</button>`}
-    </section>`;
+const _boton = (texto, nombre = '') => `<button type="button" class="ini-dice__boton" data-action="inicio-opciones" aria-haspopup="dialog"${nombre && ` aria-label="${nombre}"`}>${texto}</button>`;
+const _dice = (lineas, final = '') => `<p class="ini-dice">${htmlEnLineas(lineas.filter(Boolean))}</p>${final}`;
+const _elDia = texto => texto.replace(/ (\d)/, '&nbsp;$1');
 
-/** Los puntos no se leen: el lector oye "Oculto". */
-const _valor = (monto, oculto) => (oculto ? `<b class="ini-caja__valor" aria-hidden="true">${MASCARA}</b><span class="sr-only">Oculto</span>`
-  : `<b class="ini-caja__valor">${f(monto)}</b>`);
-
-const _hastaElDia = texto => texto.replace(/ (\d)/, '&nbsp;$1');
-
-/** El plan que la persona guardó: ocupa el lugar de lo que falta. */
-export const htmlPlan = ({ titulo, texto }) => _casilla({ tono: 'plan', icono: icon('check-circle'), titulo, texto: esc(texto), boton: 'Cambiar', nombre: 'Cambiar tu plan' });
+/** El plan que la persona guardó, debajo de lo que falta. */
+export const htmlPlan = ({ titulo, texto }) => `<div class="ini-dice ini-dice--plan">${icon('check-circle')}<p><b>${titulo}</b>${texto && `<span>${esc(texto)}</span>`}</p></div>${_boton('Cambiar mi plan')}`;
 
 /**
- * Lo que se puede gastar o lo que falta, contra los pagos de aquí a fin de mes.
- * Es igual en los tres niveles; Principiante lee además cuánto es por día.
+ * Debajo de la cifra grande, qué hacer con ella (ADR 314): cuánto dejar para los
+ * pagos, para qué falta, o que anote sus pagos. Nunca que Finko ya los descontó:
+ * nadie los ha pagado. Principiante lee además cuánto es por día.
  *
  * @param {ReturnType<typeof import('../infra/inicio.js').dineroDeInicio>} dinero
  * @param {{ oculto: boolean, porDia?: boolean }} opciones
  */
-export function htmlCasilla(dinero, { oculto, porDia = false }) {
-  const que = casillaDeInicio(dinero);
-  if (!que) return '';
-  if (que === 'falta') {
-    // Con un ingreso que llega antes, dice que ya lo cuenta (ADR 302).
-    const con = [yaCuentaIngresos(dinero) && 'con lo que te llega antes', dinero.guardado > 0 && 'sin tocar tu fondo'].filter(Boolean).join(' y ');
-    const cuales = `Para tus pagos ${_hastaElDia(cualesPagos(dinero))}`;
-    return _casilla({
-      tono: 'falta', icono: iconoCategoria('c-billete'), titulo: 'Te faltan', valor: _valor(-dinero.minimo, oculto),
-      texto: con ? htmlEnLineas([`${cuales},`, con]) : cuales, boton: 'Ver opciones',
-    });
+export function htmlPortada(dinero, { oculto, porDia = false }) {
+  if (!dinero) return '';
+  const hasta = _elDia(hastaFinDeMes(dinero));
+  switch (portadaDeInicio(dinero)) {
+    case 'falta': {
+      // Con un ingreso que llega antes, dice que ya lo cuenta (ADR 302).
+      const con = [yaCuentaIngresos(dinero) && 'con lo que te llega antes', dinero.guardado > 0 && 'sin tocar tu fondo'].filter(Boolean).join(' y ');
+      return _dice([`Para tus pagos ${_elDia(cualesPagos(dinero))}${con && ','}`, con], _boton('Ver opciones'));
+    }
+    case 'alcanza': return dinero.queda === 0 ? '' : _dice([`Con ${_elDia(conQueAlcanza(dinero))}`]);
+    case 'gastar': return _dice([
+      porDia && !oculto && dinero.conPagos && dinero.dias > 1 && `Son <b>${f(dinero.porDia)}</b> para cada día`,
+      dinero.pagos > 0 ? `Deja ${oculto ? 'lo de' : `<b>${f(dinero.pagos)}</b> para`} tus pagos ${hasta}` : dinero.conPagos && dinero.dias > 1 && `No tienes más pagos ${hasta}`,
+    ], dinero.conPagos ? '' : `<button type="button" class="ini-dice__anota" data-action="mano-abrir" data-tipo="fijos">Anota tus pagos para saberlo bien${icon('chevron-right')}</button>`);
+    default: return dinero.guardado > 0 ? _dice(['Es lo de tu fondo']) : '';
   }
-  if (que === 'alcanza') {
-    return dinero.queda === 0
-      ? _casilla({ tono: 'alcanza', titulo: 'Te alcanza justo', texto: `Para tus pagos hasta el&nbsp;${dinero.ultimoDia}` })
-      : _casilla({ tono: 'alcanza', titulo: 'Te alcanza para tus pagos', texto: `Con ${_hastaElDia(conQueAlcanza(dinero))}` });
-  }
-  return _casilla({
-    tono: 'gastar', titulo: 'Puedes gastar', valor: _valor(dinero.queda, oculto),
-    texto: dinero.guardado > 0 ? htmlEnLineas(['Después de tus pagos,', 'sin tu fondo']) : 'Después de tus pagos',
-    pie: porDia && !oculto && dinero.dias > 1 ? `Son <b>${f(dinero.porDia)}</b> para cada día, hasta el&nbsp;${dinero.ultimoDia}` : '',
-  });
 }
 
 /**
