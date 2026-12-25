@@ -113,6 +113,13 @@ function _completar(m) {
   const cuales = datos.losQueSeOfrecen(m.tipo, S, hoyISO);
   if (cuales.length === 1) m.id ??= cuales[0].id;
   _porElElegido(m);
+  // Un retiro sale de un banco y llega a Efectivo, sin preguntar (ADR 171 D3).
+  if (m.retiro) {
+    const bancos = cuentas.filter(c => bancoClase(c.banco) !== 'efectivo');
+    if (m.cuentaId === undefined || cuentas.some(c => c.id === m.cuentaId && !bancos.includes(c))) m.cuentaId = sabe.cuentaDeSiempre(bancos, S.gastos ?? []) ?? bancos[0]?.id ?? null;
+    m.destinoId ??= _elEfectivo();
+    delete m.retiro;
+  }
   if ((_CON_CUENTA.has(m.tipo) || m.meEntro) && m.cuentaId === undefined) m.cuentaId = sabe.cuentaDeSiempre(cuentas, S.gastos ?? [], m.categoria) ?? cuentas[0]?.id ?? null;
   if (m.tipo === 'transferir' && !m.destinoId) {
     const otra = cuentas.find(c => c.id !== m.cuentaId);
@@ -376,8 +383,8 @@ function _categorias(d) {
 const _SE_GUARDA_AQUI = new Set(['pago-fijo', 'abono', 'presto', 'transferir', 'ingreso', 'me-pagaron']);
 
 const _elEfectivo = () => _d().cuentas.find(c => bancoClase(c.banco) === 'efectivo')?.id ?? datos.EFECTIVO_NUEVO;
-/** Lo que entendió de la frase, listo para llenar: un retiro llega a Efectivo; de un préstamo, el dinero entró. */
-const _con = a => ({ ...datos.deLaAnotacion(a), ...(a.retiro ? { destinoId: _elEfectivo() } : {}), ...(_mePrestaron(a) ? { aQuien: 'persona', meEntro: true } : {}) });
+/** Lo que entendió de la frase, listo para llenar: de un préstamo, el dinero entró. */
+const _con = a => ({ ...datos.deLaAnotacion(a), ...(_mePrestaron(a) ? { aQuien: 'persona', meEntro: true } : {}) });
 const _mePrestaron = a => a.tipo === 'deudas' && a.deTipo === 'deuda-personal' && /\bme prest/i.test(a.texto);
 /** Lo que se va a guardar: lo que se llena o, si Finko entendió otra cosa, esa. */
 const _loQueSeGuarda = () => (_enElApunte() && _p.parece?.m) || _m;
@@ -438,7 +445,9 @@ function _otraCosa(a, texto) {
   const m = _nuevo(tipo, {
     ...con, ...(con.monto > 0 ? {} : { monto: _m.monto }), ...(_m.cuentaDicha ? { cuentaId: _m.cuentaId, cuentaDicha: true } : {}), ...(_m.fechaDicha ? { fecha: _m.fecha } : {}),
   });
-  if (!_SE_GUARDA_AQUI.has(tipo) && !_mePrestaron(a)) return { clave: tipo, ..._tarjetaDe(tipo, { titulo, ...seguir }), seguir: () => { _p = _estado(); _m = m; _pintar({ arriba: true, foco: '#mano-titulo' }); } };
+  // Solo tiene Efectivo: falta decir de qué cuenta salió.
+  const sinCuenta = tipo === 'transferir' && !m.cuentaId;
+  if (sinCuenta || (!_SE_GUARDA_AQUI.has(tipo) && !_mePrestaron(a))) return { clave: tipo, ..._tarjetaDe(tipo, { titulo, ...seguir }), seguir: () => { _p = _estado(); _m = m; _pintar({ arriba: true, foco: '#mano-titulo' }); } };
   const donde = parte(tipo === 'ingreso' ? 'movimientos' : _parteDe(tipo)).nombre;
   let que = `Se guarda en ${donde}. No cuenta como ${tipo === 'deudas' ? 'ingreso' : 'gasto'}.`;
   if (tipo === 'ingreso') que = `Se guarda en ${donde}.`;

@@ -1025,6 +1025,16 @@ function _htmlAnotarIngreso(p) {
         <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
 }
 
+/** El retiro que dice el mensaje: abre "Retirar efectivo" con lo que se sabe (ADR 171 D3). No es un gasto. */
+function _htmlAnotarRetiro(p) {
+  if (!p) return '';
+  return `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="abrir-retiro" ${_datosDelRecibo({ ...p, nota: '' })}${p.cuentaId ? ` data-origen-id="${esc(p.cuentaId)}"` : ''}>
+          ${icon('saldo')}<span>Anotar como retiro</span>
+        </button>
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+}
+
 /**
  * Estado resultado de un mensaje del banco (ADR 231 D2). Lo que se encontró
  * se pinta como en un recibo; si el dinero entró, el destino es el ingreso;
@@ -1067,7 +1077,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
     : '';
   const destinos = !hallado ? '' : interp.sentido === 'entra'
     ? _htmlAnotarIngreso(ingreso)
-    : `${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+    : interp.retiro ? _htmlAnotarRetiro(propuesta) : `${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
           ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
         </button>` : ''}${propuesta && deudas > 0 ? `
