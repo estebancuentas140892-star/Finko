@@ -2665,24 +2665,27 @@
     border-radius: var(--fk-radius-lg);
     background: var(--fk-bg-elevated);
   }
+  /* El monto va entero: si no cabe al lado de "Cambiar", el botón baja. */
   .distribuir__que-textos {
     display: flex;
     flex: 1;
     flex-direction: column;
-    min-width: 0;
+    min-width: min-content;
     margin: 0;
   }
   .distribuir__que-monto {
+    white-space: nowrap;
     font-size: var(--fk-text-xl);
     font-weight: var(--fk-font-extrabold);
     font-variant-numeric: tabular-nums;
     color: var(--fk-text-primary);
   }
   .distribuir__que-sub {
+    overflow-wrap: anywhere;
     font-size: var(--fk-text-xs);
     color: var(--fk-text-secondary);
   }
-  .distribuir__que-cambiar { flex-shrink: 0; min-height: 44px; }
+  .distribuir__que-cambiar { flex-shrink: 0; min-height: 44px; margin-left: auto; }
   .distribuir__cambiar {
     display: flex;
     flex-direction: column;

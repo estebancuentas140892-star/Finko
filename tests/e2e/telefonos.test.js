@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { DIA, problemasAlLimite, semillaAlLimite, semillaRara } from './helpers/limite.js';
 import { abrirFichaDelFijo, hacer } from './helpers/registrar.js';
 
 const hoy = new Date();
@@ -451,4 +452,116 @@ test.describe('avanzar al tocar, con frenos (TEL.1c, ADR 199 D15)', () => {
     await page.touchscreen.tap(o.x + o.width / 2, o.y + o.height / 2);
     await expect(g.locator('[data-sub-grupo]:not([disabled]) input[name="subcategoriaId"]:checked')).toHaveCount(1);
   });
+});
+
+// Regla de Esteban (2026-12-25): "si la persona copia un nombre larguísimo, si
+// hay un valor exagerado al lado del ojo". Qué se espera de cada caso:
+// docs/contexto/telefonos.md, "Casos al límite".
+test.describe('casos al límite: nombres pegados, valores de 12 cifras y listas largas (BUG-066)', () => {
+  test.describe.configure({ mode: 'parallel' });
+  const TODAS = ['dash', 'gast', 'fijos', 'deudas', 'presupuesto', 'fondo', 'apartados', 'metas', 'inversion',
+    'tesoreria', 'movimientos', 'personales', 'agenda', 'analisis', 'config', 'mas'];
+  /** La hoja de arriba, si hay una abierta. */
+  const HOJA = '.modal-overlay[data-open]';
+
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date(`${DIA}T10:00:00`));
+  });
+
+  /** Abre `sec` desde cero y espera a que las cifras grandes se hayan acomodado. */
+  async function entrar(page, sec) {
+    await page.goto('about:blank');
+    await page.goto(`/#${sec}`);
+    await page.waitForSelector('.section.active', { timeout: 15_000 });
+    await page.waitForTimeout(500);
+  }
+
+  /** Recorre las secciones y junta lo que esté mal en cada una. */
+  async function recorrer(page, secciones = TODAS) {
+    const males = {};
+    await entrar(page, secciones[0]);
+    for (const sec of secciones) {
+      await page.evaluate((s) => { location.hash = `#${s}`; }, sec);
+      await page.waitForTimeout(600);
+      const m = await page.evaluate(problemasAlLimite, '.section.active');
+      if (m.length) males[sec] = m;
+    }
+    return males;
+  }
+
+  for (const width of [320, 360, 393]) {
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      test(`${width} px, ${nivel}: las 16 pantallas aguantan`, async ({ page }) => {
+        test.setTimeout(60_000);
+        await page.setViewportSize({ width, height: 780 });
+        await sembrar(page, semillaAlLimite(nivel));
+        expect(await recorrer(page)).toEqual({});
+      });
+    }
+  }
+
+  test('listas de 30, nombres de una letra, con emojis o vacíos, y ceros', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 320, height: 780 });
+    await sembrar(page, semillaRara('avanzado'));
+    expect(await recorrer(page)).toEqual({});
+    // Un emoji entero en las iniciales, y un nombre vacío que se puede leer.
+    await page.evaluate(() => { location.hash = '#personales'; });
+    await expect(page.locator('#sec-personales')).toContainText('Sin nombre');
+    await expect(page.locator('#sec-personales')).not.toContainText('\uFFFD');
+  });
+
+  for (const sec of TODAS) {
+    test(`320 px: lo que se abre desde #${sec} aguanta`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.setViewportSize({ width: 320, height: 780 });
+      await sembrar(page, semillaAlLimite('avanzado'));
+      await entrar(page, sec);
+      const acciones = await page.locator('.section.active [data-action]').filter({ visible: true })
+        .evaluateAll(els => [...new Set(els.map(e => e.dataset.action))].filter(a => !/exportar|descargar|compartir|tema|visibilidad/.test(a)));
+      const males = {};
+      for (const accion of acciones) {
+        await entrar(page, sec);
+        await page.locator(`.section.active [data-action="${accion}"]`).filter({ visible: true }).first().evaluate(e => e.click());
+        await page.waitForTimeout(500);
+        if (!await page.locator(HOJA).count()) continue;
+        const m = await page.evaluate(problemasAlLimite, HOJA);
+        if (m.length) males[accion] = m;
+      }
+      expect(males).toEqual({});
+    });
+  }
+});
+
+test.describe('"Nuevo ingreso" en un teléfono bajito (BUG-067)', () => {
+  test.use({ hasTouch: true });
+
+  for (const [width, height] of [[320, 568], [360, 640], [360, 800]]) {
+    test(`${width} x ${height}: la última opción se alcanza con el dedo`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await sembrar(page, ESTADO);
+      await page.goto('/#tesoreria');
+      await page.waitForSelector('#sec-tesoreria.active', { timeout: 15_000 });
+      await hacer(page, 'nuevo-ingreso');
+      const lista = page.locator('#form-ingreso .papel-teclado').filter({ visible: true }).first();
+      await expect(lista).toBeVisible();
+      // La lista se corre con el dedo: antes quedaba cortada y sin deslizarse.
+      const caja = await lista.boundingBox();
+      const dedo = await page.context().newCDPSession(page);
+      const x = caja.x + caja.width / 2;
+      const y = caja.y + Math.min(caja.height, height - caja.y) - 24;
+      for (let vuelta = 0; vuelta < 6; vuelta++) {
+        await dedo.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let i = 1; i <= 10; i++) await dedo.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 16 * i }] });
+        await dedo.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await page.waitForTimeout(150);
+      }
+      const ultima = page.locator('#form-ingreso .papel-teclado label').filter({ visible: true }).last();
+      const r = await ultima.boundingBox();
+      expect(r.y + r.height).toBeLessThanOrEqual(height);
+      await page.waitForTimeout(400);
+      await ultima.tap();
+      await expect(page.locator('#form-ingreso')).not.toHaveAttribute('data-pregunta-actual', 'tipo');
+    });
+  }
 });
