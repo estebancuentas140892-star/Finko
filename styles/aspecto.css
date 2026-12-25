@@ -164,31 +164,6 @@
   :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
   .pu > .pu-lugares { margin-top: 10px; }
 
-  /* En qué se va: cada pieza toma las esquinas del borde que toca. */
-  .dia-piezas .dia-pieza,
-  body:not(.kid) .dia-piezas--vacias i { border-radius: var(--fk-punta); }
-  .dia-piezas--una > .dia-pieza { border-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:first-child > :first-child,
-  .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:last-child > :first-child,
-  .dia-piezas--arriba > .dia-columna > :first-child,
-  .dia-piezas--iguales > .dia-pieza:nth-child(2):nth-last-child(odd),
-  .dia-piezas--iguales > .dia-pieza:first-child:nth-last-child(odd) { border-top-right-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:last-child > :last-child,
-  .dia-fila-piezas > .dia-pieza:last-child,
-  .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); }
-  .dia-piezas--lado > .dia-columna:first-child > :last-child,
-  .dia-fila-piezas > .dia-pieza:first-child,
-  .dia-piezas--iguales > .dia-pieza:nth-last-child(2) { border-bottom-left-radius: var(--fk-redonda); }
-  @container (max-width: 17rem) {
-    .dia-piezas--lado > .dia-columna > .dia-pieza,
-    .dia-piezas--iguales > .dia-pieza { border-radius: var(--fk-punta); }
-    .dia-piezas--lado > .dia-columna:first-child > .dia-pieza:first-child,
-    .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); border-top-right-radius: var(--fk-redonda); }
-    .dia-piezas--lado > .dia-columna:last-child > .dia-pieza:last-child,
-    .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); border-bottom-left-radius: var(--fk-redonda); }
-  }
-
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
   .ini-barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
   .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
@@ -203,7 +178,7 @@
      arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
      esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
      dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
-  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
+  .parte-icono, .lim-teja, .fijo-dia, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
   :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
   :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
   :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
@@ -569,9 +544,8 @@
   body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 4px; font-weight: var(--fk-font-medium); }
 
   /* ── 6. LAS PESTAÑAS DE GASTOS ────────────────────────────────
-     Texto con una raya debajo. La barra va del color de arriba de la
-     portada: así no se nota mientras está en su lugar y sigue leyéndose
-     cuando queda pegada sobre la hoja. */
+     El riel va del color de arriba de la portada: así no se nota mientras
+     está en su lugar y sigue leyéndose cuando queda pegado sobre la hoja. */
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
@@ -583,17 +557,8 @@
   body:not(.kid) #sec-compromisos > .section__volver,
   body:not(.kid) #sec-presupuesto > .section__volver,
   body:not(.kid) #sec-dash > .section__volver { position: relative; z-index: calc(var(--fk-z-dropdown) + 1); color: var(--fk-portada-tinta); }
-  body:not(.kid) .bloque-gastos .bloque-tabs {
-    gap: 0;
-    margin: 0 calc(-1 * var(--marco-seccion));
-    padding: 6px var(--marco-seccion) 0;
-    background: var(--portada-1);
-  }
   /* En la app instalada en iPhone, también tapa la zona del reloj. */
   body:not(.kid) .bloque-gastos .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: env(safe-area-inset-top, 0px); background: var(--portada-1); content: ''; }
-  body:not(.kid) .bloque-gastos .bloque-tabs__par { gap: 0; }
-  body:not(.kid) .bloque-gastos .bloque-tabs__tab { min-height: 46px; border-radius: 0; background: none; box-shadow: inset 0 -1.5px 0 var(--fk-raya-falta); color: var(--fk-text-secondary); }
-  body:not(.kid) .bloque-gastos .bloque-tabs__tab.active { background: none; box-shadow: inset 0 -4px 0 var(--raya); color: var(--fk-portada-tinta); }
   #sec-gast,
   #sec-compromisos,
   #sec-presupuesto { --marco-seccion: var(--fk-space-4); }
@@ -607,7 +572,6 @@
   body:not(.kid) #sec-compromisos #lista-compromisos { position: relative; z-index: 1; }
   body:not(.kid) .dia-titulo h2,
   body:not(.kid) .deu-razon h3 { font-size: 1.4375rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
-  body:not(.kid) .dia-enlace--fin { text-decoration: none; }
 
   /* ── 7. FIJOS Y DEUDAS ────────────────────────────────────── */
   body:not(.kid) .fijo-hojas { justify-content: center; margin-top: 12px; }
@@ -654,9 +618,6 @@
   .dia-cabeza .lim-barra { background: var(--fk-raya-falta); }
   .dia-cabeza .lim-barra i { background: var(--raya); }
   .dia-cabeza .lim-barra .lim-barra__mas { background: var(--fk-portada-tinta); }
-
-  /* ── 8. DÍA A DÍA ─────────────────────────────────────────── */
-  body:not(.kid) .dia-pieza:not(.dia-pieza--grande),
 
   /* ── 9. MÁS Y BUSCAR ──────────────────────────────────────── */
   body:not(.kid) #sec-mas > .section__header { position: relative; z-index: 1; }

@@ -80,8 +80,10 @@ body.light-theme {
   --fk-parte-gast: linear-gradient(150deg, #ffcb9f, #fdae73);
   --fk-parte-gast-fuerte: #90461f;
   --fk-dia-pieza: linear-gradient(155deg, #ffe3cd, #ffd0ac);
-  --fk-dia-suave: #fbebdd;
-  --fk-dia-contorno: #c98a5c;
+  --fk-dia-otras: linear-gradient(155deg, #fceee2, #f8dfcc);
+  --fk-dia-icono: linear-gradient(150deg, #a9572a, #813b17);
+  --fk-dia-trazo: #6b2f0e;
+  --fk-dia-riel: #ffdbbf;
   --fk-dia-raya: #eae3d3;
   --fk-parte-fijos: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-parte-fijos-fuerte: #1a7da9;

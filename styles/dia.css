@@ -7,20 +7,16 @@
 
 @media (max-width: 1023px) {
   /* ── LAS PESTAÑAS DE GASTOS ───────────────────────────────────
-     La que se ve lleva el color de su parte. Al bajar quedan pegadas
-     arriba, sobre el fondo de la página. */
-  /* Si las cuatro no caben en una fila, quedan dos y dos. */
-  .bloque-gastos .bloque-tabs { flex-wrap: wrap; overflow: visible; gap: 4px; margin: 0 -8px 8px; padding: 8px 0; border: 0; border-radius: 0; background: var(--fk-bg-base); box-shadow: none; }
-  .bloque-gastos .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 4px; }
-  .bloque-gastos .bloque-tabs__tab { flex: 1 1 auto; gap: 4px; min-height: 48px; padding: 6px 8px; border-radius: 20px 8px; background: transparent; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
-  .bloque-gastos .bloque-tabs__tab.active { background: var(--parte); box-shadow: none; color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
+     Un riel sobre la portada: la que se ve va en blanco, con la letra del color
+     oscuro de su parte. Siempre en un renglón: la letra crece hasta donde caben
+     las cuatro. No llevan avisos, que van en Inicio (ADR 284). */
+  .bloque-gastos .bloque-tabs { flex-wrap: nowrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-1); box-shadow: none; }
+  .bloque-gastos .bloque-tabs::after { position: absolute; inset: 6px 12px 0; border-radius: 26px; background: var(--fk-portada-riel); content: ''; pointer-events: none; }
+  .bloque-gastos .bloque-tabs__par { display: contents; }
+  .bloque-gastos .bloque-tabs__tab { position: relative; z-index: 1; flex: 1 1 auto; min-height: 44px; padding: 6px 2px; border-radius: 22px; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: min(1rem, 5vw); line-height: 1.2; font-weight: var(--fk-font-medium); white-space: nowrap; }
+  .bloque-gastos .bloque-tabs__tab.active { background: var(--fk-portada-tinta); box-shadow: none; color: var(--portada-2); font-weight: var(--fk-font-bold); }
   .bloque-gastos .bloque-tabs__tab::before, .bloque-gastos .bloque-tabs__tab.active::after { content: none; }
-  .bloque-gastos .bloque-tabs__tab:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: -3px; }
-  .bloque-gastos .bloque-tabs__badge { display: inline-flex; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; color: var(--fk-pz-aviso-rojo); }
-  .bloque-gastos .bloque-tabs__badge .icon { --fk-icon-size: 16px; }
-  .bloque-gastos [data-section="presupuesto"] .bloque-tabs__badge { color: var(--fk-pz-limite-paso); }
-  /* Sobre el color de la pestaña activa, el rojo no llega a 3:1 en oscuro. */
-  .bloque-gastos .bloque-tabs__tab.active .bloque-tabs__badge { color: inherit; }
+  .bloque-gastos .bloque-tabs__tab:focus-visible { outline: 3px solid var(--fk-portada-tinta); outline-offset: 2px; }
 
   /* La barra de abajo marca dónde estás en verde: el rojo de antes en Gastos
      se confundía con el de lo vencido. */
@@ -31,8 +27,7 @@
 
   /* ── LA CIFRA DEL MES ─────────────────────────────────────── */
   #sec-gast #panel-filtros-gastos, #sec-gast #lista-gastos { display: block; margin: 0; padding: 0; }
-  #panel-filtros-gastos { margin-inline: -8px; container-type: inline-size; }
-  #lista-gastos { container-type: inline-size; }
+  #panel-filtros-gastos, #lista-gastos { margin-inline: -4px; container-type: inline-size; }
   /* Una cifra: `--n` es cuántas letras tiene, y con eso baja de tamaño para no salirse. */
   .dia-cifra { font-family: var(--fk-font-display); font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; line-height: 1.04; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .dia-cabeza { padding: 0 10px; color: var(--fk-text-secondary); }
@@ -45,57 +40,74 @@
 
   .dia-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; margin-top: 14px; padding: 0 10px; }
   .dia-titulo h2 { margin: 0; font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.25; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; color: var(--fk-text-primary); }
-  .dia-titulo > b { color: var(--fk-text-secondary); font-size: 1rem; font-weight: var(--fk-font-semibold); font-variant-numeric: tabular-nums; }
+  .dia-titulo > :last-child:not(h2) { margin-left: auto; }
+  .dia-titulo > b { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; }
   .dia-enlace { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: none; cursor: pointer; }
   .dia-enlace .icon { --fk-icon-size: 18px; }
-  .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; }
 
   /* ── EN QUÉ SE VA ─────────────────────────────────────────────
-     El alto o el ancho de cada pieza es lo que le toca del mes
-     (`--parte-de`, en milésimas), con un mínimo para que se lea. */
-  .dia-piezas { display: flex; gap: 8px; min-height: 300px; }
-  .dia-columna { display: flex; flex: 1 1 0; flex-direction: column; gap: 8px; min-width: 0; }
-  .dia-piezas--lado > .dia-columna:first-child { flex: 0 0 calc(var(--ancho) - 4px); }
-  .dia-piezas--arriba, .dia-piezas--una { flex-direction: column; }
-  .dia-piezas--arriba > .dia-columna { flex: 1 0 auto; min-height: 228px; }
-  .dia-piezas--una { min-height: 260px; }
-  .dia-fila-piezas { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dia-fila-piezas > .dia-pieza { flex: var(--parte-de) 1 max(7.5rem, calc(var(--p) * 0.62rem + 26px), calc(var(--m, 0) * 0.68rem + 26px)); }
-  .dia-pieza { box-sizing: border-box; display: flex; flex: var(--parte-de) 1 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 60px; padding: 8px 12px; border: 0; border-radius: var(--fk-forma-boton); background: var(--fk-dia-pieza); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
-  .dia-pieza--grande { justify-content: space-between; gap: 14px; padding: 16px; border-radius: var(--fk-forma-compacta); background: var(--fk-parte-gast); }
-  .dia-pieza--otras { background: var(--fk-dia-suave); }
-  .dia-pieza:focus-visible, .dia-gasto:focus-visible, .dia-semana:focus-visible, .dia-opcion-mes:focus-visible, .dia-mes:focus-visible, .dia-enlace:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
-  .dia-pieza__arriba, .dia-pieza__abajo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .dia-pieza__nombre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
-  .dia-pieza__pct { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); }
-  .dia-pieza__monto { font-size: 1.3125rem; line-height: 1.15; letter-spacing: -0.035em; }
-  .dia-pieza__abajo > span:not(.dia-cifra) { font-size: 0.9375rem; line-height: 1.35; }
-  .dia-pieza .dia-pieza__paso { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; }
-  .dia-pieza__paso .icon { --fk-icon-size: 16px; flex: none; color: var(--fk-pz-limite-paso); }
-  .dia-pieza--grande .dia-pieza__arriba { gap: 10px; }
-  .dia-pieza--grande .parte-icono { width: 40px; height: 40px; border-radius: 15px 6px; background: var(--fk-parte-gast-fuerte); }
-  .dia-pieza--grande .parte-icono .icon { --fk-icon-size: 22px; }
-  .dia-pieza--grande .dia-pieza__nombre { font-family: var(--fk-font-display); font-size: 1.25rem; letter-spacing: -0.015em; }
-  .dia-pieza--grande .dia-pieza__monto { font-size: min(1.75rem, calc((100cqi - 48px) / var(--n, 8) * 1.72)); }
-  /* En la columna angosta, el nombre y la cifra bajan un poco antes que partirse. */
-  .dia-piezas--lado .dia-pieza--grande .dia-pieza__nombre { font-size: min(1.25rem, calc((44cqi - 36px) / var(--p) * 1.75)); }
-  .dia-piezas--lado .dia-pieza--grande .dia-pieza__monto { font-size: min(1.75rem, calc((44cqi - 36px) / var(--n, 8) * 1.72)); }
-  /* Con el ojo cerrado todas miden igual: el tamaño también es un dato. */
-  .dia-piezas--iguales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
-  .dia-piezas--iguales > .dia-pieza { min-height: 84px; }
-  .dia-piezas--iguales > .dia-pieza:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-  .dia-piezas--vacias { min-height: 220px; margin-top: 16px; }
-  .dia-piezas--vacias i { display: block; flex: 1; border: 2px dashed var(--fk-dia-contorno); border-radius: var(--fk-forma-boton); }
-  .dia-vacio { margin: 14px 10px 12px; color: var(--fk-text-primary); font-size: 1.0625rem; line-height: 1.45; }
+     La primera, a lo ancho; las demás, de a dos, y cada una crece con lo que
+     lleva (`--parte-de`, en milésimas). Si dos no caben, una va debajo de la
+     otra. Juntas son una sola figura: el contenedor redondea por fuera. */
+  .dia-piezas { display: flex; flex-direction: column; gap: 8px; overflow: clip; border-radius: var(--fk-redonda); box-shadow: var(--fk-pz-sombra); }
+  .dia-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dia-pieza { box-sizing: border-box; display: flex; flex: var(--parte-de) 1 0; flex-direction: column; gap: 3px; min-width: min-content; min-height: 113px; padding: 12px 14px; overflow: clip; border: 0; border-radius: var(--fk-punta); background: var(--fk-dia-pieza); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  :where(.dia-fila:last-child) > .dia-pieza { min-height: 96px; }
+  .dia-pieza--fuerte { background: var(--fk-parte-gast); }
+  .dia-pieza--otras { background: var(--fk-dia-otras); }
+  .dia-pieza:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: -3px; }
+  :is(.dia-gasto, .dia-semana, .dia-opcion-mes, .dia-mes, .dia-enlace):focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  .dia-pieza__arriba { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .dia-pieza__abajo { display: flex; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
+  .dia-pieza__icono { display: flex; flex: none; color: var(--fk-dia-trazo); }
+  .dia-pieza__icono .icon { --fk-icon-size: 26px; --fk-icon-dot: currentColor; }
+  .dia-pieza__nombre { font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
+  .dia-pieza__pct { flex: none; margin-left: auto; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-medium); font-variant-numeric: tabular-nums; }
+  .dia-pieza__monto { font-size: min(1.375rem, calc((100cqi - 32px) / var(--n) * 1.72)); line-height: 1.15; letter-spacing: -0.03em; }
+  .dia-pieza .parte-icono { flex: none; width: 42px; height: 42px; border-radius: 35% 13% 13% 35%; background: var(--fk-dia-icono); color: var(--fk-parte-sobre); }
+  .dia-pieza .parte-icono .icon { --fk-icon-size: 22px; --fk-icon-dot: currentColor; }
+  .dia-pieza--fuerte { justify-content: space-between; gap: 10px; padding: 14px 16px; }
+  .dia-fila > .dia-pieza--grande { min-height: 166px; }
+  .dia-fila > .dia-pieza--par { min-height: 148px; }
+  .dia-fila > .dia-pieza--sola { min-height: 118px; }
+  .dia-pieza--grande .dia-pieza__arriba, .dia-pieza--sola .dia-pieza__arriba { gap: 10px; }
+  .dia-pieza--grande .dia-pieza__nombre, .dia-pieza--sola .dia-pieza__nombre { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .dia-pieza--grande .dia-pieza__pct { font-size: 1.125rem; }
+  .dia-pieza--grande .dia-pieza__monto { font-size: min(2.25rem, calc((100cqi - 40px) / var(--n) * 1.72)); line-height: 1.1; letter-spacing: -0.045em; }
+  .dia-pieza--grande .dia-pieza__abajo > span:nth-child(2) { margin-top: 2px; }
+  /* Una línea: a lo ancho, con la cifra al final o, si no cabe, debajo. */
+  .dia-fila > .dia-pieza--linea { flex: 1 0 100%; flex-flow: row wrap; align-items: center; gap: 2px 10px; min-width: 0; min-height: 64px; padding-block: 10px; }
+  .dia-pieza--linea .dia-pieza__arriba { flex: 1 1 auto; gap: 12px; }
+  .dia-pieza__fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 10px; margin-left: auto; }
+  /* Lo que se pasó de su límite: una franja en ámbar, al pie de su pieza. */
+  .dia-pieza__paso { display: flex; align-items: center; gap: 5px; margin: auto -14px -12px; padding: 5px 12px 6px 14px; background: var(--fk-pz-aviso); color: var(--fk-pz-limite-paso); font-size: 0.875rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .dia-pieza__paso b { font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; }
+  .dia-pieza__paso .icon { --fk-icon-size: 16px; flex: none; }
+  .dia-pieza--fuerte > .dia-pieza__paso { margin: 0 -16px -14px; padding-left: 16px; }
+  .dia-pieza--linea > .dia-pieza__paso { flex: 1 0 100%; margin: 6px -14px -10px; }
+  .dia-barra { display: flex; gap: 3px; height: 10px; overflow: hidden; border-radius: 5px; background: var(--fk-dia-riel); }
+  .dia-barra i { display: block; border-radius: 0 3px 3px 0; background: var(--fk-dia-icono); }
+  .dia-barra--paso { background: none; }
+  .dia-barra .dia-barra__mas { flex: 1; border-radius: 3px 0 0 3px; background: var(--fk-pz-limite); }
+  .dia-pieza .dia-barra { margin-top: 8px; }
+
+  .dia-piezas--vacias { margin-top: 16px; box-shadow: none; }
+  .dia-piezas--vacias i { box-sizing: border-box; flex: var(--parte-de) 1 0; height: 58px; border: 1.5px solid var(--fk-dia-riel); border-radius: var(--fk-punta); background: var(--fk-dia-otras); }
+  .dia-piezas--vacias > :first-child > i { height: 88px; border-radius: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); }
+  .dia-piezas--vacias > :last-child > i { height: 46px; }
+  .dia-piezas--vacias > :last-child > :first-child { border-bottom-left-radius: var(--fk-redonda); }
+  .dia-piezas--vacias > :last-child > :last-child { border-bottom-right-radius: var(--fk-redonda); }
+  .dia-vacio { max-width: 19rem; margin: 18px auto 16px; color: var(--fk-text-primary); font-size: 1.0625rem; line-height: 1.45; text-align: center; text-wrap: balance; }
   .dia-vacio__boton { width: 100%; }
-  /* Letra grande o pantalla angosta: una debajo de otra. */
-  @container (max-width: 17rem) {
-    .dia-piezas--lado { flex-direction: column; }
-    .dia-piezas--lado > .dia-columna:first-child { flex: 1 0 auto; min-height: 12rem; }
-    .dia-piezas--lado .dia-pieza--grande .dia-pieza__nombre { font-size: 1.25rem; }
-    .dia-piezas--lado .dia-pieza--grande .dia-pieza__monto { font-size: 1.75rem; }
-    .dia-piezas--iguales { grid-template-columns: 1fr; }
-  }
+
+  /* ── LAS TARJETAS BLANCAS ─────────────────────────────────── */
+  :is(div, ul).dia-tarjeta { margin: 0; padding: 4px 14px; border-radius: var(--fk-redonda); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
+  /* Avanzado: el promedio y a cuánto se llegaría, en una sola tarjeta. */
+  .dia-tarjeta.dia-media { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 14px; padding: 14px 16px; }
+  .dia-media p { display: flex; flex: 1 1 8.5rem; flex-direction: column; gap: 2px; margin: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
+  .dia-media b { color: var(--fk-text-primary); }
+  .dia-media .dia-ritmo__monto { font-size: min(1.375rem, calc((100cqi - 40px) / var(--n) * 1.72)); }
   .dia-ritmo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 8px; margin-top: 8px; }
   .dia-ritmo.juntas { grid-template-columns: 1fr; }
   .dia-ritmo p { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; margin: 0; padding: 14px 16px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
@@ -104,57 +116,63 @@
   .dia-ritmo.juntas .dia-ritmo__monto { font-size: min(1.5rem, calc((100cqi - 40px) / var(--n) * 1.72)); }
 
   /* ── DÍA POR DÍA ──────────────────────────────────────────── */
-  .dia-dias { display: flex; flex-direction: column; gap: 14px; padding: 6px 2px 0; }
-  .dia-dia { display: flex; gap: 12px; }
-  .dia-hoja { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 50px; border-radius: var(--fk-forma-icono); background: var(--fk-dia-pieza); color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.1; font-weight: var(--fk-font-extrabold); }
-  .dia-hoja span { font-family: var(--fk-font-family); font-size: 0.8125rem; font-weight: var(--fk-font-semibold); }
-  .dia-hoja--hoy { background: var(--fk-parte-gast-fuerte); color: var(--fk-parte-sobre); }
-  .dia-dia__cuerpo { flex: 1; min-width: 0; }
-  .dia-dia h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 0; padding-top: 2px; color: var(--fk-text-secondary); font-family: inherit; font-size: 1rem; line-height: 1.4; font-weight: var(--fk-font-semibold); letter-spacing: 0; }
-  .dia-dia__cuerpo > p { margin: 2px 0 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
-  :is(.dia-dia ul, .dia-lista, .dia-semanas, .dia-meses) { margin: 0; padding: 0; list-style: none; }
-  .dia-gasto { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
-  li + li > .dia-gasto { border-top: 1.5px solid var(--fk-dia-raya); }
-  .dia-logo { display: flex; flex: none; width: 32px; height: 32px; overflow: hidden; border-radius: 11px; }
-  .dia-logo > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
-  /* La empresa, y en la esquina el banco con que se pagó (ADR 281). */
-  .dia-logo--marca { position: relative; overflow: visible; }
-  .dia-logo--marca > .bank-avatar + .bank-avatar { position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 6px; box-shadow: 0 0 0 2px var(--fk-bg-base); font-size: 0.4375rem; }
-  .dia-logo.ano-logo { align-items: center; justify-content: center; background: var(--fk-dia-pieza); }
+  .dia-dia { padding: 10px 0 2px; }
+  .dia-dia + .dia-dia { border-top: 1px solid var(--fk-pz-borde); }
+  .dia-dia h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 0; color: var(--fk-text-secondary); font-family: inherit; font-size: 1rem; line-height: 1.4; font-weight: var(--fk-font-regular); letter-spacing: 0; }
+  .dia-dia h3 b { color: var(--fk-parte-gast-fuerte); font-weight: var(--fk-font-bold); }
+  .dia-dia__total { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .dia-dia > p { margin: 2px 0 10px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.4; }
+  :is(.dia-dia ul, .dia-meses) { margin: 0; padding: 0; list-style: none; }
+  .dia-gasto { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; min-height: 62px; padding: 9px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  li + li > .dia-gasto { border-top: 1px solid var(--fk-pz-borde); }
+  /* En qué fue, y en la esquina con qué se pagó. */
+  .dia-logo { position: relative; flex: none; width: 42px; height: 42px; }
+  .dia-logo__de { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; background: var(--fk-dia-pieza); color: var(--fk-dia-trazo); }
+  .dia-logo__de .icon { --fk-icon-size: 23px; --fk-icon-dot: currentColor; }
+  .dia-logo > .bank-avatar:first-child { width: 100%; height: 100%; }
+  .dia-logo > :nth-child(2) { position: absolute; right: -5px; bottom: -4px; width: 21px; height: 21px; border-radius: 27%; box-shadow: 0 0 0 2px var(--fk-pz-neutra); font-size: 0.5rem; }
+  .dia-logo__tarjeta { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; background: var(--fk-parte-deudas-fuerte); color: var(--fk-parte-sobre); }
+  .dia-logo__tarjeta .icon { --fk-icon-size: 60%; --fk-icon-dot: currentColor; }
+  .dia-logo--solo { width: 38px; height: 38px; }
   .dia-gasto__textos { display: flex; flex: 1 1 max(6rem, calc(var(--p, 0) * 0.62rem)); flex-direction: column; gap: 1px; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
   .dia-gasto__textos b { font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
   .dia-gasto__textos > span { color: var(--fk-text-secondary); }
-  .dia-gasto__monto { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dia-semanas { display: flex; flex-direction: column; gap: 8px; margin-inline: -8px; }
-  .dia-semanas .dia-dias { padding: 14px 10px 6px; }
-  .dia-semana { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 66px; padding: 10px 14px 10px 16px; border: 0; border-radius: var(--fk-forma-ficha); background: linear-gradient(to right, var(--fk-dia-suave) var(--llega), var(--fk-pz-neutra) var(--llega)); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .dia-gasto__fin { display: flex; flex: none; align-items: center; gap: 8px; max-width: 100%; margin-left: auto; }
+  .dia-gasto__monto { font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  :is(.dia-gasto__fin, .dia-semana__fin, .dia-semana) > .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-secondary); }
+  .dia-semanas > li + li { border-top: 1px solid var(--fk-pz-borde); }
+  .dia-tarjeta.dia-semanas--sola { margin-top: 14px; }
+  .dia-semanas .dia-dias { border-top: 1px solid var(--fk-pz-borde); }
+  .dia-semana { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; min-height: 62px; padding: 9px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   .dia-semana__textos { display: flex; flex: 1 1 5rem; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
-  .dia-semana__textos b { font-size: 1.0625rem; }
+  .dia-semana__textos b { font-size: 1rem; }
   .dia-semana__textos > span { color: var(--fk-text-secondary); }
-  .dia-semana__total { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dia-semana > .icon { --fk-icon-size: 20px; flex: none; }
-  .dia-semana[aria-expanded="true"] > .icon { rotate: 180deg; }
+  .dia-semana__fin { display: flex; flex: none; align-items: center; gap: 12px; margin-left: auto; }
+  .dia-semana__total { font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dia-semana[aria-expanded="true"] .icon { rotate: 180deg; }
+  .dia-semana .sello { --lado: 38px; }
+  .dia-recibo .sello { --lado: 36px; }
 
   /* ── LO QUE SE ABRE ───────────────────────────────────────── */
   /* La hoja chica va sobre toda la pantalla, no solo sobre el recibo. */
   #modal-dia .mini-hoja { position: fixed; }
-  .dia-resumen { display: flex; flex-direction: column; gap: 10px; padding: 0 6px; }
-  .dia-resumen p { display: flex; gap: 8px; margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
-  .dia-resumen p > .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; color: var(--fk-pz-limite-paso); }
-  .dia-resumen .dia-resumen__total { flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-  .dia-resumen__total b { font-family: var(--fk-font-display); font-size: min(2.75rem, 11vw); line-height: 1.04; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; white-space: nowrap; }
-  .dia-barra { height: 14px; overflow: hidden; border-radius: 7px 3px; background: var(--fk-dia-suave); }
-  .dia-barra i { display: block; height: 100%; background: var(--fk-parte-gast-fuerte); }
-  .dia-lista { padding: 4px 6px 0; }
-  .dia-otra { flex-wrap: nowrap; gap: 12px; }
-  .dia-otra__icono { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 14px 6px; background: var(--fk-dia-pieza); }
-  .dia-otra__icono .icon { --fk-icon-size: 20px; --fk-icon-dot: currentColor; }
+  .dia-resumen { display: flex; flex-direction: column; gap: 8px; padding: 0 6px 6px; }
+  .dia-resumen p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
+  .dia-resumen .dia-resumen__total b { font-family: var(--fk-font-display); font-size: min(2.75rem, calc((100vw - 52px) / var(--n, 9) * 1.72)); line-height: 1.04; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; white-space: nowrap; }
+  .dia-resumen .dia-resumen__paso { display: flex; align-items: center; gap: 8px; color: var(--fk-pz-limite-paso); font-weight: var(--fk-font-semibold); }
+  .dia-resumen__paso .icon { --fk-icon-size: 20px; flex: none; }
+  .dia-otra__icono { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; background: var(--fk-dia-pieza); color: var(--fk-dia-trazo); }
+  .dia-otra__icono .icon { --fk-icon-size: 23px; --fk-icon-dot: currentColor; }
   .dia-meses { display: flex; flex-direction: column; gap: 8px; }
-  .dia-opcion-mes { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 64px; padding: 10px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
-  .dia-opcion-mes b { flex: 1 1 auto; font-size: 1.125rem; }
-  .dia-opcion-mes span { color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
-  .dia-opcion-mes .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-pz-bien-icono); }
+  .dia-opcion-mes { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px 10px 18px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+  .dia-opcion-mes__textos { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; min-width: 0; }
+  .dia-opcion-mes b { font-size: 1.0625rem; }
+  .dia-opcion-mes__textos > span { color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
+  .dia-opcion-mes .dia-opcion-mes__marca { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid var(--fk-text-secondary); color: transparent; }
+  .dia-opcion-mes__marca .icon { --fk-icon-size: 18px; }
   .dia-opcion-mes[aria-pressed="true"] { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); }
+  .dia-opcion-mes[aria-pressed="true"] .dia-opcion-mes__textos > span { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
+  .dia-opcion-mes[aria-pressed="true"] > .dia-opcion-mes__marca { border-color: transparent; background: var(--fk-pz-bien-icono); color: var(--fk-pz-bien-sobre); }
 
   .dia-recibo { display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--parte); color: var(--fk-text-primary); }
   .dia-recibo .ano-papel__hoja { border-radius: 20px 20px 0 0; }
@@ -177,8 +195,8 @@
     .dia-quieto .dia-pieza { animation: none; }
     .dia-semana[aria-expanded="true"] + .dia-dias { animation: dia-baja 250ms ease-out; }
     #modal-dia .dia-recibo { animation: dia-baja 280ms ease-out; }
-    :is(.dia-pieza, .dia-semana, .dia-opcion-mes) { transition: transform var(--fk-transition-fast); }
-    :is(.dia-pieza, .dia-semana, .dia-opcion-mes):active { transform: scale(0.98); }
+    :is(.dia-pieza, .dia-opcion-mes) { transition: transform var(--fk-transition-fast); }
+    :is(.dia-pieza, .dia-opcion-mes):active { transform: scale(0.98); }
   }
 }
 @keyframes dia-crece { from { opacity: 0; transform: scale(0.94); } }

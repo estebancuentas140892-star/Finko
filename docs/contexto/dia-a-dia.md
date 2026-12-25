@@ -1,14 +1,14 @@
 # Ficha de contexto: Día a día en el teléfono
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-25.
 
-> La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md)).
+> La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md), con la forma del [310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)).
 >
 > **Qué NO buscar acá:** las otras pestañas y Día a día en el computador ([`gastos.md`](gastos.md)); el formulario completo ([`gastos-registro.md`](gastos-registro.md)); anotar uno nuevo ([`anotar.md`](anotar.md)).
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: MK.5 (2026-12-22, SW v1050).
+- **Verificado contra**: DIA.2 (2026-12-25, SW v1088).
 
 **Dónde vive**
 
@@ -18,8 +18,9 @@
 | Lo que se pinta | `modules/dominio/gastos/dia.js` | `htmlArriba()` y `htmlAbajo()`; los llama `view.js` en vez de lo del computador |
 | Lo que se abre | `modules/ui/recibo-gasto.js` | una hoja (`#modal-dia`) para la categoría, "Otras", el mes y el recibo; las hojas pequeñas salen de `anotar-vista.js` |
 | Lo que ya se repitió | `gastos/logic.js` `repetidos()`; se avisa en Inicio ([`por-resolver.md`](por-resolver.md)) | pasarlo o decir que no: `modules/ui/pasar-a-fijos.js` ([ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md)) |
-| Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`, que devuelve `deshacer` |
-| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites y las pestañas de Gastos |
+| Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`; las dos devuelven `deshacer` |
+| Los meses | `infra/mes-bloque.js`: `htmlOpcionMes()` y `htmlMeses()` | la misma lista en Día a día, Fijos y Límites |
+| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites, el riel de las pestañas de Gastos y `.dia-tarjeta`, que usan las hojas de Límites |
 
 **Riesgos**
 
@@ -29,8 +30,11 @@
 - `irAMesDelBloque()` solo cambia el mes: quien la llame debe llamar `renderAll()`.
 - `gasto-detalle` se envuelve en el teléfono; con `data-desde="movimientos"` sigue la ficha de Movimientos.
 - `.con-mini` en un overlay trae los estilos de la hoja pequeña: sin esa clase sale sin forma.
+- `.dia-piezas` recorta sus esquinas (`overflow: clip`): una pieza no puede llevar sombra ni foco por fuera.
+- `.dia-tarjeta` lleva su etiqueta en el selector (`:is(div, ul)`) porque `.con-mini ul` le quitaba el espacio; una variante necesita dos clases.
+- `.dia-ritmo` ya no es de esta ventana: la usan Fijos y Deudas.
 - Un límite pasado usa `--fk-pz-limite-paso` (ámbar), nunca el rojo de lo vencido.
 
 **Cambios pendientes**: guardar los productos de una factura para listarlos en el recibo.
 
-**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda.
+**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda. 2026-12-25 DIA.2: el estilo nuevo, los sellos y corregir con "Deshacer".

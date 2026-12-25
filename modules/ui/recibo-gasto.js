@@ -14,8 +14,8 @@ import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
 import { NO_CAMBIA, cobroDelGasto, filasDelCobro, loQueCobroDeMas } from '../infra/cobro-textos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
-import { icon, iconoCategoria } from '../infra/icons.js';
-import { mesBloque, nombreMes, primerMesFinko } from '../infra/mes-bloque.js';
+import { icon, iconoCategoria, sello } from '../infra/icons.js';
+import { htmlMeses, htmlOpcionMes, mesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -61,33 +61,36 @@ function _mostrar(titulo, cuerpo) {
 
 // ── UNA CATEGORÍA, LAS OTRAS Y EL MES ────────────────────────────
 
+/** Su límite: la barra y cuánto queda. Si se pasó, la parte de más va en ámbar. */
 function _elLimite(categoria) {
   const limite = limiteDeLaCategoria(categoria, { presupuestos: S.presupuestos, gastos: S.gastos ?? [], ...mesBloque() });
-  if (!limite) return '';
-  const paso = limite.queda < 0;
-  const barra = montosOcultos('gast') ? '' : `<span class="dia-barra" aria-hidden="true"><i style="width:${Math.min(100, (limite.gastado / limite.limite) * 100).toFixed(1)}%"></i></span>`;
-  return `${barra}<p>${paso ? icon('alert') : ''}<span>${paso ? 'Pasas tu límite por' : 'Te quedan'} <b>${esc(plata(Math.abs(limite.queda)))}</b>${paso ? '.' : ' de tu límite.'}</span></p>`;
+  if (!limite || montosOcultos('gast')) return '';
+  const { gastado, limite: tope, queda } = limite;
+  const barra = queda < 0
+    ? `<i style="width:${((tope / gastado) * 100).toFixed(1)}%"></i><i class="dia-barra__mas"></i>`
+    : `<i style="width:${((gastado / tope) * 100).toFixed(1)}%"></i>`;
+  return `<span class="dia-barra${queda < 0 ? ' dia-barra--paso' : ''}" aria-hidden="true">${barra}</span>
+      ${queda < 0 ? `<p class="dia-resumen__paso">${icon('alert')}<span>Te pasaste ${esc(plata(-queda))}</span></p>` : `<p>Te quedan ${esc(plata(queda))} de tu límite</p>`}`;
 }
 
+/** Una hoja con su total arriba y una lista en su tarjeta. */
+const _htmlDesglose = (total, debajo, filas) => `
+    <div class="dia-resumen"><p class="dia-resumen__total" style="--n:${plata(total).length}"><b>${esc(plata(total))}</b></p>${debajo}</div>
+    <ul class="dia-tarjeta dia-lista alternan" role="list">${filas.join('')}</ul>`;
+
 function _abrirCategoria(categoria) {
-  const delMes = gastosDelDia();
-  const suyos = delMes.filter(g => (g.categoria ?? 'Otros') === categoria).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const total = totalGastos(suyos);
-  const parte = nivelActual() === 'avanzado' && !montosOcultos('gast') ? `<span>${Math.round((total / totalGastos(delMes)) * 100)} % del mes</span>` : '';
-  _mostrar(categoria, `
-    <div class="dia-resumen"><p class="dia-resumen__total"><b>${esc(plata(total))}</b>${parte}</p>${_elLimite(categoria)}</div>
-    <ul class="dia-lista alternan" role="list">${suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()))).join('')}</ul>`);
+  const suyos = gastosDelDia().filter(g => (g.categoria ?? 'Otros') === categoria).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  _mostrar(categoria, _htmlDesglose(totalGastos(suyos), _elLimite(categoria), suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()), { enHoja: true }))));
 }
 
 function _abrirOtras() {
-  const { otras = [] } = piezasDelMes(gastosDelDia()).find(p => !p.categoria) ?? {};
-  _mostrar(`Otras ${otras.length}`, `
-    <ul class="dia-lista alternan" role="list">${otras.map(o => `
+  const { otras = [], total = 0 } = piezasDelMes(gastosDelDia()).find(p => !p.categoria) ?? {};
+  _mostrar(`Otras ${otras.length}`, _htmlDesglose(total, '', otras.map(o => `
       <li><button type="button" class="dia-gasto dia-otra" data-action="dia-categoria" data-categoria="${esc(o.categoria)}">
         <span class="dia-otra__icono" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(o.categoria, S.categoriasPersonalizadas ?? []))}</span>
         <span class="dia-gasto__textos"><b>${esc(o.categoria)}</b></span>
-        <b class="dia-gasto__monto">${esc(plata(o.total))}</b>
-      </button></li>`).join('')}</ul>`);
+        <span class="dia-gasto__fin"><b class="dia-gasto__monto">${esc(plata(o.total))}</b>${icon('chevron-right')}</span>
+      </button></li>`)));
 }
 
 function _elegirMes() {
@@ -96,13 +99,9 @@ function _elegirMes() {
   const filas = [];
   for (let { anio, mes } = mesTopeGastos(); anio * 12 + mes >= desdeAnio * 12 + desdeMes; [anio, mes] = mes ? [anio, mes - 1] : [anio - 1, 11]) {
     const total = totalGastos(gastosDelDia({ anio, mes }));
-    const elegido = anio === visto.anio && mes === visto.mes;
-    filas.push(`
-      <li><button type="button" class="dia-opcion-mes" data-action="dia-ir-mes" data-anio="${anio}" data-mes="${mes}" aria-pressed="${elegido}">
-        <b>${nombreMes(mes)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${total > 0 ? esc(plata(total)) : 'Sin gastos'}</span>${elegido ? icon('check') : ''}
-      </button></li>`);
+    filas.push(htmlOpcionMes({ accion: 'dia-ir-mes', anio, mes, dato: total > 0 ? esc(plata(total)) : 'Sin gastos', elegido: anio === visto.anio && mes === visto.mes }));
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', htmlMeses(filas));
 }
 
 // ── EL RECIBO ────────────────────────────────────────────────────
@@ -123,7 +122,7 @@ function _htmlRecibo(g) {
     : basico ? '' : vista.htmlFicha('factura', `${icon('camara')}<span>Factura</span>`, { flecha: false, contorno: true, accion: d.accion });
   return `
     <section class="ano-tarjeta dia-recibo" data-parte="gast" aria-label="Gasto del día a día">
-      <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('gastos')}</span><span>Gasto del día a día</span><button type="button" class="ano-tarjeta__cambiar" data-action="recibo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
+      <div class="ano-tarjeta__cabeza">${sello('gast')}<span>Gasto del día a día</span><button type="button" class="ano-tarjeta__cambiar" data-action="recibo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
       <div class="ano-papel"><div class="ano-papel__hoja">
         <p class="ano-nombre"><span>${logoEnElNombre(marcaPorNombre(nombreDelGasto(g)))}${esc(nombreDelGasto(g))}</span></p>
         ${enMoneda && g.cobroEstimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}
@@ -162,15 +161,15 @@ const HOJAS = {
     cuerpo: `
       <div class="dia-dato"><label for="recibo-monto">Cuánto fue</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="recibo-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(g.monto))}"></span></div>
       <div class="dia-dato"><label for="recibo-nombre">Qué fue</label><input type="text" id="recibo-nombre" maxlength="80" autocomplete="off" value="${esc(nombreDelGasto(g))}"></div>`,
-    pie: vista.boton({ texto: 'Guardar', accion: 'recibo-guardar' }),
+    pie: vista.boton({ texto: 'Guardar', accion: 'recibo-guardar', icono: 'boton-listo', parte: 'gast' }),
   }),
   factura: () => ({
     titulo: 'La factura de este gasto', cuerpo: '<p class="ano-privacidad">Queda guardada en tu celular, con este gasto.</p>',
-    pie: vista.boton({ texto: 'Elegir una foto o un PDF', accion: 'recibo-archivo', datos: { fuente: 'archivo' }, principal: false }) + vista.boton({ texto: 'Tomar la foto', accion: 'recibo-archivo', datos: { fuente: 'camara' }, icono: 'camara' }),
+    pie: vista.boton({ texto: 'Elegir una foto o un PDF', accion: 'recibo-archivo', datos: { fuente: 'archivo' }, principal: false, parte: 'gast' }) + vista.boton({ texto: 'Tomar la foto', accion: 'recibo-archivo', datos: { fuente: 'camara' }, icono: 'camara', parte: 'gast' }),
   }),
   foto: () => ({
     titulo: 'Tu factura', cuerpo: '<div id="recibo-foto" aria-live="polite"><p class="ano-privacidad">Buscando tu factura.</p></div>',
-    pie: `<div class="ano-dias">${vista.boton({ texto: 'Quitar', accion: 'recibo-quitar-factura', principal: false })}${vista.boton({ texto: 'Cambiarla', accion: 'recibo-hoja', datos: { hoja: 'factura' }, principal: false })}</div>`,
+    pie: `<div class="ano-dias">${vista.boton({ texto: 'Quitar', accion: 'recibo-quitar-factura', principal: false, parte: 'gast' })}${vista.boton({ texto: 'Cambiarla', accion: 'recibo-hoja', datos: { hoja: 'factura' }, principal: false, parte: 'gast' })}</div>`,
   }),
 };
 
@@ -225,8 +224,11 @@ function _listo() {
   announce('Listo, quedó corregido.');
 }
 
-/** Un dato corregido: si se puede, el recibo queda al día; si no, la hoja dice por qué. */
-function _poner(cambios) {
+/**
+ * Un dato corregido: si se puede, el recibo queda al día; si no, la hoja dice
+ * por qué. `alListo` recibe cómo deshacerlo.
+ */
+function _poner(cambios, alListo = _listo) {
   const r = corregirGasto(_id, cambios);
   if (!r.ok) {
     _mini()?.querySelector('.pu-fallo')?.remove();
@@ -234,7 +236,7 @@ function _poner(cambios) {
     _mini()?.querySelector('.mini-hoja__cuerpo')?.scrollTo?.({ top: 0 });
     return;
   }
-  _listo();
+  alListo(r.deshacer);
 }
 
 function _ponerCampo({ campo, valor }) {
@@ -249,7 +251,23 @@ function _guardarCorregido() {
   const monto = desdeMiles(_el('recibo-monto').value);
   const nombre = _el('recibo-nombre').value.trim();
   if (!(monto > 0)) { _el('recibo-monto').focus(); announce('Escribe un valor.', 'assertive'); return; }
-  _poner({ monto, ...(nombre && nombre !== nombreDelGasto(g) ? { nota: nombre } : {}) });
+  const otroNombre = Boolean(nombre) && nombre !== nombreDelGasto(g);
+  const otroMonto = monto !== Number(g.monto);
+  if (!otroNombre && !otroMonto) { _cerrarHoja(); return; }
+  _poner({ monto, ...(otroNombre ? { nota: nombre } : {}) }, deshacer => _decirQueCambio(otroMonto, deshacer));
+}
+
+/** Cerró el recibo: qué quedó corregido, cuánto hay ahora en la cuenta y cómo volver. */
+function _decirQueCambio(otroMonto, deshacer) {
+  const g = _gasto();
+  const cuenta = (S.cuentas ?? []).find(c => c.id === g.cuentaId);
+  _cerrarHoja();
+  cerrarModal(_overlay());
+  mostrarToast({
+    titulo: `Corregiste ${nombreDelGasto(g)}`,
+    detalle: !otroMonto ? 'El valor sigue igual' : cuenta && !g.sinEfectoSaldo ? `${cuenta.nombre} queda en ${plata(cuenta.saldo)}` : `Quedó en ${plata(g.monto)}`,
+    accion: { texto: 'Deshacer', alTocar: deshacer },
+  });
 }
 
 function _ponerFactura(archivo) {
@@ -281,7 +299,7 @@ function _borrar() {
   const cuenta = (S.cuentas ?? []).find(c => c.id === r.cuentaId);
   mostrarToast({
     titulo: `Borraste ${nombreDelGasto(r.gasto)}`,
-    detalle: cuenta ? `${cuenta.nombre} vuelve a ${plata(cuenta.saldo)}.` : 'Ya no cuenta en este mes.',
+    detalle: cuenta ? `${cuenta.nombre} vuelve a ${plata(cuenta.saldo)}` : 'Ya no cuenta en este mes',
     accion: { texto: 'Deshacer', alTocar: r.deshacer },
   });
 }

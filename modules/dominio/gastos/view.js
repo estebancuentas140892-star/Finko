@@ -361,7 +361,7 @@ function _renderComparativo(delMes) {
 export function renderListaGastos() {
   const el = document.getElementById('lista-gastos');
   if (!el) return;
-  if (_enTelefono()) { _pintarDia(el, htmlAbajo(_sugerencia())); return; }
+  if (_enTelefono()) { _pintarDia(el, htmlAbajo()); return; }
   _pintado.delete(el);
 
   const { anio: _viewYear, mes: _viewMonth } = _mesVisible();
@@ -400,13 +400,6 @@ function _pintarDia(el, html) {
   el.dataset.mes = `${anio}-${mes}`;
   el.innerHTML = html;
   _pintado.set(el, html);
-}
-
-/** Lo que Finko propone en Día a día del teléfono, una sola cosa por vez. */
-function _sugerencia() {
-  const oculto = montosOcultos('gast');
-  const { anio, mes } = _mesVisible();
-  return _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
 }
 
 /**
@@ -455,8 +448,7 @@ function _renderInsightHormigas(delMes, oculto) {
   // todavía no dijo qué es, se pregunta antes de mostrar cifras.
   const { anio, mes } = _mesVisible();
   const pregunta = preguntaHormiga(S.gastos ?? [], `${anio}-${String(mes + 1).padStart(2, '0')}`, opciones);
-  // En el teléfono se pregunta en Inicio (ADR 284) y aquí se espera la respuesta.
-  if (pregunta) return _enTelefono() ? '' : htmlPreguntaHormiga(pregunta, oculto);
+  if (pregunta) return htmlPreguntaHormiga(pregunta, oculto);
   // ADR 230 D16: Gastos fantasma es un consejo; Avanzado ya sabe qué es y no
   // lo ve. La pregunta de arriba sí: es un dato que falta, no un consejo.
   if (!ve('consejos')) return '';
@@ -467,7 +459,6 @@ function _renderInsightHormigas(delMes, oculto) {
     aprendidos: opciones.aprendidos,
   });
   if (hormigas.length === 0) return '';
-  if (_enTelefono()) return _renderFantasma(hormigas, oculto);
 
   const top      = hormigas[0];
   const totalTxt = oculto ? SALDO_MASCARA_CUENTA : f(top.total);
@@ -481,46 +472,6 @@ function _renderInsightHormigas(delMes, oculto) {
         <p class="gastos-insight__title">Gastos hormiga: ${_esc(top.categoria)}</p>
         <p class="gastos-insight__desc">${top.cantidad} compras pequeñas suman <strong>${totalTxt}</strong> este mes. Pequeñas, pero se acumulan.</p>
       </div>
-    </div>`;
-}
-
-/** Las categorías que caben en "cafés y antojos" (la frase del tablero). */
-const _ANTOJOS = new Set(['Café', 'Antojos', 'Gastos hormiga']);
-
-/**
- * Gastos fantasma (GAS.8c, ADR 182 D3): la sugerencia girasol con Tino que,
- * en el teléfono, reemplaza el aviso de gastos hormiga. Suma todas las
- * compras pequeñas que se repiten en el mes ("9 cafés y antojos pequeños ya suman
- * $86.500 este mes"); "Ver cuáles" abre la hoja de Análisis y la equis la
- * descarta en ese mes (`S.config.fantasmaDescartado`).
- *
- * @param {{ categoria: string, cantidad: number, total: number }[]} hormigas
- * @param {boolean} oculto
- * @returns {string}
- */
-function _renderFantasma(hormigas, oculto) {
-  const { anio, mes } = _mesVisible();
-  const clave = `${anio}-${String(mes + 1).padStart(2, '0')}`;
-  if (S.config?.fantasmaDescartado === clave) return '';
-  const n = hormigas.reduce((acc, h) => acc + (Number(h.cantidad) || 0), 0);
-  const total = hormigas.reduce((acc, h) => acc + (Number(h.total) || 0), 0);
-  const antojos = hormigas.every(h => _ANTOJOS.has(h.categoria));
-  const que = antojos
-    ? (n === 1 ? 'antojo pequeño' : 'cafés y antojos pequeños')
-    : (n === 1 ? 'gasto pequeño' : 'gastos pequeños');
-  const hoyDate = new Date();
-  const cuando = anio === hoyDate.getFullYear() && mes === hoyDate.getMonth() ? 'este mes' : `en ${MONTHS[mes].toLowerCase()}`;
-  const suma = oculto ? SALDO_MASCARA_CUENTA : f(total);
-  return `
-    <div class="sugerencia gastos-fantasma" role="note" aria-labelledby="gastos-fantasma-t">
-      ${htmlTinoSol('fantasma', { tamano: 58, clase: 'sugerencia__tino' })}
-      <div class="sugerencia__textos">
-        <p class="sugerencia__titulo" id="gastos-fantasma-t">Gastos fantasma</p>
-        <p class="sugerencia__texto">${n} ${que} ${n === 1 ? 'ya suma' : 'ya suman'} ${suma} ${cuando}.</p>
-        <button type="button" class="sugerencia__enlace" data-action="analisis-hoja" data-hoja="hormiga" aria-haspopup="dialog">Ver cuáles</button>
-      </div>
-      <button type="button" class="sugerencia__cerrar" data-action="gastos-fantasma-descartar" data-mes="${clave}"
-              aria-label="Descartar Gastos fantasma">${icon('x')}</button>
     </div>`;
 }
 

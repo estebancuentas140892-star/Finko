@@ -299,8 +299,10 @@
   --fk-parte-gast: linear-gradient(150deg, #8a4b0b, #693700);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
   --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
-  --fk-dia-suave: #33220f;     /* las demás juntas, y lo que falta de una barra */
-  --fk-dia-contorno: #a5662a;  /* las piezas que faltan */
+  --fk-dia-otras: linear-gradient(155deg, #3d2a1a, #312114);     /* las demás juntas y las que faltan */
+  --fk-dia-icono: linear-gradient(150deg, #fbb366, #e98a28);     /* el cuadro de la que más lleva, y su barra */
+  --fk-dia-trazo: #ffd3ae;     /* el dibujo de una categoría */
+  --fk-dia-riel: #6e3e14;      /* lo que falta de una barra */
   --fk-dia-raya: #2c3633;
   --fk-parte-fijos: linear-gradient(150deg, #0a7894, #035a70);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
@@ -403,6 +405,7 @@
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-tinta: #ffffff;
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  --fk-portada-riel: rgba(0, 0, 0, 0.18);   /* las pestañas de Gastos */
   --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */
   --fk-barra-2: #143c35;
   --fk-barra-3: #0e2c26;

@@ -20,6 +20,7 @@
 
 /** @type {number|null} */
 import { S } from '../core/state.js';
+import { icon } from './icons.js';
 
 let _anio = null;
 /** @type {number|null} */
@@ -216,6 +217,15 @@ export function primerMesFinko(state = S, hoyDate = new Date()) {
 export function nombreMes(mes) {
   return MESES[mes] ?? '';
 }
+
+/** Un mes de "¿Qué mes quieres ver?": su nombre, su dato (HTML) y su casilla. */
+export const htmlOpcionMes = ({ accion, anio, mes, dato, elegido }) => `
+      <li><button type="button" class="dia-opcion-mes" data-action="${accion}" data-anio="${anio}" data-mes="${mes}" aria-pressed="${elegido}">
+        <span class="dia-opcion-mes__textos"><b>${nombreMes(mes)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${dato}</span></span><span class="dia-opcion-mes__marca casilla casilla--derecha" aria-hidden="true">${icon('check')}</span>
+      </button></li>`;
+
+/** @param {string[]} opciones Lo que devuelve `htmlOpcionMes`. */
+export const htmlMeses = opciones => `<ul class="dia-meses juntas casillas" role="list">${opciones.join('')}</ul>`;
 
 export function esMesActualBloque() {
   const hoyDate = new Date();

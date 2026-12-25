@@ -9,13 +9,13 @@ import { S } from '../../core/state.js';
 import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { bancoAvatar } from '../../infra/bancos.js';
 import { marcaPorNombre } from '../../infra/fila-pago.js';
-import { icon, iconoCategoria } from '../../infra/icons.js';
+import { icon, iconoCategoria, sello } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../infra/render.js';
-import { esc, f, formateadorFecha, hoy, juntasSegun, parteEnPorciento } from '../../infra/utils.js';
+import { esc, f, formateadorFecha, hoy, parteEnPorciento } from '../../infra/utils.js';
 import { acomodo, limiteDeLaCategoria, piezasDelMes, rangoDeLaSemana, ritmoDelMes, semanasDelDia } from './dia-datos.js';
 import { esDelDiaADia, gastosMes, totalGastos } from './logic.js';
 
@@ -58,35 +58,46 @@ const _prefijo = () => { const { anio, mes } = mesBloque(); return `${anio}-${St
 // ── EN QUÉ SE VA ─────────────────────────────────────────────────
 
 const _palabraLarga = texto => Math.max(...texto.split(/\s+/).map(t => t.length));
-const _PASO = `<span class="dia-pieza__paso">${icon('alert')}Pasó su límite</span>`;
+/** Desde cuántas letras una cifra ya no cabe en media pantalla. */
+const CIFRA_LARGA = 13;
 
-/** Lo que dice la pieza más grande debajo de su cifra. */
-function _pieDeLaGrande(p, limite, nivel) {
-  if (limite && limite.queda < 0) return _PASO;
+const _icono = p => (p.categoria ? iconoCategoria(iconoDeCategoriaGasto(p.categoria, S.categoriasPersonalizadas ?? [])) : icon('mas'));
+
+/** Debajo de la cifra más grande: que es donde más se va o, desde Intermedio, cuánto queda de su límite. */
+function _pieDeLaGrande(limite, nivel) {
   if (nivel === 'principiante') return '<span>Es donde más se te va</span>';
-  if (nivel === 'intermedio' && limite) return `<span>Quedan ${esc(plata(limite.queda))} de tu límite</span>`;
-  return `<span>${cuantosGastos(p.cuantos)}</span>`;
+  if (!limite) return '';
+  return `<span>Quedan ${esc(plata(limite.queda))} de tu límite</span><span class="dia-barra" aria-hidden="true"><i style="width:${Math.min(100, (limite.gastado / limite.limite) * 100).toFixed(1)}%"></i></span>`;
 }
 
-function _pieza(p, i, { nivel, oculto, grande, sola }) {
+/**
+ * Una pieza. `forma`: `sola` (la única categoría), `grande` (la que más
+ * lleva), `par` (la que casi empata con ella), `linea` (a lo ancho y baja) o
+ * `''` (de a dos en un renglón).
+ */
+function _pieza(p, i, { nivel, oculto, forma }) {
   const nombre = p.categoria ?? `Otras ${p.otras.length}`;
   const monto = plata(p.total);
-  const limite = p.categoria ? limiteDeLaCategoria(p.categoria, { presupuestos: S.presupuestos, gastos: S.gastos ?? [], ...mesBloque() }) : null;
+  const limite = p.categoria && !oculto ? limiteDeLaCategoria(p.categoria, { presupuestos: S.presupuestos, gastos: S.gastos ?? [], ...mesBloque() }) : null;
   const paso = Boolean(limite && limite.queda < 0);
-  const pct = nivel === 'avanzado' && !oculto && !sola ? `<span class="dia-pieza__pct">${parteEnPorciento(p.pct, p.total, ' ')}</span>` : '';
-  const larga = _palabraLarga(nombre);
-  const pie = sola
-    ? '<span>Por ahora, todo está aquí. Con más gastos verás cómo se reparte.</span>'
-    : grande ? _pieDeLaGrande(p, limite, nivel) : paso ? _PASO : '';
+  const pct = nivel === 'avanzado' && !oculto && forma !== 'sola' ? `<span class="dia-pieza__pct">${parteEnPorciento(p.pct, p.total, ' ')}</span>` : '';
+  const fuerte = ['sola', 'grande', 'par'].includes(forma);
+  const icono = `<span class="${fuerte ? 'parte-icono' : 'dia-pieza__icono'}" aria-hidden="true">${_icono(p)}</span>`;
+  const titulo = `<span class="dia-pieza__nombre">${esc(nombre)}</span>`;
+  const cifra = _cifra(monto, 'dia-pieza__monto');
+  const dentro = {
+    sola: `<span class="dia-pieza__arriba">${icono}${titulo}</span><span class="dia-pieza__abajo"><span>Por ahora, todo está aquí. Con más gastos verás cómo se reparte.</span></span>`,
+    grande: `<span class="dia-pieza__arriba">${icono}${titulo}${pct}</span><span class="dia-pieza__abajo">${cifra}${paso ? '' : _pieDeLaGrande(limite, nivel)}</span>`,
+    par: `<span class="dia-pieza__arriba">${icono}${pct}</span><span class="dia-pieza__abajo">${titulo}${cifra}</span>`,
+    linea: `<span class="dia-pieza__arriba">${icono}${titulo}</span><span class="dia-pieza__fin">${pct}${cifra}</span>`,
+    '': `<span class="dia-pieza__arriba">${icono}${pct}</span>${titulo}${cifra}`,
+  }[forma];
+  const sePaso = paso ? `<span class="dia-pieza__paso">${icon('alert')}<span>Te pasaste <b>${esc(plata(-limite.queda))}</b></span></span>` : '';
   return `
-      <button type="button" class="dia-pieza${grande ? ' dia-pieza--grande' : ''}${p.categoria ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--p:${larga};--m:${monto.length};--i:${i}"
+      <button type="button" class="dia-pieza${forma ? ` dia-pieza--${forma}` : ''}${fuerte ? ' dia-pieza--fuerte' : ''}${p.categoria || oculto ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--i:${i}"
               data-action="${p.categoria ? 'dia-categoria' : 'dia-otras'}"${p.categoria ? ` data-categoria="${esc(p.categoria)}"` : ''} aria-haspopup="dialog"
-              aria-label="${esc(`${nombre}, ${oculto ? 'monto oculto' : monto}${pct ? `, ${p.pct > 0 ? p.pct : 'menos del 1'} por ciento` : ''}${paso ? ', pasó su límite' : ''}. Ver sus gastos`)}">
-        <span class="dia-pieza__arriba">
-          ${grande && !oculto ? `<span class="parte-icono" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(p.categoria, S.categoriasPersonalizadas ?? []))}</span>` : ''}
-          <span class="dia-pieza__nombre"><span>${esc(nombre)}</span>${pct}</span>
-        </span>
-        <span class="dia-pieza__abajo">${sola ? '' : _cifra(monto, 'dia-pieza__monto')}${pie}</span>
+              aria-label="${esc(`${nombre}, ${oculto ? 'monto oculto' : monto}${pct ? `, ${p.pct > 0 ? p.pct : 'menos del 1'} por ciento` : ''}${paso ? `, te pasaste ${plata(-limite.queda)}` : ''}. Ver sus gastos`)}">
+        ${dentro}${sePaso}
       </button>`;
 }
 
@@ -94,17 +105,18 @@ function _enQueSeVa(delMes, nivel) {
   const piezas = piezasDelMes(delMes);
   if (!piezas.length) return '';
   const oculto = montosOcultos('gast');
-  // Con el ojo cerrado, el tamaño también se calla: todas iguales.
-  const { forma, izquierda, ancho } = oculto ? { forma: piezas.length > 1 ? 'iguales' : 'una', izquierda: 0, ancho: 1 } : acomodo(piezas);
-  const html = piezas.map((p, i) => _pieza(p, i, { nivel, oculto, grande: !oculto && i < izquierda, sola: forma === 'una' }));
-  const dentro = forma === 'lado'
-    ? `<div class="dia-columna">${html.slice(0, izquierda).join('')}</div><div class="dia-columna">${html.slice(izquierda).join('')}</div>`
-    : forma === 'arriba'
-      ? `<div class="dia-columna">${html[0]}</div><div class="dia-fila-piezas">${html.slice(1).join('')}</div>`
-      : html.join('');
+  const { grandes, filas } = acomodo(piezas);
+  // Con el ojo cerrado, el tamaño y el orden de lado también se callan: todas iguales.
+  const enLinea = oculto || piezas.slice(grandes).some(p => plata(p.total).length >= CIFRA_LARGA);
+  const formaDe = (i, fila) => (oculto ? 'linea'
+    : piezas.length === 1 ? 'sola'
+      : i < grandes ? (grandes === 2 ? 'par' : 'grande')
+        : enLinea || fila.length === 1 ? 'linea' : '');
+  const renglones = oculto ? piezas.map((_, i) => [i]) : filas;
   return `
     <div class="dia-titulo"><h2 id="dia-en-que">En qué se va</h2><a class="dia-enlace" href="#analisis">Análisis${icon('chevron-right')}</a></div>
-    <div class="dia-piezas dia-piezas--${forma}" style="--ancho:${(ancho * 100).toFixed(1)}%" role="group" aria-label="En qué se va: una pieza más grande te llevó más dinero">${dentro}
+    <div class="dia-piezas" role="group" aria-label="En qué se va: una pieza más grande te llevó más dinero">${renglones.map(fila => `
+    <div class="dia-fila">${fila.map(i => _pieza(piezas[i], i, { nivel, oculto, forma: formaDe(i, fila) })).join('')}</div>`).join('')}
     </div>`;
 }
 
@@ -113,13 +125,13 @@ function _ritmo(delMes) {
   const { anio, mes } = mesBloque();
   const r = ritmoDelMes(delMes, { anio, mes, hoyISO: hoy() });
   return `
-    <div class="dia-ritmo ${juntasSegun(plata(r.promedio), r.estimado === null ? '' : plata(r.estimado))}">
+    <div class="dia-tarjeta dia-media">
       <p><b>Promedio diario</b>${_cifra(plata(r.promedio), 'dia-ritmo__monto')}<span>En ${r.dias === 1 ? 'un día' : `${r.dias} días`} de ${nombreMes(mes).toLowerCase()}</span></p>
       ${r.estimado === null ? '' : `<p><span class="dia-ritmo__frase"><b>Es un estimado.</b> Si sigues gastando igual, llegarías a</span>${_cifra(plata(r.estimado), 'dia-ritmo__monto')}</p>`}
     </div>`;
 }
 
-const _CONTORNOS = `<div class="dia-piezas dia-piezas--lado dia-piezas--vacias" style="--ancho:46%" aria-hidden="true"><div class="dia-columna"><i></i></div><div class="dia-columna"><i></i><i></i><i></i></div></div>`;
+const _CONTORNOS = `<div class="dia-piezas dia-piezas--vacias" aria-hidden="true">${[[1], [137, 135], [104, 167]].map(fila => `<div class="dia-fila">${fila.map(n => `<i style="--parte-de:${n}"></i>`).join('')}</div>`).join('')}</div>`;
 
 function _sinGastos() {
   const { mes } = mesBloque();
@@ -130,7 +142,7 @@ function _sinGastos() {
     : [nunca ? 'Anota lo que gastas y aquí verás en qué se te va. Cada pieza crece con lo que le pones.' : `Cuando anotes algo en ${actual}, aquí verás en qué se te va.`, 'registrar-segun-seccion', 'Anotar un gasto'];
   return `${_CONTORNOS}
     <p class="dia-vacio">${frase}</p>
-    <button type="button" class="ini-boton ini-boton--dinero dia-vacio__boton" data-action="${accion}">${boton}</button>`;
+    <button type="button" class="ini-boton ini-boton--parte dia-vacio__boton" data-parte="gast" data-action="${accion}">${icon(accion === 'registrar-segun-seccion' ? 'boton-agrega' : 'boton-ir')}<span>${boton}</span></button>`;
 }
 
 /** Lo de arriba: la cifra, las piezas y, en Avanzado, el ritmo. */
@@ -143,14 +155,18 @@ export function htmlArriba() {
 
 // ── DÍA POR DÍA ──────────────────────────────────────────────────
 
-/** El logo de la empresa, con el banco de donde salió en la esquina; sin empresa, el banco, la tarjeta o la categoría. */
-export function logoDelGasto(g) {
+/**
+ * En qué fue y, en la esquina, con qué se pagó: el logo de la empresa si Finko
+ * la conoce (ADR 281) o el dibujo de su categoría. `conQue`: solo con qué se
+ * pagó, para una lista que ya es de una categoría.
+ */
+export function logoDelGasto(g, conQue = false) {
   const c = (S.cuentas ?? []).find(x => x.id === g.cuentaId);
+  const banco = c ? bancoAvatar(c.banco, c.icono) : g.consumoTC ? `<span class="dia-logo__tarjeta">${icon('deudas')}</span>` : '';
   const marca = marcaPorNombre(nombreDelGasto(g));
-  if (marca) return `<span class="dia-logo dia-logo--marca" aria-hidden="true">${tejaMarca(marca)}${c ? bancoAvatar(c.banco, c.icono) : ''}</span>`;
-  if (c) return `<span class="dia-logo" aria-hidden="true">${bancoAvatar(c.banco, c.icono)}</span>`;
-  const dibujo = g.consumoTC ? icon('deudas') : iconoCategoria(iconoDeCategoriaGasto(g.categoria ?? 'Otros', S.categoriasPersonalizadas ?? []));
-  return `<span class="dia-logo ano-logo" aria-hidden="true">${dibujo}</span>`;
+  if (conQue && banco && !marca) return `<span class="dia-logo dia-logo--solo" aria-hidden="true">${banco}</span>`;
+  const dibujo = marca ? tejaMarca(marca) : `<span class="dia-logo__de">${iconoCategoria(iconoDeCategoriaGasto(g.categoria ?? 'Otros', S.categoriasPersonalizadas ?? []))}</span>`;
+  return `<span class="dia-logo" aria-hidden="true">${dibujo}${banco}</span>`;
 }
 
 /** Cómo se llama un gasto: lo que la persona escribió, el negocio o su categoría. */
@@ -160,68 +176,65 @@ export const nombreDelGasto = g => [g.descripcion, g.nota, g.compra?.negocio].ma
 export const origenDelGasto = g => (g.consumoTC ? TARJETA_PREFIJO + g.compromisoId : g.cuentaId ?? '');
 
 /**
- * La fila de un gasto. `sub`: lo que va debajo del nombre. `--p` es la palabra
- * más larga: el monto baja de renglón antes que partirla (un enlace sí se parte).
+ * La fila de un gasto. `sub`: lo que va debajo del nombre. `enHoja`: en la hoja
+ * de una categoría, con su flecha y con qué se pagó. `--p` es la palabra más
+ * larga: el monto baja de renglón antes que partirla (un enlace sí se parte).
  */
-export function htmlFilaGasto(g, sub) {
+export function htmlFilaGasto(g, sub, { enHoja = false } = {}) {
   const nombre = nombreDelGasto(g);
-  const larga = Math.min(16, _palabraLarga(nombre));
+  const larga = Math.max(Math.min(16, _palabraLarga(nombre)), _palabraLarga(sub || ''));
   return `
         <li><button type="button" class="dia-gasto" data-action="gasto-detalle" data-id="${esc(g.id)}" aria-haspopup="dialog">
-          ${logoDelGasto(g)}
+          ${logoDelGasto(g, enHoja)}
           <span class="dia-gasto__textos" style="--p:${larga}"><b>${esc(nombre)}</b>${sub && sub !== nombre ? `<span>${esc(sub)}</span>` : ''}</span>
-          <b class="dia-gasto__monto">${esc(plata(g.monto))}</b>
+          <span class="dia-gasto__fin"><b class="dia-gasto__monto">${esc(plata(g.monto))}</b>${enHoja ? icon('chevron-right') : ''}</span>
         </button></li>`;
 }
 
 const _diaDe = iso => new Date(`${iso}T12:00:00`);
-const _semanaDe = (iso, largo) => formateadorFecha('es-CO', { weekday: largo }).format(_diaDe(iso)).replace('.', '');
 
+/** "Hoy martes 22", "Ayer lunes 21" o "Sábado 19": lo primero, en el color de Gastos. */
 function _nombreDelDia(iso) {
   const dias = Math.round((_diaDe(hoy()) - _diaDe(iso)) / 86_400_000);
-  if (dias === 0) return 'Hoy';
-  if (dias === 1) return 'Ayer';
-  const t = _semanaDe(iso, 'long');
-  return t[0].toUpperCase() + t.slice(1);
+  const semana = formateadorFecha('es-CO', { weekday: 'long' }).format(_diaDe(iso));
+  const n = Number(iso.slice(8));
+  if (dias === 0) return ['Hoy', `${semana} ${n}`];
+  if (dias === 1) return ['Ayer', `${semana} ${n}`];
+  return [semana[0].toUpperCase() + semana.slice(1), `${n}`];
 }
 
 function _dia({ fecha, items, total }, nivel) {
   const corto = items.length > FILAS_POR_DIA + 1 && !_diasAbiertos.has(fecha);
   const filas = corto ? items.slice(0, FILAS_POR_DIA) : items;
-  const nombre = _nombreDelDia(fecha);
+  const [dia, resto] = _nombreDelDia(fecha);
   return `
-      <section class="dia-dia" aria-label="${nombre} ${Number(fecha.slice(8))}">
-        <span class="dia-hoja${nombre === 'Hoy' ? ' dia-hoja--hoy' : ''}" aria-hidden="true">${Number(fecha.slice(8))}<span>${_semanaDe(fecha, 'short')}</span></span>
-        <div class="dia-dia__cuerpo">
-          <h3>${nombre}${items.length > 1 ? `<span>${esc(plata(total))}</span>` : ''}</h3>
-          ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos.</p>'}
-          ${corto ? `<button type="button" class="dia-enlace dia-enlace--mas" data-action="gastos-dia-mas" data-fecha="${fecha}">Ver ${items.length - FILAS_POR_DIA} más${icon('chevron-down')}</button>` : ''}
-        </div>
+      <section class="dia-dia" aria-label="${dia} ${resto}">
+        <h3><span><b>${dia}</b> ${resto}</span>${items.length > 1 ? `<span class="dia-dia__total">${esc(plata(total))}</span>` : ''}</h3>
+        ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos</p>'}
+        ${corto ? `<button type="button" class="dia-enlace dia-enlace--mas" data-action="gastos-dia-mas" data-fecha="${fecha}">Ver ${items.length - FILAS_POR_DIA} más${icon('chevron-down')}</button>` : ''}
       </section>`;
 }
 
-const _dias = (semana, nivel) => `<div class="dia-dias alternan">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
+const _dias = (semana, nivel, clase = 'dia-tarjeta ') => `<div class="${clase}dia-dias">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
 
 function _semana(s, { nivel, delMes, oculto }) {
   const abierta = _semanasAbiertas.has(s.clave);
-  const parte = delMes > 0 ? s.total / delMes : 0;
   return `
       <li>
-        <button type="button" class="dia-semana" style="--llega:${oculto ? 0 : (parte * 100).toFixed(1)}%" data-action="gastos-semana" data-semana="${s.clave}" aria-expanded="${abierta}">
-          <span class="dia-semana__textos"><b>${rangoDeLaSemana(s)}</b><span>${cuantosGastos(s.cantidad)}${nivel === 'avanzado' && !oculto ? `, ${Math.round(parte * 100)} % del mes` : ''}</span></span>
-          <b class="dia-semana__total">${esc(plata(s.total))}</b>${icon('chevron-down')}
+        <button type="button" class="dia-semana" data-action="gastos-semana" data-semana="${s.clave}" aria-expanded="${abierta}">
+          <span class="dia-semana__textos"><b>${rangoDeLaSemana(s)}</b><span>${cuantosGastos(s.cantidad)}</span>${nivel === 'avanzado' && !oculto && delMes > 0 ? `<span>${parteEnPorciento(Math.round((s.total / delMes) * 100), s.total, ' ')} del mes</span>` : ''}</span>
+          <span class="dia-semana__fin"><b class="dia-semana__total">${esc(plata(s.total))}</b>${icon('chevron-down')}</span>
         </button>
-        ${abierta ? _dias(s, nivel) : ''}
+        ${abierta ? _dias(s, nivel, '') : ''}
       </li>`;
 }
 
 const _tituloSemana = (texto, total) => `<div class="dia-titulo"><h2>${texto}</h2>${total > 0 ? `<b>${esc(plata(total))}</b>` : ''}</div>`;
 
-/**
- * Lo de abajo: esta semana, las anteriores y la salida a Movimientos.
- * @param {string} sugerencia Lo que Finko propone, si hay algo (HTML).
- */
-export function htmlAbajo(sugerencia = '') {
+const _VER_TODO = `<li><button type="button" class="dia-semana dia-semana--todo" data-action="gastos-ver-historial">${sello('movimientos')}<span class="dia-semana__textos"><b>Ver todo en Movimientos</b></span>${icon('chevron-right')}</button></li>`;
+
+/** Lo de abajo: esta semana, las anteriores y la salida a Movimientos. */
+export function htmlAbajo() {
   const delMes = gastosDelDia();
   if (!delMes.length) return '';
   const nivel = nivelActual();
@@ -229,9 +242,8 @@ export function htmlAbajo(sugerencia = '') {
   const total = totalGastos(delMes);
   const oculto = montosOcultos('gast');
   return `
-    ${_tituloSemana(s.titulo, s.abierta.cantidad > 1 ? s.abierta.total : 0)}${_dias(s.abierta, nivel)}
-    ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.cantidad > 1 ? x.total : 0) + _dias(x, nivel)).join('')}
-    ${sugerencia}
-    ${s.plegadas.length ? `${_tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0)}<ul class="dia-semanas juntas" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}</ul>` : ''}
-    <button type="button" class="dia-enlace dia-enlace--fin" data-action="gastos-ver-historial">Ver todo en Movimientos</button>`;
+    ${_tituloSemana(s.titulo, s.abierta.total)}${_dias(s.abierta, nivel)}
+    ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.total) + _dias(x, nivel)).join('')}
+    ${s.plegadas.length ? _tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0) : ''}
+    <ul class="dia-tarjeta dia-semanas${s.plegadas.length ? '' : ' dia-semanas--sola'}" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}${_VER_TODO}</ul>`;
 }

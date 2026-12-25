@@ -23,7 +23,7 @@ beforeEach(() => {
 
 describe('corregirGasto', () => {
   it('cambiar el valor mueve solo la diferencia y conserva lo demás', () => {
-    expect(corregirGasto('g1', { monto: 30_000 })).toEqual({ ok: true });
+    expect(corregirGasto('g1', { monto: 30_000 }).ok).toBe(true);
     expect(saldo('a')).toBe(90_000);
     expect(gasto()).toMatchObject({ monto: 30_000, nota: 'Almuerzo', categoria: 'Restaurantes', fecha: '2026-12-20', compra: { hora: '12:30' } });
   });
@@ -65,6 +65,27 @@ describe('corregirGasto', () => {
 
   it('un gasto que ya no está', () => {
     expect(corregirGasto('no', { monto: 1 }).ok).toBe(false);
+  });
+
+  it('deshacer deja el mismo gasto y los mismos saldos, también si cambió de cuenta o pasó a la tarjeta', () => {
+    const antes = JSON.parse(JSON.stringify(gasto()));
+    const saldos = () => [saldo('a'), saldo('b'), S.compromisos[0].saldoTotal];
+    const eran = saldos();
+    corregirGasto('g1', { monto: 30_000, nota: 'Cena' }).deshacer();
+    expect([gasto(), saldos()]).toEqual([antes, eran]);
+    corregirGasto('g1', { monto: 4_000, cuentaId: 'b' }).deshacer();
+    expect([gasto(), saldos()]).toEqual([antes, eran]);
+    corregirGasto('g1', { cuentaId: 'tc:v', cuotas: 3 }).deshacer();
+    expect([gasto(), saldos()]).toEqual([antes, eran]);
+  });
+
+  it('deshacer un gasto que ya se borró no lo revive ni mueve dinero', () => {
+    const { deshacer } = corregirGasto('g1', { monto: 30_000 });
+    borrarGasto('g1');
+    const era = saldo('a');
+    deshacer();
+    expect(gasto()).toBeUndefined();
+    expect(saldo('a')).toBe(era);
   });
 });
 

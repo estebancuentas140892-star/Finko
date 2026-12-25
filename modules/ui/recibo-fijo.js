@@ -16,7 +16,7 @@ import { aumentoDelArriendo, mesDelContrato, seCumple } from '../infra/arriendo.
 import { NO_CAMBIA, cobroDelFijo, cobroDelGasto, fijoEnMoneda, fijoEnPesos, filasDelCobro, loQueCobroDeMas, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
-import { nombreMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
+import { htmlMeses, htmlOpcionMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra } from '../infra/nivel.js';
@@ -507,13 +507,9 @@ function _elegirMes() {
   const filas = [];
   for (let p = mesMas(hoy().slice(0, 7), 1); p >= desde; p = mesMas(p, -1)) {
     const [anio, mes] = p.split('-').map(Number);
-    const elegido = p === visto;
-    filas.push(`
-      <li><button type="button" class="dia-opcion-mes" data-action="fijo-ir-mes" data-anio="${anio}" data-mes="${mes - 1}" aria-pressed="${elegido}">
-        <b>${nombreMes(mes - 1)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${resumenDelMes(p)}</span>${elegido ? icon('check') : ''}
-      </button></li>`);
+    filas.push(htmlOpcionMes({ accion: 'fijo-ir-mes', anio, mes: mes - 1, dato: resumenDelMes(p), elegido: p === visto }));
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', htmlMeses(filas));
 }
 
 function _irAlMes({ anio, mes }) {

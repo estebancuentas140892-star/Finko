@@ -275,7 +275,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
 | 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
 | 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
-| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar) |
+| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar; el acomodo, la semana y las frases, en el 310) |
 | 277 | [Fijos: cuánto falta este mes, y pagar contándolo](277-fijos-se-pagan-contandolo.md) | Vigente (en el teléfono sustituye el resumen, las filas y la ficha de Fijos del 182 y el 183; amplía el 275) |
 | 278 | [Una factura con varios servicios se reparte o se guarda como un solo pago](278-una-factura-con-varios-servicios.md) | Vigente (amplía el 275 y el 277) |
 | 279 | [Un gasto pasa a Fijos, o un fijo a Día a día, sin mover el dinero](279-fijo-o-del-dia-a-dia.md) | Vigente (amplía el 276 y el 277) |
@@ -308,3 +308,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 307 | [La barra de abajo, con íconos de metal y una moneda](307-la-barra-con-la-moneda-dorada.md) | Vigente (sustituye cómo se ve la barra del 305) |
 | 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
 | 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |
+| 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3) |

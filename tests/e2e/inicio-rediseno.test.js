@@ -239,7 +239,7 @@ test.describe('la figura de la portada (ADR 308)', () => {
 
   test('el fondo que está en un CDT cuenta en el total, dice hasta cuándo y deja cambiar la respuesta (ADR 270 D9)', async ({ page }) => {
     // Con su versión: sin ella, la migración de los datos viejos quita la respuesta del fondo.
-    await ver(page, 'intermedio', { _version: 61, cuentas: [banco('a', 'Nequi', 9_000_000)], ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_000_000, acceso: 'fecha', accesoHasta: '2099-03-15' }, aportes: [] } });
+    await ver(page, 'intermedio', { _version: 61, config: { ultimaVersionVista: 9999 }, cuentas: [banco('a', 'Nequi', 9_000_000)], ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_000_000, acceso: 'fecha', accesoHasta: '2099-03-15' }, aportes: [] } });
     await expect(page.locator('#saldo-total')).toHaveText('$9.000.000');
     const fondo = page.locator('#saldo-partes .ini-parte--fondo');
     await expect(fondo).toContainText('En un CDT hasta el 15 de marzo de 2099');
@@ -463,7 +463,9 @@ test.describe('INI.2f - "Estás al día" (ADR 284 D4)', () => {
       await abrir(page, alDia());
       await page.addStyleTag({ content: `html { font-size: ${letra}px; }` });
       await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Estás al día');
-      await expect(cosa(page)).toHaveCount(0);
+      // Nada por resolver: si algo sale, es un consejo.
+      await expect(ficha(page, 'urgente')).toHaveCount(0);
+      await expect(ficha(page, 'pendientes')).toHaveCount(0);
       const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(sobra).toBe(0);
     });

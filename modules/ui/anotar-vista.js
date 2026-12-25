@@ -71,8 +71,9 @@ export function htmlFicha(hoja, contenido, { nombre = '', flecha = true, contorn
 }
 
 /** Un botón del pie. */
-export const boton = ({ texto, accion, datos = {}, icono = '', principal = true, id = '' }) =>
-  `<button type="button" class="ini-boton${principal ? ' ini-boton--dinero' : ' ano-boton-suave'}" data-action="${accion}"${id ? ` id="${id}"` : ''}${Object.entries(datos).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${icono ? icon(icono) : ''}<span>${esc(texto)}</span></button>`;
+/** `parte`: el botón lleva el color de ese apartado (ADR 309 D8); sin ella, el verde de Finko. */
+export const boton = ({ texto, accion, datos = {}, icono = '', principal = true, id = '', parte = '' }) =>
+  `<button type="button" class="ini-boton${parte ? (principal ? ' ini-boton--parte' : ' ini-boton--tono') : principal ? ' ini-boton--dinero' : ' ano-boton-suave'}"${parte ? ` data-parte="${parte}"` : ''} data-action="${accion}"${id ? ` id="${id}"` : ''}${Object.entries(datos).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${icono ? icon(icono) : ''}<span>${esc(texto)}</span></button>`;
 
 export const enlace = ({ texto, accion, datos = {}, extra = '' }) =>
   `<button type="button" class="ano-enlace" data-action="${accion}"${Object.entries(datos).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${extra}>${esc(texto)}</button>`;

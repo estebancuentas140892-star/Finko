@@ -29,7 +29,7 @@
   .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
 
   /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
-  body:not(.kid):has(#sec-dash.active) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  body:not(.kid):has(:is(#sec-dash, #sec-gast, #sec-compromisos, #sec-presupuesto).active) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
 
   /* ── UNA COSA ─────────────────────────────────────────────── */
   /* Con fecha son dos piezas: la franja que dice cuándo y, pegada, la tarjeta. */
@@ -106,11 +106,13 @@
   .res-monto small { font-family: var(--fk-font-sans); font-size: 0.875rem; font-weight: var(--fk-font-regular); letter-spacing: 0; }
   .res-botones { display: flex; flex: 1 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
   /* Del color de su apartado: lleno el que resuelve, con su ícono, y en su tono suave los demás. */
-  .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 18px; background: var(--tono); box-shadow: inset 0 0 0 1.5px var(--tono-borde); color: var(--tono-tinta); font-size: 0.9375rem; font-weight: var(--fk-font-bold); text-decoration: none; }
-  .res-boton > .icon { --fk-icon-size: 20px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+  .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 18px; font-size: 0.9375rem; font-weight: var(--fk-font-bold); text-decoration: none; }
+  :is(.res-boton, .ini-boton--tono).ini-boton { background: var(--tono); box-shadow: inset 0 0 0 1.5px var(--tono-borde); color: var(--tono-tinta); }
+  :is(.res-boton, .ini-boton--parte) > .icon { --fk-icon-size: 20px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+  .ini-boton--parte.ini-boton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; font-size: 1.125rem; }
   .res-pie .res-boton--principal.ini-boton { min-height: 50px; padding-inline: min(26px, 5.5vw); }
   .res-boton--texto.ini-boton { padding-inline: 6px; background: none; box-shadow: none; color: var(--fk-text-primary); }
-  .res-boton--principal.ini-boton { background: var(--sello); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
+  :is(.res-boton--principal, .ini-boton--parte).ini-boton { background: var(--sello); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
   .res-al-dia { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px 0 6px; }
   .ini-hecho { --fk-icon-size: 21px; display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 13px 5px 13px 5px; background: var(--fk-pz-bien-teja); color: var(--fk-portada-tinta); }
   /* El arriendo (ADR 297): lo escrito pasa lo que permite la ley. */

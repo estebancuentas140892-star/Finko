@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): DIA.2, Día a día con el estilo nuevo · 2026-12-25
+
+SW v1088. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
+
+- Las categorías forman una sola figura: la que más lleva, a lo ancho y con cuánto queda de su límite. La que se pasó dice cuánto, en una franja ámbar.
+- La semana es una tarjeta por días. Cada gasto muestra en qué fue y, en su esquina, con qué se pagó.
+- Corregir un gasto también se puede deshacer, y se ve cómo queda la cuenta.
+- Los recibos llevan el sello y los botones con el color de su apartado. En las cuatro ventanas de Gastos, el aviso sale arriba.
+- "Gastos fantasma" sale del teléfono: ese consejo ya lo da Inicio. El computador no cambia.
+
 ### feat(inicio): INI.14, tres grupos y una cosa a la vez · 2026-12-25
 
 SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](contexto/por-resolver.md), [consejos](contexto/consejos.md) e [inicio](contexto/inicio.md).
@@ -48,8 +58,8 @@ SW v1086. [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), fichas [asp
 Cierra BUG-046, 047, 057, 066 y 067. SW v1085. [ADR 306](DECISIONS/306-los-casos-al-limite.md). Fichas [telefonos](contexto/telefonos.md) ("Casos al límite"), [inversion](contexto/inversion.md), [movimientos](contexto/movimientos.md), [por-resolver](contexto/por-resolver.md), [anotar](contexto/anotar.md) y [mano](contexto/mano.md).
 
 - **Nombres larguísimos y valores de 12 cifras (066):** las 16 pantallas del teléfono y sus ventanas los muestran completos. El nombre baja de renglón, la cifra baja entera y la grande se achica.
-- La misma revisión, con listas de 30, emojis y nombres vacíos, destapó otros: un emoji salía partido en las iniciales, lo que pesa poco decía "0 %", y el círculo para elegir cuenta no se veía en el tema claro.
-- En el computador, a 1024 px, la página se corría de lado con cualquier dato: la columna del contenido no podía ser más angosta que lo que tenía adentro.
+- También: un emoji salía partido en las iniciales, lo que pesa poco decía "0 %" y el círculo para elegir cuenta no se veía en claro.
+- En el computador, a 1024 px, la página se corría de lado.
 - **"Nuevo ingreso" (067):** en un teléfono bajito, "Cesantías" y "Otro" quedaban por debajo de la pantalla y no había cómo llegar.
 - **Inversión en Movimientos (046):** poner dinero en una inversión bajaba la cuenta sin explicarlo. Tiene su fila, y lo que pone Distribuir, la suya. Lo que Distribuir puso **antes** de hoy no guardó su cuenta: va sumado en la fila del registro.
 - Al eliminar una inversión, cada parte vuelve a la cuenta de donde salió. Antes todo volvía a la primera.
@@ -315,7 +325,6 @@ Aplica el [ADR 285](DECISIONS/285-el-aspecto-del-telefono.md) D1 (cada portada, 
 - Un límite que cambia guarda su valor anterior: los meses pasados se miden con el de entonces.
 - El valor sugerido deja lo gastado por debajo del 80 %, y el formulario ya no promete avisar: "Lo verás en Inicio".
 - Salen del teléfono el plan por grupos, el dinero extraordinario, la suscripción larga, la sugerencia con Tino, "Nuevo" y la hoja "Resumen · Límites".
-- Las pruebas de la pantalla anterior se reescribieron o se quitaron con ella.
 
 ### fix(fijos): el logo sigue al nombre corregido · 2026-12-23
 
@@ -393,7 +402,6 @@ Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECI
 - Salen de las secciones los avisos que ya están en Inicio: señales de las pestañas de Gastos, franja de Límites, gasto repetido, necesidad o deseo y el interés que falta. Los que no tienen lugar en Inicio se quedan.
 - Retirados con su CSS: `#modal-avisos-hoy`, "También necesita tu atención", la lista del mes y Tino en la hamaca.
 - Los indicadores de Avanzado achican la cifra en vez de partirla (a 320 px).
-- Pruebas del diseño anterior reescritas (16 E2E y 7 unitarias); nuevas en `por-resolver.test.js`.
 
 ### feat(deudas): DEU.3, por cuál deuda empezar y cuánto baja cada pago · 2026-12-22
 
@@ -405,7 +413,6 @@ Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECI
 - "Ya lo pagué" con un toque, otro valor con atajos, pago mínimo y total de la tarjeta, y qué fue lo que cobraron de más. Todo se deshace.
 - Avisa si la cuota no baja la deuda y si el interés pasa del máximo oficial del mes. Sin dato oficial, no avisa.
 - Una deuda pasa a Fijos o a Me deben, y un fijo a cuotas pasa a Deudas.
-- Pruebas del diseño anterior reescritas en 11 archivos E2E; 35 unitarias y 10 E2E nuevas.
 
 ### feat(marcas): MK.6, trece empresas con su logo · 2026-12-22
 
@@ -469,20 +476,18 @@ Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECI
 - Lo automático se sigue confirmando con un toque; ningún texto promete un aviso en una fecha.
 - **Arreglo en Registrar:** "ChatGPT US$20" se guardaba como $20 pesos. Lo que está en dólares o euros ahora pide cuánto cobraron en pesos, también en el mensaje del banco y la factura.
 - Marcar un pago mirando un mes anterior lo deja con fecha de ese mes; un fijo con varios meses sin marcar sale una sola vez.
-- Las pruebas del teléfono sobre la tarjeta, las filas y el vacío anteriores de Fijos se reescribieron para la pantalla nueva.
 - "Cada 6 meses", "cada 2 meses" y "cada 3 meses" dichos con número ya se entienden; antes solo con palabras.
 
 ### feat(gastos): DIA.1, Día a día por piezas y el gasto como recibo · 2026-12-22
 
 [ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md); ficha [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1045. Solo el teléfono.
 
-- Corregir y borrar tienen una sola función en el dominio, que usan el recibo y el formulario; borrar devuelve cómo deshacerlo.
+- Corregir y borrar tienen una sola función en el dominio; borrar devuelve cómo deshacerlo.
 - El límite pasado va en ámbar también en Inicio y Límites: el rojo queda para lo vencido.
 - La pestaña activa de la barra de abajo es verde en todas las secciones (en Gastos era roja).
 - Con el ojo cerrado las piezas quedan iguales: el tamaño también cuenta cuánto.
 - Salieron del teléfono la comparación con el mes anterior, la tarjeta que quedaba pegada al bajar y el resumen de seis meses de Día a día.
 - En el calendario de Registrar, el día elegido salía blanco sobre blanco: ya se ve.
-- Las pruebas del teléfono sobre la tarjeta, el vacío con tejas y la ficha del gasto anteriores se reescribieron para la pantalla nueva.
 
 ### feat(registrar): REG.2, "¿Qué anotamos?", una sola pantalla para anotar · 2026-12-22
 

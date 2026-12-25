@@ -384,6 +384,7 @@ Doctrina, no lista de sugerencias: **agregar una animación nueva es agregarla a
 - **`.gru-franja`:** dice cuándo, pegada encima de la tarjeta. Roja (`--fk-gru-urgente`) solo si un pago venció; ámbar (`--fk-gru-pendientes`) en lo demás con fecha. Sin fecha no hay franja.
 - **`.gru-cosa__monto`:** el valor, en 32 px. Baja de tamaño con `--n` (cuántas letras tiene) antes de cortarse.
 - **`.res-boton`:** en el tono suave de su apartado (`--fk-tono-<id>`, `-tinta` y `-borde`, uno por tema). `--principal` lo llena con el degradado del sello y lleva un ícono `boton-*`. Toma el color de `data-parte` en cualquier contenedor.
+- **`.ini-boton--parte` y `.ini-boton--tono`:** los mismos dos colores en los botones grandes de una hoja o una ventana (`boton({ parte })`, en `ui/anotar-vista.js`; [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md) D7). Cada ventana los toma cuando le llega su diseño.
 
 ### Escala de tamaños (tokens `--fk-icon-*`, 2026-07-05)
 
