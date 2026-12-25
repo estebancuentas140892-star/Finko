@@ -43,6 +43,8 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la qu
 
 Aprobado por el usuario el 2026-12-25. **Reemplaza el tamaño y los bordes de antes:** unos logos casi tocaban las esquinas y otros quedaban pequeños. Vale para todos los de la app, y entra con Fijos.
 
+**Puede cambiar:** hay una [propuesta](logos-propuesta.md) para el brillo y para los grupos, con otro dibujo de McAfee, DirecTV y Duolingo. Falta que el usuario la apruebe.
+
 ![Los logos de empresas y bancos](logos-de-empresas.jpg)
 
 - **Del mismo peso:** el dibujo ocupa el área de un cuadro de 12,6 dentro de uno de 24, sin pasar de 17,4 de ancho ni de 13 de alto. En un cuadro de 54 son 28, 39 y 29.
