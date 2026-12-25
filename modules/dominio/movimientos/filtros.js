@@ -17,7 +17,7 @@ import { marcaDePago } from '../../infra/fila-pago.js';
 import { resolverMarca } from '../../infra/marcas.js';
 import { vencimientoDeCadaPago } from '../../infra/vencimientos.js';
 import { f as plata } from '../../infra/utils.js';
-import { claseMovimiento, descripcionMovimiento } from './logic.js';
+import { claseMovimiento, descripcionMovimiento, SALE_SIN_GASTARSE } from './logic.js';
 
 // ── LOS TIPOS EN OCHO GRUPOS (D3) ───────────────────────────────
 
@@ -389,7 +389,7 @@ function _deLaCuenta(m, ids, sentido) {
   const en = (id) => Boolean(id) && ids.includes(id);
   if (sentido === 'salio') {
     if (m.tipo === 'transferencia') return en(m.cuentaOrigenId);
-    if (m.tipo === 'aporte-meta' || m.tipo === 'aporte-reserva') return en(m.cuentaId);
+    if (SALE_SIN_GASTARSE.has(m.tipo)) return en(m.cuentaId);
     return m.direccion === 'egreso' && en(m.cuentaId);
   }
   if (sentido === 'llego') {

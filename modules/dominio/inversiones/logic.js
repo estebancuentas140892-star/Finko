@@ -384,6 +384,27 @@ export function normalizarInversion(datos, inversionExistente = null) {
   return inv;
 }
 
+/**
+ * Lo que vuelve a cada cuenta al eliminar una inversión (ADR 053 I3): lo que
+ * puso Distribuir, a la suya, y el resto a la cuenta con la que se registró.
+ * Una que ya se tenía no descontó nada, así que de ella no vuelve nada.
+ *
+ * @param {import('../../core/state.js').Inversion} inv
+ * @returns {{cuentaId: string, monto: number}[]}
+ */
+export function loQueVuelve(inv) {
+  const porCuenta = new Map();
+  const sumar = (id, monto) => porCuenta.set(id, (porCuenta.get(id) ?? 0) + monto);
+  let resto = Number(inv?.monto) || 0;
+  for (const a of inv?.aportes ?? []) {
+    if (!a?.cuentaId || !(Number(a.monto) > 0)) continue;
+    sumar(a.cuentaId, Number(a.monto));
+    resto -= Number(a.monto);
+  }
+  if (inv?.cuentaId) sumar(inv.cuentaId, resto);
+  return [...porCuenta].map(([cuentaId, monto]) => ({ cuentaId, monto })).filter(p => p.monto > 0);
+}
+
 // ── PROYECCIÓN AL VENCIMIENTO (J.2b) ─────────────────────────────
 
 /**

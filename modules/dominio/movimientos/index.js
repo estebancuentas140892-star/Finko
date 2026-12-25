@@ -35,7 +35,7 @@ import { deshacerConConfirmacion } from '../../ui/deshacer-movimiento.js';
  * tarjeta, y deshacerlo solo edita la tarjeta (también la deuda recibida, D.14).
  * `cuentas` desde MOV.4: la búsqueda mira el nombre de la cuenta.
  */
-const _SECCIONES_FUENTE = ['gastos', 'ingresosPuntuales', 'ahorro', 'transferencias', 'personales', 'compromisos', 'cuentas'];
+const _SECCIONES_FUENTE = ['gastos', 'ingresosPuntuales', 'ahorro', 'transferencias', 'personales', 'compromisos', 'inversiones', 'cuentas'];
 
 /** Pinta la barra y la lista. */
 function _renderVistaCompleta() {

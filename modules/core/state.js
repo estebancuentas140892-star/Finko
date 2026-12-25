@@ -639,6 +639,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    rendimiento reinvertido, dinero externo) y adivinarlo para
  *                                    los registros viejos seria inventar el dato
  *                                    ([ADR 053](../../docs/DECISIONS/053-invariante-de-patrimonio.md) I4).
+ * @property {AporteBolsa[]} [aportes] Lo que puso "Distribuir mi ingreso", con la cuenta de
+ *   donde salió (BUG-046). Ya está dentro de `monto`. Opcional y sin migración.
  * @property {string} fechaCreacion   ISO 8601 timestamp.
  * @property {string} [entidad]   MK.3b (ADR 172 D5): dónde está, el id de un
  *   banco o billetera de `BANCOS_CO` ("Bancolombia") o de una plataforma del
