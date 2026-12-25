@@ -49,6 +49,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### PERF.20: fluida también en un celular limitado (cuenta de Esteban)
+- **Rama:** `claude/project-thread-chodj4`, PR en borrador. Última subida: 2026-12-25, 4:00 p. m.
+- **Qué es:** que Finko responda igual de rápido en un Android económico, con el mismo diseño.
+- **Lo que se midió:** el freno no son las sombras ni los brillos. Una regla de estilos (`body:has(.modal-overlay[data-open]) .install-banner`) hace recalcular la página completa tres veces en cada toque.
+- **Siguiente paso:** quitar las reglas `body:has()` de `config.css`, `modals.css`, `apunte.css` y `aspecto.css`, y dejar una prueba que las prohíba.
+- **Con el PR 146:** de `aspecto.css` solo cambia la línea de `--barra-mas`. Su publicación va primero.
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
