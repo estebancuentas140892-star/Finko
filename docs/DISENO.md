@@ -77,9 +77,9 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y con su nombre o ícono.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md): en espejo a la derecha, y una figura por grupo en una cuadrícula.
-- **Botones redondos,** uno solo lleno por pantalla.
-- **Pocas cajas y cifras grandes.** Van juntas las fichas que quepan.
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md): en espejo a la derecha. En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
+- **Botones redondos,** uno lleno por pantalla.
+- **Pocas cajas y cifras grandes.** Las fichas que quepan van juntas.
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
@@ -90,7 +90,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Un cobro en dólares también se dice en pesos.
-- Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide 44 px o más, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
@@ -119,7 +119,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 - **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
 - **Una sola imagen vigente** de cada pantalla, también en `capturas/`.
 - **"Hoy"** es la app, con los datos del lienzo. Se borra al publicar.
-- **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono. "Sigue" la aprueba con su lista de cambios.
+- **Un cambio se hace en su ventana,** sobre el mismo teléfono. "Sigue" la aprueba con su lista de cambios.
 - **Nada se repite:** cada dato vive en una ventana, e Inicio lleva allá.
 
 ---

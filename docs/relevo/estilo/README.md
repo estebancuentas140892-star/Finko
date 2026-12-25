@@ -48,17 +48,33 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que 
 
 ![Los logos de empresas, en lista y en cuadrícula](logos-de-empresas.jpg)
 
+**Cuántos van en cada renglón** (aprobado el 2026-12-24). El grupo va centrado y ninguno queda solo:
+
+| Logos | Donde caben cuatro nombres | En 320 px o con la letra al 130 % |
+|---|---|---|
+| 1 a 3 | un renglón | un renglón |
+| 4 | 4 | 2, 2 |
+| 5 | 3, 2 | 3, 2 |
+| 6 | 3, 3 | 3, 3 |
+| 7 | 2, 3, 2 | 2, 3, 2 |
+| 8 | 4, 4 | 3, 3, 2 |
+| 9 | 3, 3, 3 | 3, 3, 3 |
+| 10 | 3, 4, 3 | 2, 3, 3, 2 |
+| 16 | 4, 4, 4, 4 | 2, 3, 3, 3, 3, 2 |
+
+- **Para otra cantidad:** se prueba de a cuatro y, si no, de a tres. Sirve si los renglones quedan llenos, o si faltan dos: ahí el primero y el último llevan uno menos. Si ninguna sirve, el último lleva uno menos.
+
 | Lugar en el grupo | Forma |
 |---|---|
-| Una esquina del grupo | tres curvas y una punta, hacia el centro |
-| Los que no son esquina | las cuatro suaves |
+| Las cuatro esquinas del grupo | tres curvas y una punta, hacia el centro |
+| El que sobresale a un lado, en un solo renglón | redondo por fuera, en punta hacia adentro |
+| Si sobresalen varios renglones seguidos, el primero y el último | tres curvas y una punta, hacia el centro |
+| Los demás | las cuatro suaves |
 | Un solo renglón: el primero y el último | redondo por fuera, en punta hacia los demás |
-| El último renglón tiene uno solo | redondo abajo, en punta arriba |
 | Un grupo de uno | las cuatro suaves |
 
-- **La regla, en una línea:** la punta queda enfrente de la esquina que da hacia afuera. Si el último renglón no se llena, el que cierra el renglón de arriba también es esquina.
 - **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
-- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado. Son cuatro por renglón, y tres si un nombre no cabe (320 px o la letra al 130 %).
+- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado.
 - **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
 - **Al programar:** es el paso de la empresa al crear un pago fijo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
 

@@ -85,12 +85,15 @@ Los logos también, desde hoy. Cambia lo que decía el punto 9 de "Contexto": en
 - El fondo es el color de la marca. Nequi, Bancolombia, Daviplata, Davivienda, Efectivo y Nu usan los colores y los dibujos del punto 1: Nequi y Bancolombia ya no van en un cuadro blanco, en ninguna ventana.
 - Una marca de fondo blanco, como ETB o Win+ Fútbol, conserva sus colores y lleva un borde de 1 px, #17201D al 24 %, en claro. Una de fondo negro, como HBO Max, y Nequi llevan un borde de 1 px, blanco al 28 %, en oscuro.
 - Donde el logo va solo, como en la ficha que escoge la cuenta, conserva sus cuatro esquinas iguales, con el mismo color.
-En una cuadrícula, los logos y los íconos dejan de ir como un tablero de ajedrez, porque se veían mezclados. También está aprobado: se ve en "logos-de-empresas". Cada grupo forma una sola figura, como las fichas:
-- Los de las esquinas del grupo llevan una sola punta, hacia el centro. Los demás llevan las cuatro esquinas suaves.
-- Si el último renglón no se llena, también son esquina el último logo y el que cierra el renglón de arriba. Si queda uno solo en ese renglón, va redondo abajo y en punta arriba.
+En una cuadrícula, los logos y los íconos dejan de ir como un tablero de ajedrez, porque se veían mezclados. También está aprobado: se ve en "logos-de-empresas". Cada grupo forma una sola figura, centrada en su tarjeta:
+- Ninguno queda solo en su renglón. Hasta cuatro van en uno solo. Cinco: 3 y 2. Seis: 3 y 3. Siete: 2, 3 y 2. Ocho: 4 y 4. Nueve: 3, 3 y 3. Diez: 3, 4 y 3. Dieciséis: cuatro renglones de 4.
+- Donde no caben cuatro nombres, como en 320 px o con la letra al 130 %, van máximo tres. Cuatro: 2 y 2. Ocho: 3, 3 y 2. Diez: 2, 3, 3 y 2. Dieciséis: 2, cuatro renglones de 3, y 2. Los demás no cambian.
+- Las cuatro esquinas del grupo llevan una sola punta, hacia el centro.
+- Los que sobresalen a los lados, como HBO Max y Apple TV+, van redondos por fuera y en punta hacia adentro. Si sobresalen varios renglones seguidos, se portan como otras cuatro esquinas: una sola punta, hacia el centro.
+- Los demás llevan las cuatro esquinas suaves.
 - Un solo renglón: el primero es redondo a la izquierda y en punta a la derecha; el último, en espejo; los del medio, suaves. Un grupo de uno: las cuatro suaves.
 - En un logo de 54, la curva mide 20; la punta, 6; y la suave, 13. En un ícono de 46: 16, 6 y 11.
-- Los logos van agrupados por tipo. Cada grupo es una tarjeta con su título; las de uno o dos logos van lado a lado. Son cuatro por renglón, y tres si un nombre no cabe. Los logos quedan a la misma altura aunque un nombre baje. "No está aquí" va al final, en su propio renglón.
+- Los logos van agrupados por tipo. Cada grupo es una tarjeta con su título; las de uno o dos logos van lado a lado. Los logos de un renglón quedan a la misma altura aunque un nombre baje. "No está aquí" va al final, en su propio renglón.
 Las dos cuadrículas de la imagen salen al crear un pago fijo, en "¿Cuál plataforma?" y "¿Cuál servicio?". Se dibujan en 5 Fijos: anótalas en el punto 14 de "Contexto". Hoy cambia los íconos de "¿Qué quieres crear?", "¿A quién le debes?" y "¿Qué es?", y los del Fondo y Límites.
 Cambia las casillas y los logos en Primera impresión, Inicio y Registrar, sobre los mismos teléfonos y en sus "Tócalo", y en Sistema Finko. Las opciones que se llenan de color al escogerlas, como "Gasto" o "Al mes", quedan como están.
 
