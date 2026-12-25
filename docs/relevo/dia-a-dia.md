@@ -1,8 +1,9 @@
-# Mensaje a Claude Design: Día a día, en una sola página, y las casillas de Primera impresión
+# Mensaje a Claude Design: Día a día, las casillas de Primera impresión y el teclado que hace cuentas
 
 > Revisado: 2026-12-24. **Estado: escrito. Se pega cuando Registrar esté dibujado y aprobado.** Es la parte 4 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`registrar.md`](registrar.md).
 > **Antes de entregarlo:** sumarle lo que salga de revisar Registrar.
 > **Se pega con** las imágenes `hoy-4-dia-a-dia`, `otro-lugar-claro` y `otro-lugar-oscuro`, y el archivo [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt), porque el lienzo no tiene esos logos.
+> **El teclado que hace cuentas** lo pidió el usuario el 2026-12-24, con capturas de otras apps, y aprobó la propuesta: sin "=", con la cuenta a la vista, el "000" y dos signos en Principiante. **Lo que resolvió Claude:** la cuenta a medias, dividir entre cero, el orden al mezclar signos y que "Listo" pase debajo, porque hoy ocupa esa columna (`.kp--accion`). Se programa con la tarjeta ENT.6 ([`board/transversal.md`](../board/transversal.md)), cuando apruebe el dibujo.
 > **Ya aprobado por el usuario:** las casillas y "Otro lugar" ([`estilo/`](estilo/README.md)), y Día a día en los tres niveles ([`tres-disenos.md`](tres-disenos.md)). **Pegarlo no aprueba** lo demás de Día a día: lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
@@ -40,7 +41,26 @@ Al escoger un banco solo se pregunta cuánto hay. "Otro: escribe el nombre" abre
 
 Hazlo en "1 Primera impresión", sobre los mismos teléfonos: claro, oscuro, tamaños y "Tócalo". Solo hay un teléfono nuevo por tema, la hoja, en "Otras formas de empezar", antes de "Otro lugar: le pone nombre". Escoger Nu se ve en el "Tócalo", y Nu llega con su logo a "Dónde está tu dinero", en Inicio.
 
-2. DÍA A DÍA, EN UNA SOLA PÁGINA
+2. EL TECLADO TAMBIÉN HACE CUENTAS
+A veces hay que sumar varias compras o dividir la cuenta entre amigos, y hoy toca salir a la calculadora. Ahora se hace en el mismo teclado donde se escribe el valor.
+- A la derecha de los números va una columna, en un tono suave, con ÷, ×, − y +, de arriba abajo. En Principiante solo van − y +, cada una del alto de dos teclas.
+- No hay tecla "=". Arriba queda la cuenta, pequeña: "88.000 ÷ 4". Debajo, el resultado en grande: "$22.000". Y debajo, cómo se lee: "Veintidós mil pesos". Cambia con cada tecla, y "Guardar" usa ese total.
+- Si la persona no hace ninguna cuenta, todo se ve como hoy.
+- "000" y borrar siguen en su lugar. Borrar quita lo último, también un signo; mantenerlo oprimido borra todo. Si toca otro signo, cambia el que estaba.
+- Una cuenta a medias no estorba: "40.000 +" vale $40.000 y se puede guardar.
+- Al tocar × o ÷ después de sumar o restar, la cuenta se recoge en su resultado: "40.000 + 6.500" pasa a "46.500 × 2". Así siempre da lo que la persona está viendo.
+- Ningún número empieza en cero, así que no se puede dividir entre cero. Una división se redondea al peso.
+- Si da menos de cero, "Guardar" se apaga y dice "La cuenta da menos de cero", en ámbar.
+- Una cuenta larga baja a un segundo renglón. Si tampoco cabe, lo primero se recoge en su resultado. Ninguna cifra se corta.
+- "Guardar", "Siguiente" o "Listo" van debajo del teclado, a lo ancho, nunca al lado.
+- Es para todo lo que es dinero: gastos, ingresos, pagos, abonos, metas y límites. El interés, las cuotas y los días siguen con su teclado, sin esa columna.
+- En 320 px cada tecla mide 44 o más.
+
+Hazlo en "3 Registrar": agrega la columna en los teléfonos que ya muestran el teclado, en claro, oscuro, tamaños y "Tócalo". Lo nuevo va en un solo grupo, al final, con el rótulo "Por aprobar":
+I. Hacer una cuenta: Marta suma dos compras, "78.300 + 34.000", en Principiante; Laura divide el almuerzo entre cuatro, "88.000 ÷ 4", en Intermedio; una cuenta que da menos de cero.
+Cambia también el teclado en los "Tócalo" de Inicio. En Sistema Finko deja una sola pieza, con sus tres formas: Principiante, desde Intermedio, y sin cuentas.
+
+3. DÍA A DÍA, EN UNA SOLA PÁGINA
 Responde una pregunta: ¿cuánto llevo y en qué? Aquí va lo que se compra cuando se necesita. Lo que vuelve con fecha va en Fijos.
 Hoy son 65 teléfonos. Quiero abrir la página y entenderla: la tabla de cinco filas del punto 12, con el color y el degradado de Gastos.
 El orden y los textos son los de la página "Niveles" de "Finko · Tres diseños", que ya aprobé: https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S (no cambies ese lienzo). Los mismos datos de Laura y Marta, el martes 22 de diciembre.
@@ -48,7 +68,7 @@ Las filas de tema claro y tema oscuro llevan estos cinco grupos:
 
 A. Los tres niveles, con Laura: Principiante, Intermedio y Avanzado.
 B. Mirar más de cerca: toca Mercado; toca Restaurantes, que se pasó; toca "Otras 5"; una semana abierta; "¿Qué mes quieres ver?".
-C. Cada gasto es un recibo: el almuerzo de Laura; el mercado de Marta, en Principiante; uno con su factura; corregir el valor o el nombre, con el teclado; borró "Cine", con "Deshacer".
+C. Cada gasto es un recibo: el almuerzo de Laura; el mercado de Marta, en Principiante; uno con su factura; corregir el valor o el nombre, con el teclado que hace cuentas; borró "Cine", con "Deshacer".
 D. Un gasto en dólares: con lo que cobró el banco; con el estimado; en Avanzado, comparado con la TRM.
 E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve gastos, con textos y cifras largas y la letra al 130 %; los montos ocultos; no se guardó el cambio.
 
@@ -58,7 +78,7 @@ E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve
 - En "Piezas de Día a día" muestra cómo se acomoda "En qué se va": una sola categoría, dos, dos que casi empatan (las de Daniel) y muchas. Ahí van también el mes sin gastos y Avanzado en los primeros días, todavía sin estimado.
 - El grupo "Pasar un gasto a Fijos" no se borra: pásalo a la página 5 Fijos tal como está. Se actualiza cuando le toque. Aquí queda solo la opción, en el recibo.
 
-3. QUÉ CORREGIR
+4. QUÉ CORREGIR EN DÍA A DÍA
 - Mercado, en Intermedio y en Avanzado, lleva "Quedan $301.100 de tu límite" y su barra. En Avanzado suma "47 %", y sale "2 gastos": se ven al tocar. En Principiante dice "Es donde más se te va", sin barra.
 - El que se pasó dice cuánto: "Te pasaste $36.000", en ámbar, también dentro de su hoja. Salen "Pasó su límite" y "Pasas tu límite por".
 - Las semanas anteriores van sin barritas, y "Ver todo en Movimientos" es un renglón.
@@ -72,16 +92,16 @@ E. Casos especiales: la primera vez, sin gastos; un solo gasto; un día de nueve
 - Aquí no van consejos ni avisos: van en Inicio.
 - En la primera vez, "Anotar un gasto" abre el + de Día a día, el que ya dibujaste en Registrar.
 
-4. CÓMO REVISAR
+5. CÓMO REVISAR
 Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte, ninguna cifra se corta y lo que se toca mide 44 o más. Revisa que las sumas cuadren:
 - Las piezas suman $1.286.700, y las semanas también.
 - "Otras 5" suma $191.900.
 - Al borrar "Cine" quedan $1.234.700, y Nequi vuelve a $394.500.
 
-5. AL TERMINAR
+6. AL TERMINAR
 - Borra los tableros viejos de Día a día y deja la página con el rótulo "Por aprobar". Primera impresión sigue aprobada.
 - Actualiza sus piezas, su movimiento y su lista de revisión en Sistema Finko.
-- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas en el punto 9, y saca del punto 14 lo que ya aplicaste.
+- En "Contexto": Registrar aprobada y Día a día en el punto 13, el color de las casillas en el punto 9, el teclado que hace cuentas en el punto 6, y saca del punto 14 lo que ya aplicaste.
 - Dime en una lista corta y numerada qué decidiste, qué cambia en las demás ventanas y qué se repite en otra, sobre todo en Análisis y Límites.
 Detente ahí: no empieces Fijos.
 ```

@@ -64,6 +64,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
+- **El teclado del dinero hace cuentas** (sin programar): + y −, y desde Intermedio × y ÷. Sin "=": se ve la cuenta y se guarda el total.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
 ---
@@ -72,12 +73,12 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Estilo nuevo, aprobado el 2026-12-24 y sin programar.** Todo lo nuevo lo usa: [así se ve](relevo/estilo/README.md) y [qué cambia](relevo/tres-disenos.md). Conserva esta lista, con una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante.
 
-- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
+- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [su ficha](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos de una lista: el primero, con la forma del logo; el último, su espejo; los del medio, [según cuántos hay](relevo/estilo/README.md).
 - **Botones redondos,** uno solo lleno por pantalla.
-- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
+- **Pocas cajas y cifras grandes.** Van juntas las fichas que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
 - **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
@@ -92,8 +93,8 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
-- **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
-- Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
+- **Los ejemplos cambian** cada vez, y son propios de su sección.
+- Ninguna palabra se parte y ninguna cifra se corta ([cómo](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
 - **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y textos largos y cortos.
 

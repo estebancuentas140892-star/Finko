@@ -107,4 +107,5 @@
 **Cambios pendientes**
 
 - GUI.5c: las letras en la categoría nueva de un gasto (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
+- ENT.6: el teclado del dinero hace cuentas ([`board/transversal.md`](../board/transversal.md)).
 - El teléfono real: el Redmi con la letra al 115 % y un iPhone.

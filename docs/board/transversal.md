@@ -36,6 +36,18 @@
 
 > **Iniciativa ENT: un teclado para cada dato, completa** ([ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md), pedido directo con el lienzo "Finko · Un teclado para cada dato"): ENT.1 a ENT.5 cerradas el 2026-12-06. Falta probarla en un iPhone y el Redmi reales; si algo falla, entra por triaje. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
 
+#### ENT.6 - El teclado del dinero hace cuentas (pedido de Esteban del 2026-12-24)
+- Prioridad  : media
+- Estado     : requiere ADR (cambia D3 del [142](../DECISIONS/142-formularios-por-tarea.md), D5 del 218 y D3 del [219](../DECISIONS/219-captura-guiada.md)); el dibujo va en [`relevo/dia-a-dia.md`](../relevo/dia-a-dia.md), punto 2
+- Área       : ambos
+- Objetivo   : sumar, restar, multiplicar y dividir donde se escribe el valor, sin salir a la calculadora. En Principiante, solo + y -. Se guarda el total, no la cuenta
+- Riesgo     : la cuarta columna ya la ocupa "Siguiente" o "Listo" (`.kp--accion`), que pasa debajo; el campo `data-miles` solo admite cifras, así que la cuenta va aparte; `centavosActivos()` cambia "000" por la coma
+- Secciones  : todas las que piden dinero
+- Archivos   : `modules/ui/teclado-finko.js` (`aplicarTecla`, `htmlTecladoFinko`, `montarTecladoFinko`), `modules/ui/teclado-flotante.js`, `styles/components/captura.css`, `styles/apunte.css`
+- Depende de : que el usuario apruebe el dibujo
+- Aceptación : pruebas de la cuenta (a medias, menos de cero, entre cero, × después de sumar) y teclas de 44 o más en 320 px, en los tres niveles
+- Modelo     : ver la skill `elegir-modelo`
+
 > **Iniciativa GUI: captura guiada, en curso** ([ADR 219](../DECISIONS/219-captura-guiada.md), pedido directo con el lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8 porque "CAP.1" ya existía). GUI.1 y GUI.2 cerradas el 2026-12-06 (paso N de M, "Anterior", "Siguiente" entre preguntas y como cuarta columna del teclado); GUI.3, GUI.4, GUI.5a y GUI.7 cerradas el mismo día (teclado de letras de Finko en los nombres de Deudas y Me deben, sus sugerencias, las letras en Metas, Reservas e Inversiones, y la ayuda con Tino) y, el 2026-12-09, GUI.6 (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b (las letras en Gastos fijos). Sigue GUI.5c (letras en la categoría nueva de un gasto). GUI.0 (medir en el teléfono) y GUI.8 (probar con personas) esperan el iPhone y el Redmi reales. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
 
 > **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
