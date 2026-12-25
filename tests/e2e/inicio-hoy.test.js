@@ -82,7 +82,7 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await expect(calendario).toContainText('3 pagos hasta el 31');
     await expect(calendario).toContainText('$2.097.016');
     // 3.000.000 menos los 2.097.016.
-    await expect(page.locator('#saldo-libre')).toContainText('Puedes gastar $902.984 después de pagar');
+    await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$902.984');
 
     await lista.locator('[data-action="resolver-todos"]').click();
     const hoja = page.locator('#modal-resolver[data-open]');

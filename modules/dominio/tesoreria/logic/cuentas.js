@@ -94,6 +94,25 @@ export function repartoBancosEfectivo(cuentas) {
 }
 
 /**
+ * Las cuentas de banco juntas por banco: dos cuentas en Bancolombia son un
+ * solo lugar. "Otro" no dice cuál es, así que ahí manda el nombre. Pura.
+ *
+ * @param {import('../../../core/state.js').Cuenta[]} cuentas
+ * @returns {{ nombre: string, total: number, cuentas: import('../../../core/state.js').Cuenta[] }[]}
+ */
+export function porBanco(cuentas) {
+  const lugares = new Map();
+  for (const c of cuentas) {
+    const nombre = (c.banco && c.banco !== 'Otro' ? c.banco : c.nombre ?? '').trim();
+    const lugar = lugares.get(nombre) ?? { nombre, total: 0, cuentas: [] };
+    lugar.total += c.saldo ?? 0;
+    lugar.cuentas.push(c);
+    lugares.set(nombre, lugar);
+  }
+  return [...lugares.values()];
+}
+
+/**
  * Tarjetas de crédito operables entre los compromisos (MC.16c): mismo filtro
  * que `tarjetasDeCredito()` de `gastos/logic.js`, duplicado a propósito
  * (ADN 10, ningún dominio importa a otro). Desde GAS.9d (ADR 183 D4) la

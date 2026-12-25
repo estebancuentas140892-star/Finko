@@ -61,22 +61,23 @@ async function abrir(page, st = estado()) {
 /** Los saldos del estado vivo de la app, en el orden de las cuentas. */
 const saldosDe = page => page.evaluate(async () => (await import('/modules/core/state.js')).S.cuentas.map(c => c.saldo));
 
-test.describe('la parte de arriba de Inicio (ADR 304)', () => {
+test.describe('la parte de arriba de Inicio (ADR 304 y 308)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   const EFECTIVO = { id: 'c4', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 120_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
   const FONDO = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 800_000 }, aportes: [] };
   const partes = page => page.locator('#saldo-partes .ini-parte');
 
-  test('el saludo va junto al logo, y el rótulo y la cifra empiezan en el mismo borde; sin efectivo, solo Bancos', async ({ page }) => {
+  test('el saludo va junto al logo, y el rótulo y la cifra empiezan en el mismo borde; sin efectivo, un renglón dice dónde está', async ({ page }) => {
     await abrir(page);
     await expect(page.locator('#saludo-franja')).toHaveText('Buenos días,');
     await expect(page.locator('#saludo-inicio')).toHaveText('Linay Muñoz');
-    await expect(page.locator('#hero-saldo-label')).toHaveText('Tu dinero disponible');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Tienes en total');
     await expect(page.locator('#saldo-total')).toHaveText('$3.894.400');
     await expect(partes(page)).toHaveCount(1);
-    await expect(partes(page)).toContainText('Bancos');
-    await expect(partes(page).locator('b')).toHaveText('$3.894.400');
+    await expect(partes(page)).toContainText('Todo está en tus 3 bancos');
+    await expect(partes(page).locator('b')).toHaveCount(0);
+    await expect(partes(page).locator('.bank-avatar')).toHaveCount(3);
     await expect(page.locator('#sec-dash')).not.toContainText('Dónde está tu dinero', { useInnerText: true });
 
     const m = await page.evaluate(() => {
@@ -92,22 +93,29 @@ test.describe('la parte de arriba de Inicio (ADR 304)', () => {
     expect(new Set(m.izquierdas).size).toBe(1);
     expect(m.logoYSaludo).toBe(true);
     expect(m.dentro).toBe(true);
-    expect(m.tam).toBeGreaterThanOrEqual(48);
+    expect(m.tam).toBeGreaterThanOrEqual(46);
   });
 
   for (const ancho of [390, 360, 320]) {
-    test(`a ${ancho}, Bancos y Efectivo suman la cifra, y el fondo va debajo a lo ancho`, async ({ page }) => {
+    test(`a ${ancho}, la casilla dorada, Bancos y Efectivo y el fondo son una sola figura que suma la cifra`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 844 });
       await abrir(page, estado({ cuentas: [...CUENTAS, EFECTIVO], ahorro: FONDO }));
       await expect(page.locator('#saldo-total')).toHaveText('$4.014.400');
       await expect(partes(page).locator('b')).toHaveText(['$3.894.400', '$120.000', '$800.000']);
       await expect(partes(page).nth(0).locator('.bank-avatar')).toHaveCount(3);
+      // 4.014.400 menos 800.000 del fondo y 2.135.916 de los pagos.
+      await expect(page.locator('#panel-falta .ini-caja__titulo')).toHaveText('Puedes gastar');
+      await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$1.078.484');
       const m = await page.evaluate(() => {
         const [b, e, f] = [...document.querySelectorAll('#saldo-partes .ini-parte')].map(x => x.getBoundingClientRect());
+        const dorada = document.querySelector('#panel-falta .ini-caja');
+        const d = dorada.getBoundingClientRect();
+        const puntas = x => { const s = getComputedStyle(x); return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(parseFloat); };
         const junto = b.top === e.top;
         return {
           bordes: [b.left, window.innerWidth - e.right],
-          espacios: [junto ? e.left - b.right : e.top - b.bottom, f.top - e.bottom],
+          espacios: [b.top - d.bottom, junto ? e.left - b.right : e.top - b.bottom, f.top - e.bottom],
+          puntas: [puntas(dorada), puntas(document.querySelector('.ini-parte--fondo'))],
           fondoALoAncho: Math.abs(f.left - b.left) < 1 && Math.abs(f.right - e.right) < 1,
           alto: Math.min(b.height, e.height, f.height),
           enteros: [...document.querySelectorAll('#saldo-partes b, #saldo-partes .ini-parte__cab > span')].every(x => x.scrollWidth <= x.clientWidth || !x.clientWidth),
@@ -116,7 +124,9 @@ test.describe('la parte de arriba de Inicio (ADR 304)', () => {
       });
       const lado = ancho === 320 ? 8 : 12;
       for (const borde of m.bordes) expect(borde).toBeCloseTo(lado, 0);
-      for (const espacio of m.espacios) expect(espacio).toBeCloseTo(8, 0);
+      for (const espacio of m.espacios) expect(espacio).toBeCloseTo(4, 0);
+      // Redonda por fuera y en punta entre una y otra.
+      expect(m.puntas).toEqual([[26, 26, 5, 5], [5, 5, 26, 26]]);
       expect(m.fondoALoAncho).toBe(true);
       expect(m.alto).toBeGreaterThanOrEqual(44);
       expect(m.enteros).toBe(true);
@@ -195,6 +205,47 @@ test.describe('INI.6d - el encabezado y el saldo sin junta', () => {
   }
 });
 
+// ADR 308 D2 y D3: la casilla dorada y dónde está el dinero, en los tres niveles.
+test.describe('la figura de la portada (ADR 308)', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const banco = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Efectivo' ? 'Efectivo' : 'Ahorros', saldo, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' });
+  const ver = async (page, nivel, o) => { await abrir(page, { ...estado(o), config: { ...estado(o).config, nivel } }); };
+
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`${nivel}: el total arriba, lo que puede gastar en dorado y un banco en cada ficha`, async ({ page }) => {
+      await ver(page, nivel, { cuentas: [banco('a', 'Bancolombia', 5_300_000), banco('b', 'Davivienda', 1_850_000)] });
+      await expect(page.locator('#hero-saldo-label')).toHaveText('Tienes en total');
+      await expect(page.locator('#saldo-total')).toHaveText('$7.150.000');
+      const dorada = page.locator('#panel-falta .ini-caja');
+      await expect(dorada.locator('.ini-caja__valor')).toHaveText('$5.014.084');
+      await expect(dorada).toContainText('Después de tus pagos');
+      // Cuánto es por día, solo en Principiante.
+      await expect(dorada.locator('.ini-caja__pie')).toHaveCount(nivel === 'principiante' ? 1 : 0);
+      await expect(page.locator('#saldo-partes .ini-parte')).toContainText(['Bancolombia', 'Davivienda']);
+      await expect(page.locator('#saldo-partes b')).toHaveText(['$5.300.000', '$1.850.000']);
+    });
+  }
+
+  test('todo en un banco lo dice en un renglón que lleva a Mis cuentas, y sin pagos no hay casilla', async ({ page }) => {
+    await ver(page, 'intermedio', { cuentas: [banco('a', 'Bancolombia', 5_300_000)], compromisos: [] });
+    await expect(page.locator('#panel-falta')).toBeHidden();
+    await expect(page.locator('#saldo-partes .ini-parte')).toHaveText(/^\s*Todo está en Bancolombia\s*$/);
+    await page.locator('#saldo-partes .ini-parte').click();
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible();
+  });
+
+  test('el fondo que está en un CDT cuenta en el total, dice hasta cuándo y deja cambiar la respuesta (ADR 270 D9)', async ({ page }) => {
+    await ver(page, 'intermedio', { cuentas: [banco('a', 'Nequi', 9_000_000)], ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_000_000, acceso: 'fecha', accesoHasta: '2099-03-15' }, aportes: [] } });
+    await expect(page.locator('#saldo-total')).toHaveText('$9.000.000');
+    const fondo = page.locator('#saldo-partes .ini-parte--fondo');
+    await expect(fondo).toContainText('En un CDT hasta el 15 de marzo de 2099');
+    await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$4.864.084');
+    await fondo.click();
+    await expect(page.locator('#modal-inicio-plan[data-open]')).toBeVisible();
+  });
+});
+
 test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -207,7 +258,8 @@ test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
     await expect(lista.locator('a[href="#agenda"]')).toContainText('4 pagos hasta el 30');
     await expect(lista.locator('a[href="#agenda"]')).toContainText('$2.135.916');
     // Lo que queda: 3.894.400 menos 2.135.916.
-    await expect(page.locator('#saldo-libre')).toContainText('Puedes gastar $1.758.484 después de pagar');
+    await expect(page.locator('#panel-falta')).toContainText('Puedes gastar');
+    await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$1.758.484');
     const m = await page.evaluate(() => ({
       altos: [...document.querySelectorAll('#panel-atencion-hoy :is(a, button)')].map(b => Math.round(b.getBoundingClientRect().height)),
       sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -339,7 +391,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
     await expect(page.locator('.modal--cuenta-pago')).toHaveCount(0);
     await expect(page.locator('#panel-atencion-hoy')).not.toContainText('pagos para hoy');
     // Bancolombia queda en $726.600; las tres suman esto.
-    await expect(page.locator('#saldo-partes b').first()).toHaveText('$2.440.500');
+    await expect(page.locator('#saldo-total')).toHaveText('$2.440.500');
     expect(await saldosDe(page)).toEqual([1_373_900, 726_600, 340_000]);
   });
 });
@@ -373,8 +425,8 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
 
     await pagar.click();
     await expect(hoja).toHaveCount(0);
-    // INI.6a (ADR 181 D1): el pago sale de los bancos y la ficha lo dice.
-    await expect(page.locator('#saldo-partes b').first()).toHaveText('$2.440.500');
+    // El pago sale de los bancos y el total lo dice.
+    await expect(page.locator('#saldo-total')).toHaveText('$2.440.500');
     expect(await saldosDe(page)).toEqual([0, 2_180_500, 260_000]);
   });
 

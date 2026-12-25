@@ -306,3 +306,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 305 | [La barra de abajo, en verde noche y de borde a borde](305-la-barra-de-abajo-verde-noche.md) | Superada en parte (cómo se ve, en el 307; en el teléfono cambia la barra del 301 D1, el + del 270 D7 y el color por sección del 272; sustituye el 126 D8) |
 | 306 | [Un nombre larguísimo o un valor exagerado se ven completos](306-los-casos-al-limite.md) | Vigente (cambia el mínimo de las cifras del 199 D9 y extiende sus D2 a D4 a toda la app) |
 | 307 | [La barra de abajo, con íconos de metal y una moneda](307-la-barra-con-la-moneda-dorada.md) | Vigente (sustituye cómo se ve la barra del 305) |
+| 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |

@@ -47,23 +47,28 @@ const puntas = (valor) => valor.match(/#[0-9a-f]{6}/gi).map(rgb);
 const velo = (valor, abajo) => { const [r, g, b, a] = valor.match(/[\d.]+/g).map(Number); return sobre([r, g, b], a, abajo); };
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nuevo, tema %s (ADR 301)', (_, t) => {
-  const portada = [1, 2].map((n) => sobre(BLANCO, HOJAS, rgb(t[`portada-inicio-${n}`])));
-  const caja = portada.map((c) => velo(t['ini-falta'], c));
+  // ADR 308: la portada de Inicio es del verde de la barra, de la esquina más
+  // clara a la más oscura. El valor dorado es letra grande y va a la derecha.
+  const portada = ['barra-1', 'barra-2', 'barra-3'].map((id) => rgb(t[id]));
+  const dorada = portada.map((c) => velo(t['ini-casilla'], c));
+  const ficha = portada.map((c) => velo(t['ini-capa'], c));
 
   it.each([
-    ['"Te faltan" en la portada', 'ini-falta-tinta', caja],
-    ['el plan guardado en la portada', 'ini-plan-tinta', caja],
-    ['el texto de esa caja', 'portada-tinta', caja],
-    ['su botón', 'portada-tinta', caja.map((c) => velo(t['portada-boton'], c))],
-  ])('%s se lee', (_que, tinta, fondos) => {
-    for (const fondo of fondos) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(4.5);
+    ['"Tienes en total"', 'barra-aqui', portada, 4.5],
+    ['el total, donde empieza', 'barra-tinta', portada, 4.5],
+    ['el total, donde termina', 'ini-cifra-2', portada, 4.5],
+    ['el nombre de la casilla dorada', 'portada-tinta', dorada, 4.5],
+    ['su texto de apoyo', 'ini-apoyo-portada', dorada, 4.5],
+    ['su valor', 'barra-aqui', dorada, 3],
+    ['el ícono del plan', 'ini-plan-tinta', dorada, 3],
+    ['su botón', 'portada-tinta', dorada.map((c) => velo(t['portada-boton'], c)), 4.5],
+    ['una ficha de banco', 'portada-tinta', ficha, 4.5],
+    ['el apoyo del fondo', 'ini-apoyo-portada', ficha, 4.5],
+  ])('%s se lee en la portada de Inicio', (_que, tinta, fondos, minimo) => {
+    for (const fondo of fondos) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(minimo);
   });
-
-  // ADR 304: la luz de arriba es lo más claro de Inicio, y ahí van el saludo,
-  // el ojo y las fichas de Bancos y Efectivo.
-  it('lo que va sobre la luz de Inicio se lee, también en su ficha', () => {
-    const luzDeInicio = rgb(t['portada-inicio-luz']);
-    for (const fondo of [luzDeInicio, velo(t['portada-boton'], luzDeInicio)]) expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
+  it('la inicial se lee en su moneda', () => {
+    for (const oro of ['barra-moneda-1', 'barra-moneda-2', 'barra-moneda-3']) expect(contraste(rgb(t['barra-mas']), rgb(t[oro]))).toBeGreaterThanOrEqual(4.5);
   });
 
   // ADR 307: la barra de abajo es la misma en los dos temas.

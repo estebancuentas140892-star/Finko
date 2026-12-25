@@ -99,7 +99,7 @@ body.light-theme {
   --fk-parte-sobre: #ffffff;
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────── */
-  --fk-portada-inicio-luz: #25564f;
+  --fk-ini-sombra: rgba(15, 48, 41, 0.18);
   --fk-portada-inicio-1: #16423a;
   --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #ae4f1a;

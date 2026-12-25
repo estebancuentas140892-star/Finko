@@ -6,7 +6,6 @@
  *   total        todo lo que suman tus cuentas activas
  *   guardado     lo que de ese dinero es tu fondo (vive dentro del saldo, ADR 020)
  *   usado        lo que ya se gastó del fondo: lo marcado que las cuentas no tienen
- *   disponible   el total; sin el fondo si no se puede usar hoy (D9)
  *   libre        total - guardado
  *   pagos        lo vencido y lo que vence hasta el último día del mes
  *   queda        libre - pagos, sin contar lo que todavía no llega
@@ -114,7 +113,7 @@ export function conQueAlcanza({ llegan, ultimoDia, dias }) {
  *   gastos?: import('../core/state.js').Gasto[], ingresos?: import('../core/state.js').Ingreso[],
  *   ingresosPuntuales?: import('../core/state.js').IngresoPuntual[], hoyISO: string }} datos
  *   Quien lee `minimo` pasa también los ingresos; sin ellos es igual a `queda`.
- * @returns {{ total: number, disponible: number, guardado: number, usado: number, aLaMano: boolean,
+ * @returns {{ total: number, guardado: number, usado: number, aLaMano: boolean,
  *   acceso: 'mano'|'banco'|'fecha'|'', accesoHasta: string|null, libre: number, pagos: number,
  *   queda: number, minimo: number, minimoEl: number, llegan: number[], dias: number, porDia: number,
  *   ultimoDia: number, conPagos: boolean } | null}
@@ -141,7 +140,7 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
       .reduce((a, p) => a + (Number(p.monto) || 0), 0)),
   });
   return {
-    total, disponible: aLaMano ? total : libre, guardado, usado, aLaMano,
+    total, guardado, usado, aLaMano,
     acceso: accesoAlFondo(fondo, hoyISO), accesoHasta: fondo?.accesoHasta ?? null, libre, pagos: r.pagos, queda: r.libre, dias: r.dias, porDia: r.porDia,
     minimo: bajo.minimo, minimoEl: hoy + bajo.dias, llegan: llegan.map(i => hoy + i.dias),
     ultimoDia: hoy + hasta,
@@ -150,17 +149,18 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
 }
 
 /**
- * La cifra que va primero (ADR 270 D2): Principiante ve lo que puede gastar
- * si le queda algo; si no, y en los otros niveles, su dinero disponible. Así
- * nunca se lee "Puedes gastar $0". Sin ningún fijo ni deuda anotados tampoco
- * se promete: Finko todavía no sabe qué hay que pagar.
+ * Qué dice la casilla dorada de la portada (ADR 308 D2), igual en los tres
+ * niveles: cuánto queda después de los pagos, cuánto falta, o que alcanza sin
+ * que sobre. Sin pagos por descontar no sale: repetiría el total. Así nunca se
+ * lee "Puedes gastar $0".
  *
  * @param {ReturnType<typeof dineroDeInicio>} dinero
- * @param {string} nivel
- * @returns {'gastar'|'disponible'}
+ * @returns {'gastar'|'falta'|'alcanza'|''}
  */
-export function primeraCifra(dinero, nivel) {
-  return nivel === 'principiante' && dinero?.conPagos && dinero.queda > 0 ? 'gastar' : 'disponible';
+export function casillaDeInicio(dinero) {
+  if (!(dinero?.pagos > 0)) return '';
+  if (dinero.minimo < 0) return 'falta';
+  return dinero.queda > 0 ? 'gastar' : 'alcanza';
 }
 
 /**

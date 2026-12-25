@@ -15,12 +15,14 @@ import { ajustarCifra } from './cifra-que-cabe.js';
 import { bancoAvatar, bancoClase } from './bancos.js';
 // INI.3 (ADR 153 D1 y D3): el total y el nombre corto salen de la lógica pura
 // de Mis cuentas, como en `ui/menu-mas.js`: una sola suma del dinero disponible.
-import { calcularTotalCuentas, cuentasActivas as activasDe, nombreCortoCuenta, repartoBancosEfectivo } from '../dominio/tesoreria/logic/cuentas.js';
+import { calcularTotalCuentas, cuentasActivas as activasDe, nombreCortoCuenta, porBanco, repartoBancosEfectivo } from '../dominio/tesoreria/logic/cuentas.js';
 // INI.6a (ADR 181 D1): qué es efectivo lo dice una sola regla, la de Retirar efectivo.
 import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
 import { montosOcultos } from './privacidad.js';
-import { nivelActual, ve } from './nivel.js';
-import { conQueAlcanza, cualesPagos, dineroDeInicio, pagosDeInicio, primeraCifra } from './inicio.js';
+import { ve } from './nivel.js';
+import { icon } from './icons.js';
+import { conQueAlcanza, cualesPagos, dineroDeInicio } from './inicio.js';
+import { fechaDelFondo } from './plan-pagos.js';
 import { seccionDelHash } from './router.js';
 
 /**
@@ -141,19 +143,16 @@ export function vaciarRendersProgramados() {
 // ── ACTUALIZACIONES DE ESTADO GLOBAL ────────────────────────────
 
 /**
- * Lo que va debajo de la cifra de Inicio. En el teléfono depende de la cifra
- * (ADR 270 D2): los días que quedan, o una frase sobre los pagos. En escritorio sigue la línea de Principiante (ADR 230 D15).
+ * En escritorio, la línea de Principiante debajo de la cifra (ADR 230 D15). En
+ * el teléfono lo dice la casilla dorada (`ui/inicio-mes.js`).
  *
  * @param {ReturnType<typeof dineroDeInicio>} dinero null si no hay nada que decir.
- * @param {{ primera: string, oculto: boolean }} opciones
+ * @param {boolean} oculto
  */
-function _pintarLibre(dinero, { primera, oculto }) {
+function _pintarLibre(dinero, oculto) {
   const el = document.getElementById('saldo-libre');
   if (!el) return;
-  let html = '';
-  if (dinero && _enEscritorio()) html = oculto || !ve('puedes-gastar') ? '' : _libreEscritorio(dinero);
-  else if (dinero && primera === 'gastar') html = _diasQueQuedan(dinero);
-  else if (dinero && !oculto) html = _fraseDeTuDinero(dinero);
+  const html = dinero && !oculto && _enEscritorio() && ve('puedes-gastar') ? _libreEscritorio(dinero) : '';
   el.innerHTML = html;
   el.hidden = !html;
 }
@@ -173,28 +172,9 @@ function _libreEscritorio(dinero) {
        <span class="hero-inicio__libre-sub">${dias > 1 ? `Unos ${f(porDia)} al día` : 'Hoy es el último día'}${sin && `, ${sin}`}</span>`;
 }
 
-/** Un cuadro por día de hoy a fin de mes: hoy en girasol, los de pago aparte. */
-function _diasQueQuedan({ dias, porDia, ultimoDia }) {
-  const { delMes } = pagosDeInicio({ compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy() });
-  const conPago = new Set(delMes.map(p => p.dias));
-  const cuadros = Array.from({ length: dias }, (_, i) =>
-    `<i${i === 0 ? ' class="es-hoy"' : conPago.has(i) ? ' class="con-pago"' : ''}>${ultimoDia - dias + 1 + i}</i>`).join('');
-  return `<span class="ini-dias${dias > 14 ? ' ini-dias--muchos' : ''}" aria-hidden="true">${cuadros}</span>
-       <span class="ini-dias__frase">${dias > 1 ? `Son <b>${f(porDia)}</b> para cada día, hasta el&nbsp;${ultimoDia}` : 'Hoy es el último día del mes'}</span>`;
-}
-
-/** Lo que se dice de los pagos. Lo que falta va en su caja (`ui/inicio-mes.js`). */
-function _fraseDeTuDinero(dinero) {
-  const { pagos, queda, minimo, ultimoDia } = dinero;
-  const frase = pagos <= 0 ? ''
-    : queda > 0 ? `Puedes gastar <b>${f(queda)}</b> después de pagar`
-    : queda === 0 ? `Te alcanza justo para tus pagos hasta el&nbsp;${ultimoDia}`
-    : minimo >= 0 ? `Te alcanza para tus pagos con ${conQueAlcanza(dinero).replace(/ (\d)/, '&nbsp;$1')}` : '';
-  return frase && `<span class="ini-frase">${frase}</span>`;
-}
-
-/** Desde cuántas letras un monto ya no cabe al lado del otro: "$100.000.000". */
+/** Lo que ya no cabe al lado de otra ficha: "$100.000.000", o una palabra larguísima. */
 const _MONTO_LARGO = 12;
+const _PALABRA_LARGA = /\S{15}/;
 
 /** Con un solo banco se dice cuál, si su nombre cabe en la ficha. */
 function _rotuloDeBancos(cuentas) {
@@ -202,58 +182,62 @@ function _rotuloDeBancos(cuentas) {
   return unico && unico.length <= 20 ? unico : 'Bancos';
 }
 
-/** Con más de tres bancos, dos logos y "+N": ocupan lo mismo que tres. */
-const _logosDeBancos = cuentas => fichasCuentas(cuentas, cuentas.length > FICHAS_MAX ? FICHAS_MAX - 1 : FICHAS_MAX);
+/** Un logo por banco. Con más de tres, dos y "+N": ocupan lo mismo que tres. */
+const _logosDeBancos = lugares => fichasCuentas(lugares.map(l => l.cuentas[0]), lugares.length > FICHAS_MAX ? FICHAS_MAX - 1 : FICHAS_MAX);
 
 /**
- * Dónde está el dinero disponible, en el teléfono: Bancos y Efectivo, que lo
- * suman, y debajo lo que de ahí es del fondo. Una sola figura; el lado que no
- * tiene cuentas no sale. Lo que hay que ir a sacar (`aparte`) está en el banco,
- * y si allá no alcanza se descuenta del efectivo: la suma cuadra siempre.
+ * Dónde está tu dinero, en el teléfono (ADR 308 D3): una sola figura que suma
+ * el total. Con bancos y efectivo, una ficha para cada lado; con dos bancos,
+ * una para cada uno; si todo está en un lugar, o en tres bancos o más, un
+ * renglón que lo dice. Debajo, lo que de ahí es del fondo.
  *
  * @param {ReturnType<typeof repartoBancosEfectivo>} reparto
  * @param {ReturnType<typeof dineroDeInicio>} dinero
  * @param {boolean} oculto
  * @returns {string} HTML.
  */
-function _partesDeTuDinero({ bancos, efectivo }, { total, disponible, guardado, aLaMano }, oculto) {
+function _partesDeTuDinero({ bancos, efectivo }, dinero, oculto) {
   // Los puntos no se leen: el lector oye "Oculto", como en la cifra grande.
   const cifra = n => (oculto ? `<b aria-hidden="true">${SALDO_MASCARA_CUENTA}</b><span class="sr-only">Oculto</span>` : `<b>${f(n)}</b>`);
-  const aparte = total - disponible;
-  const delBanco = Math.min(aparte, Math.max(0, bancos.total));
   const lado = ([rotulo, logos, monto]) => `<a class="ini-parte" href="#tesoreria">
       <span class="ini-parte__cab"><span>${_esc(rotulo)}</span><span class="ini-parte__logos" aria-hidden="true">${logos}</span></span>
       ${cifra(monto)}
     </a>`;
-  const lados = [
-    bancos.cuentas.length && [_rotuloDeBancos(bancos.cuentas), _logosDeBancos(bancos.cuentas), bancos.total - delBanco],
-    efectivo.cuentas.length && ['Efectivo', bancoAvatar('Efectivo'), efectivo.total - (aparte - delBanco)],
-  ].filter(Boolean);
-  const fondo = guardado > 0 && aLaMano
-    ? `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span>${cifra(guardado)}</a>` : '';
-  const largas = !oculto && lados.some(([, , monto]) => f(monto).length >= _MONTO_LARGO) ? ' ini-partes--largas' : '';
-  return `<div class="ini-partes ${lados.length > 1 ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.map(lado).join('')}${fondo}</div>`;
+  const lugares = porBanco(bancos.cuentas);
+  const lados = efectivo.cuentas.length && lugares.length
+    ? [[_rotuloDeBancos(bancos.cuentas), _logosDeBancos(lugares), bancos.total], ['Efectivo', bancoAvatar('Efectivo'), efectivo.total]]
+    : lugares.length === 2 ? lugares.map(l => [l.nombre, _logosDeBancos([l]), l.total]) : [];
+  const largas = lados.some(([rotulo, , monto]) => _PALABRA_LARGA.test(rotulo) || (!oculto && f(monto).length >= _MONTO_LARGO)) ? ' ini-partes--largas' : '';
+  return `<div class="ini-partes ${lados.length ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.length ? lados.map(lado).join('') : _todoEn(lugares)}${_delFondo(dinero, cifra)}</div>`;
 }
 
-/** Lo que dice la cifra. El saludo va arriba, junto al logo. */
-function _rotuloDeInicio(primera, nivel) {
-  if (_enEscritorio()) return 'Tu dinero disponible';
-  return primera === 'gastar' ? 'Puedes gastar' : nivel === 'avanzado' ? 'Disponible' : 'Tu dinero disponible';
+/** Todo el dinero en un lugar: se dice cuál, sin repetir el total. */
+function _todoEn(lugares) {
+  const donde = lugares.length === 0 ? 'efectivo' : lugares.length === 1 ? _esc(lugares[0].nombre) : `tus&nbsp;${lugares.length} bancos`;
+  return `<a class="ini-parte ini-parte--todo" href="#tesoreria">
+      <span class="ini-parte__logos" aria-hidden="true">${lugares.length ? _logosDeBancos(lugares) : bancoAvatar('Efectivo')}</span>
+      <span>Todo está en ${donde}</span>${icon('chevron-right')}
+    </a>`;
 }
 
 /**
- * Dónde está tu dinero, en el teléfono (ADR 270 D4). Cuando la cifra es lo que
- * puedes gastar, una línea dice el total: es lo que suman las fichas.
+ * Lo que de ese dinero es del fondo. El que no se puede usar hoy lo dice, y al
+ * tocarlo se cambia la respuesta (ADR 270 D9).
  */
-function _pintarDonde(dinero, { conTotal, oculto }) {
+function _delFondo({ guardado, aLaMano, acceso, accesoHasta }, cifra) {
+  if (guardado <= 0) return '';
+  if (aLaMano) return `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span>${cifra(guardado)}</a>`;
+  const detalle = acceso === 'banco' ? 'Hay que ir al banco para sacarlo' : accesoHasta ? `En un CDT hasta el ${fechaDelFondo(accesoHasta)}` : 'Todavía no se puede usar';
+  return `<button type="button" class="ini-parte ini-parte--fondo" data-action="inicio-fondo-acceso" aria-haspopup="dialog">
+      <span>De ese dinero, en&nbsp;tu&nbsp;fondo<small>${detalle}</small></span>${cifra(guardado)}
+    </button>`;
+}
+
+function _pintarDonde(dinero, oculto) {
   const partes = document.getElementById('saldo-partes');
-  const nota = document.getElementById('saldo-en-total');
-  if (!partes || !nota) return;
-  const visible = Boolean(dinero) && !_enEscritorio();
-  partes.hidden = !visible;
-  partes.innerHTML = visible ? _partesDeTuDinero(repartoBancosEfectivo(S.cuentas), dinero, oculto) : '';
-  nota.hidden = !visible || !conTotal;
-  nota.innerHTML = nota.hidden ? '' : `Tienes <b>${f(dinero.disponible)}</b> en total`;
+  if (!partes) return;
+  partes.hidden = !dinero || _enEscritorio();
+  partes.innerHTML = partes.hidden ? '' : _partesDeTuDinero(repartoBancosEfectivo(S.cuentas), dinero, oculto);
 }
 
 /**
@@ -273,26 +257,19 @@ export function updSaldo() {
   const totalCuentas   = calcularTotalCuentas(S.cuentas);
   const sinCuentas     = cuentasActivas.length === 0;
   const oculto         = montosOcultos('dash');
-  const nivel          = nivelActual();
   const enTelefono     = !_enEscritorio();
   const dinero = sinCuentas ? null : dineroDeInicio({
     disponible: totalCuentas, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos,
     ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(),
   });
-  // ADR 270 D2: qué cifra va primero. Con el ojo puesto siempre es el
-  // disponible: el rótulo tampoco dice si te alcanza.
-  const primera = enTelefono && !oculto ? primeraCifra(dinero, nivel) : 'disponible';
-  // D9: en el teléfono, el fondo que no se puede usar hoy va en su pieza.
-  const disponible = enTelefono && dinero ? dinero.disponible : totalCuentas;
-  const cifraGrande = primera === 'gastar' ? dinero.queda : disponible;
 
   const elSaldo = document.getElementById('saldo-total');
   if (elSaldo) {
     // INI.2a (ADR 152 D1): el "$" va volado en su propio span y la cifra en
     // otro. El texto del párrafo sigue siendo el monto entero ("$3.894.400").
     const { signo, cifra } = _partesSaldo(elSaldo);
-    signo.textContent = cifraGrande < 0 && !oculto && !sinCuentas ? '-$' : '$';
-    elSaldo.classList.toggle('hero-inicio__valor--largo', !oculto && _sinSigno(cifraGrande).length > 11);
+    signo.textContent = totalCuentas < 0 && !oculto && !sinCuentas ? '-$' : '$';
+    elSaldo.classList.toggle('hero-inicio__valor--largo', !oculto && _sinSigno(totalCuentas).length > 11);
     delete cifra.dataset.cabeFinal;
     if (sinCuentas) {
       stopCount(cifra);
@@ -306,17 +283,17 @@ export function updSaldo() {
       const onDash = (location.hash.slice(1) || 'dash') === 'dash';
       // TEL.1b (ADR 199 D9): la cifra se mide con su valor final, no con
       // el del conteo: así no cambia de tamaño a mitad de camino.
-      cifra.dataset.cabeFinal = _sinSigno(cifraGrande);
-      cifra.textContent = _sinSigno(cifraGrande);
+      cifra.dataset.cabeFinal = _sinSigno(totalCuentas);
+      cifra.textContent = _sinSigno(totalCuentas);
       ajustarCifra(elSaldo);
       // countUp respeta prefers-reduced-motion por su cuenta.
-      if (onDash && _prevSaldo !== cifraGrande) {
-        countUp(cifra, cifraGrande, { from: _prevSaldo ?? 0, formato: _sinSigno });
+      if (onDash && _prevSaldo !== totalCuentas) {
+        countUp(cifra, totalCuentas, { from: _prevSaldo ?? 0, formato: _sinSigno });
       } else {
-        cifra.textContent = _sinSigno(cifraGrande);
+        cifra.textContent = _sinSigno(totalCuentas);
       }
     }
-    _prevSaldo = cifraGrande;
+    _prevSaldo = totalCuentas;
     // ADR 126 D2: los seis puntos no se leen; el lector oye "Oculto" en su
     // línea propia, así el texto del monto sigue siendo la máscara.
     const enmascarado = oculto && !sinCuentas;
@@ -334,13 +311,10 @@ export function updSaldo() {
   const label = document.getElementById('hero-saldo-label');
   const valor = document.getElementById('saldo-total');
 
-  _pintarLibre(dinero, { primera, oculto });
-  _pintarDonde(dinero, { conTotal: cifraGrande !== disponible, oculto });
-  const hero = valor?.closest('.hero-inicio');
-  // La pieza verde es de Principiante; en los otros la cifra va suelta.
-  hero?.classList.toggle('hero-inicio--pieza', nivel === 'principiante' && !sinCuentas);
-  hero?.classList.toggle('hero-inicio--gastar', primera === 'gastar');
-  if (label) label.textContent = _rotuloDeInicio(primera, nivel);
+  _pintarLibre(dinero, oculto);
+  _pintarDonde(dinero, oculto);
+  // ADR 308 D1: en el teléfono, el total en los tres niveles.
+  if (label) label.textContent = enTelefono ? 'Tienes en total' : 'Tu dinero disponible';
 
   if (guia)  guia.hidden  = !sinCuentas;
   if (desc)  desc.hidden  =  sinCuentas;

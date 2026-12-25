@@ -6,12 +6,11 @@
  * - llegada(): en qué momento está la persona, solo con los datos.
  * - htmlPrimerosPasos(): lo primero por anotar, el primer gasto y la
  *   propuesta de ver más detalle.
- * - htmlEnDonde(): dónde está el dinero, al pie de la cifra.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
-import { llegada, htmlEnDonde, htmlPrimerosPasos, tocaMasDetalle } from '../../modules/ui/primeros-pasos.js';
+import { llegada, htmlPrimerosPasos, tocaMasDetalle } from '../../modules/ui/primeros-pasos.js';
 
 const _dom = (html) => {
   const div = document.createElement('div');
@@ -78,16 +77,6 @@ describe('htmlPrimerosPasos()', () => {
 
   it('sin cuentas no hay celda: los lugares van en la cifra', () => {
     expect(htmlPrimerosPasos(estado())).toBe('');
-  });
-});
-
-describe('htmlEnDonde()', () => {
-  it('nombra el único lugar o dice cuántos son', () => {
-    expect(_dom(htmlEnDonde([CUENTA])).textContent).toBe('En Nequi');
-    const cuatro = _dom(htmlEnDonde([CUENTA, CUENTA, CUENTA, CUENTA]));
-    expect(cuatro.textContent.trim()).toMatch(/En 4 lugares$/);
-    expect(cuatro.querySelectorAll('.bank-avatar')).toHaveLength(3);
-    expect(htmlEnDonde([])).toBe('');
   });
 });
 

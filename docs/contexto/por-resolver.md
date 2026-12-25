@@ -17,7 +17,7 @@
 | La lista, el orden y sus frases | `modules/ui/por-resolver.js` | puro, salvo la hoja `#modal-resolver` y "Ahora no" |
 | De dónde salen los datos | `modules/ui/atencion-hoy.js` | `_deAhora()` junta los datos y `renderAtencionHoy()` pinta |
 | El último renglón, "Calendario" | `modules/ui/inicio-mes.js` | `htmlCalendario()` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D4) |
-| "Te faltan", el plan y el fondo aparte | `modules/ui/inicio-mes.js` (`htmlFalta()`, `htmlPlan()`, `htmlFondoAparte()`) | van en la portada, en `#panel-falta`: no son de la lista (301 D3) |
+| "Puedes gastar", "Te faltan" y el plan | `modules/ui/inicio-mes.js` (`htmlCasilla()`, `htmlPlan()`) | van en la portada, en `#panel-falta`: no son de la lista (301 D3, 308 D2) |
 | "Usaste $X de tu fondo" | `modules/ui/inicio-mes.js` (`htmlUsado()`) | sale si las cuentas tienen menos que el fondo marcado |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }` |

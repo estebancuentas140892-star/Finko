@@ -751,17 +751,14 @@
                  la pantalla; desde 1024px hay una columna al lado y el mismo
                  contenido vive en #panel-cuentas-detalle, siempre visible.
                  updSaldo() oculta el pill y vacia esta lista en escritorio. -->
-            <!-- ADR 270 D2: lo que acompaña a la cifra según el nivel (los días
-                 que quedan, una frase, o Libre y Tu fondo). updSaldo() lo llena. -->
+            <!-- En escritorio, la línea de Principiante (ADR 230 D15). updSaldo() la llena. -->
             <div class="hero-inicio__libre" id="saldo-libre" hidden></div>
-            <!-- Dónde está ese dinero, en el teléfono: bancos, efectivo y, de ahí, el
-                 fondo. Cuando la cifra es lo que puedes gastar, la nota dice
-                 cuánto hay en total. updSaldo() los llena; en escritorio lo dice
-                 #panel-cuentas-detalle. -->
-            <p class="ini-total" id="saldo-en-total" hidden></p>
+            <!-- ADR 308: en el teléfono, debajo del total, una sola figura. La
+                 casilla dorada (lo que puedes gastar, lo que falta o el plan) la
+                 llena ui/atencion-hoy.js; dónde está ese dinero y qué parte es
+                 del fondo, updSaldo(). En escritorio lo dice #panel-cuentas-detalle. -->
+            <div id="panel-falta" hidden></div>
             <div id="saldo-partes" hidden></div>
-            <!-- ADR 271 D5: "En Nequi", mientras no hay nada más anotado. -->
-            <p class="ini-en-donde" id="hero-en-donde" hidden></p>
             <!-- Conteo visible solo con el detalle colapsado (expandido lo
                  vuelve redundante); updSaldo() calcula el texto real. -->
             <p class="hero-inicio__desc" id="saldo-desc">efectivo + cuentas bancarias</p>
@@ -846,11 +843,6 @@
             </div>
             <ul class="cuentas-inicio__lista" id="cuentas-detalle-lista" role="list"></ul>
           </div>
-
-          <!-- ADR 301 D3: el fondo que no se puede usar hoy (ADR 270 D9) y lo
-               que falta para los pagos, o el plan guardado. Lo llena
-               ui/atencion-hoy.js, solo en el teléfono. -->
-          <div id="panel-falta" class="ini-falta" hidden></div>
 
           </div><!-- /.banda-inicio -->
 

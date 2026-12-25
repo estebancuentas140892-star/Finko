@@ -98,10 +98,11 @@
   @container (max-width: calc(17.4rem + 7.5px)) {
     .mas-pareja > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
-  @container (max-width: calc(18rem + 7.5px)) {
+  /* La figura de Inicio deja 4 px en medio (ADR 308). */
+  @container (max-width: calc(18rem + 3.5px)) {
     .ini-partes > * { --figura: var(--en-una); }
   }
-  @container (max-width: calc(29rem + 7.5px)) {
+  @container (max-width: calc(29rem + 3.5px)) {
     .ini-partes--largas > * { --figura: var(--en-una); }
   }
   @container (max-width: calc(18rem + 7.5px)) {
@@ -141,9 +142,9 @@
   .mano-sugerido + .mano-tejas > * { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
 
   /* Las que no tienen un contenedor propio. */
-  .res-lista + .res-lista, .ini-caja + .ini-caja,
+  .res-lista + .res-lista,
   .mano-camino + .mano-camino, .copia-fila + .copia-fila, .mas-renglon + .mas-renglon, .dia-dato + .dia-dato { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
-  .res-lista:has(+ .res-lista), .ini-caja:has(+ .ini-caja),
+  .res-lista:has(+ .res-lista),
   .mano-camino:has(+ .mano-camino), .copia-fila:has(+ .copia-fila), .mas-renglon:has(+ .mas-renglon), .dia-dato:has(+ .dia-dato),
   .mas-cuentas { border-bottom-right-radius: var(--fk-punta); border-bottom-left-radius: var(--fk-punta); }
   .mas-cuentas + .mas-pareja > .mas-parte { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
@@ -186,9 +187,9 @@
   .ini-barra i, .ini-usado__barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
   .ini-barra i:first-child, .ini-usado__barra i:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
   .ini-barra i:last-child, .ini-usado__barra i:last-child, .mas-cuentas__barra i:last-child, .fijo-barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
-  .rep-barra > i, .fijo-hojas .fijo-hojita, body:not(.kid) .ini-dias i { border-radius: 4px; }
-  .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child, body:not(.kid) .ini-dias i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
-  .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child, body:not(.kid) .ini-dias i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+  .rep-barra > i, .fijo-hojas .fijo-hojita { border-radius: 4px; }
+  .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+  .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
 
   /* Los cuadros de los íconos y de los logos también son una figura. En una
      lista, el primero lleva la forma del logo y el último, su espejo; entre los
@@ -317,16 +318,14 @@
   body:not(.kid) .fijo-casilla,
   body:not(.kid) .buscar__borrar,
   body:not(.kid) .ini-hoja__cerrar.modal__close { border-radius: 999px; }
-  body:not(.kid) :is(#sec-dash .perfil-inicio__acciones, .bloque-gastos__cab, #sec-mas > .section__header) > button {
+  body:not(.kid) :is(.bloque-gastos__cab, #sec-mas > .section__header) > button {
     border-radius: 999px;
     background: var(--fk-portada-boton);
     box-shadow: none;
     color: var(--fk-portada-tinta);
   }
-  body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__ojo[aria-pressed="true"],
   body:not(.kid) .bloque-gastos__ojo[aria-pressed="true"],
   body:not(.kid) #sec-mas .section__ojo[aria-pressed="true"] { background: var(--fk-portada-tinta); color: var(--portada-2); }
-  body:not(.kid) #sec-dash .perfil-inicio__acciones > .perfil-inicio__avatar-btn { background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
   body:not(.kid) .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .ini-boton--borde,
   body:not(.kid) .res-boton.ini-boton,
@@ -458,23 +457,43 @@
   body:not(.kid) .fk-toast__pie > .fk-toast__accion { color: var(--fk-pz-bien-icono); }
 
   /* ── 5. INICIO ────────────────────────────────────────────── */
-  body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.875rem, 19vw); }
+  body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.25rem, 12.1vw); }
   body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
   body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
-  /* Verde noche: una luz que baja de la esquina de arriba, sin hojas encima.
-     62px: el encabezado, que va antes de la banda. */
-  body:not(.kid) #sec-dash .banda-inicio::before { background: radial-gradient(circle max(500px, 125vw) at 100% calc(var(--portada-sube) - 62px - env(safe-area-inset-top, 0px)), var(--fk-portada-inicio-luz), var(--portada-1) 40%, var(--portada-2)); }
+  /* El mismo verde de la barra de abajo, con su línea y su curva en las dos
+     puntas de abajo, en vez de la hoja que subía (ADR 308 D4). Los px saltan lo que la portada sube y el encabezado, que va
+     antes de la banda: así el degradado empieza en la esquina que se ve. */
+  body:not(.kid) #sec-dash .banda-inicio::before {
+    bottom: 0;
+    border-radius: 0 0 var(--barra-curva) var(--barra-curva);
+    background: linear-gradient(100deg, var(--fk-barra-1) 73px, var(--fk-barra-2) calc(97px + 37vw), var(--fk-barra-3) calc(135px + 98vw));
+    box-shadow: inset 0 -1.5px 0 var(--fk-barra-linea), 0 8px 20px var(--fk-ini-sombra);
+  }
+  body:not(.kid) #sec-dash .banda-inicio::after { content: none; }
+  /* La lupa y el ojo, de plata como los íconos de la barra; la inicial, una moneda. */
+  body:not(.kid) #sec-dash .perfil-inicio__acciones > button,
+  body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__ojo { border-radius: 999px; background: none; box-shadow: none; color: var(--fk-portada-tinta); }
+  body:not(.kid) #sec-dash :is(.perfil-inicio__buscar, .hero-inicio__ojo) .icon { --fk-icon-size: 30px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.7; }
+  body:not(.kid) #sec-dash .perfil-inicio__acciones { gap: 4px; }
+  body:not(.kid) #sec-dash .perfil-inicio__avatar-disco { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, var(--fk-barra-moneda-1), var(--fk-barra-moneda-2) 55%, var(--fk-barra-moneda-3)); box-shadow: inset 0 0 0 2.5px var(--fk-barra-aro); color: var(--fk-barra-mas); }
   body:not(.kid) #sec-dash .bento--dash > :not(.banda-inicio) { position: relative; z-index: 1; }
-  body:not(.kid) #sec-dash .hero-inicio,
-  body:not(.kid) #sec-dash .hero-inicio--pieza { gap: 2px 10px; margin: 0; padding: 18px 10px 0; background: none; border-radius: 0; }
-  body:not(.kid) #sec-dash .hero-inicio__label { font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
-  body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.1; letter-spacing: -0.05em; }
-  body:not(.kid) #sec-dash .hero-inicio__libre { margin: 0; font-size: 1rem; color: var(--fk-portada-tinta); }
-  body:not(.kid) .hero-inicio__libre b { font-weight: var(--fk-font-extrabold); white-space: nowrap; }
-  body:not(.kid) .ini-frase { margin: 8px 0 0; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
-  body:not(.kid) .ini-partes { margin: 12px -10px 0; }
-  body:not(.kid) .ini-total { margin: 14px 0 -4px; font-size: 1rem; line-height: 1.4; }
+  body:not(.kid) #sec-dash .hero-inicio { gap: 0 10px; margin: 0; padding: 16px 10px 0; background: none; border-radius: 0; }
+  body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__label { font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: var(--fk-barra-aqui); }
+  body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.15; letter-spacing: -0.025em; background: linear-gradient(135deg, var(--fk-barra-tinta) 30%, var(--fk-ini-cifra-2)) text; -webkit-text-fill-color: transparent; }
+
+  /* La figura: lo que puedes gastar, en dorado; dónde está; el fondo (ADR 308).
+     Van pegadas, y solo la de arriba y la de abajo son redondas. */
+  body:not(.kid) :is(#panel-falta, .ini-partes) { --fk-punta: 5px; }
+  body:not(.kid) :is(#panel-falta, #saldo-partes) { margin: 12px -10px 0; color: var(--fk-portada-tinta); }
+  body:not(.kid) #panel-falta:not([hidden]) + #saldo-partes { margin-top: 4px; }
+  body:not(.kid) #panel-falta:not([hidden]) + #saldo-partes .ini-parte { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
+  body:not(.kid) .ini-partes { gap: 4px; }
+  body:not(.kid) .ini-parte { padding: 11px 14px; border: 0; background: var(--fk-ini-capa); font-family: inherit; text-align: left; }
+  body:not(.kid) .ini-parte > b { font-size: min(1.3125rem, 5.7vw); }
+  body:not(.kid) .ini-parte:is(.ini-parte--fondo, .ini-parte--todo) { padding: 10px 16px; }
+  body:not(.kid) .ini-parte--todo { padding-left: 12px; }
+  .ini-parte small { display: block; font-size: 0.875rem; line-height: 1.35; color: var(--fk-ini-apoyo-portada); }
   body:not(.kid) .ini-parte .ini-parte__logos > * { width: 26px; height: 26px; border-radius: 8px; box-shadow: none; font-size: 0.75rem; }
   body:not(.kid) .ini-parte .hero-inicio__fichas-mas { background: var(--fk-portada-boton); color: inherit; }
   /* Tres logos se achican para que "Bancos" no se parta. */
@@ -487,24 +506,17 @@
     body:not(.kid) .ini-parte .ini-parte__logos > * { width: 22px; height: 22px; border-radius: 7px; }
     body:not(.kid) .ini-parte .ini-parte__logos:has(> :nth-child(3)) > * { width: 20px; height: 20px; border-radius: 6px; }
   }
-  body:not(.kid) .ini-dias { grid-template-columns: repeat(auto-fit, minmax(22px, 1fr)); margin-top: 10px; }
-  body:not(.kid) .ini-dias i { height: 34px; background: var(--fk-ini-falta); font-size: min(0.9375rem, 4.5vw); font-weight: var(--fk-font-semibold); }
-  body:not(.kid) .ini-dias .es-hoy { background: var(--fk-ini-libre); color: var(--fk-pz-girasol-tinta); }
-  body:not(.kid) .ini-dias .con-pago { background: var(--fk-ini-dia-pago); color: var(--fk-pz-girasol-tinta); }
-  body:not(.kid) .ini-dias__frase { margin-top: 8px; font-weight: var(--fk-font-regular); }
-  /* Lo que falta, el plan o el fondo que no está a la mano: siguen siendo parte de la portada. */
-  .ini-falta:not([hidden]) { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; color: var(--fk-portada-tinta); --fk-border-focus: var(--fk-portada-tinta); }
-  .ini-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 10px 10px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-ini-falta); }
-  .ini-caja__textos { flex: 999 1 11.875rem; min-width: 0; }
-  .ini-caja__titulo { display: flex; align-items: center; gap: 7px; margin: 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-extrabold); letter-spacing: -0.01em; color: var(--fk-ini-falta-tinta); }
-  .ini-caja--plan .ini-caja__titulo { color: var(--fk-ini-plan-tinta); }
-  .ini-caja__titulo .icon { --fk-icon-size: 21px; flex: none; }
-  .ini-caja__textos p { margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; }
-  .ini-caja__boton { flex: 1 0 auto; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: inherit; font: inherit; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; white-space: nowrap; cursor: pointer; }
-  .ini-fondo { display: flex; align-items: center; gap: 12px; width: calc(100% - 12px); min-height: 54px; margin: -4px 6px 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--fk-ini-filo); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .ini-fondo > .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-ini-plan-tinta); }
-  .ini-fondo__textos { flex: 1 1 8rem; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
-  .ini-fondo__textos > b { display: block; font-size: 1rem; font-weight: var(--fk-font-semibold); }
+  .ini-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 11px 16px; border-radius: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); background: var(--fk-ini-casilla); }
+  .ini-caja__textos { flex: 1 1 8.5rem; min-width: 0; }
+  .ini-caja__titulo { display: flex; align-items: center; gap: 7px; margin: 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-semibold); letter-spacing: 0; color: inherit; }
+  .ini-caja__titulo .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-barra-aqui); }
+  .ini-caja--plan .ini-caja__titulo .icon { color: var(--fk-ini-plan-tinta); }
+  .ini-caja p { margin: 0; color: var(--fk-ini-apoyo-portada); font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
+  .ini-caja p b { color: var(--fk-portada-tinta); font-weight: var(--fk-font-bold); white-space: nowrap; }
+  .ini-caja__pie { flex: 1 0 100%; }
+  .ini-caja__valor { flex: none; font-size: min(1.4375rem, 6.4vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; color: var(--fk-barra-aqui); }
+  .ini-caja__boton { flex: 1 0 auto; min-height: 44px; margin: 6px 0 3px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: inherit; font: inherit; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; white-space: nowrap; cursor: pointer; }
+  .ini-caja--falta .ini-caja__boton { flex-basis: 100%; }
 
   /* Cada dato en su línea. */
   .linea { display: block; }
@@ -756,7 +768,6 @@
   body:not(.kid) .ini-lugares__pregunta { --portada-aire: 8px; --portada-hojas: none; --degrada-antes: 200px; padding: 6px 10px 18px; border-radius: 0; background: none; }
   body:not(.kid) .ini-lugares__pregunta ~ * { position: relative; z-index: 1; margin-top: 14px; }
   body:not(.kid) .ini-lugares__saludo > .tino-sol { margin-bottom: 0; }
-  body:not(.kid) #sec-dash[data-llegada] .hero-inicio--pieza { min-height: 0; gap: 10px; padding-block: 26px 10px; }
 
   /* El degradado lo pinta otro bloque, así que quien mide el contraste (axe)
      leería el fondo de la página: con una imagen propia, vacía, lo deja para
