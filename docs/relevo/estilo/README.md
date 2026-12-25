@@ -27,7 +27,7 @@ Regla del usuario (2026-12-24), posterior al lienzo de arriba. La curva redonda 
 
 - Si un renglón entra o sale, las formas se acomodan de nuevo. Se voltea el cuadro, no el dibujo.
 - Debajo del último queda el mismo espacio que a su izquierda (propuesta de Claude).
-- En una cuadrícula, como un tablero de ajedrez.
+- En una cuadrícula, cada grupo forma una sola figura ([abajo](#en-una-cuadrícula)).
 
 ### Los logos también
 
@@ -37,12 +37,30 @@ Aprobado por el usuario el 2026-12-24. **Reemplaza la regla anterior,** en la qu
 
 - **Cuadro de 34:** la curva mide 12; la punta, 4; y las del medio, 8. Con la casilla de marcar a la derecha queda en espejo.
 - **El fondo es el color de la marca,** el mismo de "¿Dónde tienes tu dinero?". Nequi y Bancolombia dejan el cuadro blanco en toda la app, porque en el tema claro no se vería la forma.
-- **Marcas de fondo blanco** (ETB, Win+ Fútbol, ViX, DirecTV): conservan sus colores y llevan un borde de 1 px, #17201D al 24 %, en el tema claro. **De fondo negro** (HBO Max, Uber) **y Nequi:** borde de 1 px, blanco al 28 %, en el oscuro. Propuesta de Claude, ya dibujada:
-
-![Los logos de empresas](logos-de-empresas.jpg)
+- **Marcas de fondo blanco** (ETB, Win+ Fútbol, ViX, DirecTV): conservan sus colores y llevan un borde de 1 px, #17201D al 24 %, en el tema claro. **De fondo negro** (HBO Max, Uber) **y Nequi:** borde de 1 px, blanco al 28 %, en el oscuro. Propuesta de Claude. Se ven en la imagen de [la cuadrícula](#en-una-cuadrícula).
 
 - **Donde el logo va solo,** como en la ficha que escoge la cuenta, conserva sus cuatro esquinas iguales y lleva el mismo color.
 - **Al programar:** el color de Nequi y el de Bancolombia cambian en `BANCOS_CO` (`modules/core/constants.js`), hoy `#ffffff`, y sus archivos pasan a ir sin fondo.
+
+### En una cuadrícula
+
+Aprobado por el usuario el 2026-12-24. **Reemplaza el tablero de ajedrez,** que se veía mezclado. Vale para logos y para íconos: cada grupo forma una sola figura, como las fichas.
+
+![Los logos de empresas, en lista y en cuadrícula](logos-de-empresas.jpg)
+
+| Lugar en el grupo | Forma |
+|---|---|
+| Una esquina del grupo | tres curvas y una punta, hacia el centro |
+| Los que no son esquina | las cuatro suaves |
+| Un solo renglón: el primero y el último | redondo por fuera, en punta hacia los demás |
+| El último renglón tiene uno solo | redondo abajo, en punta arriba |
+| Un grupo de uno | las cuatro suaves |
+
+- **La regla, en una línea:** la punta queda enfrente de la esquina que da hacia afuera. Si el último renglón no se llena, el que cierra el renglón de arriba también es esquina.
+- **Logo de 54:** la curva mide 20; la punta, 6; la suave, 13. **Ícono de 46:** 16, 6 y 11.
+- **Agrupados por tipo,** cada grupo en su tarjeta y con su título. Los grupos de uno o dos van lado a lado. Son cuatro por renglón, y tres si un nombre no cabe (320 px o la letra al 130 %).
+- **"No está aquí"** va al final, en su propio renglón. Hoy parece un logo más del último grupo.
+- **Al programar:** es el paso de la empresa al crear un pago fijo, `_gruposPlataforma()` en `modules/dominio/compromisos/views/formularios.js`, que ya agrupa con título ([ADR 185](../../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) D6). Hoy un nombre de dos renglones sube su logo ("YouTube Music"): todos quedan a la misma altura.
 
 ## Las casillas de marcar
 

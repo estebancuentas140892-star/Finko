@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: Registrar, en una sola página
 
-> Revisado: 2026-12-24. **Estado: por pegar.** Es la parte 3 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`una-sola-pagina.md`](una-sola-pagina.md), ya dibujado y revisado.
+> Revisado: 2026-12-24. **Estado: dibujado y revisado el 2026-12-24.** Los dos arreglos que salieron y la forma nueva de las cuadrículas van en [`dia-a-dia.md`](dia-a-dia.md). Es la parte 3 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza. Va después de [`una-sola-pagina.md`](una-sola-pagina.md), ya dibujado y revisado.
 > **Se pega con** las imágenes `hoy-3-registrar` y `formas-de-los-iconos`. **Pegarlo no aprueba Registrar:** el usuario lo revisa cuando esté dibujado.
 > **De dónde salió:** la página de Registrar tiene más de 30 tableros y más de 200 teléfonos, en el estilo anterior. Nada se pierde: lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Registrar".
 > **Lo que pidió el usuario al ver Inicio:** que el ícono de Calendario no termine en punta contra la esquina redonda de la tarjeta, y un diseño central cuando son tres. No le gustó todo redondo. Aprobó una forma para cada cantidad, de dos a cinco o más ([`estilo/`](estilo/README.md)). El ícono solo y el espacio de 14 son propuesta de Claude.
