@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 ---
 
@@ -58,12 +58,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
-### Los logos y los bancos con su color (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, PR en borrador. Última subida: 2026-12-25, 12:40 a. m.
-- **Qué es:** los logos con el color de su marca y la forma de los íconos, y en "¿Dónde tienes tu dinero?", los bancos en grande y "¿En qué otro lugar?" con ocho más.
-- **Ya funciona:** todo eso en el teléfono, visto en claro y oscuro, a 320 y 393 px.
-- **Siguiente paso:** esperar a que Claude Design termine Día a día, comparar y seguir con `_gruposPlataforma()`, en `compromisos/views/formularios.js`.
-- **Sin probar:** los tres niveles, el computador y las pruebas del navegador.
+### Los logos y los bancos, y la parte de arriba de Inicio (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, PR 142 en borrador. Última subida: 2026-12-25, 1:50 a. m.
+- **Qué es:** los logos con el color de su marca, los bancos en grande y "¿En qué otro lugar?"; y en Inicio, el verde noche, el saludo junto al logo, el ojo al lado del número, y Bancos, Efectivo y el fondo en una figura en vez de "Dónde está tu dinero".
+- **Ya funciona:** todo en el teléfono. Lo de Inicio, visto en los tres niveles con los casos extremos.
+- **Se espera:** que el usuario apruebe Inicio en la copia de prueba y que Claude Design termine Día a día.
+- **Siguiente paso:** quitar la rama de `vercel.json` cuando la mire, borrar lo que quedó sin uso (`_pintarLado()` y `alternarDetalleCuentas()`, en `infra/render.js`), actualizar sus pruebas del navegador y escribir su ADR.
+- **Sin probar:** el computador y las pruebas del navegador.
 
 ---
 
@@ -90,11 +91,10 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-25, la parte de arriba de Inicio ("G. Noche") se programa sin esperar el dibujo,** como copia de prueba. Falta que la apruebe.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (logos en listas, bancos con su color, "Otro lugar", teclado con cuentas) espera a que su ventana quede dibujada.
-- **2026-12-24, un solo lienzo, ordenado como la app.** Ya es regla en [DISENO](DISENO.md), sección 7.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.

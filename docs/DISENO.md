@@ -2,8 +2,8 @@
 
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
-> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `themes.css`), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-24. Comparado con "Contexto": 2026-12-24.
+> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos, las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
+> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
 
 ---
 
@@ -40,7 +40,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 3. Cómo se comporta
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo que se anota una vez se refleja donde corresponde.
-- **La persona no llena datos.** Finko los entiende y ella corrige lo que esté mal.
+- **La persona corrige, no llena.**
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se encuentra en máximo dos toques,** sin instrucciones ni tutoriales.
@@ -95,7 +95,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
-- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y textos largos y cortos.
+- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---
 
@@ -106,7 +106,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
 3. Las reglas nuevas, para "Contexto".
-4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
+4. Los casos extremos, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 

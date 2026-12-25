@@ -13,7 +13,7 @@ import { pedirCierre } from './hojas.js';
 import { navigate } from '../infra/router.js';
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { updSaldo, alternarDetalleCuentas, cerrarDetalleCuentas } from '../infra/render.js';
+import { renderAll, alternarDetalleCuentas, cerrarDetalleCuentas } from '../infra/render.js';
 import { alternarMontosOcultos } from '../infra/privacidad.js';
 import { announce } from '../infra/a11y.js';
 
@@ -258,7 +258,7 @@ export function initAcciones() {
   registrarAccion('saldo-visibilidad', () => {
     alternarMontosOcultos('dash');
     save();
-    updSaldo();
+    renderAll(); // el ojo tapa toda la pantalla, no solo la cifra
   });
 
   // Detalle por cuenta del hero (IN.8c, ADR 034 D4): expande/colapsa in situ.

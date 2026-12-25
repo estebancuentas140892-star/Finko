@@ -660,25 +660,18 @@
             <p class="perfil-inicio__franja" id="saludo-franja"></p>
             <p class="perfil-inicio__nombre" id="saludo-inicio" hidden></p>
           </div>
-          <!-- ADR 126 D1: lupa, ojo y avatar van juntos a la derecha, sin
-               espacio entre ellos y sin caja; el avatar cierra la fila. Solo
-               se ven bajo 1024px (responsive.css).
+          <!-- ADR 126 D1: lupa y avatar van juntos a la derecha; el avatar
+               cierra la fila. Solo se ven bajo 1024px (responsive.css).
                Lupa (ADR 098 D5): buscar en todo el historial era un toque
                escondido en Más, Movimientos. El engranaje que la acompañaba
                salió del DOM con MV2.15c (ADR 099 D7).
-               Ojo (ADR 106 D3): el de Inicio deja el hero y va junto a la
-               lupa; el del hero sigue mandando en escritorio.
+               El ojo va al lado de la cifra, que es lo que esconde.
                Avatar (MV2.15c, ADR 099 D6): un botón neutro que abre la hoja
                de perfil. render.js (updSaludo) lo llena. -->
           <div class="perfil-inicio__acciones">
             <button class="perfil-inicio__buscar" type="button"
                     data-action="buscar-abrir" aria-haspopup="dialog" aria-label="Buscar en Finko">
               <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            </button>
-            <button class="perfil-inicio__ojo" type="button"
-                    data-action="bloque-saldo-visibilidad" aria-pressed="false"
-                    aria-label="Ocultar tus saldos">
-              <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
             </button>
             <button class="perfil-inicio__avatar-btn" id="perfil-boton" type="button"
                     data-action="perfil-abrir" aria-haspopup="dialog"
@@ -725,28 +718,19 @@
                  capa verde sobre el gradiente, y el piloto nunca se extendió
                  al resto de la app. En móvil sigue igual. -->
             <svg class="decor decor--top-right" aria-hidden="true"><use href="#d-blob"/></svg>
-            <!-- Ojo de privacidad (IN.2 + D3): posición absoluta estable en la
-                 esquina; al alternar solo cambian el icono y el contenido del
-                 monto, nunca la posición del control. render.js (updSaldo)
-                 sincroniza máscara, icono y aria-pressed leyendo
-                 S.config.ocultarSaldo; la preferencia persiste entre sesiones.
-                 DSK.1b (ADR 070 D5) lo pega al final de la etiqueta desde
-                 1024px, pero SIN moverlo del DOM: dentro de la banda el hero
-                 pasa a rejilla y el ojo se coloca en la celda de al lado del
-                 rótulo (responsive.css). Se intentó anidarlo en el `<p>` y se
-                 descartó: bajo 1024px este botón no es absoluto sino
-                 `position: relative` con desplazamiento (regla de área táctil
-                 de responsive.css), así que anidarlo le sumaba 40px de alto a
-                 la fila del rótulo en móvil, que es territorio de MOV.1. -->
+            <!-- Estado normal: visible cuando hay cuentas registradas -->
+            <p class="hero-inicio__label" id="hero-saldo-label">Tu dinero disponible</p>
+            <!-- INI.2a (ADR 152 D1): el "$" volado en su span; updSaldo() anima la cifra. -->
+            <p class="hero-inicio__valor" id="saldo-total" data-cabe="saldo"><span class="hero-inicio__signo">$</span><span class="hero-inicio__cifra">0</span></p>
+            <!-- El ojo (IN.2) va después de la cifra, a su lado en el teléfono; desde
+                 1024px, al final de la etiqueta (DSK.1b, ADR 070 D5): los dos son
+                 celdas de la rejilla del hero, y al alternar no se mueve.
+                 updSaldo() sincroniza máscara, ícono y aria-pressed. -->
             <button class="hero-inicio__ojo" type="button" id="saldo-ojo"
                     data-action="saldo-visibilidad" aria-pressed="false"
                     aria-label="Ocultar tu dinero disponible">
               <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
             </button>
-            <!-- Estado normal: visible cuando hay cuentas registradas -->
-            <p class="hero-inicio__label" id="hero-saldo-label">Tu dinero disponible</p>
-            <!-- INI.2a (ADR 152 D1): el "$" volado en su span; updSaldo() anima la cifra. -->
-            <p class="hero-inicio__valor" id="saldo-total" data-cabe="saldo"><span class="hero-inicio__signo">$</span><span class="hero-inicio__cifra">0</span></p>
             <!-- ADR 126 D2: con el ojo puesto el lector oye "Oculto" en lugar de
                  seis puntos; updSaldo() calla el monto y muestra esta línea. -->
             <p class="sr-only" id="saldo-oculto-sr" hidden>Oculto</p>
@@ -763,6 +747,12 @@
             <!-- ADR 270 D2: lo que acompaña a la cifra según el nivel (los días
                  que quedan, una frase, o Libre y Tu fondo). updSaldo() lo llena. -->
             <div class="hero-inicio__libre" id="saldo-libre" hidden></div>
+            <!-- Dónde está ese dinero, en el teléfono: bancos, efectivo y, de ahí, el
+                 fondo. Cuando la cifra es lo que puedes gastar, la nota dice
+                 cuánto hay en total. updSaldo() los llena; en escritorio lo dice
+                 #panel-cuentas-detalle. -->
+            <p class="ini-total" id="saldo-en-total" hidden></p>
+            <div id="saldo-partes" hidden></div>
             <!-- ADR 271 D5: "En Nequi", mientras no hay nada más anotado. -->
             <p class="ini-en-donde" id="hero-en-donde" hidden></p>
             <!-- Conteo visible solo con el detalle colapsado (expandido lo
@@ -937,46 +927,6 @@
 
             </div>
           </div>
-
-          <!-- DÓNDE ESTÁ TU DINERO, en el teléfono (ADR 270 D4). En escritorio lo
-               dice #panel-cuentas-detalle. Cuando arriba va lo que puedes
-               gastar, la nota del final dice cuánto hay en total. -->
-          <section id="panel-donde" class="ini-donde" aria-labelledby="donde-titulo" hidden>
-            <div class="ini-cabeza">
-              <h2 class="ini-titulo" id="donde-titulo">Dónde está tu dinero</h2>
-              <a class="ini-enlace" href="#tesoreria">Cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-            </div>
-          <!-- INI.7a (ADR 184 D1): dos fichas, sin flecha.
-               Bancos con sus logos y Efectivo con su teja, cada una con su
-               monto; cada una abre su grupo de cuentas. Los dos montos
-               suman el saldo. updSaldo() llena tejas, montos y nombres
-               accesibles, y calla la ficha que no tiene cuentas. -->
-          <div class="hero-inicio__fichas-banda" id="saldo-fichas" hidden>
-            <button class="hero-inicio__lado" type="button" id="saldo-lado-bancos"
-                    data-action="saldo-detalle" data-lado="bancos" aria-expanded="false"
-                    aria-controls="saldo-detalle-caja" aria-label="Ver tus cuentas de banco">
-              <span class="hero-inicio__fichas" id="saldo-detalle-fichas" aria-hidden="true"></span>
-              <span class="hero-inicio__lado-textos">
-                <span class="hero-inicio__lado-rotulo">Bancos</span>
-                <span class="hero-inicio__lado-monto" id="saldo-bancos"></span>
-              </span>
-            </button>
-            <button class="hero-inicio__lado" type="button" id="saldo-lado-efectivo"
-                    data-action="saldo-detalle" data-lado="efectivo" aria-expanded="false"
-                    aria-controls="saldo-detalle-caja" aria-label="Ver tu efectivo">
-              <span class="hero-inicio__teja-efectivo" aria-hidden="true"><svg class="icon"><use href="#c-billete"/></svg></span>
-              <span class="hero-inicio__lado-textos">
-                <span class="hero-inicio__lado-rotulo">Efectivo</span>
-                <span class="hero-inicio__lado-monto" id="saldo-efectivo"></span>
-              </span>
-            </button>
-          </div>
-          <div class="hero-inicio__detalle-caja" id="saldo-detalle-caja" hidden>
-            <div class="hero-inicio__detalle" id="saldo-detalle" hidden></div>
-            <a class="hero-inicio__ir-cuentas" href="#tesoreria">Ver mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-          </div>
-          <p class="ini-nota" id="donde-total" hidden></p>
-          </section>
 
           <!-- TU SEMANA (SEM.1, ADR 269): de lunes a miércoles, una vez. Solo
                bajo 1024px: ui/semana.js la llena o la deja [hidden]. -->

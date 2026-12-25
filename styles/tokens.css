@@ -335,8 +335,9 @@
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
      va texto blanco, salvo en Registrar, que en claro lo lleva oscuro. */
-  --fk-portada-inicio-1: #1b5243;
-  --fk-portada-inicio-2: #0e2f27;
+  --fk-portada-inicio-luz: #25564f;
+  --fk-portada-inicio-1: #16423a;
+  --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #7c3a15;
   --fk-portada-gast-2: #451c07;
   --fk-portada-fijos-1: #0f5371;
@@ -391,7 +392,6 @@
   --fk-logo-oscuro: rgba(255, 255, 255, 0.28);  /* y de uno de fondo negro */
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-libre: linear-gradient(90deg, #ffda6b, #f3bc3a);           /* la barra de la portada */
-  --fk-ini-guardado: linear-gradient(90deg, #a5e3be, #79cb9b);
   --fk-ini-falta: rgba(0, 0, 0, 0.2);                                 /* "Te faltan", sobre la portada */
   --fk-ini-falta-tinta: #ffe08a;
   --fk-ini-plan-tinta: #a5ebbd;     /* el plan guardado y el fondo aparte, sobre la portada */
