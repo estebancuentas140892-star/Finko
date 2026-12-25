@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8795/8795 (2026-12-25) |
-| Tests E2E | 1.328/1.328 y uno que no aplica después del 24 (SW v1084). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8801/8801 (2026-12-25) |
+| Tests E2E | 1.328/1.328 y uno que no aplica después del 24 (SW v1085). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Cinco errores - 2026-12-25**
-Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1084.
+Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1085.
 
 **La parte de arriba de Inicio y los logos - 2026-12-25**
 Todo lo del dinero junto, sobre verde noche; los bancos, con el color de su marca ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)). SW v1083.

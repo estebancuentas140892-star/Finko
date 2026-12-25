@@ -108,11 +108,12 @@ for (const { viewport, raiz } of CASOS) {
 test.describe('la barra y el fin de las listas (TEL.1a, ADR 199 D4)', () => {
   test.use({ viewport: { width: 320, height: 568 } });
 
-  test('a 320 al 130 %: "Registrar" entero en su columna y la última fila termina sobre él', async ({ page }) => {
+  test('a 320 al 130 %: "Registrar" entero en su columna y la última fila termina sobre la barra', async ({ page }) => {
     await page.addInitScript(() => {
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
     });
-    await sembrar(page, ESTADO);
+    // "Registrar" se lee debajo del + solo en Principiante (ADR 305).
+    await sembrar(page, { ...ESTADO, config: { ...ESTADO.config, nivel: 'principiante' } });
     await page.goto('/#movimientos');
     await page.waitForSelector('#sec-movimientos.active', { timeout: 15_000 });
     const etiquetas = page.locator('#sidebar .nav-item:visible .nav-item__label');
@@ -129,8 +130,8 @@ test.describe('la barra y el fin de las listas (TEL.1a, ADR 199 D4)', () => {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(200);
     const ultima = await page.locator('#lista-movimientos .list-item').last().boundingBox();
-    const fab = await page.locator('#sidebar .nav-item__fab').boundingBox();
-    expect(ultima.y + ultima.height).toBeLessThanOrEqual(fab.y - 8 + 1);
+    const barra = await page.locator('#sidebar').boundingBox();
+    expect(ultima.y + ultima.height).toBeLessThanOrEqual(barra.y - 16 + 1);
   });
 });
 

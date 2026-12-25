@@ -1,6 +1,6 @@
 # ADR 306 - Un nombre larguísimo o un valor exagerado se ven completos (BUG-066)
 
-**Estado:** Aceptada y aplicada en el teléfono (2026-12-25, SW v1084).
+**Estado:** Aceptada y aplicada en el teléfono (2026-12-25, SW v1085).
 **Fecha:** 2026-12-25
 **Autores:** Esteban (la regla: "si la persona copia un nombre larguísimo, si hay un valor exagerado al lado del ojo, hay que tener en cuenta todos los escenarios"). Claude Opus 5.6 (implementación).
 **Relación:** **Cambia** el mínimo de las cifras grandes del [199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D9. **Extiende** a toda la app sus D2 a D4, que eran de Inicio, Gastos y Movimientos. **Conserva** que nada lleva puntos y que ninguna palabra común se parte.

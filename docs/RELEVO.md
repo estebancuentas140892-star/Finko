@@ -49,12 +49,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Cinco errores: inversión, CDT, tarjeta, nombres largos e ingresos (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, PR 143, cuenta de Esteban. Última subida: 2026-12-25, 6:45 a. m.
-- **Qué es:** los BUG-046, 047, 057, 066 y 067 ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). Sin diseño nuevo.
-- **Ya funciona:** todo, probado en los tres niveles, con las pruebas y los documentos al día.
-- **Se espera:** que Esteban diga si se publica. **Siguiente paso:** traer `main`, tomar la versión del SW que siga, borrar este bloque y unir.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
@@ -63,6 +57,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
+
+### La barra de abajo en verde noche (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, PR 144, ADR 305. Última subida: 2026-12-25, 6:40 a. m.
+- **Qué es:** la barra del teléfono pasa a ir de borde a borde, en verde noche, con la ventana actual en dorado y el + en crema. El usuario la escogió en un boceto y pidió programarla.
+- **Ya funciona:** la barra completa, con todas las pruebas en verde, el ADR, las fichas y las capturas.
+- **Siguiente paso:** cuando la apruebe, quitar la rama de `vercel.json`, tomar la versión del SW que siga (el PR 143 lleva la v1084), el CHANGELOG, el HANDOFF y unir.
+- **Se espera:** que el usuario la vea en la copia de prueba y diga si se publica.
 
 ---
 

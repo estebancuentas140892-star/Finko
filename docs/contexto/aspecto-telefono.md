@@ -41,7 +41,7 @@
 - Una lista nueva de fichas lleva su clase (`juntas`…). Sin ella, cada ficha sale toda redonda, como si estuviera sola.
 - `juntas-en-dos` necesita que el ancho en que pasa a una columna esté en la sección 1b: si cambia la cuadrícula, cambia allá también. Se revisa de 320 a 430 px y con la letra al 130 %, no solo en 393: con un ancho mal puesto, dos fichas quedan con las esquinas de una sola columna.
 - El ícono de una lista nueva solo cambia de forma si el contenedor lleva `alternan` o `juntas`, y usa `border-radius: var(--fk-forma-icono)`.
-- La barra flota: lo que mide sale de `--barra-alto`, y de ahí el final de las listas y la altura de los avisos.
+- La barra de abajo ([ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md)): lo que mide sale de `--barra-alto`, y de ahí el final de las listas y la altura de los avisos. Un ícono nuevo en ella va de un solo color (`--fk-icon-dot: currentColor`).
 - La hoja no es un elemento: es el fondo de la página. Lo que siga a la portada no debe llevar un fondo de lado a lado hasta pasar la curva.
 
 **Pendiente**
@@ -51,6 +51,7 @@
 
 **Cambios realizados**
 
+- 2026-12-25 ASP.5 (ADR 305): la barra de abajo de borde a borde, en verde noche, con lo abierto en dorado y el + en crema.
 - 2026-12-25 ASP.4 (ADR 304): Inicio en verde noche; los logos sobre el color de su marca y con la forma de su lugar.
 - 2026-12-24 ASP.2 (ADR 301): una sola letra, tarjetas blancas, íconos sobre degradado, la barra que flota, las puntas según el lugar, las casillas según cuántas hay y el primer uso a toda la pantalla.
 - 2026-12-23: Límites deja el color de Día a día y usa el suyo.

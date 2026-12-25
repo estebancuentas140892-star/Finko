@@ -363,8 +363,9 @@
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-tinta: #ffffff;
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
-  --fk-mas-1: #ffda6b;
-  --fk-mas-2: #f3b62c;
+  --fk-barra-tinta: #b9d0c7;       /* la barra de abajo: lo que no está abierto */
+  --fk-barra-aqui: #f3c03c;        /* donde está la persona */
+  --fk-barra-mas: #fffdf5;         /* el + */
   --fk-portada-mas-1: #26382f;
   --fk-portada-mas-2: #141d1a;
   --fk-raya-gast: #f6b98c;          /* la pestaña de ahora y las barras, sobre la portada */
@@ -377,7 +378,6 @@
   --fk-lim-pequenos: #7a3f1c;       /* la teja de los gastos pequeños */
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
-  --fk-ini-barra: #232d2a;          /* la barra de abajo */
   --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
   --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
   --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
@@ -397,7 +397,6 @@
   --fk-ini-filo: rgba(255, 255, 255, 0.25);
   --fk-ini-dia-pago: linear-gradient(150deg, #e2f6fe, #bfe7f8);       /* el día de un pago, sobre la portada */
   --fk-ini-cuentas: #9db4fa;        /* el enlace a Mis cuentas */
-  --fk-ini-marca: #5bdcb0;          /* Inicio, encendido en la barra */
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
   --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
   --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */

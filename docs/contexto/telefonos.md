@@ -69,7 +69,7 @@
 
 - **Objetivo**          : que nada se corte, se monte ni empuje un botón cuando alguien pega un nombre larguísimo o escribe un valor exagerado. Vale para toda la app (regla del usuario, 2026-12-25).
 - **Estado actual**     : aplicada en el teléfono, en las 16 pantallas y en lo que se abre desde ellas ([ADR 306](../DECISIONS/306-los-casos-al-limite.md)). El computador, no: BUG-068 ([`BUGS.md`](../BUGS.md)).
-- **Verificado contra** : BUG-066, SW v1084, 2026-12-25.
+- **Verificado contra** : BUG-066, SW v1085, 2026-12-25.
 
 **La regla**
 
