@@ -71,7 +71,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 ## 5. Cómo se ve
 
-**Estilo nuevo, aprobado el 2026-12-24 y sin programar.** Todo lo nuevo lo usa: [así se ve](relevo/estilo/README.md) y [qué cambia](relevo/tres-disenos.md). Conserva esta lista, con una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante.
+**Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. [Así se ve](relevo/estilo/README.md). Lo que no tiene dibujo lleva esa base.
 
 - **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas, con Tino y un trato cercano. Sin complicar el uso.
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)).

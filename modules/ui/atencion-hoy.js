@@ -20,7 +20,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { f, esc, hoy, fechaLegible } from '../infra/utils.js';
+import { f, esc, htmlEnLineas, hoy, fechaLegible } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { avisosDeHoy } from '../infra/avisos.js';
@@ -38,7 +38,7 @@ import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio, pagosDeInicio, primeraCifra } from '../infra/inicio.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
-import { htmlCalendario, htmlFondoAparte, htmlPlan } from './inicio-mes.js';
+import { htmlCalendario, htmlFalta, htmlFondoAparte, htmlPlan, htmlRenglon, htmlUsado } from './inicio-mes.js';
 import { pendientesDeHoy } from './por-completar.js';
 import { htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
 import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
@@ -83,6 +83,9 @@ const _DOM_POR_SECCION = {
   // MEJ.6c (ADR 292): tus recordatorios viven en el Calendario.
   agenda:      'agenda',
 };
+
+/** El color de cada novedad en el teléfono: el de su sección (ADR 272). */
+const _PARTE_NOVEDAD = { metas: 'metas', apartados: 'apartados', suscripciones: 'fijos', cuotas: 'deudas', avances: 'deudas', presupuesto: 'presupuesto' };
 
 /** La severidad dicha con palabras: la hoja la muestra, el lector la oye. */
 const _SEVERIDAD_TEXTO = {
@@ -521,8 +524,8 @@ function _contenidoMetas(avisos) {
   const cuando = (x) => (Number(x.dias) === 0 ? 'hoy' : _hace(x.dias));
   return {
     icono: 'metas',
-    titulo: n === 1 ? `Alcanzaste tu meta ${a.nombre}` : `Alcanzaste ${n} metas`,
-    detalle: n === 1 ? `Reuniste ${_m(Number(a.monto) || 0)} ${cuando(a)}` : `La última, ${a.nombre}, ${cuando(a)}`,
+    titulo: n === 1 ? `Completaste tu meta: ${a.nombre}` : `Completaste ${n} metas`,
+    detalle: n === 1 ? `Ya tienes los ${_m(Number(a.monto) || 0)}` : `La última, ${a.nombre}, ${cuando(a)}`,
     cta: { texto: 'Ver', largo: n === 1 ? `Ver tu meta ${a.nombre}` : 'Ver tus metas', href: '#metas' },
     grupo: { titulo: 'Metas alcanzadas', cta: 'Ver tus metas' },
     item: (x) => ({ t: x.nombre, s: `Alcanzada ${cuando(x)}`, tono: '', v: _m(Number(x.monto) || 0) }),
@@ -736,9 +739,19 @@ export function pendientesDeGrupo(g) {
  * novedades no hay bloque: quien llama oculta la celda.
  *
  * @param {ReturnType<typeof gruposNovedades>} grupos
+ * @param {{ telefono?: boolean }} [opciones] - en el teléfono, los renglones de Inicio (ADR 301)
  * @returns {string}
  */
-export function htmlNovedades(grupos) {
+export function htmlNovedades(grupos, { telefono = false } = {}) {
+  if (telefono) {
+    const fila = (g) => {
+      const c = contenidoGrupo(g);
+      const dato = [c.detalle, c.estado?.texto].filter(Boolean).map(t => _unidades(esc(t)));
+      return `<li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${htmlRenglon({ parte: _PARTE_NOVEDAD[g.seccion] ?? 'config', icono: icon(c.icono), titulo: _unidades(esc(c.titulo)), dato: htmlEnLineas(dato), accion: c.cta.accion, href: c.cta.href })}</li>`;
+    };
+    return `<div class="ini-cabeza"><h2 class="ini-titulo" id="novedades-titulo">Novedades</h2></div>
+    <ul class="ini-renglones alternan" role="list">${grupos.map(fila).join('')}</ul>`;
+  }
   return `
     <div class="atencion-hoy__cabeza">
       <h2 class="atencion-hoy__titulo" id="novedades-titulo">Novedades</h2>
@@ -763,9 +776,8 @@ function _deAhora() {
   const oculto = montosOcultos('dash');
   const avisos = avisosDeHoy(S, hoyISO);
   const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisos)).filter(g => g.seccion !== 'compromisos');
-  const plan = planDeInicio();
   const lista = pendientesDeInicio(S, {
-    hoyISO, nivel, pagos, dinero, conPlan: Boolean(plan), usura: usuraHoy(),
+    hoyISO, nivel, pagos, usura: usuraHoy(),
     descontado: !oculto && primeraCifra(dinero, nivel) === 'gastar',
     otras: grupos.flatMap(pendientesDeGrupo),
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
@@ -776,7 +788,7 @@ function _deAhora() {
   const consejo = consejoDeHoy(S, { hoyISO, nivel, oculto, dinero, hayVencidos: pagos.ahora.some(p => p.dias < 0), avisos, deudas: deudasDeHoy });
   // Si el consejo ya habla de esos gastos, la pregunta por ellos espera.
   const yaDicho = new Set((consejo?.conceptos ?? []).map(c => `gusto:${c}`));
-  return { lista: lista.filter(p => !yaDicho.has(p.clave)), oculto, juntos: pagos.ahora.length, nivel, dinero, plan, cuantos: pagosDelMes(pagos), consejo, cuidado: cuidadosDeHoy(S, { hoyISO, avisos }) };
+  return { lista: lista.filter(p => !yaDicho.has(p.clave)), oculto, juntos: pagos.ahora.length, nivel, dinero, cuantos: pagosDelMes(pagos), consejo, cuidado: cuidadosDeHoy(S, { hoyISO, avisos }) };
 }
 
 /** Lo último que se pintó: sin cambios no se toca, y el foco se queda donde estaba. */
@@ -786,7 +798,7 @@ let _pintado = null;
 const pagosDelMes = ({ ahora, delMes }) => ahora.length + delMes.length;
 
 /**
- * "Por resolver" y lo que queda del mes, en `#panel-atencion-hoy`. Sin cuentas
+ * "Por resolver", "Ten cuidado" y el consejo, en `#panel-atencion-hoy`. Sin cuentas
  * y sin pendientes no hay nada que decir: manda la guía del hero (IN.9e). En
  * escritorio no se pinta. No-op si el contenedor no existe.
  */
@@ -802,21 +814,22 @@ export function renderAtencionHoy() {
     return;
   }
   el.hidden = false;
-  const { lista, oculto, nivel, dinero, plan, cuantos } = ahora;
+  const { lista, oculto, dinero, cuantos } = ahora;
   const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
   // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; una
   // línea dice qué va a mostrar.
   const explica = `
+    <div class="ini-cabeza"><h2 class="ini-titulo" id="atencion-hoy-titulo">Por resolver</h2></div>
     <div class="atencion-hoy__explica">
       ${icon('agenda')}
       <p class="atencion-hoy__explica-t">Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.</p>
     </div>`;
+  const sinFechas = lista.some(p => /^dato:(?:cuando|dia):/.test(p.clave));
+  const calendario = conPagos ? htmlCalendario(dinero, cuantos, { oculto, sinFechas }) : '';
   const html = [
-    lista.length || conPagos ? htmlPorResolver(lista, { oculto }) : explica,
-    plan ? htmlPlan(oculto ? { titulo: plan.titulo, texto: '' } : plan) : '',
-    conPagos ? htmlCalendario(dinero, cuantos, { nivel, oculto }) : '',
-    htmlCuidado(ahora.cuidado, { oculto }),
-    htmlConsejo(ahora.consejo, { nivel, dejado: consejoRecienDejado() }),
+    `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${lista.length || conPagos ? htmlPorResolver(lista, { oculto, calendario }) : explica}${htmlUsado(dinero, { oculto })}</section>`,
+    htmlCuidado(ahora.cuidado, { oculto, propias: S.categoriasPersonalizadas }),
+    htmlConsejo(ahora.consejo, { dejado: consejoRecienDejado() }),
   ].join('');
   if (_pintado?.el !== el || _pintado.html !== html || !el.firstChild) {
     el.innerHTML = html;
@@ -841,24 +854,37 @@ export function renderNovedades() {
     grupos = grupos.filter(g => !['presupuesto', 'avances'].includes(g.seccion) && !(yaDicho && g.seccion === 'suscripciones'));
   }
   el.hidden = grupos.length === 0;
-  el.innerHTML = grupos.length ? htmlNovedades(grupos) : '';
+  el.innerHTML = grupos.length ? htmlNovedades(grupos, { telefono: !_enEscritorio() }) : '';
 }
 
-/** El fondo que no se puede usar hoy (ADR 270 D9). */
-export function renderFondoAparte() {
-  const el = document.getElementById('panel-fondo-aparte');
+/**
+ * Lo que acompaña al dinero en la portada (ADR 301 D3): el fondo que no se
+ * puede usar hoy (ADR 270 D9) y lo que falta para los pagos, o el plan.
+ */
+export function renderLoQueFalta() {
+  const el = document.getElementById('panel-falta');
   if (!el) return;
-  const dinero = _enEscritorio() || calcularTotalCuentas(S.cuentas) === 0 ? null
-    : dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy() });
-  el.innerHTML = htmlFondoAparte(dinero, { oculto: montosOcultos('dash') });
-  el.hidden = !el.innerHTML;
+  const hayCuentas = (S.cuentas ?? []).some(c => c.activa !== false);
+  const dinero = _enEscritorio() || !hayCuentas ? null : dineroDeInicio({
+    disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos,
+    ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(),
+  });
+  const oculto = montosOcultos('dash');
+  const plan = dinero ? planDeInicio() : null;
+  const html = htmlFondoAparte(dinero, { oculto }) + (plan ? htmlPlan(oculto ? { titulo: plan.titulo, texto: '' } : plan) : htmlFalta(dinero, { oculto }));
+  // Sin cambios no se toca: el foco se queda donde estaba.
+  if (el.dataset.html !== html) {
+    el.innerHTML = html;
+    el.dataset.html = html;
+  }
+  el.hidden = !html;
 }
 
 /** Identidad estable para el coalescer de renders (PERF.6). */
 function _render() {
   renderAtencionHoy();
   renderNovedades();
-  renderFondoAparte();
+  renderLoQueFalta();
 }
 
 /** Se llama una vez desde bootstrap.js. */

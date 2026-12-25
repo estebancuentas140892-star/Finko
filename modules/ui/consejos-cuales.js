@@ -7,6 +7,9 @@
  * por día. Puro: no lee S ni toca el DOM. Las cifras salen de donde las saca
  * cada sección, para que nunca digan algo distinto.
  *
+ * Cada uno trae un `titulo` corto y sus `lineas`, iguales en los tres niveles
+ * ([ADR 301](../../docs/DECISIONS/301-el-estilo-nuevo.md) D6): un dato por línea; el detalle va en `porque`.
+ *
  * Lo que un consejo no hace: regañar, prometer, recomendar un banco, ni
  * calcular a cuánto llegaría el mes en los primeros siete días.
  */
@@ -92,7 +95,8 @@ function _deDeudas({ state, nivel, oculto, dinero, deudas }) {
     const una = plan.vencidas.length === 1;
     return {
       clave: 'deudas-vencida', boton: { texto: 'Ver mi plan', accion: 'consejo-plan' },
-      frase: `${una ? `${mayuscula(enFrase(suya(vencida).c, vivas))} venció y ahora va primero` : 'Las deudas vencidas van primero'} en tu plan. Cuando te pongas al día, sigue ${enFrase(suya(plan.sigue).c, vivas)}.`,
+      titulo: `${una ? `${mayuscula(enFrase(suya(vencida).c, vivas))} venció y ahora va primero` : 'Las deudas vencidas van primero'} en tu plan`,
+      lineas: [`Cuando te pongas al día, sigue ${enFrase(suya(plan.sigue).c, vivas)}.`],
       porque: _porqueDeudas(m, { dinero, conCuentas: plan.solo && !m.faltaInteres.length }),
     };
   }
@@ -101,30 +105,19 @@ function _deDeudas({ state, nivel, oculto, dinero, deudas }) {
   if (state.config?.planDeudas?.forma || !plan.recomendada || !plan.solo || m.faltaInteres.length || ahorra < 1000) return null;
   const forma = plan.recomendada;
   const primera = enFrase(suya(plan.con.orden.find(id => !plan.vencidas.includes(id)) ?? plan.con.orden[0]).c, vivas);
-  const laForma = forma === 'igual' ? '' : `la ${NOMBRE_FORMA[forma].toLowerCase()}`;
-  const queEs = forma === 'bolaNieve' ? 'pagar primero la deuda más pequeña' : 'pagar primero la deuda que más interés cobra';
-  const sigueIgual = oculto ? `Si sigues igual, terminas de pagar en ${mesYAnio(plan.solo.termina)}.`
-    : `Debes ${f(m.debes)}. Si sigues igual, pagarías ${f(miles(plan.solo.intereses))} en intereses hasta ${mesYAnio(plan.solo.termina)}.`;
-  const gana = oculto ? 'Así pagas menos intereses.' : `Cuando puedas poner ${f(m.extra)} más al mes, ahorrarías cerca de ${f(ahorra)}.`;
-  const ganaCorto = (a = '') => (oculto ? 'pagarías menos intereses' : `cuando puedas poner ${f(m.extra)} más al mes${a}, ahorrarías cerca de ${f(ahorra)} en intereses`);
-  const base = { boton: { texto: 'Ver mi plan', accion: 'consejo-plan' }, porque: _porqueDeudas(m, { dinero, conCuentas: true }) };
+  const abona = `bona ${f(m.extra)} más al mes`;
+  const base = {
+    boton: { texto: 'Ver mi plan', accion: 'consejo-plan' }, porque: _porqueDeudas(m, { dinero, conCuentas: true }),
+    titulo: oculto ? 'Pagarías menos intereses' : `Podrías ahorrar cerca de ${f(ahorra)} en intereses`,
+  };
 
   if (vencida) {
     const quien = plan.vencidas.length > 1 ? 'las cuotas vencidas' : enFrase(suya(vencida).c, vivas);
-    const quedaOtra = Boolean(plan.sigue);
-    return {
-      ...base, clave: 'deudas-vencida', titulo: `Primero ponte al día con ${quien}`,
-      parrafos: [sigueIgual, laForma ? `Después te conviene ${laForma}: ${queEs}. ${gana}` : `${quedaOtra ? `Después sigue ${primera}. ` : ''}${gana}`],
-      frase: laForma ? `Ponte al día con ${quien} y sigue con ${laForma}: ${ganaCorto()}.` : `Ponte al día con ${quien}${quedaOtra ? ` y sigue con ${primera}` : ''}: ${ganaCorto()}.`,
-    };
+    const sigue = plan.sigue ? ` ${_a(primera)}` : '';
+    const despues = oculto ? (plan.sigue ? ` y sigue con ${primera}.` : '.') : `. Después, a${abona}${sigue}.`;
+    return { ...base, clave: 'deudas-vencida', lineas: [`Ponte al día con ${quien}${despues}`] };
   }
-  if (!laForma) {
-    return { ...base, clave: 'deudas', titulo: `Te conviene pagar primero ${primera}`, parrafos: [sigueIgual, gana], frase: `Te conviene pagar primero ${primera}: ${ganaCorto()}.` };
-  }
-  return {
-    ...base, clave: 'deudas', titulo: `Te conviene ${laForma}`, parrafos: [sigueIgual, `Es ${queEs}: ${primera}. ${gana}`],
-    frase: `Te conviene ${laForma}: ${ganaCorto(` ${_a(primera)}`)}.`,
-  };
+  return { ...base, clave: 'deudas', lineas: [oculto ? `Paga primero ${primera}${forma === 'igual' ? '' : ` y sigue con la ${NOMBRE_FORMA[forma].toLowerCase()}`}.` : `A${abona} ${_a(primera)}.`] };
 }
 const _a = frase => (frase.startsWith('el ') ? `al ${frase.slice(3)}` : `a ${frase}`);
 
@@ -132,8 +125,8 @@ function _porqueDeudas({ plan, deudas, extra }, { dinero, conCuentas }) {
   const vivas = deudas.map(d => d.c);
   const forma = NOMBRE_FORMA[plan.elegida];
   const filas = plan.con.orden.map(id => deudas.find(d => d.id === id)).sort((a, b) => plan.vencidas.includes(b.id) - plan.vencidas.includes(a.id)).map((d) => {
-    const interes = d.tasaEA === null ? 'No sabemos su interés.' : d.tasaEA > 0 ? `${porciento(tasaDelMes(d.tasaEA))} de interés al mes` : 'No cobra interés';
-    return { nombre: nombreDeuda(d.c), dato: [plan.vencidas.includes(d.id) ? 'Ya venció.' : '', interes].filter(Boolean).join(' '), monto: d.saldo };
+    const interes = d.tasaEA === null ? 'No sabemos su interés' : d.tasaEA > 0 ? `${porciento(tasaDelMes(d.tasaEA))} de interés al mes` : 'No cobra interés';
+    return { nombre: nombreDeuda(d.c), dato: [plan.vencidas.includes(d.id) ? 'Ya venció' : '', interes].filter(Boolean), monto: d.saldo };
   });
   const [vencida] = plan.vencidas;
   const sigue = plan.sigue ? enFrase(deudas.find(d => d.id === plan.sigue).c, vivas) : '';
@@ -164,10 +157,9 @@ const _mesQueViene = iso => mesDe(`2000-${String((Number(iso.slice(5, 7)) % 12) 
 function _deAvances({ hoyISO, avisos }) {
   const a = avisos.find(x => x.tipo === 'avances-seguidos');
   if (!a) return null;
-  const titulo = `Antes de pedir otro avance, mira qué gasto puede esperar a ${_mesQueViene(hoyISO)}`;
-  const cobra = 'El avance cobra interés desde el primer día.';
   return {
-    clave: 'avances', titulo, parrafos: [cobra], frase: `${titulo}. ${cobra}`,
+    clave: 'avances', titulo: 'Antes de pedir otro avance, mira qué puede esperar',
+    lineas: [`El avance cobra interés desde el primer día. Hay gastos que pueden quedar para ${_mesQueViene(hoyISO)}.`],
     boton: { texto: 'Ver gastos', href: '#gast' },
     porque: {
       filas: [{ nombre: `${_n(a.extra?.cuantos)} avances con tarjeta`, dato: 'En los últimos tres meses', monto: _n(a.monto) }],
@@ -184,9 +176,8 @@ function _deLimite({ oculto, hoyISO, va, avisos }) {
   const queda = tope - _n(a?.monto);
   if (!(queda > 0) || va.dia === va.diasMes) return null;
   const titulo = oculto ? `${a.nombre} está cerca de su límite` : `En ${a.nombre} te quedan ${f(queda)} hasta el ${va.diasMes}`;
-  const espera = `Si no es urgente, deja la próxima compra para ${_mesQueViene(hoyISO)}.`;
   return {
-    clave: `limite:${a.nombre}`, titulo, parrafos: [espera], frase: `${titulo}. ${espera}`,
+    clave: `limite:${a.nombre}`, titulo, lineas: [`Si no es urgente, deja la próxima compra para ${_mesQueViene(hoyISO)}.`],
     boton: { texto: 'Ver gastos', href: '#gast' },
     porque: {
       filas: [
@@ -223,13 +214,9 @@ function _dePequenos({ state, oculto, hoyISO, va }) {
   return {
     clave: `hormiga:${categoria}`, categoria, conceptos: [...new Set(lista.map(conceptoDeGasto))],
     titulo: `Llevas ${quienes} este mes${oculto ? '' : `: ${f(total)}`}`,
-    parrafos: [
-      oculto ? '' : llegaria ? `A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.` : empieza ? `${mayuscula(va.mes)} apenas empieza. Desde el día ${DIA_DEL_RITMO} te decimos a cuánto llegarías.` : '',
-      'Son gastos hormiga: pequeños, pero suman.',
-    ].filter(Boolean),
-    frase: oculto ? `Llevas ${quienes} este mes. Son pequeños, pero suman.`
-      : llegaria ? `Llevas ${quienes}, ${f(total)}, y a este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`
-        : `Llevas ${quienes}, ${f(total)}. ${empieza ? `Desde el día ${DIA_DEL_RITMO} te decimos a cuánto llegarías en ${va.mes}.` : 'Son pequeños, pero suman.'}`,
+    lineas: [oculto ? 'Son pequeños, pero suman.'
+      : llegaria ? `A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`
+        : empieza ? `Desde el día ${DIA_DEL_RITMO} te decimos a cuánto llegarías en ${va.mes}.` : 'Son pequeños, pero suman.'],
     boton: { texto: 'Ponerle un límite', accion: 'consejo-limite', ventana: true },
     porque: {
       filas: recientes.slice(0, 6).map(g => ({ nombre: g.descripcion?.trim() || g.nota?.trim() || g.compra?.negocio || categoria, dato: mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`), monto: _n(g.monto) })),
@@ -256,12 +243,10 @@ function _deVideo({ state, oculto }) {
   if (new Set(suyos.map(x => marcaDePago(x.c, x.c.descripcion).id)).size < SERVICIOS_MINIMO) return null;
   const cuantos = _enPalabras(suyos.length);
   const alMes = suyos.reduce((s, x) => s + x.alMes, 0);
-  const siHay = 'Si hay uno que ya no ves, puedes dejar de pagarlo.';
   return {
     clave: 'video', boton: { texto: 'Verlos', accion: 'consejo-video', ventana: true },
     titulo: `Pagas ${cuantos} servicios de video${oculto ? '' : `: ${f(alMes)} al mes`}`,
-    parrafos: [oculto ? '' : `En un año son ${f(alMes * 12)}.`, siHay].filter(Boolean),
-    frase: oculto ? `Pagas ${cuantos} servicios de video. ${siHay}` : `Pagas ${cuantos} servicios de video: ${f(alMes)} al mes, ${f(alMes * 12)} al año.`,
+    lineas: [`${oculto ? '' : `En un año son ${f(alMes * 12)}. `}Si hay uno que ya no ves, puedes dejar de pagarlo.`],
     porque: {
       filas: suyos.map(x => ({ nombre: x.nombre, dato: x.cuando, monto: x.monto })),
       compara: { titulo: 'Lo que suman', barras: [{ texto: 'Al mes', monto: alMes }, { texto: 'En un año', monto: alMes * 12, buena: true }] },
@@ -289,11 +274,7 @@ function _deEmergencia({ state, oculto, hoyISO, va, dinero, hayVencidos }) {
   return {
     clave: 'emergencia', guarda, boton: { texto: 'Guardarlos', accion: 'consejo-guardar', ventana: true },
     titulo: oculto ? 'Guarda algo para una emergencia' : `Guarda ${f(guarda)} para una emergencia`,
-    parrafos: oculto ? ['Si sigues igual, te sobraría dinero este mes.'] : [
-      `Has gastado ${f(va.total)} en ${va.dia} días. Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes.`,
-      `Con ${f(guarda)} guardados te quedan ${f(porDia)} para cada día.`,
-    ],
-    frase: oculto ? 'Si sigues igual, te sobraría dinero este mes: guarda algo para una emergencia.' : `Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes: guarda ${f(guarda)} para una emergencia.`,
+    lineas: [oculto ? 'Si sigues igual, te sobraría dinero este mes.' : `Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes.`],
     porque: {
       filas: [
         { nombre: 'Puedes gastar', dato: 'Ya sin lo que falta pagar', monto: dinero.queda },
@@ -332,8 +313,7 @@ function _deMenos({ oculto, hoyISO, va }) {
   return {
     clave: `menos:${mejor.categoria}`, buena: true, cerrar: 'Cerrar',
     titulo: `Gastaste ${oculto ? '' : `${f(mejor.menos)} `}menos en ${en} que el mes pasado`,
-    parrafos: oculto ? ['A esta misma fecha.'] : [`Vas en ${f(mejor.ahora)}. En ${_minuscula(elOtro)}, a esta fecha, ibas en ${f(mejor.antes)}.`],
-    frase: `Gastaste ${oculto ? '' : `${f(mejor.menos)} `}menos en ${en} que el mes pasado, a esta misma fecha.`,
+    lineas: oculto ? ['A esta misma fecha.'] : [`Vas en ${f(mejor.ahora)}`, `En ${_minuscula(elOtro)}, a esta fecha, ibas en ${f(mejor.antes)}`],
     porque: {
       filas: [],
       compara: { titulo: `Lo que gastaste en ${en}`, barras: [{ texto: `${elOtro}, del 1 al ${va.dia}`, monto: mejor.antes }, { texto: `${mayuscula(va.mes)}, del 1 al ${va.dia}`, monto: mejor.ahora, buena: true }] },
@@ -351,7 +331,7 @@ function _deRitmo({ nivel, oculto, hoyISO, va }) {
   if (!(pasado > 0) || llegaria <= pasado * 1.1) return null;
   return {
     clave: 'ritmo', boton: { texto: 'Ver gastos', href: '#gast' },
-    titulo: '', parrafos: [], frase: `Llevas ${f(va.total)} en el día a día. A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`,
+    titulo: `Llevas ${f(va.total)} en el día a día`, lineas: [`A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`],
     porque: {
       filas: [{ nombre: `Gastaste del 1 al ${va.dia}`, dato: `Cerca de ${f(miles(va.total / va.dia))} por día`, monto: va.total }],
       compara: { titulo: 'El día a día de cada mes', barras: [{ texto: `Todo ${mesDe(`${antes}-01`)}`, monto: pasado }, { texto: `${mayuscula(va.mes)}, a este ritmo, cerca de`, monto: llegaria, buena: true }] },
@@ -364,7 +344,7 @@ function _deRitmo({ nivel, oculto, hoyISO, va }) {
 function _dePorDia({ nivel, oculto, dinero }) {
   if (nivel !== 'intermedio' || oculto || !dinero?.conPagos || !(dinero.queda > 0) || dinero.dias < 2) return null;
   return {
-    clave: 'por-dia', titulo: '', parrafos: [], frase: `Te quedan ${f(dinero.queda)} para ${dinero.dias} días: cerca de ${f(dinero.porDia)} por día.`,
+    clave: 'por-dia', titulo: `Te quedan ${f(dinero.queda)} para ${dinero.dias} días`, lineas: [`Son cerca de ${f(dinero.porDia)} por día.`],
     porque: {
       filas: [
         { nombre: dinero.guardado > 0 ? 'Tu dinero libre' : 'Tu dinero disponible', dato: dinero.guardado > 0 ? 'Sin contar tu fondo' : '', monto: dinero.libre },
@@ -379,8 +359,7 @@ function _dePocosDatos({ va, hayDonde }) {
   if (va.anota || !hayDonde) return null;
   return {
     clave: 'pocos', titulo: 'Todavía no podemos aconsejarte',
-    parrafos: ['Falta anotar en qué gastas. Con una semana de gastos te decimos qué te conviene.'],
-    frase: 'Falta anotar en qué gastas. Con una semana de gastos te decimos qué te conviene.',
+    lineas: ['Falta anotar en qué gastas. Con una semana de gastos te decimos qué te conviene.'],
     boton: { texto: 'Anotar un gasto', accion: 'nuevo-gasto', ventana: true },
   };
 }

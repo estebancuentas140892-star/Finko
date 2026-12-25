@@ -90,9 +90,10 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Hay un estilo nuevo, aprobado el 2026-12-24 para todo Finko y todavía sin programar.** Todo lo que se dibuje desde hoy lo usa. Cómo se ve: [`estilo/`](relevo/estilo/README.md). Qué cambia, también en el orden de Inicio: [`tres-disenos.md`](relevo/tres-disenos.md).
-- **Ya en la app, con el aspecto de hoy:** Inicio, Primer uso, Más, Buscar, el + y Gastos (sus cuatro apartados). Así se ven: [`capturas/`](capturas/README.md). Sirven para arreglar lo que ya está, no para dibujar algo nuevo. Los dos estilos no se mezclan: la app cambia cuando el nuevo se programe completo.
-- **Sin diseño nuevo:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Funcionan con un diseño anterior, así que **no se copia su aspecto**, aunque el tablero diga que su lienzo quedó aplicado.
+- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
+- **Completos en la app:** Inicio y Primer uso.
+- **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Registrar, Gastos (sus cuatro apartados), Más y Buscar.
+- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
 - **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
 
 ---

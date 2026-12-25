@@ -12,6 +12,7 @@ Cada vez que un documento legal cambia, aquí queda constancia de qué cambió, 
 
 | Fecha | Documento | Versión | Cambio |
 |---|---|---|---|
+| 2026-12-24 | Licencias de terceros | 0.1 | Cambio menor: se suma la fuente tipográfica Onest (OFL-1.1), que Finko usa en el teléfono ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md)). |
 | 2026-12-23 | Política de privacidad | 0.2 | Cambio importante: quien ya usa Finko la acepta de nuevo (LEG.3). Reúne las consultas a internet que se sumaron desde la 0.1: tasas de cambio y dólar del día (4.4), tasa de usura (4.5) y lectura con IA de la foto de un recibo (4.6). En el teléfono de un niño no se pide: aceptó un adulto por él. |
 | 2026-12-19 | Política de privacidad | 0.1 | La sección 4.6 y el resumen dicen que, con internet, la foto de un recibo se lee con IA: va a una función de Finko en Supabase y de ahí a Groq, con una sesión anónima sin datos de la persona, y no se guarda en la nube. Un PDF sigue sin salir del dispositivo ([ADR 241](../DECISIONS/241-leer-recibos-con-ia-abierta.md)). Cambia el uso de la información: queda pendiente decidir la re-aceptación en la revisión jurídica (LEG). |
 | 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: la sección 4.6 nueva describe el lector de recibos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)): lee fotos y PDF en el dispositivo, el documento no se envía a nadie y el lector se descarga una vez del mismo hosting de la app. |

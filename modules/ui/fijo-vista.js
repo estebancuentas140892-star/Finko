@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { SALDO_MASCARA } from '../infra/render.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, htmlEnLineas } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
 import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';
@@ -152,7 +152,7 @@ export const htmlCuantoLlego = ({ mes, valor, anterior, leer }) => ({
 /** El pago se lleva algo del fondo: se dice antes. */
 export const htmlUsaElFondo = ({ usa, queda }, oculto) => ({
   cuerpo: `
-    <p class="fijo-aviso">Para este pago usarías <b>${esc(_plata(usa, oculto))}</b> de tu fondo. Quedaría en <b>${esc(_plata(queda, oculto))}</b>.</p>
+    <p class="fijo-aviso">${htmlEnLineas([`Usarías <b>${esc(_plata(usa, oculto))}</b> de tu fondo`, `Quedaría en <b>${esc(_plata(queda, oculto))}</b>`])}</p>
     ${oculto ? '' : `<div class="fijo-barra" aria-hidden="true"><i style="flex-grow:${queda}"></i><i style="flex-grow:${usa}"></i></div>`}`,
   pie: boton({ texto: 'Sí, ya lo pagué', accion: 'fijo-si' }) + boton({ texto: 'Lo pagué con otra cuenta', accion: 'fijo-otra', principal: false }),
 });
@@ -166,7 +166,7 @@ export function htmlConQue({ cuentas, monto, oculto, varias, volver }) {
   const cortas = cuentas.filter(c => !alcanzan.includes(c));
   return {
     cuerpo: `
-    <ul class="ano-opciones" role="list">
+    <ul class="ano-opciones juntas" role="list">
     ${alcanzan.map(c => _cuenta({ id: c.id, dibujo: bancoAvatar(c.banco, c.icono), nombre: c.nombre, sub: oculto ? '' : `Tienes ${f(c.saldo)}` })).join('')}
     ${varias ? `<li><button type="button" class="ano-opcion" data-action="fijo-repartir"><span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Entre varias cuentas</b><span class="ano-opcion__sub">Una puso una parte y otra el resto</span>${icon('chevron-right')}</button></li>` : ''}
     ${_cuenta({ id: '', dibujo: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span>`, nombre: 'Una que no está en Finko', sub: 'Queda pagado y tus cuentas no cambian' })}
@@ -244,13 +244,11 @@ function _resumen(d, n) {
 }
 
 const _como = (campo, valor, dibujo, titulo, texto, elegido) => `
-    <button type="button" class="fijo-como" data-action="fijo-como" data-campo="${campo}" data-valor="${valor}" aria-pressed="${elegido}">${icon(dibujo)}<span class="fijo-como__textos"><b>${titulo}</b><span>${texto}</span></span><span class="fijo-como__marca" aria-hidden="true">${icon('check')}</span></button>`;
+    <button type="button" class="fijo-como" data-action="fijo-como" data-campo="${campo}" data-valor="${valor}" aria-pressed="${elegido}">${icon(dibujo)}<span class="fijo-como__textos"><b>${titulo}</b><span>${texto}</span></span><span class="fijo-como__marca casilla casilla--derecha" aria-hidden="true">${icon('check')}</span></button>`;
 
 /** "Cómo es este pago": quién lo paga y si cambia. */
 export const htmlComo = ({ automatico, cambia, mensual }) => `
     <h4 class="ano-titulo">¿Quién lo paga?</h4>
-    ${_como('automatico', '', 'personales', 'Lo pago yo', 'Finko te lo recuerda antes.', !automatico)}
-    ${_como('automatico', '1', 'cuentas', 'El banco lo descuenta solo', 'Ese día lo confirmas con un toque.', automatico)}
+    <div class="fijo-comos juntas casillas">${_como('automatico', '', 'personales', 'Lo pago yo', 'Finko te lo recuerda antes.', !automatico)}${_como('automatico', '1', 'cuentas', 'El banco lo descuenta solo', 'Ese día lo confirmas con un toque.', automatico)}</div>
     <h4 class="ano-titulo">¿Cuánto llega?</h4>
-    ${_como('cambia', '', 'check', 'Siempre lo mismo', 'Como el arriendo.', !cambia)}
-    ${_como('cambia', '1', 'cambia', mensual ? 'Cambia cada mes' : 'Cambia cada vez', 'Como la luz. Finko te pregunta cuánto llegó.', cambia)}`;
+    <div class="fijo-comos juntas casillas">${_como('cambia', '', 'check', 'Siempre lo mismo', 'Como el arriendo.', !cambia)}${_como('cambia', '1', 'cambia', mensual ? 'Cambia cada mes' : 'Cambia cada vez', 'Como la luz. Finko te pregunta cuánto llegó.', cambia)}</div>`;

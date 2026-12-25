@@ -102,7 +102,7 @@ function _elegirMes() {
         <b>${nombreMes(mes)}${anio === new Date().getFullYear() ? '' : ` de ${anio}`}</b><span>${total > 0 ? esc(plata(total)) : 'Sin gastos'}</span>${elegido ? icon('check') : ''}
       </button></li>`);
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
 }
 
 // ── EL RECIBO ────────────────────────────────────────────────────

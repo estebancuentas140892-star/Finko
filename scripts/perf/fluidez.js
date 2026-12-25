@@ -48,6 +48,7 @@ import { dirname, resolve } from 'node:path';
 import { chromium, devices } from '@playwright/test';
 import { construirEstadoGrande } from './seed.js';
 import { STORAGE_KEY } from '../../modules/core/storage.js';
+import { VERSION_LEGAL } from '../../modules/dominio/config/legal.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -95,13 +96,12 @@ async function levantarServidor() {
   throw new Error('El servidor de prueba no arrancó');
 }
 
-/** Estado sembrado: el del harness, con la aceptación legal dada por la migración. */
+/** Estado sembrado: el del harness, con las políticas vigentes ya aceptadas. */
 function estadoSembrado() {
   const S = construirEstadoGrande({ gastos: GASTOS, anios: 3, cuentas: 5, seed: 42 });
-  // v32: la migración v33 da por aceptadas las políticas, como a un usuario
-  // existente (si no, el gate legal tapa la app).
-  S._version = 32;
-  delete S.config.legalAceptado;
+  // Sin esto el aviso legal tapa la app, y con la versión fija volvería a
+  // taparla cada vez que cambien las políticas.
+  S.config.legalAceptado = { version: VERSION_LEGAL, fecha: '2026-01-01' };
   return S;
 }
 

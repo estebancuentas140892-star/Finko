@@ -49,6 +49,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
 | MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Mis cuentas, Fondo | media | nada, ya está dibujado |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
+| ASP.3 | Lo que falta del estilo nuevo en Inicio: el pago que no se guardó, "¿Todavía tienes eso?" y el primer renglón de quien empieza | Inicio | media | nada, ya está dibujado |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | ENT.6 | El teclado del dinero hace cuentas, sin salir a la calculadora | Transversal | media | que el usuario apruebe el dibujo |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |

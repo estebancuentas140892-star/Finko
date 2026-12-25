@@ -1,6 +1,6 @@
 # El estilo aprobado: cómo se ve y sus valores
 
-> Aprobado por el usuario el 2026-12-24. **Todavía no está en la app.** Sale del lienzo ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), y queda acá para que las dos cuentas lo vean aunque no puedan abrirlo.
+> Aprobado por el usuario el 2026-12-24 y programado en el teléfono ([ADR 301](../../DECISIONS/301-el-estilo-nuevo.md)): en la app mandan `styles/tokens.css` y `themes.css`. Sirve para dibujar las ventanas que faltan. Sale del lienzo ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), y queda acá para que las dos cuentas lo vean aunque no puedan abrirlo.
 > Los datos son de Laura, una persona inventada. Qué se decidió: [`tres-disenos.md`](../tres-disenos.md).
 
 **Inicio:** Principiante, Intermedio, Intermedio después de pagar la cuota, Avanzado y oscuro.
@@ -146,7 +146,7 @@ El usuario escogió el 2026-12-24 los logos grandes con el color de fondo del lo
 ## Valores
 
 - **Letra:** Onest, una sola, de 400 a 800. Licencia abierta (OFL). La del lienzo pesa 19 KB y le falta el signo €.
-- **Al programar,** los colores pasan a tokens `var(--fk-*)` en `styles/tokens.css` y `styles/themes.css`. Los nombres de abajo son los del lienzo.
+- **Los nombres de abajo** son los del lienzo. En la app son tokens `var(--fk-*)`.
 - `--z` es el tamaño de letra del teléfono y `--w`, el ancho: solo sirven para las pruebas del lienzo.
 
 ```css

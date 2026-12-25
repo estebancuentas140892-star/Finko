@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1080';
+const CACHE_NAME = 'finko-v1081';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -448,6 +448,7 @@ const OPTIONAL_ASSETS = [
   // Fuentes self-hosted (WOFF2). No bloquean el install pero se pre-cachean
   // para disponibilidad offline inmediata. Ya están en CORE via main.css;
   // aquí se garantiza que el archivo esté en cache aunque main.css ya esté.
+  './assets/fonts/onest-variable.woff2',
   './assets/fonts/inter-variable.woff2',
   './assets/fonts/plus-jakarta-sans-variable.woff2',
   './assets/fonts/dm-mono-400.woff2',

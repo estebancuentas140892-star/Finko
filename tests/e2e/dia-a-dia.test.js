@@ -91,7 +91,7 @@ test('borrar no pregunta y se puede deshacer', async ({ page }) => {
   await abrir(page);
   await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
   await hoja(page).locator('[data-action="recibo-borrar"]').click();
-  await expect(page.locator('.fk-toast')).toContainText('Nequi vuelve a $422.000.');
+  await expect(page.locator('.fk-toast')).toContainText('Nequi vuelve a $422.000');
   await expect(page.locator('.dia-total')).toHaveText('$977.200');
   await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
   await expect(page.locator('.dia-total')).toHaveText('$999.200');

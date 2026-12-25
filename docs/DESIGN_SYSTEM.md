@@ -275,7 +275,7 @@ Pesos: `--fk-font-light` (300) a `--fk-font-extrabold` (800). Altura de línea: 
 | `--fk-radius-2xl` | `32px` | Hojas y la banda de marca de Inicio |
 | `--fk-radius-full` | `9999px` | Botones (píldora, ADR 127 D3), pills, badges, avatares |
 
-**Piezas del teléfono ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D7):** esquinas desiguales (`--fk-forma-pieza`, `-compacta`, `-ficha`, `-boton`, `-icono`, `-dia`, de mayor a menor) y un color por significado (`--fk-pz-vencido`, `-fecha`, `-bien`, `-girasol`, `-dinero`), siempre con ícono o palabra. Hoy en Inicio y en "Registrar"; el resto de secciones, cuando llegue su diseño.
+**Piezas del teléfono ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D7):** esquinas desiguales (`--fk-forma-pieza`, `-compacta`, `-ficha`, `-boton`, `-icono`, `-dia`, de mayor a menor) y un color por significado (`--fk-pz-vencido`, `-fecha`, `-bien`, `-girasol`, `-dinero`), siempre con ícono o palabra. En el teléfono las esquinas dependen del lugar de cada ficha y de cada ícono: el contenedor lleva `juntas`, `juntas-en-dos` o `alternan` ([ADR 301](DECISIONS/301-el-estilo-nuevo.md) D2).
 
 **Radio protagonista:** el bloque protagonista de una sección usa `--fk-radius-xl`; todo panel secundario, `--fk-radius-lg`. La tarjeta de identidad (26px) sobre paneles de 18px es intención, no deriva.
 

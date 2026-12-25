@@ -290,7 +290,7 @@ function _losValores(r) {
 
 function _loQuePaso(r, adentro, cuentaId) {
   const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
-  const queda = cuenta ? `${cuenta.nombre} queda en ${f(cuenta.saldo)}. ` : '';
+  const queda = cuenta ? `${cuenta.nombre} queda en ${f(cuenta.saldo)}.` : '';
   if (r.modo === 'uno') {
     const nombres = adentro.map(nombreDelFijo);
     return { titulo: `Pagaste ${conArticulo(r.empresa)}`, queda, detalle: nombres.length ? `${mayuscula(lista(nombres.map(conArticulo)))} ${nombres.length > 1 ? 'están' : 'está'} dentro de ${r.empresa}.` : 'Quedó en Fijos.' };

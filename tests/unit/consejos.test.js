@@ -6,7 +6,8 @@
  *   días sin ritmo; quien no anota no recibe cuentas inventadas; las cifras
  *   de las deudas son las de Deudas.
  * - "Ahora no": una semana, y ese día no sale otro.
- * - El HTML: una frase o explicado según el nivel, y nada de dinero con el ojo puesto.
+ * - El HTML: un título corto y una explicación corta, igual en los tres niveles
+ *   (ADR 301 D6), y nada de dinero con el ojo puesto.
  * - Los botones: guardar en el fondo, poner un límite, y deshacer los dos.
  */
 
@@ -50,25 +51,27 @@ function consejo(st, { nivel = 'principiante', hoyISO = HOY, ...o } = {}) {
 describe('consejoDeHoy(): las deudas', () => {
   it('dice la forma que conviene con las cifras de Deudas', () => {
     const st = estado({ compromisos: conMama() });
-    const { plan, debes } = planDeDeudas({ ...st, hoyISO: HOY });
+    const { plan } = planDeDeudas({ ...st, hoyISO: HOY });
     const c = consejo(st);
-    expect(c).toMatchObject({ clave: 'deudas', titulo: 'Te conviene la avalancha', boton: { texto: 'Ver mi plan' } });
-    expect(c.parrafos[0]).toContain(`Debes ${f(debes)}. Si sigues igual, pagarías ${f(miles(plan.solo.intereses))} en intereses`);
-    expect(c.parrafos[1]).toBe(`Es pagar primero la deuda que más interés cobra: la tarjeta. Cuando puedas poner ${f(100_000)} más al mes, ahorrarías cerca de ${f(miles(plan.ahorra))}.`);
-    expect(c.frase).toContain('más al mes a la tarjeta, ahorrarías');
+    expect(c).toMatchObject({
+      clave: 'deudas', titulo: `Podrías ahorrar cerca de ${f(miles(plan.ahorra))} en intereses`, lineas: [`Abona ${f(100_000)} más al mes a la tarjeta.`], boton: { texto: 'Ver mi plan' },
+    });
+    expect(c.porque.compara.barras[0].monto).toBe(miles(plan.solo.intereses));
   });
 
-  it('si las dos formas dan el mismo orden, dice cuál pagar', () => {
-    expect(consejo(estado({ compromisos: dosDeudas() })).titulo).toBe('Te conviene pagar primero la tarjeta');
+  it('si las dos formas dan el mismo orden, también dice a cuál abonar', () => {
+    expect(consejo(estado({ compromisos: dosDeudas() })).lineas).toEqual([`Abona ${f(100_000)} más al mes a la tarjeta.`]);
+    expect(consejo(estado({ compromisos: dosDeudas() }), { oculto: true })).toMatchObject({ titulo: 'Pagarías menos intereses', lineas: ['Paga primero la tarjeta.'] });
   });
 
   it('con una vencida, primero ponerse al día', () => {
     const compromisos = conMama();
     compromisos[0] = { ...compromisos[0], diaPago: 18, fechaCreacion: '2026-12-01' };
     const c = consejo(estado({ compromisos }));
-    expect(c).toMatchObject({ clave: 'deudas-vencida', titulo: 'Primero ponte al día con Davivienda' });
+    expect(c).toMatchObject({ clave: 'deudas-vencida', titulo: expect.stringMatching(/^Podrías ahorrar cerca de .* en intereses$/), lineas: [`Ponte al día con Davivienda. Después, abona ${f(100_000)} más al mes a la tarjeta.`] });
+    expect(c.porque.filas[0].dato).toEqual(['Ya venció', expect.stringContaining('de interés al mes')]);
     expect(c.porque.textos[0]).toBe('Davivienda va primero porque ya venció. Después sigue la tarjeta, que es la que más interés cobra.');
-    expect(consejo(estado({ compromisos }), { nivel: 'avanzado' }).frase).toBe('Davivienda venció y ahora va primero en tu plan. Cuando te pongas al día, sigue la tarjeta.');
+    expect(consejo(estado({ compromisos }), { nivel: 'avanzado' })).toMatchObject({ titulo: 'Davivienda venció y ahora va primero en tu plan', lineas: ['Cuando te pongas al día, sigue la tarjeta.'] });
   });
 
   it('si el dinero no alcanza, la hoja pide no abonar de más', () => {
@@ -89,7 +92,7 @@ describe('consejoDeHoy(): los gastos', () => {
   it('lo pequeño que se repite, con su ritmo desde el día 8', () => {
     const c = consejo(estado({ gastos: [...deTodo(), ...cafes()] }));
     expect(c).toMatchObject({ clave: 'hormiga:Café', titulo: `Llevas 4 cafés este mes: ${f(38_000)}` });
-    expect(c.parrafos[0]).toBe(`A este ritmo serían cerca de ${f(54_000)} en diciembre.`);
+    expect(c.lineas).toEqual([`A este ritmo serían cerca de ${f(54_000)} en diciembre.`]);
     expect(c.porque.filas[0]).toEqual({ nombre: 'Café con pan', dato: 'Martes 22', monto: 9_500 });
   });
 
@@ -97,7 +100,7 @@ describe('consejoDeHoy(): los gastos', () => {
     const gastos = [...['20', '27'].map(d => gasto('Café', 9_500, `2026-12-${d}`)), ...['02', '04'].map(d => gasto('Café', 9_500, `2027-01-${d}`))];
     const c = consejo(estado({ gastos }), { hoyISO: '2027-01-05' });
     expect(c.titulo).toBe(`Llevas 2 cafés este mes: ${f(19_000)}`);
-    expect(c.parrafos[0]).toBe('Enero apenas empieza. Desde el día 8 te decimos a cuánto llegarías.');
+    expect(c.lineas).toEqual(['Desde el día 8 te decimos a cuánto llegarías en enero.']);
     expect(c.porque.compara.barras).toHaveLength(1);
   });
 
@@ -110,7 +113,7 @@ describe('consejoDeHoy(): los gastos', () => {
   it('tres servicios de video, por mes y por año', () => {
     const video = [['Netflix', 44_900], ['Disney+', 27_200], ['Prime Video', 22_900]].map(([d, m]) => fijo(d, 30, m, { categoria: 'Streaming' }));
     const c = consejo(estado({ compromisos: video }));
-    expect(c).toMatchObject({ clave: 'video', titulo: `Pagas tres servicios de video: ${f(95_000)} al mes`, parrafos: [`En un año son ${f(1_140_000)}.`, expect.any(String)] });
+    expect(c).toMatchObject({ clave: 'video', titulo: `Pagas tres servicios de video: ${f(95_000)} al mes`, lineas: [`En un año son ${f(1_140_000)}. Si hay uno que ya no ves, puedes dejar de pagarlo.`] });
     expect(consejo(estado({ compromisos: video.slice(1) })).clave).not.toBe('video');
   });
 
@@ -120,7 +123,7 @@ describe('consejoDeHoy(): los gastos', () => {
     const cuentas = [cuenta('a', 'Nequi', 60_000)];
     const c = consejo(estado({ cuentas, gastos: [...antes, ...ahora] }));
     expect(c).toMatchObject({ buena: true, cerrar: 'Cerrar', titulo: `Gastaste ${f(36_000)} menos en restaurantes que el mes pasado` });
-    expect(c.parrafos[0]).toBe(`Vas en ${f(150_000)}. En noviembre, a esta fecha, ibas en ${f(186_000)}.`);
+    expect(c.lineas).toEqual([`Vas en ${f(150_000)}`, `En noviembre, a esta fecha, ibas en ${f(186_000)}`]);
     expect(consejo(estado({ cuentas, gastos: [...antes, ...ahora, gasto('Ropa', 300_000, '2026-12-20')] }))?.buena).toBeUndefined();
   });
 });
@@ -128,8 +131,8 @@ describe('consejoDeHoy(): los gastos', () => {
 describe('consejoDeHoy(): lo que sobra', () => {
   it('guardar una parte chica, y cuánto le queda por día', () => {
     const c = consejo(estado());
-    expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000 });
-    expect(c.parrafos).toEqual([`Has gastado ${f(214_000)} en 22 días. Si sigues igual, te sobrarían cerca de ${f(338_000)} este mes.`, `Con ${f(50_000)} guardados te quedan ${f(38_500)} para cada día.`]);
+    expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000, titulo: `Guarda ${f(50_000)} para una emergencia`, lineas: [`Si sigues igual, te sobrarían cerca de ${f(338_000)} este mes.`] });
+    expect(c.porque.textos[0]).toContain(`${f(38_500)} para cada día`);
     expect([30_000, 338_000, 90_000_000].map(cuantoGuardar)).toEqual([0, 50_000, 500_000]);
   });
 
@@ -149,7 +152,7 @@ describe('consejoDeHoy(): lo que sobra', () => {
   });
 
   it('Intermedio: cuánto queda por día; Principiante ya lo lee arriba', () => {
-    expect(consejo(estado({ gastos: [] }), { nivel: 'intermedio' }).frase).toBe(`Te quedan ${f(435_000)} para 10 días: cerca de ${f(43_500)} por día.`);
+    expect(consejo(estado({ gastos: [] }), { nivel: 'intermedio' })).toMatchObject({ titulo: `Te quedan ${f(435_000)} para 10 días`, lineas: [`Son cerca de ${f(43_500)} por día.`] });
   });
 });
 
@@ -159,17 +162,19 @@ describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
 
   it('avances seguidos: qué puede esperar, antes que lo demás', () => {
     const c = consejo(estado(), { nivel: 'intermedio', avisos: [ropa(), avances] });
-    expect(c).toMatchObject({ clave: 'avances', boton: { texto: 'Ver gastos', href: '#gast' } });
-    expect(c.frase).toBe('Antes de pedir otro avance, mira qué gasto puede esperar a enero. El avance cobra interés desde el primer día.');
+    expect(c).toMatchObject({
+      clave: 'avances', titulo: 'Antes de pedir otro avance, mira qué puede esperar', lineas: ['El avance cobra interés desde el primer día. Hay gastos que pueden quedar para enero.'],
+      boton: { texto: 'Ver gastos', href: '#gast' },
+    });
     expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`2 avances con tarjetaEn los últimos tres meses${f(800_000)}`);
   });
 
   it('un límite que se acerca: cuánto queda; el último día del mes ya no', () => {
-    expect(consejo(estado(), { nivel: 'intermedio', avisos: [ropa()] }).frase).toBe(`En Ropa te quedan ${f(15_000)} hasta el 31. Si no es urgente, deja la próxima compra para enero.`);
+    expect(consejo(estado(), { nivel: 'intermedio', avisos: [ropa()] })).toMatchObject({ titulo: `En Ropa te quedan ${f(15_000)} hasta el 31`, lineas: ['Si no es urgente, deja la próxima compra para enero.'] });
     expect(consejo(estado(), { avisos: [ropa(100_000)] }).clave).toBe('emergencia');
     expect(consejo(estado(), { hoyISO: '2026-12-31', avisos: [ropa()] })?.clave).not.toBe('limite:Ropa');
     const o = consejo(estado(), { oculto: true, avisos: [ropa()] });
-    expect(htmlConsejo(o, { nivel: 'principiante' }) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
+    expect(htmlConsejo(o) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
   });
 });
 
@@ -186,14 +191,19 @@ describe('"Ahora no"', () => {
 });
 
 describe('el HTML', () => {
-  it('Principiante lee título y explicación; Intermedio, una frase', () => {
+  it('un título corto, una explicación corta y sus tres botones', () => {
     const c = consejo(estado());
-    expect(dom(htmlConsejo(c, { nivel: 'principiante' })).querySelector('.cons-titulo').textContent).toBe(c.titulo);
-    const i = dom(htmlConsejo(c, { nivel: 'intermedio' }));
-    expect(i.querySelector('.cons-titulo')).toBeNull();
-    expect(i.querySelector('.cons-frase').textContent).toBe(c.frase);
-    expect([...i.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Guardarlos', 'Ver por qué', 'Ahora no']);
-    expect(htmlConsejo(null, { nivel: 'intermedio' })).toBe('');
+    const d = dom(htmlConsejo(c));
+    expect(d.querySelector('.cons-titulo').textContent).toBe(c.titulo);
+    expect(d.querySelector('.cons-texto').textContent).toBe(c.lineas[0]);
+    expect(d.querySelector('.linea')).toBeNull();
+    expect([...d.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Guardarlos', 'Ver por qué', 'Ahora no']);
+    expect(htmlConsejo(null)).toBe('');
+  });
+
+  it('con dos datos, cada uno va en su línea', () => {
+    const d = dom(htmlConsejo({ clave: 'x', titulo: 'Gastaste menos', lineas: [`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`] }));
+    expect([...d.querySelectorAll('.cons-texto .linea')].map(l => l.textContent)).toEqual([`Vas en ${f(1_000)}`, `Ibas en ${f(2_000)}`]);
   });
 
   it('con el ojo puesto no sale ninguna cifra, en ningún consejo', () => {
@@ -202,7 +212,7 @@ describe('el HTML', () => {
     for (const st of casos) {
       for (const nivel of ['principiante', 'intermedio']) {
         const c = consejo(st, { nivel, oculto: true });
-        expect(htmlConsejo(c, { nivel }), c.clave).not.toMatch(/\$\s?\d/);
+        expect(htmlConsejo(c), c.clave).not.toMatch(/\$\s?\d/);
         expect(htmlPorque(c, { oculto: true }), c.clave).not.toMatch(/\$\s?\d|width:/);
       }
     }
@@ -229,14 +239,14 @@ describe('los botones', () => {
     antes = { ...S };
     document.body.innerHTML = '<div id="inicio"></div><div class="modal-overlay" id="modal-consejo"><div class="modal"><div id="consejo-cuerpo"></div></div></div>';
     Object.assign(S, estado());
-    const pintar = () => { document.getElementById('inicio').innerHTML = htmlConsejo(consejo(S), { nivel: 'principiante' }); };
+    const pintar = () => { document.getElementById('inicio').innerHTML = htmlConsejo(consejo(S)); };
     initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, ingresos: S.ingresos, hoyISO: HOY }), oculto: false }), pintar);
   });
   afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
 
   it('guardar: empieza el fondo sin mover la cuenta, y se puede deshacer', () => {
     toca('consejo-guardar');
-    expect(limpio(document.getElementById('consejo-resultado'))).toContain(`Te quedan ${f(385_000)}: ${f(38_500)} para cada día, hasta el 31.`);
+    expect(limpio(document.getElementById('consejo-resultado'))).toContain(`Te quedan ${f(385_000)} Son ${f(38_500)} para cada día, hasta el 31`);
     toca('consejo-guardar-listo');
     expect(S.ahorro.aportes).toMatchObject([{ monto: 50_000, fecha: HOY }]);
     expect(S.ahorro.fondoEmergencia).toMatchObject({ activo: true, guardadoEn: { cuentaId: 'a' } });

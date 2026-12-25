@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-24. **Estado: aprobado por el usuario el 2026-12-24.** Lo aprobó al pegar el texto final, que dice "Apruebo el estilo", y Claude Design ya lo aplicó completo.
 > **Lienzo:** ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), página "Propuesta". **Cómo se ve y sus valores exactos:** [`estilo/`](estilo/README.md).
-> **La app sigue como está** hasta que se programe. Lo que se dibuje desde hoy usa este estilo ([DISENO](../DISENO.md), sección 5).
+> **La base e Inicio ya están programados** ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md)). Falta lo de Día a día, que espera su ventana en el lienzo.
 
 ## 1. Qué se aprobó
 
@@ -45,7 +45,6 @@ Las nueve pantallas (los tres niveles, y antes y después de pagar) en 320, 360,
 1. **Llevarlo a "Finko · Rediseño",** ventana por ventana: [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md). Sistema Finko e Inicio ya están allá.
    - "Lo de siempre", un toque para anotar lo que la persona repite, no se dibuja de nuevo: ya existe en el + de Día a día como "Lo que más anotas" (`loQueMasAnotas()`). Solo sube, antes de "¿Con qué pagaste?".
    - Mis cuentas y Me deben se parecían con daltonismo. En el lienzo, Mis cuentas quedó más oscuro: fondo `#8FA9E6` a `#7996DB` en claro y `#15127A` a `#0A0756` en oscuro, con el ícono oscuro en `#627FE1`. Se aprueba con esa parte. En la app es `--fk-parte-tesoreria`.
-2. **Programarlo,** con su ADR. Cambia el [127](../DECISIONS/127-identidad-bosque-y-sol.md) (la letra), el [285](../DECISIONS/285-el-aspecto-del-telefono.md) (hojas, botones y barra), el [287](../DECISIONS/287-inicio-es-un-cartel.md) (Calendario, Novedades y "Te faltan"), el [286](../DECISIONS/286-finko-te-aconseja-en-inicio.md) (el texto del consejo) y el [276](../DECISIONS/276-dia-a-dia-por-piezas.md) (la barra y las semanas).
-   - Medir con `pnpm perf:fluidez` antes y después. En el dibujo, Inicio costaba cerca de 10 % más que hoy en un celular lento simulado. Si pesa, lo primero que sale son las sombras.
+2. **Programar Día a día,** cuando su ventana esté aprobada. Cambia el [276](../DECISIONS/276-dia-a-dia-por-piezas.md) (la barra y las semanas).
+   - Medir con `pnpm perf:fluidez` antes y después.
    - Con el ojo cerrado, la barra de Mercado también se calla (276, D8).
-   - Sumarle el € a la letra: Finko muestra cobros en euros.

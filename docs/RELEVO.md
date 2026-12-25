@@ -62,7 +62,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). Todo se dibuja con él en "Finko · Rediseño". **Primero el 1,** que ordena el lienzo como la app ([DISENO](DISENO.md), sección 7).
+**El estilo aprobado,** ya en la app: [cómo se ve](relevo/estilo/README.md) y [qué se aprobó](relevo/tres-disenos.md). Nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S). **Primero el 1,** que ordena el lienzo como la app ([DISENO](DISENO.md), sección 7).
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
@@ -86,13 +86,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (logos en listas, bancos con su color, "Otro lugar", teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-24, el teclado del dinero hace cuentas** ([DISENO](DISENO.md), sección 4), igual en los tres niveles. Tasas, cuotas y días, no. Va en el pedido 1e.
 - **2026-12-24, estético y propio,** no una app más ([DISENO](DISENO.md), sección 5).
 - **2026-12-24, las fichas no apuntan todas al mismo lado:** su forma se acomoda al lugar ([DISENO](DISENO.md), sección 5). El usuario aprobó la regla con dos cambios: una ficha llena, con opciones debajo, va en punta abajo, y los íconos, los logos y las casillas cambian según cuántos hay, también en cuadrícula ([`estilo/`](relevo/estilo/README.md)).
 - **2026-12-24, una sola página por ventana** ([DISENO](DISENO.md), sección 7). Se borran las páginas sueltas y lo reemplazado, no lo aprobado que falta programar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, estilo nuevo aprobado para todo Finko.** También cambia el orden de Inicio. La app sigue igual hasta programarlo: [`tres-disenos.md`](relevo/tres-disenos.md).
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.

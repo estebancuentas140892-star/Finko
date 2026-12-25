@@ -67,7 +67,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.goto('/#dash');
     const fila = page.locator('#panel-primeros-pasos [data-action="editar-gasto"]');
     await expect(fila).toContainText('Almuerzo');
-    await expect(fila).toContainText('desde Nequi');
+    await expect(fila).toContainText('Desde Nequi');
     await fila.click();
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
   });

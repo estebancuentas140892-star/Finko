@@ -849,7 +849,7 @@ const HOJAS = {
   }),
 };
 
-const _opciones = (campo, lista, elegido) => `<ul class="ano-opciones" role="list">${lista.map(([valor, texto, para]) => hojas.opcion({ accion: _PONER, campo, valor, elegida: valor === elegido, html: `<b>${esc(texto)}</b>${para ? `<span>${esc(para)}</span>` : ''}` })).join('')}</ul>`;
+const _opciones = (campo, lista, elegido) => `<ul class="ano-opciones juntas" role="list">${lista.map(([valor, texto, para]) => hojas.opcion({ accion: _PONER, campo, valor, elegida: valor === elegido, html: `<b>${esc(texto)}</b>${para ? `<span>${esc(para)}</span>` : ''}` })).join('')}</ul>`;
 const _htmlCuando = () => htmlCuando(_cuando, { hoyISO: hoy(), accion: 'mano-cuando' });
 const _htmlMes = () => vista.htmlHojaMes({ anio: _anio, hasta: _m.hasta ?? null, hoyISO: hoy(), sin: { presto: 'No quedamos en una fecha', inversion: 'Sin fecha de salida' }[_m.tipo] ?? 'Todavía no sé' });
 
@@ -957,7 +957,7 @@ function _guardar() {
 /** Guarda, cierra y dice dónde quedó. */
 function _terminar(guardar, m = _m) {
   const rapido = _enElApunte();
-  const queda = _enTexto((rapido ? apunte : datos).comoQueda(m, S, _d()));
+  const queda = (rapido ? apunte : datos).lineasDeComoQueda(m, S, _d()).map(_enTexto);
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   const elegido = datos.deCuales(m.tipo, S).find(x => x.id === m.id);
   const nombre = elegido?.nombre ?? (rapido && !m.nombre.trim() ? _sinNombre(m) : m.nombre);
@@ -966,7 +966,7 @@ function _terminar(guardar, m = _m) {
   if (_volver) { _regresar(_volver, S.cuentas.find(c => !antes.has(c.id))?.id); announce('La cuenta quedó agregada.'); return; }
   _p.listo = true;
   cerrarModal(_overlay());
-  decirDondeQuedo({ detalle: [que && `${que}.`, queda].filter(Boolean).join(' '), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
+  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */
