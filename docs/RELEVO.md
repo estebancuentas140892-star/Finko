@@ -72,7 +72,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1d y 1e | Registrar (3), Día a día (4) y el teclado que hace cuentas | **aprobado, falta en la app** | [1d](relevo/registrar.md) y [1e](relevo/dia-a-dia.md) |
 | 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | **aprobado, falta en la app** | [`fijos.md`](relevo/fijos.md) |
 | 1g | La parte de arriba de Inicio (2), en verde noche | dibujado; lo cambia el 1h | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
-| 1h | La barra de abajo y el Inicio nuevo (2) | en la app; el lienzo la copia: **por pegar** | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
+| 1h | La barra de abajo y el Inicio nuevo (2) | en la app; **no pegar:** cambia la parte de arriba | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
 | 1i | Deudas (6), con lo fiado y el almacén | guardado hasta publicar Fijos | [`deudas.md`](relevo/deudas.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar | [`ahorro.md`](relevo/ahorro.md) |
