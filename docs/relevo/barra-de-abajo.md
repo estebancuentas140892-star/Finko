@@ -9,7 +9,8 @@
 > **Las formas, los grosores, las medidas y los colores son los de los bocetos aprobados.** Se arman en el PR 145. Si en la copia de prueba algo queda distinto, se corrige acá antes de pasarle el texto.
 > **Propuesta de Claude, por confirmar en la copia de prueba,** porque el boceto no lo muestra: la ficha del fondo, "Te faltan" y el plan en el lugar de la casilla, "Te alcanza", lo de cada día en Principiante, los montos ocultos y el recién llegado. También, que Primera impresión tome este verde.
 > **Propuesta de Claude para los grupos,** porque el boceto solo muestra a Daniel: en cuál va cada cosa, el orden de los consejos, un solo aviso cuando el consejo habla de lo mismo, dónde quedan "Ver todos" y Calendario, y que "Todavía no podemos aconsejarte" no salga. La etiqueta no toma los colores del boceto, sino los que cada apartado ya tiene en Más (`PARTES` y `--parte-fuerte`).
-> **"Pendientes" es la palabra que más se aprieta.** Medida con Onest: en 320 px ocupa 69 de los 74 que tiene. Con la letra al 130 % no cabe si crece del todo, y por eso llega hasta 15, como los nombres de la barra.
+> **"Pendientes" es la palabra que más se aprieta.** Medida con Onest a 15, en 320 px ocupa 80 de los 99 de su casilla. Por eso el relleno baja cuando no cabe.
+> **Ya programado en el PR 145, sin publicar** (2026-12-25): el texto lleva lo que quedó allá. **Frente al boceto cambian** el ámbar lleno, que va con texto café oscuro y no blanco; el nombre de las casillas, de 15 y no de 13; el logo en la esquina de la tarjeta; y en Avanzado, hasta cinco renglones con el nombre del apartado en su color, sin pastilla. Falta que el usuario lo vea en la copia de prueba.
 > **La luz de la moneda y de la ventana actual** es la excepción a "sin brillos" ([DISENO](../DISENO.md), sección 5): apenas se nota, sin resplandor, porque una más fuerte le molestó a la vista.
 
 ```
@@ -68,25 +69,26 @@ Hoy todos los avisos y los consejos salen de una, y eso abruma. Ahora van en tre
 
 Los tres grupos:
 - Urgente: un pago que ya se venció. En rojo, con el triángulo de alerta.
-- Pendientes: lo que tiene fecha o le falta un dato. Un pago de esta semana, el CDT que se vence, una reserva atrasada, cuánto puede subir el arriendo, un recordatorio, "Falta la fecha de tu CDT", "¿Todavía tienes eso?". En ámbar, con el reloj.
-- Consejos: lo demás, que ayuda a decidir. Primero lo que hay que cuidar (un límite que se pasó o está cerca, gastar más de lo que recibe), después el consejo del día, las novedades y, al final, Tu semana. En verde, con el bombillo.
+- Pendientes: lo que tiene fecha o le falta un dato. Un pago de esta semana, el CDT que se vence, una reserva atrasada, cuánto puede subir el arriendo, un recordatorio, "Falta la fecha de tu CDT", un gasto sin nombre, "¿Todavía tienes eso?". En ámbar, con el reloj.
+- Consejos: lo demás, que ayuda a decidir. En este orden: un límite que se pasó, un interés muy alto, lo que se repite, "¿Necesidad o deseo?", gastar más de lo que recibe, los avances, un límite que está cerca, el fondo que se usó, el consejo del día, las novedades (ahí va guardar una copia) y Tu semana. En verde, con el bombillo.
 - Si un aviso y el consejo hablan de lo mismo, como los avances de Elena, sale solo el consejo.
 
 Las casillas:
 - Van debajo de la parte de arriba, lado a lado, como una sola figura: 4 entre ellas, puntas de 22 por fuera y de 5 por dentro. Una sola, a lo ancho y con las cuatro redondas.
-- Adentro, el ícono de 23 a la izquierda, cuántas cosas hay a la derecha, de 18 y en negrilla, y el nombre debajo, de 13 y en 600, en un solo renglón.
-- La que está abierta va llena, con el texto blanco: #B3261E, #8A5A00 y #1F6B50. Las otras, en su tono suave: #FBE0DC con #9B1C16, #FBECCB con #744B00 y #D9EEE3 con #17573F. En oscuro, como en la imagen.
+- Adentro, el ícono de 23 a la izquierda, cuántas cosas hay a la derecha, de 18 y en negrilla, y el nombre debajo, en 600 y en un solo renglón. El nombre crece con el ancho: 15 en 320 px. El espacio a los lados es de 12, o menos si no cabe.
+- La que está abierta va llena con su color fuerte: rojo con texto blanco, ámbar con texto café oscuro y verde con texto blanco. Las otras, pálidas, con el texto en su tono oscuro. Usa los colores de la imagen, en claro y en oscuro.
 - Un grupo vacío no aparece. Al entrar se abre el más importante de los que hay.
 - La primera vez que se abre cada grupo, un renglón debajo de las casillas dice qué es: "Esto ya se venció", "Esto tiene fecha o le falta un dato", "Esto te ayuda a decidir". No vuelve a salir.
 
 La tarjeta, una sola y blanca:
-- Arriba, la etiqueta del apartado (punto 6). Después el título, de 17,5 y en 700; su dato, en su línea; el botón lleno y, al lado, "Ahora no", solo con texto.
+- Arriba a la izquierda, la etiqueta del apartado (punto 6), y a la derecha, en la esquina, el logo de la empresa o el ícono de su categoría. Después el título, de 17,5 y en 700; su dato, en su línea; el botón lleno y, al lado, "Ahora no", solo con texto.
 - El botón es el que ya tenía cada cosa: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista.
 - Debajo, si hay más: "Después sigue 1 más" o "Después siguen 2 más", con su flecha. Al tocarlo se abre "Ver todos", la misma hoja de hoy, con lo de ese grupo. En la de Pendientes, Calendario queda de último, con cuántos pagos faltan y cuánto suman.
 - Al resolver algo, sigue lo siguiente. Al terminar un grupo se abre el que sigue. Sin nada: "Todo al día" y "No tienes nada por resolver".
-- "Ahora no" en algo vencido lo guarda por hoy: se abre Pendientes, pero Urgente lo sigue contando y al tocarlo vuelve a salir.
+- "Ahora no", en Urgente y Pendientes, lo guarda por hoy: se abre lo siguiente, pero la casilla lo sigue contando y al tocarla vuelve a salir. Un dato que falta no vuelve en todo el mes. En Consejos no vuelve en una semana, y el botón dice "Cerrar" si solo informa.
+- Al dejar algo sale "Queda para después", con "Deshacer", en el aviso de siempre, encima de la barra. Si dejó todo: "Por hoy es todo" y "Lo que dejaste sigue arriba, para cuando quieras", con Calendario debajo.
 - "Pagaste la cuota de Davivienda", con "Deshacer", y "No se guardó el pago" salen encima de las casillas.
-- En Avanzado se ve la lista completa del grupo abierto, en la misma tarjeta: el primero con su botón y los demás en renglones, cada uno con su etiqueta y su flecha.
+- En Avanzado se ven hasta cinco cosas del grupo abierto, en la misma tarjeta: la primera con su botón y las demás en renglones con su flecha. En un renglón la etiqueta es más liviana: el nombre del apartado en su color, sin la pastilla.
 
 Cada persona, con sus mismos datos:
 - Laura. Urgente, 1: la cuota de Davivienda. Pendientes, 3: el arriendo, el CDT y la reserva para la matrícula. Consejos, 3: Restaurantes pasó su límite, el ahorro en intereses y Tu semana. Abre Urgente.
@@ -100,7 +102,7 @@ Cada persona, con sus mismos datos:
 - En los teléfonos de "Finko te aconseja" y "Tu semana", el grupo abierto es Consejos, con esa tarjeta. Ese conjunto de teléfonos pasa a llamarse "Consejos".
 
 6. LA ETIQUETA DE CADA APARTADO
-Para saber de una mirada a qué pertenece cada cosa. Es una pastilla llena con el color del apartado, su ícono de 17 y su nombre en blanco, de 13 y en 600.
+Para saber de una mirada a qué pertenece cada cosa. Es una pastilla llena con el color del apartado, su ícono de 17 y su nombre en blanco, de 13 y en 600. En oscuro, como en la imagen.
 - Es la misma en Inicio, en Más y en el encabezado de su sección: igual color, igual ícono, igual nombre. Son los que ya lleva cada apartado en Más.
 - Hay catorce: Día a día, Fijos, Deudas, Límites, Fondo, Reservas, Metas, Inversión, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo que no es de ninguno, como Tu semana o cuánto queda por día, lleva "Consejo", con el bombillo sobre #1F6B50.
 - La cuota de Davivienda y el ahorro en intereses llevan Deudas; el arriendo y el celular, Fijos; el CDT, Inversión; la matrícula, Reservas; Restaurantes y Ropa, Límites; el viaje de Elena, Metas; guardar $50.000, Fondo.
@@ -114,7 +116,7 @@ Para saber de una mirada a qué pertenece cada cosa. Es una pastilla llena con e
 - Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta y las etiquetas. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
 
 8. CÓMO REVISAR
-En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra y de los grupos caben en un renglón y ninguno toca al de al lado: al 130 % crecen hasta 15. "Pendientes" es el que más se aprieta; ahí el espacio a los lados baja de 12 a 8. Lo que dice cada casilla es igual a lo que se cuenta en su lista. Las sumas:
+En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra y de los grupos caben en un renglón y ninguno toca al de al lado. "Pendientes" es el que más se aprieta: míralo en 320 px y con la letra al 130 %, que en 393 px llega a 19. Lo que cuenta cada casilla es igual a lo que se cuenta en su lista. Las sumas:
 - Laura: $3.212.500 y $95.000 suman $3.307.500. Sus pagos son $1.760.000 y su fondo, $2.400.000: le faltan $852.500.
 - Laura, al pagar Davivienda: $2.802.500 y $95.000 suman $2.897.500, y le siguen faltando $852.500. Al pagar el arriendo: $1.452.500 y $95.000 suman $1.547.500, todo de su fondo, y la casilla dorada no sale.
 - Laura, en el teléfono del error: $3.307.500, menos $2.400.000 del fondo y $10.400 de pagos, da $897.100.
