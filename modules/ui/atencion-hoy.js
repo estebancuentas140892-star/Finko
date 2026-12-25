@@ -40,7 +40,7 @@ import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
 import { htmlCalendario, htmlFalta, htmlFondoAparte, htmlPlan, htmlRenglon, htmlUsado } from './inicio-mes.js';
 import { pendientesDeHoy } from './por-completar.js';
-import { htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
+import { cuandoVence, htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
 import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
 import { consejoRecienDejado, htmlConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
@@ -82,6 +82,8 @@ const _DOM_POR_SECCION = {
   cuotas:      'compromisos',
   // MEJ.6c (ADR 292): tus recordatorios viven en el Calendario.
   agenda:      'agenda',
+  // BUG-047: la inversión que ya venció.
+  inversion:   'inversion',
 };
 
 /** El color de cada novedad en el teléfono: el de su sección (ADR 272). */
@@ -729,6 +731,19 @@ export function pendientesDeGrupo(g) {
     fondo: x => [tituloCompromiso(x.extra?.frecuencia, hoy()), 'cierra hoy. Te falta esto'],
     agenda: x => [x.nombre, _cuandoRecordatorio(x).toLowerCase()],
   }[g.seccion] ?? (x => [x.nombre, '']);
+  // BUG-047: Finko no sabe si se renovó sola. Se puede dejar para otro mes.
+  if (g.seccion === 'inversion') {
+    return g.avisos.map((x) => {
+      const id = x.id.slice('inversion-vencida:'.length);
+      return {
+        ...como(x, x.nombre, cuandoVence(-x.dias, hoy())), parte: 'inversion', icono: 'inversion', sub: 'Mira si se renovó o si ya te devolvieron el dinero.',
+        botones: [
+          { texto: 'Ahora no', accion: 'resolver-dejar', datos: { clave: `inversion:${id}` } },
+          { texto: 'Revisar', accion: 'inversion-detalle', datos: { id }, ventana: true },
+        ],
+      };
+    });
+  }
   return g.avisos.map(x => ({ ...como(x, ...frase(x)), ...(g.seccion === 'debitos' ? { tono: 'ambar', urgente: true } : {}) }));
 }
 

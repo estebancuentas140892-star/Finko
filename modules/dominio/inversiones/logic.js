@@ -384,6 +384,27 @@ export function normalizarInversion(datos, inversionExistente = null) {
   return inv;
 }
 
+/**
+ * Lo que vuelve a cada cuenta al eliminar una inversión (ADR 053 I3): lo que
+ * puso Distribuir, a la suya, y el resto a la cuenta con la que se registró.
+ * Una que ya se tenía no descontó nada, así que de ella no vuelve nada.
+ *
+ * @param {import('../../core/state.js').Inversion} inv
+ * @returns {{cuentaId: string, monto: number}[]}
+ */
+export function loQueVuelve(inv) {
+  const porCuenta = new Map();
+  const sumar = (id, monto) => porCuenta.set(id, (porCuenta.get(id) ?? 0) + monto);
+  let resto = Number(inv?.monto) || 0;
+  for (const a of inv?.aportes ?? []) {
+    if (!a?.cuentaId || !(Number(a.monto) > 0)) continue;
+    sumar(a.cuentaId, Number(a.monto));
+    resto -= Number(a.monto);
+  }
+  if (inv?.cuentaId) sumar(inv.cuentaId, resto);
+  return [...porCuenta].map(([cuentaId, monto]) => ({ cuentaId, monto })).filter(p => p.monto > 0);
+}
+
 // ── PROYECCIÓN AL VENCIMIENTO (J.2b) ─────────────────────────────
 
 /**
@@ -599,6 +620,23 @@ export function fechaVencimientoInversion(inv) {
   const ultimo = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
   const fin    = new Date(base.getFullYear(), base.getMonth(), Math.min(dia, ultimo));
   return `${fin.getFullYear()}-${String(fin.getMonth() + 1).padStart(2, '0')}-${String(fin.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * Si su plazo ya pasó (BUG-047). El día en que vence todavía no.
+ *
+ * @param {object} inv
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {boolean}
+ */
+export function yaVencio(inv, hoyISO) {
+  const vence = fechaVencimientoInversion(inv);
+  return vence !== null && vence < hoyISO;
+}
+
+/** Cómo se nombra en una frase: sin un nombre propio se lee "Tu CDT". */
+export function nombreDeInversion({ nombre, tipo } = {}) {
+  return /^cdt$/i.test(nombre || tipo || '') ? 'Tu CDT' : nombre || tipo || 'Tu inversión';
 }
 
 /**

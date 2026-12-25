@@ -16,7 +16,7 @@
 
 import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { S, EventBus }               from '../../core/state.js';
-import { guardar, editar, eliminar } from '../../infra/crud.js';
+import { guardar, editar, eliminar, filasDeAporte } from '../../infra/crud.js';
 import { registrarAccion }           from '../../ui/actions.js';
 import { abrirModal, cerrarModal }   from '../../ui/modales.js';
 import { renderSmart, registrarRender, updSaldo } from '../../infra/render.js';
@@ -28,7 +28,7 @@ import { f, hoy, esc as _esc }       from '../../infra/utils.js';
 import { desdeMiles }                from '../../infra/miles.js';
 import { mostrarToast }              from '../../ui/toast.js';
 import { montosOcultos }             from '../../infra/privacidad.js';
-import { validarInversion, normalizarInversion, origenSugerido, tipoSugeridoPorEntidad } from './logic.js';
+import { validarInversion, normalizarInversion, origenSugerido, tipoSugeridoPorEntidad, loQueVuelve } from './logic.js';
 import { renderInversion, renderFormInversion, inversionEnTelefono } from './view.js';
 import { htmlDetalleInversion, vivaNuevaInversion, htmlOrigenesInversion, avisoInversion } from './detalle.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
@@ -449,22 +449,20 @@ async function _eliminarInversion(el) {
   if (!inv) return;
 
   // INV.1 (ADR 053 I3): lo que descontó al crearse tiene que volver al
-  // eliminarse. Se devuelve el `monto` actual y no el original a propósito: si
-  // el asistente de distribución le sumó capital, ese dinero también salió de
-  // cuentas, así que todo el monto vivo tiene que regresar o el patrimonio
-  // bajaría al borrar.
-  const cuenta = inv.cuentaId
-    ? (S.cuentas ?? []).find(c => c.id === inv.cuentaId)
-    : null;
-  const devuelve = Boolean(inv.cuentaId) && Boolean(cuenta);
+  // eliminarse. Vuelve el `monto` actual y no el original, porque lo que sumó
+  // Distribuir también salió de una cuenta: cada parte vuelve a la suya, igual
+  // que sus filas de Movimientos (BUG-046).
+  const partes = loQueVuelve(inv);
+  const vuelve = partes
+    .map(p => ({ ...p, cuenta: (S.cuentas ?? []).find(c => c.id === p.cuentaId) }))
+    .filter(p => p.cuenta);
 
   // La cuenta de origen ya no existe: no se devuelve el dinero a ninguna otra.
   // Elegir una cuenta cualquiera inventaría un movimiento que nunca ocurrió, y
   // es peor que dejar el hueco a la vista.
-  const nota = devuelve
-    ? ` Se devolverán ${f(inv.monto)} a ${cuenta.nombre}.`
-    : (inv.cuentaId
-      ? ' La cuenta de la que salió ya no existe, así que el dinero no se devuelve a ninguna.'
+  const nota = (vuelve.length ? ` Se devolverán ${vuelve.map(p => `${f(p.monto)} a ${p.cuenta.nombre}`).join(' y ')}.` : '')
+    + (vuelve.length < partes.length
+      ? ` La cuenta de la que salió ${vuelve.length ? 'el resto ' : ''}ya no existe, así que ${vuelve.length ? 'eso' : 'el dinero'} no se devuelve a ninguna.`
       : '');
 
   const ok = await confirmar({
@@ -477,13 +475,11 @@ async function _eliminarInversion(el) {
 
   eliminar('inversiones', id);
 
-  if (devuelve) {
-    _ajustarSaldoCuenta(inv.cuentaId, inv.monto);
-    updSaldo();
-  }
+  for (const p of vuelve) _ajustarSaldoCuenta(p.cuentaId, p.monto);
+  if (vuelve.length) updSaldo();
 
-  announce(devuelve
-    ? `Inversión eliminada. Se devolvieron ${f(inv.monto)} a tu cuenta.`
+  announce(vuelve.length
+    ? `Inversión eliminada. Se devolvieron ${f(vuelve.reduce((t, p) => t + p.monto, 0))} a ${vuelve.length === 1 ? 'tu cuenta' : 'tus cuentas'}.`
     : 'Inversión eliminada.'
   );
 }
@@ -524,12 +520,16 @@ export function initInversiones() {
   // "Distribuir mi ingreso" (ADR 012, MC.4e): aplica los aportes a inversiones del
   // plan. Solo incrementa el capital (`monto`) del holding; el descuento de la
   // cuenta de origen lo centraliza tesorería (no aquí), igual que metas/apartados.
-  EventBus.on('distribucion:aplicar', ({ items }) => {
+  EventBus.on('distribucion:aplicar', ({ items, cuentaOrigenId = null }) => {
     const aportes = (items ?? []).filter(i => i.tipo === 'inversion' && i.monto > 0);
     for (const it of aportes) {
       const inv = (S.inversiones ?? []).find(x => x.id === it.id);
       if (!inv) continue;
-      editar('inversiones', it.id, { monto: (Number(inv.monto) || 0) + it.monto });
+      editar('inversiones', it.id, {
+        monto: (Number(inv.monto) || 0) + it.monto,
+        // BUG-046: la fila de Movimientos, con la cuenta de la que Distribuir descontó.
+        ...(cuentaOrigenId ? { aportes: [...(inv.aportes ?? []), ...filasDeAporte([{ cuentaId: cuentaOrigenId, monto: it.monto }], it.monto, hoy(), { origen: 'distribucion' })] } : {}),
+      });
     }
   });
 

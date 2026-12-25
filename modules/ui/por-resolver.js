@@ -31,7 +31,7 @@ import { conArticulo, diaDelMes, diaSemana, fechaLarga, mayuscula, nombreDelFijo
 import { esTarjeta } from '../dominio/compromisos/logic/deudas-plan.js';
 import { esEstimado, fijosDelMes, pagadoAntesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { compromisosActivos, esDeuda } from '../dominio/compromisos/logic/modelo.js';
-import { fechaVencimientoInversion } from '../dominio/inversiones/logic.js';
+import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
 import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { calcularProgreso, presupuestosActivos } from '../dominio/presupuesto/logic.js';
 import { enFrase, FIJO_O_DIA } from '../infra/suele-ser-fijo.js';
@@ -102,7 +102,7 @@ function _faltantes(state, hoyISO) {
     para: 'Con ese dato, Finko te dice cada año cuánto puede subir.',
   }));
   const sinPlazo = (state.inversiones ?? []).filter(_sinPlazo).map(i => ({
-    id: i.id, que: `la fecha de ${!i.nombre || /^cdt$/i.test(i.nombre) ? 'tu CDT' : i.nombre}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion', icono: 'inversion',
+    id: i.id, que: `la fecha de ${nombreDeInversion(i).replace(/^Tu /, 'tu ')}`, accion: 'inversion-editar', hoja: 'plazo', parte: 'inversion', icono: 'inversion',
     para: 'Lo verás en Inicio antes de que se cumpla.',
   }));
   return [sinDia, sinInteres, sinContrato, sinPlazo].flatMap((lista) => {

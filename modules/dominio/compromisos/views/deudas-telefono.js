@@ -13,7 +13,7 @@ import { usuraHoy } from '../../../infra/indicadores.js';
 import { nivelActual } from '../../../infra/nivel.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
-import { esc, f, hoy } from '../../../infra/utils.js';
+import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import { deudasDeHoy } from '../acciones-deuda.js';
 import {
   NOMBRE_FORMA, QUE_HACE, cuandoVence, cuotasQueFaltan, deQuien, enFrase, enUnaFrase, fechaConAnio, mayuscula, mesDe, mesYAnio, meses, miles, nombreDeuda, porciento, queHacer, recomendacion, vaPrimero,
@@ -114,7 +114,7 @@ function _tambien(p, vivas) {
         <li class="fijo-fila${p.dias < 0 ? ' fijo-fila--vencida' : ''}">
           <button type="button" class="fijo-fila__abre" data-action="deuda-ver" data-id="${esc(p.id)}" aria-haspopup="dialog">
             <span class="fijo-dia fijo-dia--blanca" aria-hidden="true">${diaDelMes(p.fecha)}<span>${p.fecha.slice(0, 7) === hoy().slice(0, 7) ? diaSemanaCorto(p.fecha) : mesDe(p.fecha).slice(0, 3)}</span></span>
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto"><span>${esc(plataDeudas(p.monto))}</span></b>${_etiqueta(p)}</span>
+            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)};--m:${plataDeudas(p.monto).length}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto"><span>${esc(plataDeudas(p.monto))}</span></b>${_etiqueta(p)}</span>
           </button>
           <button type="button" class="fijo-casilla" data-action="deuda-pagar" data-id="${esc(p.id)}" aria-label="${esc(`Ya lo pagué: ${nombre}`)}">${icon('check')}</button>
         </li>`;
@@ -217,7 +217,8 @@ function _tejas(m) {
   const alta = [...m.deudas].sort((a, b) => (b.tasaEA ?? 0) - (a.tasaEA ?? 0))[0];
   const tope = usuraHoy();
   const teja = (titulo, valor, nota) => `<p><b>${titulo}</b><span class="dia-cifra dia-ritmo__monto" style="--n:${valor.length}">${esc(valor)}</span><span>${esc(nota)}</span></p>`;
-  return `<div class="dia-ritmo juntas-en-dos">${teja('Intereses al mes', plataDeudas(miles(m.interesDelMes) || m.interesDelMes), 'Lo que te cuesta deber')}${teja('El más alto', porciento(alta.tasaEA), `${mayuscula(enFrase(alta.c, m.deudas.map(d => d.c)))}, al año.${tope ? ` Como guía, el máximo legal de ${mesDe(hoy())} es ${porciento(tope.valor)}.` : ''}`)}</div>`;
+  const interes = plataDeudas(miles(m.interesDelMes) || m.interesDelMes);
+  return `<div class="dia-ritmo ${juntasSegun(interes)}">${teja('Intereses al mes', interes, 'Lo que te cuesta deber')}${teja('El más alto', porciento(alta.tasaEA), `${mayuscula(enFrase(alta.c, m.deudas.map(d => d.c)))}, al año.${tope ? ` Como guía, el máximo legal de ${mesDe(hoy())} es ${porciento(tope.valor)}.` : ''}`)}</div>`;
 }
 
 // ── TUS DEUDAS ───────────────────────────────────────────────────

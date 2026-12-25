@@ -128,6 +128,10 @@ const _conPunto = (s) => (s.endsWith('.') ? s : `${s}.`);
 /** La teja de un recordatorio: la campana, en el tono del Calendario. */
 export const tejaRecordatorio = () => tejaCategoria('i-bell', 'agenda');
 
+/** El día en que vence una inversión (BUG-047): se mira en su ficha, no se cambia acá. */
+const _tejaVence = () => tejaCategoria('i-inversion', 'inversion');
+const _queHacer = r => (r.vencida ? 'Mira si se renovó o si ya te devolvieron el dinero.' : 'Decide si retiras el dinero. Algunas inversiones se renuevan solas.');
+
 /**
  * Un recordatorio en el día (la hoja del teléfono y el detalle de
  * escritorio): qué es, cuándo y cuántos días antes avisa, con Cambiar y
@@ -135,6 +139,19 @@ export const tejaRecordatorio = () => tejaCategoria('i-bell', 'agenda');
  */
 export function htmlRecordatorioDelDia(r) {
   const n = esc(r.concepto || 'Recordatorio');
+  if (r.inversionId) {
+    return `
+          <div class="tev tev--recordatorio">
+            <span class="tev__teja" aria-hidden="true">${_tejaVence()}</span>
+            <div class="tev__txt">
+              <p class="tev__n">${n}</p>
+              <span class="tev__l">${_queHacer(r)}</span>
+              <div class="tev__acc">
+                <button type="button" class="taco-btn taco-btn--linea" data-action="inversion-detalle" data-id="${esc(r.inversionId)}" aria-haspopup="dialog" aria-label="Ver: ${n}">Ver</button>
+              </div>
+            </div>
+          </div>`;
+  }
   return `
           <div class="tev tev--recordatorio">
             <span class="tev__teja" aria-hidden="true">${tejaRecordatorio()}</span>
@@ -155,6 +172,19 @@ export function htmlRecordatorioDelDia(r) {
 /** El mismo recordatorio en el detalle del día de escritorio. */
 export function htmlRecordatorioDelDiaEscritorio(r) {
   const n = esc(r.concepto || 'Recordatorio');
+  if (r.inversionId) {
+    return `
+    <li class="cal-detail__item cal-detail__item--recordatorio">
+      <span class="cal-detail__icon" aria-hidden="true">${_tejaVence()}</span>
+      <div class="cal-detail__body">
+        <p class="cal-detail__name">${n}</p>
+        <p class="cal-detail__sub">${_queHacer(r)}</p>
+      </div>
+      <div class="cal-detail__actions">
+        <a class="btn btn-sm btn-ghost" href="#inversion" aria-label="${n}. Ver en Inversión">Ver</a>
+      </div>
+    </li>`;
+  }
   return `
     <li class="cal-detail__item cal-detail__item--recordatorio">
       <span class="cal-detail__icon" aria-hidden="true">${tejaRecordatorio()}</span>

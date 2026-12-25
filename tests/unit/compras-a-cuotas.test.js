@@ -4,7 +4,7 @@
  * Cubre:
  * - interpretarDictado(): "a 12 cuotas", "a doce cuotas", "diferido a 36
  *   meses"; lo que no es una cuota que se pueda elegir; "con la Visa".
- * - tarjetaDelDictado(): la nombrada, la única si se dijo tarjeta o cuotas,
+ * - tarjetasDelDictado(): la nombrada, la única si se dijo tarjeta o cuotas,
  *   ninguna por descarte ni por el nombre del lugar.
  * - htmlResultadoDictado(): las filas "Con" y "Cuotas" y el aviso sin tarjeta.
  * - comprasACuotas(): en qué cuota va, cuánto falta y cuándo termina.
@@ -15,7 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
-import { interpretarDictado, propuestaDelDictado, tarjetaDelDictado } from '../../modules/dominio/documentos/dictado.js';
+import { interpretarDictado, propuestaDelDictado, tarjetasDelDictado } from '../../modules/dominio/documentos/dictado.js';
 import { htmlResultadoDictado } from '../../modules/dominio/documentos/view.js';
 import { comprasACuotas } from '../../modules/dominio/compromisos/logic.js';
 import { htmlFichaDeuda } from '../../modules/dominio/compromisos/views/detalle.js';
@@ -59,8 +59,9 @@ describe('interpretarDictado(): las cuotas y la tarjeta', () => {
   });
 });
 
-describe('tarjetaDelDictado()', () => {
-  const t = (texto, tarjetas) => tarjetaDelDictado(leer(texto), texto, tarjetas)?.id ?? null;
+describe('tarjetasDelDictado()', () => {
+  const posibles = (texto, tarjetas) => tarjetasDelDictado(leer(texto), texto, tarjetas).map(x => x.id);
+  const t = (texto, tarjetas) => { const [una, otra] = posibles(texto, tarjetas); return otra ? null : una ?? null; };
 
   it('la nombrada, por su red o por su banco', () => {
     expect(t('2 millones a 12 cuotas con la Visa', [VISA, MASTER])).toBe('v');
@@ -77,6 +78,13 @@ describe('tarjetaDelDictado()', () => {
     expect(t('300 mil a 6 cuotas', [VISA, MASTER])).toBeNull();
     expect(t('400 mil con la de Davivienda', [VISA])).toBeNull();
     expect(t('300 mil a 6 cuotas', [])).toBeNull();
+  });
+
+  it('varias sin nombrarla: dice cuáles, para preguntar (BUG-057)', () => {
+    expect(posibles('300 mil a 6 cuotas', [VISA, MASTER])).toEqual(['v', 'm']);
+    expect(posibles('almuerzo 30 mil con tarjeta de crédito', [VISA, MASTER])).toEqual(['v', 'm']);
+    expect(posibles('almuerzo 30 mil', [VISA, MASTER])).toEqual([]);
+    expect(posibles('almuerzo 30 mil con tarjeta débito', [VISA, MASTER])).toEqual([]);
   });
 
   it('el lugar no elige la tarjeta que se llama igual', () => {

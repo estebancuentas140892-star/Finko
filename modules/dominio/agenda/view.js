@@ -21,7 +21,7 @@ import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { LABEL_TIPO, ICONO_TIPO, calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, tiposPresentesEnMes, flujoDelMes, pendientesDePagoDelMes } from './logic.js';
-import { recordatoriosDelMes } from './recordatorios.js';
+import { avisosDelMes, hayVencimientos } from './recordatorios.js';
 import { htmlRecordatorioDelDiaEscritorio, htmlNuevoRecordatorioDelDia, htmlTusRecordatorios } from './hoja-recordatorio.js';
 import { fraseLoProximo } from './listas.js';
 import { htmlCalendarioTelefono, htmlTacoDia } from './telefono.js';
@@ -223,7 +223,9 @@ export function renderAgenda() {
   // MEJ.6c (ADR 292): los recordatorios propios van en su propio mapa. No son
   // dinero: ninguna suma, ni el lote, ni lo vencido los ve.
   const listaRecs = Array.isArray(S.recordatorios) ? S.recordatorios : [];
-  const recordatorios = recordatoriosDelMes(listaRecs, _viewYear, _viewMonth);
+  // BUG-047: el día en que vence una inversión va con ellos, sin guardarse.
+  const inversiones = Array.isArray(S.inversiones) ? S.inversiones : [];
+  const recordatorios = avisosDelMes(listaRecs, inversiones, _viewYear, _viewMonth, hoy());
   const nRecsMes = Object.values(recordatorios).reduce((n, rs) => n + rs.length, 0);
 
   // CAL.3: al entrar a la sección, si hoy tiene compromisos/ingresos y no
@@ -324,7 +326,7 @@ export function renderAgenda() {
   // próximo ingreso. Mismos mapas y el mismo lote; el día sigue en su hoja.
   if (!enEscritorio) {
     const sinNada = compromisos.length === 0 && ingresos.length === 0 && totalEventosDelMes(eventos) === 0
-      && listaRecs.length === 0;
+      && listaRecs.length === 0 && !hayVencimientos(inversiones);
     el.innerHTML = htmlCalendarioTelefono({
       eventos, year: _viewYear, month: _viewMonth, hoyISO: hoy(), diaSel: _diaSeleccionado,
       vencidosPorDia, lote: vencidosBanda, pendientes, sinNada, recordatorios, listaRecordatorios: listaRecs,

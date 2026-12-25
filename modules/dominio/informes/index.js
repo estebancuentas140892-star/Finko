@@ -93,6 +93,7 @@ function _fuentes() {
     ajustesSaldo:             S.ajustesSaldo,
     metas:                    S.metas,
     apartados:                S.apartados,
+    inversiones:              S.inversiones,
     cuentas:                  S.cuentas,
   };
 }

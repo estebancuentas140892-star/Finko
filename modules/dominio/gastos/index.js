@@ -98,6 +98,8 @@ function _nuevoGasto(el) {
   const cuotasDichas = el?.dataset?.cuotas;
   const radioCuotas = cuotasDichas ? [...(form?.querySelectorAll('input[name="cuotas"]') ?? [])].find(r => r.value === cuotasDichas) : null;
   if (radioCuotas) radioCuotas.checked = true;
+  // BUG-057: "con tarjeta de crédito" y hay varias. No queda marcada la cuenta de siempre: se pregunta.
+  if ('conCual' in (el?.dataset ?? {})) form?.querySelectorAll('input[name="cuentaId"]').forEach(r => { r.checked = false; });
   if (form && monto > 0) {
     // ADR 263: en el teléfono el negocio ya va arriba en la factura; no se
     // repite en la nota. El formulario de escritorio no lo tiene: lo deja ahí.

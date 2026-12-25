@@ -44,9 +44,9 @@ import { vigilarPlaceholder } from '../../ui/placeholder.js';
 const _extraerFuentes = (fuentes) => [
   fuentes?.gastos, fuentes?.ingresosPuntuales, fuentes?.aportes, fuentes?.transferencias,
   fuentes?.personales, fuentes?.categoriasPersonalizadas, fuentes?.compromisos, fuentes?.ajustesSaldo,
-  fuentes?.metas, fuentes?.apartados, fuentes?.cuentas,
+  fuentes?.metas, fuentes?.apartados, fuentes?.inversiones, fuentes?.cuentas,
 ];
-const _SECCIONES_MOVIMIENTOS = ['gastos', 'ingresosPuntuales', 'ahorro', 'transferencias', 'personales', 'categoriasPersonalizadas', 'compromisos', 'ajustesSaldo', 'metas', 'apartados', 'cuentas'];
+const _SECCIONES_MOVIMIENTOS = ['gastos', 'ingresosPuntuales', 'ahorro', 'transferencias', 'personales', 'categoriasPersonalizadas', 'compromisos', 'ajustesSaldo', 'metas', 'apartados', 'inversiones', 'cuentas'];
 
 const _movimientosMemo = memoizar(
   (fuentes) => prepararMovimientos(movimientosCompletos(fuentes), {
@@ -110,6 +110,7 @@ export function movimientosPreparados() {
     ajustesSaldo:             S.ajustesSaldo,
     metas:                    S.metas,
     apartados:                S.apartados,
+    inversiones:              S.inversiones,
     cuentas:                  S.cuentas,
   });
 }
@@ -340,7 +341,7 @@ function _tipoEnPalabras(m) {
     case 'deudas':         return m.tipo === 'recibido' ? 'Deuda recibida' : m.tipo === 'avance' ? 'Avance de tarjeta' : 'Pago de deuda';
     case 'ingresos':       return 'Ingreso';
     case 'transferencias': return esRetiro(m, S.cuentas) ? 'Retiro' : 'Transferencia';
-    case 'ahorro':         return m.tipo === 'aporte-meta' ? 'Aporte a meta' : m.tipo === 'aporte-reserva' ? 'Aporte a reserva' : 'Aporte al fondo';
+    case 'ahorro':         return { 'aporte-meta': 'Aporte a meta', 'aporte-reserva': 'Aporte a reserva', inversion: 'Inversión' }[m.tipo] ?? 'Aporte al fondo';
     case 'personales':     return m.tipo === 'prestamo' ? 'Préstamo' : 'Me deben';
     case 'ajustes':        return 'Ajuste de saldo';
     default:               return '';
@@ -705,7 +706,7 @@ function _renderEntrada(entrada) {
     return `<div class="movimientos-dia" role="presentation"><span>${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-dia__total">${entrada.total}</span>` : ''}</div>`;
   }
   return entrada.tipo === 'divisor'
-    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</div>`
+    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span><span class="movimientos-mes__lado">${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</span></div>`
     : _renderMovimientoItem(entrada.mov);
 }
 

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: la barra de abajo (ASP.5). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: cinco errores (BUG-046, 047, 057, 066 y 067). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8758/8758 (2026-12-25) |
-| Tests E2E | 1.278/1.278 y uno que no aplica después del 24 (SW v1084). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8801/8801 (2026-12-25) |
+| Tests E2E | 1.329/1.329 y uno que no aplica después del 24 (SW v1085). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-046, 047, 052, 057, 060, 063 y 065). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **5** (BUG-052, 060, 063, 065 y 068). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Cinco errores - 2026-12-25**
+Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1085.
 
 **La barra de abajo en verde noche - 2026-12-25**
 De borde a borde, con lo abierto en dorado y el + en crema ([ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md)). SW v1084.
@@ -40,9 +43,6 @@ Ya no se entiende como un retiro del cajero, y las cuentas no cambian (BUG-064).
 
 **El estilo nuevo en el teléfono - 2026-12-24**
 Una letra, tarjetas blancas, Inicio y Primer uso como los aprobó el usuario ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). SW v1081.
-
-**El retiro del cajero llega a Efectivo - 2026-12-24**
-Por frase o por el mensaje del banco, desde cualquier sección, y no cuenta como gasto (BUG-051). SW v1080.
 
 ---
 

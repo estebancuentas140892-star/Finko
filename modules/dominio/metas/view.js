@@ -197,7 +197,7 @@ function _renderFranjaMetas(oculto, telefono = false) {
   return `
     <div class="hero-metas">
       <p class="hero-metas__label">Reunido ${alcance}</p>
-      <p class="hero-metas__valor">${m(reunido)}</p>
+      <p class="hero-metas__valor" data-cabe="tarjeta">${m(reunido)}</p>
       <div class="hero-metas__barra" role="img" aria-label="${porcentaje}% de lo que suman tus objetivos">
         <div class="hero-metas__barra-fill" style="width:${porcentaje}%"></div>
       </div>

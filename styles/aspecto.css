@@ -110,6 +110,11 @@
   @container (max-width: calc(19rem + 7.5px)) {
     .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
+  @container (max-width: calc(12.4rem + 167.5px)) {
+    .mano-tejas--cuentas > * { --figura: var(--en-una); }
+    .juntas-en-dos.mano-tejas--cuentas > :nth-child(odd):not(:only-child) { --fk-forma-icono: 35% 13% 35% 13%; }
+    .juntas-en-dos.mano-tejas--cuentas > :is(:nth-child(even), :last-child):not(:only-child) { --fk-forma-icono: var(--fk-forma-espejo); }
+  }
   @media (min-width: 375px) {
     @container (max-width: calc(12.4rem + 159.5px)) {
       .mano-tejas--clases > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
@@ -501,7 +506,7 @@
   .ini-renglones > li + li { border-top: 1px solid var(--fk-pz-borde); }
   .ini-fila { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 62px; margin: 0; padding: 9px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .ini-fila__textos { display: flex; flex: 1 1 7rem; flex-direction: column; min-width: 0; }
-  .ini-fila .ini-nombre { display: block; overflow: visible; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); text-wrap: balance; -webkit-line-clamp: none; }
+  .ini-fila .ini-nombre { display: block; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); text-wrap: balance; }
   .ini-fila__dato { font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); text-wrap: pretty; }
   .ini-fila__fin { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
   .ini-fila__fin .ini-cifra { font-size: 1.125rem; letter-spacing: -0.03em; }

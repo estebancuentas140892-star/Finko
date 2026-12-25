@@ -19,6 +19,7 @@ import {
   momentoInversion,
   origenSugerido,
   fechaVencimientoInversion,
+  yaVencio,
   rasgoTipo,
   TIPOS_INVERSION,
   entidadesInversion,
@@ -429,7 +430,7 @@ function _renderItem(inv) {
     ? `<span class="inversion-item__chip">Crece ${_fmtTasa(inv.tasaEA)}% al año</span>`
     : '';
   const plazoHtml = Number(inv.plazoMeses) > 0
-    ? `<span class="inversion-item__chip">termina en ${inv.plazoMeses} ${inv.plazoMeses === 1 ? 'mes' : 'meses'}</span>`
+    ? `<span class="inversion-item__chip">${yaVencio(inv, hoy()) ? `venció el ${fechaLegible(fechaVencimientoInversion(inv))}` : `termina en ${inv.plazoMeses} ${inv.plazoMeses === 1 ? 'mes' : 'meses'}`}</span>`
     : '';
   const fechaHtml = inv.fechaInicio
     ? `<span class="inversion-item__fecha">Desde ${fechaLegible(inv.fechaInicio)}</span>`
@@ -442,7 +443,7 @@ function _renderItem(inv) {
   const vence = proy ? fechaVencimientoInversion(inv) : null;
   const proyHtml = proy
     ? `<p class="inversion-item__proy">
-        ${vence ? `En ${_esc(_mesAnio(vence))} tendrías` : 'Al vencer tendrías'} <strong>${_m(proy.valorFuturo)}</strong>.
+        ${vence ? (yaVencio(inv, hoy()) ? `Venció en ${_esc(_mesAnio(vence))}: serían` : `En ${_esc(_mesAnio(vence))} tendrías`) : 'Al vencer tendrías'} <strong>${_m(proy.valorFuturo)}</strong>.
         De eso, <strong>${_m(proy.rendimiento)}</strong> los pone el tiempo.
       </p>`
     : '';

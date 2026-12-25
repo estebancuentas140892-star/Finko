@@ -15,14 +15,11 @@ import { icon } from '../infra/icons.js';
 import { esc, f, htmlEnLineas } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
-import { fechaVencimientoInversion } from '../dominio/inversiones/logic.js';
+import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
 import { htmlLimite, htmlRenglon, MASCARA } from './inicio-mes.js';
 
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
 export const DIAS_INVERSION_POR_VENCER = 15;
-
-/** Sin un nombre propio se lee como en el diseño: "Tu CDT". */
-const _nombreInversion = ({ nombre, tipo }) => (/^cdt$/i.test(nombre || tipo || '') ? 'Tu CDT' : nombre || tipo);
 
 /** Lo que recibe al mes más lo que entró una sola vez este mes, frente a lo que ha gastado. */
 function _masDeLoQueRecibe(state, hoyISO) {
@@ -57,7 +54,7 @@ export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
     const dias = vence ? diasHastaFecha(vence, hoyISO) : null;
     if (dias === null || dias < 0 || dias > DIAS_INVERSION_POR_VENCER) continue;
     const cuando = dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`;
-    filas.push({ clave: `inversion:${inv.id}`, parte: 'inversion', icono: 'inversion', titulo: `${_nombreInversion(inv)} ${cuando}`, dato: ['Decide si retiras el dinero. Algunas inversiones se renuevan solas.'], href: '#inversion' });
+    filas.push({ clave: `inversion:${inv.id}`, parte: 'inversion', icono: 'inversion', titulo: `${nombreDeInversion(inv)} ${cuando}`, dato: ['Decide si retiras el dinero. Algunas inversiones se renuevan solas.'], href: '#inversion' });
   }
   for (const a of state.apartados ?? []) {
     const plan = Number(a?.montoActual) < Number(a?.montoObjetivo) ? planDeReferencia(a, hoyISO) : null;

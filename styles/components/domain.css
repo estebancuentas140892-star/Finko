@@ -1535,7 +1535,7 @@ div.meta-fila__btn { cursor: default; }
 /* INI.3: con la clase sola, `.cuenta-pago__opcion` (más abajo, misma
    especificidad) le ganaba y la fila quedaba en 14 y 16: el nombre se cortaba. */
 .cuenta-pago__opcion.cuenta-multi__row {
-  gap: var(--fk-space-2);
+  column-gap: var(--fk-space-2);
   padding: 14px var(--fk-space-3);
 }
 .cuenta-multi__row .cuenta-pago__logo {
@@ -1566,7 +1566,7 @@ div.meta-fila__btn { cursor: default; }
   box-sizing: border-box;
   width: 26px;
   height: 26px;
-  border: 2px solid rgba(255, 255, 255, 0.32);
+  border: 2px solid color-mix(in srgb, var(--fk-text-primary) 32%, transparent);
   border-radius: 8px;
   color: transparent;
 }
@@ -1601,7 +1601,7 @@ div.meta-fila__btn { cursor: default; }
   height: 6px;
   margin: 10px 0 var(--fk-space-4);
   border-radius: var(--fk-radius-full);
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--fk-text-primary) 8%, transparent);
   overflow: hidden;
 }
 .cuenta-multi__avance {
@@ -1635,7 +1635,7 @@ div.meta-fila__btn { cursor: default; }
   min-width: 0; /* un fieldset crece hasta su contenido: acá no se sale de la hoja */
   margin: var(--fk-space-4) var(--fk-space-4) 0;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--fk-border-subtle);
   border-radius: 22px;
   background: color-mix(in srgb, var(--fk-bg-surface) 70%, var(--fk-bg-elevated));
   overflow: hidden;
@@ -1643,10 +1643,11 @@ div.meta-fila__btn { cursor: default; }
 .cuenta-pago__opcion {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 4px 14px;
   padding: 14px var(--fk-space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--fk-border-subtle);
   color: var(--fk-text-primary);
   cursor: pointer;
 }
@@ -1683,21 +1684,18 @@ div.meta-fila__btn { cursor: default; }
   height: 100%;
   border-radius: inherit;
 }
+/* Si el nombre y la cifra no caben juntos, la cifra baja completa (BUG-066). */
 .cuenta-pago__textos {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 4.5rem;
+  min-width: min-content;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.cuenta-pago__tipo {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 /* INI.3 (ADR 153 D3): la entidad se lee entera. Si no cabe en una línea
    ("Scotiabank Colpatria" a 390), baja a una segunda en vez de cortarse. */
 .cuenta-pago__nombre {
+  max-width: calc(min(100vw, 30rem) - 9rem); /* el tope de un nombre pegado */
   overflow-wrap: break-word;
   font-size: var(--fk-text-base);
   line-height: 1.3;
@@ -1706,12 +1704,20 @@ div.meta-fila__btn { cursor: default; }
 /* En un teléfono de 375 los espacios de la fila bajan a 8, como en
    "Completa el pago": "Banco de Bogotá" cabe en una línea. */
 @media (max-width: 389.98px) {
-  .cuenta-pago__opcion { gap: var(--fk-space-2); }
+  .cuenta-pago__opcion { column-gap: var(--fk-space-2); }
 }
 .cuenta-pago__tipo {
   font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--fk-text-secondary);
+}
+/* La cifra y su casilla bajan juntas. */
+.cuenta-pago__lado {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  margin-inline-start: auto;
 }
 .cuenta-pago__saldo {
   flex: none;
@@ -1729,7 +1735,7 @@ div.meta-fila__btn { cursor: default; }
   box-sizing: border-box;
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid color-mix(in srgb, var(--fk-text-primary) 32%, transparent);
   border-radius: var(--fk-radius-full);
 }
 .cuenta-pago__opcion:has(.cuenta-pago__radio:checked) .cuenta-pago__marca { border-color: var(--fk-accent); }
@@ -1743,7 +1749,7 @@ div.meta-fila__btn { cursor: default; }
 /* El aviso de lo que falta, pegado a la fila marcada. */
 .cuenta-pago__falta {
   padding: 2px var(--fk-space-4) var(--fk-space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--fk-border-subtle);
   background: color-mix(in srgb, var(--fk-accent) 7%, transparent);
 }
 .cuenta-pago__falta-caja {
@@ -2835,6 +2841,7 @@ div.meta-fila__btn { cursor: default; }
 .gmf-insight__icon .icon { --fk-icon-size: var(--fk-icon-sm); }
 
 .gmf-insight__body { min-width: 0; }
+.gmf-insight__body .btn { max-width: 100%; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
 
 .gmf-insight__title {
   margin: 0;
@@ -3424,7 +3431,12 @@ div.meta-fila__btn { cursor: default; }
 }
 .movimientos-mes__total { font-variant-numeric: tabular-nums; }
 /* REV.3a: descargar el mes para Excel, después de su total. */
-.movimientos-mes { align-items: center; }
+.movimientos-mes { flex-wrap: wrap; align-items: center; }
+/* El total baja con sus dos botones cuando no cabe al lado del mes. */
+.movimientos-mes__lado { display: flex; align-items: center; gap: var(--fk-space-3); margin-inline-start: auto; }
+@media (max-width: 340px) {
+  .movimientos-mes, .movimientos-mes__lado { column-gap: var(--fk-space-2); }
+}
 .movimientos-mes__nombre { flex: 1; }
 /* Con `.btn-icon` en el selector: `.btn-icon.btn-sm` bajaba el ancho a 32px. */
 .movimientos-mes .movimientos-mes__descargar.btn-icon {

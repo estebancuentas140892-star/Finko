@@ -716,41 +716,43 @@ function _cuotas(palabras, frase) {
 }
 
 /**
- * La tarjeta con la que se pagó lo dicho (ADR 244). Se elige una sola vez y
- * nunca por descarte entre varias: la que se nombró ("con la Visa", "la de
- * Bancolombia") o, si se dijo tarjeta o cuotas y hay una sola, esa. Sin que
- * se diga tarjeta ni cuotas no se elige ninguna, aunque el lugar coincida
- * con el nombre de una ("en el Éxito" no es "con la tarjeta Éxito"). Si el
- * mismo nombre es el de una cuenta, "con Bancolombia" es la cuenta y "con la
- * Bancolombia", la tarjeta (BUG-053). Lo que se debe de ella no se pagó con ella.
+ * Las tarjetas con las que se pudo pagar lo dicho (ADR 244): las que se
+ * nombraron ("con la Visa", "la de Bancolombia") o, si se dijo tarjeta o
+ * cuotas sin decir cuál, todas. Sin que se diga tarjeta ni cuotas no es
+ * ninguna, aunque el lugar coincida con el nombre de una ("en el Éxito" no es
+ * "con la tarjeta Éxito"). Si el mismo nombre es el de una cuenta, "con
+ * Bancolombia" es la cuenta y "con la Bancolombia", la tarjeta (BUG-053). Lo
+ * que se debe de ella no se pagó con ella. Con más de una, quien llama
+ * pregunta: nunca se elige por descarte (ADR 244 D1).
  *
  * @param {ReturnType<typeof interpretarDictado>|null} interp
  * @param {string} texto Lo dicho.
  * @param {{ id: string, descripcion?: string, nota?: string }[]} tarjetas Las operables.
  * @param {boolean} [diceCuenta] Con qué se pagó también nombra una cuenta.
- * @returns {{ id: string, descripcion?: string }|null}
+ * @returns {{ id: string, descripcion?: string }[]}
  */
-export function tarjetaDelDictado(interp, texto, tarjetas, diceCuenta = false) {
+export function tarjetasDelDictado(interp, texto, tarjetas, diceCuenta = false) {
   const lista = Array.isArray(tarjetas) ? tarjetas : [];
-  if (!interp || interp.debeTarjeta || !lista.length) return null;
+  if (!interp || interp.debeTarjeta || !lista.length) return [];
   const frase = ` ${comoNubank(_palabras(texto).map(p => p.n).join(' '))} `;
-  if (/\b(?:tarjeta|con)(?: de)? debito\b/.test(frase)) return null;
+  if (/\b(?:tarjeta|con)(?: de)? debito\b/.test(frase)) return [];
   const conQue = diceCuenta ? '(?:con|la de) la ' : '(?:con|la de) (?:la |el |mi )?';
-  const nombrada = lista.filter(t => comoNubank(_normal(`${t.descripcion ?? ''} ${t.nota ?? ''}`))
+  const dichas = lista.map(t => comoNubank(_normal(`${t.descripcion ?? ''} ${t.nota ?? ''}`))
     .split(/[^a-z0-9]+/)
     .filter(p => p.length >= 3 && !_NO_DISTINGUE.has(p))
-    .some(p => frase.includes(` ${p} `) && (interp.conTarjeta || interp.cuotas || new RegExp(`\\b${conQue}${p}\\b`).test(frase))));
-  if (nombrada.length === 1) return nombrada[0];
-  if (nombrada.length > 1) return null;
+    .filter(p => frase.includes(` ${p} `) && (interp.conTarjeta || interp.cuotas || new RegExp(`\\b${conQue}${p}\\b`).test(frase))).length);
+  // "La Visa Bancolombia" es la que lleva las dos palabras, no la otra Bancolombia.
+  const masDichas = Math.max(...dichas);
+  if (masDichas) return lista.filter((_, i) => dichas[i] === masDichas);
   // "con la de Davivienda" y la única tarjeta es de otro banco: no es esa.
   const banco = /\bla de ([a-z]{3,})\b/.exec(frase)?.[1];
-  if (banco && !_NO_DISTINGUE.has(banco)) return null;
+  if (banco && !_NO_DISTINGUE.has(banco)) return [];
   // "Con la tarjeta Nu" es la de Nubank; si la única es de otro banco, ninguna.
   const suBanco = _bancoDe(/\btarjeta(?: de credito)?(?: de| del)? ((?!(?:en|a|al|y|por|para)\b)\S+(?: \S+){0,2})/.exec(frase)?.[1]);
   if (suBanco) {
     const suyas = lista.filter(t => _bancoDe(t.descripcion) === suBanco);
-    if (suyas.length === 1) return suyas[0];
-    if (_bancoDe(lista[0].descripcion)) return null;
+    if (suyas.length) return suyas;
+    if (_bancoDe(lista[0].descripcion)) return [];
   }
-  return (interp.conTarjeta || interp.cuotas) && lista.length === 1 ? lista[0] : null;
+  return interp.conTarjeta || interp.cuotas ? lista : [];
 }

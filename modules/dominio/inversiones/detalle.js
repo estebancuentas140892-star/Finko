@@ -32,6 +32,7 @@ import {
   columnasPortafolio,
   momentoInversion,
   fechaVencimientoInversion,
+  yaVencio,
   rasgoTipo,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -66,7 +67,7 @@ export function datoInversion(inv) {
   if (Number(inv.tasaEA) > 0) partes.push(`${fmtTasa(inv.tasaEA)}% al año`);
   else if (rasgoTipo(inv.tipo)) partes.push(_esc(rasgoTipo(inv.tipo)));
   const vence = fechaVencimientoInversion(inv);
-  if (vence) partes.push(`vence en ${mesCorto(vence)}`);
+  if (vence) partes.push(`${yaVencio(inv, hoy()) ? 'venció' : 'vence'} en ${mesCorto(vence)}`);
   else if (Number(inv.tasaEA) > 0) partes.push('sin plazo fijo');
   else if (inv.fechaInicio) partes.push(`desde ${mesCorto(inv.fechaInicio)}`);
   return partes.join(' · ');
@@ -75,7 +76,8 @@ export function datoInversion(inv) {
 /**
  * El dato de la fila en el teléfono (AHO.1g, ADR 212 D10), sin la cifra (va
  * a la derecha): la tasa y cuándo vence ("10,2% EA · vence el 3 de jun de
- * 2027") o, sin plazo, dónde está ("Sin plazo · en Bancolombia").
+ * 2027"; "venció" si ya pasó, BUG-047) o, sin plazo, dónde está ("Sin plazo ·
+ * en Bancolombia").
  *
  * @param {import('../../core/state.js').Inversion} inv
  * @returns {string}
@@ -85,7 +87,7 @@ export function datoFilaInversion(inv) {
   const tasa = Number(inv.tasaEA) > 0;
   if (tasa) partes.push(`${fmtTasa(inv.tasaEA)}% EA`);
   const vence = fechaVencimientoInversion(inv);
-  if (vence) partes.push(`vence el ${Number(vence.slice(8, 10))} de ${mesCorto(vence)}`);
+  if (vence) partes.push(`${yaVencio(inv, hoy()) ? 'venció' : 'vence'} el ${Number(vence.slice(8, 10))} de ${mesCorto(vence)}`);
   else partes.push('sin plazo');
   const entidad = inv.entidad ? (marcaPorId(inv.entidad)?.nombre ?? inv.entidad) : '';
   if (!vence && entidad) partes.push(`en ${_esc(entidad)}`);
@@ -111,7 +113,7 @@ export function tejaInversion(inv) {
 
 function _fila(inv) {
   const id = _esc(inv.id);
-  const nombre = _esc(inv.nombre);
+  const nombre = _esc(inv.nombre || 'Sin nombre');
   const conMarca = Boolean(inv.entidad) && !tejaInversion(inv).includes('i-inversion');
   return `
     <article class="inv-fila list-item--detalle" data-id="${id}" data-dom="inversion">
@@ -186,7 +188,7 @@ export function htmlInversionTelefono(inversiones) {
   return `
     <section class="reservas-resumen" aria-labelledby="inv-resumen-titulo">
       <h2 class="reservas-resumen__rotulo" id="inv-resumen-titulo">Pusiste a crecer</h2>
-      <p class="reservas-resumen__total">${_m(total)}</p>
+      <p class="reservas-resumen__total" data-cabe="tarjeta">${_m(total)}</p>
       ${pastilla}
     </section>
     ${etapa}
@@ -209,10 +211,11 @@ export function htmlInversionTelefono(inversiones) {
  */
 export function htmlDetalleInversion(inv) {
   const id = _esc(inv.id);
-  const nombre = _esc(inv.nombre);
+  const nombre = _esc(inv.nombre || 'Sin nombre');
   const monto = Number(inv.monto) || 0;
   const proy = proyectarInversion(inv);
   const vence = fechaVencimientoInversion(inv);
+  const vencida = yaVencio(inv, hoy());
 
   const sub = [_esc(inv.tipo), inv.fechaInicio ? `desde el ${fechaLegible(inv.fechaInicio)}` : ''].filter(Boolean).join(' · ');
 
@@ -221,8 +224,8 @@ export function htmlDetalleInversion(inv) {
     const escala = monto + Math.max(0, proy.rendimiento);
     const ancho = Math.round((monto / escala) * 10000) / 100;
     cifra = `
-    <p class="detalle-inv__rotulo">Al vencer${vence ? `, en ${mesCorto(vence)},` : ''} tendrías</p>
-    <p class="detalle-fila__monto">${_m(proy.valorFuturo)}</p>
+    <p class="detalle-inv__rotulo">${vencida ? `Venció en ${mesCorto(vence)}. Con lo que ganó serían` : `Al vencer${vence ? `, en ${mesCorto(vence)},` : ''} tendrías`}</p>
+    <p class="detalle-fila__monto" data-cabe="tarjeta">${_m(proy.valorFuturo)}</p>
     <span class="inv-barra" aria-hidden="true"><span data-seg="0" style="width:${ancho}%"></span><span data-seg="tiempo" style="width:${Math.round((100 - ancho) * 100) / 100}%"></span></span>
     <ul class="inv-leyenda" role="list">
       <li><i data-seg="0"></i><span>Lo pusiste tú</span><strong>${_m(monto)}</strong></li>
@@ -232,17 +235,22 @@ export function htmlDetalleInversion(inv) {
   } else {
     cifra = `
     <p class="detalle-inv__rotulo">Lo que pusiste</p>
-    <p class="detalle-fila__monto">${_m(monto)}</p>
+    <p class="detalle-fila__monto" data-cabe="tarjeta">${_m(monto)}</p>
     <p class="detalle-inv__nota">${Number(inv.tasaEA) > 0
       ? 'Agrega el plazo y Finko calcula cuánto tendrías al final.'
       : 'Es de las que suben o bajan: no tiene una ganancia fija que calcular.'}</p>`;
   }
 
   const cuenta = inv.cuentaId ? (S.cuentas ?? []).find(c => c.id === inv.cuentaId) : null;
+  // BUG-047: lo que se puede hacer con una que ya venció, con lo que ya existe.
+  const quePasa = vencida ? `
+    <p class="detalle-inv__nota">Si se renovó, edítala y pon la fecha en que volvió a empezar. Si ya te devolvieron el dinero, elimínala${cuenta
+      ? `: lo que pusiste vuelve a ${_esc(cuenta.nombre)}, y lo que ganaste lo anotas como un ingreso`
+      : ' y pon al día el saldo de la cuenta donde llegó'}.</p>` : '';
   const datos = [
     ['Tasa', Number(inv.tasaEA) > 0 ? `${fmtTasa(inv.tasaEA)}% efectivo anual` : 'Variable'],
     ['Plazo', Number(inv.plazoMeses) > 0
-      ? `${inv.plazoMeses} ${Number(inv.plazoMeses) === 1 ? 'mes' : 'meses'}${vence ? ` · vence el ${fechaLegible(vence)}` : ''}`
+      ? `${inv.plazoMeses} ${Number(inv.plazoMeses) === 1 ? 'mes' : 'meses'}${vence ? ` · ${vencida ? 'venció' : 'vence'} el ${fechaLegible(vence)}` : ''}`
       : 'Sin plazo fijo'],
     ['Origen del dinero', inv.cuentaId
       ? `Salió de ${_esc(cuenta?.nombre ?? 'una de tus cuentas')}`
@@ -264,7 +272,7 @@ export function htmlDetalleInversion(inv) {
     </div>
     ${cifra}
     <dl class="detalle-gasto__datos">${datos}
-    </dl>
+    </dl>${quePasa}
     <div class="detalle-fila__acciones detalle-compromiso__acciones">${boton('inversion-editar', `${_icono('i-edit')}Editar la inversión`, 'btn btn-secondary')}
     </div>
     <div class="detalle-fila__peligro">${boton('inversion-eliminar', `${_icono('i-trash')}Eliminar esta inversión`, 'btn btn-ghost detalle-fila__accion--peligro')}

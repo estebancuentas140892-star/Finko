@@ -1,6 +1,6 @@
 # Ficha de contexto: Por resolver
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 > La lista de Inicio en el celular que junta avisos y pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ASP.2 (2026-12-24, SW v1081).
+- **Verificado contra**: BUG-047 (2026-12-25, SW v1085).
 
 **Dónde vive**
 
@@ -21,6 +21,7 @@
 | "Usaste $X de tu fondo" | `modules/ui/inicio-mes.js` (`htmlUsado()`) | sale si las cuentas tienen menos que el fondo marcado |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }` |
+| La inversión que ya venció | `modules/infra/avisos.js` (`_deInversiones()`), `modules/ui/atencion-hoy.js` (`pendientesDeGrupo()`) | "Revisar" abre su ficha; "Ahora no" la deja para el mes siguiente. La que está por vencer va en "Ten cuidado" |
 | El arriendo | `modules/ui/por-resolver.js` (`pendientesDelArriendo()`, `htmlOtroValor()`, `htmlHojaContrato()`), `modules/infra/arriendo.js` | [ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md); el IPC del año, a mano en `constants.js` |
 | Estilos | `styles/por-resolver.css` y la sección 5 de `styles/aspecto.css` | los renglones son `.ini-renglones` con `.ini-icono` |
 
@@ -48,3 +49,4 @@
 - 2026-12-24 ARR.1 ([ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)): cuánto puede subir el arriendo, el que se paga y el que se cobra, y el mes del contrato como dato que falta.
 - 2026-12-24 BUG-041 (ADR 302): "Te faltan" cuenta el ingreso que llega antes del pago.
 - 2026-12-24 ASP.2 (ADR 301): "Te faltan" sube a la portada, Calendario pasa a ser el último renglón y un CDT sin fecha es un dato que falta.
+- 2026-12-25 BUG-047: entra la inversión que ya venció.

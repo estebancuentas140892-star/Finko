@@ -1,6 +1,6 @@
 # Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-25.
 
 > El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
@@ -36,6 +36,7 @@
 - El valor escrito a mano gana al de la frase: `montoDicho` recuerda cuál vino de ella.
 - El teclado de Finko se monta de nuevo en cada `_pintar()`, porque el campo del valor es otro.
 - Una cuenta que no existe va como `nueva:Nombre` en `destinoId`: se lee con `destinoDe()`, nunca con `cuentaDe()`.
+- `conCual` con `cuentaId: null` es "pagó con una de sus tarjetas y no dijo cuál" (BUG-057): `falta()` lo pide. `undefined` sigue siendo "no dijo nada", y ahí va la cuenta de siempre.
 - `_nombreCompleto()` no repinta: corre en un `change`, justo antes del toque que sacó a la persona del campo. `nombreCorto` recuerda lo que ya se completó.
 
 **Cambios pendientes**: MANO.2, lo que falta para quitar los últimos "Agregar" (tabla en el [ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3); probar en un iPhone y un Android reales.
@@ -49,3 +50,4 @@
 - 2026-12-23 MANO.4: "Apunte rápido".
 - 2026-12-23 MK.7: el nombre corto de un servicio se completa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)).
 - 2026-12-24 MANO.5: salen pagar, abonar, aportar y "Me pagaron"; las palabras largas ya no se parten en 320 y 360 px.
+- 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.

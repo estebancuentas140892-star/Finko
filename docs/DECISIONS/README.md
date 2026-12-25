@@ -206,7 +206,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 196 | [Los límites del lienzo](196-los-limites-del-lienzo.md) | Vigente |
 | 197 | [Las opciones en una línea](197-las-opciones-en-una-linea.md) | Vigente |
 | 198 | [Gastos accesible](198-gastos-accesibles.md) | Vigente |
-| 199 | [Inicio, Gastos y Movimientos en todos los teléfonos](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) | Vigente |
+| 199 | [Inicio, Gastos y Movimientos en todos los teléfonos](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) | Vigente (el mínimo de las cifras del D9, en el 306) |
 | 200 | [Movimientos: buscar y filtrar sin perder la lista](200-movimientos-buscar-y-filtrar.md) | Vigente |
 | 201 | [Inicio: el desplegable de bancos no corre la banda](201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md) | Superada (el 304 retira el desplegable) |
 | 202 | [Cada dato en su sitio (Inicio y Gastos en el teléfono)](202-cada-dato-en-su-sitio.md) | Vigente |
@@ -304,3 +304,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 303 | [La salud de tu dinero se mide con meses completos](303-la-salud-se-mide-con-meses-completos.md) | Vigente (cambia de dónde salen Liquidez y Control del 038 D1 y el 211 D16; pesos, bandas y aspecto siguen) |
 | 304 | [La parte de arriba de Inicio: verde noche, con todo lo del dinero junto, y los logos con el color de su marca](304-la-portada-de-inicio-verde-noche.md) | Vigente (en el teléfono sustituye el desplegable de cuentas del 034, 153, 181, 184 y 201, y cambia partes del 106, 126, 270, 271, 285, 287 y 301) |
 | 305 | [La barra de abajo, en verde noche y de borde a borde](305-la-barra-de-abajo-verde-noche.md) | Vigente (en el teléfono cambia la barra del 301 D1, el + del 270 D7 y el color por sección del 272; sustituye el 126 D8) |
+| 306 | [Un nombre larguísimo o un valor exagerado se ven completos](306-los-casos-al-limite.md) | Vigente (cambia el mínimo de las cifras del 199 D9 y extiende sus D2 a D4 a toda la app) |
