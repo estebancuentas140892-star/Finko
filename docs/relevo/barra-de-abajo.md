@@ -1,22 +1,26 @@
-# Mensaje a Claude Design: la barra de abajo y la parte de arriba de Inicio
+# Mensaje a Claude Design: la barra de abajo y el Inicio nuevo
 
-> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó los dos bocetos (2026-12-25). Se le pasa cuando los dos estén publicados y Claude Design termine [`fijos.md`](fijos.md), antes de pedir otra ventana: así dibuja sobre la app de hoy.
-> **Se pega con** la imagen `barra-y-encabezado`, que se saca de la app publicada.
+> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó los tres bocetos (2026-12-25): la barra, la parte de arriba de Inicio e Inicio por grupos. Se le pasa cuando los tres estén publicados, antes de pedir otra ventana: así dibuja sobre la app de hoy.
+> **Se pega con** la imagen `barra-e-inicio`, que se saca de la app publicada, en claro y en oscuro.
 > **Lo que pidió el usuario, la barra:** que parezca parte del teléfono y no un cuadro encerrado, que los nombres se lean bien, otro botón del centro y que se note de una dónde está: esa ventana en dorado, con una luz apenas visible, y las demás en plateado, con íconos gruesos.
 > **Lo que pidió el usuario, arriba:** el mismo aspecto de la barra, que el dinero con pagos pendientes no se llame "disponible", que un solo banco no se vea como una ficha perdida y que se conserven las casillas juntas.
-> **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba.
+> **Lo que pidió el usuario, en el medio:** que los avisos y los consejos no salgan todos de una, porque abruma, y que se distinga fácil a qué apartado pertenece cada cosa. Escogió "Las dos juntas": grupos con su color, y adentro una sola cosa a la vez.
+> **Lo que reemplaza:** la barra blanca que flotaba, que es la que todavía tiene el lienzo; la del [ADR 305](../DECISIONS/305-la-barra-de-abajo-verde-noche.md); y el encabezado que Claude Design ya dibujó con [`inicio-arriba.md`](inicio-arriba.md) ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba. En el medio, "Por resolver" ([284](../DECISIONS/284-los-avisos-viven-en-inicio.md)), "Ten cuidado" ([287](../DECISIONS/287-inicio-es-un-cartel.md)), "Finko te aconseja" ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) y Novedades dejan de ser bloques: lo que decían pasa a los tres grupos.
 > **Las formas, los grosores, las medidas y los colores son los de los bocetos aprobados.** Se arman en el PR 145. Si en la copia de prueba algo queda distinto, se corrige acá antes de pasarle el texto.
-> **Propuesta de Claude, por confirmar en la copia de prueba,** porque el boceto no lo muestra: la ficha del fondo, "Te faltan" y el plan en el lugar de la casilla, "Te alcanza", lo de cada día en Principiante, los montos ocultos y el recién llegado. También, que en claro el encabezado termine recto, sin la hoja curva, y que Primera impresión tome este verde.
+> **Propuesta de Claude, por confirmar en la copia de prueba,** porque el boceto no lo muestra: la ficha del fondo, "Te faltan" y el plan en el lugar de la casilla, "Te alcanza", lo de cada día en Principiante, los montos ocultos y el recién llegado. También, que Primera impresión tome este verde.
+> **Propuesta de Claude para los grupos,** porque el boceto solo muestra a Daniel: en cuál va cada cosa, el orden de los consejos, un solo aviso cuando el consejo habla de lo mismo, dónde quedan "Ver todos" y Calendario, y que "Todavía no podemos aconsejarte" no salga. La etiqueta no toma los colores del boceto, sino los que cada apartado ya tiene en Más (`PARTES` y `--parte-fuerte`).
+> **"Pendientes" es la palabra que más se aprieta.** Medida con Onest: en 320 px ocupa 69 de los 74 que tiene. Con la letra al 130 % no cabe si crece del todo, y por eso llega hasta 15, como los nombres de la barra.
 > **La luz de la moneda y de la ventana actual** es la excepción a "sin brillos" ([DISENO](../DISENO.md), sección 5): apenas se nota, sin resplandor, porque una más fuerte le molestó a la vista.
 
 ```
-Dos cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Son la barra de abajo, que es la misma en todas las ventanas, y la parte de arriba de la ventana 2, Inicio. Ya están en la app: desde hoy se dibuja sobre esta versión, no sobre la anterior. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 8, 9 y 12. Te adjunto una imagen de cómo se ven en la app.
+Tres cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
+Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la ventana 2, Inicio: la de arriba y la del medio. Ya están en la app: desde hoy se dibuja sobre esta versión, no sobre la anterior. Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 4, 7, 8, 9 y 12. Te adjunto una imagen de cómo se ven en la app, en claro y en oscuro.
 
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
 
 1. LA BARRA DE ABAJO
-- Ya no flota: es parte del teléfono. Va de borde a borde y pegada al fondo, sin recuadro. El verde llega hasta el borde, también en la franja de gestos.
+- Ya no flota: es parte del teléfono. Va de borde a borde y pegada al fondo. El verde llega hasta el borde, también en la franja de gestos. Mide 82 de alto, más esa franja.
+- Solo sus dos puntas de arriba son curvas, de 28, y la línea fina sigue la curva.
 - Es verde noche, más claro a la izquierda: linear-gradient(100deg, #1F4B44, #143C35 38%, #0E2C26). Arriba lleva una línea fina, #5D8A7E, y una sombra suave. Igual en claro y en oscuro.
 - Cinco puestos del mismo ancho: Inicio, Gastos, Registrar, Ahorro y Más. El ícono es de 32, de línea gruesa y pareja, con un degradado plateado que baja de #FFFFFF, arriba a la izquierda, a #B9BFBC. El nombre va en blanco pleno, de 13,5 y en 600.
 - Los íconos son estos, solo para la barra. Van en línea, nunca rellenos, y sin el punto verde. Úsalos tal cual, en un cuadro de 24 por 24, con trazo de 2,7 y puntas redondas:
@@ -24,7 +28,7 @@ No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "T�
   Gastos: <path d="M5 2.5h14v19l-3.5-2.3L12 21.5l-3.5-2.3L5 21.5zM9 8h6M9 13h3.5"/>
   Ahorro: <path d="M7.5 2.5h9V7h-9zM7.5 7L5 10v11.5h14V10l-2.5-3M9 14.5h6"/>
   Más: <path d="M4.5 12h.01M12 12h.01M19.5 12h.01" stroke-width="5.2"/>
-- Donde está la persona, todo en dorado: el mismo ícono en línea, con un degradado de #FFDC7A a #E0A92A; el nombre en #F3C03C y en 700; y una marca del mismo #F3C03C pegada al borde de arriba, de 38 por 5. Debajo de la marca cae una luz que apenas se nota, sin resplandor. Al cambiar de ventana, la marca y su luz se deslizan en 0,3 segundos. Lo que se abre desde Más marca Más. Ya no toma el color de cada sección.
+- Donde está la persona, todo en dorado: el mismo ícono en línea, con un degradado de #FFDC7A a #E0A92A; el nombre en #F3C03C y en 700; y una marca del mismo #F3C03C pegada al borde de arriba, de 38 por 5. Debajo de la marca cae una luz que apenas se nota, sin resplandor. Al cambiar de ventana, la marca y su luz se deslizan en 0,3 segundos. Para que la curva no corte la marca, en Inicio y en Más el ícono, el nombre y la marca se corren un poco hacia el centro: 12 en 320 px y 5 en 393. Lo que se abre desde Más marca Más. Ya no toma el color de cada sección.
 - Registrar es una moneda dorada: un círculo de 56, radial-gradient(circle at 35% 28%, #FFE08A, #F3C03C 55%, #D79F1C), con un aro claro de 3 por dentro y sin luz alrededor. El + mide 28, con trazo de 2,8, en #16423A. No sobresale de la barra. Solo en Principiante lleva escrito "Registrar", a la altura de los otros nombres, y ahí la moneda mide 48. Lo que se toca es todo el puesto.
 - Con la letra al 130 %, los nombres crecen hasta 15 y la barra mide lo mismo.
 - El aviso con "Deshacer" queda 12 por encima. La última ficha de una lista termina 16 antes de la barra: nunca la tapa.
@@ -32,8 +36,8 @@ No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "T�
 - Si el teléfono pide menos movimiento, la marca cambia de puesto sin deslizarse.
 
 2. LA PARTE DE ARRIBA DE INICIO
-Hace juego con la barra. De "Por resolver" hacia abajo todo sigue igual. Es la misma en los tres niveles.
-- El fondo es el mismo degradado de la barra. Abajo termina recto, con la misma línea fina, #5D8A7E, y una sombra suave: ya no sube la hoja curva sobre él.
+Hace juego con la barra. Es la misma en los tres niveles.
+- El fondo es el mismo degradado de la barra. Abajo termina con sus dos puntas curvas, de 28, como las de arriba de la barra, con la misma línea fina, #5D8A7E, y una sombra suave: ya no sube la hoja clara sobre él.
 - Primer renglón: el logo de Finko, el saludo, la lupa y el círculo con la letra. La lupa va plateada y gruesa, como los íconos de la barra, sin círculo detrás. El círculo con la letra es una moneda dorada de 36, como la de Registrar.
 - "Tienes en total", en #F3C03C, de 14 y en 600. Debajo, la cifra: de 41, en 800, con un plateado que baja de #FFFFFF a #C3CBC7. El ojo va a la derecha, plateado y sin círculo.
 - Debajo, una sola figura con casillas juntas, a 8 de los bordes y con 4 entre ellas. Por fuera, puntas de 26; entre ellas, de 5:
@@ -59,14 +63,58 @@ Hace juego con la barra. De "Por resolver" hacia abajo todo sigue igual. Es la m
 - Camilo, cuando vuelve: "El 10 de diciembre tenías" ocupa el lugar de "Tienes en total", con "Todo está en Nequi" debajo. Al quedar al día, "Tienes en total $120.000".
 - Al límite, con María: "Puedes gastar" y su valor van en dos renglones, y cada casilla ocupa el suyo. La cifra grande se achica y nunca toca el ojo.
 
-5. DÓNDE CAMBIA
+5. LA PARTE DEL MEDIO DE INICIO, POR GRUPOS
+Hoy todos los avisos y los consejos salen de una, y eso abruma. Ahora van en tres grupos y se ve una sola cosa a la vez. "Por resolver", "Ten cuidado", "Finko te aconseja", "Tu semana" y "Novedades" dejan de ser bloques con título: lo que decían pasa a su grupo.
+
+Los tres grupos:
+- Urgente: un pago que ya se venció. En rojo, con el triángulo de alerta.
+- Pendientes: lo que tiene fecha o le falta un dato. Un pago de esta semana, el CDT que se vence, una reserva atrasada, cuánto puede subir el arriendo, un recordatorio, "Falta la fecha de tu CDT", "¿Todavía tienes eso?". En ámbar, con el reloj.
+- Consejos: lo demás, que ayuda a decidir. Primero lo que hay que cuidar (un límite que se pasó o está cerca, gastar más de lo que recibe), después el consejo del día, las novedades y, al final, Tu semana. En verde, con el bombillo.
+- Si un aviso y el consejo hablan de lo mismo, como los avances de Elena, sale solo el consejo.
+
+Las casillas:
+- Van debajo de la parte de arriba, lado a lado, como una sola figura: 4 entre ellas, puntas de 22 por fuera y de 5 por dentro. Una sola, a lo ancho y con las cuatro redondas.
+- Adentro, el ícono de 23 a la izquierda, cuántas cosas hay a la derecha, de 18 y en negrilla, y el nombre debajo, de 13 y en 600, en un solo renglón.
+- La que está abierta va llena, con el texto blanco: #B3261E, #8A5A00 y #1F6B50. Las otras, en su tono suave: #FBE0DC con #9B1C16, #FBECCB con #744B00 y #D9EEE3 con #17573F. En oscuro, como en la imagen.
+- Un grupo vacío no aparece. Al entrar se abre el más importante de los que hay.
+- La primera vez que se abre cada grupo, un renglón debajo de las casillas dice qué es: "Esto ya se venció", "Esto tiene fecha o le falta un dato", "Esto te ayuda a decidir". No vuelve a salir.
+
+La tarjeta, una sola y blanca:
+- Arriba, la etiqueta del apartado (punto 6). Después el título, de 17,5 y en 700; su dato, en su línea; el botón lleno y, al lado, "Ahora no", solo con texto.
+- El botón es el que ya tenía cada cosa: "Ya lo pagué", "Revisar", "Agregar", "Ver mi plan", "Verla". En un consejo, "Ver por qué" sigue a la vista.
+- Debajo, si hay más: "Después sigue 1 más" o "Después siguen 2 más", con su flecha. Al tocarlo se abre "Ver todos", la misma hoja de hoy, con lo de ese grupo. En la de Pendientes, Calendario queda de último, con cuántos pagos faltan y cuánto suman.
+- Al resolver algo, sigue lo siguiente. Al terminar un grupo se abre el que sigue. Sin nada: "Todo al día" y "No tienes nada por resolver".
+- "Ahora no" en algo vencido lo guarda por hoy: se abre Pendientes, pero Urgente lo sigue contando y al tocarlo vuelve a salir.
+- "Pagaste la cuota de Davivienda", con "Deshacer", y "No se guardó el pago" salen encima de las casillas.
+- En Avanzado se ve la lista completa del grupo abierto, en la misma tarjeta: el primero con su botón y los demás en renglones, cada uno con su etiqueta y su flecha.
+
+Cada persona, con sus mismos datos:
+- Laura. Urgente, 1: la cuota de Davivienda. Pendientes, 3: el arriendo, el CDT y la reserva para la matrícula. Consejos, 3: Restaurantes pasó su límite, el ahorro en intereses y Tu semana. Abre Urgente.
+- Laura, al pagar Davivienda: Urgente se va y abre Pendientes, con el arriendo. Al pagarlo, quedan 2, y "Usaste $852.500 de tu fondo" entra a Consejos.
+- Laura, en el teléfono del error: Urgente, 1, la cuota de su tía, con "Intentar otra vez". Pendientes, 3: el gas, el CDT y la reserva.
+- Marta. Pendientes, 1: el celular. Consejos, 2: guardar $50.000 y Tu semana.
+- Daniel, en Avanzado. Pendientes, 2: las fechas de sus cuotas y la de su CDT. Una sola casilla y la lista de los dos.
+- Elena, con los montos ocultos. Pendientes, 3: el celular, el CDT y la reserva. Consejos, 5: gastó más de lo que recibe, los avances, Ropa cerca de su límite, "Completaste tu meta" y Tu semana. Los montos se tapan; cuántas cosas hay, no.
+- Camilo, recién llegado: no hay grupos, sigue lo que sale hoy. Cuando vuelve: Pendientes, 1, "¿Todavía tienes eso?". "Todavía no podemos aconsejarte" ya no sale.
+- María, al límite: lo vencido en Urgente y lo demás en su grupo. El nombre de 60 letras se ve completo en la tarjeta, y el botón queda debajo.
+- En los teléfonos de "Finko te aconseja" y "Tu semana", el grupo abierto es Consejos, con esa tarjeta. Ese conjunto de teléfonos pasa a llamarse "Consejos".
+
+6. LA ETIQUETA DE CADA APARTADO
+Para saber de una mirada a qué pertenece cada cosa. Es una pastilla llena con el color del apartado, su ícono de 17 y su nombre en blanco, de 13 y en 600.
+- Es la misma en Inicio, en Más y en el encabezado de su sección: igual color, igual ícono, igual nombre. Son los que ya lleva cada apartado en Más.
+- Hay catorce: Día a día, Fijos, Deudas, Límites, Fondo, Reservas, Metas, Inversión, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo que no es de ninguno, como Tu semana o cuánto queda por día, lleva "Consejo", con el bombillo sobre #1F6B50.
+- La cuota de Davivienda y el ahorro en intereses llevan Deudas; el arriendo y el celular, Fijos; el CDT, Inversión; la matrícula, Reservas; Restaurantes y Ropa, Límites; el viaje de Elena, Metas; guardar $50.000, Fondo.
+- Por ahora ponla solo en Inicio y dibújalas todas en "Piezas". Las demás ventanas la toman cuando les llegue su turno: anótalo en "Cambios por aplicar".
+
+7. DÓNDE CAMBIA
 - La barra: en todos los teléfonos que hoy la llevan, de 1 Primera impresión a 5 Fijos, y en sus "Tócalo".
 - La parte de arriba: en toda la ventana 2; en "Llegar a Inicio", de 1 Primera impresión; en "Ya guardado, con Deshacer y Anotar otro", de 3 Registrar; y en todo "Tócalo" que pase por Inicio. El verde de Primera impresión pasa a ser este mismo.
+- La parte del medio: en los mismos teléfonos. En los "Tócalo" de Inicio se puede cambiar de grupo, resolver, dejar para después y abrir "Ver todos".
 - La fila "Hoy" no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
-- Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
+- Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta y las etiquetas. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
 
-6. CÓMO REVISAR
-En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra caben en un renglón y ninguno toca al de al lado. Las sumas:
+8. CÓMO REVISAR
+En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Los nombres de la barra y de los grupos caben en un renglón y ninguno toca al de al lado: al 130 % crecen hasta 15. "Pendientes" es el que más se aprieta; ahí el espacio a los lados baja de 12 a 8. Lo que dice cada casilla es igual a lo que se cuenta en su lista. Las sumas:
 - Laura: $3.212.500 y $95.000 suman $3.307.500. Sus pagos son $1.760.000 y su fondo, $2.400.000: le faltan $852.500.
 - Laura, al pagar Davivienda: $2.802.500 y $95.000 suman $2.897.500, y le siguen faltando $852.500. Al pagar el arriendo: $1.452.500 y $95.000 suman $1.547.500, todo de su fondo, y la casilla dorada no sale.
 - Laura, en el teléfono del error: $3.307.500, menos $2.400.000 del fondo y $10.400 de pagos, da $897.100.
@@ -74,11 +122,15 @@ En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y n
 - Daniel: $5.300.000 y $1.850.000 suman $7.150.000.
 - María: $999.000.000.000 y $999.999.999 suman $999.999.999.999. Menos $888.888.888.888 del fondo y $14.450.000 de pagos, $111.096.661.111.
 
-7. AL TERMINAR
+9. AL TERMINAR
 - Borra lo que reemplazaste. Las ventanas aprobadas siguen aprobadas.
 - En "Contexto":
-  Punto 4: "cuánto dinero tiene, cuánto puede gastar y dónde está", y si no alcanza, "cuánto le falta" en el lugar de "Puedes gastar".
+  Punto 4, el orden: "cuánto dinero tiene, cuánto puede gastar y dónde está", y si no alcanza, "cuánto le falta" en el lugar de "Puedes gastar". Después, tres grupos: Urgente, Pendientes y Consejos, con una sola cosa a la vez. Sale lo de "Por resolver muestra hasta tres".
+  Punto 5: "Los avisos viven en Inicio, cada uno con la etiqueta de su apartado".
+  Punto 7: el consejo sale en el grupo Consejos.
   Punto 8: la cifra grande de Inicio es "Tienes en total" en los tres niveles. "Puedes gastar" es ese total, menos el fondo y los pagos hasta fin de mes. En Inicio ya no se dice "disponible".
-  Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde y pegada al fondo. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Esos íconos son solo de la barra. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, la lupa y el ojo plateados y lo que se puede gastar en dorado".
+  Punto 9, en vez de "La barra de abajo flota y el + es redondo y amarillo": "La barra de abajo es parte del teléfono: verde noche, de borde a borde, pegada al fondo y con las puntas de arriba curvas. La ventana donde estás va en dorado, con una luz apenas visible; las demás, con íconos plateados de línea gruesa y nombres en blanco. Esos íconos son solo de la barra. Registrar es una moneda dorada, y solo en Principiante lleva su nombre. La parte de arriba de Inicio hace juego: el mismo verde, las puntas de abajo curvas, la lupa y el ojo plateados y lo que se puede gastar en dorado". Corrige también lo que dice del verde de Inicio y Primera impresión, que ya no lleva la luz en la esquina.
+  Punto 9, al lado de "Cada parte tiene su color": "La etiqueta de un apartado (color, ícono y nombre) es la misma en Inicio, en Más y en su encabezado".
+  Punto 12: en Inicio, el conjunto "Finko te aconseja" pasa a llamarse "Consejos".
 - Dime en una lista corta y numerada qué cambiaste y si algo no cuadró. Detente ahí.
 ```

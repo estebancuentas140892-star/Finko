@@ -51,10 +51,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 9:05 a. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Va en Fijos.
-- **Se espera:** que Claude Design termine Fijos. Mientras, el PR 145 lleva a la app la barra, el encabezado y después Día a día.
-- **Siguiente paso:** cuando termine Fijos, revisarla contra [`fijos.md`](relevo/fijos.md). No se adelantan más textos.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-25, 11:30 a. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Fijos ya está dibujada y revisada.
+- **Se espera:** que el usuario apruebe Fijos, y que el PR 145 publique la barra y el Inicio nuevo.
+- **Siguiente paso:** con eso publicado, corregir [`barra-de-abajo.md`](relevo/barra-de-abajo.md), sacar su imagen y dársela al usuario. No se entrega otra ventana hasta que Fijos esté en la app.
 - **Las imágenes** `hoy-*` las tiene Esteban: una por ventana.
 
 ---
@@ -70,10 +70,10 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | va por partes | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b y 1c | Primera impresión (1) e Inicio (2) | en la app; faltan tres casos (ASP.3) | [1b](relevo/despues-de-inicio.md) y [1c](relevo/una-sola-pagina.md) |
 | 1d y 1e | Registrar (3), Día a día (4) y el teclado que hace cuentas | **aprobado, falta en la app** | [1d](relevo/registrar.md) y [1e](relevo/dia-a-dia.md) |
-| 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | pedido | [`fijos.md`](relevo/fijos.md) |
+| 1f | Fijos (5), con los logos, los nombres de las casillas y los casos al límite | dibujado y revisado, por aprobar | [`fijos.md`](relevo/fijos.md) |
 | 1g | La parte de arriba de Inicio (2), en verde noche | dibujado; lo cambia el 1h | [`inicio-arriba.md`](relevo/inicio-arriba.md) |
-| 1h | La barra de abajo y la parte de arriba de Inicio (2) | se pega cuando esté en la app | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
-| 1i | Deudas (6), con lo fiado y el almacén | guardado hasta publicar el 1d y el 1e | [`deudas.md`](relevo/deudas.md) |
+| 1h | La barra de abajo y el Inicio nuevo (2) | se pega cuando esté en la app | [`barra-de-abajo.md`](relevo/barra-de-abajo.md) |
+| 1i | Deudas (6), con lo fiado y el almacén | guardado hasta publicar Fijos | [`deudas.md`](relevo/deudas.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
@@ -88,9 +88,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, la parte de arriba de Inicio** hace juego con la barra: "Tienes en total" en grande, "Puedes gastar" en una casilla dorada y los bancos debajo, igual en los tres niveles ([cómo es](relevo/barra-de-abajo.md)). Boceto aprobado. Cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), que conserva los logos con su color y "Otro lugar".
-- **2026-12-25, la barra de abajo es la "Moneda dorada"** ([cómo es](relevo/barra-de-abajo.md)): pegada al borde, con el + como moneda y la ventana actual en dorado. Boceto aprobado. Se arma en el PR 145 (ADR 307).
-- **2026-12-25, el diseño y la app van a la par:** una ventana a la vez, los cambios pequeños se publican sin esperar, y Claude Design recibe lo que cambió antes de dibujar otra ([METODO](METODO.md), sección 3).
+- **2026-12-25, tres bocetos aprobados** ([cómo son](relevo/barra-de-abajo.md)), que se arman en el PR 145 (ADR 307): la barra "Moneda dorada"; arriba en Inicio, "Tienes en total" y "Puedes gastar", que cambia el [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md); y en el medio, "Las dos juntas": Urgente, Pendientes y Consejos, una cosa a la vez y con la etiqueta de su apartado.
+- **2026-12-25, un apartado a la vez:** se termina y se publica antes de abrir otro ([METODO](METODO.md), sección 3). El orden: barra, Inicio, Día a día, Registrar, Fijos.
 - **2026-12-25, a quién se le debe:** Banco, Almacén (crédito), Tienda (fiado) y Otra, más la persona. El resto, en [`fijos.md`](relevo/fijos.md).
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.

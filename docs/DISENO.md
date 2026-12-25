@@ -59,10 +59,10 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 | **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
 | **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
 
-- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay y dónde ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
-- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
-- **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
-- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, dónde, y [tres grupos](relevo/barra-de-abajo.md), **una cosa a la vez**: Urgente (un pago vencido), Pendientes (tiene fecha o le falta un dato) y Consejos (lo demás).
+- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin alertas.
+- **Un consejo al día** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con sus números, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
+- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección, lo suyo, con las formas que sirven ahí.
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
 - **El teclado del dinero hace cuentas** (sin programar): ÷, ×, − y + en todo nivel. Sin "=": se ve la cuenta y vale el total.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
@@ -73,13 +73,12 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave. [Así se ve](relevo/estilo/README.md).
 
-- **Que no parezca una app más** (regla del usuario): la hoja del logo es su firma en fichas, íconos y casillas.
-- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la [barra de abajo](relevo/barra-de-abajo.md), en verde noche.
-- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y con su nombre o ícono.
+- **Que no parezca una app más:** la hoja del logo es su firma en fichas, íconos y casillas.
+- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva ([su ficha](contexto/aspecto-telefono.md)). Inicio y la barra de abajo, en [verde noche](relevo/barra-de-abajo.md).
+- **La etiqueta de cada apartado:** su color ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), su ícono y su nombre, iguales en Inicio, en Más y en su encabezado. Cada ventana la toma en su turno.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; si está llena y trae opciones debajo, en punta abajo. Los íconos, los logos y las casillas cambian [según cuántos hay](relevo/estilo/README.md). En una cuadrícula, cada grupo es una figura centrada y ninguno queda solo.
-- **Botones redondos,** uno lleno por pantalla.
-- **Pocas cajas y cifras grandes.**
+- **Botones redondos,** uno lleno por pantalla. Pocas cajas y cifras grandes.
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con humor y haciendo algo propio del lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude solo deja el espacio y describe la idea.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.

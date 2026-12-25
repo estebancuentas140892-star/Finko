@@ -78,7 +78,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | En Inicio, "Libre" con su barra, "Dónde está tu dinero" abajo y hojas claras sobre el verde | Todo junto a la cifra, sobre verde noche liso ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
 | Barra de abajo blanca y flotante | Pegada al borde del teléfono, en [verde noche](relevo/barra-de-abajo.md) |
-| Alertas dentro de cada sección | "Por resolver", solo en Inicio ([284](DECISIONS/284-los-avisos-viven-en-inicio.md)) |
+| Alertas en cada sección, o todas de una en Inicio | [Tres grupos](relevo/barra-de-abajo.md) en Inicio, una cosa a la vez |
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
@@ -94,8 +94,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 - **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio y Primer uso.
-- **Con dibujo aprobado, faltan en la app:** Día a día y Registrar.
-- **Esperan su dibujo:** Fijos, Deudas, Límites, Más y Buscar.
+- **Con dibujo aprobado, faltan en la app:** Día a día y Registrar. **Por aprobar:** Fijos.
+- **Esperan su dibujo:** Deudas, Límites, Más y Buscar.
 - **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
 - **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
 
