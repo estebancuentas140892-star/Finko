@@ -1,6 +1,6 @@
 # ADR 307 - La barra de abajo, con íconos de metal y una moneda
 
-**Estado:** Aceptada. El usuario la escogió en bocetos el 2026-12-25 y la está mirando en una copia de prueba.
+**Estado:** Aceptada y en la app (2026-12-25, SW v1086). El usuario la escogió en bocetos.
 **Fecha:** 2026-12-25
 **Autores:** Esteban (la escogió y la corrigió en los bocetos). Claude Opus 5.6 (bocetos e implementación).
 **Relación:** en el teléfono **sustituye** cómo se ve la barra del [305](305-la-barra-de-abajo-verde-noche.md) (D1, el dorado del D2 y el + del D3). **Conserva** de él que Registrar solo se escriba en Principiante, que lo abierto desde Más marque Más y el aire de encima (D4); y del [293](293-el-mas-pregunta-lo-de-la-seccion.md) y el [298](298-el-mas-solo-registra.md), lo que hace el +. El computador y el perfil niño no cambian.
@@ -9,7 +9,7 @@
 
 ## Contexto
 
-- El usuario quería que la barra se sintiera parte del teléfono, y la del 305 tenía las esquinas de arriba redondas: se veía como una caja.
+- El usuario quería que la barra se sintiera parte del teléfono y no un cuadro aparte.
 - El + en crema no lo convenció, y la ventana abierta solo se distinguía por el color.
 - Trajo una referencia con íconos de trazo grueso, con brillo de metal.
 
@@ -17,7 +17,7 @@
 
 ### D1. Es parte del teléfono
 
-De borde a borde, sin esquinas redondas, con una línea clara arriba y una sombra corta. El degradado verde es igual en claro y en oscuro y llega hasta el final de la pantalla.
+De borde a borde, con una línea clara arriba y una sombra corta. Sus dos puntas de arriba llevan una curva de 28 px, la misma del 305, y la línea la sigue: al usuario le gusta porque distingue a Finko de otras apps. El degradado verde es igual en claro y en oscuro y llega hasta el final de la pantalla.
 
 Mide 82 px más lo que haya debajo: la franja de gestos o, si no hay, 12 px.
 
@@ -30,6 +30,7 @@ Mide 82 px más lo que haya debajo: la franja de gestos o, si no hay, 12 px.
 
 - El mismo ícono pasa a dorado, sin rellenarse, y su nombre también.
 - En el borde de arriba hay una marca dorada de 38 por 5, y de ella baja una luz apenas visible (10 %).
+- **La curva no corta la marca.** En un teléfono de menos de 440 px, Inicio y Más se corren hacia el centro hasta quedar a 44 px del borde: 12 px a 320, 5 a 393.
 - Al cambiar de ventana, la marca se desliza. Con "reducir movimiento", aparece en su sitio.
 
 ### D4. Registrar es una moneda
@@ -41,6 +42,7 @@ Mide 82 px más lo que haya debajo: la franja de gestos o, si no hay, 12 px.
 
 | Alternativa | Por qué no |
 |---|---|
+| Las puntas de arriba rectas | Estuvo en el boceto. El usuario prefirió conservar la curva que ya tenía la app |
 | Resplandor fuerte sobre la ventana abierta | Muy iluminado: molestaba a la vista |
 | Los demás íconos apagados | El usuario los prefirió en plateado pleno. Los nombres se leen mejor |
 | El ícono abierto, relleno | La referencia va en línea, y así los cuatro siguen siendo una familia |
