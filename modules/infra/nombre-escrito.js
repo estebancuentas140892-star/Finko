@@ -6,7 +6,7 @@
 
 import { MARCAS } from '../core/constants.js';
 import { distancia } from './buscar.js';
-import { normalizarAlias, resolverMarca, servicioPorNombre } from './marcas.js';
+import { nombreDelServicio, normalizarAlias, resolverMarca, servicioPorNombre } from './marcas.js';
 
 const _pegado = t => normalizarAlias(t).replace(/ /g, '');
 /** Con menos letras, una sola ya es otra palabra: "Claro" y "Clara". */
@@ -49,4 +49,15 @@ export function nombreOrdenado(nombre) {
   const gritado = !/\p{Ll}/u.test(t) && (t.match(/\p{Lu}/gu) ?? []).length > 4;
   const palabras = t.split(' ').map(p => (gritado || _saltos(p) > 1 ? _minuscula(p) : p)).join(' ');
   return palabras.charAt(0).toUpperCase() + palabras.slice(1);
+}
+
+/**
+ * Como queda lo que se escribió: el nombre completo del servicio o, si no es
+ * uno, el mismo con sus mayúsculas en orden. "DireCtV" es "DirecTV".
+ * @param {string} nombre
+ * @param {{ fijo?: boolean }} [opciones] Como en `servicioPorNombre`.
+ */
+export function nombreArreglado(nombre, opciones) {
+  const deServicio = nombreDelServicio(nombre, opciones);
+  return deServicio === nombre ? nombreOrdenado(nombre) : deServicio;
 }

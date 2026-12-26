@@ -27,7 +27,7 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     // Sin fechas a la vista: están plegadas.
     await expect(ficha.locator('#fijo-pausa-desde')).toBeHidden();
     await ficha.locator('[data-action="fijo-pausar-ya"]').click();
-    await expect(ficha.locator('.ficha-fijo__etapas-estado')).toHaveText('En pausa hasta que lo reanudes. No vence, no te avisa y no suma en tus gastos del mes.');
+    await expect(ficha.locator('.ficha-fijo__etapas-estado')).toHaveText('En pausa hasta que lo reanudes. No vence, no sale en Inicio y no suma en tus gastos del mes.');
     await expect(ficha.locator('[data-action="fijo-reactivar"]')).toHaveText('Reanudar');
     await expect(page.locator('.ficha-fijo__registrar')).toHaveCount(0);
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([{ desde: HOY, hasta: null }]);

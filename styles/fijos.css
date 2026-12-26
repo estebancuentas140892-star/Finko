@@ -34,7 +34,7 @@
   .fijo-grande__textos { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 88px; font-size: 1rem; line-height: 1.35; }
   /* La letra baja hasta que quepa la palabra más larga (--p): ninguna se parte. */
   .fijo-grande .fijo-nombre { font-size: clamp(1.0625rem, calc((100cqi - 164px) / var(--p, 8) * 1.6), 1.5rem); line-height: 1.3; font-weight: var(--fk-font-bold); }
-  .fijo-grande :is(.fijo-grande__cuando, .fijo-grande__nota) { display: flex; gap: 6px; font-weight: var(--fk-font-medium); }
+  .fijo-grande__nota { display: flex; gap: 6px; font-weight: var(--fk-font-medium); }
   .fijo-grande .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; }
   .fijo-grande__monto { display: flex; flex-direction: column; }
   .fijo-grande__monto b { font-size: min(2.125rem, calc((100cqi - 150px) / var(--n) * 1.72)); }
@@ -71,11 +71,9 @@
   .fijo-renglon .fijo-textos > span, .fijo-renglon__valor > span { color: var(--fk-text-secondary); }
   .fijo-renglon__valor { display: flex; flex: none; flex-direction: column; margin-left: auto; font-size: 0.9375rem; line-height: 1.3; text-align: right; }
   .fijo-renglon__valor b { font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .fijo-suave { flex: none; margin-left: auto; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .fijo-agregar { align-items: center; margin-top: 18px; text-decoration: none; }
   .fijo-comparacion { margin-top: 8px; }
 
-  .fijo-vacio { margin-bottom: 4px; }
   .fijo-pregunta { margin: 0; padding: 4px 10px 8px; font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.3; font-weight: var(--fk-font-bold); }
   .fijo-empezar { display: flex; flex-wrap: wrap; gap: 8px; }
   .fijo-empezar .icon { --fk-icon-size: 21px; --fk-icon-dot: currentColor; }
@@ -125,7 +123,6 @@
   .fijo-papel__fecha > span { display: inline-flex; align-items: center; gap: 5px; }
   .fijo-papel__fecha .icon { --fk-icon-size: 18px; flex: none; }
   .fijo-papel--vencido .fijo-papel__fecha { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
-  .fijo-papel--pausa .fijo-papel__fecha { background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .fijo-papel__cuerpo { padding: 12px 16px 14px; }
   .fijo-papel__cuerpo p { margin: 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
   .fijo-papel__cuerpo .fijo-papel__nombre { color: var(--fk-text-primary); font-size: 1.1875rem; line-height: 1.35; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
@@ -134,9 +131,6 @@
   .fijo-aparte h3 { margin: 0; padding: 2px 6px 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .fijo-aparte > p { margin: 0; padding: 0 6px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
   .fijo-aparte > p b { color: var(--fk-text-primary); }
-  .fijo-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
-  .fijo-linea .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-text-primary); }
-  .fijo-linea b { margin-left: auto; font-variant-numeric: tabular-nums; }
   /* Las fichas llenan el renglón y van juntas las que quepan. */
   .dia-recibo[data-parte="fijos"] .ano-ficha { flex: 1 1 auto; }
   .dia-recibo[data-parte="fijos"] .ano-ficha > .icon:last-child:not(:first-child) { margin-left: auto; }

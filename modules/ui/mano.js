@@ -22,7 +22,7 @@ import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra, seOfreceLugar } from '../infra/nivel.js';
 import { marcaPorId, nombreDelServicio, servicioPorNombre, tejaMarca } from '../infra/marcas.js';
-import { nombreOrdenado, servicioParecido } from '../infra/nombre-escrito.js';
+import { nombreArreglado, servicioParecido } from '../infra/nombre-escrito.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
@@ -186,8 +186,7 @@ function _porElNombre(m) {
 function _nombreCompleto() {
   if (_enElApunte()) _soloElNombre();
   if (!['gasto', 'fijos'].includes(_m?.tipo) || _m.nombreCorto === _m.nombre) return;
-  const deServicio = nombreDelServicio(_m.nombre, { fijo: _m.tipo === 'fijos' });
-  const nombre = deServicio === _m.nombre ? nombreOrdenado(_m.nombre) : deServicio;
+  const nombre = nombreArreglado(_m.nombre, { fijo: _m.tipo === 'fijos' });
   _m.parecido = _enElApunte() ? null : servicioParecido(nombre)?.id ?? null;
   if (nombre !== _m.nombre) _ponerNombre({ nombreCorto: _m.nombre, nombre });
   _pintarLoDelNombre();
@@ -753,7 +752,9 @@ const _seEscoge = con => Boolean(con?.queEs in PREGUNTA_CUAL && !con.nombre && !
 /** Lo que se escogió: su formulario, con el nombre, el logo y la categoría puestos. */
 function _escoger({ clase, nombre, marca, categoria }) {
   const con = { queEs: clase, escogido: nombre ? { nombre, categoria } : {}, marca: marca || null };
-  Object.assign(_m, nombre || clase === 'compra' ? { nombre: nombre || _m.nombre } : {}, { categoriaDicha: false, cambia: undefined });
+  // "No está aquí" conserva lo que escribió la persona, no lo que escogió antes.
+  const suyo = _m.nombre.trim() === _m.escogido?.nombre ? '' : _m.nombre;
+  Object.assign(_m, { nombre: nombre || suyo, categoriaDicha: false, cambia: undefined });
   _pasarA('fijos', con);
   _pintar({ arriba: true, foco: nombre ? '#mano-monto' : '#mano-nombre' });
 }
@@ -772,12 +773,14 @@ function _conTarjeta() {
  * @param {{ tipo?: string, clase?: string, cuenta?: string, solo?: string }} dicho Sus `data-*`.
  */
 function _abrirCon({ tipo = '', clase, cuenta, solo }) {
-  const con = { ...(clase ? { [FORMULARIOS[tipo].clases]: clase } : {}), ...(clase === 'arriendo' ? { nombre: 'Arriendo' } : {}), ...(cuenta ? { cuentaId: cuenta, cuentaDicha: true } : {}), ...(solo ? { soloParte: solo === 'parte' } : {}) };
+  const con = { ...(clase ? { [FORMULARIOS[tipo].clases]: clase } : {}), ...(clase === 'arriendo' ? { nombre: 'Arriendo', escogido: { nombre: 'Arriendo', categoria: 'Arriendo' } } : {}), ...(cuenta ? { cuentaId: cuenta, cuentaDicha: true } : {}), ...(solo ? { soloParte: solo === 'parte' } : {}) };
   const anotar = _el('modal-anotar');
   if (anotar.hasAttribute('data-open')) cerrarModal(anotar);
   if (!_overlay().hasAttribute('data-open')) { abrirMano({ tipo, con: Object.keys(con).length ? con : null }); return; }
+  // Venía de un gasto que ya tenía nombre: no se le vuelve a preguntar.
+  const conSuNombre = Boolean(_m?.nombre.trim() && !_m.escogido);
   _pasarA(tipo, con);
-  if (_seEscoge(con)) _p.pantalla = 'cual';
+  if (_seEscoge(con) && !conSuNombre) _p.pantalla = 'cual';
   _pintar({ arriba: true, foco: '#mano-titulo' });
 }
 

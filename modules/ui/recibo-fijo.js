@@ -21,6 +21,7 @@ import { htmlMeses, htmlOpcionMes, prefijoMesBloque, primerMesFinko } from '../i
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra } from '../infra/nivel.js';
+import { nombreArreglado } from '../infra/nombre-escrito.js';
 import { fechaPagoDelMes } from '../infra/pago-compromiso.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
@@ -435,7 +436,10 @@ function _guardarComo() {
 function _guardarCorregido() {
   const c = fijoPorId(_visto.id);
   const s = _situacion(c);
-  const nombre = _el('fijo-corregir-nombre').value.trim();
+  const escrito = _el('fijo-corregir-nombre').value.trim();
+  // Si lo completo es lo que ya tenía, la persona lo quiso más corto.
+  const completo = nombreArreglado(escrito, { fijo: true });
+  const nombre = completo === nombreDelFijo(c) ? escrito : completo;
   const campo = _el('fijo-corregir-monto');
   const monto = campo ? desdeMiles(campo.value) : s.monto;
   if (!(monto > 0)) { campo.focus(); announce('Escribe un valor.', 'assertive'); return; }

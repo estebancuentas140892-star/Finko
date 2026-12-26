@@ -44,17 +44,19 @@ test.describe('Fijos (GAS.7d, ADR 179 D4)', () => {
     await expect(page.locator('#lista-compromisos')).not.toContainText('Gasto fijo');
   });
 
-  test('sin fijos: una frase y seis para empezar; Luz abre el pago nuevo ya nombrado (ADR 277)', async ({ page }) => {
+  test('sin fijos: una frase y su botón, que lleva a escoger qué se paga (ADR 312)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#fijos');
-    await expect(page.locator('#sec-compromisos .fijo-vacio')).toContainText('Anota una sola vez lo que pagas cada mes', { timeout: 10_000 });
-    const fichas = page.locator('.fijo-empezar .ficha-parte');
-    await expect(fichas).toHaveText(['Arriendo', 'Luz', 'Agua', 'Internet', 'Celular', 'Gimnasio']);
-    expect(await fichas.evaluateAll(els => els.every(e => e.scrollWidth <= e.clientWidth + 1))).toBe(true);
-    await fichas.filter({ hasText: 'Luz' }).click();
-    const caja = page.locator('#modal-anotar[data-open]');
-    await expect(caja.locator('#anotar-texto')).toHaveValue('Luz');
-    await expect(caja).toContainText('Pago fijo nuevo');
+    const vacio = page.locator('#sec-compromisos .dia-vacio').first();
+    await expect(vacio).toContainText('Anota una sola vez lo que pagas cada mes', { timeout: 10_000 });
+    await expect(vacio).not.toContainText('recuerda');
+    await page.locator('#sec-compromisos').getByRole('button', { name: 'Agregar un pago fijo' }).click();
+    await page.locator('#modal-anotar[data-open] [data-clase="servicio"]').click();
+    const hoja = page.locator('#modal-mano[data-open]');
+    await expect(hoja.locator('#mano-titulo')).toHaveText('¿Qué servicio es?');
+    await hoja.getByRole('button', { name: 'Luz' }).click();
+    await expect(hoja.locator('#mano-nombre')).toHaveValue('Luz');
+    await expect(hoja.locator('#mano-titulo')).toHaveText('Pago fijo');
   });
 });
 

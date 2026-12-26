@@ -249,7 +249,7 @@ function _htmlEtapas(c) {
     const vuelve = proximoPagoParaSaltar({ ...c, pausas: pausasAlReactivar(c, hoyIso) }, hoyIso);
     cabeza = `
       <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">En pausa</h3>
-      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. No vence, no te avisa y no suma en tus gastos del mes.</p>${btn('fijo-reactivar', 'Reanudar', 'btn btn-primary')}${vuelve ? `
+      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. No vence, no sale en Inicio y no suma en tus gastos del mes.</p>${btn('fijo-reactivar', 'Reanudar', 'btn btn-primary')}${vuelve ? `
       <p class="ficha-fijo__etapas-sub">Si lo reanudas hoy, el próximo pago es el ${_esc(fechaLegible(vuelve))}.</p>` : ''}`;
   } else if (e.estado === 'terminado') {
     cabeza = `
@@ -260,7 +260,7 @@ function _htmlEtapas(c) {
     const fin = textoEtapaFijo(c);
     cabeza = `
       <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">¿Lo dejas de pagar un tiempo?</h3>
-      <p class="ficha-fijo__etapas-estado">${fin ? `${_esc(fin)}. ` : ''}Al pausarlo no vence, no te avisa y no suma en tus gastos del mes.</p>
+      <p class="ficha-fijo__etapas-estado">${fin ? `${_esc(fin)}. ` : ''}Al pausarlo no vence, no sale en Inicio y no suma en tus gastos del mes.</p>
       <div class="ficha-fijo__etapas-dos">${btn('fijo-pausar-ya', 'Pausar')}${btn('fijo-terminar', 'Ya no lo pago')}
       </div>${saltar ? `
       <button type="button" class="ficha-fijo__etapas-abrir ficha-fijo__etapas-saltar" data-dom="compromisos" data-action="fijo-saltar" data-id="${id}"
@@ -290,7 +290,7 @@ function _htmlEtapas(c) {
         <div class="form-group">
           <label for="fijo-pausa-hasta" class="label">Hasta <span class="form-optional">Opcional</span></label>
           <input id="fijo-pausa-hasta" class="input" type="date" aria-describedby="fijo-pausa-ayuda" />
-          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reanudes. En la pausa no vence ni te avisa.</p>
+          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reanudes. En la pausa no vence ni sale en Inicio.</p>
         </div>
         <label class="ficha-fijo__cada-anio">
           <input id="fijo-pausa-cada-anio" type="checkbox" />

@@ -1,6 +1,6 @@
 # Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 > El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
@@ -19,6 +19,7 @@
 | Guardar | `modules/ui/mano-guardar.js` | `guardarLoDeMano()` y `sumarALaDeuda()`: devuelven `parte`, `ver` y `deshacer` |
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
+| Escoger un pago fijo | `modules/ui/mano-cual.js`, `modules/ui/cuadricula.js` | `_p.pantalla` en `cual`; ver [`fijos-telefono.md`](fijos-telefono.md) |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
 | "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |
@@ -50,4 +51,5 @@
 - 2026-12-23 MANO.4: "Apunte rápido".
 - 2026-12-23 MK.7: el nombre corto de un servicio se completa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)).
 - 2026-12-24 MANO.5: salen pagar, abonar, aportar y "Me pagaron"; las palabras largas ya no se parten en 320 y 360 px.
+- 2026-12-26 FIJ.4: un pago fijo se escoge en una cuadrícula ([ADR 312](../DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md)); "DireCtV" se corrige y "Netlfix" se pregunta.
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.

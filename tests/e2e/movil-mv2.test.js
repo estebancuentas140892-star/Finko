@@ -854,7 +854,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // ADR 179 D1: en el teléfono Por pagar cae en la pestaña con algo vencido.
     await expect(page).toHaveURL(/#fijos$/, { timeout: 10_000 });
     // ADR 277 D1: lo vencido va primero, en rojo y con palabras.
-    await expect(page.locator('#sec-compromisos .fijo-grande--vencido')).toContainText('Venció', { timeout: 10_000 });
+    await expect(page.locator('#sec-compromisos .fijo-toca .gru-franja[data-grupo="urgente"]')).toContainText('Venció', { timeout: 10_000 });
     // GAS.9b (ADR 183 D2): la pestaña muestra solo su tipo.
     await expect(page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="d1"]')).toHaveCount(0);
     await expect(page.locator('#lote-compromisos')).toBeHidden();
