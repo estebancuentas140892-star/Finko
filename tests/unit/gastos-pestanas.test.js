@@ -22,7 +22,7 @@ import { irAMesActualBloque } from '../../modules/infra/mes-bloque.js';
 import {
   renderFiltrosGastos, renderListaGastos, setFiltroCategoria, textosFilaGasto,
 } from '../../modules/dominio/gastos/view.js';
-import { abrirDia } from '../../modules/dominio/gastos/dia.js';
+import { abrirCuadro, abrirDia, entrarADia, pedirCuadro } from '../../modules/dominio/gastos/dia.js';
 
 const hoyIso = () => {
   const d = new Date();
@@ -188,6 +188,7 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     S.config = { nivel: 'intermedio' };
     irAMesActualBloque();
     setFiltroCategoria(null);
+    abrirCuadro();
   });
   afterEach(() => {
     window.matchMedia = original;
@@ -199,7 +200,7 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     S.gastos = [g('a', 'Mercado', 1_000), g('b', 'Café', 2_000), g('c', 'Gastos fijos', 9_000)];
     pintar();
     expect(texto('.dia-total')).toBe('$3.000');
-    expect(texto('.dia-cabeza__cuantos')).toBe('2 gastos, sin contar fijos ni deudas');
+    expect(texto('.dia-cabeza__cuantos')).toBe('Sin contar fijos ni deudas');
     expect(document.querySelector('.filtros-bar, [data-action="gastos-filtrar-cat"], .hero-gastos__ojo')).toBeNull();
   });
 
@@ -211,9 +212,50 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(document.querySelectorAll('.dia-gasto')).toHaveLength(2);
   });
 
+  it('dos cuadros, uno abierto: dicen cuántos hay y no repiten lo del otro (ADR 317)', () => {
+    S.gastos = ['Mercado', 'Café', 'Ropa', 'Salud', 'Antojos', 'Mascotas', 'Mercado'].map((c, i) => g(`x${i}`, c, 1_000 * (i + 1)));
+    pintar();
+    const cuadros = () => [...document.querySelectorAll('.dia-cuadro')].map(c => [c.textContent.replace(/\s+/g, ' ').trim(), c.getAttribute('aria-pressed')]);
+    expect(cuadros()).toEqual([['Historial 7 gastos', 'true'], ['En qué se va 6 categorías', 'false']]);
+    expect(document.querySelector('.dia-pieza, [href="#analisis"]')).toBeNull();
+    abrirCuadro('en-que');
+    pintar();
+    expect(cuadros().map(c => c[1])).toEqual(['false', 'true']);
+    expect(document.querySelector('.dia-gasto')).toBeNull();
+    expect(texto('[href="#analisis"]')).toBe('Ver más en Análisis');
+    S.gastos = [g('a', 'Mercado', 1_000)];
+    pintar();
+    expect(cuadros().map(c => c[0])).toEqual(['Historial 1 gasto', 'En qué se va 1 categoría']);
+  });
+
+  it('para qué sirve el cuadro: siempre en Principiante; en los demás, la primera vez', () => {
+    S.gastos = [g('a', 'Mercado', 1_000)];
+    S.config = { nivel: 'intermedio', cuadrosVistos: ['historial'] };
+    pintar();
+    expect(document.querySelector('.dia-para')).toBeNull();
+    abrirCuadro('en-que');
+    pintar();
+    expect(texto('.dia-para')).toBe('Dónde se te va más dinero.');
+    S.config = { nivel: 'principiante', cuadrosVistos: ['historial', 'en-que'] };
+    abrirCuadro();
+    pintar();
+    expect(texto('.dia-para')).toBe('Lo que gastaste, día por día.');
+  });
+
+  it('al entrar abre Historial, salvo que un consejo pida el otro, y solo esa vez', () => {
+    S.gastos = [g('a', 'Mercado', 1_000)];
+    const abierto = () => { pintar(); return document.querySelector('.dia-cuadro[aria-pressed="true"]').dataset.cuadro; };
+    pedirCuadro('en-que');
+    entrarADia();
+    expect(abierto()).toBe('en-que');
+    entrarADia();
+    expect(abierto()).toBe('historial');
+  });
+
   it('las piezas: la más grande dice lo que queda del límite; la que se pasó, avisa', () => {
     S.gastos = [g('a', 'Mercado', 500), g('b', 'Restaurantes', 300), g('c', 'Ropa', 200)];
     S.presupuestos = [{ id: 'p1', categoria: 'Mercado', montoMensual: 900, activo: true }, { id: 'p2', categoria: 'Restaurantes', montoMensual: 100, activo: true }];
+    abrirCuadro('en-que');
     pintar();
     const [mercado, restaurantes] = document.querySelectorAll('.dia-pieza');
     expect(mercado.textContent).toContain('Quedan $400 de tu límite');
@@ -226,8 +268,11 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     S.gastos = [g('a', 'Mercado', 600), g('b', 'Ropa', 400)];
     S.config = { nivel: 'principiante' };
     pintar();
+    expect(document.querySelector('.dia-gasto__textos > span')).toBeNull();
+    abrirCuadro('en-que');
+    pintar();
     expect(texto('.dia-pieza')).toContain('Es donde más se te va');
-    expect(document.querySelector('.dia-pieza__pct, .dia-media, .dia-gasto__textos > span')).toBeNull();
+    expect(document.querySelector('.dia-pieza__pct, .dia-media')).toBeNull();
     S.config = { nivel: 'avanzado' };
     pintar();
     expect(texto('.dia-pieza__pct')).toBe('60 %');
@@ -238,6 +283,11 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     S.gastos = [g('a', 'Mercado', 540), g('b', 'Ropa', 10)];
     S.config = { nivel: 'avanzado', ocultarPorSeccion: { gast: true } };
     pintar();
+    expect(texto('[data-cuadro="historial"]')).toBe('Historial 2 gastos');
+    expect(document.body.textContent).not.toMatch(/540/);
+    abrirCuadro('en-que');
+    pintar();
+    expect(document.querySelectorAll('.dia-pieza')).toHaveLength(2);
     expect([...document.querySelectorAll('.dia-pieza')].every(p => p.classList.contains('dia-pieza--linea'))).toBe(true);
     expect(document.querySelector('.dia-pieza--fuerte, .dia-pieza__pct, .dia-barra')).toBeNull();
     expect(document.body.textContent).not.toMatch(/540/);
@@ -270,6 +320,7 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(texto('.dia-vacio')).toContain('aquí verás en qué se te va');
     expect(document.querySelector('.dia-vacio__boton').dataset.action).toBe('registrar-segun-seccion');
     expect(document.getElementById('lista-gastos').innerHTML).toBe('');
+    expect(document.querySelector('.dia-cuadro')).toBeNull();
   });
 
   it('lo pequeño que se repite no va en el teléfono: ese consejo sale en Inicio; en el computador sigue', () => {
@@ -286,6 +337,7 @@ describe('Día a día en el teléfono (ADR 276)', () => {
 
   it('no repinta si nada cambió: quien iba leyendo no pierde el foco', () => {
     S.gastos = [g('a', 'Mercado', 1_000)];
+    abrirCuadro('en-que');
     pintar();
     const antes = document.querySelector('.dia-pieza');
     pintar();

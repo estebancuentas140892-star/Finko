@@ -4,6 +4,7 @@
  * persona sigue donde estaba: "Ver" la lleva y "Deshacer" lo quita.
  */
 
+import { verCuadroDelDia } from '../dominio/gastos/index.js';
 import { parte } from '../infra/partes.js';
 import { dispatch } from './actions.js';
 import { mostrarToast } from './toast.js';
@@ -21,6 +22,7 @@ function _irA(accion, datos) {
  *   `otro`: apuntar otro, en lugar de "Ver" ("Apunte rápido").
  */
 export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro }) {
+  if (donde === 'gast') verCuadroDelDia();
   mostrarToast({
     titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle,
     accion: { texto: 'Deshacer', alTocar: deshacer },
