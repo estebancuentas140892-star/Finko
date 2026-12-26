@@ -237,9 +237,9 @@ describe('MARCAS - tags y nombres (SUS.1a)', () => {
       applemusic: '#fa243c', appletv: '#000000', deezer: '#ffffff', paramountplus: '#0064ff',
       spotify: '#1ed760',
       // MK.6: trece empresas dejan las iniciales.
-      epm: '#008237', etb: '#ffffff', directv: '#ffffff', starlink: '#000000',
+      epm: '#008237', etb: '#ffffff', directv: '#031742', starlink: '#000000',
       movilexito: '#f7e036', virginmobile: '#ffffff', kalleymovil: '#ffffff',
-      microsoft365: '#ffffff', mcafee: '#ffffff', vix: '#ffffff',
+      microsoft365: '#ffffff', mcafee: '#d9140e', vix: '#ffffff',
       winfutbol: '#ffffff', youtubemusic: '#ff0000', amazonmusic: '#ffffff',
     };
     for (const [id, fondo] of Object.entries(esperado)) {
@@ -404,5 +404,44 @@ describe('un servicio por su nombre corto o mal escrito (ADR 291)', () => {
     const todos = MARCAS.flatMap(m => [...m.aliases, ...(m.aSolas ?? [])]);
     expect(todos.filter((a, i) => todos.indexOf(a) !== i)).toEqual([]);
     expect(todos.filter(a => normalizarAlias(a) !== a)).toEqual([]);
+  });
+});
+
+// ── ADR 311: los logos, parejos y con brillo ─────────────────────
+
+describe('el cuadro de una marca en el teléfono (ADR 311)', () => {
+  const conLogo = [...MARCAS, ...BANCOS_CO].filter(m => m.simbolo?.startsWith('b-'));
+
+  it('el dibujo no trae fondo: el color lo pone el cuadro', () => {
+    const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+    for (const { simbolo } of conLogo) {
+      const dibujo = indexHtml.match(new RegExp(`<symbol id="${simbolo}"[^>]*>(.*?)</symbol>`, 's'))?.[1] ?? '';
+      expect(dibujo, simbolo).toMatch(/<(path|circle|polygon)/);
+      expect(dibujo, simbolo).not.toMatch(/<rect[^>]*width="24"[^>]*height="24"/);
+    }
+  });
+
+  it('cada logo lleva su medida; el que es cuadrado, la de siempre', () => {
+    const medida = id => tejaMarca(conLogo.find(m => m.id === id)).match(/--fk-logo-escala:([\d.]+)/)?.[1];
+    expect(medida('netflix')).toBe('0.74');
+    expect(medida('Bancolombia')).toBe('0.84');
+    expect(medida('duolingo')).toBe('1');
+    expect(medida('spotify')).toBeUndefined();
+  });
+
+  it('el que pesa más de un lado se corre hasta verse en el centro', () => {
+    const corrido = id => tejaMarca(conLogo.find(m => m.id === id)).match(/--fk-logo-corrido:([^;"]+)/)?.[1];
+    expect(corrido('applemusic')).toBe('-3% 0');
+    expect(corrido('Nequi')).toBe('-4.9% 0');
+    expect(corrido('deezer')).toBe('0 4%');
+    expect(corrido('spotify')).toBeUndefined();
+  });
+
+  it('cada cuadro trae los cuatro tonos de su color, y solo el blanco lleva borde', () => {
+    const teja = id => tejaMarca(conLogo.find(m => m.id === id));
+    expect(teja('netflix')).toMatch(/--marca-color:#[0-9a-f]{6};--marca-luz:#[0-9a-f]{6};--marca-base:#[0-9a-f]{6};--marca-hondo:#[0-9a-f]{6}/);
+    expect(conLogo.filter(m => tejaMarca(m).includes('bank-avatar--claro')).map(m => m.color.toLowerCase())).toEqual(expect.arrayContaining(['#ffffff']));
+    expect(teja('deezer')).toContain('bank-avatar--claro');
+    expect(teja('uber')).not.toContain('bank-avatar--claro');
   });
 });

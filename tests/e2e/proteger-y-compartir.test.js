@@ -97,7 +97,7 @@ test.describe('ADR 226 D4: Comparte Finko', () => {
     await page.locator('[data-action="compartir-finko"]').click();
     const datos = await page.evaluate(() => window.__compartido);
     expect(datos.title).toBe('Finko');
-    expect(datos.url).toBe('http://localhost:8081/');
+    expect(datos.url).toBe(new URL('/', page.url()).href);
     expect(datos.text).toContain('Te recomiendo Finko');
     expect(datos.text).not.toContain('Laura');
   });
@@ -114,7 +114,7 @@ test.describe('ADR 226 D4: Comparte Finko', () => {
     const bloque = page.locator('section[aria-labelledby="config-compartir-title"]');
     await expect(bloque.locator('button, a')).toHaveCount(1);
     await bloque.locator('[data-action="compartir-finko"]').click();
-    await expect.poll(() => page.evaluate(() => window.__copiado)).toBe('http://localhost:8081/');
+    await expect.poll(() => page.evaluate(() => window.__copiado)).toBe(new URL('/', page.url()).href);
     await expect(page.locator('.fk-toast')).toContainText('Copiaste el enlace de Finko');
   });
 });

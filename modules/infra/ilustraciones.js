@@ -141,7 +141,6 @@ export const TINO_ORIGINAL = Object.freeze({
  * al SW) y borrar su línea de acá.
  */
 export const POSE_TINO_INTERINA = Object.freeze({
-  fantasma:          'con-lupa',   // Gastos fantasma: Tino encontró algo
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
   catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos

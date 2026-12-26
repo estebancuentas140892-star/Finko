@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: un toque sin recalcular la página (PERF.20). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-25. Última tarea cerrada: Día a día y los logos (DIA.2 y ASP.8). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8903/8903 (2026-12-25) |
-| Tests E2E | 1.346/1.346 y uno que no aplica después del 24 (SW v1088). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8915/8915 (2026-12-25) |
+| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1089). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -29,6 +29,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Día a día con el estilo nuevo - 2026-12-25**
+Las categorías en una figura, la semana en una tarjeta y corregir también se deshace ([ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)). SW v1089.
+
+**Los logos, parejos y con brillo - 2026-12-25**
+Los 53 ocupan lo mismo, con luz y sombra del color de su marca ([ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md)). SW v1089.
+
 **Fluida en un celular limitado - 2026-12-25**
 Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con poca memoria ([ADR 313](DECISIONS/313-completo-y-sencillo.md)). SW v1088.
 
@@ -37,12 +43,6 @@ Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en
 
 **Lo que tienes y lo que puedes gastar - 2026-12-25**
 Arriba en Inicio, el total y una casilla dorada con lo que queda después de los pagos ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). SW v1087.
-
-**La barra con la moneda dorada - 2026-12-25**
-Íconos de metal, Registrar es una moneda y lo abierto se ilumina ([ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). SW v1086.
-
-**Cinco errores - 2026-12-25**
-Nombres larguísimos y valores exagerados, la inversión en Movimientos, el CDT vencido, con cuál tarjeta y "Nuevo ingreso" ([ADR 306](DECISIONS/306-los-casos-al-limite.md)). SW v1085.
 
 ---
 

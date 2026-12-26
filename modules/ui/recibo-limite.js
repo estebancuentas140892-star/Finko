@@ -8,7 +8,7 @@
 import { S } from '../core/state.js';
 import { eliminar, guardar } from '../infra/crud.js';
 import { icon } from '../infra/icons.js';
-import { mesBloque, nombreMes, primerMesFinko } from '../infra/mes-bloque.js';
+import { htmlMeses, htmlOpcionMes, mesBloque, nombreMes, primerMesFinko } from '../infra/mes-bloque.js';
 import { renderAll } from '../infra/render.js';
 import { diaCorto, esc, f, hoy } from '../infra/utils.js';
 import { htmlFilaGasto } from '../dominio/gastos/dia.js';
@@ -91,7 +91,7 @@ export function abrirLimite(id) {
   _id = id;
   const pasado = limitesDelMes(d).pasado;
   const suyos = gastosDelLimite(p, d);
-  const gastos = suyos.length ? _parte(suyos.length === 1 ? 'Un gasto' : `${suyos.length} gastos`, `<ul class="dia-lista alternan" role="list">${suyos.map(g => htmlFilaGasto(g, diaCorto(g.fecha, hoy()))).join('')}</ul>`) : '';
+  const gastos = suyos.length ? _parte(suyos.length === 1 ? 'Un gasto' : `${suyos.length} gastos`, `<ul class="dia-tarjeta dia-lista alternan" role="list">${suyos.map(g => htmlFilaGasto(g, diaCorto(g.fecha, hoy()), { enHoja: true })).join('')}</ul>`) : '';
   _mostrar(x.nombre, _htmlEstado(x, d, pasado) + _htmlPartes(p, x, d, pasado) + gastos + _htmlAntes(p, d, pasado), pasado ? ''
     : boton({ texto: 'Cambiar límite', accion: 'limite-cambiar' }) + `<button type="button" class="ini-hoja__enlace lim-quitar" data-action="limite-quitar">${icon('trash')}<span>Quitar límite</span></button>`);
   return true;
@@ -150,13 +150,9 @@ function _elegirMes() {
   const filas = [];
   for (let { anio, mes } = mesTopeGastos(); anio * 12 + mes >= desdeAnio * 12 + desdeMes; [anio, mes] = mes ? [anio, mes - 1] : [anio - 1, 11]) {
     const m = limitesDelMes(datosDelMes({ anio, mes }));
-    const elegido = anio === visto.anio && mes === visto.mes;
-    filas.push(`
-      <li><button type="button" class="dia-opcion-mes" data-action="limite-ir-mes" data-anio="${anio}" data-mes="${mes}" aria-pressed="${elegido}">
-        <b>${nombreMes(mes)}${anio === Number(hoy().slice(0, 4)) ? '' : ` de ${anio}`}</b><span>${m.filas.length ? `${comoVa(m)} ${esc(plataLimites(Math.abs(m.queda)))}` : 'Sin límites'}</span>${elegido ? icon('check') : ''}
-      </button></li>`);
+    filas.push(htmlOpcionMes({ accion: 'limite-ir-mes', anio, mes, dato: m.filas.length ? `${comoVa(m)} ${esc(plataLimites(Math.abs(m.queda)))}` : 'Sin límites', elegido: anio === visto.anio && mes === visto.mes }));
   }
-  _mostrar('¿Qué mes quieres ver?', `<ul class="dia-meses juntas" role="list">${filas.join('')}</ul>`);
+  _mostrar('¿Qué mes quieres ver?', htmlMeses(filas));
 }
 
 function _verPequenos() {

@@ -42,10 +42,10 @@ test('las piezas crecen con lo que llevan y abren sus gastos', async ({ page }) 
   const carro = page.locator('.dia-pieza[data-categoria="Carro o moto"]');
   const alto = async l => (await l.boundingBox()).height;
   expect(await alto(mercado)).toBeGreaterThan(await alto(carro) * 1.5);
-  await expect(page.locator('.dia-pieza[data-categoria="Restaurantes"]')).toContainText('Pasó su límite');
+  await expect(page.locator('.dia-pieza[data-categoria="Restaurantes"]')).toContainText('Te pasaste $86.000');
 
   await page.locator('.dia-pieza[data-categoria="Restaurantes"]').click();
-  await expect(hoja(page)).toContainText('Pasas tu límite por $86.000.');
+  await expect(hoja(page)).toContainText('Te pasaste $86.000');
   await expect(hoja(page).locator('.dia-gasto')).toHaveCount(2);
   await hoja(page).locator('.dia-gasto', { hasText: 'Cena' }).click();
   await expect(page.locator('#dia-hoja-titulo')).toHaveText('Tu gasto');
@@ -64,9 +64,11 @@ test('el recibo se corrige dato por dato, sin formulario', async ({ page }) => {
   await page.locator('#recibo-monto').fill('25000');
   await page.locator('#recibo-nombre').fill('Almuerzo con Camila');
   await page.locator('[data-action="recibo-guardar"]').click();
+  await expect(page.locator('.fk-toast')).toContainText('Corregiste Almuerzo con Camila');
+  await expect(page.locator('.fk-toast')).toContainText('Nequi queda en $397.000');
+  await expect(page.locator('.dia-total')).toHaveText('$1.002.200');
+  await page.locator('.dia-gasto', { hasText: 'Almuerzo con Camila' }).click();
   await expect(hoja(page).locator('.ano-valor')).toHaveText('$25.000');
-  await expect(hoja(page).locator('.ano-nombre')).toHaveText('Almuerzo con Camila');
-  await expect(hoja(page).locator('[data-hoja="corregir"]')).toBeFocused();
 
   await hoja(page).locator('[data-hoja="fecha"]').click();
   await page.locator('#recibo-hoja [data-calf-dia="2026-12-20"]').click();
@@ -85,6 +87,24 @@ test('el recibo se corrige dato por dato, sin formulario', async ({ page }) => {
   const s = await guardado(page);
   expect(s.gastos.find(x => x.id === 'g1')).toMatchObject({ monto: 25_000, nota: 'Almuerzo con Camila', fecha: '2026-12-20', categoria: 'Mercado', cuentaId: 'a' });
   expect(s.cuentas[0].saldo).toBe(397_000);
+});
+
+test('corregir el valor se puede deshacer, y el aviso sale arriba', async ({ page }) => {
+  await abrir(page);
+  await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
+  await hoja(page).locator('[data-hoja="corregir"]').click();
+  await page.locator('#recibo-monto').fill('30000');
+  await page.locator('[data-action="recibo-guardar"]').click();
+  await expect(hoja(page)).toHaveCount(0);
+  await expect(page.locator('.dia-total')).toHaveText('$1.007.200');
+  const aviso = page.locator('.fk-toast');
+  await expect.poll(async () => (await aviso.boundingBox()).y).toBeLessThan(40);
+  await aviso.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(page.locator('.dia-total')).toHaveText('$999.200');
+  await page.waitForTimeout(400);
+  const s = await guardado(page);
+  expect(s.gastos.find(x => x.id === 'g1')).toMatchObject({ monto: 22_000, nota: 'Almuerzo de trabajo' });
+  expect(s.cuentas[0].saldo).toBe(400_000);
 });
 
 test('borrar no pregunta y se puede deshacer', async ({ page }) => {

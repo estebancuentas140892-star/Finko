@@ -211,7 +211,7 @@
   .con-mini :is(.ano-opcion, .ano-categoria)[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
   .ano-dias { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .ano-dias--cuotas { grid-template-columns: repeat(3, 1fr); }
-  .con-mini .ano-dias > .ini-boton { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
+  .con-mini .ano-dias > .ini-boton:not(.ini-boton--tono) { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .con-mini .ano-dias > .ini-boton[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .con-mini .calf__dia[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .mini-hoja__cuerpo > .ano-titulo { padding: 6px 4px 0; }
@@ -237,7 +237,7 @@
 
   /* Con el teclado abierto y poca altura, lo que importa: la caja, la tarjeta y guardar. */
   html[data-teclado] .anotar__pie { padding-block: 8px; }
-  html[data-teclado] .con-mini .ini-boton--dinero { min-height: 52px; }
+  html[data-teclado] .con-mini :is(.ini-boton--dinero, .ini-boton--parte) { min-height: 52px; }
   html[data-teclado] .con-mini .ano-boton-suave { display: none; }
   html[data-teclado] .ano-caja:has(.ano-caja__pie:not([data-hay="false"])) { padding: 10px 16px; }
   html[data-teclado] .ano-caja:has(.ano-caja__pie:not([data-hay="false"])) label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

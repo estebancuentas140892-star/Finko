@@ -66,19 +66,19 @@ describe('piezasDelMes', () => {
 });
 
 describe('acomodo', () => {
-  const partes = (...p) => p.map(parte => ({ parte }));
+  const totales = (...t) => t.map(total => ({ total }));
 
-  it('una sola; la que manda, arriba; y si no, dos columnas', () => {
-    expect(acomodo(partes(1)).forma).toBe('una');
-    expect(acomodo(partes(0.8, 0.1, 0.1)).forma).toBe('arriba');
-    expect(acomodo(partes(0.47, 0.2, 0.18, 0.15))).toMatchObject({ forma: 'lado', izquierda: 1 });
-    expect(acomodo(partes(0.3, 0.25, 0.25, 0.2))).toMatchObject({ forma: 'lado', izquierda: 2 });
+  it('la primera a lo ancho y las demás de a dos; si dos casi empatan, van a la par', () => {
+    expect(acomodo(totales(9))).toEqual({ grandes: 1, filas: [[0]] });
+    expect(acomodo(totales(47, 15, 14, 9, 15))).toEqual({ grandes: 1, filas: [[0], [1, 2], [3, 4]] });
+    expect(acomodo(totales(26, 25, 16, 16, 17))).toEqual({ grandes: 2, filas: [[0, 1], [2, 3], [4]] });
   });
 
-  it('ninguna columna queda tan angosta que no se lea', () => {
-    for (const p of [partes(0.36, 0.34, 0.3), partes(0.64, 0.3, 0.06)]) {
-      expect(acomodo(p).ancho).toBeGreaterThanOrEqual(0.44);
-      expect(acomodo(p).ancho).toBeLessThanOrEqual(0.56);
+  it('ningún renglón lleva más de dos, y todas salen una sola vez', () => {
+    for (const t of [totales(8, 1), totales(8, 3, 2), totales(8, 8, 8), totales(8, 4, 3, 2), totales(9, 9, 4, 3)]) {
+      const { filas } = acomodo(t);
+      expect(Math.max(...filas.map(x => x.length))).toBeLessThanOrEqual(2);
+      expect(filas.flat()).toEqual(t.map((_, i) => i));
     }
   });
 });

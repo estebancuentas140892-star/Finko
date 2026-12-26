@@ -164,31 +164,6 @@
   :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
   .pu > .pu-lugares { margin-top: 10px; }
 
-  /* En qué se va: cada pieza toma las esquinas del borde que toca. */
-  .dia-piezas .dia-pieza,
-  body:not(.kid) .dia-piezas--vacias i { border-radius: var(--fk-punta); }
-  .dia-piezas--una > .dia-pieza { border-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:first-child > :first-child,
-  .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:last-child > :first-child,
-  .dia-piezas--arriba > .dia-columna > :first-child,
-  .dia-piezas--iguales > .dia-pieza:nth-child(2):nth-last-child(odd),
-  .dia-piezas--iguales > .dia-pieza:first-child:nth-last-child(odd) { border-top-right-radius: var(--fk-redonda); }
-  .dia-piezas > .dia-columna:last-child > :last-child,
-  .dia-fila-piezas > .dia-pieza:last-child,
-  .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); }
-  .dia-piezas--lado > .dia-columna:first-child > :last-child,
-  .dia-fila-piezas > .dia-pieza:first-child,
-  .dia-piezas--iguales > .dia-pieza:nth-last-child(2) { border-bottom-left-radius: var(--fk-redonda); }
-  @container (max-width: 17rem) {
-    .dia-piezas--lado > .dia-columna > .dia-pieza,
-    .dia-piezas--iguales > .dia-pieza { border-radius: var(--fk-punta); }
-    .dia-piezas--lado > .dia-columna:first-child > .dia-pieza:first-child,
-    .dia-piezas--iguales > .dia-pieza:first-child { border-top-left-radius: var(--fk-redonda); border-top-right-radius: var(--fk-redonda); }
-    .dia-piezas--lado > .dia-columna:last-child > .dia-pieza:last-child,
-    .dia-piezas--iguales > .dia-pieza:last-child { border-bottom-right-radius: var(--fk-redonda); border-bottom-left-radius: var(--fk-redonda); }
-  }
-
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
   .ini-barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
   .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
@@ -203,7 +178,7 @@
      arriba y al de abajo; con cinco o más, las dos gotas y en medio las cuatro
      esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
      dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
-  .parte-icono, .lim-teja, .fijo-dia, .dia-hoja, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
+  .parte-icono, .lim-teja, .fijo-dia, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
   :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
   :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
   :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
@@ -236,9 +211,36 @@
   body:not(.kid) .hero-inicio__cuenta > .bank-avatar { border-radius: var(--forma-logo, 32%); }
   :is(.ini-icono, .ano-logo, .dia-logo, .logo-marca) > .bank-avatar:first-child { border-radius: inherit; }
   /* Un fondo blanco se pierde en el tema claro, y uno negro, en el oscuro. */
-  body:not(.kid) .bank-avatar { border-color: transparent; }
-  body:not(.kid) .bank-avatar--claro { border-color: var(--fk-logo-claro); }
-  body:not(.kid) .bank-avatar--oscuro { border-color: var(--fk-logo-oscuro); }
+  /* El cuadro de una marca (ADR 311): dos luces arriba, más color a la derecha y
+     sombra abajo, en los cuatro tonos que trae cada una (infra/tonos.js). Igual en
+     los dos temas. Lo blanco del dibujo va plateado; sus demás colores no cambian.
+     Todo el aspecto está en estas líneas. */
+  body:not(.kid) .bank-avatar { --fk-logo-plata: url("#barra-plata"); --fk-logo-letra: var(--marca-letra); position: relative; overflow: hidden; isolation: isolate; border: 0; box-shadow: var(--fk-logo-sombra); }
+  body:not(.kid) .bank-avatar::before,
+  body:not(.kid) .bank-avatar::after { position: absolute; inset: 0; border-radius: inherit; content: ''; pointer-events: none; }
+  body:not(.kid) .bank-avatar::before {
+    z-index: -1;
+    background:
+      radial-gradient(34% 40% at 14% 17%, var(--marca-luz) 10%, transparent),
+      radial-gradient(34% 36% at 85% 15%, var(--marca-luz) 10%, transparent),
+      radial-gradient(34% 52% at 88% 48%, var(--marca-color), transparent),
+      radial-gradient(40% 50% at 10% 90%, var(--marca-hondo), transparent),
+      radial-gradient(110% 50% at 50% 112%, var(--marca-hondo), transparent),
+      var(--marca-base);
+  }
+  body:not(.kid) .bank-avatar::after { box-shadow: inset 0 1px 0 var(--fk-logo-filo), inset 0 0 0 1px var(--fk-logo-borde), inset -1px -1px 2px var(--marca-color); }
+  body:not(.kid) .bank-avatar--claro { --fk-logo-plata: initial; }
+  body:not(.kid) .bank-avatar--claro::after { box-shadow: inset 0 0 0 1px var(--fk-logo-claro); }
+  /* En un celular limitado (ADR 313), un solo degradado y sin sombra. */
+  html[data-detalle="sencillo"] body:not(.kid) .bank-avatar { box-shadow: none; }
+  html[data-detalle="sencillo"] body:not(.kid) .bank-avatar::before { background: linear-gradient(160deg, var(--marca-luz), var(--marca-color) 38%, var(--marca-hondo) 115%); }
+  html[data-detalle="sencillo"] body:not(.kid) .bank-avatar:not(.bank-avatar--claro)::after { box-shadow: none; }
+  body:not(.kid) .dia-logo > .bank-avatar:nth-child(2) { position: absolute; box-shadow: 0 0 0 2px var(--fk-pz-neutra); }
+  /* En una lista el cuadro es pequeño: media sombra. */
+  :is(.logo-marca, .dia-logo, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
+  body:not(.kid) .bank-avatar__glifo--logo { translate: var(--fk-logo-corrido, 0); scale: var(--fk-logo-escala, 0.79); }
+  symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
+  symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 
   /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
      cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
@@ -569,9 +571,8 @@
   body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 4px; font-weight: var(--fk-font-medium); }
 
   /* ── 6. LAS PESTAÑAS DE GASTOS ────────────────────────────────
-     Texto con una raya debajo. La barra va del color de arriba de la
-     portada: así no se nota mientras está en su lugar y sigue leyéndose
-     cuando queda pegada sobre la hoja. */
+     El riel va del color de arriba de la portada: así no se nota mientras
+     está en su lugar y sigue leyéndose cuando queda pegado sobre la hoja. */
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
@@ -583,17 +584,8 @@
   body:not(.kid) #sec-compromisos > .section__volver,
   body:not(.kid) #sec-presupuesto > .section__volver,
   body:not(.kid) #sec-dash > .section__volver { position: relative; z-index: calc(var(--fk-z-dropdown) + 1); color: var(--fk-portada-tinta); }
-  body:not(.kid) .bloque-gastos .bloque-tabs {
-    gap: 0;
-    margin: 0 calc(-1 * var(--marco-seccion));
-    padding: 6px var(--marco-seccion) 0;
-    background: var(--portada-1);
-  }
   /* En la app instalada en iPhone, también tapa la zona del reloj. */
   body:not(.kid) .bloque-gastos .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: env(safe-area-inset-top, 0px); background: var(--portada-1); content: ''; }
-  body:not(.kid) .bloque-gastos .bloque-tabs__par { gap: 0; }
-  body:not(.kid) .bloque-gastos .bloque-tabs__tab { min-height: 46px; border-radius: 0; background: none; box-shadow: inset 0 -1.5px 0 var(--fk-raya-falta); color: var(--fk-text-secondary); }
-  body:not(.kid) .bloque-gastos .bloque-tabs__tab.active { background: none; box-shadow: inset 0 -4px 0 var(--raya); color: var(--fk-portada-tinta); }
   #sec-gast,
   #sec-compromisos,
   #sec-presupuesto { --marco-seccion: var(--fk-space-4); }
@@ -607,7 +599,6 @@
   body:not(.kid) #sec-compromisos #lista-compromisos { position: relative; z-index: 1; }
   body:not(.kid) .dia-titulo h2,
   body:not(.kid) .deu-razon h3 { font-size: 1.4375rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
-  body:not(.kid) .dia-enlace--fin { text-decoration: none; }
 
   /* ── 7. FIJOS Y DEUDAS ────────────────────────────────────── */
   body:not(.kid) .fijo-hojas { justify-content: center; margin-top: 12px; }
@@ -654,9 +645,6 @@
   .dia-cabeza .lim-barra { background: var(--fk-raya-falta); }
   .dia-cabeza .lim-barra i { background: var(--raya); }
   .dia-cabeza .lim-barra .lim-barra__mas { background: var(--fk-portada-tinta); }
-
-  /* ── 8. DÍA A DÍA ─────────────────────────────────────────── */
-  body:not(.kid) .dia-pieza:not(.dia-pieza--grande),
 
   /* ── 9. MÁS Y BUSCAR ──────────────────────────────────────── */
   body:not(.kid) #sec-mas > .section__header { position: relative; z-index: 1; }
