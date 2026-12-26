@@ -20,7 +20,7 @@ import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGa
 import { mesBloque, navegarMesBloque, irAMesActualBloque } from '../../infra/mes-bloque.js';
 import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
-import { htmlAbajo, htmlArriba } from './dia.js';
+import { cuadroAbierto, htmlAbajo, htmlArriba } from './dia.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
 
@@ -392,12 +392,13 @@ export function renderListaGastos() {
 
 const _pintado = new WeakMap();
 
-/** Pinta un pedazo de Día a día solo si cambió; las piezas crecen una vez por mes visto. */
+/** Pinta un pedazo de Día a día solo si cambió; las piezas crecen al abrir su cuadro y al cambiar de mes. */
 function _pintarDia(el, html) {
   if (_pintado.get(el) === html) return;
   const { anio, mes } = _mesVisible();
-  el.classList.toggle('dia-quieto', el.dataset.mes === `${anio}-${mes}`);
-  el.dataset.mes = `${anio}-${mes}`;
+  const visto = `${anio}-${mes}-${cuadroAbierto()}`;
+  el.classList.toggle('dia-quieto', el.dataset.visto === visto);
+  el.dataset.visto = visto;
   el.innerHTML = html;
   _pintado.set(el, html);
 }

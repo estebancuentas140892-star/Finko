@@ -22,6 +22,7 @@ import { abrirModal, cerrarModal, resetModal } from '../../ui/modales.js';
 import { renderSmart, updSaldo, registrarRender, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { tejaCategoria } from '../../infra/icons.js';
 import { announce } from '../../infra/a11y.js';
+import { navigate, seccionDelHash } from '../../infra/router.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { hoy, f } from '../../infra/utils.js';
 import { vigilarCambioDeMes } from '../../infra/mes-bloque.js';
@@ -44,7 +45,7 @@ import { renderBannerProposito } from '../../ui/proposito.js';
 import { htmlDetalleGasto, htmlExtrasDetalleGasto } from './detalle.js';
 import { conceptoDeGasto } from '../../infra/hormiga.js';
 import { renderListaGastos, renderFormGasto, textosFilaGasto, renderFiltrosGastos, setFiltroCategoria, navegarMesGastos, irAMesActual, ayerIso, CATEGORIA_NUEVA_VALUE } from './view.js';
-import { abrirDia, alternarSemana } from './dia.js';
+import { abrirCuadro, abrirDia, alternarSemana, cuadroAbierto, entrarADia, pedirCuadro } from './dia.js';
 import {
   gastoPorEtapas, renderFormGastoTelefono, montarFormGastoTelefono, irAEtapaGasto,
   limpiarCabeceraGasto, pintarReciboGasto, fechaCortaGasto,
@@ -1404,6 +1405,22 @@ function _registrarGastoExterno({ gasto } = {}) {
   _aplicarDeltasASaldos(deltasPorEdicionDeGasto(null, { cuentaId: base.cuentaId, monto: base.monto }));
 }
 
+/** Abre un cuadro de Día a día (ADR 317). Sin decir cuál, Historial: ahí queda lo recién anotado. */
+export function verCuadroDelDia(id) {
+  _cuadroVisto();
+  abrirCuadro(id);
+  renderSmart(renderFiltrosGastos, 'gast');
+  renderSmart(renderListaGastos, 'gast');
+}
+
+/** El cuadro que se deja de ver ya explicó para qué sirve. */
+function _cuadroVisto() {
+  const vistos = S.config.cuadrosVistos ?? [];
+  if (vistos.includes(cuadroAbierto()) || !document.querySelector('#panel-filtros-gastos .dia-para')) return;
+  S.config.cuadrosVistos = [...vistos, cuadroAbierto()];
+  save();
+}
+
 export function initGastos() {
   _bajarCuotasTerminadas();
   vigilarCambioDeMes(_bajarCuotasTerminadas);
@@ -1484,6 +1501,17 @@ export function initGastos() {
     // su `aria-expanded` nuevo).
     if (clave) document.querySelector(`[data-action="gastos-semana"][data-semana="${clave}"]`)?.focus();
   });
+  registrarAccion('dia-cuadro', (el) => {
+    const { cuadro } = el.dataset;
+    if (cuadro === cuadroAbierto()) return;
+    verCuadroDelDia(cuadro);
+    document.querySelector(`[data-action="dia-cuadro"][data-cuadro="${cuadro}"]`)?.focus({ preventScroll: true });
+  });
+  // "Ver gastos", en un consejo de Inicio: llega a en qué se va el dinero.
+  registrarAccion('gastos-ver-en-que', () => {
+    pedirCuadro('en-que');
+    navigate('gast');
+  });
   registrarAccion('gastos-saldo-visibilidad', () => {
     alternarMontosOcultos('gast');
     save();
@@ -1504,7 +1532,11 @@ export function initGastos() {
   });
 
   // Re-render al navegar a #gast: filtros + lista.
+  let estabaEnDia = seccionDelHash(location.hash.slice(1)) === 'gast';
   window.addEventListener('hashchange', () => {
+    if (estabaEnDia) _cuadroVisto();
+    estabaEnDia = seccionDelHash(location.hash.slice(1)) === 'gast';
+    if (estabaEnDia) entrarADia();
     renderBannerProposito('gast', S.gastos.length > 0);
     renderSmart(renderFiltrosGastos, 'gast');
     renderSmart(renderListaGastos, 'gast');

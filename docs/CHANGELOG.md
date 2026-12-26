@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(gastos): DIA.3, Día a día en dos cuadros · 2026-12-26
+
+SW v1092. [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), ficha [dia-a-dia](contexto/dia-a-dia.md). Solo el teléfono.
+
+- La ventana abre en "Historial", lo gastado día por día. "En qué se va" queda a un toque, con las categorías y "Ver más en Análisis".
+- "Ver gastos", en un consejo de Inicio, llega directo a "En qué se va". Lo anotado con el + deja a la vista "Historial".
+- Para qué sirve cada cuadro se dice siempre en Principiante, y una sola vez en los demás.
 
 ### fix(inicio): dos frases del consejo de guardar · 2026-12-26
 

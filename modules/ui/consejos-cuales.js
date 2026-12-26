@@ -38,6 +38,9 @@ const PEQUENO_MINIMO = 15_000;
 const MENOS_MINIMO = 20_000;
 const SERVICIOS_MINIMO = 3;
 
+/** Llega a Día a día con "En qué se va" abierto (ADR 317 D3). */
+export const VER_GASTOS = { texto: 'Ver gastos', href: '#gast', accion: 'gastos-ver-en-que' };
+
 const _n = v => Number(v) || 0;
 const _NUMEROS = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
 const _enPalabras = n => _NUMEROS[n] ?? String(n);
@@ -160,7 +163,7 @@ function _deAvances({ hoyISO, avisos }) {
   return {
     clave: 'avances', titulo: 'Antes de pedir otro avance, mira qué puede esperar',
     lineas: [`El avance cobra interés desde el primer día. Hay gastos que pueden quedar para ${_mesQueViene(hoyISO)}.`],
-    boton: { texto: 'Ver gastos', href: '#gast' },
+    boton: VER_GASTOS,
     porque: {
       filas: [{ nombre: `${_n(a.extra?.cuantos)} avances con tarjeta`, dato: 'En los últimos tres meses', monto: _n(a.monto) }],
       textos: ['Cuando se repiten, suele ser porque el dinero del mes no alcanza.'],
@@ -178,7 +181,7 @@ function _deLimite({ oculto, hoyISO, va, avisos }) {
   const titulo = oculto ? `${a.nombre} está cerca de su límite` : `En ${a.nombre} te quedan ${f(queda)} hasta el ${va.diasMes}`;
   return {
     clave: `limite:${a.nombre}`, titulo, lineas: [`Si no es urgente, deja la próxima compra para ${_mesQueViene(hoyISO)}.`],
-    boton: { texto: 'Ver gastos', href: '#gast' },
+    boton: VER_GASTOS,
     porque: {
       filas: [
         { nombre: 'Tu límite', dato: `Para todo ${va.mes}`, monto: tope },
@@ -330,7 +333,7 @@ function _deRitmo({ nivel, oculto, hoyISO, va }) {
   const llegaria = _aFinDeMes(va.total, va);
   if (!(pasado > 0) || llegaria <= pasado * 1.1) return null;
   return {
-    clave: 'ritmo', boton: { texto: 'Ver gastos', href: '#gast' },
+    clave: 'ritmo', boton: VER_GASTOS,
     titulo: `Llevas ${f(va.total)} en el día a día`, lineas: [`A este ritmo serían cerca de ${f(llegaria)} en ${va.mes}.`],
     porque: {
       filas: [{ nombre: `Gastaste del 1 al ${va.dia}`, dato: `Cerca de ${f(miles(va.total / va.dia))} por día`, monto: va.total }],

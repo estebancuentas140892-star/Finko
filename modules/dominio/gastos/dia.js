@@ -1,7 +1,7 @@
 /**
- * dia.js - Día a día en el teléfono (ADR 276): cuánto va en el mes, en qué se
- * va y lo gastado día por día. `view.js` lo llama en vez de lo del
- * computador. Lee S; no lo cambia. Las cuentas: `dia-datos.js`; lo que se
+ * dia.js - Día a día en el teléfono (ADR 276): cuánto va en el mes y, debajo,
+ * dos cuadros con uno abierto a la vez (ADR 317): lo gastado día por día y en
+ * qué se va. `view.js` lo llama en vez de lo del computador. Lee S; no lo cambia. Las cuentas: `dia-datos.js`; lo que se
  * abre al tocar algo: `ui/recibo-gasto.js`.
  */
 
@@ -29,6 +29,23 @@ const _semanasAbiertas = new Set();
 export const abrirDia = fecha => _diasAbiertos.add(fecha);
 export const alternarSemana = clave => { if (!_semanasAbiertas.delete(clave)) _semanasAbiertas.add(clave); };
 
+/** Los dos cuadros; `para` dice para qué sirve el que está abierto. */
+const CUADROS = [
+  { id: 'historial', nombre: 'Historial', para: 'Lo que gastaste, día por día.' },
+  { id: 'en-que', nombre: 'En qué se va', para: 'Dónde se te va más dinero.' },
+];
+const PRIMERO = CUADROS[0].id;
+let _abierto = PRIMERO;
+/** El que abre la próxima entrada a Día a día, si alguien lo pidió. */
+let _pedido = null;
+
+export const cuadroAbierto = () => _abierto;
+export const abrirCuadro = (id = PRIMERO) => { _abierto = id; };
+/** Un consejo de Inicio pide un cuadro antes de llevar a Día a día. */
+export const pedirCuadro = id => { _pedido = id; };
+/** Al entrar abre Historial, salvo que se haya pedido el otro. */
+export const entrarADia = () => { _abierto = _pedido ?? PRIMERO; _pedido = null; };
+
 /** Los gastos del día a día de un mes (0-indexado). */
 export const gastosDelDia = ({ anio, mes } = mesBloque()) => gastosMes(S.gastos ?? [], anio, mes + 1).filter(esDelDiaADia);
 
@@ -49,11 +66,31 @@ function _cabeza(delMes) {
     <div class="dia-cabeza portada">
       <p class="dia-cabeza__mes">Gastaste en <button type="button" class="dia-mes" data-action="dia-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button></p>
       <p class="dia-cabeza__total">${_cifra(plata(totalGastos(delMes)), 'dia-total')}</p>
-      <p class="dia-cabeza__cuantos">${n ? `${cuantosGastos(n)}, sin contar fijos ni deudas` : enCurso ? 'Todavía no hay gastos anotados' : 'Sin gastos anotados'}</p>
+      <p class="dia-cabeza__cuantos">${n ? 'Sin contar fijos ni deudas' : enCurso ? 'Todavía no hay gastos anotados' : 'Sin gastos anotados'}</p>
     </div>`;
 }
 
 const _prefijo = () => { const { anio, mes } = mesBloque(); return `${anio}-${String(mes + 1).padStart(2, '0')}`; };
+
+// ── LOS DOS CUADROS (ADR 317) ────────────────────────────────────
+
+function _cuadros(delMes, nivel) {
+  const categorias = piezasDelMes(delMes).reduce((n, p) => n + (p.categoria ? 1 : p.otras.length), 0);
+  const cuantos = {
+    historial: [delMes.length, delMes.length === 1 ? 'gasto' : 'gastos'],
+    'en-que': [categorias, categorias === 1 ? 'categoría' : 'categorías'],
+  };
+  const cuadro = ({ id, nombre }) => `
+      <button type="button" class="gru-ficha dia-cuadro" data-action="dia-cuadro" data-cuadro="${id}" aria-pressed="${id === _abierto}">
+        <span class="dia-cuadro__dentro">${icon(`sello-${id}`)}<span class="dia-cuadro__nombre">${nombre}</span> <span class="dia-cuadro__cuantos"><b>${cuantos[id][0]}</b> ${cuantos[id][1]}</span></span>
+      </button>`;
+  // Desde Intermedio, la frase sale solo la primera vez que se ve cada cuadro.
+  const explica = nivel === 'principiante' || !(S.config?.cuadrosVistos ?? []).includes(_abierto);
+  return `
+    <div class="gru-fichas dia-cuadros" role="group" aria-label="Tus gastos, en dos partes">${CUADROS.map(cuadro).join('')}
+    </div>${explica ? `
+    <p class="gru-para dia-para">${CUADROS.find(c => c.id === _abierto).para}</p>` : ''}`;
+}
 
 // ── EN QUÉ SE VA ─────────────────────────────────────────────────
 
@@ -101,6 +138,8 @@ function _pieza(p, i, { nivel, oculto, forma }) {
       </button>`;
 }
 
+const _VER_ANALISIS = `<ul class="dia-tarjeta dia-semanas dia-semanas--sola" role="list"><li><a class="dia-semana dia-semana--todo" href="#analisis">${sello('analisis')}<span class="dia-semana__textos"><b>Ver más en Análisis</b></span>${icon('chevron-right')}</a></li></ul>`;
+
 function _enQueSeVa(delMes, nivel) {
   const piezas = piezasDelMes(delMes);
   if (!piezas.length) return '';
@@ -114,10 +153,10 @@ function _enQueSeVa(delMes, nivel) {
         : enLinea || fila.length === 1 ? 'linea' : '');
   const renglones = oculto ? piezas.map((_, i) => [i]) : filas;
   return `
-    <div class="dia-titulo"><h2 id="dia-en-que">En qué se va</h2><a class="dia-enlace" href="#analisis">Análisis${icon('chevron-right')}</a></div>
+    <h2 class="sr-only">En qué se va</h2>
     <div class="dia-piezas" role="group" aria-label="En qué se va: una pieza más grande te llevó más dinero">${renglones.map(fila => `
     <div class="dia-fila">${fila.map(i => _pieza(piezas[i], i, { nivel, oculto, forma: formaDe(i, fila) })).join('')}</div>`).join('')}
-    </div>`;
+    </div>${nivel === 'avanzado' ? _ritmo(delMes) : ''}${_VER_ANALISIS}`;
 }
 
 /** Avanzado: cuánto por día y a cuánto se llegaría. */
@@ -145,12 +184,10 @@ function _sinGastos() {
     <button type="button" class="ini-boton ini-boton--parte dia-vacio__boton" data-parte="gast" data-action="${accion}">${icon(accion === 'registrar-segun-seccion' ? 'boton-agrega' : 'boton-ir')}<span>${boton}</span></button>`;
 }
 
-/** Lo de arriba: la cifra, las piezas y, en Avanzado, el ritmo. */
+/** Lo de arriba, que no se mueve al cambiar de cuadro: la cifra y los dos cuadros. */
 export function htmlArriba() {
   const delMes = gastosDelDia();
-  const nivel = nivelActual();
-  if (!delMes.length) return _cabeza(delMes) + _sinGastos();
-  return _cabeza(delMes) + _enQueSeVa(delMes, nivel) + (nivel === 'avanzado' ? _ritmo(delMes) : '');
+  return _cabeza(delMes) + (delMes.length ? _cuadros(delMes, nivelActual()) : _sinGastos());
 }
 
 // ── DÍA POR DÍA ──────────────────────────────────────────────────
@@ -233,11 +270,15 @@ const _tituloSemana = (texto, total) => `<div class="dia-titulo"><h2>${texto}</h
 
 const _VER_TODO = `<li><button type="button" class="dia-semana dia-semana--todo" data-action="gastos-ver-historial">${sello('movimientos')}<span class="dia-semana__textos"><b>Ver todo en Movimientos</b></span>${icon('chevron-right')}</button></li>`;
 
-/** Lo de abajo: esta semana, las anteriores y la salida a Movimientos. */
+/** Lo de abajo: lo que lleva el cuadro abierto. */
 export function htmlAbajo() {
   const delMes = gastosDelDia();
   if (!delMes.length) return '';
-  const nivel = nivelActual();
+  return _abierto === 'en-que' ? _enQueSeVa(delMes, nivelActual()) : _historial(delMes, nivelActual());
+}
+
+/** Esta semana, las anteriores y la salida a Movimientos. */
+function _historial(delMes, nivel) {
   const s = semanasDelDia(delMes, { ...mesBloque(), hoyISO: hoy() });
   const total = totalGastos(delMes);
   const oculto = montosOcultos('gast');

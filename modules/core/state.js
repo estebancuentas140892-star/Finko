@@ -770,6 +770,8 @@ export function createInitialState() {
        */
       cosasDejadas: {},
       gruposVistos: false,
+      /** Los cuadros de Día a día que ya dijeron para qué sirven (ADR 317 D4). Sin bump de schema: ausente es ninguno. */
+      cuadrosVistos: [],
       /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de

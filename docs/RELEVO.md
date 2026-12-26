@@ -52,8 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Día a día en dos cuadros (cuenta de Linay)
-- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md): dibujado y revisado, por aprobar. Va antes de Deudas. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
-- Ya en la app: las 2 primeras de `frases-que-confunden.md`.
+- Publicado, por probar. Lo que sigue: [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), al final. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md). Sin programar: espera el PR 150.
