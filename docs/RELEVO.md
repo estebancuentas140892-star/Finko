@@ -50,9 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona:** Fijos. Los bancos, con Mercado Pago, sin subir.
-- **Siguiente paso:** todas las pruebas de Fijos y publicarlo; después, los bancos.
+- **Rama:** `claude/project-thread-lug3ai`, PR 150, ADR 312 y 315. 2026-12-25, 10:10 p. m.
+- **Ya funciona:** los dos, juntos en la v1091.
+- **Siguiente paso:** terminar las pruebas del navegador y publicar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

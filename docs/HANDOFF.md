@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: Fijos con el estilo nuevo (FIJ.4). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: los bancos para escoger (BAN.1), con Fijos (FIJ.4). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8974/8974 (2026-12-26) |
+| Tests unitarios + integración | 8986/8986 (2026-12-26) |
 | Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1091). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los bancos para escoger - 2026-12-26**
+Los cinco más usados y "8 más", con Mercado Pago y PayPal, y sin Scotiabank Colpatria ([ADR 315](DECISIONS/315-los-bancos-para-escoger.md)). SW v1091.
 
 **Fijos con el estilo nuevo - 2026-12-26**
 Lo que toca, en una tarjeta con su franja, y al crear un pago se escoge su logo en vez de escribir ([ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md)). SW v1091.
@@ -40,9 +43,6 @@ Las categorías en una figura, la semana en una tarjeta y corregir también se d
 
 **Los logos, parejos y con brillo - 2026-12-25**
 Los 53 ocupan lo mismo, con luz y sombra del color de su marca ([ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md)). SW v1089.
-
-**Fluida en un celular limitado - 2026-12-25**
-Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con poca memoria ([ADR 313](DECISIONS/313-completo-y-sencillo.md)). SW v1088.
 
 ---
 
