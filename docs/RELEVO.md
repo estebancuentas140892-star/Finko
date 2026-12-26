@@ -30,14 +30,13 @@
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
 3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si la otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia el nombre ahí.
-4. Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
+4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
-6. **"Cambios"** es del usuario, en cada página: se lee, no se borra y va en todo pedido ([cómo](relevo/cambios-en-el-lienzo.md)).
 
 ### Al terminar o hacer una pausa
 
 - **Terminado:** se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
-- **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y cómo seguir el de la otra: [METODO](METODO.md), sección 8.
+- **A medias:** se sube todo a la rama y el bloque queda al día. Lo que no está en GitHub no existe para la otra cuenta. Cómo guardar un avance y cómo seguir el de la otra: [METODO](METODO.md), sección 8.
 - **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
 
 ### Qué no va acá

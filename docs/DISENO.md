@@ -102,7 +102,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 ## 7. Pedirle algo a Claude Design
 
-Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Lleva:
+El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RELEVO.md), secciones 1 y 3. Lleva, en este orden:
 
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
@@ -111,16 +111,15 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 5. Cómo revisar (sección 6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-**El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
+**El lienzo se ordena como la app** (regla del usuario). Cada "ventana" es **una sola página**, sin 2.1:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
-- **Adentro, cinco filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (en claro); Para tocar.
+- **Adentro, cinco filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (en claro); Para tocar. Cada teléfono sale una vez.
 - **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
 - **Una sola imagen vigente** de cada pantalla, también en `capturas/`.
 - **"Hoy"** es la app, con los datos del lienzo. Se borra al publicar.
 - **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono, sin crear otro. "Sigue" la aprueba con su lista de cambios.
-- **Nada se repite:** cada dato vive en una ventana. Inicio lleva allá.
-- **"Cambios"** es del usuario: no se borra ([cómo](relevo/cambios-en-el-lienzo.md)).
+- **Nada se repite:** cada dato vive en una ventana, e Inicio lleva allá.
 
 ---
 
