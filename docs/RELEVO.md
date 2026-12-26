@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-25.
 
 ---
 
@@ -32,7 +32,7 @@
 3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si la otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia el nombre ahí.
 4. Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
-6. **"Cambios"** es la nota del usuario en cada página: se lee, no se borra y va en todo pedido ([cómo](relevo/cambios-en-el-lienzo.md)).
+6. **"Cambios"** es del usuario, en cada página: se lee, no se borra y va en todo pedido ([cómo](relevo/cambios-en-el-lienzo.md)).
 
 ### Al terminar o hacer una pausa
 

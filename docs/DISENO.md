@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos, las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-26. Comparado con "Contexto": 2026-12-24.
+> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
 
 ---
 
@@ -119,8 +119,8 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 - **Una sola imagen vigente** de cada pantalla, también en `capturas/`.
 - **"Hoy"** es la app, con los datos del lienzo. Se borra al publicar.
 - **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono, sin crear otro. "Sigue" la aprueba con su lista de cambios.
-- **Nada se repite:** cada dato vive en una ventana, e Inicio lleva allá.
-- **"Cambios"** es la nota del usuario: no se borra ([cómo](relevo/cambios-en-el-lienzo.md)).
+- **Nada se repite:** cada dato vive en una ventana. Inicio lleva allá.
+- **"Cambios"** es del usuario: no se borra ([cómo](relevo/cambios-en-el-lienzo.md)).
 
 ---
 
