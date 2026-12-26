@@ -25,21 +25,23 @@
 - **Brillo:** un degradado a 135 grados, de claro a oscuro, con una franja más clara en el 58 %.
 - **En claro,** sale del color de la tabla. **En oscuro,** el mismo tono más claro (claridad de 0,82 a 0,6 en `oklch`), para que se lea.
 - El color va solo en el ícono y en su barra. El fondo de "En qué se va" queda neutro.
-- **Se descartaron:** el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).
+- **En una lista, las puntas cambian según su lugar** (escogido el 2026-12-26): el primero, los del medio y el último, con las medidas de `styles/aspecto.css` (sección 1b). El dibujo no se voltea: solo se redondean sus esquinas. En "En qué se va" también.
+- **Se descartaron:** que cada ícono conserve siempre su propia silueta; el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).
 
 ## Cómo dibujarlos
 
-- Mesa de 428 por 428. La figura llega hasta el borde, sin el marco blanco.
+- Mesa de 428 por 428. La figura llega hasta el borde, sin el marco blanco y **con las cuatro esquinas rectas:** la app las redondea según el lugar.
+- **Nada importante en las esquinas:** la curva más grande se come unos 45 en diagonal, y empieza a 150 de la esquina sobre cada borde.
 - **Líneas de 20 o más;** en los cuatro de la barra, de 33 o más. Más delgadas, se cierran en el teléfono.
 - Sin letras, brillos ni degradados. Lo importante, lejos de la esquina de abajo a la derecha: ahí va el logo del banco.
 
 | Dibujo | Ajuste |
 |---|---|
-| Pizza | Separar más el pedazo, menos puntos, sin hilos de queso |
+| Pizza | La masa hasta las esquinas. Separar más el pedazo, menos puntos, sin hilos de queso |
 | Claqueta | Abrirla un poco más, sin la cinta de atrás |
 | Mercado | Sin destellos, la fruta más grande |
 | Casa | La mitad de las tejas |
-| Carro | Sin limpiaparabrisas ni espejo |
+| Carro | Sin limpiaparabrisas ni espejo. Las luces de abajo, más arriba y al centro |
 | Moto | Es un casco: que se note más la visera y que las rejillas de la quijada suban, porque el logo del banco las tapa |
 | Birrete | Que la borla no toque el borde |
 | Café y salud | Subir el grano y la cruz |
@@ -70,7 +72,7 @@
 |---|---|---|
 | [ADR 023](../DECISIONS/023-lenguaje-de-iconografia-propio.md) | Íconos de línea con un punto | Figuras llenas |
 | [ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md) | Descartó un color por categoría | Cinco familias, solo en el ícono y su barra |
-| [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | El cuadro del ícono cambia sus puntas según su lugar en la lista | Manda la silueta del dibujo |
+| [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | Las puntas cambian en el cuadro de color, nunca en el dibujo (D2) | Sin cuadro, las puntas cambian en el dibujo mismo. Las medidas quedan igual |
 | [ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md), D3 | Íconos en línea; descartó el relleno y una luz fuerte | Llenos, con una luz fija y suave |
 
 - **Al programarlo:** las categorías salen también en Inicio, el +, Fijos, Límites, Movimientos y Análisis. Van todas juntas, para no mezclar dos estilos, y después de unir el PR 150, que toca esas listas.
