@@ -1,6 +1,6 @@
 # ADR 314 - Arriba en Inicio: en grande, lo que puedes gastar
 
-**Estado:** Aceptada. El usuario aprobó el 2026-12-25 el cambio de lugar y dio las ideas de las frases; las frases finales las revisa él antes de publicar.
+**Estado:** Aceptada. El usuario aprobó el 2026-12-25 el cambio de lugar y las frases finales, después de verlas en la app en seis casos.
 **Fecha:** 2026-12-25
 **Autores:** Esteban (lo notó y dio las ideas de las frases). Claude Opus 5.6 (bocetos e implementación).
 **Relación:** en el teléfono **sustituye** qué va en grande (D1) y la casilla dorada (D2) del [308](308-el-total-y-lo-que-puedes-gastar.md); **conserva** su figura (D3), sus colores (D4), la cuenta del dinero ([270](270-inicio-por-niveles-en-el-telefono.md) D1, [302](302-lo-que-falta-cuenta-lo-que-llega-antes.md)) y las opciones y el plan (270 D8). El computador y el perfil niño no cambian.
