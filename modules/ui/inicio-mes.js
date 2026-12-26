@@ -57,7 +57,7 @@ export function htmlPortada(dinero, { oculto, principiante = false, vencido = fa
       const con = conQueAlcanza(dinero);
       return _dice(`${sinTocar ? 'Sin tu fondo, lo' : 'Lo'} necesitas todo para tus pagos ${hasta}.`, dinero.queda < 0 && `Te alcanza ${con.startsWith('tu ingreso') ? `cuando llegue ${_elDia(con)}` : `con ${con}`}.`);
     }
-    case 'anota': return _anota('Anota tus pagos', { action: 'mano-abrir', tipo: 'fijos' });
+    case 'anota': return _anota('Anota tus pagos', { action: 'comp-elegir-tipo-nuevo-ir', tipo: 'fijo' });
     case 'fecha': {
       const [{ id, deuda }] = dinero.sinDia;
       const cuales = dinero.sinDia.every(p => p.deuda) ? 'cuota' : 'pago';

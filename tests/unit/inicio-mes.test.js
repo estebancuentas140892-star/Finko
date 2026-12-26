@@ -335,7 +335,7 @@ describe('lo que va debajo de la cifra en la portada (ADR 314)', () => {
 
   it('si falta anotar algo, la frase entera lleva a hacerlo', () => {
     const tocar = d => [boton(portada(d)), { ...portada(d).querySelector('button').dataset }];
-    expect(tocar(dinero())).toEqual(['Anota tus pagos y te decimos cuánto de esto puedes gastar.', { action: 'mano-abrir', tipo: 'fijos' }]);
+    expect(tocar(dinero())).toEqual(['Anota tus pagos y te decimos cuánto de esto puedes gastar.', { action: 'comp-elegir-tipo-nuevo-ir', tipo: 'fijo' }]);
     expect(tocar(dinero({ compromisos: [deuda('Carro'), deuda('Moto')] }))).toEqual(['Pon la fecha de tus cuotas y te decimos cuánto de esto puedes gastar.', { action: 'deuda-dato', id: 'Carro', hoja: 'dia' }]);
     expect(tocar(dinero({ compromisos: [fijo('Luz', 0, 80_000)] }))).toEqual(['Pon la fecha de tu pago y te decimos cuánto de esto puedes gastar.', { action: 'fijo-dato', id: 'Luz', hoja: 'cuando' }]);
   });

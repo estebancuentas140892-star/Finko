@@ -74,8 +74,8 @@ test.describe('teléfono', () => {
     // La casilla repetiría la misma cifra.
     await expect(page.locator('#saldo-partes .ini-parte--total')).toHaveCount(0);
     await page.getByRole('button', { name: 'Anota tus pagos y te decimos cuánto de esto puedes gastar.' }).click();
-    await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
-    await expect(page.locator('#mano-titulo')).toHaveText('Un pago fijo');
+    await expect(page.locator('#modal-anotar[data-open]')).toBeVisible();
+    await expect(page.locator('#modal-anotar h2').first()).toHaveText('Un pago fijo');
   });
 
   test('Principiante: así va tu mes, con consejos, el completo a un toque y de vuelta', async ({ page }) => {

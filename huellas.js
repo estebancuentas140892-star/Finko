@@ -205,7 +205,7 @@ self.HUELLAS = {
   './modules/ui/semana.js': 'e3aab1e42260',
   './modules/ui/inicio-avanzado.js': 'c8367173f485',
   './modules/ui/inicio-cuidado.js': '563df5cc169b',
-  './modules/ui/inicio-mes.js': '473d4522e43d',
+  './modules/ui/inicio-mes.js': 'f74c78452295',
   './modules/ui/inicio-grupos.js': '8ed2de4765e9',
   './modules/ui/inicio-plan.js': 'f205cfef1bf7',
   './modules/ui/por-resolver.js': '2b6c84b658ac',
