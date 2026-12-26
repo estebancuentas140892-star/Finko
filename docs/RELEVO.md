@@ -40,7 +40,7 @@
 
 ### Qué no va acá
 
-El repositorio es **público**. Nada de correos, claves, cifras reales de nadie, chats pegados ni enlaces que traigan `sk=`.
+El repositorio es **público**. Nada de correos, claves, cifras reales de nadie, chats pegados ni enlaces con `sk=`.
 
 ---
 

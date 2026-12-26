@@ -11,7 +11,7 @@
 
 | Sobre... | Manda | Por qué |
 |---|---|---|
-| las reglas de diseño | **este archivo** | lo leen las dos cuentas. La página "Contexto" del lienzo es su copia |
+| las reglas de diseño | **este archivo** | lo leen las dos cuentas. "Contexto", en el lienzo, es su copia |
 | una pantalla que ya está en la app | **la app y su ADR** | es lo que la gente usa. El lienzo se corrige |
 | una pantalla aprobada que falta programar | **el lienzo** | es lo último que el usuario aprobó |
 | un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | tienen pruebas de contraste |
@@ -58,7 +58,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 |---|---|
 | **Inicio** | Alertar de lo importante y llevar a donde se resuelve |
 | **Cada sección y apartado** | Guardar su historial. Ahí se paga, se abona, se aporta, se cobra y se corrige |
-| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
+| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en su sección |
 
 - **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay y dónde ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
