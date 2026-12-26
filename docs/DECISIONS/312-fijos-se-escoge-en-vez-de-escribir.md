@@ -61,7 +61,6 @@ Cerrada no puede. Sale "Finko te lo recuerda antes" y "te avisa": queda "Lo ver�
 | Hoja de calendario roja solo en los vencidos | también la franja, y en "Esta semana" | los botones y la franja se aprobaron después |
 | Botones en verde | en el color de Fijos | [309](309-inicio-por-grupos.md) D8 |
 | Nombre de la empresa en un renglón | puede tomar dos si es largo | con la letra al 130 % en 320 px no cabe |
-| La barra de abajo desaparece con una hoja abierta | se queda | igual que en las demás ventanas |
 | "¿A cuáles corresponde?" sin casilla | con casilla | la persona ve qué queda marcado |
 | "Cambiar" dentro del título de la factura | un enlace debajo de la lista | con tres servicios el título se partía |
 

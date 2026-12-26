@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" abre con el + de Inicio.
-- **Verificado contra**: BAN.1 (2026-12-26, SW v1092).
+- **Verificado contra**: BAN.1 (2026-12-26, SW v1091).
 
 **Dónde vive**
 

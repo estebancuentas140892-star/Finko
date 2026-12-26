@@ -129,7 +129,7 @@ self.HUELLAS = {
   './modules/ui/pasar-a-fijos.js': 'd4dbdbffcdbe',
   './modules/infra/suele-ser-fijo.js': 'cd88987bb905',
   './modules/ui/recibo-fijo.js': '38aabbfc74d6',
-  './modules/ui/fijo-vista.js': 'f0e85b774513',
+  './modules/ui/fijo-vista.js': '53e93cb4c4af',
   './modules/ui/recibo-deuda.js': '68278e4d5eb7',
   './modules/ui/recibo-limite.js': '52b315d9392f',
   './modules/ui/deuda-vista.js': '557f628c7168',

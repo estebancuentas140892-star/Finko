@@ -1,6 +1,6 @@
 # ADR 315 - Los bancos para escoger: los más usados primero, con Mercado Pago y PayPal
 
-**Estado:** Aceptada y aplicada (2026-12-26, SW v1092).
+**Estado:** Aceptada y aplicada (2026-12-26, SW v1091).
 **Fecha:** 2026-12-26
 **Autores:** el usuario (aprobó los grupos con los más usados primero, Mercado Pago, PayPal y que Scotiabank Colpatria salga de las opciones, el 2026-12-25) y Claude Opus 5.6.
 **Relación:** en el teléfono, **lleva** a los bancos los grupos del [312](312-fijos-se-escoge-en-vez-de-escribir.md) D4. **Cambia** el orden y los lugares del [304](304-la-portada-de-inicio-verde-noche.md) y el [271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md), la lista de "La semana, en una tarjeta" del [310](310-dia-a-dia-con-el-estilo-nuevo.md) D3 y quita la barra de abajo del detalle de un pago fijo, que venía del [293](293-el-mas-pregunta-lo-de-la-seccion.md). La lista de bancos es una sola: también cambia en el computador.
