@@ -51,8 +51,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago y PayPal.
-- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo. Después, los bancos.
+- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
+- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
