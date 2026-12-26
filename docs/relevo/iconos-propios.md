@@ -58,19 +58,37 @@
 | Birrete | Que la borla no toque el borde |
 | Café y salud | Subir el grano y la cruz |
 
-## Carro y Moto, cada uno por su lado
+## Moto y Carro, cada uno por su lado
 
-**Decidido (2026-12-26):** la moto no se quita, porque es muy distinta al carro. Hoy la app las junta en "Carro o moto".
+**Decidido por el usuario (2026-12-26):** se separan. Mucha gente de pocos recursos anda en moto, y la siente más suya con su propia categoría que en "Carro o moto". El cómo lo dejó en manos de Claude, con lo más fácil de entender.
 
-**Propuesta, por aprobar:**
+**Cómo queda:**
 
-- **Dos categorías,** Carro y Moto, juntas en Transporte y siempre a la vista. No se pregunta antes qué tiene la persona: al escoger, lo dice.
-- **Los mismos detalles en las dos:** gasolina, parqueadero, peajes, lavado, taller, SOAT y tecnomecánica.
-- **Voz, foto y mensaje del banco:** si dice "la moto", va a Moto. Si solo ha usado una de las dos, va a esa. Si usa las dos, o todavía ninguna, Finko deja escoger entre Carro y Moto y no adivina.
-- **Lo ya anotado en "Carro o moto":** una sola pregunta, "¿De qué son estos gastos?", con Carro, Moto o De los dos. Con una, pasan los gastos y su límite. Con las dos, lo anterior y su límite quedan como están, y el límite sigue contando Carro y Moto hasta que la persona lo separe.
-- **No cambia:** "Vehículo" en Deudas y Metas, ni "Parqueadero" en Fijos.
-- **Se descartó** esconder la que no se usa: quien compra una moto no la encontraría.
-- **Al programarlo:** subir la versión de los datos, un ADR nuevo que cambie el [185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) (D3), y revisar que Análisis y Límites sumen igual. Se toca `constants.js`, `storage.js` y `documentos/` (`dictado.js`, `mensajes.js`, `logic.js`).
+1. **Dos categorías en Transporte,** siempre a la vista y en este orden: Bus, taxi y apps; Moto; Carro. Moto va primero porque en Colombia hay más motos que carros. No se pregunta antes qué tiene la persona: al escoger, lo dice.
+2. **Los detalles:**
+
+| Detalle | Moto | Carro |
+|---|---|---|
+| Gasolina, Taller y repuestos, SOAT y tecnomecánica, Parqueadero, Lavado | sí | sí |
+| Casco y equipo (casco, impermeable, guantes) | sí, nuevo | no |
+| Peajes | no: las motos no pagan peaje | sí |
+
+3. **Voz, foto y mensaje del banco:**
+   - "La moto", "casco" o "impermeable de la moto" van a Moto. "El carro" o "peaje", a Carro.
+   - "Gasolina" a secas va a la que la persona ya usa.
+   - Si usa las dos, o todavía ninguna, Finko deja escoger entre Moto y Carro y no adivina.
+   - "Mototaxi" sigue en Bus, taxi y apps.
+4. **Lo ya anotado en "Carro o moto":** una sola pregunta, "¿De qué son estos gastos?", con Moto, Carro o De los dos.
+   - Con una, pasan los gastos y su límite. Un peaje que pase a Moto conserva su nombre y su valor, sin ese detalle.
+   - Con las dos, lo anterior y su límite quedan como están, y el límite sigue contando Moto y Carro hasta que la persona lo separe.
+   - Mientras no conteste, nada cambia ni se pierde.
+5. **No cambia:** "Vehículo" en Deudas y Metas, ni "Parqueadero" en Fijos.
+
+**Se descartó** esconder la que no se usa: quien compra una moto no la encontraría.
+
+**Cuándo:** junto con los íconos, después de Día a día y de unir el PR 150, que toca esas mismas listas. Así cada una estrena su dibujo y los gastos se acomodan una sola vez.
+
+**Al programarlo:** subir la versión de los datos, un ADR nuevo que cambie el [185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) (D3), y revisar que Análisis y Límites sumen igual. Se toca `constants.js`, `storage.js` y `documentos/` (`dictado.js`, `mensajes.js`, `logic.js`). Confirmar otra vez lo de los peajes.
 
 ## Lo que falta
 
