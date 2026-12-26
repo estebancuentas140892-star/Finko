@@ -23,7 +23,7 @@
 | Los botones | `_boton()` en `inicio-grupos.js`, `.res-boton` | tokens `--fk-tono-*`; `hace` dice qué ícono lleva el lleno |
 | De dónde salen los datos | `modules/ui/atencion-hoy.js` | `_deAhora()` junta los datos y `renderAtencionHoy()` pinta |
 | "Calendario": al final de Pendientes o cuando no queda nada | `modules/ui/inicio-mes.js` | `htmlCalendario()` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D4) |
-| "Puedes gastar", "Te faltan" y el plan | `modules/ui/inicio-mes.js` (`htmlCasilla()`, `htmlPlan()`) | van en la portada, en `#panel-falta`: no son de la lista (301 D3, 308 D2) |
+| Lo que va debajo de "Puedes gastar" o "Te faltan", y el plan | `modules/ui/inicio-mes.js` (`htmlPortada()`, `htmlPlan()`) | van en la portada, en `#panel-falta`: no son de la lista ([314](../DECISIONS/314-puedes-gastar-en-grande.md)) |
 | "Usaste $X de tu fondo" | `modules/ui/inicio-mes.js` (`cosaDelFondoUsado()`) | sale si las cuentas tienen menos que el fondo marcado |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó | `config.cosasDejadas` | `{ clave: día }`: lo pendiente, hasta mañana; un consejo, una semana |

@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: FIJ.4 (2026-12-26, SW v1090).
+- **Verificado contra**: FIJ.4 (2026-12-26, SW v1091).
 
 **Dónde vive**
 

@@ -14,13 +14,22 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(gastos): FIJ.4, Fijos con el estilo nuevo · 2026-12-26
 
-SW v1090. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).
+SW v1091. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).
 
 - Lo vencido y lo de esta semana van en la tarjeta de Inicio, con su franja y el valor en grande. Lo demás, en casillas juntas.
 - Al crear un pago se escoge el logo en vez de escribir. Salen los cinco más usados y "5 más"; los grupos menos comunes van recogidos.
 - "DireCtV" queda "DirecTV" con su logo, y "Netlfix" pregunta "¿Es Netflix?".
 - La foto de una factura espera con su pago hasta que se paga.
 - Ya no promete avisos: "Lo verás en Inicio unos días antes".
+
+### feat(inicio): ASP.9, en grande lo que puedes gastar · 2026-12-25
+
+SW v1090. [ADR 314](DECISIONS/314-puedes-gastar-en-grande.md), ficha [inicio](contexto/inicio.md). Solo el teléfono.
+
+- En grande va "Puedes gastar" o "Te faltan", en los tres niveles; debajo, "En total tienes" y dónde está.
+- Cada frase dice de dónde sale el número y qué hacer. Ninguna da a entender que Finko pagó o descontó algo.
+- Si no alcanza y hay un fondo que se puede usar, lo aconseja y dice cuánto cubre. "Ver opciones" da el mismo consejo.
+- Sin pagos anotados, o sin su fecha, va el total y un toque para anotarlos.
 
 ### style(aspecto): ASP.8, los logos parejos y con brillo · 2026-12-25
 

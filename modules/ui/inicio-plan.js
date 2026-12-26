@@ -29,8 +29,9 @@ function _situacion() {
   const hoyISO = hoy();
   const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], ingresos: S.ingresos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [], hoyISO };
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
-  const pago = dinero?.minimo < 0 ? pagoQueNoAlcanza(pagosDeInicio(datos), dinero.libre, ingresosPorLlegar({ ...datos, dias: dinero.dias - 1 })) : null;
-  return { dinero, pago, hoyISO };
+  const pagos = pagosDeInicio(datos);
+  const pago = dinero?.minimo < 0 ? pagoQueNoAlcanza(pagos, dinero.libre, ingresosPorLlegar({ ...datos, dias: dinero.dias - 1 })) : null;
+  return { dinero, pago, vencido: pagos.ahora.some(p => p.dias < 0), hoyISO };
 }
 
 /** El plan guardado, dicho con palabras; null si no hay o ya no sirve. */
@@ -86,8 +87,8 @@ export function htmlHastaCuando(hasta, hoyISO) {
     </form>`;
 }
 
-export function htmlOpciones({ dinero, pago, hoyISO }, elegida = '') {
-  const opciones = opcionesParaPagar({ dinero, pago, hoyISO });
+export function htmlOpciones({ dinero, pago, vencido, hoyISO }, elegida = '') {
+  const opciones = opcionesParaPagar({ dinero, pago, vencido, hoyISO });
   const sePuede = opciones.filter(o => o.id !== 'no');
   const marcada = sePuede.some(o => o.id === elegida) ? elegida : sePuede[0].id;
   const filas = opciones.map((o) => {
@@ -102,7 +103,7 @@ export function htmlOpciones({ dinero, pago, hoyISO }, elegida = '') {
     ? '<p class="ini-hoja__nota">El fondo es para cuando algo no alcanza. Tú decides si es el momento.</p>' : '';
   return `
     <form id="form-inicio-plan" novalidate>
-      ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', con lo que te llega antes' : ''}`)}
+      ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', contando lo que te llega antes' : ''}`)}
       <div class="ini-hoja__cuerpo"><div class="ini-opciones juntas casillas" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}</div>${nota}</div>
       <div class="ini-hoja__pie">
         <button type="submit" class="ini-boton ini-boton--dinero">Guardar mi plan</button>

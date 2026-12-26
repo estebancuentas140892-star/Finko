@@ -89,19 +89,19 @@ describe('las opciones', () => {
   });
   it('dicen cómo queda el fondo y hasta cuándo ir al banco', () => {
     const [mano] = opcionesParaPagar({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY });
-    expect(mano.texto).toBe('Lo tienes a la mano. Pasa de $2.400.000 a $1.547.500 y luego lo repones.');
+    expect(mano.texto).toBe('Lo tienes a la mano para no atrasarte. Te quedarían $1.547.500 y después vuelves a ahorrarlo.');
     const [banco] = opcionesParaPagar({ dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY });
-    expect(banco.texto).toBe('Ve al banco a más tardar el jueves 24. El viernes es festivo. Quedaría en $1.547.500.');
+    expect(banco.texto).toBe('Ve al banco a más tardar el jueves 24. El viernes es festivo. Te quedarían $1.547.500 y después vuelves a ahorrarlo.');
   });
   it('si Finko ya espera un ingreso, lo que falta lo cuenta y se habla de otro (ADR 302)', () => {
     const sueldo = { id: 'i1', descripcion: 'Sueldo', monto: 300000, frecuencia: 'Mensual', diaPago: 24, activo: true };
     const con = dineroDeInicio({ disponible: 3307500, ahorro: fondo({ acceso: 'mano' }), compromisos: COMPROMISOS, gastos: [], ingresos: [sueldo], hoyISO: HOY });
     const o = opcionesParaPagar({ dinero: con, pago, hoyISO: HOY });
-    expect(o[0].texto).toBe('Lo tienes a la mano. Pasa de $2.400.000 a $1.847.500 y luego lo repones.');
-    expect(o[1]).toMatchObject({ titulo: 'Esperar otro ingreso', texto: 'Si llega antes del pago, no tocas el fondo. Te lo recordamos aquí el viernes 25.' });
+    expect(o[0].texto).toBe('Lo tienes a la mano para no atrasarte. Te quedarían $1.847.500 y después vuelves a ahorrarlo.');
+    expect(o[1]).toMatchObject({ titulo: 'Esperar otro ingreso', texto: 'Si llega antes del pago, no tocas el fondo. Lo verás aquí el viernes 25.' });
     const html = htmlOpciones({ dinero: con, pago, hoyISO: HOY });
     expect(html).toContain('Te faltan $552.500');
-    expect(html).toContain('Para tus pagos hasta el 31, con lo que te llega antes');
+    expect(html).toContain('Para tus pagos hasta el 31, contando lo que te llega antes');
   });
   it('escapa el nombre del pago', () => {
     const html = htmlOpciones({ dinero: dinero({ acceso: 'fecha' }), pago: { ...pago, descripcion: '<img src=x>' }, hoyISO: HOY });
@@ -126,8 +126,8 @@ describe('el plan', () => {
     expect(planVigente(p, dinero(), '2026-12-25')).toBeNull();
   });
   it('se dice en una pieza', () => {
-    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: usar el fondo', texto: 'Cubres $852.500 y luego lo repones.' });
-    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: sacar $852.500 del fondo', texto: 'Ve al banco a más tardar el jueves 24. El viernes es festivo.' });
+    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: usar tu fondo', texto: 'Después vuelves a ahorrarlo' });
+    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: sacar $852.500 de tu fondo', texto: 'Ve al banco a más tardar el jueves 24. El viernes es festivo.' });
   });
 });
 
@@ -152,7 +152,7 @@ describe('la hoja', () => {
     expect(hoja().textContent).toContain('¿Puedes usar tu fondo?');
     despachar('inicio-fondo-responder', { acceso: 'banco' });
     expect(S.ahorro.fondoEmergencia.acceso).toBe('banco');
-    expect(hoja().textContent).toContain('Sacar una parte del fondo');
+    expect(hoja().textContent).toContain('Sacar una parte de tu fondo');
     enviar('form-inicio-plan');
     expect(S.config.planPagos).toEqual({ tipo: 'fondo', mes: '2026-12', hasta: null });
     expect(planDeInicio().titulo).toContain('$852.500');

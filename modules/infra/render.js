@@ -22,7 +22,7 @@ import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
 import { montosOcultos } from './privacidad.js';
 import { ve } from './nivel.js';
 import { icon } from './icons.js';
-import { conQueAlcanza, cualesPagos, dineroDeInicio } from './inicio.js';
+import { cifraDeInicio, conQueAlcanza, cualesPagos, dineroDeInicio, portadaDeInicio } from './inicio.js';
 import { fechaDelFondo } from './plan-pagos.js';
 import { seccionDelHash } from './router.js';
 
@@ -145,7 +145,7 @@ export function vaciarRendersProgramados() {
 
 /**
  * En escritorio, la línea de Principiante debajo de la cifra (ADR 230 D15). En
- * el teléfono lo dice la casilla dorada (`ui/inicio-mes.js`).
+ * el teléfono va en la cifra grande (ADR 314).
  *
  * @param {ReturnType<typeof dineroDeInicio>} dinero null si no hay nada que decir.
  * @param {boolean} oculto
@@ -187,8 +187,8 @@ function _rotuloDeBancos(cuentas) {
 const _logosDeBancos = lugares => fichasCuentas(lugares.map(l => l.cuentas[0]), lugares.length > FICHAS_MAX ? FICHAS_MAX - 1 : FICHAS_MAX);
 
 /**
- * Dónde está tu dinero, en el teléfono (ADR 308 D3): una sola figura que suma
- * el total. Con bancos y efectivo, una ficha para cada lado; con dos bancos,
+ * Dónde está tu dinero, en el teléfono (ADR 308 D3): el total y, debajo, sus
+ * partes en una sola figura. Con bancos y efectivo, una ficha para cada lado; con dos bancos,
  * una para cada uno; si todo está en un lugar, o en tres bancos o más, un
  * renglón que lo dice. Debajo, lo que de ahí es del fondo.
  *
@@ -209,7 +209,15 @@ function _partesDeTuDinero({ bancos, efectivo }, dinero, oculto) {
     ? [[_rotuloDeBancos(bancos.cuentas), _logosDeBancos(lugares), bancos.total], ['Efectivo', bancoAvatar('Efectivo'), efectivo.total]]
     : lugares.length === 2 ? lugares.map(l => [l.nombre, _logosDeBancos([l]), l.total]) : [];
   const largas = lados.some(([rotulo, , monto]) => _PALABRA_LARGA.test(rotulo) || (!oculto && f(monto).length >= _MONTO_LARGO)) ? ' ini-partes--largas' : '';
-  return `<div class="ini-partes ${lados.length ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.length ? lados.map(lado).join('') : _todoEn(lugares)}${_delFondo(dinero, cifra)}</div>`;
+  return `${_enTotal(dinero, cifra)}<div class="ini-partes ${lados.length ? 'juntas-en-dos' : 'juntas'}${largas}">${lados.length ? lados.map(lado).join('') : _todoEn(lugares)}${_delFondo(dinero, cifra)}</div>`;
+}
+
+/** El total, encima de donde está (ADR 314). Si es la misma cifra grande, no se repite. */
+function _enTotal(dinero, cifra) {
+  const que = portadaDeInicio(dinero);
+  if (!['gastar', 'falta'].includes(que) || (que === 'gastar' && dinero.queda === dinero.total)) return '';
+  const sub = dinero.guardado > 0 ? 'Incluye lo de tu fondo' : que === 'gastar' ? 'Sin descontar tus pagos' : '';
+  return `<a class="ini-parte ini-parte--fondo ini-parte--total" href="#tesoreria"><span>En total tienes${sub && `<small>${sub}</small>`}</span>${cifra(dinero.total)}</a>`;
 }
 
 /** Todo el dinero en un lugar: se dice cuál, sin repetir el total. */
@@ -225,8 +233,10 @@ function _todoEn(lugares) {
  * Lo que de ese dinero es del fondo. El que no se puede usar hoy lo dice, y al
  * tocarlo se cambia la respuesta (ADR 270 D9).
  */
-function _delFondo({ guardado, aLaMano, acceso, accesoHasta }, cifra) {
-  if (guardado <= 0) return '';
+function _delFondo(dinero, cifra) {
+  const { guardado, aLaMano, acceso, accesoHasta } = dinero;
+  // Si todo es del fondo ya se dijo arriba, con la misma cifra (ADR 314).
+  if (guardado <= 0 || (aLaMano && portadaDeInicio(dinero) === 'fondo')) return '';
   if (aLaMano) return `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span>${cifra(guardado)}</a>`;
   const detalle = acceso === 'banco' ? 'Hay que ir al banco para sacarlo' : accesoHasta ? `En un CDT hasta el ${fechaDelFondo(accesoHasta)}` : 'Todavía no se puede usar';
   return `<button type="button" class="ini-parte ini-parte--fondo" data-action="inicio-fondo-acceso" aria-haspopup="dialog">
@@ -264,13 +274,16 @@ export function updSaldo() {
     ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(),
   });
 
+  // ADR 314: en el teléfono va en grande lo que se puede gastar o lo que falta.
+  const { rotulo, monto: enGrande } = enTelefono && dinero ? cifraDeInicio(dinero) : { rotulo: 'Tu dinero disponible', monto: totalCuentas };
+
   const elSaldo = document.getElementById('saldo-total');
   if (elSaldo) {
     // INI.2a (ADR 152 D1): el "$" va volado en su propio span y la cifra en
     // otro. El texto del párrafo sigue siendo el monto entero ("$3.894.400").
     const { signo, cifra } = _partesSaldo(elSaldo);
-    signo.textContent = totalCuentas < 0 && !oculto && !sinCuentas ? '-$' : '$';
-    elSaldo.classList.toggle('hero-inicio__valor--largo', !oculto && _sinSigno(totalCuentas).length > 11);
+    signo.textContent = enGrande < 0 && !oculto && !sinCuentas ? '-$' : '$';
+    elSaldo.classList.toggle('hero-inicio__valor--largo', !oculto && _sinSigno(enGrande).length > 11);
     delete cifra.dataset.cabeFinal;
     if (sinCuentas) {
       stopCount(cifra);
@@ -284,17 +297,17 @@ export function updSaldo() {
       const onDash = (location.hash.slice(1) || 'dash') === 'dash';
       // TEL.1b (ADR 199 D9): la cifra se mide con su valor final, no con
       // el del conteo: así no cambia de tamaño a mitad de camino.
-      cifra.dataset.cabeFinal = _sinSigno(totalCuentas);
-      cifra.textContent = _sinSigno(totalCuentas);
+      cifra.dataset.cabeFinal = _sinSigno(enGrande);
+      cifra.textContent = _sinSigno(enGrande);
       ajustarCifra(elSaldo);
       // countUp respeta prefers-reduced-motion por su cuenta.
-      if (onDash && _prevSaldo !== totalCuentas) {
-        countUp(cifra, totalCuentas, { from: _prevSaldo ?? 0, formato: _sinSigno });
+      if (onDash && _prevSaldo !== enGrande) {
+        countUp(cifra, enGrande, { from: _prevSaldo ?? 0, formato: _sinSigno });
       } else {
-        cifra.textContent = _sinSigno(totalCuentas);
+        cifra.textContent = _sinSigno(enGrande);
       }
     }
-    _prevSaldo = totalCuentas;
+    _prevSaldo = enGrande;
     // ADR 126 D2: los seis puntos no se leen; el lector oye "Oculto" en su
     // línea propia, así el texto del monto sigue siendo la máscara.
     const enmascarado = oculto && !sinCuentas;
@@ -314,8 +327,7 @@ export function updSaldo() {
 
   _pintarLibre(dinero, oculto);
   _pintarDonde(dinero, oculto);
-  // ADR 308 D1: en el teléfono, el total en los tres niveles.
-  if (label) label.textContent = enTelefono ? 'Tienes en total' : 'Tu dinero disponible';
+  if (label) label.textContent = rotulo;
 
   if (guia)  guia.hidden  = !sinCuentas;
   if (desc)  desc.hidden  =  sinCuentas;
