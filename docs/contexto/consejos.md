@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.14 (2026-12-25, SW v1087).
+- **Verificado contra**: las dos frases de guardar (2026-12-26, SW v1091).
 
 **Dónde vive**
 
@@ -36,6 +36,7 @@
 
 **Cambios realizados**
 
+- 2026-12-26: "Al descontar tus pagos hasta el 31" y "En Finko cuentan como tu fondo".
 - 2026-12-25 INI.14 ([ADR 309](../DECISIONS/309-inicio-por-grupos.md)): va en el grupo Consejos; sin consejo no sale nada y Deshacer está en el aviso.
 - 2026-12-24 ASP.2 (ADR 301): un dato por línea y el mismo texto en los tres niveles.
 - 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes; lo que sobra, no.

@@ -277,7 +277,7 @@ function _deEmergencia({ state, oculto, hoyISO, va, dinero, hayVencidos }) {
     lineas: [oculto ? 'Si sigues igual, te sobraría dinero este mes.' : `Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes.`],
     porque: {
       filas: [
-        { nombre: 'Puedes gastar', dato: 'Ya sin lo que falta pagar', monto: dinero.queda },
+        { nombre: 'Puedes gastar', dato: `Al descontar tus pagos hasta el ${dinero.ultimoDia}`, monto: dinero.queda },
         { nombre: `Gastaste del 1 al ${va.dia}`, dato: `Cerca de ${f(Math.round(va.total / va.dia / 100) * 100)} por día`, monto: va.total },
       ],
       compara: {

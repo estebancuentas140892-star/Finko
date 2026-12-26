@@ -54,10 +54,11 @@ Un bloque por frente, para no chocar.
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Día a día en dos cuadros (cuenta de Linay)
-- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md) está entregado. Va antes de Deudas. El 1j quedó ([revisión](relevo/revision-igual-a-la-app.md)).
+- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md) está dibujado y revisado; falta aprobarlo. Va antes de Deudas. El 1j quedó ([revisión](relevo/revision-igual-a-la-app.md)).
+- **En la app (v1091):** las dos primeras de `frases-que-confunden.md`: quítalas.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
+- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. PR 136.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
 - **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
 - **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
