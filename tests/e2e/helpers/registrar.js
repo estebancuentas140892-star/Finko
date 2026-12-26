@@ -68,18 +68,21 @@ export async function agregarDeuda(page, tipo = 'deuda-entidad') {
 /**
  * Hace una acción de Finko como si se tocara su botón. Desde el ADR 288 el +
  * del teléfono ya no abre los formularios de cada sección, que siguen siendo
- * los del computador y los de "Agregar".
+ * los del computador y los de "Agregar". Con la máquina cargada, la sección se
+ * ve antes de que la app termine de cargar: se repite hasta que alguien
+ * responda (`dispatch()` detiene el clic que atiende).
  * @param {import('@playwright/test').Page} page
  * @param {string} accion
  * @param {Record<string, string>} [datos] Los `data-` del botón.
  */
 export async function hacer(page, accion, datos = {}) {
   await page.waitForSelector('.section.active', { timeout: 10_000 });
-  await page.evaluate(([a, d]) => {
+  await expect.poll(() => page.evaluate(([a, d]) => {
     const b = document.createElement('button');
     Object.assign(b.dataset, { action: a }, d);
     document.body.appendChild(b);
-    b.click();
+    const sinAtender = b.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
     b.remove();
-  }, [accion, datos]);
+    return !sinAtender;
+  }, [accion, datos]), { timeout: 10_000 }).toBe(true);
 }

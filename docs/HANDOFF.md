@@ -18,7 +18,7 @@
 | Métrica | Valor |
 |---|---|
 | Tests unitarios + integración | 8986/8986 (2026-12-26) |
-| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1091). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests E2E | 1.351/1.351 y uno que no aplica después del 24 (SW v1091). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
