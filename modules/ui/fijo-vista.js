@@ -51,7 +51,7 @@ export function htmlPapelFijo({ nombre, marca = null, fecha, estado = '', valor,
         <p class="ano-papel__fecha">${esc(fecha)}</p>
         ${estado ? `<p class="ano-papel__fecha${alerta ? ' fijo-vencio' : ''}">${alerta ? icon('alert') : ''}${esc(estado)}</p>` : ''}
         ${cerca ? '<p class="moneda-cerca">Cerca de</p>' : ''}
-        <p class="ano-valor dia-cifra" style="--n:${valor.length}">${esc(valor)}</p>${debajo}
+        <p class="ano-valor dia-cifra" data-cabe="tarjeta">${esc(valor)}</p>${debajo}
       </div></div>`;
 }
 
