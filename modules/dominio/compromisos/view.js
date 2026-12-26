@@ -19,7 +19,7 @@
 
 export { renderHeroCompromisos, saldoDeudaAlCierre } from './views/hero.js';
 export { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, filtroDeLente, lentePorPagar, resumenFijosDelMes, setGrupoDeudas, filasResumenDelMes, tejaCompromiso, tejaDeudaInventario, tituloDeuda } from './views/lista.js';
-export { renderFormAbono, renderFormAvance, renderFormDeuda, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, inicialesNombre, etiquetaCategoriaDeuda, fechaLargaDeuda, htmlConfirmaPagoDeuda, formaPagoDeDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, renderFormGastoFijo, textoBannerGastoFijo, textoFrecuenciaGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, htmlContextoGastoFijo, CATEGORIA_NUEVA_VALUE_FIJO, FRECUENCIAS_CHIP_FIJO, FRECUENCIA_OTRA_FIJO } from './views/formularios.js';
+export { renderFormAbono, renderFormAvance, renderFormDeuda, nombreDeudaEntidad, htmlFacturaQuienDeuda, inicialesNombre, etiquetaCategoriaDeuda, fechaLargaDeuda, htmlConfirmaPagoDeuda, formaPagoDeDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, renderFormGastoFijo, textoBannerGastoFijo, textoFrecuenciaGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, htmlContextoGastoFijo, CATEGORIA_NUEVA_VALUE_FIJO, FRECUENCIAS_CHIP_FIJO, FRECUENCIA_OTRA_FIJO } from './views/formularios.js';
 export { setEstrategiaUI, getEstrategiaUI, renderEstrategiaPago, renderEntradaPlanSalida } from './views/estrategia.js';
 export { renderPanelVencidos, otrosDeLaSemana } from './views/dashboard.js';
 export { renderLoteCard, renderFormPagoLote } from './views/lote.js';

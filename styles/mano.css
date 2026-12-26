@@ -196,6 +196,10 @@
   .cuadro--otra { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 18px; border: 0; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   .cuadro--otra > .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-pz-mas-tinta); }
   .cuadro--otra > b { font-weight: var(--fk-font-semibold); }
+  .cuadro--otra > .bank-avatar { flex: none; width: 40px; height: 40px; }
+  /* Debajo de una fila con logo, el lápiz ocupa lo mismo: los nombres quedan en línea. */
+  .cuadro--otra + .cuadro--otra > .icon:first-child { width: 40px; }
+  .cuadro--otra > b + .icon { margin-left: auto; }
 
   /* Las formas de contarlo, en la caja del +: caben en un renglón o pasan al otro. */
   .ano-formas { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; padding: 4px 6px 8px 0; }

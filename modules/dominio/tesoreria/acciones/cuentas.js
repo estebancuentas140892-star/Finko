@@ -378,6 +378,7 @@ function _resetBankPicker() {
   // Items estan fuera del overlay (en body), por eso hay que buscarlos por id.
   document.querySelectorAll('#banco-list [role="option"]').forEach(item => {
     item.setAttribute('aria-selected', 'false');
+    item.hidden = 'retirado' in item.dataset;
   });
   // CAT.2e: el form de cuenta es un singleton reusado (como Metas, no como
   // Gastos/Deudas/Apartados): resetModal() limpia el input oculto pero no el
@@ -732,6 +733,7 @@ function _setBankPickerDisplay(bancoId) {
   const item = document.querySelector(`#banco-list [data-value="${CSS.escape(bancoId)}"]`);
   if (item) {
     display.innerHTML = item.innerHTML;
+    item.hidden = false;
     // Marcar el item como seleccionado.
     document.querySelectorAll('#banco-list [role="option"]').forEach(it => {
       it.setAttribute('aria-selected', it === item ? 'true' : 'false');
@@ -1256,7 +1258,7 @@ function _initBankPicker(picker) {
       });
     }
     const listaMini = mini.querySelector('[data-banco-lista]');
-    listaMini.innerHTML = [...list.querySelectorAll('[role="option"]')].map(i => `
+    listaMini.innerHTML = [...list.querySelectorAll('[role="option"]:not([hidden])')].map(i => `
           <button type="button" class="desplegable__f" role="option" aria-selected="${i.dataset.value === hidden.value}" data-valor="${i.dataset.value}">
             <span class="desplegable__txt">${i.innerHTML}</span><span class="desplegable__ok" aria-hidden="true"></span>
           </button>`).join('');
@@ -1281,7 +1283,7 @@ function _initBankPicker(picker) {
 
   // Teclado dentro de la lista.
   list.addEventListener('keydown', (e) => {
-    const items = [...list.querySelectorAll('[role="option"]')];
+    const items = [...list.querySelectorAll('[role="option"]:not([hidden])')];
     const idx   = items.indexOf(document.activeElement);
 
     if (e.key === 'ArrowDown') {

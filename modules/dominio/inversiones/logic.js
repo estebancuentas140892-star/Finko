@@ -13,7 +13,8 @@
  */
 
 import { calcularRentabilidadReal } from '../../infra/financiero.js';
-import { BANCOS_CO, MARCAS } from '../../core/constants.js';
+import { MARCAS } from '../../core/constants.js';
+import { entidadesParaEscoger } from '../../infra/bancos.js';
 import {
   calcularTotalInvertido,
   calcularPorTipo,
@@ -277,12 +278,11 @@ export function validarInversion(datos) {
  * las plataformas del tag `inversion` de `MARCAS` (trii, Wenia). Los ids no
  * chocan: los bancos van con su nombre y las marcas en minúsculas. Finko no
  * recomienda ni califica plataformas.
+ * @param {string|null} [puesta] - la que ya está guardada.
  * @returns {Array<{ id: string, nombre: string, grupo: 'banco'|'plataforma' }>}
  */
-export function entidadesInversion() {
-  const bancos = BANCOS_CO
-    .filter(b => b.clase === 'banco' || b.clase === 'billetera')
-    .map(b => ({ id: b.id, nombre: b.id, grupo: 'banco' }));
+export function entidadesInversion(puesta = null) {
+  const bancos = entidadesParaEscoger(puesta).map(b => ({ id: b.id, nombre: b.id, grupo: 'banco' }));
   const plataformas = MARCAS
     .filter(m => (m.categorias ?? []).includes('inversion'))
     .map(m => ({ id: m.id, nombre: m.nombre, grupo: 'plataforma' }));
@@ -297,7 +297,7 @@ export function entidadesInversion() {
 export function validarEntidadInversion(entidad) {
   const id = String(entidad ?? '').trim();
   if (!id) return [];
-  return entidadesInversion().some(e => e.id === id) ? [] : ['Elige dónde la tienes de la lista, o déjalo sin elegir.'];
+  return entidadesInversion(id).some(e => e.id === id) ? [] : ['Elige dónde la tienes de la lista, o déjalo sin elegir.'];
 }
 
 /**

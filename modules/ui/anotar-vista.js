@@ -3,8 +3,8 @@
  * `ui/anotar.js` les da los datos y ellas devuelven texto escapado.
  */
 
-import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
-import { bancoAvatar } from '../infra/bancos.js';
+import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
+import { bancoAvatar, entidadesParaEscoger, nombreCortoBanco } from '../infra/bancos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { conQueAlcanza } from '../infra/inicio.js';
@@ -17,6 +17,7 @@ import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
+import { htmlCuadricula } from './cuadricula.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
 
@@ -427,9 +428,20 @@ export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, acci
   </ul>`;
 }
 
-/** Dónde llegó el dinero cuando la cuenta todavía no está en Finko. */
-export const htmlHojaBancos = ({ accion, campo = 'bancoNuevo', elegido = '', otro = false } = {}) => `
-  <ul class="ano-opciones juntas" role="list">${BANCOS_CO.filter(b => otro || b.id !== 'Otro').map(b => opcion({ accion, campo, valor: b.id, elegida: b.id === elegido, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
+/** Los bancos y las billeteras, los más usados primero (ADR 315). `datos`: los `data-*` del botón de cada uno. */
+export const grupoDeBancos = (datos, { elegido = null, cuentas = [] } = {}) => ({
+  titulo: 'Bancos y billeteras',
+  opciones: entidadesParaEscoger(elegido, cuentas).map(({ id }) => ({ nombre: nombreCortoBanco(id), dicho: id, dibujo: bancoAvatar(id), datos: datos(id), elegido: id === elegido })),
+});
+
+/** Dónde llegó el dinero cuando la cuenta todavía no está en Finko. `otro`: también una que no está en la lista. */
+export function htmlHojaBancos({ accion = 'anotar-poner', campo = 'bancoNuevo', elegido = null, otro = false } = {}) {
+  const datos = id => `data-action="${accion}" data-campo="${campo}" data-valor="${esc(id)}"`;
+  const efectivo = elegido === 'Efectivo';
+  return htmlCuadricula([grupoDeBancos(datos, { elegido })], otro ? { datos: datos('Otro'), dicho: 'Escribe su nombre' } : null, {
+    antes: `<button type="button" class="cuadro cuadro--otra" ${datos('Efectivo')} aria-pressed="${efectivo}">${bancoAvatar('Efectivo')}<b>Efectivo</b>${efectivo ? icon('check') : ''}</button>`,
+  });
+}
 
 export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'anotar-poner' }) => `
   <div class="ano-dias">

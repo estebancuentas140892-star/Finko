@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { bancoAvatar, bancoClaseEmoji } from '../../modules/infra/bancos.js';
+import { bancoAvatar, bancoClaseEmoji, bancosParaEscoger, entidadesParaEscoger, nombreCortoBanco } from '../../modules/infra/bancos.js';
 import { BANCOS_CO } from '../../modules/core/constants.js';
 
 /**
@@ -139,5 +139,32 @@ describe('bancoClaseEmoji', () => {
 
   it('entidad desconocida cae al emoji de "otro"', () => {
     expect(bancoClaseEmoji('Banco Inventado')).toBe('🔹');
+  });
+});
+
+describe('los bancos para escoger (ADR 315)', () => {
+  const ids = lista => lista.map(b => b.id);
+  const EN_ORDEN = ['Nequi', 'Daviplata', 'Bancolombia', 'Davivienda', 'Nubank', 'BBVA Colombia', 'Banco de Bogotá', 'Banco Popular', 'Banco AV Villas', 'Banco de Occidente', 'Lulo Bank', 'PayPal', 'Mercado Pago'];
+
+  it('salen los más usados primero, con PayPal y Mercado Pago', () => {
+    expect(ids(entidadesParaEscoger())).toEqual(EN_ORDEN);
+    expect(ids(bancosParaEscoger())).toEqual(['Efectivo', ...EN_ORDEN, 'Otro']);
+  });
+
+  it('el que ya no atiende solo sale si es el que está puesto, y conserva su logo', () => {
+    expect(ids(bancosParaEscoger('Scotiabank Colpatria'))).toContain('Scotiabank Colpatria');
+    expect(ids(entidadesParaEscoger('Scotiabank Colpatria'))).toHaveLength(14);
+    expect(bancoAvatar('Scotiabank Colpatria')).toContain('#b-scotiabank-colpatria');
+  });
+
+  it('donde la persona ya tiene una cuenta va de primero; una archivada no cuenta', () => {
+    const cuentas = [{ banco: 'Lulo Bank' }, { banco: 'Bancolombia', activa: true }, { banco: 'Banco Popular', activa: false }, { banco: 'Efectivo' }];
+    expect(ids(entidadesParaEscoger(null, cuentas)).slice(0, 4)).toEqual(['Bancolombia', 'Lulo Bank', 'Nequi', 'Daviplata']);
+    expect(entidadesParaEscoger(null, cuentas)).toHaveLength(13);
+  });
+
+  it('bajo el logo va el nombre que cabe', () => {
+    expect(EN_ORDEN.map(nombreCortoBanco)).toEqual(['Nequi', 'Daviplata', 'Bancolombia', 'Davivienda', 'Nu', 'BBVA', 'Bogotá', 'Popular', 'AV Villas', 'Occidente', 'Lulo Bank', 'PayPal', 'Mercado Pago']);
+    expect(nombreCortoBanco('Cooperativa Confiar')).toBe('Cooperativa Confiar');
   });
 });

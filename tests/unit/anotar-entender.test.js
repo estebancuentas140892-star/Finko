@@ -374,3 +374,20 @@ describe('entender: el banco con que se pagó no es el fijo que se pagó (BUG-05
     expect(uno('Pagué las clases con Andrea 50 mil', con('Inglés Andrea'))).toMatchObject({ tipo: 'pago-fijo', fijoId: 'Inglés Andrea' });
   });
 });
+
+describe('entender: Mercado Pago y PayPal también son una cuenta (ADR 315)', () => {
+  const CON = [...CUENTAS, { id: 'mp', nombre: 'Mercado Pago', banco: 'Mercado Pago', saldo: 1e6 }, { id: 'pp', nombre: 'PayPal', banco: 'PayPal', saldo: 1e6 }];
+
+  it.each([['Almuerzo 30 mil con Mercado Pago', 'mp', 'Almuerzo'], ['Hosting 40 mil con PayPal', 'pp', 'Hosting'], ['Café 8 mil desde mi Mercado Pago', 'mp', 'Café']])('"%s" sale de esa cuenta', (frase, cuentaId, nombre) => {
+    expect(uno(frase, { cuentas: CON })).toMatchObject({ tipo: 'gasto', cuentaId, nombre });
+  });
+
+  it('sin tener la cuenta, lo dice', () => {
+    expect(uno('Almuerzo 30 mil con Mercado Pago')).toMatchObject({ tipo: 'gasto', bancoNuevo: 'Mercado Pago', nombre: 'Almuerzo', monto: 30000 });
+  });
+
+  it('"en el mercado pagó 50 mil" y "PayPal 40 mil" no son la cuenta: conservan su nombre', () => {
+    expect(uno('Mi mamá en el mercado pagó 50 mil').bancoNuevo).toBeNull();
+    expect(uno('PayPal 40 mil')).toMatchObject({ nombre: 'PayPal', bancoNuevo: null });
+  });
+});

@@ -129,6 +129,13 @@ describe('htmlPasoLugares()', () => {
     expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelector('.pu-lugares')).toBeNull();
   });
 
+  it('los otros van del más usado al menos, sin Scotiabank Colpatria; lo que alguien dejó a medias se lee (ADR 315)', () => {
+    expect(OTROS_LUGARES.map(l => l.nombre)).toEqual(['Nu', 'BBVA', 'Banco de Bogotá', 'Banco Popular', 'AV Villas', 'Banco de Occidente', 'Lulo Bank', 'PayPal', 'Mercado Pago']);
+    expect(leerBorrador({ lugares: [{ id: 'scotiabank', monto: 5 }] }).lugares).toEqual([lugar('scotiabank', 5)]);
+    expect(cuentaDelLugar(lugar('scotiabank', 5))).toMatchObject({ banco: 'Scotiabank Colpatria', tipo: 'Ahorros', saldo: 5 });
+    expect(cuentaDelLugar(lugar('mercadopago', 80_000))).toMatchObject({ nombre: 'Mercado Pago', banco: 'Mercado Pago', tipo: 'Mercado Pago', saldo: 80_000 });
+  });
+
   it('el nombre de otro lugar se escapa', () => {
     const d = div(htmlPasoLugares({ lugares: [lugar('otro', 5, '<b>x</b>')], abierto: null }));
     expect(d.querySelector('.pu-listo__nombre').textContent).toBe('<b>x</b>');

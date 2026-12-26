@@ -682,6 +682,8 @@
   outline: none;
 }
 
+.bank-picker__item[hidden] { display: none; }
+
 .bank-picker__item:hover,
 .bank-picker__item:focus {
   background: var(--fk-bg-hover);

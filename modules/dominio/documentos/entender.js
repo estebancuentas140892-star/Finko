@@ -69,7 +69,9 @@ export function cuentaDicha(texto, cuentas = []) {
  */
 export function bancoSinCuenta(texto, cuentas = []) {
   const frase = normal(texto);
-  const banco = BANCOS_CO.find(b => _aliasDelBanco(b.id).some(a => new RegExp(`\\b(?:a|con|en|por|al) (?:mi |el |la )?${a}\\b`).test(frase)));
+  // "En el mercado pagó 50 mil" no habla de Mercado Pago.
+  const antes = b => (b.tambienCobra ? '(?:a|con|en|por|desde) (?:mi )?' : '(?:a|con|en|por|al) (?:mi |el |la )?');
+  const banco = BANCOS_CO.find(b => _aliasDelBanco(b.id).some(a => new RegExp(`\\b${antes(b)}${a}\\b`).test(frase)));
   return banco && !cuentas.some(c => c.activa !== false && c.banco === banco.id) ? banco.id : null;
 }
 
@@ -87,11 +89,13 @@ const _FECHAS = /\b(?:hoy|ayer|antier|anteayer|anoche|ahorita|esta (?:mañana|ma
 
 /** "con Nequi", "en efectivo", "a 12 cuotas", "con la tarjeta": cómo se pagó. */
 function _sinCuenta(texto, cuentas) {
-  const nombres = [...BANCOS_CO.flatMap(b => _aliasDelBanco(b.id)), ...cuentas.map(c => normal(c.nombre))].filter(Boolean)
-    .sort((a, b) => b.length - a.length).map(a => a.replace(/ /g, '\\s+'));
+  const enOrden = lista => lista.filter(Boolean).sort((a, b) => b.length - a.length).map(a => a.replace(/ /g, '\\s+')).join('|');
+  const nombres = enOrden([...BANCOS_CO.filter(b => !b.tambienCobra).flatMap(b => _aliasDelBanco(b.id)), ...cuentas.map(c => normal(c.nombre))]);
+  // "PayPal 40 mil" y "el mercado pagó 50 mil" no son cómo se pagó; "con PayPal", sí.
+  const cobran = enOrden(BANCOS_CO.filter(b => b.tambienCobra).flatMap(b => _aliasDelBanco(b.id)));
   // Se compara sin tildes, letra por letra: los índices valen para el original.
   const plano = texto.normalize('NFC').split('').map(c => c.normalize('NFD')[0].toLowerCase()).join('');
-  const rx = new RegExp(`\\s*\\b(?:(?:con|en|por|de|desde|a|al)\\s+)?(?:mi\\s+|la\\s+|el\\s+)?(?:cuenta\\s+(?:de\\s+)?)?(?:${nombres.join('|')}|tarjeta(?:\\s+de\\s+(?:credito|debito))?(?:\\s+(?:visa|mastercard|amex))?|(?:a|en)\\s+\\S*\\s*cuotas?)\\b`, 'g');
+  const rx = new RegExp(`\\s*\\b(?:(?:con|en|por|desde|a)\\s+(?:mi\\s+)?(?:${cobran})|(?:(?:con|en|por|de|desde|a|al)\\s+)?(?:mi\\s+|la\\s+|el\\s+)?(?:cuenta\\s+(?:de\\s+)?)?(?:${nombres}|tarjeta(?:\\s+de\\s+(?:credito|debito))?(?:\\s+(?:visa|mastercard|amex))?|(?:a|en)\\s+\\S*\\s*cuotas?))\\b`, 'g');
   let salida = '';
   let desde = 0;
   for (const m of plano.matchAll(rx)) {

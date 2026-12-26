@@ -671,7 +671,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   if (rapido) _pensar();
   overlay.dataset.pantalla = rapido ? 'apunte' : _p.pantalla;
   overlay.dataset.parte = rapido || _p.pantalla === 'todas' ? 'registrar' : FORMULARIOS[tipo].parte;
-  _el('mano-titulo').textContent = rapido ? 'Apunte rápido' : _p.pantalla === 'todas' ? '¿Qué es?' : _p.pantalla === 'cual' ? PREGUNTA_CUAL[_m.queEs] : FORMULARIOS[tipo].titulo ?? FORMULARIOS[tipo].nombre;
+  _el('mano-titulo').textContent = rapido ? 'Apunte rápido' : _p.pantalla === 'todas' ? '¿Qué es?' : _p.pantalla === 'cual' ? PREGUNTA_CUAL[_queSeEscoge(_m)] : FORMULARIOS[tipo].titulo ?? FORMULARIOS[tipo].nombre;
   _el('mano-atras').hidden = !['todas', 'cual'].includes(_p.pantalla) || !_m;
   _el('mano-cambiar').hidden = rapido || ['todas', 'cual'].includes(_p.pantalla) || Boolean(_volver);
   const arribaDe = {
@@ -690,7 +690,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   if (foco) overlay.querySelector(foco)?.focus({ preventScroll: true });
 }
 
-const _htmlCual = () => (_m.queEs === 'compra' ? htmlComoLaPagas() : htmlCual(_m.queEs));
+const _htmlCual = () => (_m.queEs === 'compra' ? htmlComoLaPagas() : htmlCual(_queSeEscoge(_m), _d().cuentas));
 
 const _QUE_ES = { fondo: '¿Qué vas a hacer?', fijos: '¿Qué pago fijo es?', deudas: '¿Qué deuda es?' };
 
@@ -747,15 +747,17 @@ export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false,
 }
 
 /** ¿Se escoge antes de llenar? De un pago fijo nuevo se sabe qué es, y nada más (ADR 312). */
-const _seEscoge = con => Boolean(con?.queEs in PREGUNTA_CUAL && !con.nombre && !con.escogido);
+const _queSeEscoge = m => m?.queEs ?? m?.aQuien;
+const _seEscoge = con => Boolean(_queSeEscoge(con) in PREGUNTA_CUAL && !con.nombre && !con.escogido);
 
 /** Lo que se escogió: su formulario, con el nombre, el logo y la categoría puestos. */
 function _escoger({ clase, nombre, marca, categoria }) {
-  const con = { queEs: clase, escogido: nombre ? { nombre, categoria } : {}, marca: marca || null };
+  const tipo = clase in CLASES.aQuien ? 'deudas' : 'fijos';
+  const con = { [FORMULARIOS[tipo].clases]: clase, escogido: nombre ? { nombre, categoria } : {}, marca: marca || null };
   // "No está aquí" conserva lo que escribió la persona, no lo que escogió antes.
   const suyo = _m.nombre.trim() === _m.escogido?.nombre ? '' : _m.nombre;
   Object.assign(_m, { nombre: nombre || suyo, categoriaDicha: false, cambia: undefined });
-  _pasarA('fijos', con);
+  _pasarA(tipo, con);
   _pintar({ arriba: true, foco: nombre ? '#mano-monto' : '#mano-nombre' });
 }
 
@@ -936,7 +938,7 @@ function _abrirHoja(nombre, origen = null) {
   const mini = _mini();
   mini.dataset.hoja = nombre;
   abrirMiniHoja(mini, { origen });
-  if (nombre === 'empresa') acomodarCuadricula(mini);
+  if (mini.querySelector('.cuadros')) acomodarCuadricula(mini);
   if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _m.fecha, alElegir: iso => _poner('fecha', iso) });
 }
 
@@ -947,6 +949,8 @@ const _NUMEROS = new Set(['cuotas', 'diaPago', 'monto', 'cuota', 'comision']);
 function _poner(campo, valor) {
   const hoja = _mini()?.hidden === false ? _mini().dataset.hoja : '';
   _cerrarHoja();
+  // La cuenta se llama como su banco mientras la persona no le ponga otro nombre.
+  if (campo === 'banco' && ['', _m.banco].includes(_m.nombre.trim())) _m.nombre = valor === 'Otro' ? '' : valor;
   _m[campo] = _SI_NO.has(campo) ? valor === '1' : _NUMEROS.has(campo) ? Number(valor) || null : valor;
   if (campo === 'id') _porElElegido(_m);
   if (campo === 'cada') _ponerCuando({ frecuencia: valor, dia: _m.diaPago, mes: (_m.primera ?? hoy()).slice(0, 7) });

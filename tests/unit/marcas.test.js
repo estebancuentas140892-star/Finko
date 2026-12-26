@@ -127,6 +127,7 @@ describe('MARCAS - integridad del catálogo', () => {
     }
   });
 
+  // Mercado Pago y PayPal son las dos cosas: una cuenta y la marca que sale en un cobro (ADR 315).
   it('ningún alias se repite entre marcas ni choca con un banco', () => {
     const vistos = new Map();
     const registrar = (alias, dueno) => {
@@ -137,7 +138,7 @@ describe('MARCAS - integridad del catálogo', () => {
       for (const alias of m.aliases) registrar(alias, m.id);
     }
     for (const b of BANCOS_CO) {
-      if (b.clase !== 'banco' && b.clase !== 'billetera') continue;
+      if ((b.clase !== 'banco' && b.clase !== 'billetera') || b.tambienCobra) continue;
       registrar(normalizarAlias(b.id), b.id);
       for (const alias of b.aliases ?? []) registrar(alias, b.id);
     }

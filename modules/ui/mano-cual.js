@@ -1,12 +1,13 @@
 /**
  * mano-cual.js - al crear un pago fijo se escoge en vez de escribir (ADR 312):
  * "¿Cuál suscripción es?", "¿Qué servicio es?", "¿Qué pagas?" y "¿Qué empresa
- * es?". Un toque deja puestos el nombre, el logo y lo que Finko ya sabe.
+ * es?". También a cuál banco se le debe (ADR 315). Un toque deja puestos el nombre, el logo y lo que Finko ya sabe.
  */
 
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { empresasDelPago, grupoDeMarcas, tejaMarca } from '../infra/marcas.js';
 import { esc } from '../infra/utils.js';
+import { grupoDeBancos } from './anotar-vista.js';
 import { htmlCuadricula } from './cuadricula.js';
 
 /**
@@ -44,14 +45,17 @@ const _SUSCRIPCIONES = Object.freeze([
 ]);
 
 /** Lo que se pregunta después de decir qué se crea. El arriendo no tiene entre qué escoger. */
-export const PREGUNTA_CUAL = Object.freeze({ servicio: '¿Qué servicio es?', suscripcion: '¿Cuál suscripción es?', otro: '¿Qué pagas?', compra: '¿Cómo la pagas?' });
+export const PREGUNTA_CUAL = Object.freeze({ servicio: '¿Qué servicio es?', suscripcion: '¿Cuál suscripción es?', otro: '¿Qué pagas?', compra: '¿Cómo la pagas?', banco: '¿Cuál banco es?' });
 
 const _datos = (clase, { nombre = '', marca = '', categoria = '' } = {}) => `data-action="mano-cual" data-clase="${clase}" data-nombre="${esc(nombre)}" data-marca="${esc(marca)}" data-categoria="${esc(categoria)}"`;
 const _deMarca = (m, datos) => ({ nombre: m.nombre, dibujo: tejaMarca(m), datos });
 
-/** @param {'servicio'|'suscripcion'|'otro'} clase */
-export function htmlCual(clase) {
-  const grupos = clase === 'suscripcion'
+/**
+ * @param {'servicio'|'suscripcion'|'otro'|'banco'} clase
+ * @param {import('../core/state.js').Cuenta[]} [cuentas] Las de la persona: sus bancos salen primero.
+ */
+export function htmlCual(clase, cuentas = []) {
+  const grupos = clase === 'banco' ? [grupoDeBancos(id => _datos(clase, { nombre: id }), { cuentas })] : clase === 'suscripcion'
     ? _SUSCRIPCIONES.map(([tag, categoria]) => ({ ...grupoDeMarcas(tag), categoria })).map(g => ({ titulo: g.titulo, opciones: g.marcas.map(m => _deMarca(m, _datos(clase, { nombre: m.nombre, marca: m.id, categoria: g.categoria }))) }))
     : [{ opciones: _PAGOS[clase].map(p => ({
       nombre: p.nombre, dibujo: `<span class="parte-icono" aria-hidden="true">${iconoCategoria(p.icono)}</span>`,

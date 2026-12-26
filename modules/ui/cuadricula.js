@@ -119,9 +119,11 @@ function _grupo(g, cuatro, recogido) {
  * Los grupos, cada uno en su tarjeta.
  * @param {Array<{ titulo?: string, opciones: Opcion[] }>} grupos
  * @param {{ datos: string, dicho: string }|null} [otra] "No está aquí", en su propio renglón, y lo que pasa al tocarlo.
+ * @param {string} [antes] Una fila más, encima de "No está aquí", ya en HTML.
  */
-export function htmlCuadricula(grupos, otra = null, cuatro = cabenCuatro()) {
+export function htmlCuadricula(grupos, otra = null, { cuatro = cabenCuatro(), antes = '' } = {}) {
   const cuadros = grupos.map((g, i) => _grupo(g, cuatro, grupos.length > GRUPOS_JUNTOS && i > 1));
+  if (antes) cuadros.push(antes);
   if (otra) cuadros.push(`<button type="button" class="cuadro cuadro--otra" ${otra.datos} aria-label="No está aquí. ${esc(otra.dicho)}">${icon('edit')}<b>No está aquí</b></button>`);
   return `<div class="cuadros">${cuadros.join('')}</div>`;
 }

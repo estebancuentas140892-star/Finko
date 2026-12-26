@@ -65,6 +65,7 @@ import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
 import { FORMAS, SECCIONES, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa } from './anotar-seccion.js';
+import { acomodarCuadricula } from './cuadricula.js';
 import { abrirMano, borradorDeMano, olvidarBorrador, registrarMano } from './mano.js';
 import { deLaAnotacion, lineasDeComoQueda, resumen } from './mano-datos.js';
 import { sugeridoEn } from './mano-tipos.js';
@@ -1031,6 +1032,7 @@ function _abrirHoja(nombre, origen = null, contenido = HOJAS[nombre]()) {
   const mini = _mini();
   mini.dataset.hoja = nombre;
   abrirMiniHoja(mini, { origen });
+  if (nombre === 'bancos') acomodarCuadricula(mini);
   if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _actual().fecha, alElegir: iso => _poner('fecha', iso) });
   if (nombre === 'archivo') listarAdjuntos().then(({ length }) => { const b = _el('anotar-documentos'); if (b && length) b.hidden = false; }).catch(() => {});
 }

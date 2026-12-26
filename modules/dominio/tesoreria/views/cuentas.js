@@ -12,7 +12,7 @@ import { regimenGMF, esBajoMonto, textoRegimenGMF, TOPE_GMF_MARCADA, AYUDA_GMF_E
 import { f, hoy, esc as _esc } from '../../../infra/utils.js';
 import { icon, emptyArt } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
-import { bancoAvatar, bancoClase } from '../../../infra/bancos.js';
+import { bancoAvatar, bancoClase, bancosParaEscoger, nombreCortoBanco } from '../../../infra/bancos.js';
 import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
@@ -850,13 +850,14 @@ function _htmlPapelCuenta() {
 
 /**
  * Devuelve el HTML del formulario de nueva cuenta para inyectar en `#modal-cuenta-body`.
- * La función es pura: no toca el DOM.
+ * La función es pura: no toca el DOM. Es un solo formulario para crear y
+ * editar: el banco que ya no atiende va escondido, y lo muestra la cuenta que lo tiene.
  *
  * @returns {string}
  */
 export function renderFormCuenta() {
   const bancoItems = BANCOS_CO.map(b => `
-    <li role="option"
+    <li role="option"${b.retirado ? ' data-retirado hidden' : ''}
         class="bank-picker__item"
         data-value="${_esc(b.id)}"
         aria-selected="false"
@@ -1282,7 +1283,7 @@ function _filaPasoAgregar(n, total, atras = false) {
       </div>`;
 }
 
-/** Nombres cortos para la grilla de entidades. */
+/** Los que se acortan también en una frase ("Continuar con BBVA") y en la tarjeta dibujada. */
 const _NOMBRE_CORTO = { 'BBVA Colombia': 'BBVA', 'Banco AV Villas': 'AV Villas' };
 
 /** La tarjeta dibujada, con el logo del banco si ya se eligió. */
@@ -1309,7 +1310,7 @@ function _entidadAgregar(b, elegido) {
           <button type="button" class="agregar-cuenta__entidad${on ? ' agregar-cuenta__entidad--on' : ''}" data-action="cuenta-agregar-entidad"
                   data-banco="${_esc(b.id)}" data-buscar="${_esc(`${b.id} ${(b.aliases ?? []).join(' ')}`.toLowerCase())}" aria-pressed="${on}">
             <span class="agregar-cuenta__logo">${_bankAvatarHtml(b.id)}${on ? `<span class="agregar-cuenta__check" aria-hidden="true">${icon('check')}</span>` : ''}</span>
-            <span class="agregar-cuenta__entidad-nombre">${_esc(_NOMBRE_CORTO[b.id] ?? b.id)}</span>
+            <span class="agregar-cuenta__entidad-nombre">${_esc(nombreCortoBanco(b.id))}</span>
           </button>`;
 }
 
@@ -1349,8 +1350,8 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', nomina = false } = {}
 
   const prestado = t.grupo === 'prestado';
   const pastilla = ` <span class="agregar-cuenta__pastilla agregar-cuenta__pastilla--${t.grupo}">${prestado ? 'Dinero prestado' : 'Dinero tuyo'}</span>`;
-  const bancos = BANCOS_CO.filter(b => b.clase === 'banco');
-  const billeteras = BANCOS_CO.filter(b => b.clase === 'billetera');
+  const bancos = bancosParaEscoger().filter(b => b.clase === 'banco');
+  const billeteras = bancosParaEscoger().filter(b => b.clase === 'billetera');
 
   if (prestado) {
     const opciones = [...bancos, ...billeteras.filter(b => b.id === 'Nubank')];

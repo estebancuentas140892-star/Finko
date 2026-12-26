@@ -202,6 +202,8 @@ export const GMF_EXENTO_UVT = 350;
 export const GMF_BAJO_MONTO_UVT = 65;
 /** Billeteras de BANCOS_CO que son depósitos de bajo monto. */
 export const BANCOS_BAJO_MONTO = Object.freeze(['Nequi', 'Daviplata']);
+/** Las de BANCOS_CO que no son una cuenta de ahorros ni corriente en Colombia: lo que sale de ahí no paga 4x1000 (ET art. 871). */
+export const BANCOS_SIN_GMF = Object.freeze(['PayPal']);
 
 /** Topes de obligación de declarar renta para personas naturales, expresados
  *  en múltiplos de UVT. Los valores en pesos se derivan en vivo de `UVT`
@@ -295,8 +297,16 @@ export const VIGENCIA_2026 = VIGENCIA;
  *               la entidad en un texto libre ("bbva", "colpatria"), ya normalizadas
  *               (minúsculas, sin tildes). El id completo normalizado siempre cuenta
  *               como alias implícito; ver resolverMarca() en infra/marcas.js.
+ *   corto     - opcional: cómo se lee bajo su logo, donde no cabe el nombre entero.
+ *   tambienCobra - opcional: su nombre sale en las compras que se hacen con ella
+ *               ("MERCADOPAGO*TIENDA"). En un extracto no dice de qué banco es, y en
+ *               una frase es una cuenta solo con "con", "en" o "desde".
+ *   retirado  - opcional: ya no atiende en Colombia. Se lee en lo guardado, y no
+ *               se ofrece al escoger (`bancosParaEscoger()`, infra/bancos.js).
  *
- * Agregar un banco nuevo no rompe datos existentes: el id es el valor guardado.
+ * El orden es el de las listas: los más usados primero, por número de clientes
+ * (docs/relevo/estilo/README.md dice de dónde salió). Agregar un banco nuevo no
+ * rompe datos existentes: el id es el valor guardado.
  * Nequi entró a color en BR.3 (excepción de logo a color, ver README de
  * assets/svg sección 6): la teja se pinta del fondo blanco propio del glifo,
  * no del berenjena/magenta corporativo anterior (`texto` queda sin efecto en
@@ -304,18 +314,20 @@ export const VIGENCIA_2026 = VIGENCIA;
  */
 export const BANCOS_CO = [
   { id: 'Efectivo',             iniciales: '💵', color: '#159447', texto: '#ffffff', fondo: '150deg, #1ba852, #159447', clase: 'efectivo', simbolo: 'i-saldo'  },
-  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffd400', texto: '#1d1a14', fondo: '150deg, #ffe23d, #ffd400', clase: 'banco',     simbolo: 'b-bancolombia' },
-  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', fondo: '150deg, #d8101b, #d30f1a 41%, #880412', clase: 'banco',     simbolo: 'b-davivienda' },
-  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', fondo: '150deg, #0a458f, #00295c', clase: 'banco',     simbolo: 'b-banco-bogota' },
-  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', fondo: '150deg, #0a20ae, #000f73', clase: 'banco',     simbolo: 'b-bbva', aliases: ['bbva'] },
-  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', fondo: '150deg, #176579, #0b3f4d', clase: 'banco',     simbolo: 'b-banco-popular' },
-  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', aliases: ['scotiabank', 'colpatria'] },
-  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente' },
-  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
   { id: 'Nequi',                iniciales: 'Nq', color: '#1f0020', texto: '#ffffff', fondo: '150deg, #3a1040, #1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
   { id: 'Daviplata',            iniciales: 'Dp', color: '#f5001a', texto: '#ffffff', fondo: '45deg, #fe5291, #f5001a 16%, #f5001a 68%, #fe599d', clase: 'billetera', simbolo: 'b-daviplata' },
-  { id: 'Nubank',               iniciales: 'Nu', color: '#6c05b0', texto: '#ffffff', fondo: '150deg, #8f1bde, #6c05b0', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
+  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffd400', texto: '#1d1a14', fondo: '150deg, #ffe23d, #ffd400', clase: 'banco',     simbolo: 'b-bancolombia' },
+  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', fondo: '150deg, #d8101b, #d30f1a 41%, #880412', clase: 'banco',     simbolo: 'b-davivienda' },
+  { id: 'Nubank',               iniciales: 'Nu', color: '#6c05b0', texto: '#ffffff', fondo: '150deg, #8f1bde, #6c05b0', clase: 'billetera', simbolo: 'b-nubank', corto: 'Nu', aliases: ['nu', 'nu bank'] },
+  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', fondo: '150deg, #0a20ae, #000f73', clase: 'banco',     simbolo: 'b-bbva', corto: 'BBVA', aliases: ['bbva'] },
+  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', fondo: '150deg, #0a458f, #00295c', clase: 'banco',     simbolo: 'b-banco-bogota', corto: 'Bogotá' },
+  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', fondo: '150deg, #176579, #0b3f4d', clase: 'banco',     simbolo: 'b-banco-popular', corto: 'Popular' },
+  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', corto: 'AV Villas', aliases: ['av villas'] },
+  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente', corto: 'Occidente' },
   { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', fondo: '150deg, #2b3450, #1a2032', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
+  { id: 'PayPal',               iniciales: 'PP', color: '#002991', texto: '#ffffff', fondo: '150deg, #0a3fb0, #002991', clase: 'billetera', simbolo: 'b-paypal', aliases: ['pay pal', 'paipal'], tambienCobra: true },
+  { id: 'Mercado Pago',         iniciales: 'MP', color: '#00b1ea', texto: '#ffffff', fondo: '150deg, #007aa5, #005b7d', clase: 'billetera', simbolo: 'b-mercadopago', aliases: ['mercadopago'], tambienCobra: true },
+  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', corto: 'Colpatria', aliases: ['scotiabank', 'colpatria'], retirado: true },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },
 ];
 

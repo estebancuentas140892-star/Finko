@@ -29,9 +29,9 @@ import {
   ICONOS_CATEGORIA_PERSONALIZADA,
   TAGS_CATEGORIA_AGENDA,
   TIPOS_LLAVE,
-  BANCOS_CO,
   iconoDeCategoriaGasto,
 } from '../../../core/constants.js';
+import { bancosParaEscoger, entidadesParaEscoger, nombreCortoBanco } from '../../../infra/bancos.js';
 import { gruposDeCategoria, marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infra/marcas.js';
 import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
@@ -325,7 +325,7 @@ export function htmlCamposPago(prefijo, dp = null) {
               <input type="radio" class="chip-cat__radio" name="pagoLlaveTipo" value="${_esc(t)}"${t === tipo ? ' checked' : ''} />
               ${_esc(t)}
             </label>`).join('');
-  const entidades = BANCOS_CO.filter(b => b.clase !== 'efectivo')
+  const entidades = bancosParaEscoger(dp?.entidad).filter(b => b.clase !== 'efectivo')
     .map(b => `<option value="${_esc(b.id)}"${b.id === dp?.entidad ? ' selected' : ''}>${_esc(b.id)}</option>`).join('');
   const valor = (v) => _esc(v ?? '');
   // GAS.13c (ADR 188 D3): en el gasto fijo, el teléfono pide un solo campo con
@@ -984,18 +984,6 @@ ${fondo > 0 ? `
 }
 
 /**
- * Las entidades del paso "Entidad" (DEU.1a, ADR 207 D3), con su nombre corto
- * bajo el logo ("Bogotá" y "Popular", como Occidente y Colpatria). Lo que no
- * está se escribe en "Otra".
- */
-export const ENTIDADES_DEUDA = Object.freeze([
-  ['Bancolombia', 'Bancolombia'], ['Davivienda', 'Davivienda'], ['BBVA Colombia', 'BBVA'],
-  ['Banco de Bogotá', 'Bogotá'], ['Banco Popular', 'Popular'], ['Scotiabank Colpatria', 'Colpatria'],
-  ['Banco de Occidente', 'Occidente'], ['Banco AV Villas', 'AV Villas'], ['Nubank', 'Nubank'],
-  ['Lulo Bank', 'Lulo Bank'], ['Daviplata', 'Daviplata'],
-]);
-
-/**
  * Cómo se lee cada categoría guardada en los chips del lienzo. El valor
  * guardado no cambia (no se migra nada): "Educativo" se lee "Estudio".
  */
@@ -1029,11 +1017,11 @@ export function formaPagoDeDeuda(deuda) {
  * @returns {string}
  */
 function _sugiereEntidades() {
-  const tejas = new Map(ENTIDADES_DEUDA);
-  return atributoSugerencias(fuentesEntidades(BANCOS_CO, {
+  const tejas = entidadesParaEscoger();
+  return atributoSugerencias(fuentesEntidades(tejas, {
     cuentas: S.cuentas,
-    alias: Object.fromEntries(ENTIDADES_DEUDA),
-    elige: (id) => (tejas.has(id) ? `entidad=${id}` : undefined),
+    alias: Object.fromEntries(tejas.map(({ id }) => [id, nombreCortoBanco(id)])),
+    elige: (id) => `entidad=${id}`,
   }));
 }
 
@@ -1068,7 +1056,7 @@ export function htmlFacturaQuienDeuda({ tipo, categoria = null, entidad = '', no
     : `<span class="factura__quien-ico"><svg class="icon" aria-hidden="true"><use href="#${_esc(CATEGORIA_DEUDA_ICONO[categoria] ?? 'c-otros')}"/></svg></span>`;
   const que = categoria === 'Tarjeta de crédito' ? 'Tarjeta de crédito'
     : categoria && categoria !== 'Otra' ? etiquetaCategoriaDeuda(categoria) : 'Crédito';
-  const corto = ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? ent;
+  const corto = nombreCortoBanco(ent);
   return `<span class="factura__quien-teja">${teja}</span>`
     + `<span class="factura__quien-txt"><span class="factura__quien-n">${_esc(que)}</span>`
     + `${corto ? `<span class="factura__quien-s">${_esc(corto)}</span>` : ''}</span>`;
@@ -1428,22 +1416,25 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     // El nombre sale de lo elegido; al editar, se conserva el que tenía hasta
     // cambiar el crédito o la entidad.
     const marcaGuardada = modoEdit ? resolverMarca(deuda.descripcion) : null;
-    const entidadGuardada = marcaGuardada && ENTIDADES_DEUDA.some(([id]) => id === marcaGuardada.id) ? marcaGuardada.id : null;
+    // Mercado Pago también es una marca de pagos: su id es otro, su nombre es el mismo.
+    const suya = marcaGuardada?.nombre ?? marcaGuardada?.id ?? null;
+    const entidades = entidadesParaEscoger(suya, S.cuentas);
+    const entidadGuardada = entidades.some(b => b.id === suya) ? suya : null;
     const otraGuardada = modoEdit && !entidadGuardada;
     const vDesc = modoEdit ? (deuda.descripcion ?? '') : '';
     const auto = !modoEdit || vDesc === nombreDeudaEntidad(deuda.categoria, entidadGuardada ?? '');
-    const opcionesEntidad = ENTIDADES_DEUDA.map(([id, corto]) => {
-      const m = resolverMarca(id);
+    const opcionesEntidad = entidades.map((b) => {
+      const { id } = b;
       return `
           <label class="deuda-entidad__op">
             <input type="radio" class="deuda-entidad__radio" name="entidad" value="${_esc(id)}"${id === entidadGuardada ? ' checked' : ''} required />
-            <span class="deuda-entidad__teja" aria-hidden="true">${m ? tejaMarca(m) : ''}</span>
-            <span class="deuda-entidad__n">${_esc(corto)}</span>
+            <span class="deuda-entidad__teja" aria-hidden="true">${tejaMarca(b)}</span>
+            <span class="deuda-entidad__n">${_esc(nombreCortoBanco(id))}</span>
           </label>`;
     }).join('');
     const tasaHint = 'La encuentras en tu extracto, contrato o la app del banco. ¿No conoces tu tasa? Puedes continuar sin este dato, pero te recomendamos consultarla con tu banco o entidad financiera para obtener recomendaciones más precisas sobre tus deudas.';
     // DEU.2 (ADR 208 D3): cada dato es una pregunta. La entidad lleva "Otra"
-    // como su teja número doce: elegirla pregunta cuál, y se escribe en el
+    // como su última teja: elegirla pregunta cuál, y se escribe en el
     // papel. Después, qué crédito es (con la salida a Mis cuentas), cuánto
     // debes, la cuota y su día.
     return `
