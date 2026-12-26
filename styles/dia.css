@@ -47,6 +47,24 @@
   .dia-enlace .icon { --fk-icon-size: 18px; }
   .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; }
 
+  /* ── LOS DOS CUADROS (ADR 317) ────────────────────────────────
+     La pieza de los cuadros de Inicio, con el color de Gastos. Cuando no
+     caben el ícono y cuántos hay en un renglón, cuántos hay baja del nombre. */
+  .dia-cuadros { margin-top: 14px; }
+  .gru-ficha.dia-cuadro { --abierto: var(--fk-sello-gast); --cerrado: var(--fk-gru-gast-cerrado); container-type: inline-size; display: flex; min-width: 0; min-height: 76px; padding: 0; }
+  .dia-cuadro__dentro { display: grid; flex: 1; grid-template: "icono cuantos" "nombre nombre" / auto 1fr; align-content: space-between; align-items: center; gap: 7px 8px; min-width: 0; padding: 11px 14px 10px; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-medium); }
+  .dia-cuadro .icon { --fk-icon-size: 25px; grid-area: icono; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
+  .dia-cuadro__nombre { grid-area: nombre; font-size: 1.0625rem; font-weight: var(--fk-font-bold); text-wrap: balance; }
+  .dia-cuadro__cuantos { grid-area: cuantos; justify-self: end; }
+  .dia-cuadro__cuantos b { font-size: 1.25rem; line-height: 1; font-weight: var(--fk-font-extrabold); }
+  @container (max-width: 10.25rem) {
+    .dia-cuadro__dentro { grid-template: "icono" "nombre" "cuantos" / 1fr; align-content: start; gap: 5px; padding: 10px 10px 9px; }
+    .dia-cuadro__cuantos { justify-self: start; }
+  }
+  .dia-cuadro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  .gru-para.dia-para { margin: 9px 10px 0; }
+  .sr-only + .dia-piezas { margin-top: 12px; }
+
   /* ── EN QUÉ SE VA ─────────────────────────────────────────────
      La primera, a lo ancho; las demás, de a dos, y cada una crece con lo que
      lleva (`--parte-de`, en milésimas). Si dos no caben, una va debajo de la

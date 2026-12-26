@@ -165,7 +165,7 @@ describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
     const c = consejo(estado(), { nivel: 'intermedio', avisos: [ropa(), avances] });
     expect(c).toMatchObject({
       clave: 'avances', titulo: 'Antes de pedir otro avance, mira qué puede esperar', lineas: ['El avance cobra interés desde el primer día. Hay gastos que pueden quedar para enero.'],
-      boton: { texto: 'Ver gastos', href: '#gast' },
+      boton: { texto: 'Ver gastos', href: '#gast', accion: 'gastos-ver-en-que' },
     });
     expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`2 avances con tarjetaEn los últimos tres meses${f(800_000)}`);
   });

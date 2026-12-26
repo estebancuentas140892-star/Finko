@@ -131,7 +131,7 @@ function _boton(b, frase, peso) {
   const clase = `ini-boton res-boton${peso ? ` res-boton--${peso}` : ''}`;
   const nombre = esc(b.largo ?? `${b.texto}. ${frase}`);
   const texto = `${peso === 'principal' ? icon(`boton-${b.hace ?? 'ir'}`) : ''}${esc(b.texto)}`;
-  if (b.href) return `<a class="${clase}" href="${esc(b.href)}" aria-label="${nombre}">${texto}</a>`;
+  if (b.href) return `<a class="${clase}" href="${esc(b.href)}"${b.accion ? ` data-action="${b.accion}"` : ''} aria-label="${nombre}">${texto}</a>`;
   const datos = Object.entries(b.datos ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
   return `<button type="button" class="${clase}" data-action="${b.accion}"${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${texto}</button>`;
 }

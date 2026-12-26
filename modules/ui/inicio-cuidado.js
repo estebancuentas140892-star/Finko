@@ -17,6 +17,7 @@ import { f } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
+import { VER_GASTOS } from './consejos-cuales.js';
 import { franjaDe } from './por-resolver.js';
 
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
@@ -47,7 +48,7 @@ export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
   const mas = _masDeLoQueRecibe(state, hoyISO);
   if (mas) {
     const clave = 'gastas-mas';
-    consejos.push({ clave, parte: 'gast', que: 'Este mes has gastado más de lo que recibes', lineas: [`Has gastado ${f(mas.gastado)}`, `Recibes ${f(mas.recibe)}`], botones: deCerrar(clave, { texto: 'Ver gastos', href: '#gast' }) });
+    consejos.push({ clave, parte: 'gast', que: 'Este mes has gastado más de lo que recibes', lineas: [`Has gastado ${f(mas.gastado)}`, `Recibes ${f(mas.recibe)}`], botones: deCerrar(clave, VER_GASTOS) });
   }
   const avances = avisos.find(a => a.tipo === 'avances-seguidos');
   if (avances) {

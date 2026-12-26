@@ -32,12 +32,14 @@ async function abrir(page, estado = ESTADO) {
   await expect(page.locator('.dia-total')).toBeVisible();
 }
 
+const cuadro = (page, id) => page.locator(`.dia-cuadro[data-cuadro="${id}"]`);
 const guardado = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 const hoja = page => page.locator('#modal-dia[data-open]');
 
 test('las piezas crecen con lo que llevan y abren sus gastos', async ({ page }) => {
   await abrir(page);
   await expect(page.locator('.dia-total')).toHaveText('$999.200');
+  await cuadro(page, 'en-que').click();
   const mercado = page.locator('.dia-pieza[data-categoria="Mercado"]');
   const carro = page.locator('.dia-pieza[data-categoria="Carro o moto"]');
   const alto = async l => (await l.boundingBox()).height;
@@ -152,11 +154,65 @@ test('las pestañas no avisan (ADR 284) y quedan pegadas al bajar', async ({ pag
   expect((await limites.boundingBox()).y).toBeLessThan(40);
 });
 
+for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+  test(`dos cuadros en ${nivel}: abre Historial y cambiar no mueve lo de arriba (ADR 317)`, async ({ page }) => {
+    await abrir(page, { ...ESTADO, config: { ...ESTADO.config, nivel } });
+    await expect(cuadro(page, 'historial')).toHaveAttribute('aria-pressed', 'true');
+    await expect(cuadro(page, 'historial')).toContainText('7 gastos');
+    await expect(cuadro(page, 'en-que')).toContainText('6 categorías');
+    await expect(page.locator('.dia-pieza')).toHaveCount(0);
+    await expect(page.locator('.dia-para')).toHaveText('Lo que gastaste, día por día.');
+    const antes = (await cuadro(page, 'en-que').boundingBox()).y;
+    await cuadro(page, 'en-que').click();
+    await expect(cuadro(page, 'en-que')).toBeFocused();
+    expect((await cuadro(page, 'en-que').boundingBox()).y).toBe(antes);
+    await expect(page.locator('.dia-gasto')).toHaveCount(0);
+    await expect(page.locator('.dia-media')).toHaveCount(nivel === 'avanzado' ? 1 : 0);
+    await cuadro(page, 'historial').click();
+    await expect(page.locator('.dia-para')).toHaveCount(nivel === 'principiante' ? 1 : 0);
+
+    // Cambiar de mes y cerrar una hoja no cambian el cuadro; volver a entrar, sí.
+    await cuadro(page, 'en-que').click();
+    await page.locator('.dia-mes').click();
+    await hoja(page).getByRole('button', { name: /Noviembre/ }).click();
+    await expect(cuadro(page, 'en-que')).toHaveAttribute('aria-pressed', 'true');
+    await expect(cuadro(page, 'en-que')).toContainText('1 categoría');
+    await page.locator('.dia-semana--todo').click();
+    await expect(page).toHaveURL(/#analisis$/);
+    await page.goBack();
+    await expect(cuadro(page, 'historial')).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+test('"Ver gastos", en un consejo de Inicio, abre En qué se va', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(HOY));
+  await sembrar(page, { ...ESTADO, presupuestos: [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 200_000, activo: true }] });
+  await page.goto('/#dash');
+  const consejos = page.locator('.gru-ficha[data-grupo="consejos"]');
+  await consejos.click();
+  const ver = page.locator('#panel-atencion-hoy').getByRole('link', { name: /^Ver gastos/ });
+  for (let i = 0; i < 6 && !(await ver.count()); i++) await page.locator('#panel-atencion-hoy').getByRole('button', { name: /^(Ahora no|Cerrar)/ }).click();
+  await ver.click();
+  await expect(page).toHaveURL(/#gast$/);
+  await expect(cuadro(page, 'en-que')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('lo que se anota con el + queda a la vista, en Historial', async ({ page }) => {
+  await abrir(page);
+  await cuadro(page, 'en-que').click();
+  await page.evaluate(async () => {
+    const { decirDondeQuedo } = await import('/modules/ui/quedo-en.js');
+    decirDondeQuedo({ parte: 'gast', deshacer: () => {} });
+  });
+  await expect(cuadro(page, 'historial')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.dia-gasto').first()).toContainText('Almuerzo de trabajo');
+});
+
 test('en 320 y con la letra grande nada se sale ni se parte', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '21px'; }));
   await abrir(page);
-  const mal = await page.evaluate(() => {
+  const revisar = () => page.evaluate(() => {
     const raro = [];
     if (document.documentElement.scrollWidth > window.innerWidth) raro.push('se desplaza de lado');
     const w = document.createTreeWalker(document.getElementById('sec-gast'), 4);
@@ -170,5 +226,7 @@ test('en 320 y con la letra grande nada se sale ni se parte', async ({ page }) =
     }
     return raro;
   });
-  expect(mal).toEqual([]);
+  expect(await revisar()).toEqual([]);
+  await cuadro(page, 'en-que').click();
+  expect(await revisar()).toEqual([]);
 });
