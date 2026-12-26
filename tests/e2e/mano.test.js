@@ -242,3 +242,36 @@ test('al cambiar qué pago es, lo que se había escogido no queda de nombre', as
   await page.click('#modal-mano .cuadro--otra');
   await expect(page.locator('#mano-nombre')).toHaveValue('Vigilancia');
 });
+
+/** Los nombres de los logos a la vista. */
+const logos = page => page.locator('#modal-mano .cuadricula__uno:visible').allTextContents().then(l => l.map(t => t.trim()));
+
+test('el banco de una deuda: primero el que ya tiene, y el resto en "8 más" (ADR 315)', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'deudas');
+  await page.click('[data-clase="banco"]');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Cuál banco es?');
+  expect(await logos(page)).toEqual(['Nequi', 'Bancolombia', 'Daviplata', 'Davivienda', 'Nu', '8 más']);
+  await page.locator('#modal-mano').getByRole('button', { name: /8 más/ }).click();
+  const todos = await logos(page);
+  expect(todos).toContain('Mercado Pago');
+  expect(todos).not.toContain('Colpatria');
+  await page.locator('#modal-mano').getByRole('button', { name: 'Lulo Bank' }).click();
+  await expect(page.locator('#mano-nombre')).toHaveValue('Lulo Bank');
+  await page.fill('#mano-monto', '700000');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos.map(c => [c.descripcion, c.saldoTotal])).toContainEqual(['Lulo Bank', 700000]);
+});
+
+test('una cuenta en Mercado Pago toma su nombre y su logo (ADR 315)', async ({ page }) => {
+  await abrir(page, { lugar: 'tesoreria' });
+  await elegir(page, 'cuenta');
+  await page.click('#mano-form [data-hoja="banco"]');
+  await expect(page.locator('#mano-mini')).not.toContainText('Colpatria');
+  await page.locator('#mano-mini').getByRole('button', { name: /8 más/ }).click();
+  await page.locator('#mano-mini').getByRole('button', { name: 'Mercado Pago' }).click();
+  await expect(page.locator('#mano-nombre')).toHaveValue('Mercado Pago');
+  await page.fill('#mano-monto', '90000');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.banco, c.saldo]).at(-1)).toEqual(['Mercado Pago', 'Mercado Pago', 90000]);
+});

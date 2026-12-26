@@ -92,7 +92,7 @@ export function bancosParaEscoger(puesto = null) {
 
 /**
  * Los que prestan o guardan dinero: sin el efectivo ni "Otro". Primero, donde
- * la persona ya tiene una cuenta.
+ * la persona ya tiene una cuenta; PayPal no sube, que acá no presta.
  *
  * @param {string|null} [puesto]
  * @param {Array<{ banco?: string, activa?: boolean }>} [cuentas]
@@ -100,7 +100,7 @@ export function bancosParaEscoger(puesto = null) {
  */
 export function entidadesParaEscoger(puesto = null, cuentas = []) {
   const todas = bancosParaEscoger(puesto).filter(b => b.clase === 'banco' || b.clase === 'billetera');
-  const suya = b => cuentas.some(c => c.activa !== false && c.banco === b.id);
+  const suya = b => !b.noPresta && cuentas.some(c => c.activa !== false && c.banco === b.id);
   return [...todas.filter(suya), ...todas.filter(b => !suya(b))];
 }
 

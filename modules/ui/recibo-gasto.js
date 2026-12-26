@@ -73,10 +73,10 @@ function _elLimite(categoria) {
       ${queda < 0 ? `<p class="dia-resumen__paso">${icon('alert')}<span>Te pasaste ${esc(plata(-queda))}</span></p>` : `<p>Te quedan ${esc(plata(queda))} de tu límite</p>`}`;
 }
 
-/** Una hoja con su total arriba y una lista en su tarjeta. */
+/** Una hoja con su total arriba y una lista en casillas juntas. */
 const _htmlDesglose = (total, debajo, filas) => `
     <div class="dia-resumen"><p class="dia-resumen__total" style="--n:${plata(total).length}"><b>${esc(plata(total))}</b></p>${debajo}</div>
-    <ul class="dia-tarjeta dia-lista alternan" role="list">${filas.join('')}</ul>`;
+    <ul class="dia-lista juntas" role="list">${filas.join('')}</ul>`;
 
 function _abrirCategoria(categoria) {
   const suyos = gastosDelDia().filter(g => (g.categoria ?? 'Otros') === categoria).sort((a, b) => b.fecha.localeCompare(a.fecha));

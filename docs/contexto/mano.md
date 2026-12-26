@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" abre con el + de Inicio.
-- **Verificado contra**: MANO.5 (2026-12-24, SW v1075).
+- **Verificado contra**: BAN.1 (2026-12-26, SW v1092).
 
 **Dónde vive**
 
@@ -19,7 +19,8 @@
 | Guardar | `modules/ui/mano-guardar.js` | `guardarLoDeMano()` y `sumarALaDeuda()`: devuelven `parte`, `ver` y `deshacer` |
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
-| Escoger un pago fijo | `modules/ui/mano-cual.js`, `modules/ui/cuadricula.js` | `_p.pantalla` en `cual`; ver [`fijos-telefono.md`](fijos-telefono.md) |
+| Escoger un pago fijo o el banco de una deuda | `modules/ui/mano-cual.js`, `modules/ui/cuadricula.js` | `_p.pantalla` en `cual`; ver [`fijos-telefono.md`](fijos-telefono.md) |
+| Los bancos para escoger | `modules/infra/bancos.js` | `entidadesParaEscoger()`: el orden de `BANCOS_CO`, sin los retirados ([ADR 315](../DECISIONS/315-los-bancos-para-escoger.md)) |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
 | "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |

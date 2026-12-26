@@ -1,6 +1,6 @@
 # Ficha de contexto: Día a día en el teléfono
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 > La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md), con la forma del [310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: DIA.2 (2026-12-25, SW v1089).
+- **Verificado contra**: BAN.1 (2026-12-26, SW v1092).
 
 **Dónde vive**
 
@@ -20,7 +20,7 @@
 | Lo que ya se repitió | `gastos/logic.js` `repetidos()`; se avisa en Inicio ([`por-resolver.md`](por-resolver.md)) | pasarlo o decir que no: `modules/ui/pasar-a-fijos.js` ([ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md)) |
 | Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`; las dos devuelven `deshacer` |
 | Los meses | `infra/mes-bloque.js`: `htmlOpcionMes()` y `htmlMeses()` | la misma lista en Día a día, Fijos y Límites |
-| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites, el riel de las pestañas de Gastos y `.dia-tarjeta`, que usan las hojas de Límites |
+| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites, el riel de las pestañas de Gastos y `.dia-lista`, las casillas juntas que usan las hojas de Límites |
 
 **Riesgos**
 
@@ -31,10 +31,10 @@
 - `gasto-detalle` se envuelve en el teléfono; con `data-desde="movimientos"` sigue la ficha de Movimientos.
 - `.con-mini` en un overlay trae los estilos de la hoja pequeña: sin esa clase sale sin forma.
 - `.dia-piezas` recorta sus esquinas (`overflow: clip`): una pieza no puede llevar sombra ni foco por fuera.
-- `.dia-tarjeta` lleva su etiqueta en el selector (`:is(div, ul)`) porque `.con-mini ul` le quitaba el espacio; una variante necesita dos clases.
+- `.dia-gasto` toma su forma de la `li` (`--figura`): fuera de una lista `juntas` sale sin esquinas.
 - `.dia-ritmo` ya no es de esta ventana: la usan Fijos y Deudas.
 - Un límite pasado usa `--fk-pz-limite-paso` (ámbar), nunca el rojo de lo vencido.
 
 **Cambios pendientes**: guardar los productos de una factura para listarlos en el recibo.
 
-**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda. 2026-12-25 DIA.2: el estilo nuevo, los sellos y corregir con "Deshacer".
+**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda. 2026-12-25 DIA.2: el estilo nuevo, los sellos y corregir con "Deshacer". 2026-12-26 BAN.1: las listas, en casillas juntas.

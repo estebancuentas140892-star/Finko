@@ -114,6 +114,8 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 /* ── EL CÓDIGO DE LA FAMILIA ──────────────────────────────────── */
 .pu-velo { position: fixed; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.55); }
 .pu-hoja { position: fixed; right: 0; bottom: 0; left: 0; z-index: 2; display: flex; flex-direction: column; gap: 14px; max-width: 34rem; max-height: 100dvh; margin: 0 auto; padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)); border-radius: 44px 14px 0 0; background: var(--fk-bg-base); color: var(--fk-text-primary); overflow-y: auto; }
+/* Si no cabe, se desliza: ninguna casilla se encoge. */
+.pu-hoja > * { flex: none; }
 .pu-hoja__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 6px; }
 .pu-hoja__cabeza > h2 { margin: 0; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
 .pu-hoja__cerrar { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: inherit; cursor: pointer; }

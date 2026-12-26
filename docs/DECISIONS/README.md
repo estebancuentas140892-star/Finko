@@ -308,8 +308,9 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 307 | [La barra de abajo, con íconos de metal y una moneda](307-la-barra-con-la-moneda-dorada.md) | Vigente (sustituye cómo se ve la barra del 305) |
 | 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (el 314 cambia D1 y D2; en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
 | 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |
-| 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3) |
+| 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3; el 315 cambia la tarjeta de D3) |
 | 311 | [Los logos, parejos, centrados y con brillo](311-los-logos-parejos-y-con-brillo.md) | Vigente (en el teléfono cambia el 025 D5 y extiende el 304 D5 a todas las marcas) |
 | 312 | [Fijos con el estilo nuevo: se escoge en vez de escribir](312-fijos-se-escoge-en-vez-de-escribir.md) | Vigente (en el teléfono cambia la forma del 277 y el 278, y completa el 293 y el 291) |
 | 313 | [El diseño completo es el de todos, y el sencillo solo donde hace falta](313-completo-y-sencillo.md) | Vigente (conserva el aspecto del 285 y el 301) |
 | 314 | [Arriba en Inicio: en grande, lo que puedes gastar](314-puedes-gastar-en-grande.md) | Vigente (en el teléfono sustituye el 308 D1 y D2) |
+| 315 | [Los bancos para escoger: los más usados primero, con Mercado Pago y PayPal](315-los-bancos-para-escoger.md) | Vigente (cambia el orden de los lugares del 271, la tarjeta del 310 D3 y saca la barra del detalle de un pago fijo, del 293) |

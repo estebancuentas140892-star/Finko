@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): BAN.1, los bancos para escoger · 2026-12-26
+
+SW v1092. [ADR 315](DECISIONS/315-los-bancos-para-escoger.md), fichas [mano](contexto/mano.md) y [dia-a-dia](contexto/dia-a-dia.md).
+
+- Al escoger un banco salen los cinco más usados y "8 más". En una deuda, primero donde la persona ya tiene cuenta.
+- Mercado Pago y PayPal ya son cuentas. Scotiabank Colpatria sale de las opciones; quien la tenga la conserva.
+- "Esta semana", en Día a día, va en casillas juntas, como Fijos.
+- Al abrir un pago fijo, la barra de abajo ya no tapa sus botones.
+- En "¿En qué otro lugar?", con la letra grande, la última casilla ya no se monta sobre la de arriba.
+
 ### feat(gastos): FIJ.4, Fijos con el estilo nuevo · 2026-12-26
 
 SW v1091. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).

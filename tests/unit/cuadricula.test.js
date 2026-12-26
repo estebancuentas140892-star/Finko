@@ -13,7 +13,7 @@ import { abrirEnLaCuadricula, formaEnLaCuadricula, htmlCuadricula, renglones } f
 
 const opcion = (nombre, o = {}) => ({ nombre, dibujo: '<svg></svg>', datos: `data-valor="${nombre}"`, ...o });
 const varias = (n, prefijo = 'Uno') => Array.from({ length: n }, (_, i) => opcion(`${prefijo} ${i + 1}`));
-const pintar = (grupos, otra = null) => { document.body.innerHTML = htmlCuadricula(grupos, otra, true); return document.body; };
+const pintar = (grupos, otra = null) => { document.body.innerHTML = htmlCuadricula(grupos, otra, { cuatro: true }); return document.body; };
 /** Los nombres que se ven, sin los de una parte escondida. */
 const seVen = donde => [...donde.querySelectorAll('.cuadricula__uno')].filter(b => !b.closest('[hidden]')).map(b => b.textContent.trim());
 

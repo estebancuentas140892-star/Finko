@@ -1,9 +1,9 @@
 /**
  * barra-en-hoja.js - la barra de abajo, con su +, dentro del detalle de una
- * deuda o de un pago fijo (ADR 293). La hoja tapa la barra de la app y deja
- * el fondo sin toques, así que aquí va una copia: sus enlaces cierran la hoja
- * y tocan los de verdad. El + es el de su sección: lo que se ve se paga desde
- * la misma hoja (ADR 298).
+ * deuda (ADR 293). La hoja tapa la barra de la app y deja el fondo sin toques,
+ * así que aquí va una copia: sus enlaces cierran la hoja y tocan los de verdad.
+ * El + es el de su sección: lo que se ve se paga desde la misma hoja (ADR 298).
+ * El detalle de un pago fijo ya no la lleva: tapaba sus botones (ADR 315 D6).
  *
  * La copia existe solo mientras la hoja está abierta: en la app hay un solo
  * botón de Registrar.
@@ -13,7 +13,7 @@ import { EventBus } from '../core/state.js';
 import { cerrarModal, registrarAlAbrir } from './modales.js';
 
 /** Las hojas que la llevan. */
-const HOJAS = new Set(['modal-fijo', 'modal-deuda']);
+const HOJAS = new Set(['modal-deuda']);
 
 const _deLaApp = () => document.querySelector('#sidebar .nav-group');
 

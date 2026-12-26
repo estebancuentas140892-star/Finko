@@ -161,6 +161,8 @@ describe('los bancos para escoger (ADR 315)', () => {
     const cuentas = [{ banco: 'Lulo Bank' }, { banco: 'Bancolombia', activa: true }, { banco: 'Banco Popular', activa: false }, { banco: 'Efectivo' }];
     expect(ids(entidadesParaEscoger(null, cuentas)).slice(0, 4)).toEqual(['Bancolombia', 'Lulo Bank', 'Nequi', 'Daviplata']);
     expect(entidadesParaEscoger(null, cuentas)).toHaveLength(13);
+    // PayPal no presta en Colombia: tenerlo no lo sube.
+    expect(ids(entidadesParaEscoger(null, [{ banco: 'PayPal' }, { banco: 'Mercado Pago' }])).slice(0, 2)).toEqual(['Mercado Pago', 'Nequi']);
   });
 
   it('bajo el logo va el nombre que cabe', () => {

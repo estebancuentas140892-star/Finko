@@ -301,6 +301,7 @@ export const VIGENCIA_2026 = VIGENCIA;
  *   tambienCobra - opcional: su nombre sale en las compras que se hacen con ella
  *               ("MERCADOPAGO*TIENDA"). En un extracto no dice de qué banco es, y en
  *               una frase es una cuenta solo con "con", "en" o "desde".
+ *   noPresta  - opcional: no da créditos en Colombia. No sube en la lista de una deuda.
  *   retirado  - opcional: ya no atiende en Colombia. Se lee en lo guardado, y no
  *               se ofrece al escoger (`bancosParaEscoger()`, infra/bancos.js).
  *
@@ -325,7 +326,7 @@ export const BANCOS_CO = [
   { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', corto: 'AV Villas', aliases: ['av villas'] },
   { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente', corto: 'Occidente' },
   { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', fondo: '150deg, #2b3450, #1a2032', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
-  { id: 'PayPal',               iniciales: 'PP', color: '#002991', texto: '#ffffff', fondo: '150deg, #0a3fb0, #002991', clase: 'billetera', simbolo: 'b-paypal', aliases: ['pay pal', 'paipal'], tambienCobra: true },
+  { id: 'PayPal',               iniciales: 'PP', color: '#002991', texto: '#ffffff', fondo: '150deg, #0a3fb0, #002991', clase: 'billetera', simbolo: 'b-paypal', aliases: ['pay pal', 'paipal'], tambienCobra: true, noPresta: true },
   { id: 'Mercado Pago',         iniciales: 'MP', color: '#00b1ea', texto: '#ffffff', fondo: '150deg, #007aa5, #005b7d', clase: 'billetera', simbolo: 'b-mercadopago', aliases: ['mercadopago'], tambienCobra: true },
   { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', corto: 'Colpatria', aliases: ['scotiabank', 'colpatria'], retirado: true },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },

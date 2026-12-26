@@ -218,7 +218,7 @@
   .ano-parece h3 { margin: 0; font-family: inherit; font-size: 1.125rem; line-height: 1.3; font-weight: var(--fk-font-bold); letter-spacing: 0; color: var(--fk-text-primary); }
   .ano-parece p { margin: 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
 
-  /* La barra de abajo, dentro del detalle de una deuda o de un pago fijo. */
+  /* La barra de abajo, dentro del detalle de una deuda. */
   .ini-hoja:has(> .sidebar--hoja) { display: flex; flex-direction: column; max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px)); overflow: visible; }
   .ini-hoja:has(> .sidebar--hoja) > .ini-hoja__interior { flex: 0 1 auto; min-height: 0; max-height: none; padding-bottom: 14px; border-radius: inherit; }
   .modal > .sidebar.sidebar--hoja { position: relative; z-index: 1; flex: none; width: 100%; }

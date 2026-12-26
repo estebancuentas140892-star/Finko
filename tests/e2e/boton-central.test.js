@@ -218,11 +218,22 @@ test('dentro de una deuda, el + registra otra: esa se abona en su hoja', async (
   await expect(page.locator('.nav-item--registrar')).toHaveCount(1);
 });
 
-test('dentro de un pago fijo, la barra también lleva a otra sección', async ({ page }) => {
-  await abrirEn(page, 'fijos', {}, '[data-action="fijo-ver"][data-id="f"]');
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pago fijo es?');
+test('un pago fijo abierto cubre la barra: sus botones quedan a la vista (ADR 315)', async ({ page }) => {
+  await abrirEn(page, 'fijos');
   await page.click('#modal-anotar [data-action="modal-close"]');
   await page.locator('[data-action="fijo-ver"][data-id="f"]').first().click();
+  await expect(page.locator('#modal-fijo[data-open]')).toHaveCount(1);
+  await expect(page.locator('#modal-fijo .sidebar--hoja')).toHaveCount(0);
+  // Nada tapa el último botón, ni la barra de la app que queda debajo.
+  const borrar = page.locator('#modal-fijo .modal button:visible').last();
+  await borrar.scrollIntoViewIfNeeded();
+  expect(await borrar.evaluate(b => { const c = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2)); })).toBe(true);
+});
+
+test('dentro de una deuda, la barra también lleva a otra sección', async ({ page }) => {
+  await abrirEn(page, 'deudas', {}, '[data-action="deuda-ver"][data-id="d"]');
+  await page.click('#modal-anotar [data-action="modal-close"]');
+  await page.locator('[data-action="deuda-ver"][data-id="d"]').first().click();
   await page.click('.sidebar--hoja a[href="#dash"]');
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
   await expect(page).toHaveURL(/#dash$/);
