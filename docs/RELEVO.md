@@ -50,9 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### "Puedes gastar" en grande y Fijos (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 314 y 312. Subido el 2026-12-25, 8:45 p. m.
+- **Rama:** `claude/project-thread-lug3ai`, PR 149, ADR 314 y 312. 2026-12-25, 8:45 p. m.
 - **Ya funciona:** la parte de arriba de Inicio, con sus pruebas.
-- **Siguiente paso:** las pruebas del navegador y publicarla cuando el usuario confirme las frases. Después, Fijos.
+- **Siguiente paso:** publicarla cuando el usuario confirme las frases. Después, Fijos.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
