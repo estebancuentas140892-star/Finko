@@ -52,8 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Día a día en dos cuadros (cuenta de Linay)
-- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md): dibujado y revisado, por aprobar. Va antes de Deudas. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
-- Ya en la app: las 2 primeras de `frases-que-confunden.md`.
+- Publicado, por probar. Lo que sigue: [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), al final. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
@@ -61,13 +60,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** los íconos de las categorías, con Moto y Carro separadas (ADR 319).
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
-- **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
-- **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
-- **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
+- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. Lo que siga va en un PR nuevo.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Solo documentos.
+- **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
+- **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están. Falta ordenarlo y seguir con las demás.
 - **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
-- **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
-- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
+- **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app.
+- **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
 
 ---
 

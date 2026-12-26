@@ -372,6 +372,8 @@
   --fk-gru-urgente-cerrado: linear-gradient(135deg, #7d3a35, #4d1c19);
   --fk-gru-pendientes-cerrado: linear-gradient(135deg, #7a5a22, #4a3410);
   --fk-gru-consejos-cerrado: linear-gradient(135deg, #2c5a49, #173a2e);
+  /* Los cuadros de Día a día (ADR 317): el abierto lleva `--fk-sello-gast`. */
+  --fk-gru-gast-cerrado: linear-gradient(135deg, #6b4432, #40271b);
   --fk-gru-tinta: #ffffff;
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────

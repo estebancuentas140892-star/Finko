@@ -1,6 +1,6 @@
 # ADR 318 - La barra de abajo, con los íconos llenos
 
-**Estado:** Aceptada y en la app (2026-12-26, SW v1092). El usuario la escogió entre dos imágenes.
+**Estado:** Aceptada y en la app (2026-12-26, SW v1093). El usuario la escogió entre dos imágenes.
 **Fecha:** 2026-12-26
 **Autores:** Linay (los dibujos y la elección). Claude Opus 5.6 (simplificación e implementación).
 **Relación:** **cambia** del [307](307-la-barra-con-la-moneda-dorada.md) los dibujos del D2 y cómo se ilumina la ventana abierta del D3. **Conserva** lo demás: la forma, el verde, el metal, la marca que se desliza y la moneda. El computador y el perfil niño no cambian.

@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -14,10 +14,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(aspecto): ICO.1, la barra de abajo con los íconos llenos · 2026-12-26
 
-SW v1092. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
+SW v1093. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
 
 - Gastos es un recibo y Ahorro, un frasco: los dibujos del usuario, en versión sencilla hasta que lleguen los finales.
 - Los cuatro van llenos y plateados. El de la ventana abierta queda dorado, con una luz que cae de su marca.
+
+### feat(gastos): DIA.3, Día a día en dos cuadros · 2026-12-26
+
+SW v1092. [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), ficha [dia-a-dia](contexto/dia-a-dia.md). Solo el teléfono.
+
+- La ventana abre en "Historial", lo gastado día por día. "En qué se va" queda a un toque, con las categorías y "Ver más en Análisis".
+- "Ver gastos", en un consejo de Inicio, llega directo a "En qué se va". Lo anotado con el + deja a la vista "Historial".
+- Para qué sirve cada cuadro se dice siempre en Principiante, y una sola vez en los demás.
 
 ### fix(inicio): dos frases del consejo de guardar · 2026-12-26
 
