@@ -166,7 +166,8 @@
 - `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
 - La pista de la pestaña sale de `filtroDeLente()`. En Deudas y Por pagar la hoja pregunta el tipo antes de hablar (ADR 245 D2): `_puerta.contexto` queda en `deuda-entidad`, `deuda-personal` o `fijo`; a `apartadoDelDictado()` llega como `contexto: 'deuda'` más `tipoDeuda`.
 - "Listo" se muestra con el evento `input` del recuadro: lo que escribe "Hablar" no lo dispara (la voz lee sola al terminar).
-- Las entidades de `_ENTIDADES` duplican `ENTIDADES_DEUDA` (compromisos) para no importar el dominio: una entidad nueva va en los dos.
+- Las entidades de `_ENTIDADES` no salen de `BANCOS_CO`: un banco nuevo va en los dos.
+- Un banco con `tambienCobra` (Mercado Pago, PayPal) es una cuenta solo con "con", "en" o "desde": su nombre también sale en las compras ([ADR 315](../DECISIONS/315-los-bancos-para-escoger.md) D3).
 - La persona de una deuda se reconoce con "mi" o con mayúscula: dicho en minúscula ("le debo a juan") queda sin nombre y el formulario lo pregunta.
 - "Claro" dicho cuenta como la empresa solo con `_CLARO_EMPRESA` ("la de Claro", "pagué Claro"); sin eso, la palabra se quita antes de buscar el fijo por nombre. Una empresa nueva con nombre de palabra común necesita la misma regla.
 - Un fijo con la empresa en su nombre o en "¿Cuál plataforma?" gana sobre el nombrado: con dos fijos de Claro (internet y celular), decide el nombre.

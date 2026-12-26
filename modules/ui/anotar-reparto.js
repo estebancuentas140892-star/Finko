@@ -75,7 +75,7 @@ export function accionesDelReparto(en) {
     if (!soloValor && (c.cuentaId === '' || c.corto > 0)) { en.elegirCuenta(); return; }
     const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura, { soloValor });
     en.cerrar();
-    mostrarToast({ titulo, detalle: [d.ocultos ? '' : queda, detalle], accion: { texto: 'Deshacer', alTocar: deshacer } });
+    mostrarToast({ titulo, detalle: [d.ocultos ? '' : queda, ...[detalle].flat().filter(x => !(d.ocultos && x.startsWith('Son ')))], accion: { texto: 'Deshacer', alTocar: deshacer } });
   };
   /** "Listo" de la hoja del valor o del pago nuevo. */
   const dato = () => {
@@ -111,6 +111,6 @@ export function accionesDelReparto(en) {
 export const alElegirFijo = (r, id) => reparto.ponerFijo(r, _hoja.k, id);
 /** Bajo la foto: los demás pagos de esa factura, si se repartió. */
 export const htmlFotoDe = (pago, oculto) => (pago.cobro ? vista.htmlFotoDeVarios({
-  cobro: pago.cobro, pagos: reparto.pagosDeLaFactura(pago.cobro), este: pago.id, oculto: oculto ? SALDO_MASCARA : '', hoyISO: hoy(),
+  cobro: pago.cobro, pagos: reparto.pagosDeEsaFoto(pago.cobro), este: pago.id, oculto: oculto ? SALDO_MASCARA : '', hoyISO: hoy(),
 }) : '');
 export { cuentaDelReparto } from './reparto.js';

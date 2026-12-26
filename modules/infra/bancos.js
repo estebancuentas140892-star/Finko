@@ -78,3 +78,31 @@ export function bancoClaseEmoji(bancoId) {
 export function bancoClase(bancoId) {
   return BANCOS_CO.find(b => b.id === bancoId)?.clase ?? 'otro';
 }
+
+/**
+ * Los bancos, las billeteras, el efectivo y "Otro" para escoger, los más
+ * usados primero. El que ya no atiende sale solo si es el que está puesto.
+ *
+ * @param {string|null} [puesto] - el que ya se había escogido.
+ * @returns {typeof BANCOS_CO}
+ */
+export function bancosParaEscoger(puesto = null) {
+  return BANCOS_CO.filter(b => !b.retirado || b.id === puesto);
+}
+
+/**
+ * Los que prestan o guardan dinero: sin el efectivo ni "Otro". Primero, donde
+ * la persona ya tiene una cuenta; PayPal no sube, que acá no presta.
+ *
+ * @param {string|null} [puesto]
+ * @param {Array<{ banco?: string, activa?: boolean }>} [cuentas]
+ * @returns {typeof BANCOS_CO}
+ */
+export function entidadesParaEscoger(puesto = null, cuentas = []) {
+  const todas = bancosParaEscoger(puesto).filter(b => b.clase === 'banco' || b.clase === 'billetera');
+  const suya = b => !b.noPresta && cuentas.some(c => c.activa !== false && c.banco === b.id);
+  return [...todas.filter(suya), ...todas.filter(b => !suya(b))];
+}
+
+/** "Bogotá", "Nu": el nombre que cabe bajo el logo. */
+export const nombreCortoBanco = (id) => BANCOS_CO.find(b => b.id === id)?.corto ?? id;

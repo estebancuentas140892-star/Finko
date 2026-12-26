@@ -86,6 +86,11 @@ describe('leerExtracto', () => {
     expect(e.hasta).toBe('2026-01-31');
   });
 
+  it('lo comprado con Mercado Pago o PayPal no cambia de qué banco es (ADR 315)', () => {
+    const filas = extractoDePrueba().map(fila => fila.map(t => ({ ...t, texto: t.texto.replace('PAYU*NETFLIX', 'MERCADOPAGO*TIENDA PAYPAL MERCADO PAGO PAYPAL') })));
+    expect(leerExtracto(filas, { hoy: '2026-02-10' }).banco).toBe('Banco de Bogotá');
+  });
+
   it('cuadra cuando cada saldo da con su valor y con el saldo final', () => {
     expect(e.cuadra).toBe(true);
     expect(e.saldoInicial).toBe(100000);

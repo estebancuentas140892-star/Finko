@@ -94,7 +94,7 @@ export const htmlError = (campo, error) => (error ? `<p class="mano-error" id="m
 /** El ancho de una cifra, en letras: así queda centrada con su $. */
 export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (c === '.' ? 0.3 : 0.64), 0.04).toFixed(2);
 
-/** @param {{ cuanto?: string, que?: string, ejemplo?: string }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). */
+/** @param {{ cuanto?: string, que?: string, ejemplo?: string, logo?: string }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). `logo`: el de la empresa que se entendió. */
 export const htmlValor = (m, error, dicho = {}) => `
   <label for="mano-monto">${dicho.cuanto ?? claseDe(m)?.cuanto ?? FORMULARIOS[m.tipo].cuanto}</label>
   <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
@@ -102,6 +102,7 @@ export const htmlValor = (m, error, dicho = {}) => `
 
 export const htmlNombre = (m, error, dicho = {}) => `
   <div class="mano-nombre"${error ? ' data-error' : ''}>
+    <span class="mano-logo" id="mano-logo" aria-hidden="true">${dicho.logo ?? ''}</span>
     <label for="mano-nombre">${dicho.que ?? claseDe(m)?.que ?? FORMULARIOS[m.tipo].que}</label>
     <textarea id="mano-nombre" rows="1"${dicho.ejemplo ?? claseDe(m)?.ejemplo ? ` placeholder="Ejemplo: ${dicho.ejemplo ?? claseDe(m).ejemplo}"` : ''} maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>
     ${htmlError('nombre', error)}
@@ -207,10 +208,10 @@ export function htmlMas(filas, abierto) {
   </div>`;
 }
 
-/** Cómo queda y el botón. */
-export const htmlPie = (queda, texto) => `
+/** Cómo queda y el botón. `parte`: lleva su color (ADR 309 D8). */
+export const htmlPie = (queda, texto, parte = '') => `
   ${queda ? `<p class="mano-queda" id="mano-queda">${icon(queda.startsWith('¿') ? 'agenda' : queda.endsWith('pasado.') ? 'alert' : 'check-circle')}<span>${queda}</span></p>` : ''}
-  ${boton({ texto, accion: 'mano-guardar' })}`;
+  ${boton({ texto, accion: 'mano-guardar', parte, icono: parte && 'boton-listo' })}`;
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
 

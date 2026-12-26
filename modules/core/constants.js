@@ -202,6 +202,8 @@ export const GMF_EXENTO_UVT = 350;
 export const GMF_BAJO_MONTO_UVT = 65;
 /** Billeteras de BANCOS_CO que son depósitos de bajo monto. */
 export const BANCOS_BAJO_MONTO = Object.freeze(['Nequi', 'Daviplata']);
+/** Las de BANCOS_CO que no son una cuenta de ahorros ni corriente en Colombia: lo que sale de ahí no paga 4x1000 (ET art. 871). */
+export const BANCOS_SIN_GMF = Object.freeze(['PayPal']);
 
 /** Topes de obligación de declarar renta para personas naturales, expresados
  *  en múltiplos de UVT. Los valores en pesos se derivan en vivo de `UVT`
@@ -295,8 +297,17 @@ export const VIGENCIA_2026 = VIGENCIA;
  *               la entidad en un texto libre ("bbva", "colpatria"), ya normalizadas
  *               (minúsculas, sin tildes). El id completo normalizado siempre cuenta
  *               como alias implícito; ver resolverMarca() en infra/marcas.js.
+ *   corto     - opcional: cómo se lee bajo su logo, donde no cabe el nombre entero.
+ *   tambienCobra - opcional: su nombre sale en las compras que se hacen con ella
+ *               ("MERCADOPAGO*TIENDA"). En un extracto no dice de qué banco es, y en
+ *               una frase es una cuenta solo con "con", "en" o "desde".
+ *   noPresta  - opcional: no da créditos en Colombia. No sube en la lista de una deuda.
+ *   retirado  - opcional: ya no atiende en Colombia. Se lee en lo guardado, y no
+ *               se ofrece al escoger (`bancosParaEscoger()`, infra/bancos.js).
  *
- * Agregar un banco nuevo no rompe datos existentes: el id es el valor guardado.
+ * El orden es el de las listas: los más usados primero, por número de clientes
+ * (docs/relevo/estilo/README.md dice de dónde salió). Agregar un banco nuevo no
+ * rompe datos existentes: el id es el valor guardado.
  * Nequi entró a color en BR.3 (excepción de logo a color, ver README de
  * assets/svg sección 6): la teja se pinta del fondo blanco propio del glifo,
  * no del berenjena/magenta corporativo anterior (`texto` queda sin efecto en
@@ -304,18 +315,20 @@ export const VIGENCIA_2026 = VIGENCIA;
  */
 export const BANCOS_CO = [
   { id: 'Efectivo',             iniciales: '💵', color: '#159447', texto: '#ffffff', fondo: '150deg, #1ba852, #159447', clase: 'efectivo', simbolo: 'i-saldo'  },
-  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffd400', texto: '#1d1a14', fondo: '150deg, #ffe23d, #ffd400', clase: 'banco',     simbolo: 'b-bancolombia' },
-  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', fondo: '150deg, #d8101b, #d30f1a 41%, #880412', clase: 'banco',     simbolo: 'b-davivienda' },
-  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', fondo: '150deg, #0a458f, #00295c', clase: 'banco',     simbolo: 'b-banco-bogota' },
-  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', fondo: '150deg, #0a20ae, #000f73', clase: 'banco',     simbolo: 'b-bbva', aliases: ['bbva'] },
-  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', fondo: '150deg, #176579, #0b3f4d', clase: 'banco',     simbolo: 'b-banco-popular' },
-  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', aliases: ['scotiabank', 'colpatria'] },
-  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente' },
-  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', aliases: ['av villas'] },
   { id: 'Nequi',                iniciales: 'Nq', color: '#1f0020', texto: '#ffffff', fondo: '150deg, #3a1040, #1f0020', clase: 'billetera', simbolo: 'b-nequi'  },
   { id: 'Daviplata',            iniciales: 'Dp', color: '#f5001a', texto: '#ffffff', fondo: '45deg, #fe5291, #f5001a 16%, #f5001a 68%, #fe599d', clase: 'billetera', simbolo: 'b-daviplata' },
-  { id: 'Nubank',               iniciales: 'Nu', color: '#6c05b0', texto: '#ffffff', fondo: '150deg, #8f1bde, #6c05b0', clase: 'billetera', simbolo: 'b-nubank', aliases: ['nu', 'nu bank'] },
+  { id: 'Bancolombia',          iniciales: 'BC', color: '#ffd400', texto: '#1d1a14', fondo: '150deg, #ffe23d, #ffd400', clase: 'banco',     simbolo: 'b-bancolombia' },
+  { id: 'Davivienda',           iniciales: 'DV', color: '#d30f1a', texto: '#ffffff', fondo: '150deg, #d8101b, #d30f1a 41%, #880412', clase: 'banco',     simbolo: 'b-davivienda' },
+  { id: 'Nubank',               iniciales: 'Nu', color: '#6c05b0', texto: '#ffffff', fondo: '150deg, #8f1bde, #6c05b0', clase: 'billetera', simbolo: 'b-nubank', corto: 'Nu', aliases: ['nu', 'nu bank'] },
+  { id: 'BBVA Colombia',        iniciales: 'BV', color: '#001491', texto: '#ffffff', fondo: '150deg, #0a20ae, #000f73', clase: 'banco',     simbolo: 'b-bbva', corto: 'BBVA', aliases: ['bbva'] },
+  { id: 'Banco de Bogotá',      iniciales: 'BB', color: '#003576', texto: '#ffffff', fondo: '150deg, #0a458f, #00295c', clase: 'banco',     simbolo: 'b-banco-bogota', corto: 'Bogotá' },
+  { id: 'Banco Popular',        iniciales: 'BP', color: '#105163', texto: '#ffffff', fondo: '150deg, #176579, #0b3f4d', clase: 'banco',     simbolo: 'b-banco-popular', corto: 'Popular' },
+  { id: 'Banco AV Villas',      iniciales: 'AV', color: '#ec1b30', texto: '#ffffff', fondo: '150deg, #ec1b30, #d51226', clase: 'banco',     simbolo: 'b-av-villas', corto: 'AV Villas', aliases: ['av villas'] },
+  { id: 'Banco de Occidente',   iniciales: 'BO', color: '#002d70', texto: '#ffffff', fondo: '150deg, #002d70, #003e9b 60%, #0654ca', clase: 'banco',     simbolo: 'b-banco-occidente', corto: 'Occidente' },
   { id: 'Lulo Bank',            iniciales: 'LB', color: '#1f2639', texto: '#ffffff', fondo: '150deg, #2b3450, #1a2032', clase: 'billetera', simbolo: 'b-lulo-bank', aliases: ['lulo'] },
+  { id: 'PayPal',               iniciales: 'PP', color: '#002991', texto: '#ffffff', fondo: '150deg, #0a3fb0, #002991', clase: 'billetera', simbolo: 'b-paypal', aliases: ['pay pal', 'paipal'], tambienCobra: true, noPresta: true },
+  { id: 'Mercado Pago',         iniciales: 'MP', color: '#00b1ea', texto: '#ffffff', fondo: '150deg, #007aa5, #005b7d', clase: 'billetera', simbolo: 'b-mercadopago', aliases: ['mercadopago'], tambienCobra: true },
+  { id: 'Scotiabank Colpatria', iniciales: 'SC', color: '#ed111b', texto: '#ffffff', fondo: '150deg, #ed111b, #d60b15', clase: 'banco',     simbolo: 'b-scotiabank-colpatria', corto: 'Colpatria', aliases: ['scotiabank', 'colpatria'], retirado: true },
   { id: 'Otro',                 iniciales: '?',  color: '#6B7280', texto: '#ffffff', clase: 'otro'      },
 ];
 
@@ -389,6 +402,9 @@ export const ESPACIOS_AHORRO = {
  *   aSolas    - opcional (ADR 291): nombres cortos que también son otra cosa
  *               ("max", "amazon"). Solo cuentan si son el nombre completo de
  *               un gasto fijo: `servicioPorNombre(nombre, { fijo: true })`.
+ *   servicios - opcional (ADR 312): cuáles cobra una empresa de servicios
+ *               públicos (`clave` de infra/servicios-publicos.js). Al crear
+ *               "Agua" solo salen las que cobran el agua.
  *   color     - fondo de la teja (color oficial de la marca).
  *   texto     - color del glifo o las iniciales encima.
  *   iniciales - fallback visual cuando no hay glifo (ADR 025 D2).
@@ -423,12 +439,12 @@ export const ESPACIOS_AHORRO = {
  * dentro de un tag es también el orden del selector de plataforma.
  */
 export const MARCAS = [
-  // Música
+  // Música: los nombres largos van al final, en el mismo renglón de la cuadrícula (ADR 312)
   { id: 'spotify',      nombre: 'Spotify',       aliases: ['spotify', 'spotifi', 'espotify', 'espotifi', 'espotifai', 'spotifay', 'spoti'],                               categorias: ['musica'],    color: '#1ed760', texto: '#121212', iniciales: 'S',  simbolo: 'b-spotify' },
-  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music', 'youtube musica', 'yutub music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
   { id: 'applemusic',   nombre: 'Apple Music',   aliases: ['apple music', 'aple music'],                           categorias: ['musica'],    color: '#FA243C', texto: '#ffffff', iniciales: 'AM', simbolo: 'b-applemusic' },
-  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
   { id: 'deezer',       nombre: 'Deezer',        aliases: ['deezer', 'dezer'],                                categorias: ['musica'],    color: '#ffffff', texto: '#000000', iniciales: 'DZ', simbolo: 'b-deezer' },
+  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music', 'youtube musica', 'yutub music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
+  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
   // Streaming de video
   { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix', 'netflis', 'netflics', 'neflix', 'neflis', 'nesflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
   { id: 'primevideo',   nombre: 'Prime Video',   aliases: ['prime video', 'amazon prime', 'prime', 'primevideo', 'prime de amazon', 'amazon video', 'praim'], aSolas: ['amazon'], categorias: ['streaming'], color: '#0c7aff', texto: '#ffffff', iniciales: 'PV', simbolo: 'b-primevideo' },
@@ -455,8 +471,8 @@ export const MARCAS = [
   { id: 'movistar',     nombre: 'Movistar',      aliases: ['movistar', 'mobistar', 'moviestar'],                              categorias: ['telefonia'], color: '#019DF4', texto: '#ffffff', iniciales: 'M',  simbolo: 'b-movistar' },
   { id: 'tigo',         nombre: 'Tigo',          aliases: ['tigo'],                                  categorias: ['telefonia'], color: '#27348b', texto: '#ffffff', iniciales: 'TG', simbolo: 'b-tigo' },
   // Transporte y domicilios
-  { id: 'uber',         nombre: 'Uber',          aliases: ['uber'],                                  categorias: ['transporte'], color: '#000000', texto: '#ffffff', iniciales: 'U',  simbolo: 'b-uber' },
   { id: 'rappi',        nombre: 'Rappi',         aliases: ['rappi', 'rappipro', 'rappy'],                     categorias: ['domicilios'], color: '#f04e46', texto: '#ffffff', iniciales: 'R',  simbolo: 'b-rappi' },
+  { id: 'uber',         nombre: 'Uber',          aliases: ['uber'],                                  categorias: ['transporte', 'domicilios'], color: '#000000', texto: '#ffffff', iniciales: 'U',  simbolo: 'b-uber' },
   // Gaming y educación
   { id: 'playstation',  nombre: 'PlayStation',   aliases: ['playstation', 'play station', 'ps plus', 'playstation plus', 'pleiestation', 'psn'], categorias: ['gaming'],   color: '#0070D1', texto: '#ffffff', iniciales: 'PS', simbolo: 'b-playstation' },
   { id: 'xbox',         nombre: 'Xbox',          aliases: ['xbox', 'game pass', 'gamepass', 'x box'],         categorias: ['gaming'],    color: '#0f7c10', texto: '#ffffff', iniciales: 'XB', simbolo: 'b-xbox' },
@@ -475,22 +491,22 @@ export const MARCAS = [
   // Aliases solo de frase propia: "bolivar", "estado" o "compensar" a secas
   // pintarían la teja en textos que no hablan de la empresa.
   // Servicios públicos, de más a menos usuarios
-  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], color: '#008237', texto: '#ffffff', iniciales: 'EP', simbolo: 'b-epm' },
-  { id: 'enel',         nombre: 'Enel',          aliases: ['enel', 'codensa'],                       categorias: ['servicios'], color: '#E70066', texto: '#ffffff', iniciales: 'EN' },
-  { id: 'vanti',        nombre: 'Vanti',         aliases: ['vanti'],                                 categorias: ['servicios'], color: '#00315C', texto: '#ffffff', iniciales: 'VA' },
-  { id: 'eaab',         nombre: 'Acueducto de Bogotá', aliases: ['acueducto de bogota', 'eaab'],     categorias: ['servicios'], color: '#008AC8', texto: '#1a1a1a', iniciales: 'AB' },
-  { id: 'emcali',       nombre: 'Emcali',        aliases: ['emcali'],                                categorias: ['servicios'], color: '#D20A11', texto: '#ffffff', iniciales: 'EM' },
-  { id: 'aire',         nombre: 'Air-e',         aliases: ['air e'],                                 categorias: ['servicios'], color: '#0056B4', texto: '#ffffff', iniciales: 'AE' },
-  { id: 'afinia',       nombre: 'Afinia',        aliases: ['afinia'],                                categorias: ['servicios'], color: '#1275BB', texto: '#ffffff', iniciales: 'AF' },
-  { id: 'celsia',       nombre: 'Celsia',        aliases: ['celsia'],                                categorias: ['servicios'], color: '#D8782C', texto: '#1a1a1a', iniciales: 'CE' },
-  { id: 'triplea',      nombre: 'Triple A',      aliases: ['triple a'],                              categorias: ['servicios'], color: '#0B7BBA', texto: '#ffffff', iniciales: 'AA' },
-  { id: 'gascaribe',    nombre: 'Gases del Caribe', aliases: ['gases del caribe', 'gascaribe'],      categorias: ['servicios'], color: '#244B95', texto: '#ffffff', iniciales: 'GC' },
-  { id: 'gdo',          nombre: 'Gases de Occidente', aliases: ['gases de occidente', 'gdo'],        categorias: ['servicios'], color: '#1C7AB9', texto: '#ffffff', iniciales: 'GO' },
-  { id: 'efigas',       nombre: 'Efigas',        aliases: ['efigas'],                                categorias: ['servicios'], color: '#0571CC', texto: '#ffffff', iniciales: 'EF' },
-  { id: 'surtigas',     nombre: 'Surtigas',      aliases: ['surtigas'],                              categorias: ['servicios'], color: '#007ABC', texto: '#ffffff', iniciales: 'SG' },
-  { id: 'alcanos',      nombre: 'Alcanos',       aliases: ['alcanos'],                               categorias: ['servicios'], color: '#003B71', texto: '#ffffff', iniciales: 'AL' },
-  { id: 'essa',         nombre: 'ESSA',          aliases: ['essa'],                                  categorias: ['servicios'], color: '#1A97D4', texto: '#1a1a1a', iniciales: 'ES' },
-  { id: 'chec',         nombre: 'CHEC',          aliases: ['chec'],                                  categorias: ['servicios'], color: '#007934', texto: '#ffffff', iniciales: 'CH' },
+  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], servicios: ['luz', 'agua', 'gas'], color: '#008237', texto: '#ffffff', iniciales: 'EP', simbolo: 'b-epm' },
+  { id: 'enel',         nombre: 'Enel',          aliases: ['enel', 'codensa'],                       categorias: ['servicios'], servicios: ['luz'], color: '#E70066', texto: '#ffffff', iniciales: 'EN' },
+  { id: 'vanti',        nombre: 'Vanti',         aliases: ['vanti'],                                 categorias: ['servicios'], servicios: ['gas'], color: '#00315C', texto: '#ffffff', iniciales: 'VA' },
+  { id: 'eaab',         nombre: 'Acueducto de Bogotá', aliases: ['acueducto de bogota', 'eaab'],     categorias: ['servicios'], servicios: ['agua'], color: '#008AC8', texto: '#1a1a1a', iniciales: 'AB' },
+  { id: 'emcali',       nombre: 'Emcali',        aliases: ['emcali'],                                categorias: ['servicios'], servicios: ['luz', 'agua'], color: '#D20A11', texto: '#ffffff', iniciales: 'EM' },
+  { id: 'aire',         nombre: 'Air-e',         aliases: ['air e'],                                 categorias: ['servicios'], servicios: ['luz'], color: '#0056B4', texto: '#ffffff', iniciales: 'AE' },
+  { id: 'afinia',       nombre: 'Afinia',        aliases: ['afinia'],                                categorias: ['servicios'], servicios: ['luz'], color: '#1275BB', texto: '#ffffff', iniciales: 'AF' },
+  { id: 'celsia',       nombre: 'Celsia',        aliases: ['celsia'],                                categorias: ['servicios'], servicios: ['luz'], color: '#D8782C', texto: '#1a1a1a', iniciales: 'CE' },
+  { id: 'triplea',      nombre: 'Triple A',      aliases: ['triple a'],                              categorias: ['servicios'], servicios: ['agua'], color: '#0B7BBA', texto: '#ffffff', iniciales: 'AA' },
+  { id: 'gascaribe',    nombre: 'Gases del Caribe', aliases: ['gases del caribe', 'gascaribe'],      categorias: ['servicios'], servicios: ['gas'], color: '#244B95', texto: '#ffffff', iniciales: 'GC' },
+  { id: 'gdo',          nombre: 'Gases de Occidente', aliases: ['gases de occidente', 'gdo'],        categorias: ['servicios'], servicios: ['gas'], color: '#1C7AB9', texto: '#ffffff', iniciales: 'GO' },
+  { id: 'efigas',       nombre: 'Efigas',        aliases: ['efigas'],                                categorias: ['servicios'], servicios: ['gas'], color: '#0571CC', texto: '#ffffff', iniciales: 'EF' },
+  { id: 'surtigas',     nombre: 'Surtigas',      aliases: ['surtigas'],                              categorias: ['servicios'], servicios: ['gas'], color: '#007ABC', texto: '#ffffff', iniciales: 'SG' },
+  { id: 'alcanos',      nombre: 'Alcanos',       aliases: ['alcanos'],                               categorias: ['servicios'], servicios: ['gas'], color: '#003B71', texto: '#ffffff', iniciales: 'AL' },
+  { id: 'essa',         nombre: 'ESSA',          aliases: ['essa'],                                  categorias: ['servicios'], servicios: ['luz'], color: '#1A97D4', texto: '#1a1a1a', iniciales: 'ES' },
+  { id: 'chec',         nombre: 'CHEC',          aliases: ['chec'],                                  categorias: ['servicios'], servicios: ['luz'], color: '#007934', texto: '#ffffff', iniciales: 'CH' },
   // Internet y TV (Claro, Movistar y Tigo, arriba, venden los dos)
   { id: 'etb',          nombre: 'ETB',           aliases: ['etb'],                                   categorias: ['telefonia'], color: '#ffffff', texto: '#00537f', iniciales: 'ET', simbolo: 'b-etb' },
   // MK.3a (ADR 172 D1 y D4): operadores solo móviles, con tag propio para que
@@ -524,6 +540,16 @@ export const MARCAS = [
   { id: 'bodytech',     nombre: 'Bodytech',      aliases: ['bodytech', 'body tech', 'bodytec', 'boditech'],                 categorias: ['gimnasio'],  color: '#EB6608', texto: '#1a1a1a', iniciales: 'BT' },
   { id: 'spinningcenter', nombre: 'Spinning Center', aliases: ['spinning center'],                   categorias: ['gimnasio'],  color: '#F8EA1C', texto: '#1a1a1a', iniciales: 'SC' },
 ];
+
+/**
+ * Con cuáles empieza cada grupo de marcas: las más usadas en Colombia (ADR 312).
+ * Lo que no está acá sigue el orden de `MARCAS`. De dónde sale cada puesto:
+ * docs/relevo/estilo/README.md, "Los más usados primero".
+ */
+export const MAS_USADOS = Object.freeze({
+  streaming: ['netflix', 'disneyplus', 'primevideo', 'hbomax', 'appletv', 'paramountplus', 'crunchyroll', 'youtube', 'winfutbol', 'vix'],
+  nube:      ['google', 'icloud'],
+});
 
 /**
  * Tipos de cuenta soportados en el módulo de tesorería.

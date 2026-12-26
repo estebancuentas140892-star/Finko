@@ -41,7 +41,13 @@ describe('regimenGMF()', () => {
     expect(puedeSerMarcada({ banco: 'Bancolombia', tipo: 'Corriente' })).toBe(false);
     expect(puedeSerMarcada({ banco: 'Nequi', tipo: 'Nequi' })).toBe(false);
     expect(puedeSerMarcada({ banco: 'Lulo Bank', tipo: 'Lulo Bank' })).toBe(true);
+    expect(puedeSerMarcada({ banco: 'Mercado Pago', tipo: 'Mercado Pago' })).toBe(true);
     expect(puedeSerMarcada({ banco: 'Efectivo', tipo: 'Efectivo' })).toBe(false);
+  });
+
+  it('PayPal no paga 4x1000 ni lo pregunta (ADR 315)', () => {
+    expect(regimenGMF({ banco: 'PayPal', tipo: 'PayPal' })).toEqual({ tipo: 'no-aplica', tope: 0 });
+    expect(puedeSerMarcada({ banco: 'PayPal', tipo: 'PayPal' })).toBe(false);
   });
 
   it('lo dice en una línea', () => {

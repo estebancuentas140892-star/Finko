@@ -31,6 +31,7 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { nombreCortoBanco } from '../../infra/bancos.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
 import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
@@ -53,7 +54,6 @@ import {
   renderHeroCompromisos,
   renderListaCompromisos,
   renderFormDeuda,
-  ENTIDADES_DEUDA,
   nombreDeudaEntidad,
   etiquetaCategoriaDeuda,
   fechaLargaDeuda,
@@ -587,7 +587,7 @@ function _wireDeudaLienzo(body) {
       // Cambiar el crédito o la entidad vuelve a nombrar la deuda.
       if (e?.target && desc && (e.target.name === 'categoria' || e.target.name === 'entidad' || e.target === otra)) desc.dataset.auto = '';
       if (desc && 'auto' in desc.dataset) desc.value = nombreEnt ? nombreDeudaEntidad(cat, nombreEnt) : '';
-      const corto = ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? nombreEnt;
+      const corto = nombreCortoBanco(nombreEnt);
       const que = cat ? etiquetaCategoriaDeuda(cat) : '';
       renglon('#comp-papel-teja', htmlTejaPapelDeuda({ tipo, entidad: nombreEnt }));
       renglon('#comp-papel-entidad', htmlRenglonPapel('Entidad', corto), dicho('Entidad', corto));

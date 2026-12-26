@@ -151,6 +151,8 @@ describe('tipoDeCuenta() - el tipo bajo el nombre (INI.2a, ADR 152 D2)', () => {
 
   it('la billetera es un depósito de bajo monto; el efectivo no lleva línea', () => {
     expect(tipoDeCuenta({ banco: 'Nequi', tipo: 'Nequi' })).toBe('Depósito de bajo monto');
+    // Nu, Lulo, PayPal y Mercado Pago no lo son (ADR 315).
+    for (const banco of ['Nubank', 'Lulo Bank', 'PayPal', 'Mercado Pago']) expect(tipoDeCuenta({ banco, tipo: banco })).toBe('Billetera digital');
     expect(tipoDeCuenta({ banco: 'Efectivo', tipo: 'Efectivo' })).toBe('');
     expect(tipoDeCuenta({ tipo: 'Efectivo' })).toBe('');
     expect(tipoDeCuenta({ banco: 'Otro', tipo: 'Otro' })).toBe('');

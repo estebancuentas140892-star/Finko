@@ -326,6 +326,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       públicos sí, lo demás no. Sin migración.
  * @property {string|null} [valorDe]     ADR 277: el vencimiento ('YYYY-MM-DD') para el que
  *                                       `monto` ya es lo que llegó, aunque falte pagarlo.
+ * @property {Object|null} [factura]     ADR 312: la factura que llegó y todavía no se paga:
+ *                                       `vence`, su vencimiento; `adjuntoId`, su foto; y, si
+ *                                       trajo varios servicios, `cobro` y `servicios`. Pasa al
+ *                                       gasto cuando se paga. Sin migración.
  * @property {string|null} [dentroDe]    ADR 278, solo tipo='fijo' con `activo` en false: el pago
  *                                       fijo que ahora lo incluye (la luz, dentro de EPM). FK a
  *                                       Compromiso.id. Sin migración.

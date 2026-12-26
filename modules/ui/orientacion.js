@@ -85,7 +85,7 @@ export const HOJAS_PARA_QUE = Object.freeze({
     texto: 'Aquí está lo que se repite: arriendo, luz, agua, SOAT. Cada mes, cada año o cada cuanto sea.',
     bueno: [
       'Cada hoja de arriba es un pago. Se llena cuando lo pagas.',
-      'Si dejas de usar algo por un tiempo, ponlo en pausa. No se suma ni te avisamos.',
+      'Si dejas de usar algo por un tiempo, ponlo en pausa. No se suma ni sale en Inicio.',
     ],
     grupo: { titulo: 'No va aquí', filas: [
       ['deudas', 'Créditos y lo que compraste a cuotas con la tarjeta'],

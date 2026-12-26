@@ -13,6 +13,7 @@ import { f, esc as _esc, hoy } from './utils.js';
 import { countUp, stopCount } from './animate.js';
 import { ajustarCifra } from './cifra-que-cabe.js';
 import { bancoAvatar, bancoClase } from './bancos.js';
+import { esBajoMonto } from './gmf.js';
 // INI.3 (ADR 153 D1 y D3): el total y el nombre corto salen de la lógica pura
 // de Mis cuentas, como en `ui/menu-mas.js`: una sola suma del dinero disponible.
 import { calcularTotalCuentas, cuentasActivas as activasDe, nombreCortoCuenta, porBanco, repartoBancosEfectivo } from '../dominio/tesoreria/logic/cuentas.js';
@@ -399,8 +400,8 @@ function _partesSaldo(el) {
 
 /**
  * Cómo se lee el tipo de una cuenta en las listas de Inicio (INI.2a, ADR 152
- * D2): el banco dice su tipo ("Ahorros", "Corriente"); la billetera es un
- * depósito de bajo monto; el efectivo no lleva línea (su nombre ya lo dice).
+ * D2): el banco dice su tipo ("Ahorros", "Corriente"); Nequi y Daviplata son
+ * un depósito de bajo monto y las demás, una billetera digital; el efectivo no lleva línea (su nombre ya lo dice).
  * `largo` escribe "Cuenta de ahorros", como la hoja del pago.
  *
  * @param {import('../core/state.js').Cuenta} c
@@ -409,7 +410,7 @@ function _partesSaldo(el) {
  */
 export function tipoDeCuenta(c, largo = false) {
   const clase = c?.banco ? bancoClase(c.banco) : (/^efectivo$/i.test(c?.tipo ?? '') ? 'efectivo' : 'otro');
-  if (clase === 'billetera') return 'Depósito de bajo monto';
+  if (clase === 'billetera') return esBajoMonto(c) ? 'Depósito de bajo monto' : 'Billetera digital';
   if (clase === 'efectivo') return '';
   if (c?.tipo === 'Ahorros') return largo ? 'Cuenta de ahorros' : 'Ahorros';
   if (c?.tipo === 'Corriente') return largo ? 'Cuenta corriente' : 'Corriente';

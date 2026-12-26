@@ -210,12 +210,12 @@ function _dia({ fecha, items, total }, nivel) {
   return `
       <section class="dia-dia" aria-label="${dia} ${resto}">
         <h3><span><b>${dia}</b> ${resto}</span>${items.length > 1 ? `<span class="dia-dia__total">${esc(plata(total))}</span>` : ''}</h3>
-        ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos</p>'}
+        ${items.length ? `<ul class="dia-lista juntas" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos</p>'}
         ${corto ? `<button type="button" class="dia-enlace dia-enlace--mas" data-action="gastos-dia-mas" data-fecha="${fecha}">Ver ${items.length - FILAS_POR_DIA} más${icon('chevron-down')}</button>` : ''}
       </section>`;
 }
 
-const _dias = (semana, nivel, clase = 'dia-tarjeta ') => `<div class="${clase}dia-dias">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
+const _dias = (semana, nivel) => `<div class="dia-dias">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
 
 function _semana(s, { nivel, delMes, oculto }) {
   const abierta = _semanasAbiertas.has(s.clave);
@@ -225,7 +225,7 @@ function _semana(s, { nivel, delMes, oculto }) {
           <span class="dia-semana__textos"><b>${rangoDeLaSemana(s)}</b><span>${cuantosGastos(s.cantidad)}</span>${nivel === 'avanzado' && !oculto && delMes > 0 ? `<span>${parteEnPorciento(Math.round((s.total / delMes) * 100), s.total, ' ')} del mes</span>` : ''}</span>
           <span class="dia-semana__fin"><b class="dia-semana__total">${esc(plata(s.total))}</b>${icon('chevron-down')}</span>
         </button>
-        ${abierta ? _dias(s, nivel, '') : ''}
+        ${abierta ? _dias(s, nivel) : ''}
       </li>`;
 }
 
@@ -245,5 +245,5 @@ export function htmlAbajo() {
     ${_tituloSemana(s.titulo, s.abierta.total)}${_dias(s.abierta, nivel)}
     ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.total) + _dias(x, nivel)).join('')}
     ${s.plegadas.length ? _tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0) : ''}
-    <ul class="dia-tarjeta dia-semanas${s.plegadas.length ? '' : ' dia-semanas--sola'}" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}${_VER_TODO}</ul>`;
+    <ul class="dia-lista juntas dia-semanas${s.plegadas.length ? '' : ' dia-semanas--sola'}" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}${_VER_TODO}</ul>`;
 }

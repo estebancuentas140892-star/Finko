@@ -514,13 +514,14 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
     await teclear(form, 'davi');
     const chips = form.locator('[data-kl-sugiere] .kl__chip');
     await expect(chips).toHaveCount(2);
-    await expect(chips.nth(0)).toHaveAccessibleName('Davivienda, en la lista');
-    await expect(chips.nth(1)).toHaveAccessibleName('Daviplata, en la lista');
-    await expect(chips.nth(0).locator('.bank-avatar')).toBeVisible();
+    // En el orden de la lista: las más usadas primero (ADR 315).
+    await expect(chips.nth(0)).toHaveAccessibleName('Daviplata, en la lista');
+    await expect(chips.nth(1)).toHaveAccessibleName('Davivienda, en la lista');
+    await expect(chips.nth(1).locator('.bank-avatar')).toBeVisible();
     await foto(page, 'gui4-2-entidad');
     await page.waitForTimeout(250);
     expect(await violaciones(page)).toEqual([]);
-    await chips.nth(0).click();
+    await chips.nth(1).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué crédito es?');
     await expect(form.locator('input[name="entidad"][value="Davivienda"]')).toBeChecked();
     await expect(form.locator('#grupo-comp-entidad-otra')).toBeHidden();

@@ -98,7 +98,7 @@ export const FORMULARIOS = Object.freeze({
 /**
  * @typedef {object} Clase
  * @property {string} nombre   Al elegirla ("Servicio").
- * @property {string} ficha    En su ficha, ya elegida ("Un banco").
+ * @property {string} ficha    En su ficha, ya elegida ("Banco").
  * @property {string} para     Qué cabe ahí.
  * @property {string} icono    Con su prefijo del sprite.
  * @property {string} que      La pregunta del nombre.
@@ -111,13 +111,14 @@ export const FORMULARIOS = Object.freeze({
 /** Lo que se puede crear en Fijos y a quién se le puede deber (ADR 293). @type {Readonly<Record<string, Readonly<Record<string, Clase>>>>} */
 export const CLASES = Object.freeze({
   queEs: {
-    servicio: { nombre: 'Servicio', ficha: 'Servicio', para: 'Luz, agua, gas o internet', icono: 'i-lightbulb', que: '¿Qué servicio es?', falta: 'Escribe qué servicio es.', ejemplo: 'Luz', categoria: 'Servicios públicos' },
-    suscripcion: { nombre: 'Suscripción', ficha: 'Suscripción', para: 'Películas, música o gimnasio', icono: 'c-streaming', que: '¿Qué suscripción es?', falta: 'Escribe qué suscripción es.', ejemplo: 'Spotify', categoria: 'Suscripciones' },
+    servicio: { nombre: 'Servicio', ficha: 'Servicio', para: 'Luz, agua, gas, internet o celular', icono: 'i-lightbulb', que: '¿Qué servicio es?', falta: 'Escribe qué servicio es.', ejemplo: 'Luz', categoria: 'Servicios públicos' },
+    suscripcion: { nombre: 'Suscripción', ficha: 'Suscripción', para: 'Películas, música o juegos', icono: 'c-streaming', que: '¿Qué suscripción es?', falta: 'Escribe qué suscripción es.', ejemplo: 'Spotify', categoria: 'Suscripciones' },
     arriendo: { nombre: 'Arriendo', ficha: 'Arriendo', para: 'Casa, cuarto o local', icono: 'i-home', que: '¿Qué arriendas?', falta: 'Escribe qué arriendas.', ejemplo: 'Arriendo de la casa', categoria: 'Arriendo' },
-    otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Seguro, colegio o transporte', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
+    otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Colegio, gimnasio o seguro', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
+    compra: { nombre: 'Compra a cuotas', ficha: 'Compra a cuotas', para: 'La que pagas aparte, al almacén', icono: 'i-bolsa', que: '¿Qué compraste?', cuanto: '¿De cuánto es la cuota?', falta: 'Escribe qué compraste.', ejemplo: 'Lavadora', categoria: null },
   },
   aQuien: {
-    banco: { nombre: 'Banco', ficha: 'Un banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },
+    banco: { nombre: 'Banco', ficha: 'Banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },
     tarjeta: { nombre: 'Tarjeta de crédito', ficha: 'Una tarjeta de crédito', para: 'Lo que has comprado con ella', icono: 'i-deudas', que: '¿Cuál tarjeta es?', falta: 'Escribe cuál tarjeta es.', ejemplo: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito' },
     almacen: { nombre: 'Almacén o tienda', ficha: 'Un almacén o una tienda', para: 'Lo que te fiaron o vendieron a cuotas', icono: 'c-tienda', que: '¿Cuál almacén o tienda es?', falta: 'Escribe cuál almacén o tienda es.', ejemplo: 'Alkosto', categoria: 'Compra a cuotas' },
     otra: { nombre: 'Otra', ficha: 'Otra entidad', para: 'Cooperativa, empresa o fondo', icono: 'c-etiqueta', que: '¿A quién le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Cooperativa', categoria: 'Otra' },

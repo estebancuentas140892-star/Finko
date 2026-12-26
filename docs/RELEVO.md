@@ -49,10 +49,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Fijos y los bancos para escoger (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
-- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
+### Registrar con el estilo nuevo, primera parte (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, ADR 316. 2026-12-25, 10:40 p. m.
+- **Qué es:** el teclado que hace cuentas, "Apunte rápido" y el + de cada sección. En la segunda parte, lo que Finko entiende, la foto, los formularios a mano y las hojas chicas.
+- **Siguiente paso:** abrir su PR y subir lo que ya funciona.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

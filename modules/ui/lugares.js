@@ -39,23 +39,27 @@ export const LUGARES = Object.freeze([
   { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
 ]);
 
-/** Los que salen al tocar "Otro lugar". */
+/** Los que salen al tocar "Otro lugar", los más usados primero. */
 export const OTROS_LUGARES = Object.freeze([
-  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
-  { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank' },
-  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá' },
-  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
-  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', sombra: true },
-  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente' },
-  { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular' },
-  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas', sombra: true },
+  { id: 'nu',          nombre: 'Nu',                 banco: 'Nubank' },
+  { id: 'bbva',        nombre: 'BBVA',               banco: 'BBVA Colombia' },
+  { id: 'bogota',      nombre: 'Banco de Bogotá',    banco: 'Banco de Bogotá' },
+  { id: 'popular',     nombre: 'Banco Popular',      banco: 'Banco Popular' },
+  { id: 'avvillas',    nombre: 'AV Villas',          banco: 'Banco AV Villas', sombra: true },
+  { id: 'occidente',   nombre: 'Banco de Occidente', banco: 'Banco de Occidente' },
+  { id: 'lulo',        nombre: 'Lulo Bank',          banco: 'Lulo Bank' },
+  { id: 'paypal',      nombre: 'PayPal',             banco: 'PayPal' },
+  { id: 'mercadopago', nombre: 'Mercado Pago',       banco: 'Mercado Pago' },
 ]);
+
+/** El que ya no se ofrece, para leer lo que alguien dejó a medias. */
+const _DE_ANTES = Object.freeze([{ id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria' }]);
 
 /** Largo máximo del nombre de "Otro lugar". */
 const NOMBRE_LUGAR_MAX = 40;
 
 // "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3.
-const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
+const _base = (id) => [...LUGARES, ...OTROS_LUGARES, ..._DE_ANTES].find(l => l.id === String(id).split('-')[0]) ?? null;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
 // ── EL BORRADOR (puro) ───────────────────────────────────────────

@@ -16,7 +16,7 @@
 |---|---|---|
 | La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio abre "Apunte rápido" ([`mano.md`](mano.md)) |
 | Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta y formas de Día a día, Fijos, Deudas y Límites), `desdeElLugar()` lee la frase según dónde se dijo y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). Solo registra ([298](../DECISIONS/298-el-mas-solo-registra.md)) |
-| El + dentro de un detalle | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-fijo` o `#modal-deuda` están abiertos |
+| El + dentro de una deuda | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-deuda` está abierto |
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
 | Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |

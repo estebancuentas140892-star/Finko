@@ -156,6 +156,9 @@ test('entre cuentas: se elige, se voltea y se guarda', async ({ page }) => {
   await expect.poll(async () => (await datos(page)).transferencias?.length).toBe(1);
 });
 
+/** Lo que se sale de la pantalla o se corta. */
+const seSalen = page => page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, input, textarea, p)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5)).map(e => e.id || e.className));
+
 for (const ancho of [320, 390, 430]) {
   test(`a ${ancho}px todo cabe en los 12 formularios`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 780 });
@@ -166,10 +169,13 @@ for (const ancho of [320, 390, 430]) {
     for (const tipo of tipos) {
       await page.click(`[data-action="mano-tipo"][data-tipo="${tipo}"]`);
       const camino = page.locator('#modal-mano :is([data-action="mano-camino"], [data-clase])');
-      if (await camino.count()) await camino.first().click();
+      // Un pago fijo se escoge en dos toques: qué es y cuál.
+      while (await camino.count()) {
+        expect(await seSalen(page), `${tipo}, antes`).toEqual([]);
+        await camino.first().click();
+      }
       await page.fill('#mano-monto', '123456789');
-      const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, input, textarea, p)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5)).map(e => e.id || e.className));
-      expect(seSale, tipo).toEqual([]);
+      expect(await seSalen(page), tipo).toEqual([]);
       await page.click('#mano-cambiar');
     }
   });
@@ -205,6 +211,7 @@ test('un servicio con su nombre corto queda completo, y se puede devolver (ADR 2
   await abrir(page);
   await elegir(page, 'fijos');
   await page.click('[data-clase="suscripcion"]');
+  await page.click('#modal-mano .cuadro--otra');
   await page.fill('#mano-monto', '40000');
   await page.fill('#mano-nombre', 'Win+');
   await page.locator('#mano-nombre').press('Enter');
@@ -216,4 +223,55 @@ test('un servicio con su nombre corto queda completo, y se puede devolver (ADR 2
   // Se guarda sin salir del campo: también se completa.
   await guardar(page);
   await expect.poll(async () => (await datos(page)).compromisos.filter(c => c.tipo === 'fijo').map(c => [c.descripcion, c.marcaId, c.categoria])).toEqual([['HBO Max', 'hbomax', 'Streaming']]);
+});
+
+test('al cambiar qué pago es, lo que se había escogido no queda de nombre', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'fijos');
+  await page.click('[data-clase="arriendo"]');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Arriendo');
+  await cambiarA(page, 'fijos');
+  await page.click('[data-clase="servicio"]');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué servicio es?');
+  await page.click('#modal-mano .cuadro--otra');
+  await expect(page.locator('#mano-nombre')).toHaveValue('');
+  // Lo que escribió la persona sí queda.
+  await page.fill('#mano-nombre', 'Vigilancia');
+  await cambiarA(page, 'fijos');
+  await page.click('[data-clase="otro"]');
+  await page.click('#modal-mano .cuadro--otra');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Vigilancia');
+});
+
+/** Los nombres de los logos a la vista. */
+const logos = page => page.locator('#modal-mano .cuadricula__uno:visible').allTextContents().then(l => l.map(t => t.trim()));
+
+test('el banco de una deuda: primero el que ya tiene, y el resto en "8 más" (ADR 315)', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'deudas');
+  await page.click('[data-clase="banco"]');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Cuál banco es?');
+  expect(await logos(page)).toEqual(['Nequi', 'Bancolombia', 'Daviplata', 'Davivienda', 'Nu', '8 más']);
+  await page.locator('#modal-mano').getByRole('button', { name: /8 más/ }).click();
+  const todos = await logos(page);
+  expect(todos).toContain('Mercado Pago');
+  expect(todos).not.toContain('Colpatria');
+  await page.locator('#modal-mano').getByRole('button', { name: 'Lulo Bank' }).click();
+  await expect(page.locator('#mano-nombre')).toHaveValue('Lulo Bank');
+  await page.fill('#mano-monto', '700000');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos.map(c => [c.descripcion, c.saldoTotal])).toContainEqual(['Lulo Bank', 700000]);
+});
+
+test('una cuenta en Mercado Pago toma su nombre y su logo (ADR 315)', async ({ page }) => {
+  await abrir(page, { lugar: 'tesoreria' });
+  await elegir(page, 'cuenta');
+  await page.click('#mano-form [data-hoja="banco"]');
+  await expect(page.locator('#mano-mini')).not.toContainText('Colpatria');
+  await page.locator('#mano-mini').getByRole('button', { name: /8 más/ }).click();
+  await page.locator('#mano-mini').getByRole('button', { name: 'Mercado Pago' }).click();
+  await expect(page.locator('#mano-nombre')).toHaveValue('Mercado Pago');
+  await page.fill('#mano-monto', '90000');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.banco, c.saldo]).at(-1)).toEqual(['Mercado Pago', 'Mercado Pago', 90000]);
 });

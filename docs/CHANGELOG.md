@@ -12,6 +12,26 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): BAN.1, los bancos para escoger · 2026-12-26
+
+SW v1091. [ADR 315](DECISIONS/315-los-bancos-para-escoger.md), fichas [mano](contexto/mano.md) y [dia-a-dia](contexto/dia-a-dia.md).
+
+- Al escoger un banco salen los cinco más usados y "8 más". En una deuda, primero donde la persona ya tiene cuenta.
+- Mercado Pago y PayPal ya son cuentas. Scotiabank Colpatria sale de las opciones; quien la tenga la conserva.
+- "Esta semana", en Día a día, va en casillas juntas, como Fijos.
+- En "¿En qué otro lugar?", con la letra grande, la última casilla ya no se monta sobre la de arriba.
+
+### feat(gastos): FIJ.4, Fijos con el estilo nuevo · 2026-12-26
+
+SW v1091. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).
+
+- Lo vencido y lo de esta semana van en la tarjeta de Inicio, con su franja y el valor en grande. Lo demás, en casillas juntas.
+- Al crear un pago se escoge el logo en vez de escribir. Salen los cinco más usados y "5 más"; los grupos menos comunes van recogidos.
+- "DireCtV" queda "DirecTV" con su logo, y "Netlfix" pregunta "¿Es Netflix?".
+- La foto de una factura espera con su pago hasta que se paga.
+- Ya no promete avisos: "Lo verás en Inicio unos días antes".
+- Al abrir un pago, la barra de abajo ya no tapa sus botones, y un valor exagerado cabe en su tarjeta a 320 px.
+
 ### feat(inicio): ASP.9, en grande lo que puedes gastar · 2026-12-25
 
 SW v1090. [ADR 314](DECISIONS/314-puedes-gastar-en-grande.md), ficha [inicio](contexto/inicio.md). Solo el teléfono.
@@ -39,6 +59,7 @@ SW v1089. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-
 - Los recibos llevan el sello y los botones con el color de su apartado. En las cuatro ventanas de Gastos, el aviso sale arriba.
 - "Gastos fantasma" sale del teléfono: ese consejo ya lo da Inicio. El computador no cambia.
 - Un aviso ya leído da paso al de lo que se hizo después, sin esperar sus 8 segundos.
+
 ### perf(estilos): PERF.20, un toque ya no recalcula la página entera · 2026-12-25
 
 SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).

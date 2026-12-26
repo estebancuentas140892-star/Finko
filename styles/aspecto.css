@@ -335,8 +335,7 @@
   body:not(.kid) #sec-mas .section__ojo[aria-pressed="true"] { background: var(--fk-portada-tinta); color: var(--portada-2); }
   body:not(.kid) .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .ini-boton--borde,
-  body:not(.kid) .deu-plan-boton,
-  body:not(.kid) .fijo-suave {
+  body:not(.kid) .deu-plan-boton {
     background: var(--fk-pz-suave);
     box-shadow: none;
     color: var(--fk-pz-tinta);
@@ -623,7 +622,6 @@
   body:not(.kid) .fijo-grande--vencido,
   body:not(.kid) .fijo-fila--vencida { background: var(--fk-ini-vencido); box-shadow: none; color: var(--fk-text-primary); }
   body:not(.kid) .fijo-grande--vencido .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
-  body:not(.kid) .fijo-grande--vencido .fijo-grande__cuando { align-self: flex-start; align-items: center; padding: 3px 11px 3px 8px; border-radius: 10px; background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   body:not(.kid) .fijo-fila:not(.fijo-fila--vencida) .fijo-dia--blanca { background: none; }
   body:not(.kid) .fijo-monto { font-weight: var(--fk-font-extrabold); }
 

@@ -322,7 +322,7 @@ function _pintar(html, { foco = true } = {}) {
  */
 async function _listar() {
   const fichas = await listarAdjuntos();
-  const sueltas = new Set(fichasSueltas(fichas, S.gastos));
+  const sueltas = new Set(fichasSueltas(fichas, S.gastos, S.compromisos));
   for (const id of sueltas) {
     try {
       await borrarAdjunto(id);
@@ -832,7 +832,7 @@ async function _guardarParaRegistrar(ultimo) {
   }
 }
 
-/** Une cada documento que espera a su gasto, si el gasto ya quedó guardado. */
+/** Une cada documento que espera a su gasto, o al pago fijo que lo espera, si ya quedó guardado. */
 async function _vincularPendientes() {
   for (const [id, guardado] of [..._pendientes]) {
     if (!(await guardado)) {
@@ -840,9 +840,10 @@ async function _vincularPendientes() {
       continue;
     }
     const gasto = (S.gastos ?? []).find(g => g.adjuntoId === id);
-    if (!gasto || !_pendientes.delete(id)) continue;
+    const fijo = gasto ? null : (S.compromisos ?? []).find(c => c.factura?.adjuntoId === id);
+    if (!(gasto ?? fijo) || !_pendientes.delete(id)) continue;
     try {
-      await vincularAdjunto(id, { coleccion: 'gastos', id: gasto.id });
+      await vincularAdjunto(id, gasto ? { coleccion: 'gastos', id: gasto.id } : { coleccion: 'compromisos', id: fijo.id });
     } catch {
       // Sin unir queda como un documento guardado solo: se ve en Tus documentos.
     }

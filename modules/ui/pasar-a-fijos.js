@@ -28,8 +28,8 @@ import { gastosDelDia, nombreDelGasto } from '../dominio/gastos/dia.js';
 import { repetidos, totalGastos } from '../dominio/gastos/logic.js';
 import { fijosPagables } from './anotar-fijo.js';
 import { categoriaDeSiempre, detalleDe } from './anotar-datos.js';
-import { boton, htmlFicha, htmlLineas } from './anotar-vista.js';
-import { htmlCuando, htmlPapelFijo } from './fijo-vista.js';
+import { htmlFicha, htmlLineas } from './anotar-vista.js';
+import { botonFijo, dibujoDelFijo, htmlCuando, htmlPapelFijo, htmlQueCambia } from './fijo-vista.js';
 import { mostrarToast } from './toast.js';
 
 const _el = id => document.getElementById(id);
@@ -72,8 +72,15 @@ function _pasar(gastoId, datos) {
   const g = S.gastos.find(x => x.id === gastoId);
   const { id, deshacer } = pasarGastoAFijo(gastoId, datos);
   renderAll();
-  const cuando = g.fecha.startsWith(hoy().slice(0, 7)) ? '' : ` en ${mesDe(g.fecha)}`;
-  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, `Sale de Día a día y queda pagado en Fijos${cuando}. Tu cuenta no cambia.`, deshacer);
+  const cuando = g.fecha.startsWith(hoy().slice(0, 7)) ? '' : `, y ${mesDe(g.fecha)} queda pagado`;
+  const c = fijoPorId(id);
+  _avisar(`${mayuscula(conArticulo(nombreDelFijo(c)))} pasó a Fijos`, [`${cuandoSePaga(c, proximoDespuesDe(c, S.gastos, '', hoy()))}${cuando}`, _comoSigue(g.cuentaId)], deshacer);
+}
+
+/** "Nequi sigue en $358.000": pasarlo no mueve dinero. */
+function _comoSigue(cuentaId) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  return cuenta && !montosOcultos() && !montosOcultos('gast') ? `${cuenta.nombre} sigue en ${f(cuenta.saldo)}` : 'Tu cuenta no cambia';
 }
 
 function _avisar(titulo, detalle, deshacer) {
@@ -81,7 +88,6 @@ function _avisar(titulo, detalle, deshacer) {
 }
 
 // ── DESDE EL RECIBO ──────────────────────────────────────────────
-
 
 function _html() {
   const g = _gasto();
@@ -92,24 +98,19 @@ function _html() {
   const valor = _plata(_p.monto);
   const lineas = [];
   if (ya) lineas.push({ icono: 'info', html: `Ya tienes ${esc(conArticulo(nombreDelFijo(ya)))} en Fijos. Este gasto queda como su pago.` });
-  lineas.push({ icono: 'cuentas', html: `Tu cuenta no cambia.${cuenta && !montosOcultos() ? ` En ${esc(cuenta.nombre)} sigues con <b>${esc(_plata(cuenta.saldo))}</b>.` : ''}` });
+  const queda = `En Fijos queda pagado ${esteMes ? 'este mes' : `en ${mesDe(g.fecha)}`}`;
   const en = ya ? null : _enMoneda(g);
   if (en) lineas.push({ icono: 'saldo', html: `Son ${esc(textoEnMoneda(en.montoOriginal, en.moneda))} cada vez. ${en.cot ? `Hoy, cerca de <b>${esc(_plata(pesosEstimados(en)))}</b>.` : esc(avisoDeSinTasa(en.moneda))}` });
   if (!en && _p.monto !== g.monto) lineas.push({ icono: 'info', html: `${esteMes ? 'Este mes quedan' : `En ${mesDe(g.fecha)} quedan`} los <b>${esc(_plata(g.monto))}</b> que pagaste. El valor nuevo va desde ${mesDe(_proximo())}.` });
   return `
-    <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="Así quedaría en Fijos">
-      <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
-      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, marca: marcaDePago(ya, _p.nombre), fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: `<span>${icon('check')}Pagado</span>`, valor })}
+    <section class="ano-tarjeta dia-recibo" data-parte="fijos" aria-label="Así quedaría en Fijos">
+      <div class="ano-tarjeta__cabeza"><span class="sello" aria-hidden="true">${dibujoDelFijo(ya ?? { descripcion: _p.nombre, ..._comoFijo(_p.nombre, _p.monto) }, { personalizadas: S.categoriasPersonalizadas })}</span><span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
+      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, marca: marcaDePago(ya, _p.nombre), fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: 'Pagado', valor })}
       ${ya ? '' : `<div class="ano-fichas">${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoQueda(_p), _proximo()))}</span>`, { accion: 'pasar-hoja' })}</div>`}
     </section>
-    <section class="pasar-cambia" aria-label="Qué cambia"><h3 class="ano-titulo">Qué cambia</h3>
-      <div class="pasar-lados">
-        <p data-parte="gast"><b>${icon('gastos')}Día a día</b><span>Baja a <b>${esc(_plata(totalGastos(delMes) - g.monto))}</b></span></p>${icon('chevron-right')}
-        <p data-parte="fijos"><b>${icon('recurring')}Fijos</b><span>Queda pagado ${esteMes ? 'este mes' : `en ${mesDe(g.fecha)}`}</span></p>
-      </div>
-    </section>
+    ${htmlQueCambia([['Día a día baja a', _plata(totalGastos(delMes) - g.monto)], [queda], cuenta && !montosOcultos() ? [`${cuenta.nombre} sigue en`, _plata(cuenta.saldo)] : ['Tu cuenta no cambia']])}
     ${htmlLineas('', lineas)}
-    ${boton({ texto: 'Pasarlo', accion: 'pasar-guardar' })}`;
+    ${botonFijo({ texto: 'Pasarlo', accion: 'pasar-guardar', icono: 'boton-listo' })}`;
 }
 
 const _proximo = () => _vuelve(_p, _gasto().fecha);
@@ -124,14 +125,14 @@ function _proponer(gastoId) {
 const _HOJAS = {
   cuando: () => {
     _cuando = { frecuencia: _p.frecuencia, dia: _p.diaPago, mes: _gasto().fecha.slice(0, 7), semana: _p.semana };
-    return { titulo: '¿Cuándo se paga?', cuerpo: _htmlCuando(), pie: boton({ texto: 'Listo', accion: 'pasar-cuando-listo' }) };
+    return { titulo: '¿Cuándo se paga?', cuerpo: _htmlCuando(), pie: botonFijo({ texto: 'Listo', accion: 'pasar-cuando-listo', icono: 'boton-listo' }) };
   },
   corregir: () => ({
     titulo: 'Corregir',
     cuerpo: `
       ${_enMoneda(_gasto()) ? '' : `<div class="dia-dato"><label for="pasar-monto">Cuánto es</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="pasar-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(_p.monto))}"></span></div>`}
       <div class="dia-dato"><label for="pasar-nombre">Cómo se llama</label><input type="text" id="pasar-nombre" maxlength="60" autocomplete="off" value="${esc(_p.nombre)}"></div>`,
-    pie: boton({ texto: 'Listo', accion: 'pasar-corregido' }),
+    pie: botonFijo({ texto: 'Listo', accion: 'pasar-corregido', icono: 'boton-listo' }),
   }),
 };
 const _deLaHoja = () => ({ frecuencia: _cuando.frecuencia, diaPago: _cuando.dia, semana: _cuando.semana });
@@ -192,7 +193,7 @@ function _pasarElRepetido(clave) {
   const { id, deshacer } = crearFijo({ ...datos, cuentaId: S.gastos.find(g => g.id === r.ultimoId)?.cuentaId ?? null });
   renderAll();
   const vuelve = proximoDespuesDe(fijoPorId(id), S.gastos, '', hoy());
-  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, `${vuelve ? `Toca el ${fechaLarga(vuelve, hoy())}. ` : ''}Lo que ya pagaste no cambia.`, deshacer);
+  _avisar(`${mayuscula(conArticulo(nombreDelFijo(fijoPorId(id))))} pasó a Fijos`, [vuelve ? `Toca el ${fechaLarga(vuelve, hoy())}` : '', 'Lo que ya pagaste no cambia'], deshacer);
 }
 
 function _noEsFijo(clave) {
@@ -225,5 +226,5 @@ export function devolverADiaADia(id) {
   const categoria = categoriaDeSiempre(S.gastos, nombre) ?? entender({ texto: `${nombre} 1000`, tipo: 'gasto', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? 'Otros';
   const deshacer = pasarFijoAGasto(id, { categoria, ...detalleDe(nombre, categoria) });
   renderAll();
-  _avisar(`Pasaste ${conArticulo(nombre)} a Día a día`, 'Sale de Fijos y queda en Día a día. Tu cuenta no cambia.', deshacer);
+  _avisar(`Pasaste ${conArticulo(nombre)} a Día a día`, ['Sale de Fijos', 'Tu cuenta no cambia'], deshacer);
 }

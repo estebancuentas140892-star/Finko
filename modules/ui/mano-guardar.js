@@ -137,9 +137,10 @@ const _GUARDAR = {
   fijos(m, d) {
     const nombre = m.nombre.trim();
     const empresa = empresaDicha(nombre, { documento: true });
+    const compra = m.queEs === 'compra';
     const { id, deshacer } = guardarElNuevo({
-      ...m, tipo: 'fijos', nombre, categoria: m.categoria ?? empresa?.categoria ?? categoriaDelFijo(m), marca: empresa?.id ?? empresa?.marca ?? null,
-      frecuencia: m.frecuencia ?? 'Mensual',
+      ...m, tipo: 'fijos', nombre, categoria: m.categoria ?? empresa?.categoria ?? categoriaDelFijo(m), marca: m.marca ?? empresa?.id ?? null, conSuNombre: Boolean(m.marca),
+      frecuencia: compra ? 'Mensual' : m.frecuencia ?? 'Mensual', cuotas: compra ? m.cuotas : null, cambia: compra ? false : m.cambia,
     }, d, d.factura);
     return { parte: 'fijos', deshacer, ver: { accion: 'fijo-ver', id } };
   },

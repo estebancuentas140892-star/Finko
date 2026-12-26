@@ -49,6 +49,12 @@ export const cambiaElValor = c => !esFijoEnOtraMoneda(c) && (c.montoVariable ?? 
 /** ¿`monto` es un estimado para ese vencimiento? No, si ya se anotó cuánto llegó. */
 export const esEstimado = (c, fecha) => cambiaElValor(c) && !(fecha && c.valorDe === fecha);
 
+/** El vencimiento de la factura que llega hoy: el que falta o, con ese ya pagado, el que sigue. @param {ReturnType<typeof situacionDelPago>} s */
+export const venceLoQueLlega = s => (s.estado === 'pagado' ? s.vuelve : s.fecha);
+
+/** La factura que ya se guardó para ese vencimiento y espera su pago (ADR 312). */
+export const facturaQueEspera = (c, fecha) => (fecha && c.factura?.vence === fecha ? c.factura : null);
+
 /** En qué cuota va una compra en esa fecha; null si no es una compra a cuotas. */
 export function cuotaDe(c, fecha) {
   const total = Number(c.cuotasTotal) || 0;
@@ -198,15 +204,15 @@ export function fijosDelMes({ compromisos = [], gastos = [], prefijoMes, hoyISO 
  * @param {object[]} gastos
  * @param {{ hoyISO: string, prefijoMes?: string, pagoId?: string }} d `pagoId`: el pago que se quiere ver, aunque falte otro.
  * @returns {{ estado: 'vencido'|'falta'|'pagado'|'pausado'|'no-toca'|'termino', fecha: string|null, monto: number, estimado: boolean,
- *   pago: object|null, cuota: { n: number, total: number }|null, pagos: object[], vuelve: string|null }}
+ *   pago: object|null, cuota: { n: number, total: number }|null, pagos: object[], vuelve: string|null, factura: object|null }} `factura`: la que espera ese pago.
  */
 export function situacionDelPago(c, gastos, { hoyISO, prefijoMes = hoyISO.slice(0, 7), pagoId = '' }) {
   const m = fijosDelMes({ compromisos: [c], gastos, prefijoMes, hoyISO });
   const pagos = pagosHechos(c, gastos);
   const visto = pagoId ? m.pagados.find(p => p.pago.id === pagoId) : null;
   const [falta] = visto ? [] : [...m.vencidos, ...m.semana, ...m.despues];
-  const base = { pagos, pago: null, cuota: null, monto: Number(c.monto) || 0, estimado: esEstimado(c, null) };
-  if (falta) return { ...base, estado: falta.dias < 0 ? 'vencido' : 'falta', fecha: falta.fecha, estimado: falta.estimado, cuota: falta.cuota, vuelve: null };
+  const base = { pagos, pago: null, cuota: null, factura: null, monto: Number(c.monto) || 0, estimado: esEstimado(c, null) };
+  if (falta) return { ...base, estado: falta.dias < 0 ? 'vencido' : 'falta', fecha: falta.fecha, estimado: falta.estimado, cuota: falta.cuota, vuelve: null, factura: facturaQueEspera(c, falta.fecha) };
   const etapa = etapaDelFijo(c, hoyISO);
   const vuelve = proximoDespuesDe(c, gastos, _finDeMes(prefijoMes), hoyISO);
   if (etapa.estado === 'pausado' && !visto) return { ...base, estado: 'pausado', fecha: null, vuelve: _alReactivar(c, hoyISO) };
@@ -217,7 +223,7 @@ export function situacionDelPago(c, gastos, { hoyISO, prefijoMes = hoyISO.slice(
     const ultimo = pagos.at(-1) ?? null;
     return { ...base, estado: 'termino', fecha: ultimo?.fecha ?? c.fechaFin, monto: ultimo?.monto ?? base.monto, estimado: false, pago: ultimo, cuota: cuotaDe(c, c.fechaFin), vuelve: null };
   }
-  return { ...base, estado: 'no-toca', fecha: vuelve, vuelve };
+  return { ...base, estado: 'no-toca', fecha: vuelve, vuelve, estimado: esEstimado(c, vuelve), factura: facturaQueEspera(c, vuelve) };
 }
 
 /** Cuándo volvería a tocar si se reactivara hoy. */

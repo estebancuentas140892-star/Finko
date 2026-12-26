@@ -234,12 +234,13 @@ const _DEBE = /\b(?:le debo|les debo|debo|me prestaron|me presto|me fiaron|me fi
 /** Dinero que va a una deuda que ya existe. */
 const _ABONA = /\b(?:abone|abonamos|abono|abonar|abonarle|le abone)\b/;
 
-/** Las entidades del formulario de deuda (ENTIDADES_DEUDA, duplicado sin importar el dominio). */
+/** Las entidades que una frase puede nombrar como a quien se le debe. */
 const _ENTIDADES = [
   [/\bbancolombia\b/, 'Bancolombia'], [/\bdavivienda\b/, 'Davivienda'], [/\bbbva\b/, 'BBVA Colombia'],
   [/\bbanco de bogota\b/, 'Banco de Bogotá'], [/\bbanco popular\b/, 'Banco Popular'],
   [/\b(?:colpatria|scotiabank)\b/, 'Scotiabank Colpatria'], [/\b(?:banco de )?occidente\b/, 'Banco de Occidente'],
   [/\bav villas\b/, 'Banco AV Villas'], [/\bnu(?:bank)?\b/, 'Nubank'], [/\blulo\b/, 'Lulo Bank'], [/\bdaviplata\b/, 'Daviplata'],
+  [/\b(?:a|con|en|de|desde) mercado ?pago\b/, 'Mercado Pago'],
 ];
 
 /** Las que no están en la lista: van en "Otra" con su nombre. */

@@ -105,7 +105,7 @@ test.describe('ADR 208: deuda con una entidad', () => {
     const hoja = page.locator('#modal-compromiso[data-open]');
     const form = hoja.locator('#form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
-    await expect(form.locator('.deuda-entidad__n')).toHaveText(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata', 'Otra']);
+    await expect(form.locator('.deuda-entidad__n')).toHaveText(['Nequi', 'Daviplata', 'Bancolombia', 'Davivienda', 'Nu', 'BBVA', 'Bogotá', 'Popular', 'AV Villas', 'Occidente', 'Lulo Bank', 'PayPal', 'Mercado Pago', 'Otra']);
     expect(await form.locator('.deuda-entidad').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(4);
     // La hoja mide lo que necesita: el papel y el teclado caben sin desplazar.
     await expect.poll(async () => { const c = await hoja.locator('.modal').boundingBox(); return Math.round(c.y + c.height); }).toBeLessThanOrEqual(873);

@@ -51,6 +51,15 @@ export function cuandoToca(fecha, hoyISO) {
   return `Venció el ${fecha.slice(0, 7) === hoyISO.slice(0, 7) ? `${diaSemana(fecha)} ${diaDelMes(fecha)}` : fechaLarga(fecha, hoyISO)}`;
 }
 
+/** Lo mismo contado en días, para la franja de su tarjeta: "Venció hace 2 días", "Vence mañana". */
+export function franjaDe(dias) {
+  if (dias < 0) return `Venció ${haceCuanto(-dias)}`;
+  return dias === 0 ? 'Vence hoy' : dias === 1 ? 'Vence mañana' : `Vence en ${dias} días`;
+}
+
+/** "ayer", "hace 12 días", "hace 2 meses". */
+export const haceCuanto = dias => (dias === 1 ? 'ayer' : dias < 60 ? `hace ${dias} días` : `hace ${Math.floor(dias / 30)} meses`);
+
 const _CADA = Object.freeze({
   Diario: 'Cada día', Semanal: 'Cada semana', Quincenal: 'Cada quincena', Mensual: 'Cada mes', Bimestral: 'Cada 2 meses',
   Trimestral: 'Cada 3 meses', Semestral: 'Cada 6 meses', Anual: 'Cada año',
@@ -82,13 +91,13 @@ export function puedenCambiar(fijos) {
   return `${mayuscula(lista(fijos.map(c => conArticulo(nombreDelFijo(c)))))} ${fijos.length === 1 ? 'puede' : 'pueden'} cambiar.`;
 }
 
-/** "Incluye un estimado: Netflix se cobra en dólares." @param {object[]} fijos Los que se cobran en otra moneda. */
+/** "Netflix se cobra en dólares." @param {object[]} fijos Los que se cobran en otra moneda. */
 export function incluyeEstimados(fijos) {
   if (!fijos.length) return '';
   const monedas = new Set(fijos.map(c => c.moneda));
   const en = monedas.size === 1 ? enQueMoneda([...monedas][0]).toLowerCase() : 'en otra moneda';
-  if (fijos.length > 2) return `Incluye ${fijos.length} estimados: se cobran ${en}.`;
-  return `Incluye ${fijos.length === 1 ? 'un estimado' : 'dos estimados'}: ${lista(fijos.map(c => conArticulo(nombreDelFijo(c))))} se ${fijos.length === 1 ? 'cobra' : 'cobran'} ${en}.`;
+  if (fijos.length > 2) return `${fijos.length} se cobran ${en}.`;
+  return `${mayuscula(lista(fijos.map(c => conArticulo(nombreDelFijo(c)))))} se ${fijos.length === 1 ? 'cobra' : 'cobran'} ${en}.`;
 }
 
 /** Los meses en que toca, en palabras: "enero, marzo y mayo". */

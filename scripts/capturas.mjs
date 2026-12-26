@@ -68,7 +68,12 @@ const APROBADAS = [
   { nombre: 'inicio-intermedio', titulo: 'Inicio, Intermedio', ruta: '#dash', listo: '#sec-dash.active', entera: true, oscuro: true },
   { nombre: 'inicio-avanzado', titulo: 'Inicio, Avanzado', ruta: '#dash', listo: '#sec-dash.active', estado: conNivel('avanzado'), entera: true },
   { nombre: 'dia-a-dia', titulo: 'Gastos: Día a día', ruta: '#gast', listo: '#sec-gast.active', entera: true, oscuro: true },
-  { nombre: 'fijos', titulo: 'Gastos: Fijos', ruta: '#fijos', listo: '#sec-compromisos.active #lista-compromisos', entera: true },
+  { nombre: 'fijos', titulo: 'Gastos: Fijos', ruta: '#fijos', listo: '#sec-compromisos.active #lista-compromisos', entera: true, oscuro: true },
+  {
+    nombre: 'fijos-cual', titulo: 'Fijos: escoger la suscripción', ruta: '#fijos',
+    antes: async (page) => { await abrirMas(page); await page.locator('#modal-anotar [data-clase="suscripcion"]').click(); },
+    listo: '#modal-mano[data-open] .cuadros',
+  },
   { nombre: 'deudas', titulo: 'Gastos: Deudas', ruta: '#deudas', listo: '#sec-compromisos.active #lista-compromisos', entera: true },
   { nombre: 'limites', titulo: 'Gastos: Límites', ruta: '#presupuesto', listo: '#sec-presupuesto.active .dia-cabeza', entera: true },
   {
@@ -366,7 +371,7 @@ async function escribirIndice(hechos) {
     '',
     '- **Datos inventados,** los mismos en todas: Laura, martes 22 de diciembre de 2026.',
     '- **Sirven para arreglar una pantalla que ya está,** con sus mismas piezas: la portada de color con la cifra grande, la hoja curva, las filas y los botones redondos. Las reglas están en [DISENO](../DISENO.md).',
-    '- **Todas tienen el estilo aprobado** ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md)). Inicio y Primer uso, completos; las demás conservan su orden hasta que tengan su dibujo.',
+    '- **Todas tienen el estilo aprobado** ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md)). Inicio, Primer uso, Día a día y Fijos, completos; las demás conservan su orden hasta que tengan su dibujo.',
     '- **Lo que no está aquí no se copia:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes funcionan, pero esperan su diseño: [OBJETIVO](../OBJETIVO.md), sección 5.',
     '',
     ...galeria(hechos),

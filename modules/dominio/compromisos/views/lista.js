@@ -1568,7 +1568,7 @@ function _renderEmptyState() {
     <div class="empty-state pattern-dots empty-state--caminos">
       <div class="empty-state__icon" aria-hidden="true">${emptyArt('deudas')}</div>
       <p class="empty-state__title">Nada por pagar todavía</p>
-      <p class="empty-state__desc">Agrega tu arriendo, un servicio, una tarjeta o un préstamo y Finko te avisa cuándo vence cada uno.</p>
+      <p class="empty-state__desc">Agrega tu arriendo, un servicio, una tarjeta o un préstamo. Unos días antes de que venza, lo verás en Inicio.</p>
       <p class="vacio-caminos__pregunta" id="vacio-caminos-por-pagar">¿Qué quieres agregar primero?</p>
       <ul class="vacio-caminos" aria-labelledby="vacio-caminos-por-pagar">${caminos}</ul>
     </div>`;

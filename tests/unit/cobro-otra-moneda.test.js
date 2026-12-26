@@ -43,7 +43,7 @@ describe('cómo se dice', () => {
   it('cada moneda con su artículo', () => {
     expect(nombreDeMoneda('EUR')).toEqual({ uno: 'euro', varios: 'euros', el: 'el' });
     expect(nombreDeMoneda('GBP')).toMatchObject({ varios: 'libras', el: 'la' });
-    expect(incluyeEstimados([netflix()])).toBe('Incluye un estimado: Netflix se cobra en dólares.');
+    expect(incluyeEstimados([netflix()])).toBe('Netflix se cobra en dólares.');
     expect(incluyeEstimados([])).toBe('');
   });
 

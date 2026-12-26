@@ -21,7 +21,7 @@ function _lugar() {
 }
 
 /** Las hojas que llevan la barra de abajo: su + es el de su sección, aunque se hayan abierto desde Inicio. */
-const _LUGAR_DE_LA_HOJA = { 'modal-fijo': 'fijos', 'modal-deuda': 'deudas' };
+const _LUGAR_DE_LA_HOJA = { 'modal-deuda': 'deudas' };
 
 /** Cada acción y con qué abre la pantalla; null la deja como siempre. */
 const PUERTAS = {

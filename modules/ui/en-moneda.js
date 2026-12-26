@@ -38,11 +38,11 @@ const _aComo = () => {
 };
 
 /**
- * @param {import('../infra/cobro-textos.js').EnMoneda & { monto?: number|null, texto?: string, alListo: (monto: number) => void }} d
- *   `monto`: lo que ya se sabía que cobraron. `texto`: el del botón.
+ * @param {import('../infra/cobro-textos.js').EnMoneda & { monto?: number|null, texto?: string, parte?: string, alListo: (monto: number) => void }} d
+ *   `monto`: lo que ya se sabía que cobraron. `texto`: el del botón; `parte`: su color.
  * @returns {{ titulo: string, cuerpo: string, pie: string }}
  */
-export function hojaCobro({ moneda, montoOriginal, cot, monto = null, texto = 'Listo', alListo }) {
+export function hojaCobro({ moneda, montoOriginal, cot, monto = null, texto = 'Listo', parte = '', alListo }) {
   _conectar();
   _cobro = { moneda, montoOriginal, cot, texto, alListo, revisado: 0 };
   const estimado = pesosEstimados(_cobro);
@@ -56,7 +56,7 @@ export function hojaCobro({ moneda, montoOriginal, cot, monto = null, texto = 'L
       <div class="dia-dato"><label for="cobro-monto">En pesos, según tu banco</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="cobro-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(miles(monto || estimado || ''))}"></span></div>
       ${_linea('cobro-a-como', real ? _conIcono(esc(aComoLoCobraron(_cobro, monto, nivelActual()))) : '')}
       ${cot ? `<p class="moneda-nota">El banco puede cobrar un poco más que ${el} ${uno} de ${valorDelDia(moneda).cot?.fecha === cot.fecha ? 'hoy' : 'ese día'}.</p>` : ''}`,
-    pie: boton({ texto, accion: 'cobro-listo' }),
+    pie: boton({ texto, accion: 'cobro-listo', parte, icono: parte && 'boton-listo' }),
   };
 }
 
@@ -116,16 +116,16 @@ function _buscarTasa(codigo) {
 }
 
 /**
- * @param {{ moneda?: string|null, montoOriginal?: number|null, monto?: number|null, texto?: string, alListo: (r: { moneda: string|null, montoOriginal?: number, monto?: number }) => void }} d
+ * @param {{ moneda?: string|null, montoOriginal?: number|null, monto?: number|null, texto?: string, parte?: string, alListo: (r: { moneda: string|null, montoOriginal?: number, monto?: number }) => void }} d
  *   Cómo va; `monto`, sus pesos. `alListo` recibe la moneda y su valor o, en pesos, `moneda: null` y `monto`.
  * @returns {{ titulo: string, cuerpo: string, pie: string }}
  */
-export function hojaMoneda({ moneda = null, montoOriginal = null, monto = null, texto = 'Listo', alListo }) {
+export function hojaMoneda({ moneda = null, montoOriginal = null, monto = null, texto = 'Listo', parte = '', alListo }) {
   _conectar();
   const codigo = moneda ?? 'USD';
   _moneda = { codigo, otras: !['USD', 'EUR'].includes(codigo), valor: moneda ? decimalCO(montoOriginal, infoMoneda(codigo).decimales) : '', pesos: monto, texto, alListo };
   _buscarTasa(codigo);
-  return { titulo: '¿En qué moneda te lo cobran?', cuerpo: `<div id="moneda-hoja">${_htmlMoneda()}</div>`, pie: boton({ texto, accion: 'moneda-lista' }) };
+  return { titulo: '¿En qué moneda te lo cobran?', cuerpo: `<div id="moneda-hoja">${_htmlMoneda()}</div>`, pie: boton({ texto, accion: 'moneda-lista', parte, icono: parte && 'boton-listo' }) };
 }
 
 function _elegirMoneda(valor) {

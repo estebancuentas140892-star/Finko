@@ -107,16 +107,17 @@ export function fichaNueva(datos = {}, { id = genId(), ahora = new Date() } = {}
 /**
  * Los documentos que quedaron sueltos (ADR 228 D10, ADR 232 D6): los unidos
  * a un gasto que ya no existe (se borró o se deshizo, aquí o en otro
- * teléfono). Un documento guardado solo, o cuyo gasto todavía no se
+ * teléfono) o a un pago fijo que ya no los espera (ADR 312). Un documento guardado solo, o cuyo gasto todavía no se
  * confirmó, no está unido a nada y no cuenta.
  * @param {FichaAdjunto[]} fichas
  * @param {Array<{ adjuntoId?: string }>} gastos
+ * @param {Array<{ factura?: { adjuntoId?: string }|null }>} [compromisos]
  * @returns {string[]} sus ids.
  */
-export function fichasSueltas(fichas, gastos) {
-  const conDocumento = new Set((gastos ?? []).map(g => g?.adjuntoId).filter(Boolean));
+export function fichasSueltas(fichas, gastos, compromisos) {
+  const conDocumento = new Set([...(gastos ?? []).map(g => g?.adjuntoId), ...(compromisos ?? []).map(c => c?.factura?.adjuntoId)].filter(Boolean));
   return (fichas ?? [])
-    .filter(x => x?.movimiento?.coleccion === 'gastos' && !conDocumento.has(x.id))
+    .filter(x => ['gastos', 'compromisos'].includes(x?.movimiento?.coleccion) && !conDocumento.has(x.id))
     .map(x => x.id);
 }
 

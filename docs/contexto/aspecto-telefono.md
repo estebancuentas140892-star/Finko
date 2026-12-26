@@ -35,6 +35,7 @@
 **Riesgos**
 
 - No terminar un selector en `:is(…)`, `*` o `:not(…)`: se compara con toda la página y costó un 35 % más de estilo.
+- Nunca `:is(.lista > :nth-child(6), …)`: con un hijo contado por dentro, Chrome 159 dejaba invisible una hoja recién abierta. Va la lista de selectores, sin el `:is()`. Lo cuida `estilos-rapidos.test.js`.
 - Ningún `:has()` cuelga de `html`, `body`, `.app-shell` ni `#main-content`: cada toque recalculaba la página entera ([ADR 313](../DECISIONS/313-completo-y-sencillo.md) D1). Lo cuida `estilos-rapidos.test.js`.
 - Un `:nth-child(n of …)` o un `:has()` también se compara con toda la página si no lleva primero algo que lo descarte (`:is(.alternan > *)…`). Se mide abriendo un formulario grande: `perf:fluidez` no pasa por ahí.
 - axe no ve el degradado. Un color nuevo se agrega a `tests/unit/portadas.test.js`.

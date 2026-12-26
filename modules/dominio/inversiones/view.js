@@ -793,7 +793,7 @@ function _fmtTasa(n) {
  * @returns {string}
  */
 function _campoEntidad(actual) {
-  const entidades = entidadesInversion();
+  const entidades = entidadesInversion(actual);
   const opcion = (e) => `<option value="${_esc(e.id)}"${e.id === actual ? ' selected' : ''}>${_esc(e.nombre)}</option>`;
   return `
       <div class="form-group" data-opcional="Dónde la tienes" data-resumen="Dónde la tienes">

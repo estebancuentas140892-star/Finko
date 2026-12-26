@@ -25,7 +25,7 @@ describe('la ficha y la lista con etapas', () => {
     S.compromisos = [transporte()];
     document.body.innerHTML = htmlDetalleCompromiso(S.compromisos[0], { prefijoMes: '2026-07', monto: 300_000 });
     expect(document.querySelector('.ficha-fijo__etapas-t').textContent).toBe('¿Lo dejas de pagar un tiempo?');
-    expect(document.querySelector('.ficha-fijo__etapas-estado').textContent).toBe('Al pausarlo no vence, no te avisa y no suma en tus gastos del mes.');
+    expect(document.querySelector('.ficha-fijo__etapas-estado').textContent).toBe('Al pausarlo no vence, no sale en Inicio y no suma en tus gastos del mes.');
     expect([...document.querySelectorAll('.ficha-fijo__etapas-dos [data-action]')].map(b => [b.dataset.action, b.textContent])).toEqual([['fijo-pausar-ya', 'Pausar'], ['fijo-terminar', 'Ya no lo pago']]);
     // Las fechas quedan plegadas.
     expect(document.querySelector('[data-action="fijo-etapas-mas"]').textContent).toBe('Programar con fechas');
@@ -40,7 +40,7 @@ describe('la ficha y la lista con etapas', () => {
   it('en pausa: dice hasta cuándo, ofrece Reanudar con el próximo pago y no pide registrar el pago', () => {
     S.compromisos = [transporte({ pausas: [{ desde: '2026-07-01', hasta: '2026-07-31' }] })];
     document.body.innerHTML = htmlDetalleCompromiso(S.compromisos[0], { prefijoMes: '2026-07', monto: 0 });
-    expect(document.querySelector('.ficha-fijo__etapas-estado').textContent).toBe('En pausa hasta el 31 de jul. No vence, no te avisa y no suma en tus gastos del mes.');
+    expect(document.querySelector('.ficha-fijo__etapas-estado').textContent).toBe('En pausa hasta el 31 de jul. No vence, no sale en Inicio y no suma en tus gastos del mes.');
     expect(document.querySelector('[data-action="fijo-reactivar"]').textContent).toBe('Reanudar');
     expect(document.querySelector('.ficha-fijo__etapas').textContent).toContain('Si lo reanudas hoy, el próximo pago es el 25 de jul.');
     expect(document.querySelector('.ficha-fijo__registrar')).toBeNull();

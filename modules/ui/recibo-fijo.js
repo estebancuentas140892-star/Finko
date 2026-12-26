@@ -14,12 +14,14 @@ import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
 import { aumentoDelArriendo, mesDelContrato, seCumple } from '../infra/arriendo.js';
 import { NO_CAMBIA, cobroDelFijo, cobroDelGasto, fijoEnMoneda, fijoEnPesos, filasDelCobro, loQueCobroDeMas, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
+import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
 import { htmlMeses, htmlOpcionMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra } from '../infra/nivel.js';
+import { nombreArreglado } from '../infra/nombre-escrito.js';
 import { fechaPagoDelMes } from '../infra/pago-compromiso.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
@@ -63,8 +65,9 @@ let _elegido = {};
 let _foto = '';
 
 /** Pone una hoja y, si no estaba abierta, la abre. */
-function _mostrar(titulo, cuerpo, pie = '') {
-  _el('fijo-hoja-titulo').textContent = titulo;
+/** `marca`: el logo de la empresa delante del título. */
+function _mostrar(titulo, cuerpo, pie = '', marca = null) {
+  _el('fijo-hoja-titulo').innerHTML = logoEnElNombre(marca) + esc(titulo);
   _el('fijo-hoja-cuerpo').innerHTML = cuerpo;
   _el('fijo-hoja-pie').innerHTML = pie;
   _overlay().querySelector('.ini-hoja__interior').scrollTop = 0;
@@ -117,7 +120,7 @@ function _seguirPagando() {
 
 function _preguntarCuanto(c) {
   if (_pago.enMoneda) {
-    const h = hojaCobro({ ..._pago.enMoneda, texto: 'Ya lo pagué', alListo: (monto) => { _pago.monto = monto; _seguirPagando(); } });
+    const h = hojaCobro({ ..._pago.enMoneda, texto: 'Ya lo pagué', parte: 'fijos', alListo: (monto) => { _pago.monto = monto; _seguirPagando(); } });
     _mostrar(h.titulo, `<p class="moneda-de">${esc(nombreDelFijo(c))}</p>${h.cuerpo}`, h.pie);
     _el('cobro-monto').focus({ preventScroll: true });
     return;
@@ -127,7 +130,7 @@ function _preguntarCuanto(c) {
     mes: _pago.s.fecha ? `en ${mesDe(_pago.s.fecha)}` : 'esta vez', valor: '', leer: nivelActual() !== 'principiante',
     anterior: anterior && !_oculto() ? { mes: mesDe(anterior.vence ?? anterior.fecha), monto: Math.round(anterior.monto / anterior.veces) } : null,
   });
-  _mostrar(nombreDelFijo(c), h.cuerpo, h.pie);
+  _mostrar(nombreDelFijo(c), h.cuerpo, h.pie, marcaDePago(c));
   _el('fijo-monto').focus({ preventScroll: true });
 }
 
@@ -155,7 +158,7 @@ export function avisarPago({ id, cuentaId, fondo = null, deshacer }, { desdeAnot
   const cuenta = (S.cuentas ?? []).find(x => x.id === cuentaId);
   mostrarToast({
     titulo: `Pagaste ${conArticulo(nombreDelFijo(fijoPorId(id)))}`,
-    detalle: !cuenta ? ['Quedó en Fijos', 'Tus cuentas no cambian'] : _oculto() ? 'Quedó en Fijos.' : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : []), ...(desdeAnotar ? ['Quedó en Fijos'] : [])],
+    detalle: !cuenta ? ['Quedó en Fijos', 'Tus cuentas no cambian'] : _oculto() ? 'Quedó en Fijos' : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : []), ...(desdeAnotar ? ['Quedó en Fijos'] : [])],
     accion: { texto: 'Deshacer', alTocar: deshacer },
   });
 }
@@ -177,7 +180,7 @@ function _guardarElValor() {
   const deshacer = cambiarFijo(id, { monto, valorDe: s.fecha });
   _pago = null;
   _cerrar();
-  mostrarToast({ titulo: `Guardaste el valor de ${conArticulo(nombreDelFijo(fijoPorId(id)))}`, detalle: 'Cuando lo pagues, márcalo con un toque.', accion: { texto: 'Deshacer', alTocar: deshacer } });
+  mostrarToast({ titulo: `Guardaste el valor de ${conArticulo(nombreDelFijo(fijoPorId(id)))}`, detalle: 'Cuando lo pagues, márcalo con un toque', accion: { texto: 'Deshacer', alTocar: deshacer } });
 }
 
 // ── EL DETALLE ───────────────────────────────────────────────────
@@ -203,7 +206,7 @@ function _aparte(c, s) {
     if (fondo) partes.push(vista.htmlDeDondeSale(fondo, oculto));
     partes.push(htmlParaPagar(c, oculto));
   }
-  if (s.pago?.enMoneda && !oculto) partes.push(vista.htmlComoSeCobro(filasDelCobro(s.pago.enMoneda, nivel), `${loQueCobroDeMas(s.pago.enMoneda, nivel)} ${NO_CAMBIA(s.pago.enMoneda.moneda)}`.trim()));
+  if (s.pago?.enMoneda && !oculto) partes.push(vista.htmlNota([loQueCobroDeMas(s.pago.enMoneda, nivel), NO_CAMBIA(s.pago.enMoneda.moneda)]));
   if (falta && enMoneda && !oculto) partes.push(anotar.htmlDelValor({ enMoneda, tipo: 'fijos' }, { nivel }));
   if (s.pago?.servicios) partes.push(vista.htmlLoQueTrae(s.pago.servicios, oculto));
   if (cambiaElValor(c) && s.pagos.length > 1) partes.push(vista.htmlUltimos(s.pagos, promedioDePagos(s.pagos), oculto));
@@ -215,20 +218,19 @@ function _aparte(c, s) {
   } else if ((MESES_DE[c.frecuencia] ?? 0) > 1 && s.estado !== 'pausado') {
     partes.push(vista.htmlMeses({ c, meses: mesesQueToca(c, hoy()), vuelve: falta ? null : s.vuelve, hoyISO: hoy() }));
   }
-  if (c.debitoAutomatico && s.estado === 'pagado') partes.push(vista.htmlNota('El banco lo descontó solo.', anotar.enlace({ texto: '¿No te lo descontaron?', accion: 'fijo-no-pague' })));
-  else if (c.debitoAutomatico && falta) partes.push(vista.htmlNota('El banco lo descuenta solo. Finko te lo deja listo ese día y lo confirmas con un toque.'));
+  if (c.debitoAutomatico && s.estado === 'pagado') partes.push(vista.htmlNota('El banco lo descontó solo', anotar.enlace({ texto: '¿No te lo descontaron?', accion: 'fijo-no-pague' })));
+  else if (c.debitoAutomatico && falta) partes.push(vista.htmlNota(['El banco lo descuenta solo', s.fecha > hoy() ? 'Ese día lo confirmas con un toque' : 'Confírmalo cuando lo veas en tu cuenta']));
   const subida = aumentoDelArriendo(c, hoy(), { valorDeAntes: fecha => pagadoAntesDe(c, S.gastos ?? [], fecha) });
   if (subida && !(subida.yaCambio && (subida.tope === null || subida.monto <= subida.tope))) partes.push(vista.htmlNota(_textoSubida(subida, nivel)));
-  if (s.estado === 'pausado') partes.push(vista.htmlNota(`No se suma ni te avisamos. ${s.vuelve ? `Si lo reactivas, vuelve el <b>${fechaLarga(s.vuelve, hoy())}</b>.` : ''}`));
+  if (s.estado === 'pausado') partes.push(vista.htmlNota(['No se suma ni sale en Inicio', s.vuelve ? `Si lo reactivas, vuelve el ${fechaLarga(s.vuelve, hoy())}` : '']));
   return partes.join('');
 }
 
 /** Cerca de la fecha del contrato, cuánto puede subir el arriendo (ADR 297). */
 function _textoSubida(a, nivel) {
-  const cuando = `<b>${fechaLarga(a.fecha, hoy())}</b>`;
-  if (a.tope === null) return `Desde el ${cuando} puede subir. Cuánto, se sabe cerca del ${DIA_DEL_IPC} de enero.`;
-  const como = nivel === 'principiante' ? '' : ` Es ${textoPorcentaje(a.ipc)} más, lo que subieron los precios en ${a.anio - 1}.`;
-  return `Desde el ${cuando} puede subir hasta <b>${esc(_plata(a.tope))}</b>.${como}`;
+  const cuando = fechaLarga(a.fecha, hoy());
+  if (a.tope === null) return [`Desde el ${cuando} puede subir`, `Cuánto, se sabe cerca del ${DIA_DEL_IPC} de enero`];
+  return [`Desde el ${cuando} puede subir hasta <b>${esc(_plata(a.tope))}</b>`, nivel === 'principiante' ? '' : `Es ${textoPorcentaje(a.ipc)} más, lo que subieron los precios en ${a.anio - 1}`];
 }
 
 function _pie(c, s) {
@@ -236,19 +238,18 @@ function _pie(c, s) {
   const botones = [];
   const enlaces = [];
   const enlace = (accion, dibujo, texto) => `<button type="button" class="ini-hoja__enlace" data-action="${accion}" data-id="${esc(c.id)}">${icon(dibujo)}<span>${texto}</span></button>`;
-  if ((s.estado === 'falta' || s.estado === 'vencido') && _momento() !== 'despues') {
+  // Lo que descuenta el banco se confirma ese día, no antes.
+  if ((s.estado === 'falta' || s.estado === 'vencido') && _momento() !== 'despues' && !(c.debitoAutomatico && s.fecha > hoy())) {
     const texto = s.estimado ? 'Anotar cuánto llegó' : c.debitoAutomatico ? 'Ya lo descontaron' : 'Ya lo pagué';
-    botones.push(anotar.boton({ texto, accion: 'fijo-pagar', datos: { ...datos, mes: _visto.mes } }));
+    botones.push(vista.botonFijo({ texto, icono: s.estimado ? 'boton-agrega' : 'boton-listo', accion: 'fijo-pagar', datos: { ...datos, mes: _visto.mes } }));
   }
-  if (s.estado === 'pausado') botones.push(anotar.boton({ texto: 'Reactivar', accion: 'fijo-reactivar-ya', datos }));
-  const deshacer = [];
-  if (s.pago?.enMoneda && s.pago.partes === 1 && !_oculto()) deshacer.push(anotar.enlace({ texto: `${s.pago.enMoneda.cobroEstimado ? 'Poner' : 'Cambiar'} lo que cobró el banco`, accion: 'fijo-hoja', datos: { hoja: 'cobro' } }));
-  if (s.estado === 'pagado' && !c.debitoAutomatico) deshacer.push(anotar.enlace({ texto: 'Todavía no lo he pagado', accion: 'fijo-no-pague' }));
-  if (s.estado === 'pagado' && eraSoloEstaVez(c)) deshacer.push(anotar.enlace({ texto: 'Era solo esta vez', accion: 'fijo-solo-una' }));
-  if (puedeSerDeuda(c)) deshacer.push(anotar.enlace({ texto: 'Pasarla a Deudas', accion: 'fijo-a-deudas' }));
+  if (s.estado === 'pausado') botones.push(vista.botonFijo({ texto: 'Reactivar', icono: 'boton-listo', accion: 'fijo-reactivar-ya', datos }));
+  if (s.estado === 'pagado' && !c.debitoAutomatico) enlaces.push(enlace('fijo-no-pague', 'refresh', 'Todavía no lo he pagado'));
+  if (s.estado === 'pagado' && eraSoloEstaVez(c)) enlaces.push(enlace('fijo-solo-una', 'transferencia', 'Era solo esta vez'));
+  if (puedeSerDeuda(c)) enlaces.push(enlace('fijo-a-deudas', 'deudas', 'Pasarla a Deudas'));
   if (s.estado !== 'pausado' && s.estado !== 'termino' && !c.cuotasTotal) enlaces.push(enlace('fijo-pausa', 'pausa', 'Pausar'));
   enlaces.push(enlace('fijo-borrar', 'trash', 'Borrar'));
-  return `${botones.join('')}${deshacer.length ? `<div class="fijo-pie fijo-pie--deshacer">${deshacer.join('')}</div>` : ''}<div class="fijo-pie">${enlaces.join('')}</div>`;
+  return `${botones.join('')}<div class="fijo-pie">${enlaces.join('')}</div>`;
 }
 
 /**
@@ -265,9 +266,11 @@ export function abrirFijo(id, { mes = hoy().slice(0, 7), pagoId = '' } = {}) {
   const cuenta = s.pago ? (S.cuentas ?? []).find(x => x.id === s.pago.cuentaId) : cuentaDelFijo(c);
   const extranjero = esFijoEnOtraMoneda(c);
   const enMoneda = !s.pago && !_oculto() ? _estimado(c) : null;
+  const cobrado = _oculto() ? null : s.pago?.enMoneda ?? null;
   const valor = enMoneda && !(s.monto > 0) ? textoEnMoneda(c.montoOriginal, c.moneda) : _plata(s.monto);
   _mostrar(c.cuotasTotal ? 'Tu compra' : 'Tu pago', vista.htmlFijo({
-    c, s, valor, cerca: s.pago ? s.pago.enMoneda?.cobroEstimado : s.estimado || enMoneda?.estimado, debajo: enMoneda ? anotar.htmlEnMoneda(enMoneda, null, nivelActual()) : '', oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante',
+    c, s, valor, cerca: s.pago ? s.pago.enMoneda?.cobroEstimado : s.estimado || enMoneda?.estimado, debajo: enMoneda ? anotar.htmlEnMoneda(enMoneda, null, nivelActual()) : cobrado ? vista.htmlComoSeCobro(filasDelCobro(cobrado, nivelActual())) : '',
+    cobro: cobrado && s.pago.partes === 1 ? `${cobrado.cobroEstimado ? 'Poner' : 'Cambiar'} lo que cobró el banco` : '', oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante', personalizadas: S.categoriasPersonalizadas ?? [],
     proximo: s.vuelve ?? s.fecha ?? proximoDespuesDe(c, S.gastos ?? [], hoy(), hoy()), corregible: Boolean(s.pago) || !extranjero,
   }) + _aparte(c, s), _pie(c, s));
 }
@@ -281,7 +284,7 @@ function _repintar(hoja) {
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
 
-const _LISTO = accion => anotar.boton({ texto: 'Listo', accion });
+const _LISTO = accion => vista.botonFijo({ texto: 'Listo', accion, icono: 'boton-listo' });
 
 const HOJAS = {
   cuenta: (c, s) => ({
@@ -302,8 +305,9 @@ const HOJAS = {
     _elegido = { automatico: c.debitoAutomatico === true, cambia: cambiaElValor(c), mensual: !c.frecuencia || c.frecuencia === 'Mensual' };
     return { titulo: 'Cómo es este pago', cuerpo: vista.htmlComo(_elegido), pie: _LISTO('fijo-guardar-como') };
   },
-  cobro: (c, s) => hojaCobro({ ...cobroDelGasto(s.pago.enMoneda), monto: s.pago.enMoneda.cobroEstimado ? null : s.monto, alListo: (monto) => { if (_corregirPago({ monto })) _listo(); } }),
+  cobro: (c, s) => hojaCobro({ ...cobroDelGasto(s.pago.enMoneda), parte: 'fijos', monto: s.pago.enMoneda.cobroEstimado ? null : s.monto, alListo: (monto) => { if (_corregirPago({ monto })) _listo(); } }),
   moneda: c => hojaMoneda({
+    parte: 'fijos',
     moneda: c.moneda, montoOriginal: c.montoOriginal, monto: c.monto,
     alListo: (r) => { cambiarFijo(c.id, r.moneda ? fijoEnMoneda({ ...r, cot: valorDelDia(r.moneda).cot }) : fijoEnPesos(r.monto)); _listo(); },
   }),
@@ -315,15 +319,15 @@ const HOJAS = {
       <div class="dia-dato"><label for="fijo-corregir-nombre">Cómo se llama</label><input type="text" id="fijo-corregir-nombre" maxlength="60" autocomplete="off" value="${esc(nombreDelFijo(c))}"></div>
       ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) && seMuestra('otra-moneda') ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
       ${nivelActual() === 'principiante' ? '' : anotar.enlace({ texto: 'Ver todos los datos', accion: 'fijo-datos' })}`,
-    pie: anotar.boton({ texto: 'Guardar', accion: 'fijo-guardar' }),
+    pie: vista.botonFijo({ texto: 'Guardar', accion: 'fijo-guardar', icono: 'boton-listo' }),
   }),
   factura: () => ({
     titulo: 'La factura de este pago', cuerpo: '<p class="ano-privacidad">Queda guardada en tu celular, con este pago.</p>',
-    pie: anotar.boton({ texto: 'Elegir una foto o un PDF', accion: 'fijo-archivo', datos: { fuente: 'archivo' }, principal: false }) + anotar.boton({ texto: 'Tomar la foto', accion: 'fijo-archivo', datos: { fuente: 'camara' }, icono: 'camara' }),
+    pie: vista.botonFijo({ texto: 'Elegir una foto o un PDF', accion: 'fijo-archivo', datos: { fuente: 'archivo' }, principal: false }) + vista.botonFijo({ texto: 'Tomar la foto', accion: 'fijo-archivo', datos: { fuente: 'camara' }, icono: 'camara' }),
   }),
   foto: () => ({
     titulo: 'Tu factura', cuerpo: '<div id="fijo-foto" aria-live="polite"><p class="ano-privacidad">Buscando tu factura.</p></div>',
-    pie: `<div class="ano-dias">${anotar.boton({ texto: 'Quitar', accion: 'fijo-quitar-factura', principal: false })}${anotar.boton({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura' }, principal: false })}</div>`,
+    pie: `<div class="ano-dias">${vista.botonFijo({ texto: 'Quitar', accion: 'fijo-quitar-factura', principal: false })}${vista.botonFijo({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura' }, principal: false })}</div>`,
   }),
 };
 
@@ -345,13 +349,13 @@ function _abrirHoja(nombre, origen) {
   if (!c) return;
   const s = _situacion(c);
   // Una factura que falta por pagar se lee: de ella sale cuánto llegó.
-  if (nombre === 'factura' && !s.pago) { _leerFactura(c.id); return; }
+  if (nombre === 'factura' && !s.pago && !s.factura) { _leerFactura(c.id); return; }
   _cerrarHoja();
   _el('fijo-mini').innerHTML = htmlMiniHoja({ id: 'fijo-hoja-chica', ...HOJAS[nombre](c, s) });
   _mini().dataset.hoja = nombre;
   abrirMiniHoja(_mini(), { origen, alCerrar: () => { _soltarFoto(); _el('fijo-mini').replaceChildren(); } });
   if (nombre === 'cuando' || nombre === 'como') _mini().querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
-  if (nombre === 'foto') _verFactura(s.pago);
+  if (nombre === 'foto') _verFactura(s.pago ?? { ...s.factura, id: c.id });
 }
 
 const _leerFactura = id => _irA('fijo-anotar', { como: 'foto', id });
@@ -432,7 +436,10 @@ function _guardarComo() {
 function _guardarCorregido() {
   const c = fijoPorId(_visto.id);
   const s = _situacion(c);
-  const nombre = _el('fijo-corregir-nombre').value.trim();
+  const escrito = _el('fijo-corregir-nombre').value.trim();
+  // Si lo completo es lo que ya tenía, la persona lo quiso más corto.
+  const completo = nombreArreglado(escrito, { fijo: true });
+  const nombre = completo === nombreDelFijo(c) ? escrito : completo;
   const campo = _el('fijo-corregir-monto');
   const monto = campo ? desdeMiles(campo.value) : s.monto;
   if (!(monto > 0)) { campo.focus(); announce('Escribe un valor.', 'assertive'); return; }
@@ -443,8 +450,12 @@ function _guardarCorregido() {
   _listo();
 }
 
-/** El gasto del pago que se está viendo. */
-const _elPago = () => S.gastos.find(g => g.id === _situacion(fijoPorId(_visto.id)).pago.id);
+/** El pago que se está viendo: su gasto o, si falta pagarlo, el fijo que lo espera. */
+function _elPago() {
+  const fijo = fijoPorId(_visto.id);
+  const { pago, fecha } = _situacion(fijo);
+  return pago ? { gasto: S.gastos.find(g => g.id === pago.id) } : { fijo, vence: fecha };
+}
 
 function _ponerFactura(archivo) {
   if (!archivo) return;
@@ -456,7 +467,7 @@ function _quitarFactura() {
   const pago = _elPago();
   const volver = ponerFoto(pago, null);
   _listo();
-  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'Lo que pagaste sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
+  mostrarToast({ titulo: 'Quitaste la factura', detalle: pago.gasto ? 'Lo que pagaste sigue igual' : 'El pago sigue igual', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
 }
 
 // ── PAUSAR, REACTIVAR, BORRAR Y DEVOLVER UN PAGO ─────────────────
@@ -472,21 +483,21 @@ const _elNombre = id => conArticulo(nombreDelFijo(fijoPorId(id)));
 function _pausar(id) {
   const pagado = situacionDelPago(fijoPorId(id), S.gastos ?? [], { hoyISO: hoy() }).estado === 'pagado';
   const deshacer = pausarFijo(id);
-  _yaEsta(`Pausaste ${_elNombre(id)}`, `${pagado ? `Lo de ${mesDe(hoy())} queda pagado. No` : 'No se suma ni'} te avisamos hasta que lo reactives.`, deshacer);
+  _yaEsta(`Pausaste ${_elNombre(id)}`, [pagado ? `Lo de ${mesDe(hoy())} queda pagado` : 'No se suma ni sale en Inicio'], deshacer);
 }
 
 function _reactivar(id) {
   const deshacer = reactivarFijo(id);
   const fecha = proximoDespuesDe(fijoPorId(id), S.gastos ?? [], '', hoy());
-  _yaEsta(`Reactivaste ${_elNombre(id)}`, fecha ? `Vuelve el ${fechaLarga(fecha, hoy())}.` : 'Ya vuelve a sumar.', deshacer);
+  _yaEsta(`Reactivaste ${_elNombre(id)}`, fecha ? `Vuelve el ${fechaLarga(fecha, hoy())}` : 'Ya vuelve a sumar', deshacer);
 }
 
 function _borrar(id) {
   const titulo = `Borraste ${_elNombre(id)}`;
   const pagos = (S.gastos ?? []).some(g => g.compromisoId === id);
   const adentro = losDentroDe(id).map(c => conArticulo(nombreDelFijo(c)));
-  const vuelven = adentro.length ? `${mayuscula(lista(adentro))} ${adentro.length > 1 ? 'vuelven' : 'vuelve'} a estar aparte.` : '';
-  _yaEsta(titulo, vuelven || pagos ? vuelven || 'Lo que ya pagaste sigue en Movimientos.' : 'Ya no se suma en tus fijos.', borrarFijo(id));
+  const vuelven = adentro.length ? `${mayuscula(lista(adentro))} ${adentro.length > 1 ? 'vuelven' : 'vuelve'} a estar aparte` : '';
+  _yaEsta(titulo, vuelven || pagos ? vuelven || 'Lo que ya pagaste sigue en Movimientos' : 'Ya no se suma en tus fijos', borrarFijo(id));
 }
 
 function _noLoPague() {
@@ -495,7 +506,7 @@ function _noLoPague() {
   const cuenta = (S.cuentas ?? []).find(x => x.id === s.pago.cuentaId);
   deshacerPago(s.pago.id);
   _cerrar();
-  mostrarToast({ titulo: `Falta pagar ${_elNombre(_visto.id)}`, detalle: cuenta && !_oculto() ? `${cuenta.nombre} vuelve a ${f((S.cuentas ?? []).find(x => x.id === cuenta.id).saldo)}.` : 'Volvió a tus pagos por hacer.' });
+  mostrarToast({ titulo: `Falta pagar ${_elNombre(_visto.id)}`, detalle: cuenta && !_oculto() ? `${cuenta.nombre} vuelve a ${f((S.cuentas ?? []).find(x => x.id === cuenta.id).saldo)}` : 'Volvió a tus pagos por hacer' });
 }
 
 // ── EL MES ───────────────────────────────────────────────────────

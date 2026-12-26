@@ -42,7 +42,7 @@ import {
   ICONO_TIPO,
   avanceDeDeuda,
 } from '../../modules/dominio/compromisos/logic.js';
-import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, quienPapelDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
+import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, quienPapelDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
@@ -51,6 +51,7 @@ import { renderResumenExtra, renderImpactoAvalancha, renderComparativaRenegociac
 import { renderEstrategiaPago, setEstrategiaUI, renderEntradaPlanSalida, htmlEntradaPlanSalida } from '../../modules/dominio/compromisos/views/estrategia.js';
 import { renderHeroCompromisos } from '../../modules/dominio/compromisos/views/hero.js';
 import { S } from '../../modules/core/state.js';
+import { entidadesParaEscoger } from '../../modules/infra/bancos.js';
 
 /** El mes en curso en hora local (YYYY-MM), como lo lee la app: en UTC, las
  *  últimas horas del mes en Bogotá ya son el mes siguiente. */
@@ -5743,7 +5744,7 @@ describe('renderFormGastoFijo() - selector de plataforma (SUS.1a)', () => {
   it('GAS.10e (ADR 185 D6): Streaming va por grupos; una categoría de un solo grupo, sin rótulos', () => {
     const div = montar();
     const streaming = div.querySelector('[data-plataforma-grupo="Streaming"]');
-    expect([...streaming.querySelectorAll('.marcas-grupo__t')].map(p => p.textContent)).toEqual(['Series y películas', 'Música']);
+    expect([...streaming.querySelectorAll('.marcas-grupo__t')].map(p => p.textContent)).toEqual(['Series, películas y fútbol', 'Música']);
     const musica = streaming.querySelectorAll('.marcas-grupo__t')[1];
     expect(musica.nextElementSibling.querySelector('[name="marcaId"]').value).toBe('spotify');
     expect(streaming.querySelector('.chip-cat--sin').textContent.trim()).toBe('No está aquí');
@@ -6788,7 +6789,7 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
   beforeEach(() => { S.cuentas = []; });
 
   // DEU.2 (ADR 208 D2 y D3): papel y teclado. Cada dato es una pregunta: la
-  // entidad (con "Otra" como su teja número doce), cuál si es otra (se
+  // entidad (con "Otra" como su última teja), cuál si es otra (se
   // escribe en el papel), qué crédito es, cuánto debes, la cuota y su día.
   it('con una entidad: el papel y una pregunta por dato', () => {
     const form = pinta(renderFormDeuda('deuda-entidad', null, { sinTarjeta: true, conTipo: true }));
@@ -6798,8 +6799,8 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     const entidad = form.querySelector('[data-pregunta-id="entidad"]');
     expect(entidad.dataset.pregunta).toBe('¿Con qué entidad es?');
     expect([...entidad.querySelectorAll('.deuda-entidad__n')].map(n => n.textContent))
-      .toEqual(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata', 'Otra']);
-    expect([...entidad.querySelectorAll('input[name="entidad"]')].map(i => i.value)).toEqual([...ENTIDADES_DEUDA.map(([id]) => id), 'otra']);
+      .toEqual(['Nequi', 'Daviplata', 'Bancolombia', 'Davivienda', 'Nu', 'BBVA', 'Bogotá', 'Popular', 'AV Villas', 'Occidente', 'Lulo Bank', 'PayPal', 'Mercado Pago', 'Otra']);
+    expect([...entidad.querySelectorAll('input[name="entidad"]')].map(i => i.value)).toEqual([...entidadesParaEscoger().map(b => b.id), 'otra']);
     expect(entidad.querySelector('.deuda-entidad__pista').textContent).toBe('En «Otra»: cooperativas, almacenes, apps y fondos.');
     // "Otra" pregunta cuál, y se escribe en el papel.
     const otra = form.querySelector('[data-pregunta-id="otra"]');

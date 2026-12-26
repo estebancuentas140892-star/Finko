@@ -52,9 +52,9 @@ test('dice cuánto falta, qué está vencido, qué se pagó y qué no toca', asy
   const sec = page.locator('#sec-compromisos');
   await expect(sec).toContainText('$1.088.000');
   await expect(sec).toContainText('1 de 4 pagados, sin contar deudas');
-  await expect(sec).toContainText('Venció el martes 15');
+  await expect(sec).toContainText('Venció hace 7 días');
   await expect(sec).toContainText('Pagado este mes');
-  await expect(sec).toContainText('Cada año. Vuelve en agosto');
+  await expect(sec).toContainText(/Cada año\s*Vuelve en agosto/);
 });
 
 test('contar un pago es del botón Registrar, sin otra caja en la lista (ADR 282)', async ({ page }) => {
@@ -84,8 +84,8 @@ test('cada empresa sale con su logo en la lista y en el detalle', async ({ page 
 
 test('un fijo con varios meses sin marcar sale una sola vez', async ({ page }) => {
   await abrir(page, { ...ESTADO, gastos: [], compromisos: [fijo('arr', 'Arriendo', 900_000, 5, { fechaCreacion: '2026-08-01' })] });
-  const vencido = page.locator('#sec-compromisos .fijo-grande--vencido');
-  await expect(vencido).toContainText('5 pagos sin marcar. Este es el más viejo.');
+  const vencido = page.locator('#sec-compromisos .fijo-toca');
+  await expect(vencido).toContainText(/5 pagos sin marcar\s*Este es el más viejo/);
   await expect(page.locator('#sec-compromisos [data-action="fijo-ver"]')).toHaveCount(1);
 });
 
@@ -127,7 +127,7 @@ test('el detalle se corrige dato por dato: la fecha, el nombre y la pausa', asyn
   await hoja(page).locator('[data-hoja="corregir"]').click();
   await page.fill('#fijo-corregir-nombre', 'Apartamento');
   await page.locator('#fijo-mini').getByRole('button', { name: 'Guardar' }).click();
-  await expect(hoja(page).locator('.fijo-papel__nombre')).toHaveText('Apartamento');
+  await expect(hoja(page).locator('.ano-nombre')).toHaveText('Apartamento');
   await hoja(page).getByRole('button', { name: 'Pausar' }).click();
   await expect(page.locator('.fk-toast')).toContainText('Pausaste Apartamento');
   await expect(page.locator('#sec-compromisos')).toContainText('En pausa');
@@ -137,11 +137,11 @@ test('al corregir el nombre por el de otra empresa cambia el logo, en el detalle
   const [arr, ...demas] = ESTADO.compromisos;
   await abrir(page, { ...ESTADO, compromisos: [{ ...arr, descripcion: 'Netflix', categoria: 'Streaming', marcaId: 'netflix' }, ...demas] });
   await page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="arr"]').first().click();
-  await expect(hoja(page).locator('.fijo-papel__nombre use')).toHaveAttribute('href', '#b-netflix');
+  await expect(hoja(page).locator('.ano-nombre use')).toHaveAttribute('href', '#b-netflix');
   await hoja(page).locator('[data-hoja="corregir"]').click();
   await page.fill('#fijo-corregir-nombre', 'VIX');
   await page.locator('#fijo-mini').getByRole('button', { name: 'Guardar' }).click();
-  await expect(hoja(page).locator('.fijo-papel__nombre use')).toHaveAttribute('href', '#b-vix');
+  await expect(hoja(page).locator('.ano-nombre use')).toHaveAttribute('href', '#b-vix');
   await expect(page.locator('#sec-compromisos use[href="#b-vix"]').first()).toBeAttached();
   await expect(page.locator('#sec-compromisos use[href="#b-netflix"]')).toHaveCount(0);
 });
@@ -231,7 +231,7 @@ test.describe('Contarlo', () => {
       const sec = page.locator('#sec-compromisos');
       await expect(sec).toContainText(/Cerca de\s*\$70\.000/);
       await expect(sec).toContainText('USD 20');
-      await expect(sec).toContainText('Incluye un estimado: ChatGPT se cobra en dólares.');
+      await expect(sec).toContainText('ChatGPT se cobra en dólares');
       await sec.locator('[data-action="fijo-pagar"][data-id="gpt"]').first().click();
       await expect(hoja(page)).toContainText('¿Cuánto te cobraron?');
       await expect(page.locator('#cobro-monto')).toHaveValue('70.000');

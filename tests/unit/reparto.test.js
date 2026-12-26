@@ -175,7 +175,7 @@ describe('en el + de Fijos solo deja los valores (ADR 298)', () => {
     expect([S.gastos.length, saldo()]).toEqual([0, 342_500]);
     expect(fijoPorId('luz')).toMatchObject({ monto: 92_400, activo: true });
     expect(S.compromisos.at(-1)).toMatchObject({ descripcion: 'Gas', monto: 38_000, diaPago: 28 });
-    expect([titulo, detalle]).toEqual(['Guardaste el valor de la luz, el agua y el gas', 'Cuando los pagues, márcalos con un toque.']);
+    expect([titulo, detalle]).toEqual(['Guardaste los valores de EPM', ['Son $191.400', 'Quedan en Fijos, sin pagar']]);
     deshacer();
     expect(como()).toBe(antes);
   });
@@ -242,7 +242,7 @@ describe('cuando solo se sabe el total', () => {
 describe('la foto', () => {
   it('es una sola: al quitarla se quita en todos, y se puede deshacer', () => {
     guardar({ ...factura(), modo: 'repartir' });
-    const volver = reparto.ponerFoto(S.gastos[1], null);
+    const volver = reparto.ponerFoto({ gasto: S.gastos[1] }, null);
     expect(S.gastos.map(g => g.adjuntoId)).toEqual([null, null, null]);
     volver();
     expect(S.gastos.map(g => g.adjuntoId)).toEqual(['foto', 'foto', 'foto']);

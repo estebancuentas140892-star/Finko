@@ -175,7 +175,8 @@ function _bancoDelExtracto(texto) {
   const pegado = texto.replace(/[^A-Z0-9]/g, '');
   let mejor = null, veces = 0;
   for (const b of BANCOS_CO) {
-    if (b.clase !== 'banco' && b.clase !== 'billetera') continue;
+    // Mercado Pago y PayPal salen en las compras: no dicen de qué banco es.
+    if (b.tambienCobra || (b.clase !== 'banco' && b.clase !== 'billetera')) continue;
     const nombres = [b.id, ...(b.aliases ?? [])].map(a => normalizarRotulo(a).replace(/[^A-Z0-9]/g, '')).filter(a => a.length >= 4);
     const n = nombres.reduce((s, a) => s + (pegado.split(a).length - 1), 0);
     if (n > veces) { mejor = b.id; veces = n; }

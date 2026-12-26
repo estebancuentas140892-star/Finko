@@ -98,7 +98,7 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     await expect(tarjeta).toContainText('Internet se repite hace 3 meses. ¿Es un pago fijo?');
     await expect(tarjeta.locator('.gru-cosa__monto')).toHaveText('$62.000');
     await tarjeta.getByRole('button', { name: 'Pasar a Fijos' }).click();
-    await expect(aviso(page)).toContainText('Sale de Día a día y queda pagado en Fijos. Tu cuenta no cambia.');
+    await expect(aviso(page)).toContainText('El internet pasó a Fijos');
     await expect(tarjeta).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).gastos.map(g => Boolean(g.compromisoId))).toEqual([false, false, true]);
     expect(await guardado(page)).toEqual({ saldo: 400_000, fijos: 1, gastos: 3 });
@@ -112,7 +112,7 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     await abrir(page, estado(['09', '10', '11'].map((m, i) => gasto(`g${i}`, `2026-${m}-26`)), 'intermedio'));
     await enInicio(page);
     await repetido(page).getByRole('button', { name: 'Pasar a Fijos' }).click();
-    await expect(aviso(page)).toContainText('Toca el 26 de diciembre. Lo que ya pagaste no cambia.');
+    await expect(aviso(page)).toContainText(/Toca el 26 de diciembre\s*Lo que ya pagaste no cambia/);
     await expect.poll(async () => (await leerEstado(page)).gastos.some(g => g.compromisoId)).toBe(false);
     await expect.poll(async () => (await guardado(page)).fijos).toBe(1);
   });
@@ -155,8 +155,8 @@ test.describe('De un lado al otro', () => {
     await page.locator('[data-action="dia-gasto"]:visible, .dia-gasto:visible').first().click();
     await page.getByRole('button', { name: 'Pasar a Fijos' }).click();
     const hoja = page.locator('#modal-dia');
-    await expect(hoja).toContainText('Baja a $0');
-    await expect(hoja).toContainText('En Nequi sigues con $400.000.');
+    await expect(hoja).toContainText(/Día a día baja a\s*\$0/);
+    await expect(hoja).toContainText(/Nequi sigue en\s*\$400\.000/);
     await hoja.getByRole('button', { name: 'Corregir el valor o el nombre' }).click();
     await page.fill('#pasar-monto', '65000');
     await page.locator('[data-action="pasar-corregido"]').click();
@@ -176,7 +176,7 @@ test.describe('De un lado al otro', () => {
     await page.locator('[data-action="fijo-ver"]:visible').first().click();
     await expect(page.locator('#modal-fijo')).toContainText('Todavía no lo he pagado');
     await page.getByRole('button', { name: 'Era solo esta vez' }).click();
-    await expect(aviso(page)).toContainText('Sale de Fijos y queda en Día a día. Tu cuenta no cambia.');
+    await expect(aviso(page)).toContainText('Pasaste el internet a Día a día');
     await expect.poll(() => guardado(page)).toEqual({ saldo: 400_000, fijos: 0, gastos: 1 });
     expect((await leerEstado(page)).gastos[0]).toMatchObject({ categoria: 'Tecnología', nota: 'Internet', compromisoId: null });
     await deshacer(page);

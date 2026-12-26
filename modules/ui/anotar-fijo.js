@@ -290,10 +290,11 @@ export function pieDelPago(a, d) {
   return d.leido && s.estimado && s.fecha && monto > 0 ? [...pie, { texto: 'Guardar el valor y pagar después', accion: 'anotar-pagar-despues', enlace: true }] : pie;
 }
 
-/** Deja en el fijo lo que llegó, sin pagarlo. */
-export function guardarElValor(a, d) {
+/** Deja en el fijo lo que llegó, con su factura y sin pagarlo. @param {() => string|null} factura Guarda la foto y da su id. */
+export function guardarElValor(a, d, factura) {
   const { c, s, monto } = _delPago(a, d);
-  return { id: c.id, deshacer: cambiarFijo(c.id, { monto, valorDe: s.fecha }) };
+  const adjuntoId = factura();
+  return { id: c.id, deshacer: cambiarFijo(c.id, { monto, valorDe: s.fecha, ...(adjuntoId ? { factura: { vence: s.fecha, adjuntoId } } : {}) }) };
 }
 
 /**
@@ -385,7 +386,7 @@ export function siSeGuardaElNuevo(a, d) {
   lineas.push(..._bancoSinAnotar(a));
   if (a.monto > 0 && a.yaPago) lineas.push(..._comoQueda(a.monto, d.cuentas.find(c => c.id === cuentaId), d, a.enMoneda?.estimado));
   if (a.cuotas > 1 && a.monto > 0) lineas.push({ icono: 'check', html: `Son ${a.cuotas} cuotas de ${esc(f(a.monto))}: <b>${esc(f(a.monto * a.cuotas))}</b> en total.` });
-  lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Finko te lo recuerda antes de cada pago.' });
+  lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Lo verás en Inicio unos días antes' });
   return htmlDelValor(a, d) + htmlLineas('Si lo guardas', lineas)
     + (typeof a.yaPago === 'boolean' && !d.cadaMes ? `<label class="ano-casilla"><input type="checkbox" id="anotar-ya-pago"${a.yaPago ? ' checked' : ''} /><span>Ya pagué ${a.cuotas > 1 ? 'la primera cuota' : 'el primero'}</span></label>` : '')
     + (d.nivel === 'principiante' ? '' : enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario' }));
@@ -408,12 +409,14 @@ export function guardarElNuevo(a, d, factura) {
   // Lo pagado ayer es el primero: si no, cubriría el del mes que viene.
   const desde = d.cadaMes ? elQueCubre(a.fecha, a) : a.fechaInicio ?? (a.yaPago && Number(a.fecha.slice(8)) === a.diaPago ? a.fecha : null);
   const { id, deshacer } = crearFijo({
-    nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca,
+    nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca, conSuNombre: a.conSuNombre,
     automatico: Boolean(a.automatico && cuentaId), montoVariable: a.cambia, cuentaId: cuentaId || null, cuotasTotal: a.cuotas > 1 ? a.cuotas : null, fechaInicio: desde, enMoneda: a.enMoneda,
   });
   const c = fijoPorId(id);
   const pago = a.yaPago ? pagarFijo({ id, monto: a.monto, cuentaId, fecha: a.fecha, adjuntoId: factura(), enMoneda: a.enMoneda }) : null;
   const proximo = proximoDespuesDe(c, S.gastos ?? [], '', d.hoyISO);
+  const foto = a.yaPago ? null : factura();
+  if (foto && proximo) cambiarFijo(id, { factura: { vence: situacionDelPago(c, S.gastos ?? [], { hoyISO: d.hoyISO }).fecha ?? proximo, adjuntoId: foto } });
   return {
     id, titulo: `${pago ? 'Agregaste y pagaste' : 'Agregaste'} ${conArticulo(nombreDelFijo(c))}`, detalle: `${pago && proximo ? `Vuelve el ${fechaLarga(proximo, d.hoyISO)}` : cuandoSePaga(c, proximo)}.`,
     deshacer: () => { pago?.deshacer(); deshacer(); },

@@ -16,7 +16,7 @@ import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { eliminar, genId, guardar } from '../infra/crud.js';
-import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
+import { tejaDePago } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { conQueAlcanza, cualesPagos } from '../infra/inicio.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
@@ -108,7 +108,7 @@ export function htmlVideo(servicios, { oculto }) {
   return `
     ${_cabeza('Tus servicios de video')}
     <div class="ini-hoja__cuerpo">
-      <ul class="cons-filas cons-filas--tocar" role="list">${servicios.map(x => `<li><button type="button" data-action="consejo-servicio" data-id="${esc(x.id)}" aria-haspopup="dialog"><span><b>${logoEnElNombre(marcaDePago(x.c, x.nombre))}${esc(x.nombre)}</b><span>${esc(x.cuando)}</span></span><b>${m(x.monto)}</b>${icon('chevron-right')}</button></li>`).join('')}</ul>
+      <ul class="cons-servicios juntas" role="list">${servicios.map(x => `<li><button type="button" data-action="consejo-servicio" data-id="${esc(x.id)}" aria-haspopup="dialog">${tejaDePago(x.c, x.nombre)}<span><b>${esc(x.nombre)}</b><span>${esc(x.cuando)}</span></span><b>${m(x.monto)}</b>${icon('chevron-right')}</button></li>`).join('')}</ul>
       <p class="cons-suma"><span>Suman al mes</span><b>${m(servicios.reduce((s, x) => s + x.alMes, 0))}</b></p>
       <p>Toca uno para pausarlo o borrarlo en Finko. Para que no te lo cobren, cancélalo también en su página.</p>
     </div>`;

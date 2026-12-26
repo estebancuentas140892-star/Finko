@@ -17,7 +17,7 @@
   .fijo-hojita--pagado { background: var(--parte-fuerte); }
   .fijo-hojita--vencido { background: var(--fk-pz-vencido); box-shadow: none; color: var(--fk-pz-sobre); }
   .fijo-hojas--muchas { flex-wrap: wrap; gap: 5px; }
-  .fijo-hojas--muchas .fijo-hojita { flex: 1 1 24px; max-width: 40px; height: 15px; border-radius: 7px 3px; }
+  .fijo-hojas--muchas .fijo-hojita { flex: 1 1 14px; max-width: 40px; height: 15px; border-radius: 7px 3px; }
   .fijo-hojas--muchas .icon { display: none; }
 
   /* ── LOS GRUPOS ───────────────────────────────────────────── */
@@ -27,14 +27,14 @@
   .fijo-nada { margin: 0; padding: 0 10px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
   .fijo-nombre { overflow-wrap: anywhere; }
   .fijo-partes ul { margin: 0; padding: 0; list-style: none; }
-  .fijo-partes :is(button):focus-visible, .fijo-empezar button:focus-visible, .fijo-otro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  .fijo-partes button:focus-visible, .fijo-empezar button:focus-visible, .fijo-otro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
 
   .fijo-grande { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 14px 18px; border-radius: var(--fk-forma-pieza); background: var(--parte); color: var(--fk-text-primary); }
   .fijo-grande__abre { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .fijo-grande__textos { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 88px; font-size: 1rem; line-height: 1.35; }
   /* La letra baja hasta que quepa la palabra más larga (--p): ninguna se parte. */
   .fijo-grande .fijo-nombre { font-size: clamp(1.0625rem, calc((100cqi - 164px) / var(--p, 8) * 1.6), 1.5rem); line-height: 1.3; font-weight: var(--fk-font-bold); }
-  .fijo-grande :is(.fijo-grande__cuando, .fijo-grande__nota) { display: flex; gap: 6px; font-weight: var(--fk-font-medium); }
+  .fijo-grande__nota { display: flex; gap: 6px; font-weight: var(--fk-font-medium); }
   .fijo-grande .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; }
   .fijo-grande__monto { display: flex; flex-direction: column; }
   .fijo-grande__monto b { font-size: min(2.125rem, calc((100cqi - 150px) / var(--n) * 1.72)); }
@@ -71,15 +71,47 @@
   .fijo-renglon .fijo-textos > span, .fijo-renglon__valor > span { color: var(--fk-text-secondary); }
   .fijo-renglon__valor { display: flex; flex: none; flex-direction: column; margin-left: auto; font-size: 0.9375rem; line-height: 1.3; text-align: right; }
   .fijo-renglon__valor b { font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .fijo-suave { flex: none; margin-left: auto; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .fijo-agregar { align-items: center; margin-top: 18px; text-decoration: none; }
   .fijo-comparacion { margin-top: 8px; }
 
-  .fijo-vacio { margin-bottom: 4px; }
   .fijo-pregunta { margin: 0; padding: 4px 10px 8px; font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.3; font-weight: var(--fk-font-bold); }
   .fijo-empezar { display: flex; flex-wrap: wrap; gap: 8px; }
   .fijo-empezar .icon { --fk-icon-size: 21px; --fk-icon-dot: currentColor; }
   .fijo-otro { width: 100%; margin-top: 8px; }
+
+  /* ── LA LISTA DE FIJOS (ADR 312) ──────────────────────────────
+     Lo que sigue o se venció es la tarjeta de Inicio (`gru-cosa`), con el día en
+     un cuadro. Lo demás son renglones en una tarjeta blanca. */
+  .fijo-toca__abre { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .fijo-toca__abre > .fijo-textos { flex: 1 1 0; }
+  .fijo-toca__abre .fijo-nombre { font-size: 1.1875rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  .fijo-toca .fijo-calendario { flex: none; min-width: 74px; min-height: 76px; padding: 4px 8px; border-radius: 35% 13% 13% 35%; background: var(--parte); font-size: 0.875rem; }
+  .fijo-toca .fijo-calendario b { font-size: 2.25rem; }
+  .fijo-toca :is(.fijo-textos > span, .gru-cosa__dato) { color: var(--fk-text-secondary); }
+  .fijo-toca .gru-cosa__dato .icon { --fk-icon-size: 18px; margin-right: 6px; vertical-align: -3px; }
+  .fijo-toca .ini-boton { align-self: stretch; margin-top: 14px; }
+
+  .fijo-partes .fijo-titulo { margin-top: 0; }
+  /* Una lista son casillas juntas, una sola figura. */
+  .fijo-lista { display: flex; flex-direction: column; gap: 4px; }
+  .fijo-lista > .fijo-renglon { flex-wrap: nowrap; gap: 6px; padding: 0 14px; border-radius: var(--figura); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .fijo-lista > .fijo-renglon + .fijo-renglon { border-top: 0; }
+  .fijo-lista .fijo-renglon__abre { gap: 4px 12px; min-height: 68px; padding-block: 10px; }
+  .fijo-lista .fijo-renglon__valor b { font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); }
+  .fijo-lista .fijo-textos > span { color: var(--fk-text-secondary); }
+  .fijo-lista .fijo-nombre { font-size: 1rem; }
+  .fijo-lista .fijo-monto { font-size: 1.0625rem; }
+  .fijo-lista .fijo-dia { min-width: 50px; min-height: 50px; padding: 2px 4px; border-radius: var(--fk-forma-icono); font-size: 1.1875rem; }
+  .fijo-lista .fijo-dia > span { font-size: 0.875rem; font-weight: var(--fk-font-medium); }
+  .fijo-lista .fijo-dia .icon { --fk-icon-size: 17px; }
+  .fijo-lista .fijo-dia--vencida { background: var(--fk-gru-urgente); color: var(--fk-gru-tinta); }
+  .fijo-renglon--vencido .fijo-textos > .fijo-monto + span { color: var(--fk-pz-aviso-rojo); font-weight: var(--fk-font-bold); }
+  /* La casilla se ve de 28 y se toca de 48. */
+  .fijo-marcar { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .fijo-marcar .casilla { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--fk-text-secondary); }
+  .fijo-lista.fijo-pausas > .fijo-renglon { flex-wrap: wrap; border: 2px dashed var(--fk-text-secondary); background: none; box-shadow: none; }
+  .fijo-pausas .fijo-renglon__abre { flex: 1 1 9rem; }
+  .fijo-reactivar { flex: 1 0 auto; max-width: 100%; margin-block: 6px; }
 
   /* ── EL DETALLE ───────────────────────────────────────────── */
   #modal-fijo .mini-hoja { position: fixed; }
@@ -91,7 +123,6 @@
   .fijo-papel__fecha > span { display: inline-flex; align-items: center; gap: 5px; }
   .fijo-papel__fecha .icon { --fk-icon-size: 18px; flex: none; }
   .fijo-papel--vencido .fijo-papel__fecha { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
-  .fijo-papel--pausa .fijo-papel__fecha { background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .fijo-papel__cuerpo { padding: 12px 16px 14px; }
   .fijo-papel__cuerpo p { margin: 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
   .fijo-papel__cuerpo .fijo-papel__nombre { color: var(--fk-text-primary); font-size: 1.1875rem; line-height: 1.35; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
@@ -100,31 +131,51 @@
   .fijo-aparte h3 { margin: 0; padding: 2px 6px 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .fijo-aparte > p { margin: 0; padding: 0 6px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
   .fijo-aparte > p b { color: var(--fk-text-primary); }
-  .fijo-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
-  .fijo-linea .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-text-primary); }
-  .fijo-linea b { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .fijo-meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .fijo-meses li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-size: 0.9375rem; line-height: 1.3; }
-  .fijo-meses li:last-child { background: var(--fk-parte-fijos); box-shadow: none; }
-  .fijo-meses b { font-family: var(--fk-font-display); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
-  .fijo-cuotas { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 6px; }
-  .fijo-cuotas i { box-sizing: border-box; flex: 1 1 16px; max-width: 32px; height: 26px; border-radius: 10px 4px; box-shadow: inset 0 0 0 2px var(--fk-parte-fijos-fuerte); }
-  .fijo-cuotas i[data-lista] { background: var(--fk-parte-fijos-fuerte); }
-  .fijo-anio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding: 0 6px; }
-  .fijo-anio i { display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 9px 4px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-secondary); font-size: 0.875rem; font-style: normal; font-weight: var(--fk-font-bold); }
-  .fijo-anio i[data-toca] { background: var(--fk-parte-fijos-fuerte); box-shadow: none; color: var(--fk-parte-sobre); }
+  /* Las fichas llenan el renglón y van juntas las que quepan. */
+  .dia-recibo[data-parte="fijos"] .ano-ficha { flex: 1 1 auto; }
+  .dia-recibo[data-parte="fijos"] .ano-ficha > .icon:last-child:not(:first-child) { margin-left: auto; }
+  .dia-recibo[data-parte="fijos"] .ano-papel__fecha { margin: -4px 0 0; }
+  .dia-recibo[data-parte="fijos"] .ano-papel__fecha:has(+ :not(.ano-papel__fecha)) { margin-bottom: 4px; }
+  /* En Fijos, lo que va debajo del recibo: cada cosa en su tarjeta blanca. */
+  .fijo-dato { display: flex; flex-direction: column; gap: 7px; padding: 14px 16px 15px; border-radius: 24px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
+  .fijo-dato h3 { margin: 0; font: inherit; font-weight: var(--fk-font-bold); }
+  .fijo-dato p { margin: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.4; }
+  .fijo-dato .fijo-par { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; color: var(--fk-text-primary); font-size: 1rem; }
+  .fijo-par b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .fijo-par--suma { padding-top: 9px; border-top: 1px solid var(--fk-pz-borde); }
+  .fijo-vencio { display: flex; align-items: center; gap: 6px; color: var(--fk-pz-aviso-rojo) !important; font-weight: var(--fk-font-bold); }
+  .fijo-vencio .icon { --fk-icon-size: 18px; flex: none; }
+  .fijo-ultimos { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; gap: 7px 12px; margin: 0; padding: 0; list-style: none; }
+  .fijo-ultimos li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  .fijo-ultimos i { width: var(--v); height: 10px; border-radius: 5px; background: var(--fk-text-secondary); }
+  .fijo-ultimos b { grid-column: 3; font-weight: var(--fk-font-semibold); font-variant-numeric: tabular-nums; text-align: right; }
+  .fijo-ultimos li:last-child { font-weight: var(--fk-font-bold); }
+  .fijo-ultimos li:last-child i { background: var(--fk-sello-fijos); }
+  .fijo-ultimos li:last-child b { font-weight: var(--fk-font-bold); }
+  .fijo-nota { display: flex; gap: 10px; padding: 2px 8px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
+  .fijo-nota > .icon { --fk-icon-size: 20px; flex: none; margin-top: 2px; }
+  .fijo-nota p { margin: 0; padding: 0; }
+  .fijo-nota b { color: var(--fk-text-primary); }
+  .fijo-leer { width: 100%; min-height: 52px; padding-inline: 16px; box-shadow: var(--fk-pz-sombra); }
+
+  .fijo-cuotas { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 2px; }
+  .fijo-cuotas i { box-sizing: border-box; flex: 1 1 14px; height: 15px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--fk-parte-fijos-fuerte); }
+  .fijo-cuotas i:first-child { border-top-left-radius: 9px; border-bottom-left-radius: 9px; }
+  .fijo-cuotas i:last-child { border-top-right-radius: 9px; border-bottom-right-radius: 9px; }
+  .fijo-cuotas i[data-lista] { background: var(--fk-sello-fijos); box-shadow: none; }
+  .fijo-anio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-block: 2px; }
+  .fijo-anio i { display: flex; align-items: center; justify-content: center; min-height: 32px; border-radius: 5px; background: var(--fk-parte-fijos); color: var(--fk-text-primary); font-size: 0.875rem; font-style: normal; font-weight: var(--fk-font-semibold); }
+  .fijo-anio i:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+  .fijo-anio i:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+  .fijo-anio i[data-toca] { background: var(--fk-sello-fijos); color: var(--fk-gru-tinta); font-weight: var(--fk-font-bold); }
   .fijo-pie { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0 12px; }
   .fijo-pie .ini-hoja__enlace { gap: 8px; }
   .fijo-pie .icon { --fk-icon-size: 20px; }
-  .fijo-pie--deshacer { justify-content: flex-start; gap: 0; }
 
   /* ── PASAR A FIJOS (ADR 279) ──────────────────────────────── */
-  .pasar-cambia { display: flex; flex-direction: column; gap: 8px; }
-  .pasar-lados { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-  .pasar-lados p { display: flex; flex: 1 1 7rem; flex-direction: column; justify-content: space-between; gap: 6px; min-width: min-content; margin: 0; padding: 12px 14px; border-radius: var(--fk-forma-ficha); background: var(--parte); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
-  .pasar-lados p > b { display: flex; align-items: center; gap: 8px; }
-  .pasar-lados p span b { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pasar-lados .icon { --fk-icon-size: 20px; flex: none; align-self: center; }
+  /* Cobrado en otra moneda: cuánto fue y a cómo, dentro del papel. */
+  .fijo-cobro { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding-top: 10px; border-top: 1.5px dashed var(--fk-pz-borde); }
+  .fijo-cobro .ano-papel__fila { margin: 0; }
 
   #fijo-hoja-pie:empty { display: none; }
 
@@ -134,6 +185,27 @@
   .fijo-opciones > button[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   .fijo-opciones--dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(44px, 2.6rem), 1fr)); gap: 6px; }
   .fijo-opciones--dias > button { min-width: 0; min-height: 44px; padding: 0; text-align: center; justify-content: center; }
+  /* Las opciones de Fijos forman una sola figura, y ninguna queda sola en su
+     renglón: `data-reparto` dice cuántas van en cada uno. */
+  .fijo-figura { gap: 4px; }
+  /* Si una palabra no cabe en su parte, la toma de las otras de su renglón. */
+  .fijo-figura > button { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 var(--ancho, 21%); min-width: min-content; min-height: 48px; padding: 4px; border-radius: var(--e1, 6px) var(--e2, 6px) var(--e3, 6px) var(--e4, 6px); box-shadow: var(--fk-pz-sombra); white-space: nowrap; }
+  .fijo-figura[data-reparto="2"] > button { white-space: normal; }
+  .fijo-figura > button > span { overflow-wrap: normal; text-align: center; }
+  .fijo-figura .icon { --fk-icon-size: 18px; flex: none; stroke-width: 2.6; }
+  .fijo-figura > :first-child { --e1: 22px; }
+  .fijo-figura > :last-child { --e3: 22px; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="2-3-2"]) > button { --ancho: 45%; }
+  .fijo-figura[data-reparto="2-3-2"] > :nth-child(n + 3):nth-child(-n + 5), .fijo-figura:is([data-reparto="3"], [data-reparto="3-3"]) > button { --ancho: 28%; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="2-3-2"]) > :nth-child(2), .fijo-figura:is([data-reparto="3"], [data-reparto="3-3"]) > :nth-child(3), .fijo-figura:is([data-reparto="4"], [data-reparto="4-4-4"]) > :nth-child(4) { --e2: 22px; }
+  .fijo-figura[data-reparto="2-3-2"] > :nth-child(6), .fijo-figura[data-reparto="3-3"] > :nth-child(4), .fijo-figura[data-reparto="4-4-4"] > :nth-child(9) { --e4: 22px; }
+  .fijo-figura:is([data-reparto="2"], [data-reparto="3"], [data-reparto="4"]) > :first-child { --e4: 22px; }
+  .fijo-figura > button[aria-pressed="true"], .fijo-dias > button[aria-pressed="true"] { font-weight: var(--fk-font-bold); }
+  .fijo-figura > button[aria-pressed="true"] { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); color: var(--fk-text-primary); }
+  /* Siete columnas, como un calendario. En 320 px cada día mide 44. */
+  .fijo-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-inline: -12px; padding-block: 6px; border-radius: 24px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .fijo-dias > button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .fijo-dias > button[aria-pressed="true"] { background: var(--fk-sello-fijos); color: var(--fk-gru-tinta); }
   .fijo-resumen { margin: 0; padding: 0 4px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
   .fijo-comos { display: flex; flex-direction: column; gap: 8px; }
   .fijo-como { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 12px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
@@ -147,15 +219,14 @@
   .fijo-aviso { margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1.125rem; line-height: 1.5; }
   .fijo-barra { display: flex; gap: 4px; height: 16px; padding: 0 6px; }
   .fijo-barra i { flex: 1 1 0; min-width: 8px; border-radius: 8px 3px; background: var(--fk-pz-bien-icono); }
-  .fijo-barra i + i { background: var(--fk-pz-limite-paso); }
-  .con-mini .fijo-leer { min-height: 52px; background: var(--fk-parte-fijos); color: var(--fk-text-primary); }
+  .fijo-barra i + i { box-sizing: border-box; border: 2px dashed var(--fk-pz-bien-icono); background: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .fijo-hojita { transition: background-color 300ms ease-out; }
-    #modal-fijo .fijo-ficha { animation: dia-baja 280ms ease-out; }
+    #modal-fijo .dia-recibo { animation: dia-baja 280ms ease-out; }
     .fijo-llego { animation: fijo-llega 300ms ease-out; }
-    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button) { transition: transform var(--fk-transition-fast); }
-    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button):active { transform: scale(0.97); }
+    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button, .fijo-dias > button) { transition: transform var(--fk-transition-fast); }
+    :is(.fijo-casilla, .fijo-como, .fijo-opciones > button, .fijo-dias > button):active { transform: scale(0.97); }
   }
 }
 @keyframes fijo-llega { from { background-color: transparent; } }

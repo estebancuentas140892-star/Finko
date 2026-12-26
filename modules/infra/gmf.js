@@ -13,7 +13,7 @@
  * transferencias y, desde GMF.1b, los gastos.
  */
 
-import { GMF, UVT, GMF_EXENTO_UVT, GMF_BAJO_MONTO_UVT, BANCOS_BAJO_MONTO, BANCOS_CO } from '../core/constants.js';
+import { GMF, UVT, GMF_EXENTO_UVT, GMF_BAJO_MONTO_UVT, BANCOS_BAJO_MONTO, BANCOS_SIN_GMF, BANCOS_CO } from '../core/constants.js';
 
 /** Tope exento al mes de la cuenta marcada (350 UVT del año vigente). */
 export const TOPE_GMF_MARCADA = GMF_EXENTO_UVT * UVT;
@@ -28,6 +28,8 @@ export const TOPE_GMF_BAJO_MONTO = GMF_BAJO_MONTO_UVT * UVT;
 export const AYUDA_GMF_EXENTA = 'Es la que inscribiste en tu banco, casi siempre la de nómina. Solo puede haber una entre todos tus bancos.';
 
 const _clase = (banco) => BANCOS_CO.find(b => b.id === banco)?.clase ?? 'otro';
+/** El efectivo y PayPal: sacar de ahí no es un movimiento de una cuenta en Colombia. */
+const _sinGMF = (banco) => _clase(banco) === 'efectivo' || BANCOS_SIN_GMF.includes(banco);
 
 /**
  * ¿Es un depósito de bajo monto? Nequi y Daviplata, salvo que la cuenta diga
@@ -46,23 +48,21 @@ export function esBajoMonto(cuenta) {
 /**
  * ¿La cuenta puede ser la marcada exenta? Una de ahorros de un banco, de
  * "Otro" o de una billetera que no es de bajo monto (Nu, Lulo). Ni el
- * efectivo, ni una corriente, ni un depósito de bajo monto.
+ * efectivo, ni PayPal, ni una corriente, ni un depósito de bajo monto.
  * @param {{ banco?: string, tipo?: string, bajoMonto?: boolean } | null | undefined} cuenta
  * @returns {boolean}
  */
 export function puedeSerMarcada(cuenta) {
   if (!cuenta?.banco) return false;
-  const clase = _clase(cuenta.banco);
-  if (clase === 'efectivo') return false;
-  if (esBajoMonto(cuenta)) return false;
-  if (clase === 'billetera') return true;
+  if (_sinGMF(cuenta.banco) || esBajoMonto(cuenta)) return false;
+  if (_clase(cuenta.banco) === 'billetera') return true;
   return cuenta.tipo !== 'Corriente';
 }
 
 /**
  * Cómo paga el 4x1000 una cuenta.
  *
- * - `no-aplica`: el efectivo (no hay movimiento financiero).
+ * - `no-aplica`: el efectivo (no hay movimiento financiero) y PayPal.
  * - `exenta`: la marcada (tope 350 UVT al mes) o un depósito de bajo monto
  *   (65 UVT); sobre lo que pase del tope, paga.
  * - `sujeta`: paga en cada retiro (una corriente, o una de ahorros que no es
@@ -74,7 +74,7 @@ export function puedeSerMarcada(cuenta) {
  * @returns {{ tipo: 'no-aplica'|'exenta'|'sujeta'|'sin-definir', tope: number }}
  */
 export function regimenGMF(cuenta) {
-  if (!cuenta?.banco || _clase(cuenta.banco) === 'efectivo') return { tipo: 'no-aplica', tope: 0 };
+  if (!cuenta?.banco || _sinGMF(cuenta.banco)) return { tipo: 'no-aplica', tope: 0 };
   if (esBajoMonto(cuenta)) return { tipo: 'exenta', tope: TOPE_GMF_BAJO_MONTO };
   if (cuenta.tipo === 'Corriente' && _clase(cuenta.banco) !== 'billetera') return { tipo: 'sujeta', tope: 0 };
   if (cuenta.exenta4x1000 === true) return { tipo: 'exenta', tope: TOPE_GMF_MARCADA };

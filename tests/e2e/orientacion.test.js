@@ -441,7 +441,7 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
   test('en el formulario del fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#fijos');
-    await expect(page.locator('.fijo-vacio')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-compromisos .dia-vacio').first()).toBeVisible({ timeout: 10_000 });
     await despejar(page);
 
     await disparar(page, 'nuevo-gasto-fijo');
@@ -753,11 +753,11 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
       if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
       else expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
       await page.goto('/#fijos');
-      const chip = page.locator('#sec-compromisos .fijo-empezar .ficha-parte').first();
-      await expect(chip).toBeVisible({ timeout: 10_000 });
-      const caja = await chip.boundingBox();
-      // Con la letra más grande en la pantalla más chica, se ve la pregunta.
-      if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
+      const boton = page.locator('#sec-compromisos .dia-vacio__boton').first();
+      await expect(boton).toBeVisible({ timeout: 10_000 });
+      const caja = await boton.boundingBox();
+      // Con la letra más grande en la pantalla más chica, se ve la frase.
+      if (pct === 130 && ancho === 320) await expect(page.locator('#sec-compromisos .dia-vacio').first()).toBeInViewport({ ratio: 1 });
       else expect(caja.y + caja.height).toBeLessThanOrEqual(barra);
     });
   }

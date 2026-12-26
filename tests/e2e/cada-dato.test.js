@@ -213,7 +213,8 @@ test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
     const fila = (id) => page.locator(`#lista-gastos .dia-gasto[data-id="${id}"]`);
     const alto = (id) => fila(id).evaluate(e => e.getBoundingClientRect().height);
     expect(await alto('g1')).toBeGreaterThanOrEqual(44);
-    expect(await alto('g1')).toBeLessThanOrEqual(66);
+    // Una casilla, como las de Fijos (ADR 312): 68, no más.
+    expect(await alto('g1')).toBeLessThanOrEqual(68);
     expect(await alto('g5')).toBeLessThanOrEqual(104);
   });
 

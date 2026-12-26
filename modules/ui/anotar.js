@@ -65,6 +65,7 @@ import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
 import { FORMAS, SECCIONES, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa } from './anotar-seccion.js';
+import { acomodarCuadricula } from './cuadricula.js';
 import { abrirMano, borradorDeMano, olvidarBorrador, registrarMano } from './mano.js';
 import { deLaAnotacion, lineasDeComoQueda, resumen } from './mano-datos.js';
 import { sugeridoEn } from './mano-tipos.js';
@@ -261,7 +262,12 @@ function _pantalla() {
 function _pantallaDe(a, d) {
   if (a.tipo === 'gasto') return _pantallaDelGasto(a, d);
   if (a.tipo === 'ingreso') return _pantallaDelIngreso(a, d);
-  if (a.tipo === 'pago-fijo') return { ...(_e.leido ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, _esPdf(_e.adjunto?.archivo)) } : {}), ...(_reparto(a) ? pantallaDelReparto(_e.reparto, a, d) : fijo.pantallaDelPago(a, d)) };
+  if (a.tipo === 'pago-fijo') {
+    const esPdf = _esPdf(_e.adjunto?.archivo);
+    const r = _reparto(a);
+    // La factura con varios servicios ya es la tarjeta de arriba.
+    return { ...(_e.leido && !r?.deFactura ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, esPdf) } : {}), ...(r ? pantallaDelReparto(r, a, { ...d, esPdf }) : fijo.pantallaDelPago(a, d)) };
+  }
   return a.tipo === 'fijos' ? fijo.pantallaDelNuevo(a, { ...d, pregunta: _preguntaCadaMes(a) }) : _pantallaDeOtro(a);
 }
 
@@ -1026,6 +1032,7 @@ function _abrirHoja(nombre, origen = null, contenido = HOJAS[nombre]()) {
   const mini = _mini();
   mini.dataset.hoja = nombre;
   abrirMiniHoja(mini, { origen });
+  if (nombre === 'bancos') acomodarCuadricula(mini);
   if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _actual().fecha, alElegir: iso => _poner('fecha', iso) });
   if (nombre === 'archivo') listarAdjuntos().then(({ length }) => { const b = _el('anotar-documentos'); if (b && length) b.hidden = false; }).catch(() => {});
 }
@@ -1166,9 +1173,9 @@ function _guardarPago(a) {
 
 /** La factura llegó, pero se paga después: queda el valor. */
 function _pagarDespues() {
-  const r = fijo.guardarElValor(_actual(), _contexto());
+  const r = fijo.guardarElValor(_actual(), _contexto(), _guardarFactura);
   cerrarModal(_overlay());
-  mostrarToast({ titulo: `Guardaste el valor de ${conArticulo(nombreDelFijo(fijoPorId(r.id)))}`, detalle: 'Cuando lo pagues, márcalo con un toque.', accion: { texto: 'Deshacer', alTocar: r.deshacer } });
+  mostrarToast({ titulo: `Guardaste el valor de ${conArticulo(nombreDelFijo(fijoPorId(r.id)))}`, detalle: 'Queda en Fijos, sin pagar', accion: { texto: 'Deshacer', alTocar: r.deshacer } });
 }
 
 function _guardarFijo(a) {
