@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 ---
 
@@ -17,13 +17,13 @@
    gh api 'repos/estebancuentas140892-star/Finko/pulls?state=open' --jq '.[] | "\(.number) \(.head.ref) \(.title)"'
    ```
 2. **Si la otra cuenta ya tiene ese frente, no se hace.** Se le dice al usuario quién lo tiene y en qué va.
-3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso: la otra cuenta lo ve de inmediato, sin esperar a que se una. El bloque dice siempre lo mismo:
+3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso. El bloque dice:
    - **Rama,** PR, cuenta y última subida, con hora. **Qué es,** en una línea.
    - **Ya funciona:** lo que está subido y probado.
    - **Siguiente paso:** uno, exacto, con archivo y función.
    - **Sin probar** y **decisión que se espera,** si hay.
 4. **Número de ADR:** el siguiente libre entre `main`, este archivo y los títulos de los PR abiertos. Se anota en el bloque y en el título del PR.
-5. **Versión del SW:** se toma al unir, no al empezar. Es la siguiente a la que tenga `main` en ese momento.
+5. **Versión del SW:** se toma al unir: la siguiente a la de `main`.
 
 ### Al pedirle algo a Claude Design
 
@@ -32,11 +32,12 @@
 3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si la otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia el nombre ahí.
 4. Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
+6. **"Cambios"** es la nota del usuario en cada página: se lee, no se borra y va en todo pedido ([cómo](relevo/cambios-en-el-lienzo.md)).
 
 ### Al terminar o hacer una pausa
 
 - **Terminado:** se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
-- **A medias:** se sube todo a la rama y el bloque queda al día. Lo que no está en GitHub no existe para la otra cuenta. Cómo guardar un avance y cómo seguir el de la otra: [METODO](METODO.md), sección 8.
+- **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y cómo seguir el de la otra: [METODO](METODO.md), sección 8.
 - **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
 
 ### Qué no va acá
