@@ -17,7 +17,7 @@ un artefacto derivado. El script:
      (decision humana, README 6b) ni una <image> incrustada (se rechaza
      con ErrorRecurso explicito, nunca se borra en silencio).
   1. Recorre iconos/{secciones,simbolos,utilitarios} (prefijo i-),
-     iconos/categorias (prefijo c-), logos/** en cualquier subcarpeta
+     iconos/categorias (prefijo c-), iconos/propios (prefijo p-, ADR 319), logos/** en cualquier subcarpeta
      (prefijo b-), decoracion/ (prefijo d-, formas organicas del ADR
      033 D3: viewBox propio, sin roles centinela, fill="currentColor")
      e ilustraciones/ (prefijo il-, DV.2d/ADR 033 D3: viewBox propio
@@ -60,7 +60,7 @@ MARCADOR_INICIO = (
 )
 MARCADOR_FIN = '<!-- FIN bloque generado por scripts/sync-sprite.py -->'
 
-# Carpetas de iconos/ (prefijo i- salvo categorias, que usa c-). Cualquier
+# Carpetas de iconos/ (prefijo i- salvo categorias, que usa c-, y propios, p-). Cualquier
 # subcarpeta de logos/ usa b- sin importar el nombre (organizacion humana,
 # README seccion 2).
 CARPETAS_ICONOS = {
@@ -68,6 +68,7 @@ CARPETAS_ICONOS = {
     'simbolos': 'i-',
     'utilitarios': 'i-',
     'categorias': 'c-',
+    'propios': 'p-',
 }
 
 # Un recurso puede cambiar de nombre de archivo sin perder su lugar en el

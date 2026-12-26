@@ -427,6 +427,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  * @property {boolean} [soloParte]       GAS.8g (ADR 182 D7): con `subcategorias`, el
  *                                      límite es solo de esas partes y lo demás de la
  *                                      categoría no cuenta. Ausente: lo del ADR 164.
+ * @property {string[]} [tambien]        ADR 319 D4: solo en el de "Carro o moto", las
+ *                                      categorías nuevas que sigue contando.
  * @property {{ hasta: string, monto: number }[]} [montosAntes] ADR 290: lo que valía
  *                                      antes de cambiarlo, hasta qué mes (`YYYY-MM`): así un
  *                                      mes pasado se mira con el límite que tenía entonces.

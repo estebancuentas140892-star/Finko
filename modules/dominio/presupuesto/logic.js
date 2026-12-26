@@ -9,7 +9,7 @@
  * Sin DOM. Sin S directo. Testeable en Node/Vitest.
  */
 
-import { CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, GRUPOS_FINANCIEROS, CATEGORIAS_AGENDA_NO_ESENCIALES, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
+import { CARRO_O_MOTO, CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, GRUPOS_FINANCIEROS, CATEGORIAS_AGENDA_NO_ESENCIALES, SUBCATEGORIAS_GASTO, VEHICULOS } from '../../core/constants.js';
 import { hijosDeCategoria } from '../../infra/taxonomia.js';
 import { gastosMes, esDelDiaADia } from '../gastos/logic.js';
 import { gastosQueSalenDelIngreso } from '../../infra/naturaleza.js';
@@ -95,9 +95,38 @@ function _gastosDeLimites(gastos, anio, mes) {
  * @returns {number} Total en COP.
  */
 export function calcularGastadoCategoria(gastos, categoria, anio, mes) {
-  return _gastosDeLimites(gastos, anio, mes)
-    .filter(g => (g.categoria ?? 'Otros') === categoria)
-    .reduce((acc, g) => acc + (g.monto ?? 0), 0);
+  return _gastadoQueCubre({ categoria }, gastos, anio, mes);
+}
+
+/**
+ * ¿Este límite cuenta los gastos de esa categoría? La suya y, en el de "Carro
+ * o moto", las que todavía no tienen el suyo (`tambien`, ADR 319 D4).
+ * @param {import('../../core/state.js').Presupuesto} presupuesto
+ * @param {string} [categoria]
+ */
+export const cubreLaCategoria = (presupuesto, categoria = 'Otros') =>
+  presupuesto?.categoria === categoria || Boolean(presupuesto?.tambien?.includes(categoria));
+
+const _gastadoQueCubre = (presupuesto, gastos, anio, mes) => _gastosDeLimites(gastos, anio, mes)
+  .filter(g => cubreLaCategoria(presupuesto, g.categoria ?? 'Otros'))
+  .reduce((acc, g) => acc + (g.monto ?? 0), 0);
+
+/**
+ * El límite de "Carro o moto" deja de contar Moto o Carro cuando esa categoría
+ * ya tiene el suyo, y la vuelve a contar si se quita (ADR 319 D4).
+ * @param {import('../../core/state.js').Presupuesto[]} presupuestos Se corrige en su lugar.
+ * @returns {boolean} si cambió algo.
+ */
+export function separarLimiteDeVehiculo(presupuestos) {
+  const activos = presupuestosActivos(presupuestos);
+  const tambien = VEHICULOS.filter(v => !activos.some(p => p.categoria === v));
+  let cambio = false;
+  for (const p of activos.filter(x => x.categoria === CARRO_O_MOTO)) {
+    if (p.tambien?.join() === tambien.join()) continue;
+    p.tambien = tambien;
+    cambio = true;
+  }
+  return cambio;
 }
 
 /**
@@ -125,7 +154,7 @@ export function calcularProgreso(presupuesto, gastos, anio, mes) {
   // GAS.8g (ADR 182 D7): el límite de una parte solo cuenta lo de esa parte.
   const gastado  = esLimiteDeUnaParte(presupuesto)
     ? gastadoDeLaParte(presupuesto, gastos, anio, mes)
-    : calcularGastadoCategoria(gastos, presupuesto?.categoria, anio, mes);
+    : _gastadoQueCubre(presupuesto, gastos, anio, mes);
   const restante = asignado - gastado;
 
   // Porcentaje: si no hay asignado, devolvemos 0 para no dividir por cero.
@@ -660,6 +689,8 @@ export function extraordinarioDelMes(ingresosPuntuales, anio, mes) {
     .reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
 }
 
+const _categoriasCubiertas = presupuestos => new Set(presupuestosActivos(presupuestos).flatMap(p => [p.categoria, ...(p.tambien ?? [])]));
+
 /**
  * Categorías que tienen gastos en el mes actual pero no tienen envelope creado.
  * Útil para mostrar al usuario qué presupuestos le faltan.
@@ -671,9 +702,7 @@ export function extraordinarioDelMes(ingresosPuntuales, anio, mes) {
  * @returns {Array<{ categoria: string, gastado: number }>}
  */
 export function categoriasSinPresupuesto(presupuestos, gastos, anio, mes) {
-  const conPresupuesto = new Set(
-    presupuestosActivos(presupuestos).map(p => p.categoria),
-  );
+  const conPresupuesto = _categoriasCubiertas(presupuestos);
 
   const gastosDelMes = _gastosDeLimites(gastos, anio, mes);
   const porCategoria = gastosDelMes.reduce((acc, g) => {
@@ -701,7 +730,7 @@ export function categoriasSinPresupuesto(presupuestos, gastos, anio, mes) {
  * @returns {Array<{categoria:string, gastado:number, cantidad:number}>}
  */
 export function sinLimiteDelMes(presupuestos, gastos, anio, mes) {
-  const conPresupuesto = new Set(presupuestosActivos(presupuestos).map(p => p.categoria));
+  const conPresupuesto = _categoriasCubiertas(presupuestos);
   const por = new Map();
   for (const g of _gastosDeLimites(gastos, anio, mes)) {
     const cat = g.categoria ?? 'Otros';
@@ -769,7 +798,7 @@ export function sugerenciaDeLimiteAlRegistrar({
     || (personalizadas ?? []).some(c => c?.nombre === categoria);
   if (!admite) return null;
   if (typeof hoyISO === 'string' && ultimoDia === hoyISO.slice(0, 10)) return null;
-  if (presupuestosActivos(presupuestos).some(p => p.categoria === categoria)) return null;
+  if (_categoriasCubiertas(presupuestos).has(categoria)) return null;
 
   const mes = gasto.fecha.slice(0, 7);
   const clave = `${mes}:${categoria}`;
@@ -1029,7 +1058,7 @@ export function gastadoDeLaParte(presupuesto, gastos, anio, mes) {
   const ids = new Set(Object.entries(presupuesto?.subcategorias ?? {})
     .filter(([, n]) => Number(n) > 0).map(([id]) => id));
   return _gastosDeLimites(gastos, anio, mes)
-    .filter(g => (g.categoria ?? 'Otros') === presupuesto.categoria && ids.has(g.subcategoriaId))
+    .filter(g => cubreLaCategoria(presupuesto, g.categoria ?? 'Otros') && ids.has(g.subcategoriaId))
     .reduce((acc, g) => acc + (g.monto ?? 0), 0);
 }
 
@@ -1069,7 +1098,7 @@ export function gastoPorSubcategoria(gastos, categoria, anio, mes) {
  */
 export function calcularProgresoSubcategorias(presupuesto, gastos, anio, mes) {
   if (!esLimitePorSubcategoria(presupuesto)) return { subs: [], sinLimite: 0 };
-  const delMes = _gastosDeLimites(gastos, anio, mes).filter(g => (g.categoria ?? 'Otros') === presupuesto.categoria);
+  const delMes = _gastosDeLimites(gastos, anio, mes).filter(g => cubreLaCategoria(presupuesto, g.categoria ?? 'Otros'));
   const topes = presupuesto.subcategorias;
   const subs = hijosDeCategoria(SUBCATEGORIAS_GASTO, presupuesto.categoria)
     .filter(h => Number(topes[h.id]) > 0)

@@ -13,7 +13,7 @@
  * único que se pregunta.
  */
 
-import { BANCOS_CO, TARJETA_PREFIJO } from '../../core/constants.js';
+import { BANCOS_CO, CARRO_O_MOTO, TARJETA_PREFIJO } from '../../core/constants.js';
 import { bancoClase } from '../../infra/bancos.js';
 import { nombreDelServicio } from '../../infra/marcas.js';
 import { seMiraOSeOye } from '../../infra/suele-ser-fijo.js';
@@ -539,14 +539,16 @@ function _enPesos(texto, d) {
   const conCual = posiblesTarjetas.length > 1 && !deDonde
     && (!cuentaId || interp.cuotas > 1 || /\bcredito\b/.test(normal(texto)) || posiblesTarjetas.some(t => cuentaDicha(t.descripcion ?? '', cuentas) === cuentaId));
   // La que la persona le puso la última vez gana sobre la de la palabra.
-  const categoria = d.categoriaDeSiempre?.(nombre) ?? d.categoriaDeSiempre?.(dicho) ?? interp.categoria ?? (seMiraOSeOye(nombre) ? 'Entretenimiento' : null);
+  // "Gasolina" va a la que la persona usa, Moto o Carro (ADR 319 D3).
+  const deCual = (interp.categoria === CARRO_O_MOTO && d.vehiculo) || interp.categoria;
+  const categoria = d.categoriaDeSiempre?.(nombre) ?? d.categoriaDeSiempre?.(dicho) ?? deCual ?? (seMiraOSeOye(nombre) ? 'Entretenimiento' : null);
   return {
     ...base,
     tipo: 'gasto',
     nombre: nombre ?? interp.nota ?? '',
     categoria,
-    subcategoriaId: categoria === interp.categoria ? interp.subcategoriaId ?? null : null,
-    caracter: (categoria === interp.categoria ? interp.caracter : null) ?? detalleDelDictado('', categoria ?? 'Otros').caracter,
+    subcategoriaId: categoria === deCual ? interp.subcategoriaId ?? null : null,
+    caracter: (categoria === deCual ? interp.caracter : null) ?? detalleDelDictado('', categoria ?? 'Otros').caracter,
     cuentaId: tarjeta ? TARJETA_PREFIJO + tarjeta.id : conCual ? null : cuentaId ?? d.cuentaDeSiempre?.(categoria) ?? null,
     cuentaDicha: Boolean(tarjeta || (cuentaId && !conCual)),
     ...(conCual ? { conCual } : {}),

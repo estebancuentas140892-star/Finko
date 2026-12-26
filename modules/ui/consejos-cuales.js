@@ -191,7 +191,7 @@ function _deLimite({ oculto, hoyISO, va, avisos }) {
 
 /** Lo pequeño que se repite, por categoría: es como se pone un límite. */
 function _dePequenos({ state, oculto, hoyISO, va }) {
-  const conLimite = new Set(presupuestosActivos(state.presupuestos).map(p => p.categoria));
+  const conLimite = new Set(presupuestosActivos(state.presupuestos).flatMap(p => [p.categoria, ...(p.tambien ?? [])]));
   const aprendidos = aprendidosDe(state.config);
   const cuales = gastosHormiga(va.mios.filter(g => diasEntre(g.fecha.slice(0, 10), hoyISO) < 62), { tope: topeHormiga(state.config) });
   const grupos = new Map();

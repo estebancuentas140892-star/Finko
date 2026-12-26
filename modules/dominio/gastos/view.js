@@ -7,13 +7,13 @@ import { S } from '../../core/state.js';
 import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
 import { ve } from '../../infra/nivel.js';
 import { marcaDeGasto, marcaPorNombre } from '../../infra/fila-pago.js';
-import { icon, tejaCategoria } from '../../infra/icons.js';
+import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria, hijoPorId } from '../../infra/taxonomia.js';
 import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
-import { presupuestosActivos } from '../presupuesto/logic.js';
+import { cubreLaCategoria, presupuestosActivos } from '../presupuesto/logic.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
@@ -302,7 +302,7 @@ function _conSigno(txt) {
  * @param {boolean} oculto
  */
 function _lecturaFiltro(n, categoria, oculto) {
-  const tope = presupuestosActivos(S.presupuestos).find(p => p.categoria === categoria);
+  const tope = presupuestosActivos(S.presupuestos).find(p => cubreLaCategoria(p, categoria));
   const cuantos = n === 1 ? '1 gasto' : `${n} gastos`;
   const limite = tope ? ` · tu límite es ${oculto ? SALDO_MASCARA : f(Number(tope.montoMensual) || 0)}` : '';
   return `<p class="hero-gastos__lectura">${cuantos}${limite}</p>`;
@@ -892,7 +892,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
   const chipCat = (valor, etiqueta, simbolo, checked = false, archivada = false) => `
         <label class="chip-cat"${archivada ? ' data-archivada' : ''}>
           <input type="radio" name="categoria" class="chip-cat__radio" value="${_esc(valor)}"${checked ? ' checked' : ''} />
-          <svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg>
+          ${iconoCategoria(_esc(simbolo))}
           <span class="chip-cat__label">${_esc(etiqueta)}</span>
         </label>`;
   const chipsCategoria = categoriaFija

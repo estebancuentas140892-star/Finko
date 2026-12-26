@@ -72,7 +72,7 @@ function _parteDicha(texto) {
 /** "No más de 80 mil en domicilios": el límite es solo de esa parte. */
 function _limiteDeUnaParte(a, texto) {
   const suya = a.tipo === 'presupuesto' && !a.categoria ? _parteDicha(texto) : null;
-  return suya ? { ...a, nombre: suya.nombre, categoria: suya.categorias[0], subcategoriaId: suya.id, soloParte: true } : a;
+  return suya ? { ...a, nombre: suya.nombre, categoria: suya.categorias.at(-1), subcategoriaId: suya.id, soloParte: true } : a;
 }
 
 /** "El recibo de la luz" no dice que se pagó. */

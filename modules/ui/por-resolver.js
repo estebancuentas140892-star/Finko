@@ -13,7 +13,7 @@
  * de abrir un grupo o dejar algo para después.
  */
 
-import { DIA_DEL_IPC, iconoDeCategoriaGasto } from '../core/constants.js';
+import { CARRO_O_MOTO, DIA_DEL_IPC, iconoDeCategoriaGasto, VEHICULOS } from '../core/constants.js';
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
@@ -28,6 +28,7 @@ import { pagosSinDia } from '../infra/inicio.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { tasaSabida } from '../infra/interes-deuda.js';
 import { esc, f, hoy } from '../infra/utils.js';
+import { pasarElVehiculo, vehiculoPorDecir } from '../infra/vehiculo.js';
 import { situacionDelFijo } from '../infra/vencimientos.js';
 import { cambiarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { deQuien } from '../dominio/compromisos/deudas-textos.js';
@@ -267,6 +268,20 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
     });
   }
 
+  // ADR 319 D4: lo anotado antes de separar Moto y Carro, o dicho sin decir cuál.
+  const vehiculo = vehiculoPorDecir(state);
+  if (vehiculo) {
+    consejos.push({
+      clave: 'vehiculo', tono: '', parte: vehiculo.cuantos ? 'gast' : 'presupuesto', dibujo: iconoCategoria(iconoDeCategoriaGasto(CARRO_O_MOTO)), iguales: true,
+      que: 'Moto y Carro ya van aparte.', pasa: vehiculo.cuantos ? `¿De qué ${vehiculo.cuantos === 1 ? 'es este gasto' : `son estos ${vehiculo.cuantos} gastos`}?` : '¿De qué es tu límite?',
+      sub: 'Lo que ya anotaste no se pierde', monto: vehiculo.total,
+      botones: [
+        { texto: 'De los dos', accion: 'vehiculo-los-dos', salta: true },
+        ...VEHICULOS.map(v => ({ texto: v, largo: `Son de ${v}`, accion: 'vehiculo-es', datos: { es: v }, hace: 'listo' })),
+      ],
+    });
+  }
+
   for (const p of completar) {
     if (p.tipo === 'gastos-sin-nombre') {
       const n = p.gastos.length;
@@ -391,6 +406,25 @@ function _subirLimite(id) {
   mostrarToast({
     titulo: `${monto > antes.montoMensual ? 'Subiste' : 'Cambiaste'} el límite de ${p.categoria}`, detalle: oculto ? '' : `Ahora es ${f(monto)} al mes.`,
     accion: { texto: 'Deshacer', alTocar: () => { Object.assign(p, antes); _cambio('presupuestos'); } },
+  });
+}
+
+function _vehiculoEs(a) {
+  const { registros, deshacer } = pasarElVehiculo(S, a);
+  const listo = () => ['gastos', 'presupuestos', 'config'].forEach(_cambio);
+  listo();
+  mostrarToast({
+    titulo: registros ? `Pasaste ${registros} ${registros === 1 ? 'gasto' : 'gastos'} a ${a}` : `Tu límite quedó en ${a}`,
+    accion: { texto: 'Deshacer', alTocar: () => { deshacer(); listo(); } },
+  });
+}
+
+function _vehiculoDeLosDos() {
+  S.config.vehiculoDeLosDos = true;
+  _cambio('config');
+  mostrarToast({
+    titulo: 'Lo de antes queda como está', detalle: 'Lo nuevo va en Moto o en Carro',
+    accion: { texto: 'Deshacer', alTocar: () => { delete S.config.vehiculoDeLosDos; _cambio('config'); } },
   });
 }
 
@@ -560,6 +594,8 @@ export function initPorResolver(deAhora, repintar) {
   registrarAccion('resolver-todos', (el) => { const { grupos, ...op } = _deAhora(); _mostrar(htmlTodos(grupos.find(g => g.id === el.dataset.grupo), op), el.dataset.grupo); });
   registrarAccion('grupo-abrir', el => _abrirGrupo(el.dataset.grupo));
   registrarAccion('cosa-dejar', el => _dejarParaDespues(el.dataset.clave));
+  registrarAccion('vehiculo-es', el => _vehiculoEs(el.dataset.es));
+  registrarAccion('vehiculo-los-dos', _vehiculoDeLosDos);
   registrarAccion('resolver-limite', el => _abrirLimite(el.dataset.id));
   registrarAccion('resolver-subir', el => _subirLimite(el.dataset.id));
   registrarAccion('resolver-gastos', (el) => { cerrarModal(_hoja()); accionRegistrada('dia-categoria')?.(el); });

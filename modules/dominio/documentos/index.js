@@ -37,6 +37,7 @@ import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { TARJETA_PREFIJO } from '../../core/constants.js';
 import { marcaDePago } from '../../infra/fila-pago.js';
+import { elVehiculo } from '../../infra/vehiculo.js';
 import { genId, guardar, eliminar } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { escuchar, hayVoz } from '../../ui/voz.js';
@@ -265,7 +266,7 @@ async function _guardarDato(form) {
       }
     }
   } else {
-    _ultimo.propuesta = logica.propuestaDeGasto(nuevo, hoy());
+    _ultimo.propuesta = _delQueUsa(logica.propuestaDeGasto(nuevo, hoy()));
   }
   announce('Listo, cambiaste el dato.');
   _cerrarEdicion(campo);
@@ -416,6 +417,12 @@ async function _pegarCopiado() {
   }
 }
 
+/** Una estación de gasolina: Moto o Carro, la que la persona usa (ADR 319 D3). */
+function _delQueUsa(propuesta) {
+  if (propuesta) propuesta.categoria = elVehiculo(propuesta.categoria, S.gastos);
+  return propuesta;
+}
+
 /**
  * Lo que dice el mensaje de un banco o una empresa (ADR 231): el gasto o el
  * ingreso que propone, con su cuenta, y si ese gasto ya está anotado.
@@ -427,6 +434,7 @@ export async function leerMensaje(texto) {
   const entra = interpretacion.sentido === 'entra';
   const propuesta = entra ? null : logica.propuestaDeGasto(interpretacion, hoy());
   if (propuesta && !propuesta.categoria) propuesta.categoria = mensajes.categoriaDelComercio(propuesta.nota, S.gastos);
+  _delQueUsa(propuesta);
   const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
   // El banco que escribe dice de qué cuenta salió (o a cuál entró) el dinero.
   const cuentaId = mensajes.cuentaDelMensaje(interpretacion, S.cuentas);
@@ -534,7 +542,7 @@ export async function leerArchivo(archivo, { senal, alProgreso } = {}) {
     }
   }
   const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
-  const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
+  const propuesta = _delQueUsa(logica.propuestaDeGasto(interpretacion, hoy()));
   // DIC.3 (ADR 243 D4): lo leído también puede ser un gasto fijo nuevo.
   const nuevoFijo = apartado.fijoDelDocumento(interpretacion, propuesta, lectura.texto);
   // La cuenta de una empresa que ya tiene su gasto fijo ("la de Claro"): es su pago.
@@ -1031,7 +1039,7 @@ async function _leerDictado(texto) {
     });
     // DIC.3 (ADR 243): Finko decide el apartado; la persona puede elegir
     // otro, así que el gasto y el ingreso quedan listos los dos.
-    const propuesta = dictado.propuestaDelDictado({ ...interpretacion, sentido: 'sale' }, hoy());
+    const propuesta = _delQueUsa(dictado.propuestaDelDictado({ ...interpretacion, sentido: 'sale' }, hoy()));
     // ADR 244: "a 12 cuotas con la Visa" llega al gasto pagado con esa tarjeta.
     const posibles = propuesta ? dictado.tarjetasDelDictado(interpretacion, limpio, tarjetasConCupo()) : [];
     const tarjeta = posibles.length === 1 ? posibles[0] : null;

@@ -9,7 +9,7 @@
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
 import { historicoCategoria } from '../../infra/sugerencias-categoria.js';
 import { esDelDiaADia, gastosMes } from '../gastos/logic.js';
-import { UMBRAL_ALERTA, calcularProgreso, esLimiteDeUnaParte, esLimitePorSubcategoria, presupuestosActivos, sinLimiteDelMes } from './logic.js';
+import { UMBRAL_ALERTA, calcularProgreso, cubreLaCategoria, esLimiteDeUnaParte, esLimitePorSubcategoria, presupuestosActivos, sinLimiteDelMes } from './logic.js';
 
 /** Con qué se empieza si la persona todavía no ha gastado. */
 export const PARA_EMPEZAR = Object.freeze({ categoria: 'Restaurantes', monto: 100_000 });
@@ -127,7 +127,7 @@ export function sinLimite({ presupuestos = [], gastos = [], personalizadas = [],
 export function gastosDelLimite(p, { gastos = [], anio, mes }) {
   const parte = esLimiteDeUnaParte(p);
   return gastosMes(gastos, anio, mes + 1)
-    .filter(g => esDelDiaADia(g) && _categoria(g) === p.categoria && (!parte || _n(p.subcategorias[g.subcategoriaId]) > 0))
+    .filter(g => esDelDiaADia(g) && cubreLaCategoria(p, _categoria(g)) && (!parte || _n(p.subcategorias[g.subcategoriaId]) > 0))
     .sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 

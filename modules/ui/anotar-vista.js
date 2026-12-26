@@ -3,7 +3,7 @@
  * `ui/anotar.js` les da los datos y ellas devuelven texto escapado.
  */
 
-import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
+import { BANCOS_CO, CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
@@ -15,6 +15,7 @@ import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
+import { primeroLosVehiculos } from '../infra/vehiculo.js';
 import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
@@ -197,7 +198,7 @@ export function htmlFichaDeLaCuenta(a, { cuentas, tarjetas, accion }) {
 
 export const htmlFichaDeLaFecha = (a, { hoyISO, accion }) => htmlFicha('fecha', `${icon('agenda')}<span>${esc(diaCorto(a.fecha, hoyISO))}</span>`, { accion });
 
-export const htmlFichaDeLaCategoria = (a, { personalizadas, accion }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${esc(a.categoria ?? '¿En qué fue?')}</span>`, { accion });
+export const htmlFichaDeLaCategoria = (a, { personalizadas, accion }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${a.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : esc(a.categoria ?? '¿En qué fue?')}</span>`, { accion });
 
 /** Las fichas de un gasto o de un ingreso. */
 function _fichas(a, d) {
@@ -440,7 +441,7 @@ export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'an
   ${calendario}`;
 
 export const htmlHojaCategoria = ({ categorias, elegida, accion = 'anotar-poner' }) => `
-  <div class="ano-categorias juntas-en-dos">${categorias.map(c => `
+  <div class="ano-categorias juntas-en-dos">${primeroLosVehiculos(categorias, elegida).map(c => `
     <button type="button" class="ano-categoria" data-action="${accion}" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === elegida}">${iconoCategoria(c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}
   </div>`;
 

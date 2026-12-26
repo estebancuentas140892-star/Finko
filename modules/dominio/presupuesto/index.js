@@ -20,7 +20,7 @@ import { renderSmart, registrarRender, programarRender } from '../../infra/rende
 import { announce }                  from '../../infra/a11y.js';
 import { mostrarErroresForm }        from '../../infra/form-errors.js';
 import { confirmar }                 from '../../ui/confirm.js';
-import { validarPresupuesto, normalizarPresupuesto, validarHormiga, progresoHormiga } from './logic.js';
+import { separarLimiteDeVehiculo, validarPresupuesto, normalizarPresupuesto, validarHormiga, progresoHormiga } from './logic.js';
 import { renderPanelPresupuesto, renderFormPresupuesto, renderFormHormiga, renderFormLimiteTelefono, htmlMedidorLimite, textoMesHormiga } from './view.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../ui/papel.js';
 import { vigilarTejas, medirTejas } from '../../ui/tejas.js';
@@ -493,6 +493,7 @@ export function initPresupuesto() {
   // de gastos o de presupuestos. `ingresosPuntuales` entra en LIM.1a: la línea
   // de dinero extraordinario del mes se calcula sobre esa colección.
   EventBus.on('state:change', ({ section }) => {
+    if (section === 'presupuestos' && separarLimiteDeVehiculo(S.presupuestos)) save();
     if (section === 'presupuestos' || section === 'gastos' || section === 'ingresos'
       || section === 'ingresosPuntuales' || section === 'config') {
       programarRender(_renderReactivo);
