@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(gastos): FIJ.4, Fijos con el estilo nuevo · 2026-12-26
 
-SW v1091. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).
+SW v1090. [ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [mano](contexto/mano.md).
 
 - Lo vencido y lo de esta semana van en la tarjeta de Inicio, con su franja y el valor en grande. Lo demás, en casillas juntas.
 - Al crear un pago se escoge el logo en vez de escribir. Salen los cinco más usados y "5 más"; los grupos menos comunes van recogidos.
