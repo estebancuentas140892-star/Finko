@@ -17,7 +17,7 @@
   .fijo-aparte > .deu-barra--total { margin: 0 6px; height: 20px; }
   .dia-cabeza .deu-termina { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-bold); }
   .dia-cabeza .deu-termina + p { padding-top: 4px; }
-  .dia-cabeza .deu-vacio { padding-bottom: 6px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.75rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; }
+  .dia-cabeza .deu-vacio { padding-bottom: 2px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.75rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; }
   .deu-siTeDeben { padding-top: 14px; }
 
   /* ── ESTE MES ─────────────────────────────────────────────── */

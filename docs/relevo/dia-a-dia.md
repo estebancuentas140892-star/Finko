@@ -8,7 +8,7 @@
 > **De dónde salió:** la página de Día a día tiene 65 teléfonos en el estilo anterior. Quedan 21 por tema. Lo que no lleva teléfono propio se ve en el "Tócalo" y en "Piezas de Día a día".
 > **Lo que se sumó al comparar con la app:** el recibo no lista los productos de una factura ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md): Finko guarda la foto, no los renglones); en Principiante también lleva la categoría; y "Ver todos los datos" sigue desde Intermedio.
 > **Día a día se revisó el 2026-12-25** contra este texto, en los dos temas, los cuatro tamaños y los "Tócalo": cumple y las sumas cuadran. **Al programar:** corregir el valor o el nombre de un gasto muestra "Deshacer" (hoy `_poner()`, en `modules/ui/recibo-gasto.js`, solo actualiza el recibo), y en las cuatro ventanas de Gastos ese aviso va arriba, antes de lo demás.
-> **Falta decidir con el usuario:** la app muestra "Gastos fantasma" en Día a día (`_sugerencia()`, en `gastos/view.js`) y el mismo consejo en Inicio. El lienzo solo lo lleva en Inicio, y Claude recomienda dejarlo así.
+> **Ya está en la app** ([ADR 310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)). "Gastos fantasma" quedó solo en Inicio, como en el lienzo. El teclado que hace cuentas falta: entra con Registrar.
 
 ```
 Registrar quedó muy bien: se entiende de una mirada. Queda aprobada, con dos arreglos pequeños que van al final del punto 2.

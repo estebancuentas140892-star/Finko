@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: la barra de abajo y el Inicio nuevo
 
-> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó la parte de arriba con "Puedes gastar" en grande y "En total tienes" en la primera casilla; **falta que confirme las frases** de los puntos 2 a 4. La barra ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)) y los tres grupos ([309](../DECISIONS/309-inicio-por-grupos.md)) ya están publicados. La parte de arriba publicada es todavía la del [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), con el total en grande: la nueva se programa aparte. El texto lleva las medidas de la app.
+> Revisado: 2026-12-25. **Estado: no pegar todavía.** El usuario aprobó la parte de arriba con "Puedes gastar" en grande y "En total tienes" en la primera casilla; **falta que confirme las frases** de los puntos 2 a 4. La barra ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md)) y los tres grupos ([309](../DECISIONS/309-inicio-por-grupos.md)) ya están publicados. La parte de arriba publicada es todavía la del [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), con el total en grande: la nueva ya está programada con estas frases (PR 149) y espera lo mismo. **Al publicarse,** se cambian las tres primeras imágenes por fotos de la app, y recién ahí se entrega. El texto lleva las medidas de la app.
 > **Se pega con** ocho imágenes: [`arriba-en-inicio.jpg`](estilo/arriba-en-inicio.jpg), [`inicio.jpg`](estilo/inicio.jpg), [`tarjeta-de-inicio.jpg`](estilo/tarjeta-de-inicio.jpg), [`sellos-de-apartados.jpg`](estilo/sellos-de-apartados.jpg), [`botones-de-apartados.jpg`](estilo/botones-de-apartados.jpg), [`logos-de-empresas.jpg`](estilo/logos-de-empresas.jpg), [`logos-de-empresas-oscuro.jpg`](estilo/logos-de-empresas-oscuro.jpg) y [`logos-aspecto-moderno.jpg`](estilo/logos-aspecto-moderno.jpg); y tres archivos: [`sellos-de-apartados.txt`](estilo/sellos-de-apartados.txt), [`logos-de-empresas.txt`](estilo/logos-de-empresas.txt) y [`logos-de-bancos.txt`](estilo/logos-de-bancos.txt).
 > **La primera imagen** es la parte de arriba que aprobó el usuario, con los datos del lienzo; los tres casos de abajo los completó Claude. Las dos siguientes son fotos de la app publicada (SW v1087), con datos inventados: ahí la parte de arriba es la anterior.
 
@@ -26,7 +26,7 @@
 - La barra blanca que flotaba, que es la que todavía tiene el lienzo, y el encabezado que Claude Design dibujó con [`inicio-arriba.md`](inicio-arriba.md). De ese quedan el saludo junto al logo, el ojo al lado de la cifra y los bancos arriba.
 - "Por resolver", "Ten cuidado", "Finko te aconseja", "Tu semana" y "Novedades" como bloques: lo que decían pasa a los tres grupos.
 
-**Lo que el lienzo lleva adelantado** son los tres casos de ASP.3, que ya estaban dibujados, y los logos: en la app entran con Día a día (PR 148), y acá van de una para que el lienzo no se dibuje con los de antes.
+**Lo que el lienzo lleva adelantado** son los tres casos de ASP.3, que ya estaban dibujados, y que los grupos de logos muestren primero los más usados: en la app entra con Fijos. El aspecto nuevo de los logos ya está publicado, con Día a día ([310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md) y [311](../DECISIONS/311-los-logos-parejos-y-con-brillo.md)).
 
 ```
 Tres cambios que van juntos, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -35,6 +35,11 @@ Son la barra de abajo, que es la misma en todas las ventanas, y dos partes de la
 Tres casos de Inicio que ya dibujaste todavía no están en la app. Se conservan, como dicen los puntos 4 y 5: el pago que no se guardó, "¿Todavía tienes eso?" y el primer renglón de quien empieza.
 
 No agregues teléfonos: hazlo sobre los mismos, en claro, oscuro, tamaños y "Tócalo". Lo demás no cambia.
+
+La ventana 4, Día a día, ya está publicada como la dibujaste, con tres diferencias. Cámbialas también en el lienzo y borra su fila "Hoy":
+- "4 gastos" y "25 % del mes" van uno debajo del otro, porque cada dato va en su línea.
+- Movimientos lleva su sello, y no el ícono en su tono claro.
+- "Guardar" va en el color de Día a día, y no en verde.
 
 Una regla nueva, para todo lo que se escribe en Finko: ninguna frase puede dar a entender que Finko pagó, descontó o movió dinero. Finko solo anota y guía. Cada frase explica de dónde sale el número, "Es lo que te queda al descontar lo que debes pagar", o qué hacer, "No te gastes ese dinero". Nunca "Ya descontamos tus pagos" ni "Ya está descontado". Lo que hizo la persona o su banco sí se dice así: "Pagaste la cuota", "El banco lo descuenta solo".
 
@@ -76,18 +81,18 @@ Hace juego con la barra. Es la misma en los tres niveles.
 
 4. LO QUE VA EN GRANDE, SEGÚN CADA CASO
 En grande va lo que la persona puede gastar o lo que le falta. Si no hay ninguno de los dos, va el total, con "En total tienes" en dorado, y la primera casilla no sale, porque lo repetiría: la figura empieza en dónde está el dinero, con sus puntas de arriba redondas.
-- En Principiante, como Marta: "Puedes gastar $435.000". Debajo, "Son $43.500 para cada día." y, en otro renglón, "Recuerda: debes pagar $45.000 hasta el 31. No te gastes ese dinero." Se quitan los cuadritos con los días.
+- En Principiante, como Marta: "Puedes gastar $435.000". Debajo, "Son $43.500 para cada día." y, en otro renglón, "Recuerda: debes pagar $45.000 hasta el 31. No te gastes ese dinero." Se quitan los cuadritos con los días. Con un fondo, como cuando guarda $50.000: "Son $38.500 para cada día, sin tocar tu fondo."
 - No alcanza y tiene un fondo, como Laura: "Te faltan", en dorado, y $852.500 en grande. Debajo, "Para tus pagos hasta el 31." y, en otro renglón, "Tu fondo alcanza para cubrirlo.", en 600 y blanco pleno, seguido de "Puedes usarlo para no atrasarte más y después volver a ahorrarlo." El "más" va solo si ya tiene algo vencido. Después, "Ver opciones": un botón a lo ancho, redondo, de 48, lleno en #F3C03C y con la letra en #16423A. En la primera casilla, "En total tienes", "Incluye lo de tu fondo" y $3.307.500.
-  Si el fondo no alcanza para todo: "Tu fondo cubre $600.000." en vez de "Tu fondo alcanza para cubrirlo." Si todavía no se puede usar, o no tiene fondo, queda solo "Para tus pagos hasta el 31." y el botón. Sin fondo, "En total tienes" va sin renglón debajo. Si cuenta un ingreso que llega antes: "Para tus pagos hasta el 31, contando lo que te llega antes."
+  Si el fondo cubre solo una parte: "Tu fondo cubre $600.000 y faltarían $592.500." en vez de "Tu fondo alcanza para cubrirlo.", con el mismo consejo; con los montos ocultos, "Tu fondo cubre una parte." Si todavía no se puede usar, o no tiene fondo, queda solo "Para tus pagos hasta el 31." y el botón. Sin fondo, "En total tienes" va sin renglón debajo. Si cuenta un ingreso que llega antes: "Para tus pagos hasta el 31, contando lo que te llega antes."
 - Con el plan guardado siguen "Te faltan", la cifra y "Para tus pagos hasta el 31." En el lugar de lo demás va el plan, con un chulo en #A5EBBD: "Tu plan: usar tu fondo", debajo "Después vuelves a ahorrarlo", y "Cambiar" a la derecha, redondo, de 44 y en blanco transparente. Si no cabe, "Cambiar" baja a su propio renglón.
 - Con un fondo y sin pagos pendientes: "Puedes gastar" y "Es lo que te queda sin tocar tu fondo."
 - Ya marcó todos sus pagos del mes, sin fondo: "Puedes gastar", con el total, y "Ya marcaste todos tus pagos de este mes." La primera casilla no sale.
-- Alcanza justo: el total en grande y "Lo necesitas todo para tus pagos hasta el 31." Si alcanza por un ingreso que llega antes: "Lo necesitas todo para tus pagos hasta el 31. Te alcanza cuando llegue tu ingreso del 30." Nunca se lee "Puedes gastar $0".
+- Alcanza justo: el total en grande y "Lo necesitas todo para tus pagos hasta el 31." Si alcanza por un ingreso que llega antes: "Lo necesitas todo para tus pagos hasta el 31." y, en otro renglón, "Te alcanza cuando llegue tu ingreso del 30." Con un fondo empieza así: "Sin tu fondo, lo necesitas todo". Nunca se lee "Puedes gastar $0".
 - Todo lo que tiene es de su fondo, como Laura cuando ya pagó: "En total tienes $1.547.500" y "Todo es de tu fondo: déjalo para una emergencia." La casilla del fondo no sale, porque lo repetiría.
 - No tiene pagos anotados, como Camilo recién llegado: "En total tienes $200.000" y "Anota tus pagos y te decimos cuánto de esto puedes gastar.", con su flecha: abre el + en Fijos. Debajo, "Todo está en Nequi". Con $0 es igual. Finko todavía no sabe cuánto puede gastar, y no lo inventa.
 - A sus pagos les falta la fecha, como Daniel: "En total tienes $7.150.000" y "Pon la fecha de tus cuotas y te decimos cuánto de esto puedes gastar.", con su flecha.
 - Montos ocultos, como Elena: se tapan la cifra grande, los valores de la frase y los de todas las casillas. "Son $43.500 para cada día." no sale. Nada más se mueve de su sitio y los logos sí se ven.
-- Camilo, cuando vuelve: "El 10 de diciembre tenías", la cifra y "Todo está en Nequi" debajo. Al quedar al día, "En total tienes $120.000".
+- Camilo, cuando vuelve: se quita "El 10 de diciembre tenías", porque Finko no guarda qué día miró su saldo. Arriba va igual que cuando llegó, "En total tienes $200.000", y quien pregunta "¿Todavía tienes eso?" es la tarjeta de Pendientes. Al quedar al día, "En total tienes $120.000".
 - Al límite, con María: la cifra grande se achica y nunca toca el ojo. "En total tienes" y su valor van en dos renglones, y cada casilla ocupa el suyo.
 
 5. LA PARTE DEL MEDIO DE INICIO, POR GRUPOS
@@ -138,7 +143,7 @@ Lo que sigue:
 
 Cada persona, con sus mismos datos:
 - Laura. Urgente, 1: la cuota de Davivienda. Pendientes, 3: el arriendo, el CDT y la reserva para la matrícula. Consejos, 3: Restaurantes pasó su límite, el ahorro en intereses y Tu semana. Abre Urgente.
-- Marta: su tarjeta del celular ya no dice "Ya está descontado de lo que puedes gastar". Queda "Deja este dinero listo para ese día."
+- Marta: su tarjeta del celular ya no dice "Ya está descontado de lo que puedes gastar". Queda "Deja este dinero listo para ese día", sin punto.
 - Laura, al pagar Davivienda: Urgente se va y abre Pendientes, con el arriendo. Al pagarlo, quedan 2, y "Usaste $852.500 de tu fondo" entra a Consejos.
 - Laura, en el teléfono del error: Urgente, 1, la cuota de su tía, con "Intentar otra vez". Pendientes, 3: el gas, el CDT y la reserva.
 - Marta. Pendientes, 1: el celular. Consejos, 2: guardar $50.000 y Tu semana.
@@ -191,7 +196,7 @@ De los íconos, los sellos y los botones, por ahora cambia solo Inicio, y en "Pi
 - La barra: en todos los teléfonos que hoy la llevan, de 1 Primera impresión a 5 Fijos, y en sus "Tócalo".
 - La parte de arriba: en toda la ventana 2; en "Llegar a Inicio", de 1 Primera impresión; en "Ya guardado, con Deshacer y Anotar otro", de 3 Registrar; y en todo "Tócalo" que pase por Inicio. El verde de Primera impresión pasa a ser este mismo.
 - La parte del medio: en los mismos teléfonos. En los "Tócalo" de Inicio se puede cambiar de grupo, resolver, dejar para después y abrir "Ver todos".
-- La 1 y la 2 ya están en la app, y la parte de arriba nueva se programa ya: borra su fila "Hoy", si todavía la tienen. La de las demás ventanas no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
+- La 1, la 2 y la 4 ya están en la app: borra su fila "Hoy", si todavía la tienen. La de las demás ventanas no se toca. Deudas y las que siguen toman la barra cuando les llegue su turno: no las cambies ahora.
 - Sistema Finko, en "Piezas": "La barra de abajo" y "La parte de arriba de Inicio" se cambian por las nuevas, con sus casos. "Lo que falta" y "El plan guardado" pasan a ser casos de la segunda. "Los avisos viven en Inicio" y las piezas de Por resolver se cambian por los tres grupos, la tarjeta, los sellos y los botones. En "Letra, forma y espacio", corrige "Barra de abajo", "El +" y "La barra de abajo flota".
 
 8. CÓMO REVISAR
@@ -199,7 +204,7 @@ En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y n
 - Laura: $3.212.500 y $95.000 suman $3.307.500. Sus pagos son $1.760.000 y su fondo, $2.400.000: le faltan $852.500.
 - Laura, al pagar Davivienda: $2.802.500 y $95.000 suman $2.897.500, y le siguen faltando $852.500. Al pagar el arriendo: $1.452.500 y $95.000 suman $1.547.500, todo de su fondo: sale "Todo es de tu fondo: déjalo para una emergencia."
 - Laura, en el teléfono del error: $3.307.500, menos $2.400.000 del fondo y $10.400 de pagos, da $897.100: "Puedes gastar $897.100", "Es lo que te queda al descontar los $10.400 que debes pagar hasta el 31, sin tocar tu fondo." y, en la primera casilla, $3.307.500, "Incluye lo de tu fondo".
-- Marta: $420.000 y $60.000 suman $480.000. Menos $45.000 del celular, $435.000: $43.500 por día. Cuando guarda $50.000 en su fondo, $385.000: $38.500 por día.
+- Marta: $420.000 y $60.000 suman $480.000. Menos $45.000 del celular, $435.000: $43.500 por día. Cuando guarda $50.000 en su fondo, $385.000: $38.500 por día, sin tocar su fondo.
 - Daniel: $5.300.000 y $1.850.000 suman $7.150.000, que es la cifra grande.
 - María: $999.000.000.000 y $999.999.999 suman $999.999.999.999. Menos $888.888.888.888 del fondo y $14.450.000 de pagos, $111.096.661.111.
 

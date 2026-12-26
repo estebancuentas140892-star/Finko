@@ -384,6 +384,7 @@ Doctrina, no lista de sugerencias: **agregar una animación nueva es agregarla a
 - **`.gru-franja`:** dice cuándo, pegada encima de la tarjeta. Roja (`--fk-gru-urgente`) solo si un pago venció; ámbar (`--fk-gru-pendientes`) en lo demás con fecha. Sin fecha no hay franja.
 - **`.gru-cosa__monto`:** el valor, en 32 px. Baja de tamaño con `--n` (cuántas letras tiene) antes de cortarse.
 - **`.res-boton`:** en el tono suave de su apartado (`--fk-tono-<id>`, `-tinta` y `-borde`, uno por tema). `--principal` lo llena con el degradado del sello y lleva un ícono `boton-*`. Toma el color de `data-parte` en cualquier contenedor.
+- **`.ini-boton--parte` y `.ini-boton--tono`:** los mismos dos colores en los botones grandes de una hoja o una ventana (`boton({ parte })`, en `ui/anotar-vista.js`; [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md) D7). Cada ventana los toma cuando le llega su diseño.
 
 ### Escala de tamaños (tokens `--fk-icon-*`, 2026-07-05)
 
@@ -399,7 +400,7 @@ Todos los tamaños de icono salen de esta escala (definida en `styles/tokens.css
 | `--fk-icon-2xl` | 32px | Tejas de la hoja Registrar, icono del hero de saldo |
 | `--fk-icon-3xl` | 48px | Empty states y guías (`.icon--lg`) |
 
-Tejas (contenedor redondeado del glifo de categoría o marca; el glifo de categoría y los íconos de Finko van al ~62% del lado, el logo de una marca llena la teja porque su retícula de 24 ya trae el margen, BR.7): `--fk-teja-md` 32px en superficies compactas (detalle del calendario, picker, hints) y `--fk-teja-lg` 36px en filas de lista, el contexto de reconocimiento primario.
+Tejas (contenedor redondeado del glifo de categoría o marca; el glifo de categoría y los íconos de Finko van al ~62% del lado, el logo de una marca llena la teja porque su retícula de 24 ya trae el margen, BR.7): `--fk-teja-md` 32px en superficies compactas (detalle del calendario, picker, hints) y `--fk-teja-lg` 36px en filas de lista, el contexto de reconocimiento primario. En el teléfono, el cuadro de una marca lleva luz y sombra en los cuatro tonos de su color (`infra/tonos.js`) y un borde con brillo (`--fk-logo-*`), y su dibujo, el plateado y su propia medida (`--fk-logo-escala`): [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md).
 
 Accesibilidad: bajo `prefers-contrast: more` el trazo de toda la familia sube un paso (2.35 → 2.6 en base; ver `styles/a11y.css`) conservando la jerarquía entre escalas.
 

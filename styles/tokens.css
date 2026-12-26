@@ -299,8 +299,10 @@
   --fk-parte-gast: linear-gradient(150deg, #8a4b0b, #693700);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
   --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
-  --fk-dia-suave: #33220f;     /* las demás juntas, y lo que falta de una barra */
-  --fk-dia-contorno: #a5662a;  /* las piezas que faltan */
+  --fk-dia-otras: linear-gradient(155deg, #3d2a1a, #312114);     /* las demás juntas y las que faltan */
+  --fk-dia-icono: linear-gradient(150deg, #fbb366, #e98a28);     /* el cuadro de la que más lleva, y su barra */
+  --fk-dia-trazo: #ffd3ae;     /* el dibujo de una categoría */
+  --fk-dia-riel: #6e3e14;      /* lo que falta de una barra */
   --fk-dia-raya: #2c3633;
   --fk-parte-fijos: linear-gradient(150deg, #0a7894, #035a70);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
@@ -403,6 +405,7 @@
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-tinta: #ffffff;
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  --fk-portada-riel: rgba(0, 0, 0, 0.18);   /* las pestañas de Gastos */
   --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */
   --fk-barra-2: #143c35;
   --fk-barra-3: #0e2c26;
@@ -439,8 +442,12 @@
   --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* "Qué bueno verte" */
   --fk-ini-semana-boton: #6e3e14;
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
-  --fk-logo-claro: transparent;                 /* borde de un logo de fondo blanco */
-  --fk-logo-oscuro: rgba(255, 255, 255, 0.28);  /* y de uno de fondo negro */
+  /* El cuadro de una marca (ADR 311): luz arriba, sombra abajo y un borde con brillo. */
+  --fk-logo-filo: rgba(255, 255, 255, 0.35);
+  --fk-logo-borde: rgba(255, 255, 255, 0.12);
+  --fk-logo-claro: rgba(22, 66, 58, 0.17);      /* el borde de uno blanco */
+  --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
+  --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-casilla: rgba(243, 192, 60, 0.15);    /* la casilla dorada de la portada */
   --fk-ini-capa: rgba(255, 255, 255, 0.11);      /* y las de bancos, efectivo y fondo */

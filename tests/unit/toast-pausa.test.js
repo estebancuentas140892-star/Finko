@@ -76,6 +76,33 @@ describe('el aviso que cede su lugar (ADR 309)', () => {
     vi.advanceTimersByTime(7_500);
     expect(titulos()).toEqual(['Queda para después']);
   });
+
+  it('uno que ya se leyó le da paso a lo que la persona hizo después; con el dedo encima, no (ADR 310)', () => {
+    con('Pasaste el internet a Fijos');
+    vi.advanceTimersByTime(2_500);
+    con('Pasaste el internet a Día a día');
+    vi.advanceTimersByTime(450);
+    expect(titulos()).toEqual(['Pasaste el internet a Día a día']);
+    vi.advanceTimersByTime(2_500);
+    puntero('pointerdown');
+    con('Borraste el internet');
+    vi.advanceTimersByTime(5_000);
+    expect(titulos()).toEqual(['Pasaste el internet a Día a día']);
+    puntero('pointerup');
+  });
+
+  it('si llegó antes de que el otro se leyera, espera justo hasta ahí; si llegaron juntos, cada uno su tiempo', () => {
+    con('Pasaste el internet a Fijos');
+    vi.advanceTimersByTime(1_000);
+    con('Pasaste el internet a Día a día');
+    vi.advanceTimersByTime(900);
+    expect(titulos()).toEqual(['Pasaste el internet a Fijos']);
+    vi.advanceTimersByTime(550);
+    expect(titulos()).toEqual(['Pasaste el internet a Día a día']);
+    con('Otro de lo mismo');
+    vi.advanceTimersByTime(7_000);
+    expect(titulos()).toEqual(['Pasaste el internet a Día a día']);
+  });
 });
 
 describe('lo que dice el aviso', () => {

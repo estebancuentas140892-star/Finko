@@ -322,7 +322,7 @@ function _aplicarEdicion(anterior, gasto) {
  * @param {string} id
  * @param {{ monto?: number, nota?: string, categoria?: string, subcategoriaId?: string|null, caracter?: string|null, fecha?: string, cuentaId?: string, cuotas?: number, adjuntoId?: string|null, cobrado?: boolean }} cambios
  *   `cuentaId` es el origen del selector: una cuenta o `tc:` y la tarjeta. `cobrado`: `monto` es lo que de verdad cobró el banco.
- * @returns {{ ok: true } | { ok: false, falta: string }}
+ * @returns {{ ok: true, deshacer: () => void } | { ok: false, falta: string }}
  */
 export function corregirGasto(id, cambios) {
   const anterior = S.gastos.find(g => g.id === id);
@@ -342,9 +342,19 @@ export function corregirGasto(id, cambios) {
   // escribir otro nombre, la descripción se vacía.
   if ('nota' in cambios && anterior.descripcion) gasto.descripcion = '';
   if ('adjuntoId' in cambios) gasto.adjuntoId = cambios.adjuntoId;
+  const antes = { ...anterior };
   _aplicarEdicion(anterior, gasto);
   updSaldo();
-  return { ok: true };
+  return {
+    ok: true,
+    deshacer: () => {
+      const actual = S.gastos.find(g => g.id === id);
+      if (!actual) return;
+      _aplicarEdicion(actual, { ...antes });
+      for (const campo of Object.keys(actual)) if (!(campo in antes)) delete actual[campo];
+      updSaldo();
+    },
+  };
 }
 
 /**
@@ -1464,12 +1474,7 @@ export function initGastos() {
     abrirDia(el?.dataset?.fecha);
     renderSmart(renderListaGastos, 'gast');
   });
-  // GAS.8c (ADR 182 D3): la equis de Gastos fantasma la descarta en ese mes.
-  registrarAccion('gastos-fantasma-descartar', (el) => {
-    S.config.fantasmaDescartado = el?.dataset?.mes ?? '';
-    save();
-    renderSmart(renderListaGastos, 'gast');
-  });
+
   // GAS.8b (ADR 182 D2): una semana anterior se abre y se cierra en su sitio.
   registrarAccion('gastos-semana', (el) => {
     const clave = el?.dataset?.semana;

@@ -224,26 +224,28 @@ puerta como trazo desnudo, ventana como chispa.
   sin distorsión ni reinterpretación. Uso nominativo: identificar los servicios
   del propio usuario; si un titular objeta, se retira el archivo y su fila del
   catálogo y el fallback de iniciales absorbe.
+- **En el teléfono la app los achica y les da luz** ([ADR 311](../../docs/DECISIONS/311-los-logos-parejos-y-con-brillo.md)):
+  el archivo no trae nada de eso. Un logo que no sea cuadrado lleva su medida en
+  `_ESCALA` (`modules/infra/marcas.js`): la menor entre 12,6 / √(ancho x alto),
+  17,4 / ancho y 13 / alto. Si el dibujo pesa más de un lado, se corre con `_CORRIDO`:
+  el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al
+  mismo lado y se alejan más de 0,6 y de 0,5, sobre 24. Los tonos del cuadro salen solos
+  del `color` del catálogo (`infra/tonos.js`).
 
 ### 6b. Logos a color (`data-fullcolor="true"`, excepción al monocromo)
 
 Para marcas cuya identidad ES el color (Bancolombia, Banco de Bogotá, Nequi) el
-archivo es **autónomo**: trae su fondo, sus `fill` propios y sus `<defs>` con
+archivo es **autónomo**: trae sus `fill` propios y sus `<defs>` con
 degradados. El sync lo conserva byte a byte (no convierte colores) y su teja de
 catálogo se pinta del color del propio fondo del logo. Reglas duras:
 
-- **Fondo y logo se separan (BR.7).** El fondo es lo que solo rellena (un
-  cuadrado, un círculo o un cuadrado redondeado detrás del logo, liso o con
-  degradado): va como `<rect width="24" height="24">` de borde a borde, sin
-  redondear, porque la teja ya recorta las esquinas con su radio. El logo es
-  lo que identifica la marca (letras, isotipo, curvas) y sigue la medida de arriba.
-  Si el logo venía **recortado** del fondo (huecos que dejaban ver la teja, como
-  Apple TV+ o ChatGPT), el hueco se dibuja con su color y el fondo pasa a ser
-  un rectángulo lleno. El `color` de la teja en `constants.js` es el del fondo.
-- **Los bancos van sin fondo** (ADR 304 D5): el archivo trae solo la marca, y el
-  color, liso y en degradado, va en `color` y `fondo` de `BANCOS_CO`. Así la
-  teja toma cualquier forma y la marca se puede usar en grande.
-- **Fidelidad absoluta al original:** cero contornos, bordes, sombras, brillos,
+- **El archivo va sin fondo** (ADR 304 D5 y 311 D3). El fondo es lo que solo
+  rellena (un cuadrado o un círculo detrás del logo, liso o con degradado): su
+  color va en `color`, en `MARCAS` o `BANCOS_CO`; el degradado de las casillas del
+  primer uso, en `fondo`. Solo Duolingo llena el cuadro: su dibujo es la cara completa. El logo es lo que identifica la marca (letras, isotipo, curvas) y
+  sigue la medida de arriba. Así la teja toma cualquier forma, le puede dar luz
+  y la marca se puede usar en grande.
+- **Fidelidad absoluta al original,** en el archivo: cero contornos, bordes, sombras, brillos,
   efectos o reinterpretaciones que no estén en el diseño oficial. Si el logo
   necesita contraste con el fondo de la app, se ajusta el **contenedor** (color
   de teja, espacio alrededor), nunca el logo.

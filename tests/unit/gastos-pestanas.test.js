@@ -217,8 +217,9 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     pintar();
     const [mercado, restaurantes] = document.querySelectorAll('.dia-pieza');
     expect(mercado.textContent).toContain('Quedan $400 de tu límite');
-    expect(restaurantes.textContent).toContain('Pasó su límite');
-    expect(restaurantes.getAttribute('aria-label')).toBe('Restaurantes, $300, pasó su límite. Ver sus gastos');
+    expect(mercado.querySelector('.dia-barra')).not.toBeNull();
+    expect(restaurantes.querySelector('.dia-pieza__paso').textContent).toBe('Te pasaste $200');
+    expect(restaurantes.getAttribute('aria-label')).toBe('Restaurantes, $300, te pasaste $200. Ver sus gastos');
   });
 
   it('cada nivel ve lo suyo: Principiante sin porcentajes; Avanzado con ellos y con el ritmo', () => {
@@ -226,19 +227,19 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     S.config = { nivel: 'principiante' };
     pintar();
     expect(texto('.dia-pieza')).toContain('Es donde más se te va');
-    expect(document.querySelector('.dia-pieza__pct, .dia-ritmo, .dia-gasto__textos > span')).toBeNull();
+    expect(document.querySelector('.dia-pieza__pct, .dia-media, .dia-gasto__textos > span')).toBeNull();
     S.config = { nivel: 'avanzado' };
     pintar();
     expect(texto('.dia-pieza__pct')).toBe('60 %');
-    expect(texto('.dia-ritmo')).toContain('Promedio diario');
+    expect(texto('.dia-media')).toContain('Promedio diario');
   });
 
   it('con el ojo cerrado no se ve ni el monto ni el tamaño', () => {
     S.gastos = [g('a', 'Mercado', 540), g('b', 'Ropa', 10)];
     S.config = { nivel: 'avanzado', ocultarPorSeccion: { gast: true } };
     pintar();
-    expect(document.querySelector('.dia-piezas--iguales')).not.toBeNull();
-    expect(document.querySelector('.dia-pieza--grande, .dia-pieza__pct')).toBeNull();
+    expect([...document.querySelectorAll('.dia-pieza')].every(p => p.classList.contains('dia-pieza--linea'))).toBe(true);
+    expect(document.querySelector('.dia-pieza--fuerte, .dia-pieza__pct, .dia-barra')).toBeNull();
     expect(document.body.textContent).not.toMatch(/540/);
   });
 
@@ -271,17 +272,17 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(document.getElementById('lista-gastos').innerHTML).toBe('');
   });
 
-  it('Gastos fantasma va debajo de la semana; descartada en el mes, no sale', () => {
+  it('lo pequeño que se repite no va en el teléfono: ese consejo sale en Inicio; en el computador sigue', () => {
     // GAS.11b: Antojos es deseo sin preguntar; Café ya pregunta (ADR 186 D5).
     S.gastos = [g('x', 'Mercado', 300_000), ...Array.from({ length: 12 }, (_, i) => g(`c${i}`, 'Antojos', 9_000))];
     pintar();
-    const fantasma = document.querySelector('#lista-gastos .gastos-fantasma');
-    expect(fantasma.querySelector('.sugerencia__texto').textContent).toBe('12 cafés y antojos pequeños ya suman $108.000 este mes.');
-    expect(fantasma.previousElementSibling.classList.contains('dia-dias')).toBe(true);
-    S.config = { nivel: 'intermedio', fantasmaDescartado: fantasma.querySelector('.sugerencia__cerrar').dataset.mes };
+    expect(document.querySelector('.sugerencia, .gastos-insight')).toBeNull();
+    expect(document.querySelectorAll('.dia-gasto').length).toBeGreaterThan(0);
+    window.matchMedia = q => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} });
     pintar();
-    expect(document.querySelector('.gastos-fantasma')).toBeNull();
+    expect(document.querySelector('#lista-gastos .gastos-insight').textContent).toContain('$108.000');
   });
+
 
   it('no repinta si nada cambió: quien iba leyendo no pierde el foco', () => {
     S.gastos = [g('a', 'Mercado', 1_000)];

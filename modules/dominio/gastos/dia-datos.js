@@ -11,10 +11,8 @@ import { agruparPorDia, ordenarRecientesPrimero, repartoPorCategoria, semanasDel
 const CON_NOMBRE = 4;
 /** Desde la tercera, una pieza con nombre lleva al menos esta parte del total. */
 const PARTE_MINIMA = 0.08;
-/** Con más que esto, la primera pieza ocupa todo el ancho. */
-const PARTE_QUE_MANDA = 0.65;
-/** Con menos que esto, la primera comparte su columna con la segunda. */
-const PARTE_QUE_COMPARTE = 0.35;
+/** Si la segunda lleva al menos esta parte de la primera, van lado a lado. */
+const CASI_EMPATA = 0.9;
 /** Los días del mes antes de atreverse a un estimado. */
 const DIAS_PARA_ESTIMAR = 7;
 
@@ -56,19 +54,17 @@ export function piezasDelMes(delMes) {
 }
 
 /**
- * Cómo se acomodan: `una` (una sola categoría), `arriba` (la primera manda y
- * las demás van en una fila debajo) o `lado` (dos columnas; `izquierda` dice
- * cuántas piezas van en la primera y `ancho` qué parte ocupa).
+ * Cómo se acomodan, por renglones: la primera a lo ancho, o a la par con la
+ * segunda si casi empatan; las demás de a dos, y la que sobra, en una línea.
  *
- * @param {{ parte: number }[]} piezas
- * @returns {{ forma: 'una'|'arriba'|'lado', izquierda: number, ancho: number }}
+ * @param {{ total: number }[]} piezas
+ * @returns {{ grandes: 1|2, filas: number[][] }} Los puestos de cada renglón.
  */
 export function acomodo(piezas) {
-  if (piezas.length < 2) return { forma: 'una', izquierda: 1, ancho: 1 };
-  if (piezas[0].parte > PARTE_QUE_MANDA) return { forma: 'arriba', izquierda: 1, ancho: 1 };
-  const izquierda = piezas[0].parte < PARTE_QUE_COMPARTE && piezas.length > 3 ? 2 : 1;
-  const parte = piezas.slice(0, izquierda).reduce((s, p) => s + p.parte, 0);
-  return { forma: 'lado', izquierda, ancho: Math.min(0.56, Math.max(0.44, parte)) };
+  const grandes = piezas.length > 1 && piezas[1].total >= piezas[0].total * CASI_EMPATA ? 2 : 1;
+  const filas = [[0, 1].slice(0, grandes)];
+  for (let i = grandes; i < piezas.length; i += 2) filas.push([i, i + 1].filter(x => x < piezas.length));
+  return { grandes, filas };
 }
 
 /**
