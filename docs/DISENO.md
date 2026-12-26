@@ -11,7 +11,7 @@
 
 | Sobre... | Manda | Por qué |
 |---|---|---|
-| las reglas de diseño | **este archivo** | lo leen las dos cuentas. La página "Contexto" del lienzo es su copia |
+| las reglas de diseño | **este archivo** | lo leen las dos cuentas. "Contexto", en el lienzo, es su copia |
 | una pantalla que ya está en la app | **la app y su ADR** | es lo que la gente usa. El lienzo se corrige |
 | una pantalla aprobada que falta programar | **el lienzo** | es lo último que el usuario aprobó |
 | un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | tienen pruebas de contraste |
@@ -34,6 +34,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 - Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
 - **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
+- **Nada abruma y todo guía:** una cosa a la vez, que dice para qué sirve. Lo demás, a un toque y a la vista.
 
 ---
 
@@ -56,8 +57,8 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 | Lugar | Para qué |
 |---|---|
 | **Inicio** | Alertar de lo importante y llevar a donde se resuelve |
-| **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
-| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
+| **Cada sección y apartado** | Guardar su historial. Ahí se paga, se abona, se aporta, se cobra y se corrige |
+| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en su sección |
 
 - **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay y dónde ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
@@ -102,7 +103,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 ## 7. Pedirle algo a Claude Design
 
-El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RELEVO.md), secciones 1 y 3. Lleva, en este orden:
+Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Lleva:
 
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
@@ -111,7 +112,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 5. Cómo revisar (sección 6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-**El lienzo se ordena como la app** (regla del usuario). Cada "ventana" es **una sola página**, sin 2.1:
+**El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
 - **Adentro, cinco filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (en claro); Para tocar. Cada teléfono sale una vez.
