@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-26. **Estado: entregado al usuario el 2026-12-26, por pegar.** No lleva imágenes. Lo tiene la cuenta de Linay.
 > **Qué pidió el usuario (2026-12-26):** que ninguna ventana abrume. Que cada apartado tenga cuadros como los de Inicio, con poca información a la vez. Al abrir Gastos sale de primero un análisis, y eso es lo que más carga. La meta: todo bien distribuido y que guíe a la persona.
-> **Qué escogió Claude y sigue por aprobar,** con el dibujo a la vista: dos cuadros y no tres; sus nombres, "Historial" y "En qué se va"; que abra primero el historial; y que los consejos sigan solo en Inicio.
+> **Lo que confirmó el usuario (2026-12-26):** el principal es el historial, después va el análisis, y los consejos se quedan en Inicio. **Falta que apruebe, con el dibujo:** el nombre del segundo cuadro, "En qué se va", para no confundirlo con la ventana Análisis.
 > **No se programa nada** hasta que esté dibujado y aprobado.
 
 ## Qué cambia de lo ya decidido
