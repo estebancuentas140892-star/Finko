@@ -54,7 +54,7 @@ Un bloque por frente, para no chocar.
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Los "Cambios" del lienzo (cuenta de Linay)
-- **2026-12-26:** puestos en las 9 páginas. `igual-a-la-app` (1j) ya se pegó y quedó bien ([revisión](relevo/revision-igual-a-la-app.md)). Sigue Deudas.
+- Puestos el 2026-12-26. El 1j ya se pegó y quedó bien ([revisión](relevo/revision-igual-a-la-app.md)). Sigue Deudas.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
