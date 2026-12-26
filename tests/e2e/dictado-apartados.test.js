@@ -58,7 +58,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
       await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
       await page.goto('about:blank');
       await page.goto('/#fijos');
-      await page.locator('.fijo-otro').click({ timeout: 10_000 });
+      await page.locator('#sec-compromisos .dia-vacio__boton').click({ timeout: 10_000 });
       await page.fill('#anotar-texto', frase);
       expect((await leerEstado(page)).compromisos).toHaveLength(0);
       await page.locator('#anotar-pie').getByRole('button', { name: 'Guardar pago fijo' }).click();

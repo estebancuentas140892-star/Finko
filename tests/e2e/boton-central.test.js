@@ -152,8 +152,8 @@ for (const [que, titulo, mensaje] of [
 test('en Fijos se crea uno por lo que es', async ({ page }) => {
   await abrirEn(page, 'fijos');
   await page.click('[data-clase="servicio"]');
-  await expect(page.locator('label[for="mano-nombre"]')).toHaveText('¿Qué servicio es?');
-  await page.fill('#mano-monto', '48000');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué servicio es?');
+  await page.click('#modal-mano .cuadro--otra'); await page.fill('#mano-monto', '48000');
   await page.fill('#mano-nombre', 'Gas');
   await page.click('[data-campo="cada"][data-valor="Bimestral"]');
   await guardar(page);
