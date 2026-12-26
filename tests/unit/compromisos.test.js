@@ -6747,13 +6747,14 @@ describe('datosPago (PAG.1, ADR 175 D1 y D4)', () => {
     expect(erroresDatosPago({ pagoReferencia: '4111111111111111' })).toEqual([]);
   });
 
-  it('el fijo y la deuda con una persona lo guardan; la deuda con una entidad no', () => {
+  it('el fijo y la deuda con una persona lo guardan; el formulario de la deuda con una entidad no lo toca', () => {
     const datos = { ...fijoBase, pagoLlaveTipo: 'Celular', pagoLlaveValor: '3001234567' };
     expect(validarCompromiso(datos)).toEqual([]);
     expect(normalizarCompromiso(datos).datosPago).toEqual({ llave: { tipo: 'Celular', valor: '3001234567' } });
     expect(validarCompromiso({ ...fijoBase, pagoLlaveTipo: 'Correo', pagoLlaveValor: 'mal' })).toHaveLength(1);
     const entidad = normalizarCompromiso({ tipo: 'deuda-entidad', descripcion: 'Visa', saldoTotal: '100', cuotaMensual: '10', frecuencia: 'Mensual', diaPago: '5', pagoReferencia: 'X' });
-    expect(entidad.datosPago).toBeNull();
+    // ADR 292: los que puso el + siguen ahí al editarla.
+    expect('datosPago' in entidad).toBe(false);
     expect(normalizarCompromiso({ ...fijoBase }).datosPago).toBeNull();
   });
 

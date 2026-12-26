@@ -178,7 +178,7 @@ function _vacioTelefono(gastosFijosMensuales) {
     pose: 'reserva',
     titulo: 'Tu colchón para imprevistos',
     linea: 'Aparta poco a poco hasta cubrir tres meses de tus gastos fijos.',
-    primaria: { texto: 'Empezar mi fondo', accion: 'ahorro-activar-fondo' },
+    primaria: { texto: 'Empezar mi fondo', accion: 'registrar-segun-seccion' },
     extra,
     pie: nota,
     puentes: primerNivel > 0 ? [] : [htmlPuente({

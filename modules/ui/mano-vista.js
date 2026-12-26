@@ -12,7 +12,8 @@ import { miles } from '../infra/miles.js';
 import { parte } from '../infra/partes.js';
 import { esc, f } from '../infra/utils.js';
 import { boton, htmlFicha } from './anotar-vista.js';
-import { EFECTIVO_NUEVO } from './mano-datos.js';
+import { EFECTIVO_NUEVO, preguntasDe } from './mano-datos.js';
+import { htmlCalendario } from './calendario-finko.js';
 import { DE_SIEMPRE, FORMULARIOS, GRUPOS, nombreEnFicha } from './mano-tipos.js';
 
 const _icono = tipo => `<span class="parte-icono" aria-hidden="true">${icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
@@ -72,14 +73,14 @@ export const htmlError = (campo, error) => (error ? `<p class="mano-error" id="m
 export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (c === '.' ? 0.27 : 0.6), 0.04).toFixed(2);
 
 export const htmlValor = (m, error) => `
-  <label for="mano-monto">${FORMULARIOS[m.tipo].cuanto}</label>
+  <label for="mano-monto">${preguntasDe(m).cuanto}</label>
   <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
   ${htmlError('monto', error)}`;
 
-export const htmlNombre = (m, error) => `
+export const htmlNombre = (m, error, { que, ejemplo } = preguntasDe(m)) => `
   <div class="mano-nombre"${error ? ' data-error' : ''}>
-    <label for="mano-nombre">${FORMULARIOS[m.tipo].que}</label>
-    <textarea id="mano-nombre" rows="1" maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>
+    <label for="mano-nombre">${que}</label>
+    <textarea id="mano-nombre" rows="1" maxlength="60" autocomplete="off" autocapitalize="sentences"${ejemplo ? ` placeholder="Ejemplo: ${ejemplo}"` : ''}${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>
     ${htmlError('nombre', error)}
   </div>`;
 
@@ -101,6 +102,27 @@ export const htmlEnQue = (m, categorias, error) => `
     ${htmlError('cual', error)}
     <div class="ano-fichas">${categorias.map(c => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === m.categoria}">${c.html}<span>${esc(c.nombre)}</span></button>`).join('')}
       ${htmlFicha('categoria', `${icon('plus')}<span>Otra</span>`, { flecha: false, accion: 'mano-hoja' })}</div>
+  </section>`;
+
+/** "¿Cuál parte?", de un límite. @param {{ id: string, nombre: string }[]} partes */
+export const htmlCualParte = (m, partes, error) => `
+  <section class="mano-cual" aria-labelledby="mano-parte-t"${error ? ' data-error' : ''}>
+    <h3 id="mano-parte-t">¿Cuál parte?</h3>
+    ${htmlError('parte', error)}
+    <div class="ano-fichas">${partes.map(p => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="parteId" data-valor="${esc(p.id)}" aria-pressed="${p.id === m.parteId}"><span>${esc(p.nombre)}</span></button>`).join('')}</div>
+  </section>`;
+
+/**
+ * Una pregunta con sus respuestas a la vista.
+ * @param {string} titulo
+ * @param {{ accion: string, campo: string, valor: string, texto: string, elegida: boolean }[]} respuestas
+ * @param {{ hoja: string, texto: string, elegida: boolean }|null} [otra] La que abre las demás.
+ */
+export const htmlRespuestas = (titulo, respuestas, otra = null, { iguales = false } = {}) => `
+  <section class="mano-cual">
+    <h3>${titulo}</h3>
+    <div class="ano-fichas${iguales ? ' mano-iguales' : ''}" role="group" aria-label="${titulo}">${respuestas.map(r => `<button type="button" class="ano-ficha" data-action="${r.accion}" data-campo="${r.campo}" data-valor="${r.valor}" aria-pressed="${r.elegida}">${iguales && r.elegida ? icon('check') : ''}<span>${r.texto}</span></button>`).join('')}${otra ? `
+      <button type="button" class="ano-ficha" data-action="mano-hoja" data-hoja="${otra.hoja}" aria-haspopup="dialog" aria-pressed="${otra.elegida}"><span>${otra.texto}</span></button>` : ''}</div>
   </section>`;
 
 const _lado = (hoja, rotulo, c) => `
@@ -152,10 +174,17 @@ const _fila = x => ('puesto' in x
   ? `<button type="button" role="switch" class="mano-fila" data-action="mano-poner" data-campo="${x.campo}" data-valor="${x.puesto ? '' : '1'}" aria-checked="${x.puesto}">${icon(x.icono)}<span class="mano-fila__rotulo">${x.rotulo}</span><span class="mano-switch" aria-hidden="true"></span></button>`
   : `<button type="button" class="mano-fila" data-action="mano-hoja" data-hoja="${x.hoja}" aria-haspopup="dialog">${icon(x.icono)}<span class="mano-fila__rotulo">${x.rotulo}</span><b>${esc(x.valor || 'Agregar')}</b>${icon('chevron-right')}</button>`);
 
+/** Datos que casi siempre hay a mano, con su pregunta. */
+export const htmlGrupo = (titulo, sub, filas) => `
+  <section class="mano-cual">
+    <h3>${titulo}</h3><p class="mano-cual__sub">${sub}</p>
+    <div class="mano-caja">${filas.map(_fila).join('')}</div>
+  </section>`;
+
 /** "Agregar más datos": lo que no hace falta para guardar. */
 export function htmlMas(filas, abierto) {
   if (!filas.length) return '';
-  const n = filas.filter(x => x.valor || x.puesto).length;
+  const n = filas.filter(x => (x.valor || x.puesto) && !x.deSiempre).length;
   const texto = n ? `${n === 1 ? 'Un dato agregado' : `${n} datos agregados`}` : 'Agregar más datos';
   return `<div class="mano-mas"${abierto ? ' data-abierto' : ''}>
     <button type="button" class="mano-mas__ver" data-action="mano-mas" aria-expanded="${abierto}">${icon(abierto ? 'chevron-up' : 'chevron-down')}<span>${texto}</span></button>
@@ -196,7 +225,29 @@ export const htmlHojaCasilla = ({ tipo, rotulo, valor }) => `
   <div class="ano-dato"><label for="mano-casilla">${rotulo}</label>${tipo === 'texto'
     ? `<input type="text" id="mano-casilla" class="ano-dato__texto" maxlength="120" autocomplete="off" value="${esc(valor ?? '')}">`
     : `<span class="ano-falta__campo">${tipo === 'pesos' ? '<span aria-hidden="true">$</span>' : ''}<input type="text" id="mano-casilla" inputmode="${tipo === 'pesos' ? 'numeric' : 'decimal'}" autocomplete="off"${tipo === 'pesos' ? ' data-miles' : ' placeholder="0"'} value="${esc(tipo === 'pesos' ? miles(valor || '') : valor ?? '')}">${tipo === 'porcentaje' ? '<span aria-hidden="true">%</span>' : ''}</span>`}
-  </div>`;
+  </div><p class="mano-casilla-error" id="mano-casilla-error" role="alert"></p>`;
+
+const _chip = (accion, campo, valor, texto, elegido, dicho = '') => `<button type="button" data-action="${accion}" data-campo="${campo}" data-valor="${valor}" aria-pressed="${elegido}"${dicho ? ` aria-label="${dicho}"` : ''}>${texto}</button>`;
+
+/** Al mes o al año. */
+export const htmlUnidad = unidad => `<div class="fijo-opciones" role="group" aria-label="Cada cuánto">${[['mensual', 'Al mes'], ['EA', 'Al año']].map(([v, t]) => _chip('mano-unidad', 'interesUnidad', v, t, v === unidad)).join('')}</div>`;
+
+const _SEMANA = [[1, 'Lunes'], [2, 'Martes'], [3, 'Miércoles'], [4, 'Jueves'], [5, 'Viernes'], [6, 'Sábado'], [0, 'Domingo']];
+
+/** "¿Cuándo llega?", de un ingreso. @param {import('./mano-datos.js').Llega} d */
+export function htmlLlega({ frecuencia, dia, semana }) {
+  const chip = (campo, valor, texto, elegido, dicho) => _chip('mano-llega', campo, valor, texto, elegido, dicho);
+  const que = {
+    'Única vez': () => htmlCalendario(),
+    Semanal: () => `<div class="fijo-opciones" role="group" aria-label="Qué día">${_SEMANA.map(([v, t]) => chip('semana', v, t, v === semana)).join('')}</div>`,
+    Quincenal: () => `<div class="fijo-opciones" role="group" aria-label="Qué días">${[[15, '15 y 30'], [1, '1 y 16'], [5, '5 y 20']].map(([v, t]) => chip('dia', v, t, v === dia)).join('')}</div>`,
+    Mensual: () => `<div class="fijo-opciones fijo-opciones--dias" role="group" aria-label="Qué día">${Array.from({ length: 31 }, (_, i) => chip('dia', i + 1, i + 1, i + 1 === dia, `Día ${i + 1}`)).join('')}</div>`,
+  };
+  return `
+  <h4 class="ano-titulo">Cada cuánto</h4>
+  <div class="fijo-opciones" role="group" aria-label="Cada cuánto">${[['Única vez', 'Solo una vez'], ['Semanal', 'Semana'], ['Quincenal', 'Quincena'], ['Mensual', 'Mes']].map(([v, t]) => chip('frecuencia', v, t, v === frecuencia)).join('')}</div>
+  <h4 class="ano-titulo">Qué día</h4>${que[frecuencia]()}`;
+}
 
 /** Lo que se sabe de cada cosa que ya existe. */
 export const subDe = (tipo, x, plata) => (tipo === 'abono' ? `Debes ${esc(plata(x.debe))}.${x.cuota ? ` Cuota ${esc(f(x.cuota))}` : ''}`

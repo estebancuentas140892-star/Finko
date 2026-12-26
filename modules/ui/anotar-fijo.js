@@ -67,6 +67,16 @@ const _htmlLista = (lista, d, { conDia = true } = {}) => `
     </button></li>`).join('')}
   </ul>`;
 
+/** Lo mismo para el + de Fijos: lo que falta este mes y, si no falta nada, los que no se han pagado. */
+export function fijosParaPagar({ hoyISO, ocultos }) {
+  const todos = _losQueHay(hoyISO);
+  const faltan = todos.filter(x => x.pendiente);
+  return (faltan.length ? faltan : todos.filter(x => !x.pago)).map(x => ({
+    id: x.c.id, nombre: nombreDelFijo(x.c), sub: [_vence(x, hoyISO), ocultos ? '' : `${x.estimado || esFijoEnOtraMoneda(x.c) ? '' : 'Son '}${_valorDe(x)}`].filter(Boolean).join('. '),
+  }));
+}
+const _vence = (x, hoyISO) => _cuando(x, hoyISO).replace(/^El /, 'Vence el ').replace(/^Es hoy$/, 'Vence hoy');
+
 /** "¿Cuál pagaste?": lo que falta este mes y, si no falta nada, los demás. `sin`: los que no se ofrecen. */
 export function hojaCual(d, { sin = [] } = {}) {
   const todos = _losQueHay(d.hoyISO).filter(x => !sin.includes(x.c.id));

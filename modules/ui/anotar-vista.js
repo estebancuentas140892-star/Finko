@@ -85,16 +85,33 @@ export const htmlCadaMes = ({ elegido, frase }) => `
 
 // ── LA CAJA ──────────────────────────────────────────────────────
 
-const _forma = (accion, icono, texto, extra = '') => `<button type="button" class="ano-forma${extra}" data-action="${accion}"${accion === 'anotar-hoja' ? ' data-hoja="archivo" aria-haspopup="dialog"' : ''}>${icon(icono)}<span>${texto}</span></button>`;
+const _forma = (accion, icono, texto, extra = '', fuente = '') => `<button type="button" class="ano-forma${extra}" data-action="${accion}"${fuente ? ` data-fuente="${fuente}"` : ''}${accion === 'anotar-hoja' ? ' data-hoja="archivo" aria-haspopup="dialog"' : ''}>${icon(icono)}<span>${texto}</span></button>`;
+
+const _FORMAS = {
+  voz: extra => _forma('anotar-hablar', 'micro', 'Hablar', extra),
+  archivo: (extra, texto) => _forma('anotar-hoja', 'camara', texto, extra),
+  camara: extra => _forma('anotar-fuente', 'camara', 'Tomar foto', extra, 'camara'),
+  subir: extra => _forma('anotar-fuente', 'doc', 'Subir foto o PDF', extra, 'archivo'),
+  mensaje: extra => _forma('anotar-pegar', 'nota', 'Pegar mensaje', extra),
+};
+
+/** Lo que se contó es de otra sección: se dice dónde se guarda, y se puede cambiar. */
+export const htmlDeOtroLugar = ({ parteDe, dibujo, que, donde, aqui, no }) => `
+  <section class="ano-otro-lugar" data-parte="${parteDe}" role="status">
+    <span class="parte-icono" aria-hidden="true">${icon(dibujo)}</span>
+    <div class="mano-textos"><b>Esto parece ${que}</b><span>Se guarda en ${donde}. Tú sigues en ${aqui}.</span>
+    <button type="button" class="ano-enlace ano-enlace--izquierda" data-action="anotar-es-de-aqui">${no}</button></div>
+  </section>`;
 
 /**
  * Con texto, corregirlo; vacía, las otras formas de contarlo.
- * @param {{ texto: boolean, voz: boolean, mano: boolean }} d `mano`: lo escrito se puede pasar a su formulario.
+ * @param {{ texto: boolean, voz: boolean, mano: boolean, formas?: string[], archivo?: string }} d `mano`: lo escrito se puede pasar a su formulario.
+ *   `formas`: las que sirven en ese lugar, la principal primero (mano-opciones.js).
  */
-export function htmlBotonesDeLaCaja({ texto, voz, mano }) {
+export function htmlBotonesDeLaCaja({ texto, voz, mano, formas = ['voz', 'archivo', 'mensaje'], archivo = 'Foto o archivo' }) {
   return texto
     ? `<button type="button" class="ano-caja__boton" data-action="anotar-borrar">Borrar</button>${mano ? '<button type="button" class="ano-caja__boton" data-action="anotar-formulario">Llenar a mano</button>' : ''}${voz ? `<button type="button" class="ano-caja__micro" data-action="anotar-hablar" aria-label="Hablar">${icon('micro')}</button>` : ''}`
-    : `<div class="ano-formas">${voz ? _forma('anotar-hablar', 'micro', 'Hablar', ' ano-forma--principal') : ''}${_forma('anotar-hoja', 'camara', 'Foto o archivo')}${_forma('anotar-pegar', 'nota', 'Pegar mensaje')}</div>`;
+    : `<div class="ano-formas${formas.length > 3 ? ' ano-formas--cuatro' : ''}">${formas.filter(x => voz || x !== 'voz').map((x, i) => _FORMAS[x](i ? '' : ' ano-forma--principal', archivo)).join('')}</div>`;
 }
 
 /** El mensaje pegado, en lugar de la caja. */

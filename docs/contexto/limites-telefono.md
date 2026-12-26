@@ -28,6 +28,6 @@
 - Los gastos pequeños ya están contados en su categoría: no se suman al total.
 - El límite de gastos pequeños del ADR 092 solo se ve si ya existía; abre su hoja anterior.
 
-**Cambios pendientes**: "Solo una parte" dentro del + (MANO.2); borrar lo que quedó sin uso (LIM.4).
+**Cambios pendientes**: borrar lo que quedó sin uso (LIM.4).
 
 **Cambios realizados**: 2026-12-23 LIM.3: la sección nueva, "cerca" desde el 80 % y el límite de cada mes (detalle en CHANGELOG).

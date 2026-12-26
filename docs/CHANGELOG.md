@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.2, el + pregunta lo de cada sección · 2026-12-23
+
+[ADR 292](DECISIONS/292-el-mas-segun-la-seccion.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1064. Solo el teléfono. Sin cambio de esquema.
+
+- En Día a día, Fijos, Deudas y Límites el + trae su título, su ejemplo, las formas de contarlo que sirven ahí y dos opciones. "Anotar otra cosa" abre lo demás.
+- Lo que es de otra parte se dice antes de guardar, con "No, es una deuda" para quedarse con el valor.
+- El + pide lo que faltaba: qué pago fijo es y si es a cuotas, interés al año, datos para pagar, pago automático de una deuda, límite de una sola parte y meses del fondo.
+- Un ingreso que no ha llegado no suma. Ese día Inicio pregunta si llegó.
+- El límite de una parte ya no choca con el de toda la categoría. Antes, uno impedía el otro.
+- Sale "Agregar una deuda" de la lista. "Tarjeta de crédito" ya no es un tipo de deuda nueva: se agrega en Mis cuentas.
+
 ### feat(registrar): MK.7, el servicio por su nombre corto · 2026-12-23
 
 [ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md), fichas [`contexto/anotar.md`](contexto/anotar.md) y [`contexto/mano.md`](contexto/mano.md). SW v1063. Sin cambio de esquema.

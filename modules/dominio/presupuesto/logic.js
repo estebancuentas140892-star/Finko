@@ -934,10 +934,11 @@ export function validarPresupuesto(
     }
   }
 
-  // Duplicado: solo si NO estamos editando el mismo envelope.
+  // Duplicado: solo si NO estamos editando el mismo envelope. Uno de toda la
+  // categoría y otro de una sola parte pueden vivir juntos (ADR 292).
   if (errores.length === 0) {
     const duplicado = presupuestosActivos(presupuestosExistentes)
-      .some(p => p.categoria === datos.categoria && p.id !== presupuestoIdActual);
+      .some(p => p.categoria === datos.categoria && p.id !== presupuestoIdActual && Boolean(p.soloParte) === (datos.soloParte === '1'));
     if (duplicado) {
       errores.push(`Ya tienes un límite para "${datos.categoria}": cámbialo desde la lista.`);
     }

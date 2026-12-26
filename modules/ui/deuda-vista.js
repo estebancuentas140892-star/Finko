@@ -8,6 +8,7 @@
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
+import { datosDePago, nombreDatoPago, textoLlave } from '../infra/llaves.js';
 import { miles as conPuntos } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import {
@@ -88,6 +89,14 @@ export function htmlADondeVa({ cuota, interes }, { plata, explica }) {
   return _aparte('A dónde va cada cuota', `
       <div class="deu-parte"><p style="flex-grow:${Math.max(cuota - interes, cuota * 0.25)}"><b>${esc(plata(cuota - interes))}</b>bajan la deuda</p><p style="flex-grow:${Math.max(interes, cuota * 0.25)}"><b>${esc(plata(interes))}</b>son intereses</p></div>
       ${explica ? '<p>Los intereses son lo que te cobran por prestarte el dinero. Bajan a medida que debes menos.</p>' : ''}`);
+}
+
+/** La cuenta, la llave o la referencia que se guardó, lista para copiar. */
+export function htmlParaPagar(c, { oculto }) {
+  const datos = datosDePago(c.datosPago);
+  if (!datos.length) return '';
+  return _aparte('Datos para pagar', `<ul class="deu-papelito" role="list">${datos.map(d => `<li><span>${esc(d.rotulo)}<span>${esc(textoLlave(d.tipo, d.valor, { oculto }))}</span></span>
+    <button type="button" class="ano-enlace" data-action="pago-copiar" data-id="${esc(c.id)}" data-dato="${esc(d.dato)}" aria-label="Copiar ${esc(nombreDatoPago(d.dato, c.datosPago.titular || nombreDeuda(c)))}">Copiar</button></li>`).join('')}</ul>`);
 }
 
 const _CARGO = { mora: 'mora', seguros: 'seguros', otro: 'otros cobros' };

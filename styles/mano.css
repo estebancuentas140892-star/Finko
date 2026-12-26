@@ -128,10 +128,51 @@
   .mano-anio > b { font-family: var(--fk-font-display); font-size: 1.375rem; }
   .mano :is(.mano-anio, .ano-dias) button:disabled { opacity: 0.4; cursor: default; }
 
-  /* Las tres formas de contarlo, en la caja del +. */
+  /* ── LO QUE PREGUNTA CADA SECCIÓN (ADR 292) ───────────────── */
+  .mano-opciones, .mano-opciones > .mano-elegir { display: flex; flex-direction: column; gap: 10px; }
+  .mano-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 8px; }
+  .mano-dos__una { display: flex; flex-direction: column; gap: 10px; min-height: 96px; padding: 12px 14px; border: 0; border-radius: 28px 10px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .mano-dos__una > b { margin-top: auto; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-bold); }
+  .mano-dos__una[aria-pressed="true"] { background: var(--parte); box-shadow: inset 0 0 0 2.5px var(--parte-fuerte); }
+  .mano-dos__una .parte-icono { width: 36px; height: 36px; border-radius: 13px 5px; }
+  .mano-dos__una .parte-icono .icon { --fk-icon-size: 22px; }
+  .mano-filas { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .mano-filas .mano-opcion { padding-left: 12px; }
+  .mano-filas .parte-icono { flex: none; width: 38px; height: 38px; border-radius: 14px 5px; }
+  .mano-filas .parte-icono .icon { --fk-icon-size: 22px; }
+  .mano-filas .mano-opcion > .icon { --fk-icon-size: 18px; flex: none; }
+  /* Que "Suscripción" y "Bancolombia" quepan enteras al lado de su dibujo; si no, una por renglón. */
+  .mano-opciones .mano-tejas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.9rem), 1fr)); }
+  .mano-opciones .mano-teja { gap: 8px; min-width: 0; min-height: 64px; padding-inline: 10px 6px; }
+  .mano-opciones .mano-teja > .bank-avatar { flex: none; width: 34px; height: 34px; }
+  .mano-opciones .mano-teja > .parte-icono { width: 34px; height: 34px; border-radius: 12px 5px; }
+  .mano-opciones .mano-textos > b { line-height: 1.2; overflow-wrap: break-word; }
+  .mano-opciones .mano-tejas:has(> .mano-teja--alta) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+  .mano-opciones .mano-teja--alta { min-height: 120px; padding: 14px; }
+  .mano-grupo { margin: 0; padding-inline: 8px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .mano-nada { margin: 0; padding-inline: 8px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
+  .mano-nada > .ano-enlace { padding: 0; }
+  .ano-otro-lugar { display: flex; gap: 12px; padding: 14px 16px 6px 14px; border-radius: 28px 10px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .ano-otro-lugar > .parte-icono { flex: none; width: 38px; height: 38px; border-radius: 14px 5px; }
+  .ano-otro-lugar .mano-textos { font-size: 1rem; }
+
+  /* ── LO QUE SE CONTESTA A LA VISTA ────────────────────────── */
+  .mano-iguales { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mano-iguales > .ano-ficha { justify-content: center; min-height: 52px; }
+  .mano-cual > .mano-cual__sub { margin: -6px 0 8px; padding-inline: 8px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
+  .mano-caja { padding: 2px 8px; border-radius: 26px 10px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .mano-caja > .mano-fila:first-child { border-top: 0; }
+  .mano-casilla-error { margin: 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; font-weight: var(--fk-font-semibold); }
+  .mano-casilla-error:empty { display: none; }
+  .con-mini .mano-nombre textarea::placeholder { color: var(--fk-text-secondary); font-weight: var(--fk-font-medium); }
+
+  /* Las formas de contarlo, en la caja del +. */
   .ano-formas { display: grid; flex: 1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr)); gap: 8px; padding: 4px 6px 8px 0; }
-  .ano-forma { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 68px; padding: 8px 4px; border: 0; border-radius: 22px 9px; background: var(--fk-pz-suave); color: var(--fk-text-primary); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; cursor: pointer; }
+  .ano-forma { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 68px; padding: 8px 2px; border: 0; border-radius: 22px 9px; background: var(--fk-pz-suave); color: var(--fk-text-primary); font: inherit; font-size: 0.875rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; cursor: pointer; }
   .ano-forma .icon { --fk-icon-size: 22px; }
+  /* Las cuatro en un renglón, o dos y dos: nunca tres y una sola. */
+  .ano-formas--cuatro { grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (20.5rem - 100%) * 999, 45%), 1fr)); }
+  .ano-forma:only-child { flex-direction: row; gap: 10px; min-height: 52px; font-size: 1.0625rem; }
   .con-mini .ano-forma--principal { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
 
   /* Con el teclado abierto: el valor, el nombre y guardar. */

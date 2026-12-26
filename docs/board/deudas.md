@@ -7,12 +7,3 @@
 
 ---
 
-### MANO.2 - Lo que falta en el + para quitar los últimos "Agregar"
-- Prioridad  : media
-- Estado     : pendiente
-- Área       : ambos
-- Objetivo   : que el + pida el cupo de una tarjeta, los datos para pagar una deuda, el tope de una parte de una categoría (hoy "Solo una parte" abre el formulario anterior), un ingreso que se repite sin haber llegado y los meses del fondo; al cubrir cada uno, sale su botón ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3)
-- Secciones  : Deudas, Límites, Mis cuentas, Fondo
-- Archivos   : `modules/ui/mano*.js`
-- Depende de : el dibujo de esos datos
-- Modelo     : ver la skill `elegir-modelo`

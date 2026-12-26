@@ -34,6 +34,7 @@ const PUERTAS = {
   'mensaje-compartido': el => ({ mensaje: el?.dataset?.texto ?? '' }),
   // Fijos (ADR 277): leer la factura de uno, pagar uno que ya existe y agregar uno nuevo.
   'fijo-anotar': ({ dataset: { como, id } }) => ({ tipo: 'pago-fijo', hoja: como === 'foto' ? 'archivo' : '', fijoId: id ?? '' }),
+  'fijo-pagar-este': el => ({ tipo: 'pago-fijo', lugar: 'fijos', pagar: el.dataset.id }),
   'comp-elegir-tipo-nuevo': () => (filtroDeLente() === 'fijo' ? { tipo: 'pago-fijo' } : null),
   'comp-elegir-tipo-nuevo-ir': el => (el?.dataset?.tipo === 'fijo' ? { tipo: 'fijos' } : null),
   'fijo-agregar': el => ({ tipo: 'fijos', texto: el.dataset.nombre ?? '' }),

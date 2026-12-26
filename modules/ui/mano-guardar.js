@@ -9,28 +9,30 @@ import { save } from '../core/storage.js';
 import { calcularMontoTotalFondo, calcularObjetivoFondo, calcularProgresoFondo } from '../dominio/ahorro/logic.js';
 import { calcularProgreso as progresoDeReserva, normalizarApartado } from '../dominio/apartados/logic.js';
 import { borrarDeuda, cambiarDeuda, pagarDeuda } from '../dominio/compromisos/acciones-deuda.js';
+import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { datosDeFormaPago, normalizarCompromiso } from '../dominio/compromisos/logic/modelo.js';
 import { cuentaEfectivoNueva } from '../dominio/compromisos/logic/avances.js';
-import { empresaDicha } from '../dominio/documentos/apartado.js';
 import { anotarGastos } from '../dominio/gastos/index.js';
 import { normalizarInversion } from '../dominio/inversiones/logic.js';
 import { calcularProgreso as progresoDeMeta, generarPlanAportes, normalizarMeta } from '../dominio/metas/logic.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { normalizarPersonal } from '../dominio/personales/logic.js';
-import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
+import { normalizarIngreso } from '../dominio/tesoreria/logic/ingresos.js';
 import { calcularTransferencia, normalizarTransferencia } from '../dominio/tesoreria/logic/transferencias.js';
 import { bancoClase } from '../infra/bancos.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { editar, eliminar, filasDeAporte, genId, guardar } from '../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../infra/deshacer.js';
 import { renderAll } from '../infra/render.js';
+import { leerDatoPago } from '../infra/llaves.js';
 import { f, hoy } from '../infra/utils.js';
+import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { detalleDe } from './anotar-datos.js';
 import { guardarElNuevo } from './anotar-fijo.js';
-import { EFECTIVO_NUEVO, cobroDelGobierno, limiteDe, mesesHasta, tasaDe } from './mano-datos.js';
+import { EFECTIVO_NUEVO, categoriaDelFijo, cobroDelGobierno, cuandoSeEspera, limiteDe, limiteDeParte, mesesHasta, partesDe, tasaDe, tasaDeLaDeuda } from './mano-datos.js';
 
 /** @typedef {import('./mano-datos.js').Mano & Record<string, any>} Mano */
 /**
@@ -83,7 +85,7 @@ function _alFondo(monto, m) {
   const fondo = ahorro.fondoEmergencia ??= { activo: false, metaMeses: 3, montoActual: 0 };
   const aporte = { id: genId(), monto, fecha: m.fecha, nota: m.nota?.trim() || (monto < 0 ? 'Lo que sacaste del fondo' : undefined) };
   // El primer guardado empieza el fondo, en la cuenta donde está el dinero.
-  if (!fondo.activo) Object.assign(fondo, { activo: true, ...(m.cuentaId ? { guardadoEn: { cuentaId: m.cuentaId, lugar: 'disponible', espacio: null, bolsillo: null } } : {}) });
+  if (!fondo.activo) Object.assign(fondo, { activo: true, ...(m.meses ? { metaMeses: m.meses } : {}), ...(m.cuentaId ? { guardadoEn: { cuentaId: m.cuentaId, lugar: 'disponible', espacio: null, bolsillo: null } } : {}) });
   ahorro.aportes = [...(ahorro.aportes ?? []), aporte];
   const contar = () => {
     fondo.completado = calcularProgresoFondo(calcularMontoTotalFondo(fondo.montoActual, ahorro.aportes), calcularObjetivoFondo(gastosFijosMensuales(S.compromisos), fondo.metaMeses)).completado;
@@ -101,6 +103,23 @@ function _alFondo(monto, m) {
   };
 }
 
+/** Una categoría lleva un solo límite por partes: si ya lo tiene, la parte entra o cambia ahí. */
+function _limiteDeParte(m) {
+  const { nombre } = partesDe(m.categoria).find(h => h.id === m.parteId);
+  const ya = limiteDeParte(m.categoria, S);
+  if (!ya) {
+    const nuevo = normalizarPresupuesto({ categoria: m.categoria, modoLimite: 'subcategorias', soloParte: '1', [`limiteSub.${m.parteId}`]: String(m.monto) });
+    return { parte: 'presupuesto', deshacer: _nuevo('presupuestos', nuevo).deshacer, detalle: `${nombre}, ${f(m.monto)}.` };
+  }
+  const cambia = _n(ya.subcategorias?.[m.parteId]) > 0;
+  const subcategorias = { ...ya.subcategorias, [m.parteId]: m.monto };
+  const total = Object.values(subcategorias).reduce((t, n) => t + _n(n), 0);
+  return {
+    parte: 'presupuesto', deshacer: _cambio('presupuestos', ya.id, { ...conMontoNuevo(ya, total, hoy()), subcategorias }),
+    titulo: cambia ? `Cambiaste el límite de ${nombre}` : `Agregaste ${nombre} a tus límites`, detalle: `${cambia ? 'Ahora es' : 'Es'} ${f(m.monto)} al mes.`,
+  };
+}
+
 /** @type {Record<string, (m: Mano, d: object) => Guardado>} */
 const _GUARDAR = {
   gasto(m, d) {
@@ -115,10 +134,16 @@ const _GUARDAR = {
   },
 
   ingreso(m) {
+    if (m.porLlegar) {
+      // Se espera, pero no suma a ninguna cuenta hasta que la persona diga que llegó (ui/ingresos-por-llegar.js).
+      const { frecuencia, ...cuando } = cuandoSeEspera(m.llega, hoy());
+      const ingreso = { ...normalizarIngreso({ descripcion: m.nombre.trim() || 'Ingreso', monto: m.monto, frecuencia, categoria: m.categoria ?? '', cuentaId: m.cuentaId ?? '' }), ...cuando, porConfirmar: true };
+      return { parte: 'agenda', deshacer: _nuevo('ingresos', ingreso).deshacer, detalle: `${ingreso.descripcion}, ${f(m.monto)}. Lo esperas el ${fechaLarga(m.proximo, hoy())}.` };
+    }
     const { deshacer } = anotarIngreso(
       { monto: m.monto, descripcion: m.nombre.trim() || 'Ingreso', categoria: m.categoria ?? '', fecha: m.fecha, cuentaId: m.cuentaId ?? '' },
       {
-        fijoId: m.frecuencia ? m.fijoId ?? null : null,
+        fijoId: m.fijoId ?? null,
         repite: m.frecuencia && !m.fijoId ? { frecuencia: m.frecuencia, diaPago: m.frecuencia === 'Quincenal' ? 15 : Number(m.fecha.slice(8)) } : null,
         cuentaNueva: m.bancoNuevo ? normalizarCuenta({ banco: m.bancoNuevo, nombre: m.bancoNuevo, tipo: bancoClase(m.bancoNuevo) === 'banco' ? 'Ahorros' : '', saldo: 0 }) : null,
       },
@@ -145,9 +170,8 @@ const _GUARDAR = {
 
   fijos(m, d) {
     const nombre = m.nombre.trim();
-    const empresa = empresaDicha(nombre, { documento: true });
     const { id, deshacer } = guardarElNuevo({
-      ...m, tipo: 'fijos', nombre, categoria: m.categoria ?? empresa?.categoria ?? null, marca: empresa?.id ?? empresa?.marca ?? null,
+      ...m, tipo: 'fijos', nombre, ...categoriaDelFijo(m),
       frecuencia: m.frecuencia ?? 'Mensual',
     }, d, d.factura);
     return { parte: 'fijos', deshacer, ver: { accion: 'fijo-ver', id } };
@@ -158,9 +182,11 @@ const _GUARDAR = {
     const recibe = m.meEntro && m.cuentaId ? m.cuentaId : null;
     const deuda = normalizarCompromiso(datosDeFormaPago({
       tipo: persona ? 'deuda-personal' : 'deuda-entidad', descripcion: m.nombre, saldoTotal: m.monto, cuotaMensual: m.cuota ?? '', diaPago: m.diaPago ?? '', frecuencia: 'Mensual',
-      categoria: m.aQuien === 'tarjeta' ? 'Tarjeta de crédito' : '', tasa: tasaDe(m) || '', tasaUnidad: persona ? 'mensual' : 'EA', nota: m.nota ?? '',
+      categoria: m.aQuien === 'tarjeta' ? 'Tarjeta de crédito' : '', tasa: tasaDeLaDeuda(m) || '', tasaUnidad: persona ? m.interesUnidad ?? 'mensual' : 'EA', nota: m.nota ?? '',
+      ...(m.automatico && !persona ? { debitoAutomatico: 'on', cuentaDebitoId: m.cuentaDebitoId ?? '' } : {}),
       ...(persona ? { formaPago: m.cuota > 0 || m.diaPago ? 'cuotas' : 'cuando', cobraInteres: 'on' } : {}),
     }));
+    if (m.pago) deuda.datosPago = leerDatoPago(m.pago).pago;
     if (recibe) Object.assign(deuda, { cuentaOrigenId: recibe, montoAcreditado: deuda.saldoTotal });
     const { id } = guardar('compromisos', deuda);
     _mover(recibe, m.monto);
@@ -173,6 +199,7 @@ const _GUARDAR = {
   },
 
   presupuesto(m) {
+    if (m.soloParte) return _limiteDeParte(m);
     const ya = limiteDe(m.categoria, S);
     if (ya) {
       return {

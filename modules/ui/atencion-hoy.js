@@ -46,6 +46,7 @@ import { consejoRecienDejado, htmlConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
 import { cuidadosDeHoy, htmlCuidado } from './inicio-cuidado.js';
+import { ingresosPorLlegar, initIngresosPorLlegar } from './ingresos-por-llegar.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -730,12 +731,16 @@ function _deAhora() {
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
   const oculto = montosOcultos('dash');
   const avisos = avisosDeHoy(S, hoyISO);
-  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisos)).filter(g => g.seccion !== 'compromisos');
+  // De un ingreso que se espera, la pregunta es si llegó: su aviso de siempre sobra (ADR 292).
+  const porLlegar = ingresosPorLlegar(S, hoyISO);
+  const seEsperan = new Set((S.ingresos ?? []).filter(i => i.porConfirmar).map(i => `dia-de-pago:${i.id}`));
+  const avisosDeAntes = avisos.filter(a => !seEsperan.has(a.id) && !(porLlegar.length && a.tipo === 'ingreso-por-distribuir'));
+  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisosDeAntes)).filter(g => g.seccion !== 'compromisos');
   const plan = planDeInicio();
   const lista = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, dinero, conPlan: Boolean(plan), usura: usuraHoy(),
     descontado: !oculto && primeraCifra(dinero, nivel) === 'gastar',
-    otras: grupos.flatMap(pendientesDeGrupo),
+    otras: [...porLlegar, ...grupos.flatMap(pendientesDeGrupo)],
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
     // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
@@ -832,6 +837,7 @@ function _render() {
 /** Se llama una vez desde bootstrap.js. */
 export function initAtencionHoy() {
   initPorResolver(_deAhora);
+  initIngresosPorLlegar();
   initConsejos(_deAhora, renderAtencionHoy);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);

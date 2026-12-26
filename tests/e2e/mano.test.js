@@ -67,7 +67,7 @@ test('al cambiar de tipo queda lo que ya se llenó', async ({ page }) => {
 test('un abono: se elige cuál y se ofrece su cuota', async ({ page }) => {
   await abrir(page);
   await elegir(page, 'deudas');
-  await page.click('[data-action="mano-camino"][data-tipo="abono"]');
+  await page.click('#modal-mano [data-action="mano-abrir"][data-tipo="abono"]');
   await expect(page.locator('.mano-opcion[aria-pressed="true"]')).toContainText('Davivienda');
   await page.fill('#mano-monto', '100000');
   await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $800.000.');
@@ -150,6 +150,9 @@ for (const ancho of [320, 390, 430]) {
     for (const tipo of tipos) {
       await page.click(`[data-action="mano-tipo"][data-tipo="${tipo}"]`);
       if (await page.locator('[data-action="mano-camino"]').count()) await page.locator('[data-action="mano-camino"]').first().click();
+      // Fijos, Deudas y Límites preguntan antes (ADR 292): lo nuevo, y la primera clase.
+      if (await page.locator('#modal-mano [data-action="mano-opcion"]').count()) await page.locator('#modal-mano [data-action="mano-opcion"]').last().click();
+      if (await page.locator('#modal-mano [data-mano-opciones]').count()) await page.locator('#modal-mano [data-mano-opciones] .mano-teja').first().click();
       await page.fill('#mano-monto', '123456789');
       const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, input, textarea, p)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5)).map(e => e.id || e.className));
       expect(seSale, tipo).toEqual([]);
@@ -158,7 +161,7 @@ for (const ancho of [320, 390, 430]) {
   });
 }
 
-for (const [lugar, boton, sugerido] of [['metas', 'Crear mi primera meta', 'metas'], ['apartados', 'Crear mi primera reserva', 'apartados'], ['personales', 'Registrar un préstamo', 'presto'], ['inversion', 'Registrar una inversión', 'inversion']]) {
+for (const [lugar, boton, sugerido] of [['metas', 'Crear mi primera meta', 'metas'], ['apartados', 'Crear mi primera reserva', 'apartados'], ['personales', 'Registrar un préstamo', 'presto'], ['fondo', 'Empezar mi fondo', 'fondo'], ['inversion', 'Registrar una inversión', 'inversion']]) {
   test(`#${lugar} vacío: su botón abre el mismo +, con lo suyo primero`, async ({ page }) => {
     await sembrar(page, estadoBase(BASE));
     await page.goto(`/#${lugar}`);
@@ -171,13 +174,13 @@ for (const [lugar, boton, sugerido] of [['metas', 'Crear mi primera meta', 'meta
 test('con algo guardado, la sección no repite el +', async ({ page }) => {
   await sembrar(page, estadoBase({
     ...BASE,
-    compromisos: [{ id: 'f', tipo: 'fijo', descripcion: 'Arriendo', categoria: 'Arriendo', monto: 900000, frecuencia: 'Mensual', diaPago: 5, activo: true }],
+    compromisos: [...BASE.compromisos, { id: 'f', tipo: 'fijo', descripcion: 'Arriendo', categoria: 'Arriendo', monto: 900000, frecuencia: 'Mensual', diaPago: 5, activo: true }],
     metas: [{ id: 'm', nombre: 'Viaje', montoObjetivo: 1000000, montoActual: 0, completada: false }],
     apartados: [{ id: 'r', nombre: 'SOAT', montoObjetivo: 600000, montoActual: 0, completado: false }],
     personales: [{ id: 'p', persona: 'Camila', monto: 80000, pagado: 0, fecha: '2026-12-01', liquidado: false }],
     inversiones: [{ id: 'i', tipo: 'CDT', nombre: 'CDT', monto: 500000, tasaEA: 10, fechaInicio: '2026-11-01', plazoMeses: 6 }],
   }));
-  for (const [lugar, seccion, nombre, accion] of [['fijos', 'compromisos', 'Arriendo', 'fijo-agregar'], ['metas', 'metas', 'Viaje', 'nueva-meta'], ['apartados', 'apartados', 'SOAT', 'nuevo-apartado'], ['personales', 'personales', 'Camila', 'nuevo-personal'], ['inversion', 'inversion', 'CDT', 'inversion-nueva']]) {
+  for (const [lugar, seccion, nombre, accion] of [['fijos', 'compromisos', 'Arriendo', 'fijo-agregar'], ['deudas', 'compromisos', 'Davivienda', 'deuda-agregar'], ['metas', 'metas', 'Viaje', 'nueva-meta'], ['apartados', 'apartados', 'SOAT', 'nuevo-apartado'], ['personales', 'personales', 'Camila', 'nuevo-personal'], ['inversion', 'inversion', 'CDT', 'inversion-nueva']]) {
     await page.goto(`/#${lugar}`);
     await expect(page.locator(`#sec-${seccion}`)).toContainText(nombre);
     await expect(page.locator(`#sec-${seccion} [data-action="${accion}"]:visible`)).toHaveCount(0);
@@ -187,6 +190,7 @@ test('con algo guardado, la sección no repite el +', async ({ page }) => {
 test('un servicio con su nombre corto queda completo, y se puede devolver (ADR 291)', async ({ page }) => {
   await abrir(page);
   await elegir(page, 'fijos');
+  await page.getByRole('button', { name: 'Suscripción' }).click();
   await page.fill('#mano-monto', '40000');
   await page.fill('#mano-nombre', 'Win+');
   await page.locator('#mano-nombre').press('Enter');

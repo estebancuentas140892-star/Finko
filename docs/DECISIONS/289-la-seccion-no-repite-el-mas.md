@@ -1,6 +1,6 @@
 # ADR 289 - En el teléfono, una sección no repite lo que hace el +
 
-**Estado:** Aceptada y aplicada (2026-12-23, SW v1058).
+**Estado:** Aceptada y aplicada (2026-12-23, SW v1058). El [292](292-el-mas-segun-la-seccion.md) sustituye la tabla de D3.
 **Fecha:** 2026-12-23
 **Autores:** pedido directo (el botón central es el centro de todo), con el lienzo de Claude Design. Claude Opus 5.6 (implementación).
 **Relación:** completa el [288](288-un-solo-formulario-desde-el-mas.md), que dejó los "Agregar" mientras se confirmaba el reemplazo. En el teléfono **retira** "Nueva meta" y "Nueva reserva" del [212](212-ahorro-del-lienzo.md) (D3 y D10), "Registrar un préstamo" bajo la lista del [135](135-mis-cuentas-y-me-deben-en-el-telefono.md), "Agregar un pago fijo" del [277](277-fijos-se-pagan-contandolo.md) y "De una vez" en Tu ingreso. El computador no cambia.

@@ -265,12 +265,10 @@ const _terminada = d => `
           </button>
         </li>`;
 
-const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-agregar" data-action="deuda-agregar" aria-haspopup="dialog">${icon('plus')}<span>Agregar una deuda</span></button>`;
-
 const _vacio = () => `
     <h2 class="fijo-pregunta">¿A quién le debes?</h2>
     <div class="fijo-empezar">${A_QUIEN.map(([id, nombre, dibujo]) => `<button type="button" class="ficha-parte" data-action="deuda-agregar" data-quien="${id}" aria-haspopup="dialog">${icon(dibujo)}<span>${nombre}</span></button>`).join('')}</div>
-    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="deuda-agregar" aria-haspopup="dialog">Agregar una deuda</button>
+    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="registrar-segun-seccion" aria-haspopup="dialog">Agregar una deuda</button>
     <a class="dia-enlace deu-siTeDeben" href="#personales">Si te deben a ti, va en Más, en Me deben</a>`;
 
 /** Lo de abajo: este mes, qué pagar primero y las deudas en orden. */
@@ -282,6 +280,5 @@ export function htmlAbajoDeudas(m = deudasDeHoy()) {
     partes.push(_seccion(`${_titulo(m.deudas.length > 1 ? 'Tus deudas, en orden' : 'Tu deuda')}<ul class="deu-lista" role="list">${m.orden.map((d, i) => _fila(d, i, m)).join('')}</ul>`));
   }
   if (m.terminadas.length) partes.push(_seccion(`${m.deudas.length ? _titulo('Ya las terminaste') : ''}<ul class="fijo-renglones" role="list">${m.terminadas.map(_terminada).join('')}</ul>`));
-  partes.push(_AGREGAR);
   return `<div class="fijo-partes" data-parte="deudas">${partes.join('')}</div>`;
 }

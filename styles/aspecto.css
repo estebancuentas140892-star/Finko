@@ -325,20 +325,20 @@
   body:not(.kid) .anotar__pie { background: var(--fk-bg-base); }
   body:not(.kid) .con-mini .ano-caja__micro { border-radius: 999px; }
 
-  /* Llenar a mano: la portada es del color de lo que se anota (ADR 288). */
-  body:not(.kid) .modal-overlay.mano[data-parte="gast"] { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
-  body:not(.kid) .modal-overlay.mano[data-parte="fijos"] { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
-  body:not(.kid) .modal-overlay.mano[data-parte="deudas"] { --portada-1: var(--fk-portada-deudas-1); --portada-2: var(--fk-portada-deudas-2); }
-  body:not(.kid) .modal-overlay.mano[data-parte="presupuesto"] { --portada-1: var(--fk-portada-presupuesto-1); --portada-2: var(--fk-portada-presupuesto-2); }
+  /* La portada es del color de lo que se anota (ADR 288) o de la sección donde se tocó el + (ADR 292). */
+  body:not(.kid) .modal-overlay.anotar[data-parte="gast"] { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
+  body:not(.kid) .modal-overlay.anotar[data-parte="fijos"] { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
+  body:not(.kid) .modal-overlay.anotar[data-parte="deudas"] { --portada-1: var(--fk-portada-deudas-1); --portada-2: var(--fk-portada-deudas-2); }
+  body:not(.kid) .modal-overlay.anotar[data-parte="presupuesto"] { --portada-1: var(--fk-portada-presupuesto-1); --portada-2: var(--fk-portada-presupuesto-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="fondo"] { --portada-1: var(--fk-portada-fondo-1); --portada-2: var(--fk-portada-fondo-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="apartados"] { --portada-1: var(--fk-portada-apartados-1); --portada-2: var(--fk-portada-apartados-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="metas"] { --portada-1: var(--fk-portada-metas-1); --portada-2: var(--fk-portada-metas-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="inversion"] { --portada-1: var(--fk-portada-inversion-1); --portada-2: var(--fk-portada-inversion-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="personales"] { --portada-1: var(--fk-portada-personales-1); --portada-2: var(--fk-portada-personales-2); }
   body:not(.kid) .modal-overlay.mano[data-parte="tesoreria"] { --portada-1: var(--fk-portada-tesoreria-1); --portada-2: var(--fk-portada-tesoreria-2); }
-  body:not(.kid) .mano:not([data-parte="registrar"]) :is(.anotar__cab, .mano-arriba) { --fk-border-focus: var(--fk-portada-tinta); color: var(--fk-portada-tinta); }
+  body:not(.kid) .anotar[data-parte]:not([data-parte="registrar"]) :is(.anotar__cab, .mano-arriba) { --fk-border-focus: var(--fk-portada-tinta); color: var(--fk-portada-tinta); }
   body:not(.kid) .mano[data-parte="registrar"] .mano-arriba { color: var(--fk-portada-registrar-tinta); }
-  body:not(.kid) .mano:not([data-parte="registrar"]) .anotar__cab > button { background: var(--fk-portada-boton); color: var(--fk-portada-tinta); }
+  body:not(.kid) .anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab > button { background: var(--fk-portada-boton); color: var(--fk-portada-tinta); }
 
   /* ── 11. PRIMER USO ───────────────────────────────────────── */
   body:not(.kid) .primer-uso,

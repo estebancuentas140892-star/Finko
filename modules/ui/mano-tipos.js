@@ -17,7 +17,7 @@
  * @property {string} guardar   Lo que dice el botón.
  * @property {string} faltaValor
  * @property {string} [faltaNombre]
- * @property {Array<{ tipo: string, titulo: string, para: string, icono: string }>} [caminos]
+ * @property {Array<{ tipo: string, titulo?: string, para?: string, icono?: string }>} [caminos]
  *   Las dos cosas que se pueden anotar de esa parte; el segundo se ofrece si ya hay algo.
  */
 
@@ -28,7 +28,7 @@ export const FORMULARIOS = Object.freeze({
     faltaValor: 'Escribe cuánto fue.',
   },
   ingreso: {
-    nombre: 'Ingreso', parte: 'tesoreria', icono: 'entra', para: 'Dinero que te llegó', cuanto: '¿Cuánto te llegó?', que: '¿De qué fue?', guardar: 'Guardar ingreso',
+    nombre: 'Ingreso', parte: 'tesoreria', icono: 'entra', para: 'Dinero que te llegó', cuanto: '¿Cuánto te llegó?', que: '¿De qué fue?', ejemplo: 'Sueldo', guardar: 'Guardar ingreso',
     faltaValor: 'Escribe cuánto te llegó.',
   },
   transferir: {
@@ -42,10 +42,8 @@ export const FORMULARIOS = Object.freeze({
   deudas: {
     nombre: 'Deuda', parte: 'deudas', para: 'Lo que debes o un abono', cuanto: '¿Cuánto debes?', que: '¿A quién le debes?', guardar: 'Guardar deuda',
     faltaValor: 'Escribe cuánto debes.', faltaNombre: 'Escribe a quién le debes.',
-    caminos: [
-      { tipo: 'deudas', titulo: 'Una deuda nueva', para: 'Le debes a alguien, a un banco o a una tienda', icono: 'deudas' },
-      { tipo: 'abono', titulo: 'Un abono', para: 'Pagaste una parte de lo que ya debes', icono: 'trending-down' },
-    ],
+    // Lo que se pregunta antes va en mano-opciones.js; aquí solo se dice que un abono es de Deuda.
+    caminos: [{ tipo: 'deudas' }, { tipo: 'abono' }],
   },
   abono: {
     nombre: 'Abono', parte: 'deudas', icono: 'trending-down', para: 'Pagaste una parte de lo que ya debes', cuanto: '¿Cuánto abonaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar abono',

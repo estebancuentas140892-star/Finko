@@ -98,6 +98,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                          Es solo un dato: NO implica que Finko
  *                                          abone el dinero solo (eso lo marca
  *                                          `creditoAutomatico`, PA.1b).
+ * @property {boolean}     [porConfirmar]  ADR 292: se anotó con "Todavía no". No suma hasta
+ *                                          que la persona diga en Inicio que llegó.
+ * @property {string}      [fechaInicio]   'YYYY-MM-DD'. El día, si es de una sola vez, o desde
+ *                                          cuándo cuenta la semana (ADR 292).
  * @property {boolean}     [creditoAutomatico] PA.1b (ADR 052 D2/D3). true cuando el
  *                                          banco abona este ingreso solo. Finko NO
  *                                          lo registra por su cuenta: al abrir, la

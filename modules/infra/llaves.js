@@ -65,6 +65,23 @@ export function errorFormatoLlave(tipo, valor) {
   return formato && !formato[0].test(valor) ? `${formato[1]}.` : null;
 }
 
+/**
+ * Lo que alguien da para que le paguen, escrito en una sola casilla (ADR 292):
+ * un celular, un correo, una llave con @ o un número de cuenta.
+ * @param {string} texto
+ * @returns {{ pago: import('../core/state.js').DatosPago|null, error: string }}
+ */
+export function leerDatoPago(texto) {
+  const v = String(texto ?? '').trim();
+  if (!v) return { pago: null, error: '' };
+  if (pareceTarjeta(v)) return { pago: null, error: 'Eso parece el número de una tarjeta. Finko no lo guarda.' };
+  const tipo = v.startsWith('@') ? 'Alfanumérica' : v.includes('@') ? 'Correo' : /^3\d{9}$/.test(limpiarLlave('Celular', v)) ? 'Celular' : '';
+  if (!tipo) return { pago: { numeroCuenta: v }, error: '' };
+  const valor = limpiarLlave(tipo, v);
+  const error = errorFormatoLlave(tipo, valor) ?? '';
+  return { pago: error ? null : { llave: { tipo, valor } }, error };
+}
+
 /** ¿Es uno de los tipos de Bre-B? */
 export const esTipoLlave = (tipo) => TIPOS_LLAVE.includes(tipo);
 

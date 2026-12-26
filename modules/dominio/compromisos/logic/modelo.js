@@ -723,7 +723,9 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
     cuentaDebitoId:   automatico ? (datos.cuentaDebitoId || null) : null,
     // PAG.1 (ADR 175 D1): siempre explícito, como el débito: editar() mezcla
     // shallow, y quitar el dato debe escribir el `null`.
-    datosPago: _llevaDatosPago(datos.tipo) ? normalizarDatosPago(datos) : null,
+    // La de una entidad solo los trae desde el + (ADR 292): sin el campo, no se
+    // escribe nada y lo guardado sigue ahí.
+    ...(datos.tipo === 'deuda-entidad' ? {} : { datosPago: _llevaDatosPago(datos.tipo) ? normalizarDatosPago(datos) : null }),
   };
 
   if (datos.tipo === 'fijo') {

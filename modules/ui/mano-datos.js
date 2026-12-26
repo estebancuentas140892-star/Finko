@@ -6,20 +6,25 @@
  * El HTML que sale de aquí ya va escapado.
  */
 
-import { BANCOS_CO, TARJETA_PREFIJO } from '../core/constants.js';
-import { calcularMontoTotalFondo } from '../dominio/ahorro/logic.js';
-import { avisoTasaAlta } from '../dominio/compromisos/logic/modelo.js';
+import { BANCOS_CO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO } from '../core/constants.js';
+import { calcularMontoTotalFondo, calcularObjetivoFondo } from '../dominio/ahorro/logic.js';
+import { avisoTasaAlta, tasaMensualToEA } from '../dominio/compromisos/logic/modelo.js';
+import { fijoDicho } from '../dominio/documentos/apartado.js';
 import { fijosDelMes } from '../dominio/compromisos/logic/fijos-mes.js';
-import { fechaLarga, mesDe } from '../dominio/compromisos/fijos-textos.js';
+import { diaSemana, fechaLarga, mesDe } from '../dominio/compromisos/fijos-textos.js';
 import { nombreDeuda } from '../dominio/compromisos/deudas-textos.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
-import { calcularProgreso } from '../dominio/presupuesto/logic.js';
+import { calcularProgreso, gastadoDeLaParte } from '../dominio/presupuesto/logic.js';
 import { normal } from '../dominio/documentos/entender.js';
+import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { costoGMF, retirosGMFDelMes, trasladoMismoBanco } from '../infra/gmf.js';
 import { interesDelPago } from '../infra/interes-deuda.js';
 import { proyectarInversion } from '../infra/portafolio.js';
+import { hijosDeCategoria } from '../infra/taxonomia.js';
 import { diaCorto, esc, f } from '../infra/utils.js';
+import { ocurrenciasEnRango } from '../infra/vencimientos.js';
 import * as datos from './anotar-datos.js';
+import { A_QUIEN, CLASES_FIJO } from './mano-opciones.js';
 import { FORMULARIOS } from './mano-tipos.js';
 
 /**
@@ -35,13 +40,24 @@ import { FORMULARIOS } from './mano-tipos.js';
  * @property {string|null} [hasta] Para cuándo: el último día del mes elegido.
  * @property {number|null} [diaPago]
  * @property {string} [frecuencia]
- * @property {'persona'|'banco'|'tarjeta'} [aQuien]
+ * @property {'persona'|'banco'|'tienda'|'otra'|'tarjeta'} [aQuien]
+ * @property {'servicio'|'suscripcion'|'arriendo'|'otro'} [clase]  De un pago fijo; en una inversión, qué es.
+ * @property {boolean} [porLlegar] Un ingreso que todavía no llega.
+ * @property {Llega} [llega]
+ * @property {string|null} [proximo] El día en que se espera.
+ * @property {boolean} [soloParte] Un límite de una parte de la categoría.
+ * @property {string|null} [parteId]
+ * @property {number|null} [meses]  Para cuántos meses es el fondo.
+ * @property {'mensual'|'EA'} [interesUnidad]
+ * @property {string} [pago]       La llave o la cuenta para pagarle.
+ * @property {string} [cuentaDebitoId]
  * @property {number|null} [cuota]
  * @property {string} [cambia]     El límite que se vino a cambiar: su categoría.
  * @property {{ categoria: string, monto: number, porque: string }|null} [sugerido] El valor con que se abrió un límite.
  * @property {string} [interes]    Como se escribió, en %.
  */
 
+/** @typedef {{ frecuencia: 'Única vez'|'Semanal'|'Quincenal'|'Mensual', dia: number, semana: number, fecha?: string }} Llega  Cuándo se espera un ingreso. */
 /** @typedef {{ hoyISO: string, nivel: string, ocultos: boolean, plata: (n: number) => string }} Como */
 
 /** La cuenta de efectivo que se crea al guardar, si la persona no tiene una. */
@@ -52,6 +68,70 @@ const _b = t => `<b>${esc(t)}</b>`;
 export const mesYAnio = iso => `${mesDe(iso)} de ${iso.slice(0, 4)}`;
 export const cuentaDe = (m, s, id = m.cuentaId) => datos.activas(s.cuentas).find(c => c.id === id) ?? null;
 export const tasaDe = m => Number(String(m.interes ?? '').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+
+/** El interés de una deuda como lo guarda Finko: una entidad, al año; una persona, como se dijo. */
+export const tasaDeLaDeuda = m => (m.aQuien !== 'persona' && m.interesUnidad !== 'EA' ? Math.round(tasaMensualToEA(tasaDe(m) / 100) * 10_000) / 100 : tasaDe(m));
+
+// ── LO QUE SE PREGUNTA ───────────────────────────────────────────
+
+/** Las preguntas de un formulario, según lo que ya se dijo. @returns {{ cuanto: string, que: string, ejemplo: string }} */
+export function preguntasDe(m) {
+  const t = FORMULARIOS[m.tipo];
+  const suyo = m.tipo === 'fijos' ? CLASES_FIJO[m.clase] : m.tipo === 'deudas' ? A_QUIEN[m.aQuien] : null;
+  const cuanto = m.tipo === 'ingreso' && m.porLlegar ? '¿Cuánto te va a llegar?' : m.tipo === 'deudas' && m.aQuien === 'persona' ? '¿Cuánto le debes?' : m.tipo === 'fijos' && m.cuotas > 1 ? '¿Cuánto es cada cuota?' : t.cuanto;
+  return { cuanto, que: suyo?.que ?? t.que ?? '', ejemplo: suyo?.ejemplo ?? t.ejemplo ?? '' };
+}
+
+const _CLASE_DE = { 'Servicios públicos': 'servicio', 'Internet y TV': 'servicio', Celular: 'servicio', Streaming: 'suscripcion', Suscripciones: 'suscripcion', Arriendo: 'arriendo' };
+const _CATEGORIA_DE = { servicio: 'Servicios públicos', suscripcion: 'Suscripciones', arriendo: 'Arriendo' };
+
+/** Lo que el nombre de un pago fijo dice de él: "Luz" es un servicio público. */
+const _fijoDicho = m => (m.nombre?.trim() ? fijoDicho(normal(m.nombre), { documento: true }) : null);
+
+/** La clase que dice el nombre, o null si no se sabe. */
+export const claseDelFijo = (m) => { const dicho = _fijoDicho(m); return dicho ? _CLASE_DE[dicho.categoria] ?? 'otro' : null; };
+
+/** La categoría y la marca con que se guarda un pago fijo. Lo que se eligió gana sobre lo que dice el nombre. */
+export function categoriaDelFijo(m) {
+  const dicho = _fijoDicho(m);
+  const sirve = dicho && (!m.claseDicha || (_CLASE_DE[dicho.categoria] ?? 'otro') === m.clase);
+  return { categoria: m.categoria ?? (sirve ? dicho.categoria : _CATEGORIA_DE[m.clase]) ?? null, marca: sirve ? dicho.marca ?? null : null };
+}
+
+/** La luz y el agua cambian cada vez; el internet y el arriendo, no. */
+export const sueleCambiar = m => m.clase === 'servicio' && !(m.cuotas > 1) && categoriaDelFijo(m).categoria === 'Servicios públicos';
+
+/** Las partes de una categoría que pueden llevar su límite. */
+export const partesDe = categoria => hijosDeCategoria(SUBCATEGORIAS_GASTO, categoria);
+const _parte = m => partesDe(m.categoria).find(h => h.id === m.parteId) ?? null;
+
+// ── UN INGRESO QUE TODAVÍA NO LLEGA ──────────────────────────────
+
+const _masDias = (iso, n) => { const [a, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(a, m - 1, d + n)).toISOString().slice(0, 10); };
+
+/** Lo que el Calendario necesita para saber cuándo cae. */
+export function cuandoSeEspera({ frecuencia, dia, semana, fecha }, hoyISO) {
+  if (frecuencia === 'Única vez') return { frecuencia, diaPago: Number(fecha.slice(8)), fechaInicio: fecha };
+  if (frecuencia !== 'Semanal') return { frecuencia, diaPago: dia };
+  const primera = _masDias(hoyISO, (semana - new Date(`${hoyISO}T12:00:00`).getDay() + 7) % 7);
+  return { frecuencia, diaPago: Number(primera.slice(8)), fechaInicio: primera };
+}
+
+/** El día en que se espera, o null si no se ha dicho. */
+export function proximoQueLlega(m, hoyISO) {
+  if (!m.llega) return null;
+  if (m.llega.fecha && m.llega.frecuencia === 'Única vez') return m.llega.fecha;
+  // Todo lo que se repite cae al menos una vez al mes.
+  return ocurrenciasEnRango(cuandoSeEspera(m.llega, hoyISO), hoyISO, _masDias(hoyISO, 40))[0] ?? null;
+}
+
+/** "Cada mes, el 30", "Cada quincena, 15 y 30", "El 30 de diciembre". */
+export function cuandoLlega({ frecuencia, dia, semana, fecha }, hoyISO) {
+  if (frecuencia === 'Única vez') return `El ${fechaLarga(fecha, hoyISO)}`;
+  if (frecuencia === 'Quincenal') return `Cada quincena, ${dia} y ${dia + 15}`;
+  // El 4 de enero de 2026 fue domingo.
+  return frecuencia === 'Semanal' ? `Cada ${diaSemana(`2026-01-${String(4 + semana).padStart(2, '0')}`)}` : `Cada mes, el ${dia}`;
+}
 
 /** Cuántos meses hay de una fecha a otra; mínimo uno. */
 export function mesesHasta(hasta, desde) {
@@ -64,7 +144,7 @@ export function mesesHasta(hasta, desde) {
 
 const _VIVOS = {
   abono: s => (s.compromisos ?? []).filter(c => String(c.tipo).startsWith('deuda') && c.activo !== false && _n(c.saldoTotal) > 0)
-    .map(c => ({ id: c.id, nombre: nombreDeuda(c), debe: _n(c.saldoTotal), cuota: _n(c.cuotaMensual) })),
+    .map(c => ({ id: c.id, nombre: nombreDeuda(c), debe: _n(c.saldoTotal), cuota: _n(c.cuotaMensual), clase: c.categoria === 'Tarjeta de crédito' ? 'tarjeta' : c.tipo })),
   'metas-aporte': s => (s.metas ?? []).filter(m => !m.completada).map(_bolsa),
   'apartados-aporte': s => (s.apartados ?? []).filter(a => !a.completado).map(_bolsa),
   'me-pagaron': s => (s.personales ?? []).filter(p => !p.liquidado).map(p => ({ id: p.id, nombre: p.persona, debe: calcularPendiente(p) })),
@@ -85,6 +165,9 @@ export const cambiaSuLimite = m => m.tipo === 'presupuesto' && Boolean(m.cambia)
 
 /** El límite que ya tiene esa categoría entera. */
 export const limiteDe = (categoria, s) => (s.presupuestos ?? []).find(p => p.categoria === categoria && !p.soloParte) ?? null;
+
+/** El límite de una sola parte que ya tiene esa categoría: ahí se suma la otra. */
+export const limiteDeParte = (categoria, s) => (s.presupuestos ?? []).find(p => p.activo !== false && p.categoria === categoria && p.soloParte) ?? null;
 
 /** El banco o la app que nombra una cuenta: "Nequi", "la de Bancolombia". */
 export function bancoDelNombre(nombre) {
@@ -128,11 +211,15 @@ export function falta(m, s) {
   if (sinValor) return { campo: 'monto', texto: t.faltaValor };
   if (t.que && t.faltaNombre && !m.nombre.trim() && !(m.tipo === 'cuenta' && m.banco)) return { campo: 'nombre', texto: t.faltaNombre };
   if (t.cual && !(m.tipo === 'presupuesto' ? m.categoria : _elegido(m, s))) return { campo: 'cual', texto: t.faltaNombre };
+  if (m.soloParte && !_parte(m)) return { campo: 'parte', texto: 'Elige cuál parte.' };
+  if (m.porLlegar && !m.proximo) return { campo: 'llega', texto: 'Elige cuándo llega.' };
+  if (m.tipo === 'deudas' && m.automatico && !(m.cuota > 0)) return { campo: 'cuota', texto: 'Para que se pague sola, escribe la cuota.' };
+  if (m.tipo === 'deudas' && m.automatico && !m.diaPago) return { campo: 'dia', texto: 'Para que se pague sola, elige el día.' };
   if (m.tipo === 'transferir') {
     if (!cuentaDe(m, s)) return { campo: 'cuenta', texto: 'Elige de qué cuenta salió.' };
     if (!m.destinoId || m.destinoId === m.cuentaId) return { campo: 'destino', texto: 'Elige a qué cuenta llegó.' };
   }
-  if (_SUBEN.has(m.tipo) && !m.cuentaId && !m.bancoNuevo) return { campo: 'cuenta', texto: 'Elige a dónde llegó.' };
+  if (_SUBEN.has(m.tipo) && !m.porLlegar && !m.cuentaId && !m.bancoNuevo) return { campo: 'cuenta', texto: 'Elige a dónde llegó.' };
   if (m.tipo === 'cuenta' && !m.banco) return { campo: 'banco', texto: 'Elige dónde está ese dinero.' };
   return null;
 }
@@ -185,6 +272,10 @@ function _yaEsta(m, s, d) {
     const c = _VIVOS.abono(s).find(x => _mismo(x.nombre, m.nombre));
     return c && { clave: 'repetido', titulo: `Ya le debes a ${c.nombre}`, texto: `Son ${d.plata(c.debe)}. ¿Es más dinero de lo mismo?`, guardar: 'Guardar otra deuda', botones: [_boton('Sumarlo', 'mano-sumar', { id: c.id })] };
   }
+  if (m.porLlegar) {
+    const i = (s.ingresos ?? []).find(x => x.activo !== false && _mismo(x.descripcion, m.nombre));
+    return i && { clave: 'repetido', titulo: `Ya esperas ${i.descripcion}`, texto: `Son ${d.plata(_n(i.monto))}. ¿Es otro ingreso?`, guardar: 'Guardar otro', botones: [] };
+  }
   if (m.tipo === 'cuenta') {
     const c = datos.activas(s.cuentas).find(x => _mismo(x.nombre, m.nombre));
     return c && { clave: 'repetido', titulo: `Ya tienes una cuenta ${c.nombre}`, texto: 'Ponle otro nombre para no confundirlas.', botones: [] };
@@ -204,10 +295,12 @@ export function aviso(m, s, d) {
   if (!(m.monto > 0)) return null;
   const deMas = _sePasa(m, s, d) ?? _noAlcanza(m, s, d);
   if (deMas) return deMas;
-  if (m.tipo === 'deudas' && avisoTasaAlta({ tipo: m.aQuien === 'persona' ? 'deuda-personal' : 'deuda-entidad', tasa: tasaDe(m) || '' })) {
+  if (m.tipo === 'deudas' && avisoTasaAlta({ tipo: m.aQuien === 'persona' ? 'deuda-personal' : 'deuda-entidad', tasa: tasaDeLaDeuda(m) || '' })) {
     return { clave: 'interes', titulo: 'El interés parece muy alto', texto: 'Revisa que esté bien.', botones: [] };
   }
-  const limite = m.tipo === 'presupuesto' && !cambiaSuLimite(m) ? limiteDe(m.categoria, s) : null;
+  const deParte = m.soloParte ? _n(limiteDeParte(m.categoria, s)?.subcategorias?.[m.parteId]) : 0;
+  if (deParte) return { clave: 'limite', suave: true, guardar: 'Cambiar límite', titulo: `Ya tienes un límite de ${_parte(m).nombre}`, texto: `Es de ${f(deParte)} al mes. Si guardas, cambia por este.`, botones: [] };
+  const limite = m.tipo === 'presupuesto' && !m.soloParte && !cambiaSuLimite(m) ? limiteDe(m.categoria, s) : null;
   if (limite) {
     return { clave: 'limite', suave: true, guardar: 'Cambiar límite', titulo: `Ya tienes un límite de ${limite.categoria}`, texto: `Es de ${f(_n(limite.montoMensual))} al mes. Si guardas, cambia por este.`, botones: [] };
   }
@@ -218,6 +311,10 @@ export function aviso(m, s, d) {
 
 const _progresoDelLimite = (m, s, d) => {
   const [anio, mes] = d.hoyISO.split('-').map(Number);
+  if (m.soloParte) {
+    const gastado = gastadoDeLaParte({ categoria: m.categoria, subcategorias: { [m.parteId]: _n(m.monto) } }, s.gastos ?? [], anio, mes);
+    return { gastado, restante: _n(m.monto) - gastado };
+  }
   return calcularProgreso({ categoria: m.categoria, montoMensual: _n(m.monto) }, s.gastos ?? [], anio, mes);
 };
 
@@ -240,6 +337,7 @@ export function detalle(m, s, d) {
       return `${esc(m.categoria)} llega a ${_b(f(_progresoDelLimite(m, s, d).gastado + m.monto))} este mes.`;
     }
     case 'ingreso': {
+      if (m.porLlegar) return m.proximo ? `${m.llega.frecuencia === 'Única vez' ? 'Lo esperas' : 'El próximo es'} el ${_b(fechaLarga(m.proximo, d.hoyISO))}. Ese día Finko te pregunta si llegó.` : '';
       const { antes, despues } = dinero(1);
       if (!despues?.conPagos || antes.queda >= 0) return '';
       return despues.queda < 0 ? `Va para tus pagos. Todavía te faltarían ${_b(d.plata(-despues.queda))}.` : `Cubres los ${_b(d.plata(-antes.queda))} que te faltaban para tus pagos.`;
@@ -250,12 +348,16 @@ export function detalle(m, s, d) {
       return partes.length ? partes.join(' ') : 'Solo cambia de lugar. Tienes el mismo dinero.';
     }
     case 'fijos': {
+      if (m.cambia) return 'Como cambia cada vez, Finko te pregunta cuánto llegó.';
+      if (m.cuotas > 1) return `En total son ${_b(f(m.monto * m.cuotas))}. Al pagar la última, sale de tus fijos.`;
       if (d.nivel === 'principiante' || (m.frecuencia ?? 'Mensual') !== 'Mensual') return '';
       const mes = fijosDelMes({ compromisos: s.compromisos, gastos: s.gastos, prefijoMes: d.hoyISO.slice(0, 7), hoyISO: d.hoyISO });
       return `Con este, tus fijos suman ${_b(f(mes.falta + mes.pagado + m.monto))} en ${mesDe(d.hoyISO)}.`;
     }
     case 'deudas': {
       if (!(m.cuota > 0)) return '';
+      const deDonde = m.automatico && m.diaPago ? cuentaDe(m, s, m.cuentaDebitoId) : null;
+      if (deDonde) return `El ${m.diaPago} de cada mes sale de ${esc(deDonde.nombre)}. Ese día lo confirmas con un toque.`;
       if (avanzado) return `La cuota es el ${Math.round((m.cuota / m.monto) * 100)} % de lo que debes.`;
       const n = Math.ceil(m.monto / m.cuota);
       return `La pagas en cerca de ${n === 1 ? 'un mes' : `${n} meses`}, sin contar intereses.`;
@@ -276,6 +378,7 @@ export function detalle(m, s, d) {
       return r?.rendimiento > 0 ? `Al ${esc(m.interes)} % al año ganarías cerca de ${_b(f(Math.round(r.rendimiento)))} en ${mesesHasta(m.hasta, m.fecha)} meses.` : 'Queda aparte: no suma en tu dinero disponible.';
     }
     case 'me-pagaron': { const c = cuentaDe(m, s); return c ? `${esc(c.nombre)} sube a ${_b(d.plata(_n(c.saldo) + m.monto))}.` : ''; }
+    case 'presupuesto': { const entera = m.soloParte && m.parteId ? limiteDe(m.categoria, s) : null; return entera ? `${esc(m.categoria)} sigue con su límite de ${esc(f(_n(entera.montoMensual)))}.` : ''; }
     case 'cuenta': {
       const total = datos.activas(s.cuentas).reduce((t, c) => t + _n(c.saldo), 0) + m.monto;
       return avanzado && total > m.monto ? `Sería el ${Math.round((m.monto / total) * 100)} % de tu dinero.` : '';
@@ -290,6 +393,7 @@ export function detalle(m, s, d) {
  */
 export function comoQueda(m, s, d) {
   if (m.tipo === 'fijos' && m.moneda && !(m.monto > 0)) return 'Lo calculamos en pesos el día que lo pagues.';
+  if (m.porLlegar) return 'No suma a tu dinero disponible hasta que digas que llegó.';
   if (!(m.monto > 0)) return '';
   const cuenta = cuentaDe(m, s);
   const x = _elegido(m, s);
@@ -320,12 +424,16 @@ export function comoQueda(m, s, d) {
       return saldo > 0 ? `Quedas debiendo ${esc(d.plata(saldo))}.` : 'Con este abono, terminas de pagarla.';
     }
     case 'presupuesto': {
-      if (!m.categoria) return '';
+      if (!m.categoria || (m.soloParte && !m.parteId)) return '';
       const { gastado, restante } = _progresoDelLimite(m, s, d);
       if (!gastado) return 'Lo verás en Inicio cuando te acerques.';
       return restante >= 0 ? `Este mes llevas ${esc(f(gastado))}. Te quedan ${esc(f(restante))}.` : `Este mes ya llevas ${esc(f(gastado))}. Quedaría pasado.`;
     }
-    case 'fondo': return `Tu fondo queda en ${esc(d.plata(totalDelFondo(s) + m.monto))}. El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`;
+    case 'fondo': {
+      const meta = s.ahorro?.fondoEmergencia?.activo ? 0 : calcularObjetivoFondo(gastosFijosMensuales(s.compromisos ?? []), m.meses ?? 3);
+      if (meta > 0) return `Llevas ${esc(d.plata(totalDelFondo(s) + m.monto))} de ${esc(f(meta))}. El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`;
+      return `Tu fondo queda en ${esc(d.plata(totalDelFondo(s) + m.monto))}. El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`;
+    }
     case 'fondo-sacar': return `En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}. El dinero sigue en tus cuentas.`;
     case 'apartados': case 'metas':
       return m.hasta ? `Guarda ${esc(f(Math.ceil(_alMes(m))))} al mes y en ${mesYAnio(m.hasta)} ${m.tipo === 'metas' ? 'la' : 'lo'} tienes.` : '¿Para cuándo es? Con la fecha te decimos cuánto guardar al mes.';
@@ -383,6 +491,6 @@ export const llevaAlgo = m => m.monto > 0 || Boolean(m.nombre.trim());
 
 /** "Gasto: Droguería, $100.000". */
 export const resumen = (m) => {
-  const que = [m.nombre.trim() || m.categoria || '', m.monto > 0 ? f(m.monto) : ''].filter(Boolean).join(', ');
+  const que = [m.nombre.trim() || (m.soloParte && _parte(m)?.nombre) || m.categoria || '', m.monto > 0 ? f(m.monto) : ''].filter(Boolean).join(', ');
   return `${FORMULARIOS[m.tipo].nombre}: ${que}`;
 };

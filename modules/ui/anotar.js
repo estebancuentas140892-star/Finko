@@ -60,7 +60,8 @@ import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
-import { abrirMano, borradorDeMano, olvidarBorrador } from './mano.js';
+import { abrirMano, borradorDeMano, conectarMano, olvidarBorrador, opcionesDe } from './mano.js';
+import { LUGARES, esDeOtroLugar, htmlOtraCosa } from './mano-opciones.js';
 import { deLaAnotacion, resumen } from './mano-datos.js';
 import { sugeridoEn } from './mano-tipos.js';
 import { htmlBorrador, htmlLlenarAMano } from './mano-vista.js';
@@ -233,6 +234,33 @@ function _pantalla() {
   if (lista.length > 1 && _e.uno === null) return _pantallaDeVarios(lista, d);
   const a = lista[_e.uno ?? 0];
   if (_e.deVoz && _noSeEntendio(a)) { _e.fallo = 'no-entendio'; return _pantallaDeLaVozQueNo(); }
+  const p = _pantallaDe(a, d, mensaje);
+  return { ...p, cuerpo: _deOtroLugar(a) + p.cuerpo };
+}
+
+/** "Esto parece un gasto. Se guarda en Día a día": solo si nadie eligió qué es. */
+function _deOtroLugar(a) {
+  if (_e.tipo || _e.uno !== null || !esDeOtroLugar(a.tipo, _e.lugar)) return '';
+  const t = TIPOS[a.tipo];
+  const p = parte(t.parte);
+  return vista.htmlDeOtroLugar({
+    parteDe: t.parte, dibujo: t.icono ?? p.icono, que: _QUE_ES[a.tipo] ?? t.elegir.toLowerCase(), donde: p.nombre, aqui: parte(_e.lugar).nombre, no: _NO_ES[_e.lugar],
+  });
+}
+const _QUE_ES = { 'pago-fijo': 'un pago fijo', abono: 'un abono', presto: 'dinero que prestaste', fondo: 'algo para tu fondo', transferir: 'dinero entre tus cuentas' };
+const _NO_ES = { gast: 'No, es un gasto', fijos: 'No, es un pago fijo', deudas: 'No, es una deuda', presupuesto: 'No, es un límite' };
+
+/** "No, es una deuda": queda el valor, y lo que falta se pregunta. */
+function _esDeAqui() {
+  const { tipo } = LUGARES[_e.lugar];
+  if (_e.lugar === 'gast' || _e.lugar === 'fijos') { _ponerTipo(tipo); _enfocar('parte'); return; }
+  const a = _sinEstimado(_actual());
+  const { adjunto } = _e;
+  cerrarModal(_overlay());
+  abrirMano({ tipo, con: { monto: a.monto ?? null, ...(adjunto ? { adjunto } : {}) } });
+}
+
+function _pantallaDe(a, d, mensaje) {
   if (a.tipo === 'gasto') return { ...mensaje, ..._pantallaDelGasto(a, d) };
   if (a.tipo === 'ingreso') return { ...mensaje, ..._pantallaDelIngreso(a, d) };
   if (a.tipo === 'pago-fijo') return { ...mensaje, ...(_e.leido ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, _esPdf(_e.adjunto?.archivo)) } : {}), ...(_reparto(a) ? pantallaDelReparto(_e.reparto, a, d) : fijo.pantallaDelPago(a, d)) };
@@ -240,12 +268,20 @@ function _pantalla() {
   return { ...mensaje, ..._pantallaDeOtro(a) };
 }
 
-const _tituloVacio = () => (_e.tipo ? TIPOS[_e.tipo].elegir : '¿Qué anotamos?');
+const _tituloVacio = () => (_e.tipo ? TIPOS[_e.tipo].elegir : LUGARES[_e.lugar]?.titulo ?? '¿Qué anotamos?');
 
 /** Sin nada escrito: contarlo en la caja o llenarlo a mano, con lo de este lugar primero (ADR 288). */
 function _pantallaVacia(d) {
   const titulo = _tituloVacio();
   if (_e.tipo === 'pago-fijo') return { titulo, caja: true, cuerpo: fijo.vacioDelPago(d), pie: [] };
+  const suyo = _e.tipo ? null : LUGARES[_e.lugar];
+  if (suyo) {
+    const llevaba = borradorDeMano();
+    return {
+      titulo, caja: true, pie: [],
+      cuerpo: (llevaba ? htmlBorrador(llevaba, resumen(llevaba)) : '') + opcionesDe(suyo.tipo) + (suyo.tipo === 'gasto' ? _loDeSiempre('gasto', d) : '') + htmlOtraCosa(),
+    };
+  }
   const sugerido = _e.tipo || sugeridoEn(_e.lugar);
   const donde = !_e.tipo && sugerido !== 'gasto' ? `Estás en ${parte(_e.lugar).nombre}` : '';
   const borrador = _e.tipo ? null : borradorDeMano();
@@ -518,6 +554,7 @@ function _pintar({ decir = '', arriba = false } = {}) {
   clearTimeout(_pintarLuego);
   _pedirTasas();
   const p = _pantalla();
+  if (LUGARES[_e.lugar]) _overlay().dataset.parte = _e.lugar; else delete _overlay().dataset.parte;
   _el('anotar-titulo').textContent = p.titulo;
   _el('anotar-caja').hidden = !p.caja;
   _el('anotar-arriba').innerHTML = p.arriba ?? '';
@@ -545,7 +582,7 @@ function _pintarCaja(mano = _el('anotar-caja-pie').dataset.hay === 'mano') {
   const estado = !hay ? 'false' : mano ? 'mano' : 'true';
   if (pie.dataset.hay !== estado) {
     pie.dataset.hay = estado;
-    pie.innerHTML = vista.htmlBotonesDeLaCaja({ texto: hay, voz: hayVoz(), mano });
+    pie.innerHTML = vista.htmlBotonesDeLaCaja({ texto: hay, voz: hayVoz(), mano, ...(LUGARES[_e.lugar] && !_e.tipo ? LUGARES[_e.lugar] : {}) });
   }
   caja.style.height = 'auto';
   caja.style.height = `${caja.scrollHeight}px`;
@@ -565,20 +602,23 @@ function _pintarCuentas() {
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 /**
- * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar }} [opciones]
+ * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar, pagar?: string }} [opciones]
+ *   `pagar`: el id del pago fijo que se tocó.
  *   `estado`: vuelve a lo que se estaba anotando.
  */
-export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', estado = null } = {}) {
+export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', estado = null, pagar = '' } = {}) {
   _registrar();
+  conectarMano();
   _cerrarHoja();
   _e = estado ?? { ..._nuevo(), tipo, lugar, texto, fijoId };
   _pedidas.clear();
   _caja().value = _e.texto;
   _el('anotar-caja-pie').dataset.hay = '';
-  _caja().placeholder = ejemploQueToca(`anotar-${tipo || 'todo'}`, TIPOS[tipo || 'gasto'].ejemplos);
+  _caja().placeholder = tipo || !LUGARES[lugar] ? ejemploQueToca(`anotar-${tipo || 'todo'}`, TIPOS[tipo || 'gasto'].ejemplos) : ejemploQueToca(`anotar-en-${lugar}`, LUGARES[lugar].ejemplos);
   const overlay = _overlay();
   if (!overlay.hasAttribute('data-open')) abrirModal(overlay);
   _pintar({ arriba: true });
+  if (pagar) _elegirFijo(pagar);
   if (hoja) _abrirHoja(hoja);
   if (pegar) _pegar();
   if (mensaje) _leerMensaje(mensaje);
@@ -702,7 +742,7 @@ async function _pegar() {
 async function _leerMensaje(texto) {
   const limpio = texto.trim();
   const dePago = _e.tipo === 'pago-fijo';
-  Object.assign(_e, { ..._nuevo(), tipo: dePago ? _e.tipo : '', mensaje: { texto: limpio, de: '', completo: false } });
+  Object.assign(_e, { ..._nuevo(), tipo: dePago ? _e.tipo : '', lugar: _e.lugar, mensaje: { texto: limpio, de: '', completo: false } });
   const mio = _e;
   const { interpretacion, propuesta, ingreso } = await leerMensaje(limpio);
   if (mio !== _e || !_overlay().hasAttribute('data-open')) return;
@@ -728,8 +768,17 @@ async function _leerMensaje(texto) {
       cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
+    const abono = propuesta ? _abonoDeLoLeido({ nombre, monto: p.monto }) : null;
+    if (abono) _e.base = { ...abono, fecha: _e.base.fecha, cuentaId: _e.base.cuentaId };
   }
   _pintar({ decir: 'ya', arriba: true });
+}
+
+/** En Deudas, el comprobante o el mensaje de una que ya existe es un abono. */
+function _abonoDeLoLeido({ nombre, monto }) {
+  if (_e.lugar !== 'deudas' || !nombre || !(monto > 0)) return null;
+  const [a] = entender({ texto: `Aboné ${monto} a ${nombre}`, hoy: hoy(), cuentas: [], deudas: destinosAbono(S.compromisos) }).lista;
+  return a?.tipo === 'abono' && a.deudaId ? { tipo: 'abono', deudaId: a.deudaId, nombre: a.nombre, monto } : null;
 }
 
 /**
@@ -769,7 +818,7 @@ function _llegaArchivo(archivo) {
 /** @param {{ cuentaId?: string|null, fecha?: string }|null} [delPago] Lo que ya dijo el mensaje del banco: con qué y cuándo se pagó. */
 async function _leerArchivo(archivo, delPago = null) {
   _soltar();
-  _e = { ..._nuevo(), tipo: _e.tipo, fijoId: _e.fijoId, modo: 'leyendo' };
+  _e = { ..._nuevo(), tipo: _e.tipo, lugar: _e.lugar, fijoId: _e.fijoId, modo: 'leyendo' };
   const mio = _e;
   if (!_esPdf(archivo)) _foto = URL.createObjectURL(archivo);
   _lectura = new AbortController();
@@ -819,6 +868,8 @@ function _tomarLoLeido(leido) {
   const otra = enOtra ? { moneda: i.moneda, montoOriginal: i.total.valor } : {};
   const pago = leido.servicios.length > 1 ? { fijoId: null, cuales: [] } : _e.fijoId ? { fijoId: _e.fijoId } : _pagoDeLoLeido({ empresa: nuevoFijo, nombre, monto, dePago: _e.tipo === 'pago-fijo' });
   if (pago) { _e.base = { tipo: 'pago-fijo', ...pago, ...otra, nombre, monto, fecha: hoy() }; return; }
+  const abono = _abonoDeLoLeido({ nombre, monto });
+  if (abono) { _e.base = { ...abono, fecha: p?.fecha ?? i.fecha?.valor ?? hoy(), cuentaId: datos.cuentaDeSiempre(_cuentas(), S.gastos) }; return; }
   const categoria = datos.categoriaDeSiempre(S.gastos, nombre) ?? p?.categoria ?? null;
   const efectivo = i.medioPago?.valor === 'efectivo' ? _cuentas().find(c => bancoClase(c.banco) === 'efectivo') : null;
   _e.base = {
@@ -1220,7 +1271,6 @@ function _registrar() {
       _mini().querySelector(`[data-campo="${campo}"][data-valor="${valor}"]`)?.focus({ preventScroll: true });
     },
     'anotar-cuando-listo': _ponerCuando,
-    'mano-abrir': el => _aMano({ tipo: el.dataset.tipo }),
     'mano-seguir-borrador': () => _aMano({ borrador: true }),
     'mano-quitar-borrador': () => { olvidarBorrador(); _pintar(); _el('anotar-titulo').focus({ preventScroll: true }); announce('Descartaste lo que llevabas.'); },
     'anotar-hoja': el => _abrirHoja(el.dataset.hoja, el),
@@ -1242,6 +1292,9 @@ function _registrar() {
     'anotar-guardar': _guardar,
     'anotar-formulario': _alFormulario,
     'anotar-ir': el => _irA('ir-a-seccion', { target: el.dataset.lugar }),
+    'anotar-es-de-aqui': _esDeAqui,
+    // La primera vez, antes se dice a dónde va la foto.
+    'anotar-fuente': (el) => { if (S.config.avisoFoto) _escogerArchivo(el.dataset.fuente); else _abrirHoja('archivo', el); },
     'anotar-archivo': el => _escogerArchivo(el.dataset.fuente),
     'anotar-aviso-visto': () => { S.config.avisoFoto = hoy(); save(); _abrirHoja('archivo'); },
     'anotar-sin-foto': () => { _cerrarHoja(); _caja().focus(); },

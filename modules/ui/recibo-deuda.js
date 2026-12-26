@@ -30,6 +30,7 @@ import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import { boton } from './anotar-vista.js';
 import * as vista from './deuda-vista.js';
+import { abrirMano } from './mano.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { mostrarToast } from './toast.js';
@@ -270,6 +271,7 @@ export function abrirDeuda(id) {
     if (d.tarjeta) partes.push(_porDentroDeLaTarjeta(d, c));
     else partes.push(vista.htmlComoVas(d, con), d.noBaja ? '' : vista.htmlADondeVa(d, { ...con, explica: con.nivel !== 'avanzado' }));
   }
+  if (!d.terminada) partes.push(vista.htmlParaPagar(c, { oculto: _oculto() }));
   if (!basico || d.terminada) partes.push(vista.htmlPagos(d.pagos, con));
   _mostrar(d.tarjeta ? 'Tu tarjeta' : 'Tu deuda', { cuerpo: partes.join(''), pie: vista.htmlPieDeuda({ ...d, puedePasar: !d.tarjeta && !d.terminada }) });
   return true;
@@ -494,12 +496,11 @@ function _pasarLaCuota() {
 
 // ── CONECTAR ─────────────────────────────────────────────────────
 
-/** Qué formulario abre "¿A quién le debes?": la tarjeta, el suyo (con cupo). */
-const _QUIEN = {
-  persona: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal' }], banco: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad' }],
-  tarjeta: ['comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', desde: 'cuentas' }],
-  tienda: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal', nombre: 'La tienda' }],
-};
+/** "¿A quién le debes?" abre el formulario del + (ADR 292); la tarjeta, el suyo, que pide el cupo. */
+function _agregar({ quien }) {
+  if (quien === 'tarjeta') _irA('comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', desde: 'cuentas' });
+  else abrirMano({ tipo: 'deudas', con: quien ? { aQuien: quien } : null });
+}
 
 /** Se llama una vez desde bootstrap.js, después de los pagos fijos. */
 export function initReciboDeuda() {
@@ -560,7 +561,7 @@ export function initReciboDeuda() {
     'deuda-pasar-cuota': _pasarLaCuota,
     'deuda-deshacer-final': () => { _abono.deshacer(); decirQueCambio(''); _cerrar(); renderAll(); announce('Listo. El pago se deshizo.'); },
     'deuda-al-fondo': () => { _cerrar(); location.hash = '#fondo'; },
-    'deuda-agregar': (el) => { const [accion, datos] = _QUIEN[el.dataset.quien] ?? ['comp-elegir-tipo-nuevo-mano']; _irA(accion, datos); },
+    'deuda-agregar': el => _agregar(el.dataset),
   };
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
   _overlay().addEventListener('input', (e) => {
