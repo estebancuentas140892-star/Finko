@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos, las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-25. Comparado con "Contexto": 2026-12-24.
+> Revisado: 2026-12-26.
 
 ---
 
@@ -74,15 +74,16 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva.
-- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
+- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
+- **Las categorías:** [dibujos llenos](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), de su color y sin fondo.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos y casillas de una lista: el primero, con la forma del logo; el último, su espejo; los del medio, según cuántos hay.
-- **Se adapta al celular:** el completo es el original; con poca memoria, el sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; llena y con opciones debajo, en punta abajo. En una lista, los íconos: el primero, con la forma del logo; el último, su espejo; los demás, según su lugar.
+- **Se adapta al celular:** completo o, con poca memoria, sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones redondos,** uno solo lleno por pantalla.
-- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
+- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
 - **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo dibuja.
-- **No va:** vidrio borroso, brillos (salvo la barra), videos, animaciones que no paran, rachas, puntos ni lecciones.
+- **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
 
@@ -90,13 +91,13 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Un cobro en dólares también se dice en pesos.
-- Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
 - **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
 - **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
-- Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
+- Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.
 - **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---

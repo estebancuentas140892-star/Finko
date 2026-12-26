@@ -218,7 +218,8 @@
 | Pieza | Archivo | Ancla | Nota |
 |---|---|---|---|
 | Los tokens de cada trabajo | `styles/tokens.css`, `styles/themes.css` | `--fk-resumen*`, `--fk-alerta*`, `--fk-cerca*`, `--fk-bien*`, `--fk-sugerencia*`, `--fk-filtro*`, `--fk-riel*`, `--fk-seccion-coral*` | el claro redefine todo menos el bosque, que es igual en los dos temas |
-| El tono de cada categoría | `modules/core/constants.js`, `styles/components/atoms.css` | `TONO_CATEGORIA`, `tonoDeCategoria()`, `.cat-teja[data-cat]` | `tejaCategoria(id, dominio, tono)` pone `data-cat`; `--fk-cat-*-barra` es el de la barra sobre el bosque |
+| El tono de cada categoría | `modules/core/constants.js`, `styles/components/atoms.css` | `TONO_CATEGORIA`, `tonoDeCategoria()`, `.cat-teja[data-cat]` | `tejaCategoria(id, dominio, tono)` pone `data-cat`. Uno por categoría, el mismo en su ícono y su barra ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
+| Moto y Carro | `modules/infra/vehiculo.js`, `presupuesto/logic.js` | `elVehiculo()`, `vehiculoPorDecir()`, `pasarElVehiculo()`, `cubreLaCategoria()` | "Carro o moto" sigue solo en lo ya anotado: no se ofrece, y su límite cuenta las dos (`tambien`) |
 | El encabezado | `modules/ui/bloque-gastos.js` | `htmlBloqueGastos()` | desde GAS.10a, solo las pestañas (ADR 185 D1) |
 | Bosque, filtros y riel | `styles/identidad.css` | bloque "GAS.8 (ADR 182)" | va al final: gana a los bloques GAS.4 y GAS.7 |
 | La comparación, el reparto y las semanas (puras) | `modules/dominio/gastos/logic.js` | `comparacionDelMes()`, `repartoPorCategoria()`, `semanasDelMes()` | la comparación "a esta altura" corta el mes anterior en el día de hoy; las semanas van de lunes a domingo, recortadas al mes |

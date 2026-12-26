@@ -68,19 +68,19 @@
   /* ── EN QUÉ SE VA ─────────────────────────────────────────────
      La primera, a lo ancho; las demás, de a dos, y cada una crece con lo que
      lleva (`--parte-de`, en milésimas). Si dos no caben, una va debajo de la
-     otra. Juntas son una sola figura: el contenedor redondea por fuera. */
+     otra. Juntas son una sola figura: el contenedor redondea por fuera. El
+     color de cada una va solo en su ícono y en su barra (`--cat`, ADR 319). */
   .dia-piezas { display: flex; flex-direction: column; gap: 8px; overflow: clip; border-radius: var(--fk-redonda); box-shadow: var(--fk-pz-sombra); }
   .dia-fila { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dia-pieza { box-sizing: border-box; display: flex; flex: var(--parte-de) 1 0; flex-direction: column; gap: 3px; min-width: min-content; min-height: 113px; padding: 12px 14px; overflow: clip; border: 0; border-radius: var(--fk-punta); background: var(--fk-dia-pieza); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .dia-pieza { box-sizing: border-box; display: flex; flex: var(--parte-de) 1 0; flex-direction: column; gap: 3px; min-width: min-content; min-height: 113px; padding: 12px 14px; overflow: clip; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   :where(.dia-fila:last-child) > .dia-pieza { min-height: 96px; }
-  .dia-pieza--fuerte { background: var(--fk-parte-gast); }
-  .dia-pieza--otras { background: var(--fk-dia-otras); }
   .dia-pieza:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: -3px; }
   :is(.dia-gasto, .dia-semana, .dia-opcion-mes, .dia-mes, .dia-enlace):focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
   .dia-pieza__arriba { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .dia-pieza__abajo { display: flex; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
   .dia-pieza__icono { display: flex; flex: none; color: var(--fk-dia-trazo); }
   .dia-pieza__icono .icon { --fk-icon-size: 26px; --fk-icon-dot: currentColor; }
+  .dia-pieza__icono .icono-propio { --fk-icon-size: 34px; }
   .dia-pieza__nombre { font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
   .dia-pieza__pct { flex: none; margin-left: auto; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-medium); font-variant-numeric: tabular-nums; }
   .dia-pieza__monto { font-size: min(1.375rem, calc((100cqi - 32px) / var(--n) * 1.72)); line-height: 1.15; letter-spacing: -0.03em; }
@@ -105,8 +105,8 @@
   .dia-pieza__paso .icon { --fk-icon-size: 16px; flex: none; }
   .dia-pieza--fuerte > .dia-pieza__paso { margin: 0 -16px -14px; padding-left: 16px; }
   .dia-pieza--linea > .dia-pieza__paso { flex: 1 0 100%; margin: 6px -14px -10px; }
-  .dia-barra { display: flex; gap: 3px; height: 10px; overflow: hidden; border-radius: 5px; background: var(--fk-dia-riel); }
-  .dia-barra i { display: block; border-radius: 0 3px 3px 0; background: var(--fk-dia-icono); }
+  .dia-barra { display: flex; gap: 3px; height: 10px; overflow: hidden; border-radius: 5px; background: var(--fk-pz-suave); }
+  .dia-barra i { display: block; border-radius: 0 3px 3px 0; background: var(--cat, var(--fk-dia-icono)); }
   .dia-barra--paso { background: none; }
   .dia-barra .dia-barra__mas { flex: 1; border-radius: 3px 0 0 3px; background: var(--fk-pz-limite); }
   .dia-pieza .dia-barra { margin-top: 8px; }

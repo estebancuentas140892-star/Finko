@@ -1,5 +1,5 @@
 /**
- * tono-categoria.test.js - un tono por categoría de gasto (GAS.8a, ADR 182 D1).
+ * tono-categoria.test.js - un tono por categoría de gasto (GAS.8a, ADR 182 D1 y 319 D2).
  *
  * Cada categoría pinta su teja con un token `--fk-cat-*` que tiene que
  * existir en los dos temas; la teja lo recibe como `data-cat`.
@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CATEGORIAS_GASTO, TONO_CATEGORIA, tonoDeCategoria } from '../../modules/core/constants.js';
+import { CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, TONO_CATEGORIA, tonoDeCategoria } from '../../modules/core/constants.js';
 import { tejaCategoria } from '../../modules/infra/icons.js';
 
 const leer = (p) => readFileSync(resolve(process.cwd(), p), 'utf8');
@@ -17,28 +17,26 @@ const TEMAS = leer('styles/themes.css');
 const ATOMOS = leer('styles/components/atoms.css');
 
 describe('tonoDeCategoria (ADR 182 D1)', () => {
-  it('los nueve tonos del tablero', () => {
-    expect(['Mercado', 'Restaurantes', 'Transporte', 'Ropa', 'Café', 'Salud', 'Hogar', 'Entretenimiento', 'Servicios públicos'].map(tonoDeCategoria))
-      .toEqual(['mercado', 'restaurantes', 'transporte', 'ropa', 'cafe', 'salud', 'hogar', 'entretenimiento', 'servicios']);
+  it('cada categoría que se ofrece tiene su propio tono (ADR 319 D2)', () => {
+    const tonos = CATEGORIAS_GASTO_USUARIO.map(tonoDeCategoria);
+    expect(new Set(tonos).size).toBe(tonos.length);
+    for (const t of [TOKENS, TEMAS]) {
+      const valores = tonos.map(x => t.match(new RegExp(`--fk-cat-${x}:\\s+(#\\w+)`))[1]);
+      expect(new Set(valores).size).toBe(tonos.length);
+    }
   });
 
   it('las parientes toman el tono de su familia y lo que no está, el neutro', () => {
-    // GAS.10b (ADR 185 D3): los tonos del tablero de Colombia.
-    expect(tonoDeCategoria('Antojos')).toBe('cuidado');
-    expect(tonoDeCategoria('Carro o moto')).toBe('servicios');
-    expect(tonoDeCategoria('Familia')).toBe('restaurantes');
-    expect(tonoDeCategoria('Mascotas')).toBe('cafe');
+    expect(tonoDeCategoria('Carro o moto')).toBe('carro');
     expect(tonoDeCategoria('Alimentación')).toBe('mercado');
     expect(tonoDeCategoria('Vivienda')).toBe('hogar');
-    expect(tonoDeCategoria('Otros')).toBe('servicios');
-    expect(tonoDeCategoria('Mi categoría propia')).toBe('servicios');
+    expect(tonoDeCategoria('Mi categoría propia')).toBe('otros');
   });
 
-  it('cada tono tiene su token en los dos temas, su barra y su regla de teja', () => {
+  it('cada tono tiene su token en los dos temas y su regla de teja', () => {
     const tonos = new Set([...CATEGORIAS_GASTO.map(tonoDeCategoria), ...Object.values(TONO_CATEGORIA)]);
     for (const t of tonos) {
       expect(TOKENS, t).toMatch(new RegExp(`--fk-cat-${t}:\\s+#`));
-      expect(TOKENS, `${t}-barra`).toMatch(new RegExp(`--fk-cat-${t}-barra:\\s+#`));
       expect(TEMAS, t).toMatch(new RegExp(`--fk-cat-${t}:\\s+#`));
       expect(ATOMOS, t).toContain(`.cat-teja[data-cat="${t}"]`);
     }

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: la barra con los íconos llenos. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: los íconos propios de las categorías, y Moto aparte de Carro. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -19,7 +19,7 @@
 |---|---|
 | Tests unitarios + integración | 8931/8931 (2026-12-26, SW v1093) |
 | Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1090). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
-| Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
+| Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los íconos propios, y Moto aparte de Carro - 2026-12-26**
+Cada categoría con su dibujo y su color; faltan seis dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
 
 **La barra con los íconos llenos - 2026-12-26**
 Plateados, y dorado con luz el de la ventana abierta ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md)). SW v1093.
@@ -40,9 +43,6 @@ Ya no parece que Finko mueve el dinero. SW v1091.
 
 **"Puedes gastar" en grande - 2026-12-26**
 Arriba en Inicio, lo que de verdad se puede gastar o lo que falta, y debajo el total y qué incluye ([ADR 314](DECISIONS/314-puedes-gastar-en-grande.md)). SW v1090.
-
-**Día a día con el estilo nuevo - 2026-12-25**
-Las categorías en una figura, la semana en una tarjeta y corregir también se deshace ([ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)). SW v1089.
 
 ---
 

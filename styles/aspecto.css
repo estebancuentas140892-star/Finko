@@ -16,6 +16,17 @@
    10. Registrar         11. Primer uso   12. Movimiento
    ============================================================ */
 
+/* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
+   El dibujo de una categoría trae su color y llega a los bordes: llena el
+   lugar del ícono, va sin cuadro de fondo y toma las puntas de su lugar. */
+.icon.icono-propio { border-radius: 24%; }
+.icon--sm.icono-propio { --fk-icon-size: 22px; }
+.chip-cat > .icono-propio { --fk-icon-size: 28px; }
+:is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
+  .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja):has(> .icono-propio) { background: none; box-shadow: none; }
+:is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
+  .teja-op__teja) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
+
 @media (max-width: 1023.98px) {
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */
   body:not(.kid) {
@@ -179,14 +190,14 @@
      esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
      dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
   .parte-icono, .lim-teja, .fijo-dia, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
-  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
-  :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
+  :is(.alternan, .juntas, .res-lista, .iconos-lista) > * { --fk-forma-icono: var(--icono-lista); }
+  :is(.alternan, .juntas, .res-lista, .iconos-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
   /* En dos columnas, cada esquina del grupo lleva tres curvas y su punta hacia
      el centro; los de en medio, las cuatro suaves. En un solo renglón van
      redondos por fuera, y el que cierra solo, redondo abajo. */
@@ -200,6 +211,14 @@
   .juntas-en-dos > :first-child:nth-last-child(2),
   .juntas-en-dos > :first-child:last-child { --icono-en-dos: 35% 13% 13% 35%; }
   .juntas-en-dos > :nth-child(2):last-child { --icono-en-dos: 13% 35% 35% 13%; }
+  .ano-categoria > .icono-propio { border-radius: var(--fk-forma-icono); }
+  .iconos-lista > * .cat-teja, .mov-fila .list-item__icon > :is(.cat-teja, .bank-avatar) { border-radius: var(--fk-forma-icono); }
+  /* Movimientos es una sola lista con los días entre las filas: cada día
+     empieza y termina su figura. */
+  .mov-fila { --fk-forma-icono: 24%; }
+  .mov-fila:is(:last-child, :has(+ :is(.movimientos-dia, .movimientos-mes))) { --fk-forma-icono: var(--fk-forma-espejo); }
+  .movimientos-dia + .mov-fila { --fk-forma-icono: 35% 13% 35% 13%; }
+  .movimientos-dia + .mov-fila:is(:last-child, :has(+ :is(.movimientos-dia, .movimientos-mes))) { --fk-forma-icono: 35% 13% 13% 35%; }
   .alternan-sueltos > :nth-child(even) { --fk-forma-icono: var(--fk-forma-espejo); }
 
   /* El cuadro de un logo toma la forma de su lugar; solo, sin lista, lleva las

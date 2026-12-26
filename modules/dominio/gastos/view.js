@@ -10,7 +10,7 @@ import { marcaDeGasto, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
+import { CARRO_O_MOTO, CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria, hijoPorId } from '../../infra/taxonomia.js';
 import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
 import { cubreLaCategoria, presupuestosActivos } from '../presupuesto/logic.js';
@@ -900,6 +900,8 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
     ? chipCat(categoriaFija, categoriaFija, iconoDeCategoriaGasto(categoriaFija, personalizadas), true)
     : [
       ...CATEGORIAS_GASTO_USUARIO.map(c => chipCat(c, c, iconoDeCategoriaGasto(c, personalizadas))),
+      // La de antes (ADR 319 D5): escondida, salvo en un gasto que ya la tenga.
+      chipCat(CARRO_O_MOTO, CARRO_O_MOTO, iconoDeCategoriaGasto(CARRO_O_MOTO), false, true),
       ...personalizadas.map(c => chipCat(c.nombre, c.nombre, iconoDeCategoriaGasto(c.nombre, personalizadas), false, c.archivada === true)),
       chipCat(CATEGORIA_NUEVA_VALUE, 'Otra categoría', 'i-plus'),
     ].join('');

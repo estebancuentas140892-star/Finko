@@ -1,6 +1,6 @@
 # Los íconos propios de Finko
 
-> Revisado: 2026-12-26. **Estado: la barra ya está en la app ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)); las categorías, en camino.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
+> Revisado: 2026-12-26. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
 > **Para qué:** que Finko tenga una identidad propia. El cuadro completo es el objeto: la camisa, el bus, la taza.
 
 ## Lo que escogió el usuario (2026-12-26)
@@ -86,22 +86,18 @@
 
 **Se descartó** esconder la que no se usa: quien compra una moto no la encontraría.
 
-**Cuándo:** junto con los íconos, sin esperar el PR 150, que queda en pausa y toca esas mismas listas. Así cada una estrena su dibujo y los gastos se acomodan una sola vez.
+## Si se retoma el PR 150 (Fijos y los bancos)
 
-**Al programarlo:** subir la versión de los datos, un ADR nuevo que cambie el [185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) (D3), y revisar que Análisis y Límites sumen igual. Se toca `constants.js`, `storage.js` y `documentos/` (`dictado.js`, `mensajes.js`, `logic.js`). Confirmar otra vez lo de los peajes.
+Queda en pausa y toca los mismos archivos. Al traer `main`:
+
+- `modules/core/constants.js`: Moto y Carro en las listas de categorías, `CATEGORIA_ICONO` con `p-*`, y `CATEGORIA_AGENDA_ICONO` de Educación, Mercado, Mascotas y Otros.
+- `ui/mano.js`, `ui/anotar-vista.js` y `ui/anotar-datos.js`: lo que solo dice "gasolina" pasa por `infra/vehiculo.js`.
+- `documentos/dictado.js` y `mensajes.js`: las reglas de moto, carro y peaje.
+- `styles/dia.css` y `styles/aspecto.css`: el ícono propio va sin cuadro (`.icono-propio`).
+- El esquema ya es el v62.
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Mascotas, Cuidado personal, Familia, Tecnología y Otros.
+- **Dibujos de Día a día:** Antojos, Mascotas, Cuidado personal, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
 - **Los finales de la barra:** Inicio, Gastos, Ahorro y Más, con pocos detalles y línea gruesa.
 - **Por definir:** el color de las categorías que crea cada persona y de las que solo están en Fijos.
-
-## Qué cambia de lo ya decidido
-
-| Dónde | Hoy | Con esto |
-|---|---|---|
-| [ADR 023](../DECISIONS/023-lenguaje-de-iconografia-propio.md) | Íconos de línea con un punto | Figuras llenas |
-| [ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md) | Descartó un color por categoría | Un tono por categoría, dentro de cinco familias, solo en el ícono y su barra |
-| [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | Las puntas cambian en el cuadro de color, nunca en el dibujo (D2) | Sin cuadro, las puntas cambian en el dibujo mismo. Las medidas quedan igual |
-
-- **Al programarlo:** las categorías salen también en Inicio, el +, Fijos, Límites, Movimientos y Análisis. Van todas juntas, para no mezclar dos estilos. Las que no tienen dibujo usan el ícono de hoy con el color y el metal nuevos.

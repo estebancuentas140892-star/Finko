@@ -51,7 +51,7 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 | Ofrecer otra moneda (D17) | varios | `seMuestra('otra-moneda')` en `_filas()` y "¿Qué es?" de `ui/mano.js`, `pantallaDelNuevo()` de `ui/anotar-fijo.js`, `corregir` de `ui/recibo-fijo.js` y `renderFormGastoFijo()` | lo que ya viene en otra moneda (`m.moneda`, `a.enMoneda`) se muestra siempre, para poder corregirlo |
 | El total de cada fin de mes (NIV.3a, [ADR 299](../DECISIONS/299-el-total-de-cada-fin-de-mes.md)) | `modules/dominio/analisis/cierre-mes.js` / `index.js` | `cierreDelMes()`, `cierresAlDia()`; `_guardarCierreDelMes()` | escribe `S.cierresMes` en los tres niveles; nada lo muestra todavía. Pruebas: `cierre-mes.test.js` (unitaria y de navegador) |
 
-**Recursos**: `S.config.nivel`; evento `nivel:cambio` (`{ nivel }`); íconos `i-ahorro`, `i-presupuesto`, `i-bar-chart`; Tino `explica`; tokens `--fk-cat-*-barra` para las barras de categoría (por la propiedad `--tramo`).
+**Recursos**: `S.config.nivel`; evento `nivel:cambio` (`{ nivel }`); íconos `i-ahorro`, `i-presupuesto`, `i-bar-chart`; Tino `explica`; tokens `--fk-cat-*` para las barras de categoría (por la propiedad `--tramo`).
 
 **Dependencias y relaciones**: `infra/nivel.js` usa `save()` y `EventBus`. Lo leen Análisis, Ajustes y el onboarding. Ajustes repinta todo con `renderAll()`; Análisis además vuelve a la vista del nivel al oír `nivel:cambio`. `config.nivel` viaja a la nube con el resto de `config` (sin el PIN, ADR 096).
 

@@ -6,7 +6,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
+import { TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { bancoAvatar } from '../../infra/bancos.js';
 import { marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, iconoCategoria, sello } from '../../infra/icons.js';
@@ -131,7 +131,7 @@ function _pieza(p, i, { nivel, oculto, forma }) {
   }[forma];
   const sePaso = paso ? `<span class="dia-pieza__paso">${icon('alert')}<span>Te pasaste <b>${esc(plata(-limite.queda))}</b></span></span>` : '';
   return `
-      <button type="button" class="dia-pieza${forma ? ` dia-pieza--${forma}` : ''}${fuerte ? ' dia-pieza--fuerte' : ''}${p.categoria || oculto ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--i:${i}"
+      <button type="button" class="dia-pieza${forma ? ` dia-pieza--${forma}` : ''}${fuerte ? ' dia-pieza--fuerte' : ''}${p.categoria || oculto ? '' : ' dia-pieza--otras'}" style="--parte-de:${Math.max(1, Math.round(p.parte * 1000))};--i:${i}${p.categoria ? `;--cat:var(--fk-cat-${tonoDeCategoria(p.categoria)})` : ''}"
               data-action="${p.categoria ? 'dia-categoria' : 'dia-otras'}"${p.categoria ? ` data-categoria="${esc(p.categoria)}"` : ''} aria-haspopup="dialog"
               aria-label="${esc(`${nombre}, ${oculto ? 'monto oculto' : monto}${pct ? `, ${p.pct > 0 ? p.pct : 'menos del 1'} por ciento` : ''}${paso ? `, te pasaste ${plata(-limite.queda)}` : ''}. Ver sus gastos`)}">
         ${dentro}${sePaso}

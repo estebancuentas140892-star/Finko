@@ -105,6 +105,7 @@
 | Resaltado de la entrada de Gastos en las tres lentes (ficha 01) | `modules/ui/shell.js` + `styles/responsive.css` | `GRUPO_GASTOS`, `.nav-item--bloque-activo` | ~29, ~217 |
 | Barra del bloque Ahorro (ficha 04, ADR 104) | `modules/ui/bloque-ahorro.js` | `MODALIDADES_BLOQUE_AHORRO`, `htmlBarraBloqueAhorro()`, `.bloque-tabs--ahorro` | |
 | Isotipo del sidebar ([ADR 103](../DECISIONS/103-el-isotipo-de-finko.md); antes la "F" de NAV2.1b) | `styles/layout.css` + `index.html` | `.sidebar__logo-mark`, `.marca-isotipo`, `#id-isotipo` | ~41 |
+| Los íconos propios de las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) | `assets/svg/iconos/propios/`, `styles/aspecto.css` (al principio y sección 1b) | `.icono-propio`, `.iconos-lista`, `--fk-cat-*`, `--fk-metal-*` | |
 | La barra y el + ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md), íconos llenos en el [318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) | `styles/aspecto.css`, sección 4 | `.sidebar`, `.nav-item__fab` | |
 | Estilos del primer uso (ADR 271) | `styles/primer-uso.css` | `.primer-uso`, `.pu*` | |
 | Isotipo del wizard (DIS.6/C2; ADR 103) | `modules/ui/onboarding.js`, `infra/icons.js` | `htmlPasoNombre()`, `.pu__marca`, `isotipo()` | ~80 |

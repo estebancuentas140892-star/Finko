@@ -24,18 +24,26 @@ describe('las áreas y las categorías (ADR 185 D3)', () => {
   it('cuatro áreas con las del tablero y Tecnología (ADR 259 D1), en su orden; Otros va sin área', () => {
     expect(AREAS_GASTO.map(a => a.nombre)).toEqual(['Comida', 'Transporte', 'Personal', 'Casa y familia']);
     expect(AREAS_GASTO.flatMap(a => a.categorias)).toEqual([
-      'Mercado', 'Restaurantes', 'Café', 'Antojos', 'Bus, taxi y apps', 'Carro o moto',
+      'Mercado', 'Restaurantes', 'Café', 'Antojos', 'Bus, taxi y apps', 'Moto', 'Carro',
       'Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento', 'Tecnología', 'Hogar', 'Familia', 'Mascotas', 'Educación',
     ]);
     const enAreas = new Set(AREAS_GASTO.flatMap(a => a.categorias));
     expect(CATEGORIAS_GASTO_USUARIO.filter(c => !enAreas.has(c))).toEqual(['Otros']);
   });
 
-  it('Carro o moto es nueva y Bus, taxi y apps (antes Transporte) queda con tres', () => {
+  it('Moto y Carro van aparte (ADR 319 D4) y Bus, taxi y apps (antes Transporte) queda con tres', () => {
     expect(nombres('Bus, taxi y apps')).toEqual(['Transporte público', 'Taxi', 'App de transporte']);
-    expect(nombres('Carro o moto')).toEqual(['Gasolina', 'Parqueadero', 'Peajes', 'Lavado', 'Taller y repuestos', 'SOAT y tecnomecánica']);
-    expect(CATEGORIA_ICONO['Carro o moto']).toBe('c-carro');
-    expect(CARACTER_CATEGORIA_GASTO['Carro o moto']).toBe('necesidad');
+    expect(nombres('Carro')).toEqual(['Gasolina', 'Parqueadero', 'Peajes', 'Lavado', 'Taller y repuestos', 'SOAT y tecnomecánica']);
+    // En Colombia las motos no pagan peaje.
+    expect(nombres('Moto')).toEqual(expect.arrayContaining(['Gasolina', 'Parqueadero', 'Lavado', 'Taller y repuestos', 'SOAT y tecnomecánica', 'Casco y equipo']));
+    expect(nombres('Moto')).not.toContain('Peajes');
+    // La de antes sigue para lo ya anotado, y no se ofrece.
+    expect(nombres('Carro o moto')).toContain('Peajes');
+    expect(CATEGORIAS_GASTO_USUARIO).not.toContain('Carro o moto');
+    for (const c of ['Moto', 'Carro', 'Carro o moto']) {
+      expect(CATEGORIA_ICONO[c], c).toMatch(/^p-/);
+      expect(CARACTER_CATEGORIA_GASTO[c], c).toBe('necesidad');
+    }
     // El carro sigue entre los íconos propios: metas, cuentas y fijos lo usan.
     expect(ICONOS_CATEGORIA_PERSONALIZADA.map(i => i.icono)).toContain('c-carro');
   });
@@ -152,9 +160,9 @@ describe('Migración v58 → v59 (GAS.13a, ADR 188 D1)', () => {
   });
 
   it('el área es Transporte y la categoría conserva sus tres opciones', () => {
-    expect(AREAS_GASTO.find(a => a.nombre === 'Transporte').categorias).toEqual(['Bus, taxi y apps', 'Carro o moto']);
+    expect(AREAS_GASTO.find(a => a.nombre === 'Transporte').categorias).toEqual(['Bus, taxi y apps', 'Moto', 'Carro']);
     expect(CATEGORIAS_GASTO_USUARIO).not.toContain('Transporte');
-    expect(CATEGORIA_ICONO['Bus, taxi y apps']).toBe('c-bus');
+    expect(CATEGORIA_ICONO['Bus, taxi y apps']).toBe('p-bus');
   });
 
   it('una categoría propia llamada "Bus, taxi y apps" se retira', () => {
