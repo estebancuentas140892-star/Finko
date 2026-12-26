@@ -1,6 +1,6 @@
 # ADR 312 - Fijos con el estilo nuevo: se escoge en vez de escribir
 
-**Estado:** Aceptada y aplicada (2026-12-26, SW v1090).
+**Estado:** Aceptada y aplicada (2026-12-26, SW v1091).
 **Fecha:** 2026-12-25
 **Autores:** el usuario (aprobó el dibujo el 2026-12-25 con tres mejoras, y los grupos con los más usados primero), Claude Design (lo dibujó) y Claude Opus 5.6 (lo programó).
 **Relación:** solo en el teléfono, **cambia** la forma del [277](277-fijos-se-pagan-contandolo.md) y del [278](278-una-factura-con-varios-servicios.md), **completa** el paso "¿Qué quieres crear?" del [293](293-el-mas-pregunta-lo-de-la-seccion.md) y el nombre corto del [291](291-el-servicio-por-su-nombre-corto.md). **Usa** la tarjeta y los botones del [309](309-inicio-por-grupos.md), las piezas del [310](310-dia-a-dia-con-el-estilo-nuevo.md) y los logos del [311](311-los-logos-parejos-y-con-brillo.md). Las cuentas de cuánto falta y qué está vencido no cambian. El computador solo toma el orden nuevo de los logos.

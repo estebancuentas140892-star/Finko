@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8967/8967 (2026-12-26) |
-| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1090). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8974/8974 (2026-12-26) |
+| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1091). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Fijos con el estilo nuevo - 2026-12-26**
-Lo que toca, en una tarjeta con su franja, y al crear un pago se escoge su logo en vez de escribir ([ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md)). SW v1090.
+Lo que toca, en una tarjeta con su franja, y al crear un pago se escoge su logo en vez de escribir ([ADR 312](DECISIONS/312-fijos-se-escoge-en-vez-de-escribir.md)). SW v1091.
+
+**"Puedes gastar" en grande - 2026-12-26**
+Arriba en Inicio, lo que de verdad se puede gastar o lo que falta, y debajo el total y qué incluye ([ADR 314](DECISIONS/314-puedes-gastar-en-grande.md)). SW v1090.
 
 **Día a día con el estilo nuevo - 2026-12-25**
 Las categorías en una figura, la semana en una tarjeta y corregir también se deshace ([ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)). SW v1089.
@@ -40,9 +43,6 @@ Los 53 ocupan lo mismo, con luz y sombra del color de su marca ([ADR 311](DECISI
 
 **Fluida en un celular limitado - 2026-12-25**
 Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con poca memoria ([ADR 313](DECISIONS/313-completo-y-sencillo.md)). SW v1088.
-
-**Inicio en grupos - 2026-12-25**
-Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en grande y su logo ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
 
 ---
 

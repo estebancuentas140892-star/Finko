@@ -306,9 +306,10 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 305 | [La barra de abajo, en verde noche y de borde a borde](305-la-barra-de-abajo-verde-noche.md) | Superada en parte (cómo se ve, en el 307; en el teléfono cambia la barra del 301 D1, el + del 270 D7 y el color por sección del 272; sustituye el 126 D8) |
 | 306 | [Un nombre larguísimo o un valor exagerado se ven completos](306-los-casos-al-limite.md) | Vigente (cambia el mínimo de las cifras del 199 D9 y extiende sus D2 a D4 a toda la app) |
 | 307 | [La barra de abajo, con íconos de metal y una moneda](307-la-barra-con-la-moneda-dorada.md) | Vigente (sustituye cómo se ve la barra del 305) |
-| 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
+| 308 | [Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar](308-el-total-y-lo-que-puedes-gastar.md) | Vigente (el 314 cambia D1 y D2; en el teléfono sustituye el 270 D2 y dónde se muestra el fondo del D9, y el 304 D1 y D4; quita la hoja curva del 285 en Inicio) |
 | 309 | [Inicio en grupos y una cosa a la vez, con el sello de cada apartado](309-inicio-por-grupos.md) | Vigente (en el teléfono sustituye la lista del 284, los bloques del 287 y las tarjetas del 286 y el 269; cambia el 023 y una alternativa del 307) |
 | 310 | [Día a día con el estilo nuevo: una figura, tarjetas y sus sellos](310-dia-a-dia-con-el-estilo-nuevo.md) | Vigente (en el teléfono cambia partes del 276 y saca "Gastos fantasma", del 182 D3) |
 | 311 | [Los logos, parejos, centrados y con brillo](311-los-logos-parejos-y-con-brillo.md) | Vigente (en el teléfono cambia el 025 D5 y extiende el 304 D5 a todas las marcas) |
 | 312 | [Fijos con el estilo nuevo: se escoge en vez de escribir](312-fijos-se-escoge-en-vez-de-escribir.md) | Vigente (en el teléfono cambia la forma del 277 y el 278, y completa el 293 y el 291) |
 | 313 | [El diseño completo es el de todos, y el sencillo solo donde hace falta](313-completo-y-sencillo.md) | Vigente (conserva el aspecto del 285 y el 301) |
+| 314 | [Arriba en Inicio: en grande, lo que puedes gastar](314-puedes-gastar-en-grande.md) | Vigente (en el teléfono sustituye el 308 D1 y D2) |

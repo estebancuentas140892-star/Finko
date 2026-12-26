@@ -18,6 +18,8 @@
 import { cuantoPuedesGastar, pagosPendientesDelMes } from './estado-obligacion.js';
 import { calcularMontoTotalFondo } from '../dominio/ahorro/logic.js';
 import { compromisosProximos } from '../dominio/compromisos/logic.js';
+import { fijosDelMes } from '../dominio/compromisos/logic/fijos-mes.js';
+import { compromisosActivos, esDeuda } from '../dominio/compromisos/logic/modelo.js';
 import { TOLERANCIA_INGRESO_PARECIDO } from '../dominio/tesoreria/logic/ingresos.js';
 import { accesoAlFondo, fondoALaMano } from './plan-pagos.js';
 import { FRECUENCIAS_DATABLES, ocurrenciasEnRango } from './vencimientos.js';
@@ -116,9 +118,10 @@ export function conQueAlcanza({ llegan, ultimoDia, dias }) {
  * @returns {{ total: number, guardado: number, usado: number, aLaMano: boolean,
  *   acceso: 'mano'|'banco'|'fecha'|'', accesoHasta: string|null, libre: number, pagos: number,
  *   queda: number, minimo: number, minimoEl: number, llegan: number[], dias: number, porDia: number,
- *   ultimoDia: number, conPagos: boolean } | null}
+ *   ultimoDia: number, conPagos: boolean, yaPago: boolean, sinDia: { id: string, deuda: boolean }[] } | null}
  *   `disponible` llega como la suma de las cuentas; `aLaMano`: el fondo se puede usar hoy.
- *   `conPagos`: hay un fijo o una deuda anotados. `minimoEl` y `llegan`: días de este mes.
+ *   `conPagos`: hay un fijo o una deuda anotados; `yaPago`: marcó alguno este mes;
+ *   `sinDia`: si no hay nada por pagar, los que no dicen qué día son. `minimoEl` y `llegan`: días de este mes.
  */
 export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingresos, ingresosPuntuales, hoyISO }) {
   const total = Number(disponible) || 0;
@@ -134,6 +137,8 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
   const hoy = Number(hoyISO.slice(8));
   const hasta = r.dias - 1;
   const llegan = r.pagos > 0 ? ingresosPorLlegar({ ingresos, ingresosPuntuales, hoyISO, dias: hasta }) : [];
+  const conPagos = (compromisos ?? []).some(c => c.activo !== false);
+  const sinDia = conPagos && !(r.pagos > 0) ? pagosSinDia({ compromisos, gastos, hoyISO }) : { fijos: [], deudas: [] };
   const bajo = loMasBajo({
     libre, llegan, hasta,
     pagosHasta: d => (d === hasta ? r.pagos : pagosPendientesDelMes(compromisos, gastos, hoyISO.slice(0, 7), `${hoyISO.slice(0, 8)}${String(hoy + d).padStart(2, '0')}`)
@@ -144,23 +149,63 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
     acceso: accesoAlFondo(fondo, hoyISO), accesoHasta: fondo?.accesoHasta ?? null, libre, pagos: r.pagos, queda: r.libre, dias: r.dias, porDia: r.porDia,
     minimo: bajo.minimo, minimoEl: hoy + bajo.dias, llegan: llegan.map(i => hoy + i.dias),
     ultimoDia: hoy + hasta,
-    conPagos: (compromisos ?? []).some(c => c.activo !== false),
+    conPagos,
+    yaPago: (gastos ?? []).some(g => g.compromisoId && g.fecha?.startsWith(hoyISO.slice(0, 7))),
+    sinDia: [...sinDia.deudas.map(c => ({ id: c.id, deuda: true })), ...sinDia.fijos.map(c => ({ id: c.id, deuda: false }))],
   };
 }
 
 /**
- * Qué dice la casilla dorada de la portada (ADR 308 D2), igual en los tres
- * niveles: cuánto queda después de los pagos, cuánto falta, o que alcanza sin
- * que sobre. Sin pagos por descontar no sale: repetiría el total. Así nunca se
- * lee "Puedes gastar $0".
+ * Qué caso es la portada (ADR 314), igual en los tres niveles:
+ * - `gastar`: queda dinero después de los pagos y el fondo.
+ * - `falta`: no alcanza.
+ * - `todo`: alcanza sin que sobre. Nunca se lee "Puedes gastar $0".
+ * - `anota` y `fecha`: faltan los pagos, o su día: no se sabe cuánto queda.
+ * - `fondo`: no hay nada por pagar y todo es del fondo.
+ * - `total`: en cero o en contra, sin nada más que decir.
  *
  * @param {ReturnType<typeof dineroDeInicio>} dinero
- * @returns {'gastar'|'falta'|'alcanza'|''}
+ * @returns {'gastar'|'falta'|'todo'|'anota'|'fecha'|'fondo'|'total'}
  */
-export function casillaDeInicio(dinero) {
-  if (!(dinero?.pagos > 0)) return '';
-  if (dinero.minimo < 0) return 'falta';
-  return dinero.queda > 0 ? 'gastar' : 'alcanza';
+export function portadaDeInicio(dinero) {
+  if (!dinero) return 'total';
+  if (dinero.pagos > 0) return dinero.minimo < 0 ? 'falta' : dinero.queda > 0 ? 'gastar' : 'todo';
+  if (!dinero.conPagos) return 'anota';
+  if (dinero.sinDia.length) return 'fecha';
+  if (dinero.queda > 0) return 'gastar';
+  return dinero.guardado > 0 ? 'fondo' : 'total';
+}
+
+/** Hasta cuándo son los pagos del mes: "hasta el 31" o, el último día, "de hoy". */
+export const hastaFinDeMes = ({ ultimoDia, dias }) => (dias > 1 ? `hasta el ${ultimoDia}` : 'de hoy');
+
+/**
+ * El rótulo y la cifra grande de la portada: lo que se puede gastar, lo que
+ * falta o, si no hay ninguno de los dos, el total.
+ * @param {ReturnType<typeof dineroDeInicio>} dinero
+ * @returns {{ rotulo: string, monto: number }}
+ */
+export function cifraDeInicio(dinero) {
+  const caso = portadaDeInicio(dinero);
+  if (caso === 'gastar') return { rotulo: 'Puedes gastar', monto: dinero.queda };
+  if (caso === 'falta') return { rotulo: 'Te faltan', monto: -dinero.minimo };
+  return { rotulo: 'En total tienes', monto: dinero?.total ?? 0 };
+}
+
+/**
+ * Los pagos que Finko no puede contar porque no sabe qué día son: los fijos sin
+ * fecha y las deudas con cuota y sin día.
+ *
+ * @param {{ compromisos?: import('../core/state.js').Compromiso[],
+ *   gastos?: import('../core/state.js').Gasto[], hoyISO: string }} datos
+ * @returns {{ fijos: import('../core/state.js').Compromiso[], deudas: import('../core/state.js').Compromiso[] }}
+ */
+export function pagosSinDia({ compromisos = [], gastos = [], hoyISO }) {
+  const { noTocan } = fijosDelMes({ compromisos, gastos, prefijoMes: hoyISO.slice(0, 7), hoyISO });
+  return {
+    fijos: noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => x.c),
+    deudas: compromisosActivos(compromisos).filter(c => esDeuda(c.tipo) && Number(c.saldoTotal) > 0 && Number(c.cuotaMensual) > 0 && !c.diaPago),
+  };
 }
 
 /**
