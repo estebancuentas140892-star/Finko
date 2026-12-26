@@ -1,7 +1,7 @@
 # "Cambios": el espacio del usuario en cada página del lienzo
 
-> Revisado: 2026-12-26. **Estado: aprobado, por poner en el lienzo** apenas el usuario avise que Claude Design terminó.
-> Lo pone la cuenta de Linay. La otra cuenta ya lo puede leer y usar.
+> Revisado: 2026-12-26. **Estado: puesto en las 9 páginas del lienzo.**
+> Lo puso la cuenta de Linay. Las dos lo leen y lo atienden.
 
 ## Para qué sirve
 
@@ -11,7 +11,7 @@
 
 ## Cómo es
 
-Debajo del título "Cambios", a la izquierda de la primera fila, van dos notas:
+Debajo del título "Cambios", a la izquierda de la primera fila, van dos notas, una junto a la otra:
 
 | Nota | Quién escribe | Qué lleva |
 |---|---|---|
