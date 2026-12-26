@@ -404,7 +404,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const nombre = page.locator('#saludo-inicio');
     await expect(nombre).toBeVisible({ timeout: 10_000 });
     await expect(nombre).toHaveText('María');
-    await expect(page.locator('#hero-saldo-label')).toHaveText('Tienes en total');
+    await expect(page.locator('#hero-saldo-label')).toHaveText(/^(Puedes gastar|En total tienes)$/);
     // TEL.1a (ADR 199 D2, supera el ADR 126 D1): el nombre va entero y, si no
     // cabe, baja de línea; ninguna palabra se parte ni se corta con puntos.
     expect(await nombre.evaluate(el => getComputedStyle(el).textOverflow)).not.toBe('ellipsis');

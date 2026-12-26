@@ -30,10 +30,10 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     await opcion.click();
     await hoja.locator('.ini-boton--dinero').click();
 
-    await expect(page.locator('#panel-falta .ini-caja--plan')).toBeVisible();
+    await expect(page.locator('#panel-falta .ini-plan')).toBeVisible();
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
     await page.reload();
-    await expect(page.locator('#panel-falta .ini-caja--plan')).toBeVisible();
+    await expect(page.locator('#panel-falta .ini-plan')).toBeVisible();
   });
 });
 
@@ -56,19 +56,20 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
     test(`en ${nivel}, si llega antes no hay alerta, y la portada dice con qué alcanza`, async ({ page }) => {
       const falta = await abrir(page, nivel, { diaPago: 25 });
       await expect(falta.locator('button')).toHaveCount(0);
-      await expect(falta).toContainText('Te alcanza para tus pagos');
-      await expect(falta).toContainText('Con tu ingreso del 25');
+      await expect(page.locator('#hero-saldo-label')).toHaveText('En total tienes');
+      await expect(page.locator('#saldo-total')).toHaveText('$200.000');
+      await expect(falta).toContainText(/Lo necesitas todo para tus pagos hasta el\s31\./);
+      await expect(falta).toContainText(/Te alcanza cuando llegue tu ingreso del\s25\./);
       await expect(page.locator('#panel-atencion-hoy .gru-franja')).toHaveText(/^Vence en \d días$/);
       await expect(page.locator('#panel-atencion-hoy .gru-cosa__que')).toHaveText('Arriendo');
       // Lo que llega no se promete como dinero para gastar.
-      await expect(falta).not.toContainText('Puedes gastar');
-      await expect(page.locator('#saldo-total')).toHaveText('$200.000');
+      await expect(page.locator('#sec-dash')).not.toContainText('Puedes gastar');
     });
 
     test(`en ${nivel}, si llega después sí falta, y la hoja dice lo mismo`, async ({ page }) => {
       const falta = await abrir(page, nivel, { diaPago: 30 });
-      await expect(falta).toContainText('Te faltan');
-      await expect(falta.locator('.ini-caja__valor')).toHaveText('$300.000');
+      await expect(page.locator('#hero-saldo-label')).toHaveText('Te faltan');
+      await expect(page.locator('#saldo-total')).toHaveText('$300.000');
       await expect(falta).toContainText('Para tus pagos hasta el 29');
       await falta.locator('[data-action="inicio-opciones"]').click();
       const hoja = page.locator('#modal-inicio-plan[data-open]');
@@ -80,7 +81,8 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
 
   test('si llega antes y no alcanza, falta menos', async ({ page }) => {
     const falta = await abrir(page, 'principiante', { diaPago: 25, monto: 100_000 });
-    await expect(falta.locator('.ini-caja__valor')).toHaveText('$200.000');
-    await expect(falta).toContainText('Para tus pagos hasta el 31, con lo que te llega antes');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Te faltan');
+    await expect(page.locator('#saldo-total')).toHaveText('$200.000');
+    await expect(falta).toContainText(/Para tus pagos hasta el\s31, contando lo que te llega antes\./);
   });
 });

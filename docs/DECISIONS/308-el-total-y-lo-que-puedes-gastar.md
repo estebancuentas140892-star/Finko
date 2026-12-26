@@ -1,6 +1,6 @@
 # ADR 308 - Arriba en Inicio: cuánto tienes en total y cuánto puedes gastar
 
-**Estado:** Aceptada. El usuario aprobó el dibujo el 2026-12-25 y la está mirando en una copia de prueba.
+**Estado:** Aceptada. Qué va en grande (D1) y la casilla dorada (D2) los cambia el [314](314-puedes-gastar-en-grande.md).
 **Fecha:** 2026-12-25
 **Autores:** Esteban (lo escogió y lo corrigió en los bocetos). Claude Opus 5.6 (bocetos e implementación).
 **Relación:** en el teléfono **sustituye** qué cifra va primero (D2) y el fondo que sale del disponible (D9, solo el lugar donde se muestra) del [270](270-inicio-por-niveles-en-el-telefono.md); el fondo (D1) y la figura (D4) del [304](304-la-portada-de-inicio-verde-noche.md); la caja de "Te faltan" del [301](301-el-estilo-nuevo.md) D3; la hoja curva del [285](285-el-aspecto-del-telefono.md) D1, solo en Inicio; y "En Nequi" del [271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) D5. **Conserva** la cuenta del dinero (270 D1, [302](302-lo-que-falta-cuenta-lo-que-llega-antes.md)), las opciones y el plan (270 D8), y el ojo y el saludo (304 D2 y D3). El computador y el perfil niño no cambian.

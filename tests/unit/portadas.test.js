@@ -50,22 +50,21 @@ const puntas = (valor) => valor.match(/#[0-9a-f]{6}/gi).map(rgb);
 const velo = (valor, abajo) => { const [r, g, b, a] = valor.match(/[\d.]+/g).map(Number); return sobre([r, g, b], a, abajo); };
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nuevo, tema %s (ADR 301)', (_, t) => {
-  // ADR 308: la portada de Inicio es del verde de la barra, de la esquina más
-  // clara a la más oscura. El valor dorado es letra grande y va a la derecha.
+  // ADR 314: la portada de Inicio es del verde de la barra, de la esquina más
+  // clara a la más oscura.
   const portada = ['barra-1', 'barra-2', 'barra-3'].map((id) => rgb(t[id]));
-  const dorada = portada.map((c) => velo(t['ini-casilla'], c));
   const ficha = portada.map((c) => velo(t['ini-capa'], c));
 
   it.each([
-    ['"Tienes en total"', 'barra-aqui', portada, 4.5],
-    ['el total, donde empieza', 'barra-tinta', portada, 4.5],
-    ['el total, donde termina', 'ini-cifra-2', portada, 4.5],
-    ['el nombre de la casilla dorada', 'portada-tinta', dorada, 4.5],
-    ['su texto de apoyo', 'ini-apoyo-portada', dorada, 4.5],
-    ['su valor', 'barra-aqui', dorada, 3],
-    ['el ícono del plan', 'ini-plan-tinta', dorada, 3],
-    ['su botón', 'portada-tinta', dorada.map((c) => velo(t['portada-boton'], c)), 4.5],
-    ['una ficha de banco', 'portada-tinta', ficha, 4.5],
+    ['"Puedes gastar" y "Anota tus pagos"', 'barra-aqui', portada, 4.5],
+    ['la cifra, donde empieza', 'barra-tinta', portada, 4.5],
+    ['la cifra, donde termina', 'ini-cifra-2', portada, 4.5],
+    ['lo que hay que dejar', 'ini-apoyo-portada', portada, 4.5],
+    ['cuánto, y el plan', 'portada-tinta', portada, 4.5],
+    ['el ícono del plan', 'ini-plan-tinta', portada, 3],
+    ['"Ver opciones"', 'barra-mas', [rgb(t['barra-aqui'])], 4.5],
+    ['"Cambiar mi plan"', 'portada-tinta', portada.map((c) => velo(t['portada-boton'], c)), 4.5],
+    ['el total y una ficha de banco', 'portada-tinta', ficha, 4.5],
     ['el apoyo del fondo', 'ini-apoyo-portada', ficha, 4.5],
   ])('%s se lee en la portada de Inicio', (_que, tinta, fondos, minimo) => {
     for (const fondo of fondos) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(minimo);

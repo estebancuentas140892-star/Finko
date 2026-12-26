@@ -24,6 +24,7 @@ import { tejaDePago } from '../infra/fila-pago.js';
 import { conceptoDeGasto } from '../infra/hormiga.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
+import { pagosSinDia } from '../infra/inicio.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { tasaSabida } from '../infra/interes-deuda.js';
 import { esc, f, hoy } from '../infra/utils.js';
@@ -32,7 +33,7 @@ import { cambiarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { deQuien } from '../dominio/compromisos/deudas-textos.js';
 import { conArticulo, diaDelMes, diaSemana, fechaLarga, mayuscula, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { esTarjeta } from '../dominio/compromisos/logic/deudas-plan.js';
-import { esEstimado, fijosDelMes, pagadoAntesDe } from '../dominio/compromisos/logic/fijos-mes.js';
+import { esEstimado, pagadoAntesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { compromisosActivos, esDeuda } from '../dominio/compromisos/logic/modelo.js';
 import { fechaVencimientoInversion, nombreDeInversion } from '../dominio/inversiones/logic.js';
 import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
@@ -91,7 +92,7 @@ function _pago(p, c, { hoyISO, vivas, descontado, propias }) {
     clave: `pago:${p.id}`, tono: vencido ? 'rojo' : '', parte: esDeuda(c.tipo) ? 'deudas' : 'fijos', dibujo: tejaDePago(c, '', propias),
     que: mayuscula(nombre), pasa: cuandoVence(p.dias, hoyISO), fuerte: vencido,
     cuando: franjaDe(p.dias), titulo: esDeuda(c.tipo) ? mayuscula(nombre.replace(/^(?:el|la) /, '')) : mayuscula(nombreDelFijo(c)),
-    sub: !vencido && descontado && _mas(hoyISO, p.dias).startsWith(_mesDe(hoyISO)) ? 'Ya está descontado de lo que puedes gastar.' : '',
+    sub: !vencido && descontado && _mas(hoyISO, p.dias).startsWith(_mesDe(hoyISO)) ? 'Deja este dinero listo para ese día' : '',
     monto: p.monto, cerca, botones: [{ texto, accion: 'inicio-pagar-uno', datos: { id: p.id }, hace: 'listo' }],
   };
 }
@@ -103,10 +104,10 @@ const _sinPlazo = i => i?.tipo === 'CDT' && Number(i.monto) > 0 && fechaVencimie
 function _faltantes(state, hoyISO, propias) {
   const compromisos = compromisosActivos(state.compromisos ?? []);
   const deudas = compromisos.filter(c => esDeuda(c.tipo) && Number(c.saldoTotal) > 0);
-  const { noTocan } = fijosDelMes({ compromisos: state.compromisos ?? [], gastos: state.gastos ?? [], prefijoMes: _mesDe(hoyISO), hoyISO });
+  const { fijos: fijosSinDia, deudas: deudasSinDia } = pagosSinDia({ compromisos: state.compromisos ?? [], gastos: state.gastos ?? [], hoyISO });
   const sinDia = [
-    ...noTocan.filter(x => !x.fecha && !x.c.diaPago).map(x => ({ id: x.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(x.c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', dibujo: tejaDePago(x.c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
-    ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', dibujo: tejaDePago(c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...fijosSinDia.map(c => ({ id: c.id, que: `el día en que pagas ${conArticulo(nombreDelFijo(c))}`, accion: 'fijo-dato', hoja: 'cuando', parte: 'fijos', dibujo: tejaDePago(c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
+    ...deudasSinDia.map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia', parte: 'deudas', dibujo: tejaDePago(c, '', propias), para: 'Con ese día te decimos cuándo toca pagar.' })),
   ];
   const sinInteres = deudas.filter(c => tasaSabida(c) === null)
     .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', parte: 'deudas', dibujo: tejaDePago(c, '', propias), para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));

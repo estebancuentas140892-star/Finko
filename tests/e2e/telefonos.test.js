@@ -275,10 +275,13 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
   test('a 320 al 130 %: la cifra de la tarjeta cabe, el ojo va en la cabecera y el saldo cabe en la pantalla (D9; GAS.18, ADR 205 D2)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await conLetra(page, '20.8px');
-    await sembrar(page, { ...ESTADO, cuentas: [{ ...ESTADO.cuentas[0], saldo: 12_345_678 }, ESTADO.cuentas[1]] });
+    // Pagos desde hoy: con meses atrasados, arriba saldría lo que falta y no esta cifra.
+    const compromisos = ESTADO.compromisos.map(c => ({ ...c, fechaCreacion: iso(hoy) }));
+    await sembrar(page, { ...ESTADO, compromisos, cuentas: [{ ...ESTADO.cuentas[0], saldo: 12_345_678 }, ESTADO.cuentas[1]] });
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 15_000 });
-    await expect(page.locator('#saldo-total .hero-inicio__cifra')).toHaveText('12.495.678');
+    await expect(page.locator('#saldo-total .hero-inicio__cifra')).toHaveText(/^\d{2}\.\d{3}\.\d{3}$/);
+    await expect(page.locator('#sec-dash')).toContainText('12.495.678');
     await page.waitForTimeout(300);
     const saldo = await page.evaluate(() => {
       const r = document.createRange(); r.selectNodeContents(document.querySelector('#saldo-total'));

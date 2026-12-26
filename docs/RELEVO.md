@@ -49,6 +49,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Fijos y los bancos para escoger (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
+- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
+- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
@@ -83,7 +88,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-25, un apartado a la vez.** Se termina y se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba. Siguen Día a día (va por la mitad) y Fijos. Cada ventana toma en su turno los sellos, los botones y la franja de Inicio ([ADR 309](DECISIONS/309-inicio-por-grupos.md)).
+- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba. Cada ventana toma en su turno los sellos, botones y franja de Inicio ([ADR 309](DECISIONS/309-inicio-por-grupos.md)).
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
 - **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés. Con ella salieron los bancos con su color y "Otro lugar".
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
