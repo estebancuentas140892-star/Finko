@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): ASP.9, en grande lo que puedes gastar · 2026-12-25
+
+SW v1090. [ADR 314](DECISIONS/314-puedes-gastar-en-grande.md), ficha [inicio](contexto/inicio.md). Solo el teléfono.
+
+- En grande va "Puedes gastar" o "Te faltan", en los tres niveles; debajo, "En total tienes" y dónde está.
+- Cada frase dice de dónde sale el número y qué hacer. Ninguna da a entender que Finko pagó o descontó algo.
+- Si no alcanza y hay un fondo que se puede usar, lo aconseja y dice cuánto cubre. "Ver opciones" da el mismo consejo.
+- Sin pagos anotados, o sin su fecha, va el total y un toque para anotarlos.
+
 ### style(aspecto): ASP.8, los logos parejos y con brillo · 2026-12-25
 
 SW v1089. [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.

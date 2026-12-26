@@ -74,8 +74,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 | Antes | Hoy manda |
 |---|---|
-| El total, "$0" o "disponible" en grande | "Puedes gastar" en grande y, en la primera casilla, "En total tienes" |
-| Frases como "ya descontamos tus pagos" | Finko no mueve dinero: dice qué hacer ([DISENO](DISENO.md), 3) |
+| "Puedes gastar $0", "Tu dinero disponible" o el total en grande | "Puedes gastar" o "Te faltan" y, debajo, "En total tienes" ([314](DECISIONS/314-puedes-gastar-en-grande.md)) |
+| "Ya descontamos tus pagos" | Finko no mueve dinero: guía ([DISENO](DISENO.md), 3) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | "Dónde está tu dinero" abajo en Inicio, y hojas claras sobre el verde | Todo junto a la cifra, sobre el verde de la barra ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
 | Alertas dentro de cada sección, o todas juntas en Inicio | En Inicio, tres grupos y una a la vez ([309](DECISIONS/309-inicio-por-grupos.md)) |
@@ -96,8 +96,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 - **Completos en la app:** Inicio, Primer uso y Día a día.
 - **Con dibujo aprobado, faltan en la app:** Fijos y Registrar.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
-- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
-- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
+- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, diga lo que diga el tablero.
+- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba.
 
 ---
 

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-25. Última tarea cerrada: Día a día y los logos (DIA.2 y ASP.8). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: "Puedes gastar" en grande (ASP.9). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8915/8915 (2026-12-25) |
-| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1089). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8922/8922 (2026-12-26) |
+| Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1090). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Puedes gastar" en grande - 2026-12-26**
+Arriba en Inicio, lo que de verdad se puede gastar o lo que falta, y debajo el total y qué incluye ([ADR 314](DECISIONS/314-puedes-gastar-en-grande.md)). SW v1090.
 
 **Día a día con el estilo nuevo - 2026-12-25**
 Las categorías en una figura, la semana en una tarjeta y corregir también se deshace ([ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md)). SW v1089.
@@ -40,9 +43,6 @@ Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con 
 
 **Inicio en grupos - 2026-12-25**
 Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en grande y su logo ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
-
-**Lo que tienes y lo que puedes gastar - 2026-12-25**
-Arriba en Inicio, el total y una casilla dorada con lo que queda después de los pagos ([ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)). SW v1087.
 
 ---
 

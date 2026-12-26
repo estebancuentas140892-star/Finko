@@ -1,10 +1,10 @@
 # Mensaje a Claude Design: Deudas, en una sola página, con lo fiado y el almacén
 
-> Revisado: 2026-12-25. **Estado: guardado, no pegar todavía.** Va cuando Fijos esté en la app y esté pegado [`barra-de-abajo.md`](barra-de-abajo.md). **Falta el punto 1:** lo que se corrigió en [`fijos.md`](fijos.md) al programarlo ("Al revisarlo"), con su captura. Es la parte 6 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza.
+> Revisado: 2026-12-25. **Estado: guardado, no pegar todavía.** Va cuando Fijos esté en la app y Claude Design haya terminado [`igual-a-la-app.md`](igual-a-la-app.md), que ya le cuenta lo de Fijos. **Falta el punto 1:** lo que salga al revisar eso, y dos cosas de los bancos (ADR 315): donde se escoge en qué cuenta está el dinero, Efectivo va en su propia fila, entre los logos y "No está aquí"; y PayPal no pregunta por el 4x1000. Es la parte 6 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), y la reemplaza.
 > **Se pega con** la imagen `hoy-6-deudas`. Se saca otra vez ese día, porque la de ahora lleva la barra anterior.
 > **Pegarlo aprueba una propuesta de Claude:** en Intermedio y Avanzado, la lista de deudas sube y queda antes de comparar las dos formas de pagar, igual que en Principiante. Hoy hay que pasar una pantalla entera de avalancha y bola de nieve para llegar a "Tus deudas". La lista ya trae el orden: es la respuesta. La comparación es el porqué.
 > **Ya aprobado por el usuario:** Banco, Almacén, Tienda y Otra, más la persona (2026-12-25): el almacén da crédito y la tienda fía. Los formularios de Almacén y de Tienda ya están dibujados en Registrar. En Principiante sale la frase "Te conviene la avalancha" y queda "Ver mi plan" ("Contexto", punto 14).
-> **El banco se escoge con los más usados primero** (aprobado el 2026-12-25, [la regla](estilo/README.md#los-más-usados-primero)): los que la persona ya tiene, y "8 más". Scotiabank Colpatria no sale. Ya va en `barra-de-abajo.md`.
+> **El banco se escoge con los más usados primero** (aprobado el 2026-12-25, [la regla](estilo/README.md#los-más-usados-primero)): los que la persona ya tiene, y "8 más". Scotiabank Colpatria no sale. Ya va en `igual-a-la-app.md`.
 > **Falta también:** cambiar "Abonar" y "Pagar solo $300.000" cuando el usuario confirme [las frases que confunden](frases-que-confunden.md): Finko anota el pago, no lo hace.
 > **La tarjeta de crédito no entra acá:** llega con [`tarjeta-de-credito.md`](tarjeta-de-credito.md), que cambia cómo funciona. Por eso su tablero no se toca ni se borra.
 > **De dónde salen las cifras:** de las cuentas de la app (`planDeDeudas()`), con los datos de Laura. El lienzo trae otras: termina en marzo, ahorra $220.000, 4 meses antes, y con $1.000.000 dice 1 mes en vez de 2.
@@ -14,12 +14,12 @@
 > **Por qué importa pasar de Almacén a Tienda:** hasta ahora "Almacén o tienda" guardaba un fiado como crédito. A esas personas les sale "Falta su interés", y "Ver mi plan" no les puede decir cuánto ahorran.
 
 ```
-Fijos quedó muy bien. Queda aprobada, con los arreglos del punto 1.
+El lienzo quedó igual a la app, con los arreglos del punto 1.
 
 Sigue la ventana 6, Deudas, en este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
 Antes de cambiar algo, lee "Contexto", en Sistema Finko, sobre todo los puntos 6, 9, 10, 11, 12 y 14. Te adjunto una imagen: la app de hoy, para la fila "Hoy".
 
-1. LO QUE SALIÓ AL REVISAR FIJOS
+1. LO QUE SALIÓ AL REVISAR LO ANTERIOR
 (por completar)
 
 2. DEUDAS, EN UNA SOLA PÁGINA

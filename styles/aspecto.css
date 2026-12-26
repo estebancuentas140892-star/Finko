@@ -490,12 +490,31 @@
   body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__label { font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: var(--fk-barra-aqui); }
   body:not(.kid) #sec-dash .hero-inicio__valor { line-height: 1.15; letter-spacing: -0.025em; background: linear-gradient(135deg, var(--fk-barra-tinta) 30%, var(--fk-ini-cifra-2)) text; -webkit-text-fill-color: transparent; }
 
-  /* La figura: lo que puedes gastar, en dorado; dónde está; el fondo (ADR 308).
-     Van pegadas, y solo la de arriba y la de abajo son redondas. */
-  body:not(.kid) :is(#panel-falta, .ini-partes) { --fk-punta: 5px; }
-  body:not(.kid) :is(#panel-falta, #saldo-partes) { margin: 12px -10px 0; color: var(--fk-portada-tinta); }
-  body:not(.kid) #panel-falta:not([hidden]) + #saldo-partes { margin-top: 4px; }
-  body:not(.kid) #panel-falta:not([hidden]) + #saldo-partes .ini-parte { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
+  /* Cuando no hay cifra que dar, unas palabras en su lugar. */
+  /* Debajo de la cifra: de dónde sale y qué hacer con ella (ADR 314). */
+  .ini-dice { margin: 2px 0 0; color: var(--fk-ini-apoyo-portada); font-size: 0.9375rem; line-height: 1.45; overflow-wrap: break-word; text-wrap: balance; }
+  .ini-dice b { color: var(--fk-portada-tinta); font-weight: var(--fk-font-semibold); }
+  .ini-dice--toca { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+  .ini-dice--toca .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-portada-tinta); }
+  .ini-dice__boton { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--fk-barra-aqui); color: var(--fk-barra-mas); font: inherit; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-bold); text-align: center; cursor: pointer; }
+  /* El plan guardado. Si no cabe, "Cambiar" baja a su propio renglón. */
+  .ini-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; color: var(--fk-portada-tinta); font-size: 0.9375rem; line-height: 1.35; }
+  .ini-plan > .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-ini-plan-tinta); }
+  .ini-plan p { flex: 1 1 10rem; min-width: 0; margin: 0; overflow-wrap: break-word; }
+  .ini-plan--largo p { flex-basis: calc(100% - 34px); }
+  .ini-plan :is(b, span) { display: block; }
+  .ini-plan b { font-size: 1rem; font-weight: var(--fk-font-semibold); }
+  .ini-plan span { color: var(--fk-ini-apoyo-portada); }
+  .ini-plan__cambiar { flex: none; min-height: 44px; margin-left: auto; padding: 6px 20px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: var(--fk-portada-tinta); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-semibold); cursor: pointer; }
+
+  /* La figura: el total, dónde está y el fondo (ADR 308). Van pegadas, y solo la
+     de arriba y la de abajo son redondas. */
+  body:not(.kid) .ini-partes { --fk-punta: 5px; }
+  body:not(.kid) #saldo-partes { margin: 12px -10px 0; color: var(--fk-portada-tinta); }
+  body:not(.kid) .ini-parte--total { margin-bottom: 4px; border-radius: var(--fk-redonda) var(--fk-redonda) 5px 5px; }
+  .ini-parte--total > span { font-weight: var(--fk-font-semibold); }
+  .ini-parte--total small { font-weight: var(--fk-font-regular); text-wrap: balance; }
+  body:not(.kid) .ini-parte--total + .ini-partes .ini-parte { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
   body:not(.kid) .ini-partes { gap: 4px; }
   body:not(.kid) .ini-parte { padding: 11px 14px; border: 0; background: var(--fk-ini-capa); font-family: inherit; text-align: left; }
   body:not(.kid) .ini-parte > b { font-size: min(1.3125rem, 5.7vw); }
@@ -514,18 +533,6 @@
     body:not(.kid) .ini-parte .ini-parte__logos > * { width: 22px; height: 22px; border-radius: 7px; }
     body:not(.kid) .ini-parte .ini-parte__logos:has(> :nth-child(3)) > * { width: 20px; height: 20px; border-radius: 6px; }
   }
-  .ini-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 11px 16px; border-radius: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); background: var(--fk-ini-casilla); }
-  .ini-caja__textos { flex: 1 1 8.5rem; min-width: 0; }
-  .ini-caja__titulo { display: flex; align-items: center; gap: 7px; margin: 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-semibold); letter-spacing: 0; color: inherit; }
-  .ini-caja__titulo .icon { --fk-icon-size: 22px; flex: none; color: var(--fk-barra-aqui); }
-  .ini-caja--plan .ini-caja__titulo .icon { color: var(--fk-ini-plan-tinta); }
-  .ini-caja p { margin: 0; color: var(--fk-ini-apoyo-portada); font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
-  .ini-caja p b { color: var(--fk-portada-tinta); font-weight: var(--fk-font-bold); white-space: nowrap; }
-  .ini-caja__pie { flex: 1 0 100%; }
-  .ini-caja__valor { flex: none; font-size: min(1.4375rem, 6.4vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; color: var(--fk-barra-aqui); }
-  .ini-caja__boton { flex: 1 0 auto; min-height: 44px; margin: 6px 0 3px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: inherit; font: inherit; font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; white-space: nowrap; cursor: pointer; }
-  .ini-caja--falta .ini-caja__boton { flex-basis: 100%; }
-
   /* Cada dato en su línea. */
   .linea { display: block; }
 

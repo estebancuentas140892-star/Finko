@@ -42,6 +42,12 @@ export function accesoAlFondo(fondo, hoyISO = _hoyISO()) {
   return fondo.acceso;
 }
 
+/** ¿Se puede contar con el fondo para lo que falta? El que está en un CDT, no. */
+export const elFondoAyuda = ({ guardado, acceso }) => guardado > 0 && acceso !== 'fecha';
+
+/** El porqué del consejo, igual en la portada y en "Ver opciones" (ADR 314). */
+export const paraNoAtrasarse = vencido => `para no atrasarte${vencido ? ' más' : ''}`;
+
 /** ¿El fondo cuenta como dinero que se puede usar hoy? Mientras no se diga otra cosa, sí. */
 export const fondoALaMano = (fondo, hoyISO) => !['banco', 'fecha'].includes(accesoAlFondo(fondo, hoyISO));
 
@@ -105,11 +111,12 @@ function _elDia(iso, hoyISO) {
  * elegir es la que viene marcada.
  *
  * @param {{ dinero: ReturnType<typeof import('./inicio.js').dineroDeInicio>,
- *   pago: { descripcion: string, dias: number } | null, hoyISO: string }} datos
+ *   pago: { descripcion: string, dias: number } | null, vencido?: boolean, hoyISO: string }} datos
+ *   `vencido`: ya hay un pago atrasado.
  * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', icono: string, titulo: string, texto: string }[]}
  *   `no`: se explica, no se elige.
  */
-export function opcionesParaPagar({ dinero, pago, hoyISO }) {
+export function opcionesParaPagar({ dinero, pago, vencido = false, hoyISO }) {
   const { guardado, acceso, accesoHasta } = dinero;
   const falta = -dinero.minimo;
   const dias = pago?.dias ?? 0;
@@ -119,13 +126,12 @@ export function opcionesParaPagar({ dinero, pago, hoyISO }) {
 
   if (guardado > 0 && !bloqueado) {
     const banco = acceso === 'banco';
-    const queda = alcanza ? (banco ? `Quedaría en ${f(guardado - falta)}.` : `Pasa de ${f(guardado)} a ${f(guardado - falta)} y luego lo repones.`)
-      : `Son ${f(guardado)} y aún te faltarían ${f(falta - guardado)}.`;
+    const queda = alcanza ? `Te quedarían ${f(guardado - falta)} y después vuelves a ahorrarlo.` : `Cubre ${f(guardado)} y faltarían ${f(falta - guardado)}. Después vuelves a ahorrarlo.`;
     opciones.push({
       id: 'fondo',
       icono: banco ? 'cuentas' : 'ahorro',
-      titulo: `${banco ? 'Sacar' : 'Usar'} ${alcanza && guardado > falta ? 'una parte del fondo' : 'todo el fondo'}`,
-      texto: `${banco ? _iralBanco(dias, hoyISO) : 'Lo tienes a la mano.'} ${queda}`,
+      titulo: `${banco ? 'Sacar' : 'Usar'} ${alcanza && guardado > falta ? 'una parte de tu fondo' : 'todo tu fondo'}`,
+      texto: `${banco ? _iralBanco(dias, hoyISO) : `Lo tienes a la mano ${paraNoAtrasarse(vencido)}.`} ${queda}`,
     });
   }
 
@@ -133,7 +139,7 @@ export function opcionesParaPagar({ dinero, pago, hoyISO }) {
   const llega = guardado > 0 && !bloqueado ? 'Si llega antes del pago, no tocas el fondo.' : 'Si llega antes del pago, alcanzas a pagar.';
   opciones.push({
     id: 'esperar', icono: 'arrow-left', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
-    texto: `${llega} Te lo recordamos aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
+    texto: `${llega} Lo verás aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
   });
 
   if (bloqueado || !alcanza) {
@@ -173,14 +179,14 @@ export function planVigente(plan, dinero, hoyISO) {
 export function textoDelPlan(plan, { dinero, pago, hoyISO }) {
   const usa = Math.min(-dinero.minimo, dinero.guardado);
   const resto = -dinero.minimo - usa;
-  const aun = resto > 0 ? ` Aún te faltarían ${f(resto)}.` : '';
+  const aun = resto > 0 ? ` Aún faltarían ${f(resto)}.` : '';
   if (plan.tipo === 'fondo') {
     return dinero.acceso === 'banco'
-      ? { titulo: `Tu plan: sacar ${f(usa)} del fondo`, texto: _iralBanco(pago?.dias ?? 0, hoyISO) + aun }
-      : { titulo: 'Tu plan: usar el fondo', texto: `Cubres ${f(usa)} y luego lo repones.${aun}` };
+      ? { titulo: `Tu plan: sacar ${f(usa)} de tu fondo`, texto: _iralBanco(pago?.dias ?? 0, hoyISO) + aun }
+      : { titulo: 'Tu plan: usar tu fondo', texto: aun ? `Cubre ${f(usa)}.${aun}` : 'Después vuelves a ahorrarlo' };
   }
   if (plan.tipo === 'esperar') {
-    return { titulo: 'Tu plan: esperar un ingreso', texto: `Te faltan ${f(-dinero.minimo)}. Te lo recordamos aquí ${_elDia(plan.hasta, hoyISO)}.` };
+    return { titulo: 'Tu plan: esperar un ingreso', texto: `Lo verás aquí ${_elDia(plan.hasta, hoyISO)}` };
   }
   return { titulo: 'Tu plan: acordar otra fecha', texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''}. Después, toca el pago y cámbiale la fecha.` };
 }

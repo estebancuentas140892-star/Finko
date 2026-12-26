@@ -45,19 +45,18 @@ test.describe('teléfono', () => {
     expect(Math.abs(finRiel - finMetas)).toBeLessThan(3);
   });
 
-  test('Principiante: Inicio dice cuánto puedes gastar, y el ojo lo tapa (ADR 230 D15, ADR 308 D2)', async ({ page }) => {
+  test('Principiante: Inicio dice cuánto puedes gastar, y el ojo lo tapa (ADR 230 D15, ADR 314)', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
     await sembrarSiVacio(page, { ...conDatos({ nivel: 'principiante' }),
       compromisos: [{ id: 'k1', descripcion: 'Arriendo', tipo: 'fijo', categoria: 'Vivienda', monto: 600_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01T15:00:00.000Z' }],
       ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 }, compromisoMensual: 0, aportes: [] } });
     await page.goto('/#dash');
     // 1.500.000 menos 200.000 del fondo y 600.000 del arriendo.
-    await expect(page.locator('#saldo-total')).toHaveText('$1.500.000');
-    const dorada = page.locator('#panel-falta .ini-caja');
-    await expect(dorada).toContainText('Puedes gastar');
-    await expect(dorada.locator('.ini-caja__valor')).toHaveText('$700.000');
-    await expect(dorada).toContainText('Son $70.000 para cada día, hasta el 31');
-    await expect(page.locator('#saldo-partes b')).toHaveText('$200.000');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Puedes gastar');
+    await expect(page.locator('#saldo-total')).toHaveText('$700.000');
+    await expect(page.locator('#panel-falta .linea')).toHaveText([/^Son \$70\.000 para cada\sdía, sin tocar tu fondo\.$/, /^Recuerda: debes pagar \$600\.000 hasta el\s31\. No te gastes ese dinero\.$/]);
+    await expect(page.locator('#saldo-partes .ini-parte--total')).toContainText('Incluye lo de tu fondo');
+    await expect(page.locator('#saldo-partes b')).toHaveText(['$1.500.000', '$200.000']);
     await expect(page.locator('#panel-atencion-hoy .gru-cosa__que')).toHaveText('Arriendo');
     await expect(page.locator('#panel-atencion-hoy .gru-franja')).toContainText('Vence');
     // Con el ojo puesto no queda ninguna cifra.
@@ -66,12 +65,17 @@ test.describe('teléfono', () => {
     expect(await page.locator('#sec-dash').innerText()).not.toMatch(/\$\s?\d/);
   });
 
-  test('Principiante sin fijos ni deudas: el total, sin prometer (ADR 308 D2)', async ({ page }) => {
+  test('Principiante sin pagos anotados: el total, sin prometer, y un toque para anotarlos (ADR 314)', async ({ page }) => {
     await sembrar(page, conDatos({ nivel: 'principiante' }));
     await page.goto('/#dash');
-    await expect(page.locator('#hero-saldo-label')).toHaveText('Tienes en total');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('En total tienes');
     await expect(page.locator('#saldo-total')).toHaveText('$1.500.000');
     await expect(page.locator('#sec-dash')).not.toContainText('Puedes gastar');
+    // La casilla repetiría la misma cifra.
+    await expect(page.locator('#saldo-partes .ini-parte--total')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Anota tus pagos y te decimos cuánto de esto puedes gastar.' }).click();
+    await expect(page.locator('#modal-anotar[data-open]')).toBeVisible();
+    await expect(page.locator('#modal-anotar h2').first()).toHaveText('Un pago fijo');
   });
 
   test('Principiante: así va tu mes, con consejos, el completo a un toque y de vuelta', async ({ page }) => {

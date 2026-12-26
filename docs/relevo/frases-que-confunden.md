@@ -1,6 +1,6 @@
 # Frases que parecen decir que Finko movió dinero
 
-> **Para qué sirve este archivo:** es la lista de lo que hoy dice la app y lo que diría, según la regla de [DISENO](../DISENO.md), sección 3. Se revisó toda la app el 2026-12-25 (SW v1088).
+> **Para qué sirve este archivo:** es la lista de lo que hoy dice la app y lo que diría, según la regla de [DISENO](../DISENO.md), sección 3. Se revisó toda la app el 2026-12-25 (SW v1088). Lo de la portada y la tarjeta de un pago ya se cambió ([ADR 314](../DECISIONS/314-puedes-gastar-en-grande.md)).
 > **Estado: propuesta.** El usuario no la ha confirmado y en la app no se ha cambiado nada. Al publicarla, se borra este archivo.
 
 **La regla:** Finko anota y guía. Cada frase explica de dónde sale el número o qué hacer, para que la persona sepa cuánto tiene de verdad disponible. Lo que hizo la persona o su banco sí se dice así.
@@ -11,7 +11,8 @@
 
 | Dónde | Hoy | Propuesta | Archivo |
 |---|---|---|---|
-| Inicio, un pago que viene, en Principiante | "Ya está descontado de lo que puedes gastar." | "Deja este dinero listo para ese día." | `ui/por-resolver.js:94` |
+| Inicio, "Ver por qué" del consejo de guardar | "Ya sin lo que falta pagar" | "Al descontar tus pagos hasta el 31" | `ui/consejos-cuales.js:280` |
+| Inicio, guardar para una emergencia | "Siguen en Nequi. Finko los aparta en tu fondo." | "Siguen en Nequi" y "En Finko cuentan como tu fondo" | `ui/consejos.js:184` |
 | Fijos, Deudas y Calendario: el botón que confirma | "Pagar $410.000", "Pagar los 2" | "Ya lo pagué", "Ya los pagué" | `infra/cuenta-helper.js` (`_botonPagarCuenta`), `compromisos/views/lote.js`, `lista.js`, `dashboard.js`, `agenda/telefono.js`, `agenda/view.js` |
 | La hoja de ese botón | "¿Desde qué cuenta pagas?", "Total a pagar" | "¿De qué cuenta lo pagaste?", "Pagaste en total" | `infra/cuenta-helper.js`, `compromisos/views/lote.js` |
 | Deudas: abrir y guardar un abono | "Abonar $200.000" | "Anotar abono" y, al final, "Guardar abono", como en el + | `compromisos/views/detalle.js:448`, `lista.js`, `formularios.js` |
@@ -39,7 +40,7 @@
 
 ## 3. Qué toca y en qué orden
 
-1. La de Inicio entra con el cambio de la parte de arriba.
-2. Las demás, juntas y en un solo cambio, después de Día a día: son palabras, no mueven nada de su sitio.
+1. La portada de Inicio y la tarjeta de un pago ya cambiaron.
+2. Las demás, juntas y en un solo cambio, cuando el usuario las confirme: son palabras, no mueven nada de su sitio.
 3. **Lo que ya está aprobado:** Fijos usa "Ya lo pagué" y "Ya lo descontaron", así que no cambia. Deudas (1i) lleva "Abonar" y se corrige en su texto antes de entregarlo.
 4. Hay 29 archivos de pruebas que buscan esas palabras: se actualizan en el mismo cambio, sin borrar ninguna.

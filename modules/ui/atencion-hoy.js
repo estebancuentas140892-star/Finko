@@ -36,10 +36,10 @@ import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra
 import { registrarAccion } from './actions.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual } from '../infra/nivel.js';
-import { casillaDeInicio, dineroDeInicio, pagosDeInicio } from '../infra/inicio.js';
+import { dineroDeInicio, pagosDeInicio, portadaDeInicio } from '../infra/inicio.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
-import { cosaDelFondoUsado, htmlCalendario, htmlCasilla, htmlPlan } from './inicio-mes.js';
+import { cosaDelFondoUsado, htmlCalendario, htmlPortada, htmlPlan } from './inicio-mes.js';
 import { enGrupos, htmlGrupos } from './inicio-grupos.js';
 import { pendientesDeHoy } from './por-completar.js';
 import { cuandoVence, franjaDe, grupoElegido, haceCuanto, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
@@ -811,7 +811,7 @@ function _deAhora() {
   const cuidado = cuidadosDeHoy(S, { hoyISO, avisos });
   const pendientes = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, usura: usuraHoy(),
-    descontado: !oculto && nivel === 'principiante' && casillaDeInicio(dinero) === 'gastar',
+    descontado: !oculto && nivel === 'principiante' && portadaDeInicio(dinero) === 'gastar',
     otras: [...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes],
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
     // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
@@ -885,8 +885,8 @@ export function renderNovedades() {
 }
 
 /**
- * La casilla dorada de la portada (ADR 308 D2): lo que puedes gastar, lo que
- * falta para los pagos o el plan guardado.
+ * Lo que va debajo de la cifra de la portada (ADR 314): qué dejar para los
+ * pagos, las opciones si no alcanza o el plan guardado.
  */
 export function renderLoQueFalta() {
   const el = document.getElementById('panel-falta');
@@ -897,8 +897,9 @@ export function renderLoQueFalta() {
     ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(),
   });
   const oculto = montosOcultos('dash');
-  const plan = casillaDeInicio(dinero) === 'falta' ? planDeInicio() : null;
-  const html = plan ? htmlPlan(oculto ? { titulo: plan.titulo, texto: '' } : plan) : htmlCasilla(dinero, { oculto, porDia: nivelActual() === 'principiante' });
+  const plan = dinero && portadaDeInicio(dinero) === 'falta' ? planDeInicio() : null;
+  const html = plan ? htmlPlan(dinero, oculto ? { titulo: plan.titulo.replace(/\$[\d.]+/, 'dinero'), texto: '' } : plan)
+    : htmlPortada(dinero, { oculto, principiante: nivelActual() === 'principiante', vencido: pagosDeInicio({ compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO: hoy() }).ahora.some(p => p.dias < 0) });
   // Sin cambios no se toca: el foco se queda donde estaba.
   if (el.dataset.html !== html) {
     el.innerHTML = html;
