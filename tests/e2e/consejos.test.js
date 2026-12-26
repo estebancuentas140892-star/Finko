@@ -43,6 +43,26 @@ test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await expect(tarjeta).toContainText('Guarda $50.000');
 });
 
+for (const nivel of ['principiante', 'intermedio']) {
+  test(`${nivel}: guardar para una emergencia no dice que Finko mueve el dinero`, async ({ page }) => {
+    await sembrar(page, marta({ config: { nivel } }));
+    await page.goto('/#dash');
+    await ficha(page, 'consejos').click();
+    await cosa(page, 'consejo:').getByRole('button', { name: 'Ver por qué' }).click();
+    const hoja = page.locator('#modal-consejo[data-open]');
+    await expect(hoja).toContainText('Al descontar tus pagos hasta el 31');
+    await hoja.getByRole('button', { name: 'Guardarlos' }).click();
+    await expect(hoja).toContainText('Siguen en Nequi. En Finko cuentan como tu fondo.');
+  });
+}
+
+test('avanzado: ese consejo no sale', async ({ page }) => {
+  await sembrar(page, marta({ config: { nivel: 'avanzado' } }));
+  await page.goto('/#dash');
+  await ficha(page, 'consejos').click();
+  await expect(page.locator('#panel-atencion-hoy')).not.toContainText('para una emergencia');
+});
+
 test('"Ahora no" lo quita y se puede devolver', async ({ page }) => {
   await sembrar(page, marta());
   await page.goto('/#dash');

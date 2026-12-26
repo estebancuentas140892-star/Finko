@@ -181,7 +181,7 @@ function _decirGuardar() {
   const lineas = [
     dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? htmlEnLineas([`Te quedan ${f(queda)}`, `Son ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}`])
       : falta <= 0 ? `Para tus pagos te alcanza con ${conQueAlcanza(dinero)}.` : `Te faltarían ${f(falta)} para tus pagos ${cualesPagos(dinero)}.` } : null,
-    { icono: 'ahorro', html: `Siguen en ${esc(cuentas.find(c => c.id === cuentaId).nombre)}. Finko los aparta en tu fondo.` },
+    { icono: 'ahorro', html: `Siguen en ${esc(cuentas.find(c => c.id === cuentaId).nombre)}. En Finko cuentan como tu fondo.` },
   ].filter(Boolean);
   _el('consejo-resultado').innerHTML = impide ? `<p class="deu-aviso">${icon('alert')}<span>${esc(impide)}</span></p>` : monto > 0 ? htmlLineas('', lineas) : '';
 }
