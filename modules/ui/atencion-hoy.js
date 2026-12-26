@@ -898,7 +898,8 @@ export function renderLoQueFalta() {
   });
   const oculto = montosOcultos('dash');
   const plan = dinero && portadaDeInicio(dinero) === 'falta' ? planDeInicio() : null;
-  const html = plan ? htmlPlan(oculto ? { titulo: plan.titulo.replace(/\$[\d.]+/, 'dinero'), texto: '' } : plan) : htmlPortada(dinero, { oculto, porDia: nivelActual() === 'principiante' });
+  const html = plan ? htmlPlan(dinero, oculto ? { titulo: plan.titulo.replace(/\$[\d.]+/, 'dinero'), texto: '' } : plan)
+    : htmlPortada(dinero, { oculto, principiante: nivelActual() === 'principiante', vencido: pagosDeInicio({ compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO: hoy() }).ahora.some(p => p.dias < 0) });
   // Sin cambios no se toca: el foco se queda donde estaba.
   if (el.dataset.html !== html) {
     el.innerHTML = html;

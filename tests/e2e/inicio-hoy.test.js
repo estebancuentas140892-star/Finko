@@ -92,7 +92,9 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await expect(lista.locator('.gru-franja')).toHaveText('Vence hoy');
     await expect(lista.locator('[data-action="resolver-todos"]')).toHaveText('Después siguen 2 más');
     // 3.000.000 menos los 2.097.016.
-    await expect(page.locator('#panel-falta .ini-caja__valor')).toHaveText('$902.984');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Puedes gastar');
+    await expect(page.locator('#saldo-total')).toHaveText('$902.984');
+    await expect(page.locator('#panel-falta')).toContainText(/al descontar los \$2\.097\.016 que debes pagar hasta el\s31/);
 
     const hoja = await verTodos(page, 'pendientes');
     await expect(hoja.locator('#resolver-titulo')).toHaveText('Pendientes');

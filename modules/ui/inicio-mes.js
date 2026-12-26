@@ -1,8 +1,8 @@
 /**
  * ui/inicio-mes.js - las piezas del mes en Inicio, en el teléfono (INI.9, [ADR 270](../../docs/DECISIONS/270-inicio-por-niveles-en-el-telefono.md); desde el ADR 284, sin la lista de pagos).
  *
- * En la portada, lo que va debajo de la cifra: cuánto dejar para los pagos, las
- * opciones o el plan guardado (ADR 314); en la hoja, lo que queda por pagar. Lo que hay que
+ * En la portada, lo que va debajo de la cifra: de dónde sale y qué hacer con ella,
+ * o el plan guardado (ADR 314); en la hoja, lo que queda por pagar. Lo que hay que
  * hacer vive en `ui/por-resolver.js`. Las cifras salen de `infra/inicio.js`, la
  * misma cuenta del encabezado.
  *
@@ -13,39 +13,58 @@
 import { f, esc, htmlEnLineas } from '../infra/utils.js';
 import { icon, sello } from '../infra/icons.js';
 import { conQueAlcanza, cualesPagos, hastaFinDeMes, portadaDeInicio, yaCuentaIngresos } from '../infra/inicio.js';
+import { elFondoAyuda, paraNoAtrasarse } from '../infra/plan-pagos.js';
 
 export const MASCARA = '$ ••••••';
 
-const _boton = (texto, nombre = '') => `<button type="button" class="ini-dice__boton" data-action="inicio-opciones" aria-haspopup="dialog"${nombre && ` aria-label="${nombre}"`}>${texto}</button>`;
-const _dice = (lineas, final = '') => `<p class="ini-dice">${htmlEnLineas(lineas.filter(Boolean))}</p>${final}`;
+const _dice = (...lineas) => { const texto = htmlEnLineas(lineas.filter(Boolean)); return texto && `<p class="ini-dice">${texto}</p>`; };
 const _elDia = texto => texto.replace(/ (\d)/, '&nbsp;$1');
+const _para = dinero => `Para tus pagos ${_elDia(cualesPagos(dinero))}${yaCuentaIngresos(dinero) ? ', contando lo que te llega antes' : ''}.`;
+
+/** Una frase que se toca entera, con su flecha: lo que falta anotar para saber cuánto se puede gastar. */
+const _anota = (que, datos) => `<button type="button" class="ini-dice ini-dice--toca" ${Object.entries(datos).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><span>${que} y te decimos cuánto de esto puedes gastar.</span>${icon('chevron-right')}</button>`;
 
 /** El plan que la persona guardó, debajo de lo que falta. */
-export const htmlPlan = ({ titulo, texto }) => `<div class="ini-dice ini-dice--plan">${icon('check-circle')}<p><b>${titulo}</b>${texto && `<span>${esc(texto)}</span>`}</p></div>${_boton('Cambiar mi plan')}`;
+export const htmlPlan = (dinero, { titulo, texto }) => `${_dice(_para(dinero))}<div class="ini-plan${`${titulo}${texto}`.length > 60 ? ' ini-plan--largo' : ''}">${icon('check-circle')}<p><b>${titulo}</b>${texto && `<span>${esc(texto)}</span>`}</p><button type="button" class="ini-plan__cambiar" data-action="inicio-opciones" aria-haspopup="dialog" aria-label="Cambiar tu plan">Cambiar</button></div>`;
 
 /**
- * Debajo de la cifra grande, qué hacer con ella (ADR 314): cuánto dejar para los
- * pagos, para qué falta, o que anote sus pagos. Nunca que Finko ya los descontó:
- * nadie los ha pagado. Principiante lee además cuánto es por día.
+ * Debajo de la cifra grande, de dónde sale y qué hacer con ella (ADR 314): cuánto
+ * hay que pagar todavía, si el fondo cubre lo que falta o qué falta anotar. Nunca
+ * que Finko pagó o descontó algo: nadie lo ha pagado.
  *
  * @param {ReturnType<typeof import('../infra/inicio.js').dineroDeInicio>} dinero
- * @param {{ oculto: boolean, porDia?: boolean }} opciones
+ * @param {{ oculto: boolean, principiante?: boolean, vencido?: boolean }} opciones
+ *   `principiante` lee además cuánto es por día; `vencido`: ya hay un pago atrasado.
  */
-export function htmlPortada(dinero, { oculto, porDia = false }) {
+export function htmlPortada(dinero, { oculto, principiante = false, vencido = false }) {
   if (!dinero) return '';
+  const { pagos, guardado } = dinero;
+  const m = monto => (oculto ? `<b><span aria-hidden="true">${MASCARA}</span><span class="sr-only">Oculto</span></b>` : `<b>${f(monto)}</b>`);
   const hasta = _elDia(hastaFinDeMes(dinero));
+  const debes = `debes pagar ${hasta.replace('de hoy', 'hoy')}`;
+  const sinTocar = guardado > 0 ? ', sin tocar tu fondo' : '';
   switch (portadaDeInicio(dinero)) {
+    case 'gastar':
+      if (!(pagos > 0)) return _dice(sinTocar ? 'Es lo que te queda sin tocar tu fondo.' : dinero.yaPago ? 'Ya marcaste todos tus pagos de este mes.' : `No tienes pagos ${hasta}.`);
+      if (!principiante) return _dice(`Es lo que te queda al descontar los ${m(pagos)} que ${debes}${sinTocar}.`);
+      return _dice(!oculto && dinero.dias > 1 && `Son ${m(dinero.porDia)} para cada&nbsp;día${sinTocar}.`, `Recuerda: ${debes.replace('pagar', `pagar ${m(pagos)}`)}. No te gastes ese dinero.`);
     case 'falta': {
-      // Con un ingreso que llega antes, dice que ya lo cuenta (ADR 302).
-      const con = [yaCuentaIngresos(dinero) && 'con lo que te llega antes', dinero.guardado > 0 && 'sin tocar tu fondo'].filter(Boolean).join(' y ');
-      return _dice([`Para tus pagos ${_elDia(cualesPagos(dinero))}${con && ','}`, con], _boton('Ver opciones'));
+      const falta = -dinero.minimo;
+      const cubre = guardado >= falta ? 'Tu fondo alcanza para cubrirlo.' : oculto ? 'Tu fondo cubre una parte.' : `Tu fondo cubre ${f(guardado)} y faltarían ${f(falta - guardado)}.`;
+      return `${_dice(_para(dinero), elFondoAyuda(dinero) && `<b>${cubre}</b> Puedes usarlo ${paraNoAtrasarse(vencido)} y después volver a ahorrarlo.`)}<button type="button" class="ini-dice__boton" data-action="inicio-opciones" aria-haspopup="dialog">Ver opciones</button>`;
     }
-    case 'alcanza': return dinero.queda === 0 ? '' : _dice([`Con ${_elDia(conQueAlcanza(dinero))}`]);
-    case 'gastar': return _dice([
-      porDia && !oculto && dinero.conPagos && dinero.dias > 1 && `Son <b>${f(dinero.porDia)}</b> para cada día`,
-      dinero.pagos > 0 ? `Deja ${oculto ? 'lo de' : `<b>${f(dinero.pagos)}</b> para`} tus pagos ${hasta}` : dinero.conPagos && dinero.dias > 1 && `No tienes más pagos ${hasta}`,
-    ], dinero.conPagos ? '' : `<button type="button" class="ini-dice__anota" data-action="mano-abrir" data-tipo="fijos">Anota tus pagos para saberlo bien${icon('chevron-right')}</button>`);
-    default: return dinero.guardado > 0 ? _dice(['Es lo de tu fondo']) : '';
+    case 'todo': {
+      const con = conQueAlcanza(dinero);
+      return _dice(`${sinTocar ? 'Sin tu fondo, lo' : 'Lo'} necesitas todo para tus pagos ${hasta}.`, dinero.queda < 0 && `Te alcanza ${con.startsWith('tu ingreso') ? `cuando llegue ${_elDia(con)}` : `con ${con}`}.`);
+    }
+    case 'anota': return _anota('Anota tus pagos', { action: 'mano-abrir', tipo: 'fijos' });
+    case 'fecha': {
+      const [{ id, deuda }] = dinero.sinDia;
+      const cuales = dinero.sinDia.every(p => p.deuda) ? 'cuota' : 'pago';
+      return _anota(`Pon la fecha de ${dinero.sinDia.length > 1 ? `tus ${cuales}s` : `tu ${cuales}`}`, { action: deuda ? 'deuda-dato' : 'fijo-dato', id, hoja: deuda ? 'dia' : 'cuando' });
+    }
+    case 'fondo': return _dice('Todo es de tu fondo: déjalo para una emergencia.');
+    default: return dinero.yaPago ? _dice('Ya marcaste todos tus pagos de este mes.') : '';
   }
 }
 

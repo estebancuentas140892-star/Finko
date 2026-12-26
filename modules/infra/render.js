@@ -214,9 +214,9 @@ function _partesDeTuDinero({ bancos, efectivo }, dinero, oculto) {
 /** El total, encima de donde está (ADR 314). Si es la misma cifra grande, no se repite. */
 function _enTotal(dinero, cifra) {
   const que = portadaDeInicio(dinero);
-  if (que === 'total' || (que === 'gastar' && dinero.queda === dinero.total)) return '';
-  const contando = [(que === 'gastar' || dinero.queda === 0) && dinero.pagos > 0 && 'lo de tus pagos', dinero.guardado > 0 && 'tu fondo'].filter(Boolean);
-  return `<a class="ini-parte ini-parte--fondo ini-parte--total" href="#tesoreria"><span>En total tienes${contando.length ? `<small>Contando ${contando.join(' y ')}</small>` : ''}</span>${cifra(dinero.total)}</a>`;
+  if (!['gastar', 'falta'].includes(que) || (que === 'gastar' && dinero.queda === dinero.total)) return '';
+  const sub = dinero.guardado > 0 ? 'Incluye lo de tu fondo' : que === 'gastar' ? 'Sin descontar tus pagos' : '';
+  return `<a class="ini-parte ini-parte--fondo ini-parte--total" href="#tesoreria"><span>En total tienes${sub && `<small>${sub}</small>`}</span>${cifra(dinero.total)}</a>`;
 }
 
 /** Todo el dinero en un lugar: se dice cuál, sin repetir el total. */
@@ -232,8 +232,10 @@ function _todoEn(lugares) {
  * Lo que de ese dinero es del fondo. El que no se puede usar hoy lo dice, y al
  * tocarlo se cambia la respuesta (ADR 270 D9).
  */
-function _delFondo({ guardado, aLaMano, acceso, accesoHasta }, cifra) {
-  if (guardado <= 0) return '';
+function _delFondo(dinero, cifra) {
+  const { guardado, aLaMano, acceso, accesoHasta } = dinero;
+  // Si todo es del fondo ya se dijo arriba, con la misma cifra (ADR 314).
+  if (guardado <= 0 || (aLaMano && portadaDeInicio(dinero) === 'fondo')) return '';
   if (aLaMano) return `<a class="ini-parte ini-parte--fondo" href="#fondo"><span>De ese dinero, en&nbsp;tu&nbsp;fondo</span>${cifra(guardado)}</a>`;
   const detalle = acceso === 'banco' ? 'Hay que ir al banco para sacarlo' : accesoHasta ? `En un CDT hasta el ${fechaDelFondo(accesoHasta)}` : 'Todavía no se puede usar';
   return `<button type="button" class="ini-parte ini-parte--fondo" data-action="inicio-fondo-acceso" aria-haspopup="dialog">
@@ -272,25 +274,19 @@ export function updSaldo() {
   });
 
   // ADR 314: en el teléfono va en grande lo que se puede gastar o lo que falta.
-  const { rotulo, monto = null, frase = '' } = enTelefono && dinero ? cifraDeInicio(dinero) : { rotulo: 'Tu dinero disponible', monto: totalCuentas };
-  const enGrande = monto ?? 0;
+  const { rotulo, monto: enGrande } = enTelefono && dinero ? cifraDeInicio(dinero) : { rotulo: 'Tu dinero disponible', monto: totalCuentas };
 
   const elSaldo = document.getElementById('saldo-total');
   if (elSaldo) {
     // INI.2a (ADR 152 D1): el "$" va volado en su propio span y la cifra en
     // otro. El texto del párrafo sigue siendo el monto entero ("$3.894.400").
     const { signo, cifra } = _partesSaldo(elSaldo);
-    signo.textContent = frase ? '' : enGrande < 0 && !oculto && !sinCuentas ? '-$' : '$';
+    signo.textContent = enGrande < 0 && !oculto && !sinCuentas ? '-$' : '$';
     elSaldo.classList.toggle('hero-inicio__valor--largo', !oculto && _sinSigno(enGrande).length > 11);
-    elSaldo.classList.toggle('hero-inicio__valor--frase', Boolean(frase));
     delete cifra.dataset.cabeFinal;
     if (sinCuentas) {
       stopCount(cifra);
       cifra.textContent = _sinSigno(0);
-    } else if (frase) {
-      stopCount(cifra);
-      cifra.textContent = frase;
-      ajustarCifra(elSaldo);
     } else if (oculto) {
       // El monto real nunca toca el DOM mientras está oculto. stopCount
       // cancela un countUp en vuelo que sobreescribiría la máscara.
@@ -313,7 +309,7 @@ export function updSaldo() {
     _prevSaldo = enGrande;
     // ADR 126 D2: los seis puntos no se leen; el lector oye "Oculto" en su
     // línea propia, así el texto del monto sigue siendo la máscara.
-    const enmascarado = oculto && !sinCuentas && !frase;
+    const enmascarado = oculto && !sinCuentas;
     elSaldo.setAttribute('aria-hidden', String(enmascarado));
     const srOculto = document.getElementById('saldo-oculto-sr');
     if (srOculto) srOculto.hidden = !enmascarado;
