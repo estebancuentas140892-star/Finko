@@ -54,7 +54,7 @@ Un bloque por frente, para no chocar.
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Día a día en dos cuadros (cuenta de Linay)
-- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md) espera al usuario. Va antes de Deudas. El 1j quedó ([revisión](relevo/revision-igual-a-la-app.md)).
+- [El pedido](relevo/dia-a-dia-en-dos-cuadros.md) está entregado; los nombres, por aprobar. Va antes de Deudas. El 1j quedó ([revisión](relevo/revision-igual-a-la-app.md)).
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
