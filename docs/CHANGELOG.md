@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ICO.1, la barra de abajo con los íconos llenos · 2026-12-26
+
+SW v1092. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
+
+- Gastos es un recibo y Ahorro, un frasco: los dibujos del usuario, en versión sencilla hasta que lleguen los finales.
+- Los cuatro van llenos y plateados. El de la ventana abierta queda dorado, con una luz que cae de su marca.
+
 ### fix(inicio): dos frases del consejo de guardar · 2026-12-26
 
 SW v1091. Ficha [consejos](contexto/consejos.md). Solo el teléfono.

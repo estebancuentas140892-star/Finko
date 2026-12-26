@@ -57,9 +57,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
-- **Rama:** `claude/project-thread-dy57rf`, ADR 318. 2026-12-26, 4:40 p. m. **La barra de abajo** con los íconos llenos: plata, y dorado con luz. Cambia el ADR 307 (D2 y D3).
-- **Ojo:** toca `styles/aspecto.css` (sección 4), `tokens.css` y los `barra-*` de `index.html`. No toca las listas del PR 150.
-- **Siguiente paso:** programarla y publicarla. Las categorías, después.
+- **Rama:** `claude/project-thread-dy57rf`. 2026-12-26, 5 p. m. La barra con los íconos llenos: ADR 318.
+- **Siguiente paso:** los íconos de las categorías, con Moto y Carro separadas (ADR 319).
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.

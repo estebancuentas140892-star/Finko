@@ -1,6 +1,6 @@
 # Los íconos propios de Finko
 
-> Revisado: 2026-12-26. **Estado: en diseño, nada en la app.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
+> Revisado: 2026-12-26. **Estado: la barra ya está en la app ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)); las categorías, en camino.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
 > **Para qué:** que Finko tenga una identidad propia. El cuadro completo es el objeto: la camisa, el bus, la taza.
 
 ## Lo que escogió el usuario (2026-12-26)
@@ -86,7 +86,7 @@
 
 **Se descartó** esconder la que no se usa: quien compra una moto no la encontraría.
 
-**Cuándo:** junto con los íconos, después de Día a día y de unir el PR 150, que toca esas mismas listas. Así cada una estrena su dibujo y los gastos se acomodan una sola vez.
+**Cuándo:** junto con los íconos, sin esperar el PR 150, que queda en pausa y toca esas mismas listas. Así cada una estrena su dibujo y los gastos se acomodan una sola vez.
 
 **Al programarlo:** subir la versión de los datos, un ADR nuevo que cambie el [185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) (D3), y revisar que Análisis y Límites sumen igual. Se toca `constants.js`, `storage.js` y `documentos/` (`dictado.js`, `mensajes.js`, `logic.js`). Confirmar otra vez lo de los peajes.
 
@@ -103,6 +103,5 @@
 | [ADR 023](../DECISIONS/023-lenguaje-de-iconografia-propio.md) | Íconos de línea con un punto | Figuras llenas |
 | [ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md) | Descartó un color por categoría | Un tono por categoría, dentro de cinco familias, solo en el ícono y su barra |
 | [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | Las puntas cambian en el cuadro de color, nunca en el dibujo (D2) | Sin cuadro, las puntas cambian en el dibujo mismo. Las medidas quedan igual |
-| [ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md), D3 | Íconos en línea; descartó el relleno y una luz fuerte | Llenos, con una luz fija y suave |
 
-- **Al programarlo:** las categorías salen también en Inicio, el +, Fijos, Límites, Movimientos y Análisis. Van todas juntas, para no mezclar dos estilos, y después de unir el PR 150, que toca esas listas.
+- **Al programarlo:** las categorías salen también en Inicio, el +, Fijos, Límites, Movimientos y Análisis. Van todas juntas, para no mezclar dos estilos. Las que no tienen dibujo usan el ícono de hoy con el color y el metal nuevos.

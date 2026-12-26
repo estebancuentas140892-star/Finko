@@ -78,6 +78,13 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const tinta of ['barra-tinta', 'barra-aqui']) expect(contraste(rgb(t[tinta]), rgb(t[fondo]))).toBeGreaterThanOrEqual(4.5);
     for (const metal of ['barra-plata-1', 'barra-plata-2', 'barra-oro-1', 'barra-oro-2']) expect(contraste(rgb(t[metal]), rgb(t[fondo]))).toBeGreaterThanOrEqual(3);
   });
+  // ADR 318: la luz de la ventana abierta cae sobre su ícono sin apagarlo.
+  // A la altura del ícono, la de la marca ya va por la mitad.
+  it.each(['barra-1', 'barra-2', 'barra-3'])('el ícono dorado se distingue con la luz encima de --fk-%s', (fondo) => {
+    const luz = (id, debajo, parte = 1) => { const [r, g, b, a] = t[id].match(/[\d.]+/g).map(Number); return sobre([r, g, b], a * parte, debajo); };
+    const iluminado = luz('barra-luz', luz('barra-luz-icono', rgb(t[fondo])), 0.5);
+    for (const metal of ['barra-oro-1', 'barra-oro-2']) expect(contraste(rgb(t[metal]), iluminado)).toBeGreaterThanOrEqual(3);
+  });
   // ADR 309: el sello de un apartado es el mismo en los dos temas.
   it.each(PARTES_CON_SELLO)('el ícono del sello de %s se distingue', (parte) => {
     // Los dos degradados bajan hacia el mismo lado: se comparan en el mismo punto.

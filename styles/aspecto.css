@@ -342,11 +342,11 @@
     color: var(--fk-pz-tinta);
   }
 
-  /* ── 4. LA BARRA DE ABAJO (ADR 307) ────────────────────────────
+  /* ── 4. LA BARRA DE ABAJO (ADR 307 y 318) ──────────────────────
      Es parte del teléfono: de borde a borde, con una curva en sus dos puntas
      de arriba, y el verde llega hasta el final de la pantalla, debajo de la
-     franja de gestos. Igual en los dos temas. Los íconos son de metal: plateados, y dorado el de la
-     ventana abierta. Registrar es una moneda. */
+     franja de gestos. Igual en los dos temas. Los íconos son figuras llenas de metal: plateadas, y dorada
+     con luz la de la ventana abierta. Registrar es una moneda. */
   body:not(.kid) .sidebar {
     --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
@@ -378,14 +378,14 @@
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.7; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata") var(--fk-barra-tinta); stroke: none; }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-aqui); }
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { stroke: url("#barra-oro") var(--fk-barra-aqui); }
-  /* La marca del borde y la luz que cae de ella, apenas visible. Son una
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro") var(--fk-barra-aqui); }
+  /* La marca del borde y la luz que cae de ella sobre el ícono. Son una
      sola pieza y se deslizan juntas. */
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before,
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after {
@@ -399,7 +399,7 @@
     transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.4, 1);
     pointer-events: none;
   }
-  body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before { height: 80px; background: radial-gradient(36px 74px at 50% 0, var(--fk-barra-luz), transparent); }
+  body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before { height: 80px; background: radial-gradient(min(38px, 10vw) 66px at 50% 0, var(--fk-barra-luz), transparent), radial-gradient(28px 28px at 50% 34px, var(--fk-barra-luz-icono), transparent); }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after { height: 5px; background: var(--fk-barra-aqui); clip-path: inset(0 calc(50% - 19px) round 0 0 5px 5px); }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> :is(.active, .nav-item--bloque-activo))::before,
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> :is(.active, .nav-item--bloque-activo))::after { opacity: 1; }

@@ -312,3 +312,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 311 | [Los logos, parejos, centrados y con brillo](311-los-logos-parejos-y-con-brillo.md) | Vigente (en el teléfono cambia el 025 D5 y extiende el 304 D5 a todas las marcas) |
 | 313 | [El diseño completo es el de todos, y el sencillo solo donde hace falta](313-completo-y-sencillo.md) | Vigente (conserva el aspecto del 285 y el 301) |
 | 314 | [Arriba en Inicio: en grande, lo que puedes gastar](314-puedes-gastar-en-grande.md) | Vigente (en el teléfono sustituye el 308 D1 y D2) |
+| 318 | [La barra de abajo, con los íconos llenos](318-la-barra-con-los-iconos-llenos.md) | Vigente (en el teléfono cambia el 307 D2 y D3) |

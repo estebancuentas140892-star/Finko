@@ -413,7 +413,8 @@
   --fk-barra-sombra: rgba(15, 48, 41, 0.12);
   --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
-  --fk-barra-luz: rgba(224, 184, 80, 0.1);
+  --fk-barra-luz: rgba(243, 192, 60, 0.24);        /* la que cae de la marca */
+  --fk-barra-luz-icono: rgba(243, 192, 60, 0.12);  /* y la que rodea el ícono */
   --fk-barra-moneda-1: #ffe08a;    /* Registrar, una moneda */
   --fk-barra-moneda-2: #f3c03c;
   --fk-barra-moneda-3: #d79f1c;

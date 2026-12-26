@@ -1,10 +1,10 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': 'c8b4951f05e5',
-  './index.html': 'c8b4951f05e5',
+  './': 'b69051facb08',
+  './index.html': 'b69051facb08',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'ff48d50f0f84',
-  './styles/tokens.css': 'c8016ee41bd4',
+  './styles/tokens.css': 'a16823945353',
   './styles/reset.css': '4f302bc26547',
   './styles/base.css': '064d1b4bb430',
   './styles/layout.css': '9c6cd31970f6',
@@ -27,7 +27,7 @@ self.HUELLAS = {
   './styles/responsive.css': 'd7956e8289e7',
   './styles/identidad.css': '8d2bd15bff57',
   './styles/inicio.css': '7f9f7c30d9a5',
-  './styles/aspecto.css': 'aa741b80cce9',
+  './styles/aspecto.css': 'f662cad59587',
   './styles/por-resolver.css': 'b377f324d640',
   './styles/consejos.css': 'af738b7a403c',
   './styles/primer-uso.css': '5e6c278f5a7f',
