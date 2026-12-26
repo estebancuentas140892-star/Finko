@@ -1103,7 +1103,9 @@ describe('renderFormGasto() - selector de cuenta', () => {
     expect(html).toContain('chips-cat');
     expect(html).not.toContain('<select');
     const radios = html.match(/name="categoria"/g) ?? [];
-    expect(radios).toHaveLength(CATEGORIAS_GASTO_USUARIO.length + 1);
+    // Y "Carro o moto", la de antes: escondida salvo en un gasto que ya la tenga (ADR 319 D5).
+    expect(radios).toHaveLength(CATEGORIAS_GASTO_USUARIO.length + 2);
+    expect(html).toMatch(/<label class="chip-cat" data-archivada>\s*<input[^>]*value="Carro o moto"/);
   });
 
   it('SUS.1b: no hay chip "Gastos hormiga" (Finko lo reconoce por monto, ADR 146 D5)', () => {
@@ -1169,7 +1171,9 @@ describe('renderFormGasto() - selector de cuenta', () => {
     const html = renderFormGasto();
     expect(html).not.toContain('value="Gimnasio"');
     const radios = html.match(/name="categoria"/g) ?? [];
-    expect(radios).toHaveLength(CATEGORIAS_GASTO_USUARIO.length + 1);
+    // Y "Carro o moto", la de antes: escondida salvo en un gasto que ya la tenga (ADR 319 D5).
+    expect(radios).toHaveLength(CATEGORIAS_GASTO_USUARIO.length + 2);
+    expect(html).toMatch(/<label class="chip-cat" data-archivada>\s*<input[^>]*value="Carro o moto"/);
   });
 
   it('TX.9b: los campos de categoría nueva empiezan ocultos', () => {
