@@ -12,7 +12,7 @@
 | Familia | Color propuesto | Categorías |
 |---|---|---|
 | Comida | `#c0602f` | Mercado, Restaurantes, Café, Antojos |
-| Transporte | `#2474c4` | Bus, taxi y apps; Carro o moto |
+| Transporte | `#2474c4` | Bus, taxi y apps; Carro; Moto |
 | Casa y familia | `#8c2c5c` | Hogar, Familia, Mascotas |
 | Salud y cuidado | `#0a8580` | Salud, Cuidado personal |
 | Estudio y gustos | `#5a3cc0` | Educación, Entretenimiento, Ropa, Tecnología |
@@ -40,8 +40,23 @@
 | Mercado | Sin destellos, la fruta más grande |
 | Casa | La mitad de las tejas |
 | Carro | Sin limpiaparabrisas ni espejo |
+| Moto | Es un casco: que se note más la visera y que las rejillas de la quijada suban, porque el logo del banco las tapa |
 | Birrete | Que la borla no toque el borde |
 | Café y salud | Subir el grano y la cruz |
+
+## Carro y Moto, cada uno por su lado
+
+**Decidido (2026-12-26):** la moto no se quita, porque es muy distinta al carro. Hoy la app las junta en "Carro o moto".
+
+**Propuesta, por aprobar:**
+
+- **Dos categorías,** Carro y Moto, juntas en Transporte y siempre a la vista. No se pregunta antes qué tiene la persona: al escoger, lo dice.
+- **Los mismos detalles en las dos:** gasolina, parqueadero, peajes, lavado, taller, SOAT y tecnomecánica.
+- **Voz, foto y mensaje del banco:** si dice "la moto", va a Moto. Si solo ha usado una de las dos, va a esa. Si usa las dos, o todavía ninguna, Finko deja escoger entre Carro y Moto y no adivina.
+- **Lo ya anotado en "Carro o moto":** una sola pregunta, "¿De qué son estos gastos?", con Carro, Moto o De los dos. Con una, pasan los gastos y su límite. Con las dos, lo anterior y su límite quedan como están, y el límite sigue contando Carro y Moto hasta que la persona lo separe.
+- **No cambia:** "Vehículo" en Deudas y Metas, ni "Parqueadero" en Fijos.
+- **Se descartó** esconder la que no se usa: quien compra una moto no la encontraría.
+- **Al programarlo:** subir la versión de los datos, un ADR nuevo que cambie el [185](../DECISIONS/185-gastos-movil-cada-lugar-con-una-funcion.md) (D3), y revisar que Análisis y Límites sumen igual. Se toca `constants.js`, `storage.js` y `documentos/` (`dictado.js`, `mensajes.js`, `logic.js`).
 
 ## Lo que falta
 
