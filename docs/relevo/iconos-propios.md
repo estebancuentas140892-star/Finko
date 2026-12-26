@@ -18,10 +18,30 @@
 | Estudio y gustos | `#5a3cc0` | Educación, Entretenimiento, Ropa, Tecnología |
 | Otros | `#5a5f5b` | Otros |
 
-## Por escoger
+## La forma escogida (2026-12-26)
 
-1. **La figura misma con el color de su familia** y las líneas en plata, sin cuadro detrás. Recomendada: el dibujo sale más grande y conserva su silueta.
-2. La figura en plata sobre el cuadro de su color.
+**Metal del color de su familia, sin fondo.** La misma regla de la barra: la figura va llena y las líneas son huecos que dejan ver lo que hay detrás.
+
+- **Brillo:** un degradado a 135 grados, de claro a oscuro, con una franja más clara en el 58 %.
+- **En claro,** sale del color de la tabla. **En oscuro,** el mismo tono más claro (claridad de 0,82 a 0,6 en `oklch`), para que se lea.
+- El color va solo en el ícono y en su barra. El fondo de "En qué se va" queda neutro.
+- **Se descartaron:** el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).
+
+## Cómo dibujarlos
+
+- Mesa de 428 por 428. La figura llega hasta el borde, sin el marco blanco.
+- **Líneas de 20 o más;** en los cuatro de la barra, de 33 o más. Más delgadas, se cierran en el teléfono.
+- Sin letras, brillos ni degradados. Lo importante, lejos de la esquina de abajo a la derecha: ahí va el logo del banco.
+
+| Dibujo | Ajuste |
+|---|---|
+| Pizza | Separar más el pedazo, menos puntos, sin hilos de queso |
+| Claqueta | Abrirla un poco más, sin la cinta de atrás |
+| Mercado | Sin destellos, la fruta más grande |
+| Casa | La mitad de las tejas |
+| Carro | Sin limpiaparabrisas ni espejo |
+| Birrete | Que la borla no toque el borde |
+| Café y salud | Subir el grano y la cruz |
 
 ## Lo que falta
 
@@ -35,7 +55,7 @@
 |---|---|---|
 | [ADR 023](../DECISIONS/023-lenguaje-de-iconografia-propio.md) | Íconos de línea con un punto | Figuras llenas |
 | [ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md) | Descartó un color por categoría | Cinco familias, solo en el ícono y su barra |
-| [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | El cuadro del ícono cambia sus puntas según su lugar en la lista | Con la forma 1 manda la silueta del dibujo |
+| [ADR 301](../DECISIONS/301-el-estilo-nuevo.md) | El cuadro del ícono cambia sus puntas según su lugar en la lista | Manda la silueta del dibujo |
 | [ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md), D3 | Íconos en línea; descartó el relleno y una luz fuerte | Llenos, con una luz fija y suave |
 
 - **Al programarlo:** las categorías salen también en Inicio, el +, Fijos, Límites, Movimientos y Análisis. Van todas juntas, para no mezclar dos estilos, y después de unir el PR 150, que toca esas listas.
