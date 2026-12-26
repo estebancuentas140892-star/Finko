@@ -5,6 +5,7 @@
 > **Al pegarlo se acepta el punto 12:** las tres soluciones que propuso Claude Design. Nadie las había confirmado.
 > **Lo que se sumó:** pagar es de Deudas y de Inicio, no del + ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)); comprar después de haber pagado (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2) y no decir cuál tarjeta (BUG-057).
 > **Lo que se movió:** el límite sugerido y el interés "Al año" pasaron a las correcciones, porque esas pantallas se dibujan otra vez ahí.
+> **Ya va en [`registrar.md`](registrar.md):** quitar "Tarjeta de crédito" de "¿A quién le debes?" (punto 2).
 
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -12,14 +13,14 @@ Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esa
 Si no puedes editar este lienzo, dímelo y detente.
 
 Quiero que la tarjeta de crédito en Finko funcione como en la vida real. Es un medio de pago, igual que Nequi o el efectivo, no una deuda que se agrega. La deuda aparece sola cuando se usa.
-Hazlo en las ventanas que ya existen (Inicio, Registrar, Día a día, Fijos y Deudas), con la plantilla de "Contexto" (cuatro filas, claro y oscuro, cada teléfono una sola vez). Lo de la tarjeta entra en las páginas que ya tienen; solo si no cabe en cinco teléfonos por fila, abre una página de esa ventana, con su número. No empieces otra sección. Del + de cada sección y de "Apunte rápido", aquí solo cambia lo de la tarjeta.
+Hazlo en las ventanas que ya existen (Inicio, Registrar, Día a día, Fijos y Deudas), con la plantilla de "Contexto" (cinco filas en una sola página, claro y oscuro, cada teléfono una sola vez). Lo de la tarjeta entra en la página de cada ventana, como un grupo más, hacia la derecha. No abras páginas nuevas. No empieces otra sección. Del + de cada sección y de "Apunte rápido", aquí solo cambia lo de la tarjeta.
 
 1. LA REGLA
 - Se crea una sola vez, desde "Cuenta" en el +.
 - Aparece en "¿Con qué pagaste?" en todas partes: Día a día, Fijos, la factura, el mensaje del banco y el apunte rápido de Inicio.
 - Al pagar con ella, el gasto cuenta en su categoría, tus cuentas no bajan y lo que debes sube solo.
 - Pagar la tarjeta baja la cuenta y lo que debes. Las compras no se cuentan otra vez como gasto.
-- El cupo nunca se suma a tu dinero disponible.
+- El cupo nunca se suma a lo que tienes en total.
 
 2. QUÍTALA DE "AGREGAR UNA DEUDA"
 - En "¿A quién le debes?" queda: Banco, Almacén o tienda, Otra, y A una persona. Sale "Tarjeta de crédito" en el + de Deudas, en "Agregar" y en el sistema de Registrar.
@@ -86,14 +87,15 @@ Muéstrame esos dos casos.
 
 10. MUÉSTRAME
 Crear una tarjeta en $0 y otra que ya debe. Pagar un gasto y un fijo con ella. Elegir entre dos tarjetas. La tarjeta por dentro. Pagar el mínimo y el total. Una compra después de haber pagado. Avance, devolución y cuota de manejo. La tarjeta en $0. Los dos casos del punto 8.
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Actualiza la versión para tocar y revisa que las sumas cuadren en todas las páginas donde sale la tarjeta.
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. En los teléfonos "Al límite" de estas ventanas, una compra con la tarjeta lleva el nombre pegado y el valor de 12 cifras del punto 11 de "Contexto". Actualiza la versión para tocar y revisa que las sumas cuadren en todas las páginas donde sale la tarjeta.
+Cada dato en su línea y sin punto final, máximo dos por ficha o aviso; el resto, al tocar. Una comparación, como "$186.000 de $150.000", es un solo dato.
 
 11. ACTUALIZA LA PÁGINA "CONTEXTO"
 - En el punto 6, "A una entidad" ya no incluye la tarjeta ni pide el cupo.
 - En el punto 8, agrega la regla del punto 1 de este mensaje.
 
 12. LOS TRES CHOQUES QUE ENCONTRASTE: USA LO QUE PROPUSISTE
-- "Debes $710.000 en compras, más $12.000 de intereses", y se puede pagar hasta $722.000.
+- "Debes $710.000 en compras" y, debajo, "Más $12.000 de intereses". Se puede pagar hasta $722.000.
 - Los intereses cuentan como gasto desde ahora. Los gastos de diciembre siguen en $1.286.700.
 - Esta regla es solo para la tarjeta. La cuota de Davivienda sigue igual.
 

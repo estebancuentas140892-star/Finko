@@ -3,6 +3,7 @@
 > Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá también se ven las tarjetas.
 > **Se pega con** `hoy-13-mis-cuentas` y `hoy-13-mis-cuentas-al-tocar` (la app de hoy con datos inventados). Es la ventana 13 del lienzo.
 > **Al pegarlo se aceptan dos propuestas:** el + de esta sección pregunta lo suyo (cuenta, ingreso o transferencia), que el [ADR 298](../DECISIONS/298-el-mas-solo-registra.md) dejó para cuando hubiera diseño; y Avanzado ve cuánto se le va en cuota de manejo y 4x1000.
+> **Al agregar una cuenta,** los bancos van con [los más usados primero](estilo/README.md#los-más-usados-primero): cinco y "8 más". Scotiabank Colpatria no sale, y quien ya la tiene la conserva.
 > **Al programar:** "Agregar cuenta" e "Ingreso fijo" salen de la sección cuando el + pida el cupo de una tarjeta y un ingreso que todavía no llega ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3, MANO.2).
 
 ```
@@ -34,7 +35,7 @@ AL TOCAR UNA CUENTA
 Su saldo y cómo corregirlo, el 4x1000, la cuota de manejo y su día, la llave o el número con "Copiar", ver sus movimientos, archivarla o eliminarla. Se corrige tocando el dato.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven aquí.
+Pregunta "¿Qué quieres agregar?": Cuenta, a lo ancho, y debajo Ingreso y Transferencia, cada nombre en un solo renglón. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven aquí.
 
 CASOS
 - Vacía: Finko ayuda a poner la primera cuenta, empezando por la que más usa.
@@ -51,13 +52,14 @@ LOS TRES NIVELES
 - Avanzado: qué parte del dinero está en cada cuenta, que antes salía en Inicio, y lo que se va en cuota de manejo y 4x1000.
 
 CÓMO ENTREGARLO
-- Va con la plantilla de "Contexto": cuatro filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños), con los tres niveles de columnas. Lo que se abre al tocar y los casos especiales van en sus propias páginas, justo después, en claro y oscuro. Máximo cinco teléfonos por fila, cada uno una sola vez.
+- Va con la plantilla de "Contexto": cinco filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños; Para tocar), con los tres niveles de columnas. Todo va en una sola página: lo que se abre al tocar y los casos especiales siguen hacia la derecha, en grupos con su título, cada oscuro debajo de su par claro. Máximo cinco teléfonos por grupo, cada uno una sola vez.
 - "hoy-13-mis-cuentas" es la fila "Hoy". La otra solo te muestra lo que se abre hoy: no va en el lienzo.
 - Si en "Cambios por aplicar" hay algo de esta ventana, aplícalo y sácalo de ahí.
-- En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Casos especiales van también los montos ocultos, algo que no se pudo guardar y un teléfono "Al límite", con los datos de prueba del punto 11 de "Contexto": el nombre pegado, el nombre largo y un total de $999.999.999.999. Nada se sale, se monta ni empuja un botón o el ojo.
 - En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
-- Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Cada dato en su línea y sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha o aviso; el resto, al tocar. Una comparación, como "Llevas $186.000 de $150.000", es un solo dato.
+- Las fichas llenan el renglón, sin huecos. Los nombres y las explicaciones van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
 - Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
 - El total debe dar igual en Inicio.
 

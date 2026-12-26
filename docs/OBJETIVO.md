@@ -23,14 +23,14 @@
 
 Una pantalla o una función está lista cuando cumple esto:
 
-1. Se entiende en tres segundos, con una sola idea protagonista.
+1. Se entiende en tres segundos: una sola idea protagonista y cada dato en su línea.
 2. Todo se encuentra en dos toques, sin instrucciones ni tutoriales.
 3. Empezar toma menos de un minuto; anotar algo, tres pasos.
 4. La persona corrige, no llena: Finko entiende lo que dijo, la foto o el mensaje del banco.
 5. El mismo número da igual en todas las secciones, y las sumas cuadran.
 6. Se porta como en la vida real y no inventa nada.
 7. Quien vuelve después de días encuentra algo útil, sin regaños.
-8. Se ve moderna y abre rápido, también en un Android económico.
+8. Se ve estética y propia, no como una app más, y abre rápido, también en un Android económico.
 9. Sirve a tres personas: quien se desanima, quien anota todo y quien sabe mucho.
 10. Parece la misma app: usa las piezas que ya existen y no repite una función.
 
@@ -48,8 +48,8 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Primer uso** | ¿Cómo empiezo? | Nombre y primera cuenta, en dos pantallas cortas | Preguntar el nivel, tutoriales |
 | **Barra, Más y Buscar** | ¿Dónde está lo que busco? | Llegar a todo en dos toques | Instrucciones |
 | **El +** | ¿Qué quiero anotar? | Un registro nuevo: a mano, por voz, con foto o con el mensaje del banco. En Inicio, "Apunte rápido" para lo inesperado | Pagar, abonar, aportar, cobrar |
-| **Gastos: Día a día** | *¿Cuánto llevo y en qué?* | Lo que se compra cuando se necesita | Lo que vuelve con fecha |
-| **Gastos: Fijos** | *¿Qué me falta pagar?* | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado, gasolina o restaurantes, aunque se repitan |
+| **Gastos: Día a día** | ¿Cuánto llevo y en qué? | Lo que se compra cuando se necesita | Lo que vuelve con fecha |
+| **Gastos: Fijos** | ¿Qué me falta pagar? | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado, gasolina o restaurantes, aunque se repitan |
 | **Gastos: Deudas** | ¿Cuánto debo, qué pago ahora y cuándo termino? | Entidades y personas, numeradas por cuál pagar primero, y lo ya pagado | Agregar una tarjeta de crédito a mano: su deuda sale sola al usarla |
 | **Gastos: Límites** | ¿Cuánto me queda para gastar? | Lo máximo que quiere gastar por categoría en el mes | Avisos: van en Inicio |
 | **Ahorro: Fondo** | *¿Cuántos meses aguanto si pasa algo?* | Dinero para emergencias. Sigue en sus cuentas | *Compras que ya se esperan* |
@@ -75,13 +75,14 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Antes | Hoy manda |
 |---|---|
 | "Puedes gastar $0", "Tu dinero disponible" o el total en grande | "Puedes gastar" o "Te faltan" y, debajo, "En total tienes" ([314](DECISIONS/314-puedes-gastar-en-grande.md)) |
+| "Ya descontamos tus pagos" | Finko no mueve dinero: guía ([DISENO](DISENO.md), 3) |
 | Inicio con gastos del mes, patrimonio e indicadores | Un cartel de lo importante ([287](DECISIONS/287-inicio-es-un-cartel.md)) |
 | "Dónde está tu dinero" abajo en Inicio, y hojas claras sobre el verde | Todo junto a la cifra, sobre el verde de la barra ([304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)) |
 | Alertas dentro de cada sección, o todas juntas en Inicio | En Inicio, tres grupos y una a la vez ([309](DECISIONS/309-inicio-por-grupos.md)) |
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
-| Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
+| Límite pasado en rojo | En ámbar. Rojo solo para lo vencido y para borrar |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
 | Preguntar el nivel al empezar | Todos empiezan en Principiante ([271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)) |
 | Tino en la hamaca, guía de tres pasos, rachas, puntos | Fuera |
@@ -95,8 +96,8 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 - **Completos en la app:** Inicio, Primer uso y Día a día.
 - **Con dibujo aprobado, faltan en la app:** Fijos y Registrar.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
-- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
-- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
+- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, diga lo que diga el tablero.
+- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba.
 
 ---
 
