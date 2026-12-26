@@ -127,8 +127,9 @@
   @container (max-width: calc(18rem + 7.5px)) {
     .mano-tejas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
-  @container (max-width: calc(18.5rem + 7.5px)) {
+  @container (max-width: calc(14.4rem + 91.5px)) {
     .ano-categorias > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
+    .ano-categorias .icon { --fk-icon-size: 34px; }
   }
   @container (max-width: calc(19rem + 7.5px)) {
     .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
@@ -152,7 +153,7 @@
   @container (min-width: calc(27rem + 16px)) {
     .mano-tejas > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
-  @container (min-width: calc(27.75rem + 16px)) {
+  @container (min-width: calc(21.6rem + 142px)) {
     .ano-categorias > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
 
