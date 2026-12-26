@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: "Puedes gastar" en grande (ASP.9). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: dos frases del consejo de guardar. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8922/8922 (2026-12-26) |
+| Tests unitarios + integración | 8922/8922 (2026-12-26, SW v1091) |
 | Tests E2E | 1.347/1.347 y uno que no aplica después del 24 (SW v1090). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Dos frases del consejo de guardar - 2026-12-26**
+Ya no parece que Finko mueve el dinero. SW v1091.
 
 **"Puedes gastar" en grande - 2026-12-26**
 Arriba en Inicio, lo que de verdad se puede gastar o lo que falta, y debajo el total y qué incluye ([ADR 314](DECISIONS/314-puedes-gastar-en-grande.md)). SW v1090.
@@ -40,9 +43,6 @@ Los 53 ocupan lo mismo, con luz y sombra del color de su marca ([ADR 311](DECISI
 
 **Fluida en un celular limitado - 2026-12-25**
 Un toque ya no recalcula la página entera, y el diseño sencillo sale solo con poca memoria ([ADR 313](DECISIONS/313-completo-y-sencillo.md)). SW v1088.
-
-**Inicio en grupos - 2026-12-25**
-Urgente, Pendientes y Consejos: una tarjeta a la vez, con su franja, su valor en grande y su logo ([ADR 309](DECISIONS/309-inicio-por-grupos.md)). SW v1087.
 
 ---
 

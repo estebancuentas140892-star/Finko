@@ -1,9 +1,15 @@
 # Mensaje a Claude Design: Día a día, en dos cuadros
 
-> Revisado: 2026-12-26. **Estado: entregado al usuario el 2026-12-26, por pegar.** No lleva imágenes. Lo tiene la cuenta de Linay.
+> Revisado: 2026-12-26. **Estado: dibujado y revisado el 2026-12-26. Falta que el usuario lo apruebe.** No lleva imágenes. Lo tiene la cuenta de Linay.
 > **Qué pidió el usuario (2026-12-26):** que ninguna ventana abrume. Que cada apartado tenga cuadros como los de Inicio, con poca información a la vez. Al abrir Gastos sale de primero un análisis, y eso es lo que más carga. La meta: todo bien distribuido y que guíe a la persona.
 > **Lo que confirmó el usuario (2026-12-26):** el principal es el historial, después va el análisis, y los consejos se quedan en Inicio. **Falta que apruebe, con el dibujo:** el nombre del segundo cuadro, "En qué se va", para no confundirlo con la ventana Análisis.
 > **No se programa nada** hasta que esté dibujado y aprobado.
+
+## Revisión del dibujo (2026-12-26)
+
+- **Quedó como se pidió:** los dos cuadros en los tres niveles, claro y oscuro; de 320 a 430 px; la letra al 130 %; las sumas; los casos especiales; "Contexto" y las notas "Cambios" intactas.
+- **Propuesto por Claude, por aprobar:** "Análisis" dice "Ver más en Análisis", como "Ver todo en Movimientos". Quien llega por primera vez no sabe qué abre esa palabra sola.
+- **Con la aprobación:** en Fijos, detrás de "Pasar a Fijos", se ve todavía el Día a día anterior. Y "Contexto", punto 13, nombra Fijos en lo que está en la app y también en lo que falta.
 
 ## Qué cambia de lo ya decidido
 

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(inicio): dos frases del consejo de guardar · 2026-12-26
+
+SW v1091. Ficha [consejos](contexto/consejos.md). Solo el teléfono.
+
+- "Ya sin lo que falta pagar" dice ahora "Al descontar tus pagos hasta el 31", con el último día del mes.
+- "Finko los aparta en tu fondo" dice "En Finko cuentan como tu fondo": el dinero no se mueve de la cuenta.
+- El usuario aprobó solo estas dos; el resto de la lista de frases sigue como propuesta.
+
 ### feat(inicio): ASP.9, en grande lo que puedes gastar · 2026-12-25
 
 SW v1090. [ADR 314](DECISIONS/314-puedes-gastar-en-grande.md), ficha [inicio](contexto/inicio.md). Solo el teléfono.
