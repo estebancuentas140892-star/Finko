@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Cinco dibujos nuevos de Tino. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino en Buscar y en el lector. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1117) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1118) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tino en Buscar y en el lector - 2026-12-27**
+Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
 
 **Cinco dibujos nuevos de Tino - 2026-12-27**
 Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1117.
@@ -40,9 +43,6 @@ La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arri
 
 **Tino detrás del cuadro - 2026-12-27**
 Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
-
-**La barra de abajo en metal - 2026-12-27**
-Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md)). SW v1113.
 
 ---
 

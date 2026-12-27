@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(identidad): TIN.5, Tino en Buscar y en el lector · 2026-12-27
+
+SW v1118. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md), ficha [identidad](contexto/identidad.md).
+
+- Cuatro dibujos nuevos: `carriel`, `foto`, `enredado` y `despertando` (este, para "Qué bueno verte").
+- El lector pone sus textos y botones en un cuadro, `.escaner__cuadro`.
+
 ### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
 
 SW v1117. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
