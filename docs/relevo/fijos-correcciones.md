@@ -1,12 +1,14 @@
 # Mensaje a Claude Design: correcciones de Fijos
 
 > Revisado: 2026-12-27, por la cuenta de Linay. **Estado: por pegar.** Fijos quedó dibujado con [su pedido](fijos-en-dos-cuadros.md) y se revisó en el lienzo: los dos cuadros, la portada, los tres niveles, los tamaños, las sumas, y pagar y deshacer en "Tócalo". Esto es lo único que cambia.
-> **Se pega con** una imagen que tiene Linay: `ficha-logo-y-fecha`.
+> **Se pega con** dos imágenes que tiene Linay: `ficha-logo-y-fecha` y `filas-de-cuatro`.
 
 ## Lo que se decidió
 
 1. **Una compra a cuotas va en Deudas, nunca en Fijos** (regla de Linay). Se debe y tiene final. Reemplaza la parte de "pagada aparte" del [ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md), D8, y deja una sola regla con el [243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md) y el [244](../DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md). Con tarjeta de crédito sigue adentro de la tarjeta.
 2. **Cada pago en su ficha.** Lo escogió Linay entre nueve formas. La lista deja de ser una tarjeta con rayas: cada pago es una ficha y las fichas van juntas, como en el resto de la app. El logo con su fecha debajo llena todo el lado izquierdo, así que los cuadros encajan solos. Descartado: los cuadros sueltos con la fecha pegada, porque las puntas distintas de cada uno no encajaban entre sí. Se probó en 393 y 320 px, con la letra al 130 %, en oscuro, vencido, pagado y en pausa.
+
+3. **Las empresas, en filas de cuatro.** Idea de Linay, para ahorrar espacio: hasta ocho a la vista y "más" solo con más de ocho. En Música, una fila. Cuáles quedan a la vista lo propuso Claude: las que más se usan en Colombia, y Win+ porque el título dice fútbol.
 
 ## Qué cambia en la app, cuando se programe Fijos
 
@@ -20,7 +22,7 @@
 ```
 Fijos quedó muy bien: los dos cuadros, la portada y los tres niveles se quedan como están. Corrige solo lo que sigue, en la página 5, sobre los mismos teléfonos, sin crear otros.
 Es este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Lee completa la página "Contexto" antes de cambiar algo. Te adjunto una imagen con cada pago en su ficha: así debe quedar.
+Lee completa la página "Contexto" antes de cambiar algo. Te adjunto dos imágenes, cada pago en su ficha y las empresas en filas de cuatro: así deben quedar.
 Las notas "Cambios" son mías: no las borres ni las muevas.
 
 1. LA NEVERA SALE DE FIJOS
@@ -43,7 +45,17 @@ Hoy cada lista es una tarjeta con rayas, con el cuadrito de la fecha a la izquie
 3. EL TELÉFONO QUE FALTÓ
 En "Crear uno", "El plan del celular quedó en Fijos" todavía muestra Fijos como antes. Déjalo igual a los demás: la portada, los dos cuadros con "Por pagar" abierto y la barra. Las hojas de ese grupo no cambian: van con Registrar.
 
-4. LAS SUMAS, SIN LA NEVERA
+4. LAS EMPRESAS, EN FILAS DE CUATRO
+Hoy van de a dos y de a tres, y la hoja queda larga. Ahora todas las hojas donde se escoge una empresa con su logo, o el tipo de servicio, van en filas de cuatro, como en la imagen "filas-de-cuatro".
+- Hasta ocho, todas a la vista, sin "más". Celular tiene siete: Claro, Movistar, Tigo y ETB arriba; Móvil Éxito, Virgin Mobile y Kalley Móvil abajo. "¿Qué servicio es?" tiene seis: cuatro y dos.
+- Con más de ocho: siete y, en el último cuadro, "más", con cuántas faltan. Al tocarlo se abren todas ahí mismo y ese cuadro desaparece.
+- En "¿Cuál suscripción es?", "Series, películas y fútbol" muestra Netflix, Disney+, Prime Video, HBO Max, YouTube, Win+ Fútbol, Paramount+ y "3 más": Apple TV+, Crunchyroll y ViX. Música va en una sola fila, para ahorrar espacio: Spotify, YouTube Music, Apple Music y "2 más": Amazon Music y Deezer. Los demás grupos siguen cerrados y, al abrirse, caben en una fila.
+- La última fila, si no se llena, va centrada. Debajo del grupo, cerca, "No está aquí".
+- El cuadro sigue de 54 por 54. Los nombres, en 13: uno largo baja a un segundo renglón entre palabras, "YouTube" y "Music", y nunca se parte. Si con la letra grande un nombre no cabe, la fila pasa a tres o a dos.
+- Las puntas de cada cuadro, según su lugar: las cuatro esquinas de la figura llevan su punta hacia el centro; los del medio, la curva pareja de 24 %. Si es una sola fila, el primero lleva en punta su lado derecho y el último, su lado izquierdo.
+- No cambies "¿Dónde tienes tu dinero?", de Primera impresión.
+
+5. LAS SUMAS, SIN LA NEVERA
 - Diciembre: por pagar, $1.350.000 en 1 pago. Pagados, $99.000, $44.900, $120.000 y $87.300 son $351.200, en 4 pagos. "Fijos de diciembre": $1.701.200. Las hojas de la portada son 5, con 4 llenas.
 - Los % de Avanzado: Gimnasio 6, Netflix 3, Internet 7 y Luz 5. El arriendo, ya pagado, 79.
 - Al pagar el arriendo: 0 y 5 pagos, y Pagados suma $1.701.200. El fondo y Bancolombia quedan igual que ahora.
@@ -54,19 +66,20 @@ En "Crear uno", "El plan del celular quedó en Fijos" todavía muestra Fijos com
 - "Al límite" sigue en 5 y 8 pagos.
 Marta y Elena no cambian.
 
-5. SISTEMA FINKO
+6. SISTEMA FINKO
 Actualiza "Piezas de Fijos", "Las búsquedas que llegan a Fijos", "Movimiento de Fijos" y "Lista de revisión de Fijos" con lo de arriba. En las búsquedas, "Compra a cuotas" lleva a Deudas.
 
-6. PARA "CONTEXTO"
+7. PARA "CONTEXTO"
 - Regla: una compra a cuotas va en Deudas. Con tarjeta de crédito, adentro de la tarjeta. En Fijos, solo lo que vuelve y no se termina.
 - Regla: en una lista de pagos, cada pago es una ficha y las fichas van juntas. El logo con la fecha debajo llena el lado izquierdo. En "Tu semana", en Inicio, y en Calendario, el día se queda como está.
 - Punto 14, en Deudas: entra la nevera de Laura, cuota 7 de 12, de $96.500, ya pagada en diciembre. Le faltan 5, que son $482.500, y "Debes en total" pasa de $6.866.000 a $7.348.500. Hay que volver a calcular el plan. Lleva la hoja de la nevera, la pregunta de cómo se paga y "Ya terminaron". Sale "La nevera, en Fijos". Cada deuda, en su ficha, con el logo del banco y la fecha a la izquierda.
 - Punto 14, en Registrar: al anotar una compra a cuotas, "Aparte, al almacén" dice "Va en Deudas, con sus cuotas".
+- Regla: para escoger una empresa, filas de cuatro; hasta ocho a la vista y "más" solo si hay más de ocho.
 - No cambies Deudas, Registrar ni las demás ventanas ahora.
 
-7. CÓMO REVISAR
+8. CÓMO REVISAR
 En 320, 360, 393 y 430 px, con la letra al 130 %, en claro y en oscuro. Ninguna palabra se parte y ninguna cifra se corta. En "Tócalo": paga el arriendo, deshazlo, abre los dos cuadros y los renglones del final, y cambia a enero. Busca "nevera" y "cuota" en la página: no deben salir.
 
-8. AL TERMINAR
+9. AL TERMINAR
 Deja el rótulo "Por aprobar". Actualiza "Contexto". Dime en una lista corta y numerada qué cambiaste y qué se repite. Detente ahí.
 ```
