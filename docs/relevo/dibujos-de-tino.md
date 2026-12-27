@@ -27,6 +27,8 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Análisis: vacío y el resumen del mes (llegó el 2026-12-27) | `grafica` |
 | Buscar sin resultados (llegó el 2026-12-27) | `carriel` |
 | El lector, y cuando no se pudo leer (llegaron el 2026-12-27) | `foto` y `enredado` |
+| Hablar para registrar (llegó el 2026-12-27) | `oreja` |
+| Límites vacía (llegó el 2026-12-27) | `cierra` |
 | Volver después de días (llegó el 2026-12-27; falta su ventana) | `despertando` |
 | Qué deuda pagar primero (llegó el 2026-12-27); falta ponerlo al repartir el ingreso | `piensa` |
 
@@ -36,8 +38,6 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 
 | # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
 |---|---|---|---|---|
-| 10 | Se estira la oreja con la mano para oír mejor | hablar para registrar | cuadrado, 1200 x 1200 | nada |
-| 11 | Sentado sobre el bolso repleto, tratando de cerrarlo | Límites vacía | 4 a 3, 1600 x 1200 | nada |
 | 12 | Lanza un avioncito hecho con el recibo de la deuda | al terminar de pagar una deuda | acostado, 1600 x 900 | `celebra` |
 
 **Las categorías.** Cuadrados, de la cintura para arriba. Saldrían al abrir la categoría o su reserva; ese espacio todavía no existe y se hace con el primer dibujo.
@@ -69,5 +69,5 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 1. Como los anteriores: SVG, colores planos, sin fondo. El pelo y la luz los pone `scripts/tino.mjs`. Las líneas, café muy oscuro #42180F, nunca negras.
 2. La cara ocupa cerca de la mitad del alto.
 3. **Asomado (12):** el cuerpo termina en una línea recta, que es el borde del cuadro.
-4. **Los demás:** de la cintura para arriba, menos el 11, que va completo, con un poco más de cuerpo abajo, que el cuadro tapa.
+4. **Los demás:** de la cintura para arriba, con un poco más de cuerpo abajo, que el cuadro tapa.
 5. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.

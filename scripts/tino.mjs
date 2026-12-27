@@ -26,7 +26,7 @@ const ESCENAS = new Set(['tino-ataja', 'tino-separa', 'tino-meta-cumplida', 'tin
 /** Ancho de la imagen final: el doble o el triple de lo que mide en pantalla. */
 const ANCHO = 420;
 const ANCHO_GRANDE = 760;
-const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado']);
+const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado', 'tino-oreja', 'tino-cierra']);
 
 /** La hamaca no la pide ninguna pantalla (LIM.1). */
 const pedidas = process.argv.slice(2).map(p => (p === 'tino' ? p : `tino-${p}`));
