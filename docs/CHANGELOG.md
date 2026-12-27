@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(categorias): ICO.8, los dibujos nuevos de cinco categorías · 2026-12-27
+
+- El usuario cambió Mercado (una bolsa), Restaurantes, Cuidado personal y Salud, y dibujó Tecnología. Van tal como los hizo, sobre el mismo metal.
+- En Restaurantes, el espacio entre la pizza y su pedazo queda vacío, como en el dibujo.
+- Faltan Antojos, Familia y Otros ([plan](relevo/iconos-propios.md)).
+
 ### style(marcas): ICO.7, los logos vivos y el metal en las categorías de Fijos · 2026-12-27
 
 SW v1100. [ADR 323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md), fichas [sistema-visual](contexto/sistema-visual.md) y [categorias](contexto/categorias.md).
