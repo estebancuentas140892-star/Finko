@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Los grupos de Inicio en metal - 2026-12-27**
-Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). SW v1116.
+Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). En Deudas ya no se agrega la tarjeta ([ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)). SW v1116.
 
 **La parte de arriba en metal - 2026-12-27**
 La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.

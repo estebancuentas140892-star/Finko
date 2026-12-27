@@ -104,7 +104,7 @@ test.describe('Deudas (ADR 283)', () => {
       await page.reload();
       // La tarjeta no se agrega aquí: "Otra deuda" dice dónde (ADR 334).
       await page.locator('#lista-compromisos .pu-lugar--otro').click();
-      await page.locator('.modal-overlay[data-open] [data-action="tc-agregar"]').click();
+      await page.locator('.modal-overlay[data-open] .deuda-con__tarjeta').click();
       await expect(page.locator('.modal-overlay[data-open]').last()).toContainText('tarjeta');
     });
   }
