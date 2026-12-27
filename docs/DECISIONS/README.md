@@ -339,3 +339,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 341 | ["Qué bueno verte" vuelve hasta ponerse al día](341-que-bueno-verte-hasta-ponerse-al-dia.md) | Vigente (cambia D3 del 337) |
 | 342 | [La franja del celular es parte de Finko](342-la-franja-del-celular-es-finko.md) | Vigente (completa D11 del 098; ajusta el 331 y el 335) |
 | 343 | [A Tino se le ven la cara y las manos](343-a-tino-se-le-ven-la-cara-y-las-manos.md) | Vigente (cambia la medida de Tino del 324) |
+| 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |

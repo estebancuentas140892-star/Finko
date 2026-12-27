@@ -1,6 +1,6 @@
 # ADR 338 - La persona enciende y apaga el micrófono
 
-**Estado:** Aceptada (2026-12-27, SW v1124; D7 y D8, v1130). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1124; D7 y D8, v1131). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (la pidió). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **cambia** cómo empieza y termina la voz del [275](275-una-sola-pantalla-para-anotar.md) D8 y del [242](242-cuentale-a-finko.md). **Conserva** el dibujo del [336](336-tino-en-buscar-y-en-el-lector.md) D6.

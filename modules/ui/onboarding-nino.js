@@ -108,6 +108,7 @@ export function empezarCaminoNino(nombre) {
   if (!body) return;
   // Va con su piel (ADR 124 D9).
   overlay.classList.remove('primer-uso');
+  delete document.documentElement.dataset.primerUso;
   overlay.classList.add('kid-piel');
   body.innerHTML = htmlNino();
   body.querySelector('#onboarding-nino-titulo')?.focus({ preventScroll: true });

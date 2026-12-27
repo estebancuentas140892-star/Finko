@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9164/9164 (2026-12-27, SW v1130) |
+| Tests unitarios + integración | 9164/9164 (2026-12-27, SW v1131) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Hablar: empezar, terminar y corregir - 2026-12-27**
-Una ventana solo para hablar, y lo que oyó se corrige ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1130.
+Una ventana solo para hablar, y lo que oyó se corrige ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1131.
+
+**La pantalla del nombre queda fija - 2026-12-27**
+Al deslizar o cerrar el teclado ya no se ve la app detrás ([ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md)). SW v1130.
 
 **A Tino se le ven la cara y las manos - 2026-12-27**
 En la primera vez, mide lo que deja el cuadro ([ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md)). SW v1129.
@@ -40,9 +43,6 @@ Toma el color de lo que tiene debajo ([ADR 342](DECISIONS/342-la-franja-del-celu
 
 **"Qué bueno verte" vuelve hasta ponerse al día - 2026-12-27**
 Una vez al día, con "Listo" termina ([ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md)). SW v1126.
-
-**La tarjeta de crédito empieza en $0 - 2026-12-27**
-Su deuda sale sola al usarla ([ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md)). SW v1125.
 
 ---
 
