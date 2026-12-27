@@ -310,22 +310,15 @@
   .ini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 20px 20px; }
   .ini-boton--dinero { min-height: 60px; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); font-size: 1.125rem; }
   .ini-hoja__enlace { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 8px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-semibold); text-decoration: none; cursor: pointer; }
-  .ini-opciones { display: flex; flex-direction: column; gap: 8px; }
   ul.ini-hoja__cuerpo.juntas { gap: 8px; }
   .ini-opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; margin: 0; padding: 14px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; }
-  :is(button, label).ini-opcion { cursor: pointer; }
+  button.ini-opcion { cursor: pointer; }
   .ini-opcion__icono { --fk-icon-size: 26px; flex: none; color: var(--fk-pz-bien-icono); }
   .ini-opcion__textos { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; font-size: 1rem; line-height: 1.4; }
   .ini-opcion__textos > b { font-size: 1.0625rem; line-height: 1.25; }
   .ini-opcion__textos > span { color: var(--fk-text-secondary); overflow-wrap: break-word; }
-  .ini-opcion--elegir, .ini-opcion--no { align-items: flex-start; }
-  .ini-opcion__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; box-shadow: inset 0 0 0 2px var(--fk-text-secondary); color: transparent; }
-  .ini-opcion__marca .icon { --fk-icon-size: 18px; stroke-width: 2.8; }
-  .ini-opcion:has(:checked), .ini-opcion--actual { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); }
-  :checked ~ .ini-opcion__marca { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
-  .ini-opcion:has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
-  .ini-opcion:is(:has(:checked), .ini-opcion--actual) .ini-opcion__textos > span { color: inherit; }
-  .ini-opcion--no { background: none; }
+  .ini-opcion--actual { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); }
+  .ini-opcion--actual .ini-opcion__textos > span { color: inherit; }
   .ini-campo { display: flex; flex-direction: column; gap: 6px; font-weight: var(--fk-font-semibold); }
   .ini-campo .input { min-height: 56px; font-size: 1.0625rem; }
 

@@ -107,16 +107,15 @@ function _elDia(iso, hoyISO) {
 }
 
 /**
- * Lo que la persona puede hacer con lo que le falta. La primera que se puede
- * elegir es la que viene marcada.
+ * Lo que la persona puede hacer con lo que le falta. Ninguna viene marcada:
+ * se toca y queda como plan (ADR 357).
  *
  * @param {{ dinero: ReturnType<typeof import('./inicio.js').dineroDeInicio>,
- *   pago: { descripcion: string, dias: number } | null, vencido?: boolean, hoyISO: string }} datos
- *   `vencido`: ya hay un pago atrasado.
- * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', icono: string, titulo: string, texto: string }[]}
- *   `no`: se explica, no se elige.
+ *   pago: { descripcion: string, dias: number } | null, hoyISO: string }} datos
+ * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', icono: string, titulo: string, texto: string, usa?: number, queda?: number }[]}
+ *   `usa` y `queda`: lo que sale del fondo y lo que le quedaría. `no`: se explica, no se elige.
  */
-export function opcionesParaPagar({ dinero, pago, vencido = false, hoyISO }) {
+export function opcionesParaPagar({ dinero, pago, hoyISO }) {
   const { guardado, acceso, accesoHasta } = dinero;
   const falta = -dinero.minimo;
   const dias = pago?.dias ?? 0;
@@ -126,32 +125,30 @@ export function opcionesParaPagar({ dinero, pago, vencido = false, hoyISO }) {
 
   if (guardado > 0 && !bloqueado) {
     const banco = acceso === 'banco';
-    const queda = alcanza ? `Te quedarían ${f(guardado - falta)} y después vuelves a ahorrarlo.` : `Cubre ${f(guardado)} y faltarían ${f(falta - guardado)}. Después vuelves a ahorrarlo.`;
+    const usa = Math.min(falta, guardado);
     opciones.push({
-      id: 'fondo',
-      icono: banco ? 'cuentas' : 'ahorro',
-      titulo: `${banco ? 'Sacar' : 'Usar'} ${alcanza && guardado > falta ? 'una parte de tu fondo' : 'todo tu fondo'}`,
-      texto: `${banco ? _iralBanco(dias, hoyISO) : `Lo tienes a la mano ${paraNoAtrasarse(vencido)}.`} ${queda}`,
+      id: 'fondo', icono: 'sello-fondo', usa, queda: guardado - usa,
+      titulo: `${banco ? 'Sacar' : 'Usar'} ${guardado > usa ? `${banco ? 'de ' : ''}tu fondo` : 'todo tu fondo'}`,
+      texto: [banco ? _iralBanco(dias, hoyISO) : '', alcanza ? '' : `Aún te faltarían ${f(falta - usa)}.`].filter(Boolean).join(' '),
     });
   }
 
   // El que Finko ya espera antes de ese pago está contado (ADR 302).
-  const llega = guardado > 0 && !bloqueado ? 'Si llega antes del pago, no tocas el fondo.' : 'Si llega antes del pago, alcanzas a pagar.';
   opciones.push({
-    id: 'esperar', icono: 'arrow-left', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
-    texto: `${llega} Lo verás aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
+    id: 'esperar', icono: 'agenda', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
+    texto: `Te lo recordamos ${_elDia(recordarEl(dias, hoyISO), hoyISO)}`,
   });
 
   if (bloqueado || !alcanza) {
     opciones.push({
-      id: 'fecha', icono: 'agenda', titulo: 'Acordar otra fecha',
-      texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''} y cambia la fecha del pago aquí.`,
+      id: 'fecha', icono: 'personales', titulo: 'Acordar otra fecha',
+      texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''} y cambia la fecha del pago aquí`,
     });
   }
   if (bloqueado) {
     opciones.push({
       id: 'no', icono: 'lock', titulo: 'El fondo no se puede usar',
-      texto: accesoHasta ? `Está en un CDT hasta el ${fechaDelFondo(accesoHasta, hoyISO)}.` : 'Está en un CDT o en algo parecido.',
+      texto: accesoHasta ? `Está en un CDT hasta el ${fechaDelFondo(accesoHasta, hoyISO)}` : 'Está en un CDT o en algo parecido',
     });
   }
   return opciones;

@@ -479,12 +479,23 @@
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
+  /* Un valor con luz y su etiqueta; y la barra del fondo (ADR 357). */
+  --fk-luz: linear-gradient(100deg, #ffffff, #8ff0c4 60%, #d9ffec);
+  --fk-luz-suave: rgba(255, 255, 255, 0.14);
+  --fk-luz-tinta: #e6fff3;
+  --fk-fondo-queda: linear-gradient(180deg, #c4f6d8, #74dba1);
+  --fk-fondo-queda-liso: #8fe6b4;
+  --fk-fondo-queda-tinta: #06301c;
+  --fk-fondo-usa: linear-gradient(180deg, #ffb3a3, #f27a66);
+  --fk-fondo-usa-liso: #f8937f;
+  --fk-fondo-usa-tinta: #3d0a04;
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
   --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #24845a, #19764b 50%, #11593a);
   --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
   --fk-metal-plata-tinta: #1c2a26;
+  --fk-metal-plata-borde: var(--fk-metal-cuadro-borde);
   --fk-metal-cobre: radial-gradient(60% 55% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #b35d31, #9e4c23 50%, #743414);
   --fk-metal-acero: radial-gradient(60% 55% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #3f769f, #2d6490 50%, #1a4363);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */

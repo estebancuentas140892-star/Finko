@@ -89,23 +89,37 @@ describe('las opciones', () => {
   });
   it('dicen cómo queda el fondo y hasta cuándo ir al banco', () => {
     const [mano] = opcionesParaPagar({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY });
-    expect(mano.texto).toBe('Lo tienes a la mano para no atrasarte. Te quedarían $1.547.500 y después vuelves a ahorrarlo.');
+    expect(mano).toMatchObject({ titulo: 'Usar tu fondo', texto: '', usa: 852500, queda: 1547500 });
     const [banco] = opcionesParaPagar({ dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY });
-    expect(banco.texto).toBe('Ve al banco a más tardar el jueves 24. El viernes es festivo. Te quedarían $1.547.500 y después vuelves a ahorrarlo.');
+    expect(banco).toMatchObject({ titulo: 'Sacar de tu fondo', texto: 'Ve al banco a más tardar el jueves 24. El viernes es festivo.' });
+    const [todo] = opcionesParaPagar({ dinero: dinero({ acceso: 'mano', montoActual: 100000 }, 200000), pago, hoyISO: HOY });
+    expect(todo).toMatchObject({ titulo: 'Usar todo tu fondo', usa: 100000, queda: 0 });
+    expect(todo.texto).toMatch(/^Aún te faltarían \$[\d.]+\.$/);
   });
   it('si Finko ya espera un ingreso, lo que falta lo cuenta y se habla de otro (ADR 302)', () => {
     const sueldo = { id: 'i1', descripcion: 'Sueldo', monto: 300000, frecuencia: 'Mensual', diaPago: 24, activo: true };
     const con = dineroDeInicio({ disponible: 3307500, ahorro: fondo({ acceso: 'mano' }), compromisos: COMPROMISOS, gastos: [], ingresos: [sueldo], hoyISO: HOY });
     const o = opcionesParaPagar({ dinero: con, pago, hoyISO: HOY });
-    expect(o[0].texto).toBe('Lo tienes a la mano para no atrasarte. Te quedarían $1.847.500 y después vuelves a ahorrarlo.');
-    expect(o[1]).toMatchObject({ titulo: 'Esperar otro ingreso', texto: 'Si llega antes del pago, no tocas el fondo. Lo verás aquí el viernes 25.' });
+    expect(o[0].queda).toBe(1847500);
+    expect(o[1]).toMatchObject({ titulo: 'Esperar otro ingreso', texto: 'Te lo recordamos el viernes 25' });
     const html = htmlOpciones({ dinero: con, pago, hoyISO: HOY });
-    expect(html).toContain('Te faltan $552.500');
-    expect(html).toContain('Para tus pagos hasta el 31, contando lo que te llega antes');
+    expect(html).toContain('$552.500');
+    expect(html).toContain('Hasta el 31');
+    expect(html).toContain('Ya contamos lo que te llega antes');
   });
   it('escapa el nombre del pago', () => {
     const html = htmlOpciones({ dinero: dinero({ acceso: 'fecha' }), pago: { ...pago, descripcion: '<img src=x>' }, hoyISO: HOY });
     expect(html).not.toContain('<img');
+  });
+  it('ninguna viene marcada, y el plan que ya había sí lo dice (ADR 357)', () => {
+    const datos = { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY };
+    expect(htmlOpciones(datos)).not.toContain('aria-current');
+    expect(htmlOpciones(datos, 'esperar')).toMatch(/data-plan="esperar" aria-current="true"/);
+  });
+  it('con los valores ocultos no hay barra que los deje ver', () => {
+    const html = htmlOpciones({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY }, '', true);
+    expect(html).toContain('fondo-barra--oculta');
+    expect(html).not.toMatch(/--queda:|flex-grow|1\.547\.500/);
   });
 });
 
@@ -152,8 +166,8 @@ describe('la hoja', () => {
     expect(hoja().textContent).toContain('¿Puedes usar tu fondo?');
     despachar('inicio-fondo-responder', { acceso: 'banco' });
     expect(S.ahorro.fondoEmergencia.acceso).toBe('banco');
-    expect(hoja().textContent).toContain('Sacar una parte de tu fondo');
-    enviar('form-inicio-plan');
+    expect(hoja().textContent).toContain('Sacar de tu fondo');
+    despachar('inicio-plan-elegir', { plan: 'fondo' });
     expect(S.config.planPagos).toEqual({ tipo: 'fondo', mes: '2026-12', hasta: null });
     expect(planDeInicio().titulo).toContain('$852.500');
     despachar('inicio-opciones');

@@ -16,6 +16,7 @@ import { SALDO_MASCARA } from '../infra/render.js';
 import { esc, f } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
+import { htmlBarraDelFondo } from './barra-del-fondo.js';
 import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';
 
 const _plata = (n, oculto) => (oculto ? SALDO_MASCARA : f(n));
@@ -149,14 +150,11 @@ export const htmlCuantoLlego = ({ mes, valor, anterior, leer }) => ({
   pie: boton({ texto: 'Ya lo pagué', accion: 'fijo-llego-pagado' }) + enlace({ texto: 'Guardar el valor y pagar después', accion: 'fijo-llego-despues' }),
 });
 
-/** El pago se lleva algo del fondo: se dice antes. */
+/** El pago se lleva algo del fondo: se dice antes, y que aquí sí se descuenta. */
 export const htmlUsaElFondo = ({ usa, queda }, oculto) => ({
   cuerpo: `
-    <div class="cifras-piezas">
-      <div class="cifra-pieza"><span class="cifra-pieza__icono cifra-pieza__icono--oro" aria-hidden="true">${icon('sello-fondo')}</span><p><span>Sale de tu fondo</span> <b>${esc(_plata(usa, oculto))}</b></p></div>
-      <div class="cifra-pieza"><span class="cifra-pieza__icono" aria-hidden="true">${icon('sello-fondo')}</span><p><span>Te queda en tu fondo</span> <b>${esc(_plata(queda, oculto))}</b></p>${oculto ? '' : `
-        <span class="cifra-pieza__barra" aria-hidden="true">${queda > 0 ? `<i style="flex-grow:${queda}"></i>` : ''}<i class="usado" style="flex-grow:${usa}"></i></span>`}</div>
-    </div>`,
+    <p class="fijo-antes">Págalo primero y después tócalo aquí.</p>
+    <div class="cifras-piezas"><div class="cifra-pieza"><p><b>Tu fondo</b></p>${htmlBarraDelFondo({ usa, queda, oculto })}</div></div>`,
   pie: `<div class="ano-dias">${boton({ texto: 'Con otra cuenta', accion: 'fijo-otra', datos: { metal: 'acero' }, principal: false })}${boton({ texto: 'Sí, ya lo pagué', accion: 'fijo-si', icono: 'check' })}</div>`,
 });
 
