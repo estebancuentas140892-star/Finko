@@ -193,9 +193,9 @@
   --fk-seccion-coral:      #fb7d5f;
   --fk-seccion-coral-capa: rgba(251, 125, 95, 0.15);
 
-  /* Un tono por categoría, dentro de su familia (ADR 319 D2): el metal de su
-     dibujo y su barra. En oscuro el tono claro; el claro lo oscurece en
-     themes.css. */
+  /* Un tono por categoría, dentro de su familia (ADR 319 D2). El dibujo lleva
+     este tono claro en los dos temas (scripts/metal-iconos.js, ADR 322); la
+     barra se oscurece en el claro, en themes.css. */
   --fk-cat-mercado:         #fea975;
   --fk-cat-restaurantes:    #e4916d;
   --fk-cat-cafe:            #a27c65;
@@ -214,12 +214,6 @@
   --fk-cat-tecnologia:      #c1c1fe;
   --fk-cat-servicios:       #9aa6bd;
   --fk-cat-otros:           #999d99;
-  /* Cuánto blanco y cuánto negro lleva el metal de esos dibujos. */
-  --fk-metal-luz:    26%;
-  --fk-metal-franja: 14%;
-  --fk-metal-sombra: 16%;
-  /* Los de Más van plateados en oscuro (ADR 320); en claro, sin plata, del color de su parte. */
-  --fk-metal-plata:  #d3d9d6;
 
   /* Relieve de la identidad (ADR 127 D3 y D4): el filo de luz de lo que
      tiene color propio (primario, "Registrar"), el hundido al presionar y

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: la parte de arriba de cada sección, como Inicio. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: el metal de los bancos en los íconos propios, y el ojo con el $. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8952/8952 (2026-12-26, SW v1097) |
-| Tests E2E | 1.356/1.356 y uno que no aplica después del 24 (SW v1097). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9000/9000 (2026-12-26, SW v1098) |
+| Tests E2E | 1.356/1.356 y uno que no aplica después del 24 (SW v1098). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -29,20 +29,20 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El metal de los bancos en los íconos propios, y el ojo con el $ - 2026-12-26**
+Líneas negras sobre el metal de su color, igual en claro y en oscuro ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1098.
+
+**El dibujo de Mascotas - 2026-12-26**
+Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)). SW v1097.
+
 **La parte de arriba de cada sección, como Inicio - 2026-12-26**
 Sin la figura blanca, con su color y todo a la izquierda ([ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)). SW v1096.
 
 **Los dibujos del usuario tal como los hizo - 2026-12-26**
-En la barra, Inicio, Gastos y Ahorro; en las categorías, Cuidado personal; y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
+En la barra, Cuidado personal y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
 
 **Los íconos propios, y Moto aparte de Carro - 2026-12-26**
 Cada categoría con su dibujo y su color; faltan cuatro dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
-
-**La barra con los íconos llenos - 2026-12-26**
-Plateados, y dorado con luz el de la ventana abierta ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md)). SW v1093.
-
-**Día a día en dos cuadros - 2026-12-26**
-"Historial" abre primero y "En qué se va" queda a un toque ([ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md)). SW v1092.
 
 ---
 

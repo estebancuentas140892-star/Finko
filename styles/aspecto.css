@@ -17,8 +17,8 @@
    ============================================================ */
 
 /* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
-   El dibujo de una categoría trae su color y llega a los bordes: llena el
-   lugar del ícono, va sin cuadro de fondo y toma las puntas de su lugar. */
+   El dibujo de una categoría trae su metal y llega a los bordes: llena el
+   lugar del ícono, sin otro cuadro detrás, y toma las puntas de su lugar. */
 .icon.icono-propio { border-radius: 24%; }
 .icon--sm.icono-propio { --fk-icon-size: 22px; }
 .chip-cat > .icono-propio { --fk-icon-size: 28px; }
@@ -26,6 +26,8 @@
   .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja):has(> .icono-propio) { background: none; box-shadow: none; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
   .teja-op__teja) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
+/* En un celular limitado (ADR 313), una luz y una sombra. */
+html[data-detalle="sencillo"] symbol[id^="p-"] :is([fill^="url(#metal-luz2"], [fill^="url(#metal-lado"], [fill^="url(#metal-hondo1"]) { display: none; }
 
 @media (max-width: 1023.98px) {
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */

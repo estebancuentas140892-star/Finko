@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ICO.5, el metal de los bancos en los íconos propios, y el ojo con el $ · 2026-12-26
+
+SW v1098. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md), fichas [categorias](contexto/categorias.md) y [sistema-visual](contexto/sistema-visual.md).
+
+- Categorías y Más: el metal de su color con las líneas en negro, igual en claro y en oscuro. Antes, en claro, parecían el negativo de una foto.
+- Antojos, Familia, Tecnología y Otros estrenan el mismo cuadro mientras llega su dibujo.
+- El ojo que tapa los valores lleva un $ en lugar del iris, en todas las secciones. El de la contraseña sigue igual.
+
 ### style(categorias): ICO.4, el dibujo de Mascotas · 2026-12-26
 
 SW v1097. [ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), ficha [categorias](contexto/categorias.md). Mascotas estrena el dibujo del usuario. Faltan cuatro categorías: Antojos, Familia, Tecnología y Otros.

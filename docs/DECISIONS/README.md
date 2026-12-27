@@ -317,3 +317,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 319 | [Los íconos propios de las categorías, y Moto aparte de Carro](319-los-iconos-propios-y-moto-aparte-de-carro.md) | Vigente (cambia el 185 D3, partes del 023, 276 y 301 D2) |
 | 320 | [Los dibujos propios en Más](320-los-dibujos-propios-en-mas.md) | Vigente (cambia las figuras del 273) |
 | 321 | [La parte de arriba de cada sección, como la de Inicio](321-la-parte-de-arriba-como-inicio.md) | Vigente (en el teléfono cambia la portada del 285 y extiende el 308 D4) |
+| 322 | [El metal de los bancos en los íconos propios, con líneas negras](322-el-metal-de-los-bancos-en-los-iconos-propios.md) | Vigente (cambia el 319 D1 y D3, y el 320 D2) |
