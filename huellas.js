@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': 'a711a359afc4',
-  './index.html': 'a711a359afc4',
+  './': '7d3c4fe56052',
+  './index.html': '7d3c4fe56052',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'ff48d50f0f84',
   './styles/tokens.css': 'f1a302cde617',

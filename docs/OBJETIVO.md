@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de todo lo que pidió en las dos cuentas, en el chat y en Claude Design. **Quien lo lee no le pide que lo repita.**
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), cómo trabajamos ([METODO](METODO.md)) ni qué se hace hoy ([RELEVO](RELEVO.md)). Techo: 9 KB.
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 **Contenido:** 1. Para qué existe. 2. Cómo sabemos que va bien. 3. Para qué sirve cada sección. 4. Lo que ya se descartó. 5. Qué está aprobado y qué falta. 6. Cómo leer lo que pide.
 
@@ -49,7 +49,7 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Barra, Más y Buscar** | ¿Dónde está lo que busco? | Llegar a todo en dos toques | Instrucciones |
 | **El +** | ¿Qué quiero anotar? | Un registro nuevo: a mano, por voz, con foto o con el mensaje del banco. En Inicio, "Apunte rápido" para lo inesperado | Pagar, abonar, aportar, cobrar |
 | **Gastos: Día a día** | *¿Cuánto llevo y en qué?* | Lo que se compra cuando se necesita | Lo que vuelve con fecha |
-| **Gastos: Fijos** | *¿Qué me falta pagar?* | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado, gasolina o restaurantes, aunque se repitan |
+| **Gastos: Fijos** | *¿Qué me falta pagar?* | Lo que vuelve con fecha: arriendo, servicios, suscripciones | Mercado o restaurantes, aunque se repitan. Compras a cuotas: en Deudas |
 | **Gastos: Deudas** | ¿Cuánto debo, qué pago ahora y cuándo termino? | Entidades y personas, numeradas por cuál pagar primero, y lo ya pagado | Agregar una tarjeta de crédito a mano: su deuda sale sola al usarla |
 | **Gastos: Límites** | ¿Cuánto me queda para gastar? | Lo máximo que quiere gastar por categoría en el mes | Avisos: van en Inicio |
 | **Ahorro: Fondo** | *¿Cuántos meses aguanto si pasa algo?* | Dinero para emergencias. Sigue en sus cuentas | *Compras que ya se esperan* |
@@ -92,12 +92,12 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
+- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Se ve en [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio, Primera impresión, Registrar y Día a día ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Con dibujo aprobado, falta en la app:** Fijos, en espera hasta que el usuario dé por completos los cuatro de arriba.
+- **Con dibujo aprobado, falta en la app:** Fijos, en espera del visto del usuario a los cuatro de arriba.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
-- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Tienen la letra, los colores y los botones nuevos sobre un diseño anterior, así que **no se copia su forma**, aunque el tablero diga que su lienzo quedó aplicado.
-- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
+- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo nuevo va sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
+- **Qué sigue:** [RELEVO](RELEVO.md), sección 3. Rige lo que el usuario aprueba.
 
 ---
 
