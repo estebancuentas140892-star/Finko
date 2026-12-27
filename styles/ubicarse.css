@@ -247,8 +247,8 @@
   .buscar__nada { isolation: isolate; padding: 16px 10px 0; }
   .buscar__nada h3 { margin: 12px 0 2px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; color: var(--fk-text-primary); overflow-wrap: anywhere; }
   /* ADR 336: Tino busca en su carriel, que cuelga por delante del cuadro. */
-  .buscar__tino { z-index: 2; width: clamp(120px, 24svh, 184px); margin: 0 auto -16px; }
-  .buscar__cuadro { margin-bottom: 14px; padding: 18px 16px 2px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); text-align: center; }
+  .buscar__tino { width: clamp(120px, 24svh, 184px); margin: 0 auto -16px; }
+  .buscar__cuadro { position: relative; z-index: 1; margin-bottom: 14px; padding: 18px 16px 2px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); text-align: center; }
   .buscar__nada p { margin: 0 0 14px; font-size: 1.0625rem; line-height: 1.4; color: var(--fk-text-secondary); }
   .buscar :is(a, button):focus-visible,
   #panel-mas :is(a, button):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }

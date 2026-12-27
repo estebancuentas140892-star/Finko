@@ -14,10 +14,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
 
-SW v1127. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
+SW v1130. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
 
 - La ventana de hablar queda sin el valor ni "Mejor lo escribo"; una flecha vuelve a las otras formas.
 - "Finko oyó", sobre la factura, se toca para corregir la frase. Corregirla reemplaza lo cambiado a mano, salvo la factura adjunta.
+
+### fix(primer-uso): TIN.8, a Tino se le ven la cara y las manos · 2026-12-27
+
+SW v1129. [ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md).
+
+- Su ancho sale del espacio que deja el cuadro (`container-type: size`), no del alto de la pantalla.
+- 393 x 787 queda como medida fija en `primer-uso.test.js`, con tres tamaños de letra.
+
+### style(portadas): ASP.13, la franja del celular es parte de Finko · 2026-12-27
+
+SW v1127. [ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `ui/franja.js` sale de `shell.js` y lee `--franja`, registrada con `@property`: sin eso, un `color-mix()` llega como texto.
+- Abrir y cerrar una mini-hoja también avisa con `modal:cambio`.
 
 ### feat(inicio): REG.3, "Qué bueno verte" vuelve hasta ponerse al día · 2026-12-27
 
@@ -52,7 +66,7 @@ SW v1121. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identi
 
 - En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
 - Al terminar una deuda, lanza un avioncito.
-- Bus, taxi y apps, en SW v1123.
+- Bus, taxi y apps, en SW v1123. En v1128, la ventana hace el corte de Tino y la baranda llega hasta arriba.
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 

@@ -7,6 +7,7 @@
  * - Lo que falta se dice al lado de su campo, y nada de lo escrito se pierde
  *   al cerrar a mitad de camino.
  * - "Lo hago después": Inicio ofrece los mismos lugares para tocar.
+ * - Tino se ve de la cara a las manos en un Redmi Note 11 (ADR 343).
  * - Las dos pantallas y la llegada pasan axe, miden 44 px y no se salen, con
  *   letra grande, en claro y en oscuro.
  */
@@ -193,3 +194,34 @@ for (const tema of ['light', 'dark']) {
     });
   });
 }
+
+// Los teléfonos fijos donde Tino no se puede perder (ADR 343): 393 x 787 es lo
+// que deja un Redmi Note 11 con los botones de Android a la vista.
+test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
+  for (const [ancho, alto, letra] of [[393, 787, 100], [393, 787, 115], [393, 787, 130], [360, 640, 100], [360, 720, 115]]) {
+    test(`${ancho} x ${alto}, con la letra al ${letra} %`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      const seVe = async (donde) => {
+        await expect.poll(() => page.locator(`${donde} .pu__tino img`).evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+        // Las manos llegan al 64 % del dibujo; el globo no le pisa las orejas.
+        await expect.poll(() => page.locator(donde).evaluate((raiz) => {
+          const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
+          const tino = caja('.pu__tino img');
+          return caja('.pu-cuadro').top - tino.top >= 0.64 * tino.height
+            && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
+        }), donde).toBe(true);
+      };
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await seVe('#onboarding');
+      await page.locator('#onboarding-nombre').fill('Camila');
+      await onb(page).locator('.pu-casilla__marca').click();
+      await page.locator('#form-onboarding [type="submit"]').click();
+      await expect(page.locator('#lugares-titulo')).toBeVisible();
+      await seVe('#onboarding');
+      await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+      await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+      await seVe('.ini-lugares');
+    });
+  }
+});

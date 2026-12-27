@@ -82,7 +82,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
 - **Logos** de empresas y bancos en su metal, nunca planos ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
-- **Tino:** uno por pantalla. Lo que hace y lleva cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)): gracioso donde se pueda, serio si el tema lo es. Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que tapa las patas. **Lo dibuja el usuario.**
+- **Tino:** uno por pantalla. Lo que hace y lleva cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)): gracioso, o serio si el tema lo es. Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
