@@ -52,7 +52,11 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu-globo { box-sizing: border-box; flex: none; width: 100%; margin: 0; padding: 10px 12px 12px; border-radius: 24px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.6vw); line-height: 1.35; text-align: center; }
 .pu-globo > b { display: block; font-family: var(--fk-font-display); font-size: min(1.5rem, 6.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .pu__tino { --tino-sol: clamp(170px, 100dvh - 480px, 300px) !important; flex: 1 1 120px; align-items: flex-start; min-height: 130px; margin-top: 4px; }
-.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 12px; margin: -28px var(--pu-salto) 0; padding: 20px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); }
+/* "¿Dónde tienes tu dinero?": Tino, con la libreta, espera lo que se toque. */
+.pu--lugares .pu__volver { margin: -8px 0 4px -8px; color: inherit; }
+.pu--lugares > .pu-cuadro > .pu__salidas { justify-content: center; margin-top: 0; }
+.pu--lugares .pu__tino { --tino-sol: clamp(150px, 100dvh - 520px, 260px) !important; }
+.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 12px; margin: -28px var(--pu-salto) 0; padding: 20px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
 .pu-cuadro > .pu__titulo { font-size: min(1.75rem, 7.8vw); text-align: center; }
 .pu-cuadro > .pu__pie { margin-top: 0; padding: 2px 0; }
 .pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
@@ -143,5 +147,7 @@ html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
   .pu__tino { --tino-sol: 230px !important; min-height: 170px; }
+  .pu--lugares .pu-llegada { flex: none; }
+  .pu--lugares .pu__tino { --tino-sol: 170px !important; flex: none; height: 170px; overflow: hidden; }
   .pu-hoja { bottom: auto; top: 50%; transform: translateY(-50%); border-radius: var(--fk-forma-pieza); }
 }

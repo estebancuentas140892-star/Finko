@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9084/9084 (2026-12-27, SW v1107) |
+| Tests unitarios + integración | 9084/9084 (2026-12-27, SW v1108) |
 | Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1107). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -33,7 +33,7 @@
 Mercado, Restaurantes, Cuidado personal, Salud y Tecnología ([plan](relevo/iconos-propios.md)). SW v1107.
 
 **Registrar y la primera vez - 2026-12-27**
-Hablar y el documento iguales, abajo; cada sección pregunta lo suyo ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). SW v1106.
+Hablar y el documento iguales, abajo; cada sección pregunta lo suyo ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). SW v1108.
 
 **Íconos y logos vivos - 2026-12-27**
 El metal con líneas negras ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)) y los logos ([323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)). SW v1100.

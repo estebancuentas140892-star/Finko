@@ -384,15 +384,12 @@
 
   /* Sin cuentas: el saludo, la pregunta y los lugares. */
   #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 0; }
-  #sec-dash .ini-lugares { align-items: stretch; gap: 8px; max-width: none; text-align: left; }
-  .ini-lugares__saludo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 0 10px; }
-  .ini-lugares__saludo > p { flex: 1; min-width: 0; margin: 0; font-family: var(--fk-font-display); font-size: min(2.125rem, 10vw); line-height: 1.08; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; color: var(--fk-text-primary); }
-  /* Tino se apoya en la pieza verde y crece con el alto libre: los lugares quedan cerca del pulgar. */
-  .ini-lugares__saludo > .tino-sol { --tino-sol: clamp(min(23vw, 92px), 100dvh - 640px, min(42vw, 190px)); flex: none; margin-bottom: -16px; }
-  .ini-lugares__pregunta { padding: 24px var(--ini-adentro) 26px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-  .ini-lugares__pregunta > h2 { max-width: none; margin: 0 0 4px; font-family: var(--fk-font-display); font-size: min(1.6875rem, 7.35vw); line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; color: inherit; }
-  .ini-lugares__pregunta > p { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: inherit; }
-
+  #sec-dash .ini-lugares { align-items: stretch; gap: 0; max-width: none; text-align: left; }
+  /* La misma pregunta de la primera vez, de borde a borde. Lo que no es Tino mide
+     unos 572px: el nombre, el globo, el cuadro y la barra de abajo. */
+  .ini-lugares .pu-llegada { --portada-aire: 44px; flex: none; margin: 0 0 var(--portada-aire); padding: 0; overflow: visible; background: none; }
+  .ini-lugares .pu__tino { --tino-sol: clamp(130px, 100dvh - 580px, 250px) !important; flex: none; height: clamp(110px, 100dvh - 572px, 340px); min-height: 0; overflow: hidden; }
+  .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px 16px; }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */
   #sec-dash[data-llegada="empezar"].active { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100dvh - 121px); }
