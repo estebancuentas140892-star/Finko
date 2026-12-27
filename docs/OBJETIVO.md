@@ -92,12 +92,12 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y ya en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo que se dibuje o programe lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
+- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio, Primera impresión, Registrar y Día a día ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
 - **Con dibujo aprobado, falta en la app:** Fijos, en espera del visto del usuario a los cuatro de arriba.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
-- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo nuevo va sobre un diseño anterior: **no se copia su forma**, aunque el tablero diga que quedó aplicado.
-- **Qué sigue:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
+- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo nuevo va sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
+- **Qué sigue:** [RELEVO](RELEVO.md), sección 3. Rige lo que el usuario aprueba.
 
 ---
 

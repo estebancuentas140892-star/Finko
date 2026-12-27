@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: correcciones de Fijos
 
-> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: por pegar.** Fijos quedó dibujado con [su pedido](fijos-en-dos-cuadros.md) y se revisó en el lienzo: los dos cuadros, la portada, los tres niveles, los tamaños, las sumas, y pagar y deshacer en "Tócalo". Esto es lo único que cambia.
+> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: en pausa, no se pega.** El punto 2, el logo y la fecha, se vuelve a decidir: la fecha pegada le quitaba la forma al cuadro. Fijos quedó dibujado con [su pedido](fijos-en-dos-cuadros.md) y se revisó en el lienzo: los dos cuadros, la portada, los tres niveles, los tamaños, las sumas, y pagar y deshacer en "Tócalo". Esto es lo único que cambia.
 > **Se pega con** una imagen que tiene Linay: `logo-y-fecha`.
 
 ## Lo que se decidió

@@ -77,7 +77,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | entregado el 2026-12-24, por pegar | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Fijos en dos cuadros (cuenta de Linay) | dibujado; correcciones por pegar | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
+| 1b | Fijos en dos cuadros (cuenta de Linay) | dibujado; correcciones en pausa | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
@@ -92,7 +92,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos: se debe y tiene final. El logo y la fecha, en una sola pieza. [Qué cambia en la app](relevo/fijos-correcciones.md).
+- **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos: se debe y tiene final. El logo y la fecha: por escoger. [Qué cambia en la app](relevo/fijos-correcciones.md).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
 - **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés.
