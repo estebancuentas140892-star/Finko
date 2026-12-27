@@ -128,8 +128,10 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const fondo of [grupo, `${grupo}-cerrado`]) {
       const [f1, f2] = puntas(t[fondo]);
       for (const c of [f1, f2]) expect(contraste(rgb(t['gru-tinta']), c)).toBeGreaterThanOrEqual(4.5);
-      // El ícono va arriba a la izquierda y llega al 40 % del degradado; la marca, al 30 %.
-      for (const n of [0, 0.5, 1]) expect(contraste(sobre(m2, n, m1), sobre(f2, n * 0.4, f1))).toBeGreaterThanOrEqual(3);
+      // El ícono va arriba al centro, del 25 al 55 % del degradado (ADR 333): plateado, y dorado el abierto. La marca, al 30 %.
+      const [o1, o2] = ['barra-oro-1', 'barra-oro-2'].map(id => rgb(t[id]));
+      const [a, b] = fondo === grupo ? [o1, o2] : [m1, m2];
+      for (const n of [0, 0.5, 1]) expect(contraste(sobre(b, n, a), sobre(f2, 0.25 + n * 0.3, f1))).toBeGreaterThanOrEqual(3);
       expect(contraste(rgb(t['barra-aqui']), sobre(f2, 0.3, f1))).toBeGreaterThanOrEqual(3);
     }
   });

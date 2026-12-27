@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(inicio): INI.15, los grupos en cuadros de metal · 2026-12-27
+
+SW v1116. [ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md), ficha [inicio](contexto/inicio.md).
+
+- Urgente, Pendientes y Consejos usan los mismos cuadros de Día a día. Suben al borde de la portada solo si no hay nada antes.
+- En 320 px con la letra grande siguen en un renglón; los de Día a día, no.
+
 ### style(portadas): ASP.11, la parte de arriba en metal · 2026-12-27
 
 SW v1115. [ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).

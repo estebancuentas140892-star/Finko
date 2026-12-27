@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la parte de arriba en metal. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: los grupos de Inicio en metal. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1115) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1116) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (rama del ADR 328). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los grupos de Inicio en metal - 2026-12-27**
+Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). SW v1116.
 
 **La parte de arriba en metal - 2026-12-27**
 La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
@@ -40,9 +43,6 @@ Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo
 
 **Para empezar, en cuadros - 2026-12-27**
 Fijos y Deudas cuando están vacíos ([ADR 329](DECISIONS/329-para-empezar-en-cuadros.md)). SW v1112.
-
-**La barra de metal y los cuadros - 2026-12-27**
-Gastos y Ahorro, y Día a día por dentro ([ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)). SW v1111.
 
 ---
 

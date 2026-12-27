@@ -369,6 +369,10 @@
   --fk-gru-pendientes-cerrado: linear-gradient(135deg, #7a5a22, #4a3410);
   --fk-gru-consejos-cerrado: linear-gradient(135deg, #2c5a49, #173a2e);
   --fk-gru-tinta: #ffffff;
+  --fk-gru-urgente-luz: rgba(255, 176, 168, 0.5);      /* la luz de su punta (ADR 333) */
+  --fk-gru-pendientes-luz: rgba(255, 222, 150, 0.5);
+  --fk-gru-consejos-luz: rgba(160, 240, 208, 0.45);
+  --fk-gru-luz-cerrado: rgba(255, 255, 255, 0.25);
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima

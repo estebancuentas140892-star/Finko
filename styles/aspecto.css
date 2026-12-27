@@ -529,7 +529,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.25rem, 12.1vw); }
   body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
-  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 calc(18px + var(--sobre, 0px)); border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
   /* El mismo verde de la barra de abajo (ADR 308 D4). Los px saltan lo que la portada sube y el encabezado, que va
      antes de la banda: así el degradado empieza en la esquina que se ve. */
   body:not(.kid) #sec-dash .banda-inicio::before {
