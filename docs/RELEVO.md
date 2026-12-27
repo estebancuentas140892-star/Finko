@@ -77,7 +77,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | entregado el 2026-12-24, por pegar | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Fijos en dos cuadros (cuenta de Linay) | falta el acabado | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
+| 1b | Fijos en dos cuadros (cuenta de Linay) | por pegar lo último | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
