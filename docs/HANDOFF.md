@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: el fondo en piezas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la pantalla del nombre. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9168/9168 (2026-12-27, SW v1137) |
+| Tests unitarios + integración | 9174/9174 (2026-12-27, SW v1138) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -29,20 +29,20 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La pantalla del nombre en piezas - 2026-12-27**
+Todo encaja, en verde ([ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md)). SW v1138.
+
 **Piezas de color y botones que se aprietan - 2026-12-27**
 También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)). SW v1137.
+
+**Aceptar los términos, en una sola pieza - 2026-12-27**
+Se toca completa y se pone verde ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5). SW v1136.
 
 **Tino saluda sin cuadro - 2026-12-27**
 Y el teclado ya no tapa lo de aceptar ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md)). SW v1135.
 
 **El aviso de un pago y los logos en claro - 2026-12-27**
 Piezas que encajan y logos con más cuerpo ([ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). SW v1134.
-
-**La tarjeta de un pago con el color de su sección - 2026-12-27**
-Color e ícono en lugar del nombre ([ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md)). SW v1133.
-
-**Botones dorados y ventanas de Finko - 2026-12-27**
-También el logo y el globo de Tino ([ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)). SW v1133.
 
 ---
 
