@@ -443,13 +443,15 @@
   --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
   --fk-ventana-fondo: #0b2a24;      /* donde termina */
   --fk-ventana-apoyo: #c9dad3;      /* su texto de apoyo */
+  --fk-tinta-elegida: var(--fk-bg-surface);   /* la letra sobre lo elegido, también en una ventana verde */
+  --fk-ventana-cuidado: #ffd27a;
+  --fk-ventana-peligro: #ffa3aa;
+  --fk-ventana-debes: #fbafc6;
+  --fk-ventana-te-deben: #f8bbe3;
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
   --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
-  --fk-aviso-pieza-borde: rgba(255, 255, 255, 0.2);
-  --fk-aviso-boton: rgba(143, 208, 181, 0.13);
-  --fk-aviso-boton-borde: rgba(143, 208, 181, 0.6);
-  --fk-aviso-boton-tinta: #ffffff;
+  --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
@@ -457,6 +459,14 @@
   --fk-globo-1: #ffffff;
   --fk-globo-2: #eef2ee;
   --fk-globo-tinta: #16302a;
+  /* Cada metal dice qué hace el botón (ADR 350), igual en los dos temas: oro, confirma;
+     plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
+  --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
+  --fk-metal-plata-tinta: #1c2a26;
+  --fk-metal-cobre: radial-gradient(60% 90% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #cf7a4b, #ac562a 50%, #7f3a18);
+  --fk-metal-acero: radial-gradient(60% 90% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #4d86b3, #2d6490 50%, #1a4363);
+  --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
+  --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
   /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
   --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);

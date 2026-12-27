@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: el aviso de un pago. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: el fondo en piezas. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9168/9168 (2026-12-27, SW v1134) |
+| Tests unitarios + integración | 9168/9168 (2026-12-27, SW v1135) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Piezas de color y botones que se aprietan - 2026-12-27**
+También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)). SW v1135.
 
 **El aviso de un pago y los logos en claro - 2026-12-27**
 Piezas que encajan y logos con más cuerpo ([ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). SW v1134.
@@ -40,9 +43,6 @@ También el logo y el globo de Tino ([ADR 344](DECISIONS/344-botones-dorados-y-v
 
 **Hablar: empezar, terminar y corregir - 2026-12-27**
 Una ventana solo para hablar, y lo que oyó se corrige ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1131.
-
-**La pantalla del nombre queda fija - 2026-12-27**
-Ni deslizar, ni el teclado, ni el atrás se la saltan ([ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md)). SW v1132.
 
 ---
 

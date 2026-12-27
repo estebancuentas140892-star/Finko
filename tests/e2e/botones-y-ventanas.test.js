@@ -80,3 +80,25 @@ for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
     expect(await aviso.evaluate(t => [...t.querySelectorAll('.fk-toast__cifra b, .fk-toast__pie button')].every(e => e.getBoundingClientRect().right <= t.getBoundingClientRect().right - 10))).toBe(true);
   });
 }
+
+// ADR 350: "Sale" y "Te queda" en piezas; al pie, los dos botones encajan o van uno sobre otro.
+for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20.8, false]]) {
+  test(`"Este pago usa tu fondo" cabe a ${ancho} px con la letra a ${letra} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 740 });
+    await page.goto('/');
+    await page.evaluate(async (px) => {
+      document.documentElement.style.fontSize = `${px}px`;
+      const { htmlUsaElFondo } = await import('/modules/ui/fijo-vista.js');
+      const h = htmlUsaElFondo({ usa: 85_250_000, queda: 154_750_000 }, false);
+      document.getElementById('fijo-hoja-cuerpo').innerHTML = h.cuerpo;
+      document.getElementById('fijo-hoja-pie').innerHTML = h.pie;
+      (await import('/modules/ui/modales.js')).abrirModal(document.getElementById('modal-fijo'));
+    }, letra);
+    const hoja = page.locator('#modal-fijo');
+    await expect(hoja.locator('.cifra-pieza')).toHaveText(['Sale de tu fondo $85.250.000', 'Te queda en tu fondo $154.750.000']);
+    const [otra, si] = await hoja.locator('.ano-dias button').evaluateAll(bs => bs.map(b => { const r = b.getBoundingClientRect(); return { izq: r.left, der: r.right, arriba: r.top, alto: r.height }; }));
+    expect(si.der).toBeLessThanOrEqual(ancho);
+    expect(si.alto).toBeLessThan(80);
+    expect(juntos ? otra.arriba === si.arriba && otra.der < si.izq : otra.arriba < si.arriba).toBe(true);
+  });
+}

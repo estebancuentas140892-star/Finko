@@ -325,7 +325,7 @@ const HOJAS = {
   }),
   foto: () => ({
     titulo: 'Tu factura', cuerpo: '<div id="fijo-foto" aria-live="polite"><p class="ano-privacidad">Buscando tu factura.</p></div>',
-    pie: `<div class="ano-dias">${anotar.boton({ texto: 'Quitar', accion: 'fijo-quitar-factura', principal: false })}${anotar.boton({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura' }, principal: false })}</div>`,
+    pie: `<div class="ano-dias">${anotar.boton({ texto: 'Quitar', accion: 'fijo-quitar-factura', datos: { metal: 'rojo' }, principal: false })}${anotar.boton({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura', metal: 'acero' }, principal: false })}</div>`,
   }),
 };
 

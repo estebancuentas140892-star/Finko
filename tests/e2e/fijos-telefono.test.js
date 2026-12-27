@@ -112,7 +112,7 @@ test('si el pago usa el fondo, lo dice antes', async ({ page }) => {
   await abrir(page, conFondo);
   await page.locator('#sec-compromisos [data-action="fijo-pagar"][data-id="arr"]').first().click();
   await expect(page.locator('#fijo-hoja-titulo')).toHaveText('Este pago usa tu fondo');
-  await expect(hoja(page)).toContainText('$500.000');
+  await expect(hoja(page).locator('.cifra-pieza')).toHaveText(['Sale de tu fondo $500.000', 'Te queda en tu fondo $1.300.000']);
   await hoja(page).getByRole('button', { name: 'Sí, ya lo pagué' }).click();
   await expect(page.locator('.fk-toast')).toContainText('Te queda en tu fondo $1.300.000');
 });
