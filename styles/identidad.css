@@ -693,6 +693,8 @@ body:not(.light-theme) .cov__fill {
   translate: 0 9.5%;
   pointer-events: none;
 }
+/* Piensa entre dos montones, que descansan en el borde. */
+.tino-asomado[data-pose="piensa"] { width: 236px; translate: 0 4%; }
 .modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
   position: relative;
   overflow: visible;
@@ -10975,8 +10977,9 @@ label.config-accion { cursor: pointer; }
   .tino-detras[data-pose="reserva"] { --tino-ventana: 20 / 23; }
   .tino-detras[data-pose="frasco"] { --tino-ventana: 141 / 201; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
   .tino-detras[data-pose="sembrar"] { --tino-ventana: 881 / 713; max-height: 170px; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
-  .tino-detras:is([data-pose="catalejo"], [data-pose="festeja"]) { max-width: 100%; }
+  .tino-detras:is([data-pose="catalejo"], [data-pose="festeja"], [data-pose="grafica"]) { max-width: 100%; }
   .tino-detras[data-pose="catalejo"] { --tino-ventana: 934 / 765; }
+  .tino-detras[data-pose="grafica"] { --tino-ventana: 1019 / 1025; }
   .tino-detras[data-pose="festeja"] { --tino-ventana: 916 / 845; }
   .tino-detras + * { position: relative; z-index: 1; }
 

@@ -177,7 +177,7 @@ export function htmlTuMesEsencial({ datos: d, consejos = [], hoyISO, oculto = fa
   if (d.cuantos === 0 && d.cuantosIngresos === 0) {
     return `
     <section class="ana-esencial ana-esencial--vacio" aria-labelledby="ana-esencial-titulo">
-      ${htmlTinoSol('explica', { clase: 'ana-esencial__tino tino-detras' })}
+      ${htmlTinoSol('grafica', { clase: 'ana-esencial__tino tino-detras' })}
       <div class="ana-esencial__cuadro">
       <h2 class="ana-esencial__titulo" id="ana-esencial-titulo">Aquí verás cómo va tu mes</h2>
       <p class="ana-esencial__intro">Cuánto te entró, cuánto salió, cuánto te queda y en qué se fue. Se arma solo con lo que anotes.</p>
@@ -211,7 +211,7 @@ export function htmlTuMesEsencial({ datos: d, consejos = [], hoyISO, oculto = fa
   return `
     <section class="ana-esencial" aria-labelledby="ana-esencial-titulo">
       <div class="ana-esencial__cabeza">
-        ${htmlTinoSol('explica', { tamano: 72, clase: 'ana-esencial__tino' })}
+        ${htmlTinoSol('grafica', { tamano: 104, clase: 'ana-esencial__tino' })}
         <div class="ana-esencial__cabeza-textos">
           <h2 class="ana-esencial__titulo" id="ana-esencial-titulo">Así va tu mes</h2>
           <p class="ana-esencial__intro">Del 1 de ${mesNombre} a hoy.</p>

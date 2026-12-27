@@ -485,6 +485,8 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-asomado.webp',
   './assets/tino/tino-festeja.webp',
   './assets/tino/tino-catalejo.webp',
+  './assets/tino/tino-grafica.webp',
+  './assets/tino/tino-piensa.webp',
   './assets/tino/tino-ataja.webp',
   './assets/tino/tino-separa.webp',
   './assets/tino/tino-factura.webp',

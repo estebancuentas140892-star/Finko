@@ -137,6 +137,8 @@ export const TINO_ORIGINAL = Object.freeze({
   asomado:          { ancho: 1429, alto: 1418 },
   festeja:          { ancho: 916, alto: 845 },
   catalejo:         { ancho: 934, alto: 765 },
+  grafica:          { ancho: 1019, alto: 1025 },
+  piensa:           { ancho: 1080, alto: 761 },
 });
 
 /**
@@ -148,7 +150,6 @@ export const TINO_ORIGINAL = Object.freeze({
 export const POSE_TINO_INTERINA = Object.freeze({
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
-  grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
 
 /** La imagen de una pose de `TINO_ORIGINAL`, con su lienzo reservado. */

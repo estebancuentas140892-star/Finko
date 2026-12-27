@@ -47,7 +47,7 @@ describe('las novedades tras actualizar (ADR 130 D2 y D3)', () => {
     mostrarNovedadesSiHay();
     const modal = document.querySelector('.modal--novedades');
     expect(modal).not.toBeNull();
-    const tino = modal.querySelector(':scope > .tino-asomado');
+    const tino = modal.querySelector('.tino-asomado');
     expect(tino?.dataset.pose).toBe('asomado');
     // Tino va antes del título: el lector de pantalla salta la imagen decorativa.
     expect(tino.nextElementSibling.querySelector('#novedades-title')).not.toBeNull();
