@@ -14,11 +14,27 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(identidad): TIN.3, Tino detrás del cuadro · 2026-12-27
 
-SW v1112. [ADR 328](DECISIONS/328-tino-detras-del-cuadro.md), fichas [orientacion](contexto/orientacion.md) e [identidad](contexto/identidad.md).
+SW v1114. [ADR 328](DECISIONS/328-tino-detras-del-cuadro.md), fichas [orientacion](contexto/orientacion.md) e [identidad](contexto/identidad.md).
 
 - En los vacíos de Movimientos, Fondo, Reservas, Metas, Inversión y Análisis, Tino sale grande y el cuadro le tapa las patas. Mide según el alto del teléfono, y el botón sigue a la vista.
 - Análisis vacío en Principiante mostraba dos Tinos: queda uno.
 - Lo que falta dibujar, con su prompt: [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
+
+### style(barra): ASP.10, la barra de abajo en metal · 2026-12-27
+
+SW v1113. [ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Los íconos de la barra usan degradados propios: los de siempre también pintan los sellos, los cuadros y las portadas.
+- En un celular sencillo van sin sombras.
+- Deudas vacía tiene seis cuadros iguales. "Un almacén" abre una compra a cuotas y pregunta el nombre, sin pasar por la lista de bancos.
+
+### style(gastos): FIJ.8, Fijos y Deudas vacíos, en cuadros · 2026-12-27
+
+SW v1112. [ADR 329](DECISIONS/329-para-empezar-en-cuadros.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [deudas-telefono](contexto/deudas-telefono.md).
+
+- Por dónde empezar va en los cuadros de los bancos; "Otro pago" y "Otra deuda" son el último y reemplazan al botón verde.
+- Fijos ya no promete un recordatorio: dice que el pago se verá en Inicio cuando se acerque la fecha.
+- En un celular de hasta 760 px de alto los cuadros son más bajos, para que quepan sin mover la pantalla.
 
 ### style(gastos): DIA.4, la barra de metal y los cuadros sobre el borde · 2026-12-27
 

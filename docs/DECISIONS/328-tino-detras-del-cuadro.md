@@ -1,6 +1,6 @@
 # ADR 328 - Tino detrás del cuadro
 
-**Estado:** Aceptada (2026-12-27, SW v1112). El usuario aprobó el montaje de Movimientos, Fondo y Metas.
+**Estado:** Aceptada (2026-12-27, SW v1114). El usuario aprobó el montaje de Movimientos, Fondo y Metas.
 **Fecha:** 2026-12-27
 **Autores:** Linay (el pedido y la elección). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **cambia** el [215](215-orientacion-vacios-y-tino-en-el-telefono.md) D1 y D6 (Tino pequeño al lado del título). **Respeta** el [325](325-tino-con-luz-volumen-y-pelaje.md) y que a Tino lo dibuja el usuario.

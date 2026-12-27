@@ -756,7 +756,7 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
       if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
       else expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
       await page.goto('/#fijos');
-      const chip = page.locator('#sec-compromisos .fijo-empezar .ficha-parte').first();
+      const chip = page.locator('#sec-compromisos .para-empezar .pu-lugar').first();
       await expect(chip).toBeVisible({ timeout: 10_000 });
       const caja = await chip.boundingBox();
       // Con la letra más grande en la pantalla más chica, se ve la pregunta.

@@ -369,11 +369,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     color: var(--fk-pz-tinta);
   }
 
-  /* ── 4. LA BARRA DE ABAJO (ADR 307 y 318) ──────────────────────
+  /* ── 4. LA BARRA DE ABAJO (ADR 307, 318 y 330) ─────────────────
      Es parte del teléfono: de borde a borde, con una curva en sus dos puntas
      de arriba, y el verde llega hasta el final de la pantalla, debajo de la
-     franja de gestos. Igual en los dos temas. Los íconos son figuras llenas de metal: plateadas, y dorada
-     con luz la de la ventana abierta. Registrar es una moneda. */
+     franja de gestos. Igual en los dos temas. Es una pieza de metal: luz en las
+     puntas, sombra abajo y el borde dorado. Los íconos son figuras llenas, con
+     reflejo y grueso: plateadas, y dorada con luz la de la ventana abierta.
+     Registrar es una moneda. */
   body:not(.kid) .sidebar {
     --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
@@ -381,8 +383,12 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     padding: 0 0 var(--barra-pie);
     border: 0;
     border-radius: var(--barra-curva) var(--barra-curva) 0 0;
-    background: linear-gradient(100deg, var(--fk-barra-1), var(--fk-barra-2) 38%, var(--fk-barra-3));
-    box-shadow: inset 0 1.5px 0 var(--fk-barra-linea), 0 -6px 18px var(--fk-barra-sombra);
+    background:
+      radial-gradient(34% 70% at 8% 0, var(--fk-barra-brillo), transparent),
+      radial-gradient(34% 60% at 94% 0, var(--fk-barra-brillo), transparent),
+      radial-gradient(70% 60% at 50% 112%, var(--fk-barra-hondo), transparent),
+      linear-gradient(180deg, var(--fk-barra-metal-1), var(--fk-barra-metal-2) 45%, var(--fk-barra-metal-3));
+    box-shadow: inset 0 1.5px 0 var(--fk-barra-aqui), inset 0 3px 0 var(--fk-barra-filo), 0 -6px 18px var(--fk-barra-sombra);
   }
   /* Su lugar ya está en el final de las listas: no ocupa un renglón más. */
   body:not(.kid) > .app-shell { grid-template-rows: 1fr 0; }
@@ -405,13 +411,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata") var(--fk-barra-tinta); stroke: none; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1px 0 var(--fk-barra-canto-plata)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)); }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-aqui); }
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro") var(--fk-barra-aqui); }
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro-viva") var(--fk-barra-aqui); filter: drop-shadow(0 1px 0 var(--fk-barra-canto-oro)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)) drop-shadow(0 0 7px var(--fk-barra-resplandor)); }
   /* La marca del borde y la luz que cae de ella sobre el ícono. Son una
      sola pieza y se deslizan juntas. */
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before,
@@ -441,12 +447,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     width: var(--barra-mas);
     height: var(--barra-mas);
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, var(--fk-barra-moneda-1), var(--fk-barra-moneda-2) 55%, var(--fk-barra-moneda-3));
-    box-shadow: inset 0 0 0 3px var(--fk-barra-aro);
+    background: radial-gradient(circle at 34% 24%, var(--fk-barra-viva-oro-1), var(--fk-barra-moneda-1) 24%, var(--fk-barra-moneda-2) 58%, var(--fk-barra-moneda-3));
+    box-shadow: inset 0 0 0 3px var(--fk-barra-aro), inset 0 -4px 5px var(--fk-barra-moneda-3), 0 2px 0 var(--fk-barra-canto-oro), 0 6px 12px var(--fk-barra-caida);
     color: var(--fk-barra-mas);
     transition: transform var(--fk-transition-fast);
   }
   body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 28px; stroke-width: 2.8; }
+  /* En un celular sencillo, sin las sombras de los íconos. */
+  html[data-detalle="sencillo"] body:not(.kid) .sidebar .nav-item .nav-item__icon.icon { filter: none; }
   /* La copia que va dentro del detalle de una deuda o un fijo. */
   body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: 100%; }
 
@@ -677,7 +685,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   #modal-deuda .deu-razon .deu-termina { margin: 0; color: var(--fk-text-primary); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
   #modal-deuda .fijo-bloque .deu-razon { padding-inline: 6px; }
 
-  body:not(.kid) .dia-cabeza + .fijo-pregunta { margin-top: 14px; }
 
   /* ── LÍMITES ──────────────────────────────────────────────── */
   .lim-hoja { position: relative; z-index: 1; padding-top: 14px; }
@@ -770,7 +777,8 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }
@@ -806,6 +814,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-lugares > .pu-lugar--otro { background: var(--fk-forma-plata); }
   body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 0 1 calc(0.56 * var(--logo)); width: auto; height: auto; min-height: 0; background: none; }
   body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --fk-icon-size: 44px; }
+  /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
+  @media (max-height: 760px) {
+    body:not(.kid) .para-empezar { --logo: 62px; }
+    body:not(.kid) .para-empezar > .pu-lugar:nth-child(n) { gap: 4px; aspect-ratio: auto; min-height: 82px; padding-block: 8px; }
+    .pu-lugares.para-empezar .pu-lugar__logo > .icon { --fk-icon-size: 34px; }
+    .fijo-pregunta { padding-top: 14px; }
+    a.deu-siTeDeben { padding-top: 6px; }
+  }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }

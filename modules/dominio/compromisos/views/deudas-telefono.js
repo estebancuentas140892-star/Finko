@@ -7,6 +7,7 @@
  */
 
 import { S } from '../../../core/state.js';
+import { htmlCuadrosParaEmpezar } from '../../../infra/cuadros.js';
 import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
 import { icon } from '../../../infra/icons.js';
 import { usuraHoy } from '../../../infra/indicadores.js';
@@ -35,7 +36,8 @@ const _VE = {
 const _ve = () => _VE[nivelActual()] ?? _VE.principiante;
 
 /** Con quién se puede tener la primera deuda. */
-const A_QUIEN = [['persona', 'Una persona', 'personales'], ['banco', 'Un banco', 'cuentas'], ['tarjeta', 'Una tarjeta', 'deudas'], ['tienda', 'La tienda', 'bolsa']];
+const A_QUIEN = [['persona', 'Una persona', 'i-personales', '#fd93c7'], ['banco', 'Un banco', 'i-cuentas', '#59a7d8'], ['tarjeta', 'Una tarjeta', 'i-deudas', '#be9afd'], ['almacen', 'Un almacén', 'i-bolsa', '#6ed8ad'], ['tienda', 'La tienda', 'c-tienda', '#fea975']]
+  .map(([valor, nombre, dibujo, color]) => ({ valor, nombre, dibujo, color }));
 
 export const plataDeudas = n => (montosOcultos('deudas') ? SALDO_MASCARA : f(n));
 
@@ -270,8 +272,7 @@ const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-a
 
 const _vacio = () => `
     <h2 class="fijo-pregunta">¿A quién le debes?</h2>
-    <div class="fijo-empezar">${A_QUIEN.map(([id, nombre, dibujo]) => `<button type="button" class="ficha-parte" data-action="deuda-agregar" data-quien="${id}" aria-haspopup="dialog">${icon(dibujo)}<span>${nombre}</span></button>`).join('')}</div>
-    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="deuda-agregar" aria-haspopup="dialog">Agregar una deuda</button>
+    ${htmlCuadrosParaEmpezar({ accion: 'deuda-agregar', dato: 'quien', otro: 'Otra deuda', cuadros: A_QUIEN })}
     <a class="dia-enlace deu-siTeDeben" href="#personales">Si te deben a ti, va en Más, en Me deben</a>`;
 
 /** Lo de abajo: este mes, qué pagar primero y las deudas en orden. */
