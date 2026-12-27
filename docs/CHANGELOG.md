@@ -14,17 +14,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
-SW v1132. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
+SW v1133. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
 
 - El nombre de la sección queda `sr-only`: el filo y el ícono no dicen nada a un lector de pantalla.
 - El trazo de Davivienda y Daviplata se cambia en `assets/svg/logos/bancos/` y en el sprite.
 
 ### style(aspecto): ASP.14, botones dorados y ventanas de Finko · 2026-12-27
 
-SW v1132. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+SW v1133. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
 - Todo vive en `styles/botones-y-ventanas.css`; salen `--fk-pz-boton` y `--fk-pz-boton-tinta`.
 - Arreglado: al bajar el teclado ya no se asoma la barra de abajo.
+
+### fix(primer-uso): TIN.10, bajar el dedo no se salta el nombre · 2026-12-27
+
+SW v1132. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md), D5.
+
+- La primera vez es bloqueante mientras está abierta: el gesto de bajar, Escape y el atrás ya no la cierran.
+- `data-atras` deja que una hoja bloqueante reciba el atrás del sistema para devolver un paso.
 
 ### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
 

@@ -30,6 +30,7 @@ import { desdeMiles } from '../infra/miles.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { vigilarHoja } from './hojas.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
@@ -67,7 +68,7 @@ export function initOnboarding() {
   document.addEventListener('input', _alEscribir);
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.querySelector('#onboarding .pu-otros')) { _cerrarOtros(); return; }
+    if (e.key === 'Escape') { _atras(e); return; }
     if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
     e.preventDefault();
     e.target.form.requestSubmit();
@@ -86,8 +87,34 @@ export function initOnboarding() {
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
+  // Solo se sale contestando: ni deslizar hacia abajo, ni Escape, ni el atrás
+  // la cierran (ADR 346 D5).
+  overlay.dataset.bloqueante = '';
   if (!('open' in overlay.dataset)) abrirModal(overlay);
   overlay.addEventListener('submit', _alEnviar);
+}
+
+/**
+ * El atrás del sistema y Escape devuelven un paso; en el nombre, que es el
+ * primero, no hacen nada. Con otra hoja encima, la que se cierra es esa.
+ */
+function _atras(e) {
+  const overlay = _overlay();
+  if (!overlay || [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) !== overlay) return;
+  // Una sola vez: sin esto, la tecla también dispara el vigía del atrás.
+  e.preventDefault();
+  if (overlay.querySelector('.pu-otros')) _cerrarOtros();
+  else if (overlay.querySelector('#form-lugares') && _desdeInicio) _dejarParaDespues();
+  else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _pintarNombre();
+  else return;
+  _permitirAtras();
+}
+
+/** Un vigía del atrás sirve una sola vez: se arma en cada paso que tenga uno anterior. */
+function _permitirAtras() {
+  const overlay = _overlay();
+  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino') != null);
+  vigilarHoja(overlay.querySelector('.modal'));
 }
 
 /** Pinta una pantalla y lleva el foco a su título, o a lo que falta. */
@@ -99,6 +126,7 @@ function _pintar(html, foco) {
   // La página de atrás no se mueve mientras se pregunta (ADR 346).
   document.documentElement.dataset.primerUso = '';
   cuerpo.innerHTML = html;
+  _permitirAtras();
   _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
@@ -187,7 +215,7 @@ function _enviarNombre() {
   _leerPaso1();
   const falta = [!_paso1.nombre && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
   if (falta.length) { _pintarNombre(falta); return; }
-  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); return; }
+  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); _permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};
   S.perfil.nombre = _paso1.nombre;
@@ -342,6 +370,8 @@ function _entrar() {
   _desdeInicio = false;
   const overlay = _overlay();
   if (overlay) cerrarModal(overlay);
+  overlay?.removeAttribute('data-bloqueante');
+  overlay?.removeAttribute('data-atras');
   overlay?.classList.remove('primer-uso');
   delete document.documentElement.dataset.primerUso;
   renderAll();

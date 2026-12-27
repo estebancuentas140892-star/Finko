@@ -266,6 +266,41 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(page.locator('html[data-primer-uso]')).toHaveCount(0);
   });
 
+  // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y
+  // entraba a Inicio sin nombre. El atrás hace lo mismo que Escape.
+  test('bajar el dedo desde arriba, Escape o el atrás no la cierran; en los lugares, el atrás devuelve al nombre', async ({ page }) => {
+    await page.goto('/');
+    const nombre = page.locator('#onboarding[data-open] #onboarding-nombre');
+    await expect(nombre).toBeVisible();
+    const cdp = await page.context().newCDPSession(page);
+    const bajar = async (x, desde) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: desde }] });
+      for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: desde + 45 * i }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(400);
+    };
+    for (const desde of [15, 80, 250]) { await bajar(200, desde); await expect(nombre, `desde ${desde}`).toBeVisible(); }
+    await page.keyboard.press('Escape');
+    await expect(nombre).toBeVisible();
+    await page.reload();
+    await expect(nombre).toBeVisible();
+
+    await nombre.fill('Camila');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
+    const pregunta = page.locator('#onboarding[data-open] #lugares-titulo');
+    await expect(pregunta).toBeVisible();
+    await bajar(200, 80);
+    await expect(pregunta).toBeVisible();
+    await page.locator('#onboarding [data-action="lugar-otros"]').click();
+    await expect(onb(page).locator('.pu-otros')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
+    await expect(pregunta).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(nombre).toHaveValue('Camila');
+  });
+
   test('el campo mide lo mismo con un nombre corto o largo', async ({ page }) => {
     await page.goto('/');
     const campo = page.locator('#onboarding .pu-nombre');

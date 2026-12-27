@@ -31,7 +31,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 2. Para quién
 
-- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
+- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver halla algo útil, sin culpa.
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel no es más información, es decidir algo más avanzado. Nunca borra ni bloquea.
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, siempre iguales.
 - **Nada abruma** (regla del usuario): a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
@@ -79,7 +79,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por pantalla, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
+- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
 - **Pocas cajas, cifras grandes;** la ficha llena el renglón.
 - **Logos** de empresas y bancos en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)): gracioso, o serio según el tema. Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
