@@ -50,6 +50,6 @@
      Con el teclado abierto la ventana mide lo que queda libre. Al bajarlo,
      el celular muestra lo de abajo antes de que Finko la estire: su mismo
      fondo sigue hasta el borde para que no se asome la barra. */
-  html[data-teclado] .modal-overlay[data-open] { --tras: var(--fk-bg-overlay); box-shadow: 0 var(--fk-vv-alto) 0 var(--tras), 0 calc(2 * var(--fk-vv-alto)) 0 var(--tras); }
-  html[data-teclado] .modal-overlay:is(.anotar, .buscar, .primer-uso)[data-open] { --tras: var(--fk-bg-base); }
+  html[data-teclado] .modal-overlay[data-open]:not(.primer-uso) { --tras: var(--fk-bg-overlay); box-shadow: 0 var(--fk-vv-alto) 0 var(--tras), 0 calc(2 * var(--fk-vv-alto)) 0 var(--tras); }
+  html[data-teclado] .modal-overlay:is(.anotar, .buscar)[data-open] { --tras: var(--fk-bg-base); }
 }

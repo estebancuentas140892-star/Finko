@@ -96,6 +96,8 @@ function _pintar(html, foco) {
   if (!cuerpo) return;
   _overlay().classList.remove('kid-piel');
   _overlay().classList.add('primer-uso');
+  // La página de atrás no se mueve mientras se pregunta (ADR 346).
+  document.documentElement.dataset.primerUso = '';
   cuerpo.innerHTML = html;
   _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
   const el = cuerpo.querySelector(foco);
@@ -341,6 +343,7 @@ function _entrar() {
   const overlay = _overlay();
   if (overlay) cerrarModal(overlay);
   overlay?.classList.remove('primer-uso');
+  delete document.documentElement.dataset.primerUso;
   renderAll();
   _arrancarArriba();
   announce(`Hola, ${S.perfil?.nombre ?? ''}. Este es tu Inicio.`);

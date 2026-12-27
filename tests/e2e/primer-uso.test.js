@@ -225,3 +225,61 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
     });
   }
 });
+
+// Nada se mueve detrás de la pregunta (ADR 346): deslizar o cerrar el teclado
+// dejaba ver Inicio y la barra de abajo sin haber escrito el nombre.
+test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
+  test.use({ viewport: { width: 393, height: 787 }, isMobile: true });
+
+  test('al deslizar, con el teclado abierto, cerrándose o volviendo atrás no se ve la app', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
+    const cdp = await page.context().newCDPSession(page);
+    const deslizar = (desde, hasta) => cdp.send('Input.synthesizeScrollGesture', { x: 200, y: desde, yDistance: hasta - desde, speed: 1500 });
+    const teclado = (alto) => page.evaluate((a) => {
+      const raiz = document.documentElement;
+      raiz.dataset.teclado = 'abierto';
+      if (a) raiz.style.setProperty('--fk-vv-alto', `${a}px`); else raiz.style.removeProperty('--fk-vv-alto');
+    }, alto);
+    const quieta = async (paso) => {
+      expect(await page.evaluate(() => ({
+        corrida: window.scrollY,
+        encima: [20, 400, 770].every((y) => document.elementFromPoint(360, y)?.closest('#onboarding')),
+      })), paso).toEqual({ corrida: 0, encima: true });
+    };
+    await deslizar(700, 150); await quieta('deslizar hacia arriba');
+    await deslizar(150, 700); await quieta('deslizar hacia abajo');
+    await teclado(480); await deslizar(450, 100); await quieta('con el teclado');
+    await teclado(null); await quieta('el teclado cerrándose');
+    await page.evaluate(() => { delete document.documentElement.dataset.teclado; });
+    await page.evaluate(() => { location.hash = 'mas'; });
+    await expect(page.locator('#sec-mas')).toHaveClass(/active/);
+    await quieta('al cambiar de sección por detrás');
+    await page.goBack(); await quieta('al volver atrás');
+
+    // Al entrar, Inicio se mueve como siempre.
+    await page.locator('#onboarding-nombre').fill('Camila');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+    await expect(page.locator('html[data-primer-uso]')).toHaveCount(0);
+  });
+
+  test('el campo mide lo mismo con un nombre corto o largo', async ({ page }) => {
+    await page.goto('/');
+    const campo = page.locator('#onboarding .pu-nombre');
+    const alto = () => campo.evaluate((c) => c.offsetHeight);
+    await expect(campo).toBeVisible();
+    const vacio = await alto();
+    for (const letra of [100, 115, 130]) {
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await page.locator('#onboarding-nombre').fill('');
+      const base = letra === 100 ? vacio : await alto();
+      for (const nombre of ['Ana', 'María Fernanda', 'María Fernanda del Carmen']) {
+        await page.locator('#onboarding-nombre').fill(nombre);
+        expect(await alto(), `${nombre} al ${letra} %`).toBe(base);
+      }
+    }
+  });
+});

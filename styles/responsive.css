@@ -2505,9 +2505,11 @@
      teclado y la hoja abierta se pega a esa área. La lección a pantalla
      completa no tiene campos y conserva su alto. */
   html[data-teclado] .modal-overlay[data-open]:not(.leccion-overlay) {
-    top: var(--fk-vv-arriba);
+    /* Sin medida (el teclado se está cerrando), la pantalla entera: si no, la
+       ventana desaparece un momento y se ve la página de atrás (ADR 346). */
+    top: var(--fk-vv-arriba, 0px);
     bottom: auto;
-    height: var(--fk-vv-alto);
+    height: var(--fk-vv-alto, 100dvh);
   }
   html[data-teclado] .modal-overlay[data-open]:not(.leccion-overlay) .modal {
     max-height: calc(var(--fk-vv-alto) - 2 * var(--fk-space-4));

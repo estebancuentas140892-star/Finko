@@ -14,17 +14,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
-SW v1130. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
+SW v1131. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
 
 - El nombre de la sección queda `sr-only`: el filo y el ícono no dicen nada a un lector de pantalla.
 - El trazo de Davivienda y Daviplata se cambia en `assets/svg/logos/bancos/` y en el sprite.
 
 ### style(aspecto): ASP.14, botones dorados y ventanas de Finko · 2026-12-27
 
-SW v1130. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+SW v1131. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
 - Todo vive en `styles/botones-y-ventanas.css`; salen `--fk-pz-boton` y `--fk-pz-boton-tinta`.
 - Arreglado: al bajar el teclado ya no se asoma la barra de abajo.
+
+### fix(primer-uso): TIN.9, la pantalla del nombre queda fija · 2026-12-27
+
+SW v1130. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md).
+
+- La página de atrás no se mueve mientras se pregunta, y el fondo cubre toda la pantalla aunque el teclado achique la ventana.
+- Sin `--fk-vv-alto`, `html[data-teclado]` ya no hace desaparecer ninguna ventana.
 
 ### fix(primer-uso): TIN.8, a Tino se le ven la cara y las manos · 2026-12-27
 
