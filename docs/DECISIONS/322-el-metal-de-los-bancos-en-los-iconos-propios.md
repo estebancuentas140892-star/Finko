@@ -13,7 +13,7 @@ Las líneas de cada dibujo eran huecos. En oscuro se veían negras; en claro dej
 
 ## Decisión
 
-- **D1. El cuadro lleva el metal de los bancos** en el color de su categoría: dos luces arriba y sombra abajo, con los cuatro tonos de `infra/tonos.js`.
+- **D1. El cuadro lleva el metal de los bancos** en el color de su categoría: dos luces arriba y sombra abajo, con cuatro tonos de `infra/tonos.js`. Desde el SW v1100 lleva más luz que el de los bancos y casi no tiene sombra (`tonosDeIcono()`): con la de ellos, el dibujo se veía oscuro.
 - **D2. Las líneas van en negro.** Lo que el dibujo deja vacío por fuera (el pedazo suelto de la pizza, la abertura de la claqueta) sigue vacío.
 - **D3. Es igual en claro y en oscuro.** Sale del tono claro de cada categoría, el de `tokens.css`. Las barras conservan su tono oscuro en el tema claro.
 - **D4. En Más, igual,** con el color de cada parte.
@@ -28,6 +28,7 @@ Las líneas de cada dibujo eran huecos. En oscuro se veían negras; en claro dej
 | Fondo negro con las líneas de su color | De lejos todas se parecen, y la cara sigue como un negativo |
 | Fondo plateado, como la barra | En claro el cuadro se pierde sobre la tarjeta blanca, y el color queda débil |
 | El metal de su color con las líneas en plata | Mascotas sigue como un negativo |
+| Líneas en un tono muy oscuro de cada color | Más suave, pero Moto, Café y Hogar pierden nitidez |
 | Luces blancas y sombras negras para todos | Ocupa menos, pero apaga los colores |
 
 ## Consecuencias

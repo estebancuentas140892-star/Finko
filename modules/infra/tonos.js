@@ -60,6 +60,21 @@ export function tonosDeMarca(color) {
   };
 }
 
+/**
+ * El mismo metal, con más luz: sobre él van líneas negras, y con la sombra de
+ * los bancos el ícono se veía apagado (ADR 322 D1).
+ * @param {string} color '#rrggbb' @returns {{ color: string, luz: string, base: string, hondo: string }}
+ */
+export function tonosDeIcono(color) {
+  const [L, C, h] = _aOklch(color);
+  return {
+    color: _aHex(Math.min(0.93, L + 0.07), C, h),
+    luz: _aHex(Math.min(0.97, L + 0.2), C * 0.8, h),
+    base: _aHex(L * 0.98, C, h),
+    hondo: _aHex(L * 0.74, C * 0.9, h),
+  };
+}
+
 /** ¿Se lee una letra blanca sobre ese color, a 4,5 a 1? @param {string} hex */
 export function blancoSeLee(hex) {
   const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));

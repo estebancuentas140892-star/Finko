@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(categorias): ICO.6, más luz en los íconos propios · 2026-12-26
+
+SW v1100. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) D1, ficha [categorias](contexto/categorias.md). Categorías y Más: el mismo metal con más luz y casi sin sombra. Las líneas siguen en negro.
+
 ### style(aspecto): ICO.5, el metal de los bancos en los íconos propios, y el ojo con el $ · 2026-12-26
 
 SW v1099. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md), fichas [categorias](contexto/categorias.md) y [sistema-visual](contexto/sistema-visual.md).

@@ -15,7 +15,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { tonosDeMarca } from '../modules/infra/tonos.js';
+import { tonosDeIcono } from '../modules/infra/tonos.js';
 
 export const CARPETA = resolve('assets/svg/iconos/propios');
 const TOKENS = readFileSync(resolve('styles/tokens.css'), 'utf8');
@@ -43,7 +43,7 @@ export function colorDeIcono(nombre) {
  * @param {string} cuadro El contorno: el cuadro completo, menos lo que el dibujo deja vacío.
  */
 export function metalDeIcono(nombre, cuadro) {
-  const tonos = tonosDeMarca(colorDeIcono(nombre));
+  const tonos = tonosDeIcono(colorDeIcono(nombre));
   const pintar = relleno => `<path fill="${relleno}" stroke="none" d="M0 0h24v24H0z"/>`;
   const degradados = CAPAS.map(([capa, tono, donde, desde]) =>
     `<radialGradient id="metal-${capa}-${nombre}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="${donde}">`
