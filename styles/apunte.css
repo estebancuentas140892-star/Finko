@@ -39,7 +39,7 @@
   .apu-decir li { font-size: 1.0625rem; line-height: 1.4; }
   .apu-decir li:first-child { font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
 
-  /* ── EN MEDIO: LOS CAMPOS, UNA SOLA FIGURA ────────────────── */
+  /* ── EN MEDIO: QUÉ SE ANOTA Y SU FACTURA (factura-viva.css) ──── */
   .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .apu-mano .icon { --fk-icon-size: 20px; }
   .mano[data-escribe] .apu-mano,
@@ -54,31 +54,9 @@
   .apu-opcion > b { font-weight: var(--fk-font-semibold); }
   .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
   .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
-  .apu-campos { display: flex; flex: 1 0 auto; flex-direction: column; gap: 4px; max-height: 320px; }
-  .apu-campos > :is(.apu-valor, .mano-nombre) { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; padding: 9px 16px; border-radius: var(--figura); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
-  .apu-campos :is(.apu-valor, .mano-nombre) > label { color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
-  .apu-campos .mano-valor__campo { align-self: flex-start; justify-content: flex-start; padding-bottom: 2px; font-size: min(2.625rem, 11.5vw, calc((100vw - 60px) / (var(--n, 0.6) + 0.75))); }
-  .con-mini .apu-campos .mano-nombre textarea { min-height: 30px; padding: 2px 0 3px; border-bottom-color: transparent; }
-  .con-mini .apu-campos .mano-nombre textarea:focus-visible { padding-bottom: 1.5px; border-bottom-color: var(--fk-pz-bien-icono); }
-  /* La categoría, junto al nombre: si las dos no caben, baja a su renglón. */
-  .apu-campos > .mano-nombre:has(> #apunte-categoria) { flex-flow: row wrap; align-items: center; align-content: center; justify-content: flex-start; gap: 0 10px; padding-right: 8px; }
-  .apu-campos > .mano-nombre:has(> #apunte-categoria) > :is(label, .mano-error) { flex: 1 0 100%; }
-  .con-mini .apu-campos > .mano-nombre:has(> #apunte-categoria) > textarea { flex: 1 1 9.5rem; width: 0; min-width: 0; }
-  #apunte-categoria { flex: 0 1 auto; max-width: 100%; }
-  #apunte-categoria:empty { display: none; }
-  .mano #apunte-categoria > .ano-ficha { gap: 6px; min-height: 44px; padding: 4px 10px 4px 8px; border-radius: var(--fk-punta) var(--fk-punta) 16px var(--fk-punta); background: var(--fk-pz-suave); box-shadow: none; font-weight: var(--fk-font-semibold); }
-  .apu-campos:has(> #apunte-fichas:empty) > .mano-nombre { border-radius: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
-  /* De a dos; la que tiene una palabra larga toma su renglón: ninguna se parte. */
-  #apunte-fichas > .ano-fichas { display: flex; flex-wrap: wrap; gap: 4px; }
-  .mano #apunte-fichas .ano-ficha { flex: 1 1 calc(50% - 2px); gap: 7px; min-height: 54px; padding: 6px 10px; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-weight: var(--fk-font-semibold); text-align: left; }
-  .mano #apunte-fichas .ano-ficha > span:not(.bank-avatar) { overflow-wrap: break-word; min-width: auto; }
-  .mano #apunte-fichas .ano-ficha:last-child { border-bottom-right-radius: var(--fk-redonda); }
-  .mano #apunte-fichas .ano-ficha:nth-last-child(2):nth-child(odd) { border-bottom-left-radius: var(--fk-redonda); }
-  .mano #apunte-fichas .ano-ficha:last-child:nth-child(odd) { border-bottom-left-radius: var(--fk-redonda); }
 
   /* ── LOS DATOS ────────────────────────────────────────────── */
   .mano[data-pantalla="apunte"] .anotar__resto { gap: 8px; }
-  .apu-campos > #apunte-fichas:empty { display: none; }
   .apu-pregunta { margin: 0; padding: 0 8px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; }
   .apu-lados { display: flex; flex-wrap: wrap; gap: 8px; }
   .apu-lado { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
@@ -86,18 +64,6 @@
   .apu-lado[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   .mano .ano-parece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 14px 4px 12px; border-radius: 30px 12px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .mano .ano-parece > div > p:last-child { padding-bottom: 8px; }
-
-  /* De dónde sale y a dónde llega, lado a lado; con letra grande, uno sobre otro. */
-  .mano[data-pantalla="apunte"] .mano-entre { display: flex; align-items: stretch; gap: 48px; background: none; box-shadow: none; }
-  .mano[data-pantalla="apunte"] .mano-lado { flex: 1 1 0; gap: 8px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 22px 9px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
-  .mano[data-pantalla="apunte"] .mano-lado .mano-textos { padding: 0; }
-  .mano[data-pantalla="apunte"] .mano-lado .mano-textos > b { font-size: 1rem; }
-  .mano[data-pantalla="apunte"] .mano-lado > .icon { display: none; }
-  .mano[data-pantalla="apunte"] .mano-lado > :is(.bank-avatar, .ano-logo) { width: 28px; height: 28px; }
-  .mano[data-pantalla="apunte"] .mano-entre:not([data-error]) .mano-lado--falta { box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); }
-  .mano[data-pantalla="apunte"] .mano-entre[data-error] .mano-lado--falta { box-shadow: inset 0 0 0 2.5px var(--fk-pz-limite); }
-  .mano[data-pantalla="apunte"] .mano-voltear { right: auto; left: calc(50% - 22px); background: none; }
-  .mano[data-pantalla="apunte"] .mano-voltear .icon { transform: none; }
 
   /* ── HABLAR ───────────────────────────────────────────────── */
   .apu-oye { padding: 4px 8px 0; }
@@ -120,6 +86,8 @@
   .apu-teclas .kp__k:last-child { border-bottom-right-radius: 22px; }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
   #modal-mano[data-open][data-pantalla="apunte"] ~ .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  @media (max-height: 860px) { .apu-decir li:nth-child(3) { display: none; } }
+  @media (max-height: 640px) { .apu-decir li:nth-child(2) { display: none; } }
   /* En una pantalla baja todo se junta, para que nada quede detrás de las formas. */
   @media (max-height: 760px) {
     .formas__hablar,
@@ -127,7 +95,6 @@
     .formas .formas__de { min-height: 58px; }
     .formas__hablar .icon { --fk-icon-size: 34px; }
     .formas .formas__otra { min-height: 48px; }
-    .apu-decir li:nth-child(3) { display: none; }
     .apu-teclas .kp__k { min-height: 44px; }
     .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
   }
