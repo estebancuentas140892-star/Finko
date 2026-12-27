@@ -54,9 +54,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Por probar (cuenta de Linay)
 - La factura (ADR 326), Registrar y la primera vez (324), y Día a día (327).
 
-### La parte de arriba (cuenta de Linay)
-- **Rama:** `claude/placa-dorada-1798385828`, ADR 335. Sin nombre ni lupa.
-
 ### Tino en cada espacio (cuenta de Linay)
 - En la app: detrás del cuadro ([328](DECISIONS/328-tino-detras-del-cuadro.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los dibujos](relevo/dibujos-de-tino.md).

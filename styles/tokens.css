@@ -430,10 +430,11 @@
   --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
   --fk-portada-hondo-2: rgba(0, 0, 0, 0.18);
   --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 110px);  /* y la sombra de abajo */
-  /* Las piezas de metal (ADR 327), iguales en claro y en oscuro: la barra de
-     secciones oscurece su portada, y la abierta es dorada. */
-  --fk-metal-pieza: radial-gradient(50% 90% at 100% 0, rgba(255, 255, 255, 0.18), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 45%), linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32));
-  --fk-metal-pieza-borde: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.27), 0 2px 5px rgba(0, 0, 0, 0.27);
+  /* Las piezas de metal (ADR 327 y 335), iguales en claro y en oscuro: la placa
+     de secciones oscurece su portada, y la abierta es dorada. */
+  --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
+  --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
+  --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
   --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
   --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;

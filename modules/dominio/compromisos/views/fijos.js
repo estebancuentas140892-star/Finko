@@ -14,7 +14,7 @@ import { mesBloque, nombreMes, prefijoMesBloque } from '../../../infra/mes-bloqu
 import { avisoDeTasaVieja, cobroDelFijo, lineaDelCobro, queEsLaTrm } from '../../../infra/cobro-textos.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../../../infra/monedas.js';
 import { nivelActual } from '../../../infra/nivel.js';
-import { montosOcultos } from '../../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import {
@@ -82,7 +82,7 @@ export function htmlArribaFijos(m = fijosDelBloque()) {
   return `
     <div class="dia-cabeza fijo-cabeza portada" data-parte="fijos">
       <p class="dia-cabeza__mes">${listo ? 'Tus fijos de' : m.momento === 'antes' ? 'Quedó sin pagar en' : 'Falta pagar en'} ${boton}</p>
-      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
+      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span>${htmlOjoTarjeta(montosOcultos('fijos'), 'ojo-cifra')}</p>
       ${_hojas(m)}
       <p class="dia-cabeza__cuantos">${esc(_cuantos({ ...m, cuantosFaltan: m.cuantos - m.hechos }))}</p>
     </div>`;

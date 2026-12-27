@@ -33,7 +33,7 @@ import {
   tituloCompromiso,
   normalizarMetaMeses,
 } from './logic.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
 import { gastosFijosMensuales } from '../../infra/bolsas.js';
 import { frecuenciaPrincipalIngresos, diasPorPeriodo } from '../../infra/vencimientos.js';
@@ -329,7 +329,9 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
     return `
       <h2 class="fondo-movil__rotulo" id="fondo-movil-titulo">Tu fondo</h2>
       ${_renderCobertura({ colchon, metaMeses, enCero })}
-      <p class="fondo-movil__dato">Tienes ${m(montoTotal)}</p>`;
+      <div class="cifra-y-ojo">
+        <p class="fondo-movil__dato">Tienes ${m(montoTotal)}</p>${htmlOjoTarjeta(montosOcultos('fondo'), 'ojo-cifra')}
+      </div>`;
   }
 
   const tramos = tramosCobertura(colchon, metaMeses).map(pct => `
@@ -355,7 +357,7 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
       <h2 class="fondo-movil__rotulo" id="fondo-movil-titulo">${enCero ? 'Tu meta es cubrir' : 'Tu fondo te cubre'}</h2>
       <p class="fondo-movil__cifra">
         <span class="fondo-movil__tiempo">${enCero ? `${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'}` : cifraCobertura(colchon)}</span>
-        ${enCero ? '' : `<span class="fondo-movil__de">de ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'}</span>`}
+        ${enCero ? '' : `<span class="fondo-movil__de">de ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'}</span>`}${htmlOjoTarjeta(montosOcultos('fondo'), 'ojo-cifra')}
       </p>
       <span class="fondo-movil__tramos" aria-hidden="true">${tramos}</span>
       <p class="fondo-movil__frase">${frase}</p>

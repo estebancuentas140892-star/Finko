@@ -12,7 +12,7 @@ import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
 import { icon } from '../../../infra/icons.js';
 import { usuraHoy } from '../../../infra/indicadores.js';
 import { nivelActual } from '../../../infra/nivel.js';
-import { montosOcultos } from '../../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import { deudasDeHoy } from '../acciones-deuda.js';
@@ -79,7 +79,7 @@ export function htmlArribaDeudas(m = deudasDeHoy()) {
   return `
     <div class="dia-cabeza fijo-cabeza portada" data-parte="deudas">
       <p class="dia-cabeza__mes">Debes en total</p>
-      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
+      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span>${htmlOjoTarjeta(montosOcultos('deudas'), 'ojo-cifra')}</p>
       ${_enElPlan(m) ? '' : _barra(m.pct, ' deu-barra--total') + _cuandoTermina(m)}
     </div>`;
 }

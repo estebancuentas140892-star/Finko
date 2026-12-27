@@ -32,7 +32,7 @@ import {
   PERIODO_RECURRENCIA_DEFAULT,
   ICONO_APARTADO_DEFAULT,
 } from './logic.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
 import { cadaFrecuencia, fechaCortaReserva, glifoApartado, tituloAporteReserva, vivaUsarReserva } from './detalle.js';
@@ -142,7 +142,7 @@ function _renderListaTelefono({ listas, proximas, adelante, sinFecha }, activos,
   return `
     <section class="reservas-resumen" aria-labelledby="reservas-resumen-titulo">
       <h2 class="reservas-resumen__rotulo" id="reservas-resumen-titulo">Tienes reservado</h2>
-      <p class="reservas-resumen__total" data-cabe="tarjeta">${m(total)}</p>
+      <div class="cifra-y-ojo"><p class="reservas-resumen__total" data-cabe="tarjeta">${m(total)}</p>${htmlOjoTarjeta(oculto, 'ojo-cifra')}</div>
       ${pastilla}
     </section>
     ${gruposHtml}

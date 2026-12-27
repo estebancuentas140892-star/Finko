@@ -1,6 +1,6 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 > La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.8 (2026-12-26, SW v1096).
+- **Verificado contra**: ASP.12 (2026-12-27, SW v1117).
 
 **Dónde vive**
 
@@ -27,6 +27,8 @@
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
 | El aviso de lo que pasó | `modules/ui/toast.js`, sección 4b de `aspecto.css` | `detalle` recibe una lista: un dato por línea |
 | Cuánto detalle lleva el equipo | `modules/infra/equipo.js`, `data-detalle` en `<html>`, `styles/a11y.css` | completo para todos; sencillo con 3 GB o menos ([313](../DECISIONS/313-completo-y-sencillo.md) D4) |
+| La placa de pestañas de Gastos y Ahorro | `.bloque-tabs` en `styles/piezas-metal.css`, `--fk-metal-placa*` | pegada al borde de arriba y por encima de la luz de `.section::before` ([335](../DECISIONS/335-arriba-sin-nombre-y-en-placa.md)) |
+| El ojo junto a la cifra | `htmlOjoTarjeta(oculto, 'ojo-cifra')`, `.cifra-y-ojo` | si se repinta al tocarlo, con `repintarConElOjo()`; sin cifra, el ojo sigue junto al nombre |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
 | El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
 
@@ -53,6 +55,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.12 (ADR 335): sin nombre ni lupa arriba, las pestañas en placa y el ojo junto a la cifra.
 - 2026-12-27 ASP.11 (ADR 331): la parte de arriba con la luz de metal de los botones, en `.section::before`.
 - 2026-12-27 ASP.10 (ADR 330): la barra de abajo en metal, con filo dorado e íconos con volumen.
 - 2026-12-26 ASP.9 (ADR 321): un solo color continuo en cada portada, sin la línea bajo las pestañas.

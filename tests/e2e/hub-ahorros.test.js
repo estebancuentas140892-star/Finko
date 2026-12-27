@@ -72,7 +72,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.click('.nav-item--mobile-only[data-section="ahorro"]');
 
     await expect(page.locator('#sec-fondo.active')).toBeVisible();
-    await expect(page.locator('#sec-fondo .bloque-ahorro__titulo')).toHaveText('Ahorro');
+    await expect(page.locator('#sec-fondo .bloque-ahorro > .sr-only')).toHaveText('Ahorro');
     await expect(page.locator('#sec-fondo .bloque-tabs__tab[data-section="fondo"]')).toHaveClass(/active/);
     await expect(page.locator('#sec-ahorro')).toHaveCount(0);
   });

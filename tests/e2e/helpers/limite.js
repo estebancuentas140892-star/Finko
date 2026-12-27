@@ -133,7 +133,8 @@ export function problemasAlLimite(selector) {
 
   const palabras = [];
   for (const el of raiz.querySelectorAll('*')) {
-    if (el.closest('legend, option, svg, [hidden], .sr-only, .visually-hidden') || !seVe(el) || enRiel(el)) continue;
+    // El nombre de Mis cuentas queda para el lector de pantalla (ADR 335).
+    if (el.closest('legend, option, svg, [hidden], .sr-only, .visually-hidden, #sec-tesoreria:has(.hero-tesoreria__ojo) > .section__header') || !seVe(el) || enRiel(el)) continue;
     for (const n of el.childNodes) {
       if (n.nodeType !== 3) continue;
       for (const m of n.nodeValue.matchAll(/\S+/g)) {

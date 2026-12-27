@@ -11,7 +11,7 @@ import { limiteHormiga, topeHormiga } from '../../infra/hormiga.js';
 import { icon, iconoCategoria } from '../../infra/icons.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../infra/render.js';
 import { esc, f, hoy } from '../../infra/utils.js';
 import { nombreDelGasto } from '../gastos/dia.js';
@@ -74,7 +74,7 @@ function _cabeza(m, llevas) {
   return `
     <div class="dia-cabeza portada" data-parte="presupuesto">
       <p class="dia-cabeza__mes">${rotulo} <button type="button" class="dia-mes" data-action="limite-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button></p>
-      ${cifra ? `<p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>` : ''}
+      ${cifra ? `<p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span>${htmlOjoTarjeta(montosOcultos('presupuesto'), 'ojo-cifra')}</p>` : ''}
       ${hay ? htmlBarraLimite({ gastado: m.usado, limite: m.total }) : ''}
       ${pie}
     </div>`;

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: los grupos de Inicio en metal. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: arriba sin nombre y en placa. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1116) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1117) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (rama del ADR 328). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Arriba, sin nombre y en placa - 2026-12-27**
+Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1117.
 
 **Los grupos de Inicio en metal - 2026-12-27**
 Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). En Deudas ya no se agrega la tarjeta ([ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)). SW v1116.
@@ -40,9 +43,6 @@ Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cua
 
 **La barra de abajo en metal - 2026-12-27**
 Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md)). SW v1113.
-
-**Para empezar, en cuadros - 2026-12-27**
-Fijos y Deudas cuando están vacíos ([ADR 329](DECISIONS/329-para-empezar-en-cuadros.md)). SW v1112.
 
 ---
 

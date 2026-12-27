@@ -1,6 +1,6 @@
 /**
- * buscar.js - la pantalla "Buscar en Finko" (Ubicarse, ADR 273 D4). La abre la
- * lupa de cualquier sección, siempre en el mismo lugar, y el campo de Más.
+ * buscar.js - la pantalla "Buscar en Finko" (Ubicarse, ADR 273 D4). La abre
+ * el campo de Más (ADR 335).
  *
  * Sin escribir, fichas para ir directo a cualquier parte. Al escribir, partes
  * de Finko, pagos, personas y movimientos; entiende las palabras de la gente
