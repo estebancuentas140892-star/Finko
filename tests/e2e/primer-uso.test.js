@@ -246,6 +246,38 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   }
 });
 
+// Inicio sin cuentas y lo primero que se anota (ADR 359): todo cabe sobre la barra, nada
+// se desliza y al recargar mide igual.
+for (const [ancho, alto, letra] of [[393, 787, 115], [360, 640, 100], [320, 568, 100]]) {
+  test(`Inicio sin cuentas queda fijo y completo sobre la barra, ${ancho} x ${alto}`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.addInitScript((l) => document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = `${l * 0.16}px`; }), letra);
+    await pasarNombre(page);
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+    const medir = async () => {
+      await expect(page.locator('.ini-lugares .pu-lugar').last()).toBeVisible();
+      return page.evaluate(() => {
+        const s = document.getElementById('sec-dash'), caja = (q) => document.querySelector(q).getBoundingClientRect();
+        return {
+          desliza: Math.max(s.scrollHeight - s.clientHeight, document.documentElement.scrollHeight - window.innerHeight),
+          aire: caja('.sidebar').top - caja('.ini-lugares .pu-lugar:last-child').bottom,
+          sinFranja: caja('.ini-lugares .pu-cuadro').bottom > caja('.sidebar').top,
+          tino: Math.round(caja('.ini-lugares .pu__tino').height),
+        };
+      });
+    };
+    const primera = await medir();
+    expect(primera).toMatchObject({ desliza: 0, sinFranja: true });
+    expect(primera.aire).toBeGreaterThanOrEqual(8);
+    for (let i = 0; i < 3; i++) { await page.reload(); expect(await medir()).toEqual(primera); }
+
+    // Al tocar un banco, el valor queda a la vista sobre el teclado.
+    await page.locator('.ini-lugares [data-lugar="nequi"]').click();
+    await expect(page.locator('html[data-teclado]')).toHaveCount(1);
+    await expect(page.locator('#lugar-monto')).toBeInViewport({ ratio: 1 });
+  });
+}
+
 // Nada se mueve detrás de la pregunta (ADR 346): deslizar o cerrar el teclado
 // dejaba ver Inicio y la barra de abajo sin haber escrito el nombre.
 test.describe('la pantalla del nombre queda fija (ADR 346)', () => {

@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(inicio): TIN.17, Inicio sin cuentas, fijo y completo · 2026-12-27
+
+SW v1147. [ADR 359](DECISIONS/359-inicio-sin-cuentas-queda-fijo.md).
+
+- `#sec-dash` con `data-llegada` "lugares" o "empezar" va fijo sobre la barra (`aspecto.css`, sección 11); salen las medidas con `dvh`.
+- La ventana de los lugares ya no sube como hoja: el valor queda a la vista con el teclado abierto.
+
 ### feat(inicio): CON.2, "Guarda para una emergencia" muestra cuánto te queda · 2026-12-27
 
 SW v1146. [ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md), ficha [consejos](contexto/consejos.md).
