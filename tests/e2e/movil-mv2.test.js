@@ -528,7 +528,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const sec = page.locator('#sec-personales');
     // MCD.1f (ADR 210 D9): "Nadie te debe dinero" con un solo "Registrar un
     // préstamo" y el puente a Deudas. ORI.1c: la pregunta del banner sale en
-    // el teléfono; su texto queda en la hoja "¿Para qué sirve?".
+    // el teléfono; su texto queda en la hoja "¿Cómo funciona?".
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.banner-proposito')).toBeHidden();
     await expect(sec.locator('.empty-state__title')).toBeHidden();

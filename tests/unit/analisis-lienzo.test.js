@@ -180,8 +180,8 @@ describe('CYA.2a - Tus gastos del lienzo (ADR 211)', () => {
     S.gastos = [];
     renderAnalisis();
     expect(txt('.ana-vacio--nunca .ana-vacio__titulo')).toBe('Aquí vas a entender en qué se va tu dinero');
-    // ORI.1e (ADR 215 D7): Tino lee una hoja de barras (grafica, interina pensando).
-    expect(panel().querySelector('.ana-vacio--nunca .tino-sol').dataset.pose).toBe('pensando');
+    // ORI.1e (ADR 215 D7): Tino lee una hoja de barras.
+    expect(panel().querySelector('.ana-vacio--nunca .tino-sol').dataset.pose).toBe('grafica');
     expect(txt('.ana-vacio--nunca .ana-vacio__texto')).toBe('Se arma solo con tus gastos. Registra el primero y vuelve en unos días.');
     expect(panel().querySelector('.ana-vacio--nunca [data-lente="situacion"]')).not.toBeNull();
     expect(panel().querySelector('.ana-periodo-fila')).toBeNull();

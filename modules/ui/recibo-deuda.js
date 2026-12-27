@@ -8,6 +8,7 @@
  * cambiar y borrar, en `compromisos/acciones-deuda.js`.
  */
 
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { S } from '../core/state.js';
 import { announce } from '../infra/a11y.js';
 import { interesDelPago, loQueBaja, tasaDelMes } from '../infra/interes-deuda.js';
@@ -52,8 +53,11 @@ let _cargo = null;
 /** Lo elegido en "¿Cuánto interés te cobran?". */
 let _unidad = 'mensual';
 
-function _mostrar(titulo, { cuerpo, pie = '' }) {
+function _mostrar(titulo, { cuerpo, pie = '', tino = '' }) {
   _cerrarHoja();
+  // Tino se asoma por encima de la hoja solo en el plan (ADR 332).
+  _overlay().querySelector('.tino-asomado')?.remove();
+  if (tino) _overlay().querySelector('.ini-hoja__interior').insertAdjacentHTML('beforebegin', htmlTinoSol(tino, { clase: 'tino-asomado' }));
   _el('deuda-hoja-titulo').textContent = titulo;
   _el('deuda-hoja-cuerpo').innerHTML = cuerpo;
   _el('deuda-hoja-pie').innerHTML = pie;
@@ -386,7 +390,7 @@ function _abrirPlan() {
   if (!m.plan) return false;
   const orden = m.orden.map(d => ({ ...d, tasaMes: tasaDelMes(d.tasaEA) }));
   const corto = htmlPlanCorto(m);
-  _mostrar(corto ? 'Tu plan' : 'Qué pagar primero', vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }, corto));
+  _mostrar(corto ? 'Tu plan' : 'Qué pagar primero', { ...vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }, corto), tino: 'piensa' });
   return true;
 }
 

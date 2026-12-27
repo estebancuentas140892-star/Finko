@@ -181,9 +181,11 @@ export function htmlRegresoListo({ total, faltan, proximo }) {
   }
   return `
       <div class="regreso-fin">
-        ${htmlTinoSol('celebra', { tamano: 120 })}
+        ${htmlTinoSol('festeja', { clase: 'tino-detras' })}
+        <div class="regreso-fin__cuadro">
         <h3 class="regreso-fin__titulo" id="regreso-fin-t" tabindex="-1">${faltan.length ? 'Tus cuentas están al día' : 'Ya estás al día'}</h3>
         <p class="regreso-fin__d">Tienes <b>${total}</b>.${sigue}</p>
+        </div>
         <button type="button" class="btn btn-primary regreso__listo" data-action="modal-close">Ver mi Inicio</button>
       </div>`;
 }

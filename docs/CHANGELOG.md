@@ -14,12 +14,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 
-SW v1117. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
+SW v1118. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
 
 - El ojo va dentro de lo que se repinta: `repintarConElOjo()` le devuelve el foco, que antes no se perdía porque vivía en el encabezado.
 - En Metas y Reservas el ojo se cerraba y los montos seguían a la vista: faltaba registrar su repintado en `renderAll()`.
 - La cifra y su ojo van en `.cifra-y-ojo` cuando hay más texto en la tarjeta; sin eso, con la letra grande se montaban.
 - "¿Cómo funciona?" es un solo botón por sección, puesto por `ponerComoFunciona()`: una sección nueva lo recibe sola si está en `LUGARES`.
+
+### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
+
+SW v1117. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
+
+- Cinco dibujos nuevos: `asomado`, `festeja`, `catalejo`, `grafica` y `piensa`. Metas y Análisis ya no usan una pose prestada.
+- En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
+- "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
+- En el teléfono, el plan de deudas lleva a Tino pensando por encima de la hoja.
 
 ### fix(deudas): DEU.5, la tarjeta no se agrega en Deudas · 2026-12-27
 
