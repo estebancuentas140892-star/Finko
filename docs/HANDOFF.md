@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Registrar y la primera vez. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: los dibujos nuevos de cinco categorías. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -18,7 +18,7 @@
 | Métrica | Valor |
 |---|---|
 | Tests unitarios + integración | 9084/9084 (2026-12-27, SW v1108) |
-| Tests E2E | 1.357/1.357 y uno que no aplica después del 24 (SW v1100). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1107). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Cinco dibujos nuevos - 2026-12-27**
+Mercado, Restaurantes, Cuidado personal, Salud y Tecnología ([plan](relevo/iconos-propios.md)). SW v1107.
+
 **Registrar y la primera vez - 2026-12-27**
 Hablar y el documento iguales, abajo; cada sección pregunta lo suyo ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). SW v1108.
 
@@ -36,13 +39,10 @@ Hablar y el documento iguales, abajo; cada sección pregunta lo suyo ([ADR 324](
 El metal con líneas negras ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)) y los logos ([323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)). SW v1100.
 
 **El dibujo de Mascotas - 2026-12-26**
-Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)). SW v1097.
+Faltan Antojos, Familia y Otros ([plan](relevo/iconos-propios.md)). SW v1097.
 
 **La parte de arriba de cada sección, como Inicio - 2026-12-26**
 Sin la figura blanca, con su color y todo a la izquierda ([ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)). SW v1096.
-
-**Los dibujos del usuario tal como los hizo - 2026-12-26**
-En la barra, Cuidado personal y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
 
 ---
 
