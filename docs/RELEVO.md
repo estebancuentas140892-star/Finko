@@ -51,6 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
+### Empezar y terminar de hablar (cuenta de Linay)
+- **Rama:** `claude/project-thread-jwwf7v`, ADR 338. Hablar espera el toque en "Empezar" y no se corta en las pausas. **Sigue:** programar `voz.js`, `mano.js` y `anotar.js`.
+
 ### Por probar (cuenta de Linay)
 - La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321), y la barra y Día a día (327).
 
