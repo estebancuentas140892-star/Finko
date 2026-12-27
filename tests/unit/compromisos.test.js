@@ -935,6 +935,15 @@ describe('normalizarCompromiso()', () => {
 
 // ── validarCompromiso() - reglas de deuda ─────────────────────────
 
+describe('validarCompromiso() - una tarjeta puede no deber nada (ADR 340)', () => {
+  const tc = (x = {}) => validarCompromiso({ ...datosFormValidos, tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia', frecuencia: 'Mensual', diaPago: 10, cupoTotal: 3000000, saldoTotal: 0, cuotaMensual: '', ...x });
+
+  it('en $0 no pide la cuota', () => expect(tc()).toEqual([]));
+  it('vacío no es cero', () => expect(tc({ saldoTotal: '' }).join()).toContain('Si no debes nada, escribe 0'));
+  it('si debe, la cuota sigue siendo obligatoria', () => expect(tc({ saldoTotal: 80000 }).join()).toContain('cuánto pagas cada mes'));
+  it('otro crédito en $0 no pasa', () => expect(tc({ categoria: 'Vivienda' }).join()).toContain('cuánto debes hoy'));
+});
+
 describe('validarCompromiso() - reglas de deuda (v6)', () => {
   const datosEntidad = {
     ...datosFormValidos, tipo: 'deuda-entidad',

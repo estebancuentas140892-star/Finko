@@ -6154,6 +6154,7 @@ label.config-accion { cursor: pointer; }
     bottom: 16px;
     left: 18px;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--fk-space-2);
@@ -6206,7 +6207,7 @@ label.config-accion { cursor: pointer; }
   }
   .agregar-cuenta__grilla {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(max(4.25rem, calc((100% - 3 * var(--fk-space-2)) / 4)), 1fr));
     gap: var(--fk-space-3) var(--fk-space-2);
   }
   .agregar-cuenta__entidad {

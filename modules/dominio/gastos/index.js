@@ -12,6 +12,7 @@ import { miles, desdeMiles } from '../../infra/miles.js';
 import { redondearEnMoneda } from '../../infra/monedas.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { S, EventBus } from '../../core/state.js';
+import { empiezaADeber } from '../../infra/interes-deuda.js';
 import { save } from '../../core/storage.js';
 import { TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { guardar, editar, genId } from '../../infra/crud.js';
@@ -213,6 +214,7 @@ function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.mon
     // pagadas entra sin subir la cuota. La marca es su fecha: no avisa.
     if (compraTerminada(base, hoy())) base.cuotaTerminada = base.fecha;
     const id = guardar('gastos', base).id;
+    _empiezaADeber(base);
     _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
     // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
     _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(null, base));
@@ -303,6 +305,7 @@ function _aplicarEdicion(anterior, gasto) {
   // Sincronizar saldoTotal si el gasto tocaba una deuda (abono o consumo).
   // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda. El
   // formulario no muestra el interés ni otro cobro del pago: siguen siendo los suyos.
+  _empiezaADeber(gasto, anterior);
   _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, interes: anterior.interes, cargo: anterior.cargo, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
   // CUO.2 (ADR 247 D1): una compra que queda pagada no suma a la cuota;
   // si deja de estarlo (más cuotas, otra fecha), vuelve a sumar. El null
@@ -1065,6 +1068,20 @@ function _ajustarSaldoDeuda(compromisoId, delta) {
   if (!comp || comp.tipo === 'fijo') return;
   const nuevoSaldo = Math.max(0, (Number(comp.saldoTotal) || 0) + delta);
   editar('compromisos', compromisoId, { saldoTotal: nuevoSaldo });
+}
+
+/**
+ * La primera compra con una tarjeta que no debía nada dice desde cuándo se
+ * paga (ADR 340). Va antes de subir el saldo.
+ * @param {import('../../core/state.js').Gasto} gasto
+ * @param {import('../../core/state.js').Gasto|null} [anterior] Cómo estaba, si se edita.
+ */
+function _empiezaADeber(gasto, anterior = null) {
+  if (!gasto.consumoTC) return;
+  const tarjeta = S.compromisos.find(c => c.id === gasto.compromisoId);
+  const previo = anterior?.consumoTC && anterior.compromisoId === gasto.compromisoId ? Number(anterior.monto) || 0 : 0;
+  const cambios = empiezaADeber(tarjeta, gasto.fecha, previo);
+  if (cambios.fechaInicio) editar('compromisos', tarjeta.id, cambios);
 }
 
 /**

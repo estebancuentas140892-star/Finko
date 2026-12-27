@@ -25,6 +25,7 @@ import { marcaPorNombre } from '../infra/fila-pago.js';
 import { nombreDelServicio, tejaMarca } from '../infra/marcas.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
+import { agregarTarjeta } from './agregar-tarjeta.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { hijosDeCategoria } from '../infra/taxonomia.js';
 import { esc, f, hoy } from '../infra/utils.js';
@@ -829,6 +830,18 @@ function _agregarCuenta() {
   _pintar({ arriba: true, foco: '#mano-titulo' });
 }
 
+/** La tarjeta se crea en la hoja de Mis cuentas; al cerrarla se vuelve aquí (ADR 340). */
+function _agregarTarjeta() {
+  const estado = { m: _m, p: _p, campo: 'cuentaId' };
+  _cerrarHoja();
+  _m = null; // Sin esto, al cerrar diría "Guardamos lo que llevabas".
+  cerrarModal(_overlay());
+  agregarTarjeta((origen) => {
+    _regresar(estado, null);
+    if (origen) _poner('cuentaId', origen);
+  });
+}
+
 /** Otra vez lo de antes, con la cuenta nueva puesta si se guardó. */
 function _regresar({ m, p, campo }, cuentaId) {
   _volver = null;
@@ -855,7 +868,7 @@ const HOJAS = {
     if (!cuentas.length && _m.tipo === 'ingreso') return { titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: hojas.htmlHojaBancos({ accion: _PONER, elegido: _m.bancoNuevo }) };
     return {
       titulo: _TITULO_CUENTA[_m.tipo] ?? (_m.tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿De dónde salió?'),
-      cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: _m.tipo === 'gasto' ? tarjetas : [], elegida: _m.cuentaId, ocultos, accion: _PONER, otra: 'mano-agregar-cuenta', porFuera: _POR_FUERA.has(_m.tipo) }),
+      cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: _m.tipo === 'gasto' ? tarjetas : [], elegida: _m.cuentaId, ocultos, accion: _PONER, otra: 'mano-agregar-cuenta', otraTarjeta: _m.tipo === 'gasto' ? 'mano-agregar-tarjeta' : '', porFuera: _POR_FUERA.has(_m.tipo) }),
     };
   },
   destino: () => {
@@ -1073,6 +1086,7 @@ export function registrarMano() {
       _pintar({ foco: '[data-action="mano-voltear"]' });
     },
     'mano-agregar-cuenta': _agregarCuenta,
+    'mano-agregar-tarjeta': _agregarTarjeta,
     'mano-casilla': _ponerCasilla,
     'mano-cuando': (el) => {
       const { campo, valor } = el.dataset;

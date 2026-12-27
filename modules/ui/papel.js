@@ -133,10 +133,10 @@ export function htmlRenglonPapel(rotulo, valor = '') {
  * @param {{ caret?: string, sufijo?: string }} [opciones]
  * @returns {string} HTML.
  */
-export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '' } = {}) {
+export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '', cero = false } = {}) {
   const n = Number(monto) || 0;
   const palabras = montoEnPalabras(n);
-  const cifra = n > 0
+  const cifra = n > 0 || cero
     ? `<span class="papel__monto" data-papel-caret-de="${_esc(caret)}">${_esc(f(n))}</span>`
     : `<span class="papel__monto papel__monto--vacio" data-papel-caret-de="${_esc(caret)}"><span class="papel__signo">$</span>${_PUNTOS}</span>`;
   const fila = sufijo ? `<span class="papel__monto-fila">${cifra}<span class="papel__sufijo">${_esc(sufijo)}</span></span>` : cifra;
@@ -154,7 +154,7 @@ export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '' } =
 export function htmlTarjetaPapel({ logo = '', banco, cupo = '' }) {
   return '<span class="papel-tarjeta" aria-hidden="true">'
     + `<span class="papel-tarjeta__arriba"><span class="papel-tarjeta__chip"></span>${logo ? `<span class="papel-tarjeta__logo">${logo}</span>` : ''}</span>`
-    + `<span class="papel-tarjeta__abajo"><span class="papel-tarjeta__banco">${_esc(banco)}</span>`
+    + `<span class="papel-tarjeta__abajo"><span class="papel-tarjeta__banco">${_esc(banco)}</span> `
     + `<span class="papel-tarjeta__cupo">Cupo ${cupo ? `<strong>${_esc(cupo)}</strong>` : _PUNTOS}</span></span>`
     + '</span>';
 }

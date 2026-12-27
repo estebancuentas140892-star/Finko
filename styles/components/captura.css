@@ -4392,7 +4392,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 }
 
 /* Las fichas sobre el teclado: "La cuota $410.000", "Toda la deuda". */
-.papel-teclado .papel-fichas { display: flex; flex-wrap: wrap; gap: 8px; }
+.papel-teclado .papel-fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 8px; }
 .papel-teclado .papel-fichas .atajo-monto {
   min-height: 48px;
   padding: 8px 12px;

@@ -369,7 +369,7 @@ function _elegirDia(dia) {
   const c = deudaPorId(_id);
   // Sin cuota no hay nada que venza: un día sin cuota pide primero cuánto se paga.
   if (!dia) { _cambiar({ cuotaMensual: 0, cuotasRestantes: null }); return; }
-  _cambiar({ diaPago: dia, frecuencia: 'Mensual', fechaInicio: null });
+  _cambiar({ diaPago: dia, frecuencia: 'Mensual', ...(esTarjeta(c) ? {} : { fechaInicio: null }) });
   if (!(Number(c.cuotaMensual) > 0)) _abrirHoja('cuota', _el('deuda-hoja-cuerpo').querySelector('[data-hoja="cuota"]'));
 }
 

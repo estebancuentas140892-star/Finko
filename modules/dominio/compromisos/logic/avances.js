@@ -14,6 +14,7 @@
 
 import { tasaEADe, TASA_IMPOSIBLE } from './modelo.js';
 import { f } from '../../../infra/utils.js';
+import { empiezaADeber } from '../../../infra/interes-deuda.js';
 import { diasHastaFecha } from '../../../infra/bolsas.js';
 
 /** Las cuotas que se ofrecen (D1): las del consumo (MC.16d) más 36. */
@@ -251,6 +252,7 @@ export function aplicarAvance(tarjeta, cuentas, avance) {
     tarjeta: {
       saldoTotal:   (Number(tarjeta.saldoTotal) || 0) + d.deuda,
       cuotaMensual: (Number(tarjeta.cuotaMensual) || 0) + d.cuota,
+      ...empiezaADeber(tarjeta, avance.fecha),
       avances:      [...(Array.isArray(tarjeta.avances) ? tarjeta.avances : []), avance],
     },
     cuenta: { id: cuenta.id, saldo: (Number(cuenta.saldo) || 0) + d.cuenta },

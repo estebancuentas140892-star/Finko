@@ -444,6 +444,13 @@ describe('deudasSaldadas()', () => {
     expect(deudasSaldadas(compromisos)).toBe(2);
   });
 
+  test('una tarjeta que nació en $0 solo cuenta si se le hizo un pago (ADR 340)', () => {
+    const compromisos = [{ id: 'tc', tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', cupoTotal: 3000000, saldoTotal: 0 }];
+    expect(deudasSaldadas(compromisos)).toBe(0);
+    expect(deudasSaldadas(compromisos, [{ compromisoId: 'tc', consumoTC: true }])).toBe(0);
+    expect(deudasSaldadas(compromisos, [{ compromisoId: 'tc', monto: 50000 }])).toBe(1);
+  });
+
   test('ignora compromisos que no son deuda (fijo)', () => {
     const compromisos = [{ tipo: 'fijo', saldoTotal: 0 }];
     expect(deudasSaldadas(compromisos)).toBe(0);
