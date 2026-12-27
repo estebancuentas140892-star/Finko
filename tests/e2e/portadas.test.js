@@ -21,7 +21,7 @@ for (const width of [320, 393]) {
   });
 }
 
-test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 320)', async ({ page }) => {
+test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 321)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
   await sembrar(page, estadoBase());
   for (const hash of ['gast', 'fijos', 'tesoreria', 'agenda', 'movimientos']) {

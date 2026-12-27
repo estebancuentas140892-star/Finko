@@ -69,7 +69,7 @@
 ## Ubicarse en el teléfono: Más, la lupa y el color de cada parte
 
 - **Objetivo**          : que cualquiera encuentre cada parte tocando o escribiendo ([ADR 272](../DECISIONS/272-un-color-para-cada-parte.md) y [273](../DECISIONS/273-ubicarse-mas-y-buscar.md)).
-- **Estado actual**     : Más es la sección `#mas`, solo bajo 1024px. Las secciones por dentro conservan sus colores de dominio hasta su rediseño.
+- **Estado actual**     : Más es la sección `#mas`, solo bajo 1024px, con el dibujo propio de cada parte ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)). Las secciones por dentro conservan sus colores de dominio hasta su rediseño.
 - **Verificado contra** : SW v1043 (2026-12-22).
 
 | Pieza | Archivo | Ancla |

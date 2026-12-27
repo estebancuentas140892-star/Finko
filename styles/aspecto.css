@@ -1,6 +1,6 @@
 /* ============================================================
    FINKO - EL ASPECTO DEL TELÉFONO (ADR 285 y 301)
-   Cada sección abre con una portada (ADR 320): un degradado del color
+   Cada sección abre con una portada (ADR 321): un degradado del color
    de su parte, con el nombre y la cifra en grande a la izquierda, que
    termina en curva. Debajo, tarjetas blancas de sombra suave. Las
    puntas van solo entre dos fichas juntas; los botones son redondos.
@@ -363,7 +363,7 @@
   body:not(.kid) .fijo-casilla,
   body:not(.kid) .buscar__borrar,
   body:not(.kid) .ini-hoja__cerrar.modal__close { border-radius: 999px; }
-  /* Los de arriba, de plata y sin círculo, como los íconos de la barra (ADR 320). */
+  /* Los de arriba, de plata y sin círculo, como los íconos de la barra (ADR 321). */
   body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab, .section__header.portada, #sec-mas > .section__header) > button {
     border-radius: 999px;
     background: none;
@@ -695,7 +695,7 @@
   .dia-cabeza .lim-barra i { background: var(--raya); }
   .dia-cabeza .lim-barra .lim-barra__mas { background: var(--fk-portada-tinta); }
 
-  /* ── LAS DEMÁS SECCIONES (ADR 320) ────────────────────────────
+  /* ── LAS DEMÁS SECCIONES (ADR 321) ────────────────────────────
      Su portada es el nombre y, si lo primero es una cifra, también ella. */
   body:not(.kid) #sec-mas > .section__header { position: relative; z-index: 1; }
   /* Cada encabezado encierra su portada, no la sección: con la sección encerrada,

@@ -14,12 +14,20 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(aspecto): ASP.8, la parte de arriba de cada sección, como la de Inicio · 2026-12-26
 
-SW v1095. [ADR 320](DECISIONS/320-la-parte-de-arriba-como-inicio.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md). Solo el teléfono.
+SW v1096. [ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md). Solo el teléfono.
 
 - Salen la figura blanca translúcida de las portadas y los aros de las tarjetas verdes.
 - Las quince ventanas abren igual: su color liso, la curva de la barra y todo a la izquierda. El dorado es más claro que el de Inicio porque aquel no se lee sobre naranja ni amarillo.
 - En Mis cuentas y Calendario la cifra pasa a la portada. El encabezado va sin su animación de entrada: con ella tapaba la cifra.
 - Las pestañas de Ahorro ya no se deslizan con la letra grande: quedan dos y dos, como las de Gastos.
+
+### style(aspecto): ICO.3, los dibujos del usuario tal como los hizo · 2026-12-26
+
+SW v1095. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3, ficha [sistema-visual](contexto/sistema-visual.md).
+
+- La barra lleva sus dibujos completos en Gastos y Ahorro, no la versión sencilla de ayer, y estrena el suyo en Inicio.
+- Más lleva sus seis dibujos ([ADR 320](DECISIONS/320-los-dibujos-propios-en-mas.md)): plateados en oscuro y del color de cada parte en claro. Se van las figuras que cambiaban con los datos.
+- Cuidado personal estrena su dibujo. Faltan cinco categorías y el de Más.
 
 ### feat(categorias): ICO.2, los íconos propios, y Moto aparte de Carro · 2026-12-26
 

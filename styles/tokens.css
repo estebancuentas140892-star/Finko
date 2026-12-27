@@ -218,6 +218,8 @@
   --fk-metal-luz:    26%;
   --fk-metal-franja: 14%;
   --fk-metal-sombra: 16%;
+  /* Los de Más van plateados en oscuro (ADR 320); en claro, sin plata, del color de su parte. */
+  --fk-metal-plata:  #d3d9d6;
 
   /* Relieve de la identidad (ADR 127 D3 y D4): el filo de luz de lo que
      tiene color propio (primario, "Registrar"), el hundido al presionar y

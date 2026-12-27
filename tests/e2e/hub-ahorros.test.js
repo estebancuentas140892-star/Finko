@@ -185,7 +185,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     // La barra inferior sigue diciendo el bloque mientras la de lentes dice el lugar.
     await expect(page.locator('.nav-item--mobile-only[data-section="ahorro"]')).toHaveClass(/active/);
 
-    // ADR 320 D4: a 390 caben las cuatro en una fila; a 320 con la letra
+    // ADR 321 D4: a 390 caben las cuatro en una fila; a 320 con la letra
     // grande quedan dos y dos, sin deslizar.
     const fila = async (sel) => page.locator(sel).evaluate((el) => {
       const tops = new Set([...el.querySelectorAll('.bloque-tabs__tab')].map(t => Math.round(t.getBoundingClientRect().top)));

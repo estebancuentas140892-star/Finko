@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8951/8951 (2026-12-26, SW v1095) |
-| Tests E2E | 1.357 (SW v1095). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8952/8952 (2026-12-26, SW v1096) |
+| Tests E2E | 1.357 (SW v1096). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,19 +30,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La parte de arriba de cada sección, como Inicio - 2026-12-26**
-Sin la figura blanca, con su color y todo a la izquierda ([ADR 320](DECISIONS/320-la-parte-de-arriba-como-inicio.md)). SW v1095.
+Sin la figura blanca, con su color y todo a la izquierda ([ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)). SW v1096.
+
+**Los dibujos del usuario tal como los hizo - 2026-12-26**
+En la barra, Inicio, Gastos y Ahorro; en las categorías, Cuidado personal; y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
 
 **Los íconos propios, y Moto aparte de Carro - 2026-12-26**
-Cada categoría con su dibujo y su color; faltan seis dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
+Cada categoría con su dibujo y su color; faltan cinco dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
 
 **La barra con los íconos llenos - 2026-12-26**
 Plateados, y dorado con luz el de la ventana abierta ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md)). SW v1093.
 
 **Día a día en dos cuadros - 2026-12-26**
 "Historial" abre primero y "En qué se va" queda a un toque ([ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md)). SW v1092.
-
-**Dos frases del consejo de guardar - 2026-12-26**
-Ya no parece que Finko mueve el dinero. SW v1091.
 
 ---
 

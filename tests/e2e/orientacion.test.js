@@ -730,7 +730,7 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
             final: r.scrollLeft + r.clientWidth >= r.scrollWidth - 1,
           };
         });
-        // ADR 276 y 320: no se desliza para encontrar una pestaña.
+        // ADR 276 y 321: no se desliza para encontrar una pestaña.
         expect(m.desplaza, hash).toBe(false);
         expect(m.filas, hash).toBeLessThanOrEqual(2);
         expect(m.activaDentro, hash).toBe(true);

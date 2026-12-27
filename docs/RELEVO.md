@@ -52,12 +52,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- [Arriba como Inicio](DECISIONS/320-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
+- [Arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
-- **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318) y las categorías (ADR 319).
-- **Se espera:** los seis dibujos que faltan y los cuatro finales de la barra. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
+- **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319) y Más (320).
+- **Se espera:** los cinco dibujos que faltan y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.

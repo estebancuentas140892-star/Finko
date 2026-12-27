@@ -2,7 +2,7 @@
 
 **Estado:** Aceptada y en la app (2026-12-26, SW v1093). El usuario la escogió entre dos imágenes.
 **Fecha:** 2026-12-26
-**Autores:** Linay (los dibujos y la elección). Claude Opus 5.6 (simplificación e implementación).
+**Autores:** Linay (los dibujos y la elección). Claude Opus 5.6 (implementación).
 **Relación:** **cambia** del [307](307-la-barra-con-la-moneda-dorada.md) los dibujos del D2 y cómo se ilumina la ventana abierta del D3. **Conserva** lo demás: la forma, el verde, el metal, la marca que se desliza y la moneda. El computador y el perfil niño no cambian.
 
 ---
@@ -22,22 +22,25 @@ Las líneas de cada dibujo son huecos de verdad: por ellos se ve la barra, no un
 
 La luz cae de la marca hasta el ícono y lo rodea. Llega al 24 % arriba y al 12 % alrededor, y nunca pasa del ancho de su puesto: en 320 px no se corta. El dorado conserva 3 a 1 sobre su parte iluminada.
 
-### D3. Son una versión sencilla de los dibujos del usuario
+### D3. Son los dibujos del usuario, tal como los hizo (cambió el 2026-12-26, SW v1095)
 
-A 32 px los detalles finos se cierran. Quedan así hasta que lleguen los finales: se reemplazan los cuatro `barra-*.svg` y se corre `scripts/sync-sprite.py`.
+- Gastos, Ahorro e Inicio salen calcados de sus archivos, con todos sus detalles. Inicio pasa de la casa a su libreta de apuntes con una alerta.
+- Primero se publicó una versión sencilla del recibo y del frasco, porque a 32 px los detalles finos se cierran. El usuario la notó enseguida: le habían cambiado su dibujo.
+- **Regla:** un dibujo suyo no se simplifica ni se rehace. Si algo no se lee en pequeño, se le dice y lo ajusta él.
+- Falta el de Más: siguen los tres puntos.
 
 ## Alternativas descartadas
 
 | Alternativa | Por qué no |
 |---|---|
 | En línea, y lleno solo el abierto | Era la recomendada: el abierto resalta más. El usuario prefirió los cuatro llenos, para que sus dibujos se vean siempre igual |
-| Los dibujos originales, sin simplificar | Las líneas quedaban más delgadas que las demás y los detalles se perdían |
+| Una versión sencilla de los dibujos | Se publicó un día. El usuario quiere los suyos (D3) |
 | Una luz más fuerte, como en la imagen | El 307 ya la había descartado porque molestaba. Es más clara que la de antes (10 %) y más suave que la imagen (30 %) |
 
 ## Consecuencias
 
 - `styles/aspecto.css`, sección 4: los íconos de la barra se pintan con `fill`, no con `stroke`. Los demás íconos plateados de la app siguen en línea.
-- El recibo pesa 3,4 KB en `index.html`, más que la guía de 1 KB: el signo y las barras son huecos.
+- Los tres pesan entre 5 y 11 KB en `index.html`, más que la guía de 1 KB: es lo que ocupa conservar cada detalle.
 
 ## Verificación
 

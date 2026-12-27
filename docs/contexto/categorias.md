@@ -41,6 +41,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-26 ICO.3 ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3): Cuidado personal estrena el dibujo del usuario; los suyos no se simplifican.
 - 2026-12-26 ICO.2 ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)): íconos propios `p-*` y un tono por categoría; Moto y Carro reemplazan a "Carro o moto", que queda para lo ya anotado; migración v62.
 - 2026-12-21 CAT.5 ([ADR 259](../DECISIONS/259-las-categorias-que-finko-reconoce.md)): Tecnología y 9 subcategorías en Gastos; 4 fijos (Donaciones no esencial); Negocio y Jefe o empresa en Deudas; Natillera pasa de Deudas a Metas; migración v61.
 - 2026-11-18 GAS.6 y MK.3a ([ADR 173](../DECISIONS/173-videojuegos-en-entretenimiento.md) y [172](../DECISIONS/172-las-marcas-que-faltaban.md)): Entretenimiento > Videojuegos (gusto); tags `movil`, `software` e `inversion` en `MARCAS`, con los operadores móviles, Microsoft 365, McAfee, Roblox, ViX, trii y Wenia.

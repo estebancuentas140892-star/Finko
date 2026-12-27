@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.8 (2026-12-26, SW v1095).
+- **Verificado contra**: ASP.8 (2026-12-26, SW v1096).
 
 **Dónde vive**
 
@@ -21,7 +21,7 @@
 | Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
 | La forma de cada ícono y cada logo de una lista | `--fk-forma-icono` y `--forma-logo`, según cuántos hay | misma sección; un logo solo, sin lista, lleva las cuatro esquinas iguales |
 | El color de un logo | `fondo` en `BANCOS_CO` y `fondoDeMarca()` (`infra/marcas.js`) | el archivo del banco no trae fondo ([304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md) D5) |
-| La portada de Inicio | `--fk-barra-1` a `-3`, los de la barra | el verde de la barra; la curva y la línea son las de todas ([320](../DECISIONS/320-la-parte-de-arriba-como-inicio.md), [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
+| La portada de Inicio | `--fk-barra-1` a `-3`, los de la barra | el verde de la barra; la curva y la línea son las de todas ([321](../DECISIONS/321-la-parte-de-arriba-como-inicio.md), [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
 | La forma de cada casilla de marcar | clases `casillas` (la lista), `casilla` y `casilla--derecha` | misma sección; solo cuenta quien trae casilla. Sin lista, sale la forma de una sola |
 | El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador |
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
@@ -53,7 +53,7 @@
 
 **Cambios realizados**
 
-- 2026-12-26 ASP.8 (ADR 320): todas las portadas como Inicio, sin la figura blanca.
+- 2026-12-26 ASP.8 (ADR 321): todas las portadas como Inicio, sin la figura blanca.
 - 2026-12-25 PERF.20 (ADR 313): un toque ya no recalcula la página entera; el diseño sencillo, en equipos con poca memoria.
 - 2026-12-25 ASP.7 (ADR 308): la parte de arriba de Inicio, con el verde y el metal de la barra.
 - 2026-12-25 ASP.6 (ADR 307): íconos de metal, una moneda para Registrar y la marca que se desliza a la ventana abierta.

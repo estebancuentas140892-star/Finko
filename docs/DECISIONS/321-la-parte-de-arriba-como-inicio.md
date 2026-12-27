@@ -1,6 +1,6 @@
-# ADR 320 - La parte de arriba de cada sección, como la de Inicio
+# ADR 321 - La parte de arriba de cada sección, como la de Inicio
 
-**Estado:** Aceptada y aplicada (2026-12-26, SW v1095).
+**Estado:** Aceptada y aplicada (2026-12-26, SW v1096).
 **Fecha:** 2026-12-26
 **Autores:** el usuario (lo pidió) y Claude Opus 5.6 (lo programó).
 **Relación:** solo en el teléfono, **cambia** la portada del [285](285-el-aspecto-del-telefono.md) (la hoja que sube, las hojas del logo y la cifra centrada) y lleva a todas las secciones la forma del [308](308-el-total-y-lo-que-puedes-gastar.md), D4. **Conserva** un color para cada parte ([272](272-un-color-para-cada-parte.md)) y las pestañas de Gastos. El computador y el niño no cambian.
