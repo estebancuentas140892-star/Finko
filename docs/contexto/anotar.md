@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: ADR 347 (2026-12-27, SW v1140).
+- **Verificado contra**: ADR 347 (2026-12-27, SW v1141).
 
 **Dónde vive**
 

@@ -14,11 +14,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): VOZ.3, la factura de papel térmico · 2026-12-27
 
-SW v1140. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
+SW v1141. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
 
 - Todo va en la factura: `htmlRenglones()` pinta también lo que falta, y salen `htmlPorLlenar()` y `htmlLoQueFalta()`.
 - "¿Qué es?" pasa a Corregir, en seis cuadros. "Puedes decir" muestra dónde queda cada frase.
 - Tokens `--fk-tiquete-*`; DM Mono se carga solo para la factura.
+
+### style(inicio): ASP.18, la inversión dice cuánto recibes y los botones van en metal · 2026-12-27
+
+SW v1140. [ADR 354](DECISIONS/354-la-inversion-dice-cuanto-recibes.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `.res-boton` ya no lee `--tono` ni `--sello`: el que deja como está es de plata y el de en medio lleva `data-metal="acero"`.
+- `cuidadosDeHoy` da `monto` y `cerca` para una inversión. El calendario conserva su texto.
+
+### style(aspecto): ASP.17, la barra con relieve y los botones de arriba parejos · 2026-12-27
+
+SW v1139. [ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- El reparto parejo es solo CSS (`--parte-ancho`): `shell.js` ya no escribe `data-filas`.
+- La tecla de Registrar sale unos 5 px por encima de la barra; la prueba que lo prohibía ahora pide que salga menos de 8.
 
 ### style(primer-uso): TIN.13, la pantalla del nombre en piezas que encajan · 2026-12-27
 

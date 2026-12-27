@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.16 (2026-12-27, SW v1137).
+- **Verificado contra**: ASP.18 (2026-12-27, SW v1140).
 
 **Dónde vive**
 
@@ -56,6 +56,8 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.18 (ADR 354): "Tu CDT" dice cuánto recibes, y los botones de Inicio van en metal.
+- 2026-12-27 ASP.17 (ADR 352): Registrar es una tecla, los íconos de abajo con grosor y los botones de arriba del mismo ancho.
 - 2026-12-27 ASP.16 (ADR 350): piezas de color sin línea, un metal para cada cosa que hace un botón y "Este pago usa tu fondo" en piezas.
 - 2026-12-27 ASP.15 (ADR 349): el aviso de un pago en piezas que encajan; en claro, el borde y la sombra de los logos son de su propio color.
 - 2026-12-27 ASP.14 (ADR 344): botones dorados, ventanas con filo, logo sin cuadro y globo de Tino.
