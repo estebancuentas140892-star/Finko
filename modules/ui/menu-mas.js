@@ -2,7 +2,7 @@
  * menu-mas.js - la pantalla "Más" del teléfono (Ubicarse, ADR 273).
  *
  * Tres grupos con nombre: "Tu dinero", "Tus fechas y tu resumen" y "Tú y
- * Finko". Cada parte lleva su color y su figura, y una línea que depende del
+ * Finko". Cada parte lleva su color y su dibujo, y una línea que depende del
  * nivel: a Principiante le dice para qué sirve; a Intermedio, qué hay hoy; a
  * Avanzado, la cifra. Es una sección más (`#mas`), no una hoja: el botón atrás
  * vuelve a ella y la barra de abajo sigue a la vista.
@@ -13,7 +13,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { f, esc, hoy, formateadorFecha, juntasSegun } from '../infra/utils.js';
-import { icon } from '../infra/icons.js';
+import { icon, iconoCategoria } from '../infra/icons.js';
 import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual, datosNivel } from '../infra/nivel.js';
@@ -162,28 +162,20 @@ export function lineasMas(state = S, hoyISO = hoy()) {
     tesoreria, movimientos, personales, agenda, vencidos, analisis,
     copia: lineaCopia(state.config?.ultimoRespaldoISO, hoyISO),
     config: `Nivel ${datosNivel(nivel).nombre}, avisos, familia y datos`,
-    // Las figuras se llenan cuando ya hay algo que contar.
-    conGastos: mesActual.cuantos > 0,
-    conPagos: semana.length > 0 ? semana[0].dias : null,
   };
 }
 
-// ── LAS FIGURAS ──────────────────────────────────────────────────
+// ── LAS PARTES ───────────────────────────────────────────────────
 
-const _FIGURA = {
-  movimientos: ({ conGastos }) => `<span class="mas-fig mas-fig--renglones">${'<i></i>'.repeat(conGastos ? 3 : 1)}</span>`,
-  personales: () => '<svg class="mas-fig" width="72" height="36" viewBox="0 0 92 46" fill="none"><path d="M0 18C0 8 8 0 18 0h14a4 4 0 0 1 4 4v24c0 10-8 18-18 18H4a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M88 23H50M61 11L49 23l12 12" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  // Los siete días que vienen: se llena el del próximo pago.
-  agenda: ({ conPagos }) => `<span class="mas-fig mas-fig--dias">${Array.from({ length: 7 }, (_, i) => `<i${conPagos === i || (i === 6 && conPagos === 7) ? ' class="es-dia"' : ''}></i>`).join('')}</span>`,
-  analisis: ({ conGastos }) => `<span class="mas-fig mas-fig--barras">${'<i></i>'.repeat(conGastos ? 5 : 1)}</span>`,
-};
+/** El dibujo propio de cada parte (ADR 320). */
+const _dibujo = id => iconoCategoria(`p-parte-${id}`, 'icon mas-dibujo');
 
 function _htmlParte(id, linea, d) {
   const aviso = id === 'agenda' && d.vencidos > 0
     ? `<span class="mas-vencido">${icon('alert')}${_plural(d.vencidos, 'vencido', 'vencidos')}</span>` : '';
   return `
         <a class="mas-parte" data-parte="${id}" href="#${id}">
-          <span class="mas-parte__figura" aria-hidden="true">${_FIGURA[id](d)}</span>
+          <span class="mas-parte__figura" aria-hidden="true">${_dibujo(id)}</span>
           <span class="mas-parte__textos"><span class="mas-parte__nombre">${parte(id).nombre}</span><span class="mas-parte__linea">${esc(linea)}</span>${aviso}</span>
         </a>`;
 }
@@ -197,12 +189,12 @@ function _htmlCuentas(t) {
   if (t.vacia) {
     return `
       <a class="mas-parte mas-cuentas" data-parte="tesoreria" href="#tesoreria">
-        <span class="mas-parte__nombre">Mis cuentas</span><span class="mas-cuentas__vacia">${t.vacia}</span>
+        <span class="mas-cuentas__cabeza">${_dibujo('tesoreria')}<span class="mas-parte__nombre">Mis cuentas</span></span><span class="mas-cuentas__vacia">${t.vacia}</span>
       </a>`;
   }
   return `
       <a class="mas-parte mas-cuentas" data-parte="tesoreria" href="#tesoreria">
-        <span class="mas-cuentas__cabeza"><span class="mas-parte__nombre">Mis cuentas</span><span class="mas-cuentas__cuales">${esc(t.cuales)}</span></span>
+        <span class="mas-cuentas__cabeza">${_dibujo('tesoreria')}<span class="mas-cuentas__rotulo"><span class="mas-parte__nombre">Mis cuentas</span><span class="mas-cuentas__cuales">${esc(t.cuales)}</span></span></span>
         <span class="mas-cuentas__total" data-cabe="tarjeta">${t.total}</span>
         ${t.barra.length ? `<span class="mas-cuentas__barra" aria-hidden="true">${t.barra.map(p => `<i style="flex-grow:${p}"></i>`).join('')}</span>` : ''}
         ${t.reparto ? `<span class="mas-parte__linea">${esc(t.reparto)}</span>` : ''}
@@ -229,7 +221,7 @@ export function htmlMas(d, aviso = null) {
         ${icon('chevron-right', 'icon mas-renglon__ir')}
       </button>
       <a class="mas-renglon" data-parte="config" href="#config">
-        ${icon('ajustes', 'icon mas-renglon__icono')}
+        ${_dibujo('config')}
         <span class="mas-parte__textos"><span class="mas-renglon__nombre">Ajustes</span><span class="mas-parte__linea"><span>${esc(d.config)}</span></span></span>
         ${icon('chevron-right', 'icon mas-renglon__ir')}
       </a>

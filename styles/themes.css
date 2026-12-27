@@ -255,6 +255,7 @@ body.light-theme {
   --fk-cat-otros:           #5b5f5b;
   --fk-metal-franja: 12%;
   --fk-metal-sombra: 30%;
+  --fk-metal-plata: initial;
 
   /* ── BOTÓN PRIMARIO ──────────────────────────────────────── */
   --fk-btn-primary-bg:    #184e40;   /* el bosque del isotipo: blanco a 9,5:1 */

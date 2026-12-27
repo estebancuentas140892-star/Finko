@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ICO.3, los dibujos del usuario tal como los hizo · 2026-12-26
+
+SW v1095. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3, ficha [sistema-visual](contexto/sistema-visual.md).
+
+- La barra lleva sus dibujos completos en Gastos y Ahorro, no la versión sencilla de ayer, y estrena el suyo en Inicio.
+- Más lleva sus seis dibujos ([ADR 320](DECISIONS/320-los-dibujos-propios-en-mas.md)): plateados en oscuro y del color de cada parte en claro. Se van las figuras que cambiaban con los datos.
+- Cuidado personal estrena su dibujo. Faltan cinco categorías y el de Más.
+
 ### feat(categorias): ICO.2, los íconos propios, y Moto aparte de Carro · 2026-12-26
 
 SW v1094, esquema v62. [ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), ficha [categorias](contexto/categorias.md).

@@ -75,7 +75,7 @@ assets/svg/
 | Carpeta | Prefijo | Ejemplo | El color lo pone |
 |---|---|---|---|
 | `iconos/secciones`, `iconos/simbolos`, `iconos/utilitarios` | `i-` | `home.svg` → `i-home` | CSS (`.icon`: trazo `currentColor`, grosor 2.35) |
-| `iconos/propios` | `p-` | `moto.svg` → `p-moto` | El propio archivo: metal del tono `--fk-cat-<tono>` (ADR 319). Lienzo lleno hasta el borde y esquinas rectas |
+| `iconos/propios` | `p-` | `moto.svg` → `p-moto` | El propio archivo: metal del tono `--fk-cat-<tono>` (ADR 319); los `parte-*` de Más, plateados o del color de su parte (ADR 320). Lienzo lleno hasta el borde y esquinas rectas |
 | `iconos/categorias` | `c-` | `mercado.svg` → `c-mercado` | CSS (teja de dominio, `tejaCategoria`) |
 | `logos/**` (cualquier subcarpeta) | `b-` | `bancos/nequi.svg` → `b-nequi` | Catálogo (`color` + `texto` de `MARCAS` / `BANCOS_CO`) |
 | `decoracion/` | `d-` | `blob.svg` → `d-blob` | CSS (`.decor`, `currentColor` hereda `--fk-section-color` del hero anfitrión) |

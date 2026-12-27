@@ -56,8 +56,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
-- **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318) y las categorías (ADR 319).
-- **Se espera:** los seis dibujos que faltan y los cuatro finales de la barra. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
+- **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319) y Más (320).
+- **Se espera:** los cinco dibujos que faltan y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. Lo que siga va en un PR nuevo.
