@@ -51,10 +51,27 @@ export function ultimoDiaAnotado(state, hoyISO) {
 const _diasEntre = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 
 /**
+ * Desde qué día falta ponerse al día. Un regreso sin terminar conserva el suyo
+ * (`config.regresoDesde`) aunque después se anote algo: un gasto suelto no dice
+ * cuánto hay en las cuentas. Terminado, cuenta también el día en que se terminó.
+ * Quien viene de antes no trae `regresoDesde`: no se sabe si terminó.
+ * @param {object} state
+ * @param {string} hoyISO
+ * @returns {string|null} 'YYYY-MM-DD'.
+ */
+export function regresoDesde(state, hoyISO) {
+  const abierto = fechaLocalISO(state?.config?.regresoDesde);
+  if (abierto) return abierto;
+  const ultimo = ultimoDiaAnotado(state, hoyISO);
+  const alDia = state?.config?.regresoDesde === null ? fechaLocalISO(state.config.regresoVisto) : null;
+  return ultimo && alDia && alDia > ultimo ? alDia : ultimo;
+}
+
+/**
  * ¿Toca el saludo? `corto` tras `DIAS_REGRESO` días sin anotar, `largo` tras
  * `DIAS_REGRESO_LARGO`. Hace falta una cuenta activa y algún gasto o ingreso:
- * quien apenas empieza tiene su guía. "Ahora no" y terminar guardan el día
- * en `config.regresoVisto`, y la cuenta vuelve a empezar desde ahí.
+ * quien apenas empieza tiene su guía. Sale una vez al día (`config.regresoVisto`)
+ * hasta que se termina "Ponte al día" (ADR 341).
  *
  * @param {object} state
  * @param {string} hoyISO
@@ -63,11 +80,10 @@ const _diasEntre = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.par
 export function regresoPendiente(state, hoyISO) {
   if (!(state?.cuentas ?? []).some(c => c.activa !== false)) return null;
   if (!(state.gastos ?? []).length && !(state.ingresosPuntuales ?? []).length) return null;
-  const ultimo = ultimoDiaAnotado(state, hoyISO);
-  if (!ultimo) return null;
+  const desde = regresoDesde(state, hoyISO);
   const visto = fechaLocalISO(state.config?.regresoVisto);
-  if (visto && _diasEntre(visto, hoyISO) < DIAS_REGRESO) return null;
-  const dias = _diasEntre(ultimo, hoyISO);
+  if (!desde || (visto && visto >= hoyISO)) return null;
+  const dias = _diasEntre(desde, hoyISO);
   if (dias >= DIAS_REGRESO_LARGO) return 'largo';
   return dias >= DIAS_REGRESO ? 'corto' : null;
 }
@@ -76,7 +92,7 @@ export function regresoPendiente(state, hoyISO) {
 const _DIAS_CERCA = 7;
 
 /**
- * Los días de cobro que pasaron desde la última vez que la persona anotó algo
+ * Los días de cobro que pasaron desde que la persona dejó de estar al día
  * y que no tienen su ingreso (ADR 295 D4). Solo los ingresos fijos con día, y
  * solo tras una ausencia corta: después de un mes se empieza desde hoy.
  * @param {object} state
@@ -85,7 +101,7 @@ const _DIAS_CERCA = 7;
  *   Del más viejo al más nuevo. `id` junta el ingreso y su fecha.
  */
 export function cobrosSinAnotar(state, hoyISO) {
-  const desde = ultimoDiaAnotado(state, hoyISO);
+  const desde = regresoDesde(state, hoyISO);
   if (!desde || _diasEntre(desde, hoyISO) >= DIAS_REGRESO_LARGO) return [];
   const out = [];
   for (const i of state.ingresos ?? []) {

@@ -1,6 +1,6 @@
 # Ficha de contexto: Regreso (volver después de varios días)
 
-> Revisado: 2026-12-27 (ADR 337).
+> Revisado: 2026-12-27 (ADR 341).
 
 > La ventana "Qué bueno verte" y la hoja "Ponte al día". Reglas de uso en [`README.md`](README.md).
 
@@ -12,7 +12,7 @@
 
 | Pieza | Archivo | Ancla |
 |---|---|---|
-| Cuándo sale | `modules/infra/regreso.js` | `regresoPendiente()`, `DIAS_REGRESO`, `DIAS_REGRESO_LARGO` |
+| Cuándo sale | `modules/infra/regreso.js` | `regresoPendiente()`, `regresoDesde()`, `DIAS_REGRESO`, `DIAS_REGRESO_LARGO` |
 | De qué cuenta sale cada pago y qué ajuste queda | `modules/infra/regreso.js` | `planDelRegreso()`, `fraseDelRegreso()` |
 | El sueldo que debió llegar | `modules/infra/regreso.js` | `cobrosSinAnotar()` |
 | La ventana, y cuándo se abre | `modules/ui/regreso.js`, `bootstrap.js` (`_gatesTrasCandado()`) | `htmlVerte()`, `saludarAlVolver()` |
@@ -21,7 +21,7 @@
 | Estilos | `styles/identidad.css` | bloque "REG.1 (ADR 268)" |
 | Pruebas | `tests/unit/regreso.test.js`, `tests/e2e/regreso.test.js` | |
 
-**Dependencias**: `pagosPendientesDelMes()` (mismo conjunto que Atención hoy), `gastoDePagoCompromiso()`, `ajustesSaldo` y `S.config.regresoVisto`. "Cuéntaselo a Finko" y el extracto se invocan por nombre (`gasto-elegir-forma`, `escanear-abrir`).
+**Dependencias**: `pagosPendientesDelMes()` (mismo conjunto que Atención hoy), `gastoDePagoCompromiso()`, `ajustesSaldo` y `S.config.regresoVisto` con `regresoDesde` (ADR 341). "Cuéntaselo a Finko" y el extracto se invocan por nombre (`gasto-elegir-forma`, `escanear-abrir`).
 
 **Riesgos**
 
@@ -34,4 +34,4 @@
 
 **Cambios pendientes**: ninguno.
 
-**Cambios realizados**: 2026-12-27 REG.2 ([ADR 337](../DECISIONS/337-que-bueno-verte-en-una-ventana.md)): el saludo pasa a una ventana. 2026-12-22 REG.1. 2026-12-23 [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D4 y D5: cada pago en su día, la pregunta del sueldo, y la tarjeta sale aunque haya un solo gasto.
+**Cambios realizados**: 2026-12-27 REG.3 ([ADR 341](../DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md)): vuelve cada día hasta "Listo". 2026-12-27 REG.2 ([ADR 337](../DECISIONS/337-que-bueno-verte-en-una-ventana.md)): el saludo pasa a una ventana. 2026-12-22 REG.1. 2026-12-23 [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D4 y D5: cada pago en su día, la pregunta del sueldo, y la tarjeta sale aunque haya un solo gasto.

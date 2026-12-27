@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): REG.3, "Qué bueno verte" vuelve hasta ponerse al día · 2026-12-27
+
+SW v1126. [ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md), ficha [regreso](contexto/regreso.md).
+
+- `config.regresoDesde` guarda desde cuándo falta ponerse al día; `null` es terminado y ausente es alguien de antes, que la vuelve a ver.
+
 ### feat(compromisos): TAR.1, la tarjeta de crédito empieza en $0 · 2026-12-27
 
 SW v1125. [ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md), ficha [deudas](contexto/deudas.md).
