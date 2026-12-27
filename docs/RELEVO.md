@@ -51,6 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
+### Fijos y Deudas vacíos, en cuadros (cuenta de Linay)
+- **Rama:** `claude/para-empezar-1798380311`. Solo esa pantalla. ADR 329.
+
 ### Por probar (cuenta de Linay)
 - [La factura](DECISIONS/326-la-factura-se-va-llenando.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [la barra y Día a día](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md).
 
