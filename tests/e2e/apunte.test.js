@@ -248,8 +248,11 @@ test.describe('hablar', () => {
     await lasFormas(page);
     await page.click('[data-action="apunte-hablar"]');
     await expect(page.locator('.apu-ejemplos li')).toHaveCount(5);
-    await page.click('[data-action="apunte-escribir"]');
-    await expect(page.locator('#mano-monto')).toBeFocused();
+    // Solo para hablar: sin el valor ni otras formas; la flecha vuelve a ellas.
+    await expect(page.locator('#mano-monto')).toHaveCount(0);
+    await expect(page.locator('#mano-pie button')).toHaveText(['Empezar a hablar']);
+    await page.getByRole('button', { name: 'Volver' }).click();
+    await expect(page.locator('[data-action="apunte-hablar"]')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
     await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Préstamo');
     await expect(page.locator('#mano-monto')).toHaveValue('50.000');
@@ -278,6 +281,32 @@ test.describe('hablar', () => {
     });
   }
 
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`en ${nivel}, lo que oyó mal se corrige y la factura se llena otra vez (ADR 338 D8)`, async ({ page }) => {
+      await abrir(page, { config: { ...estadoBase().config, nivel } });
+      await decir(page, 'almuerzo 80 mil con Nequi');
+      await expect(page.locator('#mano-monto')).toHaveValue('80.000');
+      await page.click('.apu-dicho');
+      await expect(page.locator('#mano-casilla')).toHaveValue('almuerzo 80 mil con Nequi');
+      await page.fill('#mano-casilla', 'almuerzo 18 mil con Bancolombia');
+      await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      await expect(page.locator('.apu-dicho')).toContainText('almuerzo 18 mil con Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
+    });
+  }
+
+  test('lo que no entendió se corrige sin decirlo otra vez', async ({ page }) => {
+    await abrir(page);
+    await decir(page, 'pues eso que te decía ayer de la cosa');
+    await page.click('.apu-dicho');
+    await page.fill('#mano-casilla', 'taxi 12 mil');
+    await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
+    await expect(page.locator('#mano-monto')).toHaveValue('12.000');
+    await expect(page.locator('#mano-cuerpo')).not.toContainText('Finko no entendió');
+  });
+
   test('terminar sin decir nada deja empezar otra vez', async ({ page }) => {
     await abrir(page);
     await lasFormas(page);
@@ -292,7 +321,7 @@ test.describe('hablar', () => {
     await abrir(page);
     await decir(page, 'pues eso que te decía ayer de la cosa');
     await expect(page.locator('#mano-cuerpo')).toContainText('Finko no entendió');
-    await expect(page.locator('#mano-cuerpo')).toContainText('pues eso que te decía ayer de la cosa');
+    await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
     await expect(page.locator('.formas__hablar')).toBeVisible();
     await expect(page.locator('#mano-monto')).toBeVisible();
@@ -409,6 +438,11 @@ for (const tema of ['light', 'dark']) {
     await revisar('antes de hablar');
     await page.click('[data-action="apunte-empezar"]');
     await revisar('oyendo');
+    await page.evaluate(() => window.__escucha.onresult({ results: [[{ transcript: 'mercado de la semana en el supermercado con mi mamá, 186 mil con Bancolombia' }]] }));
+    await page.click('[data-action="apunte-listo"]');
+    await revisar('lo que oyó');
+    await page.click('.apu-dicho');
+    await revisar('corregir lo que oyó');
   });
 }
 

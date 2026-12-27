@@ -39,6 +39,15 @@
   .apu-decir li { font-size: 1.0625rem; line-height: 1.4; }
   .apu-decir li:first-child { font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
 
+  /* Lo que Finko oyó, que se toca para corregirlo. Con el teclado puesto deja su lugar. */
+  .apu-dicho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; min-height: 44px; border: 0; font: inherit; cursor: pointer; }
+  .apu-dicho > span { min-width: 0; }
+  .apu-dicho :is(.apu-dicho__t, .apu-dicho__corregir) { display: flex; align-items: center; gap: 7px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .apu-dicho__corregir { grid-area: 1 / 2; }
+  .apu-dicho__que { grid-column: 1 / -1; font-size: 1.125rem; line-height: 1.4; font-weight: var(--fk-font-semibold); overflow-wrap: break-word; }
+  .con-mini .apu-dicho__campo { height: auto; padding-block: 14px; resize: none; line-height: 1.4; }
+  html[data-teclado] .apu-dicho { display: none; }
+
   /* ── EN MEDIO: QUÉ SE ANOTA Y SU FACTURA (factura-viva.css) ──── */
   .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .apu-mano .icon { --fk-icon-size: 20px; }
@@ -65,10 +74,13 @@
   .mano .ano-parece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 14px 4px 12px; border-radius: 30px 12px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .mano .ano-parece > div > p:last-child { padding-bottom: 8px; }
 
+  /* Con la flecha de volver, el título cede para caber en un renglón. */
+  #anotar-atras:not([hidden]) + .anotar__titulo { font-size: min(1.5rem, 6.3vw); }
+
   /* ── HABLAR ───────────────────────────────────────────────── */
   .apu-oye { isolation: isolate; }
   /* Lo que le queda libre a la pantalla con el cuadro entero: el cuadro le tapa el borde de abajo. */
-  .oye-tino { width: clamp(96px, calc(100svh - 39.5rem), 200px); margin: 0 auto -10px; }
+  .oye-tino { width: clamp(96px, calc(100svh - 33.5rem), 230px); margin: 0 auto -10px; }
   .oye-tino + * { position: relative; z-index: 1; }
   .apu-oye__cuadro { padding: 12px 16px 8px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .apu-oye__cuadro .ano-oido { margin: 0 0 8px; text-align: center; }

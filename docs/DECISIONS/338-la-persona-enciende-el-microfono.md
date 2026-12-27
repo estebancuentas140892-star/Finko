@@ -1,6 +1,6 @@
 # ADR 338 - La persona enciende y apaga el micrófono
 
-**Estado:** Aceptada (2026-12-27, SW v1124). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1124; D7 y D8, v1127). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (la pidió). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **cambia** cómo empieza y termina la voz del [275](275-una-sola-pantalla-para-anotar.md) D8 y del [242](242-cuentale-a-finko.md). **Conserva** el dibujo del [336](336-tino-en-buscar-y-en-el-lector.md) D6.
@@ -19,6 +19,8 @@
 - **D4. Se apaga sola** tras 20 segundos sin oír nada, o al salir de Finko. Lo que oyó no se pierde.
 - **D5. Un doble toque no la apaga.** "Terminar" sin haber dicho nada deja empezar otra vez.
 - **D6. En el computador** el botón ya empezaba y terminaba: solo gana D3 a D5.
+- **D7. Esa ventana es solo para hablar** (pedido del usuario al verla): Tino, los ejemplos o lo que se oye, y el botón. Salen "¿Cuánto fue?" y "Mejor lo escribo": escribir tiene su lugar. La flecha vuelve a las otras formas.
+- **D8. Lo que oyó se puede corregir.** La factura abre con "Finko oyó" y la frase: al tocarla se corrige, y la factura se llena otra vez. Igual si no entendió. En las secciones ya se corregía en la caja.
 
 ## Alternativas descartadas
 
@@ -26,6 +28,7 @@
 |---|---|
 | Una cuenta regresiva antes de oír | apura, y la persona sigue sin decidir cuándo |
 | Mantener oprimido para hablar | cansa, y es difícil para quien tiene poca movilidad en las manos |
+| Mostrar la frase para revisarla antes de la factura | un paso más cada vez, también cuando oyó bien |
 | `continuous`, del navegador | hay reportes de palabras repetidas en iPhone y Android |
 
 ## Consecuencias
