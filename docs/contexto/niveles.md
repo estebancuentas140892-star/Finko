@@ -12,6 +12,8 @@
 
 Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplica a todo cambio que se vea en la app o que mueva una cifra. Uno de solo documentación no la necesita.
 
+**Más nivel no es más información** (regla del usuario, 2026-12-27): es información que ayuda a decidir algo más avanzado. En los tres, lo que no lleva a una decisión no se muestra.
+
 | Nivel | Cómo es la persona | Qué se comprueba |
 |---|---|---|
 | **Principiante** | Empieza. Finko la guía, con consejos y pistas | Entiende qué hacer sin saber de finanzas, Finko le dice qué sigue y no le sobra nada en la pantalla |
