@@ -27,7 +27,7 @@ self.HUELLAS = {
   './styles/responsive.css': 'd7956e8289e7',
   './styles/identidad.css': '5411c4d94740',
   './styles/inicio.css': '20546d1e338a',
-  './styles/aspecto.css': 'cb4b24679809',
+  './styles/aspecto.css': '4d4c2787e290',
   './styles/por-resolver.css': 'b377f324d640',
   './styles/consejos.css': 'af738b7a403c',
   './styles/primer-uso.css': 'cdcde0baa8cb',

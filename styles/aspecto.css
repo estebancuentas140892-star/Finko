@@ -344,6 +344,8 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* En Gastos las pestañas se quedan arriba al bajar: con la sombra entera se
      vería un corte debajo de ellas. */
   body:not(.kid) :is(#sec-gast, #sec-compromisos, #sec-presupuesto) { --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-2), transparent 64px); }
+  /* La cifra puede ser baja: la sombra se apaga antes de llegar al nombre. */
+  body:not(.kid) :is(#sec-tesoreria, #sec-agenda) { --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 72px); }
   /* Lo que va sobre la portada se lee en blanco. */
   body:not(.kid) #sec-dash > .perfil-inicio,
   body:not(.kid) #sec-dash .hero-inicio > :not(.hero-guia),
