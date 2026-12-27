@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(portadas): ASP.11, la parte de arriba en metal · 2026-12-27
+
+SW v1114. [ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Las luces van en `.section::before`, encima de todo: ese pseudo-elemento ya no está libre, y `.section` ahora es `position: relative` en el teléfono.
+- En Gastos la sombra de abajo es más suave, para que no se vea un corte bajo las pestañas al bajar.
+
 ### style(barra): ASP.10, la barra de abajo en metal · 2026-12-27
 
 SW v1113. [ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
