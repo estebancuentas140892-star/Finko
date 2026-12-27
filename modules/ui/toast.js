@@ -52,12 +52,12 @@ let _cederLugar = null;
  * @param {{
  *   titulo:  string,
  *   detalle?: string | string[],
- *   cifras?:  { logo: string, texto: string, valor: string }[],
+ *   cifras?:  { logo: string, texto: string, valor: string, debe?: boolean }[],
  *   tono?:    'ok' | 'alerta' | 'peligro',
  *   icono?:   string,
  *   tino?:    string,
  *   accion?:  { texto: string, alTocar: () => void },
- *   enlace?:  { texto: string, alTocar: () => void }|null,
+ *   enlace?:  { texto: string, metal?: string, alTocar: () => void }|null,
  *   cede?:    boolean,
  * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
  *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
@@ -84,8 +84,8 @@ function _siguiente() {
 const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
 
 /** "Te queda en Bancolombia" y, debajo, "$2.460.000". */
-const _htmlCifra = ({ logo, texto, valor }) => `<div class="fk-toast__cifra">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
-const _htmlBoton = (clase, { texto }) => `<button type="button" class="fk-toast__${clase}">${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
+const _htmlCifra = ({ logo, texto, valor, debe = false }) => `<div class="fk-toast__cifra cifra-pieza${debe ? ' cifra-pieza--debe' : ''}">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
+const _htmlBoton = (clase, { texto, metal }) => `<button type="button" class="fk-toast__${clase}"${metal ? ` data-metal="${metal}"` : ''}>${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
 
 function _crear({ titulo, detalle, cifras, tono, icono, tino, accion, enlace, cede }) {
   const toast = document.createElement('div');

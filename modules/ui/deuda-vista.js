@@ -259,7 +259,7 @@ export const htmlOtraParte = ({ saldo, cuota, persona }, { plata }) => ({
 export const htmlSeguroAFijos = ({ saldo, cuota }, { plata }) => ({
   cuerpo: `${htmlPasa(`Dejarás de ver los ${plata(saldo)} que te faltan`, `Fijos solo muestra la cuota de cada mes: ${plata(cuota)}.`)}
     <p class="fijo-resumen">Todavía debes. Te recomendamos dejarla en Deudas: aquí ves cuánto baja y cuándo terminas.</p>`,
-  pie: boton({ texto: 'Dejarla en Deudas', accion: 'deuda-dejar' }) + boton({ texto: 'Pasarla a Fijos', accion: 'deuda-si-a-fijos', principal: false }),
+  pie: `<div class="ano-dias">${boton({ texto: 'Pasarla a Fijos', accion: 'deuda-si-a-fijos', datos: { metal: 'acero' }, principal: false })}${boton({ texto: 'Dejarla en Deudas', accion: 'deuda-dejar' })}</div>`,
 });
 
 // ── EL FINAL ─────────────────────────────────────────────────────

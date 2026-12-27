@@ -172,7 +172,7 @@ const HOJAS = {
   }),
   foto: () => ({
     titulo: 'Tu factura', cuerpo: '<div id="recibo-foto" aria-live="polite"><p class="ano-privacidad">Buscando tu factura.</p></div>',
-    pie: `<div class="ano-dias">${vista.boton({ texto: 'Quitar', accion: 'recibo-quitar-factura', principal: false, parte: 'gast' })}${vista.boton({ texto: 'Cambiarla', accion: 'recibo-hoja', datos: { hoja: 'factura' }, principal: false, parte: 'gast' })}</div>`,
+    pie: `<div class="ano-dias">${vista.boton({ texto: 'Quitar', accion: 'recibo-quitar-factura', datos: { metal: 'rojo' }, principal: false })}${vista.boton({ texto: 'Cambiarla', accion: 'recibo-hoja', datos: { hoja: 'factura', metal: 'acero' }, principal: false })}</div>`,
   }),
 };
 

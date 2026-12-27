@@ -443,6 +443,11 @@
   --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
   --fk-ventana-fondo: #0b2a24;      /* donde termina */
   --fk-ventana-apoyo: #c9dad3;      /* su texto de apoyo */
+  --fk-tinta-elegida: var(--fk-bg-surface);   /* la letra sobre lo elegido, también en una ventana verde */
+  --fk-ventana-cuidado: #ffd27a;
+  --fk-ventana-peligro: #ffa3aa;
+  --fk-ventana-debes: #fbafc6;
+  --fk-ventana-te-deben: #f8bbe3;
   /* El saludo de Tino, sin cuadro (ADR 348). */
   --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
   --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
@@ -457,14 +462,20 @@
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
   --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
-  --fk-aviso-pieza-borde: rgba(255, 255, 255, 0.2);
-  --fk-aviso-boton: rgba(143, 208, 181, 0.13);
-  --fk-aviso-boton-borde: rgba(143, 208, 181, 0.6);
-  --fk-aviso-boton-tinta: #ffffff;
+  --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
+  /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
+     plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
+  --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #24845a, #19764b 50%, #11593a);
+  --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
+  --fk-metal-plata-tinta: #1c2a26;
+  --fk-metal-cobre: radial-gradient(60% 55% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #b35d31, #9e4c23 50%, #743414);
+  --fk-metal-acero: radial-gradient(60% 55% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #3f769f, #2d6490 50%, #1a4363);
+  --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
+  --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
   /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
   --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);

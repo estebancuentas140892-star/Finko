@@ -12,12 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### style(primer-uso): TIN.12, aceptar los términos es una pieza que se toca completa · 2026-12-27
+### style(aspecto): ASP.16, piezas de color y botones que se aprietan · 2026-12-27
 
-SW v1136. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5 y D6.
+SW v1137. [ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
-- `.pu-aceptar` lleva solo el consentimiento; los documentos van en `.pu-leer`, fuera del `label`. Sus colores: `--fk-aceptar*` y `--fk-aceptado*`.
-- El aviso reemplaza el texto de la pieza: conserva el id `onboarding-falta-casilla`.
+- Aceptar y continuar pasan del dorado al esmeralda: el oro queda para el + y para dónde estás.
+- El metal de un botón se pide con `data-metal` (`cobre`, `acero`, `rojo`); sin nada, es de plata. En claro la plata es oscura.
+- Un par de botones al pie de una ventana va en `.ano-dias`, el que resuelve de segundo: ahí toma solo la forma.
+- Arreglado: cinco textos de color con poco contraste en las ventanas verdes, y "Siguiente" que se veía dorado sin haber escrito.
+- La letra sobre lo elegido usa `--fk-tinta-elegida`: `--fk-bg-surface` cambia dentro de una ventana.
 
 ### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
 

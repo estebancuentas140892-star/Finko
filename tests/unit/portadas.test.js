@@ -140,7 +140,10 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 
   it.each([
-    ['el botón principal', 'metal-oro-tinta', 'metal-oro'],
+    ['el botón principal', 'metal-tinta', 'metal-esmeralda'],
+    ['el que deja como está', 'metal-plata-tinta', 'metal-plata'],
+    ['el que corrige', 'metal-tinta', 'metal-cobre'],
+    ['el que cambia por otra opción', 'metal-tinta', 'metal-acero'],
     ['el botón que elimina', 'pz-sobre', 'metal-rojo'],
     ['un botón de apoyo', 'pz-tinta', 'pz-suave'],
     ['"venció el viernes 18"', 'pz-aviso-rojo', 'ini-vencido'],
