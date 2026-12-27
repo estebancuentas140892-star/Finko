@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la tarjeta de un pago. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la factura de papel térmico. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9167/9167 (2026-12-27, SW v1133) |
+| Tests unitarios + integración | 9167/9167 (2026-12-27, SW v1134) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La factura de papel térmico - 2026-12-27**
+Todo adentro, y como la que imprimen en la caja ([ADR 347](DECISIONS/347-la-factura-de-papel-termico.md)). SW v1134.
 
 **La tarjeta de un pago con el color de su sección - 2026-12-27**
 Color e ícono en lugar del nombre ([ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md)). SW v1133.
@@ -40,9 +43,6 @@ Una ventana solo para hablar, y lo que oyó se corrige ([ADR 338](DECISIONS/338-
 
 **La pantalla del nombre queda fija - 2026-12-27**
 Ni deslizar, ni el teclado, ni el atrás se la saltan ([ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md)). SW v1132.
-
-**A Tino se le ven la cara y las manos - 2026-12-27**
-En la primera vez, mide lo que deja el cuadro ([ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md)). SW v1129.
 
 ---
 

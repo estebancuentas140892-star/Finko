@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(anotar): VOZ.3, la factura de papel térmico · 2026-12-27
+
+SW v1134. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
+
+- Todo va en la factura: `htmlRenglones()` pinta también lo que falta, y salen `htmlPorLlenar()` y `htmlLoQueFalta()`.
+- "¿Qué es?" pasa a Corregir, en seis cuadros. "Puedes decir" muestra dónde queda cada frase.
+- Tokens `--fk-tiquete-*`; DM Mono se carga solo para la factura.
+
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
 SW v1133. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).

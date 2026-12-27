@@ -25,11 +25,11 @@ import { htmlTecladoFinko } from './teclado-finko.js';
  * es con el que abre. Un retiro es una transferencia al efectivo (ADR 324).
  */
 export const OPCIONES = Object.freeze([
-  { nombre: 'Gasto', tipos: ['gasto'], ejemplo: 'Almuerzo 18 mil' },
-  { nombre: 'Ingreso', tipos: ['ingreso'], ejemplo: 'Me llegaron 250 mil' },
-  { nombre: 'Préstamo', tipos: ['presto', 'deudas'], ejemplo: 'Le presté 50 mil a Andrés' },
-  { nombre: 'Transferencia', tipos: ['transferir'], ejemplo: 'Pasé 100 mil a Nequi' },
-  { nombre: 'Retiro', tipos: ['transferir'], retiro: true, ejemplo: 'Saqué 200 mil del cajero' },
+  { nombre: 'Gasto', tipos: ['gasto'], es: 'gasto', icono: 'gastos', ejemplo: 'Almuerzo 18 mil' },
+  { nombre: 'Ingreso', tipos: ['ingreso'], es: 'ingreso', icono: 'entra', ejemplo: 'Me llegaron 250 mil' },
+  { nombre: 'Préstamo', tipos: ['presto', 'deudas'], es: 'prestamo', icono: 'personales', ejemplo: 'Le presté 50 mil a Andrés' },
+  { nombre: 'Transferencia', tipos: ['transferir'], es: 'transferencia', icono: 'transferencia', ejemplo: 'Pasé 100 mil a Nequi' },
+  { nombre: 'Retiro', tipos: ['transferir'], retiro: true, es: 'retiro', icono: 'cuentas', ejemplo: 'Saqué 200 mil del cajero' },
 ]);
 /** Cómo se llama lo que se anota, en la cabeza de su factura. */
 export const nombreDeLaFactura = (tipo, retiro = false) => OPCIONES.find(o => _esEsta(o, tipo, retiro))?.nombre ?? FORMULARIOS[tipo].nombre;
@@ -114,7 +114,7 @@ export function datosDeLaFactura(m, d) {
     ...(conCuenta ? datoDeLaCuenta(m, { ...d, tarjetas: deUnGasto ? d.tarjetas : [], rotulo, falta }) : []),
     fecha,
     ...(m.tipo === 'ingreso' ? [datoDeLoQueSeRepite(m.frecuencia)] : []),
-    ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Factura', valor: m.adjunto ? 'Con factura' : '', falta: 'Agregar factura', icono: 'camara', accion: 'apunte-archivo' }] : []),
+    ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Foto', valor: m.adjunto ? 'Guardada' : '', falta: 'Agregar factura', poner: 'Agregar', icono: 'camara', accion: 'apunte-archivo' }] : []),
   ];
 }
 
@@ -157,8 +157,18 @@ export const htmlOpciones = (tipo, retiro = false) => `
     <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
   </div>`;
 
-/** En la factura de lo que se dijo: qué es, que se toca para cambiarlo. @param {string} tipo */
-export const htmlCambiarQueEs = tipo => `<button type="button" class="ano-tarjeta__cambiar" data-action="mano-hoja" data-hoja="queEs" aria-haspopup="dialog" aria-label="${tipo}. Cambiar qué es">${tipo}${icon('chevron-down')}</button>`;
+/**
+ * Todo lo que se puede anotar, para cuando Finko entendió otra cosa (ADR 347 D4).
+ * @param {string} tipo
+ * @param {boolean} [retiro]
+ */
+export const htmlQueEs = (tipo, retiro = false) => `
+  <div class="que-es">${OPCIONES.map(o => `
+    <button type="button" data-es="${o.es}" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}">${icon(o.icono)}<span>${o.nombre}</span></button>`).join('')}
+    <button type="button" data-es="otra" data-action="mano-cambiar">${icon('plus')}<span>Otra cosa</span></button>
+  </div>`;
+/** Bajo la frase que oyó. @param {string} nombre Lo que Finko cree que es. */
+export const htmlNoEsEso = nombre => `<p class="apu-es">Finko lo tomó como <b>${nombre.toLowerCase()}</b>.</p><button type="button" class="ano-enlace" data-action="mano-hoja" data-hoja="queEs" aria-haspopup="dialog">Es otra cosa</button>`;
 
 export { htmlFormas };
 
@@ -189,12 +199,12 @@ export const htmlOyendo = (oido, oye) => `
   <section class="apu-oye" aria-label="${oye ? 'Te escucho' : 'Puedes decir'}">
     ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
     <div class="apu-oye__cuadro">
-      <p class="apu-oye__t">${oye ? `${htmlOndas()}<b>Te escucho</b>` : '<b>Puedes decir</b>'}</p>
+      <p class="apu-oye__t oye-franja">${oye ? `${htmlOndas()}<b>Te escucho</b>` : '<b>Puedes decir</b>'}</p>
       <div id="apunte-oido">${htmlLoOido(oido)}</div>
     </div>
   </section>`;
 export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}</p>`
-  : `<ul class="apu-ejemplos alternan" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
+  : `<ul class="apu-ejemplos" role="list">${OPCIONES.map(o => `<li><span class="apu-ejemplos__icono" data-es="${o.es}" aria-hidden="true">${icon(o.icono)}</span><span class="apu-ejemplos__t"><b>“${o.ejemplo}”</b> <small>${o.nombre}</small></span></li>`).join('')}</ul>`);
 export const htmlPieOyendo = oye => boton(oye ? { texto: 'Terminar', accion: 'apunte-listo', icono: 'check' } : { texto: 'Empezar a hablar', accion: 'apunte-empezar', icono: 'micro' });
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });

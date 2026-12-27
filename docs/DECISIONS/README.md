@@ -342,3 +342,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
 | 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |
 | 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |
+| 347 | [La factura se ve como la que imprimen en la caja](347-la-factura-de-papel-termico.md) | Vigente (cambia D3 y D5 del 326 y D9 del 338) |

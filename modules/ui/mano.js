@@ -47,7 +47,7 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
-import { htmlPapel, htmlPorLlenar, htmlRenglones, recordarRenglones } from './factura-viva.js';
+import { htmlPapel, htmlRenglones, htmlTotal, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import * as datos from './mano-datos.js';
@@ -439,7 +439,7 @@ function _ponerValor() {
   const texto = _m.monto > 0 ? miles(_m.monto) : '';
   if (campo.value === texto) return;
   campo.value = texto;
-  campo.parentElement.style.setProperty('--n', vista.anchoDelValor(texto));
+  _medirValor(campo.parentElement, texto);
 }
 
 const _parteDe = tipo => FORMULARIOS[tipo].parte;
@@ -502,8 +502,22 @@ const _renglones = (d) => {
   _pintados = JSON.stringify(lista);
   return htmlRenglones(lista, { accion: 'mano-hoja', nuevos: _recuerda(lista, _p) });
 };
-/** Lo que falta va abajo: junto a las formas de contarlo y, al escribir, sobre Guardar. */
-const _porLlenar = d => htmlPorLlenar(_datosDelApunte(d), { accion: 'mano-hoja', ...(_m.tipo === 'transferir' && _m.destinoId ? { titulo: '' } : {}) });
+
+/** El campo crece con el valor. En la factura todas las letras miden lo mismo: basta contarlas. */
+function _medirValor(campo, texto) {
+  campo.style.setProperty('--n', vista.anchoDelValor(texto));
+  campo.style.setProperty('--letras', String(texto.length || 1));
+}
+
+/** Cómo queda la cuenta, al pie de la factura. */
+function _quedaDelApunte(d) {
+  if (!_escribe() || _p.parece?.seguir) return '';
+  const m = _loQueSeGuarda();
+  return datos.aviso(m, S, d)?.frena ? '' : vista.htmlQueda(apunte.comoQueda(m, S, d));
+}
+
+/** Al hablar, Finko ya puso qué es: el espacio queda para los datos (ADR 338 D9). */
+const _yaSabeQueEs = () => Boolean(_p.dicho) && !_p.fallo && _p.lugar !== 'gast';
 
 /** El logo de la empresa que se nombró. */
 const _logoDelNombre = () => { const marca = marcaPorNombre(_m.nombre); return marca ? tejaMarca(marca) : ''; };
@@ -529,8 +543,7 @@ function _cuerpoDelApunte(d) {
   if (_p.fallo) partes.push(vista.htmlAviso({ titulo: _p.fallo[0], texto: _p.fallo[1], botones: [] }));
   if (borrador) partes.push(vista.htmlBorrador(borrador, datos.resumen(borrador).replace(/^[^:]+: /, ''), { seguir: 'apunte-seguir', quitar: 'apunte-descartar' }));
   if (!_escribe()) partes.push(apunte.htmlAMano());
-  // Al hablar, Finko ya puso qué es: se cambia en la factura y el espacio queda para los datos (ADR 338 D9).
-  const yaSabeQueEs = Boolean(_p.dicho) && !_p.fallo && _p.lugar !== 'gast';
+  const yaSabeQueEs = _yaSabeQueEs();
   if (_p.lugar !== 'gast' && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
@@ -539,14 +552,13 @@ function _cuerpoDelApunte(d) {
   const lapiz = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
   partes.push(`<section class="fac fac--mano" aria-label="Tu factura">${htmlPapel({
     tipo: apunte.nombreDeLaFactura(_m.tipo, retiro),
-    cambiar: yaSabeQueEs ? apunte.htmlCambiarQueEs(apunte.nombreDeLaFactura(_m.tipo, retiro)) : '',
     cuerpo: `
     ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${lapiz}` }) : ''}
-    <div class="apu-valor${conNombre ? '' : ' apu-valor--solo'}">${vista.htmlValor(_m, error('monto'), dicho)}${lapiz}</div>
+    <div class="apu-valor">${htmlTotal(vista.htmlValor(_m, error('monto'), dicho))}</div>
     ${conNombre || retiro ? '' : vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S), sinElegir: '¿A dónde?' }, error('cuenta') || error('destino'))}
     <div id="apunte-fichas">${_renglones(d)}</div>`,
+    pie: `<div id="apunte-queda">${_quedaDelApunte(d)}</div>`,
   })}</section>`);
-  if (!_escribe()) partes.push(_porLlenar(d));
   if ((_m.tipo !== 'transferir' || _esRetiro(_m)) && error('cuenta')) partes.push(vista.htmlError('dato', error('cuenta')));
   partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), yaSabeQueEs ? '' : apunte.htmlOtraCosa());
   return partes.join('');
@@ -565,7 +577,7 @@ function _pieDelApunte(d) {
   if (_p.parece?.seguir) return vista.htmlPie('', 'Seguir');
   const m = _loQueSeGuarda();
   const aviso = datos.aviso(m, S, d);
-  return _porLlenar(d) + vista.htmlPie(aviso?.frena ? '' : apunte.comoQueda(m, S, d), aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar')) + (datos.llevaAlgo(_m) ? '' : apunte.enlaceALasFormas());
+  return vista.htmlPie('', aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar')) + (datos.llevaAlgo(_m) ? '' : apunte.enlaceALasFormas());
 }
 
 /** Al tocar un campo, las formas y los ejemplos se van, sin repintar el campo que se tocó. */
@@ -573,7 +585,6 @@ function _empezarAEscribir() {
   if (_escribe() && _overlay().hasAttribute('data-escribe')) return;
   _p.escribe = true;
   _overlay().setAttribute('data-escribe', '');
-  _overlay().querySelector('#mano-cuerpo > .fac-faltan')?.remove();
   _el('mano-arriba').innerHTML = '';
   _el('mano-pie').innerHTML = _pieDelApunte(_d());
 }
@@ -603,7 +614,7 @@ function _otraOpcion(tipo, retiro = false) {
     Object.assign(_p, { error: null, fallo: null, teclas: _escribe() && !(_m.monto > 0) });
   }
   const lado = ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"], ` : '';
-  _pintar({ foco: `${lado}#mano-cuerpo .fac__cab > button, .apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
+  _pintar({ foco: _yaSabeQueEs() ? '.apu-dicho' : `${lado}.apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
 }
 
 function _ponerOtraCuenta(nombre) { _poner('destinoId', datos.cuentaNueva(nombre)); }
@@ -729,6 +740,7 @@ function _pintarCuentas() {
   const d = _d();
   const rapido = _enElApunte();
   _el('mano-si').innerHTML = rapido ? _siDelApunte(d) : _htmlSi(d);
+  if (rapido) _el('apunte-queda').innerHTML = _quedaDelApunte(d);
   _el('mano-pie').innerHTML = rapido ? _pieDelApunte(d) : _htmlPie(d);
 }
 
@@ -920,8 +932,8 @@ const HOJAS = {
     titulo: '¿Cuál es la otra cuenta?', sub: 'Finko la agrega al guardar.',
     cuerpo: hojas.htmlHojaBancos({ accion: 'apunte-otra-cuenta', campo: 'banco', elegido: datos.destinoDe(_m, S)?.banco, otro: true }),
   }),
-  dicho: () => ({ titulo: '¿Qué dijiste?', cuerpo: vista.htmlHojaDicho(_p.dicho), pie: _LISTO }),
-  queEs: () => ({ titulo: '¿Qué es?', cuerpo: apunte.htmlOpciones(_m.tipo, _esRetiro(_m)) + apunte.htmlOtraCosa() }),
+  dicho: () => ({ titulo: '¿Qué dijiste?', cuerpo: vista.htmlHojaDicho(_p.dicho) + (_yaSabeQueEs() ? apunte.htmlNoEsEso(apunte.nombreDeLaFactura(_m.tipo, _esRetiro(_m))) : ''), pie: _LISTO }),
+  queEs: () => ({ titulo: '¿Qué es?', cuerpo: apunte.htmlQueEs(_m.tipo, _esRetiro(_m)) }),
   nombreDeOtra: () => _casilla('¿Cómo se llama esa cuenta?', 'texto', 'Su nombre', ''),
   paraQuien: () => ({ titulo: '¿Fue para alguien más?', cuerpo: apunte.htmlParaQuien() }),
   aviso: () => ({
@@ -1166,7 +1178,7 @@ export function registrarMano() {
   overlay.addEventListener('input', ({ target }) => {
     if (target.id === 'mano-monto') {
       Object.assign(_m, { monto: desdeMiles(target.value), pesosDichos: true, montoDicho: null });
-      target.parentElement.style.setProperty('--n', vista.anchoDelValor(target.value));
+      _medirValor(target.parentElement, target.value);
       if (_p.rapido) _pensar(false);
     } else if (target.id === 'mano-nombre') {
       _m.nombre = target.value.replace(/\n/g, ' ');

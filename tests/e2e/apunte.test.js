@@ -254,7 +254,7 @@ test.describe('hablar', () => {
     await page.getByRole('button', { name: 'Volver' }).click();
     await expect(page.locator('[data-action="apunte-hablar"]')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
-    await expect(page.locator('.fac__cab [data-hoja="queEs"]')).toHaveText('Préstamo');
+    await expect(page.locator('.fac__cab > b')).toHaveText('Préstamo');
     await expect(page.locator('#mano-monto')).toHaveValue('50.000');
     await expect(page.locator('#mano-nombre')).toHaveValue('Andrés');
   });
@@ -297,18 +297,20 @@ test.describe('hablar', () => {
     });
   }
 
-  test('qué es se cambia en la factura, y ahí mismo se llega a lo demás (ADR 338 D9)', async ({ page }) => {
+  test('si Finko entendió otra cosa, se cambia desde Corregir (ADR 347 D4)', async ({ page }) => {
     await abrir(page);
     await decir(page, 'almuerzo 18 mil con Nequi');
-    const queEs = page.locator('.fac__cab [data-hoja="queEs"]');
-    await expect(page.locator('#mano-cuerpo .apu-opcion')).toHaveCount(0);
-    await queEs.click();
-    await page.click('#mano-mini [data-action="apunte-opcion"][data-tipo="ingreso"]');
-    await expect(queEs).toHaveText('Ingreso');
-    await expect(queEs).toBeFocused();
+    const queEs = async () => { await page.click('.apu-dicho'); await page.click('#mano-mini [data-hoja="queEs"]'); };
+    // La factura solo dice qué es: no lo vuelve a preguntar.
+    await expect(page.locator('.fac__cab button, #mano-cuerpo .apu-opcion')).toHaveCount(0);
+    await queEs();
+    await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro', 'Otra cosa']);
+    await page.click('.que-es [data-es="ingreso"]');
+    await expect(page.locator('.fac__cab > b')).toHaveText('Ingreso');
+    await expect(page.locator('.apu-dicho')).toBeFocused();
     await expect(page.locator('#mano-monto')).toHaveValue('18.000');
-    await queEs.click();
-    await page.click('#mano-mini [data-action="mano-cambiar"]');
+    await queEs();
+    await page.click('.que-es [data-es="otra"]');
     await expect(page.locator('#mano-mini')).toBeHidden();
     await expect(page.locator('#mano-titulo')).toHaveText('¿Qué es?');
   });
@@ -357,25 +359,24 @@ test.describe('hablar', () => {
 test('la primera foto avisa a dónde va; con el valor puesto, queda como factura', async ({ page }) => {
   await abrir(page);
   await teclas(page, '1', '8', '000');
-  await page.getByRole('button', { name: 'Agregar factura' }).click();
+  await page.locator('#mano-form [data-hoja="factura"]').click();
   await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
   const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
   await elegir.setFiles({ name: 'recibo.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
-  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Factura Con factura');
-  await expect(page.locator('.fac-faltan [data-hoja="factura"]')).toHaveCount(0);
+  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Foto Guardada');
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
 });
 
 test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombre (ADR 324)', async ({ page }) => {
   await abrir(page);
   const categoria = page.locator('#mano-form [data-hoja="categoria"]');
-  // Lo que falta espera sobre Guardar; al escogerlo entra en la factura y su botón se va (ADR 326).
-  await expect(categoria).toHaveCount(0);
-  await page.locator('.fac-faltan').getByRole('button', { name: 'Categoría' }).click();
+  // Lo que falta espera en su renglón de la factura y se llena ahí mismo (ADR 347).
+  await expect(categoria).toHaveText('Categoría Escoger');
+  await categoria.click();
   await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
   await expect(categoria).toHaveText('Categoría Restaurantes');
   await expect(categoria).toBeFocused();
-  await expect(page.locator('.fac-faltan')).toHaveText(/^\s*Puedes agregar\s*Agregar factura\s*$/);
+  await expect(page.locator('#mano-form .fac__fila--falta')).toHaveText(['Foto Agregar']);
   await page.click('#mano-monto');
   await teclas(page, '1', '8', '000');
   await boton(page).click();
@@ -562,7 +563,7 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     const COMPRA = 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.';
     await abrir(page, { compromisos: [TARJETA] });
     await pegar(page, COMPRA);
-    await expect(page.locator('#anotar-pie [data-hoja="cuenta"]')).toHaveText('¿Con qué pagaste?');
+    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Pagaste con Escoger');
     await page.locator('#modal-anotar').getByRole('button', { name: /Cerrar/ }).first().click();
     await sembrar(page, estadoBase({ ...BASE, compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }] }));
     await page.reload();

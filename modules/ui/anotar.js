@@ -441,9 +441,8 @@ function _pieDelGasto(a, dudoso = false) {
   if (problema?.tipo === 'repetido' && !deVarios) {
     return [{ texto: 'Guardar otro', accion: 'anotar-otro', principal: false }, { texto: 'No guardar, es el mismo', accion: 'anotar-cerrar' }];
   }
-  const falta = { html: vista.htmlLoQueFalta(a, _contexto()) };
-  if (deVarios) return [falta, { texto: 'Listo', accion: 'anotar-cerrar-uno' }];
-  return [falta, dudoso ? { ..._GUARDAR, texto: 'Está bien, guardar' } : _GUARDAR];
+  if (deVarios) return [{ texto: 'Listo', accion: 'anotar-cerrar-uno' }];
+  return [dudoso ? { ..._GUARDAR, texto: 'Está bien, guardar' } : _GUARDAR];
 }
 
 function _pantallaDeVarios(lista, d) {
@@ -498,7 +497,7 @@ function _pieDelIngreso(a) {
     return [{ texto: 'No, es otra cosa', accion: 'anotar-poner', datos: { campo: 'personaId', valor: '' }, principal: false }, { texto: 'Sí, bajar su deuda', accion: 'anotar-guardar' }];
   }
   if (a.bancoNuevo) return [{ texto: 'Usar otra cuenta', accion: 'anotar-hoja', datos: { hoja: 'cuenta' }, principal: false }, { texto: 'Guardar y agregar cuenta', accion: 'anotar-guardar' }];
-  return [{ html: vista.htmlLoQueFalta(a, { ..._contexto(), repite: _repite(a) }) }, { texto: 'Guardar ingreso', accion: 'anotar-guardar' }];
+  return [{ texto: 'Guardar ingreso', accion: 'anotar-guardar' }];
 }
 
 // ── LO QUE SE REVISA EN SU FORMULARIO ────────────────────────────
