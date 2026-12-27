@@ -29,26 +29,17 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | El lector, y cuando no se pudo leer (llegaron el 2026-12-27) | `foto` y `enredado` |
 | Hablar para registrar (llegó el 2026-12-27) | `oreja` |
 | Límites vacía (llegó el 2026-12-27) | `cierra` |
+| Al terminar de pagar una deuda (llegó el 2026-12-27) | `avion` |
+| Mercado, Restaurantes, Café, Antojos y Cuidado personal (llegaron el 2026-12-27) | `mercado`, `restaurante`, `cafe`, `antojo`, `melena` |
 | Volver después de días (llegó el 2026-12-27; falta su ventana) | `despertando` |
 | Qué deuda pagar primero (llegó el 2026-12-27); falta ponerlo al repartir el ingreso | `piensa` |
 
 ## 3. Los que faltan, en orden
 
-**Los graciosos**
-
-| # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
-|---|---|---|---|---|
-| 12 | Lanza un avioncito hecho con el recibo de la deuda | al terminar de pagar una deuda | acostado, 1600 x 900 | `celebra` |
-
-**Las categorías.** Cuadrados, de la cintura para arriba. Saldrían al abrir la categoría o su reserva; ese espacio todavía no existe y se hace con el primer dibujo.
+**Las categorías.** Cuadrados, de la cintura para arriba. Salen al tocar la categoría en Día a día.
 
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
-| 13 | Cuidado personal | Posa con flequillo recién peinado, con peine y secador | gracioso |
-| 14 | Mercado | Carga una bolsa repleta, con un tomate en la cabeza | gracioso |
-| 15 | Restaurantes | Con servilleta al cuello, frente a una arepa enorme | gracioso |
-| 16 | Café | Abraza una taza más grande que su cara, con los ojos abiertísimos | gracioso |
-| 17 | Antojos | Cachetes inflados y cara de "yo no fui" | gracioso |
 | 18 | Bus, taxi y apps | Agarrado de la baranda en pleno frenazo | gracioso |
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
 | 20 | Carro | Al timón, con gafas de sol | gracioso |
@@ -68,6 +59,5 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 1. Como los anteriores: SVG, colores planos, sin fondo. El pelo y la luz los pone `scripts/tino.mjs`. Las líneas, café muy oscuro #42180F, nunca negras.
 2. La cara ocupa cerca de la mitad del alto.
-3. **Asomado (12):** el cuerpo termina en una línea recta, que es el borde del cuadro.
-4. **Los demás:** de la cintura para arriba, con un poco más de cuerpo abajo, que el cuadro tapa.
-5. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.
+3. De la cintura para arriba. El cuerpo termina en una línea recta: el borde de la hoja.
+4. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.

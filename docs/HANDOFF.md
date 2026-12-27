@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Un Tino para cada categoría - 2026-12-27**
+Cinco categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1120.
+
 **Tino en Buscar, el lector, al hablar y Límites - 2026-12-27**
 Seis dibujos ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1119.
 
@@ -40,9 +43,6 @@ Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECIS
 
 **La parte de arriba en metal - 2026-12-27**
 La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
-
-**Tino detrás del cuadro - 2026-12-27**
-Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
 
 ---
 

@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(identidad): TIN.7, un Tino para cada categoría · 2026-12-27
+
+SW v1120. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identidad](contexto/identidad.md).
+
+- En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
+- Al terminar una deuda, lanza un avioncito.
+
 ### style(identidad): TIN.6, Tino escucha y cierra el carriel · 2026-12-27
 
 SW v1119. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md) D6 y D7.

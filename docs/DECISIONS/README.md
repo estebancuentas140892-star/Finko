@@ -331,3 +331,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 333 | [Urgente, Pendientes y Consejos, en cuadros de metal](333-los-grupos-de-inicio-en-metal.md) | Vigente (cambia la forma del 309, D1) |
 | 334 | [La tarjeta de crédito no se agrega en Deudas](334-la-tarjeta-no-se-agrega-en-deudas.md) | Vigente (cambia D5 del 330 y la lista del 293) |
 | 336 | [Tino en Buscar y en el lector](336-tino-en-buscar-y-en-el-lector.md) | Vigente (amplía el 328 y el 332; cambia el dibujo del 228 D6) |
+| 339 | [Un Tino para cada categoría](339-un-tino-para-cada-categoria.md) | Vigente (amplía el 332 y el 336) |

@@ -47,6 +47,8 @@ test('las piezas crecen con lo que llevan y abren sus gastos', async ({ page }) 
   await expect(page.locator('.dia-pieza[data-categoria="Restaurantes"]')).toContainText('Te pasaste $86.000');
 
   await page.locator('.dia-pieza[data-categoria="Restaurantes"]').click();
+  // Cada categoría trae su Tino, y se va con ella (ADR 339).
+  await expect(hoja(page).locator('.tino-asomado')).toHaveAttribute('data-pose', 'restaurante');
   await expect(hoja(page)).toContainText('Te pasaste $86.000');
   await expect(hoja(page).locator('.dia-gasto')).toHaveCount(2);
   await hoja(page).locator('.dia-gasto', { hasText: 'Cena' }).click();
