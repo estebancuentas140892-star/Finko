@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(categorias): ICO.4, el dibujo de Mascotas · 2026-12-26
+
+SW v1097. [ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), ficha [categorias](contexto/categorias.md). Mascotas estrena el dibujo del usuario. Faltan cuatro categorías: Antojos, Familia, Tecnología y Otros.
+
 ### style(aspecto): ASP.8, la parte de arriba de cada sección, como la de Inicio · 2026-12-26
 
 SW v1096. [ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md). Solo el teléfono.
