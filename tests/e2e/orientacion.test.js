@@ -615,7 +615,7 @@ test.describe('las pantallas de consulta en el teléfono (ORI.1e, ADR 215 D1 y D
     await page.goto('/#analisis');
     const v = page.locator('#sec-analisis .ana-vacio--nunca');
     await expect(v.locator('.ana-vacio__texto')).toHaveText('Se arma solo con tus gastos. Registra el primero y vuelve en unos días.', { timeout: 10_000 });
-    await expect(v.locator('.tino-sol')).toHaveAttribute('data-pose', 'pensando');
+    await expect(v.locator('.tino-sol')).toHaveAttribute('data-pose', 'grafica');
     await expect(v.locator('[data-lente="situacion"]')).toBeVisible();
   });
 

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Tino asomado, celebra y con catalejo. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Cinco dibujos nuevos de Tino. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,8 +29,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**Tino asomado, celebra y con catalejo - 2026-12-27**
-Tres dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1116.
+**Cinco dibujos nuevos de Tino - 2026-12-27**
+Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1116.
 
 **Tino detrás del cuadro - 2026-12-27**
 Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.

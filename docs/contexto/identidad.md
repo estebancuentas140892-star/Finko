@@ -59,7 +59,7 @@
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
-| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`, `grafica`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
+| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
 | "¿Cómo salir más rápido?" | `modules/dominio/compromisos/views/estrategia.js` | `plan-salida__tino`, `estrategia-card__tino` | ~110 |
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |

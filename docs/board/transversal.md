@@ -103,7 +103,7 @@
 - Depende de : los SVG de Esteban, con las fichas del lienzo "Finko · Orientación, vacíos y Tino (móvil)", página 5 ("Inventario de SVG")
 - Modelo     : capacidad media, esfuerzo bajo
 - Qué falta  :
-  1. Prioridad 2: `tino-grafica.svg` (Análisis).
+  1. Prioridad 2: ya llegaron (ADR 332).
   2. Prioridad 3 (avisos con datos): `tino-sorpresa.svg`, `tino-sorpresa-cabeza.svg`, `tino-fantasma.svg`.
   3. Al llegar cada uno: medir su caja contra el `viewBox` (ficha [`identidad.md`](../contexto/identidad.md), Riesgos), sumarlo a `TINO_ORIGINAL` y `assets/tino/`, correr `node scripts/tino.mjs <pose>` ([ADR 325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)), poner el `.webp` en el SW, y borrar su línea de `POSE_TINO_INTERINA`. El código de cada pantalla ya pide la pose por su nombre.
 

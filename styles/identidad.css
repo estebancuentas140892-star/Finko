@@ -694,7 +694,7 @@ body:not(.light-theme) .cov__fill {
   pointer-events: none;
 }
 /* Piensa entre dos montones, que descansan en el borde. */
-.tino-asomado[data-pose="piensa"] { width: 236px; translate: 0 4%; }
+.tino-asomado[data-pose="piensa"] { width: 220px; translate: 0 4%; }
 .modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
   position: relative;
   overflow: visible;

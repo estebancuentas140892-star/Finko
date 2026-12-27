@@ -16,9 +16,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 SW v1116. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
 
-- Tres dibujos nuevos: `asomado`, `festeja` y `catalejo`. Metas ya no usa una pose prestada.
+- Cinco dibujos nuevos: `asomado`, `festeja`, `catalejo`, `grafica` y `piensa`. Metas y Análisis ya no usan una pose prestada.
 - En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
 - "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
+- En el teléfono, el plan de deudas lleva a Tino pensando por encima de la hoja.
 
 ### style(identidad): TIN.3, Tino detrás del cuadro · 2026-12-27
 
