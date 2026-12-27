@@ -1,6 +1,6 @@
 # ADR 332 - Tino asomado en las hojas, y los cinco primeros dibujos a la medida
 
-**Estado:** Aceptada (2026-12-27, SW v1116). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1117). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (los dibujos y la regla). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **amplía** el [328](328-tino-detras-del-cuadro.md) D5. **Cambia** el [130](130-tino-en-la-bienvenida-y-las-novedades.md) D2 (Tino en el encabezado de Novedades) y la pose de los avisos del [127](127-identidad-bosque-y-sol.md) D9. **Respeta** el [325](325-tino-con-luz-volumen-y-pelaje.md).

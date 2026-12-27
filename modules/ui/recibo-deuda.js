@@ -498,10 +498,10 @@ function _pasarLaCuota() {
 
 // ── CONECTAR ─────────────────────────────────────────────────────
 
-/** Qué formulario abre "¿A quién le debes?": la tarjeta, el suyo (con cupo). */
+/** Qué formulario abre "¿A quién le debes?": lo que no es un banco pregunta el nombre de una vez. */
 const _QUIEN = {
   persona: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal' }], banco: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad' }],
-  tarjeta: ['comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', desde: 'cuentas' }],
+  cooperativa: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra' }],
   almacen: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra', categoria: 'Compra a cuotas' }],
   tienda: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal', nombre: 'La tienda' }],
 };

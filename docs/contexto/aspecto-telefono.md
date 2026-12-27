@@ -53,6 +53,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.11 (ADR 331): la parte de arriba con la luz de metal de los botones, en `.section::before`.
 - 2026-12-27 ASP.10 (ADR 330): la barra de abajo en metal, con filo dorado e íconos con volumen.
 - 2026-12-26 ASP.9 (ADR 321): un solo color continuo en cada portada, sin la línea bajo las pestañas.
 - 2026-12-26 ASP.8 (ADR 321): todas las portadas como Inicio, sin la figura blanca.

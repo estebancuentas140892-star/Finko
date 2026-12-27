@@ -90,7 +90,7 @@ test.describe('Deudas (ADR 283)', () => {
       await page.goto('/#deudas');
       await expect(page.locator('#sec-compromisos .fijo-pregunta')).toHaveText('¿A quién le debes?', { timeout: 10_000 });
       await expect(page.locator('#proposito-compromisos')).toBeHidden();
-      await expect(page.locator('#lista-compromisos [data-quien]')).toHaveText(['Una persona', 'Un banco', 'Una tarjeta', 'Un almacén', 'La tienda']);
+      await expect(page.locator('#lista-compromisos [data-quien]')).toHaveText(['Persona', 'Banco', 'Cooperativa', 'Almacén', 'Tienda']);
       await expect(page.locator('#lista-compromisos .pu-lugar--otro')).toHaveText('Otra deuda');
       const puente = await page.locator('.deu-siTeDeben').boundingBox();
       const barra = await page.locator('#sidebar').boundingBox();
@@ -102,8 +102,10 @@ test.describe('Deudas (ADR 283)', () => {
       await expect(page.locator('#comp-entidad-otra')).toBeVisible();
       await page.goto('/#deudas');
       await page.reload();
-      await page.locator('[data-quien="tarjeta"]').click();
-      await expect(page.locator('#modal-compromiso[data-open] .modal__title')).toHaveText('Nueva tarjeta de crédito');
+      // La tarjeta no se agrega aquí: "Otra deuda" dice dónde (ADR 334).
+      await page.locator('#lista-compromisos .pu-lugar--otro').click();
+      await page.locator('.modal-overlay[data-open] .deuda-con__tarjeta').click();
+      await expect(page.locator('.modal-overlay[data-open]').last()).toContainText('tarjeta');
     });
   }
 });

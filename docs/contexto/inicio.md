@@ -147,6 +147,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-27 INI.15 ([ADR 333](../DECISIONS/333-los-grupos-de-inicio-en-metal.md)): los tres grupos en los cuadros de metal de Día a día, sobre el borde de la portada.
 - 2026-12-25 ASP.7 ([ADR 308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)): el total en grande, lo que se puede gastar en una casilla dorada y el verde de la barra.
 - 2026-12-25 ASP.4 ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)): verde noche, saludo junto al logo, un solo ojo al lado de la cifra, y las cuentas y el fondo en la portada.
 - 2026-12-24 ASP.2 (ADR 301): la portada lleva lo que falta, lo urgente en su tarjeta y la llegada a toda la pantalla.

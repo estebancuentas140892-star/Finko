@@ -326,4 +326,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 328 | [Tino detrás del cuadro](328-tino-detras-del-cuadro.md) | Vigente (cambia el 215 D1 y D6) |
 | 329 | [Para empezar, en cuadros](329-para-empezar-en-cuadros.md) | Vigente (cambia la pantalla vacía del 277 y del 283) |
 | 330 | [La barra de abajo, en metal](330-la-barra-de-abajo-en-metal.md) | Vigente (cambia el fondo del 307 y del 318, y D2 del 329) |
+| 331 | [La parte de arriba, en metal](331-la-parte-de-arriba-en-metal.md) | Vigente (cambia el brillo del 321) |
 | 332 | [Tino asomado en las hojas](332-tino-asomado-en-las-hojas.md) | Vigente (amplía el 328; cambia el 130 D2 y la pose del 127 D9) |
+| 333 | [Urgente, Pendientes y Consejos, en cuadros de metal](333-los-grupos-de-inicio-en-metal.md) | Vigente (cambia la forma del 309, D1) |
+| 334 | [La tarjeta de crédito no se agrega en Deudas](334-la-tarjeta-no-se-agrega-en-deudas.md) | Vigente (cambia D5 del 330 y la lista del 293) |

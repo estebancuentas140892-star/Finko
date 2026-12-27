@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1116) |
-| Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (rama del ADR 328). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1117) |
+| Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,19 +30,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Cinco dibujos nuevos de Tino - 2026-12-27**
-Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1116.
+Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1117.
+
+**Los grupos de Inicio en metal - 2026-12-27**
+Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). En Deudas ya no se agrega la tarjeta ([ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)). SW v1116.
+
+**La parte de arriba en metal - 2026-12-27**
+La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
 
 **Tino detrás del cuadro - 2026-12-27**
 Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
 
 **La barra de abajo en metal - 2026-12-27**
 Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md)). SW v1113.
-
-**Para empezar, en cuadros - 2026-12-27**
-Fijos y Deudas cuando están vacíos ([ADR 329](DECISIONS/329-para-empezar-en-cuadros.md)). SW v1112.
-
-**La barra de metal y los cuadros - 2026-12-27**
-Gastos y Ahorro, y Día a día por dentro ([ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)). SW v1111.
 
 ---
 

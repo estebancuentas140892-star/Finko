@@ -877,7 +877,7 @@ const HOJAS = {
   dia: () => ({ titulo: '¿Qué día pagas?', cuerpo: vista.htmlHojaDia(_m.diaPago, 'No tiene fecha') }),
   clase: () => {
     const campo = FORMULARIOS[_m.tipo].clases;
-    return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
+    return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).filter(([id]) => id !== 'tarjeta' || _m[campo] === id).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
   },
   cual: () => ({ titulo: FORMULARIOS[_m.tipo].cual, cuerpo: vista.htmlHojaCual(_m, _entreCuales()) }),
   parte: () => ({ titulo: '¿Cuál parte?', cuerpo: _opciones('subcategoriaId', _partesDe(_m.categoria).map(x => [x.id, x.nombre]), _m.subcategoriaId) }),

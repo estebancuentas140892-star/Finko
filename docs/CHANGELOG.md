@@ -14,12 +14,33 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
 
-SW v1116. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
+SW v1117. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
 
 - Cinco dibujos nuevos: `asomado`, `festeja`, `catalejo`, `grafica` y `piensa`. Metas y Análisis ya no usan una pose prestada.
 - En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
 - "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
 - En el teléfono, el plan de deudas lleva a Tino pensando por encima de la hoja.
+
+### fix(deudas): DEU.5, la tarjeta no se agrega en Deudas · 2026-12-27
+
+SW v1116. [ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md), ficha [deudas-telefono](contexto/deudas-telefono.md).
+
+- Sale de los cuadros y del + de Deudas. Dicha por voz o texto se sigue entendiendo.
+- Entra Cooperativa, que abre una deuda con entidad y pregunta el nombre.
+
+### style(inicio): INI.15, los grupos en cuadros de metal · 2026-12-27
+
+SW v1116. [ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md), ficha [inicio](contexto/inicio.md).
+
+- Urgente, Pendientes y Consejos usan los mismos cuadros de Día a día. Suben al borde de la portada solo si no hay nada antes.
+- En 320 px con la letra grande siguen en un renglón; los de Día a día, no.
+
+### style(portadas): ASP.11, la parte de arriba en metal · 2026-12-27
+
+SW v1115. [ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Las luces van en `.section::before`, encima de todo: ese pseudo-elemento ya no está libre, y `.section` ahora es `position: relative` en el teléfono.
+- En Gastos la sombra de abajo es más suave, para que no se vea un corte bajo las pestañas al bajar.
 
 ### style(identidad): TIN.3, Tino detrás del cuadro · 2026-12-27
 

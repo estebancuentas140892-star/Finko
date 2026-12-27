@@ -1,31 +1,25 @@
 /*
  * por-resolver.css - los grupos de Inicio y su hoja, en el teléfono (ADR 309).
  *
- * Tres cuadros en un renglón y, debajo, una sola cosa con la etiqueta de su
+ * Los cuadros de metal en un renglón y, debajo, una sola cosa con la etiqueta de su
  * sección. Rojo solo para lo vencido; ámbar para lo que tiene fecha cerca.
  */
 @media (max-width: 1023.98px) {
   /* ── LOS CUADROS ──────────────────────────────────────────── */
-  .gru-marco { container-type: inline-size; }
-  .gru-fichas, .gru-cosa__botones { --fk-punta: 5px; }
-  .gru-fichas { display: flex; gap: 4px; }
-  /* Cerrado se apaga solo el fondo: la letra, el número y el ícono se leen igual. */
-  .gru-ficha { position: relative; box-sizing: border-box; display: grid; flex: 1 1 0; grid-template-columns: 25px 1fr; align-items: center; gap: 5px 6px; min-width: min-content; min-height: 72px; margin: 0; padding: 12px min(12px, 4.1cqi) 10px; border: 0; border-radius: var(--fk-punta); background: var(--cerrado); color: var(--fk-gru-tinta); font: inherit; text-align: left; cursor: pointer; }
-  .gru-ficha[data-grupo="urgente"] { --abierto: var(--fk-gru-urgente); --cerrado: var(--fk-gru-urgente-cerrado); }
-  .gru-ficha[data-grupo="pendientes"] { --abierto: var(--fk-gru-pendientes); --cerrado: var(--fk-gru-pendientes-cerrado); }
-  .gru-ficha[data-grupo="consejos"] { --abierto: var(--fk-gru-consejos); --cerrado: var(--fk-gru-consejos-cerrado); }
-  /* El abierto lleva su color entero y la marca de la barra de abajo. */
-  .gru-ficha[aria-pressed="true"] { background: var(--abierto); }
-  .gru-ficha[aria-pressed="true"]::before { position: absolute; top: 0; left: calc(50% - 19px); width: 38px; height: 5px; border-radius: 0 0 5px 5px; background: var(--fk-barra-aqui); content: ''; }
-  .gru-ficha:first-child { border-top-left-radius: var(--fk-redonda); border-bottom-left-radius: var(--fk-redonda); }
-  .gru-ficha:last-child { border-top-right-radius: var(--fk-redonda); border-bottom-right-radius: var(--fk-redonda); }
-  .gru-ficha > .icon { --fk-icon-size: 25px; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
-  .gru-ficha__cuantas { order: 1; font-size: 1.25rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); text-align: right; }
+  /* Son los de Día a día (`piezas-metal.css`, ADR 333), con el color de su grupo.
+     Cerrado se apaga solo el fondo: la letra, el número y el ícono se leen igual. */
+  .gru-marco { margin-top: 0; }
+  .gru-cosa__botones { --fk-punta: 5px; }
+  .gru-ficha { min-width: min-content; }
+  .gru-ficha[data-grupo="urgente"] { --cuadro-abierto: var(--fk-gru-urgente); --cuadro-fondo: var(--fk-gru-urgente-cerrado); --cuadro-luz-abierto: var(--fk-gru-urgente-luz); --cuadro-luz: var(--fk-gru-luz-cerrado); }
+  .gru-ficha[data-grupo="pendientes"] { --cuadro-abierto: var(--fk-gru-pendientes); --cuadro-fondo: var(--fk-gru-pendientes-cerrado); --cuadro-luz-abierto: var(--fk-gru-pendientes-luz); --cuadro-luz: var(--fk-gru-luz-cerrado); }
+  .gru-ficha[data-grupo="consejos"] { --cuadro-abierto: var(--fk-gru-consejos); --cuadro-fondo: var(--fk-gru-consejos-cerrado); --cuadro-luz-abierto: var(--fk-gru-consejos-luz); --cuadro-luz: var(--fk-gru-luz-cerrado); }
   /* Con la letra grande crece hasta donde caben los tres en un renglón. */
-  .gru-ficha__nombre { grid-column: 1 / -1; order: 2; min-width: min-content; white-space: nowrap; font-size: min(0.9375rem, 5.1cqi); line-height: 1.25; font-weight: var(--fk-font-bold); }
-  /* Uno solo no necesita dos renglones. */
-  .gru-ficha:only-child { grid-template-columns: auto auto 1fr; min-height: 56px; padding-inline: 16px; }
-  .gru-ficha:only-child > .gru-ficha__nombre { grid-column: auto; order: 0; font-size: 1.0625rem; }
+  .gru-ficha__nombre { white-space: nowrap; font-size: min(1rem, 5.1cqi); }
+  /* Si son lo primero después de la portada, van sobre su borde. Con "Estás al
+     día", o algo antes, van debajo. */
+  #sec-dash:not([data-llegada]) .bento--dash:has(#panel-atencion-hoy:not([hidden]) .sr-only + .gru-marco):not(:has(> :is(#panel-regreso, #panel-primeros-pasos):not([hidden]))) { --sobre: 46px; }
+  #sec-dash .bento--dash .atencion-hoy .sr-only + .gru-marco { margin-top: calc(-1 * var(--sobre, 0px)); }
   .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
 
   /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
