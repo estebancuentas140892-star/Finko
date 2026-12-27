@@ -78,8 +78,8 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Las categorías:** [dibujos](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) de metal vivo, con líneas negras.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
-- **Se adapta al celular:** completo o sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones redondos,** uno solo lleno por pantalla, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
+- **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
+- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por pantalla, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
 - **Pocas cajas, cifras grandes;** la ficha llena el renglón.
 - **Logos** de empresas y bancos en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)): gracioso, o serio según el tema. Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
@@ -98,7 +98,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas, a la izquierda.
 - **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo. Arriba, lo que se lee.
 - **Los ejemplos cambian:** cada campo tiene varios, propios de su sección.
-- Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
+- Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.
 - **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
@@ -120,7 +120,7 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
 - **Adentro, cinco filas:** Hoy; el cambio en claro; en oscuro; Tamaños (en claro); Para tocar. Cada teléfono, una vez.
 - **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
-- **"Hoy"** es la app, con los datos del lienzo. Se borra al publicar.
+- **"Hoy"** es la app. Se borra al publicar.
 - **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono, sin crear otro. "Sigue" la aprueba con su lista de cambios.
 
 ---
@@ -128,6 +128,6 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 ## 8. Al recibir un diseño aprobado
 
 1. Mirarlo completo, con sus casos especiales y el "Tócalo".
-2. Compararlo con la app y este archivo. Decir qué contradice **antes** de programar.
+2. Compararlo con la app y este archivo. Decir qué contradice antes de programar.
 3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.

@@ -14,17 +14,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
-SW v1131. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
+SW v1132. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
 
 - El nombre de la sección queda `sr-only`: el filo y el ícono no dicen nada a un lector de pantalla.
 - El trazo de Davivienda y Daviplata se cambia en `assets/svg/logos/bancos/` y en el sprite.
 
 ### style(aspecto): ASP.14, botones dorados y ventanas de Finko · 2026-12-27
 
-SW v1131. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+SW v1132. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
 - Todo vive en `styles/botones-y-ventanas.css`; salen `--fk-pz-boton` y `--fk-pz-boton-tinta`.
 - Arreglado: al bajar el teclado ya no se asoma la barra de abajo.
+
+### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
+
+SW v1131. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
+
+- La ventana de hablar queda sin el valor ni "Mejor lo escribo"; una flecha vuelve a las otras formas.
+- "Finko oyó", sobre la factura, se toca para corregir la frase. Corregirla reemplaza lo cambiado a mano, salvo la factura adjunta.
+- La factura de lo que se dijo cabe sin deslizar: qué es (gasto, ingreso) se cambia en ella misma (D9).
 
 ### fix(primer-uso): TIN.9, la pantalla del nombre queda fija · 2026-12-27
 

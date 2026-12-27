@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.16 (2026-12-27, SW v1131).
+- **Verificado contra**: INI.16 (2026-12-27, SW v1132).
 
 **Dónde vive**
 

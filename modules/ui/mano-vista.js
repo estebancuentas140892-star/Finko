@@ -237,6 +237,10 @@ export const htmlHojaDia = (elegido, sin) => `
   <div class="fijo-opciones fijo-opciones--dias" role="group" aria-label="Qué día">${Array.from({ length: 31 }, (_, i) => `<button type="button" data-action="mano-poner" data-campo="diaPago" data-valor="${i + 1}" aria-pressed="${i + 1 === elegido}" aria-label="Día ${i + 1}">${i + 1}</button>`).join('')}</div>
   <button type="button" class="ano-enlace" data-action="mano-poner" data-campo="diaPago" data-valor="">${sin}</button>`;
 
+/** Lo que Finko oyó, para corregirlo (ADR 338 D8). */
+export const htmlHojaDicho = dicho => `
+  <div class="ano-dato"><label for="mano-casilla">Finko oyó</label><textarea id="mano-casilla" class="ano-dato__texto apu-dicho__campo" rows="3" maxlength="500" autocomplete="off" autocapitalize="sentences">${esc(dicho)}</textarea></div>`;
+
 /** Una sola casilla: pesos, porcentaje o texto. @param {{ tipo: 'pesos'|'porcentaje'|'texto', rotulo: string, valor: any }} d */
 export const htmlHojaCasilla = ({ tipo, rotulo, valor }) => `
   <div class="ano-dato"><label for="mano-casilla">${rotulo}</label>${tipo === 'texto'

@@ -8,7 +8,7 @@
 @media (max-width: 1023px) {
   /* ── LA PORTADA ───────────────────────────────────────────── */
   .mano .anotar__cab { gap: 10px; padding-left: 16px; }
-  .mano .anotar__cab > .boton-cab[hidden] { display: none; }
+  .anotar__cab > .boton-cab[hidden] { display: none; }
   .mano .anotar__titulo { flex: 0 1 auto; font-size: 1.5rem; letter-spacing: -0.025em; }
   .mano .anotar__titulo:focus { outline: none; }
   .mano[data-pantalla="todas"] .anotar__titulo { font-size: min(1.9375rem, 8vw); }
