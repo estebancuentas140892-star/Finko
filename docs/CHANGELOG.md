@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
+
+SW v1131. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
+
+- La ventana de hablar queda sin el valor ni "Mejor lo escribo"; una flecha vuelve a las otras formas.
+- "Finko oyó", sobre la factura, se toca para corregir la frase. Corregirla reemplaza lo cambiado a mano, salvo la factura adjunta.
+- La factura de lo que se dijo cabe sin deslizar: qué es (gasto, ingreso) se cambia en ella misma (D9).
+
 ### fix(primer-uso): TIN.9, la pantalla del nombre queda fija · 2026-12-27
 
 SW v1130. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md).

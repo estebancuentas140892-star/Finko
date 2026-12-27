@@ -138,6 +138,14 @@ export const tituloDe = lugar => SECCIONES[lugar]?.titulo ?? '¿Qué anotamos?';
 export const htmlEjemplos = (tipo, lugar) => `
   <div class="apu-decir"><p>${icon('micro')}Puedes decir</p><ul role="list">${ejemplosDe(tipo, lugar).map(x => `<li>${x.replace(/^"|"$/g, '').replace(/^.*$/, '“$&”')}</li>`).join('')}</ul></div>`;
 
+/** Lo que Finko oyó: se toca para corregirlo, y lo lee otra vez (ADR 338 D8). */
+export const htmlDicho = dicho => `
+  <button type="button" class="apu-decir apu-dicho" data-action="mano-hoja" data-hoja="dicho" aria-haspopup="dialog">
+    <span class="apu-dicho__t">${icon('micro')}Finko oyó</span>
+    <span class="apu-dicho__que">“${esc(dicho)}”</span>
+    <span class="apu-dicho__corregir">${icon('edit')}Corregir</span>
+  </button>`;
+
 export const htmlAMano = () => `<h3 class="apu-mano">${icon('edit')}O llena la factura</h3>`;
 export const enlaceALasFormas = () => enlace({ texto: 'Hablar o leer un documento', accion: 'apunte-formas' });
 
@@ -148,6 +156,9 @@ export const htmlOpciones = (tipo, retiro = false) => `
   <div class="apu-opciones" role="group" aria-label="Qué vas a apuntar">${OPCIONES.map(o => `
     <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
   </div>`;
+
+/** En la factura de lo que se dijo: qué es, que se toca para cambiarlo. @param {string} tipo */
+export const htmlCambiarQueEs = tipo => `<button type="button" class="ano-tarjeta__cambiar" data-action="mano-hoja" data-hoja="queEs" aria-haspopup="dialog" aria-label="${tipo}. Cambiar qué es">${tipo}${icon('chevron-down')}</button>`;
 
 export { htmlFormas };
 
@@ -184,7 +195,7 @@ export const htmlOyendo = (oido, oye) => `
   </section>`;
 export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}</p>`
   : `<ul class="apu-ejemplos alternan" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
-export const htmlPieOyendo = oye => boton(oye ? { texto: 'Terminar', accion: 'apunte-listo', icono: 'check' } : { texto: 'Empezar a hablar', accion: 'apunte-empezar', icono: 'micro' }) + enlace({ texto: 'Mejor lo escribo', accion: 'apunte-escribir' });
+export const htmlPieOyendo = oye => boton(oye ? { texto: 'Terminar', accion: 'apunte-listo', icono: 'check' } : { texto: 'Empezar a hablar', accion: 'apunte-empezar', icono: 'micro' });
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });
 export const htmlTeclas = () => `<div class="kp-zona apu-teclas">${htmlTecladoFinko({ sistema: false })}</div>`;

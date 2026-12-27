@@ -233,7 +233,7 @@ function _pantalla() {
   if (_e.modo === 'voz') {
     return { titulo: _tituloVacio(), arriba: vista.htmlEscucha({ previo: _e.texto, oido: _e.oido, oye: Boolean(_escucha), ejemplo: _caja().placeholder.replace(/^Ejemplo: /, '') }), cuerpo: '',
       pie: _escucha ? [{ texto: 'Terminar', accion: 'anotar-listo', icono: 'check' }]
-        : [{ texto: 'Escribirlo', accion: 'anotar-escribir', principal: false }, { texto: 'Empezar a hablar', accion: 'anotar-empezar', icono: 'micro' }] };
+        : [{ texto: 'Empezar a hablar', accion: 'anotar-empezar', icono: 'micro' }] };
   }
   if (_e.modo === 'leyendo') {
     return { titulo: 'Leyendo tu archivo', cuerpo: vista.htmlLeyendo({ vista: _foto }), pie: [{ texto: 'Mejor lo escribo', accion: 'anotar-escribir', principal: false }] };
@@ -537,6 +537,7 @@ function _pintar({ decir = '', arriba = false } = {}) {
   _pedirTasas();
   const p = _pantalla();
   _el('anotar-titulo').textContent = p.titulo;
+  _el('anotar-atras').hidden = _e.modo !== 'voz';
   _overlay().dataset.parte = SECCIONES[_e.lugar] ? _e.lugar : 'registrar';
   _el('anotar-caja').hidden = !p.caja;
   _el('anotar-arriba').innerHTML = p.arriba ?? '';
@@ -709,6 +710,15 @@ function _hablar() {
   Object.assign(_e, { modo: 'voz', oido: '', fallo: '' });
   _pintar({ arriba: true });
   _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
+}
+
+/** De la ventana de hablar a la caja, sin lo que se alcanzó a oír. */
+function _dejarDeHablar() {
+  _escucha?.soltar();
+  _escucha = null;
+  _e.modo = '';
+  _pintar({ arriba: true });
+  _overlay().querySelector('[data-action="anotar-hablar"]')?.focus({ preventScroll: true });
 }
 
 function _empezarAOir() {
@@ -1333,6 +1343,7 @@ function _registrar() {
   const acciones = {
     'anotar-hablar': _hablar,
     'anotar-empezar': _empezarAOir,
+    'anotar-atras': _dejarDeHablar,
     'anotar-listo': () => _escucha?.terminar(),
     'anotar-escribir': _escribir,
     'anotar-cerrar': () => cerrarModal(_overlay()),
