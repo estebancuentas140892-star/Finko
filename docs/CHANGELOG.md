@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.15, el aviso de un pago y los logos en claro · 2026-12-27
+
+SW v1134. [ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `mostrarToast()` acepta `cifras`; quien avise de un pago las pide a `cifrasDelPago()` y no escribe el párrafo.
+- El color de los logos en claro sale de `--marca-hondo`: una marca nueva lo toma sola.
+
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
 SW v1133. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).

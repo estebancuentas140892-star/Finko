@@ -64,3 +64,19 @@ test('la tarjeta de un pago: si no caben, el valor baja y el nombre sigue de cor
   await expect(nombre).toHaveText('Cuota de Davivienda');
   expect(await nombre.evaluate(e => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))).toBeLessThan(1.5);
 });
+
+// ADR 349: las piezas del aviso encajan y nada se sale, tampoco en un celular chico con la letra grande.
+for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
+  test(`el aviso de un pago cabe a ${ancho} px con la letra a ${letra} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 700 });
+    await page.goto('/');
+    await page.evaluate(async (px) => {
+      document.documentElement.style.fontSize = `${px}px`;
+      const [{ mostrarToast }, { cifrasDelPago }] = await Promise.all([import('/modules/ui/toast.js'), import('/modules/ui/cifras-del-pago.js')]);
+      mostrarToast({ titulo: 'Pagaste la cuota de Davivienda', cifras: cifrasDelPago({ nombre: 'Bancolombia', banco: 'Bancolombia', saldo: 1_124_100_000 }, { queda: 246_290_000 }), accion: { texto: 'Deshacer', alTocar() {} }, enlace: { texto: 'Me cobraron más', alTocar() {} } });
+    }, letra);
+    const aviso = page.locator('.fk-toast');
+    await expect(aviso.locator('.fk-toast__cifra')).toHaveText(['Te queda en Bancolombia $1.124.100.000', 'Te queda en tu fondo $246.290.000']);
+    expect(await aviso.evaluate(t => [...t.querySelectorAll('.fk-toast__cifra b, .fk-toast__pie button')].every(e => e.e.getBoundingClientRect().right <= t.getBoundingClientRect().right - 10))).toBe(true);
+  });
+}

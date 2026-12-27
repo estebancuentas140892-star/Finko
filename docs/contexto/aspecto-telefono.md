@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.13 (2026-12-27, SW v1127).
+- **Verificado contra**: ASP.15 (2026-12-27, SW v1134).
 
 **Dónde vive**
 
@@ -56,6 +56,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.15 (ADR 349): el aviso de un pago en piezas que encajan; en claro, el borde y la sombra de los logos son de su propio color.
 - 2026-12-27 ASP.14 (ADR 344): botones dorados, ventanas con filo, logo sin cuadro y globo de Tino.
 - 2026-12-27 ASP.13 (ADR 342): la franja de la hora, del color de lo que tiene debajo.
 - 2026-12-27 ASP.12 (ADR 335): sin nombre ni lupa arriba, las pestañas en placa y el ojo junto a la cifra.

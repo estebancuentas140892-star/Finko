@@ -443,6 +443,17 @@
   --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
   --fk-ventana-fondo: #0b2a24;      /* donde termina */
   --fk-ventana-apoyo: #c9dad3;      /* su texto de apoyo */
+  /* El aviso de lo que pasó y sus piezas (ADR 349). */
+  --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
+  --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+  --fk-aviso-pieza-borde: rgba(255, 255, 255, 0.2);
+  --fk-aviso-boton: rgba(143, 208, 181, 0.13);
+  --fk-aviso-boton-borde: rgba(143, 208, 181, 0.6);
+  --fk-aviso-boton-tinta: #ffffff;
+  --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
+  --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
+  --fk-aviso-curva: 26px;           /* la punta de afuera */
+  --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   --fk-globo-1: #ffffff;
   --fk-globo-2: #eef2ee;
   --fk-globo-tinta: #16302a;
