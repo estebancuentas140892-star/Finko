@@ -92,7 +92,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Cómo se ve: [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
+- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Se ve en [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio, Primera impresión, Registrar y Día a día ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
 - **Con dibujo aprobado, falta en la app:** Fijos, en espera del visto del usuario a los cuatro de arriba.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.

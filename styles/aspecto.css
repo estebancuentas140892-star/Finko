@@ -783,16 +783,18 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(5))) { max-height: 340px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(3))) { max-height: 168px; }
   body:not(.kid) .pu > .portada + .pu-lugares { --logo: min(34vw, 140px); }
-  body:not(.kid) .pu-hoja .pu-lugares { --logo: 76px; grid-auto-rows: minmax(104px, auto); }
-  body:not(.kid) .pu-lugares > .pu-lugar { position: relative; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 92px; padding: 8px 6px 11px; border-radius: var(--cuadro); background: none; box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
+  body:not(.kid) .pu-hoja .pu-lugares { --logo: 80px; grid-auto-rows: minmax(112px, 1fr); }
+  body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
-  body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 6px 6px 2.1rem; border-radius: inherit; box-shadow: none; }
-  body:not(.kid) .pu-lugares > .pu-lugar--largo { min-height: 126px; }
-  body:not(.kid) .pu-lugares > .pu-lugar--largo > .bank-avatar { padding-bottom: 3.5rem; }
-  body:not(.kid) .pu-lugar > .bank-avatar > .icon { width: 100%; height: 100%; max-height: var(--logo); }
-  body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { max-height: calc(0.62 * var(--logo)); }
+  /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
+     logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
+  body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  /* Sombra detrás del nombre: el blanco se lee también sobre los rojos y el verde. */
+  body:not(.kid) .pu-lugar > .bank-avatar::after { background: linear-gradient(transparent 38%, rgb(0 0 0 / 0.12) 74%); }
+  body:not(.kid) .pu-lugar > .bank-avatar > .icon { flex: none; width: var(--logo); height: 178%; max-height: var(--logo); }
+  body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { height: 110%; max-height: calc(0.62 * var(--logo)); }
   body:not(.kid) .pu-lugares > .pu-lugar--otro { background: var(--fk-forma-plata); }
-  body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 1 1 auto; width: auto; height: auto; background: none; }
+  body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 0 1 calc(0.56 * var(--logo)); width: auto; height: auto; min-height: 0; background: none; }
   body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --fk-icon-size: 44px; }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }

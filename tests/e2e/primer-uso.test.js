@@ -111,6 +111,22 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
     await expect(page.locator('#sec-dash')).toContainText('$90.000');
   });
+
+  test('los cuadros de los bancos miden igual y llevan todo al centro, aunque el nombre pida dos renglones', async ({ page }) => {
+    await pasarNombre(page);
+    const revisar = async (raiz) => {
+      const cuadros = await page.locator(`${raiz} .pu-lugar`).evaluateAll(els => els.map((el) => {
+        const c = el.getBoundingClientRect();
+        const partes = [...el.children].map(h => h.getBoundingClientRect());
+        return { nombre: el.textContent, ancho: Math.round(c.width), alto: Math.round(c.height), arriba: partes[0].top - c.top, abajo: c.bottom - partes.at(-1).bottom };
+      }));
+      expect(new Set(cuadros.map(c => `${c.ancho} x ${c.alto}`)).size, JSON.stringify(cuadros)).toBe(1);
+      for (const c of cuadros) expect(Math.abs(c.arriba - c.abajo), JSON.stringify(c)).toBeLessThanOrEqual(1);
+    };
+    await revisar('#onboarding .pu');
+    await page.locator('#onboarding [data-action="lugar-otros"]').click();
+    await revisar('.pu-otros');
+  });
 });
 
 for (const tema of ['light', 'dark']) {
