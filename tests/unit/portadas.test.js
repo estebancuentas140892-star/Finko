@@ -9,6 +9,8 @@ import { describe, it, expect } from 'vitest';
 import { PARTES as PARTES_DE_FINKO } from '../../modules/infra/partes.js';
 
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
+/** Un color que apunta a otro (`var(--fk-…)`), con el valor del otro. */
+const resuelto = (t, id) => { const otro = /^var\(--fk-([a-z0-9-]+)\)$/.exec(t[id]); return otro ? resuelto(t, otro[1]) : t[id]; };
 const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -38,7 +40,7 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t
   });
 
   it('Registrar: el título se lee en todo el degradado', () => {
-    for (const n of [1, 2]) expect(contraste(rgb(t['portada-registrar-tinta']), rgb(t[`portada-registrar-${n}`]))).toBeGreaterThanOrEqual(4.5);
+    for (const n of [1, 2]) expect(contraste(rgb(t['portada-registrar-tinta']), rgb(resuelto(t, `portada-registrar-${n}`)))).toBeGreaterThanOrEqual(4.5);
   });
 });
 

@@ -5,6 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirLaCaja } from './helpers/registrar.js';
 
 const CUENTAS = [{ id: 'b', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01' }];
 const CDT = { id: 'i', tipo: 'CDT', nombre: 'CDT Bancolombia', monto: 1_000_000, tasaEA: 9, plazoMeses: 6, fechaInicio: '2026-12-10', cuentaId: 'b', fechaCreacion: '2026-12-10' };
@@ -32,7 +33,7 @@ test.describe('teléfono', () => {
 
   test('la que se registra con el + queda en Movimientos; Deshacer la quita', async ({ page }) => {
     await abrir(page, { nivel: 'intermedio' });
-    await page.click('.nav-item--registrar');
+    await abrirLaCaja(page);
     await page.fill('#anotar-texto', 'Invertí 1 millón en un CDT de Bancolombia');
     await page.locator('#anotar-pie').getByRole('button', { name: /Revisar|Seguir/ }).click();
     await page.locator('#mano-pie [data-action="mano-guardar"]').click();

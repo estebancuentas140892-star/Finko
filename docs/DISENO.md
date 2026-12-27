@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos, las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 ---
 
@@ -63,7 +63,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay y dónde ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md)), Por resolver, Ten cuidado, Finko te aconseja, Tu semana y Novedades.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
-- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): solo Inicio pregunta qué se anota. Hablar y leer un documento pesan igual ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
@@ -81,8 +81,8 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Se adapta al celular:** completo o, con poca memoria, sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
-- **Logos** de empresas y bancos sobre su color ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
-- **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo dibuja.
+- **Logos** de empresas y bancos en su metal, nunca planos ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
+- **Tino:** máximo uno por pantalla, y haciendo algo del lugar. Sin fondo y según el espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo dibuja.
 - **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
@@ -94,7 +94,8 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
-- **El espacio se aprovecha,** sin huecos ni achicar la letra o lo que se toca.
+- **El espacio se aprovecha:** sin huecos ni renglones de más.
+- **Lo que más se toca va abajo,** cerca del pulgar.
 - **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.

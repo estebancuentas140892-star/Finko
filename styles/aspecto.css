@@ -186,7 +186,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   :is(.pu-listo, .pu-abierto) + .pu-abierto { --fk-forma-compacta: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
   :is(.pu-listo, .pu-abierto) + .pu-listo:has(+ .pu-listo, + .pu-abierto),
   :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
-  .pu > .pu-lugares { margin-top: 10px; }
 
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
   .ini-barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
@@ -300,6 +299,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) #sec-agenda { isolation: isolate; }
   /* El color cambia solo de izquierda a derecha: así el nombre, las pestañas y la
      cifra, que son bloques aparte, se ven como uno, también al bajar. */
+  body:not(.kid) .primer-uso,
   body:not(.kid) .section { --portada-color: linear-gradient(90deg, var(--portada-1), color-mix(in srgb, var(--portada-1) 45%, var(--portada-2))); }
   body:not(.kid) .portada {
     --portada-sube: 480px;
@@ -317,24 +317,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     border-radius: 0 0 var(--barra-curva) var(--barra-curva);
     background: var(--portada-color);
     box-shadow: inset 0 -1.5px 0 var(--portada-linea, var(--fk-portada-linea)), 0 8px 20px var(--fk-ini-sombra);
-    content: '';
-    pointer-events: none;
-  }
-  /* En el primer uso no hay curva abajo: sube una hoja clara. */
-  body:not(.kid) .pu .portada::before,
-  body:not(.kid) .ini-lugares__pregunta::before { bottom: calc(-40px - var(--portada-aire, 0px)); border-radius: 0; background: linear-gradient(350deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px))); box-shadow: none; }
-  body:not(.kid) .pu .portada::after,
-  body:not(.kid) .ini-lugares__pregunta::after {
-    position: absolute;
-    top: calc(100% + var(--portada-aire, 0px));
-    left: 50%;
-    z-index: -1;
-    display: block;
-    width: 100vw;
-    height: 41px;
-    margin-left: -50vw;
-    border-radius: 40px 40px 0 0;
-    background: var(--fk-bg-base);
     content: '';
     pointer-events: none;
   }
@@ -737,7 +719,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* ── 10. REGISTRAR ────────────────────────────────────────────
      Aquí la portada es el fondo de toda la pantalla y la hoja, lo que va
      después de la caja. */
-  body:not(.kid) .modal-overlay.anotar { --portada-1: var(--fk-portada-registrar-1); --portada-2: var(--fk-portada-registrar-2); background: linear-gradient(var(--portada-1), var(--portada-2) 440px); }
+  body:not(.kid) .modal-overlay.anotar { --portada-1: var(--fk-portada-registrar-1); --portada-2: var(--fk-portada-registrar-2); --portada-color: linear-gradient(90deg, var(--portada-1), color-mix(in srgb, var(--portada-1) 45%, var(--portada-2))); background: var(--portada-color); }
   body:not(.kid) .anotar__cab { padding-bottom: 10px; color: var(--fk-portada-registrar-tinta); }
   body:not(.kid) .anotar__cab > .boton-cab { background: var(--fk-portada-registrar-boton); box-shadow: none; color: var(--fk-portada-registrar-tinta); }
   body:not(.kid) .anotar__cuerpo { display: flex; flex-direction: column; padding: 0; }
@@ -747,6 +729,15 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .anotar__resto { flex: 1 0 auto; padding-top: 10px; border-radius: 40px 40px 0 0; background: var(--fk-bg-base); }
   body:not(.kid) .anotar__pie { background: var(--fk-bg-base); }
   body:not(.kid) .con-mini .ano-caja__micro { border-radius: 999px; }
+
+  /* "Apunte rápido" (ADR 324): la portada termina en la curva de Inicio y baja
+     con lo de arriba; el título, que no baja, lleva el mismo color. */
+  body:not(.kid) .modal-overlay.mano[data-pantalla="apunte"] { background: var(--fk-bg-base); }
+  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: var(--portada-color); }
+  body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba { border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--portada-color); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
+  body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
+  body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
+  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__resto { padding: 14px 12px 8px; border-radius: 0; background: none; }
 
   /* La portada es del color de lo que se anota (ADR 288) o de la sección donde
      se tocó el + (ADR 293). */
@@ -769,40 +760,40 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) #sec-dash { --portada-1: var(--fk-portada-inicio-1); --portada-2: var(--fk-portada-inicio-2); }
   body:not(.kid) .primer-uso .modal__body { overflow-x: clip; }
   body:not(.kid) .pu { isolation: isolate; }
-  body:not(.kid) .pu .portada { --portada-aire: 14px; --degrada-antes: 190px; }
+  body:not(.kid) .pu .portada { --portada-aire: 12px; }
   body:not(.kid) .pu .portada ~ .pu__pie { position: sticky; }
-  body:not(.kid) .pu .portada + * { margin-top: 6px; }
-  body:not(.kid) .pu-nombre textarea:focus-visible { outline: none; border-bottom-width: 5px; }
-  body:not(.kid) .pu-nombre { padding: 8px 10px 12px; border-radius: 0; background: none; }
-  body:not(.kid) .pu__titulo.portada { max-width: none; padding: 2px 10px 14px; }
-  body:not(.kid) .pu__titulo.portada { --degrada-antes: 60px; }
-  body:not(.kid) .pu__tino { margin-bottom: 0; }
-  /* El nombre: lo que sobra de pantalla es de la portada, no un hueco abajo. */
-  body:not(.kid) .pu:has(> .pu-nombre) > .pu__saludo,
-  body:not(.kid) .pu:has(> .pu-nombre) > .pu-nombre { margin-top: auto; }
-  body:not(.kid) .pu:has(> .pu-nombre) > .pu__pie { margin-top: 0; }
-  body:not(.kid) .pu-nombre label,
+  body:not(.kid) .pu__titulo.portada { padding: 0 8px 4px; font-size: min(1.6875rem, 7.35vw); letter-spacing: -0.035em; }
   body:not(.kid) .pu-abierto label { color: inherit; }
-  body:not(.kid) .pu-nombre .pu-falta,
   body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
-  body:not(.kid) .pu-casilla--falta { box-shadow: none; }
   body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
   body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
-  /* Los lugares: cada casilla lleva el color de su banco y el logo arriba, sin
-     cuadro. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 60px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-auto-rows: minmax(92px, 1fr); max-height: 520px; }
+  /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
+     llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
+     primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
+     los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 92px; --curva: 50px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
+  body:not(.kid) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(odd) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:last-child { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(odd) { --cuadro: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:first-child { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu-lugares > .pu-lugar:nth-child(2) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:only-child { --cuadro: var(--curva); }
+  body:not(.kid) .pu > .pu-lugares { flex: 1 0 auto; grid-auto-rows: minmax(92px, 1fr); max-height: 600px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(5))) { max-height: 340px; }
   body:not(.kid) .pu > .pu-lugares:not(:has(> :nth-child(3))) { max-height: 168px; }
-  body:not(.kid) .pu > .portada + .pu-lugares { --logo: clamp(80px, 27.4vw - 7.7px, 100px); }
-  body:not(.kid) .pu-hoja .pu-lugares { --logo: 56px; grid-auto-rows: minmax(100px, auto); }
-  body:not(.kid) .pu-lugares > .pu-lugar { flex-direction: column; justify-content: center; gap: 4px; min-height: 92px; padding: 8px 6px; background: var(--lugar-sombra, linear-gradient(transparent, transparent)), var(--marca, var(--fk-bg-elevated)); color: var(--marca-tinta, var(--fk-text-primary)); font-size: min(1rem, 6vw); text-align: center; }
-  body:not(.kid) .pu-lugar--sombra { --lugar-sombra: linear-gradient(transparent 45%, var(--fk-marca-sombra)); }
-  body:not(.kid) .pu-lugares .pu-lugar__logo { position: relative; flex: 0 1 var(--logo); width: var(--logo); min-height: 0; border-radius: 0; background: none; }
-  /* Absoluto: si la casilla queda baja, el dibujo se encoge con su espacio. */
-  body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --sale: -8%; position: absolute; top: calc(-1 * var(--sale)); left: calc(-1 * var(--sale)); width: calc(100% + 2 * var(--sale)); height: calc(100% + 2 * var(--sale)); }
-  body:not(.kid) .pu-lugares .pu-lugar__logo > .pu-lugar__marca { --sale: 12.5%; }
-  body:not(.kid) .pu-lugar--otro .pu-lugar__logo > .icon { --sale: -24%; }
+  body:not(.kid) .pu > .portada + .pu-lugares { --logo: min(34vw, 140px); }
+  body:not(.kid) .pu-hoja .pu-lugares { --logo: 76px; grid-auto-rows: minmax(104px, auto); }
+  body:not(.kid) .pu-lugares > .pu-lugar { position: relative; flex-direction: column; justify-content: flex-end; gap: 4px; min-height: 92px; padding: 8px 6px 11px; border-radius: var(--cuadro); background: none; box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
+  body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
+  body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 6px 6px 2.1rem; border-radius: inherit; box-shadow: none; }
+  body:not(.kid) .pu-lugares > .pu-lugar--largo { min-height: 126px; }
+  body:not(.kid) .pu-lugares > .pu-lugar--largo > .bank-avatar { padding-bottom: 3.5rem; }
+  body:not(.kid) .pu-lugar > .bank-avatar > .icon { width: 100%; height: 100%; max-height: var(--logo); }
+  body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { max-height: calc(0.62 * var(--logo)); }
+  body:not(.kid) .pu-lugares > .pu-lugar--otro { background: var(--fk-forma-plata); }
+  body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 1 1 auto; width: auto; height: auto; background: none; }
+  body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --fk-icon-size: 44px; }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
@@ -817,8 +808,8 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* La misma pregunta en Inicio, para quien la dejó para después. */
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::before,
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::after { content: none; }
-  body:not(.kid) .ini-lugares__pregunta { --portada-aire: 8px; --degrada-antes: 200px; padding: 6px 10px 18px; border-radius: 0; background: none; }
-  body:not(.kid) .ini-lugares__pregunta ~ * { position: relative; z-index: 1; margin-top: 14px; }
+  body:not(.kid) .ini-lugares__pregunta { --portada-aire: 0px; padding: 0 10px 18px; border-radius: 0; background: none; }
+  body:not(.kid) .ini-lugares__pregunta ~ * { position: relative; z-index: 1; margin-top: 6px; }
   body:not(.kid) .ini-lugares__saludo > .tino-sol { margin-bottom: 0; }
 
   /* El degradado lo pinta otro bloque, así que quien mide el contraste (axe)
@@ -830,7 +821,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .cal-banda,
   body:not(.kid) .perfil-inicio__saludo,
   body:not(.kid) .ini-lugares__saludo,
-  body:not(.kid) .pu__saludo,
   body:not(.kid) .pu__volver { background-image: linear-gradient(transparent, transparent); }
 
   /* ── 12. MOVIMIENTO ───────────────────────────────────────── */

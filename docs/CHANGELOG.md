@@ -18,6 +18,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - En Restaurantes, el espacio entre la pizza y su pedazo queda vacío, como en el dibujo.
 - Faltan Antojos, Familia y Otros ([plan](relevo/iconos-propios.md)).
 
+### feat(registrar): MANO.6, Registrar y la primera vez con el estilo de Inicio · 2026-12-27
+
+SW v1102. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), fichas [mano](contexto/mano.md), [anotar](contexto/anotar.md) y [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- El +: ejemplos de qué decir arriba, los campos en medio y, abajo, Hablar y Leer documento con el mismo peso, más Mensaje y Escribir. Las mismas formas en Inicio recién llegado.
+- Retiro sale de Transferencia y es el quinto tipo. La categoría se escoge junto a "¿En qué fue?", sin escribir.
+- Solo Inicio pregunta qué se va a anotar: Ahorro y Me deben ya preguntan lo suyo. En el computador, "Registrar" no se repite junto al botón de la sección.
+- La primera vez: Tino saluda por el nombre, y los bancos van grandes, con su metal y las puntas de los cuadros.
+
 ### style(marcas): ICO.7, los logos vivos y el metal en las categorías de Fijos · 2026-12-27
 
 SW v1100. [ADR 323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md), fichas [sistema-visual](contexto/sistema-visual.md) y [categorias](contexto/categorias.md).

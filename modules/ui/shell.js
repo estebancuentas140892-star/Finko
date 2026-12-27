@@ -414,6 +414,7 @@ function _syncPrimarioTopbar(activo) {
  * `_syncPrimarioTopbar` ya evalúa. Cuando la sección no tiene primario propio
  * (Análisis, Ahorro, Movimientos, Fondo, Inversión, Ajustes), "Registrar"
  * recupera el lleno, porque entonces sí es la acción principal disponible.
+ * Desde el ADR 324, con primario propio "Registrar" además se esconde.
  *
  * @param {boolean} seccionTienePrimario
  */
@@ -427,6 +428,8 @@ function _syncJerarquiaPrimarios(seccionTienePrimario) {
   if (registrar) {
     registrar.classList.toggle('btn-primary',   !seccionTienePrimario);
     registrar.classList.toggle('btn-secondary', seccionTienePrimario);
+    // Una sección con lo suyo no pregunta además qué se va a registrar (ADR 324).
+    registrar.hidden = seccionTienePrimario;
   }
 }
 

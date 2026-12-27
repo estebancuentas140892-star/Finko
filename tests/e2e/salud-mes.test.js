@@ -44,6 +44,7 @@ test.describe('teléfono', () => {
       await page.goto('/#dash');
       await page.click('.nav-item--registrar');
       await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
+      await page.click('#mano-monto');
       for (const t of ['1', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
       await page.click('#mano-pie [data-action="mano-guardar"]');
       await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);

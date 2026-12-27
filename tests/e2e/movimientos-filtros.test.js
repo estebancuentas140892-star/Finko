@@ -238,7 +238,7 @@ test.describe('Sin movimientos (M11)', () => {
     // ORI.1e (ADR 215 D1): en el teléfono dice que se llena solo.
     await expect(page.locator('#lista-movimientos .empty-state__title')).toHaveText('Aquí queda todo lo que registras', { timeout: 15_000 });
     await expect(page.locator('#movimientos-buscar')).toHaveCount(0);
-    await expect(page.locator('#lista-movimientos [data-action="registrar-abrir-hoja"]')).toHaveText('Registrar un movimiento');
+    await expect(page.locator('#lista-movimientos [data-action="registrar-segun-seccion"]')).toHaveText('Registrar un movimiento');
   });
 });
 

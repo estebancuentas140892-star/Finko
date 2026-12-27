@@ -1040,7 +1040,7 @@ test.describe.serial('Onboarding', () => {
     await expect(tino).toBeVisible();
     await expect.poll(() => tino.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     await page.locator('#onboarding-nombre').fill('María Camila');
-    await page.locator('#onboarding .pu-casilla label').click();
+    await page.locator('#onboarding .pu-casilla__marca').click();
     await page.locator('#form-onboarding [type="submit"]').click();
 
     // La segunda pantalla se puede dejar para después.

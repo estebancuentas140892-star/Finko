@@ -15,7 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirHojaDelComputador } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -31,7 +31,7 @@ async function decir(page, texto) {
 /** ADR 282 D2: en Mis cuentas, el botón central; la sección ya no repite el micrófono. */
 async function contarUnIngreso(page) {
   await expect(page.locator('#sec-tesoreria [data-action="dictar-abrir"]:visible')).toHaveCount(0);
-  await page.locator('.nav-item--registrar').click();
+  await abrirLaCaja(page);
 }
 
 /** Contar un ingreso en "¿Qué anotamos?" y pasar a su formulario. */

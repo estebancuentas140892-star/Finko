@@ -43,7 +43,7 @@
 | Despliegue del sub-nivel según el hash activo (INT.1b) | ver [`sistema-visual.md`](sistema-visual.md), dueño único de las anclas de navegación de `ui/shell.js` | `markActiveNav()`, `GRUPO_AHORRO` |
 | Indentación y borde del sub-nivel (INT.1b) | `styles/layout.css` | `.nav-subnav`, `.nav-item--sub` |
 | Clases de plataforma del nav | `styles/responsive.css` | `.nav-item--mobile-only`, `.nav-item--no-mobile` |
-| Disparador de Registrar en móvil: abre "¿Qué anotamos?" en todas partes ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) | `index.html`, `modules/ui/anotar-puerta.js` | `.nav-item--registrar.nav-item--mobile-only`, acción `registrar-segun-seccion` |
+| Disparador de Registrar en móvil: abre lo de cada sección ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)) | `index.html`, `modules/ui/anotar-puerta.js` | `.nav-item--registrar.nav-item--mobile-only`, acción `registrar-segun-seccion` |
 | Hoja de registrar (existe en el DOM en las dos plataformas) | `index.html` | `#modal-registrar` |
 | Ancho de modal en escritorio (INT.1f, D8): 840px, `--onboarding` se excluye a mano | `styles/modals.css` | `.modal`, `.modal--sm/--lg/--xl/--mas/--onboarding` |
 | Grid de 2 columnas del `<form>` en escritorio (INT.1f, D8): emparejamiento vía `:has()` | `styles/responsive.css` | bloque "ESCRITORIO (>= 1024px): formulario de modal a dos columnas" |
@@ -93,7 +93,7 @@
 | Qué | Antes | Después |
 |---|---|---|
 | Alto del encabezado de sección (13 secciones) | 36px de título + 32 de separación | 1px, oculto visualmente |
-| Botones llenos simultáneos en la barra superior | 2 ("Registrar" lleno y el de la sección en secundario) | 1, y es el de la sección |
+| Botones llenos simultáneos en la barra superior | 2 ("Registrar" lleno y el de la sección en secundario) | 1, y es el de la sección; desde el ADR 324, "Registrar" ni se ve ahí |
 | Ancho de contenido con la barra plegada | 1376 (igual que expandida) | el control ya no existe en ese rango |
 | Espacio libre del nav con todo desplegado | no aplica (las hijas se ocultaban) | 184px, sin desplazamiento interno |
 | Grupos de navegación con rótulo legible | 2 de 3 | 4 de 4 |

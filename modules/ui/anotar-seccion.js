@@ -1,8 +1,8 @@
 /**
- * anotar-seccion.js - el + según la sección (ADR 293). En Día a día, Fijos,
- * Deudas y Límites, la pantalla del + pregunta lo de ahí: su título, sus
- * ejemplos, sus formas de contarlo y lo que se elige con un toque. En las
- * demás sigue "¿Qué anotamos?". Puro: `ui/anotar.js` le da los datos.
+ * anotar-seccion.js - el + según la sección (ADR 293 y 324). En cada sección
+ * donde se anota, la pantalla del + pregunta lo de ahí: su título, sus
+ * ejemplos, sus formas de contarlo y lo que se elige con un toque. Qué se va a
+ * anotar solo se pregunta en Inicio. Puro: `ui/anotar.js` le da los datos.
  *
  * Solo registra lo nuevo: pagar y abonar está en cada pago fijo y en cada
  * deuda (ADR 298).
@@ -59,6 +59,16 @@ export const SECCIONES = Object.freeze({
     titulo: '¿Cuál es tu límite?', ejemplos: ['"Máximo 300 mil en restaurantes"', '"No más de 150 mil en ropa"', '"80 mil en domicilios"'],
     formas: [_HABLAR], suyos: ['presupuesto'], no: 'un límite',
   },
+  fondo: {
+    titulo: '¿Cuánto guardas?', ejemplos: ['"Guardé 100 mil en el fondo"', '"50 mil para emergencias"', '"Saqué 80 mil del fondo"'],
+    formas: [_HABLAR], suyos: ['fondo', 'fondo-sacar'], no: 'dinero para mi fondo',
+  },
+  apartados: {
+    titulo: '¿Para qué es la reserva?', ejemplos: TIPOS.apartados.ejemplos, formas: [_HABLAR], suyos: ['apartados'], no: 'una reserva',
+  },
+  metas: { titulo: '¿Qué quieres lograr?', ejemplos: TIPOS.metas.ejemplos, formas: [_HABLAR], suyos: ['metas'], no: 'una meta' },
+  inversion: { titulo: '¿Qué inversión es?', ejemplos: TIPOS.inversion.ejemplos, formas: [_HABLAR], suyos: ['inversion'], no: 'una inversión' },
+  personales: { titulo: '¿A quién le prestaste?', ejemplos: TIPOS.presto.ejemplos, formas: [_HABLAR], suyos: ['presto'], no: 'un préstamo' },
 });
 
 // ── LO QUE SE DICE, LEÍDO DESDE AQUÍ ─────────────────────────────
@@ -125,7 +135,7 @@ export const UNO = {
  */
 export function htmlEsOtraCosa(a, lugar) {
   const s = SECCIONES[lugar];
-  if (!s || s.suyos.includes(a.tipo)) return '';
+  if (!s || s.suyos.includes(a.tipo) || (a.personaId && lugar === 'personales')) return '';
   const donde = parte(a.personaId ? 'personales' : TIPOS[a.tipo].parte);
   const queda = a.tipo === 'ingreso' && !a.personaId ? parte('movimientos').nombre : donde.nombre;
   return `
@@ -139,6 +149,9 @@ export function htmlEsOtraCosa(a, lugar) {
 const _otraCosa = '<button type="button" class="ano-enlace" data-action="anotar-otra-cosa">Anotar otra cosa</button>';
 const _titulo = texto => `<h3 class="ano-titulo">${texto}</h3>`;
 
+/** El formulario de aquí, vacío. */
+const _llenarAMano = (tipo, parteDe) => `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="${tipo}" data-parte="${parteDe}"><span class="parte-icono" aria-hidden="true">${icon('edit')}</span><span class="mano-textos"><b>Llenar a mano</b></span></button>`;
+
 /** "¿Con qué pagaste?": tocar una cuenta abre el gasto con ella puesta. */
 const _htmlConQue = ({ cuentas, tarjetas, ocultos }) => {
   const teja = (id, dibujo, nombre, sub) => `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto" data-cuenta="${esc(id)}">${dibujo}<span class="mano-textos"><b>${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span></button>`;
@@ -149,7 +162,7 @@ const _htmlConQue = ({ cuentas, tarjetas, ocultos }) => {
     ...tarjetas.map(t => teja(TARJETA_PREFIJO + t.id, `<span class="ano-logo" data-parte="deudas">${icon('deudas')}</span>`, t.descripcion || 'Tu tarjeta', 'Se suma a tu deuda')),
   ];
   return `<section data-parte="gast">${_titulo(todas.length ? '¿Con qué pagaste?' : 'O llénalo a mano')}<div class="mano-tejas ${largas ? 'juntas' : 'mano-tejas--cuentas juntas-en-dos'}">${todas.join('')
-    || `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto"><span class="parte-icono" aria-hidden="true">${icon('edit')}</span><span class="mano-textos"><b>Llenar a mano</b></span></button>`}</div></section>`;
+    || _llenarAMano('gasto', 'gast')}</div></section>`;
 };
 
 const _INCLUYE = [['todo', 'c-etiqueta', 'Toda la categoría', 'Todo lo que gastas en ella'], ['parte', 'i-analisis', 'Solo una parte', 'Por ejemplo, los domicilios']];
@@ -166,6 +179,7 @@ const _htmlQueIncluye = () => `
 export function htmlDeLaSeccion(lugar, d) {
   const cuerpo = lugar === 'gast' ? _htmlConQue(d) + d.seguido
     : lugar === 'presupuesto' ? _htmlQueIncluye()
-      : `<section>${_titulo(SECCIONES[lugar].nuevo)}${htmlClases(lugar)}</section>`;
+      : SECCIONES[lugar].nuevo ? `<section>${_titulo(SECCIONES[lugar].nuevo)}${htmlClases(lugar)}</section>`
+        : `<section>${_titulo('O escríbelo tú')}<div class="mano-tejas juntas">${_llenarAMano(SECCIONES[lugar].suyos[0], lugar)}</div></section>`;
   return cuerpo + _otraCosa;
 }

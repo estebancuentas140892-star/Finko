@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirLaCaja } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 852 }, hasTouch: true });
 
@@ -25,7 +26,7 @@ async function abrir(page, dia) {
   await expect(page.locator('#sec-movimientos.active')).toBeVisible({ timeout: 10_000 });
 }
 async function anotar(page, frase) {
-  await page.click('.nav-item--registrar');
+  await abrirLaCaja(page);
   await page.fill('#anotar-texto', frase);
   await page.locator('#anotar-pie').getByRole('button', { name: 'Guardar gasto', exact: true }).click();
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(0);

@@ -1,42 +1,89 @@
 /* ============================================================
-   FINKO - APUNTE RÁPIDO (ADR 293)
-   El + de Inicio: los cuatro, el valor, hablar o tomar foto y el
-   teclado de Finko. Es la pantalla de "Llenar a mano" con menos,
+   FINKO - APUNTE RÁPIDO (ADR 293 y 324)
+   El + de Inicio y de Día a día: qué se puede decir, los campos,
+   las formas de contarlo y el teclado de Finko. Es la pantalla de "Llenar a mano" con menos,
    así que aquí va solo lo suyo. Solo el teléfono.
    ============================================================ */
 
 @media (max-width: 1023px) {
-  /* ── LOS CUATRO ───────────────────────────────────────────── */
-  .mano[data-pantalla="apunte"] .anotar__titulo { flex: 1 1 auto; font-size: min(1.625rem, 7.4vw); }
-  .mano[data-pantalla="apunte"] .mano-arriba { gap: 0; padding: 0 10px 12px; }
-  .apu-opciones { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-bottom: 10px; }
-  .apu-opcion { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 62px; padding: 6px 8px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-portada-registrar-boton); color: inherit; font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
-  .apu-opcion > b { font-weight: var(--fk-font-semibold); }
-  .apu-opcion .parte-icono { width: 28px; height: 28px; border-radius: 10px 4px; background: none; color: inherit; }
-  .apu-opcion .parte-icono .icon { --fk-icon-size: 20px; }
-  .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); color: var(--fk-text-primary); }
-  .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
-  .apu-opcion[aria-pressed="true"] .parte-icono { background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
-  .apu-opcion[aria-pressed="true"] .parte-icono .icon { --fk-icon-size: 18px; }
+  /* ── LAS FORMAS DE CONTARLO ───────────────────────────────────
+     Una sola figura. Hablar y leer un documento, del mismo tamaño y del
+     mismo dorado; mensaje y escribir, en plata. También en Inicio. */
+  .formas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .formas button { display: flex; align-items: center; justify-content: center; min-width: 0; margin: 0; border: 0; color: var(--fk-forma-tinta); font: inherit; font-weight: var(--fk-font-bold); line-height: 1.2; text-align: center; cursor: pointer; }
+  .formas .icon { flex: none; stroke-width: 2.2; }
+  .formas__hablar,
+  .formas__documento { min-height: 126px; background: var(--fk-forma-oro); box-shadow: var(--fk-forma-sombra-oro); color: var(--fk-forma-tinta); }
+  .formas .formas__hablar { flex-direction: column; gap: 8px; border-radius: var(--fk-redonda) var(--fk-punta) var(--fk-punta) var(--fk-punta); font-size: min(1.25rem, 5.6vw); }
+  .formas__hablar .icon { --fk-icon-size: 42px; }
+  .formas__documento { display: grid; grid-template: 1fr auto / repeat(2, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: var(--fk-punta) var(--fk-redonda) var(--fk-punta) var(--fk-punta); }
+  .formas--sin-voz .formas__documento { grid-column: 1 / -1; border-top-left-radius: var(--fk-redonda); }
+  .formas__documento > p { display: grid; grid-column: 1 / -1; place-items: center; margin: 0; padding: 2px; color: inherit; font-size: min(1.125rem, 4.75vw); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; text-align: center; }
+  .formas .formas__de { flex-direction: column; gap: 3px; min-height: 66px; padding: 6px 2px; border-radius: var(--fk-punta); background: var(--fk-forma-luz); font-size: min(1rem, 4.2vw); }
+  .formas__de .icon { --fk-icon-size: 26px; }
+  .formas__otras { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .formas .formas__otra { gap: 9px; min-height: 52px; padding: 6px; border-radius: var(--fk-punta) var(--fk-punta) var(--fk-punta) var(--fk-redonda); background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); font-size: min(1.0625rem, 4.6vw); }
+  .formas .formas__otra:last-child { border-radius: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-punta); }
+  .formas__otra .icon { --fk-icon-size: 23px; }
+  html[data-detalle="sencillo"] .formas :is(button, div) { box-shadow: none; }
 
-  /* ── EL VALOR Y LAS OTRAS FORMAS ──────────────────────────── */
-  .apu-valor { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
-  .apu-valor > label { font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-medium); }
-  .apu-formas { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 12px; }
-  .apu-forma { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-bold); cursor: pointer; }
-  .apu-forma .icon { --fk-icon-size: 21px; flex: none; }
+  /* ── ARRIBA: QUÉ SE PUEDE DECIR ───────────────────────────── */
+  .mano[data-pantalla="apunte"] .anotar__cab { padding-bottom: 6px; }
+  .mano[data-pantalla="apunte"] .anotar__titulo { flex: 1 1 auto; font-size: min(1.6875rem, 7.4vw); }
+  .mano[data-pantalla="apunte"] .anotar__cab > .boton-cab { background: none; }
+  .mano[data-pantalla="apunte"] .mano-arriba { padding: 0 14px 16px; }
+  .mano[data-pantalla="apunte"] .mano-arriba:empty { padding-bottom: 8px; }
+  .apu-decir { box-sizing: border-box; width: 100%; padding: 11px 16px 13px; border-radius: 22px 22px 22px 6px; background: var(--fk-ini-capa); color: inherit; text-align: left; }
+  .apu-decir > p { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .apu-decir .icon { --fk-icon-size: 19px; flex: none; }
+  .apu-decir li { font-size: 1.0625rem; line-height: 1.4; }
+  .apu-decir li:first-child { font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
+
+  /* ── EN MEDIO: LOS CAMPOS, UNA SOLA FIGURA ────────────────── */
+  .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
+  .apu-mano .icon { --fk-icon-size: 20px; }
+  .mano[data-escribe] .apu-mano,
+  .mano[data-escribe] .anotar__resto > [data-parte="gast"]:has(.ano-lista) { display: none; }
+  .apu-opciones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .apu-opcion { display: flex; grid-column: span 2; align-items: center; justify-content: center; min-height: 44px; padding: 4px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
+  .apu-opcion:nth-child(n + 4) { grid-column: span 3; }
+  .apu-opcion:nth-child(1) { border-top-left-radius: 23px; }
+  .apu-opcion:nth-child(3) { border-top-right-radius: 23px; }
+  .apu-opcion:nth-child(4) { border-bottom-left-radius: 23px; }
+  .apu-opcion:nth-child(5) { border-bottom-right-radius: 23px; }
+  .apu-opcion > b { font-weight: var(--fk-font-semibold); }
+  .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
+  .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
+  .apu-campos { display: flex; flex: 1 0 auto; flex-direction: column; gap: 4px; max-height: 320px; }
+  .apu-campos > :is(.apu-valor, .mano-nombre) { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; padding: 9px 16px; border-radius: var(--figura); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
+  .apu-campos :is(.apu-valor, .mano-nombre) > label { color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
+  .apu-campos .mano-valor__campo { align-self: flex-start; justify-content: flex-start; padding-bottom: 2px; font-size: min(2.625rem, 11.5vw, calc((100vw - 60px) / (var(--n, 0.6) + 0.75))); }
+  .con-mini .apu-campos .mano-nombre textarea { min-height: 30px; padding: 2px 0 3px; border-bottom-color: transparent; }
+  .con-mini .apu-campos .mano-nombre textarea:focus-visible { padding-bottom: 1.5px; border-bottom-color: var(--fk-pz-bien-icono); }
+  /* La categoría, junto al nombre: si las dos no caben, baja a su renglón. */
+  .apu-campos > .mano-nombre:has(> #apunte-categoria) { flex-flow: row wrap; align-items: center; align-content: center; justify-content: flex-start; gap: 0 10px; padding-right: 8px; }
+  .apu-campos > .mano-nombre:has(> #apunte-categoria) > :is(label, .mano-error) { flex: 1 0 100%; }
+  .con-mini .apu-campos > .mano-nombre:has(> #apunte-categoria) > textarea { flex: 1 1 9.5rem; width: 0; min-width: 0; }
+  #apunte-categoria { flex: 0 1 auto; max-width: 100%; }
+  #apunte-categoria:empty { display: none; }
+  .mano #apunte-categoria > .ano-ficha { gap: 6px; min-height: 44px; padding: 4px 10px 4px 8px; border-radius: var(--fk-punta) var(--fk-punta) 16px var(--fk-punta); background: var(--fk-pz-suave); box-shadow: none; font-weight: var(--fk-font-semibold); }
+  .apu-campos:has(> #apunte-fichas:empty) > .mano-nombre { border-radius: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
+  /* De a dos; la que tiene una palabra larga toma su renglón: ninguna se parte. */
+  #apunte-fichas > .ano-fichas { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mano #apunte-fichas .ano-ficha { flex: 1 1 calc(50% - 2px); gap: 7px; min-height: 54px; padding: 6px 10px; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); font-weight: var(--fk-font-semibold); text-align: left; }
+  .mano #apunte-fichas .ano-ficha > span:not(.bank-avatar) { overflow-wrap: break-word; min-width: auto; }
+  .mano #apunte-fichas .ano-ficha:last-child { border-bottom-right-radius: var(--fk-redonda); }
+  .mano #apunte-fichas .ano-ficha:nth-last-child(2):nth-child(odd) { border-bottom-left-radius: var(--fk-redonda); }
+  .mano #apunte-fichas .ano-ficha:last-child:nth-child(odd) { border-bottom-left-radius: var(--fk-redonda); }
 
   /* ── LOS DATOS ────────────────────────────────────────────── */
   .mano[data-pantalla="apunte"] .anotar__resto { gap: 8px; }
-  #apunte-fichas:empty { display: none; }
+  .apu-campos > #apunte-fichas:empty { display: none; }
   .apu-pregunta { margin: 0; padding: 0 8px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; }
   .apu-lados { display: flex; flex-wrap: wrap; gap: 8px; }
   .apu-lado { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .apu-lado .icon { --fk-icon-size: 20px; stroke-width: 2.6; }
   .apu-lado[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
-  .mano .ano-ficha.apu-accion { background: var(--fk-pz-suave); box-shadow: none; }
-  .mano .ano-ficha.apu-accion[data-parte] { background: var(--parte); color: var(--fk-text-primary); }
-  .mano .ano-ficha.apu-accion[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--parte-fuerte); }
   .mano .ano-parece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 14px 4px 12px; border-radius: 30px 12px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .mano .ano-parece > div > p:last-child { padding-bottom: 8px; }
 
@@ -65,19 +112,26 @@
   #mano-teclas { flex: none; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--fk-bg-base); }
   #mano-teclas[hidden] { display: none; }
   .mano:has(#mano-teclas:not([hidden])) .anotar__pie { padding-bottom: 8px; }
-  .apu-teclas .kp { gap: 6px; }
-  .apu-teclas .kp__k { min-height: 50px; border-radius: 16px; background: var(--fk-pz-suave); box-shadow: none; }
-  .apu-teclas .kp__k--suave { background: transparent; color: var(--fk-text-primary); }
+  .apu-teclas .kp { gap: 4px; }
+  .apu-teclas .kp__k { min-height: 50px; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
+  .apu-teclas .kp__k:nth-child(1) { border-top-left-radius: 22px; }
+  .apu-teclas .kp__k:nth-child(3) { border-top-right-radius: 22px; }
+  .apu-teclas .kp__k:nth-last-child(3) { border-bottom-left-radius: 22px; }
+  .apu-teclas .kp__k:last-child { border-bottom-right-radius: 22px; }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
   #modal-mano[data-open][data-pantalla="apunte"] ~ .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  /* En una pantalla baja todo se junta, para que nada quede detrás de las formas. */
   @media (max-height: 760px) {
-    .mano:has(#mano-teclas:not([hidden])) .apu-opcion { flex-direction: row; gap: 6px; min-height: 46px; padding: 4px 6px; }
-    .mano:has(#mano-teclas:not([hidden])) .apu-opcion .parte-icono { display: none; }
-    .mano:has(#mano-teclas:not([hidden])) .mano-valor__campo { font-size: min(2.75rem, 12vw); }
-    .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
+    .formas__hablar,
+    .formas__documento { min-height: 104px; }
+    .formas .formas__de { min-height: 58px; }
+    .formas__hablar .icon { --fk-icon-size: 34px; }
+    .formas .formas__otra { min-height: 48px; }
+    .apu-decir li:nth-child(3) { display: none; }
     .apu-teclas .kp__k { min-height: 44px; }
+    .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
   }
-  html[data-teclado] .mano[data-pantalla="apunte"] :is(.apu-opciones, .apu-formas) { display: none; }
+  html[data-teclado] .mano[data-pantalla="apunte"] .apu-opciones { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     :is(.apu-opcion, .apu-lado) { transition: background-color 150ms ease, box-shadow 150ms ease; }

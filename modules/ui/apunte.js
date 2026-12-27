@@ -1,7 +1,8 @@
 /**
- * apunte.js - "Apunte rápido", el + de Inicio (ADR 293): lo que pasa sin
- * avisar y hay que apuntar ya. Un gasto, un ingreso, una transferencia o un
- * préstamo, con el valor primero y todo en una pantalla. Aquí van sus
+ * apunte.js - "Apunte rápido", el + de Inicio (ADR 293) y el de Día a día
+ * (ADR 324): lo que pasa sin avisar y hay que apuntar ya. Un gasto, un
+ * ingreso, una transferencia o un préstamo, todo en una pantalla: arriba,
+ * qué se puede decir; en medio, los campos; abajo, las formas. Aquí van sus
  * palabras y su HTML, puros; quien lo mueve es `ui/mano.js`, con las mismas
  * cuentas y las mismas hojas de "Llenar a mano".
  */
@@ -9,18 +10,26 @@
 import { icon } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, sinPunto } from '../infra/utils.js';
+import { SECCIONES } from './anotar-seccion.js';
 import { boton, enlace, htmlFicha, htmlOido } from './anotar-vista.js';
+import { htmlFormas } from './formas.js';
 import * as datos from './mano-datos.js';
 import { FORMULARIOS } from './mano-tipos.js';
 import { htmlTecladoFinko } from './teclado-finko.js';
 
-/** Los cuatro, en su orden. `tipos`: los de FORMULARIOS que caben ahí; el primero es con el que abre. */
+/**
+ * Los cinco, en su orden: arriba lo que entra, sale o se presta; abajo, lo que
+ * solo cambia de lugar. `tipos`: los de FORMULARIOS que caben ahí; el primero
+ * es con el que abre. Un retiro es una transferencia al efectivo (ADR 324).
+ */
 export const OPCIONES = Object.freeze([
   { nombre: 'Gasto', tipos: ['gasto'], ejemplo: 'Almuerzo 18 mil' },
   { nombre: 'Ingreso', tipos: ['ingreso'], ejemplo: 'Me llegaron 250 mil' },
-  { nombre: 'Transferencia', tipos: ['transferir'], ejemplo: 'Saqué 200 mil del cajero' },
   { nombre: 'Préstamo', tipos: ['presto', 'deudas'], ejemplo: 'Le presté 50 mil a Andrés' },
+  { nombre: 'Transferencia', tipos: ['transferir'], ejemplo: 'Pasé 100 mil a Nequi' },
+  { nombre: 'Retiro', tipos: ['transferir'], retiro: true, ejemplo: 'Saqué 200 mil del cajero' },
 ]);
+const _esEsta = (o, tipo, retiro) => o.tipos.includes(tipo) && Boolean(o.retiro) === (tipo === 'transferir' && retiro);
 
 /** ¿Se puede apuntar aquí? */
 export const cabeEnElApunte = tipo => OPCIONES.some(o => o.tipos.includes(tipo));
@@ -32,13 +41,14 @@ const _PALABRAS = {
   presto: { que: '¿A quién?', ejemplo: 'Andrés', nombre: 'Escribe a quién le prestaste.' },
   deudas: { cuanto: '¿Cuánto te prestaron?', que: '¿Quién te prestó?', ejemplo: 'Ana', monto: 'Escribe cuánto te prestaron.', nombre: 'Escribe quién te prestó.' },
   transferir: { destino: 'Elige a dónde llegó.' },
+  retiro: { cuanto: '¿Cuánto sacaste?', monto: 'Escribe cuánto sacaste.' },
 };
 export const palabras = tipo => _PALABRAS[tipo] ?? {};
 
-/** Lo que falta, dicho con las palabras de aquí. */
-export function falta(m, s) {
+/** Lo que falta, dicho con las palabras de aquí. @param {boolean} [retiro] */
+export function falta(m, s, retiro = false) {
   const x = datos.falta(m, s);
-  return x && { ...x, texto: palabras(m.tipo)[x.campo] ?? x.texto };
+  return x && { ...x, texto: palabras(retiro ? 'retiro' : m.tipo)[x.campo] ?? x.texto };
 }
 
 const _b = t => `<b>${esc(t)}</b>`;
@@ -72,17 +82,36 @@ export const lineasDeComoQueda = (m, s, d) => (m.monto > 0 && !_PRESTAMO.has(m.t
 
 // ── LO QUE SE VE ─────────────────────────────────────────────────
 
+/** Cómo decirlo, según lo que se va a anotar. En Inicio, el gasto también deja ver que cabe un ingreso. */
+const _EJEMPLOS = {
+  gasto: ['"Almuerzo, 18 mil con Nequi"', '"Me llegaron 250 mil"'],
+  ingreso: ['"Me llegaron 250 mil"', '"Me pagaron 900 mil en Bancolombia"'],
+  transferir: ['"Pasé 100 mil de Nequi a Bancolombia"', '"Saqué 200 mil del cajero"'],
+  retiro: ['"Saqué 200 mil del cajero"', '"Retiré 50 mil de Nequi"'],
+  presto: ['"Le presté 50 mil a Andrés"', '"Ana me prestó 80 mil"'],
+  deudas: ['"Ana me prestó 80 mil"', '"Le presté 50 mil a Andrés"'],
+};
+export const ejemplosDe = (tipo, lugar) => SECCIONES[lugar]?.ejemplos ?? _EJEMPLOS[tipo] ?? _EJEMPLOS.gasto;
+
+/** El título del +, según dónde se tocó. */
+export const tituloDe = lugar => SECCIONES[lugar]?.titulo ?? '¿Qué anotamos?';
+
+/** "Puedes decir", en la portada. */
+export const htmlEjemplos = (tipo, lugar) => `
+  <div class="apu-decir"><p>${icon('micro')}Puedes decir</p><ul role="list">${ejemplosDe(tipo, lugar).map(x => `<li>${x.replace(/^"|"$/g, '').replace(/^.*$/, '“$&”')}</li>`).join('')}</ul></div>`;
+
+export const htmlAMano = () => `<h3 class="apu-mano">${icon('edit')}O escríbelo a mano</h3>`;
+export const enlaceALasFormas = () => enlace({ texto: 'Hablar o leer un documento', accion: 'apunte-formas' });
+
 const _icono = tipo => icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono);
 
-/** Los cuatro, arriba. */
-export const htmlOpciones = tipo => `
+/** Los cinco, sobre los campos. @param {boolean} [retiro] */
+export const htmlOpciones = (tipo, retiro = false) => `
   <div class="apu-opciones" role="group" aria-label="Qué vas a apuntar">${OPCIONES.map(o => `
-    <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}" data-parte="${FORMULARIOS[o.tipos[0]].parte}" aria-pressed="${o.tipos.includes(tipo)}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><b>${o.nombre}</b></button>`).join('')}
+    <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
   </div>`;
 
-/** Hablar y tomar foto. Sin voz en este navegador, solo la foto. */
-export const htmlFormas = voz => `
-  <div class="apu-formas juntas-en-dos">${voz ? `<button type="button" class="apu-forma" data-action="apunte-hablar">${icon('micro')}<span>Hablar</span></button>` : ''}<button type="button" class="apu-forma" data-action="apunte-foto">${icon('camara')}<span>Tomar foto</span></button></div>`;
+export { htmlFormas };
 
 /** Prestar o que presten: las dos son un préstamo, al revés. */
 export const htmlQuienPresto = tipo => `
@@ -90,14 +119,14 @@ export const htmlQuienPresto = tipo => `
     <button type="button" class="apu-lado" data-action="apunte-opcion" data-tipo="${t}" aria-pressed="${t === tipo}">${t === tipo ? icon('check') : ''}<span>${texto}</span></button>`).join('')}
   </div>`;
 
-const _accion = (accion, icono, texto, { datos: con = {}, puesta = null, parte: deParte = '' } = {}) => `<button type="button" class="ano-ficha apu-accion" data-action="${accion}"${Object.entries(con).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${deParte ? ` data-parte="${deParte}"` : ''}${puesta === null ? '' : ` aria-pressed="${puesta}"`}>${icon(icono)}<span>${texto}</span></button>`;
+const _accion = (accion, icono, texto, con = {}) => `<button type="button" class="ano-ficha" data-action="${accion}"${Object.entries(con).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${icon(icono)}<span>${texto}</span></button>`;
 
 /**
  * Lo de una transferencia: a dónde más pudo llegar, cuándo y para quién.
- * @param {{ fecha: string, efectivo: boolean, sacado: boolean, falta: boolean }} d `fecha`: su ficha. `efectivo`: ¿pudo salir en efectivo? `sacado`: ya está elegido. `falta`: no hay otra cuenta suya en Finko.
+ * @param {{ fecha: string, falta: boolean }} d `fecha`: su ficha. `falta`: no hay otra cuenta suya en Finko.
  */
-export const htmlDeLaTransferencia = ({ fecha, efectivo, sacado, falta: sinOtra }) => `
-  <div class="ano-fichas">${efectivo ? _accion('apunte-efectivo', 'saldo', 'Saqué efectivo', { puesta: sacado, parte: 'tesoreria' }) : ''}${sinOtra ? _accion('mano-hoja', 'cuentas', 'Otra cuenta mía', { datos: { hoja: 'otraCuenta' } }) : ''}${fecha}${_accion('mano-hoja', 'personales', 'Fue para alguien más', { datos: { hoja: 'paraQuien' } })}</div>`;
+export const htmlDeLaTransferencia = ({ fecha, falta: sinOtra }) => `
+  <div class="ano-fichas">${sinOtra ? _accion('mano-hoja', 'cuentas', 'Otra cuenta mía', { hoja: 'otraCuenta' }) : ''}${fecha}${_accion('mano-hoja', 'personales', 'Fue para alguien más', { hoja: 'paraQuien' })}</div>`;
 
 /** "¿Fue para alguien más?": entonces no es una transferencia. */
 export const htmlParaQuien = () => `
@@ -123,4 +152,4 @@ export const htmlPieOyendo = () => boton({ texto: 'Listo', accion: 'apunte-listo
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });
 export const htmlTeclas = () => `<div class="kp-zona apu-teclas">${htmlTecladoFinko({ sistema: false })}</div>`;
-export const fichaDeLaFactura = () => htmlFicha('factura', `${icon('check')}<span>Con factura</span>`, { accion: 'mano-hoja', flecha: false });
+export const fichaDeLaFactura = puesta => htmlFicha('factura', `${icon(puesta ? 'check' : 'camara')}<span>${puesta ? 'Con factura' : 'Agregar factura'}</span>`, { accion: 'apunte-archivo', flecha: false });

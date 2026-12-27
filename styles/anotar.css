@@ -21,7 +21,7 @@
   .con-mini .ini-boton { display: flex; align-items: center; justify-content: center; gap: 10px; overflow-wrap: break-word; }
   .con-mini .ini-boton .icon { --fk-icon-size: 22px; flex: none; }
   .con-mini .ano-boton-suave { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
-  .ano-enlace { align-self: center; min-height: 48px; padding: 6px 14px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ano-enlace { align-self: center; text-align: center; min-height: 48px; padding: 6px 14px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .ano-enlace[hidden] { display: none; }
   .ano-enlace--izquierda { align-self: flex-start; padding-inline: 0; }
   .ano-titulo { margin: 0; padding: 12px 10px 0; font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.3; font-weight: var(--fk-font-bold); letter-spacing: -0.01em; color: var(--fk-text-primary); }

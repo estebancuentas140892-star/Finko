@@ -1,9 +1,10 @@
-/** apunte.test.js - las palabras y las piezas de "Apunte rápido" (ADR 293). */
+/** apunte.test.js - las palabras y las piezas de "Apunte rápido" (ADR 293 y 324). */
 
 import { describe, expect, it } from 'vitest';
 import * as apunte from '../../modules/ui/apunte.js';
 import { cuentaNueva } from '../../modules/ui/mano-datos.js';
 import { f } from '../../modules/infra/utils.js';
+import { leerFrase } from '../../modules/ui/lo-dicho.js';
 
 const HOY = '2026-12-22';
 const S = {
@@ -52,9 +53,26 @@ describe('lo que queda y lo que no cuenta', () => {
   it('a quien empieza no le habla de sus pagos', () => expect(apunte.detalle(m('ingreso'), S, como('principiante'))).toBe(''));
 });
 
-it('sin voz en el celular solo ofrece la foto', () => {
-  expect(apunte.htmlFormas(false)).not.toContain('apunte-hablar');
-  expect(apunte.htmlFormas(false)).toContain('apunte-foto');
+describe('las formas de contarlo (ADR 324)', () => {
+  const formas = (...con) => [...apunte.htmlFormas(...con).matchAll(/data-action="(.*?)"(?: data-forma="(.*?)")?/g)].map(x => x[2] ?? x[1]);
+  it('las cinco, a un toque', () => expect(formas(true)).toEqual(['apunte-hablar', 'apunte-foto', 'apunte-archivo', 'apunte-mensaje', 'apunte-escribir']));
+  it('sin voz en el celular, todo lo demás sigue', () => expect(formas(false)).toEqual(['apunte-foto', 'apunte-archivo', 'apunte-mensaje', 'apunte-escribir']));
+  it('desde Inicio son las mismas', () => expect(formas(true, { desdeInicio: true, tipo: 'gasto' })).toEqual(['hablar', 'foto', 'archivo', 'mensaje', 'escribir']));
+});
+
+describe('un retiro es una transferencia al efectivo (ADR 324)', () => {
+  const marcada = (...con) => /aria-pressed="true"[\s\S]*?<b>(.*?)<\/b>/.exec(apunte.htmlOpciones(...con))[1];
+  it('cada uno marca el suyo', () => expect([marcada('transferir'), marcada('transferir', true), marcada('gasto')]).toEqual(['Transferencia', 'Retiro', 'Gasto']));
+  it('dice lo que falta con sus palabras', () => expect(apunte.falta(m('transferir', { monto: null }), S, true).texto).toBe('Escribe cuánto sacaste.'));
+});
+
+it('lo que propone decir, Finko lo entiende', () => {
+  const tipos = ['gasto', 'ingreso', 'presto', 'deudas', 'transferir', 'retiro'];
+  for (const t of tipos) for (const lugar of ['', 'gast']) {
+    const frases = [...apunte.htmlEjemplos(t, lugar).matchAll(/<li>(.*?)<\/li>/g)].map(x => x[1].replace(/[“”"]|&quot;/g, ''));
+    expect(frases.length).toBeGreaterThan(0);
+    for (const frase of frases) expect(leerFrase(frase).lista, frase).toEqual([expect.objectContaining({ monto: expect.any(Number) })]);
+  }
 });
 
 it('lo escrito por la persona no entra como HTML', () => {
