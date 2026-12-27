@@ -31,6 +31,7 @@ El usuario vio que Registrar y la primera impresión "parecen apps totalmente di
 
 - **D7. El nombre:** Tino grande saluda por el nombre mientras se escribe ("¡Hola, Ana!"). Todo lo que se toca va en el cuadro de abajo.
 - **D8. Los lugares,** grandes, con el metal vivo de cada entidad y las puntas de los cuadros: el primero, como el logo; el segundo, su espejo; los del medio, redondos.
+- **D10. "¿Dónde tienes tu dinero?" se compone como el nombre** (2026-12-27, a pedido del usuario): Tino con la libreta dice "Toca un lugar y dime cuánto hay", y debajo va el cuadro con la pregunta y los lugares, de a tres. Igual en Inicio sin cuentas. Antes eran un título suelto y, en Inicio, Tino a un lado.
 
 ### El computador
 
