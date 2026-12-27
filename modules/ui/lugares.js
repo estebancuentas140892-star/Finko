@@ -40,16 +40,16 @@ export const LUGARES = Object.freeze([
 ]);
 
 /**
- * Los que salen al tocar "Otro lugar". Los nombres de dos renglones van juntos
- * en su fila, y `cuadro` es cómo se lee ahí: con espacio duro no se parte.
+ * Los que salen al tocar "Otro lugar". `cuadro` es cómo se lee ahí, siempre en un
+ * renglón (ADR 355 D7); la cuenta y el lector de pantalla llevan el nombre completo.
  */
 export const OTROS_LUGARES = Object.freeze([
   { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
   { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank',            cuadro: 'Lulo\u00a0Bank' },
   { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
-  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá',      cuadro: 'Banco\u00a0de Bogotá' },
-  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente',   cuadro: 'Banco\u00a0de Occidente' },
-  { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular' },
+  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá',      cuadro: 'Bogotá' },
+  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente',   cuadro: 'Occidente' },
+  { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular',        cuadro: 'Popular' },
   { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas' },
   { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', cuadro: 'Colpatria' },
 ]);
@@ -154,7 +154,7 @@ function _ejemplo(id) {
 /** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). */
 const _htmlLugar = ({ id, nombre, banco, cuadro = nombre }) => {
   const { color, texto } = BANCOS_CO.find(b => b.id === banco);
-  return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}" style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${cuadro}</span></button>`;
+  return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}"${cuadro === nombre ? '' : ` aria-label="${nombre}"`} style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${cuadro}</span></button>`;
 };
 
 const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
