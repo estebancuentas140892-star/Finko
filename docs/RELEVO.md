@@ -52,16 +52,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
+- [Tino con pelaje](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
 - **Se espera:** los cuatro dibujos y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
-
-### Tino con pelaje (cuenta de Linay)
-- **Rama:** `claude/project-thread-51zl17`, ADR 325. 2026-12-27, 2:10 a. m.
-- **Siguiente paso:** pasar los 21 dibujos de `assets/tino/` con luz, volumen y pelo, sin cambiar su forma, y publicarlos.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Registrar y la primera vez. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino con pelaje. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9084/9084 (2026-12-27, SW v1106) |
+| Tests unitarios + integración | 9085/9085 (2026-12-27, SW v1109) |
 | Tests E2E | 1.357/1.357 y uno que no aplica después del 24 (SW v1100). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tino con luz, volumen y pelaje - 2026-12-27**
+El mismo dibujo, con relieve ([ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)). SW v1109.
 
 **Registrar y la primera vez - 2026-12-27**
 Hablar y el documento iguales, abajo; cada sección pregunta lo suyo ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). SW v1106.
@@ -40,9 +43,6 @@ Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)).
 
 **La parte de arriba de cada sección, como Inicio - 2026-12-26**
 Sin la figura blanca, con su color y todo a la izquierda ([ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)). SW v1096.
-
-**Los dibujos del usuario tal como los hizo - 2026-12-26**
-En la barra, Cuidado personal y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
 
 ---
 

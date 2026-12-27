@@ -22,7 +22,7 @@ describe('la primera pantalla (ADR 130 D1, ADR 271 D1)', () => {
     const tino = d.querySelector('.tino-sol.pu__tino');
     expect(tino?.dataset.pose).toBe('saluda');
     expect(tino.getAttribute('aria-hidden')).toBe('true');
-    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-saluda.svg');
+    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-saluda.webp');
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
   });
 });

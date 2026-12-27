@@ -101,6 +101,6 @@ describe('TINO_POR_SECCION (ADR 129)', () => {
     const div = document.createElement('div');
     div.innerHTML = htmlBannerProposito('personales', false);
     expect(div.querySelector('.banner-proposito__tino').dataset.pose).toBe('compartir');
-    expect(div.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-compartir.svg');
+    expect(div.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-compartir.webp');
   });
 });
