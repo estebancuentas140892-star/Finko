@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.7, la factura se va llenando · 2026-12-27
+
+SW v1109. [ADR 326](DECISIONS/326-la-factura-se-va-llenando.md), fichas [mano](contexto/mano.md) y [anotar](contexto/anotar.md).
+
+- Cada dato que se escoge entra como un renglón. Lo que falta espera sobre Guardar y su botón se va al llenarlo.
+- La misma pieza para gasto e ingreso a mano, por voz, por mensaje y por foto. En el + de Inicio, también préstamo, transferencia y retiro.
+- El número, el NIT y los impuestos de una factura leída se ven desde Intermedio; antes, solo en Avanzado y sin el NIT.
+
 ### style(primer-uso): "¿Dónde tienes tu dinero?" como la pantalla del nombre · 2026-12-27
 
 SW v1108. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D10, ficha [aspecto-telefono](contexto/aspecto-telefono.md).
