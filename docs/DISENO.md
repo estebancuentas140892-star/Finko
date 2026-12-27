@@ -77,11 +77,11 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) de metal vivo, con líneas negras.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; llena y con opciones debajo, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
+- **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Se adapta al celular:** completo o sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones redondos,** uno solo lleno por pantalla, dorado ([344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)); eliminar, rojo.
-- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
-- **Logos** de empresas y bancos en su metal, nunca planos ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
+- **Botones redondos,** uno solo lleno por pantalla, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
+- **Pocas cajas y cifras grandes;** las fichas llenan el renglón.
+- **Logos** de empresas y bancos en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)): gracioso, o serio según el tema. Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
 

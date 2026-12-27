@@ -391,7 +391,7 @@
   /* La misma pregunta de la primera vez, de borde a borde. Lo que no es Tino mide
      unos 572px: el nombre, el globo, el cuadro y la barra de abajo. */
   .ini-lugares .pu-llegada { --portada-aire: 44px; flex: none; margin: 0 0 var(--portada-aire); padding: 0; overflow: visible; background: none; }
-  .ini-lugares .pu__tino { --tino-sol: clamp(130px, 100dvh - 580px, 250px) !important; flex: none; height: clamp(110px, 100dvh - 572px, 340px); min-height: 0; overflow: hidden; }
+  .ini-lugares .pu__tino { --tino-tapado: 0px; flex: none; height: clamp(130px, 100dvh - 572px, 300px); min-height: 0; overflow: hidden; }
   .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px 16px; }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */

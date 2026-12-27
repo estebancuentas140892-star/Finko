@@ -820,7 +820,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
   body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
-  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(5.3rem, 30%), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }
@@ -832,9 +832,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* De a tres, del mismo alto que ancho; con la letra grande, de a dos. Lo que
      sobra en la última fila lo ocupa el último. */
   body:not(.kid) .pu-lugares > .pu-lugar { aspect-ratio: 1; }
-  @container (min-width: calc(18.3rem + 12px)) {
+  @container (min-width: calc(15.9rem + 12px)) {
     body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 28px; }
-    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(n) { grid-column: auto; font-size: 0.9375rem; }
+    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(n) { grid-column: auto; font-size: min(0.9375rem, 4.3vw); }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(3n + 1):nth-last-child(-n + 3)) { --cuadro: var(--en-punta) var(--curva); }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child) { --cuadro: var(--curva) var(--en-punta); }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(3), :nth-child(2):last-child) { --cuadro: var(--en-punta) var(--curva); }

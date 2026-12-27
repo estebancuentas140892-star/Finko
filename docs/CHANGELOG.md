@@ -26,6 +26,13 @@ SW v1130. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha
 - Todo vive en `styles/botones-y-ventanas.css`; salen `--fk-pz-boton` y `--fk-pz-boton-tinta`.
 - Arreglado: al bajar el teclado ya no se asoma la barra de abajo.
 
+### fix(primer-uso): TIN.8, a Tino se le ven la cara y las manos · 2026-12-27
+
+SW v1129. [ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md).
+
+- Su ancho sale del espacio que deja el cuadro (`container-type: size`), no del alto de la pantalla.
+- 393 x 787 queda como medida fija en `primer-uso.test.js`, con tres tamaños de letra.
+
 ### style(portadas): ASP.13, la franja del celular es parte de Finko · 2026-12-27
 
 SW v1127. [ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
