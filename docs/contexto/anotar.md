@@ -1,6 +1,6 @@
 # Ficha de contexto: "¿Qué anotamos?" (Registrar en el teléfono)
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-27.
 
 > La pantalla única para anotar en el celular ([ADR 275](../DECISIONS/275-una-sola-pantalla-para-anotar.md)).
 >
@@ -8,14 +8,14 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: BUG-057 (2026-12-25, SW v1085).
+- **Verificado contra**: MANO.6 (2026-12-27, SW v1102).
 
 **Dónde vive**
 
 | Pieza | Archivo | Nota |
 |---|---|---|
-| La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio abre "Apunte rápido" ([`mano.md`](mano.md)) |
-| Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta y formas de Día a día, Fijos, Deudas y Límites), `desdeElLugar()` lee la frase según dónde se dijo y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). Solo registra ([298](../DECISIONS/298-el-mas-solo-registra.md)) |
+| La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio, Día a día y donde no se anota nada propio abre "Apunte rápido" ([`mano.md`](mano.md)) |
+| Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta y formas de cada sección donde se anota, [ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)), `desdeElLugar()` lee la frase según dónde se dijo y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). Solo registra ([298](../DECISIONS/298-el-mas-solo-registra.md)) |
 | El + dentro de un detalle | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-fijo` o `#modal-deuda` están abiertos |
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
@@ -33,7 +33,7 @@
 
 **Reglas de uso**
 
-- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central pregunta lo de la sección o, si no tiene lo suyo, lo sugiere ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), [282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
+- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central pregunta lo de la sección ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), [282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
 - Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
 - `soloValor` en un pago fijo: en el + de Fijos nadie dijo que lo pagó, así que se guarda cuánto llegó (`_soloElValor()` en `anotar-fijo.js`; con varios servicios, `guardarReparto(..., { soloValor })`). Lo apagan "pagué", el mensaje del banco y un comprobante ([298](../DECISIONS/298-el-mas-solo-registra.md) D3).
 - Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.

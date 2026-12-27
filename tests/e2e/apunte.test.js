@@ -16,7 +16,7 @@ const BASE = {
 };
 const datos = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 
-async function abrir(page, extra = {}) {
+async function abrir(page, extra = {}, escribe = true) {
   await page.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() { this.onend?.(); } abort() {} };
   });
@@ -24,15 +24,19 @@ async function abrir(page, extra = {}) {
   await sembrar(page, estadoBase({ ...BASE, ...extra }));
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active');
-  await registrar(page);
+  await registrar(page, escribe);
 }
-async function registrar(page) {
+/** Toca el + y, si se pide, "Escribir". */
+async function registrar(page, escribe = true) {
   await page.click('.nav-item--registrar');
-  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('Apunte rápido');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué anotamos?');
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
+  if (escribe) await page.click('#mano-pie [data-action="apunte-escribir"]');
 }
+/** De escribir a las otras formas: hablar, un documento o un mensaje. */
+const lasFormas = async (page) => { const enlace = page.locator('[data-action="apunte-formas"]'); if (await enlace.isVisible()) await enlace.click(); };
 const teclas = async (page, ...cuales) => { for (const t of cuales) await page.click(`#mano-teclas [data-tecla="${t}"]`); };
-const opcion = (page, tipo) => page.click(`.apu-opcion[data-tipo="${tipo}"]`);
+const opcion = (page, tipo) => page.click(`.apu-opcion[data-tipo="${tipo}"]:not([data-retiro])`);
 const boton = page => page.locator('#mano-pie [data-action="mano-guardar"]');
 /** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
 const nombre = async (page, texto) => { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); };
@@ -43,15 +47,16 @@ const pegar = (page, texto) => page.evaluate((t) => {
   document.getElementById('mano-nombre').dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: datosPegados, bubbles: true, cancelable: true }));
 }, texto);
 const decir = async (page, texto) => {
+  await lasFormas(page);
   await page.click('[data-action="apunte-hablar"]');
   await page.waitForFunction(() => window.__escucha);
   await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
   await page.click('[data-action="apunte-listo"]');
 };
 
-test('abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre', async ({ page }) => {
+test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre', async ({ page }) => {
   await abrir(page);
-  await expect(page.locator('.apu-opcion')).toHaveText(['Gasto', 'Ingreso', 'Transferencia', 'Préstamo']);
+  await expect(page.locator('.apu-opcion')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro']);
   await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Gasto');
   await expect(page.locator('#mano-monto')).toBeFocused();
   await expect(page.locator('#mano-monto')).toHaveAttribute('inputmode', 'none');
@@ -64,7 +69,7 @@ test('abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre
   await expect(page.locator('.fk-toast')).toContainText('Sin nombre, $18.000');
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
-  await expect(page.locator('#mano-titulo')).toHaveText('Apunte rápido');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
   await expect(page.locator('#mano-monto')).toHaveValue('');
 });
 
@@ -114,8 +119,8 @@ test('una transferencia mueve el dinero y no cuenta como gasto', async ({ page }
 test('sacar efectivo crea la cuenta Efectivo, y Deshacer la quita', async ({ page }) => {
   await abrir(page);
   await teclas(page, '1', '0', '0', '000');
-  await opcion(page, 'transferir');
-  await page.click('[data-action="apunte-efectivo"]');
+  await page.click('.apu-opcion[data-retiro]');
+  await expect(page.locator('label[for="mano-monto"]')).toHaveText('¿Cuánto sacaste?');
   await expect(page.locator('#mano-queda')).toContainText('Efectivo queda en $100.000');
   await boton(page).click();
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.saldo])).toEqual([['Bancolombia', 900000], ['Nequi', 200000], ['Efectivo', 100000]]);
@@ -239,8 +244,9 @@ test.describe('lo que parece otra cosa', () => {
 test.describe('hablar', () => {
   test('oye, entiende y deja la hoja llena', async ({ page }) => {
     await abrir(page);
+    await lasFormas(page);
     await page.click('[data-action="apunte-hablar"]');
-    await expect(page.locator('.apu-ejemplos li')).toHaveCount(4);
+    await expect(page.locator('.apu-ejemplos li')).toHaveCount(5);
     await page.click('[data-action="apunte-escribir"]');
     await expect(page.locator('#mano-monto')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
@@ -254,19 +260,43 @@ test.describe('hablar', () => {
     await decir(page, 'pues eso que te decía ayer de la cosa');
     await expect(page.locator('#mano-cuerpo')).toContainText('Finko no entendió');
     await expect(page.locator('#mano-cuerpo')).toContainText('pues eso que te decía ayer de la cosa');
-    await expect(page.locator('#mano-monto')).toBeFocused();
+    // Se puede decir otra vez o escribirlo, sin buscar nada.
+    await expect(page.locator('.formas__hablar')).toBeVisible();
+    await expect(page.locator('#mano-monto')).toBeVisible();
   });
 });
 
 test('la primera foto avisa a dónde va; con el valor puesto, queda como factura', async ({ page }) => {
   await abrir(page);
   await teclas(page, '1', '8', '000');
-  await page.click('[data-action="apunte-foto"]');
+  await page.getByRole('button', { name: 'Agregar factura' }).click();
   await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
   const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
   await elegir.setFiles({ name: 'recibo.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
   await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Con factura');
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+});
+
+test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombre (ADR 324)', async ({ page }) => {
+  await abrir(page);
+  const categoria = page.locator('#apunte-categoria [data-hoja="categoria"]');
+  await expect(categoria).toHaveText('Categoría');
+  await categoria.click();
+  await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
+  await expect(categoria).toHaveText('Restaurantes');
+  await page.click('#mano-monto');
+  await teclas(page, '1', '8', '000');
+  await boton(page).click();
+  await expect(page.locator('.fk-toast')).toContainText('Restaurantes, $18.000');
+  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.categoria])).toEqual([[18000, 'Restaurantes']]);
+});
+
+test('al escribir, la categoría se llena sola en los tres niveles', async ({ page }) => {
+  await abrir(page, { config: { ...estadoBase().config, nivel: 'principiante' } });
+  await nombre(page, 'Almuerzo');
+  await expect(page.locator('#apunte-categoria')).toHaveText('Restaurantes');
+  await opcion(page, 'ingreso');
+  await expect(page.locator('#apunte-categoria')).toHaveCount(0);
 });
 
 test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
@@ -277,7 +307,7 @@ test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
   await registrar(page);
   await expect(page.locator('.mano-borrador')).toContainText('Taxi, $25.000');
   await page.click('[data-action="apunte-seguir"]');
-  await expect(page.locator('#mano-titulo')).toHaveText('Apunte rápido');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
   await expect(page.locator('#mano-monto')).toHaveValue('25.000');
   await expect(page.locator('#mano-nombre')).toHaveValue('Taxi');
 });
@@ -290,7 +320,7 @@ test('"Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuel
   await expect(page.locator('#mano-arriba')).toHaveText('Conservas lo que ya llenaste.');
   await expect(page.locator('#mano-cuerpo')).toContainText('Con más datos');
   await page.click('#mano-atras');
-  await expect(page.locator('#mano-titulo')).toHaveText('Apunte rápido');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
   await expect(page.locator('#mano-monto')).toHaveValue('40.000');
   await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
   await page.click('[data-action="mano-tipo"][data-tipo="metas"]');
@@ -299,7 +329,7 @@ test('"Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuel
 });
 
 for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
-  test(`a ${ancho}px caben las cuatro, con el teclado puesto`, async ({ page }) => {
+  test(`a ${ancho}px caben las cinco, con el teclado puesto`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
     await abrir(page, { cuentas: [cta('a', 'Bancolombia de ahorros', 'Bancolombia', 1000000), cta('b', 'Nequi para el mercado', 'Nequi', 200000)] });
     await teclas(page, '1', '0', '0', '000', '000');
@@ -334,6 +364,9 @@ for (const tema of ['light', 'dark']) {
     await nombre(page, 'Pagué la luz');
     await revisar('parece');
     for (const tipo of ['ingreso', 'transferir', 'presto']) { await opcion(page, tipo); await revisar(tipo); }
+    await page.click('#modal-mano [data-action="modal-close"]');
+    await registrar(page, false);
+    await revisar('las formas');
     await page.click('[data-action="apunte-hablar"]');
     await revisar('oyendo');
   });

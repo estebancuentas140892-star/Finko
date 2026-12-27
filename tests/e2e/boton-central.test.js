@@ -1,9 +1,8 @@
 /**
- * boton-central.test.js - el "+" del teléfono según la sección (ADR 293). En
- * Día a día, Fijos, Deudas y Límites pregunta lo de ahí; en Inicio abre
- * "Apunte rápido" (apunte.test.js) y en las demás
- * "¿Qué anotamos?", con lo del lugar primero (ADR 288). Solo registra: lo que
- * ya existe se paga o se abona en su sección (ADR 298).
+ * boton-central.test.js - el "+" del teléfono según la sección (ADR 293 y
+ * 324). Cada sección pregunta lo suyo; qué se va a anotar solo se pregunta en
+ * Inicio (apunte.test.js) y donde no se anota nada propio. Solo registra: lo
+ * que ya existe se paga o se abona en su sección (ADR 298).
  */
 
 import { test, expect } from '@playwright/test';
@@ -14,15 +13,12 @@ test.use({ viewport: { width: 390, height: 844 } });
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true, fechaCreacion: '2026-07-01T00:00:00.000Z' };
 
 const LUGARES = [
-  ['movimientos', 'Gasto', 'Algo que pagaste'], ['agenda', 'Gasto', 'Algo que pagaste'],
-  ['analisis', 'Gasto', 'Algo que pagaste'], ['config', 'Gasto', 'Algo que pagaste'],
-  ['fondo', 'Fondo', 'Estás en Fondo'],
-  ['apartados', 'Reserva', 'Estás en Reservas'], ['metas', 'Meta', 'Estás en Metas'], ['inversion', 'Inversión', 'Estás en Inversión'],
-  ['personales', 'Me deben', 'Estás en Me deben'], ['tesoreria', 'Cuenta', 'Estás en Mis cuentas'],
+  ['fondo', 'Fondo', '¿Cuánto guardas?'], ['apartados', 'Reserva', '¿Para qué es la reserva?'], ['metas', 'Meta', '¿Qué quieres lograr?'],
+  ['inversion', 'Inversión', '¿Qué inversión es?'], ['personales', 'Me deben', '¿A quién le prestaste?'],
 ];
 
-for (const [hash, nombre, donde] of LUGARES) {
-  test(`en #${hash} abre "¿Qué anotamos?" y sugiere ${nombre}`, async ({ page }) => {
+for (const [hash, nombre, titulo] of LUGARES) {
+  test(`en #${hash} pregunta "${titulo}", y a mano abre ${nombre}`, async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto(`/#${hash}`);
     await page.waitForSelector(`#sec-${hash}.active`, { timeout: 10_000 });
@@ -30,10 +26,8 @@ for (const [hash, nombre, donde] of LUGARES) {
     await expect(central).toHaveAttribute('aria-label', 'Registrar: gasto, ingreso, pago o ahorro');
     await central.click();
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
-    await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
-    await expect(page.locator('.mano-sugerido b')).toHaveText(nombre);
-    await expect(page.locator('.mano-sugerido')).toContainText(donde);
-    await page.click('.mano-sugerido');
+    await expect(page.locator('#anotar-titulo')).toHaveText(titulo);
+    await page.click('#anotar-cuerpo [data-action="mano-abrir"]');
     await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText(nombre);
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
   });
@@ -56,13 +50,12 @@ async function abrirEn(page, hash, extra = {}, detalle = '') {
     await page.locator(detalle).first().click();
     await page.click('.sidebar--hoja .nav-item--registrar');
   } else await page.click('.nav-item--registrar');
-  await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
+  await expect(page.locator(':is(#modal-anotar, #modal-mano)[data-open]')).toHaveCount(1);
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
 }
 const guardar = page => page.click('#mano-pie [data-action="mano-guardar"]');
 
 for (const [hash, titulo, formas] of [
-  ['gast', '¿En qué gastaste?', ['Hablar', 'Tomar foto', 'Subir foto o PDF', 'Pegar mensaje']],
   ['fijos', '¿Qué pago fijo es?', ['Foto o PDF de la factura', 'Hablar', 'Pegar mensaje']],
   ['deudas', '¿Qué deuda es?', ['Hablar', 'Foto o PDF', 'Pegar mensaje']],
   ['presupuesto', '¿Cuál es tu límite?', ['Hablar']],
@@ -78,12 +71,22 @@ for (const [hash, titulo, formas] of [
   });
 }
 
-test('en Día a día, tocar con qué se pagó abre el gasto con esa cuenta', async ({ page }) => {
+test('en Día a día no pregunta qué se va a anotar: es un gasto (ADR 324)', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await page.click('.ano-cuenta');
-  await expect(page.locator('#mano-titulo')).toHaveText('Gasto');
-  await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toContainText('Nequi');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿En qué gastaste?');
+  await expect(page.locator('.apu-opcion')).toHaveCount(0);
+  await expect(page.locator('#mano-pie .formas button')).toHaveText(['Hablar', 'Foto', 'Archivo', 'Mensaje', 'Escribir']);
+  await page.click('#mano-pie [data-action="apunte-mensaje"]');
+  await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
 });
+
+for (const hash of ['tesoreria', 'movimientos', 'agenda', 'analisis']) {
+  test(`en #${hash}, donde no se anota nada propio, el + es el de Inicio`, async ({ page }) => {
+    await abrirEn(page, hash);
+    await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué anotamos?');
+    await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText(hash === 'tesoreria' ? 'Transferencia' : 'Gasto');
+  });
+}
 
 for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
   test(`en ${nivel}, el + de Fijos y el de Deudas solo registran: lo que falta se paga en la lista`, async ({ page }) => {
@@ -230,18 +233,18 @@ test('dentro de un pago fijo, la barra también lleva a otra sección', async ({
 
 test('la primera foto avisa a dónde va antes de abrir la cámara', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await page.click('[data-action="anotar-archivo"][data-fuente="archivo"]');
-  await expect(page.locator('#anotar-mini')).toContainText('Antes de la primera foto');
-  const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="anotar-aviso-visto"]')]);
+  await page.click('[data-action="apunte-archivo"]');
+  await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
+  const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
   expect(elegir).toBeTruthy();
 });
 
 for (const ancho of [320, 360, 430]) {
-  test(`a ${ancho}px caben las cuatro secciones`, async ({ page }) => {
+  test(`a ${ancho}px caben todas las secciones`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 780 });
-    for (const hash of ['gast', 'fijos', 'deudas', 'presupuesto']) {
+    for (const hash of ['gast', 'fijos', 'deudas', 'presupuesto', 'fondo', 'apartados', 'metas', 'inversion', 'personales', 'tesoreria']) {
       await abrirEn(page, hash, { compromisos: [{ ...DEUDA, descripcion: 'Cooperativa de ahorro y crédito de los trabajadores del departamento' }, ARRIENDO] });
-      const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-anotar :is(button, p, b, span)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
+      const seSale = await page.evaluate(() => [...document.querySelectorAll('.modal-overlay[data-open] :is(button, p, b, span)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
       expect(seSale, hash).toEqual([]);
       const partidas = await page.evaluate(() => [...document.querySelectorAll('#modal-anotar .mano-teja > b')].flatMap(b => [...b.textContent.matchAll(/\S+/g)].filter(({ index, 0: palabra }) => {
         const r = document.createRange();
@@ -259,7 +262,7 @@ for (const ancho of [320, 360, 430]) {
 test('la barra va de borde a borde y solo Principiante lee "Registrar"', async ({ page }) => {
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await abrirEn(page, 'gast', { config: { nivel } });
-    await page.click('#modal-anotar [data-action="modal-close"]');
+    await page.click('.modal-overlay[data-open] [data-action="modal-close"]');
     const barra = await page.locator('#sidebar').boundingBox();
     expect([barra.x, barra.width, barra.y + barra.height], nivel).toEqual([0, 390, 844]);
     await expect(page.locator('#sidebar .nav-item--registrar .nav-item__label')).toBeVisible({ visible: nivel === 'principiante' });
@@ -272,7 +275,7 @@ test('la barra va de borde a borde y solo Principiante lee "Registrar"', async (
 
 test('la curva de la barra no corta la marca de Inicio ni la de Más', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await page.click('#modal-anotar [data-action="modal-close"]');
+  await page.click('.modal-overlay[data-open] [data-action="modal-close"]');
   await expect(page.locator('#sidebar')).toHaveCSS('border-radius', '28px 28px 0px 0px');
   for (const ancho of [320, 360, 393, 430]) {
     await page.setViewportSize({ width: ancho, height: 780 });
@@ -291,7 +294,7 @@ test('la curva de la barra no corta la marca de Inicio ni la de Más', async ({ 
 
 test('la marca se para sobre la ventana abierta, con su ícono en dorado', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await page.click('#modal-anotar [data-action="modal-close"]');
+  await page.click('.modal-overlay[data-open] [data-action="modal-close"]');
   for (const [hash, dueno] of [['dash', 'dash'], ['deudas', 'gast'], ['metas', 'ahorro'], ['agenda', 'mas']]) {
     await page.evaluate((h) => { location.hash = `#${h}`; }, hash);
     await expect(page.locator(`#sec-${{ deudas: 'compromisos' }[hash] ?? hash}`)).toHaveClass(/active/);

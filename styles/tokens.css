@@ -374,7 +374,7 @@
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
-     va texto blanco, salvo en Registrar, que en claro lo lleva oscuro. */
+     va texto blanco. Registrar lleva el de Inicio (ADR 324). */
   --fk-portada-inicio-1: #16423a;
   --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #7c3a15;
@@ -397,10 +397,18 @@
   --fk-portada-inversion-2: #052c2a;
   --fk-portada-personales-1: #702364;
   --fk-portada-personales-2: #3a0d33;
-  --fk-portada-registrar-1: #6a5212;
-  --fk-portada-registrar-2: #3d2f08;
+  --fk-portada-registrar-1: var(--fk-portada-inicio-1);
+  --fk-portada-registrar-2: var(--fk-portada-inicio-2);
   --fk-portada-registrar-tinta: #ffffff;
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
+  /* Las formas de contarlo (ADR 324): el oro de la moneda y la plata de la
+     barra. Iguales en los dos temas, con la misma tinta oscura encima. */
+  --fk-forma-tinta: #12302a;
+  --fk-forma-oro: linear-gradient(140deg, #ffe08a, #f3c03c 55%, #dda322);
+  --fk-forma-plata: linear-gradient(140deg, #f9fbfa, #dbe2df 55%, #c0cac6);
+  --fk-forma-luz: rgba(255, 255, 255, 0.5);
+  --fk-forma-sombra-oro: inset 0 1px 0 #fff6d8, 0 5px 14px rgba(20, 40, 30, 0.18);
+  --fk-forma-sombra-plata: inset 0 1px 0 #ffffff, 0 5px 14px rgba(20, 40, 30, 0.18);
   --fk-portada-movimientos-1: #573616;
   --fk-portada-movimientos-2: #2c1902;
   --fk-portada-agenda-1: #443d8c;

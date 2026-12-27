@@ -23,7 +23,7 @@ test.describe('APR.6a - el niño empieza solo (ADR 100 y 271)', () => {
     await onb.locator('[data-action="onboarding-nino"]').click();
     await expect(onb.locator('#onboarding-titulo')).toHaveText('¿Cómo se llama?');
     await onb.locator('#onboarding-nombre').fill(nombre);
-    await onb.locator('.pu-casilla label').click();
+    await onb.locator('.pu-casilla__marca').click();
     await onb.locator('#form-onboarding [type="submit"]').click();
   }
 

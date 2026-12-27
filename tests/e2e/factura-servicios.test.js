@@ -6,6 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
+import { abrirLaCaja } from './helpers/registrar.js';
 
 const publico = (id, descripcion, monto) => ({ id, tipo: 'fijo', descripcion, categoria: 'Servicios públicos', monto, diaPago: 24, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01' });
 const ESTADO = estadoBase({
@@ -24,7 +25,7 @@ async function abrir(page, hash = 'gast') {
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, ESTADO);
   await page.goto(`/#${hash}`);
-  await page.locator('.nav-item--registrar').click();
+  await abrirLaCaja(page);
   await expect(anotar(page)).toBeVisible();
 }
 
@@ -112,7 +113,7 @@ test('la misma factura leída otra vez no se suma', async ({ page, browser }) =>
   await page.locator('[data-modo="repartir"]').click();
   await guardar(page).click();
   await guardado(page, s => s.gastos.length === 3);
-  await page.locator('.nav-item--registrar').click();
+  await abrirLaCaja(page);
   await leerFactura(page, browser);
   await expect(anotar(page)).toContainText('Esta factura ya está guardada');
   await expect(guardar(page)).toHaveCount(0);

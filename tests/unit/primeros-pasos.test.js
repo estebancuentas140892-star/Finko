@@ -48,14 +48,15 @@ describe('htmlPrimerosPasos()', () => {
   it('con dinero, propone anotar el primer gasto', () => {
     const d = _dom(htmlPrimerosPasos(estado({ cuentas: [CUENTA] })));
     expect(d.querySelector('#primeros-pasos-t').textContent).toBe('Anota tu primer gasto');
-    expect(d.querySelector('button').dataset.action).toBe('nuevo-gasto');
+    // Las mismas formas que en el +, y cada una abre lo suyo sin pasos de más (ADR 324).
+    expect([...d.querySelectorAll('button')].map(b => `${b.dataset.action}:${b.dataset.forma}:${b.dataset.tipo}`)).toEqual(['foto', 'archivo', 'mensaje', 'escribir'].map(f => `registrar-forma:${f}:gasto`));
     expect(d.querySelectorAll('.tino-sol')).toHaveLength(1);
   });
 
   it('con todo en cero, propone anotar lo que llegue', () => {
     const d = _dom(htmlPrimerosPasos(estado({ cuentas: [{ ...CUENTA, saldo: 0 }] })));
-    expect(d.querySelector('#primeros-pasos-t').textContent).toBe('Anota el dinero que te llegue');
-    expect(d.querySelector('button').dataset.action).toBe('nuevo-ingreso-puntual');
+    expect(d.querySelector('#primeros-pasos-t').textContent).toBe('Anota lo que te llegue');
+    expect(d.querySelector('button').dataset.action).toBe('registrar-forma');
   });
 
   it('el primer gasto se toca para corregirlo y dice de dónde salió', () => {

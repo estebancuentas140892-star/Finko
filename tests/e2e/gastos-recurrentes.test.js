@@ -6,6 +6,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 import { cosa, ficha } from './helpers/inicio.js';
+import { abrirLaCaja } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -25,7 +26,7 @@ async function abrir(page, datos, donde = 'gast') {
 }
 
 async function anotar(page, texto) {
-  await page.locator('[data-action="registrar-segun-seccion"][data-modal]:visible').click();
+  await abrirLaCaja(page);
   await page.fill('#anotar-texto', texto);
 }
 
@@ -128,6 +129,7 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     // ADR 293: el + de Inicio es "Apunte rápido"; tampoco lo vuelve a preguntar.
     await page.locator('[data-action="registrar-segun-seccion"][data-modal]:visible').click();
     const rapido = page.locator('#modal-mano[data-open]');
+    await page.click('#mano-monto');
     for (const t of ['6', '2', '000']) await rapido.locator(`#mano-teclas [data-tecla="${t}"]`).click();
     await page.fill('#mano-nombre', 'Gimnasio');
     await page.locator('#mano-nombre').blur();

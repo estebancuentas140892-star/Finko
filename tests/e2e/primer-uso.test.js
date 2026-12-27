@@ -22,7 +22,7 @@ const onb = (page) => page.locator('#onboarding');
 async function pasarNombre(page, nombre = 'Camila') {
   await page.goto('/');
   await page.locator('#onboarding-nombre').fill(nombre);
-  await onb(page).locator('.pu-casilla label').click();
+  await onb(page).locator('.pu-casilla__marca').click();
   await page.locator('#form-onboarding [type="submit"]').click();
   await expect(page.locator('#lugares-titulo')).toBeVisible();
 }
@@ -53,7 +53,7 @@ test.describe('primer uso (ADR 271)', () => {
     expect(config.nivel).toBe('principiante');
     expect(config.primerUso).toBeUndefined();
 
-    await page.locator('#panel-primeros-pasos [data-action="nuevo-gasto"]').click();
+    await page.locator('#panel-primeros-pasos [data-forma="escribir"]').click();
     await expect(page.locator('.modal-overlay[data-open]').first()).toBeVisible();
   });
 
@@ -86,7 +86,7 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(onb(page).locator('.pu-falta')).toContainText('Escribe cuánto tienes.');
     await page.locator('#lugar-monto').fill('0');
     await page.locator('#form-lugares [type="submit"]').click();
-    await expect(page.locator('#primeros-pasos-t')).toHaveText('Anota el dinero que te llegue');
+    await expect(page.locator('#primeros-pasos-t')).toHaveText('Anota lo que te llegue');
   });
 
   test('quien cierra a mitad de camino vuelve a la segunda pantalla con lo escrito', async ({ page }) => {

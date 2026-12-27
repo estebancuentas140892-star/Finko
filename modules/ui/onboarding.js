@@ -105,59 +105,59 @@ function _pintar(html, foco) {
 
 // ── 1. EL NOMBRE ─────────────────────────────────────────────────
 
+/** Cómo saluda Tino: con el primer nombre, apenas se escribe. */
+export const saludo = (nombre) => { const primero = nombre.trim().split(/\s+/)[0]; return primero ? `¡Hola, ${esc(primero)}!` : '¡Hola!'; };
+
 /**
- * La primera pantalla.
+ * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
  * @param {{ nombre?: string, acepto?: boolean, nino?: boolean, falta?: Array<'nombre' | 'casilla'>, conSalidas?: boolean }} [d]
  *   `conSalidas`: los enlaces al niño y al código, que sobran cuando la
  *   persona ya aceptó y solo volvió a corregir su nombre.
  * @returns {string}
  */
 export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falta = [], conSalidas = true } = {}) {
+  const doc = (id, texto) => `<button type="button" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
+  const acepta = suyos => `cepto los ${doc('terminos-y-condiciones', 'términos')} y el tratamiento de ${doc('tratamiento-de-datos-personales', `${suyos} datos`)}. ${doc('politica-de-privacidad', 'Privacidad')}`;
   const t = nino
-    ? { titulo: '¿Cómo se llama?', sub: 'El niño o la niña que va a usar Finko.', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre',
-        casilla: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos.', falta: 'Escribe su nombre para seguir.' }
-    : { titulo: '¿Cómo te llamas?', sub: 'Sin correo ni contraseña.', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre',
-        casilla: 'Acepto los términos y el tratamiento de mis datos.', falta: 'Escribe tu nombre para seguir.' };
+    ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.',
+        casilla: `Soy su mamá, papá o quien lo cuida, y a${acepta('sus')}`, falta: 'Escribe su nombre para seguir.' }
+    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.',
+        casilla: `A${acepta('mis')}`, falta: 'Escribe tu nombre para seguir.' };
   const faltaNombre = falta.includes('nombre');
   const faltaCasilla = falta.includes('casilla');
   return `
-    <form class="pu" id="form-onboarding" novalidate>
-      <span class="pu__marca" aria-hidden="true">${isotipo()}</span>
-      <div class="pu__saludo">
-        <div>
-          <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
-          <p class="pu__sub">${t.sub}</p>
-        </div>
-        ${htmlTinoSol('saluda', { tamano: 92, clase: 'pu__tino' })}
+    <form class="pu pu--nombre" id="form-onboarding" novalidate>
+      <div class="pu-llegada">
+        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo()}</span><b>Finko</b></p>
+        <p class="pu-globo"><b id="onboarding-saludo">${saludo(nombre)}</b><span>${t.tino}</span></p>
+        ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
-      <section class="pu-nombre portada">
-        <label for="onboarding-nombre">${t.campo}</label>
-        <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
-                  autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
-                  aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
-        ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
-      </section>
-      <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
-        <label>
-          <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
-          <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
-          <span>${t.casilla}</span>
-        </label>
-        ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
-        <div class="pu-casilla__docs">
-          <button type="button" data-action="abrir-legal" data-doc="terminos-y-condiciones">Términos</button>
-          <button type="button" data-action="abrir-legal" data-doc="tratamiento-de-datos-personales">Uso de tus datos</button>
-          <button type="button" data-action="abrir-legal" data-doc="politica-de-privacidad">Privacidad</button>
+      <div class="pu-cuadro">
+        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
+        <section class="pu-nombre">
+          <label for="onboarding-nombre">${t.campo}</label>
+          <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
+                    autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
+                    aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
+        </section>
+        <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
+          <label>
+            <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
+            <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
+            <span class="pu-casilla__texto">${t.casilla}</span>
+          </label>
+          ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
+        </section>
+        <div class="pu__pie">
+          <button type="submit" class="pu-boton">Continuar</button>
         </div>
-      </section>
-      <div class="pu__pie">
-        <button type="submit" class="pu-boton">Continuar</button>
-      </div>
       ${conSalidas ? `
       <div class="pu__salidas">
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="${nino ? 'onboarding-adulto' : 'onboarding-nino'}">${nino ? 'Es para mí' : 'Es para un niño'}</button>
-        <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código de mi familia</button>
+        <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código familiar</button>
       </div>` : ''}
+      </div>
     </form>
     <div id="onboarding-hoja"></div>`;
 }
@@ -280,9 +280,18 @@ function _abrirDesdeInicio(id) {
   if (!id) _abrirOtros();
 }
 
+/** Lo que faltaba ya está: se va su aviso. */
+function _quitarFalta(campo) {
+  document.getElementById(campo.getAttribute('aria-describedby') ?? '')?.remove();
+  campo.removeAttribute('aria-invalid');
+  campo.removeAttribute('aria-describedby');
+  campo.closest('.pu-casilla--falta')?.classList.remove('pu-casilla--falta');
+}
+
 function _alEscribir(e) {
   const campo = e.target;
-  if (campo.id === 'onboarding-nombre') { _ajustarNombre(campo); return; }
+  if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim())) _quitarFalta(campo);
+  if (campo.id === 'onboarding-nombre') { _ajustarNombre(campo); document.getElementById('onboarding-saludo').innerHTML = saludo(campo.value); return; }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
   const b = _borrador();
   const lugar = b.lugares.find(l => l.id === b.abierto);

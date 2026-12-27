@@ -6,7 +6,8 @@
  * Una sola cosa por vez, según los datos y sin guardar marcas:
  * - Sin cuentas: "¿Dónde tienes tu dinero?" y los lugares para tocar.
  * - Con cuentas y nada más: la pieza de Tino con lo primero que conviene
- *   anotar: un gasto o, si todo está en $0, el dinero que llegue.
+ *   anotar (un gasto o, si todo está en $0, el dinero que llegue) y las
+ *   formas de contarlo, a la vista (ADR 324).
  * - Con el primer gasto: ese gasto y cómo corregirlo.
  * Con algo más anotado, Inicio es el de siempre.
  *
@@ -28,8 +29,10 @@ import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra
 import { diasEntre } from '../infra/cotizaciones.js';
 import { esc, f, fechaLegible, hoy, htmlEnLineas } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
+import { htmlFormas } from './formas.js';
 import { htmlTejasLugares } from './lugares.js';
 import { mostrarToast } from './toast.js';
+import { hayVoz } from './voz.js';
 
 const MQ_TELEFONO = '(max-width: 1023.98px)';
 
@@ -58,17 +61,17 @@ export function llegada(state = S) {
 /** Lo primero que conviene anotar. */
 function _htmlEmpezar(state) {
   const enCero = _activas(state).every(c => !(Number(c.saldo) > 0));
-  const [titulo, texto, accion, boton] = enCero
-    ? ['Anota el dinero que te llegue', 'Tu pago, una venta o un regalo.', 'nuevo-ingreso-puntual', 'Anotar un ingreso']
-    : ['Anota tu primer gasto', 'Un café, el bus o el almuerzo.', 'nuevo-gasto', 'Anotar un gasto'];
+  const [titulo, ejemplo, tipo] = enCero ? ['Anota lo que te llegue', 'Me pagaron 900 mil', 'ingreso'] : ['Anota tu primer gasto', 'Un café, 5 mil', 'gasto'];
   return `
       <div class="ini-empezar${enCero ? ' ini-empezar--ingreso' : ''}">
-        ${htmlTinoSol('anota', { tamano: 104, clase: 'ini-empezar__tino' })}
-        <div class="ini-empezar__textos">
-          <h2 class="ini-empezar__titulo" id="primeros-pasos-t">${titulo}</h2>
-          <p>${texto}</p>
+        <div class="ini-empezar__cab">
+          ${htmlTinoSol('anota', { tamano: 88, clase: 'ini-empezar__tino' })}
+          <div class="ini-empezar__textos">
+            <h2 class="ini-empezar__titulo" id="primeros-pasos-t">${titulo}</h2>
+            <p>${hayVoz() ? 'Di' : 'Escribe'}: “${ejemplo}”</p>
+          </div>
         </div>
-        <button type="button" class="ini-boton ini-boton--dinero" data-action="${accion}">${boton}</button>
+        ${htmlFormas(hayVoz(), { desdeInicio: true, tipo })}
       </div>`;
 }
 

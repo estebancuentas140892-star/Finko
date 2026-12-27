@@ -5,6 +5,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
+import { hacer, abrirLaCaja } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 1_500_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 
@@ -175,13 +176,13 @@ test.describe('pagar en otra moneda (ADR 230 D17)', () => {
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
   }
   async function contar(page, frase) {
-    await page.click('.nav-item--registrar');
+    await abrirLaCaja(page);
     await page.fill('#anotar-texto', frase);
   }
   /** Los tres lugares del teléfono donde se ofrece: un gasto a mano, un fijo nuevo y corregir uno. */
   async function seOfrece(page, cuantas) {
     await page.goto('/#movimientos');
-    await page.click('.nav-item--registrar');
+    await hacer(page, 'registrar-abrir-hoja');
     await page.click('#modal-anotar [data-action="mano-abrir"][data-tipo="gasto"]');
     await page.click('[data-action="mano-mas"]');
     await expect(boton(page, /Factura/)).toBeVisible();
