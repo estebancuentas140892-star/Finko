@@ -103,7 +103,7 @@ test.describe('primer uso (ADR 271)', () => {
     await pasarNombre(page);
     await page.locator('#onboarding [data-action="onboarding-despues"]').click();
     await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'lugares');
-    await expect(page.locator('#hero-lugares-nombre')).toHaveText('Hola, Camila');
+    await expect(page.locator('#hero-lugares .pu-globo')).toContainText('¡Hola, Camila!');
     await page.locator('#hero-lugares [data-lugar="bancolombia"]').click();
     await expect(page.locator('#onboarding[data-open] #lugar-monto')).toBeVisible();
     await page.locator('#lugar-monto').fill('90000');

@@ -20,6 +20,7 @@ import { guardar } from '../infra/crud.js';
 import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
@@ -160,6 +161,31 @@ export function htmlTejasLugares(usados = []) {
       <button type="button" class="pu-lugar pu-lugar--otro" data-action="lugar-otros"><span class="pu-lugar__logo" aria-hidden="true">${icon('plus')}</span><span>Otro lugar</span></button></div>`;
 }
 
+/** Cómo saluda Tino: con el primer nombre. */
+export const saludo = (nombre, palabra = 'Hola') => {
+  const primero = (nombre ?? '').trim().split(/\s+/)[0];
+  return primero ? `¡${palabra}, ${esc(primero)}!` : `¡${palabra}!`;
+};
+
+/**
+ * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino, con la
+ * libreta, y debajo un cuadro con los lugares.
+ * @param {{ nombre?: string, palabra?: string, arriba?: string, pie?: string, clase?: string, id?: string }} [d]
+ */
+export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', arriba = '', pie = '', clase = '', id = 'lugares-titulo' } = {}) {
+  return `
+      <div class="pu-llegada${clase}">
+        ${arriba}
+        <p class="pu-globo"><b>${saludo(nombre, palabra)}</b><span>Toca un lugar y dime cuánto hay.</span></p>
+        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+      </div>
+      <div class="pu-cuadro">
+        <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>
+        ${htmlTejasLugares()}
+        ${pie}
+      </div>`;
+}
+
 /** La hoja de "Otro lugar": más bancos y, al final, el que se escribe. */
 export function htmlOtrosLugares(usados = []) {
   const bancos = _sinUsar(OTROS_LUGARES, usados);
@@ -226,24 +252,31 @@ export function textoSuma(b) {
  * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean }} [opciones]
  *   `volver`: a dónde lleva la flecha. `fallo`: el celular no pudo guardar.
  */
-export function htmlPasoLugares(b, { volver = 'Tu nombre', falta = null, fallo = false } = {}) {
+export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false } = {}) {
   const suma = textoSuma(b);
+  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>`;
+  const despues = `<div class="pu__salidas">
+        <button type="button" class="pu-enlace" data-action="onboarding-despues">Lo hago después</button>
+      </div>`;
+  if (!b.lugares.length) {
+    return `
+    <form class="pu pu--nombre pu--lugares" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', arriba: atras, pie: despues })}
+    </form>
+    <div id="onboarding-hoja"></div>`;
+  }
   return `
     <form class="pu" id="form-lugares" novalidate>
-      <button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>
+      ${atras}
       <h2 class="pu__titulo portada" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
       ${fallo ? `
       <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
       ${b.lugares.map(l => (l.id === b.abierto ? _htmlAbierto(l, falta) : _htmlListo(l))).join('')}
       ${htmlTejasLugares(b.lugares)}
-      ${b.lugares.length ? `
       <div class="pu__pie">
         <p class="pu-suma"${suma ? '' : ' hidden'}><span>Suman</span> <b id="lugares-suma">${suma}</b></p>
         <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : 'Ver mi dinero'}</button>
-      </div>` : ''}
-      <div class="pu__salidas">
-        <button type="button" class="pu-enlace" data-action="onboarding-despues">Lo hago después</button>
       </div>
+      ${despues}
     </form>
     <div id="onboarding-hoja"></div>`;
 }

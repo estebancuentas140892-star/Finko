@@ -33,7 +33,7 @@ import { registrarAccion } from './actions.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, textoSuma,
+  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -104,9 +104,6 @@ function _pintar(html, foco) {
 }
 
 // ── 1. EL NOMBRE ─────────────────────────────────────────────────
-
-/** Cómo saluda Tino: con el primer nombre, apenas se escribe. */
-export const saludo = (nombre) => { const primero = nombre.trim().split(/\s+/)[0]; return primero ? `¡Hola, ${esc(primero)}!` : '¡Hola!'; };
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -236,7 +233,7 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
   const b = _borrador();
   const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
   _pintar(
-    htmlPasoLugares(b, { volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo }),
+    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo }),
     campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
   );
 }
