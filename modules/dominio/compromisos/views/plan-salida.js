@@ -267,7 +267,7 @@ function _htmlRecomendacion(analisis, ui) {
   return `
     <div class="plan-hoja plan-hoja--recomendacion">
       <header class="plan-hoja__cabeza">
-        ${htmlTinoSol('pensando', { tamano: 58, clase: 'plan-hoja__tino' })}
+        ${htmlTinoSol('pensando', { tamano: 64, encuadre: 'rostro', clase: 'plan-hoja__tino' })}
         <span class="plan-hoja__cabeza-textos">
           <h2 class="plan-hoja__titulo" id="plan-hoja-titulo" tabindex="-1">Tu plan para salir de deudas</h2>
           ${_chipEstimado()}

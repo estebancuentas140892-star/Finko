@@ -25,6 +25,19 @@ GRIS = np.array([.3, .59, .11])
 SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-ataja': (.62, 0)}
 
 
+# Los encuadres (ADR 328): hasta qué parte del alto llega y dónde va el centro de la curva.
+ROSTRO = {
+    'tino-saluda': (.455, .42), 'tino-explica': (.465, .42), 'tino-pensando': (.62, .42), 'tino-celebra': (.44, .47),
+    'tino-anima': (.455, .42), 'tino-con-lupa': (.42, .60),
+    'tino-celebra-grande': (.44, .47),
+}
+MEDIO = {
+    'tino-saluda': (.66, .42), 'tino-explica': (.66, .42), 'tino-pensando': (.66, .42), 'tino-celebra': (.66, .45),
+    'tino-anima': (.66, .42), 'tino-con-lupa': (.66, .55), 'tino-anota': (.68, .42), 'tino-factura': (.68, .32),
+    'tino-separa': (.72, .43), 'tino-reserva': (.74, .42), 'tino-celebra-grande': (.66, .47),
+}
+
+
 def suave(m, s):
     return nd.gaussian_filter(m.astype('f4'), s)
 
@@ -154,8 +167,43 @@ def con_luz(imagen, nombre):
     return Image.fromarray(salida[MARGEN:-MARGEN, MARGEN:-MARGEN])
 
 
-if __name__ == '__main__':
-    entrada, destino, ancho = sys.argv[1], sys.argv[2], int(sys.argv[3])
-    imagen = con_luz(Image.open(entrada), os.path.splitext(os.path.basename(entrada))[0])
+def recortar(imagen, hasta, centro):
+    """Corta el cuerpo con una curva y la cierra con la misma línea del dibujo.
+
+    Lo que el corte deja suelto (un pedazo de mano, de papel) se quita: queda
+    solo lo que sigue pegado a la cara, y los bigotes.
+    """
+    a = np.asarray(imagen).astype('f4')
+    alto, ancho = a.shape[:2]
+    y, x = np.mgrid[:alto, :ancho]
+    fondo = hasta * alto - .035 * alto * ((x - centro * ancho) / (.4 * ancho)) ** 2
+    dentro = np.clip(fondo - y + .5, 0, 1)
+    grueso = 9 * max(alto, ancho) / 1200
+    trazo = np.clip(y - (fondo - grueso) + .5, 0, 1) * (a[..., 3] > 127)
+    a[..., :3] = a[..., :3] * (1 - trazo[..., None]) + LINEA * trazo[..., None]
+    a[..., 3] *= dentro
+    partes, n = nd.label(a[..., 3] > 60, np.ones((3, 3)))
+    if n > 1:
+        tam = nd.sum_labels(np.ones_like(partes), partes, range(1, n + 1))
+        principal = 1 + int(np.argmax(tam))
+        abajo = [c for c in set(partes[np.abs(y - fondo) < 3]) if c not in (0, principal)]
+        sobra = nd.binary_dilation(np.isin(partes, abajo), iterations=3) & (partes != principal)
+        a[..., 3][sobra] = 0
+    corte = Image.fromarray(a.astype('uint8'))
+    return corte.crop(Image.fromarray(((a[..., 3] > 8) * 255).astype('uint8')).getbbox())
+
+
+def guardar(imagen, destino, ancho):
     imagen = imagen.resize((ancho, round(imagen.height * ancho / imagen.width)), Image.LANCZOS)
     imagen.save(destino, quality=80, alpha_quality=80, method=6)
+    print(os.path.basename(destino), imagen.width, imagen.height)
+
+
+if __name__ == '__main__':
+    entrada, destino, ancho = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    nombre = os.path.splitext(os.path.basename(entrada))[0]
+    entera = con_luz(Image.open(entrada), nombre)
+    guardar(entera, destino, ancho)
+    for encuadre, poses, medida in (('rostro', ROSTRO, 270), ('medio', MEDIO, 480)):
+        if nombre in poses:
+            guardar(recortar(entera, *poses[nombre]), destino.replace('.webp', f'-{encuadre}.webp'), medida)

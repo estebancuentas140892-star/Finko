@@ -1339,7 +1339,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', nomina = false } = {}
   if (!t) {
     const primera = !(S.cuentas ?? []).some(c => c.activa !== false);
     const tino = primera ? `
-      <p class="agregar-cuenta__primera">${htmlTinoSol('saluda', { tamano: 48, clase: 'agregar-cuenta__tino' })}<span>¿Es tu primera cuenta? Empieza por la que usas más, como la de tu sueldo.</span></p>` : '';
+      <p class="agregar-cuenta__primera">${htmlTinoSol('saluda', { tamano: 64, encuadre: 'rostro', clase: 'agregar-cuenta__tino' })}<span>¿Es tu primera cuenta? Empieza por la que usas más, como la de tu sueldo.</span></p>` : '';
     return `
     <div class="agregar-cuenta" data-paso="1">${_filaPasoAgregar(1, _PASOS_AGREGAR)}
       ${cabeza(1)}

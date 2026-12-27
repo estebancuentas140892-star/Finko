@@ -124,7 +124,7 @@ export function htmlBannerProposito(seccion, tieneDatos = false) {
   if (!info || tieneDatos) return '';
   const { pregunta, cuerpo } = partirProposito(info.texto);
   const tituloHtml = pregunta ? `<h2 class="banner-proposito__titulo">${pregunta}</h2>` : '';
-  const tino = htmlTinoSol(TINO_POR_SECCION[seccion] ?? 'explica', { tamano: 104, clase: 'banner-proposito__tino' });
+  const tino = htmlTinoSol(TINO_POR_SECCION[seccion] ?? 'explica', { tamano: 120, encuadre: 'medio', clase: 'banner-proposito__tino' });
   return `
     <div class="banner-proposito" data-seccion="${_esc(seccion)}">
       ${tino}

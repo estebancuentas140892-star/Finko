@@ -796,7 +796,7 @@ body:not(.light-theme) .cov__fill {
   background:
     linear-gradient(120deg, color-mix(in srgb, var(--fk-brand-girasol) 14%, var(--fk-bg-elevated)), var(--fk-bg-elevated) 70%);
 }
-.fk-toast__tino { --tino-sol: 64px; }
+.fk-toast__tino { --tino-sol: 88px; }
 .fk-toast--tino .fk-toast__titulo {
   font-family: var(--fk-font-display);
   font-weight: var(--fk-font-bold);
@@ -1371,7 +1371,7 @@ body:not(.light-theme) .cov__fill {
 
   /* Encabezado: Tino y el título; en las vistas de adentro, volver. */
   .plan-hoja__cabeza { display: flex; align-items: center; gap: var(--fk-space-3); padding-right: var(--fk-space-10); }
-  .plan-hoja__tino { --tino-sol: 58px; flex: none; }
+  .plan-hoja__tino { --tino-sol: 64px; flex: none; }
   .plan-hoja__cabeza-textos,
   .plan-hoja__barra-textos { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--fk-space-1); min-width: 0; }
   .plan-hoja__titulo {
@@ -6407,8 +6407,8 @@ label.config-accion { cursor: pointer; }
      que la calma, Tino cede 18 px más) quedan sobre la barra desde 360 x 640.
      La letra no cambia. `svh` donde existe; si no, `vh`. */
   .deudas-vacio__cab .deudas-vacio__tino.tino-sol {
-    width: clamp(64px, calc(30vh - 136px), 104px);
-    width: clamp(64px, calc(30svh - 136px), 104px);
+    width: clamp(88px, calc(41vh - 188px), 144px);
+    width: clamp(88px, calc(41svh - 188px), 144px);
   }
   .deudas-vacio__cab .dia-nuevo__titulo {
     margin: 0;
@@ -7236,7 +7236,7 @@ label.config-accion { cursor: pointer; }
 
   /* "Finko revisó tus N deudas": Tino en su sol y el título en girasol. */
   .plan-salida--revision { padding: 10px 12px 10px 10px; border-radius: 20px; }
-  .plan-salida__tino-sug { --tino-sol: 56px; }
+  .plan-salida__tino-sug { --tino-sol: 64px; }
   .plan-salida--revision .plan-salida__titulo {
     font-size: var(--fk-text-xs);
     font-weight: var(--fk-font-extrabold);
@@ -7286,7 +7286,7 @@ label.config-accion { cursor: pointer; }
   .fijos-vacio__chip[data-familia] .cat-teja[data-dom] { --cat-dom: var(--fk-familia); --cat-dom-text: var(--fk-familia-text); }
 }
 @media (max-width: 374px) {
-  .fijos-vacio__tarjeta .fijos-vacio__tino { width: 88px; }
+  .fijos-vacio__tarjeta .fijos-vacio__tino { width: 96px; }
   .fijos-vacio .fijos-vacio__chip { font-size: 0.75rem; }
 }
 
@@ -10932,14 +10932,14 @@ label.config-accion { cursor: pointer; }
      lo ancho (la consulta va en em: la letra grande cuenta como ancho
      menos). Primera visita 104, 64, 48 y sale; al volver 56, 48 y sale. La
      letra no se reduce. */
-  .vacio-corto .vacio-corto__tino { width: 104px; }
-  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
+  .vacio-corto .vacio-corto__tino { width: 120px; }
+  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 64px; }
   @container vacio (max-width: 20em) {
-    .vacio-corto .vacio-corto__tino { width: 64px; }
-    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 48px; }
+    .vacio-corto .vacio-corto__tino { width: 88px; }
+    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
   }
   @container vacio (max-width: 18em) {
-    .vacio-corto .vacio-corto__tino { width: 48px; }
+    .vacio-corto .vacio-corto__tino { width: 64px; }
     .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
   }
   /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción.
@@ -11101,7 +11101,7 @@ label.config-accion { cursor: pointer; }
      aire arriba, para que el botón quede sobre la barra. */
   :is(.mov-vacio--telefono, .ana-vacio--nunca) { container: consulta / inline-size; }
   @container consulta (max-width: 17em) {
-    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 40px; }
+    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 64px; }
     .ana-vacio--nunca { padding-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-1); }
@@ -11275,10 +11275,10 @@ label.config-accion { cursor: pointer; }
      64 con la letra al 115 % y 48 al 130 % (en em de la tarjeta). */
   .fijos-vacio__tarjeta { container: fijos / inline-size; }
   @container fijos (max-width: 19em) {
-    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 64px; }
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 72px; }
   }
   @container fijos (max-width: 15em) {
-    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 48px; }
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 56px; }
     /* A 320 px con la letra al 130 %: el título y los chips; la frase vive
        en la hoja del (?). */
     .fijos-vacio__textos .pestana-vacia__texto { display: none; }
@@ -11297,7 +11297,7 @@ label.config-accion { cursor: pointer; }
       column-gap: 12px;
       text-align: start;
     }
-    .deudas-vacio__cab .deudas-vacio__tino.tino-sol { width: 56px; margin: 0; }
+    .deudas-vacio__cab .deudas-vacio__tino.tino-sol { width: 88px; margin: 0; }
     .deudas-vacio__cab .dia-nuevo__texto { grid-column: 1 / -1; max-width: none; }
   }
   @container deudasv (max-width: 14.5em) {

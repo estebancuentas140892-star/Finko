@@ -75,7 +75,7 @@ export function htmlNino(d = _datos) {
         <button type="button" class="knino-cambiar kprimera__volver onboarding__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>Volver</span></button>
       </div>
       <div class="knino-fila knino-tino kprimera__tino">
-        ${htmlTino('saluda', { tamano: 96 })}
+        ${htmlTino('saluda', { tamano: 112, encuadre: 'medio' })}
         <h2 class="bubble kprimera__globo" id="onboarding-nino-titulo" tabindex="-1">¡Hola, ${esc(d.nombre)}! Soy Tino.</h2>
       </div>
       <fieldset class="kfield onboarding-edades">

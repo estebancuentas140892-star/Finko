@@ -1020,7 +1020,7 @@ function _renderTarjetaDistribuir({ dist, estado, hayDestinos, distribuir }) {
     <div class="distribuir-card${compacta ? ' distribuir-card--compacta' : ''}${conBoton ? ' distribuir-card--con-boton' : ''}">
       <div class="distribuir-card__top">
         <span class="distribuir-card__ico" aria-hidden="true">${icon('check-circle')}</span>
-        ${htmlTinoSol('pensando', { tamano: 60, clase: 'distribuir-card__tino' })}
+        ${htmlTinoSol('pensando', { tamano: 72, encuadre: 'rostro', clase: 'distribuir-card__tino' })}
         <div class="distribuir-card__body">
           <h2 class="distribuir-card__title">Reparte tus ${oculto ? SALDO_MASCARA : f(montoCobro)}</h2>
           <p class="distribuir-card__sub${avisoTxt ? ' distribuir-aviso' : ''}">${avisoTxt || 'Entre necesidades, estilo de vida y ahorro.'}</p>

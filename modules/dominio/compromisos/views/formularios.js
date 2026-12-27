@@ -1561,7 +1561,7 @@ ${tarjeta ? '' : cupoHtml}
       ${htmlMiniHoja({
         id: 'comp-tasa-ayuda',
         titulo: '¿Dónde está la tasa?',
-        cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
+        cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 112, encuadre: 'medio' })}<p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
         pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
       })}
       ${htmlAyudaTino({

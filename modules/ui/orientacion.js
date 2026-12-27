@@ -295,7 +295,7 @@ export function htmlHojaParaQue(lugar) {
     </div>` : '';
   return `
     <div class="para-que__cab">
-      ${htmlTinoSol('explica', { tamano: 48, clase: 'para-que__tino' })}
+      ${htmlTinoSol('explica', { tamano: 64, encuadre: 'rostro', clase: 'para-que__tino' })}
       <h2 class="para-que__titulo" id="para-que-titulo">${esc(tituloParaQue(lugar))}</h2>
     </div>
     <p class="para-que__texto">${esc(h.texto)}</p>${bueno}${grupo}
@@ -401,7 +401,7 @@ export function htmlVacioCorto({
     <section class="vacio-corto${suelto ? ' vacio-corto--suelto' : ''}" data-lugar="${esc(lugar)}"${dom} data-visita="${primera ? 'primera' : 'vuelta'}" aria-labelledby="${id}">
       <div class="vacio-corto__tarjeta">
         <div class="vacio-corto__cab">
-          ${htmlTinoSol(pose, { tamano: primera ? 104 : 56, clase: 'vacio-corto__tino' })}
+          ${htmlTinoSol(pose, { tamano: primera ? 120 : 64, encuadre: primera ? 'medio' : 'rostro', clase: 'vacio-corto__tino' })}
           <div class="vacio-corto__textos">
             <h2 class="vacio-corto__titulo" id="${id}">${esc(titulo)}</h2>${verLinea ? `
             <p class="vacio-corto__linea">${esc(linea)}</p>` : ''}

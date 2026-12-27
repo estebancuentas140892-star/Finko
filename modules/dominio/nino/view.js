@@ -160,7 +160,7 @@ function _metaLograda(perfil, meta) {
   return `
     <section class="kcard knino-logro" aria-labelledby="nino-logro">
       <div class="knino-fila">
-        <div class="destellos knino-hito__tino">${htmlDestellos()}${htmlTino('celebra-grande', { tamano: 88 })}</div>
+        <div class="destellos knino-hito__tino">${htmlDestellos()}${htmlTino('celebra-grande', { tamano: 88, encuadre: 'medio' })}</div>
         <div class="knino-pila">
           <p class="knino-logro__rotulo">¡Lo lograste!</p>
           <h2 class="k-h3" id="nino-logro">Ya tienes para tu meta</h2>
@@ -257,7 +257,7 @@ export function htmlInicioNino(perfil, hoyISO) {
   const pose = ubicar && !presentacion ? 'pensando' : 'saluda';
   const tino = lograda ? _metaLograda(perfil, meta) : rutaTerminada ? _rutaTerminada() : `
         <div class="knino-fila knino-tino">
-          ${htmlTino(pose, { tamano: 96 })}
+          ${htmlTino(pose, { tamano: 96, encuadre: 'medio' })}
           <p class="bubble">${saludo}</p>
         </div>`;
   const primero = ubicar ? _ofertaUbicacion() : sig ? _tarjetaLeccion(perfil, sig) : rutaTerminada ? '' : `
@@ -292,7 +292,7 @@ function _rutaTerminada() {
   return `
     <section class="kcard knino-logro" aria-labelledby="nino-ruta">
       <div class="knino-fila">
-        <div class="destellos knino-hito__tino">${htmlDestellos()}${htmlTino('celebra-grande', { tamano: 88 })}</div>
+        <div class="destellos knino-hito__tino">${htmlDestellos()}${htmlTino('celebra-grande', { tamano: 88, encuadre: 'medio' })}</div>
         <div class="knino-pila">
           <p class="knino-logro__rotulo">¡Lo lograste!</p>
           <h2 class="k-h3" id="nino-ruta">Terminaste tu ruta</h2>
@@ -352,7 +352,7 @@ function _unidadActual(e, enCurso) {
           <ol class="klecciones" aria-label="Lecciones de la unidad ${u.numero}">${lecciones}
           </ol>${actual ? `
           <div class="knino-fila knino-tino">
-            ${htmlTino(poseTinoDeUnidad(u.id), { tamano: 64 })}
+            ${htmlTino(poseTinoDeUnidad(u.id), { tamano: 64, encuadre: 'rostro' })}
             <p class="bubble bubble--sm">${_diceTino(faltan, actual.numero)}</p>
           </div>
           <button class="kbtn kbtn--block" type="button" data-action="leccion-abrir" data-id="${esc(actual.leccion.id)}">${iconoCategoria('c-birrete')}${seguir ? 'Seguir donde ibas' : 'Empezar la lección'}</button>` : ''}
@@ -449,7 +449,7 @@ function _alcanciaVacia(perfil, hoyISO) {
       <h1 class="k-h1 knino-titulo" tabindex="-1">Mi alcancía</h1>
     </header>
     <div class="knino-fila knino-tino">
-      ${htmlTino('explica', { tamano: 88 })}
+      ${htmlTino('explica', { tamano: 88, encuadre: 'medio' })}
       <p class="bubble">Tu dinero va en tres frascos.</p>
     </div>
     <ul class="kcard klista" aria-label="Tus tres frascos">${FRASCOS.map(fr => `
@@ -701,7 +701,7 @@ export function htmlPlanMeta(perfil, precio, semanal, hoyISO) {
   const frase = plan.falta === 0 ? '¡Ya tienes para eso!'
     : `Lo tendrás en ${plan.semanas === 1 ? '1 semana' : `${plan.semanas} semanas`}. ¡Para el ${_DIA_MES(plan.fechaISO)}!`;
   return `
-    <div class="knino-plan">${htmlTino('celebra', { tamano: 64 })}<p>${frase}</p></div>
+    <div class="knino-plan">${htmlTino('celebra', { tamano: 64, encuadre: 'rostro' })}<p>${frase}</p></div>
     ${ahorrado > 0 && plan.falta > 0 ? `<p class="knino-plan__nota">Ya cuentas con los ${f(ahorrado)} que tienes en Ahorrar.</p>` : ''}`;
 }
 

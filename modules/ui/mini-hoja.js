@@ -64,7 +64,7 @@ export function htmlAyudaTino({ id, titulo, texto }) {
   return htmlMiniHoja({
     id,
     titulo,
-    cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(texto)}</p></div>`,
+    cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 112, encuadre: 'medio' })}<p class="ayuda-tino__txt">${_esc(texto)}</p></div>`,
     pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
   });
 }

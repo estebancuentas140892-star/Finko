@@ -54,6 +54,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Por probar (cuenta de Linay)
 - [La factura](DECISIONS/326-la-factura-se-va-llenando.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
+### Tino más cerca en el celular (cuenta de Linay)
+- **Rama:** `claude/project-thread-51zl17`, ADR 328. 2026-12-27, 3:10 a. m.
+- **Ya funciona:** rostro y medio cuerpo en `ilustraciones.js` (`encuadre`) y sus lugares, menos Inicio, primera vez, Día a día y Registrar.
+- **Siguiente paso:** mostrar el antes y el después; sin su visto no se publica.
+
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
