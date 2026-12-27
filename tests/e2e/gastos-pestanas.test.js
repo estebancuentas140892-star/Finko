@@ -44,12 +44,12 @@ test.describe('Fijos (GAS.7d, ADR 179 D4)', () => {
     await expect(page.locator('#lista-compromisos')).not.toContainText('Gasto fijo');
   });
 
-  test('sin fijos: una frase y seis para empezar; Luz abre el pago nuevo ya nombrado (ADR 277)', async ({ page }) => {
+  test('sin fijos: la pregunta y seis cuadros; Luz abre el pago nuevo ya nombrado, y "Otro pago", sin nombre (ADR 329)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#fijos');
-    await expect(page.locator('#sec-compromisos .fijo-vacio')).toContainText('Anota una sola vez lo que pagas cada mes', { timeout: 10_000 });
-    const fichas = page.locator('.fijo-empezar .ficha-parte');
-    await expect(fichas).toHaveText(['Arriendo', 'Luz', 'Agua', 'Internet', 'Celular', 'Gimnasio']);
+    await expect(page.locator('#sec-compromisos .fijo-vacio')).toContainText('Anótalo una sola vez', { timeout: 10_000 });
+    const fichas = page.locator('#sec-compromisos .para-empezar .pu-lugar');
+    await expect(fichas).toHaveText(['Arriendo', 'Luz', 'Agua', 'Internet', 'Celular', 'Otro pago']);
     expect(await fichas.evaluateAll(els => els.every(e => e.scrollWidth <= e.clientWidth + 1))).toBe(true);
     await fichas.filter({ hasText: 'Luz' }).click();
     const caja = page.locator('#modal-anotar[data-open]');
@@ -91,6 +91,7 @@ test.describe('Deudas (ADR 283)', () => {
       await expect(page.locator('#sec-compromisos .fijo-pregunta')).toHaveText('¿A quién le debes?', { timeout: 10_000 });
       await expect(page.locator('#proposito-compromisos')).toBeHidden();
       await expect(page.locator('#lista-compromisos [data-quien]')).toHaveText(['Una persona', 'Un banco', 'Una tarjeta', 'La tienda']);
+      await expect(page.locator('#lista-compromisos .pu-lugar--otro')).toHaveText('Otra deuda');
       const puente = await page.locator('.deu-siTeDeben').boundingBox();
       const barra = await page.locator('#sidebar').boundingBox();
       expect(puente.y + puente.height).toBeLessThanOrEqual(barra ? barra.y : alto);
