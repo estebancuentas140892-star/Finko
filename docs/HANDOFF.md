@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9177/9177 (2026-12-27, SW v1143) |
+| Tests unitarios + integración | 9177/9177 (2026-12-27, SW v1144) |
 | Tests E2E | 1.397/1.397 y uno que no aplica después del 24 (SW v1140). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El tema claro con luz y "Te faltan" de un toque - 2026-12-27**
-[ADR 356](DECISIONS/356-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md). SW v1143.
+[ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md). SW v1144.
+
+**Los logos, del mismo tamaño a la vista - 2026-12-27**
+Cuenta también cuánto pinta cada uno ([ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md)). SW v1143.
 
 **Los cuadros de los bancos, parejos - 2026-12-27**
 Logos a la misma altura y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
@@ -40,9 +43,6 @@ Todo adentro, y como la que imprimen en la caja ([ADR 347](DECISIONS/347-la-fact
 
 **La inversión dice cuánto recibes - 2026-12-27**
 Y los botones de Inicio van en metal ([ADR 354](DECISIONS/354-la-inversion-dice-cuanto-recibes.md)). SW v1140.
-
-**La barra con relieve y los botones de arriba parejos - 2026-12-27**
-Registrar es una tecla ([ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md)). SW v1139.
 
 ---
 

@@ -81,7 +81,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina.
 - **Pocas cajas;** la ficha llena el renglón. La cifra, lo más grande.
-- **Claro:** blanco con luz verde, sin gris ni negro ([356](DECISIONS/356-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)).
+- **Claro:** blanco con luz verde, sin gris ni negro ([357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)).
 - **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Sin logo, iniciales.
 - **Las piezas se separan por color, sin línea,** que no compite con los valores.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**

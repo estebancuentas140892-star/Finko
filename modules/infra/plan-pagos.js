@@ -108,7 +108,7 @@ function _elDia(iso, hoyISO) {
 
 /**
  * Lo que la persona puede hacer con lo que le falta. Ninguna viene marcada:
- * se toca y queda como plan (ADR 356).
+ * se toca y queda como plan (ADR 357).
  *
  * @param {{ dinero: ReturnType<typeof import('./inicio.js').dineroDeInicio>,
  *   pago: { descripcion: string, dias: number } | null, hoyISO: string }} datos

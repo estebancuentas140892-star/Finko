@@ -163,7 +163,7 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 });
 
-// ADR 356: donde la luz del tema claro es más fuerte, los textos se siguen leyendo.
+// ADR 357: donde la luz del tema claro es más fuerte, los textos se siguen leyendo.
 describe('el tema claro con luz', () => {
   const hoja = css('claro.css');
   const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);

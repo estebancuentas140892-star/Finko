@@ -1,6 +1,6 @@
 /**
  * barra-del-fondo.js - cuánto queda y cuánto se usa del fondo, en una sola
- * barra (ADR 356). La llevan "Te faltan" y "Este pago usa tu fondo".
+ * barra (ADR 357). La llevan "Te faltan" y "Este pago usa tu fondo".
  */
 
 import { esc, f } from '../infra/utils.js';

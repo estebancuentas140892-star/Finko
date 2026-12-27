@@ -4,7 +4,7 @@
  * Una sola hoja, con tres caras:
  * 1. ¿Puedes usar tu fondo? Solo si hay fondo y no se ha dicho.
  * 2. ¿Hasta cuándo? Solo si el fondo tiene una fecha.
- * 3. Las opciones: tocar una la deja como plan (ADR 356).
+ * 3. Las opciones: tocar una la deja como plan (ADR 357).
  *
  * Guardar un plan no mueve dinero: Inicio lo recuerda en lugar de repetir
  * cuánto falta. Las cuentas y los textos salen de `infra/plan-pagos.js`.

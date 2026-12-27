@@ -1,4 +1,4 @@
-# ADR 356: El tema claro lleva luz, y la ventana de un valor lo pone primero
+# ADR 357: El tema claro lleva luz, y la ventana de un valor lo pone primero
 
 - **Fecha:** 2026-12-27
 - **Estado:** Vigente. Ajusta el [ADR 350](350-piezas-de-color-y-botones-que-se-aprietan.md) (la plata en claro y "Este pago usa tu fondo") y el [ADR 270](270-inicio-por-niveles-en-el-telefono.md) D8 (cómo se escoge un plan).

@@ -82,7 +82,7 @@
     body:not(.kid) :is(.ini-hoja__pie, .mini-hoja__pie) > .ano-dias > .ini-boton:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
 
-  /* ── LA VENTANA DE UN VALOR (ADR 356) ─────────────────────────
+  /* ── LA VENTANA DE UN VALOR (ADR 357) ─────────────────────────
      Arriba, de qué se trata y hasta cuándo, y el valor como lo más grande.
      Debajo, cada opción es un botón: se toca y queda. */
   .ini-hoja__cabeza--valor { position: relative; padding: 26px 26px 14px; }

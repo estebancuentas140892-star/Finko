@@ -6,7 +6,7 @@
 
 body.light-theme {
   --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #1f8254, #137549 50%, #0a5032);
-  /* Aquí la plata es blanca y se separa del fondo por su filo y su sombra (ADR 356). */
+  /* Aquí la plata es blanca y se separa del fondo por su filo y su sombra (ADR 357). */
   --fk-metal-plata: linear-gradient(180deg, #ffffff, #eef4f1 55%, #d3dfd9);
   --fk-metal-plata-tinta: #0d3327;
   --fk-metal-plata-borde: inset 0 0 0 1px rgba(13, 74, 56, 0.24), inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.14), 0 8px 16px -4px rgba(13, 74, 56, 0.32);

@@ -423,10 +423,10 @@ describe('el cuadro de una marca en el teléfono (ADR 311)', () => {
 
   it('cada logo lleva su medida; el que es cuadrado, la de siempre', () => {
     const medida = id => tejaMarca(conLogo.find(m => m.id === id)).match(/--fk-logo-escala:([\d.]+)/)?.[1];
-    expect(medida('netflix')).toBe('0.74');
-    expect(medida('Bancolombia')).toBe('0.84');
+    expect(medida('netflix')).toBe('0.66');
+    expect(medida('Bancolombia')).toBe('0.75');
     expect(medida('duolingo')).toBe('1');
-    expect(medida('spotify')).toBeUndefined();
+    expect(medida('claude')).toBeUndefined();
   });
 
   it('el que pesa más de un lado se corre hasta verse en el centro', () => {

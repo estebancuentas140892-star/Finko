@@ -111,7 +111,7 @@ describe('las opciones', () => {
     const html = htmlOpciones({ dinero: dinero({ acceso: 'fecha' }), pago: { ...pago, descripcion: '<img src=x>' }, hoyISO: HOY });
     expect(html).not.toContain('<img');
   });
-  it('ninguna viene marcada, y el plan que ya había sí lo dice (ADR 356)', () => {
+  it('ninguna viene marcada, y el plan que ya había sí lo dice (ADR 357)', () => {
     const datos = { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY };
     expect(htmlOpciones(datos)).not.toContain('aria-current');
     expect(htmlOpciones(datos, 'esperar')).toMatch(/data-plan="esperar" aria-current="true"/);

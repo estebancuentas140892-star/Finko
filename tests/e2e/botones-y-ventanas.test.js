@@ -81,7 +81,7 @@ for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
   });
 }
 
-// ADR 350 y 356: el fondo en una barra con sus valores; al pie, los dos botones encajan o van uno sobre otro.
+// ADR 350 y 357: el fondo en una barra con sus valores; al pie, los dos botones encajan o van uno sobre otro.
 for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20.8, false]]) {
   test(`"Este pago usa tu fondo" cabe a ${ancho} px con la letra a ${letra} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 740 });

@@ -479,7 +479,7 @@
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
-  /* Un valor con luz y su etiqueta; y la barra del fondo (ADR 356). */
+  /* Un valor con luz y su etiqueta; y la barra del fondo (ADR 357). */
   --fk-luz: linear-gradient(100deg, #ffffff, #8ff0c4 60%, #d9ffec);
   --fk-luz-suave: rgba(255, 255, 255, 0.14);
   --fk-luz-tinta: #e6fff3;

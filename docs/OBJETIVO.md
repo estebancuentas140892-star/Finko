@@ -81,7 +81,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
-| Tema claro con blanco liso o gris oscuro, y ventanas verdes oscuras en claro | Blanco con luces verdes ([356](DECISIONS/356-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)) |
+| Tema claro con blanco liso o gris oscuro, y ventanas verdes oscuras en claro | Blanco con luces verdes ([357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)) |
 | "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
 | Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
