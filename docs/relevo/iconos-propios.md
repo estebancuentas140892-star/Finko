@@ -42,6 +42,8 @@
 
 ## Cómo dibujarlos
 
+**Los dibujos del usuario se usan tal como los hizo** (2026-12-26). No se simplifican ni se rehacen: si algo no se lee en pequeño, se le dice y él lo ajusta. Las medidas y los ajustes de abajo son consejos para él.
+
 - Mesa de 428 por 428. La figura llega hasta el borde, sin el marco blanco y **con las cuatro esquinas rectas:** la app las redondea según el lugar.
 - **Nada importante en las esquinas:** la curva más grande se come unos 45 en diagonal, y empieza a 150 de la esquina sobre cada borde.
 - **Líneas de 20 o más;** en los cuatro de la barra, de 33 o más. Más delgadas, se cierran en el teléfono.
@@ -98,6 +100,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Mascotas, Cuidado personal, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
-- **Los finales de la barra:** Inicio, Gastos, Ahorro y Más, con pocos detalles y línea gruesa.
+- **Dibujos de Día a día:** Antojos, Mascotas, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
+- **El de Más,** para la barra: hoy son tres puntos.
+- **Recibidos, por ubicar:** Movimientos, Configuración, Mis cuentas, Me deben, Calendario y Análisis. Son de las ventanas de Más, que todavía espera su dibujo en Claude Design.
 - **Por definir:** el color de las categorías que crea cada persona y de las que solo están en Fijos.
