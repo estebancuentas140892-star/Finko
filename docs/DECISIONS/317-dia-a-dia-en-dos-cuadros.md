@@ -45,7 +45,7 @@ Al abrir Día a día salía todo seguido: en qué se va, esta semana, las anteri
 - **Llamar "Análisis" al segundo:** se confunde con la ventana Análisis.
 - **El enlace "Análisis", como venía en el dibujo:** quien llega por primera vez no sabe qué abre. "Ver más en Análisis" sí lo dice.
 - **Recordar el último cuadro abierto:** la ventana abriría distinto cada vez.
-- **Otra forma para los cuadros (2026-12-27):** el usuario pidió ideas, vio siete para Fijos y Día a día, y prefirió la de hoy. Después escogió un acabado nuevo (metal, luz dorada en el abierto y lo importante en grande) y pidió unirlos con la parte superior. Se está escogiendo cómo. Cuáles fueron: [decisión 5](../relevo/fijos-correcciones.md).
+- **Otra forma para los cuadros (2026-12-27):** el usuario pidió ideas, vio siete para Fijos y Día a día, y prefirió la de hoy. Después escogió un acabado nuevo (metal, luz dorada en el abierto y lo importante en grande) y pidió unirlos con la parte superior. Escogió "Una sola pieza": los cuadros son la base de la portada. Falta que quede dibujado en el lienzo. Cuáles fueron: [decisión 5](../relevo/fijos-correcciones.md).
 
 ## Lo que falta
 

@@ -73,7 +73,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
-- **Portada** ([321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)): como Inicio. El degradado de la sección, liso y curvo abajo; a la izquierda, el rótulo dorado y la cifra.
+- **Portada** ([321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)): como Inicio. El degradado de la sección, liso y curvo abajo; a la izquierda, el rótulo dorado y la cifra. Sus cuadros, la base.
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) de metal vivo, con líneas negras.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
@@ -93,8 +93,8 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - Pesos así: $1.350.000. Los dólares, también en pesos.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar.
-- **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
-- **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas y lo que se lee de corrido, a la izquierda.
+- **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte.
+- **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas, a la izquierda.
 - **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo. Arriba, lo que se lee.
 - **Los ejemplos cambian:** cada campo tiene varios, propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
