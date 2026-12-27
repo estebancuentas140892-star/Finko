@@ -173,7 +173,7 @@ describe('CYA.2a - Tus gastos del lienzo (ADR 211)', () => {
     // ORI.1e: Tino pensando y pequeño; dormir queda para "Nada que atender hoy".
     const tino = panel().querySelector('.ana-vacio--periodo .tino-sol');
     expect(tino.dataset.pose).toBe('pensando');
-    expect(tino.getAttribute('style')).toContain('--tino-sol:56px');
+    expect(tino.getAttribute('style')).toContain('--tino-sol:72px');
   });
 
   it('D9: sin ningún gasto, Tino y "Mientras tanto, mira tu situación de hoy"', () => {

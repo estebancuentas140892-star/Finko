@@ -86,7 +86,7 @@ describe('"¿Quién usa Finko?" (D1)', () => {
     const html = htmlQuienUsa();
     // Con la piel del niño, Tino pregunta y el adulto va al final (ADR 124 D9).
     expect(html).toContain('¡Hola! ¿Quién va a usar Finko?');
-    expect(html).toContain('assets/tino/tino-saluda.webp');
+    expect(html).toContain('assets/tino/tino-saluda-medio.webp');
     expect(html).toContain('>EC<');
     expect(html).toContain('Adulto, con PIN');
     expect(html.indexOf('data-role="nino"')).toBeLessThan(html.indexOf('data-role="adulto"'));

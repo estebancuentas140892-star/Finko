@@ -10930,16 +10930,18 @@ label.config-accion { cursor: pointer; }
 
   /* D6: Tino al lado del título, en tres tamaños según cuánto texto cabe a
      lo ancho (la consulta va en em: la letra grande cuenta como ancho
-     menos). Primera visita 104, 64, 48 y sale; al volver 56, 48 y sale. La
-     letra no se reduce. */
-  .vacio-corto .vacio-corto__tino { width: 120px; }
-  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 64px; }
+     menos). La letra no se reduce. Con encuadre (ADR 328) es más bajo, así
+     que mide más de ancho sin bajar la acción: medio cuerpo la primera
+     visita, el rostro al volver. */
+  .vacio-corto .vacio-corto__tino { width: var(--tino-entero); --tino-entero: 104px; --tino-cerca: 120px; }
+  .vacio-corto .vacio-corto__tino:is([data-encuadre], [data-pose="sembrar"]) { width: var(--tino-cerca); }
+  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { --tino-entero: 56px; --tino-cerca: 64px; }
   @container vacio (max-width: 20em) {
-    .vacio-corto .vacio-corto__tino { width: 88px; }
-    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
+    .vacio-corto .vacio-corto__tino { --tino-entero: 64px; --tino-cerca: 80px; }
+    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { --tino-entero: 48px; --tino-cerca: 56px; }
   }
   @container vacio (max-width: 18em) {
-    .vacio-corto .vacio-corto__tino { width: 64px; }
+    .vacio-corto .vacio-corto__tino { --tino-entero: 48px; --tino-cerca: 64px; }
     .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
   }
   /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción.

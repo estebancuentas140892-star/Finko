@@ -55,13 +55,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321) y Día a día en dos (317). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Tino más cerca (cuenta de Linay)
-- **Rama:** `claude/project-thread-51zl17`, ADR 328. 2026-12-27, 3:10 a. m. Rostro y medio cuerpo, menos en Inicio, primera vez, Día a día y Registrar.
-- **Siguiente paso:** mostrarle el antes y el después; sin su visto no se publica.
+- **Rama:** `claude/project-thread-51zl17`, ADR 328, 2026-12-27. Sin Inicio ni Registrar.
+- **Siguiente paso:** mostrarle el antes y el después.
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
-- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
+- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.

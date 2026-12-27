@@ -186,7 +186,7 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.querySelector('.vacio-corto__primaria').dataset.action).toBe('nuevo-apartado');
     expect(v.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera reserva');
     expect(v.querySelector('.ver-para-que').dataset.lugar).toBe('apartados');
-    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:104px');
+    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:120px');
     // ORI.2: la pose del lugar, el dibujo de Esteban.
     expect(v.querySelector('.tino-sol').dataset.pose).toBe('frasco');
     expect(st.config.seccionesVistas).toEqual(['apartados']);
@@ -198,7 +198,7 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.querySelector('.vacio-corto__titulo').textContent).toBe(BASE.titulo);
     expect(v.querySelector('.vacio-corto__linea')).toBeNull();
     expect(v.querySelector('.ver-para-que')).toBeNull();
-    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:56px');
+    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:64px');
   });
 
   it('la línea fija se queda al volver; un href navega; el secundario viste su lugar; los puentes van al pie', () => {

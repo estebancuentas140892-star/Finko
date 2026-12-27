@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  DIBUJOS, POSES_TINO, dibujoPorId, htmlDibujo, htmlTino, htmlFrasco, htmlDestellos, poseTinoDeUnidad, POSE_TINO_POR_UNIDAD,
+  DIBUJOS, POSES_TINO, dibujoPorId, htmlDibujo, htmlTino, TINO_ENCUADRES, htmlFrasco, htmlDestellos, poseTinoDeUnidad, POSE_TINO_POR_UNIDAD,
   granosFrasco, GRANOS_FRASCO,
 } from '../../modules/infra/ilustraciones.js';
 
@@ -315,5 +315,24 @@ describe('la ronda 2 de Tino en el sprite (APR.5b)', () => {
     expect(poseTinoDeUnidad('k1')).toBe('explica');
     expect(poseTinoDeUnidad(undefined)).toBe('explica');
     for (const pose of Object.values(POSE_TINO_POR_UNIDAD)) expect(POSES_TINO).toContain(pose);
+  });
+});
+
+describe('los encuadres de Tino (ADR 328)', () => {
+  it('cada corte existe y su lienzo es el del archivo', () => {
+    for (const [encuadre, poses] of Object.entries(TINO_ENCUADRES)) {
+      for (const [pose, { ancho, alto }] of Object.entries(poses)) {
+        const webp = readFileSync(resolve(ROOT, `assets/tino/tino-${pose}-${encuadre}.webp`));
+        const x = webp.indexOf('VP8X') + 12;
+        expect([webp.readUIntLE(x, 3) + 1, webp.readUIntLE(x + 3, 3) + 1], `${pose} ${encuadre}`).toEqual([ancho, alto]);
+      }
+    }
+  });
+
+  it('una pose sin ese corte sale entera, en el adulto y en el niño', () => {
+    expect(htmlTinoSol('con-calendario', { encuadre: 'rostro' })).toContain('tino-con-calendario.webp');
+    expect(htmlTinoSol('con-calendario', { encuadre: 'rostro' })).not.toContain('data-encuadre');
+    expect(htmlTinoSol('explica', { encuadre: 'rostro' })).toContain('data-encuadre="rostro"');
+    expect(htmlTino('sembrar', { encuadre: 'medio' })).toContain('tino-sembrar.webp');
   });
 });

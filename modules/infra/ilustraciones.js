@@ -202,7 +202,7 @@ export function htmlTinoSol(pose, { tamano = 112, clase = '', encuadre = 'entero
   const pedida = !Object.hasOwn(TINO_ORIGINAL, pose) && Object.hasOwn(POSE_TINO_INTERINA, pose)
     ? POSE_TINO_INTERINA[pose] : pose;
   const p = Object.hasOwn(TINO_ORIGINAL, pedida) ? pedida : 'saluda';
-  return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}" aria-hidden="true">`
+  return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}"${TINO_ENCUADRES[encuadre]?.[p] ? ` data-encuadre="${encuadre}"` : ''} aria-hidden="true">`
     + `${_imgTino(p, 'tino-sol__img', encuadre)}</span>`;
 }
 
