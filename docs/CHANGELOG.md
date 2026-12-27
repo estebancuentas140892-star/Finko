@@ -14,10 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): VOZ.1, empezar y terminar de hablar · 2026-12-27
 
-SW v1121. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
+SW v1122. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
 
 - "Hablar" espera a "Empezar a hablar": antes encendía el micrófono al abrir.
 - Una pausa ya no corta la frase, tampoco en el computador. Se apaga sola tras 20 segundos sin oír nada.
+
+### feat(identidad): TIN.7, un Tino para cada categoría · 2026-12-27
+
+SW v1121. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identidad](contexto/identidad.md).
+
+- En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
+- Al terminar una deuda, lanza un avioncito.
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 

@@ -25,10 +25,10 @@ GRIS = np.array([.3, .59, .11])
 SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-ataja': (.62, 0)}
 
 # Dibujos con las líneas en negro: se pintan del café de los demás.
-LINEA_NEGRA = {'tino-festeja', 'tino-oreja'}
+LINEA_NEGRA = {'tino-festeja', 'tino-oreja', 'tino-melena'}
 
 # Dibujos con el café más anaranjado: se llevan al de los demás.
-CAFE_NARANJA = {'tino-carriel'}
+CAFE_NARANJA = {'tino-carriel', 'tino-cafe', 'tino-antojo'}
 
 
 def suave(m, s):

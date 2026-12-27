@@ -175,6 +175,7 @@
   }
   @media (max-height: 600px) {
     .ini-hoja > .tino-asomado { display: none; }
+    .modal-overlay:not(.leccion-overlay) > .modal.ini-hoja:has(> .tino-asomado) { max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px)); }
   }
   .ini-hoja:has(> .sidebar--hoja) > .ini-hoja__interior { flex: 0 1 auto; min-height: 0; max-height: none; padding-bottom: 14px; border-radius: inherit; }
   .modal > .sidebar.sidebar--hoja { position: relative; z-index: 1; flex: none; width: 100%; }
