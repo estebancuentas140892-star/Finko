@@ -144,6 +144,8 @@ export const TINO_ORIGINAL = Object.freeze({
   despertando:      { ancho: 892, alto: 1047 },
   foto:             { ancho: 1055, alto: 1142 },
   enredado:         { ancho: 720, alto: 878 },
+  oreja:            { ancho: 790, alto: 804 },
+  cierra:           { ancho: 578, alto: 698 },
 });
 
 /**

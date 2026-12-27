@@ -9,6 +9,7 @@ import { S } from '../../core/state.js';
 import { iconoDeCategoriaGasto } from '../../core/constants.js';
 import { limiteHormiga, topeHormiga } from '../../infra/hormiga.js';
 import { icon, iconoCategoria } from '../../infra/icons.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -145,8 +146,8 @@ function _tusLimites(m, d) {
 function _elPrimero(d) {
   const { categoria, gastado } = primerLimite(d);
   return `
+    ${htmlTinoSol('cierra', { clase: 'lim-primero__tino' })}
     <section class="lim-primero">
-      ${_teja(icon('presupuesto'), ' lim-teja--fuerte')}
       <h2>Un límite es lo máximo que quieres gastar en algo durante el mes.</h2>
       <p>Te sugerimos empezar por ${esc(categoria)}${gastado > 0 ? `: llevas ${esc(plataLimites(gastado))} este mes.` : '. Lo puedes cambiar.'}</p>
       <button type="button" class="ini-boton ini-boton--dinero" data-action="limite-primero" aria-haspopup="dialog">Poner mi primer límite</button>

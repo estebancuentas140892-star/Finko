@@ -639,6 +639,7 @@ function _hablar() {
       _p.oido = oido;
       _el('apunte-oido').innerHTML = apunte.htmlLoOido(oido);
       _el('mano-arriba').innerHTML = _arribaDelApunte();
+      if (oido) { const hoja = _el('mano-form'); hoja.scrollTop = hoja.scrollHeight; } // lo último que dijo, a la vista
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;

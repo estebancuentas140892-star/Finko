@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(identidad): TIN.6, Tino escucha y cierra el carriel · 2026-12-27
+
+SW v1119. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md) D6 y D7.
+
+- Dos dibujos nuevos: `oreja`, donde Finko escucha, y `cierra`, en Límites vacía.
+- Al hablar, lo último que se dijo queda a la vista también en un teléfono bajito.
+
 ### style(identidad): TIN.5, Tino en Buscar y en el lector · 2026-12-27
 
 SW v1118. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md), ficha [identidad](contexto/identidad.md).

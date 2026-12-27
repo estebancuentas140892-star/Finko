@@ -7,6 +7,7 @@
  * cuentas y las mismas hojas de "Llenar a mano".
  */
 
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { icon } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, sinPunto } from '../infra/utils.js';
@@ -168,11 +169,14 @@ export const htmlParece = x => `
     <div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${x.no ? `<button type="button" class="ano-enlace ano-enlace--izquierda" data-action="${x.accion}">${esc(x.no)}</button>` : ''}</div>
   </section>`;
 
-/** Mientras oye: unos ejemplos o lo que va oyendo. */
+/** Mientras oye: Tino detrás del cuadro, con unos ejemplos o lo que va oyendo (ADR 336 D6). */
 export const htmlOyendo = oido => `
   <section class="apu-oye" aria-label="Te escucho">
-    <p class="apu-oye__t">${icon('micro')}<b>Te escucho</b></p>
-    <div id="apunte-oido">${htmlLoOido(oido)}</div>
+    ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
+    <div class="apu-oye__cuadro">
+      <p class="apu-oye__t">${icon('micro')}<b>Te escucho</b></p>
+      <div id="apunte-oido">${htmlLoOido(oido)}</div>
+    </div>
   </section>`;
 export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}</p>`
   : `<ul class="apu-ejemplos alternan" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
