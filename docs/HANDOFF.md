@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1120) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1121) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,16 +30,13 @@
 ## 2. Últimas 5 tareas cerradas
 
 **"Qué bueno verte" en una ventana - 2026-12-27**
-Recibe a quien vuelve tras cinco días ([ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md)). SW v1120.
-
-**Tino en Buscar y en el lector - 2026-12-27**
-Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
+Recibe a quien vuelve tras cinco días ([ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md)). SW v1121.
 
 **Arriba, sin nombre y en placa - 2026-12-27**
-Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1119.
+Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1120.
 
-**Tino en Buscar y en el lector - 2026-12-27**
-Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
+**Tino en Buscar, el lector, al hablar y Límites - 2026-12-27**
+Seis dibujos ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1119.
 
 **Cinco dibujos nuevos de Tino - 2026-12-27**
 Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1117.

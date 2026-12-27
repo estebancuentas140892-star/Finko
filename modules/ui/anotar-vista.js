@@ -3,6 +3,7 @@
  * `ui/anotar.js` les da los datos y ellas devuelven texto escapado.
  */
 
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { BANCOS_CO, CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
@@ -115,6 +116,7 @@ export const htmlMensaje = ({ texto, de, completo }) => `
 
 /** Lo que se va oyendo. */
 export const htmlEscucha = ({ previo, oido }) => `
+  ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
   <div class="ano-caja ano-caja--oye">
     <p class="ano-caja__de"><span class="ano-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Te escucho</b></p>
     <p class="ano-oido" id="anotar-oido">${htmlOido([previo, oido].filter(Boolean).join(' '))}</p>

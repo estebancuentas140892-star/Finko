@@ -25,7 +25,7 @@ GRIS = np.array([.3, .59, .11])
 SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-ataja': (.62, 0)}
 
 # Dibujos con las líneas en negro: se pintan del café de los demás.
-LINEA_NEGRA = {'tino-festeja'}
+LINEA_NEGRA = {'tino-festeja', 'tino-oreja'}
 
 # Dibujos con el café más anaranjado: se llevan al de los demás.
 CAFE_NARANJA = {'tino-carriel'}

@@ -30,8 +30,6 @@
   .lim-teja .icon { --fk-icon-size: 24px; --fk-icon-dot: currentColor; }
   .lim-teja--sin { background: var(--fk-pz-suave); }
   .lim-teja--pequenos { background: var(--fk-lim-pequenos); }
-  .lim-teja--fuerte { width: 52px; height: 52px; border-radius: 19px 7px; background: var(--fk-parte-presupuesto-fuerte); color: var(--fk-parte-sobre); }
-  .lim-teja--fuerte .icon { --fk-icon-size: 30px; }
 
   /* ── TUS LÍMITES ──────────────────────────────────────────── */
   .lim-bloque { margin-inline: -6px; }
@@ -67,7 +65,10 @@
     .lim-meses b { order: 1; margin-left: auto; }
   }
 
-  .lim-primero { display: flex; flex-direction: column; gap: 12px; margin: 2px -6px 0; padding: 20px 18px; border-radius: var(--fk-forma-pieza); background: var(--fk-parte-presupuesto); color: var(--fk-text-primary); }
+  /* Tino, con el carriel que no le cierra, sentado en el borde del cuadro (ADR 336 D7). */
+  .lim-primero__tino { z-index: 1; width: clamp(84px, calc((100svh - 39.5rem) * 0.828), 172px); margin: 0 auto -28px; }
+  @media (max-height: 600px) { .lim-primero__tino { display: none; } }
+  .lim-primero { display: flex; flex-direction: column; gap: 12px; margin: 2px -6px 0; padding: 24px 18px 20px; text-align: center; border-radius: var(--fk-forma-pieza); background: var(--fk-parte-presupuesto); color: var(--fk-text-primary); }
   .lim-primero h2 { margin: 0; font-family: var(--fk-font-display); font-size: 1.3125rem; line-height: 1.28; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; text-wrap: balance; }
   .lim-primero p { margin: 0; color: inherit; font-size: 1.0625rem; line-height: 1.45; }
 

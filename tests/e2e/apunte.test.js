@@ -503,3 +503,13 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     expect((await datos(page)).gastos).toHaveLength(3);
   });
 }
+
+test('al hablar en un teléfono bajito, lo último que se dijo queda a la vista', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await abrir(page, {}, false);
+  await page.click('[data-action="apunte-hablar"]');
+  await expect(page.locator('.apu-oye [data-pose="oreja"]')).toBeVisible();
+  await page.waitForFunction(() => window.__escucha);
+  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), `${'pagué el mercado de la semana y '.repeat(5)}el taxi`);
+  await expect(page.locator('.ano-oido__ultima')).toBeInViewport({ ratio: 1 });
+});
