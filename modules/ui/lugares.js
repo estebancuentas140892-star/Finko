@@ -208,7 +208,7 @@ export function htmlOtrosLugares(usados = []) {
         <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        ${htmlCuadroOtro({ texto: 'Otro', dibujo: 'i-edit', datos: 'data-action="lugar-abrir" data-lugar="otro"' })}</div>
+        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro"' })}</div>
     </section>`;
 }
 

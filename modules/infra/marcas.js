@@ -182,16 +182,22 @@ function _tonos(color) {
 }
 
 /**
- * Cuánto se achica cada logo en el teléfono para que todos ocupen lo mismo (ADR 311):
- * el dibujo cabe en 12,6 por 12,6 de los 24 del cuadro, sin pasar de 17,4 de ancho ni
- * de 13 de alto. Lo que no está acá va en 0,79, la de un logo cuadrado.
+ * Cuánto se achica cada logo en el teléfono para que todos se vean del mismo tamaño
+ * (ADR 356): cuenta lo que mide el dibujo y también cuánto pinta, porque uno macizo se
+ * ve más grande que uno de línea. Cómo se saca: README de assets/svg, sección 6. Lo que
+ * no está acá va en 0,74, la de un logo cuadrado. Duolingo llena el cuadro.
  */
 const _ESCALA = {
-  'b-applemusic': 0.7, 'b-netflix': 0.74, 'b-banco-occidente': 0.74, 'b-platzi': 0.77,
-  'b-movistar': 0.82, 'b-deezer': 0.82, 'b-crunchyroll': 0.82, 'b-amazonmusic': 0.82, 'b-bancolombia': 0.84,
-  'b-disneyplus': 0.85, 'b-winfutbol': 0.87, 'b-bbva': 0.87, 'b-claro': 0.87, 'b-movilexito': 0.87, 'b-starlink': 0.87, 'b-uber': 0.87,
-  'b-epm': 0.87, 'b-appletv': 0.87, 'b-nubank': 0.87, 'b-vix': 0.87, 'b-duolingo': 1, 'b-icloud': 0.91, 'b-lulo-bank': 0.92,
-  'b-microsoft365': 0.93, 'b-youtube': 0.97,
+  'b-applemusic': 0.63, 'b-netflix': 0.66, 'b-banco-occidente': 0.67, 'b-platzi': 0.69,
+  'b-scotiabank-colpatria': 0.69, 'b-hbomax': 0.7, 'b-nubank': 0.7, 'b-directv': 0.71, 'b-apple': 0.72,
+  'b-mcafee': 0.72, 'b-paypal': 0.72, 'b-google': 0.73, 'b-av-villas': 0.75, 'b-bancolombia': 0.75,
+  'b-crunchyroll': 0.75, 'b-deezer': 0.75, 'b-etb': 0.75, 'b-microsoft365': 0.75, 'b-movistar': 0.75,
+  'b-nequi': 0.75, 'b-xbox': 0.75, 'b-banco-popular': 0.76, 'b-spotify': 0.76, 'b-amazonmusic': 0.77,
+  'b-appletv': 0.77, 'b-bbva': 0.77, 'b-claro': 0.77, 'b-davivienda': 0.77, 'b-disneyplus': 0.77,
+  'b-epm': 0.77, 'b-icloud': 0.77, 'b-movilexito': 0.77, 'b-paramountplus': 0.77, 'b-uber': 0.77,
+  'b-vix': 0.77, 'b-winfutbol': 0.77, 'b-starlink': 0.78, 'b-daviplata': 0.79, 'b-gemini': 0.79,
+  'b-playstation': 0.79, 'b-youtube': 0.79, 'b-mercadopago': 0.8, 'b-tigo': 0.82, 'b-virginmobile': 0.83,
+  'b-duolingo': 1,
 };
 
 /**
