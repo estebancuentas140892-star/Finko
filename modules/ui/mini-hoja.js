@@ -22,6 +22,7 @@
 
 import { esc as _esc } from '../infra/utils.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { EventBus } from '../core/state.js';
 import { vigilarHoja } from './hojas.js';
 
 /**
@@ -123,6 +124,7 @@ export function abrirMiniHoja(mini, { origen = null, alCerrar = null } = {}) {
   _abiertas.set(mini, { hoja, fondo, origen, alCerrar, alTecla, alClic });
 
   mini.hidden = false;
+  EventBus.emit('modal:cambio');
   hoja.dataset.miniHoja = '';
   const foco = mini.querySelector('input:checked, input:not([type="radio"]):not([type="hidden"]), textarea, button:not([data-mini-cerrar])')
     ?? mini.querySelector('.mini-hoja__cerrar');
@@ -143,6 +145,7 @@ export function cerrarMiniHoja(mini) {
   mini.removeEventListener('click', alClic);
   for (const el of fondo) el.removeAttribute('inert');
   mini.hidden = true;
+  EventBus.emit('modal:cambio');
   delete hoja.dataset.miniHoja;
   if (origen?.isConnected) origen.focus({ preventScroll: true });
   // El atrás del sistema que la cerró gastó el vigía de la hoja de abajo.

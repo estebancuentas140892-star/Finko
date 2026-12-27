@@ -13,9 +13,9 @@
      curva y el filo dorado de la barra de abajo. La sección abierta es una pieza
      dorada dentro de la placa. No lleva avisos, que van en Inicio (ADR 284). Con
      la letra grande, dos y dos: la letra no se achica. */
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { --aire: calc(-1 * var(--fk-space-4)); z-index: calc(var(--fk-z-dropdown) + 2); flex-wrap: wrap; gap: 3px; overflow: visible; margin: var(--aire) var(--aire) 0; padding: 5px 8px 8px; border: 0; border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--fk-metal-placa), var(--portada-color); box-shadow: var(--fk-metal-placa-borde); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { --aire: calc(-1 * var(--fk-space-4)); z-index: calc(var(--fk-z-dropdown) + 2); flex-wrap: wrap; gap: 3px; overflow: visible; margin: var(--aire) var(--aire) 0; padding: 5px 8px 8px; border: 0; border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: linear-gradient(var(--franja), transparent 44px), var(--fk-metal-placa), var(--portada-color); box-shadow: var(--fk-metal-placa-borde); }
   /* Al halar hacia abajo, y en la zona del reloj de un iPhone, sigue la placa. */
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: linear-gradient(var(--fk-metal-placa-1), var(--fk-metal-placa-1)), var(--portada-color); content: ''; pointer-events: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--franja); content: ''; pointer-events: none; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::after { content: none; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 3px; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab { position: relative; flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px; border-radius: 14px; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
