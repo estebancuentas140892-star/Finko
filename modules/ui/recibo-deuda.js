@@ -498,6 +498,7 @@ function _pasarLaCuota() {
 const _QUIEN = {
   persona: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal' }], banco: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad' }],
   tarjeta: ['comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', desde: 'cuentas' }],
+  almacen: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra', categoria: 'Compra a cuotas' }],
   tienda: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal', nombre: 'La tienda' }],
 };
 
