@@ -198,7 +198,7 @@ export function htmlFichaDeLaCuenta(a, { cuentas, tarjetas, accion }) {
 
 export const htmlFichaDeLaFecha = (a, { hoyISO, accion }) => htmlFicha('fecha', `${icon('agenda')}<span>${esc(diaCorto(a.fecha, hoyISO))}</span>`, { accion });
 
-export const htmlFichaDeLaCategoria = (a, { personalizadas, accion }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${a.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : esc(a.categoria ?? '¿En qué fue?')}</span>`, { accion });
+export const htmlFichaDeLaCategoria = (a, { personalizadas, accion, sinElegir = '¿En qué fue?' }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${a.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : esc(a.categoria ?? sinElegir)}</span>`, { accion });
 
 /** Las fichas de un gasto o de un ingreso. */
 function _fichas(a, d) {

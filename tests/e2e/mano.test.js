@@ -5,6 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -20,7 +21,7 @@ async function abrir(page, { lugar = 'movimientos', ...extra } = {}) {
   await sembrar(page, estadoBase({ ...BASE, ...extra }));
   await page.goto(`/#${lugar}`);
   await page.waitForSelector('.section.active');
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'registrar-abrir-hoja');
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
 }
 const elegir = (page, tipo) => page.click(`#modal-anotar [data-action="mano-abrir"][data-tipo="${tipo}"]`);
@@ -111,7 +112,7 @@ test('al cerrar a medias, el + ofrece seguir', async ({ page }) => {
   await page.click('#modal-mano [data-action="modal-close"]');
   await expect(page.getByText('Guardamos lo que llevabas')).toBeVisible();
   await expect.poll(async () => (await datos(page)).config.borrador?.nombre).toBe('Droguería');
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'registrar-abrir-hoja');
   await page.click('[data-action="mano-seguir-borrador"]');
   await expect(page.locator('#mano-nombre')).toHaveValue('Droguería');
   await guardar(page);
@@ -176,12 +177,12 @@ for (const ancho of [320, 390, 430]) {
 }
 
 for (const [lugar, boton, sugerido] of [['metas', 'Crear mi primera meta', 'metas'], ['apartados', 'Crear mi primera reserva', 'apartados'], ['personales', 'Registrar un préstamo', 'presto'], ['inversion', 'Registrar una inversión', 'inversion']]) {
-  test(`#${lugar} vacío: su botón abre el mismo +, con lo suyo primero`, async ({ page }) => {
+  test(`#${lugar} vacío: su botón abre el mismo +, que pregunta lo suyo`, async ({ page }) => {
     await sembrar(page, estadoBase(BASE));
     await page.goto(`/#${lugar}`);
     await page.getByRole('button', { name: boton }).click();
-    await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
-    await expect(page.locator('.mano-sugerido')).toHaveAttribute('data-tipo', sugerido);
+    await expect(page.locator('#anotar-titulo')).not.toHaveText('¿Qué anotamos?');
+    await expect(page.locator('#anotar-cuerpo [data-action="mano-abrir"]')).toHaveAttribute('data-tipo', sugerido);
   });
 }
 

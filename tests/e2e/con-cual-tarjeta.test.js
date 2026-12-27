@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirHojaDelComputador } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 360, height: 780 } });
 
@@ -46,7 +46,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
 
   test(`en ${nivel}, el + de Día a día abre la lista y respeta las cuotas dichas`, async ({ page }) => {
     await abrir(page, { nivel, seccion: 'gast' });
-    await page.click('.nav-item--registrar');
+    await abrirLaCaja(page);
     await page.fill('#anotar-texto', 'Zapatos 300 mil con tarjeta de crédito a 6 cuotas');
     await expect(page.locator('#anotar-cuerpo')).toContainText(CON_CUAL);
     await page.getByRole('button', { name: 'Guardar gasto' }).click();
@@ -60,7 +60,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
 
 test('entre varios gastos, lleva al que le falta y después guarda los dos', async ({ page }) => {
   await abrir(page, { seccion: 'gast' });
-  await page.click('.nav-item--registrar');
+  await abrirLaCaja(page);
   await page.fill('#anotar-texto', 'Almuerzo 20 mil con Nequi y zapatos 100 mil con tarjeta de crédito');
   await expect(page.locator('#anotar-cuerpo')).toContainText('Falta la tarjeta');
   await page.getByRole('button', { name: 'Guardar los 2' }).click();
@@ -74,7 +74,7 @@ test('entre varios gastos, lleva al que le falta y después guarda los dos', asy
 
 test('de lo escrito a todos los datos, la pregunta sigue; "es de una cuenta" también vale', async ({ page }) => {
   await abrir(page, { seccion: 'gast' });
-  await page.click('.nav-item--registrar');
+  await abrirLaCaja(page);
   await page.fill('#anotar-texto', 'Almuerzo 30 mil con tarjeta de crédito');
   await page.getByRole('button', { name: 'Ver todos los datos' }).click();
   await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toHaveText('¿Con qué pagaste?');

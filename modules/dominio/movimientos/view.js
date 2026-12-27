@@ -527,7 +527,7 @@ function _renderEmptyMovimientos() {
       ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
       <p class="empty-state__title">Todavía no hay movimientos</p>
       <p class="empty-state__desc">Cada gasto, ingreso, pago o transferencia que registres en Finko aparece aquí, ordenado por fecha. Luego podrás buscarlo por nombre, cuenta, categoría o monto.</p>
-      <button type="button" class="btn btn-primary" data-action="registrar-abrir-hoja" data-modal="modal-registrar">Registrar un movimiento</button>
+      <button type="button" class="btn btn-primary" data-action="registrar-segun-seccion" data-modal="modal-registrar">Registrar un movimiento</button>
       <p class="mov-vacio__nota">El buscador y los filtros aparecen con tu primer registro.</p>
     </div>`;
 }
@@ -539,7 +539,7 @@ function _vacioTelefono() {
       ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
       <h2 class="empty-state__title">Aquí queda todo lo que registras</h2>
       <p class="empty-state__desc">Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.</p>
-      <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-abrir-hoja" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
+      <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-segun-seccion" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
       ${htmlPuente({ lugar: 'tesoreria', pregunta: 'Primero agrega dónde tienes tu dinero:', destino: 'Más › Mis cuentas' })}` : ''}
     </div>`;
 }

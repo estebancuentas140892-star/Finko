@@ -51,8 +51,8 @@ describe('lo que se ve', () => {
   const caja = html => { const el = document.createElement('div'); el.innerHTML = html; return el; };
   const d = { cuentas: CUENTAS, tarjetas: [], ocultos: false, seguido: '' };
 
-  it('solo cuatro secciones preguntan lo suyo', () => {
-    expect(Object.keys(SECCIONES)).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
+  it('cada sección donde se anota pregunta lo suyo (ADR 324)', () => {
+    expect(Object.keys(SECCIONES)).toEqual(['gast', 'fijos', 'deudas', 'presupuesto', 'fondo', 'apartados', 'metas', 'inversion', 'personales']);
   });
 
   it('en Día a día, las cuentas con su saldo; con los valores ocultos, sin él', () => {

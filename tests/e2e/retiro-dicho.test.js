@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirHojaDelComputador } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const BANCOLOMBIA = cuenta('b', 'Bancolombia', 1_000_000);
@@ -28,7 +28,7 @@ test.describe('teléfono', () => {
   test.use({ viewport: { width: 360, height: 780 }, hasTouch: true });
 
   const contar = async (page, texto) => {
-    await page.click('.nav-item--registrar');
+    await abrirLaCaja(page);
     await page.fill('#anotar-texto', texto);
     await expect(page.locator('#anotar-cuerpo .ano-tarjeta')).toContainText('No es un gasto');
     await page.locator('#anotar-pie').getByRole('button', { name: 'Revisar y guardar' }).click();

@@ -568,7 +568,7 @@ test.describe('las pantallas de consulta en el teléfono (ORI.1e, ADR 215 D1 y D
     await expect(v.locator('.empty-state__title')).toHaveText('Aquí queda todo lo que registras', { timeout: 10_000 });
     await expect(v.locator('.empty-state__desc')).toHaveText('Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.');
     await expect(v.locator('.tino-sol')).toHaveAttribute('data-pose', 'con-lupa');
-    await expect(v.locator('[data-action="registrar-abrir-hoja"]')).toHaveText('Registrar un movimiento');
+    await expect(v.locator('[data-action="registrar-segun-seccion"]')).toHaveText('Registrar un movimiento');
     await expect(v.locator('a.puente')).toHaveAttribute('href', '#tesoreria');
     await expect(v.locator('a.puente')).toContainText('Primero agrega dónde tienes tu dinero: Más › Mis cuentas');
     await expect(v.locator('.mov-vacio__nota')).toHaveCount(0);

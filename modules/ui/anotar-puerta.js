@@ -23,17 +23,25 @@ function _lugar() {
 /** Las hojas que llevan la barra de abajo: su + es el de su sección, aunque se hayan abierto desde Inicio. */
 const _LUGAR_DE_LA_HOJA = { 'modal-fijo': 'fijos', 'modal-deuda': 'deudas' };
 
+/** El + de Día a día: el mismo apunte, solo para gastos (ADR 324). */
+const _EN_DIA_A_DIA = { rapido: true, lugar: 'gast' };
+
+/** Donde se mira y no se anota nada propio: el mismo + de Inicio. En Mis cuentas, con la transferencia puesta. */
+const _COMO_EN_INICIO = { dash: {}, tesoreria: { tipo: 'transferir' }, movimientos: {}, agenda: {}, analisis: {}, mas: {}, config: {} };
+
 /** Cada acción y con qué abre la pantalla; null la deja como siempre. */
 const PUERTAS = {
   'registrar-abrir-hoja': () => ({}),
-  // El + pregunta lo de la sección donde está (ADR 293): en Inicio, un apunte rápido; en las que no tienen lo suyo, "¿Qué anotamos?".
+  // El + pregunta lo de la sección donde está (ADR 293): en Inicio y en Día a día, un apunte rápido. Qué se anota solo se pregunta donde no hay nada propio.
   'registrar-segun-seccion': (el) => {
     const hoja = el?.closest?.('.modal-overlay');
     if (hoja) cerrarModal(hoja);
     const lugar = _LUGAR_DE_LA_HOJA[hoja?.id] ?? _lugar();
-    return lugar === 'dash' ? { rapido: true } : { lugar };
+    return _COMO_EN_INICIO[lugar] ? { rapido: true, ..._COMO_EN_INICIO[lugar] } : lugar === 'gast' ? _EN_DIA_A_DIA : { lugar };
   },
-  'gasto-elegir-forma': () => (_lugar() === 'gast' ? { lugar: 'gast' } : { tipo: 'gasto' }),
+  // Inicio recién llegado: la forma que se tocó, sin pasar por el + (ADR 324).
+  'registrar-forma': ({ dataset: { forma, tipo = '' } }) => ({ rapido: true, forma, tipo }),
+  'gasto-elegir-forma': () => (_lugar() === 'gast' ? _EN_DIA_A_DIA : { tipo: 'gasto' }),
   // Deudas sigue con su propia hoja para contar.
   'dictar-abrir': el => (el?.dataset?.contexto === 'ingreso' ? { tipo: 'ingreso' } : null),
   // Sin ingresos todavía, "¿Te entró dinero una sola vez?" lleva a lo mismo que el +.
@@ -58,6 +66,8 @@ export function initAnotar() {
   if (!document.getElementById('modal-anotar')) return;
   initBarraEnHojas(_esMovil);
   const cargar = () => import('./anotar.js');
+  // En el computador, cada sección trae su propio botón y este no se ve; Inversión no lo trae (ADR 324).
+  registrarAccion('registrar-segun-seccion', (el, e) => accionRegistrada(_lugar() === 'inversion' ? 'inversion-nueva' : 'registrar-abrir-hoja')?.(el, e));
   for (const [accion, con] of Object.entries(PUERTAS)) {
     const deSiempre = accionRegistrada(accion);
     registrarAccion(accion, async (el, e) => {

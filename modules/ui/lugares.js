@@ -20,22 +20,20 @@ import { guardar } from '../infra/crud.js';
 import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
-import { fondoDeMarca } from '../infra/marcas.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 
 /**
- * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO; `sombra`:
- * su color se oscurece hacia abajo para que el nombre en blanco se lea.
+ * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO.
  */
 export const LUGARES = Object.freeze([
   { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi' },
-  { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata', sombra: true },
+  { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata' },
   { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia' },
   { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda' },
-  { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo', sombra: true },
+  { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo' },
   { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
 ]);
 
@@ -45,10 +43,10 @@ export const OTROS_LUGARES = Object.freeze([
   { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank' },
   { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá' },
   { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
-  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', sombra: true },
+  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria' },
   { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente' },
   { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular' },
-  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas', sombra: true },
+  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas' },
 ]);
 
 /** Largo máximo del nombre de "Otro lugar". */
@@ -148,12 +146,8 @@ function _ejemplo(id) {
   return _ejemplos.get(id);
 }
 
-/** Un lugar para tocar: en el teléfono, su logo grande sobre su color. */
-function _htmlLugar({ id, nombre, banco, sombra }) {
-  const marca = BANCOS_CO.find(b => b.id === banco);
-  return `<button type="button" class="pu-lugar${sombra ? ' pu-lugar--sombra' : ''}" data-action="lugar-abrir" data-lugar="${id}" style="--marca:${fondoDeMarca(marca)};--marca-tinta:${marca.texto}">
-      <span class="pu-lugar__logo" aria-hidden="true"><svg class="icon${marca.clase === 'efectivo' ? '' : ' pu-lugar__marca'}"><use href="#${marca.simbolo}"/></svg></span><span>${nombre}</span></button>`;
-}
+/** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). Un nombre largo pide dos renglones. */
+const _htmlLugar = ({ id, nombre, banco }) => `<button type="button" class="pu-lugar${nombre.length > 14 ? ' pu-lugar--largo' : ''}" data-action="lugar-abrir" data-lugar="${id}" style="--marca-tinta:${BANCOS_CO.find(b => b.id === banco).texto}">${bancoAvatar(banco)}<span>${nombre}</span></button>`;
 
 const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
 

@@ -83,3 +83,15 @@ export async function hacer(page, accion, datos = {}) {
     b.remove();
   }, [accion, datos]);
 }
+
+/**
+ * Toca el + y llega a la caja donde se cuenta con palabras. En Inicio y en
+ * Día a día está detrás de "Mensaje" (ADR 324); en las demás, a la vista.
+ * @param {import('@playwright/test').Page} page
+ */
+export async function abrirLaCaja(page) {
+  await page.locator('.nav-item--registrar').click();
+  await expect(page.locator(':is(#modal-anotar, #modal-mano)[data-open]')).toHaveCount(1);
+  if (await page.locator('#modal-mano[data-open]').count()) await page.click('[data-action="apunte-mensaje"]');
+  await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
+}

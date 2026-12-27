@@ -51,12 +51,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
-### Registrar y Primera impresión (cuenta de Linay)
-- **Rama:** `claude/registrar-primera-vez-179834707832614`, ADR 324. Aprobado el 2026-12-26.
-- **Siguiente paso:** programarlo.
-
 ### Por probar (cuenta de Linay)
-- [Arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
+- [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).

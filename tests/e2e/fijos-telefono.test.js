@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
-import { hacer } from './helpers/registrar.js';
+import { abrirLaCaja, hacer } from './helpers/registrar.js';
 
 const HOY = '2026-12-22T10:00:00';
 const fijo = (id, descripcion, monto, diaPago, x = {}) => ({ id, tipo: 'fijo', descripcion, monto, diaPago, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01', ...x });
@@ -42,7 +42,7 @@ async function guardado(page, listo) {
 const hoja = page => page.locator('#modal-fijo[data-open]');
 const caja = page => page.locator('#modal-anotar[data-open]');
 async function contar(page, frase) {
-  if (!await caja(page).count()) await page.locator('.nav-item--registrar').click();
+  if (!await caja(page).count()) await abrirLaCaja(page);
   await expect(page.locator('#anotar-titulo')).toHaveText(/.+/);
   await page.fill('#anotar-texto', frase);
 }
@@ -162,7 +162,7 @@ test.describe('Contarlo', () => {
   test('desde Registrar también, aunque se empiece por un gasto', async ({ page }) => {
     await abrir(page);
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
+    await abrirLaCaja(page);
     await page.fill('#anotar-texto', 'Pagué el arriendo');
     await expect(caja(page)).toContainText('Arriendo de diciembre');
     await caja(page).getByRole('button', { name: 'Cambiar cuál pagaste' }).click();

@@ -6,6 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirLaCaja } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const CUENTAS = [cuenta('b', 'Bancolombia', 1_000_000), cuenta('e', 'Efectivo', 50_000)];
@@ -17,7 +18,8 @@ async function abrir(page, { nivel = 'principiante', lugar = 'gast', hay = 500_0
   await sembrar(page, estadoBase({ cuentas: CUENTAS, ahorro: fondo(hay), config: { ultimaVersionVista: 9999, semanaVista: '2099-01-01', nivel } }));
   await page.goto(`/#${lugar}`);
   await page.waitForSelector(`#sec-${lugar}.active`, { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
+  if (lugar === 'dash') await page.click('.nav-item--registrar');
+  else await abrirLaCaja(page);
 }
 const contar = async page => {
   await page.fill('#anotar-texto', FRASE);

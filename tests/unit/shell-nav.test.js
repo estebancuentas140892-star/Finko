@@ -377,13 +377,13 @@ describe('jerarquía de primarios en la barra superior (DSK.10a)', () => {
   // Hasta acá el primario de la sección viajaba a la barra en `.btn-secondary`,
   // al lado del `.btn-primary` de "Registrar": la acción propia de la pantalla
   // quedaba más callada que una que no le pertenece.
-  it('con primario propio, el de la sección va lleno y Registrar se apaga', () => {
+  it('con primario propio, el de la sección va lleno y Registrar no se ve (ADR 324)', () => {
     activar('sec-gast');
     markActiveNav('gast');
     expect(top().classList.contains('btn-primary')).toBe(true);
     expect(top().classList.contains('btn-secondary')).toBe(false);
     expect(registrar().classList.contains('btn-secondary')).toBe(true);
-    expect(registrar().classList.contains('btn-primary')).toBe(false);
+    expect(registrar().hidden).toBe(true);
   });
 
   // Es una regla, no un mapa por sección: la decide la misma condición que
@@ -392,6 +392,7 @@ describe('jerarquía de primarios en la barra superior (DSK.10a)', () => {
     activar('sec-analisis');
     markActiveNav('analisis');
     expect(top().hidden).toBe(true);
+    expect(registrar().hidden).toBe(false);
     expect(registrar().classList.contains('btn-primary')).toBe(true);
     expect(top().classList.contains('btn-secondary')).toBe(true);
   });

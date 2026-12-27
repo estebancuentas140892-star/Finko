@@ -580,14 +580,14 @@ function _pintarCuentas() {
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 /**
- * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, deVoz?: boolean, fijoId?: string, pegar?: boolean, mensaje?: string, archivo?: File|null, rapido?: boolean, estado?: EstadoAnotar }} [opciones]
+ * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, deVoz?: boolean, fijoId?: string, pegar?: boolean, mensaje?: string, archivo?: File|null, rapido?: boolean, forma?: string, estado?: EstadoAnotar }} [opciones]
  *   `estado`: vuelve a lo que se estaba anotando. `rapido`: abre "Apunte
  *   rápido", que solo llega aquí con lo que él no resuelve: un archivo, un
- *   mensaje o una frase con varias cosas.
+ *   mensaje o una frase con varias cosas. `forma`: por dónde empieza.
  */
-export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', deVoz = false, archivo = null, rapido = false, estado = null } = {}) {
+export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', deVoz = false, archivo = null, rapido = false, forma = '', estado = null } = {}) {
   _registrar();
-  if (rapido) { abrirMano({ rapido }); return; }
+  if (rapido) { abrirMano({ rapido, lugar, tipo, forma }); return; }
   _cerrarHoja();
   _e = estado ?? { ..._nuevo(), tipo, lugar, texto, deVoz, fijoId };
   _pedidas.clear();
@@ -673,7 +673,7 @@ function _alFormulario() {
 function _noEsEso() {
   if (_e.lugar === 'gast') { _ponerTipo('gasto'); _el('anotar-pie').querySelector('button')?.focus({ preventScroll: true }); return; }
   const a = _actual();
-  const tipo = { fijos: 'fijos', deudas: 'deudas' }[_e.lugar] ?? 'presupuesto';
+  const [tipo] = SECCIONES[_e.lugar].suyos;
   const eraDe = a.tipo === 'ingreso-fijo' ? 'ingreso' : a.personaId ? 'me-pagaron' : a.tipo;
   _aMano({ tipo, con: { ...deLaAnotacion(a), tipo: eraDe }, eraDe });
 }

@@ -11,6 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 852 } });
 
@@ -23,10 +24,10 @@ const TAXIS = [gasto('t1', 'Taxi', 16800, '2026-12-10'), gasto('t2', 'Taxi', 168
 async function abrir(page, extra = {}) {
   await page.clock.setFixedTime(new Date(`${HOY}T10:00:00`));
   await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: TAXIS, ...extra }));
-  // En Inicio el + abre "Apunte rápido" (ADR 293): "¿Qué anotamos?" es el de las que no tienen lo suyo.
+  // Sin lugar ni tipo: a donde llega un mensaje o lo que se dijo en el + (ADR 324).
   await page.goto('/#movimientos');
   await page.waitForSelector('#sec-movimientos.active', { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'registrar-abrir-hoja');
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
   await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
 }
