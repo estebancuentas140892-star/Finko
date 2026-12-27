@@ -41,7 +41,7 @@ import { FORMULARIOS, claseDe } from './mano-tipos.js';
  * @property {string|null} [hasta] Para cuándo: el último día del mes elegido.
  * @property {number|null} [diaPago]
  * @property {string} [frecuencia]
- * @property {'persona'|'banco'|'tarjeta'|'almacen'|'otra'} [aQuien]
+ * @property {'persona'|'banco'|'cooperativa'|'tarjeta'|'almacen'|'otra'} [aQuien]
  * @property {'servicio'|'suscripcion'|'arriendo'|'otro'} [queEs]
  * @property {boolean} [soloParte]  El límite es de una sola parte de su categoría: `subcategoriaId`.
  * @property {string|null} [subcategoriaId]

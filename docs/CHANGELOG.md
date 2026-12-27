@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(deudas): DEU.5, la tarjeta no se agrega en Deudas · 2026-12-27
+
+SW v1116. [ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md), ficha [deudas-telefono](contexto/deudas-telefono.md).
+
+- Sale de los cuadros y del + de Deudas. Dicha por voz o texto se sigue entendiendo.
+- Entra Cooperativa, que abre una deuda con entidad y pregunta el nombre.
+
 ### style(inicio): INI.15, los grupos en cuadros de metal · 2026-12-27
 
 SW v1116. [ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md), ficha [inicio](contexto/inicio.md).

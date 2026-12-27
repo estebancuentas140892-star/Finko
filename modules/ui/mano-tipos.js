@@ -117,18 +117,19 @@ export const CLASES = Object.freeze({
     otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Seguro, colegio o transporte', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
   },
   aQuien: {
-    banco: { nombre: 'Banco', ficha: 'Un banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },
-    tarjeta: { nombre: 'Tarjeta de crédito', ficha: 'Una tarjeta de crédito', para: 'Lo que has comprado con ella', icono: 'i-deudas', que: '¿Cuál tarjeta es?', falta: 'Escribe cuál tarjeta es.', ejemplo: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito' },
-    almacen: { nombre: 'Almacén o tienda', ficha: 'Un almacén o una tienda', para: 'Lo que te fiaron o vendieron a cuotas', icono: 'c-tienda', que: '¿Cuál almacén o tienda es?', falta: 'Escribe cuál almacén o tienda es.', ejemplo: 'Alkosto', categoria: 'Compra a cuotas' },
-    otra: { nombre: 'Otra', ficha: 'Otra entidad', para: 'Cooperativa, empresa o fondo', icono: 'c-etiqueta', que: '¿A quién le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Cooperativa', categoria: 'Otra' },
-    persona: { nombre: 'Familia, un amigo o un vecino', ficha: 'Una persona', para: 'Familia, un amigo o un vecino', icono: 'i-personales', que: '¿A quién le debes?', cuanto: '¿Cuánto le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Ana', categoria: '' },
+    banco: { nombre: 'Banco', ficha: 'Banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },
+    tarjeta: { nombre: 'Tarjeta de crédito', ficha: 'Tarjeta de crédito', para: 'Lo que has comprado con ella', icono: 'i-deudas', que: '¿Cuál tarjeta es?', falta: 'Escribe cuál tarjeta es.', ejemplo: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito' },
+    almacen: { nombre: 'Almacén o tienda', ficha: 'Almacén o tienda', para: 'Lo que te fiaron o vendieron a cuotas', icono: 'c-tienda', que: '¿Cuál almacén o tienda es?', falta: 'Escribe cuál almacén o tienda es.', ejemplo: 'Alkosto', categoria: 'Compra a cuotas' },
+    cooperativa: { nombre: 'Cooperativa', ficha: 'Cooperativa', para: 'Un crédito con tu cooperativa', icono: 'i-handshake', que: '¿Cuál cooperativa es?', falta: 'Escribe cuál cooperativa es.', ejemplo: 'Cooperativa del trabajo', categoria: 'Otra' },
+    otra: { nombre: 'Otra', ficha: 'Otra entidad', para: 'Una empresa o un fondo', icono: 'c-etiqueta', que: '¿A quién le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Fondo de empleados', categoria: 'Otra' },
+    persona: { nombre: 'Familia, un amigo o un vecino', ficha: 'Persona', para: 'Familia, un amigo o un vecino', icono: 'i-personales', que: '¿A quién le debes?', cuanto: '¿Cuánto le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Ana', categoria: '' },
   },
 });
 
-/** Las que se ofrecen juntas, con su rótulo si lo necesitan. */
+/** Las que se ofrecen juntas, con su rótulo si lo necesitan. La tarjeta no se ofrece: se crea en Mis cuentas (ADR 334). Solo sale si la persona lo dijo. */
 export const GRUPOS_DE_CLASES = Object.freeze({
   queEs: [['', ['servicio', 'suscripcion', 'arriendo', 'otro']]],
-  aQuien: [['A una entidad', ['banco', 'tarjeta', 'almacen', 'otra']], ['A una persona', ['persona']]],
+  aQuien: [['A una entidad', ['banco', 'cooperativa', 'almacen', 'otra']], ['A una persona', ['persona']]],
 });
 
 /** La clase de lo que se llena, o null. @param {{ tipo: string } & Record<string, any>} m */
