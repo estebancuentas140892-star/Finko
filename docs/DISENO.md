@@ -91,7 +91,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Los dólares, también así.
+- Pesos así: $1.350.000. Los dólares, igual.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; el resto, al tocar.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte.
