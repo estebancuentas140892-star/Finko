@@ -318,3 +318,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 320 | [Los dibujos propios en Más](320-los-dibujos-propios-en-mas.md) | Vigente (cambia las figuras del 273) |
 | 321 | [La parte de arriba de cada sección, como la de Inicio](321-la-parte-de-arriba-como-inicio.md) | Vigente (en el teléfono cambia la portada del 285 y extiende el 308 D4) |
 | 322 | [El metal de los bancos en los íconos propios, con líneas negras](322-el-metal-de-los-bancos-en-los-iconos-propios.md) | Vigente (cambia el 319 D1 y D3, y el 320 D2) |
+| 323 | [Los logos vivos, y el metal en las categorías de Fijos](323-los-logos-vivos-y-el-metal-en-fijos.md) | Vigente (cambia los tonos del 311 D2 y extiende el 322; su D3 espera el visto del usuario) |

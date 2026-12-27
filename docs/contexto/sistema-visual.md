@@ -50,6 +50,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-27 (**ICO.7**, [ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)): `tonosDeMarca()` deja cada logo en su color y sube los muy oscuros. Una marca nueva no necesita nada; `tonos.test.js` avisa si lo de encima no se lee.
 - 2026-12-25 (**ASP.8**, [ADR 311](../DECISIONS/311-los-logos-parejos-y-con-brillo.md)): en el teléfono, cada logo con su medida (`_ESCALA`), su cuadro con luz en cuatro tonos (`infra/tonos.js` los saca de su color; el aspecto, en `aspecto.css`) y lo blanco, plateado. Ningún archivo trae fondo. SW v1089.
 - 2026-12-25 (**ASP.4**, ADR 304 D5): los logos van sobre el degradado de su marca y su cuadro toma la forma de su lugar en la lista. SW v1083.
 - 2026-12-22 (**MK.6**): EPM, ETB, DirecTV, Starlink y nueve empresas más con su logo; HBO Max, el completo. SW v1052.
