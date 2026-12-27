@@ -152,6 +152,14 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#onboarding [data-action="lugar-otros"]').click();
     const otros = await revisar('.pu-otros');
     expect(otros).toHaveLength(9);
+    // Ningún nombre roza el borde, y el logo va a la misma altura con uno o dos renglones (ADR 355).
+    const nombres = await page.locator('.pu-otros .pu-lugar').evaluateAll(els => els.map((el) => {
+      const c = el.getBoundingClientRect(), texto = document.createRange(), logo = el.firstElementChild.getBoundingClientRect();
+      texto.selectNodeContents(el.lastElementChild);
+      return { aire: texto.getBoundingClientRect().left - c.left, logo: Math.round(logo.top - c.top) };
+    }));
+    expect(new Set(nombres.map(n => n.logo)).size).toBe(1);
+    expect(Math.min(...nombres.map(n => n.aire))).toBeGreaterThanOrEqual(10);
     expect(Math.abs(otros[0].ancho - otros[0].alto)).toBeLessThanOrEqual(1);
     expect(await page.locator('.pu-otros .pu-lugares').evaluate(g => getComputedStyle(g).gridTemplateColumns.split(' ').length)).toBe(3);
   });

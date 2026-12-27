@@ -19,6 +19,7 @@ import { _flushNow, estadoCuota } from '../core/storage.js';
 import { guardar } from '../infra/crud.js';
 import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
+import { htmlCuadroOtro } from '../infra/cuadros.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
@@ -38,16 +39,19 @@ export const LUGARES = Object.freeze([
   { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
 ]);
 
-/** Los que salen al tocar "Otro lugar". */
+/**
+ * Los que salen al tocar "Otro lugar". Los nombres de dos renglones van juntos
+ * en su fila, y `cuadro` es cómo se lee ahí: con espacio duro no se parte.
+ */
 export const OTROS_LUGARES = Object.freeze([
   { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
-  { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank' },
-  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá' },
+  { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank',            cuadro: 'Lulo\u00a0Bank' },
   { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
-  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria' },
-  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente' },
+  { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá',      cuadro: 'Banco\u00a0de Bogotá' },
+  { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente',   cuadro: 'Banco\u00a0de Occidente' },
   { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular' },
-  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas' },
+  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas' },
+  { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', cuadro: 'Colpatria' },
 ]);
 
 /** Largo máximo del nombre de "Otro lugar". */
@@ -148,9 +152,9 @@ function _ejemplo(id) {
 }
 
 /** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). */
-const _htmlLugar = ({ id, nombre, banco }) => {
+const _htmlLugar = ({ id, nombre, banco, cuadro = nombre }) => {
   const { color, texto } = BANCOS_CO.find(b => b.id === banco);
-  return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}" style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${nombre}</span></button>`;
+  return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}" style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${cuadro}</span></button>`;
 };
 
 const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
@@ -158,7 +162,7 @@ const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id
 /** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
 export function htmlTejasLugares(usados = []) {
   return `<div class="pu-lugares juntas-en-dos">${_sinUsar(LUGARES.filter(l => l.id !== 'otro'), usados).map(_htmlLugar).join('')}
-      <button type="button" class="pu-lugar pu-lugar--otro" data-action="lugar-otros"><span class="pu-lugar__logo" aria-hidden="true">${icon('plus')}</span><span>Otro lugar</span></button></div>`;
+      ${htmlCuadroOtro({ texto: 'Otro lugar', datos: 'data-action="lugar-otros"' })}</div>`;
 }
 
 /** Cómo saluda Tino: con el primer nombre. */
@@ -200,11 +204,11 @@ export function htmlOtrosLugares(usados = []) {
     <div class="pu-velo" data-action="lugar-otros-cerrar"></div>
     <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
       <div class="pu-hoja__cabeza">
-        <h2 id="otros-titulo" tabindex="-1">¿En qué otro lugar?</h2>
+        <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        <button type="button" class="pu-lugar pu-lugar--otro" data-action="lugar-abrir" data-lugar="otro"><span class="pu-lugar__logo" aria-hidden="true">${icon('edit')}</span><span>Escribir otro</span></button></div>
+        ${htmlCuadroOtro({ texto: 'Otro', dibujo: 'i-edit', datos: 'data-action="lugar-abrir" data-lugar="otro"' })}</div>
     </section>`;
 }
 
@@ -263,7 +267,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
   const suma = textoSuma(b);
   const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>`;
   const despues = `<div class="pu__salidas">
-        <button type="button" class="pu-enlace" data-action="onboarding-despues">Lo hago después</button>
+        <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
       </div>`;
   if (!b.lugares.length) {
     return `
