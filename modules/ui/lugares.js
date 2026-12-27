@@ -146,8 +146,11 @@ function _ejemplo(id) {
   return _ejemplos.get(id);
 }
 
-/** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). Un nombre largo pide dos renglones. */
-const _htmlLugar = ({ id, nombre, banco }) => `<button type="button" class="pu-lugar${nombre.length > 14 ? ' pu-lugar--largo' : ''}" data-action="lugar-abrir" data-lugar="${id}" style="--marca-tinta:${BANCOS_CO.find(b => b.id === banco).texto}">${bancoAvatar(banco)}<span>${nombre}</span></button>`;
+/** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). */
+const _htmlLugar = ({ id, nombre, banco }) => {
+  const { color, texto } = BANCOS_CO.find(b => b.id === banco);
+  return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}" style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${nombre}</span></button>`;
+};
 
 const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
 

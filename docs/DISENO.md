@@ -77,7 +77,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) de metal vivo, con líneas negras.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera y en punta entre una y otra. Sola, toda redonda; llena y con opciones debajo, en punta abajo. En una lista, los íconos: el primero, con la forma del logo; el último, su espejo; los demás, según su lugar.
+- **Las puntas se acomodan al lugar:** juntas forman una figura, redonda por fuera y en punta entre ellas. Sola, toda redonda; llena y con opciones debajo, en punta abajo. En cuadrícula, todas miden igual, con todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Se adapta al celular:** completo o, con poca memoria, sencillo ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
