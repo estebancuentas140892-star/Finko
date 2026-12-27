@@ -1,6 +1,6 @@
 # Ficha de contexto: Por resolver
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-27.
 
 > Lo que hay para hoy en Inicio, en el celular: tres grupos y una cosa a la vez ([ADR 309](../DECISIONS/309-inicio-por-grupos.md)). Junta los avisos y los pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.14 (2026-12-25, SW v1087).
+- **Verificado contra**: INI.16 (2026-12-27, SW v1130).
 
 **Dónde vive**
 
@@ -20,6 +20,8 @@
 | El consejo, Tu semana y las novedades | `consejos.js` (`cosaDelConsejo()`), `semana.js` (`cosaDeLaSemana()`), `atencion-hoy.js` (`cosasDeNovedades()`) | cada uno arma su cosa |
 | La franja que dice cuándo | `cuando` en cada cosa; `franjaDe()` y `haceCuanto()` en `por-resolver.js` | roja si `tono` es `rojo`; ámbar en lo demás. Con ella va `titulo`, el nombre solo |
 | El cuadro de cada cosa | `dibujo` (`tejaDePago()`, `logoDeEntidad()`, `iconoCategoria()`) o `sello()`; `styles/ubicarse.css` | logo, categoría sobre `--fk-sello-*` o `sello-*.svg` |
+| La sección de cada cosa | `_esquina()` en `inicio-grupos.js`, filo en `por-resolver.css` | color e ícono; el nombre, solo para lectores ([345](../DECISIONS/345-la-tarjeta-de-un-pago.md)) |
+| El valor, al lado o debajo | `LETRAS_CON_VALOR` en `inicio-grupos.js` | el nombre nunca se parte para hacerle campo |
 | Los botones | `_boton()` en `inicio-grupos.js`, `.res-boton` | tokens `--fk-tono-*`; `hace` dice qué ícono lleva el lleno |
 | De dónde salen los datos | `modules/ui/atencion-hoy.js` | `_deAhora()` junta los datos y `renderAtencionHoy()` pinta |
 | "Calendario": al final de Pendientes o cuando no queda nada | `modules/ui/inicio-mes.js` | `htmlCalendario()` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D4) |
@@ -47,6 +49,7 @@
 
 **Pendiente**
 
+- El ícono de Deudas (`trending-down`) es provisional.
 - Sin lugar en Inicio todavía, siguen en su sección: ver Consecuencias del ADR 287.
 - Verlo en un iPhone y un Android reales, y con lector de pantalla.
 
@@ -60,3 +63,4 @@
 - 2026-12-24 ASP.2 (ADR 301): "Te faltan" sube a la portada, Calendario pasa a ser el último renglón y un CDT sin fecha es un dato que falta.
 - 2026-12-25 BUG-047: entra la inversión que ya venció.
 - 2026-12-25 INI.14 (ADR 309): tres grupos, una cosa a la vez, la franja que dice cuándo, el valor en grande, los sellos y los botones con el color de su apartado. Entran el consejo, "Ten cuidado", Novedades y Tu semana.
+- 2026-12-27 INI.16 (ADR 345): la sección se dice con color e ícono, y el nombre va de corrido.

@@ -338,3 +338,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 340 | [La tarjeta de crédito empieza en $0](340-la-tarjeta-empieza-en-cero.md) | Vigente (completa el 051 y el 334) |
 | 341 | ["Qué bueno verte" vuelve hasta ponerse al día](341-que-bueno-verte-hasta-ponerse-al-dia.md) | Vigente (cambia D3 del 337) |
 | 342 | [La franja del celular es parte de Finko](342-la-franja-del-celular-es-finko.md) | Vigente (completa D11 del 098; ajusta el 331 y el 335) |
+| 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
+| 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |

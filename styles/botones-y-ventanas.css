@@ -1,0 +1,55 @@
+/* ============================================================
+   FINKO - LOS BOTONES Y LAS VENTANAS (ADR 344)
+   En el teléfono: el botón que resuelve va en metal dorado, como el
+   +; el de apoyo, solo con borde; el que elimina, en rojo; el apagado,
+   sin metal. Las ventanas llevan el filo dorado de la barra de abajo
+   y, en oscuro, el verde de Finko. El niño conserva los suyos.
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  /* ── LOS BOTONES ──────────────────────────────────────────── */
+  body:not(.kid) .btn-primary,
+  body:not(.kid) .pu-boton,
+  body:not(.kid) .ini-boton--dinero,
+  body:not(.kid) .ini-dice__boton { border-color: transparent; background: var(--fk-metal-oro); background-origin: border-box; box-shadow: var(--fk-metal-oro-borde); color: var(--fk-metal-oro-tinta); font-weight: var(--fk-font-bold); }
+  body:not(.kid) .modal .btn-danger { border-color: transparent; background: var(--fk-metal-rojo); background-origin: border-box; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.3), 0 2px 5px rgb(0 0 0 / 0.33); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
+  body:not(.kid) .modal .btn-secondary,
+  body:not(.kid) .modal .modal__footer > .btn-ghost { border-color: transparent; background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 50%, transparent); color: var(--fk-text-primary); }
+  body:not(.kid) .btn-primary:disabled,
+  body:not(.kid) .btn-primary[aria-disabled="true"],
+  body:not(.kid) .btn-primary.preguntas__seguir--apagado,
+  body:not(.kid) .modal .btn-danger:disabled,
+  body:not(.kid) .pu-boton:disabled,
+  body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
+
+  /* ── LAS VENTANAS ─────────────────────────────────────────── */
+  body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
+  body:not(.kid) .mini-hoja__panel,
+  body:not(.kid) .pu-hoja { border: 0; box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -8px 24px rgb(0 0 0 / 0.3); }
+  body:not(.kid) .pu-cuadro { box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -10px 24px rgb(0 0 0 / 0.28); }
+
+  body:not(.kid, .light-theme) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
+  body:not(.kid, .light-theme) .mini-hoja__panel,
+  body:not(.kid, .light-theme) .pu-hoja,
+  body:not(.kid, .light-theme) .pu-cuadro {
+    --fk-bg-base: var(--fk-ini-hoja);
+    --fk-bg-surface: var(--fk-ini-hoja);
+    --fk-bg-elevated: var(--fk-ini-hoja-ficha);
+    --fk-pz-neutra: var(--fk-ini-hoja-ficha);
+    --fk-pz-suave: var(--fk-ini-hoja-suave);
+    --fk-tecla-bg: var(--fk-ini-hoja-suave);
+    --fk-text-secondary: var(--fk-ventana-apoyo);
+    --fk-text-muted: var(--fk-ventana-apoyo);
+    background: var(--fk-ventana);
+  }
+  /* El fondo de la primera vez sigue al de su cuadro. */
+  body:not(.kid, .light-theme) .modal-overlay.primer-uso { --fk-bg-base: var(--fk-ventana-fondo); }
+  body:not(.kid) .pu-cuadro > .pu__pie { background: none; }
+
+  /* ── AL CERRAR EL TECLADO ─────────────────────────────────────
+     Con el teclado abierto la ventana mide lo que queda libre. Al bajarlo,
+     el celular muestra lo de abajo antes de que Finko la estire: su mismo
+     fondo sigue hasta el borde para que no se asome la barra. */
+  html[data-teclado] .modal-overlay[data-open] { --tras: var(--fk-bg-overlay); box-shadow: 0 var(--fk-vv-alto) 0 var(--tras), 0 calc(2 * var(--fk-vv-alto)) 0 var(--tras); }
+  html[data-teclado] .modal-overlay:is(.anotar, .buscar, .primer-uso)[data-open] { --tras: var(--fk-bg-base); }
+}

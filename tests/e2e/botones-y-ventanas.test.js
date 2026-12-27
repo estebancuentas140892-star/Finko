@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+import { estadoBase, sembrar } from './helpers/estado.js';
+
+// ADR 344: el botón principal en dorado, las ventanas en el verde de Finko y,
+// al bajar el teclado, nada de lo de atrás se asoma. ADR 345: la tarjeta de un pago.
+
+test.use({ viewport: { width: 393, height: 800 }, hasTouch: true, isMobile: true });
+
+/** Lo que mide Finko mientras el celular tiene el teclado abierto. */
+const conTeclado = page => page.evaluate(() => {
+  const raiz = document.documentElement;
+  raiz.style.setProperty('--fk-vv-alto', '420px');
+  raiz.style.setProperty('--fk-vv-arriba', '0px');
+  raiz.dataset.teclado = 'abierto';
+});
+
+const FIJO = { tipo: 'fijo', frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01T15:00:00.000Z' };
+const inicio = async (page, compromisos) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T09:00:00-05:00'));
+  await sembrar(page, estadoBase({
+    config: { nivel: 'principiante', gruposVistos: true },
+    cuentas: [{ id: 'c', nombre: 'Nequi', tipo: 'Ahorros', banco: 'Nequi', saldo: 9_000_000, activa: true, fechaCreacion: '2026-12-01T15:00:00.000Z' }],
+    compromisos,
+  }));
+  await page.goto('/#dash');
+  await expect(page.locator('.gru-cosa')).toBeVisible();
+};
+
+test('al bajar el teclado en la primera vez no se asoma la barra de abajo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#form-onboarding')).toBeVisible();
+  await conTeclado(page);
+  await page.waitForTimeout(400);
+  const abajo = () => page.screenshot({ clip: { x: 0, y: 640, width: 393, height: 160 }, animations: 'disabled' });
+  const conBarra = await abajo();
+  await page.locator('#sidebar').evaluate(e => { e.style.visibility = 'hidden'; });
+  expect(conBarra.equals(await abajo())).toBe(true);
+});
+
+for (const tema of ['light', 'dark']) {
+  test(`el botón principal se lee y el logo va sin cuadro (${tema})`, async ({ page }) => {
+    await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+    await page.goto('/');
+    const boton = page.locator('#form-onboarding [type="submit"]');
+    await expect(boton).toHaveCSS('color', 'rgb(58, 39, 3)');
+    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain('rgb(242, 188, 56)');
+    await expect(page.locator('.pu__marca')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.locator('.pu__marca use')).toHaveAttribute('href', '#id-isotipo-metal');
+  });
+}
+
+test('la tarjeta de un pago: el valor va al lado del nombre si caben los dos', async ({ page }) => {
+  await inicio(page, [{ ...FIJO, id: 'a', descripcion: 'Arriendo', monto: 1_200_000, diaPago: 18, categoria: 'Arriendo' }]);
+  const cosa = page.locator('.gru-cosa');
+  await expect(cosa.locator('.gru-cosa__cab > .gru-cosa__monto')).toHaveText('$1.200.000');
+  await expect(cosa.locator('.gru-logo__parte use')).toHaveAttribute('href', '#i-sello-fijos');
+});
+
+test('la tarjeta de un pago: si no caben, el valor baja y el nombre sigue de corrido', async ({ page }) => {
+  const cosa = page.locator('.gru-cosa');
+  await inicio(page, [{ id: 'd', tipo: 'deuda-entidad', categoria: 'Libre inversión', descripcion: 'Davivienda', entidad: 'Davivienda', saldoTotal: 5_000_000, cuotaMensual: 410_000, diaPago: 18, tasa: 0.18, tasaUnidad: 'EA', frecuencia: 'Mensual', activo: true, fechaCreacion: FIJO.fechaCreacion }]);
+  await expect(cosa.locator('.gru-cosa__hoja > .gru-cosa__monto')).toHaveText('$410.000');
+  const nombre = cosa.locator('.gru-cosa__que');
+  await expect(nombre).toHaveText('Cuota de Davivienda');
+  expect(await nombre.evaluate(e => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))).toBeLessThan(1.5);
+});

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la franja del celular. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la tarjeta de un pago. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La tarjeta de un pago con el color de su sección - 2026-12-27**
+Color e ícono en lugar del nombre ([ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md)). SW v1130.
+
+**Botones dorados y ventanas de Finko - 2026-12-27**
+También el logo y el globo de Tino ([ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)). SW v1130.
+
 **La franja del celular es parte de Finko - 2026-12-27**
 Toma el color de lo que tiene debajo ([ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md)). SW v1127.
 
@@ -37,12 +43,6 @@ Una vez al día, con "Listo" termina ([ADR 341](DECISIONS/341-que-bueno-verte-ha
 
 **La tarjeta de crédito empieza en $0 - 2026-12-27**
 Su deuda sale sola al usarla ([ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md)). SW v1125.
-
-**Empezar y terminar de hablar - 2026-12-27**
-La persona enciende el micrófono y una pausa no lo corta ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1124.
-
-**Un Tino para cada categoría - 2026-12-27**
-Seis categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1123.
 
 ---
 

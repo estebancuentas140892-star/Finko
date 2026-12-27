@@ -94,6 +94,8 @@ Carpeta para el isotipo, el logotipo (wordmark) y sus variantes. Se llama `ident
 
 **Estado actual:** `isotipo.svg`, la "F" de tres piezas ([ADR 103](../../docs/DECISIONS/103-el-isotipo-de-finko.md)). Va a color (`data-fullcolor="true"`) con su viewBox propio y en la app se pinta sobre la teja de fondo fijo `--fk-marca-fondo` (helper `isotipo()` de `infra/icons.js`). Es la única fuente de la marca: `scripts/gen-icons.py` (íconos PWA, ícono de iOS y `assets/icons/favicon.svg`) y `scripts/gen-splash.py` lo leen con `scripts/isotipo.py`. Cambiar la marca es reemplazar este archivo y correr `sync-sprite.py`, `gen-icons.py` y `gen-splash.py`.
 
+`isotipo-metal.svg` es la misma "F" con luz de metal, para ir sin teja sobre el verde de Finko: la portada de Inicio y la primera vez ([ADR 344](../../docs/DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)). Si cambia la forma, se cambian los dos.
+
 Pendiente, si llega: `wordmark.svg` e `isotipo-monocromo.svg`.
 
 ### 2.2 `ilustraciones/` (ilustraciones spot y pictogramas, DV.2d)

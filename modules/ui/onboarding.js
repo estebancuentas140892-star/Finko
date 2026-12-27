@@ -125,7 +125,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
   return `
     <form class="pu pu--nombre" id="form-onboarding" novalidate>
       <div class="pu-llegada">
-        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo()}</span><b>Finko</b></p>
+        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo">${saludo(nombre)}</b><span>${t.tino}</span></p>
         ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
