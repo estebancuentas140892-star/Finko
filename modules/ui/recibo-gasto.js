@@ -15,6 +15,7 @@ import { leerAdjunto } from '../infra/adjuntos.js';
 import { NO_CAMBIA, cobroDelGasto, filasDelCobro, loQueCobroDeMas } from '../infra/cobro-textos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria, sello } from '../infra/icons.js';
+import { TINO_DE_CATEGORIA, htmlTinoSol } from '../infra/ilustraciones.js';
 import { htmlMeses, htmlOpcionMes, mesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { nivelActual } from '../infra/nivel.js';
@@ -52,7 +53,9 @@ let _foto = '';
 const _gasto = () => (S.gastos ?? []).find(g => g.id === _id);
 
 /** Pone una hoja y, si no estaba abierta, la abre. */
-function _mostrar(titulo, cuerpo) {
+function _mostrar(titulo, cuerpo, tino = '') {
+  _overlay().querySelector('.tino-asomado')?.remove();
+  if (tino) _overlay().querySelector('.ini-hoja__interior').insertAdjacentHTML('beforebegin', htmlTinoSol(tino, { clase: 'tino-asomado' }));
   _el('dia-hoja-titulo').textContent = titulo;
   _el('dia-hoja-cuerpo').innerHTML = cuerpo;
   if (_overlay().hasAttribute('data-open')) _el('dia-hoja-titulo').focus({ preventScroll: true });
@@ -80,7 +83,7 @@ const _htmlDesglose = (total, debajo, filas) => `
 
 function _abrirCategoria(categoria) {
   const suyos = gastosDelDia().filter(g => (g.categoria ?? 'Otros') === categoria).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  _mostrar(categoria, _htmlDesglose(totalGastos(suyos), _elLimite(categoria), suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()), { enHoja: true }))));
+  _mostrar(categoria, _htmlDesglose(totalGastos(suyos), _elLimite(categoria), suyos.map(g => htmlFilaGasto(g, vista.diaCorto(g.fecha, hoy()), { enHoja: true }))), TINO_DE_CATEGORIA[categoria]);
 }
 
 function _abrirOtras() {

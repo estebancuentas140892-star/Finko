@@ -6,7 +6,7 @@
 
 - **Objetivo**          : que quien dejó Finko a medias vuelva sin culpa y quede al día en un minuto ([ADR 268](../DECISIONS/268-regreso-sin-regano.md)).
 - **Estado actual**     : estable, solo en el teléfono.
-- **Verificado contra** : ADR 337 (2026-12-27, SW v1121), a 320, 393 y 430 px, en claro y oscuro, con la letra al 130 %.
+- **Verificado contra** : ADR 337 (2026-12-27, SW v1122), a 320, 393 y 430 px, en claro y oscuro, con la letra al 130 %.
 
 **Dónde vive**
 

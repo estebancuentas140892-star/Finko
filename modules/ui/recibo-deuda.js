@@ -55,7 +55,7 @@ let _unidad = 'mensual';
 
 function _mostrar(titulo, { cuerpo, pie = '', tino = '' }) {
   _cerrarHoja();
-  // Tino se asoma por encima de la hoja solo en el plan (ADR 332).
+  // Tino se asoma por encima de la hoja en el plan (ADR 332) y al terminar una deuda (ADR 339).
   _overlay().querySelector('.tino-asomado')?.remove();
   if (tino) _overlay().querySelector('.ini-hoja__interior').insertAdjacentHTML('beforebegin', htmlTinoSol(tino, { clase: 'tino-asomado' }));
   _el('deuda-hoja-titulo').textContent = titulo;
@@ -477,14 +477,14 @@ function _celebrar(c, { frase, a, mensual, m, cuentas, deshacer }) {
     antes = con.plan.con.completo ? quedan.plan.con.meses - con.plan.con.meses : 0;
   }
   _abono = { libera, sigueA: sigue ? aQuien(sigue.c, _vivas()) : '', deshacer };
-  _mostrar(tarjeta ? 'Tarjeta en ceros' : 'Terminaste', vista.htmlTermino({
+  _mostrar(tarjeta ? 'Tarjeta en ceros' : 'Terminaste', { tino: 'avion', ...vista.htmlTermino({
     titulo: tarjeta ? 'Tu tarjeta quedó en ceros' : `Ya no le debes nada ${a}`,
     detalle: tarjeta ? 'Ya pagaste todas tus compras.' : pagos.length > 1 ? `Hiciste ${pagos.length} pagos: ${_plata(pagado)}.` : `Le pagaste ${_plata(pagado)}.`,
     pagos: tarjeta ? 0 : pagos.length, libera,
     sigue: libera && sigue ? { a: _abono.sigueA, antes } : null,
     quedan: quedan.deudas.length ? `Te ${quedan.deudas.length === 1 ? 'queda 1 deuda' : `quedan ${quedan.deudas.length} deudas`}: debes ${_plata(quedan.debes)}.` : m.deudas.length ? 'Ya no debes nada.' : '',
     cuentas,
-  }, _con()));
+  }, _con()) });
   announce(`Terminaste la deuda con ${frase}.`);
 }
 

@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1121';
+const CACHE_NAME = 'finko-v1122';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -493,6 +493,12 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-enredado.webp',
   './assets/tino/tino-oreja.webp',
   './assets/tino/tino-cierra.webp',
+  './assets/tino/tino-avion.webp',
+  './assets/tino/tino-melena.webp',
+  './assets/tino/tino-mercado.webp',
+  './assets/tino/tino-restaurante.webp',
+  './assets/tino/tino-cafe.webp',
+  './assets/tino/tino-antojo.webp',
   './assets/tino/tino-ataja.webp',
   './assets/tino/tino-separa.webp',
   './assets/tino/tino-factura.webp',
