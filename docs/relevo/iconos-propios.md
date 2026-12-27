@@ -100,7 +100,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Mascotas, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
+- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
 - **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.

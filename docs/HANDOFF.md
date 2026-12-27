@@ -36,7 +36,7 @@ Sin la figura blanca, con su color y todo a la izquierda ([ADR 321](DECISIONS/32
 En la barra, Inicio, Gastos y Ahorro; en las categorías, Cuidado personal; y los seis de Más ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3 y [320](DECISIONS/320-los-dibujos-propios-en-mas.md)). SW v1095.
 
 **Los íconos propios, y Moto aparte de Carro - 2026-12-26**
-Cada categoría con su dibujo y su color; faltan cinco dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
+Cada categoría con su dibujo y su color; faltan cuatro dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
 
 **La barra con los íconos llenos - 2026-12-26**
 Plateados, y dorado con luz el de la ventana abierta ([ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md)). SW v1093.
