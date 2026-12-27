@@ -1,14 +1,14 @@
 # Ficha de contexto: Día a día en el teléfono
 
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
-> La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md), con la forma del [310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md) y los dos cuadros del [317](../DECISIONS/317-dia-a-dia-en-dos-cuadros.md)).
+> La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md), forma del [310](../DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md) los dos cuadros del [317](../DECISIONS/317-dia-a-dia-en-dos-cuadros.md) y su forma del [327](../DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)).
 >
 > **Qué NO buscar acá:** las otras pestañas y Día a día en el computador ([`gastos.md`](gastos.md)); el formulario completo ([`gastos-registro.md`](gastos-registro.md)); anotar uno nuevo ([`anotar.md`](anotar.md)).
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: DIA.3 (2026-12-26, SW v1092).
+- **Verificado contra**: DIA.4 (2026-12-27, SW v1111).
 
 **Dónde vive**
 
@@ -21,7 +21,8 @@
 | Lo que ya se repitió | `gastos/logic.js` `repetidos()`; se avisa en Inicio ([`por-resolver.md`](por-resolver.md)) | pasarlo o decir que no: `modules/ui/pasar-a-fijos.js` ([ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md)) |
 | Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`; las dos devuelven `deshacer` |
 | Los meses | `infra/mes-bloque.js`: `htmlOpcionMes()` y `htmlMeses()` | la misma lista en Día a día, Fijos y Límites |
-| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites, el riel de las pestañas de Gastos y `.dia-tarjeta`, que usan las hojas de Límites |
+| Los cuadros y la barra de secciones | `infra/cuadros.js` `htmlCuadros()` y `styles/piezas-metal.css` | sirven para cualquier sección; los colores, en `--cuadro-*` |
+| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites y `.dia-tarjeta`, que usan las hojas de Límites |
 
 **Riesgos**
 
@@ -39,4 +40,4 @@
 
 **Cambios pendientes**: guardar los productos de una factura para listarlos en el recibo.
 
-**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda. 2026-12-25 DIA.2: el estilo nuevo, los sellos y corregir con "Deshacer". 2026-12-26 DIA.3: los dos cuadros.
+**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda. 2026-12-25 DIA.2: el estilo nuevo, los sellos y corregir con "Deshacer". 2026-12-26 DIA.3: los dos cuadros. 2026-12-27 DIA.4: los cuadros sobre el borde y la barra de metal.

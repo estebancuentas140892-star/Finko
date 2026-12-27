@@ -1133,6 +1133,14 @@ describe('renderMovimientosCompletos() en el teléfono (MOV.5, ADR 204)', () => 
     expect(elLista().textContent).not.toContain(' · ');
   });
 
+  it('un gasto de Otros o de una categoría propia la dice: el dibujo no alcanza (ADR 327 D7)', () => {
+    S.gastos = [gasto({ id: 'g1', categoria: 'Otros', nota: 'Una rifa' }), gasto({ id: 'g2', categoria: 'Ropa', descripcion: 'Zapatos' })];
+    renderMovimientosCompletos();
+    expect(fila('g1').querySelector('.mov-fila__tipo').textContent).toBe('Otros');
+    expect(fila('g2').querySelector('.mov-fila__tipo')).toBeNull();
+    expect(fila('g2').querySelector('.list-item__detalle').getAttribute('aria-label')).toContain('Zapatos, Ropa, ');
+  });
+
   it('lo que no es un gasto del día dice qué es en su renglón: "Transferencia, 4x1000 $800", sin cuenta', () => {
     S.transferencias = [transferencia({ cuentaOrigenId: 'c1', cuentaDestinoId: 'c2', costoGMF: 800 })];
     renderMovimientosCompletos();

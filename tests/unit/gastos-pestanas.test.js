@@ -212,11 +212,11 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(document.querySelectorAll('.dia-gasto')).toHaveLength(2);
   });
 
-  it('dos cuadros, uno abierto: dicen cuántos hay y no repiten lo del otro (ADR 317)', () => {
+  it('dos cuadros, uno abierto: cuántos gastos van y en qué se va más (ADR 317 y 327)', () => {
     S.gastos = ['Mercado', 'Café', 'Ropa', 'Salud', 'Antojos', 'Mascotas', 'Mercado'].map((c, i) => g(`x${i}`, c, 1_000 * (i + 1)));
     pintar();
-    const cuadros = () => [...document.querySelectorAll('.dia-cuadro')].map(c => [c.textContent.replace(/\s+/g, ' ').trim(), c.getAttribute('aria-pressed')]);
-    expect(cuadros()).toEqual([['Historial 7 gastos', 'true'], ['En qué se va 6 categorías', 'false']]);
+    const cuadros = () => [...document.querySelectorAll('.cuadro')].map(c => [c.textContent.replace(/\s+/g, ' ').trim(), c.getAttribute('aria-pressed')]);
+    expect(cuadros()).toEqual([['Historial 7 gastos', 'true'], ['En qué se va Mercado', 'false']]);
     expect(document.querySelector('.dia-pieza, [href="#analisis"]')).toBeNull();
     abrirCuadro('en-que');
     pintar();
@@ -225,26 +225,22 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(texto('[href="#analisis"]')).toBe('Ver más en Análisis');
     S.gastos = [g('a', 'Mercado', 1_000)];
     pintar();
-    expect(cuadros().map(c => c[0])).toEqual(['Historial 1 gasto', 'En qué se va 1 categoría']);
+    expect(cuadros().map(c => c[0])).toEqual(['Historial 1 gasto', 'En qué se va Mercado']);
   });
 
-  it('para qué sirve el cuadro: siempre en Principiante; en los demás, la primera vez', () => {
+  it('para qué sirve el cuadro: solo la primera vez, en cualquier nivel', () => {
     S.gastos = [g('a', 'Mercado', 1_000)];
-    S.config = { nivel: 'intermedio', cuadrosVistos: ['historial'] };
+    S.config = { nivel: 'principiante', cuadrosVistos: ['historial'] };
     pintar();
     expect(document.querySelector('.dia-para')).toBeNull();
     abrirCuadro('en-que');
     pintar();
     expect(texto('.dia-para')).toBe('Dónde se te va más dinero.');
-    S.config = { nivel: 'principiante', cuadrosVistos: ['historial', 'en-que'] };
-    abrirCuadro();
-    pintar();
-    expect(texto('.dia-para')).toBe('Lo que gastaste, día por día.');
   });
 
   it('al entrar abre Historial, salvo que un consejo pida el otro, y solo esa vez', () => {
     S.gastos = [g('a', 'Mercado', 1_000)];
-    const abierto = () => { pintar(); return document.querySelector('.dia-cuadro[aria-pressed="true"]').dataset.cuadro; };
+    const abierto = () => { pintar(); return document.querySelector('.cuadro[aria-pressed="true"]').dataset.cuadro; };
     pedirCuadro('en-que');
     entrarADia();
     expect(abierto()).toBe('en-que');
@@ -303,12 +299,22 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(document.querySelectorAll('.dia-gasto')).toHaveLength(9);
   });
 
-  it('la fila: su logo, cómo se llama, su categoría y su monto', () => {
+  it.each(['principiante', 'intermedio', 'avanzado'])('la categoría queda escrita si el dibujo no la dice, en %s', (nivel) => {
+    S.config = { nivel };
+    S.categoriasPersonalizadas = [{ nombre: 'Peluches', icono: 'i-gift' }];
+    S.gastos = [g('a', 'Peluches', 3_000, hoyIso(), { nota: 'Un oso' }), g('b', 'Otros', 2_000, hoyIso(), { nota: 'Una rifa' }), g('c', 'Entretenimiento', 1_000, hoyIso(), { nota: 'Netflix' })];
+    pintar();
+    const debajo = id => document.querySelector(`.dia-gasto[data-id="${id}"] .dia-gasto__textos > span:not(.sr-only)`)?.textContent;
+    expect(['a', 'b', 'c'].map(debajo)).toEqual(['Peluches', 'Otros', undefined]);
+  });
+
+  it('la fila: su logo, cómo se llama y su monto; la categoría la dice el dibujo (ADR 327 D7)', () => {
     S.gastos = [g('a', 'Mercado', 385_500, hoyIso(), { nota: 'Compra <b>grande</b>' }), g('b', 'Café', 2_500)];
     pintar();
     const [compra, cafe] = ['a', 'b'].map(id => document.querySelector(`.dia-gasto[data-id="${id}"]`));
     expect(compra.querySelector('.dia-gasto__textos b').textContent).toBe('Compra <b>grande</b>');
-    expect(compra.querySelector('.dia-gasto__textos > span').textContent).toBe('Mercado');
+    // Para un lector de pantalla sigue escrita.
+    expect([...compra.querySelectorAll('.dia-gasto__textos > span')].map(e => [e.className, e.textContent])).toEqual([['sr-only', ', Mercado']]);
     expect(compra.querySelector('.dia-logo .bank-avatar')).not.toBeNull();
     // Si se llama igual que su categoría, no se repite.
     expect(cafe.querySelector('.dia-gasto__textos > span')).toBeNull();
@@ -320,7 +326,7 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(texto('.dia-vacio')).toContain('aquí verás en qué se te va');
     expect(document.querySelector('.dia-vacio__boton').dataset.action).toBe('registrar-segun-seccion');
     expect(document.getElementById('lista-gastos').innerHTML).toBe('');
-    expect(document.querySelector('.dia-cuadro')).toBeNull();
+    expect(document.querySelector('.cuadro')).toBeNull();
   });
 
   it('lo pequeño que se repite no va en el teléfono: ese consejo sale en Inicio; en el computador sigue', () => {

@@ -112,6 +112,29 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#sec-dash')).toContainText('$90.000');
   });
 
+  test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
+    await pasarNombre(page);
+    await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
+    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro suaves, "U" redondo abajo, "O" todas. */
+    const formas = () => page.locator('.pu .pu-lugares').evaluate((caja) => {
+      const modelo = caja.querySelector('.pu-lugar');
+      return Array.from({ length: 9 }, (_, n) => {
+        caja.replaceChildren(...Array.from({ length: n + 1 }, () => modelo.cloneNode(true)));
+        return [...caja.children].map((c) => {
+          const e = getComputedStyle(c);
+          const p = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(l => e[`border${l}Radius`]).join(' ');
+          return { '44px 14px 44px 14px': 'C', '14px 44px 14px 44px': 'D', '28px 28px 28px 28px': '-', '32px 32px 32px 32px': '-', '14px 14px 44px 44px': 'U', '44px 44px 44px 44px': 'O' }[p] ?? p;
+        }).join('');
+      });
+    });
+    expect(await formas(), 'de a tres').toEqual(['O', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.reload();
+    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
+    await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
+    expect(await formas(), 'de a dos').toEqual(['O', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
+  });
+
   test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {
     await pasarNombre(page);
     const revisar = async (raiz) => {

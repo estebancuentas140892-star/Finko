@@ -52,11 +52,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321) y Día a día en dos (317). [Revisión](relevo/revision-igual-a-la-app.md).
+- La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321), y la barra y Día a día (327).
 
-### Tino más cerca (cuenta de Linay)
-- **Rama:** `claude/project-thread-51zl17`, ADR 328, 2026-12-27. Sin Inicio ni Registrar.
-- **Siguiente paso:** mostrarle el antes y el después.
+### Tino en cada espacio (cuenta de Linay)
+- **Rama:** `claude/project-thread-51zl17`, ADR 328. No se publican los cortes de solo cabeza.
+- **Se espera:** [los dibujos](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
