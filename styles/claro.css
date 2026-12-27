@@ -1,0 +1,34 @@
+/* ============================================================
+   FINKO - EL TEMA CLARO DEL TELÉFONO (ADR 356)
+   Blanco con tres luces quietas: menta arriba, verde y celeste abajo. Los
+   textos van en verde profundo y, detrás de una ventana, el velo es verde.
+   Las luces son degradados fijos: no se repintan al bajar. El niño y el
+   computador conservan los suyos.
+   ============================================================ */
+
+@media (max-width: 1023.98px) {
+  body.light-theme:not(.kid) {
+    --fk-ini-papel: #fbfefc;
+    --fk-ini-hoja: #fbfefc;
+    --fk-ini-apoyo: #41584e;
+    --fk-text-primary: #0d3327;
+    --fk-text-muted: #51605a;
+    --fk-bg-overlay: rgba(14, 62, 50, 0.6);
+    --fk-pz-sombra: inset 0 0 0 1px rgba(13, 74, 56, 0.09), 0 14px 28px -8px rgba(13, 84, 62, 0.26);
+    --luces:
+      radial-gradient(80% 40% at 100% 0, rgba(64, 214, 150, 0.42), transparent),
+      radial-gradient(85% 46% at 0 100%, rgba(43, 196, 130, 0.42), transparent),
+      radial-gradient(60% 36% at 100% 88%, rgba(90, 180, 225, 0.3), transparent);
+  }
+
+  /* ── LA PÁGINA ────────────────────────────────────────────── */
+  body.light-theme:not(.kid)::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--luces); pointer-events: none; }
+  body.light-theme:not(.kid) .app-shell { background: none; }
+  /* El buscador de Movimientos solo tapa lo de atrás cuando queda pegado arriba. */
+  body.light-theme:not(.kid) #movimientos-filtros:not([data-pegada]) { background: none; box-shadow: none; }
+
+  /* ── LAS VENTANAS ─────────────────────────────────────────── */
+  body.light-theme:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
+  body.light-theme:not(.kid) .mini-hoja__panel,
+  body.light-theme:not(.kid) .pu-hoja { background: var(--luces), var(--fk-ini-hoja); }
+}

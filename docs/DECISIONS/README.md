@@ -340,6 +340,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 342 | [La franja del celular es parte de Finko](342-la-franja-del-celular-es-finko.md) | Vigente (completa D11 del 098; ajusta el 331 y el 335) |
 | 343 | [A Tino se le ven la cara y las manos](343-a-tino-se-le-ven-la-cara-y-las-manos.md) | Vigente (cambia la medida de Tino del 324) |
 | 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
+| 356 | [El tema claro lleva luz, y la ventana de un valor lo pone primero](356-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md) | Vigente (ajusta el 350 y el 270) |
 | 355 | [Los cuadros de los bancos, parejos](355-los-cuadros-de-los-bancos-parejos.md) | Vigente (ajusta el 324, el 329 y el 351) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

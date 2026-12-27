@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.19, el tema claro con luz y "Te faltan" de un toque · 2026-12-27
+
+SW v1143. [ADR 356](DECISIONS/356-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [inicio](contexto/inicio.md).
+
+- `styles/claro.css` va de última en la capa `aspecto`. La luz de la página es un `::before` fijo del `body`; por eso `.app-shell` queda sin fondo en claro.
+- Un botón de plata toma su sombra de `--metal-borde`: la blanca necesita filo, y los demás metales no.
+- `opcionesParaPagar()` da `usa` y `queda`, y ya no recibe `vencido`. El plan se guarda con `inicio-plan-elegir`.
+- `ajustarBarraDelFondo()` mide con la ventana abierta: antes de abrirla todo mide cero.
+
 ### style(primer-uso): TIN.14, los cuadros de los bancos, parejos · 2026-12-27
 
 SW v1142. [ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md).

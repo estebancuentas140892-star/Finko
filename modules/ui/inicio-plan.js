@@ -4,7 +4,7 @@
  * Una sola hoja, con tres caras:
  * 1. ¿Puedes usar tu fondo? Solo si hay fondo y no se ha dicho.
  * 2. ¿Hasta cuándo? Solo si el fondo tiene una fecha.
- * 3. Las opciones, para guardar un plan.
+ * 3. Las opciones: tocar una la deja como plan (ADR 356).
  *
  * Guardar un plan no mueve dinero: Inicio lo recuerda en lugar de repetir
  * cuánto falta. Las cuentas y los textos salen de `infra/plan-pagos.js`.
@@ -19,6 +19,7 @@ import { cualesPagos, dineroDeInicio, ingresosPorLlegar, pagosDeInicio, yaCuenta
 import { opcionesParaPagar, pagoQueNoAlcanza, planVigente, recordarEl, textoDelPlan } from '../infra/plan-pagos.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
 import { registrarAccion } from './actions.js';
+import { ajustarBarraDelFondo, htmlBarraDelFondo } from './barra-del-fondo.js';
 import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -31,7 +32,7 @@ function _situacion() {
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
   const pagos = pagosDeInicio(datos);
   const pago = dinero?.minimo < 0 ? pagoQueNoAlcanza(pagos, dinero.libre, ingresosPorLlegar({ ...datos, dias: dinero.dias - 1 })) : null;
-  return { dinero, pago, vencido: pagos.ahora.some(p => p.dias < 0), hoyISO };
+  return { dinero, pago, hoyISO };
 }
 
 /** El plan guardado, dicho con palabras; null si no hay o ya no sirve. */
@@ -87,29 +88,29 @@ export function htmlHastaCuando(hasta, hoyISO) {
     </form>`;
 }
 
-export function htmlOpciones({ dinero, pago, vencido, hoyISO }, elegida = '') {
-  const opciones = opcionesParaPagar({ dinero, pago, vencido, hoyISO });
-  const sePuede = opciones.filter(o => o.id !== 'no');
-  const marcada = sePuede.some(o => o.id === elegida) ? elegida : sePuede[0].id;
-  const filas = opciones.map((o) => {
-    const dentro = `${icon(o.icono, 'icon ini-opcion__icono')}
-        <span class="ini-opcion__textos"><b>${o.titulo}</b><span>${esc(o.texto)}</span></span>`;
-    return o.id === 'no'
-      ? `<div class="ini-opcion ini-opcion--no">${dentro}</div>`
-      : `<label class="ini-opcion ini-opcion--elegir"><input type="radio" class="sr-only" name="plan" value="${o.id}"${o.id === marcada ? ' checked' : ''}>${dentro}
-        <span class="ini-opcion__marca casilla casilla--derecha" aria-hidden="true">${icon('check')}</span></label>`;
+/** El metal de cada opción (ADR 350): resuelve, espera o corrige. */
+const _METAL = { fondo: 'esmeralda', esperar: 'acero', fecha: 'cobre' };
+
+/** @param {string} actual el plan que ya había. */
+export function htmlOpciones({ dinero, pago, hoyISO }, actual = '', oculto = false) {
+  const filas = opcionesParaPagar({ dinero, pago, hoyISO }).map((o) => {
+    const dentro = `<span class="plan-opcion__icono" aria-hidden="true">${icon(o.icono)}</span>
+        <span class="plan-opcion__textos"><b>${o.titulo}</b>${o.texto ? ` <span>${esc(o.texto)}</span>` : ''}</span>`;
+    if (o.id === 'no') return `<li class="plan-opcion plan-opcion--no">${dentro}</li>`;
+    const es = o.id === actual;
+    return `<li><button type="button" class="plan-opcion" data-metal="${_METAL[o.id]}" data-action="inicio-plan-elegir" data-plan="${o.id}"${es ? ' aria-current="true"' : ''}>${dentro}${icon(es ? 'check' : 'chevron-right')}
+        ${o.usa ? htmlBarraDelFondo({ queda: o.queda, usa: o.usa, oculto, quedan: 'Te quedarían' }) : ''}</button></li>`;
   }).join('');
-  const nota = sePuede.some(o => o.id === 'fondo')
-    ? '<p class="ini-hoja__nota">El fondo es para cuando algo no alcanza. Tú decides si es el momento.</p>' : '';
+  const hasta = cualesPagos(dinero);
   return `
-    <form id="form-inicio-plan" novalidate>
-      ${_cabeza(`Te faltan ${f(-dinero.minimo)}`, `Para tus pagos ${cualesPagos(dinero)}${yaCuentaIngresos(dinero) ? ', contando lo que te llega antes' : ''}`)}
-      <div class="ini-hoja__cuerpo"><div class="ini-opciones juntas casillas" role="radiogroup" aria-labelledby="inicio-plan-titulo">${filas}</div>${nota}</div>
-      <div class="ini-hoja__pie">
-        <button type="submit" class="ini-boton ini-boton--dinero">Guardar mi plan</button>
-        <button type="button" class="ini-hoja__enlace" data-action="modal-close">Decidir después</button>
-      </div>
-    </form>`;
+    <header class="ini-hoja__cabeza ini-hoja__cabeza--valor">
+      <h2 class="ini-hoja__titulo" id="inicio-plan-titulo" tabindex="-1"><span class="valor-que">Te faltan</span> <span class="valor-luz">${f(-dinero.minimo)}</span></h2>
+      <p class="valor-hasta">${icon('agenda')}${hasta === 'de hoy' ? 'Para hoy' : `${hasta[0].toUpperCase()}${hasta.slice(1)}`}</p>
+      ${yaCuentaIngresos(dinero) ? '<p class="ini-hoja__sub">Ya contamos lo que te llega antes</p>' : ''}
+    </header>
+    <ul class="ini-hoja__cuerpo plan-opciones" role="list">${filas}
+      <li><button type="button" class="ini-boton ano-boton-suave" data-action="modal-close">Decidir después</button></li></ul>
+    <p class="ini-hoja__candado">${icon('lock')}<span>Es solo tu plan. Tu dinero no se mueve.</span></p>`;
 }
 
 // ── DOM ──────────────────────────────────────────────────────────
@@ -128,7 +129,8 @@ function _pintar(html) {
 function _verOpciones() {
   const s = _situacion();
   if (!s.pago) { cerrarModal(_hoja()); return; }
-  _pintar(htmlOpciones(s, S.config?.planPagos?.tipo));
+  _pintar(htmlOpciones(s, planVigente(S.config?.planPagos, s.dinero, s.hoyISO)?.tipo, montosOcultos('dash')));
+  ajustarBarraDelFondo(_hoja());
 }
 
 function _abrirOpciones() {
@@ -162,14 +164,10 @@ function _guardarPlan(tipo) {
 /** @param {SubmitEvent} e */
 function _alEnviar(e) {
   e.preventDefault();
-  const datos = new FormData(e.target);
-  if (e.target.id === 'form-inicio-plan') _guardarPlan(String(datos.get('plan')));
+  const hasta = String(new FormData(e.target).get('hasta') ?? '');
   // Una fecha que ya pasó es lo mismo que poder usarlo hoy.
-  else {
-    const hasta = String(datos.get('hasta') ?? '');
-    if (hasta && hasta <= hoy()) _guardarAcceso('mano');
-    else _guardarAcceso('fecha', hasta || null);
-  }
+  if (hasta && hasta <= hoy()) _guardarAcceso('mano');
+  else _guardarAcceso('fecha', hasta || null);
 }
 
 /** Se llama una vez desde bootstrap.js. */
@@ -177,6 +175,7 @@ export function initInicioPlan() {
   registrarAccion('inicio-opciones', _abrirOpciones);
   registrarAccion('inicio-fondo-acceso', () => _pintar(htmlPregunta(_situacion().dinero?.acceso)));
   registrarAccion('inicio-fondo-responder', _responder);
+  registrarAccion('inicio-plan-elegir', el => _guardarPlan(el.dataset.plan));
   registrarAccion('inicio-fondo-sin-fecha', () => _guardarAcceso('fecha'));
   _hoja()?.addEventListener('submit', _alEnviar);
 }

@@ -52,6 +52,7 @@
    estaba. */
 @import './aspecto.css' layer(aspecto);
 @import './botones-y-ventanas.css' layer(aspecto);
+@import './claro.css' layer(aspecto);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */

@@ -5,10 +5,15 @@
    ============================================================ */
 
 body.light-theme {
-  /* La plata clara se pierde sobre una ventana blanca: aquí es más oscura (ADR 350). */
   --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #1f8254, #137549 50%, #0a5032);
-  --fk-metal-plata: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(165deg, #66757a, #4f6062 50%, #334042);
-  --fk-metal-plata-tinta: #ffffff;
+  /* Aquí la plata es blanca y se separa del fondo por su filo y su sombra (ADR 356). */
+  --fk-metal-plata: linear-gradient(180deg, #ffffff, #eef4f1 55%, #d3dfd9);
+  --fk-metal-plata-tinta: #0d3327;
+  --fk-metal-plata-borde: inset 0 0 0 1px rgba(13, 74, 56, 0.24), inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.14), 0 8px 16px -4px rgba(13, 74, 56, 0.32);
+  --fk-metal-cuadro-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.33), 0 2px 3px rgba(13, 74, 56, 0.28), 0 10px 20px -6px rgba(13, 84, 62, 0.45);
+  --fk-luz: linear-gradient(100deg, #0a5a3a, #168a5c 55%, #0b6643);
+  --fk-luz-suave: rgba(19, 117, 73, 0.12);
+  --fk-luz-tinta: #0b5437;
 
   /* ── MARCA (sobre fondos claros el acento decorativo se oscurece
         para ganar presencia y contraste sobre blanco) ────────── */

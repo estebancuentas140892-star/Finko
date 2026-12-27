@@ -26,9 +26,8 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     const hoja = page.locator('#modal-inicio-plan[data-open]');
     await expect(hoja).toBeVisible();
     await expect(hoja).toContainText('Arriendo');
-    const opcion = hoja.locator('.ini-opcion:has(input)').first();
-    await opcion.click();
-    await hoja.locator('.ini-boton--dinero').click();
+    // Un solo toque: la opción es el botón (ADR 356).
+    await hoja.locator('button.plan-opcion').first().click();
 
     await expect(page.locator('#panel-falta .ini-plan')).toBeVisible();
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
