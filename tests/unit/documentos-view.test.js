@@ -149,6 +149,10 @@ describe('htmlLeyendo(), htmlResultado() y htmlErrorEscaner()', () => {
       expect(d.textContent).toContain(MENSAJES_ERROR[codigo].titulo);
     }
     expect(div(htmlErrorEscaner('raro')).textContent).toContain(MENSAJES_ERROR.motor.titulo);
+    // ADR 336: Tino enredado, y los botones en el cuadro que lo tapa.
+    const raro = div(htmlErrorEscaner('raro'));
+    expect(raro.querySelector('.escaner__tino [data-pose]').dataset.pose).toBe('enredado');
+    expect(raro.querySelector('.escaner__cuadro [data-action="escanear-otra-vez"]')).not.toBeNull();
   });
 });
 

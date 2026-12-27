@@ -58,8 +58,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Rama:** `claude/ventana-regreso-1798387494`, ADR 337.
 
 ### Tino en cada espacio (cuenta de Linay)
-- Cinco dibujos nuevos ([332](DECISIONS/332-tino-asomado-en-las-hojas.md)), rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 24 dibujos](relevo/dibujos-de-tino.md).
+- Nueve dibujos en la app ([336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). Rama `claude/project-thread-51zl17`.
+- **Se espera:** [los otros 20](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).

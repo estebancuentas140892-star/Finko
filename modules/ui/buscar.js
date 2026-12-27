@@ -121,9 +121,11 @@ function _htmlPago(c) {
 function _htmlNada(texto) {
   return `
       <div class="buscar__nada">
-        ${htmlTinoSol('con-lupa', { tamano: 104 })}
-        <h3>No encontramos “${esc(texto)}”</h3>
-        <p>Prueba con otra palabra o entra aquí:</p>
+        ${htmlTinoSol('carriel', { clase: 'buscar__tino' })}
+        <div class="buscar__cuadro">
+          <h3>No encontramos “${esc(texto)}”</h3>
+          <p>Prueba con otra palabra o entra aquí:</p>
+        </div>
         <ul class="buscar__fichas alternan-sueltos" role="list">${partesCercanas(texto, { ofrece: seOfreceLugar }).map(_ficha).join('')}</ul>
       </div>`;
 }

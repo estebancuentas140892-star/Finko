@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: arriba sin nombre y en placa. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino en Buscar y en el lector. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino en Buscar y en el lector - 2026-12-27**
+Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
+
 **Arriba, sin nombre y en placa - 2026-12-27**
 Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1118.
 
@@ -40,9 +43,6 @@ Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECIS
 
 **La parte de arriba en metal - 2026-12-27**
 La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
-
-**Tino detrás del cuadro - 2026-12-27**
-Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
 
 ---
 

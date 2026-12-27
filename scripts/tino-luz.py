@@ -27,6 +27,9 @@ SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-at
 # Dibujos con las líneas en negro: se pintan del café de los demás.
 LINEA_NEGRA = {'tino-festeja'}
 
+# Dibujos con el café más anaranjado: se llevan al de los demás.
+CAFE_NARANJA = {'tino-carriel'}
+
 
 def suave(m, s):
     return nd.gaussian_filter(m.astype('f4'), s)
@@ -77,6 +80,10 @@ def con_luz(imagen, nombre):
     if nombre in LINEA_NEGRA:
         negro = (color @ GRIS)[..., None] < 26 / 255
         color = np.where(negro, np.maximum(color, LINEA / 255), color)
+    if nombre in CAFE_NARANJA:
+        r, g, b = (color[..., k] * 255 for k in range(3))
+        naranja = (r > 95) & (r - g > 60) & (g < 92) & (b < 38)
+        color = np.where(naranja[..., None], color * [.93, 1.055, 1.4], color)
     rgb = color * 255
     brillo = rgb @ GRIS
 

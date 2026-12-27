@@ -14,9 +14,9 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 
 | Pantalla vacía o momento | Dibujo |
 |---|---|
-| Primera vez, volver después de días | `saluda` |
+| Primera vez | `saluda` |
 | ¿Dónde tienes tu dinero?, Día a día | `anota` |
-| Movimientos y Buscar | `con-lupa` |
+| Movimientos | `con-lupa` |
 | Fondo | `reserva` |
 | Reservas, Inversión, Mis cuentas, Me deben, Calendario | `frasco`, `sembrar`, `cuenta`, `compartir`, `con-calendario`: enteros, porque lo importante está en el piso |
 | Fijos y Deudas | `factura`, `separa` (hoy no salen en el teléfono) |
@@ -25,21 +25,17 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Los logros, "Esto lo hiciste muy bien" y "Ya estás al día" (llegó el 2026-12-27) | `festeja` |
 | Metas (llegó el 2026-12-27) | `catalejo` |
 | Análisis: vacío y el resumen del mes (llegó el 2026-12-27) | `grafica` |
+| Buscar sin resultados (llegó el 2026-12-27) | `carriel` |
+| El lector, y cuando no se pudo leer (llegaron el 2026-12-27) | `foto` y `enredado` |
+| Volver después de días (llegó el 2026-12-27; falta su ventana) | `despertando` |
 | Qué deuda pagar primero (llegó el 2026-12-27); falta ponerlo al repartir el ingreso | `piensa` |
 
 ## 3. Los que faltan, en orden
-
-| # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
-|---|---|---|---|---|
-| 6 | Le toma una foto a un recibo con el celular | el lector de documentos | cuadrado, 1200 x 1200 | `factura` |
 
 **Los graciosos**
 
 | # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
 |---|---|---|---|---|
-| 7 | Con la cabeza metida en su bolso, buscando: se le ven la espalda y las orejas, y vuelan granos | Buscar sin resultados | cuadrado, 1200 x 1200 | `con-lupa` |
-| 8 | Enredado en un recibo larguísimo, con cara de "¿y esto?" | cuando Finko no pudo leer la foto | cuadrado, 1200 x 1200 | `pensando` |
-| 9 | Recién levantado, despeinado, con una taza de café y saludando | volver después de varios días | 4 a 3, 1600 x 1200 | `saluda` |
 | 10 | Se estira la oreja con la mano para oír mejor | hablar para registrar | cuadrado, 1200 x 1200 | nada |
 | 11 | Sentado sobre el bolso repleto, tratando de cerrarlo | Límites vacía | 4 a 3, 1600 x 1200 | nada |
 | 12 | Lanza un avioncito hecho con el recibo de la deuda | al terminar de pagar una deuda | acostado, 1600 x 900 | `celebra` |
