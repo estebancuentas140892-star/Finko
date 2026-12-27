@@ -59,4 +59,5 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 1. Como los anteriores: SVG, colores planos, sin fondo. El pelo y la luz los pone `scripts/tino.mjs`. Las líneas, café muy oscuro #42180F, nunca negras.
 2. La cara ocupa cerca de la mitad del alto.
 3. De la cintura para arriba. El cuerpo termina en una línea recta: el borde de la hoja.
-4. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.
+4. Que nada quede cortado arriba ni a los lados. Si algo sigue (una baranda), recto y del mismo ancho: la app lo alarga.
+5. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.

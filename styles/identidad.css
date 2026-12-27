@@ -693,14 +693,37 @@ body:not(.light-theme) .cov__fill {
   translate: 0 9.5%;
   pointer-events: none;
 }
-/* Piensa entre dos montones, que descansan en el borde. */
-.tino-asomado[data-pose="piensa"] { width: 220px; translate: 0 4%; }
-/* De la cintura para arriba, detrás del borde (ADR 339): lo que cuelga (el carriel, la arepa) queda por delante. */
-.tino-asomado[data-pose="avion"] { width: min(270px, 78vw); translate: 0 1px; }
-.tino-asomado[data-pose="melena"] { width: 164px; translate: 0 3.4%; }
-.tino-asomado[data-pose="restaurante"] { width: 160px; translate: 0 6.4%; }
-.tino-asomado:is([data-pose="mercado"], [data-pose="cafe"], [data-pose="antojo"], [data-pose="bus"]) { width: 142px; translate: 0 1px; }
+/* Los demás van detrás de la hoja (ADR 339 D4): bajan un poco y la hoja, que
+   los tapa, hace el corte parejo. Empiezan después de la curva de la esquina. */
+.tino-asomado:not([data-pose="asomado"], .verte__tino) { left: 40px; z-index: -2; translate: 0 14px; }
+.tino-asomado[data-pose="piensa"] { width: 220px; }
+.tino-asomado[data-pose="avion"] { width: min(270px, 78vw); }
+.tino-asomado[data-pose="melena"] { width: 164px; }
+.tino-asomado[data-pose="restaurante"] { width: 160px; }
+.tino-asomado:is([data-pose="mercado"], [data-pose="antojo"]) { width: 142px; }
 .tino-asomado:is([data-pose="cafe"], [data-pose="bus"]) { width: 158px; }
+:is(.modal, .mini-hoja__panel):has(> .tino-asomado:not([data-pose="asomado"], .verte__tino)) { isolation: isolate; }
+/* ::before es la agarradera de la hoja. */
+:is(.modal, .mini-hoja__panel):has(> .tino-asomado:not([data-pose="asomado"], .verte__tino))::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+  content: '';
+}
+/* La baranda del bus sigue hasta el borde de arriba de la pantalla, con los colores del dibujo. */
+.tino-asomado[data-pose="bus"]::after {
+  position: absolute;
+  bottom: calc(100% - 16px);
+  left: 3.3%;
+  width: 7.6%;
+  height: 100vh;
+  background: linear-gradient(90deg, #421e06 0 13%, #ee9c18 18% 27%, #fab91a 33% 47%, #f3b318 53% 59%, #eec05c 65% 72%, #f2b42e 76% 82%, #9a681e 86%, #4a2205 89%);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 12px);
+  mask-image: linear-gradient(to top, transparent, #000 12px);
+  content: '';
+}
 @media (min-height: 521px) {
   .modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
     position: relative;

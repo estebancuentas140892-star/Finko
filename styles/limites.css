@@ -66,7 +66,7 @@
   }
 
   /* Tino, con el carriel que no le cierra, sentado en el borde del cuadro (ADR 336 D7). */
-  .lim-primero__tino { z-index: 1; width: clamp(84px, calc((100svh - 39.5rem) * 0.828), 172px); margin: 0 auto -28px; }
+  .lim-primero__tino { z-index: 1; width: clamp(84px, calc((100svh - 39.5rem) * 0.828), 172px); margin: 0 auto -18px; }
   @media (max-height: 600px) { .lim-primero__tino { display: none; } }
   .lim-primero { display: flex; flex-direction: column; gap: 12px; margin: 2px -6px 0; padding: 24px 18px 20px; text-align: center; border-radius: var(--fk-forma-pieza); background: var(--fk-parte-presupuesto); color: var(--fk-text-primary); }
   .lim-primero h2 { margin: 0; font-family: var(--fk-font-display); font-size: 1.3125rem; line-height: 1.28; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; text-wrap: balance; }

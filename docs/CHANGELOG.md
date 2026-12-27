@@ -52,7 +52,7 @@ SW v1121. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identi
 
 - En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
 - Al terminar una deuda, lanza un avioncito.
-- Bus, taxi y apps, en SW v1123.
+- Bus, taxi y apps, en SW v1123. En v1128, la ventana hace el corte de Tino y la baranda llega hasta arriba.
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 
