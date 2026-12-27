@@ -153,6 +153,7 @@ export const TINO_ORIGINAL = Object.freeze({
   restaurante:      { ancho: 948, alto: 1072 },
   cafe:             { ancho: 817, alto: 908 },
   antojo:           { ancho: 907, alto: 1100 },
+  bus:              { ancho: 866, alto: 946 },
 });
 
 /**
@@ -164,6 +165,7 @@ export const TINO_DE_CATEGORIA = Object.freeze({
   Restaurantes: 'restaurante',
   Café: 'cafe',
   Antojos: 'antojo',
+  'Bus, taxi y apps': 'bus',
   'Cuidado personal': 'melena',
 });
 

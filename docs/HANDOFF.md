@@ -33,7 +33,7 @@
 Recibe a quien vuelve tras cinco días ([ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md)). SW v1122.
 
 **Un Tino para cada categoría - 2026-12-27**
-Cinco categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1121.
+Seis categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1123.
 
 **Arriba, sin nombre y en placa - 2026-12-27**
 Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1120.

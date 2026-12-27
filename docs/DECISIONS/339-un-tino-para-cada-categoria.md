@@ -9,7 +9,7 @@
 
 ## Decisión
 
-- **D1. Al tocar una categoría en Día a día,** Tino se asoma por encima de su hoja haciendo algo de esa categoría. Están Mercado, Restaurantes, Café, Antojos y Cuidado personal.
+- **D1. Al tocar una categoría en Día a día,** Tino se asoma por encima de su hoja haciendo algo de esa categoría. Están Mercado, Restaurantes, Café, Antojos, Bus y Cuidado personal.
 - **D2. La categoría sin dibujo no lleva a Tino.** Uno prestado no contaría de qué trata. Al llegar el suyo se suma una línea a `TINO_DE_CATEGORIA`.
 - **D3. Al terminar de pagar una deuda,** Tino lanza un avioncito hecho con el recibo. También con la tarjeta en ceros.
 - **D4. De la cintura para arriba:** el borde de la hoja le tapa el corte. Lo que cuelga (el carriel, la arepa) queda por delante.

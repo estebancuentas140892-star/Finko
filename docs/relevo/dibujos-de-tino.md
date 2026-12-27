@@ -30,7 +30,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Hablar para registrar (llegó el 2026-12-27) | `oreja` |
 | Límites vacía (llegó el 2026-12-27) | `cierra` |
 | Al terminar de pagar una deuda (llegó el 2026-12-27) | `avion` |
-| Mercado, Restaurantes, Café, Antojos y Cuidado personal (llegaron el 2026-12-27) | `mercado`, `restaurante`, `cafe`, `antojo`, `melena` |
+| Mercado, Restaurantes, Café, Antojos, Cuidado personal y Bus (llegaron el 2026-12-27) | `mercado`, `restaurante`, `cafe`, `antojo`, `melena`, `bus` |
 | Volver después de días (llegó el 2026-12-27; falta su ventana) | `despertando` |
 | Qué deuda pagar primero (llegó el 2026-12-27); falta ponerlo al repartir el ingreso | `piensa` |
 
@@ -40,7 +40,6 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
-| 18 | Bus, taxi y apps | Agarrado de la baranda en pleno frenazo | gracioso |
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
 | 20 | Carro | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
