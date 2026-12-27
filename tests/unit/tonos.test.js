@@ -5,18 +5,21 @@ import { MARCAS, BANCOS_CO } from '../../modules/core/constants.js';
 
 const canales = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 const claridad = hex => { const [r, g, b] = canales(hex); return 0.299 * r + 0.587 * g + 0.114 * b; };
+const lineal = v => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+const luminancia = hex => { const [r, g, b] = canales(hex).map(lineal); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contraste = (a, b) => { const [x, y] = [luminancia(a), luminancia(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
 /** Los del dibujo aprobado: color, luz, fondo y sombra. */
 const _APROBADOS = [
-  ['#e50914', '#fe7a6c', '#b10009', '#5b0000'], // Netflix
-  ['#1ed760', '#9dffaf', '#01a545', '#00531e'], // Spotify
-  ['#ffd400', '#ffeba5', '#e0a50b', '#6b4d00'], // Bancolombia
-  ['#1f0020', '#644763', '#160017', '#070007'], // Nequi
-  ['#019df4', '#90ccfe', '#0077bc', '#003a60'], // Movistar
-  ['#50c800', '#8cf865', '#3c9903', '#184c00'], // Duolingo
-  ['#031742', '#4c6186', '#000e34', '#000317'], // DirecTV
-  ['#000000', '#6e777b', '#0e1112', '#000000'], // Uber
-  ['#d97757', '#feae95', '#ac5639', '#592514'], // Claude
+  ['#e50914', '#fe7466', '#dc0813', '#9a0007'], // Netflix
+  ['#1ed760', '#8ffea5', '#07ab48', '#0a8f3c'], // Spotify
+  ['#ffd400', '#ffeeb6', '#fcbf0c', '#c99703'], // Bancolombia
+  ['#1f0020', '#a472a4', '#5e235f', '#420e43'], // Nequi
+  ['#019df4', '#87c9ff', '#0197ea', '#0667a2'], // Movistar
+  ['#50c800', '#95f176', '#45a80f', '#348507'], // Duolingo
+  ['#031742', '#698ac5', '#1b3e82', '#082761'], // DirecTV
+  ['#000000', '#98a2a6', '#2a2f31', '#181b1d'], // Uber
+  ['#d97757', '#fdaa8f', '#d27151', '#99472b'], // Claude
 ];
 
 describe('tonosDeMarca', () => {
@@ -38,9 +41,17 @@ describe('tonosDeMarca', () => {
     }
   });
 
+  it('ninguna empresa queda oscura, y lo que lleva encima se lee (ADR 323)', () => {
+    for (const { id, color, simbolo, texto } of [...MARCAS, ...BANCOS_CO]) {
+      const { base } = tonosDeMarca(color);
+      if (color.toLowerCase() !== '#000000' && color.toLowerCase() !== '#1b1b1b') expect(claridad(base), id).toBeGreaterThan(35);
+      expect(contraste(blancoSeLee(base) ? '#ffffff' : texto, base), id).toBeGreaterThanOrEqual(simbolo ? 3 : 4.5);
+    }
+  });
+
   it('las iniciales van en blanco donde se leen', () => {
-    expect(['#d9140e', '#eb6608', '#65a518'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([true, true, true]);
-    expect(['#fdb924', '#f8ea1c', '#ffffff'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([false, false, false]);
+    expect(['#d9140e', '#003781', '#1f0020'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([true, true, true]);
+    expect(['#fdb924', '#f8ea1c', '#eb6608', '#ffffff'].map(c => blancoSeLee(tonosDeMarca(c).base))).toEqual([false, false, false, false]);
   });
 
   it('un blanco se queda blanco y un negro sin color igual tiene luz', () => {

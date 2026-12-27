@@ -32,6 +32,7 @@ import {
   BANCOS_CO,
   iconoDeCategoriaGasto,
 } from '../../../core/constants.js';
+import { iconoCategoria } from '../../../infra/icons.js';
 import { marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infra/marcas.js';
 import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
@@ -149,7 +150,7 @@ export function htmlFacturaQuienFijo({ categoria = '', familia = 'otros', simbol
     ? tejaMarca(marca)
     : escrito && iniciales
       ? `<span class="gfijo-servicio__iniciales" data-familia="${_esc(familia)}">${_esc(iniciales)}</span>`
-      : `<span class="familia-ico" data-familia="${_esc(familia)}"><svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg></span>`;
+      : `<span class="familia-ico" data-familia="${_esc(familia)}">${iconoCategoria(_esc(simbolo))}</span>`;
   return `<span class="factura__quien-teja">${teja}</span>`
     + `<span class="factura__quien-txt"><span class="factura__quien-n">${_esc(nombre)}</span>`
     + `${nombre !== categoria ? `<span class="factura__quien-s">${_esc(categoria)}</span>` : ''}</span>`;
@@ -402,7 +403,7 @@ function _familiasCategoria(propias) {
   const chip = (valor, etiqueta, simbolo, { crear = false } = {}) => `
           <label class="chip-cat${crear ? ' chip-cat--crear' : ''}">
             <input type="radio" name="categoria" class="chip-cat__radio" value="${_esc(valor)}" />
-            <svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg>
+            ${iconoCategoria(_esc(simbolo))}
             <span class="chip-cat__label">${_esc(etiqueta)}</span>
             <svg class="icon chip-cat__ok" aria-hidden="true"><use href="#i-check"/></svg>
           </label>`;
@@ -436,7 +437,7 @@ export function htmlContextoGastoFijo(forma, { monto, categoria = '', familia = 
   const cuanto = f(monto || 0);
   const teja = marca
     ? tejaMarca(marca)
-    : `<span class="familia-ico" data-familia="${_esc(familia)}"><svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg></span>`;
+    : `<span class="familia-ico" data-familia="${_esc(familia)}">${iconoCategoria(_esc(simbolo))}</span>`;
   if (forma === 'tarjeta') {
     return `
         <div class="gfijo-ctx gfijo-ctx--tarjeta">

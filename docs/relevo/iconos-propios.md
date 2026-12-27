@@ -1,6 +1,6 @@
 # Los íconos propios de Finko
 
-> Revisado: 2026-12-26. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)), con el metal de los bancos y líneas negras ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
+> Revisado: 2026-12-27. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)), con el metal de los bancos y líneas negras ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
 > **Para qué:** que Finko tenga una identidad propia. El cuadro completo es el objeto: la camisa, el bus, la taza.
 
 ## Lo que escogió el usuario (2026-12-26)
@@ -32,7 +32,7 @@
 
 ## La forma escogida (2026-12-26)
 
-**El metal de los bancos en el color de su categoría, con las líneas en negro.** Igual en claro y en oscuro.
+**El metal de los bancos en el color de su categoría, con las líneas en negro y un filo de luz.** Igual en claro y en oscuro. El usuario lo escogió entre cuatro: vivo, casi sin sombra.
 
 - **Sale del tono "En oscuro" de la tabla,** el más claro. El otro es el de las barras en el tema claro.
 - **Lo que el dibujo deja vacío por fuera** (la pizza, la claqueta) sigue vacío.
@@ -92,7 +92,8 @@
 
 Queda en pausa y toca los mismos archivos. Al traer `main`:
 
-- `modules/core/constants.js`: Moto y Carro en las listas de categorías, `CATEGORIA_ICONO` con `p-*`, y `CATEGORIA_AGENDA_ICONO` de Educación, Mercado, Mascotas y Otros.
+- `modules/core/constants.js`: Moto y Carro en las listas de categorías, `CATEGORIA_ICONO` con `p-*`, y `CATEGORIA_AGENDA_ICONO` entero.
+- `compromisos/` (`index.js`, `views/formularios.js` y `views/lista.js`): el ícono de una categoría sale de `iconoCategoria()`.
 - `ui/mano.js`, `ui/anotar-vista.js` y `ui/anotar-datos.js`: lo que solo dice "gasolina" pasa por `infra/vehiculo.js`.
 - `documentos/dictado.js` y `mensajes.js`: las reglas de moto, carro y peaje.
 - `styles/dia.css` y `styles/aspecto.css`: el ícono propio va sin cuadro (`.icono-propio`).
@@ -100,8 +101,9 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `#000`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
+- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `"#000"`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
 - **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.
-- **Por definir:** el color de las categorías que crea cada persona y de las que solo están en Fijos.
+- **Las 18 que solo están en Fijos** (Arriendo, Servicios públicos, Streaming y demás) llevan desde el SW v1100 su figura de línea sobre el metal ([ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)). Falta el visto del usuario; si las dibuja, se reemplaza cada archivo.
+- **Por definir:** el color de las categorías que crea cada persona.

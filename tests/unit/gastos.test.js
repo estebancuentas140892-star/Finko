@@ -1234,7 +1234,7 @@ describe('iconoPorOrigen (TX.6/TX.7)', () => {
 
   it('TX.6: un gasto nacido de un fijo hereda el ícono de su categoría de Agenda', () => {
     const gasto = { id: 'g1', categoria: 'Otros', compromisoId: 'c-fijo' };
-    expect(iconoPorOrigen(gasto, compromisos)).toBe('i-home');
+    expect(iconoPorOrigen(gasto, compromisos)).toBe('p-arriendo');
   });
 
   it('TX.7: un abono a deuda con entidad muestra la institución (i-cuentas)', () => {

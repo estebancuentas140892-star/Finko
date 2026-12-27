@@ -36,10 +36,15 @@ function _aHex(L, C, h) {
 
 const _BLANCO = { color: '#ffffff', luz: '#ffffff', base: '#edf1f0', hondo: '#bfcac7' };
 /** Un negro sin nada no tiene luces: lleva las de un gris muy oscuro. */
-const _NEGRO = { color: '#1b1f21', luz: '#6e777b', base: '#0e1112', hondo: '#000000' };
+const _NEGRO = { color: '#3b4144', luz: '#98a2a6', base: '#2a2f31', hondo: '#181b1d' };
 const _GRADOS = Math.PI / 180;
 
+/** Desde esta claridad un color no se ve negro en un cuadro pequeño (ADR 323). */
+const _PISO = 0.45;
+
 /**
+ * Los de una marca, vivos: el fondo queda en su color, y uno muy oscuro (Nequi,
+ * Vanti) sube hasta que se distingue. El giro no cambia: por él se reconoce.
  * @param {string} color El de la marca, '#rrggbb'.
  * @returns {{ color: string, luz: string, base: string, hondo: string }}
  */
@@ -47,21 +52,50 @@ export function tonosDeMarca(color) {
   const suyo = color.toLowerCase();
   if (suyo === '#ffffff') return _BLANCO;
   if (suyo === '#000000') return _NEGRO;
-  const [L, C, h] = _aOklch(suyo);
+  const [claridad, viveza, h] = _aOklch(suyo);
+  // Entre dos oscuros, el más claro lo sigue siendo.
+  const L = claridad < _PISO ? _PISO + (claridad - _PISO) * 0.25 : claridad;
+  const C = viveza < 0.02 ? viveza : Math.min(0.26, viveza * (1 + (L - claridad) * 2.4));
   // Un amarillo más oscuro se ve verde: gira hacia el naranja.
   const amarillo = L > 0.8 && h > 80 * _GRADOS && h < 112 * _GRADOS;
-  const giro = amarillo ? h - 11 * _GRADOS : h;
-  const muyOscuro = L < 0.35;
+  const giro = amarillo ? h - 9 * _GRADOS : h;
+  let base = _aHex(L * (amarillo ? 0.95 : 0.97), C, giro);
+  // Un tono medio se oscurece hasta que el logo blanco se ve (3 a 1) y, si ahí
+  // tampoco se leería una letra negra, hasta que se lee la blanca (4,5 a 1).
+  for (let k = 0.96; !amarillo && !_seVeLoBlanco(base); k -= 0.01) base = _aHex(L * k, C, giro);
   return {
-    color: suyo,
-    luz: _aHex(Math.min(0.94, L + (muyOscuro ? 0.27 : 0.15)), C * (muyOscuro ? 0.75 : 0.92), h),
-    base: _aHex(L * (amarillo ? 0.86 : 0.82), C * 0.92, giro),
-    hondo: _aHex(L * 0.5, C * 0.62, giro),
+    color: _aHex(Math.min(0.93, L + 0.03), C, h),
+    luz: _aHex(Math.min(0.95, L + (L < 0.5 ? 0.24 : 0.14)), C * 0.8, h),
+    base,
+    hondo: _aHex(L * (amarillo ? 0.8 : 0.74), C * 0.9, giro),
   };
 }
 
-/** ¿Se lee una letra blanca sobre ese color, a 4,5 a 1? @param {string} hex */
-export function blancoSeLee(hex) {
-  const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));
-  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) >= 4.5;
+/**
+ * El mismo metal, más vivo y casi sin sombra: sobre él van líneas negras, y con
+ * los tonos de los bancos el ícono se veía apagado (ADR 322 D1). Conserva la
+ * claridad de cada color: es lo que separa Antojos de Mercado.
+ * @param {string} color '#rrggbb' @returns {{ color: string, luz: string, base: string, hondo: string }}
+ */
+export function tonosDeIcono(color) {
+  const [claridad, suyo, h] = _aOklch(color);
+  const L = Math.max(0.6, Math.min(0.86, claridad * 1.02));
+  const C = suyo < 0.02 ? suyo : Math.min(0.24, suyo * 1.35 + 0.01);
+  return {
+    color: _aHex(Math.min(0.92, L + 0.05), C, h),
+    luz: _aHex(Math.min(0.95, L + 0.14), C * 0.75, h),
+    base: _aHex(L, C, h),
+    hondo: _aHex(L * 0.84, C, h),
+  };
 }
+
+/** Contraste de lo blanco sobre ese color. @param {string} hex */
+function _contraste(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+}
+
+const _seVeLoBlanco = hex => { const c = _contraste(hex); return c >= 4.5 || (c >= 3 && c < 3.8); };
+
+/** ¿Se lee una letra blanca sobre ese color, a 4,5 a 1? @param {string} hex */
+export const blancoSeLee = hex => _contraste(hex) >= 4.5;

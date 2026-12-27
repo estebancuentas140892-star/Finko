@@ -455,7 +455,7 @@
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
   /* El cuadro de una marca (ADR 311): luz arriba, sombra abajo y un borde con brillo. */
   --fk-logo-filo: rgba(255, 255, 255, 0.35);
-  --fk-logo-borde: rgba(255, 255, 255, 0.12);
+  --fk-logo-borde: rgba(255, 255, 255, 0.22);
   --fk-logo-claro: rgba(22, 66, 58, 0.17);      /* el borde de uno blanco */
   --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);

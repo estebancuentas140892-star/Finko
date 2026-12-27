@@ -37,6 +37,7 @@ import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
+import { iconoCategoria } from '../../infra/icons.js';
 import { marcaDePago } from '../../infra/fila-pago.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
@@ -1592,7 +1593,7 @@ function _pintarPapelFijo(form) {
   const teja = !elegida ? ''
     : elegida.marca ? tejaMarca(elegida.marca)
       : servicio ? `<span class="gfijo-servicio__iniciales" data-familia="${_esc(elegida.familia)}">${_esc(_inicialesServicio(servicio))}</span>`
-        : `<span class="familia-ico" data-familia="${_esc(elegida.familia)}"><svg class="icon" aria-hidden="true"><use href="#${_esc(elegida.simbolo)}"/></svg></span>`;
+        : `<span class="familia-ico" data-familia="${_esc(elegida.familia)}">${iconoCategoria(_esc(elegida.simbolo))}</span>`;
   renglon('#gfijo-papel-teja', teja ? `<span class="papel__teja">${teja}</span>` : '');
   const sePaga = textoSePagaFijo(frec, dia, _proximoPagoGastoFijo(form));
   renglon('#gfijo-papel-cuando', htmlSePagaPapel({ frecuencia: frec, dia, proximo: _proximoPagoGastoFijo(form) }), dicho('Se paga', sePaga.valor));

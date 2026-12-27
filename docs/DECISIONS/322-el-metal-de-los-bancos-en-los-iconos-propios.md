@@ -13,12 +13,12 @@ Las líneas de cada dibujo eran huecos. En oscuro se veían negras; en claro dej
 
 ## Decisión
 
-- **D1. El cuadro lleva el metal de los bancos** en el color de su categoría: dos luces arriba y sombra abajo, con los cuatro tonos de `infra/tonos.js`.
-- **D2. Las líneas van en negro.** Lo que el dibujo deja vacío por fuera (el pedazo suelto de la pizza, la abertura de la claqueta) sigue vacío.
+- **D1. El cuadro lleva el metal de los bancos** en el color de su categoría: dos luces arriba y sombra abajo, con cuatro tonos de `infra/tonos.js`. Desde el SW v1100 los colores son más vivos y casi sin sombra (`tonosDeIcono()`): con los de los bancos, el dibujo se veía apagado.
+- **D2. Las líneas van en negro, con un filo de luz al lado** (SW v1100): la misma línea en blanco, corrida, como grabada. Lo que el dibujo deja vacío por fuera (el pedazo suelto de la pizza, la abertura de la claqueta) sigue vacío.
 - **D3. Es igual en claro y en oscuro.** Sale del tono claro de cada categoría, el de `tokens.css`. Las barras conservan su tono oscuro en el tema claro.
 - **D4. En Más, igual,** con el color de cada parte.
 - **D5. Las que esperan dibujo** (Antojos, Familia, Tecnología y Otros) llevan el mismo cuadro, con su figura de línea en negro.
-- **D6. En un celular limitado,** una luz y una sombra ([313](313-completo-y-sencillo.md)).
+- **D6. En un celular limitado,** una luz, una sombra y sin filo ([313](313-completo-y-sencillo.md)).
 - **D7. El ojo que tapa los valores lleva un $ en lugar del iris.** Tapado, queda tachado y sin iris. El de la contraseña de la copia conserva su iris (`i-ver`): ahí no se tapa dinero.
 
 ## Alternativas descartadas
@@ -28,6 +28,9 @@ Las líneas de cada dibujo eran huecos. En oscuro se veían negras; en claro dej
 | Fondo negro con las líneas de su color | De lejos todas se parecen, y la cara sigue como un negativo |
 | Fondo plateado, como la barra | En claro el cuadro se pierde sobre la tarjeta blanca, y el color queda débil |
 | El metal de su color con las líneas en plata | Mascotas sigue como un negativo |
+| Líneas en un tono muy oscuro de cada color | Más suave, pero Moto, Café y Hogar pierden nitidez |
+| Solo aclarar el metal, solo el color vivo, o vivo y sin reflejos | El usuario las comparó con la escogida |
+| Líneas más delgadas | Se borran las cejas de Mascotas y los limpiaparabrisas del Carro |
 | Luces blancas y sombras negras para todos | Ocupa menos, pero apaga los colores |
 
 ## Consecuencias

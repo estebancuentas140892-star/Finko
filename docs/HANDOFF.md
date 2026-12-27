@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: el metal de los bancos en los íconos propios, y el ojo con el $. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: los íconos y los logos vivos. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9000/9000 (2026-12-26, SW v1099) |
-| Tests E2E | 1.357/1.357 y uno que no aplica después del 24 (SW v1099). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9079/9079 (2026-12-27, SW v1100) |
+| Tests E2E | 1.357/1.357 y uno que no aplica después del 24 (SW v1100). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -29,8 +29,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**El metal de los bancos en los íconos propios, y el ojo con el $ - 2026-12-26**
-Líneas negras sobre el metal de su color, igual en claro y en oscuro ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1099.
+**Íconos y logos vivos - 2026-12-27**
+El metal con líneas negras ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)) y los logos ([323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)). SW v1100.
 
 **El dibujo de Mascotas - 2026-12-26**
 Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)). SW v1097.

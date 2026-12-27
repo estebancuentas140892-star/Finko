@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(marcas): ICO.7, los logos vivos y el metal en las categorías de Fijos · 2026-12-27
+
+SW v1100. [ADR 323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md), fichas [sistema-visual](contexto/sistema-visual.md) y [categorias](contexto/categorias.md).
+
+- Bancos, servicios, suscripciones y seguros: cada logo en su color, con menos sombra. Los oscuros, como Nequi y Vanti, ya no se ven negros. Las marcas negras siguen negras y las blancas no cambian.
+- Las 18 categorías que solo están en Fijos llevan el metal, cada una con su color, mientras llega su dibujo.
+
+### style(categorias): ICO.6, los íconos propios, más vivos y con filo de luz · 2026-12-26
+
+SW v1100. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) D1, ficha [categorias](contexto/categorias.md). Categorías y Más: el mismo metal con colores más vivos, casi sin sombra, y un filo de luz junto a cada línea negra.
+
 ### style(aspecto): ICO.5, el metal de los bancos en los íconos propios, y el ojo con el $ · 2026-12-26
 
 SW v1099. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md), fichas [categorias](contexto/categorias.md) y [sistema-visual](contexto/sistema-visual.md).

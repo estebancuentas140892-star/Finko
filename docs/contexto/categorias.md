@@ -41,6 +41,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-27 ICO.7 ([ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md) D3): las que solo están en Fijos también son `p-*`; su color está en `COLOR_FIJO` (`scripts/metal-iconos.js`).
 - 2026-12-26 ICO.5 ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)): los `p-*` llevan el metal de los bancos en su color y las líneas en negro, iguales en los dos temas.
 - 2026-12-26 ICO.3 ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3): Cuidado personal estrena el dibujo del usuario; los suyos no se simplifican.
 - 2026-12-26 ICO.2 ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)): íconos propios `p-*` y un tono por categoría; Moto y Carro reemplazan a "Carro o moto", que queda para lo ya anotado; migración v62.

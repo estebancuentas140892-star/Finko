@@ -3,8 +3,8 @@
  * metal-iconos.js - el metal de los íconos propios (ADR 322).
  *
  * Cada dibujo de assets/svg/iconos/propios/ empieza con el mismo cuadro de los
- * bancos (ADR 311) en su color: luces arriba, sombra abajo. Encima van las
- * líneas en negro. Este script escribe ese cuadro con los tonos de
+ * bancos (ADR 311) en su color, más vivo: luces arriba, sombra abajo. Encima van
+ * las líneas en negro, y junto a cada una, un filo de luz. Este script escribe ese cuadro con los tonos de
  * infra/tonos.js; el dibujo no lo toca. Va en un <pattern> para que cada ícono
  * en pantalla sea una sola figura, y no seis.
  *
@@ -15,13 +15,28 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { tonosDeMarca } from '../modules/infra/tonos.js';
+import { tonosDeIcono } from '../modules/infra/tonos.js';
 
 export const CARPETA = resolve('assets/svg/iconos/propios');
 const TOKENS = readFileSync(resolve('styles/tokens.css'), 'utf8');
 
 /** El dibujo que no se llama como su color. */
 const COLOR_DE = { 'carro-o-moto': 'carro' };
+
+/**
+ * Los de las categorías que solo están en Fijos (ADR 323 D3): su figura de línea
+ * sobre el metal, mientras el usuario las dibuja. No pintan barras: no son tokens.
+ */
+export const COLOR_FIJO = {
+  'arriendo': '#c9a06a', 'administracion': '#a98f6f', 'servicios-publicos': '#f2c230', 'servicio-domestico': '#bd688f',
+  'parqueadero': '#6b9efe', 'ayuda-familia': '#fd93c7', 'donaciones': '#ff8a80',
+  'internet': '#4fc3e8', 'celular': '#5b8def', 'streaming': '#be9afd', 'suscripciones': '#c474d6',
+  'medicina': '#5ab8b2', 'seguridad-social': '#6ed8ad', 'seguros': '#59a7d8', 'gimnasio': '#8fcf5a',
+  'transporte-escolar': '#f5a742', 'cuota-manejo': '#7e77fa', 'impuestos': '#9aa6bd',
+};
+
+/** El color de las líneas. El filo de luz lo cambia a blanco en aspecto.css. */
+export const LINEA = 'var(--fk-icono-linea, #000)';
 
 /** Las luces y sombras de `.bank-avatar::before`, pasadas a un cuadro de 24. */
 const CAPAS = [
@@ -34,6 +49,7 @@ const CAPAS = [
 
 /** @param {string} nombre El del archivo, sin `.svg`. @returns {string} Su color claro, el mismo en los dos temas. */
 export function colorDeIcono(nombre) {
+  if (COLOR_FIJO[nombre]) return COLOR_FIJO[nombre];
   const token = nombre.startsWith('parte-') ? `${nombre}-fuerte` : `cat-${COLOR_DE[nombre] ?? nombre}`;
   return TOKENS.match(new RegExp(`--fk-${token}:\\s*(#\\w{6})`))[1];
 }
@@ -41,16 +57,26 @@ export function colorDeIcono(nombre) {
 /**
  * @param {string} nombre El del archivo, sin `.svg`.
  * @param {string} cuadro El contorno: el cuadro completo, menos lo que el dibujo deja vacío.
+ * @param {number} figuras Cuántas trae el dibujo.
  */
-export function metalDeIcono(nombre, cuadro) {
-  const tonos = tonosDeMarca(colorDeIcono(nombre));
+export function metalDeIcono(nombre, cuadro, figuras) {
+  const tonos = tonosDeIcono(colorDeIcono(nombre));
   const pintar = relleno => `<path fill="${relleno}" stroke="none" d="M0 0h24v24H0z"/>`;
   const degradados = CAPAS.map(([capa, tono, donde, desde]) =>
     `<radialGradient id="metal-${capa}-${nombre}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="${donde}">`
     + `<stop offset="${desde}" stop-color="${tonos[tono]}"/><stop offset="1" stop-color="${tonos[tono]}" stop-opacity="0"/></radialGradient>`);
   const capas = [...CAPAS].reverse().map(([capa]) => pintar(`url(#metal-${capa}-${nombre})`));
-  return `<defs>${degradados.join('')}<pattern id="metal-${nombre}" width="24" height="24" patternUnits="userSpaceOnUse">${pintar(tonos.base)}${capas.join('')}</pattern></defs>`
+  const filo = Array.from({ length: figuras }, (_, i) => `<use href="#linea-${nombre}-${i + 1}" x=".4" y=".55"/>`);
+  return `<defs>${degradados.join('')}<pattern id="metal-${nombre}" width="24" height="24" patternUnits="userSpaceOnUse">${pintar(tonos.base)}${capas.join('')}${filo.join('')}</pattern></defs>`
     + `<path fill="url(#metal-${nombre})" fill-rule="evenodd" stroke="none" d="${cuadro}"/>`;
+}
+
+/** Cada figura del dibujo lleva su nombre: el filo de luz es la misma figura, en blanco y corrida. */
+export function dibujoDeIcono(nombre, dibujo) {
+  let i = 0;
+  return dibujo.replace(/ id="linea-[^"]+"/g, '')
+    .replaceAll('"#000"', `"${LINEA}"`)
+    .replace(/<(path|rect|circle)/g, etiqueta => `${etiqueta} id="linea-${nombre}-${++i}"`);
 }
 
 /** Separa un archivo en su metal, el contorno y el dibujo. */
@@ -63,7 +89,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const archivo of readdirSync(CARPETA).filter(a => a.endsWith('.svg'))) {
     const ruta = join(CARPETA, archivo);
     const svg = readFileSync(ruta, 'utf8');
-    const { metal, cuadro } = partesDeIcono(svg);
-    writeFileSync(ruta, svg.replace(metal, () => metalDeIcono(archivo.slice(0, -4), cuadro)));
+    const nombre = archivo.slice(0, -4);
+    const { metal, cuadro, dibujo } = partesDeIcono(svg);
+    const nuevo = dibujoDeIcono(nombre, dibujo);
+    const figuras = nuevo.split(' id="linea-').length - 1;
+    writeFileSync(ruta, svg.replace(metal + dibujo, () => metalDeIcono(nombre, cuadro, figuras) + nuevo));
   }
 }
