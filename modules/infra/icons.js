@@ -33,14 +33,15 @@ export function isotipo() {
  * Como `icon()`, pero recibe el id COMPLETO del symbol, con prefijo
  * ('c-mercado', 'i-home'...). Es la forma que guardan los catálogos
  * CATEGORIA_*_ICONO de constants.js (ID.3): un glifo de categoría puede
- * reusar un símbolo estructural i-* cuando la metáfora ya existe.
+ * reusar un símbolo estructural i-* cuando la metáfora ya existe. Los `p-*`
+ * traen su color y llenan su lugar (ADR 319, `.icono-propio` en atoms.css).
  *
  * @param {string} id  - id completo del symbol (ej: 'c-libro', 'i-deudas')
  * @param {string} cls - clases CSS del svg (por defecto 'icon')
  * @returns {string}
  */
 export function iconoCategoria(id, cls = 'icon') {
-  return `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  return `<svg class="${cls}${id?.startsWith('p-') ? ' icono-propio' : ''}" aria-hidden="true"><use href="#${id}"/></svg>`;
 }
 
 /**

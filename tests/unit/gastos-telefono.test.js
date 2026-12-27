@@ -401,7 +401,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('#gasto-detalle-q').getAttribute('aria-label')).toBe('¿Qué fue? Mercado');
     // La teja la dice el papel, con la categoría.
     expect(form.querySelector('[data-detalle-teja]')).toBeNull();
-    expect(form.querySelector('[data-gasto-papel-teja] use').getAttribute('href')).toBe('#c-mercado');
+    expect(form.querySelector('[data-gasto-papel-teja] use').getAttribute('href')).toBe('#p-mercado');
     expect(form.querySelector('#gasto-papel-categoria').textContent).toBe('Mercado');
     expect(form.querySelector('#gasto-papel-falta').hidden).toBe(true);
     expect(form.querySelector('[data-caracter-grupo]').disabled).toBe(true);
@@ -1093,7 +1093,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
   it('GAS.20g (ADR 209 D13): en la ficha, la teja de la categoría lleva su glifo; el catálogo de ilustraciones sigue en el sprite', () => {
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
-    expect(usoDe(form, '[data-gasto-papel-teja]')).toBe('#c-cafe');
+    expect(usoDe(form, '[data-gasto-papel-teja]')).toBe('#p-cafe');
     for (const id of new Set(Object.values(CATEGORIA_ILUSTRACION))) {
       expect(HTML).toContain(`<symbol id="${id}"`);
     }

@@ -185,13 +185,14 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
 }
 
 test('"Ver gastos", en un consejo de Inicio, abre En qué se va', async ({ page }) => {
+  // La pregunta de Moto o Carro (ADR 319) sale antes del consejo: "De los dos" la contesta.
   await page.clock.setFixedTime(new Date(HOY));
   await sembrar(page, { ...ESTADO, presupuestos: [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 200_000, activo: true }] });
   await page.goto('/#dash');
   const consejos = page.locator('.gru-ficha[data-grupo="consejos"]');
   await consejos.click();
   const ver = page.locator('#panel-atencion-hoy').getByRole('link', { name: /^Ver gastos/ });
-  for (let i = 0; i < 6 && !(await ver.count()); i++) await page.locator('#panel-atencion-hoy').getByRole('button', { name: /^(Ahora no|Cerrar)/ }).click();
+  for (let i = 0; i < 6 && !(await ver.count()); i++) await page.locator('#panel-atencion-hoy').getByRole('button', { name: /^(Ahora no|Cerrar|De los dos)/ }).click();
   await ver.click();
   await expect(page).toHaveURL(/#gast$/);
   await expect(cuadro(page, 'en-que')).toHaveAttribute('aria-pressed', 'true');

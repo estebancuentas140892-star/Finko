@@ -276,7 +276,7 @@ describe('CATEGORIAS_META_USUARIO (taxonomía CAT.1c)', () => {
 //
 // ADR 014 exige que toda etiqueta compartida entre catálogos use el mismo
 // ícono en todos los catálogos donde aparece. Este test falla si alguien
-// introduce un desajuste (ej. Mercado c-mercado en Gastos pero otro id en
+// introduce un desajuste (ej. Mercado p-mercado en Gastos pero otro id en
 // Agenda).
 //
 // Fuentes incluidas: los 6 catálogos CATEGORIA_*_ICONO. Las plantillas de
@@ -296,7 +296,7 @@ describe('TX.3 - Café y Gastos hormiga en el catálogo de gastos', () => {
   });
 
   it('cada una tiene su ícono propio', () => {
-    expect(CATEGORIA_ICONO['Café']).toBe('c-cafe');
+    expect(CATEGORIA_ICONO['Café']).toBe('p-cafe');
     expect(CATEGORIA_ICONO['Gastos hormiga']).toBe('c-hormiga');
   });
 
@@ -341,7 +341,10 @@ describe('TX.4 - Consistencia de íconos entre catálogos (ADR 014, ids de sprit
   });
 
   it('toda etiqueta compartida usa el mismo ícono en todos los catálogos', () => {
-    for (const [label, ocurrencias] of compartidas) {
+    for (const [label, todas] of compartidas) {
+      // ADR 319: una meta no es una categoría de gasto; sigue en línea como las demás metas.
+      const propio = todas.some(o => o.icono.startsWith('p-'));
+      const ocurrencias = todas.filter(o => !(propio && o.fuente === 'Metas'));
       const iconosDistintos = [...new Set(ocurrencias.map(o => o.icono))];
       expect(
         iconosDistintos,
@@ -392,7 +395,7 @@ describe('TX.9b - ICONOS_CATEGORIA_PERSONALIZADA', () => {
 
 describe('iconoDeCategoriaGasto()', () => {
   it('resuelve una categoría nativa de Gastos desde CATEGORIA_ICONO', () => {
-    expect(iconoDeCategoriaGasto('Mercado')).toBe('c-mercado');
+    expect(iconoDeCategoriaGasto('Mercado')).toBe('p-mercado');
   });
 
   it('resuelve una categoría nativa de Gastos fijos desde CATEGORIA_AGENDA_ICONO (resolutora global, ADR 058 D2)', () => {
@@ -406,7 +409,7 @@ describe('iconoDeCategoriaGasto()', () => {
 
   it('nativa de Gastos tiene prioridad si por algún motivo coinciden los nombres', () => {
     const personalizadas = [{ nombre: 'Mercado', icono: 'c-pesa' }];
-    expect(iconoDeCategoriaGasto('Mercado', personalizadas)).toBe('c-mercado');
+    expect(iconoDeCategoriaGasto('Mercado', personalizadas)).toBe('p-mercado');
   });
 
   it('nativa de Agenda tiene prioridad sobre una personalizada homónima', () => {

@@ -349,7 +349,7 @@ export function partesDelMes(lente, { gastos = [], compromisos = [], presupuesto
   const prefijo = `${anio}-${String(mes + 1).padStart(2, '0')}-`;
   const delMes = (gastos ?? []).filter(g => typeof g?.fecha === 'string' && g.fecha.startsWith(prefijo));
   if (lente === 'gast' || lente === 'presupuesto') {
-    const limites = new Map(presupuestosActivos(presupuestos).map(p => [p.categoria, p]));
+    const limites = new Map(presupuestosActivos(presupuestos).flatMap(p => [p.categoria, ...(p.tambien ?? [])].map(c => [c, p])));
     // GAS.14c (ADR 189 D3): un límite de "Solo una parte" cuenta solo esas
     // partes, como su tarjeta.
     const cuentaEnLimite = (g) => {

@@ -70,7 +70,7 @@ describe('movimientosDesdeGastos()', () => {
     const [m] = movimientosDesdeGastos([gasto()]);
     expect(m).toMatchObject({
       id: 'g1', tipo: 'gasto', descripcion: 'Mercado', monto: 50_000,
-      direccion: 'egreso', icono: 'c-mercado', cuentaId: 'c1', fecha: '2026-07-04',
+      direccion: 'egreso', icono: 'p-mercado', cuentaId: 'c1', fecha: '2026-07-04',
     });
   });
 

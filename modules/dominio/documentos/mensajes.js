@@ -19,6 +19,7 @@
 
 import { limpiarTexto, normalizarRotulo, leerMonto, buscarFechas, buscarHoras } from '../../infra/lector-pesos.js';
 import { resolverMarca } from '../../infra/marcas.js';
+import { elVehiculo } from '../../infra/vehiculo.js';
 import { empresaDicha } from './apartado.js';
 
 /** Dinero que te llegó. Va antes que `_SALE`: "pago de nómina" y "transferencia recibida" entran. */
@@ -323,7 +324,7 @@ export function categoriaDelComercio(nota, gastos = []) {
     .filter(g => g?.categoria && (normalizarRotulo(g.nota) === clave || normalizarRotulo(g.compra?.negocio) === clave))
     .sort((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')));
   if (previos.length) return previos[0].categoria;
-  return _CATEGORIA_POR_COMERCIO.find(([rx]) => rx.test(clave))?.[1] ?? null;
+  return elVehiculo(_CATEGORIA_POR_COMERCIO.find(([rx]) => rx.test(clave))?.[1] ?? null, gastos);
 }
 
 /**

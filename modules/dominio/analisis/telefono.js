@@ -22,7 +22,7 @@ import { S } from '../../core/state.js';
 import { f, esc as _esc, parteEnPorciento } from '../../infra/utils.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { tejaCategoria } from '../../infra/icons.js';
-import { iconoDeCategoriaGasto, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
+import { iconoDeCategoriaGasto, tonoDeCategoria, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
@@ -931,10 +931,13 @@ export function alternarOtrasCategorias() {
   _todasLasCategorias = !_todasLasCategorias;
 }
 
+/** El color de una categoría, para su barra (ADR 319). */
+const _colorDe = categoria => `--cat:var(--fk-cat-${tonoDeCategoria(categoria)})`;
+
 /** Una fila de En qué gastas que abre su categoría (D5). */
 function _filaCategoria(x, m) {
   return `
-        <li><button type="button" class="ana-parte ana-parte--abre" data-action="analisis-categoria" data-categoria="${_esc(x.categoria)}">
+        <li><button type="button" class="ana-parte ana-parte--abre" style="${_colorDe(x.categoria)}" data-action="analisis-categoria" data-categoria="${_esc(x.categoria)}">
           <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
           <span class="ana-parte__info">
             <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(x.categoria)}</span><span class="ana-parte__monto">${m(x.total)}</span></span>
@@ -967,14 +970,14 @@ function _htmlEnQueGastas(p, hoyISO, m) {
           <svg class="icon ana-parte__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
         </button></li>
         <li class="ana-otras" id="ana-otras"${_todasLasCategorias ? '' : ' hidden'}>
-          <ul class="ana-cats" role="list">${p.categorias.slice(5).map(x => _filaCategoria(x, m)).join('')}
+          <ul class="ana-cats iconos-lista" role="list">${p.categorias.slice(5).map(x => _filaCategoria(x, m)).join('')}
           </ul>
         </li>` : '';
   return `
     <section class="ana-bloque" aria-labelledby="ana-que-titulo">
       <div class="ana-sub ana-sub--titulo"><h2 class="ana-titulo" id="ana-que-titulo">En qué gastas</h2><p class="ana-sub__nota">${p.categorias.length} ${p.categorias.length === 1 ? 'categoría' : 'categorías'}</p></div>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
-      <ul class="ana-tarjeta ana-cats" role="list">${filas.filter(x => !x.otras).map(x => _filaCategoria(x, m)).join('')}${filaOtras}
+      <ul class="ana-tarjeta ana-cats iconos-lista" role="list">${filas.filter(x => !x.otras).map(x => _filaCategoria(x, m)).join('')}${filaOtras}
       </ul>
     </section>`;
 }
@@ -1005,7 +1008,7 @@ function _htmlGastosDelDia(p, hoyISO, m) {
     <section class="ana-bloque" aria-labelledby="ana-que-titulo">
       <h2 class="ana-titulo" id="ana-que-titulo">${titulo}</h2>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
-      <ul class="ana-tarjeta ana-cats" role="list">${gastos.map(g => {
+      <ul class="ana-tarjeta ana-cats iconos-lista" role="list">${gastos.map(g => {
     const l = _lineasDelGasto(g);
     return `
         <li class="ana-parte ana-parte--gasto">
@@ -1278,8 +1281,8 @@ export function htmlHojaHormiga(hoyISO) {
   const h = hormigaEnRango(S.gastos, p.desde, p.corte, { tope, personalizadas: S.categoriasPersonalizadas ?? [], aprendidos: aprendidosDe(S.config) });
   const donde = p.tipo === 'anio' ? `en ${p.desde.slice(0, 4)}` : `en ${_mesEnPalabras(p.desde, hoyISO)}`;
   return `${_cabezaHoja({ teja: `<span class="detalle-fila__icono" aria-hidden="true">${tejaCategoria('c-hormiga', 'gastos')}</span>`, titulo: 'Gastos hormiga', sub: `${h.cuantos} ${h.cuantos === 1 ? 'compra' : 'compras'} ${donde}: ${m(h.total)}` })}
-    <div class="ana-tarjeta ana-hoja">${h.porCategoria.map(c => `
-      <div class="ana-parte">
+    <div class="ana-tarjeta ana-hoja iconos-lista">${h.porCategoria.map(c => `
+      <div class="ana-parte" style="${_colorDe(c.categoria)}">
         <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
         <span class="ana-parte__info"><span class="ana-parte__nombre">${_esc(c.categoria)}</span><span class="ana-parte__sub">${c.cuantos} ${c.cuantos === 1 ? 'compra' : 'compras'}</span></span>
         <span class="ana-parte__monto">${m(c.total)}</span>
@@ -1364,7 +1367,7 @@ function _htmlSubcategorias(c, m) {
   return `
     <section class="ana-bloque" aria-labelledby="ana-subs-titulo">
       <h2 class="ana-titulo" id="ana-subs-titulo">En qué se va</h2>
-      <ul class="ana-tarjeta ana-cats" role="list">${subs.map((s) => {
+      <ul class="ana-tarjeta ana-cats iconos-lista" style="${_colorDe(c.categoria)}" role="list">${subs.map((s) => {
     const sin = s.nombre === SIN_DETALLE;
     return `
         <li class="ana-parte ana-parte--sub${sin ? ' ana-parte--sin' : ''}">
@@ -1431,7 +1434,7 @@ function _htmlMayores(c, m) {
   return `
     <section class="ana-bloque" aria-labelledby="ana-mayores-titulo">
       <div class="ana-sub ana-sub--titulo"><h2 class="ana-titulo" id="ana-mayores-titulo">Tus gastos más grandes</h2><p class="ana-sub__nota">${c.mayores.length} de ${c.cuantos}</p></div>
-      <ul class="ana-tarjeta ana-cats" role="list">${c.mayores.map(g => `
+      <ul class="ana-tarjeta ana-cats iconos-lista" role="list">${c.mayores.map(g => `
         <li class="ana-parte ana-parte--gasto">
           ${_ficha(g.fecha)}
           <span class="ana-parte__info"><span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(_nombreSub(g.subcategoriaId) || (g.descripcion ?? '').trim() || c.categoria)}</span><span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span></span><span class="ana-parte__sub">${_esc(_lineaMayor(g, c.tipo === 'anio'))}</span></span>

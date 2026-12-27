@@ -302,7 +302,7 @@ test('la marca se para sobre la ventana abierta, con su ícono en dorado', async
       const icono = [...document.querySelectorAll(`#sidebar [data-section="${d}"] .nav-item__icon`)].find(e => e.checkVisibility()).getBoundingClientRect();
       return marca.opacity === '1' && Math.abs(centro - (icono.left + icono.width / 2)) < 1;
     }, dueno), hash).toBe(true);
-    const metal = await page.evaluate(() => [...document.querySelectorAll('#sidebar .nav-item__icon')].filter(e => e.checkVisibility()).map(e => [e.closest('.nav-item').dataset.section, getComputedStyle(e).stroke.includes('barra-oro'), [...e.children].filter(u => getComputedStyle(u).display !== 'none').map(u => u.getAttribute('href')).join()]));
+    const metal = await page.evaluate(() => [...document.querySelectorAll('#sidebar .nav-item__icon')].filter(e => e.checkVisibility()).map(e => [e.closest('.nav-item').dataset.section, getComputedStyle(e).fill.includes('barra-oro'), [...e.children].filter(u => getComputedStyle(u).display !== 'none').map(u => u.getAttribute('href')).join()]));
     expect(metal, hash).toEqual([['dash', 'inicio'], ['gast', 'gastos'], ['ahorro', 'ahorro'], ['mas', 'mas']].map(([sec, dibujo]) => [sec, sec === dueno, `#i-barra-${dibujo}`]));
   }
 });

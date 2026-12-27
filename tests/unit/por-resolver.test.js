@@ -314,3 +314,38 @@ describe('resolver el arriendo', () => {
     expect(S.compromisos[0].noEsVivienda).toBe(true);
   });
 });
+
+describe('Moto y Carro ya van aparte (ADR 319 D5)', () => {
+  const antes = {};
+  const deAntes = [gasto(30_000, { id: 'v1', categoria: 'Carro o moto' }), gasto(20_000, { id: 'v2', categoria: 'Carro o moto' })];
+  const tocar = (accion, data = {}) => {
+    const b = document.createElement('button');
+    Object.assign(b.dataset, data, { action: accion });
+    dispatch(b, new Event('click'));
+  };
+  beforeEach(() => {
+    for (const k of ['presupuestos', 'gastos', 'config']) antes[k] = S[k];
+    S.presupuestos = []; S.gastos = deAntes.map(g => ({ ...g })); S.config = {};
+    initPorResolver(() => ({ grupos: [], oculto: false, juntos: 0 }), () => {});
+  });
+  afterEach(() => { Object.assign(S, antes); document.body.innerHTML = ''; });
+
+  const suya = estado => consejos(estado).find(c => c.clave === 'vehiculo');
+
+  it('va en Consejos, con cuántos son y las tres respuestas; sin nada que decir, no sale', () => {
+    const c = suya({ gastos: deAntes });
+    expect(c.pasa).toBe('¿De qué son estos 2 gastos?');
+    expect(c.monto).toBe(50_000);
+    expect(c.botones.map(b => b.texto).sort()).toEqual(['Carro', 'De los dos', 'Moto']);
+    expect(lista({ gastos: deAntes }).some(x => x.clave === 'vehiculo')).toBe(false);
+    expect(suya({ gastos: [gasto(5_000, { categoria: 'Moto' })] })).toBeUndefined();
+  });
+
+  it('"Moto" los pasa; "De los dos" los deja y no vuelve a preguntar', () => {
+    tocar('vehiculo-los-dos');
+    expect(S.gastos.every(g => g.categoria === 'Carro o moto')).toBe(true);
+    expect(suya({ gastos: S.gastos, config: S.config })).toBeUndefined();
+    tocar('vehiculo-es', { es: 'Moto' });
+    expect(S.gastos.map(g => g.categoria)).toEqual(['Moto', 'Moto']);
+  });
+});

@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de todo lo que pidió en las dos cuentas, en el chat y en Claude Design. **Quien lo lee no le pide que lo repita.**
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), cómo trabajamos ([METODO](METODO.md)) ni qué se hace hoy ([RELEVO](RELEVO.md)). Techo: 9 KB.
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 **Contenido:** 1. Para qué existe. 2. Cómo sabemos que va bien. 3. Para qué sirve cada sección. 4. Lo que ya se descartó. 5. Qué está aprobado y qué falta. 6. Cómo leer lo que pide.
 
@@ -81,7 +81,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
-| "Carro o moto" juntas | Separadas: mucha gente de pocos recursos anda en moto ([plan](relevo/iconos-propios.md)) |
+| "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
 | Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
 | Preguntar el nivel al empezar | Todos empiezan en Principiante ([271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)) |
@@ -113,6 +113,6 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 - Pide varias opciones solo cuando lo dice. Si no, una, la recomendada.
 - Prefiere rehacer un dibujo a quedarse con una solución regular.
-- Quiere una muestra primero, no todas las secciones de una vez.
+- Quiere una muestra primero, no todo de una vez.
 
 **Este archivo se corrige el mismo día** en que el usuario decide algo que lo cambia. Se escribe la síntesis, nunca su mensaje copiado.

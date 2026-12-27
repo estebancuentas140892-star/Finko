@@ -57,7 +57,7 @@ function _filaCategoria(c, mayor, m, personalizadas) {
               <span class="ana-esencial__cat-nombre">${_esc(c.categoria)}</span>
               <span class="ana-esencial__cat-monto">${m(c.total)}</span>
             </span>
-            <span class="ana-esencial__barra" aria-hidden="true"><span style="width:${ancho}%;--tramo:var(--fk-cat-${tonoDeCategoria(c.categoria)}-barra)"></span></span>
+            <span class="ana-esencial__barra" aria-hidden="true"><span style="width:${ancho}%;--tramo:var(--fk-cat-${tonoDeCategoria(c.categoria)})"></span></span>
           </span>
         </li>`;
 }

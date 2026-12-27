@@ -587,10 +587,11 @@ export const CATEGORIAS_GASTO = [
   // (ADR 185 D3): antes "Mecato" (migración v58).
   'Antojos',
   // GAS.13a (ADR 188 D1): antes "Transporte" (migración v59); al lado de
-  // Carro o moto la pregunta queda en "¿te llevaron o manejaste?".
+  // Moto y Carro la pregunta queda en "¿te llevaron o manejaste?".
   'Bus, taxi y apps',
-  // GAS.10b (ADR 185 D3): gasolina, parqueadero y peajes salen de Transporte.
-  'Carro o moto',
+  // ADR 319 D3: cada una por su lado; antes, "Carro o moto" (más abajo).
+  'Moto',
+  'Carro',
   'Vivienda',
   'Salud',
   'Educación',
@@ -609,8 +610,15 @@ export const CATEGORIAS_GASTO = [
   'Deudas',
   'Ahorro',
   'Alimentación',
+  // GAS.10b (ADR 185 D3). Ya no se ofrece (ADR 319): queda en lo anotado antes
+  // y en lo que Finko oye sin saber de cuál fue ("gasolina").
+  'Carro o moto',
   'Otros',
 ];
+
+/** Lo del vehículo sin decir cuál, y las dos en que se separa (ADR 319 D3). */
+export const CARRO_O_MOTO = 'Carro o moto';
+export const VEHICULOS = Object.freeze(['Moto', 'Carro']);
 
 /**
  * Categorías visibles en el formulario de gasto. Excluye las internas
@@ -630,40 +638,42 @@ export const CATEGORIAS_GASTO = [
  */
 export const CATEGORIAS_GASTO_USUARIO = CATEGORIAS_GASTO.filter(
   c => c !== 'Deudas' && c !== 'Ahorro' && c !== 'Alimentación'
-    && c !== 'Vivienda' && c !== 'Servicios públicos' && c !== 'Gastos hormiga',
+    && c !== 'Vivienda' && c !== 'Servicios públicos' && c !== 'Gastos hormiga'
+    && c !== CARRO_O_MOTO,
 );
 
 /**
  * Ícono del sprite por categoría de gasto (ID.3, ADR 025 D3). El valor es el
- * id completo de un `<symbol>` de index.html (`c-*` de categoría, o un `i-*`
- * estructural cuando la metáfora ya existe). Usar solo en UI, dentro de la
+ * id completo de un `<symbol>` de index.html: `p-*`, el dibujo propio (ADR
+ * 319), `c-*` de categoría, o un `i-*` estructural si la metáfora ya existe. Usar solo en UI, dentro de la
  * teja de categoría (`tejaCategoria`); nunca en el valor almacenado.
  */
 export const CATEGORIA_ICONO = {
-  'Mercado':            'c-mercado',
-  'Restaurantes':       'c-restaurantes',
-  'Café':               'c-cafe',
-  // GAS.10b (ADR 185 D3): la torta del tablero (SUS.2a usaba la hormiga).
-  'Antojos':            'c-torta',
-  'Bus, taxi y apps':   'c-bus',
-  'Carro o moto':       'c-carro',
+  'Mercado':            'p-mercado',
+  'Restaurantes':       'p-restaurantes',
+  'Café':               'p-cafe',
+  'Antojos':            'p-antojos',
+  'Bus, taxi y apps':   'p-bus',
+  'Moto':               'p-moto',
+  'Carro':              'p-carro',
+  'Carro o moto':       'p-carro-o-moto',
   'Vivienda':           'i-home',
-  'Salud':              'c-salud',
-  'Educación':          'c-libro',
-  'Entretenimiento':    'c-boleta',
-  'Ropa':               'c-ropa',
+  'Salud':              'p-salud',
+  'Educación':          'p-educacion',
+  'Entretenimiento':    'p-entretenimiento',
+  'Ropa':               'p-ropa',
   'Servicios públicos': 'c-servicios',
-  'Hogar':              'c-hogar',
-  'Mascotas':           'c-mascotas',
-  'Cuidado personal':   'c-cuidado',
-  'Familia':            'c-familia',
-  'Tecnología':         'c-telefono',
+  'Hogar':              'p-hogar',
+  'Mascotas':           'p-mascotas',
+  'Cuidado personal':   'p-cuidado',
+  'Familia':            'p-familia',
+  'Tecnología':         'p-tecnologia',
   'Gastos hormiga':     'c-hormiga',
   'Deudas':             'i-deudas',
   'Ahorro':             'i-ahorro',
   'Gastos fijos':       'i-recurring',
-  'Alimentación':       'c-mercado',
-  'Otros':              'c-otros',
+  'Alimentación':       'p-mercado',
+  'Otros':              'p-otros',
 };
 
 /**
@@ -710,6 +720,8 @@ export const CARACTER_CATEGORIA_GASTO = Object.freeze({
   'Restaurantes':     'depende',
   'Mercado':          'necesidad',
   'Bus, taxi y apps': 'necesidad',
+  'Moto':             'necesidad',
+  'Carro':            'necesidad',
   'Carro o moto':     'necesidad',
   'Salud':            'necesidad',
   'Educación':        'necesidad',
@@ -732,6 +744,8 @@ export const CARACTER_CATEGORIA_GASTO = Object.freeze({
   'Alimentación':       'necesidad',
   'Ahorro':             'necesidad',
 });
+
+const _DEL_VEHICULO = Object.freeze([...VEHICULOS, CARRO_O_MOTO]);
 
 /**
  * Subcategorías de gasto (SUS.2a, ADR 147 D3, validadas con Esteban el
@@ -781,12 +795,14 @@ export const SUBCATEGORIAS_GASTO = Object.freeze([
   { id: 'transp-taxi',          nombre: 'Taxi',                       categorias: ['Bus, taxi y apps'], caracter: 'depende' },
   { id: 'transp-app',           nombre: 'App de transporte',          categorias: ['Bus, taxi y apps'], caracter: 'depende' },
 
-  { id: 'transp-gasolina',      nombre: 'Gasolina',                   categorias: ['Carro o moto'] },
-  { id: 'transp-parqueadero',   nombre: 'Parqueadero',                categorias: ['Carro o moto'] },
-  { id: 'transp-peajes',        nombre: 'Peajes',                     categorias: ['Carro o moto'] },
-  { id: 'carro-lavado',         nombre: 'Lavado',                     categorias: ['Carro o moto'] },
-  { id: 'carro-taller',         nombre: 'Taller y repuestos',         categorias: ['Carro o moto'] },
-  { id: 'carro-soat',           nombre: 'SOAT y tecnomecánica',       categorias: ['Carro o moto'] },
+  // ADR 319 D3: los mismos detalles para las dos; las motos no pagan peaje.
+  { id: 'transp-gasolina',      nombre: 'Gasolina',                   categorias: _DEL_VEHICULO },
+  { id: 'transp-parqueadero',   nombre: 'Parqueadero',                categorias: _DEL_VEHICULO },
+  { id: 'transp-peajes',        nombre: 'Peajes',                     categorias: ['Carro', CARRO_O_MOTO] },
+  { id: 'carro-lavado',         nombre: 'Lavado',                     categorias: _DEL_VEHICULO },
+  { id: 'carro-taller',         nombre: 'Taller y repuestos',         categorias: _DEL_VEHICULO },
+  { id: 'carro-soat',           nombre: 'SOAT y tecnomecánica',       categorias: _DEL_VEHICULO },
+  { id: 'moto-equipo',          nombre: 'Casco y equipo',             categorias: ['Moto'] },
 
   { id: 'salud-medicamentos',   nombre: 'Medicamentos',               categorias: ['Salud'] },
   { id: 'salud-cita',           nombre: 'Cita o copago',              categorias: ['Salud'] },
@@ -856,8 +872,7 @@ export const SUBCATEGORIAS_GASTO = Object.freeze([
  * Etiqueta en español para el `aria-label` de cada botón del selector.
  */
 export const ICONOS_CATEGORIA_PERSONALIZADA = [
-  // GAS.10b: el carro y la torta ya son de Carro o moto y Antojos; la lista
-  // la comparten metas, cuentas y fijos, y valida lo guardado: se quedan.
+  // La lista la comparten metas, cuentas y fijos, y valida lo guardado: se quedan.
   // Gastos usa `ICONOS_CATEGORIA_GASTO_PROPIA`, sin los de sus nativas.
   { icono: 'c-carro',       etiqueta: 'Carro' },
   { icono: 'c-computador',  etiqueta: 'Tecnología' },
@@ -891,11 +906,12 @@ export const ICONOS_CATEGORIA_PERSONALIZADA = [
 
 /**
  * Los íconos para una categoría propia de Gastos (TX.9b; GAS.10b, ADR 185
- * D3): los compartidos sin los que ya usa una categoría nativa de Gastos,
- * así el mismo selector no muestra dos veces el mismo glifo.
+ * D3): los compartidos sin los que se parecen a una categoría de Finko, así el
+ * mismo selector no muestra dos veces lo mismo.
  */
+const _YA_ES_DE_FINKO = new Set(['c-carro', 'c-telefono', 'c-torta']);
 export const ICONOS_CATEGORIA_GASTO_PROPIA = Object.freeze(ICONOS_CATEGORIA_PERSONALIZADA
-  .filter(i => !Object.values(CATEGORIA_ICONO).includes(i.icono)));
+  .filter(i => !_YA_ES_DE_FINKO.has(i.icono)));
 
 /**
  * Resuelve el ícono de una categoría ya guardada, sea de Gastos o de Gastos
@@ -919,35 +935,34 @@ export function iconoDeCategoriaGasto(categoria, personalizadas = []) {
 }
 
 /**
- * El tono de cada categoría de gasto (ADR 182 D1): el sufijo del token
- * `--fk-cat-*` que pinta su teja y su parte de la barra del resumen. Los
- * nueve del tablero, y las demás con el de su pariente o uno de la misma
- * familia. Lo que no está (Otros, las internas, las propias) va en el de
- * Servicios, el neutro de la paleta.
+ * El tono de cada categoría de gasto (ADR 182 D1; ADR 319 D2, uno propio dentro
+ * de su familia): el sufijo del token `--fk-cat-*` que pinta su dibujo y su
+ * parte de la barra del resumen. Lo que no está (las internas, las propias) va
+ * en el de Otros.
  */
 export const TONO_CATEGORIA = Object.freeze({
   'Mercado':            'mercado',
   'Alimentación':       'mercado',
   'Restaurantes':       'restaurantes',
-  'Transporte':         'transporte',
-  'Bus, taxi y apps':   'transporte',
-  'Ropa':               'ropa',
   'Café':               'cafe',
-  // GAS.10b (ADR 185 D3): los tonos del tablero para Antojos, Carro o moto,
-  // Familia y Mascotas.
-  'Antojos':            'cuidado',
-  'Carro o moto':       'servicios',
   'Gastos hormiga':     'cafe',
-  'Salud':              'salud',
+  'Antojos':            'antojos',
+  'Transporte':         'bus',
+  'Bus, taxi y apps':   'bus',
+  'Moto':               'moto',
+  'Carro':              'carro',
+  'Carro o moto':       'carro',
   'Hogar':              'hogar',
   'Vivienda':           'hogar',
-  'Mascotas':           'cafe',
-  'Entretenimiento':    'entretenimiento',
-  'Servicios públicos': 'servicios',
-  'Educación':          'educacion',
+  'Familia':            'familia',
+  'Mascotas':           'mascotas',
+  'Salud':              'salud',
   'Cuidado personal':   'cuidado',
-  'Familia':            'restaurantes',
-  'Tecnología':         'servicios',
+  'Educación':          'educacion',
+  'Entretenimiento':    'entretenimiento',
+  'Ropa':               'ropa',
+  'Tecnología':         'tecnologia',
+  'Servicios públicos': 'servicios',
 });
 
 /**
@@ -959,7 +974,7 @@ export const AREAS_GASTO = Object.freeze([
   { nombre: 'Comida',         categorias: ['Mercado', 'Restaurantes', 'Café', 'Antojos'] },
   // GAS.13a (ADR 188 D1): el área se llama Transporte y la categoría que
   // antes se llamaba así, "Bus, taxi y apps": ninguna repite el nombre de otra.
-  { nombre: 'Transporte',     categorias: ['Bus, taxi y apps', 'Carro o moto'] },
+  { nombre: 'Transporte',     categorias: ['Bus, taxi y apps', 'Moto', 'Carro'] },
   { nombre: 'Personal',       categorias: ['Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento', 'Tecnología'] },
   { nombre: 'Casa y familia', categorias: ['Hogar', 'Familia', 'Mascotas', 'Educación'] },
 ]);
@@ -1065,6 +1080,9 @@ export function datoPagoDeFijo(categoria) {
   return DATO_PAGO_FIJO[categoria] ?? DATO_PAGO_FIJO_OTROS;
 }
 
+/** ADR 319 (migración v62): lo mismo que la V61, con Moto y Carro. */
+export const CATEGORIAS_NUEVAS_V62 = Object.freeze({ gasto: VEHICULOS });
+
 /**
  * CAT.5 (ADR 259 D7, migración v61): las categorías que nacen en esta
  * versión, por sección. Una propia con el mismo nombre se une a ella.
@@ -1076,7 +1094,7 @@ export const CATEGORIAS_NUEVAS_V61 = Object.freeze({
 
 /** GAS.13a (ADR 188 D1, migración v59): la categoría Transporte se renombra. */
 export const RENOMBRES_CATEGORIA_GASTO_V59 = Object.freeze({ 'Transporte': 'Bus, taxi y apps' });
-/** Subcategorías que salen de Transporte hacia Carro o moto. */
+/** Subcategorías que salen de Transporte hacia Carro o moto (migración v58). */
 export const SUBCATEGORIAS_A_CARRO = Object.freeze(['transp-gasolina', 'transp-parqueadero', 'transp-peajes']);
 /** Subcategorías que se unen a otra. */
 export const SUBCATEGORIAS_UNIDAS = Object.freeze({ 'hogar-arreglos': 'hogar-herramientas' });
@@ -1086,7 +1104,7 @@ export const SUBCATEGORIAS_UNIDAS = Object.freeze({ 'hogar-arreglos': 'hogar-her
  * @returns {string} sufijo de `--fk-cat-*`.
  */
 export function tonoDeCategoria(categoria) {
-  return TONO_CATEGORIA[categoria] ?? 'servicios';
+  return TONO_CATEGORIA[categoria] ?? 'otros';
 }
 
 /**
@@ -1289,7 +1307,7 @@ export const CATEGORIA_AGENDA_ICONO = {
   'Celular':            'c-telefono',
   'Streaming':          'c-streaming',
   'Suscripciones':      'c-campana',
-  'Educación':          'c-libro',
+  'Educación':          'p-educacion',
   'Seguros':            'c-escudo',
   'Medicina prepagada': 'c-salud',
   'Seguridad social':   'c-paraguas',
@@ -1301,11 +1319,11 @@ export const CATEGORIA_AGENDA_ICONO = {
   'Parqueadero':        'c-carro',
   'Ayuda a la familia': 'c-familia',
   'Donaciones':         'c-regalo',
-  'Otros':              'c-otros',
+  'Otros':              'p-otros',
   // Retiradas (GF.1): solo para los fijos que ya las tenían.
-  'Mercado':            'c-mercado',
+  'Mercado':            'p-mercado',
   'Transporte':         'c-bus',
-  'Mascotas':           'c-mascotas',
+  'Mascotas':           'p-mascotas',
   'Internet':           'c-internet',
   'Telefonía':          'c-telefono',
   'Otro':               'c-otros',

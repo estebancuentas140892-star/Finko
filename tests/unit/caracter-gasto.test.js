@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import {
-  CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, CATEGORIA_ICONO,
+  CARRO_O_MOTO, CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, CATEGORIA_ICONO,
   CARACTERES_GASTO, CARACTER_CATEGORIA_GASTO, SUBCATEGORIAS_GASTO,
 } from '../../modules/core/constants.js';
 import { caracterDeGasto, gastosHormiga, conceptoDeGasto, resumenHormigaMes, preguntaHormiga, etiquetaConcepto, aprendidosDe, conRespuesta, hormigaDelGasto } from '../../modules/infra/hormiga.js';
@@ -15,10 +15,10 @@ import { normalizarGasto, subcategoriaValida, preguntaNecesidadODeseo } from '..
 import { textosFilaGasto, renderFormGasto, nombreSubcategoriaGasto } from '../../modules/dominio/gastos/view.js';
 
 describe('catálogo (ADR 147 D2 y D3)', () => {
-  it('Antojos (antes Mecato) se ofrece después de Café, con la torta como ícono (GAS.10b, ADR 185 D3)', () => {
+  it('Antojos (antes Mecato) se ofrece después de Café, con su dibujo (GAS.10b, ADR 185 D3 y 319)', () => {
     expect(CATEGORIAS_GASTO_USUARIO).toContain('Antojos');
     expect(CATEGORIAS_GASTO.indexOf('Antojos')).toBe(CATEGORIAS_GASTO.indexOf('Café') + 1);
-    expect(CATEGORIA_ICONO.Antojos).toBe('c-torta');
+    expect(CATEGORIA_ICONO.Antojos).toBe('p-antojos');
     expect(CATEGORIAS_GASTO_USUARIO).not.toContain('Mecato');
   });
 
@@ -35,8 +35,10 @@ describe('catálogo (ADR 147 D2 y D3)', () => {
     const ids = SUBCATEGORIAS_GASTO.map(s => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const s of SUBCATEGORIAS_GASTO) {
-      expect(s.categorias, s.id).toHaveLength(1);
-      expect(CATEGORIAS_GASTO_USUARIO, s.id).toContain(s.categorias[0]);
+      // Solo las del vehículo son de varias: Moto, Carro y la de antes (ADR 319 D4).
+      const ofrecidas = s.categorias.filter(c => c !== CARRO_O_MOTO);
+      expect(ofrecidas.length === 1 || ofrecidas.join() === 'Moto,Carro', s.id).toBe(true);
+      for (const c of ofrecidas) expect(CATEGORIAS_GASTO_USUARIO, s.id).toContain(c);
       if ('caracter' in s) expect(CARACTERES_GASTO, s.id).toContain(s.caracter);
     }
   });

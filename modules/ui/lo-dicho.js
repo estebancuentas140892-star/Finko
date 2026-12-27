@@ -6,6 +6,7 @@
 
 import { S } from '../core/state.js';
 import { hoy } from '../infra/utils.js';
+import { vehiculoQueUsa } from '../infra/vehiculo.js';
 import { entender } from '../dominio/documentos/entender.js';
 import { tarjetasConCupo } from '../dominio/documentos/index.js';
 import * as datos from './anotar-datos.js';
@@ -19,6 +20,7 @@ export function leerFrase(texto, como = {}) {
     texto, ...como, hoy: hoy(), cuentas, tarjetas: tarjetasConCupo(), fijos: fijosPagables(hoy()), deudas: destinosAbono(S.compromisos), personales: S.personales ?? [],
     cuentaDeSiempre: categoria => datos.cuentaDeSiempre(cuentas, S.gastos, categoria),
     categoriaDeSiempre: nombre => datos.categoriaDeSiempre(S.gastos, nombre),
+    vehiculo: vehiculoQueUsa(S.gastos),
     categoriaDelLugar: lugar => datos.categoriaDeSiempre(S.gastos, lugar),
   });
 }

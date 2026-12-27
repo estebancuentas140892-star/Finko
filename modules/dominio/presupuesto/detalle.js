@@ -17,7 +17,7 @@ import { S } from '../../core/state.js';
 import { f, esc as _esc } from '../../infra/utils.js';
 import { tejaCategoria } from '../../infra/icons.js';
 import { iconoDeCategoriaGasto } from '../../core/constants.js';
-import { calcularProgreso, alertasLimites, generarMensajesLimites, progresoHormiga } from './logic.js';
+import { calcularProgreso, cubreLaCategoria, alertasLimites, generarMensajesLimites, progresoHormiga } from './logic.js';
 import { estadoDeLimite, htmlAprendidosHormiga, htmlSubcategoriasLimite } from './view.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
@@ -80,7 +80,7 @@ export function htmlDetalleLimite(presupuesto, { anio, mes }) {
     .find(m => m.id === `categoria-${presupuesto.categoria}`)?.mensaje ?? '';
 
   const prefijo = `${anio}-${String(mes).padStart(2, '0')}`;
-  const cuantos = gastos.filter(g => g.fecha?.startsWith(prefijo) && g.categoria === presupuesto.categoria).length;
+  const cuantos = gastos.filter(g => g.fecha?.startsWith(prefijo) && cubreLaCategoria(presupuesto, g.categoria)).length;
   const titulo = cuantos === 1 ? `El único gasto de ${cat} en ${nombreMes}`
     : cuantos === 0 ? `Los gastos de ${cat} en ${nombreMes}`
       : `Los ${cuantos} gastos de ${cat} en ${nombreMes}`;

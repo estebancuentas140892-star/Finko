@@ -193,31 +193,31 @@
   --fk-seccion-coral:      #fb7d5f;
   --fk-seccion-coral-capa: rgba(251, 125, 95, 0.15);
 
-  /* Un tono por categoría (ADR 182 D1): solo en su teja y en la barra del
-     resumen. En oscuro el tono claro; el claro lo oscurece en themes.css.
-     `-barra` es el mismo en los dos temas: va sobre el bosque. */
-  --fk-cat-mercado:         #6cc77f;
-  --fk-cat-restaurantes:    #a888f0;
-  --fk-cat-transporte:      #6aa3f5;
-  --fk-cat-ropa:            #d08ad6;
-  --fk-cat-cafe:            #d9a06c;
-  --fk-cat-salud:           #3fcdbb;
-  --fk-cat-hogar:           #b5c25a;
-  --fk-cat-entretenimiento: #4cc0e0;
+  /* Un tono por categoría, dentro de su familia (ADR 319 D2): el metal de su
+     dibujo y su barra. En oscuro el tono claro; el claro lo oscurece en
+     themes.css. */
+  --fk-cat-mercado:         #fea975;
+  --fk-cat-restaurantes:    #e4916d;
+  --fk-cat-cafe:            #a27c65;
+  --fk-cat-antojos:         #fabe9f;
+  --fk-cat-bus:             #7bd1fd;
+  --fk-cat-carro:           #6b9efe;
+  --fk-cat-moto:            #5c84ad;
+  --fk-cat-hogar:           #bd688f;
+  --fk-cat-familia:         #fd93c7;
+  --fk-cat-mascotas:        #c79bbc;
+  --fk-cat-salud:           #5ab8b2;
+  --fk-cat-cuidado:         #6ed8ad;
+  --fk-cat-educacion:       #7e77fa;
+  --fk-cat-entretenimiento: #be9afd;
+  --fk-cat-ropa:            #c474d6;
+  --fk-cat-tecnologia:      #c1c1fe;
   --fk-cat-servicios:       #9aa6bd;
-  --fk-cat-educacion:       #8f9cf5;
-  --fk-cat-cuidado:         #f28bb0;
-  --fk-cat-mercado-barra:         #6cc77f;
-  --fk-cat-restaurantes-barra:    #a888f0;
-  --fk-cat-transporte-barra:      #6aa3f5;
-  --fk-cat-ropa-barra:            #d08ad6;
-  --fk-cat-cafe-barra:            #d9a06c;
-  --fk-cat-salud-barra:           #3fcdbb;
-  --fk-cat-hogar-barra:           #b5c25a;
-  --fk-cat-entretenimiento-barra: #4cc0e0;
-  --fk-cat-servicios-barra:       #9aa6bd;
-  --fk-cat-educacion-barra:       #8f9cf5;
-  --fk-cat-cuidado-barra:         #f28bb0;
+  --fk-cat-otros:           #999d99;
+  /* Cuánto blanco y cuánto negro lleva el metal de esos dibujos. */
+  --fk-metal-luz:    26%;
+  --fk-metal-franja: 14%;
+  --fk-metal-sombra: 16%;
 
   /* Relieve de la identidad (ADR 127 D3 y D4): el filo de luz de lo que
      tiene color propio (primario, "Registrar"), el hundido al presionar y
@@ -415,7 +415,8 @@
   --fk-barra-sombra: rgba(15, 48, 41, 0.12);
   --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
-  --fk-barra-luz: rgba(224, 184, 80, 0.1);
+  --fk-barra-luz: rgba(243, 192, 60, 0.24);        /* la que cae de la marca */
+  --fk-barra-luz-icono: rgba(243, 192, 60, 0.12);  /* y la que rodea el ícono */
   --fk-barra-moneda-1: #ffe08a;    /* Registrar, una moneda */
   --fk-barra-moneda-2: #f3c03c;
   --fk-barra-moneda-3: #d79f1c;

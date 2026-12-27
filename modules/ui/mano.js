@@ -27,6 +27,7 @@ import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { hijosDeCategoria } from '../infra/taxonomia.js';
 import { esc, f, hoy } from '../infra/utils.js';
+import { elVehiculo, primeroLosVehiculos } from '../infra/vehiculo.js';
 import { cuentaDeLaDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { cuentaDelFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { cuandoSePaga, fechaLarga } from '../dominio/compromisos/fijos-textos.js';
@@ -160,9 +161,10 @@ function _porElElegido(m) {
 function _porElNombre(m) {
   if (m.tipo === 'cuenta' && !m.bancoDicho) m.banco = datos.bancoDelNombre(m.nombre) ?? m.banco ?? null;
   if (m.tipo === 'gasto' && !m.categoriaDicha) {
-    m.categoria = m.nombre.trim()
+    const dicha = m.nombre.trim()
       ? sabe.categoriaDeSiempre(S.gastos ?? [], m.nombre) ?? sabe.categoriaDeSiempre(S.gastos ?? [], nombreDelServicio(m.nombre)) ?? entender({ texto: `${m.nombre} 1000`, tipo: 'gasto', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null
       : null;
+    m.categoria = elVehiculo(dicha, S.gastos);
   }
   if (m.tipo === 'fijos' && !m.categoriaDicha) {
     m.categoria = m.nombre.trim() ? entender({ texto: `${m.nombre} 1000`, tipo: 'fijos', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null : null;
@@ -371,7 +373,7 @@ const _aLaVista = (todas) => {
 
 /** Las que más se usan y, si es otra, la elegida primero. */
 function _categorias(d) {
-  const todas = sabe.categoriasParaElegir(S).map(c => ({ nombre: c.nombre, html: iconoCategoria(c.icono) }));
+  const todas = primeroLosVehiculos(sabe.categoriasParaElegir(S), _m.categoria).map(c => ({ nombre: c.nombre, html: iconoCategoria(c.icono) }));
   const primeras = todas.slice(0, CATEGORIAS_A_LA_VISTA);
   if (!_m.categoria || primeras.some(c => c.nombre === _m.categoria)) return primeras;
   return [{ nombre: _m.categoria, html: iconoCategoria(iconoDeCategoriaGasto(_m.categoria, d.personalizadas ?? S.categoriasPersonalizadas ?? [])) }, ...primeras.slice(0, -1)];

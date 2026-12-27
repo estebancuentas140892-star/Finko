@@ -14,7 +14,7 @@
  */
 
 import { resolverMarca } from '../../infra/marcas.js';
-import { CUOTAS_COMPRA, CARACTER_CATEGORIA_GASTO, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
+import { CARRO_O_MOTO, CUOTAS_COMPRA, CARACTER_CATEGORIA_GASTO, SUBCATEGORIAS_GASTO, VEHICULOS } from '../../core/constants.js';
 
 /** Lo más largo que se lee: una frase o dos, no un dictado entero. */
 export const MAX_DICTADO = 500;
@@ -307,7 +307,9 @@ const _CATEGORIA_POR_PALABRA = [
   [/\b(?:cafe|tinto|cafeteria|capuchino)\b/, 'Café', 'Café'],
   [/\b(?:helados?|dulces?|mecato|paquetes?|galletas?|chocolatinas?|empanadas?|antojos?|onces|postres?|gaseosas?|cigarrillos?|cigarros?|vape|vapeador|pola|polas)\b/, 'Antojos', 'Antojo'],
   [/\b(?:taxis?|uber|didi|indrive|cabify|picap|bus|buses|buseta|metro|metrocable|transmilenio|pasajes?|mototaxi|colectivo)\b/, 'Bus, taxi y apps', 'Transporte'],
-  [/\b(?:gasolina|tanquear|tanquee|parqueadero|peajes?|taller|lavada del carro|aceite del carro|soat|tecnomecanica|llantas?)\b/, 'Carro o moto', 'Carro o moto'],
+  [/\b(?:cascos?|impermeable de (?:la )?moto|(?:la|mi|una|de|para) moto)\b/, 'Moto', 'Moto'],
+  [/\b(?:peajes?|(?:el|mi|un|del|de|para) carro)\b/, 'Carro', 'Carro'],
+  [/\b(?:gasolina|tanquear|tanquee|parqueadero|taller|soat|tecnomecanica|llantas?)\b/, CARRO_O_MOTO, 'Carro o moto'],
   [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas|medico|cita medica|consulta|odontologo|dentista|examenes|laboratorio|eps|optica|gafas|terapias?|fisioterapia|psicolog[oa])\b/, 'Salud', 'Salud'],
   [/\b(?:colegio|universidad|matricula|pension del colegio|curso|clases?|libros?|cuadernos|utiles|uniformes?|salida pedagogica|excursion del colegio)\b/, 'Educación', 'Educación'],
   [/\b(?:cine|pelicula|concierto|teatro|fiesta|rumba|discoteca|bar|cervezas?|tragos|entradas?|boletas?|partido|paseo|juegos?|netflix|spotify)\b/, 'Entretenimiento', 'Salida'],
@@ -319,6 +321,12 @@ const _CATEGORIA_POR_PALABRA = [
   [/\b(?:panales|panitos|leche de formula|teteros?|mesada|regalos?|le mande a mi \S+|ayuda a mi \S+)\b/, 'Familia', 'Familia'],
   [/\b(?:recargas?|recargue|paquete de datos|minutos|celular nuevo|cargador|audifonos|forro|vidrio templado|pantalla del celular|computador|portatil|tablet|impresora|tinta|app store|play store)\b/, 'Tecnología', 'Tecnología'],
 ];
+
+/** "Gasolina de la moto": de cuál fue, si la frase nombra una sola (ADR 319 D3). */
+function _cualVehiculo(frase) {
+  const dichos = VEHICULOS.filter(v => new RegExp(`\\b${v.toLowerCase()}\\b`).test(frase));
+  return dichos.length === 1 ? dichos[0] : CARRO_O_MOTO;
+}
 
 /** Lo que no es el nombre del lugar: dónde termina "en el supermercado ...". */
 const _FIN_DEL_LUGAR = new Set([
@@ -379,6 +387,7 @@ function _categoria(frase, lugar, categoriaDelLugar) {
     const m = rx.exec(frase);
     if (m && (!mejor || m.index < mejor.index)) mejor = { index: m.index, categoria, nombre };
   }
+  if (mejor?.categoria === CARRO_O_MOTO) return { categoria: _cualVehiculo(frase), nombre: mejor.nombre };
   return mejor ? { categoria: mejor.categoria, nombre: mejor.nombre } : { categoria: null, nombre: null };
 }
 
@@ -480,6 +489,14 @@ export function propuestaDelDictado(interp, hoy = '') {
 
 // ── EN QUÉ FUE Y NECESIDAD O DESEO (ADR 248 D3) ────────────────
 
+const _DEL_VEHICULO = Object.freeze([
+  [/\b(?:gasolina|tanquear|tanquee|acpm)\b/, 'transp-gasolina'],
+  [/\b(?:parqueaderos?)\b/, 'transp-parqueadero'],
+  [/\b(?:lavada|lavado|lavadero)\b/, 'carro-lavado'],
+  [/\b(?:taller|aceite|llantas?|repuestos?|mecanico)\b/, 'carro-taller'],
+  [/\b(?:soat|tecnomecanica|revision tecnico)\b/, 'carro-soat'],
+]);
+
 /** "¿Qué fue?" por lo dicho, dentro de cada categoría: el primero que aparezca. */
 const _SUB_POR_PALABRA = Object.freeze({
   'Antojos': [
@@ -512,14 +529,9 @@ const _SUB_POR_PALABRA = Object.freeze({
     [/\b(?:uber|didi|indrive|cabify|picap)\b/, 'transp-app'],
     [/\b(?:bus|buses|buseta|metro|metrocable|transmilenio|pasajes?|colectivo|mio|sitp)\b/, 'transp-bus'],
   ],
-  'Carro o moto': [
-    [/\b(?:gasolina|tanquear|tanquee|acpm)\b/, 'transp-gasolina'],
-    [/\b(?:parqueaderos?)\b/, 'transp-parqueadero'],
-    [/\b(?:peajes?)\b/, 'transp-peajes'],
-    [/\b(?:lavada|lavado|lavadero)\b/, 'carro-lavado'],
-    [/\b(?:taller|aceite|llantas?|repuestos?|mecanico)\b/, 'carro-taller'],
-    [/\b(?:soat|tecnomecanica|revision tecnico)\b/, 'carro-soat'],
-  ],
+  'Moto': [[/\b(?:cascos?|impermeables?|guantes)\b/, 'moto-equipo'], ..._DEL_VEHICULO],
+  'Carro': [[/\b(?:peajes?)\b/, 'transp-peajes'], ..._DEL_VEHICULO],
+  [CARRO_O_MOTO]: _DEL_VEHICULO,
   'Salud': [
     [/\b(?:odontolog\w*|dentista)\b/, 'salud-odontologia'],
     [/\b(?:optica|gafas|lentes)\b/, 'salud-optica'],

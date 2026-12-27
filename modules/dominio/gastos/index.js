@@ -40,7 +40,7 @@ import {
 // ADR 060: lectura cross-domain de solo lectura, desde index.js (no desde
 // logic.js, que cerraría un ciclo: presupuesto/logic.js ya importa
 // gastosMes de gastos/logic.js).
-import { calcularProgreso, sugerenciaDeLimiteAlRegistrar } from '../presupuesto/logic.js';
+import { calcularProgreso, cubreLaCategoria, sugerenciaDeLimiteAlRegistrar } from '../presupuesto/logic.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { htmlDetalleGasto, htmlExtrasDetalleGasto } from './detalle.js';
 import { conceptoDeGasto } from '../../infra/hormiga.js';
@@ -563,12 +563,12 @@ async function _guardarGasto() {
   let detalle = null;
   if (!idEdit) {
     const [anio, mes] = fechaGasto.split('-').map(Number);
-    const presupuesto = S.presupuestos.find(p => p.activo !== false && p.categoria === categoriaGasto) ?? null;
+    const presupuesto = S.presupuestos.find(p => p.activo !== false && cubreLaCategoria(p, categoriaGasto)) ?? null;
     const progreso     = presupuesto ? calcularProgreso(presupuesto, S.gastos, anio, mes) : null;
     const cuenta        = cuentaIdConsecuencia ? S.cuentas.find(c => c.id === cuentaIdConsecuencia) : null;
     detalle = consecuenciaDeGasto({
       progreso,
-      categoria:    categoriaGasto,
+      categoria:    presupuesto?.categoria ?? categoriaGasto,
       saldoCuenta:  cuenta ? cuenta.saldo : null,
       nombreCuenta: cuenta ? cuenta.nombre : null,
       ocultarSaldo: montosOcultos(),

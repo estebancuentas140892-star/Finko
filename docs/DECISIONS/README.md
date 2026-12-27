@@ -31,7 +31,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 020 | [El fondo de emergencia es un marcador de liquidez, no una caja con cuenta](020-fondo-marcador-de-liquidez.md) | Vigente |
 | 021 | [Recordatorios de aporte: un evento de "día de ingreso" que lleva al asistente](021-recordatorio-dia-de-ingreso.md) | Vigente |
 | 022 | [Vitrina de logros: card en Ajustes, no sección propia](022-vitrina-de-logros-en-ajustes.md) | Superada |
-| 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente (en el teléfono, los apartados llevan su sello en Inicio: 309) |
+| 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente (en el teléfono, los apartados llevan su sello en Inicio: 309; las categorías, dibujos llenos: 319) |
 | 024 | [Reorganización de la navegación móvil: botón "Registrar" central y hub "Ahorros"](024-reorganizacion-navegacion-movil.md) | Superada |
 | 025 | [Logotipos oficiales de marca y tejas unificadas](025-logotipos-de-marca-y-tejas.md) | Vigente (en el teléfono, el 311 cambia D5) |
 | 026 | [Biblioteca oficial de recursos gráficos (assets/svg/ como fuente de verdad)](026-biblioteca-de-recursos-graficos.md) | Vigente |
@@ -192,7 +192,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 182 | [Gastos en el teléfono: cada cosa con su forma y su color](182-gastos-cada-cosa-con-su-forma-y-su-color.md) | Vigente |
 | 183 | [Gastos que cuadran: navegación, resúmenes, vencimientos, tarjetas y límites](183-gastos-que-cuadran.md) | Vigente |
 | 184 | [Inicio en el teléfono: dos fichas en la banda y "Atención hoy" en filas](184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) | Vigente (D1 sustituido por el 304) |
-| 185 | [Gastos en el teléfono: cada lugar con una sola función](185-gastos-movil-cada-lugar-con-una-funcion.md) | Vigente |
+| 185 | [Gastos en el teléfono: cada lugar con una sola función](185-gastos-movil-cada-lugar-con-una-funcion.md) | Vigente (Moto y Carro, separadas: 319) |
 | 186 | [Movimientos encuentra, hormiga es lo que se repite y lo importante cabe en cualquier teléfono](186-movimientos-encuentra-y-hormiga-por-frecuencia.md) | Vigente |
 | 187 | [Cada pestaña con su cifra y cada vencimiento con su pago](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) | Vigente |
 | 188 | [Gastos: la especificación integral](188-gastos-especificacion-integral.md) | Vigente |
@@ -275,7 +275,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
 | 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
 | 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
-| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar; el acomodo, la semana y las frases, en el 310; en dos cuadros, 317) |
+| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar; el acomodo, la semana y las frases, en el 310; el color por categoría, en el 319; en dos cuadros, 317) |
 | 277 | [Fijos: cuánto falta este mes, y pagar contándolo](277-fijos-se-pagan-contandolo.md) | Vigente (en el teléfono sustituye el resumen, las filas y la ficha de Fijos del 182 y el 183; amplía el 275) |
 | 278 | [Una factura con varios servicios se reparte o se guarda como un solo pago](278-una-factura-con-varios-servicios.md) | Vigente (amplía el 275 y el 277) |
 | 279 | [Un gasto pasa a Fijos, o un fijo a Día a día, sin mover el dinero](279-fijo-o-del-dia-a-dia.md) | Vigente (amplía el 276 y el 277) |
@@ -299,7 +299,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 298 | [En el teléfono, el + solo registra: lo que ya existe se paga en su sección](298-el-mas-solo-registra.md) | Vigente (supera el 293 D2 y D4 y el 288 D4, salvo el fondo; extiende el 289 D4) |
 | 299 | [Finko guarda el total de cada fin de mes](299-el-total-de-cada-fin-de-mes.md) | Vigente (adelanta los datos del 230 D11, sin bump de schema) |
 | 300 | [El contexto se carga solo, y el avance a medias también se guarda](300-el-contexto-se-carga-solo.md) | Vigente |
-| 301 | [El estilo nuevo en el teléfono: una letra, tarjetas blancas e Inicio con el dinero arriba](301-el-estilo-nuevo.md) | Vigente (en el teléfono cambia el aspecto del 127, 272 y 285, y partes del 284, 286 y 287) |
+| 301 | [El estilo nuevo en el teléfono: una letra, tarjetas blancas e Inicio con el dinero arriba](301-el-estilo-nuevo.md) | Vigente (en el teléfono cambia el aspecto del 127, 272 y 285, y partes del 284, 286 y 287; las puntas de los dibujos de categoría, en el 319) |
 | 302 | [Lo que falta cuenta el ingreso que llega antes del pago](302-lo-que-falta-cuenta-lo-que-llega-antes.md) | Vigente (cambia "te faltan" del 230 D15, 270 D3 y D8, 286 y 269; "Puedes gastar" sigue igual) |
 | 303 | [La salud de tu dinero se mide con meses completos](303-la-salud-se-mide-con-meses-completos.md) | Vigente (cambia de dónde salen Liquidez y Control del 038 D1 y el 211 D16; pesos, bandas y aspecto siguen) |
 | 304 | [La parte de arriba de Inicio: verde noche, con todo lo del dinero junto, y los logos con el color de su marca](304-la-portada-de-inicio-verde-noche.md) | Vigente (el 308 cambia D1 y D4; en el teléfono sustituye el desplegable de cuentas del 034, 153, 181, 184 y 201, y cambia partes del 106, 126, 270, 271, 285, 287 y 301) |
@@ -313,3 +313,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 313 | [El diseño completo es el de todos, y el sencillo solo donde hace falta](313-completo-y-sencillo.md) | Vigente (conserva el aspecto del 285 y el 301) |
 | 314 | [Arriba en Inicio: en grande, lo que puedes gastar](314-puedes-gastar-en-grande.md) | Vigente (en el teléfono sustituye el 308 D1 y D2) |
 | 317 | [Día a día en dos cuadros: Historial y En qué se va](317-dia-a-dia-en-dos-cuadros.md) | Vigente (en el teléfono cambia qué abre la ventana en el 276 y el 310, y lleva los cuadros del 309 a una sección) |
+| 318 | [La barra de abajo, con los íconos llenos](318-la-barra-con-los-iconos-llenos.md) | Vigente (en el teléfono cambia el 307 D2 y D3) |
+| 319 | [Los íconos propios de las categorías, y Moto aparte de Carro](319-los-iconos-propios-y-moto-aparte-de-carro.md) | Vigente (cambia el 185 D3, partes del 023, 276 y 301 D2) |

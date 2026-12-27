@@ -235,17 +235,26 @@ body.light-theme {
   --fk-riel-sombra:      0 1px 2px rgba(24, 78, 64, 0.12), 0 2px 8px rgba(24, 78, 64, 0.06);
   --fk-seccion-coral:      #c4402a;
   --fk-seccion-coral-capa: rgba(251, 125, 95, 0.16);
-  --fk-cat-mercado:         #2f8a47;
-  --fk-cat-restaurantes:    #6d45c2;
-  --fk-cat-transporte:      #2f63c4;
-  --fk-cat-ropa:            #94409a;
-  --fk-cat-cafe:            #8a5a2e;
-  --fk-cat-salud:           #13806f;
-  --fk-cat-hogar:           #6b7a12;
-  --fk-cat-entretenimiento: #1f7a99;
+  --fk-cat-mercado:         #ce6404;
+  --fk-cat-restaurantes:    #a55027;
+  --fk-cat-cafe:            #603a23;
+  --fk-cat-antojos:         #c38464;
+  --fk-cat-bus:             #1998cb;
+  --fk-cat-carro:           #1e59cd;
+  --fk-cat-moto:            #16426b;
+  --fk-cat-hogar:           #78204f;
+  --fk-cat-familia:         #d13d91;
+  --fk-cat-mascotas:        #8a5e80;
+  --fk-cat-salud:           #067974;
+  --fk-cat-cuidado:         #029e72;
+  --fk-cat-educacion:       #4527b9;
+  --fk-cat-entretenimiento: #8b46df;
+  --fk-cat-ropa:            #842b98;
+  --fk-cat-tecnologia:      #8784d5;
   --fk-cat-servicios:       #56627a;
-  --fk-cat-educacion:       #4652b8;
-  --fk-cat-cuidado:         #b03a68;
+  --fk-cat-otros:           #5b5f5b;
+  --fk-metal-franja: 12%;
+  --fk-metal-sombra: 30%;
 
   /* ── BOTÓN PRIMARIO ──────────────────────────────────────── */
   --fk-btn-primary-bg:    #184e40;   /* el bosque del isotipo: blanco a 9,5:1 */

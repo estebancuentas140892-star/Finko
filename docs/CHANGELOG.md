@@ -12,6 +12,22 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(categorias): ICO.2, los íconos propios, y Moto aparte de Carro · 2026-12-26
+
+SW v1094, esquema v62. [ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), ficha [categorias](contexto/categorias.md).
+
+- Once categorías estrenan su dibujo, del metal de su color y sin fondo. Las seis que faltan llevan el ícono de siempre, con su color.
+- Cada categoría tiene su tono, igual en su ícono y su barra. Las tarjetas de "En qué se va" quedan neutras.
+- Moto y Carro van aparte, con "Casco y equipo" en Moto y "Peajes" solo en Carro. Por voz, foto o mensaje, Finko escoge la que la persona usa, y si no sabe, pregunta.
+- Lo anotado en "Carro o moto" no se pierde: Inicio pregunta una vez de cuál es, y se puede deshacer.
+
+### style(aspecto): ICO.1, la barra de abajo con los íconos llenos · 2026-12-26
+
+SW v1093. [ADR 318](DECISIONS/318-la-barra-con-los-iconos-llenos.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
+
+- Gastos es un recibo y Ahorro, un frasco: los dibujos del usuario, en versión sencilla hasta que lleguen los finales.
+- Los cuatro van llenos y plateados. El de la ventana abierta queda dorado, con una luz que cae de su marca.
+
 ### feat(gastos): DIA.3, Día a día en dos cuadros · 2026-12-26
 
 SW v1092. [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), ficha [dia-a-dia](contexto/dia-a-dia.md). Solo el teléfono.

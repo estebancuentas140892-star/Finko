@@ -23,6 +23,7 @@ const PREFIJO_ICONOS = {
   simbolos: 'i-',
   utilitarios: 'i-',
   categorias: 'c-',
+  propios: 'p-',
 };
 
 function listarSvgRecursivo(dir, base = dir) {

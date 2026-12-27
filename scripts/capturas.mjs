@@ -219,7 +219,7 @@ function escenario() {
       gasto('g3', 'Mercado de la semana', 186_300, 'Mercado', 1),
       gasto('g4', 'Taxi a la casa', 16_800, 'Bus, taxi y apps', 1, 'c2'),
       gasto('g5', 'Cena con amigos', 118_000, 'Restaurantes', 3),
-      gasto('g6', 'Gasolina', 120_000, 'Carro o moto', 5),
+      gasto('g6', 'Gasolina', 120_000, 'Moto', 5),
       gasto('g7', 'Droguería', 38_700, 'Salud', 6, 'c2'),
       gasto('g8', 'Domicilio', 46_000, 'Restaurantes', 8, 'c2'),
       gasto('g9', 'Chaqueta', 189_900, 'Ropa', 10),

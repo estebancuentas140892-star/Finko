@@ -7,7 +7,7 @@
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { dineroDeInicio } from '../infra/inicio.js';
 import { cuentaHabitual, ordenarCategoriasPorUso, planSiNoAlcanza } from '../dominio/gastos/logic.js';
-import { calcularProgreso } from '../dominio/presupuesto/logic.js';
+import { calcularProgreso, cubreLaCategoria } from '../dominio/presupuesto/logic.js';
 import { ingresoFijoParecido } from '../dominio/tesoreria/logic/ingresos.js';
 import { detalleDelDictado } from '../dominio/documentos/dictado.js';
 import { normal } from '../dominio/documentos/entender.js';
@@ -146,13 +146,13 @@ const _enElMes = (iso, mes) => String(iso ?? '').startsWith(mes);
 /** El límite que toca este gasto: el de su parte o el de su categoría. */
 export function limiteDelGasto(a, { presupuestos = [], gastos = [], hoyISO }) {
   if (!a.categoria || !_enElMes(a.fecha, hoyISO.slice(0, 7))) return null;
-  const de = presupuestos.filter(p => p.categoria === a.categoria);
+  const de = presupuestos.filter(p => cubreLaCategoria(p, a.categoria));
   const p = de.find(x => x.soloParte && a.subcategoriaId && Number(x.subcategorias?.[a.subcategoriaId]) > 0) ?? de.find(x => !x.soloParte);
   if (!p) return null;
   const [anio, mes] = hoyISO.split('-').map(Number);
   const r = calcularProgreso(p, [...gastos, { monto: a.monto, categoria: a.categoria, subcategoriaId: a.subcategoriaId, fecha: a.fecha }], anio, mes);
   if (!(r.asignado > 0)) return null;
-  const nombre = p.soloParte ? SUBCATEGORIAS_GASTO.find(s => s.id === a.subcategoriaId)?.nombre ?? a.categoria : a.categoria;
+  const nombre = p.soloParte ? SUBCATEGORIAS_GASTO.find(s => s.id === a.subcategoriaId)?.nombre ?? a.categoria : p.categoria;
   return { nombre, gastado: r.gastado, limite: r.asignado, pasa: Math.max(0, r.gastado - r.asignado), porcentaje: r.porcentaje };
 }
 

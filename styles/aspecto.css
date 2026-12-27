@@ -16,6 +16,17 @@
    10. Registrar         11. Primer uso   12. Movimiento
    ============================================================ */
 
+/* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
+   El dibujo de una categoría trae su color y llega a los bordes: llena el
+   lugar del ícono, va sin cuadro de fondo y toma las puntas de su lugar. */
+.icon.icono-propio { border-radius: 24%; }
+.icon--sm.icono-propio { --fk-icon-size: 22px; }
+.chip-cat > .icono-propio { --fk-icon-size: 28px; }
+:is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
+  .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja):has(> .icono-propio) { background: none; box-shadow: none; }
+:is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
+  .teja-op__teja) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
+
 @media (max-width: 1023.98px) {
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */
   body:not(.kid) {
@@ -116,8 +127,9 @@
   @container (max-width: calc(18rem + 7.5px)) {
     .mano-tejas > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
-  @container (max-width: calc(18.5rem + 7.5px)) {
+  @container (max-width: calc(14.4rem + 91.5px)) {
     .ano-categorias > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
+    .ano-categorias .icon { --fk-icon-size: 34px; }
   }
   @container (max-width: calc(19rem + 7.5px)) {
     .dia-ritmo > *, .ano-queda > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
@@ -141,7 +153,7 @@
   @container (min-width: calc(27rem + 16px)) {
     .mano-tejas > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
-  @container (min-width: calc(27.75rem + 16px)) {
+  @container (min-width: calc(21.6rem + 142px)) {
     .ano-categorias > * { --figura: var(--fk-redonda); --fk-forma-icono: 24%; grid-column: auto; }
   }
 
@@ -179,14 +191,14 @@
      esquinas suaves. Uno solo va redondo hacia la tarjeta. La lista va primero,
      dentro de `:is(… > *)`: así solo se cuentan sus hijos y no toda la página. */
   .parte-icono, .lim-teja, .fijo-dia, .mano-camino__icono, .ini-icono, .dia-otra__icono, .rep-servicio { border-radius: var(--fk-forma-icono); }
-  :is(.alternan, .juntas, .res-lista) > * { --fk-forma-icono: var(--icono-lista); }
-  :is(.alternan, .juntas, .res-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
-  :is(.alternan > *, .juntas > *, .res-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
+  :is(.alternan, .juntas, .res-lista, .iconos-lista) > * { --fk-forma-icono: var(--icono-lista); }
+  :is(.alternan, .juntas, .res-lista, .iconos-lista, .juntas-en-dos) > * { --icono-lista: 24%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(2) { --icono-lista: 13% 35% 35% 35%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-last-child(2) { --icono-lista: 35% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(1) { --icono-lista: 35% 13% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-last-child(1) { --icono-lista: var(--fk-forma-espejo); }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(2):nth-last-child(2) { --icono-lista: 13% 35% 35% 13%; }
+  :is(.alternan > *, .juntas > *, .res-lista > *, .iconos-lista > *, .juntas-en-dos > *):nth-child(1):nth-last-child(1) { --icono-lista: 35% 13% 13% 35%; }
   /* En dos columnas, cada esquina del grupo lleva tres curvas y su punta hacia
      el centro; los de en medio, las cuatro suaves. En un solo renglón van
      redondos por fuera, y el que cierra solo, redondo abajo. */
@@ -200,6 +212,14 @@
   .juntas-en-dos > :first-child:nth-last-child(2),
   .juntas-en-dos > :first-child:last-child { --icono-en-dos: 35% 13% 13% 35%; }
   .juntas-en-dos > :nth-child(2):last-child { --icono-en-dos: 13% 35% 35% 13%; }
+  .ano-categoria > .icono-propio { border-radius: var(--fk-forma-icono); }
+  .iconos-lista > * .cat-teja, .mov-fila .list-item__icon > :is(.cat-teja, .bank-avatar) { border-radius: var(--fk-forma-icono); }
+  /* Movimientos es una sola lista con los días entre las filas: cada día
+     empieza y termina su figura. */
+  .mov-fila { --fk-forma-icono: 24%; }
+  .mov-fila:is(:last-child, :has(+ :is(.movimientos-dia, .movimientos-mes))) { --fk-forma-icono: var(--fk-forma-espejo); }
+  .movimientos-dia + .mov-fila { --fk-forma-icono: 35% 13% 35% 13%; }
+  .movimientos-dia + .mov-fila:is(:last-child, :has(+ :is(.movimientos-dia, .movimientos-mes))) { --fk-forma-icono: 35% 13% 13% 35%; }
   .alternan-sueltos > :nth-child(even) { --fk-forma-icono: var(--fk-forma-espejo); }
 
   /* El cuadro de un logo toma la forma de su lugar; solo, sin lista, lleva las
@@ -342,11 +362,11 @@
     color: var(--fk-pz-tinta);
   }
 
-  /* ── 4. LA BARRA DE ABAJO (ADR 307) ────────────────────────────
+  /* ── 4. LA BARRA DE ABAJO (ADR 307 y 318) ──────────────────────
      Es parte del teléfono: de borde a borde, con una curva en sus dos puntas
      de arriba, y el verde llega hasta el final de la pantalla, debajo de la
-     franja de gestos. Igual en los dos temas. Los íconos son de metal: plateados, y dorado el de la
-     ventana abierta. Registrar es una moneda. */
+     franja de gestos. Igual en los dos temas. Los íconos son figuras llenas de metal: plateadas, y dorada
+     con luz la de la ventana abierta. Registrar es una moneda. */
   body:not(.kid) .sidebar {
     --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
@@ -378,14 +398,14 @@
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.7; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata") var(--fk-barra-tinta); stroke: none; }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-aqui); }
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { stroke: url("#barra-oro") var(--fk-barra-aqui); }
-  /* La marca del borde y la luz que cae de ella, apenas visible. Son una
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro") var(--fk-barra-aqui); }
+  /* La marca del borde y la luz que cae de ella sobre el ícono. Son una
      sola pieza y se deslizan juntas. */
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before,
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after {
@@ -399,7 +419,7 @@
     transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.4, 1);
     pointer-events: none;
   }
-  body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before { height: 80px; background: radial-gradient(36px 74px at 50% 0, var(--fk-barra-luz), transparent); }
+  body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before { height: 80px; background: radial-gradient(min(38px, 10vw) 66px at 50% 0, var(--fk-barra-luz), transparent), radial-gradient(28px 28px at 50% 34px, var(--fk-barra-luz-icono), transparent); }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after { height: 5px; background: var(--fk-barra-aqui); clip-path: inset(0 calc(50% - 19px) round 0 0 5px 5px); }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> :is(.active, .nav-item--bloque-activo))::before,
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> :is(.active, .nav-item--bloque-activo))::after { opacity: 1; }

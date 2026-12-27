@@ -10,6 +10,7 @@
 
 import { nombreMes } from '../infra/mes-bloque.js';
 import { esDelDiaADia, repartoPorCategoria } from '../dominio/gastos/logic.js';
+import { iconoCategoria } from '../infra/icons.js';
 import { iconoDeCategoriaGasto, tonoDeCategoria, GRUPOS_CATEGORIA_AGENDA } from '../core/constants.js';
 import { presupuestosActivos, calcularProgreso } from '../dominio/presupuesto/logic.js';
 
@@ -196,13 +197,13 @@ function _filaParte(p, max, { oculto, m, dominio, rango }) {
         <li>
           <button type="button" class="resumen__parte" data-action="resumen-ver" data-dominio="${dominio}"
                   ${p.categoria ? `data-categoria="${_esc(p.categoria)}" ` : ''}data-desde="${rango.desde}" data-hasta="${rango.hasta}">
-            <svg class="icon resumen__glifo" aria-hidden="true" style="--glifo: var(--fk-cat-${p.tono}-barra)"><use href="#${p.icono}"/></svg>
+            <span class="resumen__glifo" style="--glifo: var(--fk-cat-${p.tono})">${iconoCategoria(p.icono)}</span>
             <span class="resumen__linea">
               <span class="resumen__nombre">${_esc(p.nombre)}</span>
               <span class="resumen__pct">${oculto ? '' : `${p.pct} %`}</span>
               <span class="resumen__monto">${m(p.total)}</span>
             </span>${oculto ? '' : `
-            <span class="resumen__barrita" aria-hidden="true"><span style="width: ${ancho}%; --glifo: var(--fk-cat-${p.tono}-barra)"></span></span>`}
+            <span class="resumen__barrita" aria-hidden="true"><span style="width: ${ancho}%; --glifo: var(--fk-cat-${p.tono})"></span></span>`}
           </button>
         </li>`;
 }
@@ -217,7 +218,7 @@ function _filaOtras(cola, { oculto, m }) {
   return `
         <li>
           <button type="button" class="resumen__parte resumen__parte--otras" data-action="resumen-otras" aria-expanded="false">
-            <span class="resumen__puntos" aria-hidden="true">${cola.slice(0, 3).map(p => `<span style="--glifo: var(--fk-cat-${p.tono}-barra)"></span>`).join('')}</span>
+            <span class="resumen__puntos" aria-hidden="true">${cola.slice(0, 3).map(p => `<span style="--glifo: var(--fk-cat-${p.tono})"></span>`).join('')}</span>
             <span class="resumen__linea">
               <span class="resumen__nombre">Otras ${cola.length} categorías</span>
               <span class="resumen__pct">${oculto ? '' : `${pct} %`}</span>
@@ -243,7 +244,7 @@ function _listaPartes(partes, mes, { oculto, m, dominio, rango, todas }) {
 /** La barra partida por categoría, en sus tonos. Sin ojo puesto. */
 function _reparto(partes, clase = 'resumen__reparto') {
   return `
-      <div class="${clase}" aria-hidden="true">${partes.map(p => `<span style="flex-grow: ${p.total}; --glifo: var(--fk-cat-${p.tono}-barra)"></span>`).join('')}</div>`;
+      <div class="${clase}" aria-hidden="true">${partes.map(p => `<span style="flex-grow: ${p.total}; --glifo: var(--fk-cat-${p.tono})"></span>`).join('')}</div>`;
 }
 
 /**
@@ -314,7 +315,7 @@ export function htmlCuerpoLimites(state, anio, mes, { oculto, m, esActual, hoyDa
         <li>
           <button type="button" class="resumen__parte resumen__parte--limite" data-action="resumen-ver" data-dominio="gastos"
                   data-categoria="${_esc(cat)}" data-desde="${rango.desde}" data-hasta="${rango.hasta}" data-estado="${estado}">
-            <svg class="icon resumen__glifo" aria-hidden="true" style="--glifo: var(--fk-cat-${tono}-barra)"><use href="#${iconoDeCategoriaGasto(cat, state.categoriasPersonalizadas ?? [])}"/></svg>
+            <span class="resumen__glifo" style="--glifo: var(--fk-cat-${tono})">${iconoCategoria(iconoDeCategoriaGasto(cat, state.categoriasPersonalizadas ?? []))}</span>
             <span class="resumen__linea">
               <span class="resumen__nombre">${_esc(cat)}</span>
               <span class="resumen__uso">${m(pr.gastado)} de ${m(pr.asignado)}</span>

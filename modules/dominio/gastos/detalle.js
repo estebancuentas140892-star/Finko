@@ -18,7 +18,7 @@ import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
-import { calcularProgreso, presupuestosActivos } from '../presupuesto/logic.js';
+import { calcularProgreso, cubreLaCategoria, presupuestosActivos } from '../presupuesto/logic.js';
 import { iconoPorOrigen, deltasPorEdicionDeGasto, horaDicha } from './logic.js';
 import { mismaOperacion } from '../../infra/deshacer.js';
 import { caracterDeGasto, aprendidosDe } from '../../infra/hormiga.js';
@@ -118,15 +118,14 @@ export function htmlExtrasDetalleGasto(gasto) {
   const oculto = montosOcultos();
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const catKey = gasto.categoria ?? 'Otros';
-  const cat = _esc(catKey);
   const anio = Number(String(gasto.fecha).slice(0, 4));
   const mesNum = Number(String(gasto.fecha).slice(5, 7));
   const mes = _MESES[mesNum - 1] ?? '';
-  const tope = presupuestosActivos(S.presupuestos).find(p => p.categoria === catKey);
+  const tope = presupuestosActivos(S.presupuestos).find(p => cubreLaCategoria(p, catKey));
   const limite = tope
     ? (() => {
         const { gastado, asignado } = calcularProgreso(tope, S.gastos ?? [], anio, mesNum);
-        return `<p class="detalle-gasto__limite">${cat} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.</p>`;
+        return `<p class="detalle-gasto__limite">${_esc(tope.categoria)} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.</p>`;
       })()
     : '';
   return limite + htmlDocumentoDelGasto(gasto);
@@ -201,12 +200,12 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
   const prefijo = String(gasto.fecha).slice(0, 7);
   const ultimo = new Date(anio, mesNum, 0).getDate();
 
-  const tope = presupuestosActivos(S.presupuestos).find(p => p.categoria === catKey);
+  const tope = presupuestosActivos(S.presupuestos).find(p => cubreLaCategoria(p, catKey));
   const limite = tope
     ? (() => {
         const { gastado, asignado } = calcularProgreso(tope, S.gastos ?? [], anio, mesNum);
         return `
-      <p class="detalle-gasto__limite">${cat} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.
+      <p class="detalle-gasto__limite">${_esc(tope.categoria)} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.
         <a class="link" href="#presupuesto" data-action="ir-a-seccion" data-target="presupuesto">Ver límite</a></p>`;
       })()
     : '';

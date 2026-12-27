@@ -306,15 +306,22 @@
    dominios para ganarles con la misma especificidad. */
 .cat-teja[data-cat="mercado"]         { --cat-dom: var(--fk-cat-mercado); --cat-dom-text: var(--fk-cat-mercado); }
 .cat-teja[data-cat="restaurantes"]    { --cat-dom: var(--fk-cat-restaurantes); --cat-dom-text: var(--fk-cat-restaurantes); }
-.cat-teja[data-cat="transporte"]      { --cat-dom: var(--fk-cat-transporte); --cat-dom-text: var(--fk-cat-transporte); }
-.cat-teja[data-cat="ropa"]            { --cat-dom: var(--fk-cat-ropa); --cat-dom-text: var(--fk-cat-ropa); }
 .cat-teja[data-cat="cafe"]            { --cat-dom: var(--fk-cat-cafe); --cat-dom-text: var(--fk-cat-cafe); }
-.cat-teja[data-cat="salud"]           { --cat-dom: var(--fk-cat-salud); --cat-dom-text: var(--fk-cat-salud); }
+.cat-teja[data-cat="antojos"]         { --cat-dom: var(--fk-cat-antojos); --cat-dom-text: var(--fk-cat-antojos); }
+.cat-teja[data-cat="bus"]             { --cat-dom: var(--fk-cat-bus); --cat-dom-text: var(--fk-cat-bus); }
+.cat-teja[data-cat="carro"]           { --cat-dom: var(--fk-cat-carro); --cat-dom-text: var(--fk-cat-carro); }
+.cat-teja[data-cat="moto"]            { --cat-dom: var(--fk-cat-moto); --cat-dom-text: var(--fk-cat-moto); }
 .cat-teja[data-cat="hogar"]           { --cat-dom: var(--fk-cat-hogar); --cat-dom-text: var(--fk-cat-hogar); }
-.cat-teja[data-cat="entretenimiento"] { --cat-dom: var(--fk-cat-entretenimiento); --cat-dom-text: var(--fk-cat-entretenimiento); }
-.cat-teja[data-cat="servicios"]       { --cat-dom: var(--fk-cat-servicios); --cat-dom-text: var(--fk-cat-servicios); }
-.cat-teja[data-cat="educacion"]       { --cat-dom: var(--fk-cat-educacion); --cat-dom-text: var(--fk-cat-educacion); }
+.cat-teja[data-cat="familia"]         { --cat-dom: var(--fk-cat-familia); --cat-dom-text: var(--fk-cat-familia); }
+.cat-teja[data-cat="mascotas"]        { --cat-dom: var(--fk-cat-mascotas); --cat-dom-text: var(--fk-cat-mascotas); }
+.cat-teja[data-cat="salud"]           { --cat-dom: var(--fk-cat-salud); --cat-dom-text: var(--fk-cat-salud); }
 .cat-teja[data-cat="cuidado"]         { --cat-dom: var(--fk-cat-cuidado); --cat-dom-text: var(--fk-cat-cuidado); }
+.cat-teja[data-cat="educacion"]       { --cat-dom: var(--fk-cat-educacion); --cat-dom-text: var(--fk-cat-educacion); }
+.cat-teja[data-cat="entretenimiento"] { --cat-dom: var(--fk-cat-entretenimiento); --cat-dom-text: var(--fk-cat-entretenimiento); }
+.cat-teja[data-cat="ropa"]            { --cat-dom: var(--fk-cat-ropa); --cat-dom-text: var(--fk-cat-ropa); }
+.cat-teja[data-cat="tecnologia"]      { --cat-dom: var(--fk-cat-tecnologia); --cat-dom-text: var(--fk-cat-tecnologia); }
+.cat-teja[data-cat="servicios"]       { --cat-dom: var(--fk-cat-servicios); --cat-dom-text: var(--fk-cat-servicios); }
+.cat-teja[data-cat="otros"]           { --cat-dom: var(--fk-cat-otros); --cat-dom-text: var(--fk-cat-otros); }
 
 /* ── Estado de un pago (AH.1, ADR 150 D1) ─────────────────────────
    Ícono y palabra, nunca solo color; uno por fila y el monto queda

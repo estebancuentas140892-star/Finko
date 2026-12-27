@@ -45,6 +45,7 @@
 
 import { S } from '../../core/state.js';
 import {
+  CARRO_O_MOTO,
   AREAS_GASTO, ICONOS_CATEGORIA_GASTO_PROPIA, TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA,
   paraQueSirve,
 } from '../../core/constants.js';
@@ -180,7 +181,8 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
   if (categoriaFija) return '';
   const personalizadas = S.categoriasPersonalizadas ?? [];
   // ADR 229 D4: la propia archivada se esconde salvo si el gasto ya la tiene.
-  const archivadas = new Set(personalizadas.filter(c => c.archivada).map(c => c.nombre));
+  // "Carro o moto", la de antes de separarlas (ADR 319 D5), va igual.
+  const archivadas = new Set([CARRO_O_MOTO, ...personalizadas.filter(c => c.archivada).map(c => c.nombre)]);
   const teja = (valor, etiqueta, simbolo, { mas = false, tono = null } = {}) => `
         <label class="teja-op${mas ? ' teja-op--mas' : ''}"${archivadas.has(valor) ? ' data-archivada' : ''}>
           <input type="radio" name="categoria" value="${_esc(valor)}" />
@@ -192,7 +194,7 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
   // rejilla de dos columnas, en el orden de las áreas; la que no cabe a
   // media fila toma la fila entera.
   if (papel) {
-    const todas = [...AREAS_GASTO.flatMap(a => a.categorias), 'Otros', ...personalizadas.map(c => c.nombre)];
+    const todas = [...AREAS_GASTO.flatMap(a => a.categorias), CARRO_O_MOTO, 'Otros', ...personalizadas.map(c => c.nombre)];
     return `
     <section class="etapa-gasto etapa-gasto--areas" data-etapa="categoria" aria-labelledby="gasto-cat-q" hidden>
       <div class="preg">
@@ -218,7 +220,7 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
         <div class="tejas" role="radiogroup" aria-labelledby="gasto-area-${i}">
           ${a.categorias.map(deCategoria).join('')}
         </div>`).join('');
-  const sueltas = ['Otros', ...personalizadas.map(c => c.nombre)];
+  const sueltas = [CARRO_O_MOTO, 'Otros', ...personalizadas.map(c => c.nombre)];
   return `
     <section class="etapa-gasto etapa-gasto--areas" data-etapa="categoria" aria-labelledby="gasto-cat-q" hidden>
       <div class="preg">
