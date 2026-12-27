@@ -53,7 +53,6 @@ describe('lineasMas()', () => {
     expect(d.analisis).toBe('Mercado es tu mayor gasto');
     expect(d.agenda).toBe('El sábado toca Arriendo');
     expect(d.personales).toBe('Camilo te debe $150.000');
-    expect(d.conPagos).toBe(4);
   });
 
   it('con muchos cuenta: pagos de la semana, vencidos y personas', () => {
@@ -132,6 +131,14 @@ describe('htmlMas()', () => {
     expect(document.querySelector('[data-action="copia-abrir"]')).not.toBeNull();
     expect(document.querySelector('[data-action="buscar-abrir"]')).not.toBeNull();
     expect(document.querySelectorAll('.mas-cuentas__barra i')).toHaveLength(3);
+  });
+
+  it('cada parte lleva su dibujo propio, también Mis cuentas sin cuentas (ADR 320)', () => {
+    for (const cuentas of [TRES, []]) {
+      document.body.innerHTML = htmlMas(lineasMas(estado('intermedio', { cuentas }), HOY));
+      expect([...document.querySelectorAll('a')].map(a => a.querySelector('.mas-dibujo use').getAttribute('href')))
+        .toEqual(['tesoreria', 'movimientos', 'personales', 'agenda', 'analisis', 'config'].map(id => `#p-parte-${id}`));
+    }
   });
 
   it('lo que escribe la persona va como texto', () => {

@@ -272,7 +272,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (D2 cambia con el 308; la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15; el lugar de las cuentas, D4, en el 304) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
 | 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031; los tonos del teléfono, en el 301) |
-| 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
+| 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274; las figuras de Más, en el 320) |
 | 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
 | 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
 | 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar; el acomodo, la semana y las frases, en el 310; el color por categoría, en el 319; en dos cuadros, 317) |
@@ -315,3 +315,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 317 | [Día a día en dos cuadros: Historial y En qué se va](317-dia-a-dia-en-dos-cuadros.md) | Vigente (en el teléfono cambia qué abre la ventana en el 276 y el 310, y lleva los cuadros del 309 a una sección) |
 | 318 | [La barra de abajo, con los íconos llenos](318-la-barra-con-los-iconos-llenos.md) | Vigente (en el teléfono cambia el 307 D2 y D3) |
 | 319 | [Los íconos propios de las categorías, y Moto aparte de Carro](319-los-iconos-propios-y-moto-aparte-de-carro.md) | Vigente (cambia el 185 D3, partes del 023, 276 y 301 D2) |
+| 320 | [Los dibujos propios en Más](320-los-dibujos-propios-en-mas.md) | Vigente (cambia las figuras del 273) |

@@ -162,7 +162,9 @@
     color: var(--fk-text-primary);
     text-decoration: none;
   }
-  .mas-parte__figura { display: block; height: 36px; color: var(--parte-fuerte); }
+  .mas-parte__figura { display: flex; }
+  /* El dibujo de la parte (ADR 320): plateado en oscuro, del color de la parte en claro. */
+  .mas-dibujo.icon { --fk-icon-size: 52px; flex: none; border-radius: 28%; }
   .mas-parte__textos { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: flex-end; gap: 3px; min-width: 0; }
   .mas-parte > .mas-parte__textos { flex: none; }
   .mas-parte__nombre { font-family: var(--fk-font-display); font-size: clamp(1.0625rem, 5.1vw, 1.25rem); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
@@ -172,39 +174,23 @@
   .mas-vencido .icon { --fk-icon-size: 16px; flex: none; }
 
   .mas-cuentas { justify-content: flex-start; gap: 10px; min-height: 116px; padding: 16px 20px 18px; }
-  .mas-cuentas__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+  .mas-cuentas__cabeza { display: flex; align-items: center; gap: 12px; }
+  .mas-cuentas__rotulo { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; min-width: 0; }
   .mas-cuentas__cuales { min-width: 0; font-size: 0.9375rem; font-weight: var(--fk-font-medium); overflow-wrap: anywhere; }
   .mas-cuentas__total { font-family: var(--fk-font-display); font-size: min(2.625rem, 10.6vw); line-height: 1.04; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mas-cuentas__vacia { font-size: 1.0625rem; line-height: 1.4; }
   .mas-cuentas__barra { display: flex; gap: 4px; height: 14px; }
   .mas-cuentas__barra i { flex: 1 1 0; min-width: 5px; border-radius: 7px 3px; background: var(--parte-fuerte); }
 
-  /* Las figuras: del fuerte de su parte, hechas con las mismas esquinas. */
-  .mas-fig { display: flex; color: inherit; }
-  .mas-fig--renglones { flex-direction: column; gap: 5px; }
-  .mas-fig--renglones i { position: relative; width: 58%; height: 8px; border-radius: 5px 2px; background: currentColor; }
-  .mas-fig--renglones i::after { content: ''; position: absolute; top: 0; left: 131%; width: 41%; height: 8px; border-radius: 5px 2px; background: currentColor; }
-  .mas-fig--renglones i:nth-child(2) { width: 42%; }
-  .mas-fig--renglones i:nth-child(2)::after { left: 195%; width: 43%; }
-  .mas-fig--renglones i:nth-child(3) { width: 50%; }
-  .mas-fig--renglones i:nth-child(3)::after { left: 140%; width: 60%; }
-  .mas-fig--dias { align-items: flex-end; gap: 3px; height: 34px; }
-  .mas-fig--dias i { box-sizing: border-box; flex: 1; max-width: 22px; height: 20px; border: 2px solid currentColor; border-radius: 7px 3px; }
-  .mas-fig--dias .es-dia { height: 30px; background: currentColor; }
-  .mas-fig--barras { align-items: flex-end; gap: 5px; height: 36px; }
-  .mas-fig--barras i { width: 18px; height: 6px; border-radius: 7px 3px 3px; background: currentColor; }
-  .mas-fig--barras i:nth-child(1) { height: 36px; }
-  .mas-fig--barras i:nth-child(2) { height: 14px; }
-  .mas-fig--barras i:nth-child(3) { height: 12px; }
-  .mas-fig--barras i:nth-child(4) { height: 9px; }
-
   .mas-renglon { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px 12px 20px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--parte); color: var(--fk-text-primary); font-family: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .mas-renglon--bien { background: var(--fk-pz-bien); }
-  .mas-renglon__icono { --fk-icon-size: 26px; flex: none; }
+  .mas-renglon__icono { --fk-icon-size: 26px; flex: none; margin-inline: 7px; }
+  .mas-renglon > .mas-dibujo { --fk-icon-size: 40px; }
   .mas-renglon__ir { --fk-icon-size: 20px; flex: none; }
   .mas-renglon__nombre { font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
   .mas-renglon .mas-parte__linea { display: flex; align-items: flex-start; gap: 6px; }
   .mas-renglon .mas-parte__linea .icon { --fk-icon-size: 18px; flex: none; margin-top: 1px; }
+
   /* ── GUARDAR UNA COPIA Y RECUPERARLA (ADR 274) ──────────────── */
   .copia-fila { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 18px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-border-default); color: var(--fk-text-primary); font-family: inherit; text-align: left; cursor: pointer; }
   .copia-fila .icon { --fk-icon-size: 24px; flex: none; }

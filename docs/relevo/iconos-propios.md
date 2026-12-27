@@ -102,5 +102,6 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 - **Dibujos de Día a día:** Antojos, Mascotas, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
 - **El de Más,** para la barra: hoy son tres puntos.
-- **Recibidos, por ubicar:** Movimientos, Configuración, Mis cuentas, Me deben, Calendario y Análisis. Son de las ventanas de Más, que todavía espera su dibujo en Claude Design.
+- **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
+- **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.
 - **Por definir:** el color de las categorías que crea cada persona y de las que solo están en Fijos.
