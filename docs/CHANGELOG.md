@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(inicio): REG.2, "Qué bueno verte" en una ventana · 2026-12-27
 
-SW v1119. [ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md), ficha [regreso](contexto/regreso.md).
+SW v1120. [ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md), ficha [regreso](contexto/regreso.md).
 
 - Sale del arranque (`_gatesTrasCandado()`), antes que los débitos automáticos, y se salta sola con otra ventana abierta.
 - La tarjeta de Inicio queda solo para seguir una hoja empezada. `regresoVisto` se guarda al abrir la ventana, no al cerrarla.
@@ -28,12 +28,19 @@ SW v1118. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md), ficha [iden
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 
-SW v1118. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
+SW v1119. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
 
 - El ojo va dentro de lo que se repinta: `repintarConElOjo()` le devuelve el foco, que antes no se perdía porque vivía en el encabezado.
 - En Metas y Reservas el ojo se cerraba y los montos seguían a la vista: faltaba registrar su repintado en `renderAll()`.
 - La cifra y su ojo van en `.cifra-y-ojo` cuando hay más texto en la tarjeta; sin eso, con la letra grande se montaban.
 - "¿Cómo funciona?" es un solo botón por sección, puesto por `ponerComoFunciona()`: una sección nueva lo recibe sola si está en `LUGARES`.
+
+### style(identidad): TIN.5, Tino en Buscar y en el lector · 2026-12-27
+
+SW v1118. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md), ficha [identidad](contexto/identidad.md).
+
+- Cuatro dibujos nuevos: `carriel`, `foto`, `enredado` y `despertando` (este, para "Qué bueno verte").
+- El lector pone sus textos y botones en un cuadro, `.escaner__cuadro`.
 
 ### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
 

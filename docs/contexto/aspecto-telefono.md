@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.12 (2026-12-27, SW v1118).
+- **Verificado contra**: ASP.12 (2026-12-27, SW v1119).
 
 **Dónde vive**
 

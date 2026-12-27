@@ -137,6 +137,8 @@ function _pintar() {
   if (!cuerpo || !campo || !cuenta) return;
   const texto = campo.value.trim();
   document.querySelector('.buscar__borrar').hidden = !campo.value;
+  // Lo nuevo se lee desde arriba: en un teléfono bajito quedaba a medias.
+  document.getElementById('modal-buscar').scrollTop = 0;
   if (texto.length < 2) {
     cuenta.textContent = '';
     cuerpo.innerHTML = htmlFichas();

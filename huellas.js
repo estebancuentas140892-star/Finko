@@ -176,7 +176,7 @@ self.HUELLAS = {
   './modules/ui/contrasena-respaldo.js': '422979c436bc',
   './modules/ui/shell.js': 'd5df324148dd',
   './modules/ui/menu-mas.js': 'a8c54d8c9dcc',
-  './modules/ui/buscar.js': '84412adad082',
+  './modules/ui/buscar.js': '19627d86f78a',
   './modules/ui/copia.js': '691ae6ecb5e8',
   './modules/ui/bloque-gastos.js': '2dab2cb8361b',
   './modules/ui/resumen-apartado.js': '9ddee96ca44a',
