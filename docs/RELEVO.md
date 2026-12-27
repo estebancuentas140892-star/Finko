@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-26.
 
 ---
 
@@ -51,8 +51,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
-### Día a día en dos cuadros (cuenta de Linay)
-- Publicado, por probar. Lo que sigue: [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), al final. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
+### Por probar (cuenta de Linay)
+- [Arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
@@ -60,7 +60,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** los cinco dibujos que faltan y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. Lo que siga va en un PR nuevo.
+- **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Solo documentos.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
 - **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están. Falta ordenarlo y seguir con las demás.

@@ -11,14 +11,34 @@ for (const width of [320, 393]) {
   test(`cada sección trae su portada y nada se sale, a ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await sembrar(page, estadoBase());
-    for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'presupuesto'], ['mas', 'mas']]) {
+    for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'presupuesto'], ['mas', 'mas'],
+      ...['fondo', 'apartados', 'metas', 'inversion', 'tesoreria', 'movimientos', 'personales', 'agenda', 'analisis', 'config'].map(s => [s, s])]) {
       await page.goto(`/#${hash}`);
-      await expect(page.locator('.section.active .portada:visible').first()).toBeVisible();
+      await expect(page.locator('.section.active :is(.portada, .bloque-ahorro__cab):visible').first()).toBeVisible();
       await expect(barra(page)).toHaveAttribute('content', await color(page, `--fk-portada-${parte}-1`));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     }
   });
 }
+
+test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 321)', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 800 });
+  await sembrar(page, estadoBase());
+  for (const hash of ['gast', 'fijos', 'tesoreria', 'agenda', 'movimientos']) {
+    await page.goto(`/#${hash}`);
+    const portada = page.locator('.section.active .portada:visible').last();
+    await expect(portada).toBeVisible();
+    const vista = await portada.evaluate(el => {
+      const antes = getComputedStyle(el, '::before');
+      return { fondo: antes.backgroundImage, curva: parseFloat(antes.borderBottomLeftRadius), despues: getComputedStyle(el, '::after').content, texto: getComputedStyle(el).textAlign };
+    });
+    expect(vista.fondo).toMatch(/^linear-gradient/);
+    expect(vista.fondo).not.toContain('url(');
+    expect(vista.curva).toBeGreaterThan(0);
+    expect(vista.despues).toBe('none');
+    expect(vista.texto).not.toBe('center');
+  }
+});
 
 test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de la sección', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });

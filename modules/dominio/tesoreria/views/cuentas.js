@@ -122,7 +122,7 @@ export function renderHeroTesoreria() {
       </div>`;
 
   el.innerHTML = `
-    <div class="hero-tesoreria">
+    <div class="hero-tesoreria portada">
       <svg class="decor decor--bottom-right" aria-hidden="true"><use href="#d-onda"/></svg>
       ${ojoHtml}
       <p class="hero-tesoreria__label">${label}</p>

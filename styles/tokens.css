@@ -407,7 +407,19 @@
   --fk-portada-registrar-2: #3d2f08;
   --fk-portada-registrar-tinta: #ffffff;
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
+  --fk-portada-movimientos-1: #573616;
+  --fk-portada-movimientos-2: #2c1902;
+  --fk-portada-agenda-1: #443d8c;
+  --fk-portada-agenda-2: #221d57;
+  --fk-portada-analisis-1: #36435a;
+  --fk-portada-analisis-2: #18202e;
+  --fk-portada-config-1: #4e4b43;
+  --fk-portada-config-2: #262520;
   --fk-portada-tinta: #ffffff;
+  --fk-portada-rotulo: #fff0c2;   /* de qué es la cifra: el dorado de Inicio, más claro */
+  --fk-portada-apoyo: #f0f4f2;    /* lo que acompaña a la cifra */
+  --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
+  --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
   --fk-portada-riel: rgba(0, 0, 0, 0.18);   /* las pestañas de Gastos */
   --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */

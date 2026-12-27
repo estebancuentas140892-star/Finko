@@ -112,7 +112,7 @@ function _htmlBanda({ eventos, year, month, hoyISO }) {
         </p>`;
 
   return `
-    <section class="hero-agenda cal-banda" aria-label="${_esc(rotulo)}">
+    <section class="hero-agenda cal-banda portada" aria-label="${_esc(rotulo)}">
       <div class="cal-banda__arriba">
         <p class="hero-agenda__label">${rotulo}</p>
         <button class="hero-agenda__ojo" type="button" id="agenda-saldo-ojo"

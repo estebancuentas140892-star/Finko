@@ -1,7 +1,7 @@
 /**
  * Las portadas del teléfono (ADR 285): el degradado lo pinta un
  * pseudo-elemento, que axe no ve. Aquí se mide el contraste de verdad, contra
- * los dos extremos del degradado y con las hojas del logo encima.
+ * los dos extremos del degradado.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,7 +12,6 @@ const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo),
 const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const BLANCO = [255, 255, 255];
 /** `arriba` con esa opacidad, puesto sobre `abajo`. */
 const sobre = (arriba, opacidad, abajo) => arriba.map((c, i) => c * opacidad + abajo[i] * (1 - opacidad));
 const luz = (color) => {
@@ -26,16 +25,15 @@ const contraste = (a, b) => {
 
 const oscuro = tokens('tokens.css');
 const claro = { ...oscuro, ...tokens('themes.css') };
-const HOJAS = Number(css('aspecto.css').match(/fill-opacity='([.\d]+)'/)[1]);
-const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas', 'tesoreria', 'fondo', 'apartados', 'metas', 'inversion', 'personales'];
+const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas', 'tesoreria', 'fondo', 'apartados', 'metas', 'inversion', 'personales', 'movimientos', 'agenda', 'analisis', 'config'];
 
 const PARTES_CON_SELLO = PARTES_DE_FINKO.map(p => p.id).filter(id => id !== 'copia');
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t) => {
   it.each(PARTES)('%s: el texto se lee en todo el degradado', (parte) => {
     for (const n of [1, 2]) {
-      const fondo = sobre(BLANCO, HOJAS, rgb(t[`portada-${parte}-${n}`]));
-      expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
+      const fondo = rgb(t[`portada-${parte}-${n}`]);
+      for (const tinta of ['portada-tinta', 'portada-rotulo', 'portada-apoyo', 'portada-cifra-2']) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(n === 1 && tinta === 'portada-cifra-2' ? 3 : 4.5);
     }
   });
 

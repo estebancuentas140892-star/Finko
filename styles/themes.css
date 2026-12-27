@@ -139,6 +139,14 @@ body.light-theme {
   --fk-portada-registrar-2: #f3bc3a;
   --fk-portada-registrar-tinta: #17201d;
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.6);
+  --fk-portada-movimientos-1: #7a4d1f;
+  --fk-portada-movimientos-2: #3d2203;
+  --fk-portada-agenda-1: #6057c4;
+  --fk-portada-agenda-2: #2f2878;
+  --fk-portada-analisis-1: #4d5f7d;
+  --fk-portada-analisis-2: #222d40;
+  --fk-portada-config-1: #6f6b60;
+  --fk-portada-config-2: #35332c;
   --fk-portada-mas-1: #3a574e;
   --fk-portada-mas-2: #1a2925;
   --fk-lim-falta: #efe8c6;
