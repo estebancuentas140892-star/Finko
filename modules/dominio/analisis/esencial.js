@@ -177,12 +177,14 @@ export function htmlTuMesEsencial({ datos: d, consejos = [], hoyISO, oculto = fa
   if (d.cuantos === 0 && d.cuantosIngresos === 0) {
     return `
     <section class="ana-esencial ana-esencial--vacio" aria-labelledby="ana-esencial-titulo">
-      ${htmlTinoSol('explica', { tamano: 112, clase: 'ana-esencial__tino' })}
+      ${htmlTinoSol('explica', { clase: 'ana-esencial__tino tino-detras' })}
+      <div class="ana-esencial__cuadro">
       <h2 class="ana-esencial__titulo" id="ana-esencial-titulo">Aquí verás cómo va tu mes</h2>
       <p class="ana-esencial__intro">Cuánto te entró, cuánto salió, cuánto te queda y en qué se fue. Se arma solo con lo que anotes.</p>
       <div class="ana-esencial__acciones">
         <button type="button" class="btn btn-primary" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Anotar un gasto</button>
         <button type="button" class="btn btn-ghost" data-action="nuevo-ingreso-puntual">Anotar un ingreso</button>
+      </div>
       </div>
       ${_htmlVerCompleto()}
     </section>`;

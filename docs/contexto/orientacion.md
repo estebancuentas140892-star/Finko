@@ -64,7 +64,7 @@
 
 ## El vacío corto
 
-- **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6).
+- **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6). Tino va grande, detrás de la tarjeta ([ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md)).
 - **Estado actual**     : estable. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; Más, Movimientos, Calendario y Análisis desde ORI.1e; Deudas y Fijos con la letra grande desde ORI.1g.
 - **Verificado contra** : ORI.1g (2026-12-04), pase de medidas de los trece vacíos a 320, 360, 393 y 430 px con la letra al 100, 115 y 130 %: la acción queda sobre la barra en los 156 casos. Antes: ORI.1e, 1c y 1b.
 

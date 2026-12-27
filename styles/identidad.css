@@ -10300,11 +10300,10 @@ label.config-accion { cursor: pointer; }
   /* D9: un periodo vacío va en su tarjeta; sin ningún gasto, Tino al centro. */
   .ana-vacio--periodo { padding: var(--fk-space-6) var(--fk-space-4) var(--fk-space-5); }
   .ana-vacio--periodo .ana-vacio__titulo { margin-top: var(--fk-space-2); }
-  .ana-vacio--nunca { padding-top: var(--fk-space-6); }
   .ana-vacio--nunca .ana-vacio__titulo { max-width: 18ch; text-wrap: balance; }
   .ana-vacio--nunca .ana-vacio__boton { align-self: stretch; min-height: 52px; }
   .ana-vacio--nunca .ana-salida { min-height: 44px; margin-top: var(--fk-space-2); border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: var(--fk-font-bold); cursor: pointer; }
-  #sec-analisis:has(.ana-vacio--nunca) :is(#proposito-analisis, .section__ojo) { display: none; }
+  #sec-analisis:has(:is(.ana-vacio--nunca, .ana-esencial--vacio)) :is(#proposito-analisis, .section__ojo) { display: none; }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -10907,6 +10906,7 @@ label.config-accion { cursor: pointer; }
     color: var(--fk-text-primary);
     text-wrap: balance;
   }
+  .vacio-corto:not(.vacio-corto--suelto) .vacio-corto__cab { justify-content: center; text-align: center; }
   .vacio-corto__linea {
     margin: 0;
     font-size: var(--fk-text-sm);
@@ -10928,19 +10928,36 @@ label.config-accion { cursor: pointer; }
   .vacio-corto .ver-para-que { align-self: center; }
   .vacio-corto .fondo-movil__nota { margin: 0; }
 
-  /* D6: Tino al lado del título, en tres tamaños según cuánto texto cabe a
+  /* ADR 328: Tino asomado detrás de un cuadro. El cuadro le tapa las patas,
+     así se ve grande y nunca parece cortado. Una pose que se apoya en algo
+     (el frasco, la siembra) va entera, parada sobre el borde. El alto cede
+     en un teléfono bajito o con la letra grande: el botón queda a la vista. */
+  .tino-detras {
+    --tino-ventana: 14 / 15;
+    width: auto;
+    height: clamp(88px, calc(100svh - 30rem), 230px);
+    aspect-ratio: var(--tino-ventana);
+    margin: 0 auto calc(-1 * var(--fk-space-6));
+    overflow: hidden;
+  }
+  .tino-detras[data-pose="reserva"] { --tino-ventana: 20 / 23; }
+  .tino-detras[data-pose="frasco"] { --tino-ventana: 141 / 201; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
+  .tino-detras[data-pose="sembrar"] { --tino-ventana: 881 / 713; max-height: 170px; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
+  .tino-detras + * { position: relative; z-index: 1; }
+
+  /* D6: en Mis cuentas, Tino al lado del título, en tres tamaños según cuánto texto cabe a
      lo ancho (la consulta va en em: la letra grande cuenta como ancho
      menos). Primera visita 104, 64, 48 y sale; al volver 56, 48 y sale. La
      letra no se reduce. */
-  .vacio-corto .vacio-corto__tino { width: 104px; }
-  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
+  .vacio-corto--suelto .vacio-corto__tino { width: 104px; }
+  .vacio-corto--suelto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
   @container vacio (max-width: 20em) {
-    .vacio-corto .vacio-corto__tino { width: 64px; }
-    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 48px; }
+    .vacio-corto--suelto .vacio-corto__tino { width: 64px; }
+    .vacio-corto--suelto[data-visita="vuelta"] .vacio-corto__tino { width: 48px; }
   }
   @container vacio (max-width: 18em) {
-    .vacio-corto .vacio-corto__tino { width: 48px; }
-    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
+    .vacio-corto--suelto .vacio-corto__tino { width: 48px; }
+    .vacio-corto--suelto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
   }
   /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción.
      El vacío suelto (sin el borde de la tarjeta, ORI.1c) lo deja en 48. */
@@ -11077,6 +11094,21 @@ label.config-accion { cursor: pointer; }
      llenan. Movimientos con el botón a lo ancho y, sin cuentas, el puente a
      Mis cuentas; Calendario con la semana de hoy y no el mes vacío; el vacío
      de un periodo de Análisis con Tino pequeño al lado del título. */
+  .mov-vacio--telefono { gap: 0; padding: var(--fk-space-4) 0; }
+  :is(.ana-vacio--nunca, .ana-esencial--vacio) { gap: 0; padding: var(--fk-space-4) 0; }
+  :is(.mov-vacio__cuadro, .ana-vacio__cuadro, .ana-esencial__cuadro) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fk-space-3);
+    align-self: stretch;
+    padding: var(--fk-space-5) var(--fk-space-4) var(--fk-space-4);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-xl);
+    background: var(--fk-bg-surface);
+  }
+  :is(.mov-vacio__cuadro, .ana-vacio__cuadro, .ana-esencial__cuadro) > :is(h2, .btn) { margin: 0; }
+  :is(.ana-vacio__cuadro, .ana-esencial__cuadro) + * { margin-top: var(--fk-space-3); }
   .mov-vacio--telefono .mov-vacio__boton { align-self: stretch; gap: var(--fk-space-2); min-height: 52px; border-radius: var(--fk-radius-full); }
   .mov-vacio--telefono .mov-vacio__boton .icon { width: 18px; height: 18px; }
   .mov-vacio--telefono .puente { align-self: stretch; margin-top: var(--fk-space-2); text-align: left; }
@@ -11097,20 +11129,11 @@ label.config-accion { cursor: pointer; }
   .ana-vacio--periodo .ana-vacio__texto { max-width: none; }
   .ana-vacio--periodo .ana-vacio__boton { grid-column: 1 / -1; justify-self: stretch; margin-top: var(--fk-space-3); }
   /* Con la letra grande en un teléfono angosto cede el dibujo, no la letra
-     (D6): Tino a 40 de ancho (sin sol es más alto que ancho, ADR 220) y menos
-     aire arriba, para que el botón quede sobre la barra. */
-  :is(.mov-vacio--telefono, .ana-vacio--nunca) { container: consulta / inline-size; }
+     (D6): Tino sale (ADR 328: pequeño ya no se le ve la cara), para que el
+     botón quede sobre la barra. */
+  :is(.mov-vacio--telefono, .ana-vacio--nunca, .ana-esencial--vacio) { container: consulta / inline-size; }
   @container consulta (max-width: 17em) {
-    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 40px; }
-    .ana-vacio--nunca { padding-top: var(--fk-space-2); }
-    .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
-    .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-1); }
-  }
-  /* En un teléfono bajito, igual: el botón no queda debajo de la barra. */
-  @media (max-height: 680px) {
-    .ana-vacio--nunca { padding-top: var(--fk-space-2); }
-    .ana-vacio--nunca .ana-vacio__titulo,
-    .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
+    :is(.mov-vacio--telefono, .ana-vacio--nunca, .ana-esencial--vacio) .tino-sol { display: none; }
   }
     #panel-primeros-pasos[hidden] { display: none; }
   /* El cierre (3 de 3): Tino con su grano de café, una sola vez. */

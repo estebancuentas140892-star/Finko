@@ -536,11 +536,13 @@ function _vacioTelefono() {
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   return `
     <div class="empty-state mov-vacio mov-vacio--telefono">
-      ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { clase: 'empty-state__tino tino-detras' })}
+      <div class="mov-vacio__cuadro">
       <h2 class="empty-state__title">Aquí queda todo lo que registras</h2>
       <p class="empty-state__desc">Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.</p>
       <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-segun-seccion" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
       ${htmlPuente({ lugar: 'tesoreria', pregunta: 'Primero agrega dónde tienes tu dinero:', destino: 'Más › Mis cuentas' })}` : ''}
+      </div>
     </div>`;
 }
 

@@ -262,8 +262,11 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
         await despejar(page);
         const [a, barra, tino] = await Promise.all([accion.boundingBox(), page.locator('#sidebar').boundingBox(), page.locator(`#sec-${lugar} .vacio-corto__tino`).boundingBox()]);
         expect(a.y + a.height, lugar).toBeLessThanOrEqual(barra.y);
-        // Tino cede antes que la letra: ya no va a 104.
-        expect(tino.width, lugar).toBeLessThanOrEqual(64);
+        // ADR 328: Tino cede alto antes que la letra, pero se le ve la cara, y
+        // la tarjeta le tapa las patas: entre los dos no queda aire.
+        expect(tino.height, lugar).toBeGreaterThanOrEqual(88);
+        const tarjeta = await page.locator(`#sec-${lugar} .vacio-corto__tarjeta`).boundingBox();
+        expect(tarjeta.y, lugar).toBeLessThan(tino.y + tino.height);
       }
     });
   }

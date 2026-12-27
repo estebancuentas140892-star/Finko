@@ -1,0 +1,768 @@
+# Los prompts para dibujar a Tino
+
+> **Para qué sirve este archivo:** un prompt completo para cada dibujo de [la lista](dibujos-de-tino.md). Cada uno se copia y se pega solo.
+
+1. Abre un chat nuevo en la herramienta de imágenes y adjunta `referencia-tino.png`.
+2. Pega el prompt de un dibujo. Uno por chat. En los que llevan casco, birrete o pañoleta, el lápiz puede no verse.
+3. Antes de aceptarlo, revisa: el hocico largo, la oreja de corazón, el lápiz, las tres franjas del carriel y que no haya letras.
+4. Si no se parece, escribe: "Corrige solo la cara. Debe ser idéntica a la referencia. Lo demás no lo cambies".
+
+Sirve un SVG o un PNG grande. El pelo y la luz se ponen después.
+
+---
+
+## 1. Asomado, te mira
+
+Sale en: las ayudas (¿Para qué sirve?) y Novedades.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino está asomado detrás de un borde, con los dos antebrazos apoyados y cruzados sobre él. Los dedos cuelgan un poco por delante de la línea. Inclina la cabeza hacia ti, como un amigo que llega a conversar.
+
+CARA: sonrisa tranquila, ojos bien abiertos que miran de frente a quien lo ve.
+
+TONO: cálido.
+
+ENCUADRE: de la mitad del pecho hacia arriba, centrado y ancho. El cuerpo termina abajo en una línea recta horizontal, como si estuviera detrás de una mesa. No dibujes la mesa. Solo los dedos bajan de esa línea. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: acostado, 1600 x 900 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 2. Asomado, celebra
+
+Sale en: los logros.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino celebra detrás de un borde, con los dos brazos arriba y los puños cerrados. A su alrededor vuelan de ocho a diez granos de café tostado, de distintos tamaños. Uno le cae en la cabeza.
+
+CARA: risa grande, con la boca abierta y los ojos cerrados de alegría.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la mitad del pecho hacia arriba, centrado y ancho. El cuerpo termina abajo en una línea recta horizontal, como si estuviera detrás de una mesa. No dibujes la mesa. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: acostado, 1600 x 900 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 3. Con catalejo
+
+Sale en: Metas vacía.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino mira lejos hacia la derecha con un catalejo dorado que sostiene con las dos manos. El catalejo sale desde su ojo y apunta un poco hacia arriba.
+
+CARA: un ojo en el catalejo y el otro cerrado; media sonrisa de ilusión.
+
+TONO: cálido.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Deja aire a la derecha, hacia donde mira. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: 4 a 3 acostado, 1600 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 4. Con gráfica de café
+
+Sale en: Análisis: vacío y el resumen del mes.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino muestra orgulloso una gráfica hecha con granos de café: tres columnas de granos apilados, baja, mediana y alta, sobre una bandeja pequeña de madera. Sostiene la bandeja con una mano a la altura del pecho y señala la columna más alta con la otra.
+
+CARA: sonrisa orgullosa; mira la columna más alta.
+
+TONO: cálido.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 5. Asomado, piensa
+
+Sale en: cuál deuda pagar primero.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino está asomado detrás de un borde, entre dos montones de granos de café: a la izquierda uno grande y a la derecha uno pequeño. Los montones están apoyados en el borde. Se rasca la barbilla con una mano y apoya la otra en el borde.
+
+CARA: curioso y concentrado, con una ceja levantada; mira de reojo el montón pequeño. Sin preocupación.
+
+TONO: serio: habla de deudas. Atento y sereno, sin chiste.
+
+ENCUADRE: de la mitad del pecho hacia arriba, centrado y ancho. El cuerpo termina abajo en una línea recta horizontal, como si estuviera detrás de una mesa. No dibujes la mesa. Los montones se apoyan en esa misma línea. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: acostado, 1600 x 900 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 6. Toma una foto a un recibo
+
+Sale en: el lector de documentos.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino le toma una foto a un recibo. Con una mano sostiene en alto un recibo de papel, con rayas grises en lugar de letras, y con la otra un celular oscuro que apunta al recibo. El celular se ve por detrás, sin marca.
+
+CARA: concentrado como un fotógrafo, con un ojo cerrado y la punta de la lengua afuera.
+
+TONO: serio pero simpático.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 7. Con la cabeza en el carriel
+
+Sale en: Buscar sin resultados.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino busca algo dentro de su carriel y se le fue la cabeza adentro. El carriel está abierto frente a él y mucho más grande de lo normal: tiene metido el hocico hasta los ojos y revuelve con un brazo. Salen volando granos de café, una moneda sin número y un lápiz. Las dos orejas se ven por fuera, y también la espalda.
+
+CARA: se ven los ojos asomados por el borde del carriel, muy abiertos y confundidos.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Lo principal son las orejas, los ojos y el carriel. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 8. Enredado en un recibo
+
+Sale en: cuando Finko no pudo leer la foto.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino quedó enredado en un recibo larguísimo de papel blanco, con rayas grises en lugar de letras. El papel le da dos vueltas por el cuerpo y una por la cabeza, como una bufanda. Sostiene una punta con la mano y la mira.
+
+CARA: confundido y gracioso: una ceja arriba, la boca torcida y los ojos sobre el papel. Nunca triste ni asustado.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. El papel no le tapa los ojos ni la nariz. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 9. Recién levantado
+
+Sale en: volver después de varios días.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino acaba de despertarse. Tiene el pelo de la cabeza parado para todos lados. Con una mano sostiene una taza de café con humo, a la altura del pecho, y con la otra saluda.
+
+CARA: ojos a medio abrir y sonrisa dormilona, contento de verte.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: 4 a 3 acostado, 1600 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 10. Se estira la oreja
+
+Sale en: hablar para registrar.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino escucha con mucha atención. Con una mano se estira hacia afuera la oreja rosada, que se ve más grande de lo normal, y se inclina hacia ese lado. La otra mano pide silencio, con un dedo frente a la boca.
+
+CARA: ojos muy abiertos y atentos, sonrisa pequeña.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Las dos orejas se ven completas. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 11. Sentado en el carriel
+
+Sale en: Límites vacía.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino está sentado encima de su carriel, que está tan lleno de granos de café que no cierra. Hace fuerza hacia abajo con las dos manos sobre la tapa, y se escapan granos por los lados. El carriel es casi tan ancho como él.
+
+CARA: hace fuerza: cachetes inflados, ojos apretados y una gota de sudor. Gracioso, no angustiado.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: cuerpo completo, sentado y centrado, con el carriel entero. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: 4 a 3 acostado, 1600 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 12. Lanza un avioncito
+
+Sale en: al terminar de pagar una deuda.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino acaba de lanzar un avioncito de papel hecho con un recibo, con rayas grises en lugar de letras. El avioncito vuela arriba a la derecha y deja una estela punteada corta. Tiene el brazo derecho estirado, recién soltado, y el otro puño arriba.
+
+CARA: felicidad y alivio, con la boca abierta; mira el avioncito.
+
+TONO: alegre.
+
+ENCUADRE: de la mitad del pecho hacia arriba, centrado y ancho. El cuerpo termina abajo en una línea recta horizontal, como si estuviera detrás de una mesa. No dibujes la mesa. Deja espacio a la derecha para el avioncito. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: acostado, 1600 x 900 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+# Las categorías
+
+---
+
+## 13. Cuidado personal
+
+Sale en: la categoría y la reserva Aseo personal.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino se acaba de peinar: tiene un flequillo largo y muy liso que le tapa casi un ojo. Con una mano sostiene un peine y con la otra un secador que le mueve el flequillo.
+
+CARA: coqueto, posando como en un comercial de champú, con una ceja levantada.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 14. Mercado
+
+Sale en: la categoría y la reserva Mercado.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino abraza una bolsa de mercado de papel, llena hasta arriba, de la que se asoman un plátano, una mazorca y un aguacate. Un tomate va en equilibrio sobre su cabeza.
+
+CARA: concentrado en que nada se caiga, con los ojos hacia arriba, mirando el tomate.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 15. Restaurantes
+
+Sale en: la categoría Restaurantes.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino tiene una servilleta blanca amarrada al cuello, un tenedor en una mano y un cuchillo en la otra, listo para comer. Frente a él, a la altura del pecho, hay una arepa enorme con queso.
+
+CARA: se saborea, con la lengua afuera y los ojos brillantes de hambre.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 16. Café
+
+Sale en: la categoría Café.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino abraza con las dos manos una taza de café más grande que su cara, con humo.
+
+CARA: ojos enormes y muy abiertos, de quien ya se tomó tres, y sonrisa estirada.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 17. Antojos
+
+Sale en: la categoría Antojos.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino acaba de comerse algo a escondidas: tiene los cachetes inflados y migas en el hocico. Con una mano esconde detrás de la espalda una bolsa de papas abierta, que se alcanza a ver.
+
+CARA: disimula: mira hacia un lado y aprieta la boca, con cara de yo no fui.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 18. Bus, taxi y apps
+
+Sale en: la categoría Bus, taxi y apps.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino va de pie en un bus que frenó en seco: se agarra con una mano de una baranda amarilla vertical y todo él se inclina hacia un lado. Las orejas y el carriel vuelan hacia ese lado.
+
+CARA: sorprendido, con los ojos muy abiertos, pero divertido.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Solo se ve la baranda, no el bus. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 19. Moto
+
+Sale en: la categoría Moto y la reserva del SOAT.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino lleva un casco de moto rojo demasiado grande, que le baja hasta los ojos; las orejas salen por dos huecos. Agarra un manubrio con las dos manos.
+
+CARA: orgulloso y valiente, con media sonrisa.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Solo se ve el manubrio, no la moto. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 20. Carro
+
+Sale en: la categoría Carro.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino maneja con las dos manos sobre un timón, con gafas de sol oscuras y un codo afuera, como si fuera de paseo.
+
+CARA: relajado y creído, con sonrisa de lado.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Solo se ve el timón, no el carro. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 21. Salud
+
+Sale en: la categoría Salud.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino tiene una curita en la frente y una bufanda suave. Sostiene un termómetro en una mano y pone la otra sobre el pecho.
+
+CARA: tranquilo y amable, de quien se está cuidando. Sin dolor ni tristeza.
+
+TONO: serio: es la salud de alguien. Sereno, sin chiste.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 22. Educación
+
+Sale en: la categoría Educación y la reserva de útiles.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino lleva un birrete un poco torcido y carga una torre de libros que le llega hasta la barbilla.
+
+CARA: orgulloso, con el mentón en alto.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Los libros no le tapan la boca. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 23. Entretenimiento
+
+Sale en: la categoría Entretenimiento.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino ve una película: lleva gafas 3D, con un lente rojo y otro azul, y abraza un balde de crispetas. Varias crispetas saltan por el aire.
+
+CARA: asombrado, con la boca abierta.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 24. Ropa
+
+Sale en: la categoría Ropa y la reserva Ropa y zapatos.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino se probó un saco de lana verde tres tallas más grande: las mangas le cuelgan vacías y el cuello le llega a la boca. Levanta los brazos para mostrarlo. La etiqueta cuelga, sin letras.
+
+CARA: te mira esperando tu opinión, con una sonrisa dudosa.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 25. Hogar
+
+Sale en: la categoría Hogar y la reserva Aseo del hogar.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino hace el aseo, con delantal y una pañoleta amarrada en la cabeza. Sacude con un plumero y se levanta una nube de polvo.
+
+CARA: a punto de estornudar: ojos entrecerrados y nariz arrugada.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 26. Mascotas
+
+Sale en: la categoría Mascotas.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino pasea a su mascota, un caracol pequeño con collar rojo, que va sentado sobre la palma de su mano. Con la otra mano sostiene la correa.
+
+CARA: orgulloso y tierno; mira al caracol.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 27. Familia
+
+Sale en: la categoría Familia.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino sostiene contra el pecho, con las dos manos, un portarretratos con una foto de tres guatines juntos, dos grandes y uno pequeño.
+
+CARA: cariñoso, con los ojos cerrados y sonrisa suave.
+
+TONO: cálido.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 28. Tecnología
+
+Sale en: la categoría Tecnología.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino intenta desenredar un nudo enorme de cables y audífonos. Un cable le quedó enredado en una oreja.
+
+CARA: perplejo, con una ceja arriba y la punta de la lengua afuera.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 29. Regalos y cumpleaños
+
+Sale en: las reservas Regalos y Cumpleaños.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino envolvió un regalo y quedó pegado: el moño rojo le quedó en la cabeza y tiene tiras de cinta en el hocico y en los dedos. Abraza el regalo, mal envuelto.
+
+CARA: satisfecho, como si hubiera quedado perfecto.
+
+TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+
+ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```

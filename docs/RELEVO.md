@@ -52,12 +52,16 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- [La factura](DECISIONS/326-la-factura-se-va-llenando.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [la barra y Día a día](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md).
+- La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321), y la barra y Día a día (327).
+
+### Tino en cada espacio (cuenta de Linay)
+- En la app: detrás del cuadro ([328](DECISIONS/328-tino-detras-del-cuadro.md)). Rama `claude/project-thread-51zl17`.
+- **Se espera:** [los dibujos](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
-- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
+- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
