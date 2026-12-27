@@ -6,20 +6,27 @@
    ============================================================ */
 
 @media (max-width: 1023px) {
-  .fac { flex: none; filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.12)) drop-shadow(0 0 1px rgb(0 0 0 / 0.2)); }
-  .anotar #anotar-cuerpo > .ano-tarjeta.fac { padding: 0; border-radius: 0; background: none; }
-  /* El borde de abajo va en picos, como el papel cortado. */
-  .fac__hoja {
-    --picos: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% 100% / 18px 9px repeat-x;
-    --papel: linear-gradient(black 0 0) 0 0 / 100% calc(100% - 9px) no-repeat;
-    padding: 9px 0 15px; border-radius: 14px 14px 0 0; background: var(--fk-pz-neutra); color: var(--fk-text-primary);
-    -webkit-mask: var(--picos), var(--papel); mask: var(--picos), var(--papel);
+  /* El papel es blanco en los dos temas: lo de adentro usa su tinta (ADR 347). */
+  .fac {
+    --fk-text-primary: var(--fk-tiquete-tinta); --fk-text-secondary: var(--fk-tiquete-tenue); --fk-pz-bien-icono: var(--fk-tiquete-tinta);
+    flex: none; margin-inline: 4px; color: var(--fk-tiquete-tinta); font-family: var(--fk-font-tiquete); font-weight: 500; letter-spacing: -0.02em;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.28)) drop-shadow(0 9px 14px rgb(0 0 0 / 0.24));
   }
-  .fac__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 8px; border-bottom: 2px dashed color-mix(in srgb, var(--fk-text-secondary) 40%, transparent); font-size: 0.9375rem; line-height: 1.35; font-weight: var(--fk-font-bold); }
-  .fac__cab > span { display: flex; align-items: center; gap: 7px; }
-  .fac__cab .marca-isotipo { flex: none; width: 15px; height: 18px; }
-  .fac__cab > b { color: var(--fk-text-secondary); font-weight: var(--fk-font-semibold); text-align: right; }
-  .fac__cab > .ano-tarjeta__cambiar { display: flex; align-items: center; gap: 6px; margin: -9px -6px -8px 0; padding: 4px 6px; font-weight: var(--fk-font-semibold); text-decoration: none; }
+  .light-theme .anotar:has(.fac) { --fk-bg-base: var(--fk-tiquete-mesa); }
+  html[data-detalle="sencillo"] .fac { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35)); }
+  .anotar #anotar-cuerpo > .ano-tarjeta.fac { padding: 0; border-radius: 0; background: none; color: var(--fk-tiquete-tinta); box-shadow: none; }
+  /* Arriba y abajo va en picos, como el papel cortado. */
+  .fac__hoja {
+    --pico: transparent, black 1deg 89deg, transparent 90deg;
+    --papel: conic-gradient(from -45deg at 50% 100%, var(--pico)) 50% 100% / 14px 7px repeat-x, conic-gradient(from 135deg at 50% 0, var(--pico)) 50% 0 / 14px 7px repeat-x, linear-gradient(black 0 0) 0 7px / 100% calc(100% - 14px) no-repeat;
+    padding: 18px 16px 20px; background: var(--fk-tiquete);
+    -webkit-mask: var(--papel); mask: var(--papel);
+  }
+  .fac__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 9px; border-bottom: 2px dashed currentColor; font-size: 1rem; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; }
+  .fac__cab > span { display: flex; align-items: center; gap: 9px; font-size: 1.25rem; letter-spacing: 0.1em; }
+  .fac__cab .marca-isotipo { flex: none; width: 20px; height: 24px; filter: grayscale(1) brightness(0.35); }
+  .fac__cab > b { font-weight: 500; text-align: right; }
+  .fac__cab > .ano-tarjeta__cambiar { display: flex; align-items: center; gap: 6px; margin: -6px 0 -3px; padding: 2px 10px; border: 1.75px solid currentColor; border-radius: 3px; letter-spacing: inherit; text-decoration: none; text-transform: inherit; }
   .fac__cab > .ano-tarjeta__cambiar .icon { --fk-icon-size: 16px; }
 
   /* ── EL NOMBRE Y EL VALOR ─────────────────────────────────── */
@@ -28,72 +35,73 @@
   :is(.fac__que, .fac__cuanto):has(input, .ano-duda) > .fac__lapiz,
   .fac :focus-within > .fac__lapiz { visibility: hidden; }
   .fac__que,
-  .fac__cuanto { display: flex; align-items: center; gap: 8px; padding: 0 14px 0 16px; }
-  .fac__que { padding-top: 4px; }
-  .fac__cuanto { padding-bottom: 8px; }
-  .fac__cuanto > :first-child { flex: 1 1 auto; min-width: 0; }
-  .fac .ano-nombre { flex: 1; min-width: 0; margin: 0; padding: 4px 0 2px; font-size: 1.25rem; line-height: 1.25; }
-  .fac .ano-valor { font-size: min(2.5rem, 11.5vw, calc((100vw - 90px) / var(--n, 1) * 1.8)); }
+  .fac__cuanto { display: flex; align-items: center; gap: 8px; }
+  .fac__que { padding-top: 6px; }
+  .fac__cuanto { justify-content: space-between; padding-bottom: 8px; border-bottom: 2px dashed currentColor; }
+  .fac__cuanto > :last-child { min-width: 0; text-align: right; }
+  .fac__cuanto:has(.ano-falta) > .fac__total { display: none; }
+  .fac__cuanto > .ano-falta { flex: 1; text-align: left; }
+  .fac__total { flex: none; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .fac .ano-nombre { flex: 1; min-width: 0; margin: 0; padding: 4px 0 2px; font-family: inherit; font-size: 1.25rem; line-height: 1.25; font-weight: 500; letter-spacing: inherit; }
+  .fac .ano-valor { font-family: inherit; font-size: min(2.25rem, 10vw, calc((100vw - 130px) / var(--n, 1) * 1.6)); font-weight: 500; letter-spacing: -0.03em; -webkit-text-stroke: 0.9px currentColor; }
 
   /* En el + se escriben ahí mismo: la pregunta va dentro del campo. */
   .fac--mano .mano-nombre,
-  .fac--mano .apu-valor { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; padding: 0 14px 0 16px; border-radius: 0; background: none; box-shadow: none; }
-  .fac--mano .mano-nombre { padding-top: 4px; }
-  .fac--mano .apu-valor { padding-bottom: 8px; }
-  .fac--mano :is(.mano-nombre, .apu-valor:not(.apu-valor--solo)) > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .fac--mano .apu-valor--solo > label { flex: 1 0 100%; padding-top: 8px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
+  .fac--mano .apu-valor { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .fac--mano .mano-nombre { padding-top: 6px; }
+  .fac--mano .apu-valor { justify-content: space-between; padding-bottom: 6px; border-bottom: 2px dashed currentColor; }
+  .fac--mano :is(.mano-nombre, .apu-valor) > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .fac--mano .mano-error { flex: 1 0 100%; }
-  .con-mini .fac--mano .mano-nombre textarea { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 9px 0 7px; border-bottom-color: transparent; font-size: 1.25rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
+  .con-mini .fac--mano .mano-nombre textarea { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 9px 0 7px; border-bottom-color: transparent; font-family: inherit; font-size: 1.25rem; line-height: 1.25; font-weight: 500; }
   .con-mini .fac--mano .mano-nombre textarea:focus-visible { padding-bottom: 5.5px; border-bottom-color: var(--fk-pz-bien-icono); }
   .con-mini .fac--mano .mano-nombre textarea::placeholder { color: var(--fk-text-secondary); font-weight: var(--fk-font-medium); opacity: 1; }
-  .fac--mano .mano-valor__campo { justify-content: flex-start; min-height: 44px; padding-bottom: 0; font-size: min(2.5rem, 11.5vw, calc((100vw - 90px) / (var(--n, 0.6) + 0.75))); }
+  .fac--mano .mano-valor__campo { justify-content: flex-end; min-height: 44px; margin-left: auto; padding-bottom: 0; font-family: inherit; font-size: min(2.25rem, 10vw, calc((100vw - 150px) / (var(--letras, 1) * 0.6 + 0.6))); font-weight: 500; letter-spacing: -0.03em; -webkit-text-stroke: 0.9px currentColor; }
+  .fac--mano .mano-valor__campo input { width: calc(var(--letras, 1) * 0.585em); text-align: right; }
   .fac--mano .mano-valor__campo input::placeholder { color: var(--fk-text-secondary); opacity: 1; }
   .fac__logo { display: flex; flex: none; order: -1; overflow: hidden; width: 34px; height: 34px; border-radius: 11px; }
   .fac__logo:empty { display: none; }
   .fac__logo > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
-  /* De dónde sale y a dónde llega, lado a lado; con letra grande, uno sobre otro. */
-  .fac .mano-entre { display: flex; flex-wrap: wrap; border-radius: 0; border-top: 1.5px solid var(--fk-pz-borde); background: none; box-shadow: none; }
-  .fac .mano-lado { flex: 1 1 8.5rem; gap: 9px; width: auto; min-height: 54px; padding: 6px 26px 6px 16px; border: 0; }
-  .fac .mano-lado .mano-textos { padding: 0; }
-  .fac .mano-lado .mano-textos > b { font-size: 1rem; }
-  .fac .mano-lado > .icon { display: none; }
-  .fac .mano-lado > :is(.bank-avatar, .ano-logo) { width: 28px; height: 28px; }
+  /* De dónde sale y a dónde llega: dos renglones, con el cambio entre ellos. */
+  .fac .mano-entre { border-radius: 0; background: none; box-shadow: none; }
+  .fac .mano-lado { flex-wrap: wrap; gap: 0 8px; min-height: 45px; padding: 4px 0; border: 0; border-bottom: 1.5px dashed var(--fk-tiquete-raya); }
+  .fac .mano-lado .mano-textos { display: contents; }
+  .fac .mano-lado .mano-textos > span { order: 1; margin-right: auto; font-size: 1rem; }
+  .fac .mano-lado > :is(.bank-avatar, .ano-logo) { order: 2; width: 26px; height: 26px; background: none; }
+  .fac .mano-lado .mano-textos > b { order: 3; font-size: 1rem; font-weight: 500; -webkit-text-stroke: 0.35px currentColor; }
+  .fac .mano-lado > .icon { --fk-icon-size: 16px; order: 4; color: var(--fk-text-secondary); }
   .fac .mano-lado--falta > .mano-textos > b { text-decoration: underline; text-underline-offset: 3px; }
-  .fac .mano-voltear { right: auto; left: calc(50% - 26px); background: none; }
-  .fac .mano-voltear .icon { transform: none; }
+  .fac .mano-voltear { right: auto; left: 5.4rem; background: none; }
 
   /* ── LOS RENGLONES ────────────────────────────────────────── */
-  .fac__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; width: 100%; min-height: 46px; margin: 0; padding: 4px 14px 4px 16px; border: 0; border-top: 1.5px solid var(--fk-pz-borde); background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.3; text-align: left; }
+  .fac__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; width: 100%; min-height: 45px; margin: 0; padding: 4px 0; border: 0; border-bottom: 1.5px dashed var(--fk-tiquete-raya); background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.3; letter-spacing: inherit; text-align: left; }
   button.fac__fila { cursor: pointer; }
   .fac__fila > span:first-child { color: var(--fk-text-secondary); }
-  .fac__fila > b { display: flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; margin-left: auto; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; text-align: right; }
+  .fac__fila > b { display: flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; margin-left: auto; font-weight: 500; -webkit-text-stroke: 0.35px currentColor; overflow-wrap: anywhere; text-align: right; }
   .fac__fila > b > :is(.bank-avatar, .ano-logo) { flex: none; width: 26px; height: 26px; }
   .fac__fila > b > .ano-logo { border-radius: 8px; background: none; }
-  .fac__fila .ano-logo > .icono-propio { --fk-icon-size: 26px; }
+  .fac__fila .ano-logo > .icon.icono-propio { --canto-alto: 2px; --fk-icon-size: 26px; }
   .fac__fila > b > .icon:last-child { --fk-icon-size: 16px; flex: none; color: var(--fk-text-secondary); }
-  .fac__sub { margin: 0; padding: 9px 16px 3px; border-top: 2px dashed color-mix(in srgb, var(--fk-text-secondary) 40%, transparent); color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  /* Lo que falta espera en su renglón: línea punteada si se puede agregar, lleno si hace falta. */
+  .fac__fila--falta > b { min-height: 34px; padding: 3px 11px; border: 1.75px dashed currentColor; border-radius: 3px; }
+  .fac__fila--falta > b > .icon:first-child { --fk-icon-size: 18px; flex: none; color: inherit; stroke-width: 2.3; }
+  .fac__fila--falta > b:only-child { margin-inline: auto; text-align: center; }
+  .fac__fila--falta[data-necesario] > b { border-style: solid; border-color: var(--fk-tiquete-tinta); background: var(--fk-tiquete-tinta); color: var(--fk-tiquete-blanco); }
+  .fac__sub { margin: 0; padding: 9px 0 3px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; font-weight: 500; }
   .fac__fila--leida { min-height: 0; padding-block: 3px; border: 0; font-size: 0.9375rem; }
-  .fac__fila--leida > b { font-weight: var(--fk-font-semibold); }
+  .fac .mano-queda { padding: 11px 0 0; color: inherit; font-size: 1rem; font-weight: 500; }
+  .fac .mano-queda .icon { --fk-icon-size: 19px; color: inherit; }
   /* Sale cuando no queda nada vacío. */
-  .fac__barras { height: 26px; margin: 10px 16px 2px; color: var(--fk-text-primary); opacity: 0.75; }
+  .fac__barras { height: 32px; margin: 11px 0 0; color: var(--fk-tiquete-tinta); }
   .fac__barras > .factura__barras { display: block; width: 100%; height: 100%; margin: 0; fill: currentColor; color: inherit; }
   .fac:has(:placeholder-shown, .mano-lado--falta, .ano-duda) .fac__barras,
-  .anotar:has(.fac-faltan [data-necesario]) .fac__barras { display: none; }
-
-  /* ── LO QUE FALTA ─────────────────────────────────────────── */
-  .fac-faltan { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; text-align: center; }
-  .fac-faltan > p { flex: 1 0 100%; margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
-  .fac-faltan > button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; max-width: 100%; padding: 6px 14px 6px 12px; border: 2px dashed var(--fk-text-secondary); border-radius: 20px 8px; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); cursor: pointer; }
-  .fac-faltan > button[data-necesario] { border-color: transparent; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-  .fac-faltan .icon { --fk-icon-size: 20px; flex: none; }
-  /* Con el teclado puesto, lo que importa es lo que se escribe. */
-  .mano:has(#mano-teclas:not([hidden])) .anotar__pie > .fac-faltan > p,
-  html[data-teclado] .fac-faltan > p { display: none; }
-  @media (max-height: 640px) { .anotar__pie > .fac-faltan > p { display: none; } }
+  .fac:has([data-necesario]) .fac__barras { display: none; }
+  /* En un teléfono bajito se va el adorno, para que los datos quepan sin deslizar. */
+  @media (max-height: 860px) { .anotar:has(:is(#mano-si, #anotar-si):not(:empty)) .fac__barras { display: none; } }
+  @media (max-height: 720px) { .fac .fac__barras { display: none; } .fac__hoja { padding-block: 12px 14px; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .fac__fila--nueva { position: relative; z-index: 0; }
-    .fac__fila--nueva::before { position: absolute; z-index: -1; inset: 0; background: var(--fk-pz-aviso); opacity: 0; content: ''; animation: fac-entra 1800ms ease-out; }
+    .fac__fila--nueva::before { position: absolute; z-index: -1; inset: 0; background: var(--fk-tiquete-nuevo); opacity: 0; content: ''; animation: fac-entra 1800ms ease-out; }
   }
 }
 @keyframes fac-entra { 0%, 45% { opacity: 1; } }

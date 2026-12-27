@@ -28,10 +28,20 @@ export function htmlCuadros({ accion, rotulo, abierto, cuadros }) {
     </div></div>`;
 }
 
+/** Lo mismo que `--fk-metal-acero`: el metal de "otra opción" (ADR 350), con el relieve de los logos. */
+const _ACERO = '#2d6490';
+
+/**
+ * El cuadro para lo que no está en la lista, del mismo metal que los demás.
+ * @param {{ texto: string, datos: string, dibujo?: string }} d - `texto` y `datos` (sus atributos) ya son HTML.
+ */
+export const htmlCuadroOtro = ({ texto, datos, dibujo = 'i-plus' }) =>
+  `<button type="button" class="pu-lugar pu-lugar--otro" ${datos} style="--marca-fondo:${_ACERO};--marca-tinta:#fff">${tejaMarca({ color: _ACERO, texto: '#ffffff', simbolo: dibujo })}<span>${texto}</span></button>`;
+
 /**
  * Por dónde empezar en una sección vacía: cuadros de metal como los de los
  * bancos, cada uno en su color y con la línea negra de las categorías (ADR 329).
- * El último es "otro", en plata, y abre lo mismo sin nada escogido.
+ * El último es "otro" y abre lo mismo sin nada escogido.
  * @param {{ accion: string, dato: string, otro: string,
  *   cuadros: { valor: string, nombre: string, dibujo: string, color: string }[] }} datos
  *   `dato`: el `data-*` donde va el valor.
@@ -40,6 +50,6 @@ export function htmlCuadrosParaEmpezar({ accion, dato, otro, cuadros }) {
   return `
     <div class="para-empezar pu-lugares">${cuadros.map(({ valor, nombre, dibujo, color }) => `
       <button type="button" class="pu-lugar" data-action="${accion}" data-${dato}="${esc(valor)}" aria-haspopup="dialog" style="--marca-fondo:${color};--marca-tinta:#000">${tejaMarca({ color, texto: '#000000', simbolo: dibujo })}<span>${esc(nombre)}</span></button>`).join('')}
-      <button type="button" class="pu-lugar pu-lugar--otro" data-action="${accion}" aria-haspopup="dialog"><span class="pu-lugar__logo" aria-hidden="true">${icon('plus')}</span><span>${esc(otro)}</span></button>
+      ${htmlCuadroOtro({ texto: esc(otro), datos: `data-action="${accion}" aria-haspopup="dialog"` })}
     </div>`;
 }

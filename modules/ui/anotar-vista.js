@@ -19,7 +19,7 @@ import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { primeroLosVehiculos } from '../infra/vehiculo.js';
 import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
-import { datoDeLaCategoria, datoDeLaCuenta, datoDeLaFecha, datoDeLoQueSeRepite, htmlLeido, htmlPapel, htmlPorLlenar, htmlRenglones, recordarRenglones } from './factura-viva.js';
+import { datoDeLaCategoria, datoDeLaCuenta, datoDeLaFecha, datoDeLoQueSeRepite, htmlLeido, htmlPapel, htmlRenglones, htmlTotal, recordarRenglones } from './factura-viva.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
 
@@ -124,7 +124,7 @@ export const htmlOndas = () => '<span class="ano-ondas" aria-hidden="true"><i></
 export const htmlEscucha = ({ previo, oido, oye, ejemplo }) => `
   ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
   <div class="ano-caja ano-caja--oye">
-    <p class="ano-caja__de">${oye ? `${htmlOndas()}<b>Te escucho</b>` : `<b>${previo ? 'Llevas esto' : 'Puedes decir'}</b>`}</p>
+    <p class="ano-caja__de oye-franja">${oye ? `${htmlOndas()}<b>Te escucho</b>` : `<b>${previo ? 'Llevas esto' : 'Puedes decir'}</b>`}</p>
     <p class="ano-oido" id="anotar-oido">${oye ? htmlOido([previo, oido].filter(Boolean).join(' ')) : esc(previo || ejemplo)}</p>
   </div>`;
 
@@ -227,13 +227,10 @@ export function datosDeLaFactura(a, d) {
     ...(conCuenta ? datoDeLaCuenta(a, { ...d, rotulo: gasto ? 'Pagaste con' : 'Llegó a', falta: gasto ? '¿Con qué pagaste?' : '¿A dónde llegó?' }) : []),
     datoDeLaFecha(a, d.hoyISO, d.hora),
     ...(gasto || a.personaId ? [] : [datoDeLoQueSeRepite(d.repite?.frecuencia)]),
-    ...(gasto || d.colilla ? [{ hoja: d.conFactura ? 'foto' : 'archivo', rotulo: d.colilla ? 'Colilla' : 'Factura', valor: d.conFactura ? (d.esPdf ? 'Ver el archivo' : 'Ver la foto') : '', falta: 'Agregar factura', icono: 'camara' }] : []),
+    ...(gasto || d.colilla ? [{ hoja: d.conFactura ? 'foto' : 'archivo', rotulo: d.colilla ? 'Colilla' : d.esPdf ? 'Factura' : 'Foto', valor: d.conFactura ? (d.esPdf ? 'Ver el archivo' : 'Ver la foto') : '', falta: 'Agregar factura', poner: 'Agregar', icono: 'camara' }] : []),
     ...(gasto && a.enMoneda && a.monto > 0 ? [{ hoja: 'cobro', rotulo: '', falta: `${a.enMoneda.estimado ? 'Poner' : 'Cambiar'} lo que cobró el banco`, icono: 'edit' }] : []),
   ];
 }
-
-/** Los botones de lo que falta, sobre Guardar. */
-export const htmlLoQueFalta = (a, d) => htmlPorLlenar(datosDeLaFactura(a, d), { accion: _ACCION });
 
 const _factura = ({ a, d, parte: parteDe, tipo, rotulo = tipo, valor, sinNombre, leido = '' }) => {
   const lista = datosDeLaFactura(a, d);
@@ -243,7 +240,7 @@ const _factura = ({ a, d, parte: parteDe, tipo, rotulo = tipo, valor, sinNombre,
     cambiar: TIPOS[a.tipo].elegir && !a.personaId ? `<button type="button" class="ano-tarjeta__cambiar" data-action="${_ACCION}" data-hoja="parte" aria-haspopup="dialog" aria-label="${tipo}. Cambiar dónde va">${tipo}${icon('chevron-down')}</button>` : '',
     cuerpo: `
     <div class="fac__que">${htmlNombre(a.nombre, sinNombre)}${_LAPIZ}</div>
-    <div class="fac__cuanto">${valor}${_LAPIZ}</div>
+    <div class="fac__cuanto">${htmlTotal(valor)}</div>
     <div>${htmlRenglones(lista, { accion: _ACCION, nuevos: _recuerda(lista, a.texto ?? a.tipo) })}</div>
     ${leido}`,
   })}</section>`;

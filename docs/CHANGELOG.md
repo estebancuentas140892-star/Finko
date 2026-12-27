@@ -14,12 +14,27 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(iconos): ICO.8, las categorías con grosor · 2026-12-27
 
-SW v1141. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
+SW v1143. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
 
 - `node scripts/metal-iconos.js` escribe también `modules/infra/cantos.js`: al llegar un dibujo o cambiar un color, se corre igual que antes.
 - Un dibujo que deja un vacío por fuera entra solo a `CALADOS` y usa filtro en vez de `box-shadow`.
 - El banco de un gasto va junto al valor (`.dia-gasto__banco`), ya no en la esquina del dibujo.
 - `--canto-alto` es el grosor: 3px donde llena su cuadro, 2 en las fichas y 1,5 en los pequeños.
+
+### style(primer-uso): TIN.14, los cuadros de los bancos, parejos · 2026-12-27
+
+SW v1142. [ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md).
+
+- `OTROS_LUGARES` lleva `cuadro`: cómo se lee en el cuadro, sin tocar el nombre de la cuenta. Un banco nuevo de dos renglones va con los otros.
+- "Otro" sale de `htmlCuadroOtro()` (`infra/cuadros.js`), también en Fijos y Deudas vacíos.
+
+### feat(anotar): VOZ.3, la factura de papel térmico · 2026-12-27
+
+SW v1141. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
+
+- Todo va en la factura: `htmlRenglones()` pinta también lo que falta, y salen `htmlPorLlenar()` y `htmlLoQueFalta()`.
+- "¿Qué es?" pasa a Corregir, en seis cuadros. "Puedes decir" muestra dónde queda cada frase.
+- Tokens `--fk-tiquete-*`; DM Mono se carga solo para la factura.
 
 ### style(inicio): ASP.18, la inversión dice cuánto recibes y los botones van en metal · 2026-12-27
 

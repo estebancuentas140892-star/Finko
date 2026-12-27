@@ -33,8 +33,8 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await page.click('.nav-item--registrar');
     await page.fill('#mano-nombre', 'Almuerzo 30 mil con tarjeta de crédito');
     await page.locator('#mano-nombre').blur();
-    const con = page.locator('#mano-pie [data-hoja="cuenta"]');
-    await expect(con).toHaveText('¿Con qué pagaste?');
+    const con = page.locator('#mano-form [data-hoja="cuenta"]');
+    await expect(con).toHaveText('Pagaste con Escoger');
     await page.locator('#mano-pie [data-action="mano-guardar"]').click();
     await expect(page.locator('#mano-form')).toContainText(CON_CUAL);
     expect((await como(page)).gastos).toBe(0);
@@ -65,7 +65,7 @@ test('entre varios gastos, lleva al que le falta y después guarda los dos', asy
   await expect(page.locator('#anotar-cuerpo')).toContainText('Falta la tarjeta');
   await page.getByRole('button', { name: 'Guardar los 2' }).click();
   await expect(page.locator('#anotar-cuerpo')).toContainText(CON_CUAL);
-  await page.locator('#anotar-pie [data-hoja="cuenta"]').click();
+  await page.locator('#anotar-cuerpo [data-hoja="cuenta"]').click();
   await opcion(page, 'Mastercard').click();
   await page.getByRole('button', { name: 'Listo' }).click();
   await page.getByRole('button', { name: 'Guardar los 2' }).click();

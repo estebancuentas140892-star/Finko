@@ -25,15 +25,15 @@
 
 El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
-**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Nadie inventa su estilo:** sin diseño, se pide uno (sección 7).
+**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Nadie inventa su estilo:** se pide uno (sección 7).
 
 ---
 
 ## 2. Para quién
 
-- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver halla algo útil, sin culpa.
+- Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco, sin culpa.
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel no es más información, es decidir algo más avanzado. Nunca borra ni bloquea.
-- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, siempre iguales.
+- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
 - **Nada abruma** (regla del usuario): a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
 
 ---
@@ -71,7 +71,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 ## 5. Cómo se ve
 
-**Un solo estilo para todo Finko** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche. [Así se ve](relevo/estilo/README.md).
+**Un solo estilo para todo Finko** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; la [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Sus cuadros, al borde.
 - **Un color para cada parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
@@ -91,13 +91,13 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Los dólares, también en pesos.
+- Pesos así: $1.350.000. Los dólares, igual.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; el resto, al tocar.
-- **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte.
+- **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar es el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
-- **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**.
-- **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo.
+- **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
+- **Lo que se toca va abajo,** cerca del pulgar, sin tapar nada.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.
