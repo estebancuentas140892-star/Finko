@@ -32,9 +32,9 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 2. Para quién
 
 - Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
-- **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
+- **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel no es más información, es decidir algo más avanzado. Nunca borra ni bloquea.
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
-- **Nada abruma y todo guía:** una cosa a la vez, que dice para qué sirve. Lo demás, a un toque y a la vista.
+- **Nada abruma** (regla del usuario): a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
 
 ---
 
@@ -42,7 +42,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo anotado se refleja donde va.
 - **La persona corrige, no llena.**
-- **Ayuda a decidir, no rellena** (regla del usuario, 2026-12-27). Donde un dato solo informa, Finko pregunta, deja escoger y muestra qué pasa con sus números.
+- **Ayuda a decidir, no rellena** (regla del usuario, 2026-12-27). Finko pregunta, deja escoger y muestra qué pasa con sus números. Lo demás no va.
 - **No inventa.** Si falta un dato, lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
