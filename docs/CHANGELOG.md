@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(marcas): TIN.15, los logos del mismo tamaño a la vista · 2026-12-27
+
+SW v1143. [ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md).
+
+- `_ESCALA` (`infra/marcas.js`) se recalcula para todas las marcas: cuenta también cuánto pinta el dibujo. Sin medida propia, 0,74.
+- "Otro" lleva el +, y `htmlCuadroOtro()` ya no recibe `dibujo`.
+
 ### style(primer-uso): TIN.14, los cuadros de los bancos, parejos · 2026-12-27
 
 SW v1142. [ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md).

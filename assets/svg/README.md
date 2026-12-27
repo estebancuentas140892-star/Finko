@@ -227,10 +227,13 @@ puerta como trazo desnudo, ventana como chispa.
   sin distorsión ni reinterpretación. Uso nominativo: identificar los servicios
   del propio usuario; si un titular objeta, se retira el archivo y su fila del
   catálogo y el fallback de iniciales absorbe.
-- **En el teléfono la app los achica y les da luz** ([ADR 311](../../docs/DECISIONS/311-los-logos-parejos-y-con-brillo.md)):
-  el archivo no trae nada de eso. Un logo que no sea cuadrado lleva su medida en
-  `_ESCALA` (`modules/infra/marcas.js`): la menor entre 12,6 / √(ancho x alto),
-  17,4 / ancho y 13 / alto. Si el dibujo pesa más de un lado, se corre con `_CORRIDO`:
+- **En el teléfono la app los achica y les da luz** ([ADR 311](../../docs/DECISIONS/311-los-logos-parejos-y-con-brillo.md)
+  y [356](../../docs/DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md)):
+  el archivo no trae nada de eso. Cada logo lleva su medida en `_ESCALA`
+  (`modules/infra/marcas.js`; sin ella va en 0,74): la menor entre
+  10 / (√(ancho x alto) x lleno^0,25), 15,5 / ancho y 11,8 / alto, donde "lleno" es la
+  parte de su caja que el dibujo pinta, de 0 a 1. Después se mira al lado de los demás:
+  Nu, Lulo Bank, Colpatria y ChatGPT se acomodaron a ojo. Si el dibujo pesa más de un lado, se corre con `_CORRIDO`:
   el promedio entre el centro de su tinta y el de su silueta, solo si los dos caen al
   mismo lado y se alejan más de 0,6 y de 0,5, sobre 24. Los tonos del cuadro salen solos
   del `color` del catálogo (`infra/tonos.js`).
