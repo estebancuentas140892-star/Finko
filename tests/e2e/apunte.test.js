@@ -49,6 +49,7 @@ const pegar = (page, texto) => page.evaluate((t) => {
 const decir = async (page, texto) => {
   await lasFormas(page);
   await page.click('[data-action="apunte-hablar"]');
+  await page.click('[data-action="apunte-empezar"]');
   await page.waitForFunction(() => window.__escucha);
   await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
   await page.click('[data-action="apunte-listo"]');
@@ -255,6 +256,38 @@ test.describe('hablar', () => {
     await expect(page.locator('#mano-nombre')).toHaveValue('Andrés');
   });
 
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`en ${nivel}, el micrófono espera a "Empezar a hablar", una pausa no lo corta y "Terminar" lee todo (ADR 338)`, async ({ page }) => {
+      await abrir(page, { config: { ...estadoBase().config, nivel } });
+      await lasFormas(page);
+      await page.click('[data-action="apunte-hablar"]');
+      await expect(page.locator('.apu-oye')).toContainText('Puedes decir');
+      expect(await page.evaluate(() => Boolean(window.__escucha))).toBe(false);
+      // Un doble toque no lo apaga: "Terminar" queda en el mismo lugar.
+      await page.locator('[data-action="apunte-empezar"]').dblclick();
+      await expect(page.locator('.apu-oye')).toContainText('Te escucho');
+      await page.evaluate(() => {
+        const ronda = window.__escucha;
+        ronda.onresult({ results: [[{ transcript: 'almuerzo con Nequi' }]] });
+        ronda.onend();
+        window.__escucha.onresult({ results: [[{ transcript: '18 mil' }]] });
+      });
+      await expect(page.locator('.ano-oido')).toHaveText('almuerzo con Nequi 18 mil');
+      await page.click('[data-action="apunte-listo"]');
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+    });
+  }
+
+  test('terminar sin decir nada deja empezar otra vez', async ({ page }) => {
+    await abrir(page);
+    await lasFormas(page);
+    await page.click('[data-action="apunte-hablar"]');
+    await page.click('[data-action="apunte-empezar"]');
+    await page.waitForTimeout(600); // pasado el doble toque
+    await page.click('[data-action="apunte-listo"]');
+    await expect(page.locator('[data-action="apunte-empezar"]')).toBeFocused();
+  });
+
   test('lo que no entiende lo dice y deja escribirlo', async ({ page }) => {
     await abrir(page);
     await decir(page, 'pues eso que te decía ayer de la cosa');
@@ -373,6 +406,8 @@ for (const tema of ['light', 'dark']) {
     await registrar(page, false);
     await revisar('las formas');
     await page.click('[data-action="apunte-hablar"]');
+    await revisar('antes de hablar');
+    await page.click('[data-action="apunte-empezar"]');
     await revisar('oyendo');
   });
 }
@@ -509,6 +544,7 @@ test('al hablar en un teléfono bajito, lo último que se dijo queda a la vista'
   await abrir(page, {}, false);
   await page.click('[data-action="apunte-hablar"]');
   await expect(page.locator('.apu-oye [data-pose="oreja"]')).toBeVisible();
+  await page.click('[data-action="apunte-empezar"]');
   await page.waitForFunction(() => window.__escucha);
   await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), `${'pagué el mercado de la semana y '.repeat(5)}el taxi`);
   await expect(page.locator('.ano-oido__ultima')).toBeInViewport({ ratio: 1 });

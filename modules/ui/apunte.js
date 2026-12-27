@@ -12,7 +12,7 @@ import { icon } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, sinPunto } from '../infra/utils.js';
 import { SECCIONES } from './anotar-seccion.js';
-import { boton, enlace, htmlOido } from './anotar-vista.js';
+import { boton, enlace, htmlOido, htmlOndas } from './anotar-vista.js';
 import { datoDeLaCategoria, datoDeLaCuenta, datoDeLaFecha, datoDeLoQueSeRepite } from './factura-viva.js';
 import { htmlFormas } from './formas.js';
 import * as datos from './mano-datos.js';
@@ -169,18 +169,22 @@ export const htmlParece = x => `
     <div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${x.no ? `<button type="button" class="ano-enlace ano-enlace--izquierda" data-action="${x.accion}">${esc(x.no)}</button>` : ''}</div>
   </section>`;
 
-/** Mientras oye: Tino detrás del cuadro, con unos ejemplos o lo que va oyendo (ADR 336 D6). */
-export const htmlOyendo = oido => `
-  <section class="apu-oye" aria-label="Te escucho">
+/**
+ * Hablar: Tino detrás del cuadro, con unos ejemplos o lo que va oyendo (ADR 336 D6).
+ * @param {string} oido
+ * @param {boolean} oye ¿Ya se tocó "Empezar a hablar"? Antes, el micrófono está apagado (ADR 338).
+ */
+export const htmlOyendo = (oido, oye) => `
+  <section class="apu-oye" aria-label="${oye ? 'Te escucho' : 'Puedes decir'}">
     ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
     <div class="apu-oye__cuadro">
-      <p class="apu-oye__t">${icon('micro')}<b>Te escucho</b></p>
+      <p class="apu-oye__t">${oye ? `${htmlOndas()}<b>Te escucho</b>` : '<b>Puedes decir</b>'}</p>
       <div id="apunte-oido">${htmlLoOido(oido)}</div>
     </div>
   </section>`;
 export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}</p>`
   : `<ul class="apu-ejemplos alternan" role="list">${OPCIONES.map(o => `<li data-parte="${FORMULARIOS[o.tipos[0]].parte}"><span class="parte-icono" aria-hidden="true">${_icono(o.tipos[0])}</span><span>“${o.ejemplo}”</span></li>`).join('')}</ul>`);
-export const htmlPieOyendo = () => boton({ texto: 'Listo', accion: 'apunte-listo' }) + enlace({ texto: 'Mejor lo escribo', accion: 'apunte-escribir' });
+export const htmlPieOyendo = oye => boton(oye ? { texto: 'Terminar', accion: 'apunte-listo', icono: 'check' } : { texto: 'Empezar a hablar', accion: 'apunte-empezar', icono: 'micro' }) + enlace({ texto: 'Mejor lo escribo', accion: 'apunte-escribir' });
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });
 export const htmlTeclas = () => `<div class="kp-zona apu-teclas">${htmlTecladoFinko({ sistema: false })}</div>`;

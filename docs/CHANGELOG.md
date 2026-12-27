@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(anotar): VOZ.1, empezar y terminar de hablar · 2026-12-27
+
+SW v1123. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
+
+- "Hablar" espera a "Empezar a hablar": antes encendía el micrófono al abrir.
+- Una pausa ya no corta la frase, tampoco en el computador. Se apaga sola tras 20 segundos sin oír nada.
+
 ### feat(inicio): REG.2, "Qué bueno verte" en una ventana · 2026-12-27
 
 SW v1122. [ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md), ficha [regreso](contexto/regreso.md).

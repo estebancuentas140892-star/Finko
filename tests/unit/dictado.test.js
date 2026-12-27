@@ -448,7 +448,7 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     expect(instancia.onend).toBeNull();
   });
 
-  it('"Terminar" sin haber dicho nada vuelve al recuadro con "Hablar"', () => {
+  it('"Terminar" sin haber dicho nada vuelve al recuadro con "Hablar"', async () => {
     let instancia;
     globalThis.webkitSpeechRecognition = class {
       constructor() { instancia = this; }
@@ -458,6 +458,10 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     };
     const hoja = abrirDictado();
     tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    // Un doble toque no lo apaga; pasado ese instante, sí (ADR 338).
+    tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    expect(instancia.abortado).toBeUndefined();
+    await new Promise((sigue) => { setTimeout(sigue, 550); });
     tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
     expect(instancia.abortado).toBe(true);
     const boton = hoja.querySelector('[data-action="dictar-escuchar"]');

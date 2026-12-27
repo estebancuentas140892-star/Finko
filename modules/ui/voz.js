@@ -10,6 +10,15 @@
 /** El reconocimiento de voz del navegador, si lo hay (Chrome, Safari). */
 const _Reconocedor = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition ?? null;
 
+/** Lo que espera callada antes de soltar el micrófono sola: nadie lo deja abierto por olvido. */
+export const SILENCIO_MAX = 20_000;
+
+/** Lo que espera para volver a oír si la ronda acabó sin una palabra. */
+const _ENTRE_RONDAS = 300;
+
+/** Un doble toque en "Empezar" cae en "Terminar", que queda en el mismo lugar: ese no cuenta. */
+const _DOBLE_TOQUE = 500;
+
 /** ¿Este navegador sabe escuchar? */
 export const hayVoz = () => Boolean(_Reconocedor());
 
@@ -34,6 +43,12 @@ async function _pedirMicrofono() {
  * Empieza a oír. Si la voz dice `not-allowed`, pide el permiso una vez y
  * vuelve a empezar sola.
  *
+ * **Una pausa no la termina** (ADR 338): el navegador corta solo cuando la
+ * persona calla, así que se empieza otra ronda y se junta lo oído. Acaba con
+ * `terminar()`, con un error, si se sale de Finko o tras `SILENCIO_MAX`. No se
+ * usa `continuous`: en iPhone y Android repite palabras. Si el teléfono no
+ * deja empezar otra ronda, entrega lo que ya oyó.
+ *
  * `terminar()` no espera al navegador (2026-12-20): en algunos teléfonos
  * `stop()` no corta la escucha ni avisa `onend`. Suelta el micrófono con
  * `abort()` y entrega lo que ya oyó. `soltar()` lo suelta sin entregar nada.
@@ -47,6 +62,11 @@ export function escuchar({ alOir, alTerminar }) {
   let vivo = true;
   let actual = null;
   let oido = '';
+  /** Lo de las rondas que ya acabaron. */
+  let antes = '';
+  let silencio = 0;
+  let reciente = true;
+  setTimeout(() => { reciente = false; }, _DOBLE_TOQUE);
   let yaPidio = false;
 
   const desconectar = (abortar) => {
@@ -61,7 +81,18 @@ export function escuchar({ alOir, alTerminar }) {
   const entregar = (fallo) => {
     if (!vivo) return;
     vivo = false;
+    clearTimeout(silencio);
     alTerminar({ oido, fallo });
+  };
+
+  const esperarSilencio = () => {
+    clearTimeout(silencio);
+    silencio = setTimeout(() => { desconectar(true); entregar(oido ? '' : 'no-speech'); }, SILENCIO_MAX);
+  };
+  const otraRonda = () => {
+    if (!vivo) return;
+    if (globalThis.document?.hidden) { entregar(oido ? '' : 'no-speech'); return; }
+    empezar();
   };
 
   const empezar = () => {
@@ -73,12 +104,20 @@ export function escuchar({ alOir, alTerminar }) {
     actual.continuous = false;
     actual.maxAlternatives = 1;
     actual.onresult = (e) => {
-      oido = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
+      const deLaRonda = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
+      oido = [antes, deLaRonda].filter(Boolean).join(' ');
+      esperarSilencio();
       alOir(oido);
     };
     actual.onerror = (e) => { fallo = e?.error ?? 'otro'; };
     actual.onend = async () => {
       desconectar(false);
+      if (!fallo || fallo === 'no-speech') {
+        const dijoAlgo = oido !== antes;
+        antes = oido;
+        if (dijoAlgo) otraRonda(); else setTimeout(otraRonda, _ENTRE_RONDAS);
+        return;
+      }
       if (oido || fallo !== 'not-allowed') { entregar(oido ? '' : fallo); return; }
       if (yaPidio) { entregar('voz-negada'); return; }
       if (!globalThis.navigator?.mediaDevices?.getUserMedia) { entregar(fallo); return; }
@@ -93,13 +132,18 @@ export function escuchar({ alOir, alTerminar }) {
     } catch {
       desconectar(false);
       // Un instante después: quien llama ya tiene con qué soltarla.
-      queueMicrotask(() => entregar('no-arranca'));
+      queueMicrotask(() => entregar(oido ? '' : 'no-arranca'));
     }
   };
+  esperarSilencio();
   empezar();
 
   return {
-    terminar: () => { desconectar(true); entregar(oido ? '' : 'aborted'); },
-    soltar: () => { vivo = false; desconectar(true); },
+    terminar: () => {
+      if (!oido && reciente) return;
+      desconectar(true);
+      entregar(oido ? '' : 'aborted');
+    },
+    soltar: () => { vivo = false; clearTimeout(silencio); desconectar(true); },
   };
 }
