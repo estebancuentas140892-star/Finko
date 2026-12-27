@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): CON.2, "Guarda para una emergencia" muestra cuánto te queda · 2026-12-27
+
+SW v1146. [ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md), ficha [consejos](contexto/consejos.md).
+
+- Un consejo puede traer `porcion: { parte, de }`: `htmlCosa()` pinta la barra y pone en negrita la cifra del dato.
+- El título ya no lleva el valor: el botón lo dice con `largo`, menos con el ojo cerrado.
+
 ### style(aspecto): ASP.19, el tema claro con luz y "Te faltan" de un toque · 2026-12-27
 
 SW v1145. [ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [inicio](contexto/inicio.md).

@@ -489,6 +489,11 @@
   --fk-fondo-usa: linear-gradient(180deg, #ffb3a3, #f27a66);
   --fk-fondo-usa-liso: #f8937f;
   --fk-fondo-usa-tinta: #3d0a04;
+  /* Una parte de lo que sobra, en Inicio (ADR 358). */
+  --fk-porcion-guarda: linear-gradient(180deg, #2fa777, #0f6b49);
+  --fk-porcion-queda: linear-gradient(180deg, #8fc4e6, #4d8cb5);
+  --fk-porcion-corte: #ffffff;
+  --fk-porcion-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */

@@ -49,7 +49,7 @@ export function cosaDelConsejo(c) {
   const clave = `consejo:${c.clave}`;
   const [de, categoria] = c.clave.split(':');
   return {
-    clave, parte: _PARTE[de] ?? 'gast', dibujo: categoria ? iconoCategoria(iconoDeCategoriaGasto(categoria, S.categoriasPersonalizadas ?? [])) : '', que: c.titulo, monto: c.monto, lineas: c.lineas, porque: Boolean(c.porque && c.boton),
+    clave, parte: _PARTE[de] ?? 'gast', dibujo: categoria ? iconoCategoria(iconoDeCategoriaGasto(categoria, S.categoriasPersonalizadas ?? [])) : '', que: c.titulo, monto: c.monto, porcion: c.porcion, lineas: c.lineas, porque: Boolean(c.porque && c.boton),
     // Sin otro botón, "Ver por qué" es el principal.
     botones: [{ texto: c.cerrar ?? 'Ahora no', accion: 'cosa-dejar', datos: { clave }, salta: true }, ...(c.boton ? [c.boton] : c.porque ? [{ texto: 'Ver por qué', accion: 'consejo-porque', ventana: true, hace: 'porque' }] : [])],
   };
