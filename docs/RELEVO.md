@@ -59,6 +59,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
 - **Se espera:** los cuatro dibujos y el de Más. **Para el PR 150:** qué cambió en sus mismos archivos está en ese plan.
 
+### Tino con pelaje (cuenta de Linay)
+- **Rama:** `claude/project-thread-51zl17`, ADR 325. 2026-12-27, 2:10 a. m.
+- **Siguiente paso:** pasar los 21 dibujos de `assets/tino/` con luz, volumen y pelo, sin cambiar su forma, y publicarlos.
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
