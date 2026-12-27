@@ -42,7 +42,8 @@ test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 3
 
 test('lo de arriba lleva el color de la sección: la placa, más oscura; el nombre y la cifra, el mismo (ADR 321 y 335)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
-  await sembrar(page, estadoBase({ cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true }] }));
+  await sembrar(page, estadoBase({ cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true }],
+    compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: new Date().getDate(), activo: true }] }));
   for (const hash of ['gast', 'fondo']) {
     await page.goto(`/#${hash}`);
     const placa = page.locator('.section.active .bloque-tabs');
