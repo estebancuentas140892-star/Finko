@@ -26,6 +26,16 @@ describe('cuidadosDeHoy()', () => {
     expect(claves({ ...state, gastos: [gasto(1_000_000)] })).toEqual([]);
   });
 
+  it('una inversión por cumplirse dice cuánto recibes y qué día (ADR 354)', () => {
+    const de = inv => cuidadosDeHoy({ inversiones: [{ id: 'v', nombre: 'CDT', monto: 5_000_000, plazoMeses: 6, fechaInicio: '2026-07-04', ...inv }] }, { hoyISO }).pendientes[0];
+    const cdt = de({ tipo: 'CDT', tasaEA: 9.5 });
+    expect(cdt.cerca).toBe(true);
+    expect(cdt.monto).toBeGreaterThan(5_000_000);
+    expect(Number.isInteger(cdt.monto)).toBe(true);
+    expect(cdt.lineas).toEqual(['Lo recibes el 4 de enero. Si no le avisas al banco, puede renovarse solo.']);
+    // Sin tasa no hay ganancia que calcular.
+    expect(de({ tipo: 'Fondo' })).toMatchObject({ monto: 5_000_000, cerca: false, lineas: ['Es lo que pusiste. Se cumple el 4 de enero. Algunas inversiones se renuevan solas.'] });
+  });
   it('una inversión entra quince días antes de vencer y sale al pasar la fecha', () => {
     const cdt = (fechaInicio) => ({ inversiones: [{ id: 'v', tipo: 'CDT', nombre: 'CDT', monto: 1, plazoMeses: 6, fechaInicio }] });
     expect(cuidadosDeHoy(cdt('2026-07-04'), { hoyISO }).pendientes[0]).toMatchObject({ clave: 'inversion-por-vencer:v', parte: 'inversion', que: 'Tu CDT', pasa: 'vence el 4 de enero' });

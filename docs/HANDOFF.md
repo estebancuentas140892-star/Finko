@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9174/9174 (2026-12-27, SW v1140) |
+| Tests unitarios + integración | 9175/9175 (2026-12-27, SW v1141) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Las categorías con grosor - 2026-12-27**
-Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1140.
+Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1141.
+
+**La inversión dice cuánto recibes - 2026-12-27**
+Y los botones de Inicio van en metal ([ADR 354](DECISIONS/354-la-inversion-dice-cuanto-recibes.md)). SW v1140.
 
 **La barra con relieve y los botones de arriba parejos - 2026-12-27**
 Registrar es una tecla ([ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md)). SW v1139.
@@ -40,9 +43,6 @@ Todo encaja, en verde ([ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.
 
 **Piezas de color y botones que se aprietan - 2026-12-27**
 También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)). SW v1137.
-
-**Aceptar los términos, en una sola pieza - 2026-12-27**
-Se toca completa y se pone verde ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5). SW v1136.
 
 ---
 

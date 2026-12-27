@@ -13,7 +13,7 @@ Con los logos con más cuerpo ([349](349-el-aviso-de-un-pago-y-los-logos-en-clar
 - **D1. Cada ícono lleva un canto en un tono hondo de su propio color,** y su sombra. No el gris de la barra: las categorías van sobre fondos claros.
 - **D2. Volumen dentro del metal:** un brillo en el borde de arriba y sombra hacia el pie. Va en el dibujo que escribe `scripts/metal-iconos.js`; el canto, en `infra/cantos.js`, que escribe el mismo script.
 - **D3. El canto es un `box-shadow`, no un filtro,** para que una lista larga se deslice bien. La pizza y la claqueta sí usan filtro, porque dejan un vacío por fuera y su canto sigue la figura. En un celular limitado no hay sombra difusa ni filtro.
-- **D4. En Día a día, más grandes:** 48 px en la lista (antes 42) y 42 en "En qué se va" (antes 34). La fila mide lo mismo.
+- **D4. En Día a día, más grandes:** 48 px en la lista (antes 42) y 40 en "En qué se va" (antes 34). La fila mide lo mismo.
 - **D5. Antojos pasa a crema y Mascotas, a un morado más oscuro.** Se confundían con Mercado y con Familia. `metal-iconos.test.js` avisa si dos categorías de Día a día vuelven a parecerse.
 
 - **D6. El logo del banco sale de encima del dibujo** y va pequeño, junto al valor. Tapaba una esquina, y con ella parte de lo que hace reconocible al dibujo. En la lista de una sola categoría sigue siendo el ícono de la fila, salvo que haya logo de la empresa.
