@@ -79,12 +79,12 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; plata deshace; cobre corrige; acero cambia; rojo elimina.
+- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el + (y la luz dorada, [dónde estás](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md)); plata deshace; cobre corrige; acero cambia; rojo elimina.
 - **Pocas cajas, cifras grandes;** la ficha llena el renglón.
 - **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Sin logo, iniciales.
 - **Las piezas se separan por color, sin línea** ([350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)), que no compite con los valores.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
-- **No va:** vidrio borroso, brillos (salvo barra e íconos), videos, animaciones sin fin, rachas, puntos ni lecciones.
+- **No va:** vidrio borroso, brillos (salvo barra e íconos), videos, animaciones sin fin, rachas ni puntos.
 
 ---
 

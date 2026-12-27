@@ -53,19 +53,19 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     /* Lo que mide la barra de abajo. `--barra-pie` es el espacio debajo de
        los nombres: la franja de gestos o, si no hay, 12 px. `--barra-alto` va
        sin la franja, y de él salen el final de las listas y la altura de los
-       avisos. `--barra-mas` es la moneda y `--barra-mas-abajo`, a qué altura
+       avisos. `--barra-mas` es el alto de la tecla y `--barra-mas-abajo`, a qué altura
        queda sobre el pie. */
     --barra-pie: max(12px, var(--fk-zona-abajo));
     --barra-alto: calc(82px + var(--barra-pie) - var(--fk-zona-abajo));
     --barra-letra: min(0.84375rem, 15px);
     --barra-curva: 28px;
-    --barra-mas: 56px;
-    --barra-mas-abajo: 9px;
+    --barra-mas: 58px;
+    --barra-mas-abajo: 28px;
     --fk-header-height: var(--barra-alto);
     --fk-fin-de-lista: calc(var(--barra-alto) + 16px + var(--fk-zona-abajo));
   }
-  /* Con su nombre debajo, la moneda se achica para que quepan los dos. */
-  body:not(.kid).con-nombre-registrar { --barra-mas: 48px; --barra-mas-abajo: calc(21px + 0.6 * var(--barra-letra)); }
+  /* Con su nombre debajo, la tecla se achica para que quepan los dos. */
+  body:not(.kid).con-nombre-registrar { --barra-mas: 52px; --barra-mas-abajo: calc(21px + 0.6 * var(--barra-letra)); }
   body:not(.kid) #sec-dash { --portada-1: var(--fk-portada-inicio-1); --portada-2: var(--fk-portada-inicio-2); }
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
   body:not(.kid) #sec-compromisos { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
@@ -431,7 +431,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
      franja de gestos. Igual en los dos temas. Es una pieza de metal: luz en las
      puntas, sombra abajo y el borde dorado. Los íconos son figuras llenas, con
      reflejo y grueso: plateadas, y dorada con luz la de la ventana abierta.
-     Registrar es una moneda. */
+     Registrar es una tecla que sale por encima (ADR 352). */
   body:not(.kid) .sidebar {
     --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
@@ -467,13 +467,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1px 0 var(--fk-barra-canto-plata)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)); }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 34px; margin-block: -1px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata)) drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata-2)) drop-shadow(0 4px 3px var(--fk-barra-caida)); transition: translate var(--fk-transition-fast); }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-aqui); }
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro-viva") var(--fk-barra-aqui); filter: drop-shadow(0 1px 0 var(--fk-barra-canto-oro)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)) drop-shadow(0 0 7px var(--fk-barra-resplandor)); }
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { translate: 0 -4px; fill: url("#barra-oro-viva") var(--fk-barra-aqui); filter: drop-shadow(0 1.5px 0 var(--fk-barra-canto-oro)) drop-shadow(0 1.5px 0 var(--fk-barra-canto-oro-2)) drop-shadow(0 5px 3px var(--fk-barra-caida)) drop-shadow(0 0 8px var(--fk-barra-resplandor)); }
   /* La marca del borde y la luz que cae de ella sobre el ícono. Son una
      sola pieza y se deslizan juntas. */
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before,
@@ -495,20 +495,22 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> [data-section="gast"]:is(.active, .nav-item--bloque-activo)) { --barra-puesto: 1; --barra-lado: 0; }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> [data-section="ahorro"].active) { --barra-puesto: 3; --barra-lado: 0; }
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]:has(> [data-section="mas"].active) { --barra-puesto: 4; --barra-lado: -1; }
-  /* La moneda, al centro. En Principiante, con su nombre a la altura de los
+  /* La tecla, al centro. En Principiante, con su nombre a la altura de los
      otros. */
-  body:not(.kid) .sidebar .nav-item--registrar { justify-content: flex-end; gap: 3px; padding: 0 0 var(--barra-mas-abajo); }
+  body:not(.kid) .sidebar .nav-item--registrar { justify-content: flex-end; gap: 9px; padding: 0 0 var(--barra-mas-abajo); }
   body:not(.kid) .sidebar .nav-item--registrar:has(> .nav-item__label:not([hidden])) { padding-bottom: calc(18px - 0.6 * var(--barra-letra)); }
   body:not(.kid) .sidebar .nav-item__fab {
-    width: var(--barra-mas);
+    width: calc(var(--barra-mas) + 8px);
+    margin-top: -14px;   /* sale por encima de la barra */
     height: var(--barra-mas);
-    border-radius: 50%;
-    background: radial-gradient(circle at 34% 24%, var(--fk-barra-viva-oro-1), var(--fk-barra-moneda-1) 24%, var(--fk-barra-moneda-2) 58%, var(--fk-barra-moneda-3));
-    box-shadow: inset 0 0 0 3px var(--fk-barra-aro), inset 0 -4px 5px var(--fk-barra-moneda-3), 0 2px 0 var(--fk-barra-canto-oro), 0 6px 12px var(--fk-barra-caida);
-    color: var(--fk-barra-mas);
+    border-radius: 18px;
+    background: var(--fk-barra-tecla);
+    box-shadow: var(--fk-barra-tecla-borde);
+    color: var(--fk-metal-oro-tinta);
     transition: transform var(--fk-transition-fast);
   }
-  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 28px; stroke-width: 2.8; }
+  body:not(.kid) .sidebar .nav-item--registrar:active .nav-item__fab { transform: translateY(4px); box-shadow: var(--fk-barra-tecla-apretada); }
+  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 32px; stroke-width: 3.2; }
   /* En un celular sencillo, sin las sombras de los íconos. */
   html[data-detalle="sencillo"] body:not(.kid) .sidebar .nav-item .nav-item__icon.icon { filter: none; }
   /* La copia que va dentro del detalle de una deuda o un fijo. */

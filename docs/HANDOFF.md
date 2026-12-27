@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la pantalla del nombre. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la barra con relieve. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9174/9174 (2026-12-27, SW v1138) |
+| Tests unitarios + integración | 9170/9170 (2026-12-27, SW v1139) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La barra con relieve y los botones de arriba parejos - 2026-12-27**
+Registrar es una tecla ([ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md)). SW v1139.
 
 **La pantalla del nombre en piezas - 2026-12-27**
 Todo encaja, en verde ([ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md)). SW v1138.
@@ -40,9 +43,6 @@ Se toca completa y se pone verde ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro
 
 **Tino saluda sin cuadro - 2026-12-27**
 Y el teclado ya no tapa lo de aceptar ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md)). SW v1135.
-
-**El aviso de un pago y los logos en claro - 2026-12-27**
-Piezas que encajan y logos con más cuerpo ([ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). SW v1134.
 
 ---
 

@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.17, la barra con relieve y los botones de arriba parejos · 2026-12-27
+
+SW v1139. [ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- El reparto parejo es solo CSS (`--parte-ancho`): `shell.js` ya no escribe `data-filas`.
+- La tecla de Registrar sale unos 5 px por encima de la barra; la prueba que lo prohibía ahora pide que salga menos de 8.
+
 ### style(primer-uso): TIN.13, la pantalla del nombre en piezas que encajan · 2026-12-27
 
 SW v1138. [ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md).

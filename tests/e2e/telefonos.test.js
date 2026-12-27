@@ -259,6 +259,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
         const tabs = [...r.querySelectorAll('.bloque-tabs__tab')];
         return {
           alto: Math.round(r.getBoundingClientRect().height),
+          anchos: new Set(tabs.map(t => Math.round(t.getBoundingClientRect().width))).size,
           filas: new Set(tabs.map(t => Math.round(t.getBoundingClientRect().top))).size,
           orden: tabs.map(t => t.dataset.section),
           salen: tabs.filter(t => t.scrollWidth > t.clientWidth + 1).length,
@@ -266,6 +267,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
         };
       });
       expect(m.filas).toBe(filas);
+      expect(m.anchos, 'todas del mismo ancho (ADR 352)').toBe(1);
       expect(m.alto).toBeLessThanOrEqual(filas === 2 ? 130 : 64);
       expect(m.orden).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
       expect(m.salen + m.fuera).toBe(0);

@@ -268,7 +268,13 @@ test('la barra va de borde a borde y solo Principiante lee "Registrar"', async (
     await expect(page.locator('#sidebar .nav-item--registrar .nav-item__label')).toBeVisible({ visible: nivel === 'principiante' });
     await expect(page.locator('#sidebar .nav-item--registrar')).toHaveAccessibleName(/^Registrar/);
     const mas = await page.locator('#sidebar .nav-item__fab').boundingBox();
-    expect(mas.y, 'el + no sobresale').toBeGreaterThan(barra.y);
+    // ADR 352: la tecla sale un poco por encima de la barra, y su nombre va a la altura de los demás.
+    expect(barra.y - mas.y, `el + sale en ${nivel}`).toBeGreaterThan(1);
+    expect(barra.y - mas.y, `el + no tapa la lista en ${nivel}`).toBeLessThan(8);
+    if (nivel === 'principiante') {
+      const [suyo, otro] = await page.locator('#sidebar').evaluate(b => ['.nav-item--registrar', '[data-section="ahorro"]'].map(s => b.querySelector(`${s} .nav-item__label`).getBoundingClientRect().top));
+      expect(Math.abs(suyo - otro)).toBeLessThanOrEqual(1);
+    }
     await expect(page.locator('#sidebar .nav-item--bloque-activo, #sidebar .nav-item.active').first()).toHaveCSS('color', 'rgb(243, 192, 60)');
   }
 });
