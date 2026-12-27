@@ -90,12 +90,12 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Lo que va en dólares, también en pesos.
+- Pesos así: $1.350.000. Los dólares, también en pesos.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
-- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
-- **El espacio se aprovecha,** sin huecos.
-- **Lo que se toca va abajo,** cerca del pulgar: botones y lo que se escoge. Arriba, lo que se lee. Salvo que tape algo.
+- **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas y lo que se lee de corrido, a la izquierda.
+- **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo. Arriba, lo que se lee.
 - **Los ejemplos cambian:** cada campo tiene varios, propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.

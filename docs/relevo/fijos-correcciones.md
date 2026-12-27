@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-27, por la cuenta de Linay. **Estado: una parte dibujada, lo demás por pegar.**
 > **Ya quedó en el lienzo, revisado:** la nevera fuera, cada pago en su ficha, el teléfono del plan del celular, las sumas, y pagar y deshacer en "Tócalo".
-> **Falta** lo del mensaje de abajo. **Entregado a Linay el 2026-12-27, por pegar,** con cinco imágenes: `cuadros-nuevos`, `cuadros-casos`, `factura-que-se-llena`, `suscripciones-botones-abajo` y `usas-todos-1`.
+> **Falta** lo del mensaje de abajo. **No se pega todavía:** falta escoger cómo se unen los cuadros con la parte superior, y el punto 1 cambia. Va con cinco imágenes: `cuadros-nuevos`, `cuadros-casos`, `factura-que-se-llena`, `suscripciones-botones-abajo` y `usas-todos-1`.
 
 ## Lo que se decidió
 
@@ -12,7 +12,7 @@
 3. **Las empresas y suscripciones, en filas de cuatro,** con las categorías como botones y solo la escogida a la vista. Lo escogió Linay entre cuatro formas: todo cabe sin bajar. Los botones van abajo, cerca del pulgar (regla suya del 2026-12-27), y no se mueven al cambiar de categoría. Descartado: todos los grupos en una hoja, fichas con un color por categoría, y "las más usadas" con buscador.
 4. **"¿Usas todos estos?" en lugar de "Tus servicios de video".** Idea de Linay ("me encantó esta estrategia"): la persona marca lo que casi no usa y ve cuánto se ahorraría. Finko no le dice cuáles cancelar, porque no sabe cuáles usa.
 
-5. **Los cuadros se quedan con su forma de hoy,** en Fijos y en Día a día ("sigo prefiriendo el actual"). Se probaron siete más y ninguna gustó: carpetas, bolsillos, tiquete, dentro de la portada, logos que se encienden al pagar, hojas que se pasan y una barrita abajo. **La forma no se reabre; el acabado sí:** pidió mejorarlo ("me gusta el actual, pero me gustaría mejorarle su diseño") y escogió "Las dos juntas": metal con luz dorada en el abierto y, adentro, lo importante en grande.
+5. **Los cuadros cambian de acabado y se unen con la parte superior,** en Fijos y en Día a día. Escogido: "Las dos juntas", metal con luz dorada en el abierto y, adentro, lo importante en grande. Después pidió unirlos con la parte superior y centrar el texto. Tiene tres para escoger: A, una sola pieza con la portada (recomendada); B, sobre el borde; C, monedas. Ya descartó siete, y no se repiten: carpetas, bolsillos, tiquete, pestañas dentro de la portada, logos que se encienden al pagar, hojas que se pasan y una barrita abajo.
 6. **"En espera" es un tercer cuadro,** idea de Linay: ahí van "Este mes no tocan" y "En pausa", para no llenar la lista. Sale solo si hay algo adentro.
 7. **La factura que se va llenando,** aprobada por Linay: al anotar un pago fijo, cada dato entra como renglón y abajo queda solo lo que falta.
 
