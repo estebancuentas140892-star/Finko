@@ -57,12 +57,15 @@
   #sec-dash .perfil-inicio__saludo > [hidden],
   #sec-dash[data-llegada="lugares"] .perfil-inicio__saludo > p { display: none; } /* ahí saluda Tino */
   #sec-dash > .perfil-inicio > .perfil-inicio__marca {
-    width: 40px;
-    height: 40px;
+    width: auto;
+    height: auto;
     margin: 0;
-    border-radius: var(--fk-forma-icono);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
   }
-  #sec-dash .perfil-inicio__marca .marca-isotipo { width: 20px; height: 24px; }
+  #sec-dash .perfil-inicio__marca .marca-isotipo { width: 29px; height: 34px; }
   #sec-dash .perfil-inicio__acciones { gap: 8px; margin: 0; }
   #sec-dash .perfil-inicio__acciones > button {
     display: flex;
@@ -299,7 +302,7 @@
   .ini-hoja__cerrar.modal__close { position: absolute; top: 18px; right: 20px; z-index: 1; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .ini-hoja__interior { max-height: 88dvh; overflow-y: auto; }
   .ini-hoja__cabeza { padding: 26px 76px 14px 26px; }
-  .ini-hoja__titulo { margin: 0 0 4px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; outline: none; }
+  .ini-hoja__titulo { margin: 0 0 4px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; outline: none; }
   @media (max-width: 340px) { .ini-hoja__titulo { font-size: 1.375rem; } }
   .ini-hoja__sub { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--fk-text-secondary); }
   .ini-hoja__cuerpo { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 2px 20px 14px; list-style: none; }
@@ -388,7 +391,7 @@
   /* La misma pregunta de la primera vez, de borde a borde. Lo que no es Tino mide
      unos 572px: el nombre, el globo, el cuadro y la barra de abajo. */
   .ini-lugares .pu-llegada { --portada-aire: 44px; flex: none; margin: 0 0 var(--portada-aire); padding: 0; overflow: visible; background: none; }
-  .ini-lugares .pu__tino { --tino-sol: clamp(130px, 100dvh - 580px, 250px) !important; flex: none; height: clamp(110px, 100dvh - 572px, 340px); min-height: 0; overflow: hidden; }
+  .ini-lugares .pu__tino { --tino-tapado: 0px; flex: none; height: clamp(130px, 100dvh - 572px, 300px); min-height: 0; overflow: hidden; }
   .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px 16px; }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */

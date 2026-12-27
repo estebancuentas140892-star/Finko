@@ -67,7 +67,7 @@ describe('hitosNuevos', () => {
   it('lo grande va antes que lo pequeño', () => {
     const ids = HITOS.map(h => h.id);
     expect(ids.indexOf('meta-lograda')).toBeLessThan(ids.indexOf('primer-ingreso'));
-    expect(HITOS.every(h => ['celebra', 'celebra-grande', 'meta-cumplida'].includes(h.pose))).toBe(true);
+    expect(HITOS.every(h => ['festeja', 'meta-cumplida'].includes(h.pose))).toBe(true);
   });
 
   it('los textos siguen el estilo de escritura (sin guion largo ni medio)', () => {

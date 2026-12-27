@@ -1058,10 +1058,12 @@ function _htmlSinGastos(p, hoyISO) {
 function _htmlNuncaGastos(hoyISO, conSituacion = true) {
   return `
     <section class="ana-vacio ana-vacio--nunca">
-      ${htmlTinoSol('grafica', { tamano: 128, clase: 'ana-vacio__tino' })}
+      ${htmlTinoSol('grafica', { clase: 'ana-vacio__tino tino-detras' })}
+      <div class="ana-vacio__cuadro">
       <h2 class="ana-vacio__titulo">Aquí vas a entender en qué se va tu dinero</h2>
       <p class="ana-vacio__texto">Se arma solo con tus gastos. Registra el primero y vuelve en unos días.</p>
       <button type="button" class="btn btn-primary ana-vacio__boton" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Registrar un gasto</button>
+      </div>
       ${conSituacion ? '<button type="button" class="ana-salida" data-action="analisis-lente" data-lente="situacion">Mientras tanto, mira tu situación de hoy<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>' : ''}
     </section>`;
 }

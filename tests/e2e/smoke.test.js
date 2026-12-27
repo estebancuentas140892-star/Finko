@@ -1069,7 +1069,7 @@ test.describe.serial('Onboarding', () => {
     await page.locator('#onboarding-nombre').fill('Julián');
     await page.locator('#form-onboarding [type="submit"]').click();
 
-    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Marca la casilla para seguir.');
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Para seguir, acepta los términos y el tratamiento de tus datos');
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Julián');
     await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding[data-open]')).toBeVisible();
@@ -3428,9 +3428,9 @@ test.describe('Bloque Gastos - el encabezado del contenedor', () => {
     const bloque = page.locator('#sec-gast .bloque-gastos');
     await expect(bloque).toBeVisible();
     // ADR 276: en Día a día el mes va en la frase de la cifra y abre su hoja.
-    // GAS.18 (ADR 205 D2): el ojo, en la cabecera junto a la lupa.
+    // ADR 335: el ojo, junto a la cifra.
     await expect(bloque.locator('.bloque-tabs')).toBeVisible();
-    await expect(bloque.locator('[data-action="bloque-saldo-visibilidad"]')).toBeVisible();
+    await expect(page.locator('#sec-gast .ojo-cifra')).toBeVisible();
 
     const NOMBRES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const anterior = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);

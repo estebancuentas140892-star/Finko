@@ -934,6 +934,9 @@ export function iconoDeCategoriaGasto(categoria, personalizadas = []) {
   return propia?.icono ?? 'i-gastos';
 }
 
+/** Si el dibujo basta para saber la categoría (ADR 327 D7): no el de Otros ni el que escogió la persona para una suya. */
+export const seConocePorSuIcono = categoria => !['Otros', 'Otro'].includes(categoria) && (Object.hasOwn(CATEGORIA_ICONO, categoria) || Object.hasOwn(CATEGORIA_AGENDA_ICONO, categoria));
+
 /**
  * El tono de cada categoría de gasto (ADR 182 D1; ADR 319 D2, uno propio dentro
  * de su familia): el sufijo del token `--fk-cat-*` que pinta su dibujo y su

@@ -37,6 +37,7 @@ import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import * as anotar from './anotar-vista.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
+import { cifrasDelPago } from './cifras-del-pago.js';
 import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import * as vista from './fijo-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
@@ -155,7 +156,8 @@ export function avisarPago({ id, cuentaId, fondo = null, deshacer }, { desdeAnot
   const cuenta = (S.cuentas ?? []).find(x => x.id === cuentaId);
   mostrarToast({
     titulo: `Pagaste ${conArticulo(nombreDelFijo(fijoPorId(id)))}`,
-    detalle: !cuenta ? ['Quedó en Fijos', 'Tus cuentas no cambian'] : _oculto() ? 'Quedó en Fijos.' : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : []), ...(desdeAnotar ? ['Quedó en Fijos'] : [])],
+    detalle: !cuenta ? ['Quedó en Fijos', 'Tus cuentas no cambian'] : _oculto() || desdeAnotar ? 'Quedó en Fijos.' : '',
+    cifras: _oculto() ? [] : cifrasDelPago(cuenta, fondo),
     accion: { texto: 'Deshacer', alTocar: deshacer },
   });
 }
@@ -323,7 +325,7 @@ const HOJAS = {
   }),
   foto: () => ({
     titulo: 'Tu factura', cuerpo: '<div id="fijo-foto" aria-live="polite"><p class="ano-privacidad">Buscando tu factura.</p></div>',
-    pie: `<div class="ano-dias">${anotar.boton({ texto: 'Quitar', accion: 'fijo-quitar-factura', principal: false })}${anotar.boton({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura' }, principal: false })}</div>`,
+    pie: `<div class="ano-dias">${anotar.boton({ texto: 'Quitar', accion: 'fijo-quitar-factura', datos: { metal: 'rojo' }, principal: false })}${anotar.boton({ texto: 'Cambiarla', accion: 'fijo-hoja', datos: { hoja: 'factura', metal: 'acero' }, principal: false })}</div>`,
   }),
 };
 

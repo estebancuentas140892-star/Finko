@@ -99,7 +99,7 @@
 ## Entrada a Ahorro y su cabecera (dominio `ahorro` + `ui/bloque-ahorro.js`)
 
 - **Objetivo**          : que se pueda ir de una forma de ahorro a otra con un toque, igual que en Gastos.
-- **Estado actual**     : estable. **AHO.2 ([ADR 213](../DECISIONS/213-ahorro-sin-todo-como-gastos.md), 2026-12-04)**: sin la lente Todo. En el teléfono las cuatro lentes llevan la cabecera de Gastos: la fila del nombre (teja verde, "Ahorro" y el ojo de la lente) y debajo las pestañas `Fondo | Reservas | Metas | Inversión` en dos pares que se envuelven (2 x 2 si no caben), sin línea de para qué; los encabezados propios se ocultan. La entrada "Ahorro" de la barra de abajo abre `#fondo`; `#ahorro` redirige ahí y la pestaña marcada es la del destino. El sidebar no cambia.
+- **Estado actual**     : estable. **AHO.2 ([ADR 213](../DECISIONS/213-ahorro-sin-todo-como-gastos.md), 2026-12-04)**: sin la lente Todo. En el teléfono las cuatro lentes llevan la cabecera de Gastos: las pestañas `Fondo | Reservas | Metas | Inversión` en dos pares que se envuelven (2 x 2 si no caben), sin nombre a la vista ni línea de para qué ([ADR 335](../DECISIONS/335-arriba-sin-nombre-y-en-placa.md)); los encabezados propios se ocultan. La entrada "Ahorro" de la barra de abajo abre `#fondo`; `#ahorro` redirige ahí y la pestaña marcada es la del destino. El sidebar no cambia.
 - **Verificado contra** : ADR 213 (2026-12-04), capturas a 393 y a 320 px con la letra al 130 %.
 
 **Dónde vive**

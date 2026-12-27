@@ -6,7 +6,7 @@
  */
 
 import { pagosPendientesDelMes } from '../../../infra/estado-obligacion.js';
-import { interesDelMes, tasaDelMes, tasaSabida } from '../../../infra/interes-deuda.js';
+import { interesDelMes, tarjetaEnCero, tasaDelMes, tasaSabida } from '../../../infra/interes-deuda.js';
 import { simularEstrategiaPago, simularPagoDeuda } from './estrategia.js';
 import { diasEntre } from './fijos-mes.js';
 import { compromisosActivos, esDeuda, vencimientosDesde } from './modelo.js';
@@ -102,7 +102,8 @@ export function queConviene({ avalancha: a, bolaNieve: b }) {
  *   queda este mes después de sus pagos; null si no se sabe.
  */
 export function planDeDeudas({ compromisos, gastos, hoyISO, forma = null, extra = EXTRA_DE_ENTRADA, libre = null }) {
-  const todas = compromisosActivos(compromisos ?? []).filter(c => esDeuda(c.tipo));
+  // Una tarjeta en $0 no es una deuda terminada: se sigue usando (ADR 340).
+  const todas = compromisosActivos(compromisos ?? []).filter(c => esDeuda(c.tipo) && !tarjetaEnCero(c));
   const vivas = todas.filter(c => _n(c.saldoTotal) > 0);
   const porPagar = cuotasDelMes(vivas, gastos, hoyISO);
   const faltan = new Set(porPagar.map(p => p.id));

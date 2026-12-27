@@ -45,6 +45,7 @@ import { anotarGastos } from '../dominio/gastos/index.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
 import { anotarDelExtracto, guardarConElGasto, leerArchivo, leerMensaje, tarjetasConCupo } from '../dominio/documentos/index.js';
+import { agregarTarjeta } from './agregar-tarjeta.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { empresaDicha } from '../dominio/documentos/apartado.js';
 import { bancoSinCuenta, cuentaDicha, entender, monedaDicha, pareceMensaje, pesosDelCobro, traeCodigo } from '../dominio/documentos/entender.js';
@@ -230,7 +231,9 @@ const _HABLAR = () => (hayVoz()
 function _pantalla() {
   const d = _contexto();
   if (_e.modo === 'voz') {
-    return { titulo: _tituloVacio(), arriba: vista.htmlEscucha({ previo: _e.texto, oido: _e.oido }), cuerpo: '', pie: [{ texto: 'Listo', accion: 'anotar-listo' }] };
+    return { titulo: _tituloVacio(), arriba: vista.htmlEscucha({ previo: _e.texto, oido: _e.oido, oye: Boolean(_escucha), ejemplo: _caja().placeholder.replace(/^Ejemplo: /, '') }), cuerpo: '',
+      pie: _escucha ? [{ texto: 'Terminar', accion: 'anotar-listo', icono: 'check' }]
+        : [{ texto: 'Empezar a hablar', accion: 'anotar-empezar', icono: 'micro' }] };
   }
   if (_e.modo === 'leyendo') {
     return { titulo: 'Leyendo tu archivo', cuerpo: vista.htmlLeyendo({ vista: _foto }), pie: [{ texto: 'Mejor lo escribo', accion: 'anotar-escribir', principal: false }] };
@@ -534,6 +537,7 @@ function _pintar({ decir = '', arriba = false } = {}) {
   _pedirTasas();
   const p = _pantalla();
   _el('anotar-titulo').textContent = p.titulo;
+  _el('anotar-atras').hidden = _e.modo !== 'voz';
   _overlay().dataset.parte = SECCIONES[_e.lugar] ? _e.lugar : 'registrar';
   _el('anotar-caja').hidden = !p.caja;
   _el('anotar-arriba').innerHTML = p.arriba ?? '';
@@ -656,6 +660,17 @@ function _agregarCuenta() {
   vigia.observe(hoja, { attributes: true, attributeFilter: ['data-open'] });
 }
 
+/** Lo mismo con una tarjeta de crédito (ADR 340). */
+function _agregarTarjeta() {
+  const estado = _e;
+  _cerrarHoja();
+  cerrarModal(_overlay());
+  agregarTarjeta((origen) => {
+    abrirAnotar({ estado });
+    if (origen) _poner('cuentaId', origen);
+  });
+}
+
 /** Lo que se está anotando, en su formulario y con lo que ya se sabe. */
 function _alFormulario() {
   const a = _actual();
@@ -687,20 +702,40 @@ function _aMano(opciones) {
 
 // ── LA VOZ ───────────────────────────────────────────────────────
 
+/** La ventana de hablar, con el micrófono apagado: la persona decide cuándo empieza (ADR 338). */
 function _hablar() {
   if (!hayVoz()) { _escribir(); return; }
   _escucha?.soltar();
+  _escucha = null;
   Object.assign(_e, { modo: 'voz', oido: '', fallo: '' });
+  _pintar({ arriba: true });
+  _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
+}
+
+/** De la ventana de hablar a la caja, sin lo que se alcanzó a oír. */
+function _dejarDeHablar() {
+  _escucha?.soltar();
+  _escucha = null;
+  _e.modo = '';
+  _pintar({ arriba: true });
+  _overlay().querySelector('[data-action="anotar-hablar"]')?.focus({ preventScroll: true });
+}
+
+function _empezarAOir() {
+  if (_escucha) return;
   _escucha = escuchar({
     alOir: (oido) => {
       _e.oido = oido;
       const lugar = _el('anotar-oido');
       if (lugar) lugar.innerHTML = vista.htmlOido([_e.texto, oido].filter(Boolean).join(' '));
+      const hoja = _el('anotar-form');
+      hoja.scrollTop = hoja.scrollHeight;
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;
+      if (fallo === 'aborted') { _hablar(); return; } // paró sin decir nada: puede empezar otra vez
       const texto = [_e.texto, oido].filter(Boolean).join(' ').slice(0, MAX_DICTADO);
-      Object.assign(_e, { texto, deVoz: Boolean(oido), modo: oido || fallo === 'aborted' ? '' : 'fallo-voz', fallo: oido ? '' : fallo });
+      Object.assign(_e, { texto, deVoz: Boolean(oido), modo: oido ? '' : 'fallo-voz', fallo: oido ? '' : fallo });
       _pintar({ decir: 'ya', arriba: true });
       _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
     },
@@ -932,7 +967,7 @@ const HOJAS = {
     if (_e.extracto) return { titulo: '¿De qué cuenta es?', cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: [], elegida: _e.extracto.cuentaId, ocultos }) };
     return {
       titulo: ingreso ? '¿A dónde llegó?' : '¿Con qué pagaste?',
-      cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: ingreso ? [] : tarjetas, elegida: ingreso && _actual()?.bancoNuevo ? null : _actual()?.cuentaId, ocultos, otra: ingreso ? 'anotar-bancos' : 'anotar-agregar-cuenta' }),
+      cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: ingreso ? [] : tarjetas, elegida: ingreso && _actual()?.bancoNuevo ? null : _actual()?.cuentaId, ocultos, otra: ingreso ? 'anotar-bancos' : 'anotar-agregar-cuenta', otraTarjeta: ingreso ? '' : 'anotar-agregar-tarjeta' }),
     };
   },
   bancos: () => ({ titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: vista.htmlHojaBancos() }),
@@ -1307,6 +1342,8 @@ function _registrar() {
   registrarMano();
   const acciones = {
     'anotar-hablar': _hablar,
+    'anotar-empezar': _empezarAOir,
+    'anotar-atras': _dejarDeHablar,
     'anotar-listo': () => _escucha?.terminar(),
     'anotar-escribir': _escribir,
     'anotar-cerrar': () => cerrarModal(_overlay()),
@@ -1331,6 +1368,7 @@ function _registrar() {
     'anotar-hoja': el => _abrirHoja(el.dataset.hoja, el),
     'anotar-bancos': () => _abrirHoja('bancos'),
     'anotar-agregar-cuenta': _agregarCuenta,
+    'anotar-agregar-tarjeta': _agregarTarjeta,
     'anotar-poner': el => _poner(el.dataset.campo, el.dataset.valor),
     'anotar-dato': _ponerDato,
     'anotar-completar': (el) => {

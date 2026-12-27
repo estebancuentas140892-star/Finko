@@ -19,7 +19,7 @@
 
 import { S } from '../../core/state.js';
 import { f, esc as _esc, formateadorFecha, hoy, traeEnlaceLargo } from '../../infra/utils.js';
-import { marcaDePago, marcaPorNombre } from '../../infra/fila-pago.js';
+import { categoriaALaVista, marcaDePago, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
@@ -361,15 +361,15 @@ function _conQueTarjeta(m) {
 /**
  * MOV.5 (ADR 204, la recomendación del ADR 203 D10): lo que la fila del
  * teléfono dice bajo el nombre, como unidades. El gasto del día a día no dice
- * su tipo ni su categoría, como en Día a día (la dice la ilustración); el
- * resto dice qué es. La categoría vive en la hoja.
+ * su tipo, y su categoría solo si el dibujo no la muestra, como en Día a día
+ * (ADR 327 D7); el resto dice qué es. La categoría vive en la hoja.
  * @returns {string[]}
  */
-function _datosTelefono(m) {
+function _datosTelefono(m, titulo) {
   const plata = (n) => (montosOcultos('movimientos') ? SALDO_MASCARA_CUENTA : f(n));
   const datos = [];
   if (m.agrupado) datos.push('Antes de este historial');
-  const tipo = m.grupo === 'gastos' ? '' : _tipoEnPalabras(m);
+  const tipo = m.grupo === 'gastos' ? categoriaALaVista(m.categoria, titulo) : _tipoEnPalabras(m);
   if (tipo) datos.push(tipo);
   if (m.consumoTC) datos.push(_conQueTarjeta(m));
   if (m.grupo === 'transferencias' && m.comision > 0) datos.push(`cajero ${plata(m.comision)}`);
@@ -467,7 +467,7 @@ function _renderMovimientoItem(m) {
   const desde       = m.tipo === 'gasto' ? ' data-desde="movimientos"' : '';
   const detalle     = conAcciones
     ? `<button class="list-item__detalle" type="button" data-action="${accionHoja}" data-id="${_esc(m.id)}"${desde}
-              aria-label="Ver detalle: ${desc}, ${signo}${monto}"></button>`
+              aria-label="Ver detalle: ${desc}${m.grupo === 'gastos' && m.categoria && m.categoria !== titulo ? `, ${_esc(m.categoria)}` : ''}, ${signo}${monto}"></button>`
     : '';
 
   // MOV.5 (ADR 204): en el teléfono, la fila de Día a día. La cifra flota
@@ -475,7 +475,7 @@ function _renderMovimientoItem(m) {
   // es un gasto del día a día) y la cuenta con su logo, cada uno en su
   // renglón. Escritorio sigue con la fila v2 de MOV.4.
   if (_enTelefono()) {
-    const datos = _datosTelefono(m);
+    const datos = _datosTelefono(m, titulo);
     const queEs = datos.length
       ? `<p class="list-item__subtitle fila__dato mov-fila__tipo">${datos.map(d => `<span class="fk-unidad">${_esc(d)}</span>`).join(', ')}</p>`
       : '';
@@ -536,11 +536,13 @@ function _vacioTelefono() {
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   return `
     <div class="empty-state mov-vacio mov-vacio--telefono">
-      ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { clase: 'empty-state__tino tino-detras' })}
+      <div class="mov-vacio__cuadro">
       <h2 class="empty-state__title">Aquí queda todo lo que registras</h2>
       <p class="empty-state__desc">Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.</p>
       <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-segun-seccion" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
       ${htmlPuente({ lugar: 'tesoreria', pregunta: 'Primero agrega dónde tienes tu dinero:', destino: 'Más › Mis cuentas' })}` : ''}
+      </div>
     </div>`;
 }
 

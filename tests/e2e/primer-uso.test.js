@@ -7,6 +7,7 @@
  * - Lo que falta se dice al lado de su campo, y nada de lo escrito se pierde
  *   al cerrar a mitad de camino.
  * - "Lo hago después": Inicio ofrece los mismos lugares para tocar.
+ * - Tino se ve de la cara a las manos en un Redmi Note 11 (ADR 343).
  * - Las dos pantallas y la llegada pasan axe, miden 44 px y no se salen, con
  *   letra grande, en claro y en oscuro.
  */
@@ -112,6 +113,29 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#sec-dash')).toContainText('$90.000');
   });
 
+  test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
+    await pasarNombre(page);
+    await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
+    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro suaves, "U" redondo abajo, "O" todas. */
+    const formas = () => page.locator('.pu .pu-lugares').evaluate((caja) => {
+      const modelo = caja.querySelector('.pu-lugar');
+      return Array.from({ length: 9 }, (_, n) => {
+        caja.replaceChildren(...Array.from({ length: n + 1 }, () => modelo.cloneNode(true)));
+        return [...caja.children].map((c) => {
+          const e = getComputedStyle(c);
+          const p = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(l => e[`border${l}Radius`]).join(' ');
+          return { '44px 14px 44px 14px': 'C', '14px 44px 14px 44px': 'D', '28px 28px 28px 28px': '-', '32px 32px 32px 32px': '-', '14px 14px 44px 44px': 'U', '44px 44px 44px 44px': 'O' }[p] ?? p;
+        }).join('');
+      });
+    });
+    expect(await formas(), 'de a tres').toEqual(['O', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.reload();
+    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
+    await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
+    expect(await formas(), 'de a dos').toEqual(['O', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
+  });
+
   test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {
     await pasarNombre(page);
     const revisar = async (raiz) => {
@@ -170,3 +194,179 @@ for (const tema of ['light', 'dark']) {
     });
   });
 }
+
+// Del nombre a "Continuar" todo es un solo conjunto (ADR 351).
+test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 787 });
+  await page.goto('/');
+  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-leer', '.pu-boton', '.pu__salidas']
+    .map((q) => r.querySelector(q).getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
+  for (const c of cajas) expect([Math.round(c.left), Math.round(c.right)]).toEqual([Math.round(cajas[0].left), Math.round(cajas[0].right)]);
+  for (const i of [1, 2, 3]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
+  // Y todo cabe sin deslizar.
+  await expect.poll(() => page.locator('#onboarding').evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
+});
+
+// Los teléfonos fijos donde Tino no se puede perder (ADR 343): 393 x 787 es lo
+// que deja un Redmi Note 11 con los botones de Android a la vista.
+test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
+  for (const [ancho, alto, letra] of [[393, 787, 100], [393, 787, 115], [393, 787, 130], [360, 640, 100], [360, 720, 115]]) {
+    test(`${ancho} x ${alto}, con la letra al ${letra} %`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      const seVe = async (donde) => {
+        await expect.poll(() => page.locator(`${donde} .pu__tino img`).evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+        // Las manos llegan al 64 % del dibujo; el globo no le pisa las orejas.
+        await expect.poll(() => page.locator(donde).evaluate((raiz) => {
+          const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
+          const tino = caja('.pu__tino img');
+          return caja('.pu-cuadro').top - tino.top >= 0.64 * tino.height
+            && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
+        }), donde).toBe(true);
+      };
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await seVe('#onboarding');
+      await page.locator('#onboarding-nombre').fill('Camila');
+      await onb(page).locator('.pu-casilla__marca').click();
+      await page.locator('#form-onboarding [type="submit"]').click();
+      await expect(page.locator('#lugares-titulo')).toBeVisible();
+      await seVe('#onboarding');
+      await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+      await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+      await seVe('.ini-lugares');
+    });
+  }
+});
+
+// Nada se mueve detrás de la pregunta (ADR 346): deslizar o cerrar el teclado
+// dejaba ver Inicio y la barra de abajo sin haber escrito el nombre.
+test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
+  test.use({ viewport: { width: 393, height: 787 }, isMobile: true });
+
+  test('al deslizar, con el teclado abierto, cerrándose o volviendo atrás no se ve la app', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
+    const cdp = await page.context().newCDPSession(page);
+    const deslizar = (desde, hasta) => cdp.send('Input.synthesizeScrollGesture', { x: 200, y: desde, yDistance: hasta - desde, speed: 1500 });
+    const teclado = (alto) => page.evaluate((a) => {
+      const raiz = document.documentElement;
+      raiz.dataset.teclado = 'abierto';
+      if (a) raiz.style.setProperty('--fk-vv-alto', `${a}px`); else raiz.style.removeProperty('--fk-vv-alto');
+    }, alto);
+    const quieta = async (paso) => {
+      expect(await page.evaluate(() => ({
+        corrida: window.scrollY,
+        encima: [20, 400, 770].every((y) => document.elementFromPoint(360, y)?.closest('#onboarding')),
+      })), paso).toEqual({ corrida: 0, encima: true });
+    };
+    await deslizar(700, 150); await quieta('deslizar hacia arriba');
+    await deslizar(150, 700); await quieta('deslizar hacia abajo');
+    await teclado(480); await deslizar(450, 100); await quieta('con el teclado');
+    await teclado(null); await quieta('el teclado cerrándose');
+    await page.evaluate(() => { delete document.documentElement.dataset.teclado; });
+    await page.evaluate(() => { location.hash = 'mas'; });
+    await expect(page.locator('#sec-mas')).toHaveClass(/active/);
+    await quieta('al cambiar de sección por detrás');
+    await page.goBack(); await quieta('al volver atrás');
+
+    // Al entrar, Inicio se mueve como siempre.
+    await page.locator('#onboarding-nombre').fill('Camila');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+    await expect(page.locator('html[data-primer-uso]')).toHaveCount(0);
+  });
+
+  test('con el teclado solo están el nombre y Continuar; la casilla sale después, y el aviso no agranda el campo (ADR 348)', async ({ page }) => {
+    await page.goto('/');
+    const casilla = onb(page).locator('.pu-casilla');
+    const alto = () => onb(page).locator('.pu-nombre').evaluate((c) => c.offsetHeight);
+    const continuar = page.locator('#form-onboarding [type="submit"]');
+    const teclado = (abierto) => page.evaluate((si) => {
+      const raiz = document.documentElement;
+      if (si) { raiz.dataset.teclado = 'abierto'; raiz.style.setProperty('--fk-vv-alto', '440px'); raiz.style.setProperty('--fk-vv-arriba', '0px'); }
+      else { delete raiz.dataset.teclado; raiz.style.removeProperty('--fk-vv-alto'); }
+    }, abierto);
+    await expect(casilla).toBeVisible();
+    const antes = await alto();
+    await continuar.click();
+    await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
+    expect(await alto()).toBe(antes);
+
+    await teclado(true);
+    await expect(casilla).toHaveCSS('opacity', '0');
+    await expect(continuar).toBeInViewport({ ratio: 1 });
+    await page.locator('#onboarding-nombre').fill('Camila');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveCount(0);
+    expect(await alto()).toBe(antes);
+    await continuar.click();
+    await expect(page.locator('#onboarding-acepto')).toBeFocused();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    await teclado(false);
+    await expect(casilla).toHaveCSS('opacity', '1');
+    const cuadro = () => onb(page).locator('.pu-cuadro').evaluate((c) => c.offsetHeight);
+    const sinAviso = await cuadro();
+    await continuar.click();
+    await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+    expect(await cuadro()).toBe(sinAviso);
+
+    // La pieza se toca en cualquier parte, y el aviso se va (D5).
+    await onb(page).locator('.pu-aceptar').click({ position: { x: 300, y: 30 } });
+    await expect(page.locator('#onboarding-acepto')).toBeChecked();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    await expect(onb(page).locator('.pu-aceptar')).toContainText('Acepto los términos y el tratamiento de mis datos');
+  });
+
+  // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y
+  // entraba a Inicio sin nombre. El atrás hace lo mismo que Escape.
+  test('bajar el dedo desde arriba, Escape o el atrás no la cierran; en los lugares, el atrás devuelve al nombre', async ({ page }) => {
+    await page.goto('/');
+    const nombre = page.locator('#onboarding[data-open] #onboarding-nombre');
+    await expect(nombre).toBeVisible();
+    const cdp = await page.context().newCDPSession(page);
+    const bajar = async (x, desde) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: desde }] });
+      for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: desde + 45 * i }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(400);
+    };
+    for (const desde of [15, 80, 250]) { await bajar(200, desde); await expect(nombre, `desde ${desde}`).toBeVisible(); }
+    await page.keyboard.press('Escape');
+    await expect(nombre).toBeVisible();
+    await page.reload();
+    await expect(nombre).toBeVisible();
+
+    await nombre.fill('Camila');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
+    const pregunta = page.locator('#onboarding[data-open] #lugares-titulo');
+    await expect(pregunta).toBeVisible();
+    await bajar(200, 80);
+    await expect(pregunta).toBeVisible();
+    await page.locator('#onboarding [data-action="lugar-otros"]').click();
+    await expect(onb(page).locator('.pu-otros')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
+    await expect(pregunta).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(nombre).toHaveValue('Camila');
+  });
+
+  test('el campo mide lo mismo con un nombre corto o largo', async ({ page }) => {
+    await page.goto('/');
+    const campo = page.locator('#onboarding .pu-nombre');
+    const alto = () => campo.evaluate((c) => c.offsetHeight);
+    await expect(campo).toBeVisible();
+    const vacio = await alto();
+    for (const letra of [100, 115, 130]) {
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await page.locator('#onboarding-nombre').fill('');
+      const base = letra === 100 ? vacio : await alto();
+      for (const nombre of ['Ana', 'María Fernanda', 'María Fernanda del Carmen']) {
+        await page.locator('#onboarding-nombre').fill(nombre);
+        expect(await alto(), `${nombre} al ${letra} %`).toBe(base);
+      }
+    }
+  });
+});

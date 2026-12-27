@@ -322,3 +322,27 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 324 | [Registrar y la primera vez, con el estilo de Inicio](324-registrar-y-la-primera-vez-como-inicio.md) | Vigente (cambia el + de Día a día y los tipos del 293, las pantallas del 271 y el 079 D2) |
 | 325 | [Tino con luz, volumen y pelaje](325-tino-con-luz-volumen-y-pelaje.md) | Vigente (cambia el 127 D6 y el 095) |
 | 326 | [La factura se va llenando](326-la-factura-se-va-llenando.md) | Vigente (cambia el 324 D3 y D5, y el papel del 275) |
+| 327 | [La barra de metal y los cuadros sobre el borde](327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md) | Vigente (cambia la forma del 317 y la barra de Gastos y Ahorro) |
+| 328 | [Tino detrás del cuadro](328-tino-detras-del-cuadro.md) | Vigente (cambia el 215 D1 y D6) |
+| 329 | [Para empezar, en cuadros](329-para-empezar-en-cuadros.md) | Vigente (cambia la pantalla vacía del 277 y del 283) |
+| 330 | [La barra de abajo, en metal](330-la-barra-de-abajo-en-metal.md) | Vigente (cambia el fondo del 307 y del 318, y D2 del 329) |
+| 331 | [La parte de arriba, en metal](331-la-parte-de-arriba-en-metal.md) | Vigente (cambia el brillo del 321) |
+| 332 | [Tino asomado en las hojas](332-tino-asomado-en-las-hojas.md) | Vigente (amplía el 328; cambia el 130 D2 y la pose del 127 D9) |
+| 333 | [Urgente, Pendientes y Consejos, en cuadros de metal](333-los-grupos-de-inicio-en-metal.md) | Vigente (cambia la forma del 309, D1) |
+| 334 | [La tarjeta de crédito no se agrega en Deudas](334-la-tarjeta-no-se-agrega-en-deudas.md) | Vigente (cambia D5 del 330 y la lista del 293) |
+| 335 | [Arriba, sin nombre y con las secciones en una placa](335-arriba-sin-nombre-y-en-placa.md) | Vigente (cambia la barra del 327, D3 y D4 del 273 y D2 del 215) |
+| 336 | [Tino en Buscar y en el lector](336-tino-en-buscar-y-en-el-lector.md) | Vigente (amplía el 328 y el 332; cambia el dibujo del 228 D6) |
+| 337 | ["Qué bueno verte", en una ventana](337-que-bueno-verte-en-una-ventana.md) | Vigente (cambia D1 y D6 del 268 y D5 del 295) |
+| 338 | [La persona enciende y apaga el micrófono](338-la-persona-enciende-el-microfono.md) | Vigente (cambia la voz del 242 y del 275 D8) |
+| 339 | [Un Tino para cada categoría](339-un-tino-para-cada-categoria.md) | Vigente (amplía el 332 y el 336) |
+| 340 | [La tarjeta de crédito empieza en $0](340-la-tarjeta-empieza-en-cero.md) | Vigente (completa el 051 y el 334) |
+| 341 | ["Qué bueno verte" vuelve hasta ponerse al día](341-que-bueno-verte-hasta-ponerse-al-dia.md) | Vigente (cambia D3 del 337) |
+| 342 | [La franja del celular es parte de Finko](342-la-franja-del-celular-es-finko.md) | Vigente (completa D11 del 098; ajusta el 331 y el 335) |
+| 343 | [A Tino se le ven la cara y las manos](343-a-tino-se-le-ven-la-cara-y-las-manos.md) | Vigente (cambia la medida de Tino del 324) |
+| 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
+| 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
+| 350 | [Las piezas de una ventana llevan color sin línea, y sus botones se ven para apretar](350-piezas-de-color-y-botones-que-se-aprietan.md) | Vigente (ajusta el 344 y el 349) |
+| 349 | [El aviso de un pago en piezas que encajan, y logos con cuerpo en claro](349-el-aviso-de-un-pago-y-los-logos-en-claro.md) | Vigente (ajusta el 301 y el 311) |
+| 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |
+| 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |
+| 348 | [Tino saluda sin cuadro](348-tino-saluda-sin-cuadro.md) | Vigente (cambia D6 del 344; completa el 346) |

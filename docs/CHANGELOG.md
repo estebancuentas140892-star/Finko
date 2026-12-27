@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,216 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### style(primer-uso): TIN.13, la pantalla del nombre en piezas que encajan · 2026-12-27
+
+SW v1138. [ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md).
+
+- El reparto vive en `.pu--nombre`, con `--pu-curva` y `--pu-punta`; "¿Dónde tienes tu dinero?" no cambia.
+- Colores: `--fk-pieza-nombre`, `--fk-pieza-escribir`, `--fk-pieza-suave`, `--fk-aceptar-*` y `--fk-aceptado*`.
+
+### style(aspecto): ASP.16, piezas de color y botones que se aprietan · 2026-12-27
+
+SW v1137. [ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Aceptar y continuar pasan del dorado al esmeralda: el oro queda para el + y para dónde estás.
+- El metal de un botón se pide con `data-metal` (`cobre`, `acero`, `rojo`); sin nada, es de plata. En claro la plata es oscura.
+- Un par de botones al pie de una ventana va en `.ano-dias`, el que resuelve de segundo: ahí toma solo la forma.
+- Arreglado: cinco textos de color con poco contraste en las ventanas verdes, y "Siguiente" que se veía dorado sin haber escrito.
+- La letra sobre lo elegido usa `--fk-tinta-elegida`: `--fk-bg-surface` cambia dentro de una ventana.
+
+### style(primer-uso): TIN.12, aceptar los términos es una pieza que se toca completa · 2026-12-27
+
+SW v1136. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5 y D6.
+
+- `.pu-aceptar` lleva solo el consentimiento; los documentos van en `.pu-leer`, fuera del `label`. Sus colores: `--fk-aceptar*` y `--fk-aceptado*`.
+- El aviso reemplaza el texto de la pieza: conserva el id `onboarding-falta-casilla`.
+
+### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
+
+SW v1135. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).
+
+- Con `data-teclado`, la casilla queda transparente y no con `display: none`: tiene que poder recibir el foco, que es lo que baja el teclado.
+- El aviso del nombre reemplaza al rótulo y el campo no cambia de alto.
+
+### style(aspecto): ASP.15, el aviso de un pago y los logos en claro · 2026-12-27
+
+SW v1134. [ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `mostrarToast()` acepta `cifras`; quien avise de un pago las pide a `cifrasDelPago()` y no escribe el párrafo.
+- El color de los logos en claro sale de `--marca-hondo`: una marca nueva lo toma sola.
+
+### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
+
+SW v1133. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
+
+- El nombre de la sección queda `sr-only`: el filo y el ícono no dicen nada a un lector de pantalla.
+- El trazo de Davivienda y Daviplata se cambia en `assets/svg/logos/bancos/` y en el sprite.
+
+### style(aspecto): ASP.14, botones dorados y ventanas de Finko · 2026-12-27
+
+SW v1133. [ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Todo vive en `styles/botones-y-ventanas.css`; salen `--fk-pz-boton` y `--fk-pz-boton-tinta`.
+- Arreglado: al bajar el teclado ya no se asoma la barra de abajo.
+
+### fix(primer-uso): TIN.10, bajar el dedo no se salta el nombre · 2026-12-27
+
+SW v1132. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md), D5.
+
+- La primera vez es bloqueante mientras está abierta: el gesto de bajar, Escape y el atrás ya no la cierran.
+- `data-atras` deja que una hoja bloqueante reciba el atrás del sistema para devolver un paso.
+
+### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
+
+SW v1131. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
+
+- La ventana de hablar queda sin el valor ni "Mejor lo escribo"; una flecha vuelve a las otras formas.
+- "Finko oyó", sobre la factura, se toca para corregir la frase. Corregirla reemplaza lo cambiado a mano, salvo la factura adjunta.
+- La factura de lo que se dijo cabe sin deslizar: qué es (gasto, ingreso) se cambia en ella misma (D9).
+
+### fix(primer-uso): TIN.9, la pantalla del nombre queda fija · 2026-12-27
+
+SW v1130. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md).
+
+- La página de atrás no se mueve mientras se pregunta, y el fondo cubre toda la pantalla aunque el teclado achique la ventana.
+- Sin `--fk-vv-alto`, `html[data-teclado]` ya no hace desaparecer ninguna ventana.
+
+### fix(primer-uso): TIN.8, a Tino se le ven la cara y las manos · 2026-12-27
+
+SW v1129. [ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md).
+
+- Su ancho sale del espacio que deja el cuadro (`container-type: size`), no del alto de la pantalla.
+- 393 x 787 queda como medida fija en `primer-uso.test.js`, con tres tamaños de letra.
+
+### style(portadas): ASP.13, la franja del celular es parte de Finko · 2026-12-27
+
+SW v1127. [ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `ui/franja.js` sale de `shell.js` y lee `--franja`, registrada con `@property`: sin eso, un `color-mix()` llega como texto.
+- Abrir y cerrar una mini-hoja también avisa con `modal:cambio`.
+
+### feat(inicio): REG.3, "Qué bueno verte" vuelve hasta ponerse al día · 2026-12-27
+
+SW v1126. [ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md), ficha [regreso](contexto/regreso.md).
+
+- `config.regresoDesde` guarda desde cuándo falta ponerse al día; `null` es terminado y ausente es alguien de antes, que la vuelve a ver.
+
+### feat(compromisos): TAR.1, la tarjeta de crédito empieza en $0 · 2026-12-27
+
+SW v1125. [ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md), ficha [deudas](contexto/deudas.md).
+
+- `tarjetaEnCero()` (`infra/interes-deuda.js`) decide en toda la app qué tarjeta no es deuda. `empiezaADeber()` mueve `fechaInicio` al mes siguiente con la primera compra o avance: sin eso, los días de pago viejos salían vencidos.
+- `ui/agregar-tarjeta.js` abre el alta sobre el + y devuelve la tarjeta creada; el gasto a medias no se toca.
+
+### feat(anotar): VOZ.1, empezar y terminar de hablar · 2026-12-27
+
+SW v1124. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
+
+- "Hablar" espera a "Empezar a hablar": antes encendía el micrófono al abrir.
+- Una pausa ya no corta la frase, tampoco en el computador. Se apaga sola tras 20 segundos sin oír nada.
+
+### feat(inicio): REG.2, "Qué bueno verte" en una ventana · 2026-12-27
+
+SW v1122. [ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md), ficha [regreso](contexto/regreso.md).
+
+- Sale del arranque (`_gatesTrasCandado()`), antes que los débitos automáticos, y se salta sola con otra ventana abierta.
+- La tarjeta de Inicio queda solo para seguir una hoja empezada. `regresoVisto` se guarda al abrir la ventana, no al cerrarla.
+
+### feat(identidad): TIN.7, un Tino para cada categoría · 2026-12-27
+
+SW v1121. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identidad](contexto/identidad.md).
+
+- En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
+- Al terminar una deuda, lanza un avioncito.
+- Bus, taxi y apps, en SW v1123. En v1128, la ventana hace el corte de Tino y la baranda llega hasta arriba.
+
+### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
+
+SW v1120. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
+
+- El ojo va dentro de lo que se repinta: `repintarConElOjo()` le devuelve el foco, que antes no se perdía porque vivía en el encabezado.
+- En Metas y Reservas el ojo se cerraba y los montos seguían a la vista: faltaba registrar su repintado en `renderAll()`.
+- La cifra y su ojo van en `.cifra-y-ojo` cuando hay más texto en la tarjeta; sin eso, con la letra grande se montaban.
+- "¿Cómo funciona?" es un solo botón por sección, puesto por `ponerComoFunciona()`: una sección nueva lo recibe sola si está en `LUGARES`.
+
+### style(identidad): TIN.6, Tino escucha y cierra el carriel · 2026-12-27
+
+SW v1119. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md) D6 y D7.
+
+- Dos dibujos nuevos: `oreja`, donde Finko escucha, y `cierra`, en Límites vacía.
+- Al hablar, lo último que se dijo queda a la vista también en un teléfono bajito.
+
+### style(identidad): TIN.5, Tino en Buscar y en el lector · 2026-12-27
+
+SW v1118. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md), ficha [identidad](contexto/identidad.md).
+
+- Cuatro dibujos nuevos: `carriel`, `foto`, `enredado` y `despertando` (este, para "Qué bueno verte").
+- El lector pone sus textos y botones en un cuadro, `.escaner__cuadro`.
+
+### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
+
+SW v1117. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
+
+- Cinco dibujos nuevos: `asomado`, `festeja`, `catalejo`, `grafica` y `piensa`. Metas y Análisis ya no usan una pose prestada.
+- En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
+- "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
+- En el teléfono, el plan de deudas lleva a Tino pensando por encima de la hoja.
+
+### fix(deudas): DEU.5, la tarjeta no se agrega en Deudas · 2026-12-27
+
+SW v1116. [ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md), ficha [deudas-telefono](contexto/deudas-telefono.md).
+
+- Sale de los cuadros y del + de Deudas. Dicha por voz o texto se sigue entendiendo.
+- Entra Cooperativa, que abre una deuda con entidad y pregunta el nombre.
+
+### style(inicio): INI.15, los grupos en cuadros de metal · 2026-12-27
+
+SW v1116. [ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md), ficha [inicio](contexto/inicio.md).
+
+- Urgente, Pendientes y Consejos usan los mismos cuadros de Día a día. Suben al borde de la portada solo si no hay nada antes.
+- En 320 px con la letra grande siguen en un renglón; los de Día a día, no.
+
+### style(portadas): ASP.11, la parte de arriba en metal · 2026-12-27
+
+SW v1115. [ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Las luces van en `.section::before`, encima de todo: ese pseudo-elemento ya no está libre, y `.section` ahora es `position: relative` en el teléfono.
+- En Gastos la sombra de abajo es más suave, para que no se vea un corte bajo las pestañas al bajar.
+
+### style(identidad): TIN.3, Tino detrás del cuadro · 2026-12-27
+
+SW v1114. [ADR 328](DECISIONS/328-tino-detras-del-cuadro.md), fichas [orientacion](contexto/orientacion.md) e [identidad](contexto/identidad.md).
+
+- En los vacíos de Movimientos, Fondo, Reservas, Metas, Inversión y Análisis, Tino sale grande y el cuadro le tapa las patas. Mide según el alto del teléfono, y el botón sigue a la vista.
+- Análisis vacío en Principiante mostraba dos Tinos: queda uno.
+- Lo que falta dibujar, con su prompt: [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
+
+### style(barra): ASP.10, la barra de abajo en metal · 2026-12-27
+
+SW v1113. [ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Los íconos de la barra usan degradados propios: los de siempre también pintan los sellos, los cuadros y las portadas.
+- En un celular sencillo van sin sombras.
+- Deudas vacía tiene seis cuadros iguales. "Un almacén" abre una compra a cuotas y pregunta el nombre, sin pasar por la lista de bancos.
+
+### style(gastos): FIJ.8, Fijos y Deudas vacíos, en cuadros · 2026-12-27
+
+SW v1112. [ADR 329](DECISIONS/329-para-empezar-en-cuadros.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [deudas-telefono](contexto/deudas-telefono.md).
+
+- Por dónde empezar va en los cuadros de los bancos; "Otro pago" y "Otra deuda" son el último y reemplazan al botón verde.
+- Fijos ya no promete un recordatorio: dice que el pago se verá en Inicio cuando se acerque la fecha.
+- En un celular de hasta 760 px de alto los cuadros son más bajos, para que quepan sin mover la pantalla.
+
+### style(gastos): DIA.4, la barra de metal y los cuadros sobre el borde · 2026-12-27
+
+SW v1111. [ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
+
+- La barra cambia a la vez en Gastos y en Ahorro. Con la letra grande va en dos renglones, sin achicarse.
+- En qué se va dice la categoría con más gasto, en vez de cuántas categorías hay. La frase que explica cada cuadro sale solo la primera vez.
+- La lista de gastos ya no escribe la categoría si su dibujo la dice (`categoriaALaVista()`); en Otros y en las propias, sí. Va igual en los tres niveles y en Movimientos.
+- Los cuadros de los bancos: Efectivo salía con dos puntas, porque la regla de dos columnas pesaba más que la de tres. Ahora manda el orden (`:where()`), con una prueba de uno a nueve cuadros.
+- `infra/cuadros.js` y `styles/piezas-metal.css` son la pieza que usará Fijos. Por dentro, Fijos no cambió.
 
 ### feat(registrar): MANO.7, la factura se va llenando · 2026-12-27
 
@@ -160,6 +370,7 @@ SW v1089. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-
 - Los recibos llevan el sello y los botones con el color de su apartado. En las cuatro ventanas de Gastos, el aviso sale arriba.
 - "Gastos fantasma" sale del teléfono: ese consejo ya lo da Inicio. El computador no cambia.
 - Un aviso ya leído da paso al de lo que se hizo después, sin esperar sus 8 segundos.
+
 ### perf(estilos): PERF.20, un toque ya no recalcula la página entera · 2026-12-25
 
 SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).

@@ -8,9 +8,11 @@
  * cambiar y borrar, en `compromisos/acciones-deuda.js`.
  */
 
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { S } from '../core/state.js';
 import { announce } from '../infra/a11y.js';
 import { interesDelPago, loQueBaja, tasaDelMes } from '../infra/interes-deuda.js';
+import { tejaDePago } from '../infra/fila-pago.js';
 import { usuraHoy } from '../infra/indicadores.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
 import { nivelActual } from '../infra/nivel.js';
@@ -29,6 +31,7 @@ import { alternarOtraForma, decirQueCambio, htmlPlanCorto } from '../dominio/com
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import { boton } from './anotar-vista.js';
+import { cifrasDelPago } from './cifras-del-pago.js';
 import * as vista from './deuda-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -52,8 +55,11 @@ let _cargo = null;
 /** Lo elegido en "¿Cuánto interés te cobran?". */
 let _unidad = 'mensual';
 
-function _mostrar(titulo, { cuerpo, pie = '' }) {
+function _mostrar(titulo, { cuerpo, pie = '', tino = '' }) {
   _cerrarHoja();
+  // Tino se asoma por encima de la hoja en el plan (ADR 332) y al terminar una deuda (ADR 339).
+  _overlay().querySelector('.tino-asomado')?.remove();
+  if (tino) _overlay().querySelector('.ini-hoja__interior').insertAdjacentHTML('beforebegin', htmlTinoSol(tino, { clase: 'tino-asomado' }));
   _el('deuda-hoja-titulo').textContent = titulo;
   _el('deuda-hoja-cuerpo').innerHTML = cuerpo;
   _el('deuda-hoja-pie').innerHTML = pie;
@@ -113,8 +119,9 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   const esLaCuota = antes.cuota && monto - (cargo?.monto ?? 0) === antes.cuota.monto;
   mostrarToast({
     titulo: esLaCuota ? `Pagaste ${esTarjeta(c) ? `el mínimo ${antes.de}` : `la cuota ${antes.de}`}` : `Abonaste ${antes.a}`,
-    detalle: [...(_oculto() ? [] : [`Debes ${f(r.saldo)}`]), ...queda],
-    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: '¿Te cobraron más?', alTocar: () => _abrirCargo(r.gastoId) } : null,
+    detalle: cuenta ? '' : 'Tus cuentas no cambian.',
+    cifras: _oculto() ? [] : [{ logo: tejaDePago(c, '', S.categoriasPersonalizadas ?? []), texto: 'Te falta por pagar', valor: f(r.saldo), debe: true }, ...cifrasDelPago(cuenta, fondo)],
+    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: 'Me cobraron más', metal: 'cobre', alTocar: () => _abrirCargo(r.gastoId) } : null,
     accion: _deshacer(r.deshacer),
   });
 }
@@ -365,7 +372,7 @@ function _elegirDia(dia) {
   const c = deudaPorId(_id);
   // Sin cuota no hay nada que venza: un día sin cuota pide primero cuánto se paga.
   if (!dia) { _cambiar({ cuotaMensual: 0, cuotasRestantes: null }); return; }
-  _cambiar({ diaPago: dia, frecuencia: 'Mensual', fechaInicio: null });
+  _cambiar({ diaPago: dia, frecuencia: 'Mensual', ...(esTarjeta(c) ? {} : { fechaInicio: null }) });
   if (!(Number(c.cuotaMensual) > 0)) _abrirHoja('cuota', _el('deuda-hoja-cuerpo').querySelector('[data-hoja="cuota"]'));
 }
 
@@ -386,7 +393,7 @@ function _abrirPlan() {
   if (!m.plan) return false;
   const orden = m.orden.map(d => ({ ...d, tasaMes: tasaDelMes(d.tasaEA) }));
   const corto = htmlPlanCorto(m);
-  _mostrar(corto ? 'Tu plan' : 'Qué pagar primero', vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }, corto));
+  _mostrar(corto ? 'Tu plan' : 'Qué pagar primero', { ...vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }, corto), tino: 'piensa' });
   return true;
 }
 
@@ -473,14 +480,14 @@ function _celebrar(c, { frase, a, mensual, m, cuentas, deshacer }) {
     antes = con.plan.con.completo ? quedan.plan.con.meses - con.plan.con.meses : 0;
   }
   _abono = { libera, sigueA: sigue ? aQuien(sigue.c, _vivas()) : '', deshacer };
-  _mostrar(tarjeta ? 'Tarjeta en ceros' : 'Terminaste', vista.htmlTermino({
+  _mostrar(tarjeta ? 'Tarjeta en ceros' : 'Terminaste', { tino: 'avion', ...vista.htmlTermino({
     titulo: tarjeta ? 'Tu tarjeta quedó en ceros' : `Ya no le debes nada ${a}`,
     detalle: tarjeta ? 'Ya pagaste todas tus compras.' : pagos.length > 1 ? `Hiciste ${pagos.length} pagos: ${_plata(pagado)}.` : `Le pagaste ${_plata(pagado)}.`,
     pagos: tarjeta ? 0 : pagos.length, libera,
     sigue: libera && sigue ? { a: _abono.sigueA, antes } : null,
     quedan: quedan.deudas.length ? `Te ${quedan.deudas.length === 1 ? 'queda 1 deuda' : `quedan ${quedan.deudas.length} deudas`}: debes ${_plata(quedan.debes)}.` : m.deudas.length ? 'Ya no debes nada.' : '',
     cuentas,
-  }, _con()));
+  }, _con()) });
   announce(`Terminaste la deuda con ${frase}.`);
 }
 
@@ -494,10 +501,11 @@ function _pasarLaCuota() {
 
 // ── CONECTAR ─────────────────────────────────────────────────────
 
-/** Qué formulario abre "¿A quién le debes?": la tarjeta, el suyo (con cupo). */
+/** Qué formulario abre "¿A quién le debes?": lo que no es un banco pregunta el nombre de una vez. */
 const _QUIEN = {
   persona: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal' }], banco: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad' }],
-  tarjeta: ['comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', desde: 'cuentas' }],
+  cooperativa: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra' }],
+  almacen: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra', categoria: 'Compra a cuotas' }],
   tienda: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal', nombre: 'La tienda' }],
 };
 

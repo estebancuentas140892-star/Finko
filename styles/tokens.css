@@ -368,9 +368,11 @@
   --fk-gru-urgente-cerrado: linear-gradient(135deg, #7d3a35, #4d1c19);
   --fk-gru-pendientes-cerrado: linear-gradient(135deg, #7a5a22, #4a3410);
   --fk-gru-consejos-cerrado: linear-gradient(135deg, #2c5a49, #173a2e);
-  /* Los cuadros de Día a día (ADR 317): el abierto lleva `--fk-sello-gast`. */
-  --fk-gru-gast-cerrado: linear-gradient(135deg, #6b4432, #40271b);
   --fk-gru-tinta: #ffffff;
+  --fk-gru-urgente-luz: rgba(255, 176, 168, 0.5);      /* la luz de su punta (ADR 333) */
+  --fk-gru-pendientes-luz: rgba(255, 222, 150, 0.5);
+  --fk-gru-consejos-luz: rgba(160, 240, 208, 0.45);
+  --fk-gru-luz-cerrado: rgba(255, 255, 255, 0.25);
 
   /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
@@ -423,11 +425,78 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
-  --fk-portada-riel: rgba(0, 0, 0, 0.18);   /* las pestañas de Gastos */
-  --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */
+  --fk-portada-luz: rgba(255, 255, 255, 0.32);    /* el metal (ADR 331): la luz de la izquierda */
+  --fk-portada-luz-2: rgba(255, 255, 255, 0.2);   /* la de la derecha */
+  --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
+  --fk-portada-hondo-2: rgba(0, 0, 0, 0.18);
+  --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 110px);  /* y la sombra de abajo */
+  /* Las piezas de metal (ADR 327 y 335), iguales en claro y en oscuro: la placa
+     de secciones oscurece su portada, y la abierta es dorada. */
+  --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
+  --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
+  --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
+  --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
+  --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
+  --fk-metal-oro-tinta: #3a2703;
+  /* Las ventanas (ADR 344). */
+  --fk-ventana-filo: #e9bd48;
+  --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
+  --fk-ventana-fondo: #0b2a24;      /* donde termina */
+  --fk-ventana-apoyo: #c9dad3;      /* su texto de apoyo */
+  --fk-tinta-elegida: var(--fk-bg-surface);   /* la letra sobre lo elegido, también en una ventana verde */
+  --fk-ventana-cuidado: #ffd27a;
+  --fk-ventana-peligro: #ffa3aa;
+  --fk-ventana-debes: #fbafc6;
+  --fk-ventana-te-deben: #f8bbe3;
+  /* El saludo de Tino, sin cuadro (ADR 348). */
+  --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
+  --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
+  /* La pantalla del nombre (ADR 351): dónde se escribe, aceptar y las salidas. */
+  --fk-pieza-nombre: var(--fk-aviso-pieza);
+  --fk-pieza-escribir: var(--fk-aviso-pieza);
+  --fk-pieza-suave: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+  --fk-aceptar-hueco: rgba(0, 0, 0, 0.16);
+  --fk-aceptar-borde: #8fd0b5;
+  --fk-aceptar-falta: #e9bd48;
+  --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
+  --fk-aceptado-tinta: #ffffff;
+  /* El aviso de lo que pasó y sus piezas (ADR 349). */
+  --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
+  --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+  --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
+  --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
+  --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
+  --fk-aviso-curva: 26px;           /* la punta de afuera */
+  --fk-aviso-punta: 7px;            /* la que toca otra pieza */
+  /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
+     plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
+  --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #24845a, #19764b 50%, #11593a);
+  --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
+  --fk-metal-plata-tinta: #1c2a26;
+  --fk-metal-cobre: radial-gradient(60% 55% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #b35d31, #9e4c23 50%, #743414);
+  --fk-metal-acero: radial-gradient(60% 55% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #3f769f, #2d6490 50%, #1a4363);
+  --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
+  --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
+  --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
+  /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
+  --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);
+  --fk-metal-sombra-abajo: radial-gradient(90% 45% at 50% 112%, rgba(0, 0, 0, 0.4), transparent);
+  --fk-metal-cuadro-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.33), 0 2px 3px rgba(23, 32, 29, 0.31), 0 7px 14px rgba(23, 32, 29, 0.3);
+  --fk-metal-cuadro-abierto: inset 0 0 0 1.5px rgba(246, 198, 63, 0.75), inset 0 -3px 0 rgba(0, 0, 0, 0.27), 0 2px 3px rgba(23, 32, 29, 0.31), 0 7px 14px rgba(23, 32, 29, 0.35);
+  --fk-cuadro-gast: linear-gradient(145deg, #6b4636, #3b241b);
+  --fk-cuadro-gast-luz: rgba(233, 191, 164, 0.33);
+  --fk-cuadro-gast-abierto: linear-gradient(145deg, #be5a20, #7a3410);
+  --fk-cuadro-gast-abierto-luz: rgba(255, 199, 154, 0.53);
+  --fk-barra-1: #1f4b44;           /* la portada de Inicio, de izquierda a derecha */
   --fk-barra-2: #143c35;
   --fk-barra-3: #0e2c26;
-  --fk-barra-linea: #5d8a7e;       /* su borde de arriba */
+  --fk-barra-linea: #5d8a7e;       /* su borde */
+  --fk-barra-metal-1: #2b6a5e;     /* la barra de abajo, de arriba a abajo (ADR 330) */
+  --fk-barra-metal-2: #174a40;
+  --fk-barra-metal-3: #0d2e27;
+  --fk-barra-brillo: rgba(150, 214, 194, 0.36);  /* la luz en sus dos puntas */
+  --fk-barra-hondo: rgba(0, 0, 0, 0.5);          /* y la sombra de abajo */
+  --fk-barra-filo: rgba(255, 255, 255, 0.14);    /* debajo del borde dorado */
   --fk-barra-sombra: rgba(15, 48, 41, 0.12);
   --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
@@ -442,6 +511,20 @@
   --fk-barra-plata-2: #b9bfbc;
   --fk-barra-oro-1: #ffdc7a;       /* el de la ventana abierta */
   --fk-barra-oro-2: #e0a92a;
+  --fk-barra-viva-plata-1: #ffffff;  /* los de la barra, con dos reflejos (ADR 330) */
+  --fk-barra-viva-plata-2: #e4eae7;
+  --fk-barra-viva-plata-3: #aab5b1;
+  --fk-barra-viva-plata-4: #f1f5f3;
+  --fk-barra-viva-plata-5: #9ca8a4;
+  --fk-barra-viva-oro-1: #fff6d2;
+  --fk-barra-viva-oro-2: #ffd65c;
+  --fk-barra-viva-oro-3: #e9ac25;
+  --fk-barra-viva-oro-4: #ffdb70;
+  --fk-barra-viva-oro-5: #d99b22;
+  --fk-barra-canto-plata: #55635f;   /* el grueso de cada figura, por debajo */
+  --fk-barra-canto-oro: #8a5a0a;
+  --fk-barra-caida: rgba(0, 0, 0, 0.5);          /* y la sombra que deja */
+  --fk-barra-resplandor: rgba(246, 198, 63, 0.5);
   --fk-portada-mas-1: #26382f;
   --fk-portada-mas-2: #141d1a;
   --fk-raya-gast: #f6b98c;          /* la pestaña de ahora y las barras, sobre la portada */
@@ -454,9 +537,9 @@
   --fk-lim-pequenos: #7a3f1c;       /* la teja de los gastos pequeños */
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
-  --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
-  --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
-  --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
+  --fk-ini-hoja: #123a32;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
+  --fk-ini-hoja-ficha: #1d4b41;     /* sus tarjetas */
+  --fk-ini-hoja-suave: #2a5d51;     /* y sus botones de apoyo */
   --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* un fijo vencido y un aviso de error */
   --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* "Qué bueno verte" */
   --fk-ini-semana-boton: #6e3e14;
@@ -478,8 +561,6 @@
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
   --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
   --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */
-  --fk-pz-boton: linear-gradient(180deg, #4be0ae, #2bd49a);   /* el botón principal */
-  --fk-pz-boton-tinta: #0d1f19;
   --fk-pz-tinta: #a9e8cf;           /* el texto de un botón de apoyo */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */

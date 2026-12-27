@@ -402,6 +402,12 @@
    texto con su zona de 44 px; el aviso lo centra en vez de alinearlo arriba. */
 .fk-toast:has(.fk-toast__accion) { align-items: center; }
 .fk-toast__pie { display: contents; }
+.fk-toast__accion .icon, .fk-toast__cerrar .icon { width: 1em; height: 1em; vertical-align: -0.125em; }
+.fk-toast__accion .icon { margin-inline-end: 6px; }
+/* ADR 349: cómo quedó cada lugar. El teléfono le da forma de pieza. */
+.fk-toast__cifras { display: grid; flex: 1 1 100%; order: 1; gap: var(--fk-space-2); }
+.fk-toast__cifra { display: flex; align-items: center; gap: var(--fk-space-2); }
+.fk-toast__cifra p { margin: 0; font-size: var(--fk-text-sm); }
 .fk-toast__accion,
 .fk-toast__enlace {
   flex-shrink: 0;

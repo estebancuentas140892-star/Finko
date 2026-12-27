@@ -38,7 +38,6 @@ import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../..
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { propiasParaElegir } from '../../../infra/categorias-propias.js';
-import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja, htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
@@ -1195,14 +1194,15 @@ const _ICONO_FORMA = { cuota: 'i-recurring', fecha: 'i-agenda', cuando: 'i-clock
  * @param {{ le?: boolean, forma?: ''|'cuota'|'fecha'|'cuando', cuota?: number, dia?: number, fecha?: string, hoyIso?: string }} d
  * @returns {string} HTML.
  */
-export function htmlPagoPapel({ le = false, forma = 'cuota', cuota = 0, dia = 0, fecha = '', hoyIso = hoy() }) {
+export function htmlPagoPapel({ le = false, forma = 'cuota', cuota = 0, dia = 0, fecha = '', soloDia = false, hoyIso = hoy() }) {
   const c = Number(cuota) || 0;
   const d = Number(dia) || 0;
-  const vacio = !forma || (forma === 'cuota' && !le && !(c > 0) && !(d > 0));
+  const vacio = !forma || (soloDia && !(d > 0)) || (forma === 'cuota' && !le && !(c > 0) && !(d > 0));
   const ico = `<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${le ? (_ICONO_FORMA[forma] ?? 'i-recurring') : 'i-saldo'}"/></svg></span><span class="papel__barra" aria-hidden="true"></span>`;
-  if (vacio) return `${ico}<span class="papel__txt"><span class="papel__k-fila">${le ? 'Cómo le pagas' : 'Cuota y día'}</span>${_PUNTOS}</span>`;
+  if (vacio) return `${ico}<span class="papel__txt"><span class="papel__k-fila">${soloDia ? 'Qué día la pagas' : le ? 'Cómo le pagas' : 'Cuota y día'}</span>${_PUNTOS}</span>`;
   let v;
-  if (forma === 'cuando') v = 'Cuando pueda';
+  if (soloDia) v = `<span class="papel__nw">El ${d >= 31 ? 'último día' : d} de cada mes</span>`;
+  else if (forma === 'cuando') v = 'Cuando pueda';
   else if (forma === 'fecha') {
     const larga = fechaLargaDeuda(fecha, { conDia: true, hoyIso });
     v = `Todo el ${larga ? `<span class="papel__nw">${_esc(larga)}</span>` : _HUECO}`;
@@ -1211,8 +1211,8 @@ export function htmlPagoPapel({ le = false, forma = 'cuota', cuota = 0, dia = 0,
     const cuando = d >= 31 ? 'último día' : d > 0 ? String(d) : _HUECO;
     v = `${monto} <span class="papel__nw">el ${cuando} de cada mes</span>`;
   }
-  const completo = forma === 'cuando' || (forma === 'fecha' ? Boolean(fecha) : c > 0 && d > 0);
-  return `${ico}<span class="papel__txt"><span class="papel__k-chico">${le ? 'Le pagas' : 'Cuota'}</span><span class="papel__v-fila">${v}</span></span>`
+  const completo = soloDia || forma === 'cuando' || (forma === 'fecha' ? Boolean(fecha) : c > 0 && d > 0);
+  return `${ico}<span class="papel__txt"><span class="papel__k-chico">${soloDia ? 'La pagas' : le ? 'Le pagas' : 'Cuota'}</span><span class="papel__v-fila">${v}</span></span>`
     + (completo ? '<svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>' : '');
 }
 
@@ -1388,11 +1388,12 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const saldo = `
       <div class="monto-hero" data-pregunta="${tarjeta ? '¿Cuánto debes hoy en ella?' : esEntidad ? '¿Cuánto debes hoy?' : '¿Cuánto le debes?'}" data-pregunta-id="saldo"
            data-resumen="" id="grupo-comp-saldo"
+           ${tarjeta ? `data-atajos="${_esc(JSON.stringify([{ t: 'No debo nada', v: 0, cero: true }]))}"` : ''}
            data-ayuda="${tarjeta ? 'Lo que has usado y aún no pagas.' : esEntidad ? 'Lo que te falta, no lo que te prestaron.' : 'Lo que te falta, no lo que te prestó.'}" data-falta="Escribe cuánto debes hoy. Por ejemplo: 3.200.000">
         <label class="monto-hero__label" for="comp-saldo">¿Cuánto debes en total?</label>
         <div class="monto-hero__box">
           <span class="monto-hero__prefijo" aria-hidden="true">$</span>
-          <input id="comp-saldo" name="saldoTotal" class="input input--big-amount" type="text" inputmode="numeric" data-miles placeholder="0" required aria-required="true"
+          <input id="comp-saldo" name="saldoTotal" class="input input--big-amount" type="text" inputmode="numeric" data-miles placeholder="0" required aria-required="true"${tarjeta ? ' data-cero' : ''}
                  autocomplete="off" value="${miles(vSaldo)}" />
         </div>
         <span class="monto-hero__hint">COP</span>
@@ -1440,7 +1441,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const pie = `
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        ${tarjeta ? '<p class="deuda-tarjeta-nota"><svg class="icon" aria-hidden="true"><use href="#i-deudas"/></svg>Lo que debes también queda en Gastos, en Deudas.</p>' : ''}
+        ${tarjeta ? '<p class="deuda-tarjeta-nota"><svg class="icon" aria-hidden="true"><use href="#i-deudas"/></svg>Al pagar con ella, lo que debes sale solo en Deudas.</p>' : ''}
         <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>${modoEdit ? 'Actualizar deuda' : tarjeta ? 'Guardar tarjeta' : 'Guardar deuda'}</button>
       </div>`;
 
@@ -1462,13 +1463,14 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
           </label>`;
     }).join('');
     const tasaHint = 'La encuentras en tu extracto, contrato o la app del banco. ¿No conoces tu tasa? Puedes continuar sin este dato, pero te recomendamos consultarla con tu banco o entidad financiera para obtener recomendaciones más precisas sobre tus deudas.';
+    const preguntaDia = tarjeta ? '¿Qué día pagas la tarjeta?' : '¿Qué día pagas la cuota?';
     // DEU.2 (ADR 208 D3): cada dato es una pregunta. La entidad lleva "Otra"
     // como su teja número doce: elegirla pregunta cuál, y se escribe en el
     // papel. Después, qué crédito es (con la salida a Mis cuentas), cuánto
     // debes, la cuota y su día.
     return `
     <form id="form-compromiso" novalidate
-          data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
+          data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu ${tarjeta ? 'tarjeta' : 'deuda'}"
           data-preguntas-inicio="${modoEdit ? 'resumen' : tarjeta ? 'cupo' : ''}" data-papel
           data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
@@ -1510,19 +1512,19 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
 
 ${tarjeta ? '' : cupoHtml}
 
-      <div class="deuda-cuota" id="grupo-comp-cuota" data-pregunta="¿Cuánto pagas cada mes?" data-pregunta-id="cuota"
-           data-resumen="" data-falta="Escribe la cuota de cada mes. Por ejemplo: 400.000">
+      <div class="deuda-cuota" id="grupo-comp-cuota" data-pregunta="${tarjeta ? '¿Cuánto es el pago mínimo?' : '¿Cuánto pagas cada mes?'}" data-pregunta-id="cuota"
+           data-resumen="" data-falta="${tarjeta ? 'Escribe el pago mínimo. Está en tu extracto. Por ejemplo: 120.000' : 'Escribe la cuota de cada mes. Por ejemplo: 400.000'}">
         <label class="deuda-monto" for="comp-cuota">
-          <span class="deuda-monto__k">Cuota de cada mes</span>
+          <span class="deuda-monto__k">${tarjeta ? 'Pago mínimo' : 'Cuota de cada mes'}</span>
           <span class="deuda-monto__caja"><span class="deuda-monto__signo" aria-hidden="true">$</span>
           <input id="comp-cuota" name="cuotaMensual" class="deuda-monto__in" type="text" inputmode="numeric" data-miles placeholder="0" required aria-required="true"
                  autocomplete="off" value="${miles(vCuota)}" /></span>
         </label>
       </div>
 
-      <div class="deuda-dia" id="grupo-comp-dia" data-pregunta="¿Qué día pagas la cuota?" data-pregunta-id="dia" data-control="dia"
-           data-resumen="" data-falta="Elige el día en que pagas la cuota.">
-        <label for="comp-dia" class="deuda-paso__k deuda-k-escritorio">¿Qué día pagas la cuota?</label>
+      <div class="deuda-dia" id="grupo-comp-dia" data-pregunta="${preguntaDia}" data-pregunta-id="dia" data-control="dia"
+           data-resumen="" data-falta="Elige el día en que pagas ${tarjeta ? 'la tarjeta' : 'la cuota'}.">
+        <label for="comp-dia" class="deuda-paso__k deuda-k-escritorio">${preguntaDia}</label>
         <input id="comp-dia" name="diaPago" class="input" type="number" min="1" max="31" step="1" placeholder="Del 1 al 31" required aria-required="true" value="${vDia}" />
       </div>
 
@@ -1561,7 +1563,8 @@ ${tarjeta ? '' : cupoHtml}
       ${htmlMiniHoja({
         id: 'comp-tasa-ayuda',
         titulo: '¿Dónde está la tasa?',
-        cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
+        cuerpo: `<div class="ayuda-tino"><p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
+        tino: true,
         pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
       })}
       ${htmlAyudaTino({

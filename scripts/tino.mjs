@@ -26,7 +26,10 @@ const ESCENAS = new Set(['tino-ataja', 'tino-separa', 'tino-meta-cumplida', 'tin
 /** Ancho de la imagen final: el doble o el triple de lo que mide en pantalla. */
 const ANCHO = 420;
 const ANCHO_GRANDE = 760;
-const GRANDES = new Set(['tino-saluda', 'tino-anota']);
+const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado', 'tino-oreja', 'tino-cierra', 'tino-avion']);
+/** Los de las categorías (ADR 339): salen de unos 150 px y son muchos. */
+const ANCHO_CATEGORIA = 500;
+const CATEGORIAS = new Set(['tino-melena', 'tino-mercado', 'tino-restaurante', 'tino-cafe', 'tino-antojo', 'tino-bus']);
 
 /** La hamaca no la pide ninguna pantalla (LIM.1). */
 const pedidas = process.argv.slice(2).map(p => (p === 'tino' ? p : `tino-${p}`));
@@ -48,7 +51,7 @@ try {
     await pagina.close();
     execFileSync('python3', [
       resolve(import.meta.dirname, 'tino-luz.py'), join(temporal, `${dibujo}.png`), join(CARPETA, `${dibujo}.webp`),
-      String(GRANDES.has(dibujo) ? ANCHO_GRANDE : ANCHO),
+      String(GRANDES.has(dibujo) ? ANCHO_GRANDE : CATEGORIAS.has(dibujo) ? ANCHO_CATEGORIA : ANCHO),
     ], { stdio: 'inherit' });
   }
 } finally {

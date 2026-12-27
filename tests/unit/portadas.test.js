@@ -11,7 +11,7 @@ import { PARTES as PARTES_DE_FINKO } from '../../modules/infra/partes.js';
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
 /** Un color que apunta a otro (`var(--fk-…)`), con el valor del otro. */
 const resuelto = (t, id) => { const otro = /^var\(--fk-([a-z0-9-]+)\)$/.exec(t[id]); return otro ? resuelto(t, otro[1]) : t[id]; };
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono|metal|ventana|globo)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `arriba` con esa opacidad, puesto sobre `abajo`. */
@@ -37,6 +37,19 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t
       const fondo = rgb(t[`portada-${parte}-${n}`]);
       for (const tinta of ['portada-tinta', 'portada-rotulo', 'portada-apoyo', 'portada-cifra-2']) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(n === 1 && tinta === 'portada-cifra-2' ? 3 : 4.5);
     }
+  });
+
+  // ADR 331: la luz de la izquierda cae sobre el nombre (letra grande y gruesa,
+  // a 44 px). En Inicio es más corta: su rótulo, a 76 px, va en dorado y letra menuda.
+  it.each(PARTES)('%s: el nombre se lee con la luz encima', (parte) => {
+    const [, , , a] = t['portada-luz'].match(/[\d.]+/g).map(Number);
+    const blanco = [255, 255, 255];
+    expect(contraste(blanco, sobre(blanco, a * (1 - (33 + 11) / 171), rgb(t[`portada-${parte}-1`])))).toBeGreaterThanOrEqual(3);
+  });
+  it('Inicio: "En total tienes" se lee con la luz encima', () => {
+    const [, , , a] = t['portada-luz'].match(/[\d.]+/g).map(Number);
+    const con = (c) => sobre([255, 255, 255], a * (1 - (76 + 8) / 117), c);
+    expect(contraste(con(rgb(t['barra-aqui'])), con(rgb(t['barra-1'])))).toBeGreaterThanOrEqual(4.5);
   });
 
   it('Registrar: el título se lee en todo el degradado', () => {
@@ -85,6 +98,14 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     const iluminado = luz('barra-luz', luz('barra-luz-icono', rgb(t[fondo])), 0.5);
     for (const metal of ['barra-oro-1', 'barra-oro-2']) expect(contraste(rgb(t[metal]), iluminado)).toBeGreaterThanOrEqual(3);
   });
+  // ADR 330: el metal de la barra va de arriba a abajo. El ícono empieza a un
+  // quinto de la barra; los nombres, por debajo de la mitad.
+  it('los nombres y los íconos se leen sobre el metal de la barra', () => {
+    const [m1, m2, m3] = [1, 2, 3].map(n => rgb(t[`barra-metal-${n}`]));
+    for (const fondo of [m2, m3]) for (const tinta of ['barra-tinta', 'barra-aqui']) expect(contraste(rgb(t[tinta]), fondo)).toBeGreaterThanOrEqual(4.5);
+    const arriba = sobre(m2, 0.2 / 0.45, m1);
+    for (const metal of ['plata', 'oro']) for (const n of [1, 2, 3, 4, 5]) for (const fondo of [arriba, m2]) expect(contraste(rgb(t[`barra-viva-${metal}-${n}`]), fondo), `${metal} ${n}`).toBeGreaterThanOrEqual(3);
+  });
   // ADR 309: el sello de un apartado es el mismo en los dos temas.
   it.each(PARTES_CON_SELLO)('el ícono del sello de %s se distingue', (parte) => {
     // Los dos degradados bajan hacia el mismo lado: se comparan en el mismo punto.
@@ -107,8 +128,10 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const fondo of [grupo, `${grupo}-cerrado`]) {
       const [f1, f2] = puntas(t[fondo]);
       for (const c of [f1, f2]) expect(contraste(rgb(t['gru-tinta']), c)).toBeGreaterThanOrEqual(4.5);
-      // El ícono va arriba a la izquierda y llega al 40 % del degradado; la marca, al 30 %.
-      for (const n of [0, 0.5, 1]) expect(contraste(sobre(m2, n, m1), sobre(f2, n * 0.4, f1))).toBeGreaterThanOrEqual(3);
+      // El ícono va arriba al centro, del 25 al 55 % del degradado (ADR 333): plateado, y dorado el abierto. La marca, al 30 %.
+      const [o1, o2] = ['barra-oro-1', 'barra-oro-2'].map(id => rgb(t[id]));
+      const [a, b] = fondo === grupo ? [o1, o2] : [m1, m2];
+      for (const n of [0, 0.5, 1]) expect(contraste(sobre(b, n, a), sobre(f2, 0.25 + n * 0.3, f1))).toBeGreaterThanOrEqual(3);
       expect(contraste(rgb(t['barra-aqui']), sobre(f2, 0.3, f1))).toBeGreaterThanOrEqual(3);
     }
   });
@@ -117,7 +140,11 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 
   it.each([
-    ['el botón principal', 'pz-boton-tinta', 'pz-boton'],
+    ['el botón principal', 'metal-tinta', 'metal-esmeralda'],
+    ['el que deja como está', 'metal-plata-tinta', 'metal-plata'],
+    ['el que corrige', 'metal-tinta', 'metal-cobre'],
+    ['el que cambia por otra opción', 'metal-tinta', 'metal-acero'],
+    ['el botón que elimina', 'pz-sobre', 'metal-rojo'],
     ['un botón de apoyo', 'pz-tinta', 'pz-suave'],
     ['"venció el viernes 18"', 'pz-aviso-rojo', 'ini-vencido'],
     ['lo vencido', 'text-primary', 'ini-vencido'],

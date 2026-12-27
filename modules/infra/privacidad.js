@@ -64,8 +64,7 @@ export function montosOcultos(seccion = seccionVisible(), config = S.config) {
 }
 
 /**
- * El ojo de una tarjeta del bloque Gastos (GAS.7b, ADR 179 D2): va junto a la
- * cifra que tapa. Es el mismo control que el de los encabezados de las demás
+ * El ojo que va junto a la cifra que tapa (ADR 335), con la clase `ojo-cifra`. Es el mismo control que el de los encabezados de las demás
  * secciones (`bloque-saldo-visibilidad`, ADR 166), que tapa la sección donde
  * está; `sincronizarBloqueGastos()` (ui) lo mantiene al día.
  *
@@ -92,4 +91,18 @@ export function alternarMontosOcultos(seccion = seccionVisible()) {
   const nuevo = !montosOcultos(seccion);
   S.config.ocultarPorSeccion = { ...(S.config.ocultarPorSeccion ?? {}), [seccion]: nuevo };
   return nuevo;
+}
+
+/**
+ * Repinta después de tocar un ojo que va dentro de lo que se repinta (junto a
+ * la cifra, ADR 335) y devuelve el foco al ojo nuevo: sin esto, quien usa
+ * teclado o lector de pantalla volvería al principio.
+ * @param {Element | null | undefined} ojo
+ * @param {() => void} pintar
+ */
+export function repintarConElOjo(ojo, pintar) {
+  const seccion = ojo?.closest?.('.section');
+  const clase = [...(ojo?.classList ?? [])].find(c => /ojo/.test(c));
+  pintar();
+  if (seccion && clase && !ojo.isConnected) seccion.querySelector(`.${clase}`)?.focus({ preventScroll: true });
 }

@@ -45,8 +45,8 @@ export function mostrarNovedadesSiHay() {
   // que cambió va en la lista.
   overlay.innerHTML = `
     <div class="modal modal--sm modal--novedades" role="document">
+      ${htmlTinoSol('asomado', { clase: 'tino-asomado novedades__tino' })}
       <header class="modal__header">
-        ${htmlTinoSol('explica', { tamano: 88, clase: 'novedades__tino' })}
         <h2 id="novedades-title" class="modal__title">Novedades de esta actualización</h2>
       </header>
       <div class="modal__body">${bloques}</div>

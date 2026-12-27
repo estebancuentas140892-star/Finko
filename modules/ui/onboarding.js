@@ -30,10 +30,11 @@ import { desdeMiles } from '../infra/miles.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { vigilarHoja } from './hojas.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, saludo, textoSuma,
+  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, quitarLugar, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -67,7 +68,7 @@ export function initOnboarding() {
   document.addEventListener('input', _alEscribir);
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.querySelector('#onboarding .pu-otros')) { _cerrarOtros(); return; }
+    if (e.key === 'Escape') { _atras(e); return; }
     if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
     e.preventDefault();
     e.target.form.requestSubmit();
@@ -86,8 +87,34 @@ export function initOnboarding() {
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
+  // Solo se sale contestando: ni deslizar hacia abajo, ni Escape, ni el atrás
+  // la cierran (ADR 346 D5).
+  overlay.dataset.bloqueante = '';
   if (!('open' in overlay.dataset)) abrirModal(overlay);
   overlay.addEventListener('submit', _alEnviar);
+}
+
+/**
+ * El atrás del sistema y Escape devuelven un paso; en el nombre, que es el
+ * primero, no hacen nada. Con otra hoja encima, la que se cierra es esa.
+ */
+function _atras(e) {
+  const overlay = _overlay();
+  if (!overlay || [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) !== overlay) return;
+  // Una sola vez: sin esto, la tecla también dispara el vigía del atrás.
+  e.preventDefault();
+  if (overlay.querySelector('.pu-otros')) _cerrarOtros();
+  else if (overlay.querySelector('#form-lugares') && _desdeInicio) _dejarParaDespues();
+  else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _pintarNombre();
+  else return;
+  _permitirAtras();
+}
+
+/** Un vigía del atrás sirve una sola vez: se arma en cada paso que tenga uno anterior. */
+function _permitirAtras() {
+  const overlay = _overlay();
+  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino') != null);
+  vigilarHoja(overlay.querySelector('.modal'));
 }
 
 /** Pinta una pantalla y lleva el foco a su título, o a lo que falta. */
@@ -96,7 +123,10 @@ function _pintar(html, foco) {
   if (!cuerpo) return;
   _overlay().classList.remove('kid-piel');
   _overlay().classList.add('primer-uso');
+  // La página de atrás no se mueve mientras se pregunta (ADR 346).
+  document.documentElement.dataset.primerUso = '';
   cuerpo.innerHTML = html;
+  _permitirAtras();
   _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
@@ -114,37 +144,39 @@ function _pintar(html, foco) {
  */
 export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falta = [], conSalidas = true } = {}) {
   const doc = (id, texto) => `<button type="button" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
-  const acepta = suyos => `cepto los ${doc('terminos-y-condiciones', 'términos')} y el tratamiento de ${doc('tratamiento-de-datos-personales', `${suyos} datos`)}. ${doc('politica-de-privacidad', 'Privacidad')}`;
   const t = nino
-    ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.',
-        casilla: `Soy su mamá, papá o quien lo cuida, y a${acepta('sus')}`, falta: 'Escribe su nombre para seguir.' }
-    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.',
-        casilla: `A${acepta('mis')}`, falta: 'Escribe tu nombre para seguir.' };
+    ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
+        acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
+        aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
+    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.', falta: 'Escribe tu nombre para seguir.',
+        acepto: 'Acepto los términos y el tratamiento de mis datos',
+        aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const faltaCasilla = falta.includes('casilla');
   return `
     <form class="pu pu--nombre" id="form-onboarding" novalidate>
       <div class="pu-llegada">
-        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo()}</span><b>Finko</b></p>
-        <p class="pu-globo"><b id="onboarding-saludo">${saludo(nombre)}</b><span>${t.tino}</span></p>
+        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(nombre)}">${saludo(nombre)}</b><span>${t.tino}</span></p>
         ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
         </section>
         <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
-          <label>
+          <label class="pu-aceptar">
             <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
-            <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
-            <span class="pu-casilla__texto">${t.casilla}</span>
+            <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+            <span class="pu-aceptar__texto">${t.acepto}</span>
+            ${faltaCasilla ? `<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">${t.aceptar}</span>` : ''}
           </label>
-          ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
+          <div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>
         </section>
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
@@ -159,11 +191,11 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <div id="onboarding-hoja"></div>`;
 }
 
-function _pintarNombre(falta = []) {
+function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
   _desdeInicio = false;
   // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
   if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
-  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : '#onboarding-titulo';
+  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : alAbrir;
   _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
 }
 
@@ -184,8 +216,10 @@ function _cambiarPara(nino) {
 function _enviarNombre() {
   _leerPaso1();
   const falta = [!_paso1.nombre && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
-  if (falta.length) { _pintarNombre(falta); return; }
-  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); return; }
+  // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
+  const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
+  if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
+  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); _permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};
   S.perfil.nombre = _paso1.nombre;
@@ -288,7 +322,13 @@ function _quitarFalta(campo) {
 function _alEscribir(e) {
   const campo = e.target;
   if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim())) _quitarFalta(campo);
-  if (campo.id === 'onboarding-nombre') { _ajustarNombre(campo); document.getElementById('onboarding-saludo').innerHTML = saludo(campo.value); return; }
+  if (campo.id === 'onboarding-nombre') {
+    _ajustarNombre(campo);
+    const b = document.getElementById('onboarding-saludo');
+    b.innerHTML = saludo(campo.value);
+    b.dataset.largo = largoDelSaludo(campo.value);
+    return;
+  }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
   const b = _borrador();
   const lugar = b.lugares.find(l => l.id === b.abierto);
@@ -340,7 +380,10 @@ function _entrar() {
   _desdeInicio = false;
   const overlay = _overlay();
   if (overlay) cerrarModal(overlay);
+  overlay?.removeAttribute('data-bloqueante');
+  overlay?.removeAttribute('data-atras');
   overlay?.classList.remove('primer-uso');
+  delete document.documentElement.dataset.primerUso;
   renderAll();
   _arrancarArriba();
   announce(`Hola, ${S.perfil?.nombre ?? ''}. Este es tu Inicio.`);

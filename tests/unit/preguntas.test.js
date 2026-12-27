@@ -1197,11 +1197,11 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
 });
 
 describe('GUI.7 (ADR 219 D9): la mini-hoja de Tino', () => {
-  it('Tino explicando, el texto tal cual (escapado) y "Entendido"', () => {
+  it('Tino asomado, el texto tal cual (escapado) y "Entendido"', () => {
     document.body.innerHTML = htmlAyudaTino({ id: 'x-ayuda', titulo: 'El 4x1000', texto: 'Es <b>$4</b> por cada $1.000' });
     const hoja = document.getElementById('x-ayuda');
     expect(hoja).not.toBeNull();
-    expect(hoja.querySelector('.tino-sol[data-pose="explica"]')).not.toBeNull();
+    expect(hoja.querySelector('.mini-hoja__panel > .tino-asomado[data-pose="asomado"]')).not.toBeNull();
     expect(hoja.querySelector('.ayuda-tino__txt').textContent).toBe('Es <b>$4</b> por cada $1.000');
     expect(hoja.querySelector('.mini-hoja__pie [data-mini-cerrar]').textContent).toBe('Entendido');
   });

@@ -1865,8 +1865,7 @@
 .list-item__detalle,
 #plan-salida-entrada,
 .filtros-bar__mas,
-.lista-ingresos__ver-todos,
-.perfil-inicio__buscar { display: none; }
+.lista-ingresos__ver-todos { display: none; }
 
 /* ADR 109 D2: una acción que solo existe en la hoja de detalle. La fila la
    lleva para que la hoja la copie, pero no se ve en ningún ancho. */
@@ -2455,10 +2454,6 @@
   #sec-compromisos > .section__header,
   #sec-presupuesto > .section__header { display: none; }
 
-  /* La lupa de Inicio: su forma la fija el ADR 126 D1, al final
-     del archivo. */
-  .perfil-inicio__acciones > .perfil-inicio__buscar { display: flex; }
-
   /* ── D7: Mis cuentas no se vuelve una tira de 29 pantallas ────────────
      Se ven los cinco ingresos puntuales más recientes; el resto vive en el
      historial, con buscador. */
@@ -2510,9 +2505,11 @@
      teclado y la hoja abierta se pega a esa área. La lección a pantalla
      completa no tiene campos y conserva su alto. */
   html[data-teclado] .modal-overlay[data-open]:not(.leccion-overlay) {
-    top: var(--fk-vv-arriba);
+    /* Sin medida (el teclado se está cerrando), la pantalla entera: si no, la
+       ventana desaparece un momento y se ve la página de atrás (ADR 346). */
+    top: var(--fk-vv-arriba, 0px);
     bottom: auto;
-    height: var(--fk-vv-alto);
+    height: var(--fk-vv-alto, 100dvh);
   }
   html[data-teclado] .modal-overlay[data-open]:not(.leccion-overlay) .modal {
     max-height: calc(var(--fk-vv-alto) - 2 * var(--fk-space-4));
@@ -3185,14 +3182,6 @@
    7 días, una fila de una línea por cosa, con el día a la izquierda en vez
    de un encabezado por día. Desde 1024px la celda está vacía (DSK.1d). */
 
-@media (max-width: 1023px) {
-
-  /* Sin nada en la semana no hay tarjeta (INI.3, ADR 153 D7): lo dice Tino,
-     "Todo al día", en identidad.css sección 12. */
-
-    /* La línea que une los pasos, de un círculo al siguiente. */
-  }
-
 /* ════════════════════════════════════════════════════════════
    MV2.15c · INICIO: EL AVATAR ABRE TU PERFIL (ADR 099 D6 y D7)
    ════════════════════════════════════════════════════════════
@@ -3423,19 +3412,6 @@
   #sec-dash > .perfil-inicio { align-items: flex-start; }
   #sec-dash > .perfil-inicio > .perfil-inicio__marca { margin-top: 6px; }
   #sec-dash > .perfil-inicio > .perfil-inicio__saludo { margin-top: 2px; }
-  .perfil-inicio__acciones > .perfil-inicio__buscar {
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: var(--fk-radius-full);
-    background: none;
-    color: var(--fk-text-secondary);
-  }
-  .perfil-inicio__acciones > .perfil-inicio__buscar:hover {
-    background: none;
-    color: var(--fk-text-primary);
-  }
-  .perfil-inicio__acciones > .perfil-inicio__buscar .icon { --fk-icon-size: 22px; }
 
   /* El ojo encendido: un disco de acento detrás del dibujo. Vale para todos
      los ojos de saldo de la app, que son el mismo control (R20, ADR 106 D3). */

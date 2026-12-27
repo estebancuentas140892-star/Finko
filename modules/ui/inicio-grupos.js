@@ -57,6 +57,8 @@ export const DIAS_SIN_CONSEJO = 7;
 export const MAX_EN_LISTA = 5;
 /** Con más letras entre sus botones, van uno debajo del otro en un celular angosto. */
 const LETRAS_JUNTAS = 21;
+/** Lo que cabe en el renglón del nombre y el valor, en letras. */
+const LETRAS_CON_VALOR = 28;
 
 const _van = (dia, hoyISO) => Math.round((Date.parse(hoyISO) - Date.parse(dia)) / 86_400_000);
 
@@ -92,14 +94,17 @@ export const grupoAbierto = (grupos, elegido) => grupos.find(g => g.id === elegi
 
 // ── HTML ─────────────────────────────────────────────────────────
 
-/** De qué sección es. */
+/** De qué sección es. A la vista lo dicen el color y el ícono (ADR 345); el nombre lo dice el lector de pantalla. */
 export function htmlEtiqueta(id) {
   const p = parte(id);
-  return p ? `<span class="etiqueta-parte">${esc(p.nombre)}</span>` : '';
+  return p ? `<span class="etiqueta-parte sr-only">${esc(p.nombre)}</span>` : '';
 }
 
 /** De qué se trata: el logo de la empresa, el ícono de su categoría o, sin ninguno, el sello de su sección. La copia lleva el de Ajustes, donde está. */
 const _cuadro = c => (c.dibujo ? `<span class="sello" aria-hidden="true">${c.dibujo}</span>` : sello(c.parte === 'copia' ? 'config' : c.parte));
+
+/** El ícono de su sección, en la esquina del logo. Deudas espera su dibujo: el de hoy es una tarjeta de crédito. */
+const _esquina = c => (c.dibujo && parte(c.parte) ? `<span class="gru-logo">${_cuadro(c)}<span class="gru-logo__parte" aria-hidden="true">${icon(c.parte === 'deudas' ? 'trending-down' : `sello-${c.parte}`)}</span></span>` : _cuadro(c));
 
 /** Ni la cifra ni el día quedan solos en el renglón de abajo. */
 const _junto = t => esc(t ?? '').replace(/ (\d)/g, '&nbsp;$1');
@@ -166,12 +171,15 @@ export function htmlCosa(c, { oculto }) {
   const enOrden = c.iguales ? [...otros, resuelve, ...salidas] : [resuelve, ...otros, ...salidas];
   // Lleno lo que resuelve; en el tono suave lo demás. Dos respuestas iguales van las dos llenas.
   const peso = b => (!b.salta && (c.iguales || b === resuelve) ? 'principal' : '');
+  const valor = _valor(c, oculto);
+  // El valor va al lado si el nombre cabe de corrido; si no, debajo y en grande. Una cifra ocupa casi el doble que una letra.
+  const alLado = valor && LETRAS_CON_VALOR >= t.titulo.length + 1.7 * f(c.monto > 0 ? c.monto : c.cifra).length;
   const largos = enOrden.slice(0, 2).reduce((n, b) => n + b.texto.length, 0) > LETRAS_JUNTAS;
   return `
     <article class="gru-cosa" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">${_franja(c)}
       <div class="gru-cosa__hoja${c.tino ? ' gru-cosa__hoja--tino' : ''}">
-      <div class="gru-cosa__cab">${_cuadro(c)}<div class="gru-cosa__nombre">${htmlEtiqueta(c.parte)}<h3 class="gru-cosa__que${traeEnlaceLargo(t.frase) ? ' res-enlace' : ''}" tabindex="-1">${t.titulo}</h3></div></div>
-      ${_valor(c, oculto)}${t.barra}${t.datosTarjeta ? `<p class="gru-cosa__dato">${t.datosTarjeta}</p>` : ''}${c.porque ? _PORQUE : ''}
+      <div class="gru-cosa__cab">${_esquina(c)}<div class="gru-cosa__nombre">${htmlEtiqueta(c.parte)}<h3 class="gru-cosa__que${traeEnlaceLargo(t.frase) ? ' res-enlace' : ''}" tabindex="-1">${t.titulo}</h3></div>${alLado ? valor : ''}</div>
+      ${alLado ? '' : valor}${t.barra}${t.datosTarjeta ? `<p class="gru-cosa__dato">${t.datosTarjeta}</p>` : ''}${c.porque ? _PORQUE : ''}
       <div class="gru-cosa__botones juntas-en-dos${c.iguales ? ' gru-cosa__botones--iguales' : ''}${largos ? ' gru-cosa__botones--largos' : ''}">${enOrden.map(b => _boton(b, t.frase, peso(b))).join('')}</div>${c.tino ?? ''}
       </div>
     </article>`;
@@ -191,7 +199,7 @@ function _fila(c, { oculto, primera }) {
   const monto = t.monto ? `<b class="ini-cifra res-monto">${t.monto.replace('Cerca de ', '<small>Cerca de</small> ')}</b>` : '';
   return `
       <li class="res-fila${c.tono ? ` res-fila--${c.tono}` : ''}${primera ? ' res-fila--primera' : ''}" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">
-        ${_cuadro(c)}
+        ${_esquina(c)}
         <div class="res-textos">${htmlEtiqueta(c.parte)}<p${traeEnlaceLargo(t.frase) ? ' class="res-enlace"' : ''}><b class="res-que">${t.que}</b>${t.pasa ? ` <span class="res-pasa${c.fuerte ? ' res-pasa--fuerte' : ''}">${fuerte}<span>${t.pasa}</span></span>` : ''}</p>${t.barra}${monto ? sub : ''}${c.porque ? _PORQUE : ''}</div>
         <div class="res-pie${c.botones.length > 1 ? ' res-pie--dos' : ''}">${monto || sub}<span class="res-botones">${c.botones.map((b, i) => _boton(b, t.frase, _pesoEnFila(c, i, primera))).join('')}</span></div>
       </li>`;
@@ -203,7 +211,7 @@ function _lista(cosas, { oculto, alFinal = '', sigue = false }) {
   return `<ul class="res-lista" role="list">${cosas.map((c, i) => _fila(c, { oculto, primera: i === 0 && !sigue })).join('')}${alFinal ? `<li class="res-final">${alFinal}</li>` : ''}</ul>`;
 }
 
-const _ficha = (g, abierto) => `<button type="button" class="gru-ficha" data-grupo="${g.id}" data-action="grupo-abrir" aria-pressed="${g.id === abierto?.id}">${icon(g.icono)}<span class="gru-ficha__nombre">${g.nombre}</span> <b class="gru-ficha__cuantas">${g.cosas.length}</b></button>`;
+const _ficha = (g, abierto) => `<button type="button" class="cuadro gru-ficha" data-grupo="${g.id}" data-action="grupo-abrir" aria-pressed="${g.id === abierto?.id}">${icon(g.icono)}<span class="cuadro__nombre gru-ficha__nombre">${g.nombre}</span> <b class="cuadro__dato gru-ficha__cuantas">${g.cosas.length}</b></button>`;
 
 /**
  * Lo que va debajo de la portada.
@@ -219,7 +227,7 @@ export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, pr
     ? `<h2 class="ini-titulo res-al-dia" id="atencion-hoy-titulo"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Estás al día</h2>`
     : '<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>';
   const renglon = calendario ? `<ul class="ini-renglones alternan" role="list"><li>${calendario}</li></ul>` : '';
-  const fichas = grupos.length ? `<div class="gru-marco"><div class="gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
+  const fichas = grupos.length ? `<div class="cuadros gru-marco"><div class="cuadros__fila gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
   if (!abierto) {
     const visto = grupos.length ? `<div class="gru-visto"><h3 class="ini-titulo res-al-dia" tabindex="-1"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Por hoy es todo</h3><p>Lo que dejaste sigue arriba, para cuando quieras.</p></div>` : '';
     return `${titulo}${fichas}${visto}${renglon}`;

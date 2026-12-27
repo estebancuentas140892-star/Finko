@@ -42,7 +42,7 @@ import {
   unidosACuenta,
 } from '../logic/cuentas.js';
 import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta, htmlEfectosArchivarCuenta, htmlCuentasArchivadas } from '../view.js';
-import { alternarMontosOcultos } from '../../../infra/privacidad.js';
+import { alternarMontosOcultos, repintarConElOjo } from '../../../infra/privacidad.js';
 import { vestirTexto } from '../../../ui/texto-telefono.js';
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -1441,11 +1441,11 @@ export function initAccionesCuentas() {
   // de Inicio en sincronía; el re-render de la sección enmascara el total
   // (y, cuando MC.18b/18d extiendan la máscara, los saldos por cuenta y
   // los montos de ingresos).
-  registrarAccion('tesoreria-saldo-visibilidad', () => {
+  registrarAccion('tesoreria-saldo-visibilidad', (el) => {
     alternarMontosOcultos('tesoreria');
     save();
     updSaldo();
-    renderSmart(renderTesoreria, 'tesoreria');
+    repintarConElOjo(el, () => renderSmart(renderTesoreria, 'tesoreria'));
   });
 
   // Cualquier flujo bloqueado por "falta una cuenta" (ingreso, gasto, abono...)

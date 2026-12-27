@@ -22,6 +22,7 @@
 
 import { esc as _esc } from '../infra/utils.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { EventBus } from '../core/state.js';
 import { vigilarHoja } from './hojas.js';
 
 /**
@@ -32,17 +33,19 @@ import { vigilarHoja } from './hojas.js';
  * línea existe vacía y oculta, para que quien la usa la escriba después
  * (`#{id}-s`); sin `sub`, no hay línea.
  *
- * @param {{ id: string, titulo: string, sub?: string|null, cuerpo: string, pie?: string }} opciones
+ * `tino` (ADR 332): Tino se asoma por encima de la hoja.
+ *
+ * @param {{ id: string, titulo: string, sub?: string|null, cuerpo: string, pie?: string, tino?: boolean }} opciones
  * @returns {string}
  */
-export function htmlMiniHoja({ id, titulo, sub = null, cuerpo, pie = '' }) {
+export function htmlMiniHoja({ id, titulo, sub = null, cuerpo, pie = '', tino = false }) {
   const t = `${_esc(id)}-t`;
   const s = `${_esc(id)}-s`;
   const linea = sub === null ? '' : `<p class="mini-hoja__sub" id="${s}"${sub ? '' : ' hidden'}>${sub}</p>`;
   return `
     <div class="mini-hoja" id="${_esc(id)}" hidden>
       <div class="mini-hoja__velo" data-mini-cerrar></div>
-      <div class="mini-hoja__panel" role="dialog" aria-modal="true" aria-labelledby="${t}"${linea ? ` aria-describedby="${s}"` : ''}>
+      <div class="mini-hoja__panel" role="dialog" aria-modal="true" aria-labelledby="${t}"${linea ? ` aria-describedby="${s}"` : ''}>${tino ? htmlTinoSol('asomado', { clase: 'tino-asomado' }) : ''}
         <div class="mini-hoja__cab">
           <div class="mini-hoja__titulos"><h3 class="mini-hoja__t" id="${t}">${_esc(titulo)}</h3>${linea}</div>
           <button type="button" class="btn btn-icon btn-ghost mini-hoja__cerrar" data-mini-cerrar aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -64,7 +67,8 @@ export function htmlAyudaTino({ id, titulo, texto }) {
   return htmlMiniHoja({
     id,
     titulo,
-    cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(texto)}</p></div>`,
+    cuerpo: `<div class="ayuda-tino"><p class="ayuda-tino__txt">${_esc(texto)}</p></div>`,
+    tino: true,
     pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
   });
 }
@@ -120,6 +124,7 @@ export function abrirMiniHoja(mini, { origen = null, alCerrar = null } = {}) {
   _abiertas.set(mini, { hoja, fondo, origen, alCerrar, alTecla, alClic });
 
   mini.hidden = false;
+  EventBus.emit('modal:cambio');
   hoja.dataset.miniHoja = '';
   const foco = mini.querySelector('input:checked, input:not([type="radio"]):not([type="hidden"]), textarea, button:not([data-mini-cerrar])')
     ?? mini.querySelector('.mini-hoja__cerrar');
@@ -140,6 +145,7 @@ export function cerrarMiniHoja(mini) {
   mini.removeEventListener('click', alClic);
   for (const el of fondo) el.removeAttribute('inert');
   mini.hidden = true;
+  EventBus.emit('modal:cambio');
   delete hoja.dataset.miniHoja;
   if (origen?.isConnected) origen.focus({ preventScroll: true });
   // El atrás del sistema que la cerró gastó el vigía de la hoja de abajo.

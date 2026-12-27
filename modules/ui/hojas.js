@@ -68,6 +68,9 @@ const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
 /** Una hoja que no se cierra con Escape no se cierra con estas (LEG.2). */
 const _bloqueante = (el) => el?.closest?.('[data-bloqueante]') != null;
 
+/** La primera vez no se cierra, pero el atrás del sistema devuelve un paso (ADR 346 D5). */
+const _sinAtras = (el) => _bloqueante(el) && el.closest('[data-atras]') == null;
+
 /**
  * Cierra la hoja como lo haría Escape: el evento nace en el foco, si está
  * dentro de la hoja, y sube hasta `document` pasando por los manejadores
@@ -105,7 +108,7 @@ function _alCambiarTrap(panel) {
   _podar();
   queueMicrotask(_podar);
   const Vigia = window.CloseWatcher;
-  if (!panel || typeof Vigia !== 'function' || !_esMovil() || _bloqueante(panel)) return;
+  if (!panel || typeof Vigia !== 'function' || !_esMovil() || _sinAtras(panel)) return;
   if (_vigias.some(v => v.panel === panel)) return;
   const watcher = new Vigia();
   const vigia = { panel, watcher };

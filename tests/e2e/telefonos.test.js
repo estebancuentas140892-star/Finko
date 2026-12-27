@@ -272,7 +272,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     });
   }
 
-  test('a 320 al 130 %: la cifra de la tarjeta cabe, el ojo va en la cabecera y el saldo cabe en la pantalla (D9; GAS.18, ADR 205 D2)', async ({ page }) => {
+  test('a 320 al 130 %: la cifra de la tarjeta cabe, el ojo va a su lado y el saldo cabe en la pantalla (D9; ADR 335)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await conLetra(page, '20.8px');
     // Pagos desde hoy: con meses atrasados, arriba saldría lo que falta y no esta cifra.
@@ -299,12 +299,12 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
       const v = document.querySelector('#compromisos-hero .dia-total');
       const r = document.createRange(); r.selectNodeContents(v);
       const caja = v.closest('.dia-cabeza').getBoundingClientRect();
-      const ojo = document.querySelector('#tabs-compromisos .bloque-gastos__ojo').getBoundingClientRect();
+      const ojo = document.querySelector('#compromisos-hero .ojo-cifra').getBoundingClientRect();
       return { der: r.getBoundingClientRect().right, cajaDer: caja.right, ojoDer: ojo.right, ojoAncho: ojo.width, fs: parseFloat(getComputedStyle(v).fontSize) };
     });
-    // GAS.18 (ADR 205 D2): la cifra va sola en la tarjeta; el ojo, de 44, en
-    // la cabecera junto a la lupa, dentro de la pantalla.
-    expect(tarjeta.der).toBeLessThanOrEqual(tarjeta.cajaDer);
+    // ADR 335: la cifra le deja su lugar al ojo, de 44, dentro de la tarjeta.
+    expect(tarjeta.der).toBeLessThanOrEqual(tarjeta.ojoDer - 44);
+    expect(tarjeta.ojoDer).toBeLessThanOrEqual(tarjeta.cajaDer);
     expect(tarjeta.ojoAncho).toBe(44);
     expect(tarjeta.ojoDer).toBeLessThanOrEqual(320);
     expect(tarjeta.fs).toBeGreaterThanOrEqual(28);

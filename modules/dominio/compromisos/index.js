@@ -33,7 +33,7 @@ import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
-import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
+import { interesDelPago, loQueBaja, tarjetaEnCero } from '../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
@@ -487,7 +487,11 @@ async function _guardarCompromiso() {
   const idEdit = form.dataset.id || null;
 
   if (idEdit) {
-    editar('compromisos', idEdit, normalizarCompromiso(datos));
+    const antes = S.compromisos.find(c => c.id === idEdit);
+    const cambios = normalizarCompromiso(datos);
+    // ADR 340: el formulario no muestra desde cuándo se paga la tarjeta: sigue igual, o desde hoy si no debía nada.
+    if (cambios.categoria === 'Tarjeta de crédito') cambios.fechaInicio = tarjetaEnCero(antes) && cambios.saldoTotal > 0 ? hoy() : antes?.fechaInicio ?? null;
+    editar('compromisos', idEdit, cambios);
   } else {
     const nuevo = normalizarCompromiso(datos);
 
@@ -590,6 +594,7 @@ function _wireDeudaLienzo(body) {
       if (desc && 'auto' in desc.dataset) desc.value = nombreEnt ? nombreDeudaEntidad(cat, nombreEnt) : '';
       const corto = ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? nombreEnt;
       const que = cat ? etiquetaCategoriaDeuda(cat) : '';
+      let enCero = false;
       renglon('#comp-papel-teja', htmlTejaPapelDeuda({ tipo, entidad: nombreEnt }));
       renglon('#comp-papel-entidad', htmlRenglonPapel('Entidad', corto), dicho('Entidad', corto));
       renglon('#comp-papel-credito', htmlRenglonPapel('Tipo de crédito', que), dicho('Tipo de crédito', que));
@@ -606,11 +611,19 @@ function _wireDeudaLienzo(body) {
           leyenda: pasa ? `Pasaste el cupo por <strong>${f(n - cupo)}</strong>` : `Te queda disponible <strong>${f(cupo - n)}</strong>`,
           alerta: pasa,
         }) : '';
-        renglon('#comp-papel-saldo', `${htmlCifraPapel('Debes hoy', n)}${medidor}`, dicho('Debes hoy', n > 0 ? f(n) : ''));
+        // ADR 340: sin deber nada no hay un mínimo que preguntar; sale de lo que se compre.
+        enCero = saldo?.value.trim() !== '' && n === 0;
+        renglon('#comp-papel-saldo', `${htmlCifraPapel('Debes hoy', n, { cero: enCero })}${medidor}`, dicho('Debes hoy', n > 0 || enCero ? f(n) : ''));
+        const bloqueCuota = form.querySelector('#grupo-comp-cuota');
+        if (bloqueCuota) bloqueCuota.hidden = enCero;
+        if (cuota) { cuota.required = !enCero; if (enCero) cuota.value = ''; }
+        const pago = form.querySelector('#comp-papel-pago');
+        if (pago) Object.assign(pago.dataset, enCero ? { preguntasIr: 'dia', papelFalta: 'qué día la pagas' } : { preguntasIr: 'cuota', papelFalta: 'cuánto pagas y qué día' });
       } else pintarCifra('Debes hoy');
       const c = desdeMiles(cuota?.value) ?? 0;
       const d = Number(dia?.value);
-      renglon('#comp-papel-pago', htmlPagoPapel({ cuota: c, dia: d }),
+      if (enCero) renglon('#comp-papel-pago', htmlPagoPapel({ dia: d, soloDia: true }), dicho('La pagas', d ? diaTxt(d) : ''));
+      else renglon('#comp-papel-pago', htmlPagoPapel({ cuota: c, dia: d }),
         dicho('Cuota', c > 0 && d ? `${f(c)} ${diaTxt(d)}` : c > 0 ? f(c) : ''));
     };
     form.addEventListener('change', pintar);

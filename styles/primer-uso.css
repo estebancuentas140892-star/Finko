@@ -12,15 +12,20 @@
 .primer-uso .modal__body { padding: 20px; }
 @media (max-width: 1023px) {
   .modal-overlay.primer-uso { display: block; padding: 0; overflow-y: auto; background: var(--fk-bg-base); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Mientras se responde, nada se mueve detrás (ADR 346): la página queda quieta
+     y el fondo cubre toda la pantalla aunque el teclado achique la ventana. */
+  html[data-primer-uso] { overflow: hidden; overscroll-behavior: none; }
+  .modal-overlay.primer-uso { overscroll-behavior: contain; }
+  .modal-overlay.primer-uso::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--fk-bg-base); }
   .primer-uso .modal--onboarding { width: 100%; max-width: 34rem; max-height: none; min-height: 100%; margin: 0 auto; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .modal-overlay.primer-uso > .modal--onboarding::before { display: none; }
-  .primer-uso .modal__body { display: flex; flex-direction: column; min-height: 100dvh; max-height: none; --pu-borde: var(--pu-lado); --pu-arriba: calc(16px + env(safe-area-inset-top, 0px)); padding: var(--pu-arriba) var(--pu-lado) calc(14px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
+  .primer-uso .modal__body { display: flex; flex-direction: column; min-height: 100svh; max-height: none; --pu-borde: var(--pu-lado); --pu-arriba: calc(16px + env(safe-area-inset-top, 0px)); padding: var(--pu-arriba) var(--pu-lado) calc(14px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
   html[data-teclado] .primer-uso .modal__body { min-height: 100%; }
 }
 
 .pu { display: flex; flex: 1; flex-direction: column; gap: 8px; }
-.pu__marca { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--fk-portada-tinta); }
-.pu__marca .marca-isotipo { width: 22px; height: 26px; }
+.pu__marca { display: flex; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35)); }
+.pu__marca .marca-isotipo { width: 28px; height: 33px; }
 .pu__titulo { margin: 0; font-family: var(--fk-font-display); font-size: min(2.25rem, 10.6vw); line-height: 1.08; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; color: var(--fk-text-primary); outline: none; }
 .pu > .pu__titulo { padding: 2px 10px 10px; }
 .pu__volver { display: flex; align-items: center; align-self: flex-start; gap: 6px; min-height: 44px; padding: 0 10px 0 6px; border: 0; background: none; color: var(--fk-text-secondary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-medium); cursor: pointer; }
@@ -47,46 +52,89 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
    Arriba, Tino saluda y llena lo que sobre de pantalla; abajo, en un
    cuadro que lo tapa de la cintura, todo lo que se toca. */
 .pu--nombre { --pu-salto: calc(-1 * var(--pu-borde, 20px)); gap: 0; }
-.pu-llegada { display: flex; flex: 1 1 250px; flex-direction: column; align-items: center; box-sizing: border-box; min-height: 0; margin: calc(-1 * var(--pu-arriba, 20px)) var(--pu-salto) 0; padding: calc(var(--pu-arriba, 20px) - 2px) 14px 0; overflow: hidden; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); color: var(--fk-portada-tinta); }
-.pu-llegada__marca { display: flex; flex: none; align-items: center; gap: 11px; margin: 0 0 12px; color: inherit; font-size: 1.375rem; }
-.pu-globo { box-sizing: border-box; flex: none; width: 100%; margin: 0; padding: 10px 12px 12px; border-radius: 24px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.6vw); line-height: 1.35; text-align: center; }
-.pu-globo > b { display: block; font-family: var(--fk-font-display); font-size: min(1.5rem, 6.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: anywhere; }
-.pu__tino { --tino-sol: clamp(170px, 100dvh - 480px, 300px) !important; flex: 1 1 120px; align-items: flex-start; min-height: 130px; margin-top: 4px; }
+.pu-llegada { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; box-sizing: border-box; min-height: 0; margin: calc(-1 * var(--pu-arriba, 20px)) var(--pu-salto) 0; padding: calc(var(--pu-arriba, 20px) - 2px) 14px 0; overflow: hidden; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); color: var(--fk-portada-tinta); }
+.pu-llegada__marca { display: flex; flex: none; align-items: center; gap: 8px; margin: 0 0 8px; color: inherit; font-size: min(1.125rem, 5vw); }
+/* Tino habla sin cuadro (ADR 348): el saludo va suelto sobre el verde, en
+   dorado, y unas rayitas junto a la nariz dicen que es él quien lo dice. El
+   renglón mide lo mismo con el nombre o sin él, para que nada salte al escribir. */
+.pu-globo { flex: none; max-width: 100%; margin: 0; padding: 0 0 4px; color: inherit; font-size: min(1.125rem, 4.9vw); line-height: 1.35; font-weight: var(--fk-font-semibold); text-align: center; }
+.pu-globo > b { display: block; padding-inline: 0.06em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--fk-font-display); font-size: min(2.6rem, 11.4vw); line-height: min(2.95rem, 12.9vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.04em; overflow-wrap: anywhere; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4)); }
+.pu-globo > b[data-largo="medio"] { font-size: min(2.05rem, 9vw); }
+.pu-globo > b[data-largo="largo"] { font-size: min(1.625rem, 7.2vw); line-height: 1.2; }
+/* A Tino siempre se le ven la cara y las manos (ADR 343): ocupa el alto que
+   sobre y su ancho sale de ahí. Las manos llegan al 65 % del dibujo, que es
+   vez y media más alto que ancho, así que ancho y alto visible son casi iguales. */
+.pu__tino { --tino-tapado: 28px; --tino-ancho: min(300px, 100cqh - var(--tino-tapado)); container-type: size; flex: 1 1 158px; width: 100%; min-height: 158px; margin-top: 10px; }
+.pu__tino > .tino-sol__img { width: var(--tino-ancho); margin: 0 auto; }
+.pu__tino::after { position: absolute; top: calc(0.338 * var(--tino-ancho)); left: calc(50% + 0.375 * var(--tino-ancho)); width: calc(0.17 * var(--tino-ancho)); aspect-ratio: 170 / 150; background: var(--fk-pz-girasol); -webkit-mask: var(--fk-rayitas) center / contain no-repeat; mask: var(--fk-rayitas) center / contain no-repeat; content: ''; }
 /* "¿Dónde tienes tu dinero?": Tino, con la libreta, espera lo que se toque. */
 .pu--lugares .pu__volver { margin: -8px 0 4px -8px; color: inherit; }
 .pu--lugares > .pu-cuadro > .pu__salidas { justify-content: center; margin-top: 0; }
-.pu--lugares .pu__tino { --tino-sol: clamp(150px, 100dvh - 520px, 260px) !important; }
-.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 12px; margin: -28px var(--pu-salto) 0; padding: 20px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
+.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 10px; margin: -28px var(--pu-salto) 0; padding: 16px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
 .pu-cuadro > .pu__titulo { font-size: min(1.75rem, 7.8vw); text-align: center; }
 .pu-cuadro > .pu__pie { margin-top: 0; padding: 2px 0; }
-.pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
+.pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 6px; font-size: min(1rem, 4.1vw); text-decoration: underline; text-underline-offset: 3px; }
 .pu-cuadro > .pu__salidas { justify-content: space-between; margin-top: -8px; }
 html[data-teclado] :is(.pu-llegada__marca, .pu__tino) { display: none; }
 html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 
-.pu-nombre { padding: 10px 16px 12px; border-radius: 26px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-pz-girasol), var(--fk-pz-sombra); color: var(--fk-text-primary); text-align: center; }
-.pu-nombre:focus-within { box-shadow: inset 0 0 0 4px var(--fk-pz-girasol), var(--fk-pz-sombra); }
+.pu-nombre { padding: 8px 16px 5px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-pieza-escribir); box-shadow: inset 0 0 0 2px var(--fk-pz-girasol); color: var(--fk-text-primary); text-align: center; }
+.pu-nombre:focus-within { box-shadow: inset 0 0 0 3.5px var(--fk-pz-girasol); }
 .pu-nombre > label { display: block; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
-.pu-nombre textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 13rem; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: 2rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; overflow-wrap: break-word; resize: none; overflow: hidden; }
+.pu-nombre textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 13rem; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(2rem, 8.2vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; overflow-wrap: break-word; resize: none; overflow: hidden; }
 .pu .pu-nombre textarea:focus-visible { outline: none; }
-.pu-nombre textarea[data-largo="medio"] { font-size: 1.75rem; }
-.pu-nombre textarea[data-largo="largo"] { font-size: 1.5rem; }
+.pu-nombre textarea[data-largo="medio"] { font-size: min(1.625rem, 6.6vw); }
+.pu-nombre textarea[data-largo="largo"] { font-size: min(1.375rem, 5.4vw); }
 .pu-nombre textarea::placeholder { color: var(--fk-text-secondary); opacity: 0.8; }
-.pu-nombre .pu-falta { justify-content: center; }
+.pu-nombre .pu-falta { justify-content: center; font-size: min(1rem, 4.6vw); }
+/* El aviso toma el lugar del rótulo: el campo no cambia de tamaño (ADR 348). */
+.pu-nombre:has(> .pu-falta) > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Mientras se escribe el nombre no cabe todo: la casilla espera a que baje el
+   teclado. Sigue ahí para recibir el foco, que es lo que lo baja. */
+html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events: none; }
 
 .pu-abierto { display: flex; flex-direction: column; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
 .pu-campo label { font-size: 1rem; line-height: 1.35; color: var(--fk-pz-dinero-2); }
 
-.pu-casilla { padding: 0 6px; color: var(--fk-text-primary); }
-.pu-casilla--falta { padding-block: 10px; border-radius: 20px; background: var(--fk-pz-aviso); }
-.pu-casilla label { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1rem; line-height: 1.5; cursor: pointer; }
-.pu-casilla__marca { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; border: 2.5px solid var(--fk-text-secondary); border-radius: 12px 5px; color: transparent; }
-.pu-casilla__marca .icon { --fk-icon-size: 20px; }
-.pu-casilla :checked + .pu-casilla__marca { border-color: var(--fk-pz-dinero); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-.pu-casilla :focus-visible + .pu-casilla__marca { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
-.pu-casilla .pu-falta { padding-left: 44px; }
-/* Los documentos van dentro de la frase; la zona de tocar crece sin separar los renglones. */
-.pu-casilla__texto button { display: inline-block; min-height: 44px; margin: -11px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fk-font-semibold); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Aceptar es una pieza que se toca completa (ADR 348 D5): al hacerlo se pone
+   verde y sale su chulo. Los documentos van aparte, para no abrirlos sin
+   querer. Si falta, el mismo renglón lo pide y nada cambia de tamaño. */
+.pu-aceptar { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 16px 8px 10px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.7vw); line-height: 1.25; font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-casilla__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 18px 8px; background: var(--fk-aceptar-hueco); box-shadow: inset 0 0 0 2.5px var(--fk-aceptar-borde); color: transparent; }
+.pu-casilla__marca .icon { --fk-icon-size: 27px; }
+.pu-casilla--falta .pu-aceptar { box-shadow: inset 0 0 0 3px var(--fk-aceptar-falta); }
+.pu-casilla--falta .pu-aceptar__texto:not(#onboarding-falta-casilla) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pu-aceptar:has(:checked) { background: var(--fk-aceptado); color: var(--fk-aceptado-tinta); }
+.pu-aceptar :checked + .pu-casilla__marca { background: var(--fk-metal-esmeralda); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-metal-tinta); }
+.pu-aceptar:has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+.pu-leer { display: flex; gap: 5px; margin-top: 5px; }
+.pu-leer button { flex: 1 1 0; min-height: 46px; padding: 0 2px; border: 0; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); color: var(--fk-text-primary); font: inherit; font-size: min(1rem, 4.1vw); font-weight: var(--fk-font-semibold); text-align: center; white-space: nowrap; cursor: pointer; }
+
+/* Todo encaja (ADR 351): el nombre abre el conjunto y "Continuar" lo cierra,
+   curvos por fuera y casi rectos donde tocan otra pieza. Las otras dos
+   salidas son un par aparte, más suave. */
+.pu--nombre { --pu-curva: var(--fk-aviso-curva); --pu-punta: var(--fk-aviso-punta); }
+.pu--nombre .pu-cuadro { gap: 5px; padding-inline: 12px; }
+.pu--nombre .pu__titulo { margin-bottom: 7px; }
+.pu--nombre .pu-cuadro > .pu__pie { padding: 0; }
+.pu--nombre .pu-cuadro > .pu__pie > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
+.pu--nombre .pu-cuadro > .pu__salidas { flex-wrap: nowrap; gap: 5px; margin-top: 9px; }
+.pu--nombre .pu__salidas > .pu-enlace { flex: 1 1 auto; min-height: 46px; padding: 0 6px; border-radius: var(--pu-punta); background: var(--fk-pieza-suave); color: var(--fk-text-primary); font-size: min(1rem, 3.9vw); text-decoration: none; }
+.pu--nombre .pu__salidas > :first-child { border-radius: var(--pu-curva) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
+.pu--nombre .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
+/* En un celular corto se juntan los espacios, y todo sigue en una pantalla. */
+@media (max-height: 700px) {
+  .modal__body:has(> .pu--nombre) { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .pu--nombre .pu-llegada__marca { margin-bottom: 2px; }
+  .pu--nombre .pu__tino { margin-top: 4px; }
+  .pu--nombre .pu-cuadro { padding-top: 10px; }
+  .pu--nombre .pu__titulo { margin-bottom: 2px; }
+  .pu-nombre { padding-top: 5px; }
+  .pu-aceptar { padding-block: 5px; }
+  .pu-leer button,
+  .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
+  .pu--nombre .pu-cuadro > .pu__salidas { margin-top: 7px; }
+}
 
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
 .pu-lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10.1rem, 34%)), 1fr)); gap: 8px; }
@@ -146,7 +194,9 @@ html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 .pu-hoja__ayuda { margin: 0; padding: 0 6px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
-  .pu__tino { --tino-sol: 230px !important; min-height: 170px; }
+  .pu__tino { --tino-sol: 230px !important; container-type: normal; flex: 1 1 120px; width: var(--tino-sol); min-height: 170px; }
+  .pu__tino > .tino-sol__img { width: 100%; }
+  .pu__tino::after { display: none; }
   .pu--lugares .pu-llegada { flex: none; }
   .pu--lugares .pu__tino { --tino-sol: 170px !important; flex: none; height: 170px; overflow: hidden; }
   .pu-hoja { bottom: auto; top: 50%; transform: translateY(-50%); border-radius: var(--fk-forma-pieza); }

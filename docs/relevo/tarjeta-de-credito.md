@@ -30,7 +30,7 @@ En "Cuenta", "Tarjeta de crédito". Cambia "Es dinero prestado. Queda en Deudas"
 Pide:
 - Banco o nombre.
 - Cupo.
-- Cuánto debes hoy. Puede ser $0: una tarjeta nueva no debe nada. Lo que ya debía queda en una sola línea: "Lo que ya debías".
+- Cuánto debes hoy. Puede ser $0: una tarjeta nueva no debe nada. Ya está en la app, con "No debo nada", igual que "Agregar tarjeta de crédito" en "¿De dónde salió?" (ADR 340): partir de ahí. Lo que ya debía queda en una sola línea: "Lo que ya debías".
 - Día de corte y día de pago, con una línea: "Están en tu extracto".
 - Si debe algo, el pago mínimo del último extracto.
 En "Agregar más datos": interés al mes, cuota de manejo y "Me cobra interés desde el día de la compra" (apagado; algunas tarjetas lo hacen aunque sea a una cuota).

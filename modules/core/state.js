@@ -734,8 +734,10 @@ export function createInitialState() {
        */
       seccionesVistas: [],
       /**
-       * El día en que se atendió "Qué bueno verte" (REG.1, ADR 268): "Ahora
-       * no" o "Listo". Sin bump de schema: ausente se lee como `null`.
+       * El último día en que salió "Qué bueno verte" o se terminó "Ponte al
+       * día" (REG.1, ADR 268). Sin bump de schema: ausente se lee como `null`.
+       * `regresoDesde` (ADR 341) aparece con la primera ventana: desde qué día
+       * falta ponerse al día, o `null` si ya terminó.
        */
       regresoVisto: null,
       /**

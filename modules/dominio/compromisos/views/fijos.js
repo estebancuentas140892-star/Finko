@@ -7,13 +7,14 @@
  */
 
 import { S } from '../../../core/state.js';
+import { htmlCuadrosParaEmpezar } from '../../../infra/cuadros.js';
 import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
-import { icon, iconoCategoria } from '../../../infra/icons.js';
+import { icon } from '../../../infra/icons.js';
 import { mesBloque, nombreMes, prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { avisoDeTasaVieja, cobroDelFijo, lineaDelCobro, queEsLaTrm } from '../../../infra/cobro-textos.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../../../infra/monedas.js';
 import { nivelActual } from '../../../infra/nivel.js';
-import { montosOcultos } from '../../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import {
@@ -24,7 +25,8 @@ import { cambiaElValor, fijosDelMes, mesMas } from '../logic/fijos-mes.js';
 /** Con más hojas que estas, van chicas y sin dibujo. */
 const HOJAS_GRANDES = 8;
 /** Lo que casi todo el mundo paga cada mes, para empezar con un toque. */
-const PARA_EMPEZAR = [['Arriendo', 'i-home'], ['Luz', 'i-lightbulb'], ['Agua', 'i-gota'], ['Internet', 'c-internet'], ['Celular', 'c-telefono'], ['Gimnasio', 'c-pesa']];
+const PARA_EMPEZAR = [['Arriendo', 'i-home', '#c9a06a'], ['Luz', 'i-lightbulb', '#f2c230'], ['Agua', 'i-gota', '#59a7d8'], ['Internet', 'c-internet', '#be9afd'], ['Celular', 'c-telefono', '#6ed8ad']]
+  .map(([nombre, dibujo, color]) => ({ valor: nombre, nombre, dibujo, color }));
 
 export const plataFijos = n => (montosOcultos('fijos') ? SALDO_MASCARA : f(n));
 
@@ -80,7 +82,7 @@ export function htmlArribaFijos(m = fijosDelBloque()) {
   return `
     <div class="dia-cabeza fijo-cabeza portada" data-parte="fijos">
       <p class="dia-cabeza__mes">${listo ? 'Tus fijos de' : m.momento === 'antes' ? 'Quedó sin pagar en' : 'Falta pagar en'} ${boton}</p>
-      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
+      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span>${htmlOjoTarjeta(montosOcultos('fijos'), 'ojo-cifra')}</p>
       ${_hojas(m)}
       <p class="dia-cabeza__cuantos">${esc(_cuantos({ ...m, cuantosFaltan: m.cuantos - m.hechos }))}</p>
     </div>`;
@@ -220,10 +222,9 @@ const _lista = (filas, clase = 'fijo-renglones') => `<ul class="${clase}" role="
 
 function _vacio() {
   return `
-    <p class="dia-vacio fijo-vacio">Anota una sola vez lo que pagas cada mes. Finko te lo recuerda antes de cada fecha.</p>
-    <h2 class="fijo-pregunta">¿Con cuál empiezas?</h2>
-    <div class="fijo-empezar">${PARA_EMPEZAR.map(([nombre, dibujo]) => `<button type="button" class="ficha-parte" data-action="fijo-agregar" data-nombre="${nombre}" aria-haspopup="dialog">${iconoCategoria(dibujo)}<span>${nombre}</span></button>`).join('')}</div>
-    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="fijo-agregar" aria-haspopup="dialog">Anotar otro pago</button>`;
+    <h2 class="fijo-pregunta">¿Qué pagas cada mes?</h2>
+    <p class="fijo-vacio">Anótalo una sola vez y lo verás en Inicio cuando se acerque la fecha.</p>
+    ${htmlCuadrosParaEmpezar({ accion: 'fijo-agregar', dato: 'nombre', otro: 'Otro pago', cuadros: PARA_EMPEZAR })}`;
 }
 
 /** Avanzado: cuánto suman los fijos de este mes y del que sigue. */

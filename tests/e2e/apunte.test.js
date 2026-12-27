@@ -49,6 +49,7 @@ const pegar = (page, texto) => page.evaluate((t) => {
 const decir = async (page, texto) => {
   await lasFormas(page);
   await page.click('[data-action="apunte-hablar"]');
+  await page.click('[data-action="apunte-empezar"]');
   await page.waitForFunction(() => window.__escucha);
   await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
   await page.click('[data-action="apunte-listo"]');
@@ -247,19 +248,106 @@ test.describe('hablar', () => {
     await lasFormas(page);
     await page.click('[data-action="apunte-hablar"]');
     await expect(page.locator('.apu-ejemplos li')).toHaveCount(5);
-    await page.click('[data-action="apunte-escribir"]');
-    await expect(page.locator('#mano-monto')).toBeFocused();
+    // Solo para hablar: sin el valor ni otras formas; la flecha vuelve a ellas.
+    await expect(page.locator('#mano-monto')).toHaveCount(0);
+    await expect(page.locator('#mano-pie button')).toHaveText(['Empezar a hablar']);
+    await page.getByRole('button', { name: 'Volver' }).click();
+    await expect(page.locator('[data-action="apunte-hablar"]')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
-    await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Préstamo');
+    await expect(page.locator('.fac__cab [data-hoja="queEs"]')).toHaveText('Préstamo');
     await expect(page.locator('#mano-monto')).toHaveValue('50.000');
     await expect(page.locator('#mano-nombre')).toHaveValue('Andrés');
+  });
+
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`en ${nivel}, el micrófono espera a "Empezar a hablar", una pausa no lo corta y "Terminar" lee todo (ADR 338)`, async ({ page }) => {
+      await abrir(page, { config: { ...estadoBase().config, nivel } });
+      await lasFormas(page);
+      await page.click('[data-action="apunte-hablar"]');
+      await expect(page.locator('.apu-oye')).toContainText('Puedes decir');
+      expect(await page.evaluate(() => Boolean(window.__escucha))).toBe(false);
+      // Un doble toque no lo apaga: "Terminar" queda en el mismo lugar.
+      await page.locator('[data-action="apunte-empezar"]').dblclick();
+      await expect(page.locator('.apu-oye')).toContainText('Te escucho');
+      await page.evaluate(() => {
+        const ronda = window.__escucha;
+        ronda.onresult({ results: [[{ transcript: 'almuerzo con Nequi' }]] });
+        ronda.onend();
+        window.__escucha.onresult({ results: [[{ transcript: '18 mil' }]] });
+      });
+      await expect(page.locator('.ano-oido')).toHaveText('almuerzo con Nequi 18 mil');
+      await page.click('[data-action="apunte-listo"]');
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+    });
+  }
+
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`en ${nivel}, lo que oyó mal se corrige y la factura se llena otra vez (ADR 338 D8)`, async ({ page }) => {
+      await abrir(page, { config: { ...estadoBase().config, nivel } });
+      await decir(page, 'almuerzo 80 mil con Nequi');
+      await expect(page.locator('#mano-monto')).toHaveValue('80.000');
+      await page.click('.apu-dicho');
+      await expect(page.locator('#mano-casilla')).toHaveValue('almuerzo 80 mil con Nequi');
+      await page.fill('#mano-casilla', 'almuerzo 18 mil con Bancolombia');
+      await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      await expect(page.locator('.apu-dicho')).toContainText('almuerzo 18 mil con Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
+    });
+  }
+
+  test('qué es se cambia en la factura, y ahí mismo se llega a lo demás (ADR 338 D9)', async ({ page }) => {
+    await abrir(page);
+    await decir(page, 'almuerzo 18 mil con Nequi');
+    const queEs = page.locator('.fac__cab [data-hoja="queEs"]');
+    await expect(page.locator('#mano-cuerpo .apu-opcion')).toHaveCount(0);
+    await queEs.click();
+    await page.click('#mano-mini [data-action="apunte-opcion"][data-tipo="ingreso"]');
+    await expect(queEs).toHaveText('Ingreso');
+    await expect(queEs).toBeFocused();
+    await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+    await queEs.click();
+    await page.click('#mano-mini [data-action="mano-cambiar"]');
+    await expect(page.locator('#mano-mini')).toBeHidden();
+    await expect(page.locator('#mano-titulo')).toHaveText('¿Qué es?');
+  });
+
+  for (const [ancho, alto] of [[360, 640], [393, 787]]) {
+    test(`a ${ancho} por ${alto}, todo lo que oyó se ve sin deslizar (ADR 338 D9)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await abrir(page);
+      await decir(page, 'almuerzo 18 mil con Nequi');
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      expect(await page.locator('#mano-form').evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test('lo que no entendió se corrige sin decirlo otra vez', async ({ page }) => {
+    await abrir(page);
+    await decir(page, 'pues eso que te decía ayer de la cosa');
+    await page.click('.apu-dicho');
+    await page.fill('#mano-casilla', 'taxi 12 mil');
+    await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
+    await expect(page.locator('#mano-monto')).toHaveValue('12.000');
+    await expect(page.locator('#mano-cuerpo')).not.toContainText('Finko no entendió');
+  });
+
+  test('terminar sin decir nada deja empezar otra vez', async ({ page }) => {
+    await abrir(page);
+    await lasFormas(page);
+    await page.click('[data-action="apunte-hablar"]');
+    await page.click('[data-action="apunte-empezar"]');
+    await page.waitForTimeout(600); // pasado el doble toque
+    await page.click('[data-action="apunte-listo"]');
+    await expect(page.locator('[data-action="apunte-empezar"]')).toBeFocused();
   });
 
   test('lo que no entiende lo dice y deja escribirlo', async ({ page }) => {
     await abrir(page);
     await decir(page, 'pues eso que te decía ayer de la cosa');
     await expect(page.locator('#mano-cuerpo')).toContainText('Finko no entendió');
-    await expect(page.locator('#mano-cuerpo')).toContainText('pues eso que te decía ayer de la cosa');
+    await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
     await expect(page.locator('.formas__hablar')).toBeVisible();
     await expect(page.locator('#mano-monto')).toBeVisible();
@@ -373,7 +461,14 @@ for (const tema of ['light', 'dark']) {
     await registrar(page, false);
     await revisar('las formas');
     await page.click('[data-action="apunte-hablar"]');
+    await revisar('antes de hablar');
+    await page.click('[data-action="apunte-empezar"]');
     await revisar('oyendo');
+    await page.evaluate(() => window.__escucha.onresult({ results: [[{ transcript: 'mercado de la semana en el supermercado con mi mamá, 186 mil con Bancolombia' }]] }));
+    await page.click('[data-action="apunte-listo"]');
+    await revisar('lo que oyó');
+    await page.click('.apu-dicho');
+    await revisar('corregir lo que oyó');
   });
 }
 
@@ -503,3 +598,14 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     expect((await datos(page)).gastos).toHaveLength(3);
   });
 }
+
+test('al hablar en un teléfono bajito, lo último que se dijo queda a la vista', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await abrir(page, {}, false);
+  await page.click('[data-action="apunte-hablar"]');
+  await expect(page.locator('.apu-oye [data-pose="oreja"]')).toBeVisible();
+  await page.click('[data-action="apunte-empezar"]');
+  await page.waitForFunction(() => window.__escucha);
+  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), `${'pagué el mercado de la semana y '.repeat(5)}el taxi`);
+  await expect(page.locator('.ano-oido__ultima')).toBeInViewport({ ratio: 1 });
+});

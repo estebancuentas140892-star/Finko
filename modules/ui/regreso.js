@@ -1,15 +1,16 @@
 /**
- * regreso.js - "Qué bueno verte": la tarjeta de Inicio para quien vuelve
- * después de varios días y la hoja "Ponte al día" (REG.1,
- * [ADR 268](../../docs/DECISIONS/268-regreso-sin-regano.md)).
+ * regreso.js - "Qué bueno verte": la ventana que recibe a quien vuelve
+ * después de varios días ([ADR 337](../../docs/DECISIONS/337-que-bueno-verte-en-una-ventana.md))
+ * y la hoja "Ponte al día" (REG.1, [ADR 268](../../docs/DECISIONS/268-regreso-sin-regano.md)).
  *
  * La hoja trae lo que Finko ya sabe (el saldo de cada cuenta y los pagos
  * pendientes) y la persona cambia solo lo que no esté bien. Nada se guarda
  * hasta "Listo". Las reglas viven en `infra/regreso.js`.
  *
  * "Cuéntaselo a Finko" y "Usar el extracto" cierran la hoja: lo escrito queda
- * en `_borrador` y la tarjeta sigue en Inicio con "Seguir", porque lo que se
- * anote por ese camino cambia la diferencia que falta por explicar.
+ * en `_borrador`. Mientras no se toque "Listo", Inicio guarda una tarjeta con
+ * "Seguir", porque lo que se anote por ese camino cambia la diferencia que
+ * falta por explicar.
  *
  * Solo en el teléfono, como "Tus primeros pasos".
  */
@@ -19,7 +20,7 @@ import { save } from '../core/storage.js';
 import { esc, f, hoy, fechaDiaMes } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { registrarRender, programarRender, nombreParaSaludar, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nombreCortoCuenta } from '../infra/cuenta-helper.js';
 import { guardar, editar } from '../infra/crud.js';
@@ -31,7 +32,7 @@ import { situacionDelFijo } from '../infra/vencimientos.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { diaDelProximo } from '../infra/fila-pago.js';
 import { compromisosProximos, pendientesDeObligacion } from '../dominio/compromisos/logic.js';
-import { regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
+import { regresoDesde, regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
 import { registrarAccion, dispatch } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -39,6 +40,9 @@ const MQ_TELEFONO = '(max-width: 1023.98px)';
 
 /** Lo escrito en la hoja cuando se salió a contar un gasto o a leer el extracto. */
 let _borrador = null;
+
+/** La hoja que se empezó y no se terminó: Inicio ofrece seguirla. Vive en memoria. */
+let _empezada = null;
 
 const _m = (n) => (montosOcultos('dash') ? SALDO_MASCARA_CUENTA : f(n));
 const _overlay = () => document.getElementById('modal-regreso');
@@ -48,32 +52,71 @@ const _pagos = () => pagosPendientesDelMes(S.compromisos ?? [], S.gastos ?? [], 
   .map(p => ({ ...p, fechas: pendientesDeObligacion(S.compromisos.find(c => c.id === p.id), S.gastos ?? [], hoy()).pendientes }));
 const _cobros = () => cobrosSinAnotar(S, hoy());
 
+// ── LA VENTANA ───────────────────────────────────────────────────
+
+/**
+ * Dice qué se va a revisar, para que se sepa cuánto cuesta. Nunca cuántos
+ * días pasaron (ADR 268 D1).
+ * @param {'corto'|'largo'} tipo
+ * @param {{ nombre?: string, pagos?: number }} [datos] `pagos`: los que se preguntan.
+ * @returns {string}
+ */
+export function htmlVerte(tipo, { nombre = '', pagos = 0 } = {}) {
+  const largo = tipo === 'largo';
+  const cuales = pagos === 0 ? '' : pagos === 1 ? ' y un pago' : ` y ${pagos} pagos`;
+  const texto = largo
+    ? 'No tienes que llenar lo que pasó. Dinos cuánto tienes hoy y seguimos.'
+    : `Revisemos cuánto tienes hoy${cuales}. Es un minuto.`;
+  return `
+      ${htmlTinoSol('despertando', { clase: 'tino-asomado verte__tino' })}
+      <div class="verte__cuerpo">
+        <h2 class="verte__titulo" id="verte-t">Qué bueno verte${nombre ? `, ${esc(nombre)}` : ''}</h2>
+        <p class="verte__d" id="verte-d">${texto}</p>
+      </div>
+      <button type="button" class="ini-boton ini-boton--dinero verte__si" data-action="regreso-abrir">${largo ? 'Empezar desde hoy' : 'Ponerme al día'}</button>
+      <button type="button" class="ini-boton verte__no" data-action="regreso-ahora-no">Ahora no</button>`;
+}
+
+const _ventana = () => document.getElementById('modal-verte');
+
+/**
+ * Abre "Qué bueno verte" si toca, solo en Inicio y sin otra ventana abierta:
+ * si hay una, saluda la próxima vez que se abra Finko. Una vez al día hasta
+ * terminar "Ponte al día" (ADR 341): al abrirla ya queda vista por hoy.
+ * @returns {boolean} Si se abrió.
+ */
+export function saludarAlVolver() {
+  const ventana = _ventana();
+  const tipo = regresoPendiente(S, hoy());
+  if (!ventana || !tipo || !window.matchMedia?.(MQ_TELEFONO).matches) return false;
+  if (document.body.classList.contains('kid') || !document.querySelector('#sec-dash.active')) return false;
+  if (document.querySelector('.modal-overlay[data-open]')) return false;
+  ventana.dataset.tipo = tipo;
+  ventana.querySelector('.verte').innerHTML = htmlVerte(tipo, { nombre: nombreParaSaludar((S.perfil?.nombre ?? '').trim()), pagos: _pagos().length });
+  abrirModal(ventana);
+  _anotarVisto(regresoDesde(S, hoy()));
+  return true;
+}
+
 // ── LA TARJETA ───────────────────────────────────────────────────
 
 /**
- * @param {'corto'|'largo'} tipo
- * @param {{ nombre?: string, sigue?: boolean }} [datos] `sigue`: hay algo a medio llenar.
+ * Lo que queda en Inicio si la hoja se empezó y no se terminó.
+ * @param {{ cambios?: boolean }} [datos] `cambios`: hay algo escrito sin guardar.
  * @returns {string}
  */
-export function htmlTarjetaRegreso(tipo, { nombre = '', sigue = false } = {}) {
-  const largo = tipo === 'largo';
-  const titulo = sigue ? 'Sigue donde ibas' : `Qué bueno verte${nombre ? `, ${esc(nombre)}` : ''}`;
-  let texto = largo
-    ? 'No tienes que llenar lo que pasó. Dinos cuánto tienes hoy y seguimos.'
-    : 'Pongámonos al día en un minuto, con lo que recuerdes.';
-  if (sigue) texto = 'Lo que cambiaste sigue ahí. Falta tocar «Listo».';
-  let boton = largo ? 'Empezar desde hoy' : 'Ponerme al día';
-  if (sigue) boton = 'Seguir';
+export function htmlTarjetaRegreso({ cambios = false } = {}) {
+  const texto = cambios ? 'Lo que cambiaste sigue ahí. Falta tocar «Listo».' : 'Falta confirmar cuánto tienes hoy.';
   return `
       <div class="regreso__cabeza">
         ${htmlTinoSol('saluda', { tamano: 72, clase: 'regreso__tino' })}
         <div class="regreso__textos">
-          <h2 class="regreso__titulo" id="regreso-t">${titulo}</h2>
+          <h2 class="regreso__titulo" id="regreso-t">Sigue donde ibas</h2>
           <p class="regreso__d">${texto}</p>
         </div>
       </div>
       <div class="regreso__botones">
-        <button type="button" class="btn btn-primary" data-action="regreso-abrir">${boton}</button>
+        <button type="button" class="btn btn-primary" data-action="regreso-abrir">Seguir</button>
         <button type="button" class="btn btn-secondary" data-action="regreso-ahora-no">Ahora no</button>
       </div>`;
 }
@@ -83,8 +126,7 @@ export function renderRegreso() {
   const el = document.getElementById('panel-regreso');
   if (!el) return;
   const movil = window.matchMedia?.(MQ_TELEFONO).matches === true;
-  const tipo = movil ? (_borrador?.tipo ?? regresoPendiente(S, hoy())) : null;
-  const html = tipo ? htmlTarjetaRegreso(tipo, { nombre: S.perfil?.nombre, sigue: _borrador !== null }) : '';
+  const html = movil && _empezada ? htmlTarjetaRegreso({ cambios: _borrador !== null }) : '';
   el.hidden = !html;
   if (el.innerHTML !== html) el.innerHTML = html;
   if (html) el.setAttribute('aria-labelledby', 'regreso-t');
@@ -181,9 +223,11 @@ export function htmlRegresoListo({ total, faltan, proximo }) {
   }
   return `
       <div class="regreso-fin">
-        ${htmlTinoSol('celebra', { tamano: 120 })}
+        ${htmlTinoSol('festeja', { clase: 'tino-detras' })}
+        <div class="regreso-fin__cuadro">
         <h3 class="regreso-fin__titulo" id="regreso-fin-t" tabindex="-1">${faltan.length ? 'Tus cuentas están al día' : 'Ya estás al día'}</h3>
         <p class="regreso-fin__d">Tienes <b>${total}</b>.${sigue}</p>
+        </div>
         <button type="button" class="btn btn-primary regreso__listo" data-action="modal-close">Ver mi Inicio</button>
       </div>`;
 }
@@ -230,8 +274,9 @@ function _abrir() {
   const overlay = _overlay();
   const cuerpo = overlay?.querySelector('.modal__body');
   if (!cuerpo) return;
-  const tipo = _borrador?.tipo ?? regresoPendiente(S, hoy()) ?? 'corto';
-  overlay.dataset.tipo = tipo;
+  const tipo = _empezada ?? _ventana()?.dataset.tipo ?? 'corto';
+  if (_ventana() && 'open' in _ventana().dataset) cerrarModal(_ventana());
+  _empezada = tipo;
   overlay.classList.remove('regreso--fin');
   cuerpo.innerHTML = htmlPonteAlDia({
     tipo,
@@ -243,6 +288,7 @@ function _abrir() {
   _borrador = null;
   _decirDiferencia();
   abrirModal(overlay);
+  renderRegreso();
 }
 
 /** Sale a contar un gasto o a leer el extracto, sin perder lo escrito. */
@@ -253,7 +299,7 @@ function _irA(el, e) {
   // Solo lo que cambió: el saldo de las demás puede moverse con lo que se anote.
   const saldos = Object.fromEntries(cuentas.filter(c => c.real !== c.saldo).map(c => [c.id, miles(c.real)]));
   _borrador = {
-    tipo: _overlay().dataset.tipo, saldos, pagados: pagos.map(p => p.id), llegaron: cobros.map(c => c.id),
+    saldos, pagados: pagos.map(p => p.id), llegaron: cobros.map(c => c.id),
     fechas: Object.fromEntries(pagos.filter(p => p.fechas.length === 1).map(p => [p.id, p.fechas[0]])),
   };
   cerrarModal(_overlay());
@@ -263,8 +309,10 @@ function _irA(el, e) {
   dispatch(b, e);
 }
 
-function _anotarVisto() {
+/** @param {string|null} desde Desde qué día falta ponerse al día; `null` si ya terminó. */
+function _anotarVisto(desde) {
   if (!S.config) S.config = {};
+  S.config.regresoDesde = desde;
   S.config.regresoVisto = hoy();
   save();
   EventBus.emit('state:change', { section: 'config' });
@@ -312,7 +360,8 @@ function _listo() {
   if (!form) return;
   const dicho = _leer(form);
   _guardar(_plan(dicho), dicho.pagos, dicho.cobros);
-  _anotarVisto();
+  _empezada = null;
+  _anotarVisto(null);
   delete overlay.dataset.cambios;
 
   const [p] = compromisosProximos(S.compromisos ?? [], 31, new Date(), S.gastos ?? []).filter(c => c.diasRestantes > 0);
@@ -336,7 +385,12 @@ export function initRegreso() {
   EventBus.on('state:change', () => programarRender(_render));
   window.matchMedia?.(MQ_TELEFONO).addEventListener?.('change', () => programarRender(_render));
   registrarAccion('regreso-abrir', _abrir);
-  registrarAccion('regreso-ahora-no', () => { _borrador = null; _anotarVisto(); });
+  registrarAccion('regreso-ahora-no', () => {
+    if (_ventana() && 'open' in _ventana().dataset) cerrarModal(_ventana());
+    _borrador = null;
+    _empezada = null;
+    renderRegreso();
+  });
   registrarAccion('regreso-ir', _irA);
   registrarAccion('regreso-listo', _listo);
   const overlay = _overlay();

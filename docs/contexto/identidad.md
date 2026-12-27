@@ -1,6 +1,6 @@
 # Ficha de contexto: Identidad visual v3 y Tino en el adulto
 
-> Revisado: 2026-12-27 (TIN.2).
+> Revisado: 2026-12-27 (TIN.3).
 
 > El lenguaje visual de la app (paleta del isotipo, tipografía, forma, profundidad, banda de marca, tarjetas de identidad, barra de abajo) y Tino en la app del adulto (vacíos, bienvenida, explicación, celebraciones). Nace partida de [`sistema-visual.md`](sistema-visual.md), que estaba en su techo de 40 KB: allá sigue el color por sección, las tejas de marca y la navegación. Reglas de uso en [`README.md`](README.md).
 >
@@ -59,12 +59,13 @@
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
-| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`, `catalejo`, `grafica`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
+| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
 | "¿Cómo salir más rápido?" | `modules/dominio/compromisos/views/estrategia.js` | `plan-salida__tino`, `estrategia-card__tino` | ~110 |
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |
 | Bienvenida del usuario nuevo | `index.html` | `.hero-guia__bienvenida` | ~710 |
 | Paso del nombre del onboarding (ADR 130 y 324) | `modules/ui/onboarding.js` | `htmlPasoNombre()`, `.pu__tino` | ~188 |
+| Tino asomado por encima de una hoja (ADR 332) | `styles/identidad.css` | `.tino-asomado`; `tino: true` en `htmlMiniHoja()` | - |
 | Novedades tras actualizar y su catálogo (ADR 130) | `modules/ui/novedades.js`, `modules/core/constants.js` | `.modal--novedades`, `NOVEDADES_POR_VERSION` | ~44, ~991 |
 | Explicación de la distribución | `modules/dominio/tesoreria/views/distribucion.js` | `distribuir-card__tino` | ~985 |
 | Hitos, foto y comparación | `modules/ui/celebraciones.js` | `HITOS`, `fotoHitos()`, `hitosNuevos()` | ~40 |
@@ -84,6 +85,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 TIN.3 (ADR 328): Tino asomado detrás del cuadro en los vacíos del teléfono (`.tino-detras`).
 - 2026-12-27 TIN.2 (ADR 325): Tino con luz, volumen y pelaje; el niño usa las mismas imágenes.
 - 2026-12-16 TIN.1 ([ADR 220](../DECISIONS/220-tino-sin-fondo.md)): Tino sin su sol crema en toda la app, a lo ancho de su caja; se van `.tino-sol--libre` y `encajeTinoSol`.
 - 2026-11-05 ADR 127 D6 y D9: Tino en vacíos, bienvenida, distribución y celebraciones.

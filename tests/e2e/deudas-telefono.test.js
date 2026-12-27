@@ -52,6 +52,7 @@ test('"Ya lo pagué" separa el interés, dice qué sigue y se puede deshacer', a
   await abrir(page);
   await page.locator('.deu-toca [data-action="deuda-pagar"]').click();
   await expect(page.locator('.fk-toast')).toContainText('Pagaste la cuota de Davivienda');
+  await expect(page.locator('.fk-toast__cifra')).toHaveText([/^Te falta por pagar \$[\d.]+$/, 'Te queda en Bancolombia $2.590.000']);
   await expect(page.locator('.deu-nota')).toHaveText('Ya estás al día con Davivienda. Ahora sigue la tarjeta.');
   const st = await guardado(page, s => s.gastos.length === 1);
   const [g] = st.gastos;
@@ -81,6 +82,7 @@ test('abonar dice qué pasa antes de guardar y no deja pasarse', async ({ page }
   await fila(page, 'ma').click();
   await hoja(page).locator('[data-action="deuda-abonar"]').click();
   await expect(page.locator('#deuda-hoja-titulo')).toHaveText('¿Cuánto le abonas a tu mamá?');
+  await expect(hoja(page).locator('.tino-asomado')).toHaveCount(0);
   await page.fill('#deuda-monto', '400000');
   await expect(page.locator('#deuda-resultado')).toContainText('Es más de lo que debes');
   await page.fill('#deuda-monto', '100000');
@@ -95,6 +97,7 @@ test('terminar una deuda se celebra y dice qué queda libre', async ({ page }) =
   await abrir(page, { ...ESTADO, compromisos: [deuda('u', 'Falabella', 90_000, 90_000, 24, 0), ESTADO.compromisos[2]] });
   await page.locator('.deu-toca [data-action="deuda-pagar"]').click();
   await expect(hoja(page)).toContainText('Ya no le debes nada a Falabella');
+  await expect(hoja(page).locator('.tino-asomado[data-pose="avion"]')).toBeVisible();
   await expect(hoja(page)).toContainText('Cada mes te quedan libres $90.000.');
   await hoja(page).locator('[data-action="deuda-pasar-cuota"]').click();
   await guardado(page, s => s.config.planDeudas?.extra === 90_000);
@@ -122,6 +125,8 @@ test('elegir la bola de nieve cambia el orden y lo explica', async ({ page }) =>
   await expect(page.locator('.deu-fila').nth(1)).toContainText('Mi mamá');
   await guardado(page, s => s.config.planDeudas?.forma === 'bolaNieve');
   await page.locator('[data-action="deuda-plan"]').click();
+  // ADR 332: Tino piensa por encima del plan, entero en la pantalla, y no en las demás hojas.
+  await expect(hoja(page).locator('.tino-asomado[data-pose="piensa"]')).toBeInViewport({ ratio: 1 });
   await hoja(page).locator('[data-action="deuda-extra"][data-valor="200000"]').click();
   await expect(hoja(page).locator('[data-action="deuda-extra"][data-valor="200000"]')).toHaveAttribute('aria-pressed', 'true');
   await guardado(page, s => s.config.planDeudas?.extra === 200_000);
@@ -155,6 +160,8 @@ test('en Principiante va una frase con lo que conviene, y el plan completo a un 
   await expect(page.locator('.deu-razon--corta')).toContainText('Te conviene la avalancha');
   await expect(page.locator('.deu-forma')).toHaveCount(0);
   await page.locator('[data-action="deuda-plan"]').click();
+  // ADR 332: Tino piensa por encima del plan, entero en la pantalla, y no en las demás hojas.
+  await expect(hoja(page).locator('.tino-asomado[data-pose="piensa"]')).toBeInViewport({ ratio: 1 });
   await expect(hoja(page).getByRole('heading', { name: 'Tu plan' })).toBeVisible();
   await expect(hoja(page).locator('.deu-forma')).toHaveCount(1);
   await hoja(page).locator('[data-action="deuda-otra-forma"]').click();

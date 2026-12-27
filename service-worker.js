@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1110';
+const CACHE_NAME = 'finko-v1138';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -79,6 +79,8 @@ const CORE_ASSETS = [
   './styles/apunte.css',
   './styles/factura-viva.css',
   './styles/dia.css',
+  './styles/piezas-metal.css',
+  './styles/botones-y-ventanas.css',
   './styles/fijos.css',
   './styles/deudas.css',
   './styles/limites.css',
@@ -134,6 +136,7 @@ const CORE_ASSETS = [
   './modules/infra/icon-picker.js',
   './modules/infra/bancos.js',
   './modules/infra/marcas.js',
+  './modules/infra/cuadros.js',
   './modules/infra/fila-pago.js',
   './modules/infra/sugerencias-categoria.js',
   './modules/infra/sugerencias-nombres.js',
@@ -172,6 +175,7 @@ const CORE_ASSETS = [
   './modules/ui/actions.js',
   './modules/ui/accion-arranque.js',
   './modules/ui/bootstrap.js',
+  './modules/ui/agregar-tarjeta.js',
   './modules/ui/anotar-datos.js',
   './modules/ui/anotar-puerta.js',
   './modules/ui/recibo-gasto.js',
@@ -206,6 +210,7 @@ const CORE_ASSETS = [
   './modules/ui/formulario-sabido.js',
   './modules/ui/voz.js',
   './modules/ui/toast.js',
+  './modules/ui/cifras-del-pago.js',
   './modules/ui/celebraciones.js',
   './modules/ui/modales.js',
   './modules/ui/confirm.js',
@@ -221,6 +226,7 @@ const CORE_ASSETS = [
   './modules/ui/quien-usa.js',
   './modules/ui/contrasena-respaldo.js',
   './modules/ui/shell.js',
+  './modules/ui/franja.js',
   './modules/ui/menu-mas.js',
   './modules/ui/buscar.js',
   './modules/ui/copia.js',
@@ -480,6 +486,24 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-tranquilo.webp',
   // ORI.2 (ADR 215 D7): la pose de cada lugar.
   './assets/tino/tino-anota.webp',
+  './assets/tino/tino-asomado.webp',
+  './assets/tino/tino-festeja.webp',
+  './assets/tino/tino-catalejo.webp',
+  './assets/tino/tino-grafica.webp',
+  './assets/tino/tino-piensa.webp',
+  './assets/tino/tino-carriel.webp',
+  './assets/tino/tino-despertando.webp',
+  './assets/tino/tino-foto.webp',
+  './assets/tino/tino-enredado.webp',
+  './assets/tino/tino-oreja.webp',
+  './assets/tino/tino-cierra.webp',
+  './assets/tino/tino-avion.webp',
+  './assets/tino/tino-melena.webp',
+  './assets/tino/tino-mercado.webp',
+  './assets/tino/tino-restaurante.webp',
+  './assets/tino/tino-cafe.webp',
+  './assets/tino/tino-antojo.webp',
+  './assets/tino/tino-bus.webp',
   './assets/tino/tino-ataja.webp',
   './assets/tino/tino-separa.webp',
   './assets/tino/tino-factura.webp',

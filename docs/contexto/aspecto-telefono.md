@@ -1,6 +1,6 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 > La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.8 (2026-12-26, SW v1096).
+- **Verificado contra**: ASP.16 (2026-12-27, SW v1137).
 
 **Dónde vive**
 
@@ -21,14 +21,17 @@
 | Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
 | La forma de cada ícono y cada logo de una lista | `--fk-forma-icono` y `--forma-logo`, según cuántos hay | misma sección; un logo solo, sin lista, lleva las cuatro esquinas iguales |
 | El color de un logo | `fondo` en `BANCOS_CO` y `fondoDeMarca()` (`infra/marcas.js`) | el archivo del banco no trae fondo ([304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md) D5) |
-| La portada de Inicio | `--fk-barra-1` a `-3`, los de la barra | el verde de la barra; la curva y la línea son las de todas ([321](../DECISIONS/321-la-parte-de-arriba-como-inicio.md), [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
+| La portada de Inicio | `--fk-barra-1` a `-3` | un verde uniforme; la barra va en `--fk-barra-metal-*` ([330](../DECISIONS/330-la-barra-de-abajo-en-metal.md)); la curva y la línea son las de todas ([321](../DECISIONS/321-la-parte-de-arriba-como-inicio.md), [308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md) D4). `--fk-portada-inicio-1` y `-2` siguen en el primer uso y en la barra del sistema |
 | La forma de cada casilla de marcar | clases `casillas` (la lista), `casilla` y `casilla--derecha` | misma sección; solo cuenta quien trae casilla. Sin lista, sale la forma de una sola |
 | El primer uso en el teléfono | sección 11 de `aspecto.css` | `primer-uso.css` lo comparte con el computador. Las puntas de cada lugar salen de `--cuadro` ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D8). Todos miden igual, con el dibujo y el nombre juntos en el centro: el metal sale de `::before` y llena el cuadro, y el logo queda en su renglón. Van de a tres, tan altos como anchos (de a dos con letra grande). La pregunta es la misma pieza en la primera vez y en Inicio: `htmlPreguntaLugares()` en `lugares.js` |
 | La hoja que sube | `--fk-ini-hoja`, `-ficha` y `-suave` | en oscuro, un tono más clara que la página |
 | El aviso de lo que pasó | `modules/ui/toast.js`, sección 4b de `aspecto.css` | `detalle` recibe una lista: un dato por línea |
 | Cuánto detalle lleva el equipo | `modules/infra/equipo.js`, `data-detalle` en `<html>`, `styles/a11y.css` | completo para todos; sencillo con 3 GB o menos ([313](../DECISIONS/313-completo-y-sencillo.md) D4) |
+| La placa de pestañas de Gastos y Ahorro | `.bloque-tabs` en `styles/piezas-metal.css`, `--fk-metal-placa*` | pegada al borde de arriba y por encima de la luz de `.section::before` ([335](../DECISIONS/335-arriba-sin-nombre-y-en-placa.md)) |
+| El ojo junto a la cifra | `htmlOjoTarjeta(oculto, 'ojo-cifra')`, `.cifra-y-ojo` | si se repinta al tocarlo, con `repintarConElOjo()`; sin cifra, el ojo sigue junto al nombre |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
-| El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
+| Botones, ventanas que suben y lo que tapa el teclado | `styles/botones-y-ventanas.css`, `--fk-metal-oro`, `--fk-metal-rojo`, `--fk-ventana*` | va después de `aspecto.css`, en su misma capa ([344](../DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)) |
+| El color de la franja de la hora | `modules/ui/franja.js`, `--franja` en la sección 2 de `aspecto.css` | es también el de la primera línea de la portada o la placa ([342](../DECISIONS/342-la-franja-del-celular-es-finko.md)); una pantalla completa lo pide con la clase `con-portada` |
 
 **Poner la portada en otra sección**: darle `--portada-1` y `--portada-2`, y la clase `.portada` al último bloque de arriba. Se ajusta con `--portada-aire` (cuánto baja del bloque). El color es `--portada-color`, siempre de izquierda a derecha y a todo el ancho: si cambia hacia abajo, aparece una línea entre un bloque y otro. Si el nombre y la cifra van en bloques separados, los dos la llevan y el de más abajo tapa al otro.
 
@@ -53,6 +56,13 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.16 (ADR 350): piezas de color sin línea, un metal para cada cosa que hace un botón y "Este pago usa tu fondo" en piezas.
+- 2026-12-27 ASP.15 (ADR 349): el aviso de un pago en piezas que encajan; en claro, el borde y la sombra de los logos son de su propio color.
+- 2026-12-27 ASP.14 (ADR 344): botones dorados, ventanas con filo, logo sin cuadro y globo de Tino.
+- 2026-12-27 ASP.13 (ADR 342): la franja de la hora, del color de lo que tiene debajo.
+- 2026-12-27 ASP.12 (ADR 335): sin nombre ni lupa arriba, las pestañas en placa y el ojo junto a la cifra.
+- 2026-12-27 ASP.11 (ADR 331): la parte de arriba con la luz de metal de los botones, en `.section::before`.
+- 2026-12-27 ASP.10 (ADR 330): la barra de abajo en metal, con filo dorado e íconos con volumen.
 - 2026-12-26 ASP.9 (ADR 321): un solo color continuo en cada portada, sin la línea bajo las pestañas.
 - 2026-12-26 ASP.8 (ADR 321): todas las portadas como Inicio, sin la figura blanca.
 - 2026-12-25 PERF.20 (ADR 313): un toque ya no recalcula la página entera; el diseño sencillo, en equipos con poca memoria.

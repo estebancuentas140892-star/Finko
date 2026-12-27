@@ -24,7 +24,6 @@ import { icon } from '../infra/icons.js';
 import { hoy, f } from '../infra/utils.js';
 import { registrarRender, renderAll, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
-import { htmlBotonAyuda } from './orientacion.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { mesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import {
@@ -41,7 +40,7 @@ import { totalesDiaADiaDelAnio, esDelDiaADia, repartoPorCategoria } from '../dom
 import { CATEGORIA_AGENDA_ICONO, CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto, tonoDeCategoria } from '../core/constants.js';
 import { vencidosSinPagar, totalesPagadosDelAnio, esDeuda, compromisosActivos, calcularCompromisoMensual } from '../dominio/compromisos/logic.js';
 import { alertasLimites, totalesLimitesDelAnio, presupuestosActivos, resumenLimitesDelMes } from '../dominio/presupuesto/logic.js';
-import { montosOcultos, ojoDePorPagar, alternarMontosOcultos } from '../infra/privacidad.js';
+import { montosOcultos, ojoDePorPagar, alternarMontosOcultos, repintarConElOjo } from '../infra/privacidad.js';
 
 /**
  * Las tres lentes del bloque, en el orden en que se leen. La primera es la
@@ -80,24 +79,9 @@ const SLOTS_BLOQUE_GASTOS = ['gast', 'compromisos', 'presupuesto'];
  * encabezado de cada sección, oculto en el teléfono, porque es el que leen
  * ese botón y la barra superior de escritorio.
  *
- * GAS.7b (ADR 179 D2): la fila queda con el nombre y la lupa (ADR 098 D5,
- * busca en todo el historial). El mes baja a la tarjeta de cada pestaña: es
- * la palabra de su rótulo.
- *
- * GAS.8a (ADR 182 D1): la teja coral marca la sección y el ojo vuelve a la
- * fila, en un círculo junto a la lupa; tapa la lente de su encabezado
- * (`claveDelOjo`). Las pastillas de las pestañas siguen en el DOM para el
- * nombre accesible, pero no se ven: lo vencido lo avisa Día a día.
- *
- * GAS.10a (ADR 185 D1): la fila del nombre sale. La barra de abajo ya dice
- * dónde estás, así que las pestañas suben al primer renglón; el ojo vuelve
- * a la tarjeta de cada pestaña, junto a la cifra que tapa, y la lupa queda
- * en Día a día, al principio de los filtros. Lo vencido lo avisa el punto
- * rojo de su pestaña.
- *
- * GAS.18 (ADR 205 D2): el ojo vuelve a la cabecera, junto a la lupa, y sale
- * de las tarjetas. Cada copia tapa la pestaña de su encabezado
- * (`claveDelOjo`); `sincronizarBloqueGastos()` escribe su estado.
+ * ADR 335: sin fila del nombre, que queda para el lector de pantalla. El ojo
+ * va junto a la cifra de cada pestaña (`claveDelOjo` dice cuál tapa), la
+ * explicación al final de la sección y buscar, en Más.
  *
  * @returns {string} HTML listo para inyectar.
  */
@@ -115,22 +99,9 @@ export function htmlBloqueGastos() {
         <div class="bloque-tabs__par">${par.map(tab).join('')}
         </div>`).join('');
 
-  // GAS.13d (ADR 188 D4): vuelve la fila del nombre, con la anatomía de
-  // Movimientos y Mis cuentas: la teja coral, "Gastos" y la lupa, la única
-  // búsqueda del bloque (abre Movimientos con el apartado y el mes).
-  // GAS.18 (ADR 205 D2): el ojo a su lado, con la misma anatomía.
-  // ORI.1a (ADR 215 D2): el (?) antes de la lupa abre la hoja de la pestaña.
   return `
     <div class="bloque-gastos">
-      <div class="bloque-gastos__cab">
-        <span class="cat-teja bloque-gastos__teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gastos"/></svg></span>
-        <p class="bloque-gastos__titulo">Gastos</p>
-        ${htmlBotonAyuda('bloque-gastos__ayuda')}
-        <button type="button" class="bloque-gastos__lupa" data-action="buscar-abrir"
-                aria-haspopup="dialog" aria-label="Buscar en Finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
-        <button type="button" class="bloque-gastos__ojo" data-action="bloque-saldo-visibilidad"
-                aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
-      </div>
+      <p class="sr-only">Gastos</p>
       <nav class="bloque-tabs" aria-label="Lentes de Gastos">${tabs}</nav>
     </div>`;
 }
@@ -183,6 +154,7 @@ export function claveDelOjo(el) {
   // GAS.13d (ADR 188 D4): Fijos y Deudas comparten sección pero no ojo.
   if (lente === 'compromisos') return ojoDePorPagar();
   if (lente) return lente;
+  if (el?.matches?.('.ojo-cifra') && el.closest('#sec-compromisos')) return ojoDePorPagar();
   return el?.closest?.('[id^="sec-"]')?.id.slice('sec-'.length) || undefined;
 }
 
@@ -649,12 +621,11 @@ export function initBloqueGastos() {
   registrarAccion('bloque-saldo-visibilidad', (el) => {
     alternarMontosOcultos(claveDelOjo(el));
     save();
-    renderAll();
+    repintarConElOjo(el, renderAll);
   });
 
   sincronizarBloqueGastos();
   registrarRender(() => sincronizarBloqueGastos());
-  // GAS.18 (ADR 205 D2): Fijos y Deudas comparten cabecera pero no ojo; al
-  // pasar de una a otra, el de la cabecera dice el de la pestaña nueva.
+  // Fijos y Deudas comparten sección pero no ojo (GAS.18, ADR 205 D2).
   window.addEventListener('hashchange', sincronizarOjos);
 }

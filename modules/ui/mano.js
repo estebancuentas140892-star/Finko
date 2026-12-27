@@ -25,6 +25,7 @@ import { marcaPorNombre } from '../infra/fila-pago.js';
 import { nombreDelServicio, tejaMarca } from '../infra/marcas.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
+import { agregarTarjeta } from './agregar-tarjeta.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { hijosDeCategoria } from '../infra/taxonomia.js';
 import { esc, f, hoy } from '../infra/utils.js';
@@ -79,10 +80,10 @@ let _m;
  * En "Apunte rápido" (`rapido`): `lugar`, 'gast' si el + se tocó en Día a
  * día; `escribe`, si ya se empezó a escribir a mano, y entonces las formas y
  * los ejemplos le dejan su lugar a Guardar y al teclado; `teclas`, si el teclado está a la vista;
- * `oyendo` y `oido`, la voz; `fallo`, por qué no se oyó; `parece`, la otra
+ * `oyendo` y `oido`, la ventana de hablar (el micrófono está encendido solo si hay `_escucha`); `dicho`, lo último que se oyó, que se puede corregir; `fallo`, por qué no se oyó; `parece`, la otra
  * cosa que Finko cree que es; `nombres`, lo escrito de una cosa y de una
  * persona, para que ir y volver no lo borre.
- * @type {{ pantalla: 'form'|'todas'|'camino', desde?: 'form'|'camino', cambiar: boolean, mas: boolean, error: { campo: string, texto: string }|null, listo: boolean, rapido?: boolean, lugar?: string, escribe?: boolean, teclas?: boolean, oyendo?: boolean, oido?: string, fallo?: [string, string]|null, parece?: object|null, nombres?: Record<string, string> }}
+ * @type {{ pantalla: 'form'|'todas'|'camino', desde?: 'form'|'camino', cambiar: boolean, mas: boolean, error: { campo: string, texto: string }|null, listo: boolean, rapido?: boolean, lugar?: string, escribe?: boolean, teclas?: boolean, oyendo?: boolean, oido?: string, dicho?: string, fallo?: [string, string]|null, parece?: object|null, nombres?: Record<string, string> }}
  */
 let _p;
 /** Lo que se estaba llenando antes de ir a agregar una cuenta. */
@@ -93,7 +94,7 @@ let _anio = 0;
 let _escucha = null;
 
 const _estado = (con = {}) => ({ pantalla: 'form', cambiar: false, mas: false, error: null, listo: false, ...con });
-const _apunteNuevo = (lugar = '') => _estado({ rapido: true, lugar, escribe: false, teclas: false, oyendo: false, oido: '', fallo: null, parece: null, nombres: {} });
+const _apunteNuevo = (lugar = '') => _estado({ rapido: true, lugar, escribe: false, teclas: false, oyendo: false, oido: '', dicho: '', fallo: null, parece: null, nombres: {} });
 /** ¿Se está viendo "Apunte rápido"? */
 const _enElApunte = () => Boolean(_p?.rapido) && _p.pantalla === 'form';
 /** ¿Ya se está llenando a mano? Mientras no, abajo están las formas de contarlo. */
@@ -480,9 +481,10 @@ function _soloElNombre() {
   _crecer();
 }
 
-/** Mientras oye, el valor que va oyendo; antes de empezar, qué se puede decir. */
+/** La ventana de hablar no lleva nada aquí. Después, lo que se oyó, para corregirlo; antes, qué se puede decir (ADR 338). */
 function _arribaDelApunte() {
-  if (_p.oyendo) return vista.htmlValor({ ..._m, monto: leerFrase(_p.oido || ' ').lista[0]?.monto ?? _m.monto }, '', apunte.palabras(_claseDelApunte(_m)));
+  if (_p.oyendo) return '';
+  if (_p.dicho) return apunte.htmlDicho(_p.dicho);
   return _escribe() ? '' : apunte.htmlEjemplos(_claseDelApunte(_m), _p.lugar);
 }
 
@@ -519,7 +521,7 @@ function _siDelApunte(d) {
 }
 
 function _cuerpoDelApunte(d) {
-  if (_p.oyendo) return apunte.htmlOyendo(_p.oido);
+  if (_p.oyendo) return apunte.htmlOyendo(_p.oido, Boolean(_escucha));
   const error = campo => (_p.error?.campo === campo ? _p.error.texto : '');
   const dicho = apunte.palabras(_claseDelApunte(_m));
   const partes = [];
@@ -527,7 +529,9 @@ function _cuerpoDelApunte(d) {
   if (_p.fallo) partes.push(vista.htmlAviso({ titulo: _p.fallo[0], texto: _p.fallo[1], botones: [] }));
   if (borrador) partes.push(vista.htmlBorrador(borrador, datos.resumen(borrador).replace(/^[^:]+: /, ''), { seguir: 'apunte-seguir', quitar: 'apunte-descartar' }));
   if (!_escribe()) partes.push(apunte.htmlAMano());
-  if (_p.lugar !== 'gast') partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
+  // Al hablar, Finko ya puso qué es: se cambia en la factura y el espacio queda para los datos (ADR 338 D9).
+  const yaSabeQueEs = Boolean(_p.dicho) && !_p.fallo && _p.lugar !== 'gast';
+  if (_p.lugar !== 'gast' && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
   const retiro = _esRetiro(_m);
@@ -535,6 +539,7 @@ function _cuerpoDelApunte(d) {
   const lapiz = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
   partes.push(`<section class="fac fac--mano" aria-label="Tu factura">${htmlPapel({
     tipo: apunte.nombreDeLaFactura(_m.tipo, retiro),
+    cambiar: yaSabeQueEs ? apunte.htmlCambiarQueEs(apunte.nombreDeLaFactura(_m.tipo, retiro)) : '',
     cuerpo: `
     ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${lapiz}` }) : ''}
     <div class="apu-valor${conNombre ? '' : ' apu-valor--solo'}">${vista.htmlValor(_m, error('monto'), dicho)}${lapiz}</div>
@@ -543,7 +548,7 @@ function _cuerpoDelApunte(d) {
   })}</section>`);
   if (!_escribe()) partes.push(_porLlenar(d));
   if ((_m.tipo !== 'transferir' || _esRetiro(_m)) && error('cuenta')) partes.push(vista.htmlError('dato', error('cuenta')));
-  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), apunte.htmlOtraCosa());
+  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), yaSabeQueEs ? '' : apunte.htmlOtraCosa());
   return partes.join('');
 }
 
@@ -555,7 +560,7 @@ function _loQueMasAnotas(d) {
 }
 
 function _pieDelApunte(d) {
-  if (_p.oyendo) return apunte.htmlPieOyendo();
+  if (_p.oyendo) return apunte.htmlPieOyendo(Boolean(_escucha));
   if (!_escribe()) return apunte.htmlFormas(hayVoz());
   if (_p.parece?.seguir) return vista.htmlPie('', 'Seguir');
   const m = _loQueSeGuarda();
@@ -598,7 +603,7 @@ function _otraOpcion(tipo, retiro = false) {
     Object.assign(_p, { error: null, fallo: null, teclas: _escribe() && !(_m.monto > 0) });
   }
   const lado = ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"], ` : '';
-  _pintar({ foco: `${lado}.apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
+  _pintar({ foco: `${lado}#mano-cuerpo .fac__cab > button, .apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
 }
 
 function _ponerOtraCuenta(nombre) { _poner('destinoId', datos.cuentaNueva(nombre)); }
@@ -631,20 +636,29 @@ function _llegaLaFoto(archivo) {
 /** Si no se oyó, se vuelve a donde se puede intentar otra vez. */
 const _focoSinVoz = () => (_escribe() ? '#mano-monto' : '[data-action="apunte-hablar"]');
 
+/** La ventana de hablar, con el micrófono apagado: la persona decide cuándo empieza (ADR 338). */
 function _hablar() {
   _escucha?.soltar();
+  _escucha = null;
   Object.assign(_p, { oyendo: true, oido: '', fallo: null, error: null });
+  _pintar({ arriba: true, foco: '#mano-pie button' });
+}
+
+function _empezarAOir() {
+  if (_escucha) return;
+  _p.dicho = '';
   _escucha = escuchar({
     alOir: (oido) => {
       _p.oido = oido;
       _el('apunte-oido').innerHTML = apunte.htmlLoOido(oido);
-      _el('mano-arriba').innerHTML = _arribaDelApunte();
+      if (oido) { const hoja = _el('mano-form'); hoja.scrollTop = hoja.scrollHeight; } // lo último que dijo, a la vista
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;
+      if (fallo === 'aborted') { _hablar(); return; } // paró sin decir nada: puede empezar otra vez
       Object.assign(_p, { oyendo: false, teclas: false });
       if (oido) _loOido(oido);
-      else { _p.fallo = fallo && fallo !== 'aborted' ? queFalloAlOir(fallo) : null; _pintar({ foco: _focoSinVoz() }); if (_p.fallo) announce(_p.fallo.join('. '), 'assertive'); }
+      else { _p.fallo = queFalloAlOir(fallo); _pintar({ foco: _focoSinVoz() }); announce(_p.fallo.join('. '), 'assertive'); }
     },
   });
   _pintar({ arriba: true, foco: '#mano-pie button' });
@@ -652,18 +666,19 @@ function _hablar() {
 
 /** De lo que se dijo a la hoja llena: solo falta guardar. */
 function _loOido(texto) {
+  Object.assign(_p, { dicho: texto, fallo: null, error: null });
   const { lista, pregunta } = leerFrase(texto);
   const [a] = lista;
   if (pregunta || lista.length > 1 || a?.moneda) { _enLaCaja({ texto, deVoz: true }); return; }
   if (!a || noSeEntendio(a)) {
-    _p.fallo = ['Finko no entendió', `Oyó: “${texto}”. Dilo otra vez o escríbelo aquí.`];
+    _p.fallo = ['Finko no entendió', 'Corrige lo que oyó, dilo otra vez o llena la factura.'];
     _pintar({ foco: _focoSinVoz() });
     announce(_p.fallo.join('. '), 'assertive');
     return;
   }
   const cabe = apunte.cabeEnElApunte(a.tipo) && !a.personaId && (a.tipo !== 'deudas' || _mePrestaron(a));
   const con = cabe ? _con(a) : { nombre: texto };
-  _m = _nuevo(cabe ? a.tipo : 'gasto', { ...con, monto: con.monto ?? _m.monto ?? null });
+  _m = _nuevo(cabe ? a.tipo : 'gasto', { ...con, monto: con.monto ?? _m.monto ?? null, ...(_m.adjunto ? { adjunto: _m.adjunto } : {}) });
   _pintar({ arriba: true, foco: '#mano-pie .ini-boton' });
   announce([_p.parece?.titulo ?? datos.resumen(_m), _el('mano-queda')?.textContent].filter(Boolean).join('. '));
 }
@@ -683,7 +698,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   overlay.toggleAttribute('data-escribe', rapido && !_p.oyendo && _escribe());
   overlay.dataset.parte = rapido && _p.lugar === 'gast' ? 'gast' : rapido || _p.pantalla === 'todas' ? 'registrar' : FORMULARIOS[tipo].parte;
   _el('mano-titulo').textContent = rapido ? apunte.tituloDe(_p.lugar) : _p.pantalla === 'todas' ? '¿Qué es?' : FORMULARIOS[tipo].titulo ?? FORMULARIOS[tipo].nombre;
-  _el('mano-atras').hidden = _p.pantalla !== 'todas' || !_m;
+  _el('mano-atras').hidden = !_p.oyendo && (_p.pantalla !== 'todas' || !_m);
   _el('mano-cambiar').hidden = rapido || _p.pantalla === 'todas' || Boolean(_volver);
   const arribaDe = {
     form: () => (rapido ? _arribaDelApunte() : vista.htmlValor(_m, _p.error?.campo === 'monto' ? _p.error.texto : '')),
@@ -820,6 +835,18 @@ function _agregarCuenta() {
   _pintar({ arriba: true, foco: '#mano-titulo' });
 }
 
+/** La tarjeta se crea en la hoja de Mis cuentas; al cerrarla se vuelve aquí (ADR 340). */
+function _agregarTarjeta() {
+  const estado = { m: _m, p: _p, campo: 'cuentaId' };
+  _cerrarHoja();
+  _m = null; // Sin esto, al cerrar diría "Guardamos lo que llevabas".
+  cerrarModal(_overlay());
+  agregarTarjeta((origen) => {
+    _regresar(estado, null);
+    if (origen) _poner('cuentaId', origen);
+  });
+}
+
 /** Otra vez lo de antes, con la cuenta nueva puesta si se guardó. */
 function _regresar({ m, p, campo }, cuentaId) {
   _volver = null;
@@ -846,7 +873,7 @@ const HOJAS = {
     if (!cuentas.length && _m.tipo === 'ingreso') return { titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: hojas.htmlHojaBancos({ accion: _PONER, elegido: _m.bancoNuevo }) };
     return {
       titulo: _TITULO_CUENTA[_m.tipo] ?? (_m.tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿De dónde salió?'),
-      cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: _m.tipo === 'gasto' ? tarjetas : [], elegida: _m.cuentaId, ocultos, accion: _PONER, otra: 'mano-agregar-cuenta', porFuera: _POR_FUERA.has(_m.tipo) }),
+      cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: _m.tipo === 'gasto' ? tarjetas : [], elegida: _m.cuentaId, ocultos, accion: _PONER, otra: 'mano-agregar-cuenta', otraTarjeta: _m.tipo === 'gasto' ? 'mano-agregar-tarjeta' : '', porFuera: _POR_FUERA.has(_m.tipo) }),
     };
   },
   destino: () => {
@@ -877,7 +904,7 @@ const HOJAS = {
   dia: () => ({ titulo: '¿Qué día pagas?', cuerpo: vista.htmlHojaDia(_m.diaPago, 'No tiene fecha') }),
   clase: () => {
     const campo = FORMULARIOS[_m.tipo].clases;
-    return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
+    return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).filter(([id]) => id !== 'tarjeta' || _m[campo] === id).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
   },
   cual: () => ({ titulo: FORMULARIOS[_m.tipo].cual, cuerpo: vista.htmlHojaCual(_m, _entreCuales()) }),
   parte: () => ({ titulo: '¿Cuál parte?', cuerpo: _opciones('subcategoriaId', _partesDe(_m.categoria).map(x => [x.id, x.nombre]), _m.subcategoriaId) }),
@@ -893,6 +920,8 @@ const HOJAS = {
     titulo: '¿Cuál es la otra cuenta?', sub: 'Finko la agrega al guardar.',
     cuerpo: hojas.htmlHojaBancos({ accion: 'apunte-otra-cuenta', campo: 'banco', elegido: datos.destinoDe(_m, S)?.banco, otro: true }),
   }),
+  dicho: () => ({ titulo: '¿Qué dijiste?', cuerpo: vista.htmlHojaDicho(_p.dicho), pie: _LISTO }),
+  queEs: () => ({ titulo: '¿Qué es?', cuerpo: apunte.htmlOpciones(_m.tipo, _esRetiro(_m)) + apunte.htmlOtraCosa() }),
   nombreDeOtra: () => _casilla('¿Cómo se llama esa cuenta?', 'texto', 'Su nombre', ''),
   paraQuien: () => ({ titulo: '¿Fue para alguien más?', cuerpo: apunte.htmlParaQuien() }),
   aviso: () => ({
@@ -978,6 +1007,7 @@ function _ponerCasilla() {
     _pintar({ foco: '#mano-pie .ini-boton' });
     return;
   }
+  if (hoja === 'dicho') { if (!texto) { _el('mano-casilla').focus(); return; } _cerrarHoja(); if (texto !== _p.dicho) _loOido(texto); return; }
   if (hoja === 'nombreDeOtra') { if (texto) _ponerOtraCuenta(texto); else _el('mano-casilla').focus(); return; }
   _poner(hoja, hoja === 'nota' || hoja === 'interes' ? texto : String(desdeMiles(texto) ?? ''));
 }
@@ -1044,8 +1074,12 @@ export function registrarMano() {
   if (_listo) return;
   _listo = true;
   const acciones = {
-    'mano-cambiar': () => { Object.assign(_p, { desde: _p.pantalla, pantalla: 'todas', cambiar: true, error: null }); _pintar({ arriba: true, foco: '#mano-titulo' }); },
-    'mano-atras': () => { Object.assign(_p, { pantalla: _p.desde, cambiar: false }); _pintar({ arriba: true, foco: '#mano-cambiar' }); },
+    'mano-cambiar': () => { _cerrarHoja(); Object.assign(_p, { desde: _p.pantalla, pantalla: 'todas', cambiar: true, error: null }); _pintar({ arriba: true, foco: '#mano-titulo' }); },
+    'mano-atras': () => {
+      if (_p.oyendo) { _escucha?.soltar(); _escucha = null; _p.oyendo = false; _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
+      Object.assign(_p, { pantalla: _p.desde, cambiar: false });
+      _pintar({ arriba: true, foco: '#mano-cambiar' });
+    },
     'mano-tipo': ({ dataset: { tipo } }) => {
       _p.rapido = false;
       if (_m?.tipo === tipo && !_preguntaCual(tipo)) { Object.assign(_p, { pantalla: 'form', cambiar: false }); _pintar({ foco: '#mano-titulo' }); return; }
@@ -1064,6 +1098,7 @@ export function registrarMano() {
       _pintar({ foco: '[data-action="mano-voltear"]' });
     },
     'mano-agregar-cuenta': _agregarCuenta,
+    'mano-agregar-tarjeta': _agregarTarjeta,
     'mano-casilla': _ponerCasilla,
     'mano-cuando': (el) => {
       const { campo, valor } = el.dataset;
@@ -1102,8 +1137,9 @@ export function registrarMano() {
     'mano-guardar': _guardar,
     'apunte-opcion': ({ dataset: { tipo, retiro } }) => _otraOpcion(tipo, retiro !== undefined),
     'apunte-hablar': _hablar,
+    'apunte-empezar': _empezarAOir,
     'apunte-listo': () => _escucha?.terminar(),
-    'apunte-escribir': () => { if (!_p.oyendo) { _FORMAS.escribir(); return; } _escucha?.soltar(); _escucha = null; Object.assign(_p, { oyendo: false, escribe: true, teclas: true }); _pintar({ foco: '#mano-monto' }); },
+    'apunte-escribir': _FORMAS.escribir,
     'apunte-formas': () => { Object.assign(_p, { escribe: false, teclas: false, error: null }); _pintar({ arriba: true, foco: '#mano-pie button' }); },
     'apunte-foto': _FORMAS.foto,
     'apunte-archivo': _FORMAS.archivo,

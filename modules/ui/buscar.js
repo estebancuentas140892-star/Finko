@@ -1,6 +1,6 @@
 /**
- * buscar.js - la pantalla "Buscar en Finko" (Ubicarse, ADR 273 D4). La abre la
- * lupa de cualquier sección, siempre en el mismo lugar, y el campo de Más.
+ * buscar.js - la pantalla "Buscar en Finko" (Ubicarse, ADR 273 D4). La abre
+ * el campo de Más (ADR 335).
  *
  * Sin escribir, fichas para ir directo a cualquier parte. Al escribir, partes
  * de Finko, pagos, personas y movimientos; entiende las palabras de la gente
@@ -121,9 +121,11 @@ function _htmlPago(c) {
 function _htmlNada(texto) {
   return `
       <div class="buscar__nada">
-        ${htmlTinoSol('con-lupa', { tamano: 104 })}
-        <h3>No encontramos “${esc(texto)}”</h3>
-        <p>Prueba con otra palabra o entra aquí:</p>
+        ${htmlTinoSol('carriel', { clase: 'buscar__tino' })}
+        <div class="buscar__cuadro">
+          <h3>No encontramos “${esc(texto)}”</h3>
+          <p>Prueba con otra palabra o entra aquí:</p>
+        </div>
         <ul class="buscar__fichas alternan-sueltos" role="list">${partesCercanas(texto, { ofrece: seOfreceLugar }).map(_ficha).join('')}</ul>
       </div>`;
 }
@@ -135,6 +137,8 @@ function _pintar() {
   if (!cuerpo || !campo || !cuenta) return;
   const texto = campo.value.trim();
   document.querySelector('.buscar__borrar').hidden = !campo.value;
+  // Lo nuevo se lee desde arriba: en un teléfono bajito quedaba a medias.
+  document.getElementById('modal-buscar').scrollTop = 0;
   if (texto.length < 2) {
     cuenta.textContent = '';
     cuerpo.innerHTML = htmlFichas();

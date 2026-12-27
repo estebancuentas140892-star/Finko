@@ -23,10 +23,12 @@ export function icon(id, cls = 'icon') {
  * viewBox va también en el <svg> anfitrión para que el ancho salga del alto
  * (`.marca-isotipo`). Decorativo: quien lo pinta ya nombra la app.
  *
+ * @param {{ metal?: boolean }} [d] `metal`: el que va sin cuadro sobre el verde
+ *   de Finko (ADR 344).
  * @returns {string}
  */
-export function isotipo() {
-  return '<svg class="marca-isotipo" viewBox="0 0 799.26 940.9" aria-hidden="true" focusable="false"><use href="#id-isotipo"/></svg>';
+export function isotipo({ metal = false } = {}) {
+  return `<svg class="marca-isotipo" viewBox="0 0 799.26 940.9" aria-hidden="true" focusable="false"><use href="#id-isotipo${metal ? '-metal' : ''}"/></svg>`;
 }
 
 /**

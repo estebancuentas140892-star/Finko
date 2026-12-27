@@ -7,11 +7,12 @@
  */
 
 import { S } from '../../../core/state.js';
+import { htmlCuadrosParaEmpezar } from '../../../infra/cuadros.js';
 import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
 import { icon } from '../../../infra/icons.js';
 import { usuraHoy } from '../../../infra/indicadores.js';
 import { nivelActual } from '../../../infra/nivel.js';
-import { montosOcultos } from '../../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { esc, f, hoy, juntasSegun } from '../../../infra/utils.js';
 import { deudasDeHoy } from '../acciones-deuda.js';
@@ -34,8 +35,9 @@ const _VE = {
 };
 const _ve = () => _VE[nivelActual()] ?? _VE.principiante;
 
-/** Con quién se puede tener la primera deuda. */
-const A_QUIEN = [['persona', 'Una persona', 'personales'], ['banco', 'Un banco', 'cuentas'], ['tarjeta', 'Una tarjeta', 'deudas'], ['tienda', 'La tienda', 'bolsa']];
+/** Con quién se puede tener la primera deuda. La tarjeta no: se crea en Mis cuentas y su deuda sale sola al usarla (ADR 334). */
+const A_QUIEN = [['persona', 'Persona', 'i-personales', '#fd93c7'], ['banco', 'Banco', 'i-cuentas', '#59a7d8'], ['cooperativa', 'Cooperativa', 'i-handshake', '#be9afd'], ['almacen', 'Almacén', 'i-bolsa', '#6ed8ad'], ['tienda', 'Tienda', 'c-tienda', '#fea975']]
+  .map(([valor, nombre, dibujo, color]) => ({ valor, nombre, dibujo, color }));
 
 export const plataDeudas = n => (montosOcultos('deudas') ? SALDO_MASCARA : f(n));
 
@@ -77,7 +79,7 @@ export function htmlArribaDeudas(m = deudasDeHoy()) {
   return `
     <div class="dia-cabeza fijo-cabeza portada" data-parte="deudas">
       <p class="dia-cabeza__mes">Debes en total</p>
-      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
+      <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span>${htmlOjoTarjeta(montosOcultos('deudas'), 'ojo-cifra')}</p>
       ${_enElPlan(m) ? '' : _barra(m.pct, ' deu-barra--total') + _cuandoTermina(m)}
     </div>`;
 }
@@ -270,8 +272,7 @@ const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-a
 
 const _vacio = () => `
     <h2 class="fijo-pregunta">¿A quién le debes?</h2>
-    <div class="fijo-empezar">${A_QUIEN.map(([id, nombre, dibujo]) => `<button type="button" class="ficha-parte" data-action="deuda-agregar" data-quien="${id}" aria-haspopup="dialog">${icon(dibujo)}<span>${nombre}</span></button>`).join('')}</div>
-    <button type="button" class="ini-boton ini-boton--dinero fijo-otro" data-action="deuda-agregar" aria-haspopup="dialog">Agregar una deuda</button>
+    ${htmlCuadrosParaEmpezar({ accion: 'deuda-agregar', dato: 'quien', otro: 'Otra deuda', cuadros: A_QUIEN })}
     <a class="dia-enlace deu-siTeDeben" href="#personales">Si te deben a ti, va en Más, en Me deben</a>`;
 
 /** Lo de abajo: este mes, qué pagar primero y las deudas en orden. */

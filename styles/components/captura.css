@@ -884,7 +884,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .calf__dia--hoy { box-shadow: inset 0 0 0 1.5px var(--fk-section-accent); font-weight: var(--fk-font-bold); }
 .calf__dia[aria-pressed="true"] {
   background: var(--fk-section-accent);
-  color: var(--fk-bg-surface);
+  color: var(--fk-tinta-elegida);
   font-weight: var(--fk-font-bold);
 }
 
@@ -3243,7 +3243,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 }
 #form-gasto-fijo.form-preguntas #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] > .chip-fecha:has(:checked) {
   background: var(--fk-section-accent);
-  color: var(--fk-bg-surface);
+  color: var(--fk-tinta-elegida);
   font-weight: var(--fk-font-bold);
 }
 /* "Otra": seis en dos columnas, sobre una tarjeta. */
@@ -4246,7 +4246,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
   border: 0;
   border-radius: var(--fk-radius-full);
   background: var(--fk-section-accent);
-  color: var(--fk-bg-surface);
+  color: var(--fk-tinta-elegida);
   font-size: 0.9375rem;
   font-weight: var(--fk-font-bold);
 }
@@ -4357,7 +4357,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 }
 #form-gasto-fijo.form-papel #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] > .chip-fecha:has(:checked) {
   background: var(--fk-section-accent);
-  color: var(--fk-bg-surface);
+  color: var(--fk-tinta-elegida);
 }
 #form-gasto-fijo.form-papel #gfijo-cuando .chip-fecha__chev { display: none; }
 
@@ -4392,7 +4392,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 }
 
 /* Las fichas sobre el teclado: "La cuota $410.000", "Toda la deuda". */
-.papel-teclado .papel-fichas { display: flex; flex-wrap: wrap; gap: 8px; }
+.papel-teclado .papel-fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 8px; }
 .papel-teclado .papel-fichas .atajo-monto {
   min-height: 48px;
   padding: 8px 12px;

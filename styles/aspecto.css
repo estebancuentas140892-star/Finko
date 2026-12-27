@@ -16,6 +16,9 @@
    10. Registrar         11. Primer uso   12. Movimiento
    ============================================================ */
 
+/* Registrada, para que JavaScript la lea ya resuelta (ui/franja.js). */
+@property --franja { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
 /* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
    El dibujo de una categoría trae su metal y llega a los bordes: llena el
    lugar del ícono, sin otro cuadro detrás, y toma las puntas de su lugar. */
@@ -188,9 +191,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
 
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
-  .ini-barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
-  .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-  .ini-barra i:last-child:last-child, .mas-cuentas__barra i:last-child, .fijo-barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+  .ini-barra i, .mas-cuentas__barra i { border-radius: 3px; }
+  .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+  .ini-barra i:last-child:last-child, .mas-cuentas__barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
   .rep-barra > i, .fijo-hojas .fijo-hojita { border-radius: 4px; }
   .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
   .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
@@ -260,6 +263,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
       var(--marca-base);
   }
   body:not(.kid) .bank-avatar::after { box-shadow: inset 0 1px 0 var(--fk-logo-filo), inset 0 0 0 1px var(--fk-logo-borde), inset -1px -1px 2px var(--marca-color); }
+  /* Sobre claro, el borde de luz se pierde: borde, fondo y sombra van en su propio color (ADR 349). */
+  body.light-theme:not(.kid) .bank-avatar:not(.hero-inicio *, .pu-lugares *) { --fk-logo-filo: rgb(255 255 255 / 0.55); --fk-logo-sombra: 0 3px 7px -1px color-mix(in srgb, var(--marca-hondo) 60%, transparent); }
+  body.light-theme:not(.kid) .bank-avatar:not(.bank-avatar--claro, .hero-inicio *, .pu-lugares *)::after { box-shadow: inset 0 1.5px 1px var(--fk-logo-filo), inset 0 0 0 1.25px var(--marca-hondo), inset 0 -4px 5px -2px color-mix(in srgb, var(--marca-hondo) 75%, transparent); }
   body:not(.kid) .bank-avatar--claro { --fk-logo-plata: initial; }
   body:not(.kid) .bank-avatar--claro::after { box-shadow: inset 0 0 0 1px var(--fk-logo-claro); }
   /* En un celular limitado (ADR 313), un solo degradado y sin sombra. */
@@ -315,11 +321,62 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     width: 100vw;
     margin-left: -50vw;
     border-radius: 0 0 var(--barra-curva) var(--barra-curva);
-    background: var(--portada-color);
+    background: var(--fk-portada-hondo), var(--portada-color);
     box-shadow: inset 0 -1.5px 0 var(--portada-linea, var(--fk-portada-linea)), 0 8px 20px var(--fk-ini-sombra);
     content: '';
     pointer-events: none;
   }
+  /* La franja de la hora (ADR 342): el celular la pinta de un solo color, `--franja`.
+     Lo de arriba empieza en ese mismo color y se aclara al bajar, así no se ve
+     dónde termina una y empieza la otra. En iPhone Finko llega hasta el borde. */
+  body:not(.kid) :is(.section, .modal-overlay.con-portada) { --franja: color-mix(in srgb, var(--portada-1) 72%, var(--portada-2)); --reloj: var(--fk-zona-arriba); }
+  body:not(.kid) .modal-overlay.con-portada { --reloj: 0px; }
+  body:not(.kid) :is(#sec-gast, #sec-compromisos, #sec-presupuesto, #sec-fondo, #sec-apartados, #sec-metas, #sec-inversion) { --franja: color-mix(in srgb, color-mix(in srgb, var(--portada-1) 72%, var(--portada-2)) 70%, black); }
+  body:not(.kid) :is(#sec-dash, #sec-mas, #sec-tesoreria, #sec-agenda, .modal-overlay.con-portada)::after {
+    position: absolute;
+    top: calc(-1 * var(--reloj));
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: 56px;
+    margin-left: -50vw;
+    background: linear-gradient(var(--franja), transparent);
+    content: '';
+    pointer-events: none;
+  }
+  /* Donde la portada es solo el nombre, va dentro de ella: empieza 480 px arriba
+     del encabezado, que baja lo del aire de la sección. */
+  body:not(.kid) .section > .section__header.portada::before {
+    --reloj-y: calc(var(--portada-sube) - var(--fk-space-4) - var(--reloj));
+    background: linear-gradient(var(--franja) var(--reloj-y), transparent calc(var(--reloj-y) + 56px)), var(--fk-portada-hondo), var(--portada-color);
+  }
+  /* El metal (ADR 331): dos luces en las puntas de arriba, encima de todo. Son una
+     sola pieza y se apagan antes de su borde: así no hay cortes entre el nombre,
+     las pestañas y la cifra. Donde la portada es solo el nombre, son más cortas. */
+  body:not(.kid) .section { position: relative; }
+  body:not(.kid) :is(.section, .buscar, .modal-overlay.anotar)::before {
+    --luz: 80px;
+    position: absolute;
+    top: calc(-1 * var(--luz));
+    left: 50%;
+    z-index: calc(var(--fk-z-dropdown) + 1);
+    width: 100vw;
+    height: calc(2 * var(--luz));
+    margin-left: -50vw;
+    background:
+      radial-gradient(62% 45% at 6% 47%, var(--fk-portada-luz), transparent),
+      radial-gradient(44% 30% at 100% 44%, var(--fk-portada-luz-2), transparent);
+    mask-image: linear-gradient(transparent calc(50% - var(--reloj)), black calc(50% - var(--reloj) + 56px));
+    content: '';
+    pointer-events: none;
+  }
+  body:not(.kid) .section:not(:has(> .section__header.portada))::before { --luz: 190px; }
+  body:not(.kid) #sec-dash::before { --luz: 130px; }
+  /* En Gastos las pestañas se quedan arriba al bajar: con la sombra entera se
+     vería un corte debajo de ellas. */
+  body:not(.kid) :is(#sec-gast, #sec-compromisos, #sec-presupuesto) { --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-2), transparent 64px); }
+  /* La cifra puede ser baja: la sombra se apaga antes de llegar al nombre. */
+  body:not(.kid) :is(#sec-tesoreria, #sec-agenda) { --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 72px); }
   /* Lo que va sobre la portada se lee en blanco. */
   body:not(.kid) #sec-dash > .perfil-inicio,
   body:not(.kid) #sec-dash .hero-inicio > :not(.hero-guia),
@@ -352,15 +409,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .buscar__borrar,
   body:not(.kid) .ini-hoja__cerrar.modal__close { border-radius: 999px; }
   /* Los de arriba, de plata y sin círculo, como los íconos de la barra (ADR 321). */
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab, .section__header.portada, #sec-mas > .section__header) > button {
+  body:not(.kid) :is(.section__header.portada, #sec-mas > .section__header) > button {
     border-radius: 999px;
     background: none;
     box-shadow: none;
     color: var(--fk-portada-tinta);
   }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab, .section__header.portada, #sec-mas > .section__header) > button .icon { --fk-icon-size: 28px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.5; }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab, .section__header.portada, #sec-mas > .section__header) { gap: 2px; }
-  body:not(.kid) .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
+  body:not(.kid) :is(.section__header.portada, #sec-mas > .section__header) > button .icon { --fk-icon-size: 28px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.5; }
+  body:not(.kid) :is(.section__header.portada, #sec-mas > .section__header) { gap: 2px; }
   body:not(.kid) .ini-boton--borde,
   body:not(.kid) .deu-plan-boton,
   body:not(.kid) .fijo-suave {
@@ -369,11 +425,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     color: var(--fk-pz-tinta);
   }
 
-  /* ── 4. LA BARRA DE ABAJO (ADR 307 y 318) ──────────────────────
+  /* ── 4. LA BARRA DE ABAJO (ADR 307, 318 y 330) ─────────────────
      Es parte del teléfono: de borde a borde, con una curva en sus dos puntas
      de arriba, y el verde llega hasta el final de la pantalla, debajo de la
-     franja de gestos. Igual en los dos temas. Los íconos son figuras llenas de metal: plateadas, y dorada
-     con luz la de la ventana abierta. Registrar es una moneda. */
+     franja de gestos. Igual en los dos temas. Es una pieza de metal: luz en las
+     puntas, sombra abajo y el borde dorado. Los íconos son figuras llenas, con
+     reflejo y grueso: plateadas, y dorada con luz la de la ventana abierta.
+     Registrar es una moneda. */
   body:not(.kid) .sidebar {
     --fk-border-focus: var(--fk-portada-tinta);
     width: auto;
@@ -381,8 +439,12 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     padding: 0 0 var(--barra-pie);
     border: 0;
     border-radius: var(--barra-curva) var(--barra-curva) 0 0;
-    background: linear-gradient(100deg, var(--fk-barra-1), var(--fk-barra-2) 38%, var(--fk-barra-3));
-    box-shadow: inset 0 1.5px 0 var(--fk-barra-linea), 0 -6px 18px var(--fk-barra-sombra);
+    background:
+      radial-gradient(34% 70% at 8% 0, var(--fk-barra-brillo), transparent),
+      radial-gradient(34% 60% at 94% 0, var(--fk-barra-brillo), transparent),
+      radial-gradient(70% 60% at 50% 112%, var(--fk-barra-hondo), transparent),
+      linear-gradient(180deg, var(--fk-barra-metal-1), var(--fk-barra-metal-2) 45%, var(--fk-barra-metal-3));
+    box-shadow: inset 0 1.5px 0 var(--fk-barra-aqui), inset 0 3px 0 var(--fk-barra-filo), 0 -6px 18px var(--fk-barra-sombra);
   }
   /* Su lugar ya está en el final de las listas: no ocupa un renglón más. */
   body:not(.kid) > .app-shell { grid-template-rows: 1fr 0; }
@@ -405,13 +467,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata") var(--fk-barra-tinta); stroke: none; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 32px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1px 0 var(--fk-barra-canto-plata)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)); }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-aqui); }
   body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__label { font-weight: var(--fk-font-extrabold); }
-  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro") var(--fk-barra-aqui); }
+  body:not(.kid) .sidebar :is(.nav-item.active, .nav-item[aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro-viva") var(--fk-barra-aqui); filter: drop-shadow(0 1px 0 var(--fk-barra-canto-oro)) drop-shadow(0 2.5px 1.5px var(--fk-barra-caida)) drop-shadow(0 0 7px var(--fk-barra-resplandor)); }
   /* La marca del borde y la luz que cae de ella sobre el ícono. Son una
      sola pieza y se deslizan juntas. */
   body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before,
@@ -441,71 +503,132 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     width: var(--barra-mas);
     height: var(--barra-mas);
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, var(--fk-barra-moneda-1), var(--fk-barra-moneda-2) 55%, var(--fk-barra-moneda-3));
-    box-shadow: inset 0 0 0 3px var(--fk-barra-aro);
+    background: radial-gradient(circle at 34% 24%, var(--fk-barra-viva-oro-1), var(--fk-barra-moneda-1) 24%, var(--fk-barra-moneda-2) 58%, var(--fk-barra-moneda-3));
+    box-shadow: inset 0 0 0 3px var(--fk-barra-aro), inset 0 -4px 5px var(--fk-barra-moneda-3), 0 2px 0 var(--fk-barra-canto-oro), 0 6px 12px var(--fk-barra-caida);
     color: var(--fk-barra-mas);
     transition: transform var(--fk-transition-fast);
   }
   body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 28px; stroke-width: 2.8; }
+  /* En un celular sencillo, sin las sombras de los íconos. */
+  html[data-detalle="sencillo"] body:not(.kid) .sidebar .nav-item .nav-item__icon.icon { filter: none; }
   /* La copia que va dentro del detalle de una deuda o un fijo. */
   body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: 100%; }
 
-  /* ── 4b. LO QUE PASÓ (ADR 301 D7) ─────────────────────────────
-     El aviso después de guardar o pagar: la tarjeta menta del diseño, sobre
-     la barra, con lo que cambió arriba y lo que se puede hacer debajo. */
+  /* ── 4b. LO QUE PASÓ (ADR 301 D7 y 349) ───────────────────────
+     El aviso después de guardar o pagar: arriba, qué pasó;
+     abajo, cómo quedó cada lugar y qué se puede hacer. Las piezas encajan:
+     curvas por fuera y casi rectas donde se tocan. */
   body:not(.kid) .fk-toast {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0 12px;
+    gap: 0 10px;
     width: auto;
     max-width: 440px;
-    padding: 14px 8px 14px 14px;
+    padding: 14px;
     border: 0;
-    border-radius: var(--fk-forma-pieza);
-    background: var(--fk-pz-bien);
+    border-radius: 28px;
+    background: var(--fk-aviso);
     box-shadow: var(--fk-shadow-lg);
     color: var(--fk-text-primary);
+    overflow: hidden;
+    isolation: isolate;
   }
+  body:not(.kid, .light-theme) .fk-toast { --fk-text-secondary: var(--fk-ventana-apoyo); }
+  body:not(.kid) .fk-toast--ok::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--fk-ventana-filo); pointer-events: none; content: ''; }
   body:not(.kid) .fk-toast--alerta { background: var(--fk-pz-aviso); }
   body:not(.kid) .fk-toast--peligro { background: var(--fk-ini-vencido); }
+  body:not(.kid) .fk-toast > :is(.fk-toast__icono, .fk-toast__tino) { grid-area: 1 / 1; }
+  body:not(.kid) .fk-toast__body { grid-area: 1 / 2; }
   body:not(.kid) .fk-toast__icono {
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: start;
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
     margin: 0;
-    border-radius: 16px 6px 16px 6px;
-    background: var(--fk-pz-bien-teja);
+    border-radius: 50%;
+    background: var(--fk-aviso-sello);
+    box-shadow: var(--fk-aviso-sello-borde);
     color: var(--fk-pz-sobre);
   }
-  body:not(.kid) .fk-toast--alerta .fk-toast__icono { background: var(--fk-pz-limite-paso); color: var(--fk-ini-papel); }
-  body:not(.kid) .fk-toast--peligro .fk-toast__icono { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
-  body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 24px; width: 24px; height: 24px; }
-  body:not(.kid) .fk-toast__titulo { font-size: 1rem; line-height: 1.3; }
+  body:not(.kid) .fk-toast--alerta .fk-toast__icono { background: var(--fk-pz-limite-paso); box-shadow: none; color: var(--fk-ini-papel); }
+  body:not(.kid) .fk-toast--peligro .fk-toast__icono { background: var(--fk-pz-vencido); box-shadow: none; color: var(--fk-pz-sobre); }
+  body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 24px; width: 24px; height: 24px; stroke-width: 2.6; }
+  body:not(.kid) .fk-toast__titulo { color: inherit; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-bold); text-wrap: balance; }
   body:not(.kid) .fk-toast__detalle { color: inherit; font-size: 0.9375rem; line-height: 1.35; }
-  body:not(.kid) .fk-toast .fk-toast__cerrar { align-self: start; grid-area: 1 / 3; margin: 0; color: inherit; }
-  body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 0 16px; margin-bottom: -10px; }
-  body:not(.kid) .fk-toast__pie > button { margin: 0; padding: 0; color: inherit; font-size: 0.9375rem; }
-  body:not(.kid) .fk-toast__pie > .fk-toast__accion { color: var(--fk-pz-bien-icono); }
+  body:not(.kid) .fk-toast .fk-toast__cerrar { grid-area: 1 / 3; align-self: center; margin: 0 -4px 0 -8px; color: inherit; line-height: 0; }
+  body:not(.kid) .fk-toast__cerrar .icon { --fk-icon-size: 22px; width: 22px; height: 22px; stroke-width: 2.4; }
+
+  body:not(.kid) .fk-toast__cifras,
+  body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 5px; margin-top: 14px; }
+  body:not(.kid) .fk-toast__cifras { flex-direction: column; order: 0; }
+  body:not(.kid) .fk-toast__cifras + .fk-toast__pie { margin-top: 5px; }
+  body:not(.kid) .cifra-pieza { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--fk-aviso-punta); background: var(--fk-aviso-pieza); }
+  body:not(.kid) .cifra-pieza--debe { background: var(--fk-aviso-pieza-debe); }
+  body:not(.kid) .cifra-pieza:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
+  body:not(.kid) .cifra-pieza p { min-width: 0; margin: 0; }
+  body:not(.kid) .cifra-pieza p > * { display: block; overflow-wrap: anywhere; }
+  body:not(.kid) .cifra-pieza span { font-size: 1rem; line-height: 1.25; }
+  body:not(.kid) .cifra-pieza p > span { color: var(--fk-text-secondary); }
+  body:not(.kid) .cifra-pieza b { color: var(--fk-text-primary); font-size: min(1.4375rem, 7.4vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  body:not(.kid) .cifra-pieza > :is(.bank-avatar, .cat-teja, .cifra-pieza__icono) { flex: none; width: 34px; height: 34px; border-radius: 32%; }
+  body:not(.kid) .cifra-pieza__icono { display: grid; place-items: center; background: var(--fk-aviso-sello); color: var(--fk-pz-sobre); }
+  body:not(.kid) .cifra-pieza__icono .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+  body:not(.kid) .cifra-pieza__icono--oro { background: var(--fk-metal-oro); box-shadow: var(--fk-metal-oro-borde); color: var(--fk-metal-oro-tinta); }
+  /* En una ventana (ADR 350) las mismas piezas, y la última puede llevar su barra. */
+  body:not(.kid) .cifras-piezas { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+  body:not(.kid) .cifras-piezas > .cifra-pieza { flex-wrap: wrap; padding: 13px 16px; }
+  body:not(.kid) .cifras-piezas > .cifra-pieza > p { flex: 1; }
+  .cifra-pieza__barra { display: flex; flex: 1 0 100%; gap: 3px; height: 14px; }
+  .cifra-pieza__barra i { flex: 1 1 0; min-width: 8px; border-radius: 3px; background: var(--fk-aviso-sello); }
+  .cifra-pieza__barra i:first-child { border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
+  .cifra-pieza__barra i:last-child { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
+  .cifra-pieza__barra .usado { background: var(--fk-metal-oro); }
+
+  body:not(.kid) .fk-toast__pie { container-type: inline-size; }
+  body:not(.kid) .fk-toast .fk-toast__pie > button {
+    --arriba: 26px;
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 12px;
+    border-radius: var(--fk-aviso-punta);
+    background: var(--metal, var(--fk-metal-plata));
+    box-shadow: var(--fk-metal-cuadro-borde);
+    color: var(--metal-tinta, var(--fk-metal-plata-tinta));
+    font-size: 1rem;
+    font-weight: var(--fk-font-bold);
+  }
+  body:not(.kid) .fk-toast__pie .icon { margin: 0; --fk-icon-size: 19px; width: 19px; height: 19px; stroke-width: 2.6; }
+  body:not(.kid) .fk-toast__cifras + .fk-toast__pie > button { --arriba: var(--fk-aviso-punta); }
+  body:not(.kid) .fk-toast .fk-toast__pie > button:first-child { border-top-left-radius: var(--arriba); border-bottom-left-radius: 26px; }
+  body:not(.kid) .fk-toast .fk-toast__pie > button:last-child { border-top-right-radius: var(--arriba); border-bottom-right-radius: 26px; }
+  /* Con la letra grande bajan a dos renglones: la curva, arriba y abajo. */
+  @container (max-width: 17.8rem) {
+    body:not(.kid) .fk-toast .fk-toast__pie > button:first-child:not(:last-child) { flex-basis: 100%; border-radius: var(--arriba) var(--arriba) var(--fk-aviso-punta) var(--fk-aviso-punta); }
+    body:not(.kid) .fk-toast .fk-toast__pie > button:last-child:not(:first-child) { flex-basis: 100%; border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) 26px 26px; }
+  }
 
   /* ── 5. INICIO ────────────────────────────────────────────── */
   body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.25rem, 12.1vw); }
   body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
-  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 18px; border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 calc(18px + var(--sobre, 0px)); border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
   /* El mismo verde de la barra de abajo (ADR 308 D4). Los px saltan lo que la portada sube y el encabezado, que va
      antes de la banda: así el degradado empieza en la esquina que se ve. */
   body:not(.kid) #sec-dash .banda-inicio::before {
     --portada-linea: var(--fk-barra-linea);
-    background: linear-gradient(100deg, var(--fk-barra-1) 73px, var(--fk-barra-2) calc(97px + 37vw), var(--fk-barra-3) calc(135px + 98vw));
+    background: var(--fk-portada-hondo), linear-gradient(100deg, var(--fk-barra-1) 73px, var(--fk-barra-2) calc(97px + 37vw), var(--fk-barra-3) calc(135px + 98vw));
   }
   /* La lupa y el ojo, de plata como los íconos de la barra; la inicial, una moneda. */
   body:not(.kid) #sec-dash .perfil-inicio__acciones > button,
   body:not(.kid) #sec-dash .hero-inicio > .hero-inicio__ojo { border-radius: 999px; background: none; box-shadow: none; color: var(--fk-portada-tinta); }
-  body:not(.kid) #sec-dash :is(.perfil-inicio__buscar, .hero-inicio__ojo) .icon { --fk-icon-size: 30px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.7; }
+  body:not(.kid) #sec-dash .hero-inicio__ojo .icon { --fk-icon-size: 30px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.7; }
   body:not(.kid) #sec-dash .perfil-inicio__acciones { gap: 4px; }
   body:not(.kid) #sec-dash .perfil-inicio__avatar-disco { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, var(--fk-barra-moneda-1), var(--fk-barra-moneda-2) 55%, var(--fk-barra-moneda-3)); box-shadow: inset 0 0 0 2.5px var(--fk-barra-aro); color: var(--fk-barra-mas); }
   body:not(.kid) #sec-dash .bento--dash > :not(.banda-inicio) { position: relative; z-index: 1; }
@@ -592,6 +715,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   .modal.ini-hoja,
   .con-mini .mini-hoja__panel { --fk-bg-base: var(--fk-ini-hoja); --fk-pz-neutra: var(--fk-ini-hoja-ficha); --fk-pz-suave: var(--fk-ini-hoja-suave); }
 
+  body:not(.kid) .verte .verte__no { margin-top: 6px; background: none; box-shadow: none; color: var(--fk-text-primary); }
   /* El regreso: una tarjeta cálida, con Tino en la esquina. */
   body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden]) { margin: 0; padding: 14px 12px 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-semana); box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) #sec-dash .regreso .regreso__titulo { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }
@@ -600,35 +724,18 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) #sec-dash .regreso .btn-primary { background: var(--fk-ini-semana-boton); color: var(--fk-ini-semana-tinta); }
   body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 4px; font-weight: var(--fk-font-medium); }
 
-  /* ── 6. LAS PESTAÑAS DE GASTOS Y DE AHORRO ────────────────────────────────
-     El riel va del mismo color de la portada: así no se nota mientras
-     está en su lugar y sigue leyéndose cuando queda pegado sobre la hoja. */
+  /* ── 6. LO DE ARRIBA EN GASTOS Y EN AHORRO ────────────────────
+     La placa de secciones está en `piezas-metal.css`. */
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
   #sec-presupuesto { --raya: var(--fk-raya-presupuesto); }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab) { position: relative; z-index: var(--fk-z-dropdown); margin-inline: calc(-1 * var(--marco-seccion)); padding-inline: var(--marco-seccion); background: var(--portada-color); }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab)::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--portada-color); content: ''; }
   /* "‹ Calendario": va sobre la portada, por encima del color de la cabecera. */
   body:not(.kid) .section > .section__volver { position: relative; z-index: calc(var(--fk-z-dropdown) + 1); color: var(--fk-portada-tinta); }
-  /* En la app instalada en iPhone, también tapa la zona del reloj. */
-  body:not(.kid) .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: env(safe-area-inset-top, 0px); background: var(--portada-color); content: ''; }
-  #sec-gast,
-  #sec-compromisos,
-  #sec-presupuesto,
-  #sec-fondo,
-  #sec-apartados,
-  #sec-metas,
-  #sec-inversion { --marco-seccion: var(--fk-space-4); }
-
-  /* En Ahorro las pestañas son lo último de arriba: la curva es de ellas. */
-  body:not(.kid) .bloque-ahorro .bloque-tabs { margin-bottom: 18px; padding-bottom: 18px; border-radius: 0 0 var(--barra-curva) var(--barra-curva); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
-  .bloque-ahorro .bloque-tabs::after { bottom: 14px; }
-  /* Y llena el espacio que la separa del nombre. */
-  body:not(.kid) .bloque-ahorro .bloque-tabs::before { height: max(14px, env(safe-area-inset-top, 0px)); }
 
   /* Como en Inicio: a la izquierda, de qué es la cifra, la cifra y lo demás. */
   body:not(.kid) .dia-cabeza { padding: 8px 10px 20px; }
+  body:not(.kid) .dia-cabeza:has(+ .cuadros) { padding-bottom: 70px; } /* el espacio de los cuadros sobre el borde (ADR 327) */
   body:not(.kid) #sec-compromisos[data-lente="deuda"] .dia-cabeza { padding-top: 16px; }
   body:not(.kid) .dia-cabeza .dia-cabeza__mes { color: var(--fk-portada-rotulo); font-weight: var(--fk-font-semibold); }
   body:not(.kid) .dia-cabeza .dia-mes { color: inherit; }
@@ -654,7 +761,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .fijo-calendario b { font-size: 3.25rem; line-height: 1; letter-spacing: -0.05em; }
   body:not(.kid) .fijo-grande--vencido,
   body:not(.kid) .fijo-fila--vencida { background: var(--fk-ini-vencido); box-shadow: none; color: var(--fk-text-primary); }
-  body:not(.kid) .fijo-grande--vencido .ini-boton--dinero { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .fijo-grande--vencido .fijo-grande__cuando { align-self: flex-start; align-items: center; padding: 3px 11px 3px 8px; border-radius: 10px; background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   body:not(.kid) .fijo-fila:not(.fijo-fila--vencida) .fijo-dia--blanca { background: none; }
   body:not(.kid) .fijo-monto { font-weight: var(--fk-font-extrabold); }
@@ -677,7 +783,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   #modal-deuda .deu-razon .deu-termina { margin: 0; color: var(--fk-text-primary); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
   #modal-deuda .fijo-bloque .deu-razon { padding-inline: 6px; }
 
-  body:not(.kid) .dia-cabeza + .fijo-pregunta { margin-top: 14px; }
 
   /* ── LÍMITES ──────────────────────────────────────────────── */
   .lim-hoja { position: relative; z-index: 1; padding-top: 14px; }
@@ -701,13 +806,19 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .cal-banda .hero-agenda__label { color: var(--fk-portada-rotulo); font-size: 1rem; font-weight: var(--fk-font-semibold); }
   body:not(.kid) .hero-tesoreria .hero-tesoreria__valor,
   body:not(.kid) .cal-banda .hero-agenda__valor { font-size: min(3.25rem, 12.1vw); line-height: 1.15; letter-spacing: -0.025em; }
+  /* En Mis cuentas la cifra ya dice dónde se está: el nombre queda para el lector de
+     pantalla y la cifra sube (ADR 335). */
+  body:not(.kid) #sec-tesoreria:has(.hero-tesoreria__ojo) > .section__header { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  body:not(.kid) #sec-tesoreria:has(.hero-tesoreria__ojo) .hero-tesoreria.portada { margin-top: 0; }
+  body:not(.kid) .cifra-y-ojo > :is(.hero-tesoreria__ojo, .hero-agenda__ojo) { position: static; display: grid; flex: none; margin: 0; padding: 0; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: none; color: var(--fk-portada-tinta); }
+  body:not(.kid) .cifra-y-ojo > :is(.hero-tesoreria__ojo, .hero-agenda__ojo) .icon { width: var(--fk-icon-size); height: var(--fk-icon-size); --fk-icon-size: 30px; stroke: url("#barra-plata") var(--fk-barra-tinta); stroke-width: 2.5; }
   body:not(.kid) .ana-hero { background: var(--fk-sello-analisis); }
 
   /* ── 9. MÁS Y BUSCAR ──────────────────────────────────────── */
   body:not(.kid) .mas-buscar { --portada-aire: 18px; box-sizing: border-box; width: auto; margin-inline: 10px; padding-inline: 20px; border-radius: 999px; background: var(--fk-pz-neutra); box-shadow: none; }
   body:not(.kid) .mas-buscar:focus-visible { outline-color: var(--fk-portada-tinta); }
 
-  body:not(.kid) .buscar { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
+  body:not(.kid) .modal-overlay.buscar { --franja: var(--portada-1); --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
   body:not(.kid) .buscar__barra { padding-bottom: 26px; background: linear-gradient(var(--portada-1), var(--portada-2)); }
   body:not(.kid) .buscar__barra::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 18px; border-radius: 40px 40px 0 0 / 18px 18px 0 0; background: var(--fk-bg-base); content: ''; pointer-events: none; }
   body:not(.kid) .buscar__barra > .boton-cab { background: var(--fk-portada-boton); box-shadow: none; color: var(--fk-portada-tinta); }
@@ -732,7 +843,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* "Apunte rápido" (ADR 324): la portada termina en la curva de Inicio y baja
      con lo de arriba; el título, que no baja, lleva el mismo color. */
   body:not(.kid) .modal-overlay.mano[data-pantalla="apunte"] { background: var(--fk-bg-base); }
-  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: var(--portada-color); }
+  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: linear-gradient(var(--franja), transparent 56px), var(--portada-color); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba { border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--portada-color); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
   body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
@@ -764,29 +875,31 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu__titulo.portada { padding: 0 8px 4px; font-size: min(1.6875rem, 7.35vw); letter-spacing: -0.035em; }
   body:not(.kid) .pu-abierto label { color: inherit; }
   body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
-  body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
-  body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
   /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(5.3rem, 30%), 1fr)); }
+  /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
-  body:not(.kid) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(odd) { --cuadro: var(--en-punta) var(--curva); }
-  body:not(.kid) .pu-lugares > .pu-lugar:last-child { --cuadro: var(--curva) var(--en-punta); }
-  body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(odd) { --cuadro: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
-  body:not(.kid) .pu-lugares > .pu-lugar:first-child { --cuadro: var(--curva) var(--en-punta); }
-  body:not(.kid) .pu-lugares > .pu-lugar:nth-child(2) { --cuadro: var(--en-punta) var(--curva); }
-  body:not(.kid) .pu-lugares > .pu-lugar:only-child { --cuadro: var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child) { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child:nth-child(odd)) { --cuadro: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:first-child) { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(2)) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-lugares > .pu-lugar:where(:only-child) { --cuadro: var(--curva); }
   /* De a tres, del mismo alto que ancho; con la letra grande, de a dos. Lo que
      sobra en la última fila lo ocupa el último. */
   body:not(.kid) .pu-lugares > .pu-lugar { aspect-ratio: 1; }
-  @container (min-width: calc(18.3rem + 12px)) {
-    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(n) { --cuadro: 28px; grid-column: auto; font-size: 0.9375rem; }
-    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(3),
-    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(3n + 1):nth-last-child(-n + 3) { --cuadro: var(--en-punta) var(--curva); }
-    body:not(.kid) .pu-lugares > .pu-lugar:first-child,
-    body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(n) { --cuadro: var(--curva) var(--en-punta); }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 28px; }
+    body:not(.kid) .pu-lugares > .pu-lugar:nth-child(n) { grid-column: auto; font-size: min(0.9375rem, 4.3vw); }
+    body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(3n + 1):nth-last-child(-n + 3)) { --cuadro: var(--en-punta) var(--curva); }
+    body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child) { --cuadro: var(--curva) var(--en-punta); }
+    body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(3), :nth-child(2):last-child) { --cuadro: var(--en-punta) var(--curva); }
+    body:not(.kid) .pu-lugares > .pu-lugar:where(:first-child) { --cuadro: var(--curva) var(--en-punta); }
+    body:not(.kid) .pu-lugares > .pu-lugar:where(:only-child) { --cuadro: var(--curva); }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 2) { grid-column: span 2; aspect-ratio: auto; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: auto; }
   }
@@ -803,6 +916,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-lugares > .pu-lugar--otro { background: var(--fk-forma-plata); }
   body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 0 1 calc(0.56 * var(--logo)); width: auto; height: auto; min-height: 0; background: none; }
   body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --fk-icon-size: 44px; }
+  /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
+  @media (max-height: 760px) {
+    body:not(.kid) .para-empezar { --logo: 62px; }
+    body:not(.kid) .para-empezar > .pu-lugar:nth-child(n) { gap: 4px; aspect-ratio: auto; min-height: 82px; padding-block: 8px; }
+    .pu-lugares.para-empezar .pu-lugar__logo > .icon { --fk-icon-size: 34px; }
+    .fijo-pregunta { padding-top: 14px; }
+    a.deu-siTeDeben { padding-top: 6px; }
+  }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
@@ -810,7 +931,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-campo__texto { border-bottom: 3px solid var(--fk-pz-girasol); }
   body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
   body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
-  body:not(.kid) .pu-boton { background: var(--fk-pz-boton); color: var(--fk-pz-boton-tinta); }
   body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
@@ -836,17 +956,13 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     .fijo-casilla,
     .regreso .btn,
     .section__header > button,
-    .perfil-inicio__acciones > button,
-    .bloque-ahorro__cab > button,
-    .bloque-gastos__cab > button { transition: transform 120ms ease-out; }
+    .perfil-inicio__acciones > button { transition: transform 120ms ease-out; }
     .ini-boton:active,
     .pu-boton:active,
     .boton-cab:active,
     .fijo-casilla:active,
     .regreso .btn:active,
     .section__header > button:active,
-    .perfil-inicio__acciones > button:active,
-    .bloque-ahorro__cab > button:active,
-    .bloque-gastos__cab > button:active { transform: translateY(1px) scale(0.965); }
+    .perfil-inicio__acciones > button:active { transform: translateY(1px) scale(0.965); }
   }
 }

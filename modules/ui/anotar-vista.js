@@ -3,6 +3,7 @@
  * `ui/anotar.js` les da los datos y ellas devuelven texto escapado.
  */
 
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { BANCOS_CO, CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
@@ -113,11 +114,18 @@ export const htmlMensaje = ({ texto, de, completo }) => `
     </div>
   </div>`;
 
-/** Lo que se va oyendo. */
-export const htmlEscucha = ({ previo, oido }) => `
+/** Las ondas: solo se ven con el micrófono encendido. */
+export const htmlOndas = () => '<span class="ano-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+
+/**
+ * Hablar: antes de empezar, cómo decirlo o lo que ya se llevaba; después, lo que se va oyendo.
+ * @param {{ previo: string, oido: string, oye: boolean, ejemplo: string }} d `oye`: el micrófono está encendido (ADR 338).
+ */
+export const htmlEscucha = ({ previo, oido, oye, ejemplo }) => `
+  ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
   <div class="ano-caja ano-caja--oye">
-    <p class="ano-caja__de"><span class="ano-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Te escucho</b></p>
-    <p class="ano-oido" id="anotar-oido">${htmlOido([previo, oido].filter(Boolean).join(' '))}</p>
+    <p class="ano-caja__de">${oye ? `${htmlOndas()}<b>Te escucho</b>` : `<b>${previo ? 'Llevas esto' : 'Puedes decir'}</b>`}</p>
+    <p class="ano-oido" id="anotar-oido">${oye ? htmlOido([previo, oido].filter(Boolean).join(' ')) : esc(previo || ejemplo)}</p>
   </div>`;
 
 /** Lo oído, con la última palabra más clara: todavía puede cambiar. */
@@ -419,12 +427,13 @@ export const htmlHojaParte = elegido => `
     <button type="button" class="ficha-parte" data-action="anotar-poner" data-campo="tipo" data-valor="${tipo}" data-parte="${TIPOS[tipo].parte}" aria-pressed="${tipo === elegido}">${_icono(tipo)}<span>${nombre}</span>${tipo === elegido ? icon('check') : ''}</button>`).join('')}
   </div>`;
 
-export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion, porFuera = false }) {
+export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, otraTarjeta = '', accion, porFuera = false }) {
   return `
   <ul class="ano-opciones juntas" role="list">
     ${cuentas.map(c => opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
     ${tarjetas.map(t => opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
     ${otra ? `<li><button type="button" class="ano-opcion" data-action="${otra}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar otra cuenta</b></button></li>` : ''}
+    ${otraTarjeta ? `<li><button type="button" class="ano-opcion" data-action="${otraTarjeta}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar tarjeta de crédito</b></button></li>` : ''}
     ${porFuera ? opcion({ accion, campo: 'cuentaId', valor: '', elegida: elegida === '', html: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Una que no está en Finko</b>`, sub: 'Tus cuentas no cambian' }) : ''}
   </ul>`;
 }

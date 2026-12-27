@@ -133,6 +133,40 @@ export const TINO_ORIGINAL = Object.freeze({
   factura:          { ancho: 229, alto: 228 },
   frasco:           { ancho: 141, alto: 201 },
   cuenta:           { ancho: 158, alto: 170 },
+  // TIN.4 (ADR 332): hechas para salir detrás de un cuadro.
+  asomado:          { ancho: 1429, alto: 1418 },
+  festeja:          { ancho: 916, alto: 845 },
+  catalejo:         { ancho: 934, alto: 765 },
+  grafica:          { ancho: 1019, alto: 1025 },
+  piensa:           { ancho: 1080, alto: 761 },
+  // TIN.5 (ADR 336)
+  carriel:          { ancho: 1119, alto: 1105 },
+  despertando:      { ancho: 892, alto: 1047 },
+  foto:             { ancho: 1055, alto: 1142 },
+  enredado:         { ancho: 720, alto: 878 },
+  oreja:            { ancho: 790, alto: 804 },
+  cierra:           { ancho: 578, alto: 698 },
+  // TIN.7 (ADR 339)
+  avion:            { ancho: 2076, alto: 1280 },
+  melena:           { ancho: 1100, alto: 1177 },
+  mercado:          { ancho: 971, alto: 1243 },
+  restaurante:      { ancho: 948, alto: 1072 },
+  cafe:             { ancho: 817, alto: 908 },
+  antojo:           { ancho: 907, alto: 1100 },
+  bus:              { ancho: 866, alto: 946 },
+});
+
+/**
+ * El Tino de cada categoría (ADR 339): se asoma por encima de su hoja. La que
+ * no está acá no lleva ninguno: su dibujo todavía no llega.
+ */
+export const TINO_DE_CATEGORIA = Object.freeze({
+  Mercado: 'mercado',
+  Restaurantes: 'restaurante',
+  Café: 'cafe',
+  Antojos: 'antojo',
+  'Bus, taxi y apps': 'bus',
+  'Cuidado personal': 'melena',
 });
 
 /**
@@ -144,8 +178,6 @@ export const TINO_ORIGINAL = Object.freeze({
 export const POSE_TINO_INTERINA = Object.freeze({
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
-  catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
-  grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
 
 /** La imagen de una pose de `TINO_ORIGINAL`, con su lienzo reservado. */

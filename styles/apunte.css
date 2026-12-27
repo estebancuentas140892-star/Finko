@@ -39,6 +39,17 @@
   .apu-decir li { font-size: 1.0625rem; line-height: 1.4; }
   .apu-decir li:first-child { font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
 
+  /* Lo que Finko oyó, que se toca para corregirlo. Con el teclado puesto deja su lugar. */
+  .apu-dicho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; min-height: 44px; border: 0; font: inherit; cursor: pointer; }
+  .apu-dicho > span { min-width: 0; }
+  .apu-dicho :is(.apu-dicho__t, .apu-dicho__corregir) { display: flex; align-items: center; gap: 7px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .apu-dicho__corregir { grid-area: 1 / 2; }
+  .apu-dicho__que { grid-column: 1 / -1; font-size: 1.125rem; line-height: 1.4; font-weight: var(--fk-font-semibold); overflow-wrap: break-word; }
+  .con-mini .apu-dicho__campo { height: auto; padding-block: 14px; resize: none; line-height: 1.4; }
+  html[data-teclado] .apu-dicho { display: none; }
+  /* En un teléfono bajito se va el adorno, para que los datos quepan sin deslizar (ADR 338 D9). */
+  @media (max-height: 720px) { .mano:has(.apu-dicho) .fac__barras { display: none; } }
+
   /* ── EN MEDIO: QUÉ SE ANOTA Y SU FACTURA (factura-viva.css) ──── */
   .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .apu-mano .icon { --fk-icon-size: 20px; }
@@ -65,14 +76,25 @@
   .mano .ano-parece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 14px 4px 12px; border-radius: 30px 12px; background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
   .mano .ano-parece > div > p:last-child { padding-bottom: 8px; }
 
+  /* Con la flecha de volver, el título cede para caber en un renglón. */
+  #anotar-atras:not([hidden]) + .anotar__titulo { font-size: min(1.5rem, 6.3vw); }
+
   /* ── HABLAR ───────────────────────────────────────────────── */
-  .apu-oye { padding: 4px 8px 0; }
-  .apu-oye__t { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.375rem; letter-spacing: -0.02em; }
+  .apu-oye { isolation: isolate; }
+  /* Lo que le queda libre a la pantalla con el cuadro entero: el cuadro le tapa el borde de abajo. */
+  .oye-tino { width: clamp(96px, calc(100svh - 33.5rem), 230px); margin: 0 auto -10px; }
+  .oye-tino + * { position: relative; z-index: 1; }
+  .apu-oye__cuadro { padding: 12px 16px 8px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  .apu-oye__cuadro .ano-oido { margin: 0 0 8px; text-align: center; }
+  .apu-oye__t { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 6px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.375rem; letter-spacing: -0.02em; }
   .apu-oye__t .icon { --fk-icon-size: 26px; flex: none; color: var(--fk-pz-bien-icono); }
-  .apu-ejemplos li { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 0; color: var(--fk-text-primary); font-size: 1.125rem; line-height: 1.35; }
+  .apu-ejemplos li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; color: var(--fk-text-primary); font-size: 1.125rem; line-height: 1.35; }
   .apu-ejemplos li + li { border-top: 1.5px solid var(--fk-pz-suave); }
   .apu-ejemplos .parte-icono { flex: none; width: 34px; height: 34px; border-radius: 12px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
   .apu-ejemplos .parte-icono .icon { --fk-icon-size: 20px; }
+  @media (max-height: 740px) { .apu-ejemplos li:nth-child(5) { display: none; } }
+  @media (max-height: 680px) { .apu-ejemplos li:nth-child(4) { display: none; } }
+  @media (max-height: 600px) { .apu-ejemplos li:nth-child(3) { display: none; } }
 
   /* ── EL TECLADO DE FINKO ──────────────────────────────────── */
   #mano-teclas { flex: none; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--fk-bg-base); }

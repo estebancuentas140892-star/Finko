@@ -150,6 +150,8 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 - **Estado actual**     : **MC.16 CERRADA (2026-07-31)**. La tarjeta es operable de punta a punta: se registra con cupo, se paga con ella (el consumo sube el saldo), difiere a cuotas (sube `cuotaMensual`), se ve en su bloque de Mis cuentas y avisa su costo en cuatro situaciones (MC.16e). Con MC.16b, `consumosTC` del monitor de renta deja de ser captura manual (CFG.2a). **AVC.1a y 1b (2026-11-18, [ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md))**: "Sacar un avance" en la hoja de la tarjeta (y "Avance" en escritorio) lleva el dinero a una cuenta (crea Efectivo si falta) y dice el costo en pesos antes de guardar; vive en `avances` de la tarjeta (v56), sube deuda, cuota (con intereses) y cuenta, y se deshace desde Movimientos. **AVC.1c**: dos o más avances en 90 días dan el aviso `avances-seguidos` en Novedades de Inicio (`avancesRecientes`), con "Ver tu plan de salida". **AVC.1d**: la hoja de la tarjeta lista sus avances con "Deshacer" (el de Movimientos). La iniciativa AVC.1 queda completa.
 - **Verificado contra** : CUO.2 (2026-12-20, [ADR 247](../DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)): `compraTerminada` y `cuotasPorBajar` (`gastos/logic.js`), `_bajarCuotasTerminadas` en `gastos/index.js` (al abrir y al cambiar de mes), `_deCuotasTerminadas` en `infra/avisos.js` y `_contenidoCuotas` en `ui/atencion-hoy.js`: la compra pagada sale de `cuotaMensual`, el gasto guarda `cuotaTerminada` y Novedades lo avisa una semana. Antes: CUO.1 (`comprasACuotas`, la lista de la hoja), AVC.1a a AVC.1d (2026-11-18), BUG-037 (2026-10-18).
 
+**En $0 no es una deuda** ([ADR 340](../DECISIONS/340-la-tarjeta-empieza-en-cero.md)): quien liste, sume o cuente deudas filtra con `tarjetaEnCero()`. Quien suba el saldo de una tarjeta llama antes a `empiezaADeber()`, o los días de pago viejos salen vencidos.
+
 **`cupoTotal` es dato y discriminador a la vez** (misma economía que `esCuotaManejo`): una deuda con `categoria: 'Tarjeta de crédito'` **con** `cupoTotal` es una tarjeta operable (recibe consumos, muestra disponible); **sin** `cupoTotal` es una deuda vieja capturada a posteriori y se comporta como cualquier otra. No hay campo `esTarjeta` ni bandera paralela.
 
 **El consumo vive en el dominio de Gastos, no acá.** Un consumo es un `Gasto` con `compromisoId` y `consumoTC: true`, sin `cuentaId`. `compromisos` no se enteró: no cambió ni una línea suya en MC.16b. El campo `consumoTC` existe porque el abono a la tarjeta lleva **el mismo** `compromisoId` con el signo contrario, y deducirlo de la ausencia de `cuentaId` sería frágil (un gasto sin cuenta ya es legal: efectivo no registrado). **Por eso todo lector de lo pagado excluye `consumoTC`** (BUG-037): `compromisos/logic/abonos.js`, `agenda/logic.js` (hero y hoja) y `_pagadoEnRango` (`infra/vencimientos.js`). Sin el campo, es abono.
@@ -194,18 +196,15 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 **Cambios realizados** (detalle en el [CHANGELOG](../CHANGELOG.md)):
 
 - 2026-07-30 a 2026-07-31: 3 hitos resumidos el 2026-11-15 para que la ficha quepa en su techo (MC.16a, MC.16b, MC.16e). Detalle en [2026-07](../changelog/2026-07.md).
+- 2026-12-27 TAR.1 (ADR 340): se crea en $0 y desde "¿De dónde salió?".
 - 2026-12-23 (ADR 295 D2, D6): `cuotaDelMes()`; sale "sin actividad".
 - 2026-10-18 (BUG-037): una compra con la tarjeta no es un pago.
 - 2026-11-18 PAG.1 ([ADR 175](../DECISIONS/175-a-donde-se-paga.md)): `datosPago` en el fijo y la deuda con una persona; "Para pagar" con Copiar en la ficha y en "¿Desde qué cuenta pagas?".
-- 2026-11-18 AVC.1d ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md) D6): deshacer un avance desde la hoja de la tarjeta; cierra AVC.1.
-- 2026-11-18 AVC.1c ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md) D8): el aviso de avances seguidos, en Novedades.
-- 2026-11-18 (AVC.1a y AVC.1b): el avance que llega a una cuenta: modelo, fila y deshacer; luego su formulario con el costo en pesos.
+- 2026-11-18 AVC.1 ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md)): el avance que llega a una cuenta, su formulario, su aviso y deshacerlo.
 
 ---
 
 ## Deudas v2 (D.15, diseño 2026-07-12)
-
-> Bloque escrito en la fase de análisis (Opus 4.8), **antes de codificar** (regla 2.6). Documenta el estado real de la sección y el diseño del motor de recomendación de palanca. Las 5 rebanadas (D.15a-e) viven en `docs/BOARD.md`.
 
 **Hallazgo central: dos motores ortogonales, no uno.** La tarjeta de estrategia tiene (o tendrá) dos niveles independientes:
 - **Nivel orden** (`recomendarEstrategia`, ya existe y probado): en qué ORDEN pagar las deudas, Avalancha (tasa↓) vs Bola de nieve (saldo↑). No se rehace.

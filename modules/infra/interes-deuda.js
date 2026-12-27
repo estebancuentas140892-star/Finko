@@ -23,6 +23,31 @@ export function tasaSabida(c) {
 /** Lo que un gasto baja su deuda: lo pagado menos el interés y los otros cobros. */
 export const loQueBaja = g => Math.max(0, _n(g?.monto) - _n(g?.interes) - _n(g?.cargo?.monto));
 
+const _esTarjeta = c => c?.tipo === 'deuda-entidad' && c.categoria === 'Tarjeta de crédito';
+
+/**
+ * Una tarjeta con cupo que no debe nada: es un medio de pago, no una deuda
+ * terminada (ADR 340). Sigue en Mis cuentas y en "¿De dónde salió?".
+ * @param {import('../core/state.js').Compromiso} c
+ */
+export const tarjetaEnCero = c => _esTarjeta(c) && _n(c.cupoTotal) > 0 && c.saldoTotal !== null && c.saldoTotal !== undefined && _n(c.saldoTotal) <= 0;
+
+/**
+ * Lo que cambia en una tarjeta que no debía nada al usarla: se empieza a pagar
+ * el mes siguiente a la compra (ADR 247). Los días de pago de antes no cuentan
+ * como vencidos, aunque la tarjeta lleve meses en Finko (ADR 340).
+ * @param {import('../core/state.js').Compromiso} c La tarjeta como estaba.
+ * @param {string} fecha 'YYYY-MM-DD' de la compra o el avance.
+ * @param {number} [previo] Lo que ya sumaba esa misma compra, si se edita.
+ * @returns {{ fechaInicio?: string }}
+ */
+export function empiezaADeber(c, fecha, previo = 0) {
+  const m = /^(\d{4})-(\d{2})-\d{2}/.exec(fecha ?? '');
+  if (!m || !_esTarjeta(c) || _n(c.saldoTotal) - previo > 0) return {};
+  const [a, mes] = [Number(m[1]), Number(m[2])];
+  return { fechaInicio: mes === 12 ? `${a + 1}-01-01` : `${a}-${String(mes + 1).padStart(2, '0')}-01` };
+}
+
 /** 'YYYY-MM' del mes anterior. */
 const _mesAntes = (mes) => { const [a, m] = mes.split('-').map(Number); return m === 1 ? `${a - 1}-12` : `${a}-${String(m - 1).padStart(2, '0')}`; };
 

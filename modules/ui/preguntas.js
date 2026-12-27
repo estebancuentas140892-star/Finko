@@ -142,7 +142,8 @@
  *   abajo su pregunta y su ayuda, y "Agrega si quieres"
  *   (`[data-papel-extra]`) puede ir en la bandeja, fuera de la tarjeta.
  * - AHO.4d (ADR 216): una ficha con `"cero": true` vale $0 ("Nada
- *   todavía"); sin esa marca, las fichas en cero no se ponen. Lo que lleva
+ *   todavía"); sin esa marca, las fichas en cero no se ponen. Si el campo
+ *   es obligatorio, `data-cero` en él acepta $0 como respuesta (ADR 340). Lo que lleva
  *   `data-tras-pie` (hijo del formulario) va debajo del botón de guardar
  *   ("Desactivar fondo").
  * - AHO.4h (ADR 216 D15): `input[data-teclado="decimal"]` (una tasa) o
@@ -1183,7 +1184,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   /** ¿Falta algo obligatorio en el bloque? Sin decirlo. */
   const falta = (bloque) => [...bloque.querySelectorAll('[required]')].some(c => {
     if (c.type === 'radio') return !bloque.querySelector(`input[name="${CSS.escape(c.name)}"]:checked`);
-    if (c.matches('[data-miles]')) return !((desdeMiles(c.value) ?? 0) > 0);
+    // ADR 340: con `data-cero`, $0 es una respuesta; sin nada escrito, no.
+    if (c.matches('[data-miles]')) return 'cero' in c.dataset ? desdeMiles(c.value) === null : !((desdeMiles(c.value) ?? 0) > 0);
     return !String(c.value ?? '').trim();
   });
   /** GAS.20a: ¿la pregunta ya tiene respuesta? Sin campos obligatorios, si dice algo. */

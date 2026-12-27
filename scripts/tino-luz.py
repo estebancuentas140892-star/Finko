@@ -24,6 +24,12 @@ GRIS = np.array([.3, .59, .11])
 # Lo que comparte color con Tino y no tiene pelo: desde qué parte del ancho y del alto.
 SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-ataja': (.62, 0)}
 
+# Dibujos con las líneas en negro: se pintan del café de los demás.
+LINEA_NEGRA = {'tino-festeja', 'tino-oreja', 'tino-melena'}
+
+# Dibujos con el café más anaranjado: se llevan al de los demás.
+CAFE_NARANJA = {'tino-carriel', 'tino-cafe', 'tino-antojo'}
+
 
 def suave(m, s):
     return nd.gaussian_filter(m.astype('f4'), s)
@@ -71,6 +77,13 @@ def con_luz(imagen, nombre):
     figura = alfa > .5
     i = nd.distance_transform_edt(alfa < .98, return_distances=False, return_indices=True)
     color = color[i[0], i[1]]
+    if nombre in LINEA_NEGRA:
+        negro = (color @ GRIS)[..., None] < 26 / 255
+        color = np.where(negro, np.maximum(color, LINEA / 255), color)
+    if nombre in CAFE_NARANJA:
+        r, g, b = (color[..., k] * 255 for k in range(3))
+        naranja = (r > 95) & (r - g > 60) & (g < 92) & (b < 38)
+        color = np.where(naranja[..., None], color * [.93, 1.055, 1.4], color)
     rgb = color * 255
     brillo = rgb @ GRIS
 

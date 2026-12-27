@@ -36,6 +36,7 @@ import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
 import { initShell, markActiveNav, initSidebarCollapse } from './shell.js';
+import { initFranja } from './franja.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
 import { initOnboarding } from './onboarding.js';
@@ -83,7 +84,7 @@ import { vigilarCifras } from '../infra/cifra-que-cabe.js';
 import { vigilarEnvios } from './toque.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
-import { initRegreso } from './regreso.js';
+import { initRegreso, saludarAlVolver } from './regreso.js';
 import { initSemana } from './semana.js';
 import { initInicioPlan } from './inicio-plan.js';
 import { initHojaPerfil } from './hoja-perfil.js';
@@ -147,6 +148,7 @@ window.addEventListener('online', _indicadoresAlDia);
 
 aplicarDetalle();
 initShell();
+initFranja();
 initSidebarCollapse();
 // La franja de lentes del bloque Gastos (ADR 069) se inyecta ANTES del
 // router: markActiveNav corre en la primera pasada de initRouter y necesita
@@ -248,6 +250,9 @@ function _gatesTrasCandado() {
   } else if (!ejecutarAccionDeArranque(_accionDeArranque)) {
     mostrarNovedadesSiHay();
   }
+  // ADR 337: quien vuelve encuentra primero el saludo; con otra ventana
+  // abierta no sale, y la de los débitos espera a la próxima apertura.
+  saludarAlVolver();
   // PA.1a (ADR 052 D1): el catch-up de pagos automáticos va al final de la
   // cadena y no escribe nada: solo abre la hoja de confirmación si hay débitos
   // vencidos. Si alguno de los gates de arriba dejó su overlay abierto, la hoja

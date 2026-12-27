@@ -8,7 +8,7 @@
 @media (max-width: 1023px) {
   /* ── LA PORTADA ───────────────────────────────────────────── */
   .mano .anotar__cab { gap: 10px; padding-left: 16px; }
-  .mano .anotar__cab > .boton-cab[hidden] { display: none; }
+  .anotar__cab > .boton-cab[hidden] { display: none; }
   .mano .anotar__titulo { flex: 0 1 auto; font-size: 1.5rem; letter-spacing: -0.025em; }
   .mano .anotar__titulo:focus { outline: none; }
   .mano[data-pantalla="todas"] .anotar__titulo { font-size: min(1.9375rem, 8vw); }
@@ -168,6 +168,15 @@
 
   /* La barra de abajo, dentro del detalle de una deuda o de un pago fijo. */
   .ini-hoja:has(> .sidebar--hoja) { display: flex; flex-direction: column; max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px)); overflow: visible; }
+  /* Con Tino asomado por encima (ADR 332), la hoja le deja su espacio. En un
+     teléfono bajito, con la barra adentro, manda lo que se lee. */
+  @media (min-height: 601px) {
+    .ini-hoja:has(> .sidebar--hoja):has(> .tino-asomado) { max-height: calc(100dvh - 11.5rem); }
+  }
+  @media (max-height: 600px) {
+    .ini-hoja > .tino-asomado { display: none; }
+    .modal-overlay:not(.leccion-overlay) > .modal.ini-hoja:has(> .tino-asomado) { max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px)); }
+  }
   .ini-hoja:has(> .sidebar--hoja) > .ini-hoja__interior { flex: 0 1 auto; min-height: 0; max-height: none; padding-bottom: 14px; border-radius: inherit; }
   .modal > .sidebar.sidebar--hoja { position: relative; z-index: 1; flex: none; width: 100%; }
   html[data-teclado] .sidebar--hoja { display: none; }

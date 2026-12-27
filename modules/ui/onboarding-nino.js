@@ -108,6 +108,7 @@ export function empezarCaminoNino(nombre) {
   if (!body) return;
   // Va con su piel (ADR 124 D9).
   overlay.classList.remove('primer-uso');
+  delete document.documentElement.dataset.primerUso;
   overlay.classList.add('kid-piel');
   body.innerHTML = htmlNino();
   body.querySelector('#onboarding-nino-titulo')?.focus({ preventScroll: true });
@@ -128,6 +129,8 @@ function _terminar() {
   // piezas del adulto (logros, instalar).
   const overlay = document.getElementById('onboarding');
   if (overlay) cerrarModal(overlay);
+  overlay?.removeAttribute('data-bloqueante');
+  overlay?.removeAttribute('data-atras');
   document.body.classList.add('kid-propio');
   entrarComo(perfil.id);
   announce(`¡Hola, ${perfil.nombre}! Ya puedes empezar.`);
