@@ -17,7 +17,7 @@ La línea alrededor de cada pieza separaba bien, pero se veía plana junto a la 
   - **Cobre:** corrige un dato ("Me cobraron más").
   - **Acero azul:** cambia por otra opción ("Con otra cuenta").
   - **Rojo:** elimina.
-  - Se pide con `data-metal`; los colores son `--fk-metal-*`, iguales en claro y en oscuro.
+  - Se pide con `data-metal`; los colores son `--fk-metal-*`. La plata cambia con el tema: clara sobre la ventana verde y oscura, con letra blanca, sobre la blanca, donde la clara se perdía. En todos, el brillo se queda arriba y la letra se lee a 4,5 a 1 o más.
 - **D3. Dos botones al pie de una ventana encajan** (`.ano-dias` en el pie): el que resuelve, a la derecha, o abajo si no caben lado a lado.
 - **D4. "Este pago usa tu fondo" usa las mismas piezas** (`.cifras-piezas`): lo que sale en dorado y lo que queda en verde, con una barra de esos dos colores.
 - **D5. Sobre una ventana verde, los textos de color van más claros** (`--fk-ventana-cuidado`, `-peligro`, `-debes`, `-te-deben`). Con el ADR 344 habían quedado por debajo de 4,5 a 1. "Siguiente" vuelve a verse apagado mientras falta escribir.

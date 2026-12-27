@@ -459,12 +459,12 @@
   --fk-globo-1: #ffffff;
   --fk-globo-2: #eef2ee;
   --fk-globo-tinta: #16302a;
-  /* Cada metal dice qué hace el botón (ADR 350), igual en los dos temas: oro, confirma;
+  /* Cada metal dice qué hace el botón (ADR 350): oro, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
   --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
   --fk-metal-plata-tinta: #1c2a26;
-  --fk-metal-cobre: radial-gradient(60% 90% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #cf7a4b, #ac562a 50%, #7f3a18);
-  --fk-metal-acero: radial-gradient(60% 90% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #4d86b3, #2d6490 50%, #1a4363);
+  --fk-metal-cobre: radial-gradient(60% 55% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #c56e40, #9e4c23 50%, #743414);
+  --fk-metal-acero: radial-gradient(60% 55% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #4d86b3, #2d6490 50%, #1a4363);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
   --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */

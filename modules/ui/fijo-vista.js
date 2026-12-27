@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { SALDO_MASCARA } from '../infra/render.js';
-import { esc, f, htmlEnLineas } from '../infra/utils.js';
+import { esc, f } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
 import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';

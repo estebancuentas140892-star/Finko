@@ -95,8 +95,8 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; el resto, al tocar.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte.
-- **Todo en una sola pantalla**, en secciones y formularios. Deslizar es el último recurso (una lista larga). Se reparte, **sin apretar ni achicar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
-- **Sin huecos.** **Un título o texto corto va centrado en su cuadro.** Las listas, a la izquierda.
+- **Todo en una sola pantalla**, en secciones y formularios. Deslizar es el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
+- **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**.
 - **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).

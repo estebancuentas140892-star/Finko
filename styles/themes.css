@@ -5,6 +5,10 @@
    ============================================================ */
 
 body.light-theme {
+  /* La plata clara se pierde sobre una ventana blanca: aquí es más oscura (ADR 350). */
+  --fk-metal-plata: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(165deg, #7a8a8c, #4f6062 50%, #334042);
+  --fk-metal-plata-tinta: #ffffff;
+
   /* ── MARCA (sobre fondos claros el acento decorativo se oscurece
         para ganar presencia y contraste sobre blanco) ────────── */
   /* ADR 127 D1: en claro la acción es el bosque del isotipo. */
