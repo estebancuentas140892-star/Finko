@@ -695,14 +695,16 @@ body:not(.light-theme) .cov__fill {
 }
 /* Piensa entre dos montones, que descansan en el borde. */
 .tino-asomado[data-pose="piensa"] { width: 220px; translate: 0 4%; }
-.modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
-  position: relative;
-  overflow: visible;
-  max-height: calc(100dvh - 12rem);
+@media (min-height: 521px) {
+  .modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
+    position: relative;
+    overflow: visible;
+    max-height: calc(100dvh - 12rem);
+  }
+  .mini-hoja__panel:has(> .tino-asomado) { max-height: calc(100% - 11rem); }
 }
-.mini-hoja__panel:has(> .tino-asomado) { max-height: calc(100% - 11rem); }
 /* La ventana del computador va centrada: baja para dejarle su lugar. */
-@media (min-width: 481px) {
+@media (min-width: 481px) and (min-height: 521px) {
   .modal-overlay:not(.leccion-overlay) > .modal:not(.modal--sheet):has(> .tino-asomado) { margin-top: 10rem; }
 }
 @media (max-height: 520px) {
