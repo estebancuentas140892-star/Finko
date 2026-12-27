@@ -2573,6 +2573,9 @@
   padding: var(--fk-space-8) var(--fk-space-4);
 }
 .ana-esencial--vacio .ana-esencial__intro { max-width: 36ch; }
+@media (min-width: 1024px) {
+  .ana-esencial__cuadro { display: contents; }
+}
 .ana-esencial__acciones {
   display: flex;
   flex-wrap: wrap;

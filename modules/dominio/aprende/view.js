@@ -304,7 +304,7 @@ function _feedback(correcto, texto, boton, nota = '', tituloPropio = '') {
     return `
     <div class="leccion-fb ${clase} leccion-fb--nino" role="status">
       <div class="leccion-fb__fila">
-        ${htmlTino(correcto ? 'celebra' : 'anima', { tamano: 88, encuadre: 'rostro' })}
+        ${htmlTino(correcto ? 'celebra' : 'anima', { tamano: 80 })}
         <div class="leccion-fb__cuerpo">
           <p class="leccion-fb__titulo" id="leccion-fb-titulo" tabindex="-1">${titulo}</p>
           ${texto ? `<p class="leccion-fb__texto">${texto}</p>` : ''}
@@ -334,7 +334,7 @@ function _pasoConcepto(paso, ctx) {
       cuerpo: `
         <p class="leccion__eyebrow leccion__eyebrow--dom">${esc(ctx.eyebrow)}</p>
         <div class="leccion-nino__idea">
-          ${htmlTino(poseTinoDeUnidad(ctx.unidad?.id), { tamano: 112, encuadre: 'medio' })}
+          ${htmlTino(poseTinoDeUnidad(ctx.unidad?.id), { tamano: 112 })}
           <h2 class="leccion-nino__globo" id="leccion-titulo" tabindex="-1">${_texto(paso.titulo, ctx)}</h2>
         </div>
         ${paso.texto ? `<p class="leccion__texto">${_texto(paso.texto, ctx)}</p>` : ''}`,
@@ -721,14 +721,14 @@ function _cierreNino(ctx) {
   const cabeza = ctx.celebrarUnidad
     ? `
       <div class="leccion-nino__celebra" role="img" aria-label="Celebramos tu nueva insignia de la unidad ${u.numero}">
-        ${htmlTino('celebra-grande', { tamano: 128, encuadre: 'medio' })}
+        ${htmlTino('celebra-grande', { tamano: 128 })}
         <div class="destellos leccion-nino__insignia">${htmlDestellos()}<svg class="leccion-insignia--nino" viewBox="0 0 120 120" aria-hidden="true"><use href="#il-insignia"/></svg><span class="leccion-nino__insignia-icono">${iconoCategoria(u.icono ?? 'i-star')}</span></div>
       </div>
       <p class="leccion-nino__nueva">¡Nueva insignia!</p>
       <h2 class="k-h1 leccion-nino__titulo" id="leccion-titulo" tabindex="-1">Terminaste la unidad ${u.numero}</h2>
       <p class="k-body leccion-nino__linea">${esc(u.aprendiste ?? u.nombre)}</p>`
     : `
-      <div class="leccion-nino__celebra">${htmlTino('celebra', { tamano: 112, encuadre: 'medio' })}</div>
+      <div class="leccion-nino__celebra">${htmlTino('celebra', { tamano: 112 })}</div>
       <h2 class="k-h1 leccion-nino__titulo" id="leccion-titulo" tabindex="-1">¡Lección lista!</h2>
       ${ctx.avance ? `<p class="k-body leccion-nino__linea">Llevas ${ctx.avance.hechas} de ${ctx.avance.total} en esta unidad.</p>` : ''}`;
   let usalo = '';

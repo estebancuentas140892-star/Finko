@@ -175,7 +175,7 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     location.hash = '#apartados';
   });
 
-  it('la primera vez: Tino de 104, el título, la línea, la acción y "Ver para qué sirve"; queda anotada', () => {
+  it('la primera vez: Tino detrás de la tarjeta (ADR 328), el título, la línea, la acción y "Ver para qué sirve"; queda anotada', () => {
     const st = { config: {} };
     const v = _dom(htmlVacioCorto({ ...BASE, state: st })).firstElementChild;
     expect(v.dataset.visita).toBe('primera');
@@ -186,19 +186,22 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.querySelector('.vacio-corto__primaria').dataset.action).toBe('nuevo-apartado');
     expect(v.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera reserva');
     expect(v.querySelector('.ver-para-que').dataset.lugar).toBe('apartados');
-    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:120px');
+    expect(v.querySelector('.tino-detras').nextElementSibling.className).toBe('vacio-corto__tarjeta');
     // ORI.2: la pose del lugar, el dibujo de Esteban.
     expect(v.querySelector('.tino-sol').dataset.pose).toBe('frasco');
     expect(st.config.seccionesVistas).toEqual(['apartados']);
   });
 
-  it('al volver: el mismo título, sin la línea ni "Ver para qué sirve", Tino de 56', () => {
+  it('al volver: el mismo título, sin la línea ni "Ver para qué sirve", Tino igual', () => {
     const v = _dom(htmlVacioCorto({ ...BASE, state: { config: { seccionesVistas: ['apartados'] } } })).firstElementChild;
     expect(v.dataset.visita).toBe('vuelta');
     expect(v.querySelector('.vacio-corto__titulo').textContent).toBe(BASE.titulo);
     expect(v.querySelector('.vacio-corto__linea')).toBeNull();
     expect(v.querySelector('.ver-para-que')).toBeNull();
-    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:64px');
+    expect(v.querySelector('.tino-detras').nextElementSibling.className).toBe('vacio-corto__tarjeta');
+    const suelto = _dom(htmlVacioCorto({ ...BASE, suelto: true, state: { config: {} } })).firstElementChild;
+    expect(suelto.querySelector('.tino-detras')).toBeNull();
+    expect(suelto.querySelector('.vacio-corto__cab .tino-sol')).not.toBeNull();
   });
 
   it('la línea fija se queda al volver; un href navega; el secundario viste su lugar; los puentes van al pie', () => {

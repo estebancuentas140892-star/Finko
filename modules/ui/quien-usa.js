@@ -79,7 +79,7 @@ export function htmlQuienUsa() {
   return `
     <div class="quien-usa">
       <div class="knino-fila knino-tino quien-usa__saludo">
-        ${htmlTino('saluda', { tamano: 80, encuadre: 'medio' })}
+        ${htmlTino('saluda', { tamano: 80 })}
         <h2 class="bubble quien-usa__titulo" id="quien-usa-titulo" tabindex="-1">¡Hola! ¿Quién va a usar Finko?</h2>
       </div>
       <div class="quien-usa__perfiles">${filas}

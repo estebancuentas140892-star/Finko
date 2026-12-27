@@ -583,7 +583,7 @@ async function _ofrecerSalario(cuenta) {
   const ok = await confirmar({
     titulo:         '¿Anotamos tu salario?',
     mensaje:        'Si anotas cuánto te pagan y cada cuánto, Finko te avisa cuándo llega y te ayuda a repartirlo.',
-    tarjeta:        `${htmlTinoSol('celebra', { tamano: 88, encuadre: 'rostro' })}
+    tarjeta:        `${htmlTinoSol('celebra', { tamano: 56 })}
           <span class="confirm__tarjeta-info">
             <span class="confirm__tarjeta-nombre">Guardaste ${_esc(nombreCortoCuenta(cuenta))}</span>
             <span class="confirm__tarjeta-sub">Aquí te pagan el salario</span>

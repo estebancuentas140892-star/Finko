@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la barra de metal. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino detrás del cuadro. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino detrás del cuadro - 2026-12-27**
+Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1112.
+
 **La barra de metal y los cuadros - 2026-12-27**
 Gastos y Ahorro, y Día a día por dentro ([ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)). SW v1111.
 
@@ -40,9 +43,6 @@ El mismo dibujo, con relieve ([ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pel
 
 **Cinco dibujos nuevos - 2026-12-27**
 Mercado, Restaurantes, Cuidado personal, Salud y Tecnología ([plan](relevo/iconos-propios.md)). SW v1107.
-
-**Registrar y la primera vez - 2026-12-27**
-Hablar y el documento iguales, abajo ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). SW v1108.
 
 ---
 

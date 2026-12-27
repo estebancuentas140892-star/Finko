@@ -1,6 +1,6 @@
 # Ficha de contexto: Identidad visual v3 y Tino en el adulto
 
-> Revisado: 2026-12-27 (TIN.2).
+> Revisado: 2026-12-27 (TIN.3).
 
 > El lenguaje visual de la app (paleta del isotipo, tipografía, forma, profundidad, banda de marca, tarjetas de identidad, barra de abajo) y Tino en la app del adulto (vacíos, bienvenida, explicación, celebraciones). Nace partida de [`sistema-visual.md`](sistema-visual.md), que estaba en su techo de 40 KB: allá sigue el color por sección, las tejas de marca y la navegación. Reglas de uso en [`README.md`](README.md).
 >
@@ -84,6 +84,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 TIN.3 (ADR 328): Tino asomado detrás del cuadro en los vacíos del teléfono (`.tino-detras`).
 - 2026-12-27 TIN.2 (ADR 325): Tino con luz, volumen y pelaje; el niño usa las mismas imágenes.
 - 2026-12-16 TIN.1 ([ADR 220](../DECISIONS/220-tino-sin-fondo.md)): Tino sin su sol crema en toda la app, a lo ancho de su caja; se van `.tino-sol--libre` y `encajeTinoSol`.
 - 2026-11-05 ADR 127 D6 y D9: Tino en vacíos, bienvenida, distribución y celebraciones.

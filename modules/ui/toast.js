@@ -87,7 +87,7 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace, cede }) {
   toast.setAttribute('role', 'status');
   toast.setAttribute('aria-live', 'polite');
   const figura = tino
-    ? htmlTinoSol(tino, { tamano: 88, encuadre: 'rostro', clase: 'fk-toast__tino' })
+    ? htmlTinoSol(tino, { tamano: 64, clase: 'fk-toast__tino' })
     : `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
   const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_sinPuntoSiEsUnDato).map(_esc));
   toast.innerHTML = `

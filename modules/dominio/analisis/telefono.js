@@ -1044,7 +1044,7 @@ function _htmlSinGastos(p, hoyISO) {
   }
   return `
     <section class="ana-tarjeta ana-vacio ana-vacio--periodo">
-      ${htmlTinoSol('pensando', { tamano: 72, encuadre: 'rostro', clase: 'ana-vacio__tino' })}
+      ${htmlTinoSol('pensando', { tamano: 56, clase: 'ana-vacio__tino' })}
       <h2 class="ana-vacio__titulo">${titulo}</h2>
       <p class="ana-vacio__texto">${texto}</p>
       ${boton}
@@ -1058,10 +1058,12 @@ function _htmlSinGastos(p, hoyISO) {
 function _htmlNuncaGastos(hoyISO, conSituacion = true) {
   return `
     <section class="ana-vacio ana-vacio--nunca">
-      ${htmlTinoSol('grafica', { tamano: 152, encuadre: 'medio', clase: 'ana-vacio__tino' })}
+      ${htmlTinoSol('grafica', { clase: 'ana-vacio__tino tino-detras' })}
+      <div class="ana-vacio__cuadro">
       <h2 class="ana-vacio__titulo">Aquí vas a entender en qué se va tu dinero</h2>
       <p class="ana-vacio__texto">Se arma solo con tus gastos. Registra el primero y vuelve en unos días.</p>
       <button type="button" class="btn btn-primary ana-vacio__boton" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Registrar un gasto</button>
+      </div>
       ${conSituacion ? '<button type="button" class="ana-salida" data-action="analisis-lente" data-lente="situacion">Mientras tanto, mira tu situación de hoy<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>' : ''}
     </section>`;
 }
@@ -1246,7 +1248,7 @@ function _htmlEncontro(p, hoyISO, m) {
   return `
     <section class="ana-tarjeta ana-encontro" aria-labelledby="ana-encontro-titulo">
       <div class="ana-encontro__cabeza">
-        ${htmlTinoSol('con-lupa', { tamano: 80, encuadre: 'rostro', clase: 'ana-encontro__tino' })}
+        ${htmlTinoSol('con-lupa', { tamano: 64, clase: 'ana-encontro__tino' })}
         <div><h2 class="ana-encontro__titulo" id="ana-encontro-titulo">Lo que Finko encontró</h2><p class="ana-encontro__sub">En tus gastos ${donde}</p></div>
       </div>
       <ul class="ana-encontro__lista" role="list">${hallazgos.map(h => {

@@ -58,7 +58,7 @@ export function htmlCompartirFinko() {
     <section class="config-section" aria-labelledby="config-compartir-title">
       <h2 class="config-section__title" id="config-compartir-title">Comparte Finko</h2>
       <div class="compartir-finko__tino">
-        ${htmlTinoSol('compartir', { tamano: 112 })}
+        ${htmlTinoSol('compartir', { tamano: 88 })}
         <p class="compartir-finko__txt">¿Conoces a alguien a quien le sirva? Mándale el enlace. Solo se comparte la app: nada de tus datos.</p>
       </div>
       <button type="button" class="btn btn-primary compartir-finko__principal" data-action="compartir-finko">

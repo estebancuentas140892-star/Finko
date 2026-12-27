@@ -167,7 +167,7 @@ export function htmlEntradaPlanSalida({ sugerencia = false } = {}) {
     const enlace = n === 0 ? 'Ver tu plan' : n === 1 ? 'Mira cómo frenarla' : 'Mira cómo frenarlas';
     return `
     <button type="button" class="plan-salida plan-salida--sugerencia plan-salida--revision" data-action="compromisos-ver-plan" aria-haspopup="dialog">
-      ${htmlTinoSol('pensando', { tamano: 64, encuadre: 'rostro', clase: 'plan-salida__tino-sug' })}
+      ${htmlTinoSol('pensando', { tamano: 56, clase: 'plan-salida__tino-sug' })}
       <span class="plan-salida__textos">
         <span class="plan-salida__titulo">Finko revisó tus deudas</span>
         <span class="plan-salida__titular fk-balance">${_esc(titular)}</span>${nombres}
@@ -199,7 +199,7 @@ export function htmlDeudaPrimero() {
   }[r.tipo];
   return `
     <div class="sugerencia deuda-primero" role="note" aria-labelledby="deuda-primero-t">
-      ${htmlTinoSol('pensando', { tamano: 64, encuadre: 'rostro', clase: 'sugerencia__tino' })}
+      ${htmlTinoSol('pensando', { tamano: 58, clase: 'sugerencia__tino' })}
       <div class="sugerencia__textos">
         <p class="sugerencia__titulo" id="deuda-primero-t">${_esc(titulo)}</p>
         <p class="sugerencia__texto">${_esc(texto)}</p>
@@ -230,7 +230,7 @@ function _htmlEntradaClasica(pagables) {
     : `Compara Avalancha y Bola de nieve con tus ${n} deudas. Es una simulación: nada cambia hasta que confirmes.`;
   return `
     <button type="button" class="plan-salida" data-action="compromisos-ver-plan" aria-haspopup="dialog">
-      ${htmlTinoSol('pensando', { tamano: 60, encuadre: 'rostro', clase: 'plan-salida__tino' })}
+      ${htmlTinoSol('pensando', { tamano: 52, clase: 'plan-salida__tino' })}
       <span class="plan-salida__textos">
         <span class="plan-salida__titulo">¿Cómo salir más rápido?</span>
         <span class="plan-salida__texto">${texto}</span>
@@ -280,7 +280,7 @@ export function renderEstrategiaPago() {
       <p class="grupo-eyebrow">Estrategia de pago</p>
       <article class="estrategia-card">
         <header class="estrategia-card__header">
-          ${htmlTinoSol('pensando', { tamano: 60, encuadre: 'rostro', clase: 'estrategia-card__tino' })}
+          ${htmlTinoSol('pensando', { tamano: 52, clase: 'estrategia-card__tino' })}
           <div class="estrategia-card__header-texto">
             <h2 class="estrategia-card__title">¿Cómo salir más rápido?</h2>
           </div>
@@ -303,7 +303,7 @@ export function renderEstrategiaPago() {
       <p class="grupo-eyebrow">Estrategia de pago</p>
       <article class="estrategia-card">
         <header class="estrategia-card__header">
-          ${htmlTinoSol('pensando', { tamano: 60, encuadre: 'rostro', clase: 'estrategia-card__tino' })}
+          ${htmlTinoSol('pensando', { tamano: 52, clase: 'estrategia-card__tino' })}
           <div class="estrategia-card__header-texto">
             <h2 class="estrategia-card__title">¿Cómo salir más rápido?</h2>
           </div>
@@ -347,7 +347,7 @@ export function renderEstrategiaPago() {
     <p class="grupo-eyebrow">Estrategia de pago</p>
     <article class="estrategia-card">
       <header class="estrategia-card__header">
-        ${htmlTinoSol('pensando', { tamano: 60, encuadre: 'rostro', clase: 'estrategia-card__tino' })}
+        ${htmlTinoSol('pensando', { tamano: 52, clase: 'estrategia-card__tino' })}
         <div class="estrategia-card__header-texto">
           <h2 class="estrategia-card__title">¿Cómo salir más rápido?</h2>
           <p class="estrategia-card__subtitle">

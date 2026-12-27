@@ -6,7 +6,11 @@
 
 **Tino sale grande, detrás de un cuadro.** El cuadro le tapa las patas, así que no se ve cortado y se le aprecian la cara y lo que tiene en las manos. No va un Tino pequeño al lado de un texto: o tiene su espacio, o no va.
 
+**Lo que hace y lo que lleva en las manos cuentan de qué trata el lugar.** En Movimientos busca con una lupa en una factura; en "¿Dónde tienes tu dinero?" anota en su libreta. Gracioso donde se pueda, para que la gente le coja aprecio; serio donde el tema lo es: deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
+
 ## 2. Los que ya sirven, sin dibujar nada
+
+En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimientos, Fondo, Reservas, Inversión, Metas y Análisis (los dos últimos, mientras llega el suyo).
 
 | Pantalla vacía o momento | Dibujo |
 |---|---|
@@ -22,14 +26,14 @@
 
 | # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
 |---|---|---|---|---|
-| 1 | Asomado, con los brazos sobre el borde. Mira de frente y sonríe | Análisis del mes, "¿Para qué sirve?", ayudas, Novedades | acostado, 1600 x 900 | `explica` |
+| 1 | Asomado, con los brazos sobre el borde. Mira de frente y sonríe | "¿Para qué sirve?", ayudas y Novedades | acostado, 1600 x 900 | `explica` |
 | 2 | Asomado, celebra con los brazos arriba y granos de café en el aire | los logros y "Esto lo hiciste muy bien" | acostado, 1600 x 900 | `celebra` |
 | 3 | Mira lejos con un catalejo | Metas vacía | 4 a 3, 1600 x 1200 | `anima` |
-| 4 | Muestra una gráfica de barras hecha con granos de café | Análisis vacío | cuadrado, 1200 x 1200 | `pensando` |
+| 4 | Muestra una gráfica de barras hecha con granos de café | Análisis: vacío y el resumen del mes | cuadrado, 1200 x 1200 | `pensando` |
 | 5 | Asomado, piensa entre dos montones de café, uno grande y uno pequeño | cuál deuda pagar primero y repartir el ingreso | acostado, 1600 x 900 | `pensando` |
 | 6 | Le toma una foto a un recibo con el celular | el lector de documentos | cuadrado, 1200 x 1200 | `factura` |
 
-**Los graciosos.** La idea es que la gente le coja aprecio: el chiste es de Tino, nunca de la persona ni de sus deudas.
+**Los graciosos**
 
 | # | Qué hace Tino | Dónde sale | Lienzo | Mientras llega |
 |---|---|---|---|---|
@@ -39,6 +43,28 @@
 | 10 | Se estira la oreja con la mano para oír mejor | hablar para registrar | cuadrado, 1200 x 1200 | nada |
 | 11 | Sentado sobre el bolso repleto, tratando de cerrarlo | Límites vacía | 4 a 3, 1600 x 1200 | nada |
 | 12 | Lanza un avioncito hecho con el recibo de la deuda | al terminar de pagar una deuda | acostado, 1600 x 900 | `celebra` |
+
+**Las categorías.** Cuadrados, de la cintura para arriba. Saldrían al abrir la categoría o su reserva; ese espacio todavía no existe y se hace con el primer dibujo.
+
+| # | Categoría | Qué hace Tino | Tono |
+|---|---|---|---|
+| 13 | Cuidado personal | Posa con flequillo recién peinado, con peine y secador | gracioso |
+| 14 | Mercado | Carga una bolsa repleta, con un tomate en la cabeza | gracioso |
+| 15 | Restaurantes | Con servilleta al cuello, frente a una arepa enorme | gracioso |
+| 16 | Café | Abraza una taza más grande que su cara, con los ojos abiertísimos | gracioso |
+| 17 | Antojos | Cachetes inflados y cara de "yo no fui" | gracioso |
+| 18 | Bus, taxi y apps | Agarrado de la baranda en pleno frenazo | gracioso |
+| 19 | Moto | Con un casco que le queda enorme | gracioso |
+| 20 | Carro | Al timón, con gafas de sol | gracioso |
+| 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
+| 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
+| 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
+| 24 | Ropa | Con un saco tres tallas más grande | gracioso |
+| 25 | Hogar | Con plumero, a punto de estornudar | gracioso |
+| 26 | Mascotas | Pasea un caracol con correa | gracioso |
+| 27 | Familia | Abraza una foto de tres guatines | cálido |
+| 28 | Tecnología | Enredado en cables | gracioso |
+| 29 | Regalos y cumpleaños | Con el moño en la cabeza y cinta en los dedos | gracioso |
 
 ## 4. Cómo dibujarlos
 

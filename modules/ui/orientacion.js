@@ -295,7 +295,7 @@ export function htmlHojaParaQue(lugar) {
     </div>` : '';
   return `
     <div class="para-que__cab">
-      ${htmlTinoSol('explica', { tamano: 64, encuadre: 'rostro', clase: 'para-que__tino' })}
+      ${htmlTinoSol('explica', { tamano: 48, clase: 'para-que__tino' })}
       <h2 class="para-que__titulo" id="para-que-titulo">${esc(tituloParaQue(lugar))}</h2>
     </div>
     <p class="para-que__texto">${esc(h.texto)}</p>${bueno}${grupo}
@@ -368,7 +368,8 @@ function _botonVacio({ texto, accion = '', href = '', icono = 'plus', dom = '' }
 }
 
 /**
- * El vacío de un lugar en el teléfono (D1): Tino con su pose al lado del
+ * El vacío de un lugar en el teléfono (D1): Tino asomado detrás de la
+ * tarjeta (ADR 328); en el suelto, que no la tiene, con su pose al lado del
  * título, una línea con un ejemplo y la acción, que hace lo mismo que el +
  * de la barra. La primera visita (D4) trae la línea, Tino grande y "Ver para
  * qué sirve"; al volver queda el título, Tino pequeño y la acción más arriba.
@@ -399,9 +400,11 @@ export function htmlVacioCorto({
   const dom = LUGARES[lugar]?.dom ? ` data-dom="${LUGARES[lugar].dom}"` : '';
   return `
     <section class="vacio-corto${suelto ? ' vacio-corto--suelto' : ''}" data-lugar="${esc(lugar)}"${dom} data-visita="${primera ? 'primera' : 'vuelta'}" aria-labelledby="${id}">
+${suelto ? '' : `
+      ${htmlTinoSol(pose, { clase: 'vacio-corto__tino tino-detras' })}`}
       <div class="vacio-corto__tarjeta">
-        <div class="vacio-corto__cab">
-          ${htmlTinoSol(pose, { tamano: primera ? 120 : 64, encuadre: primera ? 'medio' : 'rostro', clase: 'vacio-corto__tino' })}
+        <div class="vacio-corto__cab">${suelto ? `
+          ${htmlTinoSol(pose, { tamano: primera ? 104 : 56, clase: 'vacio-corto__tino' })}` : ''}
           <div class="vacio-corto__textos">
             <h2 class="vacio-corto__titulo" id="${id}">${esc(titulo)}</h2>${verLinea ? `
             <p class="vacio-corto__linea">${esc(linea)}</p>` : ''}

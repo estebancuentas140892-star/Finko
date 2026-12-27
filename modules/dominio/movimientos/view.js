@@ -524,7 +524,7 @@ function _renderEmptyMovimientos() {
   if (_enTelefono()) return _vacioTelefono();
   return `
     <div class="empty-state mov-vacio">
-      ${htmlTinoSol('con-lupa', { tamano: 144, encuadre: 'medio', clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
       <p class="empty-state__title">Todavía no hay movimientos</p>
       <p class="empty-state__desc">Cada gasto, ingreso, pago o transferencia que registres en Finko aparece aquí, ordenado por fecha. Luego podrás buscarlo por nombre, cuenta, categoría o monto.</p>
       <button type="button" class="btn btn-primary" data-action="registrar-segun-seccion" data-modal="modal-registrar">Registrar un movimiento</button>
@@ -536,11 +536,13 @@ function _vacioTelefono() {
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   return `
     <div class="empty-state mov-vacio mov-vacio--telefono">
-      ${htmlTinoSol('con-lupa', { tamano: 144, encuadre: 'medio', clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { clase: 'empty-state__tino tino-detras' })}
+      <div class="mov-vacio__cuadro">
       <h2 class="empty-state__title">Aquí queda todo lo que registras</h2>
       <p class="empty-state__desc">Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.</p>
       <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-segun-seccion" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
       ${htmlPuente({ lugar: 'tesoreria', pregunta: 'Primero agrega dónde tienes tu dinero:', destino: 'Más › Mis cuentas' })}` : ''}
+      </div>
     </div>`;
 }
 
@@ -556,7 +558,7 @@ function _renderEmptySinResultados() {
   if (n === 0 && texto) {
     return `
     <section class="empty-state mov-sin" aria-labelledby="mov-sin-titulo">
-      ${htmlTinoSol('con-lupa', { tamano: 120, encuadre: 'medio', clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { tamano: 96, clase: 'empty-state__tino' })}
       <h2 class="empty-state__title" id="mov-sin-titulo">No encontramos "${_esc(texto)}"</h2>
       <p class="empty-state__desc">Revisa cómo está escrito o busca por categoría, cuenta o monto.</p>
       <button type="button" class="btn btn-ghost" data-action="movimientos-borrar-texto">Borrar la búsqueda</button>
@@ -572,7 +574,7 @@ function _renderEmptySinResultados() {
   const total = salidas.length;
   return `
     <section class="empty-state mov-sin" aria-labelledby="mov-sin-titulo">
-      ${htmlTinoSol('con-lupa', { tamano: 120, encuadre: 'medio', clase: 'empty-state__tino' })}
+      ${htmlTinoSol('con-lupa', { tamano: 96, clase: 'empty-state__tino' })}
       <h2 class="empty-state__title" id="mov-sin-titulo">Nada coincide con ${total === 1 ? 'este filtro' : `estos ${total} filtros`}</h2>
       <p class="empty-state__desc">${_esc(fraseSinResultados(_f, ctx))}</p>
     </section>

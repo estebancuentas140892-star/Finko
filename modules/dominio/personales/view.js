@@ -423,7 +423,7 @@ function _renderEmptyState() {
           <span class="medeben-vacio__raya"></span>
           <span class="medeben-vacio__raya medeben-vacio__raya--corta"></span>
         </div>
-        ${htmlTinoSol('compartir', { tamano: 104, clase: 'medeben-vacio__tino' })}
+        ${htmlTinoSol('compartir', { tamano: 56, clase: 'medeben-vacio__tino' })}
       </div>
       <h2 class="medeben-vacio__t">Nadie te debe dinero</h2>
       <p class="medeben-vacio__s">Cuando le prestes a alguien, anótalo: verás cuánto te ha devuelto y cuánto falta.</p>

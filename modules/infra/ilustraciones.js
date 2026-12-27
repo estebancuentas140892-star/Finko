@@ -94,12 +94,12 @@ export function htmlDibujo(id, { tamano = 48, etiqueta = null } = {}) {
  * tono de la pose lo pone el panel que lo rodea (094 D3).
  *
  * @param {string} pose
- * @param {{ tamano?: number, encuadre?: 'entero'|'medio'|'rostro' }} [opciones]
+ * @param {{ tamano?: number }} [opciones]
  * @returns {string}
  */
-export function htmlTino(pose, { tamano = 96, encuadre = 'entero' } = {}) {
+export function htmlTino(pose, { tamano = 96 } = {}) {
   const p = POSES_TINO.includes(pose) ? pose : 'saluda';
-  return `<span class="tino" style="width:${tamano}px;height:${tamano}px" aria-hidden="true">${_imgTino(p, 'tino__img', encuadre)}</span>`;
+  return `<span class="tino" style="width:${tamano}px;height:${tamano}px" aria-hidden="true">${_imgTino(p, 'tino__img')}</span>`;
 }
 
 /**
@@ -148,43 +148,10 @@ export const POSE_TINO_INTERINA = Object.freeze({
   grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
 
-/**
- * Los encuadres de Tino (ADR 328): el mismo dibujo, cortado para que se le
- * vea la cara. `rostro` donde sale pequeño (menos de 90 px), `medio` al lado
- * de un texto, y entero en las pantallas grandes. Los saca `scripts/tino.mjs`;
- * acá va el lienzo de cada uno. Una pose sin ese corte sale entera: el
- * calendario, la meta cumplida o el árbol no se pueden cortar sin dañarlos.
- */
-export const TINO_ENCUADRES = Object.freeze({
-  medio: Object.freeze({
-    anima: { ancho: 480, alto: 481 },
-    anota: { ancho: 480, alto: 498 },
-    'celebra-grande': { ancho: 480, alto: 421 },
-    celebra: { ancho: 480, alto: 488 },
-    'con-lupa': { ancho: 480, alto: 508 },
-    explica: { ancho: 480, alto: 498 },
-    factura: { ancho: 480, alto: 435 },
-    pensando: { ancho: 480, alto: 489 },
-    reserva: { ancho: 480, alto: 552 },
-    saluda: { ancho: 480, alto: 496 },
-    separa: { ancho: 480, alto: 317 },
-  }),
-  rostro: Object.freeze({
-    anima: { ancho: 270, alto: 234 },
-    'celebra-grande': { ancho: 270, alto: 174 },
-    celebra: { ancho: 270, alto: 183 },
-    'con-lupa': { ancho: 270, alto: 240 },
-    explica: { ancho: 270, alto: 248 },
-    pensando: { ancho: 270, alto: 267 },
-    saluda: { ancho: 270, alto: 243 },
-  }),
-});
-
 /** La imagen de una pose de `TINO_ORIGINAL`, con su lienzo reservado. */
-function _imgTino(pose, clase, encuadre) {
-  const corte = TINO_ENCUADRES[encuadre]?.[pose];
-  const { ancho, alto } = corte ?? TINO_ORIGINAL[pose];
-  const archivo = (pose === 'tino' ? 'tino' : `tino-${pose}`) + (corte ? `-${encuadre}` : '');
+function _imgTino(pose, clase) {
+  const { ancho, alto } = TINO_ORIGINAL[pose];
+  const archivo = pose === 'tino' ? 'tino' : `tino-${pose}`;
   return `<img class="${clase}" src="assets/tino/${archivo}.webp" alt="" width="${ancho}" height="${alto}" decoding="async" draggable="false">`;
 }
 
@@ -195,15 +162,15 @@ function _imgTino(pose, clase, encuadre) {
  * lo que dice va en el texto de al lado.
  *
  * @param {string} pose - clave de TINO_ORIGINAL; otra cae en `saluda`.
- * @param {{ tamano?: number, clase?: string, encuadre?: 'entero'|'medio'|'rostro' }} [opciones] - ancho en px.
+ * @param {{ tamano?: number, clase?: string }} [opciones] - ancho en px.
  * @returns {string}
  */
-export function htmlTinoSol(pose, { tamano = 112, clase = '', encuadre = 'entero' } = {}) {
+export function htmlTinoSol(pose, { tamano = 112, clase = '' } = {}) {
   const pedida = !Object.hasOwn(TINO_ORIGINAL, pose) && Object.hasOwn(POSE_TINO_INTERINA, pose)
     ? POSE_TINO_INTERINA[pose] : pose;
   const p = Object.hasOwn(TINO_ORIGINAL, pedida) ? pedida : 'saluda';
-  return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}"${TINO_ENCUADRES[encuadre]?.[p] ? ` data-encuadre="${encuadre}"` : ''} aria-hidden="true">`
-    + `${_imgTino(p, 'tino-sol__img', encuadre)}</span>`;
+  return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}" aria-hidden="true">`
+    + `${_imgTino(p, 'tino-sol__img')}</span>`;
 }
 
 /** Altura útil del frasco en su retícula 88x104: del fondo (y 86) a la boca (y 24). */
