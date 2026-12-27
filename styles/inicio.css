@@ -381,14 +381,16 @@
   /* Sin cuentas: el saludo, la pregunta y los lugares. */
   #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 0; }
   #sec-dash .ini-lugares { align-items: stretch; gap: 0; max-width: none; text-align: left; }
-  /* La misma pregunta de la primera vez, de borde a borde. Lo que no es Tino mide
-     unos 572px: el nombre, el globo, el cuadro y la barra de abajo. */
-  .ini-lugares .pu-llegada { --portada-aire: 44px; flex: none; margin: 0 0 var(--portada-aire); padding: 0; overflow: visible; background: none; }
-  .ini-lugares .pu__tino { --tino-tapado: 0px; flex: none; height: clamp(130px, 100dvh - 572px, 300px); min-height: 0; overflow: hidden; }
-  .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px 16px; }
+  /* La misma pregunta de la primera vez, de borde a borde. Queda fija entre el borde de
+     arriba y la barra (aspecto.css, sección 11) y Tino ocupa lo que sobra (ADR 359). */
+  .ini-lugares .pu-llegada { --portada-aire: 44px; margin: 0 0 var(--portada-aire); padding: 0; overflow: visible; background: none; }
+  .ini-lugares .pu__tino { --tino-tapado: 0px; flex: 1 1 84px; min-height: 84px; max-height: 300px; margin-top: auto; overflow: hidden; }
+  @media (max-height: 640px) {
+    .ini-lugares .pu-llegada { margin-top: -28px; }
+  }
+  .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px calc(var(--tras-barra) + 14px); }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */
-  #sec-dash[data-llegada="empezar"].active { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100dvh - 121px); }
   #sec-dash[data-llegada="empezar"] > .bento--dash,
   #sec-dash[data-llegada="empezar"] .primeros-pasos:not([hidden]) { flex: 1 0 auto; }
   .ini-empezar { display: flex; flex: none; flex-direction: column; gap: 12px; padding: 16px 10px 10px; border-radius: var(--fk-redonda); background: var(--fk-ini-semana); color: var(--fk-text-primary); }
