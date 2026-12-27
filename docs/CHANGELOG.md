@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): VOZ.1, empezar y terminar de hablar · 2026-12-27
 
-SW v1123. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
+SW v1124. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md), ficha [anotar](contexto/anotar.md).
 
 - "Hablar" espera a "Empezar a hablar": antes encendía el micrófono al abrir.
 - Una pausa ya no corta la frase, tampoco en el computador. Se apaga sola tras 20 segundos sin oír nada.

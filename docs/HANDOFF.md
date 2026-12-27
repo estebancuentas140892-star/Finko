@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Empezar y terminar de hablar - 2026-12-27**
-La persona enciende el micrófono y una pausa no lo corta ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1123.
+La persona enciende el micrófono y una pausa no lo corta ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1124.
 
 **"Qué bueno verte" en una ventana - 2026-12-27**
 Recibe a quien vuelve tras cinco días ([ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md)). SW v1122.
