@@ -51,6 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
+### Urgente, Pendientes y Consejos, en metal (cuenta de Linay)
+- **Rama:** `claude/urgente-en-metal-1798384433`. ADR 333.
+
 ### Por probar (cuenta de Linay)
 - La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321), y la barra y Día a día (327).
 
