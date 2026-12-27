@@ -421,6 +421,11 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  --fk-portada-luz: rgba(255, 255, 255, 0.32);    /* el metal (ADR 331): la luz de la izquierda */
+  --fk-portada-luz-2: rgba(255, 255, 255, 0.2);   /* la de la derecha */
+  --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
+  --fk-portada-hondo-2: rgba(0, 0, 0, 0.18);
+  --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 110px);  /* y la sombra de abajo */
   /* Las piezas de metal (ADR 327), iguales en claro y en oscuro: la barra de
      secciones oscurece su portada, y la abierta es dorada. */
   --fk-metal-pieza: radial-gradient(50% 90% at 100% 0, rgba(255, 255, 255, 0.18), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 45%), linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32));

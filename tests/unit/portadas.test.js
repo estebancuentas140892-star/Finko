@@ -39,6 +39,19 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t
     }
   });
 
+  // ADR 331: la luz de la izquierda cae sobre el nombre (letra grande y gruesa,
+  // a 44 px). En Inicio es más corta: su rótulo, a 76 px, va en dorado y letra menuda.
+  it.each(PARTES)('%s: el nombre se lee con la luz encima', (parte) => {
+    const [, , , a] = t['portada-luz'].match(/[\d.]+/g).map(Number);
+    const blanco = [255, 255, 255];
+    expect(contraste(blanco, sobre(blanco, a * (1 - (33 + 11) / 171), rgb(t[`portada-${parte}-1`])))).toBeGreaterThanOrEqual(3);
+  });
+  it('Inicio: "En total tienes" se lee con la luz encima', () => {
+    const [, , , a] = t['portada-luz'].match(/[\d.]+/g).map(Number);
+    const con = (c) => sobre([255, 255, 255], a * (1 - (76 + 8) / 117), c);
+    expect(contraste(con(rgb(t['barra-aqui'])), con(rgb(t['barra-1'])))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('Registrar: el título se lee en todo el degradado', () => {
     for (const n of [1, 2]) expect(contraste(rgb(t['portada-registrar-tinta']), rgb(resuelto(t, `portada-registrar-${n}`)))).toBeGreaterThanOrEqual(4.5);
   });
