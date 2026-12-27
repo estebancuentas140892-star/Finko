@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.13, la pantalla del nombre en piezas que encajan · 2026-12-27
+
+SW v1138. [ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md).
+
+- El reparto vive en `.pu--nombre`, con `--pu-curva` y `--pu-punta`; "¿Dónde tienes tu dinero?" no cambia.
+- Colores: `--fk-pieza-nombre`, `--fk-pieza-escribir`, `--fk-pieza-suave`, `--fk-aceptar-*` y `--fk-aceptado*`.
+
 ### style(aspecto): ASP.16, piezas de color y botones que se aprietan · 2026-12-27
 
 SW v1137. [ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).

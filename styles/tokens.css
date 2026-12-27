@@ -451,13 +451,14 @@
   /* El saludo de Tino, sin cuadro (ADR 348). */
   --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
   --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
-  /* Aceptar los términos (ADR 348 D5): la pieza, y ya aceptada. */
-  --fk-aceptar: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07));
-  --fk-aceptar-borde: rgba(255, 255, 255, 0.28);
-  --fk-aceptar-hueco: rgba(0, 0, 0, 0.18);
-  --fk-aceptar-sello: #e9bd48;
-  --fk-aceptado: radial-gradient(30% 130% at 0 0, rgba(255, 255, 255, 0.3), transparent), linear-gradient(160deg, #1d7f52, #0b5b38);
-  --fk-aceptado-borde: #7fdcae;
+  /* La pantalla del nombre (ADR 351): dónde se escribe, aceptar y las salidas. */
+  --fk-pieza-nombre: var(--fk-aviso-pieza);
+  --fk-pieza-escribir: var(--fk-aviso-pieza);
+  --fk-pieza-suave: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+  --fk-aceptar-hueco: rgba(0, 0, 0, 0.16);
+  --fk-aceptar-borde: #8fd0b5;
+  --fk-aceptar-falta: #e9bd48;
+  --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
   --fk-aceptado-tinta: #ffffff;
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
