@@ -1,6 +1,6 @@
 # Ficha de contexto: Identidad visual v3 y Tino en el adulto
 
-> Revisado: 2026-12-05 (ORI.2a).
+> Revisado: 2026-12-27 (TIN.2).
 
 > El lenguaje visual de la app (paleta del isotipo, tipografía, forma, profundidad, banda de marca, tarjetas de identidad, barra de abajo) y Tino en la app del adulto (vacíos, bienvenida, explicación, celebraciones). Nace partida de [`sistema-visual.md`](sistema-visual.md), que estaba en su techo de 40 KB: allá sigue el color por sección, las tejas de marca y la navegación. Reglas de uso en [`README.md`](README.md).
 >
@@ -46,15 +46,16 @@
 
 ## Tino en la app del adulto
 
-- **Objetivo**          : que Tino acompañe donde suma (vacíos, bienvenida, explicación, celebración) con su dibujo original, nunca redibujado.
+- **Objetivo**          : que Tino acompañe donde suma (vacíos, bienvenida, explicación, celebración) con su dibujo original, nunca redibujado: la app le suma luz, volumen y pelo ([ADR 325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
 - **Estado actual**     : estable. ORI.2a trajo seis poses de lugar; faltan cinco (ORI.2b).
-- **Verificado contra** : TIN.1 (2026-12-16): `.tino-sol` en `styles/identidad.css` y `htmlTinoSol` (`infra/ilustraciones.js`). Antes: ORI.2a (2026-12-05), capturas de los seis vacíos a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %.
+- **Verificado contra** : TIN.2 (2026-12-27, SW v1109). Antes: TIN.1 (2026-12-16): `.tino-sol` en `styles/identidad.css` y `htmlTinoSol` (`infra/ilustraciones.js`). Antes: ORI.2a (2026-12-05), capturas de los seis vacíos a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %.
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
 | Los veinte dibujos originales (más la hamaca) | `assets/tino/` | `tino-<pose>.svg` | - |
+| La imagen que muestra la app, sacada de cada SVG (ADR 325) | `scripts/tino.mjs`, `scripts/tino-luz.py` | `tino-<pose>.webp` | - |
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
@@ -83,6 +84,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 TIN.2 (ADR 325): Tino con luz, volumen y pelaje; el niño usa las mismas imágenes.
 - 2026-12-16 TIN.1 ([ADR 220](../DECISIONS/220-tino-sin-fondo.md)): Tino sin su sol crema en toda la app, a lo ancho de su caja; se van `.tino-sol--libre` y `encajeTinoSol`.
 - 2026-11-05 ADR 127 D6 y D9: Tino en vacíos, bienvenida, distribución y celebraciones.
 - 2026-11-05 ADR 129: las ocho poses de la ronda 2, cada una en su vacío o aviso; los dibujos anchos caben en el sol con `encajeTinoSol()`.
@@ -91,4 +93,4 @@
 
 **Cambios pendientes**
 
-- Ninguno técnico. Una pose nueva entra como archivo en `assets/tino/`, una entrada en `TINO_ORIGINAL` (el test compara su `viewBox`) y su línea en el Service Worker. La ronda 2 del niño (APR.5b) es aparte: va por el conversor del sprite.
+- Ninguno técnico. Una pose nueva entra como archivo en `assets/tino/`, una entrada en `TINO_ORIGINAL` (el test compara su `viewBox`) y la línea de su `.webp` en el Service Worker, después de `node scripts/tino.mjs <pose>`.

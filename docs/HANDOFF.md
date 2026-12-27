@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: los dibujos nuevos de cinco categorías. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino con pelaje. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9098/9098 (2026-12-27, SW v1109) |
-| Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1107). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9099/9099 (2026-12-27, SW v1110) |
+| Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1109). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La factura se va llenando - 2026-12-27**
-Cada dato entra como un renglón; lo que falta, abajo ([ADR 326](DECISIONS/326-la-factura-se-va-llenando.md)). SW v1109.
+Cada dato entra como un renglón; lo que falta, abajo ([ADR 326](DECISIONS/326-la-factura-se-va-llenando.md)). SW v1110.
+
+**Tino con luz, volumen y pelaje - 2026-12-27**
+El mismo dibujo, con relieve ([ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)). SW v1109.
 
 **Cinco dibujos nuevos - 2026-12-27**
 Mercado, Restaurantes, Cuidado personal, Salud y Tecnología ([plan](relevo/iconos-propios.md)). SW v1107.
@@ -40,9 +43,6 @@ Hablar y el documento iguales, abajo ([ADR 324](DECISIONS/324-registrar-y-la-pri
 
 **Íconos y logos vivos - 2026-12-27**
 El metal con líneas negras ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)) y los logos ([323](DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md)). SW v1100.
-
-**El dibujo de Mascotas - 2026-12-26**
-Faltan Antojos, Familia y Otros ([plan](relevo/iconos-propios.md)). SW v1097.
 
 ---
 

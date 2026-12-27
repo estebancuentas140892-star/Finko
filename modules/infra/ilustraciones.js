@@ -90,8 +90,8 @@ export function htmlDibujo(id, { tamano = 48, etiqueta = null } = {}) {
 
 /**
  * Tino en una de sus poses. Decorativo: lo que dice va en el texto de al
- * lado. Trae sus colores por rol (`--fk-tino-*`, 095 D2); el tono de la
- * pose lo pone el panel que lo rodea (094 D3).
+ * lado. La misma imagen del adulto (ADR 325 D4), centrada en un cuadro; el
+ * tono de la pose lo pone el panel que lo rodea (094 D3).
  *
  * @param {string} pose
  * @param {{ tamano?: number }} [opciones]
@@ -99,13 +99,14 @@ export function htmlDibujo(id, { tamano = 48, etiqueta = null } = {}) {
  */
 export function htmlTino(pose, { tamano = 96 } = {}) {
   const p = POSES_TINO.includes(pose) ? pose : 'saluda';
-  return `<span class="tino" style="width:${tamano}px;height:${tamano}px" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#il-tino-${p}"/></svg></span>`;
+  return `<span class="tino" style="width:${tamano}px;height:${tamano}px" aria-hidden="true">${_imgTino(p, 'tino__img')}</span>`;
 }
 
 /**
  * Las poses del dibujo original de Tino (ADR 127 D6), una por archivo en
- * `assets/tino/`: los SVG que entregó Esteban, sin cambiar un trazo (solo se
- * quitó el envoltorio de metadatos de Illustrator). `tino` es la pose base.
+ * `assets/tino/`. El SVG es el que entregó Esteban, sin cambiar un trazo; la
+ * app muestra el WebP que `scripts/tino.mjs` saca de él, con luz, volumen y
+ * pelo (ADR 325). `tino` es la pose base.
  * Cada una con su lienzo, para reservar el alto sin saltos al cargar.
  */
 export const TINO_ORIGINAL = Object.freeze({
@@ -137,8 +138,8 @@ export const TINO_ORIGINAL = Object.freeze({
 /**
  * Las poses que el tablero de Gastos pide y Esteban todavía no entrega
  * (ADR 182 D9), con la pose existente que sostiene el momento mientras
- * llegan. Al llegar el SVG: sumarlo a `TINO_ORIGINAL` y a `assets/tino/` (y
- * al SW) y borrar su línea de acá.
+ * llegan. Al llegar el SVG: sumarlo a `TINO_ORIGINAL` y a `assets/tino/`,
+ * correr `node scripts/tino.mjs <pose>` y poner el WebP en el SW, y borrar su línea de acá.
  */
 export const POSE_TINO_INTERINA = Object.freeze({
   sorpresa:          'pensando',   // la alerta de un límite o un pago
@@ -146,6 +147,13 @@ export const POSE_TINO_INTERINA = Object.freeze({
   catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
   grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
+
+/** La imagen de una pose de `TINO_ORIGINAL`, con su lienzo reservado. */
+function _imgTino(pose, clase) {
+  const { ancho, alto } = TINO_ORIGINAL[pose];
+  const archivo = pose === 'tino' ? 'tino' : `tino-${pose}`;
+  return `<img class="${clase}" src="assets/tino/${archivo}.webp" alt="" width="${ancho}" height="${alto}" decoding="async" draggable="false">`;
+}
 
 /**
  * Tino del adulto (ADR 127 D6, ADR 220 D1): el dibujo original, sin fondo, a
@@ -161,10 +169,8 @@ export function htmlTinoSol(pose, { tamano = 112, clase = '' } = {}) {
   const pedida = !Object.hasOwn(TINO_ORIGINAL, pose) && Object.hasOwn(POSE_TINO_INTERINA, pose)
     ? POSE_TINO_INTERINA[pose] : pose;
   const p = Object.hasOwn(TINO_ORIGINAL, pedida) ? pedida : 'saluda';
-  const { ancho, alto } = TINO_ORIGINAL[p];
-  const archivo = p === 'tino' ? 'tino' : `tino-${p}`;
   return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}" aria-hidden="true">`
-    + `<img class="tino-sol__img" src="assets/tino/${archivo}.svg" alt="" width="${ancho}" height="${alto}" decoding="async" draggable="false"></span>`;
+    + `${_imgTino(p, 'tino-sol__img')}</span>`;
 }
 
 /** Altura útil del frasco en su retícula 88x104: del fondo (y 86) a la boca (y 24). */

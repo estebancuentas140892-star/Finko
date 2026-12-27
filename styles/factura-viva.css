@@ -81,9 +81,9 @@
   .anotar:has(.fac-faltan [data-necesario]) .fac__barras { display: none; }
 
   /* ── LO QUE FALTA ─────────────────────────────────────────── */
-  .fac-faltan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .fac-faltan { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; text-align: center; }
   .fac-faltan > p { flex: 1 0 100%; margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
-  .fac-faltan > button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; max-width: 100%; padding: 6px 14px 6px 12px; border: 2px dashed var(--fk-text-secondary); border-radius: 20px 8px; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
+  .fac-faltan > button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; max-width: 100%; padding: 6px 14px 6px 12px; border: 2px dashed var(--fk-text-secondary); border-radius: 20px 8px; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .fac-faltan > button[data-necesario] { border-color: transparent; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .fac-faltan .icon { --fk-icon-size: 20px; flex: none; }
   /* Con el teclado puesto, lo que importa es lo que se escribe. */

@@ -14,11 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(registrar): MANO.7, la factura se va llenando · 2026-12-27
 
-SW v1109. [ADR 326](DECISIONS/326-la-factura-se-va-llenando.md), fichas [mano](contexto/mano.md) y [anotar](contexto/anotar.md).
+SW v1110. [ADR 326](DECISIONS/326-la-factura-se-va-llenando.md), fichas [mano](contexto/mano.md) y [anotar](contexto/anotar.md).
 
 - Cada dato que se escoge entra como un renglón. Lo que falta espera sobre Guardar y su botón se va al llenarlo.
 - La misma pieza para gasto e ingreso a mano, por voz, por mensaje y por foto. En el + de Inicio, también préstamo, transferencia y retiro.
 - El número, el NIT y los impuestos de una factura leída se ven desde Intermedio; antes, solo en Avanzado y sin el NIT.
+
+### style(tino): TIN.2, Tino con luz, volumen y pelaje · 2026-12-27
+
+SW v1109. [ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md), ficha [identidad](contexto/identidad.md).
+
+- Las 20 poses se ven con relieve y pelo, en toda la app y en el perfil del niño. La forma, la pose y los colores son los del dibujo del usuario.
+- El SVG sigue siendo el original: `scripts/tino.mjs` saca de él la imagen. Un dibujo nuevo pasa por ahí y sale igual a los demás.
+- Las líneas oscuras son las que separan las partes: un dibujo nuevo sin contorno saldría casi plano.
 
 ### style(primer-uso): "¿Dónde tienes tu dinero?" como la pantalla del nombre · 2026-12-27
 

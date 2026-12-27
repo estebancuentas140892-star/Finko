@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" (así se llama en el código; en pantalla, "¿Qué anotamos?" o "¿En qué gastaste?") abre con el + de Inicio, de Día a día y de donde no se anota nada propio ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Verificado contra**: MANO.7 (2026-12-27, SW v1109).
+- **Verificado contra**: MANO.7 (2026-12-27, SW v1110).
 
 **Dónde vive**
 

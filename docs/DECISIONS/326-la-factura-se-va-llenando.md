@@ -1,6 +1,6 @@
 # ADR 326 - La factura se va llenando
 
-**Estado:** Aceptada y en la app (2026-12-27, SW v1109). El usuario la aprobó sobre una muestra hecha con la app.
+**Estado:** Aceptada y en la app (2026-12-27, SW v1110). El usuario la aprobó sobre una muestra hecha con la app.
 **Fecha:** 2026-12-27
 **Relación:** **cambia** el [324](324-registrar-y-la-primera-vez-como-inicio.md) D3 y D5 (los campos y la categoría junto al nombre), el papel del [275](275-una-sola-pantalla-para-anotar.md) y el [258](258-lo-que-sirve-de-la-factura.md) en qué se ve de lo leído. **Conserva** el [298](298-el-mas-solo-registra.md).
 

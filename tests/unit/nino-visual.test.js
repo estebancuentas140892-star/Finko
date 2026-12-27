@@ -85,11 +85,11 @@ describe('catálogo de dibujos y Tino contra el sprite (093 D8, 094, 095)', () =
 
   it('Tino usa su pose a su tamaño, decorativo', () => {
     const html = htmlTino('celebra-grande', { tamano: 128 });
-    expect(html).toContain('href="#il-tino-celebra-grande"');
+    expect(html).toContain('assets/tino/tino-celebra-grande.webp');
     expect(html).toContain('width:128px;height:128px');
     expect(html).toContain('aria-hidden="true"');
     // Una pose que no existe no rompe: saluda.
-    expect(htmlTino('triste')).toContain('href="#il-tino-saluda"');
+    expect(htmlTino('triste')).toContain('assets/tino/tino-saluda.webp');
   });
 
   it('Tino no se ve triste: ninguna pose se llama así ni hay símbolo para eso', () => {
@@ -227,9 +227,20 @@ describe('htmlTinoSol (ADR 127 D6)', () => {
     }
   });
 
+  // ADR 325: la app muestra el WebP que sale de cada SVG.
+  it('cada pose tiene su imagen con luz y pelo, liviana y precacheada; el SVG no viaja', () => {
+    const sw = readFileSync(resolve(ROOT, 'service-worker.js'), 'utf-8');
+    for (const pose of Object.keys(TINO_ORIGINAL)) {
+      const archivo = pose === 'tino' ? 'tino' : `tino-${pose}`;
+      expect(readFileSync(resolve(ROOT, `assets/tino/${archivo}.webp`)).length, pose).toBeLessThan(80 * 1024);
+      expect(sw, pose).toContain(`'./assets/tino/${archivo}.webp'`);
+    }
+    expect(sw).not.toMatch(/assets\/tino\/[\w-]+\.svg/);
+  });
+
   it('pinta el dibujo original como imagen decorativa, con su lienzo reservado', () => {
     const html = htmlTinoSol('explica', { tamano: 80 });
-    expect(html).toContain('src="assets/tino/tino-explica.svg"');
+    expect(html).toContain('src="assets/tino/tino-explica.webp"');
     expect(html).toContain('alt=""');
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('width="651" height="987"');
@@ -237,7 +248,7 @@ describe('htmlTinoSol (ADR 127 D6)', () => {
   });
 
   it('una pose desconocida cae en saluda (nunca triste)', () => {
-    expect(htmlTinoSol('triste')).toContain('tino-saluda.svg');
+    expect(htmlTinoSol('triste')).toContain('tino-saluda.webp');
   });
 
   // ADR 129: el lienzo de cada archivo es el que dice TINO_ORIGINAL.
@@ -291,7 +302,7 @@ describe('la ronda 2 de Tino en el sprite (APR.5b)', () => {
   it('cada pose nueva tiene su símbolo en el sprite y sus colores son roles de Tino', () => {
     for (const p of ['pensando', 'reserva', 'sembrar', 'compartir']) {
       expect(INDEX, p).toContain(`id="il-tino-${p}"`);
-      expect(htmlTino(p)).toContain(`href="#il-tino-${p}"`);
+      expect(htmlTino(p)).toContain(`assets/tino/tino-${p}.webp`);
     }
     for (const rol of ['verde', 'hoja', 'celeste', 'gris']) expect(THEMES).toContain(`--fk-tino-${rol}:`);
   });

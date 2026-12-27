@@ -32,9 +32,9 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 ## 2. Para quién
 
 - Para cualquier edad en Colombia, sobre todo quien no sabe de finanzas y quien entra poco: al volver encuentra algo útil, sin culpa.
-- **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
+- **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel no es más información, es decidir algo más avanzado. Nunca borra ni bloquea.
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Inventadas, con los mismos datos siempre.
-- **Nada abruma y todo guía:** una cosa a la vez, que dice para qué sirve. Lo demás, a un toque y a la vista.
+- **Nada abruma** (regla del usuario): a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
 
 ---
 
@@ -42,7 +42,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 - **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo anotado se refleja donde va.
 - **La persona corrige, no llena.**
-- **Ayuda a decidir, no rellena** (regla del usuario, 2026-12-27). Donde un dato solo informa, Finko pregunta, deja escoger y muestra qué pasa con sus números.
+- **Ayuda a decidir, no rellena** (regla del usuario, 2026-12-27). Finko pregunta, deja escoger y muestra qué pasa con sus números. Lo demás no va.
 - **No inventa.** Si falta un dato, lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
@@ -82,7 +82,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón.
 - **Logos** de empresas y bancos en su metal, nunca planos ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); si falta, las iniciales.
-- **Tino:** máximo uno por pantalla, y haciendo algo del lugar. Sin fondo y según el espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo dibuja.
+- **Tino:** uno por pantalla, haciendo algo del lugar. Sin fondo, según el espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) arriba, franja (2 a 1). Con [pelaje](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md). **Lo dibuja el usuario:** Claude deja el espacio y describe la idea.
 - **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
@@ -90,12 +90,12 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Lo que va en dólares, también en pesos.
+- Pesos así: $1.350.000. Los dólares, también en pesos.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
-- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
-- **El espacio se aprovecha,** sin huecos.
-- **Lo que se toca va abajo,** cerca del pulgar: botones y lo que se escoge. Arriba, lo que se lee. Salvo que tape algo.
+- **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas y lo que se lee de corrido, a la izquierda.
+- **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo. Arriba, lo que se lee.
 - **Los ejemplos cambian:** cada campo tiene varios, propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.
@@ -130,5 +130,5 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 
 1. Mirarlo completo, con sus casos especiales y el "Tócalo".
 2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
-3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
+3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.
