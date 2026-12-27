@@ -170,3 +170,20 @@ test.describe('INI.1 - Inicio en escritorio (ADR 149)', () => {
     expect(Math.round(ancho.celda)).toBe(Math.round(ancho.fila));
   });
 });
+
+test('Urgente, Pendientes y Consejos van sobre el borde de la portada (ADR 333)', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.clock.setFixedTime(HOY);
+  await sembrar(page, completo());
+  await page.goto('/#dash');
+  await expect(ficha(page, 'urgente')).toBeVisible();
+  const medir = () => page.evaluate(() => {
+    const cuadros = [...document.querySelectorAll('#panel-atencion-hoy .cuadro')].map(e => e.getBoundingClientRect());
+    const portada = document.querySelector('.banda-inicio');
+    return { sube: Math.round(portada.getBoundingClientRect().bottom - cuadros[0].top), libre: Math.round(cuadros[0].top - document.querySelector('#saldo-partes').getBoundingClientRect().bottom), altos: new Set(cuadros.map(r => Math.round(r.height))).size };
+  });
+  const encima = await medir();
+  expect(encima.sube).toBeGreaterThan(20);
+  expect(encima.libre).toBeGreaterThan(8);
+  expect(encima.altos).toBe(1);
+});

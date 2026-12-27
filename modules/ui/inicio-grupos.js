@@ -203,7 +203,7 @@ function _lista(cosas, { oculto, alFinal = '', sigue = false }) {
   return `<ul class="res-lista" role="list">${cosas.map((c, i) => _fila(c, { oculto, primera: i === 0 && !sigue })).join('')}${alFinal ? `<li class="res-final">${alFinal}</li>` : ''}</ul>`;
 }
 
-const _ficha = (g, abierto) => `<button type="button" class="gru-ficha" data-grupo="${g.id}" data-action="grupo-abrir" aria-pressed="${g.id === abierto?.id}">${icon(g.icono)}<span class="gru-ficha__nombre">${g.nombre}</span> <b class="gru-ficha__cuantas">${g.cosas.length}</b></button>`;
+const _ficha = (g, abierto) => `<button type="button" class="cuadro gru-ficha" data-grupo="${g.id}" data-action="grupo-abrir" aria-pressed="${g.id === abierto?.id}">${icon(g.icono)}<span class="cuadro__nombre gru-ficha__nombre">${g.nombre}</span> <b class="cuadro__dato gru-ficha__cuantas">${g.cosas.length}</b></button>`;
 
 /**
  * Lo que va debajo de la portada.
@@ -219,7 +219,7 @@ export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, pr
     ? `<h2 class="ini-titulo res-al-dia" id="atencion-hoy-titulo"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Estás al día</h2>`
     : '<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>';
   const renglon = calendario ? `<ul class="ini-renglones alternan" role="list"><li>${calendario}</li></ul>` : '';
-  const fichas = grupos.length ? `<div class="gru-marco"><div class="gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
+  const fichas = grupos.length ? `<div class="cuadros gru-marco"><div class="cuadros__fila gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
   if (!abierto) {
     const visto = grupos.length ? `<div class="gru-visto"><h3 class="ini-titulo res-al-dia" tabindex="-1"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Por hoy es todo</h3><p>Lo que dejaste sigue arriba, para cuando quieras.</p></div>` : '';
     return `${titulo}${fichas}${visto}${renglon}`;

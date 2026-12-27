@@ -42,14 +42,15 @@
   .cuadro[aria-pressed="true"] { background: var(--fk-metal-luz-arriba), radial-gradient(38% 60% at 100% 0, var(--cuadro-luz-abierto), transparent), var(--fk-metal-sombra-abajo), var(--cuadro-abierto); box-shadow: var(--fk-metal-cuadro-abierto); }
   .cuadro[aria-pressed="true"]::before { position: absolute; top: 0; left: calc(50% - 19px); width: 38px; height: 5px; border-radius: 0 0 5px 5px; background: var(--fk-barra-aqui); content: ''; }
   .cuadro[aria-pressed="true"] .icon { stroke: url("#barra-oro") var(--fk-barra-aqui); }
-  /* Con la letra grande en un celular angosto, uno debajo del otro. */
+  /* Con la letra grande en un celular angosto, uno debajo del otro. Los de
+     Inicio llevan una palabra y un número: siguen en un renglón. */
   @container (max-width: 17rem) {
-    .cuadros__fila { grid-auto-flow: row; }
-    .cuadro { flex-flow: row wrap; justify-content: center; align-content: center; gap: 2px 8px; min-height: 0; padding: 12px 8px; }
-    .cuadro .icon { margin-bottom: 0; }
-    .cuadro__dato { flex-basis: 100%; font-size: 1.3125rem; }
-    .cuadro:first-child { border-radius: var(--punta) var(--punta) var(--recta) var(--recta); }
-    .cuadro:last-child { border-radius: var(--recta) var(--recta) var(--punta) var(--punta); }
+    .cuadros__fila:not(.gru-fichas) { grid-auto-flow: row; }
+    .cuadro:not(.gru-ficha) { flex-flow: row wrap; justify-content: center; align-content: center; gap: 2px 8px; min-height: 0; padding: 12px 8px; }
+    .cuadro:not(.gru-ficha) .icon { margin-bottom: 0; }
+    .cuadro:not(.gru-ficha) .cuadro__dato { flex-basis: 100%; font-size: 1.3125rem; }
+    .cuadro:not(.gru-ficha):first-child { border-radius: var(--punta) var(--punta) var(--recta) var(--recta); }
+    .cuadro:not(.gru-ficha):last-child { border-radius: var(--recta) var(--recta) var(--punta) var(--punta); }
   }
   .cuadro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
   #sec-gast .cuadros { --cuadro-fondo: var(--fk-cuadro-gast); --cuadro-luz: var(--fk-cuadro-gast-luz); --cuadro-abierto: var(--fk-cuadro-gast-abierto); --cuadro-luz-abierto: var(--fk-cuadro-gast-abierto-luz); }
