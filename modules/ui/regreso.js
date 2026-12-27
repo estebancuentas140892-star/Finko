@@ -32,7 +32,7 @@ import { situacionDelFijo } from '../infra/vencimientos.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { diaDelProximo } from '../infra/fila-pago.js';
 import { compromisosProximos, pendientesDeObligacion } from '../dominio/compromisos/logic.js';
-import { regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
+import { regresoDesde, regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
 import { registrarAccion, dispatch } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -81,8 +81,8 @@ const _ventana = () => document.getElementById('modal-verte');
 
 /**
  * Abre "Qué bueno verte" si toca, solo en Inicio y sin otra ventana abierta:
- * si hay una, saluda la próxima vez que se abra Finko. Una vez por regreso: al
- * abrirla ya queda vista.
+ * si hay una, saluda la próxima vez que se abra Finko. Una vez al día hasta
+ * terminar "Ponte al día" (ADR 341): al abrirla ya queda vista por hoy.
  * @returns {boolean} Si se abrió.
  */
 export function saludarAlVolver() {
@@ -94,7 +94,7 @@ export function saludarAlVolver() {
   ventana.dataset.tipo = tipo;
   ventana.querySelector('.verte').innerHTML = htmlVerte(tipo, { nombre: nombreParaSaludar((S.perfil?.nombre ?? '').trim()), pagos: _pagos().length });
   abrirModal(ventana);
-  _anotarVisto();
+  _anotarVisto(regresoDesde(S, hoy()));
   return true;
 }
 
@@ -309,8 +309,10 @@ function _irA(el, e) {
   dispatch(b, e);
 }
 
-function _anotarVisto() {
+/** @param {string|null} desde Desde qué día falta ponerse al día; `null` si ya terminó. */
+function _anotarVisto(desde) {
   if (!S.config) S.config = {};
+  S.config.regresoDesde = desde;
   S.config.regresoVisto = hoy();
   save();
   EventBus.emit('state:change', { section: 'config' });
@@ -359,7 +361,7 @@ function _listo() {
   const dicho = _leer(form);
   _guardar(_plan(dicho), dicho.pagos, dicho.cobros);
   _empezada = null;
-  _anotarVisto();
+  _anotarVisto(null);
   delete overlay.dataset.cambios;
 
   const [p] = compromisosProximos(S.compromisos ?? [], 31, new Date(), S.gastos ?? []).filter(c => c.diasRestantes > 0);

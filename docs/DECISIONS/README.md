@@ -336,3 +336,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 338 | [La persona enciende y apaga el micrófono](338-la-persona-enciende-el-microfono.md) | Vigente (cambia la voz del 242 y del 275 D8) |
 | 339 | [Un Tino para cada categoría](339-un-tino-para-cada-categoria.md) | Vigente (amplía el 332 y el 336) |
 | 340 | [La tarjeta de crédito empieza en $0](340-la-tarjeta-empieza-en-cero.md) | Vigente (completa el 051 y el 334) |
+| 341 | ["Qué bueno verte" vuelve hasta ponerse al día](341-que-bueno-verte-hasta-ponerse-al-dia.md) | Vigente (cambia D3 del 337) |

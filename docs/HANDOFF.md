@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la tarjeta de crédito empieza en $0. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: "Qué bueno verte" hasta ponerse al día. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9157/9157 (2026-12-27, SW v1125) |
+| Tests unitarios + integración | 9161/9161 (2026-12-27, SW v1126) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -29,14 +29,14 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**"Qué bueno verte" vuelve hasta ponerse al día - 2026-12-27**
+Una vez al día, con "Listo" termina ([ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md)). SW v1126.
+
 **La tarjeta de crédito empieza en $0 - 2026-12-27**
 Su deuda sale sola al usarla ([ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md)). SW v1125.
 
 **Empezar y terminar de hablar - 2026-12-27**
 La persona enciende el micrófono y una pausa no lo corta ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1124.
-
-**"Qué bueno verte" en una ventana - 2026-12-27**
-Recibe a quien vuelve tras cinco días ([ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md)). SW v1122.
 
 **Un Tino para cada categoría - 2026-12-27**
 Seis categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1123.

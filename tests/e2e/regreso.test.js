@@ -2,8 +2,8 @@
  * regreso.test.js - "Qué bueno verte" y la hoja "Ponte al día" (REG.1, ADR 268 y 337).
  *
  * Cubre en el navegador, en el teléfono:
- * - La ventana sube tras varios días sin anotar, una vez por regreso, y nunca
- *   sobre otra. Si la hoja no se termina, Inicio guarda "Sigue donde ibas".
+ * - La ventana sube tras varios días sin anotar, una vez al día hasta ponerse
+ *   al día (ADR 341), y nunca sobre otra. Si la hoja no se termina, Inicio guarda "Sigue donde ibas".
  * - Corregir el saldo y marcar un pago explica la diferencia, y "Listo" deja
  *   el pago, el ajuste y la cuenta como la persona dijo.
  * - Salir a contar un gasto conserva lo escrito.
@@ -47,7 +47,7 @@ const nequi = (page) => page.locator('[data-regreso-cuenta="c1"]');
 test.describe('REG.1 - volver a Finko (ADR 268)', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('saluda sin contar los días; "Ahora no" la cierra y no vuelve a salir', async ({ page }) => {
+  test('saluda sin contar los días; "Ahora no" la cierra por hoy y vuelve al día siguiente', async ({ page }) => {
     await abrir(page);
     await expect(ventana(page)).toContainText('Qué bueno verte, Laura');
     await expect(ventana(page)).toContainText('Revisemos cuánto tienes hoy y un pago.');
@@ -58,6 +58,17 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     // Lo pendiente sigue en Inicio.
     await expect(page.locator('#panel-atencion-hoy')).toContainText('EPM');
     await expect.poll(async () => (await leerEstado(page)).config?.regresoVisto).toBe('2026-12-22');
+    await page.reload();
+    await page.waitForSelector('#sec-dash.active');
+    await page.waitForTimeout(500);
+    await expect(ventana(page)).toHaveCount(0);
+
+    await page.clock.setFixedTime(new Date('2026-12-23T10:00:00'));
+    await page.reload();
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await page.getByRole('button', { name: 'Listo, estoy al día' }).tap();
+    await expect.poll(async () => (await leerEstado(page)).config?.regresoDesde).toBeNull();
+    await page.clock.setFixedTime(new Date('2026-12-24T10:00:00'));
     await page.reload();
     await page.waitForSelector('#sec-dash.active');
     await page.waitForTimeout(500);

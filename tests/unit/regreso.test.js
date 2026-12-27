@@ -45,10 +45,25 @@ describe('regresoPendiente()', () => {
     expect(regresoPendiente(st('2026-11-22'), HOY)).toBe('largo');
   });
 
-  it('"Ahora no" la guarda hasta otros 5 días sin anotar', () => {
-    expect(regresoPendiente(st('2026-12-01', { config: { regresoVisto: '2026-12-18' } }), HOY)).toBeNull();
-    expect(regresoPendiente(st('2026-12-01', { config: { regresoVisto: '2026-12-17' } }), HOY)).toBe('corto');
-    expect(regresoPendiente(st('2026-12-01', { config: { regresoVisto: 7 } }), HOY)).toBe('corto');
+  it('"Ahora no" la guarda por hoy: vuelve al día siguiente (ADR 341)', () => {
+    expect(regresoPendiente(st('2026-12-10', { config: { regresoVisto: HOY, regresoDesde: '2026-12-10' } }), HOY)).toBeNull();
+    expect(regresoPendiente(st('2026-12-10', { config: { regresoVisto: '2026-12-21', regresoDesde: '2026-12-10' } }), HOY)).toBe('corto');
+    expect(regresoPendiente(st('2026-12-10', { config: { regresoVisto: 7 } }), HOY)).toBe('corto');
+  });
+
+  it('anotar un gasto suelto no la da por terminada', () => {
+    const s = st(HOY, { config: { regresoVisto: '2026-12-21', regresoDesde: '2026-12-10' } });
+    expect(regresoPendiente(s, HOY)).toBe('corto');
+  });
+
+  it('terminada, no vuelve hasta otros 5 días sin anotar, aunque no se haya cambiado nada', () => {
+    const fin = regresoVisto => st('2026-12-01', { config: { regresoVisto, regresoDesde: null } });
+    expect(regresoPendiente(fin('2026-12-18'), HOY)).toBeNull();
+    expect(regresoPendiente(fin('2026-12-17'), HOY)).toBe('corto');
+  });
+
+  it('quien la vio antes de este cambio la vuelve a ver al día siguiente', () => {
+    expect(regresoPendiente(st('2026-12-10', { config: { regresoVisto: '2026-12-21' } }), HOY)).toBe('corto');
   });
 
   it('no sale sin una cuenta activa ni a quien no ha anotado gastos o ingresos', () => {
@@ -74,6 +89,11 @@ describe('cobrosSinAnotar() (ADR 295 D4)', () => {
     expect(cobros({ ingresosPuntuales: [{ ingresoId: 'i', fecha: '2026-12-14', fechaCreacion: '2026-12-10T15:00:00.000Z' }] })).toEqual([]);
     expect(cobros({ config: { cobrosDistribuidos: [{ ingresoId: 'i', fecha: '2026-12-15' }] } })).toEqual([]);
     expect(cobros({ ingresosPuntuales: [{ ingresoId: 'i', fecha: '2026-11-15' }] })).toHaveLength(1);
+  });
+
+  it('sigue preguntando si se anotó algo después sin terminar (ADR 341)', () => {
+    const config = { regresoVisto: '2026-12-21', regresoDesde: '2026-12-10' };
+    expect(cobros({ config, gastos: [{ id: 'g', fecha: HOY }] })).toHaveLength(1);
   });
 
   it('ni por un ingreso pausado, sin día, creado después, o tras un mes sin anotar', () => {
