@@ -3158,7 +3158,7 @@ test.describe('Agenda - teja de categoría como ícono principal', () => {
     const iconoEl = page.locator('.cal-detail__icon');
     await expect(iconoEl).toBeVisible({ timeout: 3_000 });
     await expect(iconoEl.locator('.cat-teja')).toHaveCount(1);
-    await expect(iconoEl.locator('use[href="#c-internet"]')).toHaveCount(1);
+    await expect(iconoEl.locator('use[href="#p-internet"]')).toHaveCount(1);
   });
 
   test('sin categoría, el ícono principal es el genérico del tipo (con <svg>)', async ({ page }) => {
