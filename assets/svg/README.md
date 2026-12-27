@@ -50,7 +50,7 @@ assets/svg/
 ├── iconos/                → identidad Finko: monocromos, theming por CSS
 │   ├── secciones/         → 35 símbolos de navegación (home, gastos, metas...); los 4 `barra-*`, figuras llenas, son los de la barra del teléfono (ADR 318) y los 17 `sello-*`, los de los apartados y los grupos de Inicio (ADR 309)
 │   ├── simbolos/          → 13 símbolos semánticos (alert, info, trophy, saldo...)
-│   ├── utilitarios/       → 27 glifos monolínea (x, edit, trash, search, eye...); los 6 `boton-*`, de trazo grueso, son los de los botones llenos de Inicio (ADR 309 D6)
+│   ├── utilitarios/       → 28 glifos monolínea (x, edit, trash, search, eye, ver...); los 6 `boton-*`, de trazo grueso, son los de los botones llenos de Inicio (ADR 309 D6)
 │   └── categorias/        → 43 glifos de categorías (mercado, bus, salud...)
 ├── logos/                 → marcas de terceros: silueta monocroma, color en catálogo
 │   ├── bancos/            → bancos y billeteras CO (nequi, nubank + 10 plantillas)
@@ -75,7 +75,7 @@ assets/svg/
 | Carpeta | Prefijo | Ejemplo | El color lo pone |
 |---|---|---|---|
 | `iconos/secciones`, `iconos/simbolos`, `iconos/utilitarios` | `i-` | `home.svg` → `i-home` | CSS (`.icon`: trazo `currentColor`, grosor 2.35) |
-| `iconos/propios` | `p-` | `moto.svg` → `p-moto` | El propio archivo: metal del tono `--fk-cat-<tono>` (ADR 319); los `parte-*` de Más, plateados o del color de su parte (ADR 320). Lienzo lleno hasta el borde y esquinas rectas |
+| `iconos/propios` | `p-` | `moto.svg` → `p-moto` | El propio archivo: el metal lo escribe `node scripts/metal-iconos.js` con el tono claro de su categoría o de su parte, y las líneas van en negro (ADR 322). Lienzo lleno hasta el borde y esquinas rectas |
 | `iconos/categorias` | `c-` | `mercado.svg` → `c-mercado` | CSS (teja de dominio, `tejaCategoria`) |
 | `logos/**` (cualquier subcarpeta) | `b-` | `bancos/nequi.svg` → `b-nequi` | Catálogo (`color` + `texto` de `MARCAS` / `BANCOS_CO`) |
 | `decoracion/` | `d-` | `blob.svg` → `d-blob` | CSS (`.decor`, `currentColor` hereda `--fk-section-color` del hero anfitrión) |

@@ -67,9 +67,10 @@ function cuerpoDe(contenido) {
   return m ? m[1] : null;
 }
 
+/** Los degradados de un ícono propio van justo antes de su symbol (ADR 322). */
 function symbolBody(id) {
-  const m = INDEX_HTML.match(new RegExp(`<symbol id="${id}"[^>]*>([\\s\\S]*?)</symbol>`));
-  return m ? m[1] : null;
+  const m = INDEX_HTML.match(new RegExp(`(<defs>.*</defs>)?<symbol id="${id}"[^>]*>([\\s\\S]*?)</symbol>`));
+  return m ? (m[1] ?? '') + m[2] : null;
 }
 
 const archivos = listarSvgRecursivo(SVG_ROOT)

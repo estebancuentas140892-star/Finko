@@ -1,6 +1,6 @@
 # Los íconos propios de Finko
 
-> Revisado: 2026-12-26. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
+> Revisado: 2026-12-26. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)), con el metal de los bancos y líneas negras ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
 > **Para qué:** que Finko tenga una identidad propia. El cuadro completo es el objeto: la camisa, el bus, la taza.
 
 ## Lo que escogió el usuario (2026-12-26)
@@ -32,13 +32,13 @@
 
 ## La forma escogida (2026-12-26)
 
-**Metal del color de su categoría, sin fondo.** La misma regla de la barra: la figura va llena y las líneas son huecos que dejan ver lo que hay detrás.
+**El metal de los bancos en el color de su categoría, con las líneas en negro.** Igual en claro y en oscuro.
 
-- **Brillo:** un degradado a 135 grados, de claro a oscuro, con una franja más clara en el 58 %.
-- **En claro y en oscuro,** sale del tono de la tabla, aclarado al empezar (26 % de blanco) y oscurecido al final (30 % de negro en claro, 16 % en oscuro).
+- **Sale del tono "En oscuro" de la tabla,** el más claro. El otro es el de las barras en el tema claro.
+- **Lo que el dibujo deja vacío por fuera** (la pizza, la claqueta) sigue vacío.
 - El color va solo en el ícono y en su barra. El fondo de "En qué se va" queda neutro.
 - **En una lista, las puntas cambian según su lugar** (escogido el 2026-12-26): el primero, los del medio y el último, con las medidas de `styles/aspecto.css` (sección 1b). El dibujo no se voltea: solo se redondean sus esquinas. En "En qué se va" también.
-- **Se descartaron:** que cada ícono conserve siempre su propia silueta; el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).
+- **Se descartaron:** las líneas como huecos (en claro, Mascotas parecía un negativo), el fondo negro y el plateado; que cada ícono conserve siempre su propia silueta; el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).
 
 ## Cómo dibujarlos
 
@@ -100,7 +100,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan el ícono de línea. Al llegar uno, se reemplaza su archivo en `assets/svg/iconos/propios/`.
+- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `#000`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
 - **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.

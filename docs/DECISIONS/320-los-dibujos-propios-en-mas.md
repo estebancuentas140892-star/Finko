@@ -1,6 +1,6 @@
 # ADR 320 - Los dibujos propios en Más
 
-**Estado:** Aceptada y en la app (2026-12-26, SW v1095). El usuario la escogió sobre una imagen de la app.
+**Estado:** Aceptada y en la app (2026-12-26, SW v1095). El [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) sustituye el D2. El usuario la escogió sobre una imagen de la app.
 **Fecha:** 2026-12-26
 **Autores:** Linay (los dibujos y la elección). Claude Opus 5.6 (implementación).
 **Relación:** **cambia** del [273](273-ubicarse-mas-y-buscar.md) la figura de cada parte de Más. **Conserva** los grupos, los colores y lo que dice cada línea. Sigue la regla de los dibujos del [318](318-la-barra-con-los-iconos-llenos.md) D3.

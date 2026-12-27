@@ -90,7 +90,7 @@ PRIMITIVAS_PERMITIDAS = {'path', 'circle', 'rect', 'line'}
 # (script, foreignObject, image, text, filtros, mascaras).
 ETIQUETAS_FULLCOLOR = {
     'path', 'circle', 'rect', 'line', 'polygon', 'polyline', 'ellipse',
-    'g', 'defs', 'lineargradient', 'radialgradient', 'stop',
+    'g', 'defs', 'lineargradient', 'radialgradient', 'stop', 'pattern',
 }
 ATRIBUTOS_PROHIBIDOS_RAIZ = {'width', 'height', 'id', 'class', 'style'}
 
@@ -461,6 +461,12 @@ def validar_y_convertir(id_symbol: str, contenido: str, advertencias: list) -> t
     return cuerpo, viewbox
 
 
+def separar_defs(id_symbol: str, cuerpo: str) -> tuple:
+    """(defs, dibujo) de un icono propio; en los demas, el cuerpo va entero."""
+    m = re.match(r'(<defs>.*?</defs>)(.*)$', cuerpo, re.DOTALL) if id_symbol.startswith('p-') else None
+    return m.groups() if m else ('', cuerpo)
+
+
 def orden_actual_del_sprite() -> list:
     html = INDEX_HTML.read_text(encoding='utf-8')
     inicio = html.index(MARCADOR_INICIO)
@@ -539,9 +545,13 @@ def main():
         print(f'ERROR: {e}', file=sys.stderr)
         return 1
 
+    # Los degradados de un icono propio (ADR 322) van fuera de su symbol: un
+    # <use> copia todo lo que hay adentro, y con quince categorias a la vista
+    # eran cientos de elementos de mas por toque en un celular limitado.
     bloque_nuevo = '\n'.join(
-        f'    <symbol id="{id_}" viewBox="{viewboxes[id_]}">{cuerpos[id_]}</symbol>'
+        f'    {defs}<symbol id="{id_}" viewBox="{viewboxes[id_]}">{dibujo}</symbol>'
         for id_ in orden
+        for defs, dibujo in [separar_defs(id_, cuerpos[id_])]
     )
 
     html = INDEX_HTML.read_text(encoding='utf-8')

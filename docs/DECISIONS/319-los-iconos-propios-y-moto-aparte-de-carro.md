@@ -1,6 +1,6 @@
 # ADR 319 - Los íconos propios de las categorías, y Moto aparte de Carro
 
-**Estado:** Aceptada y en la app (2026-12-26, SW v1094). El usuario escogió cada parte sobre imágenes.
+**Estado:** Aceptada y en la app (2026-12-26, SW v1094). El [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) cambia cómo se pinta el dibujo (D1 y D3). El usuario escogió cada parte sobre imágenes.
 **Fecha:** 2026-12-26
 **Autores:** Linay (los dibujos y las decisiones). Claude Opus 5.6 (calco e implementación).
 **Relación:** **cambia** el [185](185-gastos-movil-cada-lugar-con-una-funcion.md) D3 (la categoría "Carro o moto"), el [276](276-dia-a-dia-por-piezas.md) (descartó un color por categoría), el [301](301-el-estilo-nuevo.md) D2 (la punta va en el cuadro, nunca en el dibujo) y, solo para las categorías, el [023](023-lenguaje-de-iconografia-propio.md) (íconos de línea). **Conserva** lo demás de cada uno.
