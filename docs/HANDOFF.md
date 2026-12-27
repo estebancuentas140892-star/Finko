@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9164/9164 (2026-12-27, SW v1127) |
+| Tests unitarios + integración | 9164/9164 (2026-12-27, SW v1129) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**A Tino se le ven la cara y las manos - 2026-12-27**
+En la primera vez, mide lo que deja el cuadro ([ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md)). SW v1129.
 
 **La franja del celular es parte de Finko - 2026-12-27**
 Toma el color de lo que tiene debajo ([ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md)). SW v1127.
@@ -40,9 +43,6 @@ Su deuda sale sola al usarla ([ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero
 
 **Empezar y terminar de hablar - 2026-12-27**
 La persona enciende el micrófono y una pausa no lo corta ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1124.
-
-**Un Tino para cada categoría - 2026-12-27**
-Seis categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1123.
 
 ---
 

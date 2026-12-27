@@ -47,24 +47,29 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
    Arriba, Tino saluda y llena lo que sobre de pantalla; abajo, en un
    cuadro que lo tapa de la cintura, todo lo que se toca. */
 .pu--nombre { --pu-salto: calc(-1 * var(--pu-borde, 20px)); gap: 0; }
-.pu-llegada { display: flex; flex: 1 1 250px; flex-direction: column; align-items: center; box-sizing: border-box; min-height: 0; margin: calc(-1 * var(--pu-arriba, 20px)) var(--pu-salto) 0; padding: calc(var(--pu-arriba, 20px) - 2px) 14px 0; overflow: hidden; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); color: var(--fk-portada-tinta); }
-.pu-llegada__marca { display: flex; flex: none; align-items: center; gap: 11px; margin: 0 0 12px; color: inherit; font-size: 1.375rem; }
+.pu-llegada { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; box-sizing: border-box; min-height: 0; margin: calc(-1 * var(--pu-arriba, 20px)) var(--pu-salto) 0; padding: calc(var(--pu-arriba, 20px) - 2px) 14px 0; overflow: hidden; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); color: var(--fk-portada-tinta); }
+.pu-llegada__marca { display: flex; flex: none; align-items: center; gap: 8px; margin: 0 0 8px; color: inherit; font-size: min(1.125rem, 5vw); }
+.pu-llegada__marca .pu__marca { width: 32px; height: 32px; border-radius: 11px; }
+.pu-llegada__marca .marca-isotipo { width: 16px; height: 19px; }
 .pu-globo { box-sizing: border-box; flex: none; width: 100%; margin: 0; padding: 10px 12px 12px; border-radius: 24px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.6vw); line-height: 1.35; text-align: center; }
 .pu-globo > b { display: block; font-family: var(--fk-font-display); font-size: min(1.5rem, 6.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: anywhere; }
-.pu__tino { --tino-sol: clamp(170px, 100dvh - 480px, 300px) !important; flex: 1 1 120px; align-items: flex-start; min-height: 130px; margin-top: 4px; }
+/* A Tino siempre se le ven la cara y las manos (ADR 343): ocupa el alto que
+   sobre y su ancho sale de ahí. Las manos llegan al 65 % del dibujo, que es
+   vez y media más alto que ancho, así que ancho y alto visible son casi iguales. */
+.pu__tino { --tino-tapado: 28px; container-type: size; flex: 1 1 158px; width: 100%; min-height: 158px; margin-top: 4px; }
+.pu__tino > .tino-sol__img { width: min(300px, 100cqh - var(--tino-tapado)); margin: 0 auto; }
 /* "¿Dónde tienes tu dinero?": Tino, con la libreta, espera lo que se toque. */
 .pu--lugares .pu__volver { margin: -8px 0 4px -8px; color: inherit; }
 .pu--lugares > .pu-cuadro > .pu__salidas { justify-content: center; margin-top: 0; }
-.pu--lugares .pu__tino { --tino-sol: clamp(150px, 100dvh - 520px, 260px) !important; }
-.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 12px; margin: -28px var(--pu-salto) 0; padding: 20px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
+.pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 10px; margin: -28px var(--pu-salto) 0; padding: 16px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
 .pu-cuadro > .pu__titulo { font-size: min(1.75rem, 7.8vw); text-align: center; }
 .pu-cuadro > .pu__pie { margin-top: 0; padding: 2px 0; }
-.pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
+.pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 6px; font-size: min(1rem, 4.1vw); text-decoration: underline; text-underline-offset: 3px; }
 .pu-cuadro > .pu__salidas { justify-content: space-between; margin-top: -8px; }
 html[data-teclado] :is(.pu-llegada__marca, .pu__tino) { display: none; }
 html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 
-.pu-nombre { padding: 10px 16px 12px; border-radius: 26px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-pz-girasol), var(--fk-pz-sombra); color: var(--fk-text-primary); text-align: center; }
+.pu-nombre { padding: 8px 16px 10px; border-radius: 26px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-pz-girasol), var(--fk-pz-sombra); color: var(--fk-text-primary); text-align: center; }
 .pu-nombre:focus-within { box-shadow: inset 0 0 0 4px var(--fk-pz-girasol), var(--fk-pz-sombra); }
 .pu-nombre > label { display: block; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
 .pu-nombre textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 13rem; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: 2rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; overflow-wrap: break-word; resize: none; overflow: hidden; }
@@ -146,7 +151,8 @@ html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 .pu-hoja__ayuda { margin: 0; padding: 0 6px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
-  .pu__tino { --tino-sol: 230px !important; min-height: 170px; }
+  .pu__tino { --tino-sol: 230px !important; container-type: normal; flex: 1 1 120px; width: var(--tino-sol); min-height: 170px; }
+  .pu__tino > .tino-sol__img { width: 100%; }
   .pu--lugares .pu-llegada { flex: none; }
   .pu--lugares .pu__tino { --tino-sol: 170px !important; flex: none; height: 170px; overflow: hidden; }
   .pu-hoja { bottom: auto; top: 50%; transform: translateY(-50%); border-radius: var(--fk-forma-pieza); }
