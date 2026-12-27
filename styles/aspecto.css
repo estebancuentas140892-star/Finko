@@ -924,6 +924,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
+  /* Al abrirla desde Inicio no sube como una hoja: el campo se busca apenas se pinta, y con la
+     ventana en camino quedaba por fuera, con el teclado abierto (ADR 358). */
+  body:not(.kid) .primer-uso > .modal--onboarding { animation: none; transition: none; }
   body:not(.kid) .pu-monto input { scroll-margin-top: 2.6rem; }
   body:not(.kid) .pu-campo__texto { border-bottom: 3px solid var(--fk-pz-girasol); }
   body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
@@ -931,7 +934,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
-  /* La misma pregunta en Inicio, para quien la dejó para después. */
+  /* La misma pregunta en Inicio, para quien la dejó para después, y lo primero que conviene
+     anotar. Quedan fijas entre el borde de arriba y la barra (ADR 358): se miden contra la
+     pantalla y no con `dvh`, que en la app instalada cambia al recargar. Se deslizan por
+     dentro solo si no caben, y pasan por detrás de la barra para llenar sus esquinas. */
+  body:not(.kid) #sec-dash:is([data-llegada="lugares"], [data-llegada="empezar"]).active { --tras-barra: 40px; position: fixed; inset: 0 0 calc(var(--barra-alto) + var(--fk-zona-abajo) - var(--tras-barra)); display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: 0; overflow: hidden auto; }
+  body:not(.kid) #sec-dash:is([data-llegada="lugares"], [data-llegada="empezar"]) > .perfil-inicio { flex: none; }
+  body:not(.kid) #sec-dash[data-llegada="empezar"] > .bento--dash { padding-bottom: calc(var(--tras-barra) + 12px); }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] :is(.bento--dash, .banda-inicio, .hero-inicio, .hero-guia, .ini-lugares) { display: flex; flex: 1 0 auto; flex-direction: column; margin-block: 0; padding-bottom: 0; animation: none; }
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::before,
   body:not(.kid) .banda-inicio:has(.hero-guia:not([hidden]))::after { content: none; }
 

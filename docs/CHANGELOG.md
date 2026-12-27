@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(inicio): TIN.17, Inicio sin cuentas, fijo y completo · 2026-12-27
+
+SW v1146. [ADR 358](DECISIONS/358-inicio-sin-cuentas-queda-fijo.md).
+
+- `#sec-dash` con `data-llegada` "lugares" o "empezar" va fijo sobre la barra (`aspecto.css`, sección 11); salen las medidas con `dvh`.
+- La ventana de los lugares ya no sube como hoja: el valor queda a la vista con el teclado abierto.
+
 ### style(aspecto): ASP.19, el tema claro con luz y "Te faltan" de un toque · 2026-12-27
 
 SW v1145. [ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [inicio](contexto/inicio.md).
