@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(tema claro): ASP.20, fondo verde claro y botones que flotan · 2026-12-27
+
+SW v1149. [ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), ficha [aspecto](contexto/aspecto-telefono.md).
+
+- `--fondo` (`claro.css`) lleva la luz, el grano y el color; una ventana nueva lo usa y no pinta el suyo.
+- Las opciones de `infra/plan-pagos.js` dicen su `parte`, no un ícono: el sello sale de ahí.
+- `ajustarBarraDelFondo()` ya no existe: los valores van siempre encima de la línea.
+- `--fk-barra-aqui-letra` es el dorado de los textos; `--fk-barra-aqui`, el de las luces.
+
 ### style(iconos): ICO.8, las categorías con grosor · 2026-12-27
 
 SW v1148. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
@@ -678,148 +687,3 @@ Solo documentación, sin bump del SW. Puesto al día con `main`.
 - README, HANDOFF, BOARD, BUGS, CONTRIBUTING, OPERACION, SECURITY, DESIGN_SYSTEM y ARCHITECTURE abren con "Para qué sirve este archivo"; pasos numerados, tablas y viñetas.
 - Fuera la línea "Última actualización" de BOARD (de 36 a 15 KB) y de BUGS: era historia.
 - La regla queda en [METODO](METODO.md), sección 7; `CLAUDE.md` sección 6 la enlaza.
-
-### docs(proceso): REL.2, una sola forma de trabajar y de diseñar · 2026-12-23
-
-[`METODO.md`](METODO.md), [`DISENO.md`](DISENO.md), [`contexto/niveles.md`](contexto/niveles.md). Sin cambios en la app.
-
-- Las reglas de diseño vivían solo en la página "Contexto" del lienzo. Ahora manda `DISENO.md` y esa página es su copia.
-- Todo cambio se prueba en los tres niveles (compuerta 6), y ningún pedido se aplica sin decir qué más toca.
-
-### feat(anotar): MANO.3 y MANO.4, el + pregunta lo de la sección y "Apunte rápido" en Inicio · 2026-12-23
-
-[ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), fichas [`anotar.md`](contexto/anotar.md) y [`mano.md`](contexto/mano.md). SW v1067.
-
-- En Día a día, Fijos, Deudas y Límites el + ofrece pagar lo que ya existe o crear lo nuevo. También dentro del detalle de una deuda o de un pago fijo, con la barra de abajo.
-- En Inicio, "Apunte rápido" es la pantalla de "Llenar a mano" con menos, no otra: por eso avisa y guarda igual.
-- Lo que suena a otra cosa se dice antes de guardar. "Pasé 100 mil a Nequi" ya no es un gasto si Nequi es una cuenta suya.
-- El aviso "Anotaste ..." ahora dice "Quedó en ..." en todo lo del teléfono.
-- El "No" a "¿Lo pagas cada mes?" se recuerda también aquí (`yaDijoQueNo()`, una sola para las dos pantallas).
-- El límite de una sola parte se pone desde el +; sale la acción `limite-por-parte`.
-
-### feat(agenda): MEJ.6c, tus recordatorios en el Calendario · 2026-12-23
-
-[ADR 292](DECISIONS/292-tus-recordatorios.md), ficha [`contexto/calendario.md`](contexto/calendario.md). SW v1066. Sin bump de esquema (`S.recordatorios` nace vacío).
-
-- Para lo que no es un pago: los pagos ya van al teléfono desde Ajustes (ADR 237). Por eso la hoja no pregunta "¿Es de un pago?", que traía la primera versión.
-- El archivo sale de `calendarioICS()`, el de los pagos, con una fecha por evento del próximo año y `SEQUENCE`. `generarICS()` ahora lo usa: mismo texto, salvo el `PRODID`.
-- `entregarArchivo()` (`infra/csv.js`) junta la entrega por Compartir en iPhone que vivía dentro de Ajustes.
-- El permiso de notificaciones se pide con el primer recordatorio, solo si el navegador aún no preguntó (D5).
-- Inicio: "Por resolver" en el teléfono y el panel de avisos en el computador. El aviso al abrir dice "Hoy: …", "Mañana: …" o "En N días: …".
-
-### perf(publicación): PERF.19, los archivos se juntan al publicar · 2026-12-23
-
-[ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md), ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1065.
-
-- Abrir la app baja de 3,5 a 1,1 segundos en un Android lento simulado: lee 13 archivos y no 250.
-- Vercel publica `dist/`, que arma `scripts/publicar.js`. En el repositorio nada cambia de forma: un archivo nuevo se suma a la lista del SW, como siempre. Tras traer `main`, `pnpm install` una vez (esbuild).
-- El caché de la versión anterior se queda hasta la siguiente en vez de copiarse. Un HTML ya no puede quedar con el código de otra versión.
-- `publicado.test.js` es la primera prueba del SW real en un navegador.
-
-### docs(relevo): REL.1, un relevo entre las dos cuentas · 2026-12-23
-
-[`RELEVO.md`](RELEVO.md). Sin cambios en la app, sin bump del SW.
-
-- Las dos cuentas de Claude no ven los chats de la otra: el PR 21 repitió el PR 23, y un pedido a Claude Design se perdió. Ahora cada frente tiene un bloque con su cuenta, y los pedidos se guardan en [`relevo/`](relevo/) antes de pegarlos.
-- El aviso de "esto lo estoy haciendo yo" es el PR en borrador, porque se ve sin esperar a unirlo.
-- Se descartó un issue de GitHub (el repositorio es público y cualquiera puede comentarlo) y un documento aparte (Claude no lo lee solo al abrir el repositorio).
-
-### perf(sw): PERF.18, publicar una versión no frena la app · 2026-12-23
-
-Ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1064.
-
-- Cada publicación preguntaba por los 417 archivos, aunque cambiaran tres, y lo hacía mientras la app abría. Ahora copia del caché anterior lo que no cambió y empieza cuando la app ya abrió.
-- `huellas.js` (nuevo, generado por `node scripts/huellas.js`) dice qué cambió. Va junto al bump de `CACHE_NAME`; un test falla si quedó viejo.
-- El primer paso a esta versión todavía pregunta por todo: el caché anterior no trae huellas.
-
-### feat(registrar): MK.7, el servicio por su nombre corto · 2026-12-23
-
-[ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md), fichas [`contexto/anotar.md`](contexto/anotar.md) y [`contexto/mano.md`](contexto/mano.md). SW v1063. Sin cambio de esquema.
-
-- "Win+", "prime", "netflis" o "espotifai" quedan con el nombre completo, el logo y la categoría, al contarlo y al llenarlo a mano.
-- "Max", "Amazon", "Smart" y "Office" solo son el servicio en un pago fijo. Una compra en Amazon deja de llevar el logo de Prime Video.
-- "¿Lo pagas cada mes?" sale también con esos nombres. "Claro" solo, en un pago fijo, ya trae su categoría.
-
-### fix(limites): Límites tiene su propio color · 2026-12-23
-
-Aplica el [ADR 285](DECISIONS/285-el-aspecto-del-telefono.md) D1 (cada portada, del color de su parte), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1062. Solo el teléfono.
-
-- La portada, la pestaña y la barra de Límites usaban el durazno de Día a día. Pasan al amarillo de su parte, el que ya tenían sus íconos y el formulario del +.
-- Lo que se pasó de un límite sigue en ámbar, con ícono y texto.
-
-### feat(limites): LIM.3, Límites dice cuánto queda · 2026-12-23
-
-[ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md), ficha [`contexto/limites-telefono.md`](contexto/limites-telefono.md). SW v1061. La pantalla, solo en el teléfono; dos cuentas cambian en toda la app.
-
-- Una cifra con lo que queda del mes, cada límite con su barra, lo que no tiene límite y los gastos pequeños. Intermedio ve cuánto puede gastar por día; Avanzado, las partes y tres meses.
-- Un límite por dentro: en qué se va, sus gastos, los meses anteriores, cambiar y quitar con "Deshacer".
-- "Cerca" pasa del 75 % al 80 % en toda la app. El límite de una parte ya no se suma además del de su categoría.
-- Un límite que cambia guarda su valor anterior: los meses pasados se miden con el de entonces.
-- El valor sugerido deja lo gastado por debajo del 80 %, y el formulario ya no promete avisar: "Lo verás en Inicio".
-- Salen del teléfono el plan por grupos, el dinero extraordinario, la suscripción larga, la sugerencia con Tino, "Nuevo" y la hoja "Resumen · Límites".
-
-### fix(fijos): el logo sigue al nombre corregido · 2026-12-23
-
-Ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1060. Sin cambio de esquema.
-
-- Corregir el nombre de un fijo dejaba su `marcaId`: "Netflix" pasaba a "VIX" con el logo de Netflix. Ahora `cambiarFijo()` cambia los dos, y deshacer también.
-- `marcaDePago()` lee primero el nombre: los fijos ya corregidos salen con su logo sin tocarlos. Un nombre sin empresa ("Plan familiar") conserva la guardada.
-- Calendario, Movimientos, el lector y la factura con varios servicios usan esa misma función; antes cada uno repetía la regla.
-
-### feat(inicio): INI.13, el límite en fila y dos consejos más · 2026-12-23
-
-Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECISIONS/287-inicio-es-un-cartel.md), fichas [`contexto/inicio.md`](contexto/inicio.md) y [`contexto/consejos.md`](contexto/consejos.md). SW v1059. Solo el teléfono.
-
-- Un límite que se acerca deja de ser una tarjeta: es una fila más de "Ten cuidado", con su barra.
-- Consejos nuevos: qué puede esperar antes de otro avance con tarjeta, y cuánto queda en una categoría cerca de su límite. El último día del mes no sale el del límite: ya no hay qué cuidar.
-- Un pago que viene lleva el ícono del color del Calendario; el rojo y el ámbar siguen siendo de lo vencido y de los avisos.
-
-### feat(registrar): MANO.1b, las secciones no repiten el + · 2026-12-23
-
-[ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1058. Solo el teléfono.
-
-- Salen los "Agregar" de Fijos, Metas, Reservas, Inversión, Me deben y los ingresos de una vez.
-- Vacías, Metas, Reservas, Inversión y Me deben conservan su botón, que abre el mismo +.
-- Se quedan los que hacen algo que el + todavía no hace: deudas, límites, cuentas, ingreso fijo y empezar el fondo (MANO.2).
-
-### feat(registrar): MANO.1, el + llena todos los formularios · 2026-12-23
-
-[ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1057. Solo el teléfono. Cierra DEU.4.
-
-- El + abre lo mismo en toda la app y sugiere lo de la sección. Antes abría el alta de cada una (supera el ADR 148).
-- Un formulario para gasto, ingreso, entre cuentas, pago fijo, deuda, abono, límite, fondo, reserva, meta, inversión, me deben y cuenta. Se cambia de uno a otro sin perder lo escrito.
-- Cada uno dice cómo queda antes de guardar, y al guardar dónde quedó, con "Ver" y "Deshacer".
-- Cerrar a medias guarda un borrador en `config.borrador`.
-- Se puede sacar dinero del fondo: queda como un aporte en negativo con su nota.
-- Una deuda, un abono, una meta o un préstamo contados por voz se terminan aquí, no en la hoja anterior.
-
-### feat(inicio): INI.12, Inicio es un cartel de lo importante · 2026-12-23
-
-[ADR 287](DECISIONS/287-inicio-es-un-cartel.md), ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1056. Solo el teléfono.
-
-- Salen de Inicio los gastos del mes, el patrimonio, los indicadores y el saldo proyectado. Lo que solo estaba ahí (cuánta deuda se pagaría hoy, qué parte está en el fondo) pasa a Análisis.
-- "Ten cuidado" junta lo que se sale de control: gastar más de lo que se recibe, avances seguidos, inversiones por vencer, reservas atrasadas y límites que se acercan.
-- Gastar más de lo que se recibe cuenta también lo que entró una sola vez en el mes; el aviso del Fondo no lo hacía.
-- Avanzado ve la misma fila "Calendario" que los demás, y "Te faltan $X" con su cifra.
-
-### feat(inicio): CON.1, "Finko te aconseja" · 2026-12-23
-
-[ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md), ficha [`contexto/consejos.md`](contexto/consejos.md). SW v1056. Solo el teléfono; ninguna cifra cambia.
-
-- Un consejo a la vez debajo de "Por resolver", con las cifras de cada sección: deudas, gastos pequeños, servicios de video, emergencia, lo que gastó de menos y el ritmo.
-- "Ver por qué" muestra los números; "Ahora no" lo calla una semana y ese día no sale otro.
-- Se guarda para una emergencia y se pone un límite sin salir de Inicio, con "Deshacer".
-- Quien anota poco no recibe ritmos: se le dice qué falta.
-- Sale "Un consejo" del final de Inicio: el límite cercano se ve con su barra también en Principiante.
-- Inicio no repinta la lista si no cambió nada: el foco del lector de pantalla se queda donde estaba.
-
-### style(telefono): ASP.1, portada de color y hoja clara en el celular · 2026-12-23
-
-[ADR 285](DECISIONS/285-el-aspecto-del-telefono.md), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1055. Solo el teléfono; ninguna cifra cambia.
-
-- Inicio, las cuatro pestañas de Gastos, Más, Buscar, Registrar y Primer uso abren con un degradado de su color. El resto espera su diseño.
-- Todo está en una capa (`styles/aspecto.css`): quitar su línea de `main.css` devuelve el aspecto anterior.
-- Principiante ve Deudas en corto: qué pagar, una frase con lo que le conviene y "Ver mi plan".
-- La tarjeta de la semana muestra la fecha en grande y deja a Tino.
-- La barra del sistema toma el color de la portada; en iPhone la hora ya se lee en el tema claro.
-- Misma rapidez al cambiar de sección y la mitad de dibujo al deslizar. `fluidez.js` volvió a correr: usaba botones que ya no existen.

@@ -354,6 +354,7 @@
   --fk-sello-agenda: linear-gradient(135deg, #6057c4, #2f2878);
   --fk-sello-analisis: linear-gradient(135deg, #4d5f7d, #222d40);
   --fk-sello-config: linear-gradient(135deg, #6f6b60, #35332c);
+  --fk-sello-sobre-metal: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), inset 0 -2.5px 0 rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.35), 0 7px 12px -2px rgba(0, 0, 0, 0.5);
   --fk-sello-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(22, 66, 58, 0.18);
   /* El tono suave de cada uno, con su letra y su borde: el botón que no es el principal. */
   --fk-tono-gast: #532a15; --fk-tono-gast-tinta: #fcdaca; --fk-tono-gast-borde: #b66944;
@@ -434,8 +435,8 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
-  --fk-portada-luz: rgba(255, 255, 255, 0.32);    /* el metal (ADR 331): la luz de la izquierda */
-  --fk-portada-luz-2: rgba(255, 255, 255, 0.2);   /* la de la derecha */
+  --fk-portada-luz: rgba(255, 255, 255, 0.2);    /* el metal (ADR 331): la luz de la izquierda */
+  --fk-portada-luz-2: rgba(255, 255, 255, 0.12);   /* la de la derecha */
   --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
   --fk-portada-hondo-2: rgba(0, 0, 0, 0.18);
   --fk-portada-hondo: linear-gradient(0deg, var(--fk-portada-hondo-1), transparent 110px);  /* y la sombra de abajo */
@@ -479,16 +480,11 @@
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
-  /* Un valor con luz y su etiqueta; y la barra del fondo (ADR 357). */
+  /* Un valor con luz y su etiqueta; y la línea del fondo (ADR 360). */
   --fk-luz: linear-gradient(100deg, #ffffff, #8ff0c4 60%, #d9ffec);
   --fk-luz-suave: rgba(255, 255, 255, 0.14);
   --fk-luz-tinta: #e6fff3;
-  --fk-fondo-queda: linear-gradient(180deg, #c4f6d8, #74dba1);
-  --fk-fondo-queda-liso: #8fe6b4;
-  --fk-fondo-queda-tinta: #06301c;
-  --fk-fondo-usa: linear-gradient(180deg, #ffb3a3, #f27a66);
-  --fk-fondo-usa-liso: #f8937f;
-  --fk-fondo-usa-tinta: #3d0a04;
+  --fk-fondo-llena: linear-gradient(180deg, #ffffff, #bfe8d2);
   /* Una parte de lo que sobra, en Inicio (ADR 358). */
   --fk-porcion-guarda: linear-gradient(180deg, #2fa777, #0f6b49);
   --fk-porcion-queda: linear-gradient(180deg, #8fc4e6, #4d8cb5);
@@ -497,12 +493,13 @@
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
-  --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #24845a, #19764b 50%, #11593a);
+  --fk-metal-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(165deg, #1a7049, #115c3a 50%, #08432a);
   --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
+  --fk-metal-plata-en-cuadro: var(--fk-metal-plata);   /* "Ahora no", sobre una tarjeta */
   --fk-metal-plata-tinta: #1c2a26;
   --fk-metal-plata-borde: var(--fk-metal-cuadro-borde);
-  --fk-metal-cobre: radial-gradient(60% 55% at 85% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #b35d31, #9e4c23 50%, #743414);
-  --fk-metal-acero: radial-gradient(60% 55% at 85% 0, rgba(214, 236, 255, 0.45), transparent), linear-gradient(165deg, #3f769f, #2d6490 50%, #1a4363);
+  --fk-metal-cobre: radial-gradient(48% 60% at 92% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #a04f26, #87401b 50%, #642c10);
+  --fk-metal-acero: radial-gradient(48% 60% at 92% 0, rgba(214, 236, 255, 0.5), transparent), linear-gradient(165deg, #2a5f87, #1d4c73 50%, #123450);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
   --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
@@ -528,6 +525,7 @@
   --fk-barra-sombra: rgba(15, 48, 41, 0.12);
   --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
+  --fk-barra-aqui-letra: #ffdc78;  /* su nombre, más claro para que se lea */
   --fk-barra-luz: rgba(243, 192, 60, 0.24);        /* la que cae de la marca */
   --fk-barra-luz-icono: rgba(243, 192, 60, 0.12);  /* y la que rodea el ícono */
   --fk-barra-moneda-1: #ffe08a;    /* Registrar, una moneda */

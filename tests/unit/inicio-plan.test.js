@@ -118,8 +118,13 @@ describe('las opciones', () => {
   });
   it('con los valores ocultos no hay barra que los deje ver', () => {
     const html = htmlOpciones({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY }, '', true);
-    expect(html).toContain('fondo-barra--oculta');
-    expect(html).not.toMatch(/--queda:|flex-grow|1\.547\.500/);
+    expect(html).toContain('Te quedarían');
+    expect(html).not.toMatch(/fondo-barra__linea|--queda:|1\.547\.500/);
+  });
+  it('el plan dice "Usarías": todavía no se descuenta nada (ADR 360)', () => {
+    const html = htmlOpciones({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY });
+    expect(html).toContain('Usarías');
+    expect(html).toContain('fondo-barra__linea');
   });
 });
 

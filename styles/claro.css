@@ -1,34 +1,48 @@
 /* ============================================================
-   FINKO - EL TEMA CLARO DEL TELÉFONO (ADR 357)
-   Blanco con tres luces quietas: menta arriba, verde y celeste abajo. Los
-   textos van en verde profundo y, detrás de una ventana, el velo es verde.
-   Las luces son degradados fijos: no se repintan al bajar. El niño y el
-   computador conservan los suyos.
+   FINKO - EL TEMA CLARO DEL TELÉFONO (ADR 357 y 360)
+   Un verde muy claro, parejo, con la luz arriba y un grano apenas
+   visible. Encima, los cuadros blancos y los botones flotan: se separan
+   por su relieve y su sombra, nunca por un contorno. El fondo es fijo: no
+   se repinta al bajar. El niño y el computador conservan los suyos.
    ============================================================ */
 
 @media (max-width: 1023.98px) {
   body.light-theme:not(.kid) {
-    --fk-ini-papel: #fbfefc;
-    --fk-ini-hoja: #fbfefc;
-    --fk-ini-apoyo: #41584e;
+    --fk-ini-papel: #e2e9df;
+    --fk-ini-hoja: #e2e9df;
+    --fk-ini-hoja-suave: #cfdccf;
+    --fk-ini-apoyo: #17392c;
     --fk-text-primary: #0d3327;
-    --fk-text-muted: #51605a;
+    --fk-text-secondary: #17392c;
+    --fk-text-muted: #17392c;
+    --fk-text-accent: #0a5439;
+    --fk-success-text: #0a5439;
+    --fk-danger-text: #97131f;
+    --fk-dom-agenda-text: #3142b4;
     --fk-bg-overlay: rgba(14, 62, 50, 0.6);
-    --fk-pz-sombra: inset 0 0 0 1px rgba(13, 74, 56, 0.09), 0 14px 28px -8px rgba(13, 84, 62, 0.26);
-    --luces:
-      radial-gradient(80% 40% at 100% 0, rgba(64, 214, 150, 0.42), transparent),
-      radial-gradient(85% 46% at 0 100%, rgba(43, 196, 130, 0.42), transparent),
-      radial-gradient(60% 36% at 100% 88%, rgba(90, 180, 225, 0.3), transparent);
+    --fk-pz-sombra: inset 0 2px 0 #ffffff, 0 1px 2px rgba(13, 60, 44, 0.16), 0 16px 30px -8px rgba(13, 60, 44, 0.4);
+    --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.26'/%3E%3C/svg%3E");
+    --fondo: var(--grano), radial-gradient(130% 55% at 50% 0, rgba(255, 255, 255, 0.6), transparent), var(--fk-ini-papel);
   }
 
   /* ── LA PÁGINA ────────────────────────────────────────────── */
-  body.light-theme:not(.kid)::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--luces); pointer-events: none; }
+  body.light-theme:not(.kid)::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--fondo); pointer-events: none; }
   body.light-theme:not(.kid) .app-shell { background: none; }
   /* El buscador de Movimientos solo tapa lo de atrás cuando queda pegado arriba. */
   body.light-theme:not(.kid) #movimientos-filtros:not([data-pegada]) { background: none; box-shadow: none; }
 
+  /* ── LOS RENGLONES QUE SE TOCAN ───────────────────────────── */
+  body.light-theme:not(.kid) .gru-todos,
+  body.light-theme:not(.kid) .como-funciona { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-text-primary); }
+
+  /* La pantalla del nombre: sus botones chicos flotan como los demás. */
+  body.light-theme:not(.kid) .pu-aceptar,
+  body.light-theme:not(.kid) .pu-leer button,
+  body.light-theme:not(.kid) .pu--nombre .pu__salidas > .pu-enlace { box-shadow: var(--fk-metal-plata-borde); }
+
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
   body.light-theme:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
   body.light-theme:not(.kid) .mini-hoja__panel,
-  body.light-theme:not(.kid) .pu-hoja { background: var(--luces), var(--fk-ini-hoja); }
+  body.light-theme:not(.kid) .pu-hoja,
+  body.light-theme:not(.kid) .pu-cuadro { background: var(--fondo); }
 }

@@ -13,13 +13,13 @@
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { f, esc, hoy } from '../infra/utils.js';
-import { icon } from '../infra/icons.js';
+import { icon, sello } from '../infra/icons.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { cualesPagos, dineroDeInicio, ingresosPorLlegar, pagosDeInicio, yaCuentaIngresos } from '../infra/inicio.js';
 import { opcionesParaPagar, pagoQueNoAlcanza, planVigente, recordarEl, textoDelPlan } from '../infra/plan-pagos.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
 import { registrarAccion } from './actions.js';
-import { ajustarBarraDelFondo, htmlBarraDelFondo } from './barra-del-fondo.js';
+import { htmlBarraDelFondo } from './barra-del-fondo.js';
 import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -94,12 +94,12 @@ const _METAL = { fondo: 'esmeralda', esperar: 'acero', fecha: 'cobre' };
 /** @param {string} actual el plan que ya había. */
 export function htmlOpciones({ dinero, pago, hoyISO }, actual = '', oculto = false) {
   const filas = opcionesParaPagar({ dinero, pago, hoyISO }).map((o) => {
-    const dentro = `<span class="plan-opcion__icono" aria-hidden="true">${icon(o.icono)}</span>
+    const dentro = `${sello(o.parte)}
         <span class="plan-opcion__textos"><b>${o.titulo}</b>${o.texto ? ` <span>${esc(o.texto)}</span>` : ''}</span>`;
     if (o.id === 'no') return `<li class="plan-opcion plan-opcion--no">${dentro}</li>`;
     const es = o.id === actual;
     return `<li><button type="button" class="plan-opcion" data-metal="${_METAL[o.id]}" data-action="inicio-plan-elegir" data-plan="${o.id}"${es ? ' aria-current="true"' : ''}>${dentro}${icon(es ? 'check' : 'chevron-right')}
-        ${o.usa ? htmlBarraDelFondo({ queda: o.queda, usa: o.usa, oculto, quedan: 'Te quedarían' }) : ''}</button></li>`;
+        ${o.usa ? htmlBarraDelFondo({ queda: o.queda, usa: o.usa, oculto, esPlan: true }) : ''}</button></li>`;
   }).join('');
   const hasta = cualesPagos(dinero);
   return `
@@ -130,7 +130,6 @@ function _verOpciones() {
   const s = _situacion();
   if (!s.pago) { cerrarModal(_hoja()); return; }
   _pintar(htmlOpciones(s, planVigente(S.config?.planPagos, s.dinero, s.hoyISO)?.tipo, montosOcultos('dash')));
-  ajustarBarraDelFondo(_hoja());
 }
 
 function _abrirOpciones() {

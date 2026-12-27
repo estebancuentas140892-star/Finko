@@ -163,12 +163,16 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 });
 
-// ADR 357: donde la luz del tema claro es más fuerte, los textos se siguen leyendo.
-describe('el tema claro con luz', () => {
+// ADR 360: el fondo del tema claro. Los textos llegan a 7:1, también donde un
+// cuadro proyecta su sombra.
+describe('el fondo del tema claro', () => {
   const hoja = css('claro.css');
   const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
-  const [luces] = hoja.match(/--luces:[^;]+/);
-  it.each(['text-primary', 'ini-apoyo', 'text-muted'])('--fk-%s se lee', (tinta) => {
-    for (const v of luces.match(/rgba\([^)]+\)/g)) expect(contraste(color(tinta), velo(v, color('ini-papel')))).toBeGreaterThanOrEqual(4.5);
+  const enSombra = velo('rgba(13, 60, 44, 0.16)', color('ini-papel'));
+  it.each(['text-primary', 'text-secondary', 'text-muted', 'ini-apoyo'])('--fk-%s se lee', (tinta) => {
+    expect(contraste(color(tinta), enSombra)).toBeGreaterThanOrEqual(7);
+  });
+  it.each(['text-accent', 'success-text', 'danger-text'])('--fk-%s se lee', (tinta) => {
+    expect(contraste(color(tinta), color('ini-papel'))).toBeGreaterThanOrEqual(6.5);
   });
 });
