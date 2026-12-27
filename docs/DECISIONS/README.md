@@ -326,3 +326,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 328 | [Tino detrás del cuadro](328-tino-detras-del-cuadro.md) | Vigente (cambia el 215 D1 y D6) |
 | 329 | [Para empezar, en cuadros](329-para-empezar-en-cuadros.md) | Vigente (cambia la pantalla vacía del 277 y del 283) |
 | 330 | [La barra de abajo, en metal](330-la-barra-de-abajo-en-metal.md) | Vigente (cambia el fondo del 307 y del 318, y D2 del 329) |
+| 332 | [Tino asomado en las hojas](332-tino-asomado-en-las-hojas.md) | Vigente (amplía el 328; cambia el 130 D2 y la pose del 127 D9) |

@@ -120,6 +120,8 @@ test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () =
     expect(panel.height).toBeLessThanOrEqual(480);
     await cuerpo.evaluate(el => { el.scrollTop = el.scrollHeight; });
     await expect(hoja.locator('.para-que__boton')).toBeInViewport();
+    // ADR 332: Tino se asoma por encima y no se sale de la pantalla.
+    await expect(hoja.locator('.tino-asomado')).toBeInViewport({ ratio: 1 });
   });
 });
 

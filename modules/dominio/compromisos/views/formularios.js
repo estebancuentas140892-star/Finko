@@ -38,7 +38,6 @@ import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../..
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { propiasParaElegir } from '../../../infra/categorias-propias.js';
-import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja, htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
@@ -1561,7 +1560,8 @@ ${tarjeta ? '' : cupoHtml}
       ${htmlMiniHoja({
         id: 'comp-tasa-ayuda',
         titulo: '¿Dónde está la tasa?',
-        cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
+        cuerpo: `<div class="ayuda-tino"><p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
+        tino: true,
         pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
       })}
       ${htmlAyudaTino({

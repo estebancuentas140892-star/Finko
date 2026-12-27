@@ -72,7 +72,8 @@ describe('htmlHojaParaQue', () => {
     const rutas = [...d.querySelectorAll('.para-que__fila .para-que__t')].map(t => t.textContent);
     expect(rutas).toEqual(['Gastos › Fijos', 'Gastos › Deudas', 'Más › Me deben']);
     expect(d.querySelector('.para-que__boton').textContent).toBe('El botón + de abajo registra un gasto aquí.');
-    expect(d.querySelector('.para-que__tino [data-pose], [data-pose]').dataset.pose).toBe('explica');
+    // ADR 332: Tino se asoma por encima de la hoja, fuera del cuerpo que se desplaza.
+    expect(d.querySelector('[data-pose]')).toBeNull();
   });
 
   it('Ahorro: la misma lista de cuatro lugares, la propia sin enlace y "estás aquí"', () => {

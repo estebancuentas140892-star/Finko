@@ -59,12 +59,13 @@
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
-| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`, `catalejo`, `grafica`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
+| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`, `grafica`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
 | "¿Cómo salir más rápido?" | `modules/dominio/compromisos/views/estrategia.js` | `plan-salida__tino`, `estrategia-card__tino` | ~110 |
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |
 | Bienvenida del usuario nuevo | `index.html` | `.hero-guia__bienvenida` | ~710 |
 | Paso del nombre del onboarding (ADR 130 y 324) | `modules/ui/onboarding.js` | `htmlPasoNombre()`, `.pu__tino` | ~188 |
+| Tino asomado por encima de una hoja (ADR 332) | `styles/identidad.css` | `.tino-asomado`; `tino: true` en `htmlMiniHoja()` | - |
 | Novedades tras actualizar y su catálogo (ADR 130) | `modules/ui/novedades.js`, `modules/core/constants.js` | `.modal--novedades`, `NOVEDADES_POR_VERSION` | ~44, ~991 |
 | Explicación de la distribución | `modules/dominio/tesoreria/views/distribucion.js` | `distribuir-card__tino` | ~985 |
 | Hitos, foto y comparación | `modules/ui/celebraciones.js` | `HITOS`, `fotoHitos()`, `hitosNuevos()` | ~40 |

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
+
+SW v1116. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
+
+- Tres dibujos nuevos: `asomado`, `festeja` y `catalejo`. Metas ya no usa una pose prestada.
+- En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
+- "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
+
 ### style(identidad): TIN.3, Tino detrás del cuadro · 2026-12-27
 
 SW v1114. [ADR 328](DECISIONS/328-tino-detras-del-cuadro.md), fichas [orientacion](contexto/orientacion.md) e [identidad](contexto/identidad.md).

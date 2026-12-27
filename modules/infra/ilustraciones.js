@@ -133,6 +133,10 @@ export const TINO_ORIGINAL = Object.freeze({
   factura:          { ancho: 229, alto: 228 },
   frasco:           { ancho: 141, alto: 201 },
   cuenta:           { ancho: 158, alto: 170 },
+  // TIN.4 (ADR 332): hechas para salir detrás de un cuadro.
+  asomado:          { ancho: 1429, alto: 1418 },
+  festeja:          { ancho: 916, alto: 845 },
+  catalejo:         { ancho: 934, alto: 765 },
 });
 
 /**
@@ -144,7 +148,6 @@ export const TINO_ORIGINAL = Object.freeze({
 export const POSE_TINO_INTERINA = Object.freeze({
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
-  catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
   grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
 

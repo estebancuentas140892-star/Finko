@@ -42,15 +42,15 @@ describe('las novedades tras actualizar (ADR 130 D2 y D3)', () => {
     expect(NOVEDADES_POR_VERSION[672].items.some((i) => i.includes('Tino'))).toBe(true);
   });
 
-  it('quien venía de antes la ve una vez, con Tino explicando arriba del título', () => {
+  it('quien venía de antes la ve una vez, con Tino asomado por encima', () => {
     S.config.ultimaVersionVista = 0;
     mostrarNovedadesSiHay();
     const modal = document.querySelector('.modal--novedades');
     expect(modal).not.toBeNull();
-    const tino = modal.querySelector('.modal__header .tino-sol.novedades__tino');
-    expect(tino?.dataset.pose).toBe('explica');
+    const tino = modal.querySelector(':scope > .tino-asomado');
+    expect(tino?.dataset.pose).toBe('asomado');
     // Tino va antes del título: el lector de pantalla salta la imagen decorativa.
-    expect(tino.nextElementSibling.id).toBe('novedades-title');
+    expect(tino.nextElementSibling.querySelector('#novedades-title')).not.toBeNull();
     expect(modal.textContent).toContain('Finko estrena imagen');
   });
 

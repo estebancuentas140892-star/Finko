@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Tino detrás del cuadro. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino asomado, celebra y con catalejo. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1114) |
+| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1116) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (rama del ADR 328). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tino asomado, celebra y con catalejo - 2026-12-27**
+Tres dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1116.
 
 **Tino detrás del cuadro - 2026-12-27**
 Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
@@ -40,9 +43,6 @@ Fijos y Deudas cuando están vacíos ([ADR 329](DECISIONS/329-para-empezar-en-cu
 
 **La barra de metal y los cuadros - 2026-12-27**
 Gastos y Ahorro, y Día a día por dentro ([ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)). SW v1111.
-
-**La factura se va llenando - 2026-12-27**
-Cada dato entra como un renglón; lo que falta, abajo ([ADR 326](DECISIONS/326-la-factura-se-va-llenando.md)). SW v1110.
 
 ---
 

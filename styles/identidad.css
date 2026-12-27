@@ -681,6 +681,32 @@ body:not(.light-theme) .cov__fill {
   -webkit-user-drag: none;
 }
 
+/* Tino asomado por encima de una hoja (ADR 332): apoya los
+   brazos en su borde y solo las manos bajan de él (9,5 % del dibujo). La
+   hoja le deja su espacio arriba; en una pantalla muy bajita no sale. */
+.tino-asomado {
+  width: 176px;
+  position: absolute;
+  bottom: 100%;
+  left: var(--fk-space-4);
+  z-index: 2;
+  translate: 0 9.5%;
+  pointer-events: none;
+}
+.modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
+  position: relative;
+  overflow: visible;
+  max-height: calc(100dvh - 12rem);
+}
+.mini-hoja__panel:has(> .tino-asomado) { max-height: calc(100% - 11rem); }
+/* La ventana del computador va centrada: baja para dejarle su lugar. */
+@media (min-width: 481px) {
+  .modal-overlay:not(.leccion-overlay) > .modal:not(.modal--sheet):has(> .tino-asomado) { margin-top: 10rem; }
+}
+@media (max-height: 520px) {
+  .tino-asomado { display: none; }
+}
+
 /* La bienvenida de Inicio (guía del usuario nuevo, ADR 126 D5): Tino
    saluda junto al título. */
 .hero-guia__bienvenida {
@@ -703,9 +729,10 @@ body:not(.light-theme) .cov__fill {
   letter-spacing: -0.02em;
 }
 
-/* Las novedades tras actualizar (ADR 130 D2): Tino explica arriba del
-   título, los dos centrados. */
+/* Las novedades tras actualizar (ADR 130 D2 y 332): Tino se asoma por
+   encima; el título, centrado. */
 .modal--novedades .modal__header {
+  padding-top: var(--fk-space-6);
   flex-direction: column;
   justify-content: center;
   text-align: center;
@@ -797,6 +824,12 @@ body:not(.light-theme) .cov__fill {
     linear-gradient(120deg, color-mix(in srgb, var(--fk-brand-girasol) 14%, var(--fk-bg-elevated)), var(--fk-bg-elevated) 70%);
 }
 .fk-toast__tino { --tino-sol: 64px; }
+/* ADR 332: el que celebra va grande, apoyado en el borde de abajo del aviso. */
+.fk-toast__tino[data-pose="festeja"] {
+  width: 104px;
+  align-self: end;
+  margin: 0 0 -14px;
+}
 .fk-toast--tino .fk-toast__titulo {
   font-family: var(--fk-font-display);
   font-weight: var(--fk-font-bold);
@@ -10765,7 +10798,6 @@ label.config-accion { cursor: pointer; }
     min-height: 56px;
     padding-right: var(--fk-space-10);
   }
-  .para-que__tino { flex: none; }
   .para-que__titulo {
     margin: 0;
     font-family: var(--fk-font-display);
@@ -10943,6 +10975,9 @@ label.config-accion { cursor: pointer; }
   .tino-detras[data-pose="reserva"] { --tino-ventana: 20 / 23; }
   .tino-detras[data-pose="frasco"] { --tino-ventana: 141 / 201; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
   .tino-detras[data-pose="sembrar"] { --tino-ventana: 881 / 713; max-height: 170px; margin-bottom: calc(-1 * var(--fk-space-4)); z-index: 2; }
+  .tino-detras:is([data-pose="catalejo"], [data-pose="festeja"]) { max-width: 100%; }
+  .tino-detras[data-pose="catalejo"] { --tino-ventana: 934 / 765; }
+  .tino-detras[data-pose="festeja"] { --tino-ventana: 916 / 845; }
   .tino-detras + * { position: relative; z-index: 1; }
 
   /* D6: en Mis cuentas, Tino al lado del título, en tres tamaños según cuánto texto cabe a
@@ -11224,8 +11259,10 @@ label.config-accion { cursor: pointer; }
   .regreso__diferencia:empty { display: none; }
   .regreso__listo { width: 100%; min-height: 50px; }
   .regreso-fin { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-  .regreso-fin__titulo { margin: 6px 0 0; font-size: 1.375rem; font-weight: 750; outline: none; }
-  .regreso-fin__d { margin: 0 0 10px; line-height: 1.5; color: var(--fk-text-secondary); }
+  .regreso-fin .tino-detras { min-height: 150px; }
+  .regreso-fin__cuadro { width: 100%; padding: 16px; border: 1px solid var(--fk-border-subtle); border-radius: var(--fk-radius-lg); background: var(--fk-bg-elevated); }
+  .regreso-fin__titulo { margin: 0 0 4px; font-size: 1.375rem; font-weight: 750; outline: none; }
+  .regreso-fin__d { margin: 0; line-height: 1.5; color: var(--fk-text-secondary); }
   .regreso-fin__d b { color: var(--fk-text-primary); white-space: nowrap; }
   .regreso--fin .modal__title { visibility: hidden; }
 
@@ -11236,6 +11273,7 @@ label.config-accion { cursor: pointer; }
   .semana__avance > span { margin-left: 6px; font-size: 0.8125rem; color: var(--fk-text-secondary); white-space: nowrap; }
   .semana__rotulo { margin: 0; font-size: 0.9375rem; font-weight: 400; line-height: 1.45; color: var(--fk-text-secondary); outline: none; }
   .semana__titulo { min-width: 0; margin: 0; font-size: 1.25rem; font-weight: 750; line-height: 1.3; color: var(--fk-text-primary); outline: none; }
+  .semana__titulo--solo { text-align: center; }
   .regreso__pregunta:focus { outline: none; }
   .semana__cifra { margin: 4px 0 8px; font-size: clamp(1.75rem, 11vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--fk-text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .semana__cambio {
