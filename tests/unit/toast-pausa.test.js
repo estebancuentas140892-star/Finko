@@ -121,10 +121,17 @@ describe('lo que dice el aviso', () => {
     expect(detalle()).toBeNull();
   });
 
+  it('cómo quedó cada lugar: qué es y cuánto, con su logo (ADR 349)', () => {
+    mostrarToast({ titulo: 'Pagaste la cuota', cifras: [{ logo: '<i></i>', texto: 'Te queda en <b>', valor: '$2.460.000' }] });
+    expect([...aviso().querySelectorAll('.fk-toast__cifra')].map(c => c.textContent.trim())).toEqual(['Te queda en <b> $2.460.000']);
+    expect(aviso().querySelector('.fk-toast__cifra > i')).not.toBeNull();
+    expect(detalle()).toBeNull();
+  });
+
   it('"Deshacer" va primero y al lado lo otro que se puede hacer', () => {
     const cobraron = vi.fn();
-    mostrarToast({ titulo: 'Pagaste la cuota', accion: { texto: 'Deshacer', alTocar: () => {} }, enlace: { texto: '¿Te cobraron más?', alTocar: cobraron } });
-    expect([...aviso().querySelectorAll('.fk-toast__pie button')].map(b => b.textContent)).toEqual(['Deshacer', '¿Te cobraron más?']);
+    mostrarToast({ titulo: 'Pagaste la cuota', accion: { texto: 'Deshacer', alTocar: () => {} }, enlace: { texto: 'Me cobraron más', alTocar: cobraron } });
+    expect([...aviso().querySelectorAll('.fk-toast__pie button')].map(b => b.textContent)).toEqual(['Deshacer', 'Me cobraron más']);
     aviso().querySelector('.fk-toast__enlace').click();
     expect(cobraron).toHaveBeenCalledOnce();
   });

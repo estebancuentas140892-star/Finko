@@ -14,11 +14,26 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): VOZ.3, la factura de papel térmico · 2026-12-27
 
-SW v1134. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
+SW v1136. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
 
 - Todo va en la factura: `htmlRenglones()` pinta también lo que falta, y salen `htmlPorLlenar()` y `htmlLoQueFalta()`.
 - "¿Qué es?" pasa a Corregir, en seis cuadros. "Puedes decir" muestra dónde queda cada frase.
 - Tokens `--fk-tiquete-*`; DM Mono se carga solo para la factura.
+- De paso, en las ventanas verdes: los textos de color toman `--fk-ventana-*` para llegar a 4,5:1, y "Siguiente" vuelve a verse apagado hasta que se escriba.
+
+### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
+
+SW v1135. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).
+
+- Con `data-teclado`, la casilla queda transparente y no con `display: none`: tiene que poder recibir el foco, que es lo que baja el teclado.
+- El aviso del nombre reemplaza al rótulo y el campo no cambia de alto.
+
+### style(aspecto): ASP.15, el aviso de un pago y los logos en claro · 2026-12-27
+
+SW v1134. [ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `mostrarToast()` acepta `cifras`; quien avise de un pago las pide a `cifrasDelPago()` y no escribe el párrafo.
+- El color de los logos en claro sale de `--marca-hondo`: una marca nueva lo toma sola.
 
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 

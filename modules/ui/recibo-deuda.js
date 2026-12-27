@@ -12,6 +12,7 @@ import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { S } from '../core/state.js';
 import { announce } from '../infra/a11y.js';
 import { interesDelPago, loQueBaja, tasaDelMes } from '../infra/interes-deuda.js';
+import { tejaDePago } from '../infra/fila-pago.js';
 import { usuraHoy } from '../infra/indicadores.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
 import { nivelActual } from '../infra/nivel.js';
@@ -30,6 +31,7 @@ import { alternarOtraForma, decirQueCambio, htmlPlanCorto } from '../dominio/com
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import { boton } from './anotar-vista.js';
+import { cifrasDelPago } from './cifras-del-pago.js';
 import * as vista from './deuda-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -117,8 +119,9 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   const esLaCuota = antes.cuota && monto - (cargo?.monto ?? 0) === antes.cuota.monto;
   mostrarToast({
     titulo: esLaCuota ? `Pagaste ${esTarjeta(c) ? `el mínimo ${antes.de}` : `la cuota ${antes.de}`}` : `Abonaste ${antes.a}`,
-    detalle: [...(_oculto() ? [] : [`Debes ${f(r.saldo)}`]), ...queda],
-    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: '¿Te cobraron más?', alTocar: () => _abrirCargo(r.gastoId) } : null,
+    detalle: cuenta ? '' : 'Tus cuentas no cambian.',
+    cifras: _oculto() ? [] : [{ logo: tejaDePago(c, '', S.categoriasPersonalizadas ?? []), texto: 'Te falta por pagar', valor: f(r.saldo) }, ...cifrasDelPago(cuenta, fondo)],
+    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: 'Me cobraron más', alTocar: () => _abrirCargo(r.gastoId) } : null,
     accion: _deshacer(r.deshacer),
   });
 }

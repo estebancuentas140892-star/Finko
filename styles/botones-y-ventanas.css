@@ -18,6 +18,7 @@
   body:not(.kid) .btn-primary:disabled,
   body:not(.kid) .btn-primary[aria-disabled="true"],
   body:not(.kid) .btn-primary.preguntas__seguir--apagado,
+  body:not(.kid) .kp--vacio > .btn.kp__accion:not([data-vacio-sigue]),
   body:not(.kid) .modal .btn-danger:disabled,
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
@@ -40,8 +41,13 @@
     --fk-tecla-bg: var(--fk-ini-hoja-suave);
     --fk-text-secondary: var(--fk-ventana-apoyo);
     --fk-text-muted: var(--fk-ventana-apoyo);
+    --fk-warning-text: var(--fk-ventana-cuidado);
+    --fk-danger-text: var(--fk-ventana-peligro);
+    --fk-dom-compromisos-text: var(--fk-ventana-deuda);
+    --fk-dom-personales-text: var(--fk-ventana-persona);
     background: var(--fk-ventana);
   }
+  body:not(.kid, .light-theme) #form-gasto-fijo.form-papel #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] > .chip-fecha:has(:checked) { color: var(--fk-ventana-fondo); }
   /* El fondo de la primera vez sigue al de su cuadro. */
   body:not(.kid, .light-theme) .modal-overlay.primer-uso { --fk-bg-base: var(--fk-ventana-fondo); }
   body:not(.kid) .pu-cuadro > .pu__pie { background: none; }

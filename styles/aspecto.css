@@ -263,6 +263,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
       var(--marca-base);
   }
   body:not(.kid) .bank-avatar::after { box-shadow: inset 0 1px 0 var(--fk-logo-filo), inset 0 0 0 1px var(--fk-logo-borde), inset -1px -1px 2px var(--marca-color); }
+  /* Sobre claro, el borde de luz se pierde: borde, fondo y sombra van en su propio color (ADR 349). */
+  body.light-theme:not(.kid) .bank-avatar:not(.hero-inicio *, .pu-lugares *) { --fk-logo-filo: rgb(255 255 255 / 0.55); --fk-logo-sombra: 0 3px 7px -1px color-mix(in srgb, var(--marca-hondo) 60%, transparent); }
+  body.light-theme:not(.kid) .bank-avatar:not(.bank-avatar--claro, .hero-inicio *, .pu-lugares *)::after { box-shadow: inset 0 1.5px 1px var(--fk-logo-filo), inset 0 0 0 1.25px var(--marca-hondo), inset 0 -4px 5px -2px color-mix(in srgb, var(--marca-hondo) 75%, transparent); }
   body:not(.kid) .bank-avatar--claro { --fk-logo-plata: initial; }
   body:not(.kid) .bank-avatar--claro::after { box-shadow: inset 0 0 0 1px var(--fk-logo-claro); }
   /* En un celular limitado (ADR 313), un solo degradado y sin sombra. */
@@ -511,46 +514,94 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* La copia que va dentro del detalle de una deuda o un fijo. */
   body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: 100%; }
 
-  /* ── 4b. LO QUE PASÓ (ADR 301 D7) ─────────────────────────────
-     El aviso después de guardar o pagar: la tarjeta menta del diseño, sobre
-     la barra, con lo que cambió arriba y lo que se puede hacer debajo. */
+  /* ── 4b. LO QUE PASÓ (ADR 301 D7 y 349) ───────────────────────
+     El aviso después de guardar o pagar: arriba, qué pasó;
+     abajo, cómo quedó cada lugar y qué se puede hacer. Las piezas encajan:
+     curvas por fuera y casi rectas donde se tocan. */
   body:not(.kid) .fk-toast {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0 12px;
+    gap: 0 10px;
     width: auto;
     max-width: 440px;
-    padding: 14px 8px 14px 14px;
+    padding: 14px;
     border: 0;
-    border-radius: var(--fk-forma-pieza);
-    background: var(--fk-pz-bien);
+    border-radius: 28px;
+    background: var(--fk-aviso);
     box-shadow: var(--fk-shadow-lg);
     color: var(--fk-text-primary);
+    overflow: hidden;
+    isolation: isolate;
   }
+  body:not(.kid, .light-theme) .fk-toast { --fk-text-secondary: var(--fk-ventana-apoyo); }
+  body:not(.kid) .fk-toast--ok::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--fk-ventana-filo); pointer-events: none; content: ''; }
   body:not(.kid) .fk-toast--alerta { background: var(--fk-pz-aviso); }
   body:not(.kid) .fk-toast--peligro { background: var(--fk-ini-vencido); }
+  body:not(.kid) .fk-toast > :is(.fk-toast__icono, .fk-toast__tino) { grid-area: 1 / 1; }
+  body:not(.kid) .fk-toast__body { grid-area: 1 / 2; }
   body:not(.kid) .fk-toast__icono {
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: start;
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
     margin: 0;
-    border-radius: 16px 6px 16px 6px;
-    background: var(--fk-pz-bien-teja);
+    border-radius: 50%;
+    background: var(--fk-aviso-sello);
+    box-shadow: var(--fk-aviso-sello-borde);
     color: var(--fk-pz-sobre);
   }
-  body:not(.kid) .fk-toast--alerta .fk-toast__icono { background: var(--fk-pz-limite-paso); color: var(--fk-ini-papel); }
-  body:not(.kid) .fk-toast--peligro .fk-toast__icono { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
-  body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 24px; width: 24px; height: 24px; }
-  body:not(.kid) .fk-toast__titulo { font-size: 1rem; line-height: 1.3; }
+  body:not(.kid) .fk-toast--alerta .fk-toast__icono { background: var(--fk-pz-limite-paso); box-shadow: none; color: var(--fk-ini-papel); }
+  body:not(.kid) .fk-toast--peligro .fk-toast__icono { background: var(--fk-pz-vencido); box-shadow: none; color: var(--fk-pz-sobre); }
+  body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 24px; width: 24px; height: 24px; stroke-width: 2.6; }
+  body:not(.kid) .fk-toast__titulo { color: inherit; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-bold); text-wrap: balance; }
   body:not(.kid) .fk-toast__detalle { color: inherit; font-size: 0.9375rem; line-height: 1.35; }
-  body:not(.kid) .fk-toast .fk-toast__cerrar { align-self: start; grid-area: 1 / 3; margin: 0; color: inherit; }
-  body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 0 16px; margin-bottom: -10px; }
-  body:not(.kid) .fk-toast__pie > button { margin: 0; padding: 0; color: inherit; font-size: 0.9375rem; }
-  body:not(.kid) .fk-toast__pie > .fk-toast__accion { color: var(--fk-pz-bien-icono); }
+  body:not(.kid) .fk-toast .fk-toast__cerrar { grid-area: 1 / 3; align-self: center; margin: 0 -4px 0 -8px; color: inherit; line-height: 0; }
+  body:not(.kid) .fk-toast__cerrar .icon { --fk-icon-size: 22px; width: 22px; height: 22px; stroke-width: 2.4; }
+
+  body:not(.kid) .fk-toast__cifras,
+  body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 5px; margin-top: 14px; }
+  body:not(.kid) .fk-toast__cifras { flex-direction: column; order: 0; }
+  body:not(.kid) .fk-toast__cifras + .fk-toast__pie { margin-top: 5px; }
+  body:not(.kid) .fk-toast__cifra { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--fk-aviso-punta); background: var(--fk-aviso-pieza); box-shadow: inset 0 0 0 1.25px var(--fk-aviso-pieza-borde); }
+  body:not(.kid) .fk-toast__cifra:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
+  body:not(.kid) .fk-toast__cifra p { min-width: 0; margin: 0; }
+  body:not(.kid) .fk-toast__cifra p > * { display: block; overflow-wrap: anywhere; }
+  body:not(.kid) .fk-toast__cifra span { font-size: 1rem; line-height: 1.25; }
+  body:not(.kid) .fk-toast__cifra p > span { color: var(--fk-text-secondary); }
+  body:not(.kid) .fk-toast__cifra b { color: var(--fk-text-primary); font-size: min(1.4375rem, 7.4vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  body:not(.kid) .fk-toast__cifra > :is(.bank-avatar, .cat-teja, .fk-toast__sin-logo) { flex: none; width: 34px; height: 34px; border-radius: 32%; }
+  body:not(.kid) .fk-toast__sin-logo { display: grid; place-items: center; background: var(--fk-aviso-sello); color: var(--fk-pz-sobre); }
+  body:not(.kid) .fk-toast__sin-logo .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+
+  body:not(.kid) .fk-toast__pie { container-type: inline-size; }
+  body:not(.kid) .fk-toast .fk-toast__pie > button {
+    --arriba: 26px;
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 12px;
+    border-radius: var(--fk-aviso-punta);
+    background: var(--fk-aviso-boton);
+    box-shadow: inset 0 0 0 1.5px var(--fk-aviso-boton-borde);
+    color: var(--fk-aviso-boton-tinta);
+    font-size: 1rem;
+    font-weight: var(--fk-font-bold);
+  }
+  body:not(.kid) .fk-toast__pie .icon { margin: 0; --fk-icon-size: 19px; width: 19px; height: 19px; stroke-width: 2.6; }
+  body:not(.kid) .fk-toast__cifras + .fk-toast__pie > button { --arriba: var(--fk-aviso-punta); }
+  body:not(.kid) .fk-toast .fk-toast__pie > button:first-child { border-top-left-radius: var(--arriba); border-bottom-left-radius: 26px; }
+  body:not(.kid) .fk-toast .fk-toast__pie > button:last-child { border-top-right-radius: var(--arriba); border-bottom-right-radius: 26px; }
+  /* Con la letra grande bajan a dos renglones: la curva, arriba y abajo. */
+  @container (max-width: 17.8rem) {
+    body:not(.kid) .fk-toast .fk-toast__pie > button:first-child:not(:last-child) { flex-basis: 100%; border-radius: var(--arriba) var(--arriba) var(--fk-aviso-punta) var(--fk-aviso-punta); }
+    body:not(.kid) .fk-toast .fk-toast__pie > button:last-child:not(:first-child) { flex-basis: 100%; border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) 26px 26px; }
+  }
 
   /* ── 5. INICIO ────────────────────────────────────────────── */
   body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.25rem, 12.1vw); }

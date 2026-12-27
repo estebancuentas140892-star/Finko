@@ -240,14 +240,15 @@ for (const tema of ['light', 'dark']) {
       expect(k1.w).toBeLessThanOrEqual(90);
       // Sin escribir se ve gris y responde: no avanza y dice qué falta.
       await expect(kp).toHaveClass(/kp--vacio/);
-      const gris = await accion.evaluate(el => getComputedStyle(el).backgroundColor);
+      const fondo = (el) => { const c = getComputedStyle(el); return `${c.backgroundColor} ${c.backgroundImage}`; }; // el dorado es un degradado
+      const gris = await accion.evaluate(fondo);
       await accion.click();
       await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto debes hoy?');
       await foto(page, `gui2-1-vacio-${tema}`);
       expect(await violaciones(page)).toEqual([]);
       await marcar(form, ['4', '5', '0', '0', '000']);
       await expect(kp).not.toHaveClass(/kp--vacio/);
-      expect(await accion.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(gris);
+      expect(await accion.evaluate(fondo)).not.toBe(gris);
       await foto(page, `gui2-2-cifra-${tema}`);
       await revisar(page);
       // Con el teclado del teléfono, las teclas se van y la acción queda ancha.
