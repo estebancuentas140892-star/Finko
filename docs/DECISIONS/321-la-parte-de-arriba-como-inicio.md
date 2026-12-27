@@ -20,6 +20,7 @@ Salen las hojas del logo de todas las portadas, también del primer uso, y los a
 ### D2. Una sola forma
 
 - El degradado termina con la curva y la línea de la barra, y una sombra suave. Ya no sube una hoja clara. Solo el primer uso la conserva, porque ahí no hay barra.
+- El color cambia solo de izquierda a derecha, y poco: el nombre, las pestañas y la cifra se ven como un solo bloque, también al bajar. La primera versión (SW v1096) oscurecía hacia abajo y dejaba una línea bajo las pestañas; el usuario la vio y se corrigió el mismo día.
 - Todo a la izquierda, en el orden de Inicio: de qué es la cifra, en dorado claro; la cifra, de blanco a plata; y lo que la acompaña.
 - Los íconos de arriba, plateados y sin círculo. Se tocan en los mismos 44 px o más.
 

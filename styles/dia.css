@@ -10,7 +10,7 @@
      Un riel sobre la portada: la que se ve va en blanco, con la letra del color
      oscuro de su parte. Siempre en un renglón: la letra crece hasta donde caben
      las cuatro. No llevan avisos, que van en Inicio (ADR 284). */
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { flex-wrap: wrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-1); box-shadow: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { flex-wrap: wrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-color); box-shadow: none; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::after { position: absolute; inset: 6px 12px 0; border-radius: 26px; background: var(--fk-portada-riel); content: ''; pointer-events: none; }
   /* Con la letra grande, dos y dos: la letra no se achica (ADR 276). */
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 0; }

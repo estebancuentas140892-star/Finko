@@ -40,6 +40,29 @@ test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 3
   }
 });
 
+test('el nombre, las pestañas y la cifra llevan el mismo color, sin una línea entre ellos (ADR 321)', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 800 });
+  await sembrar(page, estadoBase());
+  for (const [hash, partes] of [
+    ['gast', ['.bloque-gastos__cab', '.bloque-tabs', '.dia-cabeza::before']],
+    ['fondo', ['.bloque-ahorro__cab', '.bloque-tabs', '.bloque-tabs::before']],
+    ['tesoreria', ['.section__header::before', '.hero-tesoreria::before']],
+  ]) {
+    await page.goto(`/#${hash}`);
+    await expect(page.locator(`.section.active ${partes[0].split('::')[0]}`)).toBeVisible();
+    const vistas = await page.evaluate(ps => ps.map(p => {
+      const [sel, pseudo] = p.split('::');
+      const el = document.querySelector(`.section.active ${sel}`);
+      return { fondo: getComputedStyle(el, pseudo && `::${pseudo}`).backgroundImage, ancho: pseudo ? parseFloat(getComputedStyle(el, `::${pseudo}`).width) : el.getBoundingClientRect().width };
+    }), partes);
+    // De izquierda a derecha y del mismo ancho: a cualquier altura el color es igual.
+    for (const v of vistas) {
+      expect(v.fondo).toContain('linear-gradient(90deg');
+      expect(v).toEqual(vistas[0]);
+    }
+  }
+});
+
 test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de la sección', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
   await sembrar(page, estadoBase());
