@@ -1,0 +1,61 @@
+/* ============================================================
+   FINKO - LAS PIEZAS DE METAL (ADR 327)
+   En el teléfono: la barra de secciones de Gastos y de Ahorro, y
+   los cuadros montados sobre el borde de la portada. La barra lleva a
+   otra sección; los cuadros cambian lo que se ve en la que está abierta.
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  /* ── LA BARRA DE SECCIONES ────────────────────────────────────
+     Piezas pegadas, con las puntas según el lugar. La abierta va en dorado; las
+     demás oscurecen el color de su portada. No llevan avisos, que van en
+     Inicio (ADR 284). Con la letra grande, dos y dos: la letra no se achica. */
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { --punta: 22px; --recta: 6px; flex-wrap: wrap; gap: 4px; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)); padding: 8px 12px 2px; border: 0; border-radius: 0; background: var(--portada-color); box-shadow: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::after { content: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 4px; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab { position: relative; flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 4px; border-radius: var(--recta); background: var(--fk-metal-pieza); box-shadow: var(--fk-metal-pieza-borde); color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-semibold); letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active { background: var(--fk-metal-oro); box-shadow: var(--fk-metal-oro-borde); color: var(--fk-metal-oro-tinta); font-weight: var(--fk-font-bold); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab::before, :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active::after { content: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab:focus-visible { outline: 3px solid var(--fk-portada-tinta); outline-offset: 2px; }
+  /* La primera y la última que se ven: en Principiante, Inversión puede no estar. */
+  .bloque-tabs__par:first-child > .bloque-tabs__tab:first-child { border-top-left-radius: var(--punta); border-bottom-left-radius: var(--punta); }
+  .bloque-tabs__par:last-child > .bloque-tabs__tab:not(:has(~ .bloque-tabs__tab:not([hidden]))) { border-top-right-radius: var(--punta); border-bottom-right-radius: var(--punta); }
+  /* En dos renglones (`data-filas`, shell.js) las puntas son las de toda la figura. */
+  .bloque-tabs[data-filas="2"] > .bloque-tabs__par:first-child > .bloque-tabs__tab:first-child { border-bottom-left-radius: var(--recta); }
+  .bloque-tabs[data-filas="2"] > .bloque-tabs__par:first-child > .bloque-tabs__tab:last-child { border-top-right-radius: var(--punta); }
+  .bloque-tabs[data-filas="2"] > .bloque-tabs__par:last-child > .bloque-tabs__tab:first-child { border-bottom-left-radius: var(--punta); }
+  .bloque-tabs[data-filas="2"] > .bloque-tabs__par:last-child > .bloque-tabs__tab:not(:has(~ .bloque-tabs__tab:not([hidden]))) { border-top-right-radius: var(--recta); }
+
+  /* ── LOS CUADROS SOBRE EL BORDE ───────────────────────────────
+     Mitad en la portada y mitad en la lista: se ven como botones. La sección
+     pone sus colores; la portada de arriba les deja el espacio. */
+  .cuadros { position: relative; z-index: 2; margin-top: -58px; container-type: inline-size; }
+  .cuadros__fila { --punta: 24px; --recta: 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+  .cuadro { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; min-height: 96px; margin: 0; padding: 11px 7px 10px; border: 0; border-radius: var(--recta); background: var(--fk-metal-luz-arriba), radial-gradient(38% 60% at 100% 0, var(--cuadro-luz), transparent), var(--fk-metal-sombra-abajo), var(--cuadro-fondo); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-portada-tinta); font: inherit; line-height: 1.2; text-align: center; cursor: pointer; }
+  .cuadro:first-child { border-top-left-radius: var(--punta); border-bottom-left-radius: var(--punta); }
+  .cuadro:last-child { border-top-right-radius: var(--punta); border-bottom-right-radius: var(--punta); }
+  .cuadro .icon { --fk-icon-size: 23px; flex: none; margin-bottom: 2px; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.6; }
+  .cuadro__nombre { font-size: 1rem; font-weight: var(--fk-font-semibold); letter-spacing: -0.02em; text-wrap: balance; }
+  /* Una palabra larga ("Entretenimiento") cabe entera también en 320. */
+  .cuadro__dato { max-width: 100%; overflow-wrap: break-word; font-size: min(1.3125rem, 6.1cqw); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.03em; text-wrap: balance; }
+  /* El abierto: su color vivo, el filo dorado y la marca de la barra de abajo. */
+  .cuadro[aria-pressed="true"] { background: var(--fk-metal-luz-arriba), radial-gradient(38% 60% at 100% 0, var(--cuadro-luz-abierto), transparent), var(--fk-metal-sombra-abajo), var(--cuadro-abierto); box-shadow: var(--fk-metal-cuadro-abierto); }
+  .cuadro[aria-pressed="true"]::before { position: absolute; top: 0; left: calc(50% - 19px); width: 38px; height: 5px; border-radius: 0 0 5px 5px; background: var(--fk-barra-aqui); content: ''; }
+  .cuadro[aria-pressed="true"] .icon { stroke: url("#barra-oro") var(--fk-barra-aqui); }
+  /* Con la letra grande en un celular angosto, uno debajo del otro. */
+  @container (max-width: 17rem) {
+    .cuadros__fila { grid-auto-flow: row; }
+    .cuadro { flex-flow: row wrap; justify-content: center; align-content: center; gap: 2px 8px; min-height: 0; padding: 12px 8px; }
+    .cuadro .icon { margin-bottom: 0; }
+    .cuadro__dato { flex-basis: 100%; font-size: 1.3125rem; }
+    .cuadro:first-child { border-radius: var(--punta) var(--punta) var(--recta) var(--recta); }
+    .cuadro:last-child { border-radius: var(--recta) var(--recta) var(--punta) var(--punta); }
+  }
+  .cuadro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  #sec-gast .cuadros { --cuadro-fondo: var(--fk-cuadro-gast); --cuadro-luz: var(--fk-cuadro-gast-luz); --cuadro-abierto: var(--fk-cuadro-gast-abierto); --cuadro-luz-abierto: var(--fk-cuadro-gast-abierto-luz); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cuadro, .bloque-tabs__tab { transition: transform var(--fk-duration-fast) var(--fk-ease-out); }
+    .cuadro:active, :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab:active { transform: scale(0.98); }
+  }
+}

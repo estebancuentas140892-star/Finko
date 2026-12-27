@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### style(gastos): DIA.4, la barra de metal y los cuadros sobre el borde · 2026-12-27
+
+SW v1111. [ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
+
+- La barra cambia a la vez en Gastos y en Ahorro. Con la letra grande va en dos renglones, sin achicarse.
+- En qué se va dice la categoría con más gasto, en vez de cuántas categorías hay. La frase que explica cada cuadro sale solo la primera vez.
+- La lista de gastos ya no escribe la categoría si su dibujo la dice (`categoriaALaVista()`); en Otros y en las propias, sí. Va igual en los tres niveles y en Movimientos.
+- Los cuadros de los bancos: Efectivo salía con dos puntas, porque la regla de dos columnas pesaba más que la de tres. Ahora manda el orden (`:where()`), con una prueba de uno a nueve cuadros.
+- `infra/cuadros.js` y `styles/piezas-metal.css` son la pieza que usará Fijos. Por dentro, Fijos no cambió.
 
 ### feat(registrar): MANO.7, la factura se va llenando · 2026-12-27
 

@@ -32,7 +32,7 @@ async function abrir(page, estado = ESTADO) {
   await expect(page.locator('.dia-total')).toBeVisible();
 }
 
-const cuadro = (page, id) => page.locator(`.dia-cuadro[data-cuadro="${id}"]`);
+const cuadro = (page, id) => page.locator(`.cuadro[data-cuadro="${id}"]`);
 const guardado = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 const hoja = page => page.locator('#modal-dia[data-open]');
 
@@ -159,7 +159,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await abrir(page, { ...ESTADO, config: { ...ESTADO.config, nivel } });
     await expect(cuadro(page, 'historial')).toHaveAttribute('aria-pressed', 'true');
     await expect(cuadro(page, 'historial')).toContainText('7 gastos');
-    await expect(cuadro(page, 'en-que')).toContainText('6 categorías');
+    await expect(cuadro(page, 'en-que')).toContainText(/En qué se va\s+\S+/);
     await expect(page.locator('.dia-pieza')).toHaveCount(0);
     await expect(page.locator('.dia-para')).toHaveText('Lo que gastaste, día por día.');
     const antes = (await cuadro(page, 'en-que').boundingBox()).y;
@@ -169,14 +169,14 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await expect(page.locator('.dia-gasto')).toHaveCount(0);
     await expect(page.locator('.dia-media')).toHaveCount(nivel === 'avanzado' ? 1 : 0);
     await cuadro(page, 'historial').click();
-    await expect(page.locator('.dia-para')).toHaveCount(nivel === 'principiante' ? 1 : 0);
+    await expect(page.locator('.dia-para')).toHaveCount(0);
 
     // Cambiar de mes y cerrar una hoja no cambian el cuadro; volver a entrar, sí.
     await cuadro(page, 'en-que').click();
     await page.locator('.dia-mes').click();
     await hoja(page).getByRole('button', { name: /Noviembre/ }).click();
     await expect(cuadro(page, 'en-que')).toHaveAttribute('aria-pressed', 'true');
-    await expect(cuadro(page, 'en-que')).toContainText('1 categoría');
+    await expect(cuadro(page, 'en-que')).toContainText('Mercado');
     await page.locator('.dia-semana--todo').click();
     await expect(page).toHaveURL(/#analisis$/);
     await page.goBack();

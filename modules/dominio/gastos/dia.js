@@ -8,7 +8,8 @@
 import { S } from '../../core/state.js';
 import { TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { bancoAvatar } from '../../infra/bancos.js';
-import { marcaPorNombre } from '../../infra/fila-pago.js';
+import { htmlCuadros } from '../../infra/cuadros.js';
+import { categoriaALaVista, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, iconoCategoria, sello } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
@@ -72,23 +73,17 @@ function _cabeza(delMes) {
 
 const _prefijo = () => { const { anio, mes } = mesBloque(); return `${anio}-${String(mes + 1).padStart(2, '0')}`; };
 
-// ── LOS DOS CUADROS (ADR 317) ────────────────────────────────────
+// ── LOS DOS CUADROS (ADR 317 y 327) ────────────────────────────────────
 
-function _cuadros(delMes, nivel) {
-  const categorias = piezasDelMes(delMes).reduce((n, p) => n + (p.categoria ? 1 : p.otras.length), 0);
-  const cuantos = {
-    historial: [delMes.length, delMes.length === 1 ? 'gasto' : 'gastos'],
-    'en-que': [categorias, categorias === 1 ? 'categoría' : 'categorías'],
-  };
-  const cuadro = ({ id, nombre }) => `
-      <button type="button" class="gru-ficha dia-cuadro" data-action="dia-cuadro" data-cuadro="${id}" aria-pressed="${id === _abierto}">
-        <span class="dia-cuadro__dentro">${icon(`sello-${id}`)}<span class="dia-cuadro__nombre">${nombre}</span> <span class="dia-cuadro__cuantos"><b>${cuantos[id][0]}</b> ${cuantos[id][1]}</span></span>
-      </button>`;
-  // Desde Intermedio, la frase sale solo la primera vez que se ve cada cuadro.
-  const explica = nivel === 'principiante' || !(S.config?.cuadrosVistos ?? []).includes(_abierto);
-  return `
-    <div class="gru-fichas dia-cuadros" role="group" aria-label="Tus gastos, en dos partes">${CUADROS.map(cuadro).join('')}
-    </div>${explica ? `
+function _cuadros(delMes) {
+  const [mayor] = piezasDelMes(delMes);
+  const datos = { historial: cuantosGastos(delMes.length), 'en-que': mayor?.categoria ?? mayor?.otras?.[0]?.categoria ?? '' };
+  // La frase sale solo la primera vez que se ve cada cuadro.
+  const explica = !(S.config?.cuadrosVistos ?? []).includes(_abierto);
+  return `${htmlCuadros({
+    accion: 'dia-cuadro', rotulo: 'Tus gastos, en dos partes', abierto: _abierto,
+    cuadros: CUADROS.map(({ id, nombre }) => ({ id, nombre, dato: datos[id], icono: `sello-${id}` })),
+  })}${explica ? `
     <p class="gru-para dia-para">${CUADROS.find(c => c.id === _abierto).para}</p>` : ''}`;
 }
 
@@ -187,7 +182,7 @@ function _sinGastos() {
 /** Lo de arriba, que no se mueve al cambiar de cuadro: la cifra y los dos cuadros. */
 export function htmlArriba() {
   const delMes = gastosDelDia();
-  return _cabeza(delMes) + (delMes.length ? _cuadros(delMes, nivelActual()) : _sinGastos());
+  return _cabeza(delMes) + (delMes.length ? _cuadros(delMes) : _sinGastos());
 }
 
 // ── DÍA POR DÍA ──────────────────────────────────────────────────
@@ -213,17 +208,19 @@ export const nombreDelGasto = g => [g.descripcion, g.nota, g.compra?.negocio].ma
 export const origenDelGasto = g => (g.consumoTC ? TARJETA_PREFIJO + g.compromisoId : g.cuentaId ?? '');
 
 /**
- * La fila de un gasto. `sub`: lo que va debajo del nombre. `enHoja`: en la hoja
+ * La fila de un gasto. `sub`: lo que va debajo del nombre; sin él, un lector de
+ * pantalla oye la categoría que el dibujo muestra. `enHoja`: en la hoja
  * de una categoría, con su flecha y con qué se pagó. `--p` es la palabra más
  * larga: el monto baja de renglón antes que partirla (un enlace sí se parte).
  */
 export function htmlFilaGasto(g, sub, { enHoja = false } = {}) {
   const nombre = nombreDelGasto(g);
   const larga = Math.max(Math.min(16, _palabraLarga(nombre)), _palabraLarga(sub || ''));
+  const callada = !enHoja && !sub && g.categoria && g.categoria !== nombre ? `<span class="sr-only">, ${esc(g.categoria)}</span>` : '';
   return `
         <li><button type="button" class="dia-gasto" data-action="gasto-detalle" data-id="${esc(g.id)}" aria-haspopup="dialog">
           ${logoDelGasto(g, enHoja)}
-          <span class="dia-gasto__textos" style="--p:${larga}"><b>${esc(nombre)}</b>${sub && sub !== nombre ? `<span>${esc(sub)}</span>` : ''}</span>
+          <span class="dia-gasto__textos" style="--p:${larga}"><b>${esc(nombre)}</b>${callada}${sub && sub !== nombre ? `<span>${esc(sub)}</span>` : ''}</span>
           <span class="dia-gasto__fin"><b class="dia-gasto__monto">${esc(plata(g.monto))}</b>${enHoja ? icon('chevron-right') : ''}</span>
         </button></li>`;
 }
@@ -240,19 +237,19 @@ function _nombreDelDia(iso) {
   return [semana[0].toUpperCase() + semana.slice(1), `${n}`];
 }
 
-function _dia({ fecha, items, total }, nivel) {
+function _dia({ fecha, items, total }) {
   const corto = items.length > FILAS_POR_DIA + 1 && !_diasAbiertos.has(fecha);
   const filas = corto ? items.slice(0, FILAS_POR_DIA) : items;
   const [dia, resto] = _nombreDelDia(fecha);
   return `
       <section class="dia-dia" aria-label="${dia} ${resto}">
         <h3><span><b>${dia}</b> ${resto}</span>${items.length > 1 ? `<span class="dia-dia__total">${esc(plata(total))}</span>` : ''}</h3>
-        ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, nivel === 'principiante' ? '' : g.categoria ?? 'Otros')).join('')}</ul>` : '<p>No has anotado gastos</p>'}
+        ${items.length ? `<ul class="alternan" role="list">${filas.map(g => htmlFilaGasto(g, categoriaALaVista(g.categoria, nombreDelGasto(g)))).join('')}</ul>` : '<p>No has anotado gastos</p>'}
         ${corto ? `<button type="button" class="dia-enlace dia-enlace--mas" data-action="gastos-dia-mas" data-fecha="${fecha}">Ver ${items.length - FILAS_POR_DIA} más${icon('chevron-down')}</button>` : ''}
       </section>`;
 }
 
-const _dias = (semana, nivel, clase = 'dia-tarjeta ') => `<div class="${clase}dia-dias">${semana.dias.map(d => _dia(d, nivel)).join('')}</div>`;
+const _dias = (semana, clase = 'dia-tarjeta ') => `<div class="${clase}dia-dias">${semana.dias.map(_dia).join('')}</div>`;
 
 function _semana(s, { nivel, delMes, oculto }) {
   const abierta = _semanasAbiertas.has(s.clave);
@@ -262,7 +259,7 @@ function _semana(s, { nivel, delMes, oculto }) {
           <span class="dia-semana__textos"><b>${rangoDeLaSemana(s)}</b><span>${cuantosGastos(s.cantidad)}</span>${nivel === 'avanzado' && !oculto && delMes > 0 ? `<span>${parteEnPorciento(Math.round((s.total / delMes) * 100), s.total, ' ')} del mes</span>` : ''}</span>
           <span class="dia-semana__fin"><b class="dia-semana__total">${esc(plata(s.total))}</b>${icon('chevron-down')}</span>
         </button>
-        ${abierta ? _dias(s, nivel, '') : ''}
+        ${abierta ? _dias(s, '') : ''}
       </li>`;
 }
 
@@ -283,8 +280,8 @@ function _historial(delMes, nivel) {
   const total = totalGastos(delMes);
   const oculto = montosOcultos('gast');
   return `
-    ${_tituloSemana(s.titulo, s.abierta.total)}${_dias(s.abierta, nivel)}
-    ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.total) + _dias(x, nivel)).join('')}
+    ${_tituloSemana(s.titulo, s.abierta.total)}${_dias(s.abierta)}
+    ${s.solas.map(x => _tituloSemana(rangoDeLaSemana(x), x.total) + _dias(x)).join('')}
     ${s.plegadas.length ? _tituloSemana(s.hayDespues ? 'Otras semanas' : 'Semanas anteriores', 0) : ''}
     <ul class="dia-tarjeta dia-semanas${s.plegadas.length ? '' : ' dia-semanas--sola'}" role="list">${s.plegadas.map(x => _semana(x, { nivel, delMes: total, oculto })).join('')}${_VER_TODO}</ul>`;
 }
