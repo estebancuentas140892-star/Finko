@@ -31,6 +31,7 @@
  * @property {string} [sub]
  * @property {[number, number]} [llevas] Cuánto va y de cuánto.
  * @property {number} [barra]     Cuánto va de su límite, de 0 a 100.
+ * @property {{ parte: number, de: number }} [porcion] Cuánto es `monto` de lo que sobra, en una barra.
  * @property {string} [tino]      El Tino que la acompaña, ya en HTML.
  * @property {boolean} [porque]   Tiene "Ver por qué".
  * @property {boolean} [iguales]  Ningún botón pesa más que otro.
@@ -129,6 +130,8 @@ function _textos(c, oculto) {
     datos: enDatos(lineas), datosTarjeta: enDatos([c.cifra !== undefined && c.luego ? mayuscula(c.luego) : '', ...lineas].filter(Boolean)),
     monto: c.monto > 0 ? `${c.cerca && !oculto ? 'Cerca de ' : ''}${m(c.monto)}` : '',
     barra: c.barra > 0 && !oculto ? `<span class="ini-limite__barra" style="--hasta:${c.barra.toFixed(1)}%" aria-hidden="true"></span>` : '',
+    // Cuánto pesa el valor en lo que sobra (ADR 358): lo dice también el dato, con la cifra en negrita.
+    porcion: c.porcion && !oculto ? `<span class="gru-porcion" style="--parte:${Math.max(4, (c.porcion.parte / c.porcion.de) * 100).toFixed(1)}%" aria-hidden="true"></span>` : '',
   };
 }
 
@@ -181,7 +184,7 @@ export function htmlCosa(c, { oculto }) {
     <article class="gru-cosa" data-clave="${esc(c.clave)}" data-parte="${esc(c.parte)}">${_franja(c)}
       <div class="gru-cosa__hoja${c.tino ? ' gru-cosa__hoja--tino' : ''}">
       <div class="gru-cosa__cab">${_esquina(c)}<div class="gru-cosa__nombre">${htmlEtiqueta(c.parte)}<h3 class="gru-cosa__que${traeEnlaceLargo(t.frase) ? ' res-enlace' : ''}" tabindex="-1">${t.titulo}</h3></div>${alLado ? valor : ''}</div>
-      ${alLado ? '' : valor}${t.barra}${t.datosTarjeta ? `<p class="gru-cosa__dato">${t.datosTarjeta}</p>` : ''}${c.porque ? _PORQUE : ''}
+      ${alLado ? '' : valor}${t.barra}${t.porcion}${t.datosTarjeta ? `<p class="gru-cosa__dato">${t.porcion ? t.datosTarjeta.replace(/\$[\d.]*\d/g, '<b>$&</b>') : t.datosTarjeta}</p>` : ''}${c.porque ? _PORQUE : ''}
       <div class="gru-cosa__botones juntas-en-dos${c.iguales ? ' gru-cosa__botones--iguales' : ''}${largos ? ' gru-cosa__botones--largos' : ''}">${enOrden.map(b => _boton(b, t.frase, peso(b))).join('')}</div>${c.tino ?? ''}
       </div>
     </article>`;

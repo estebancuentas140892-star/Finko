@@ -55,6 +55,8 @@
   .gru-cosa__monto small { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-secondary); }
   .gru-cosa__cab > .gru-cosa__monto small { text-align: right; }
   .gru-cosa__dato { margin: 8px 0 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; text-wrap: pretty; overflow-wrap: break-word; }
+  /* Lo que se guarda, en verde, dentro de lo que sobra (ADR 358). */
+  .gru-porcion { align-self: stretch; height: 14px; margin: 12px 0 4px; border-radius: var(--fk-radius-full); background: linear-gradient(90deg, transparent var(--parte), var(--fk-porcion-corte) var(--parte) calc(var(--parte) + 2px), transparent calc(var(--parte) + 2px)), var(--fk-porcion-guarda) left / var(--parte) 100% no-repeat, var(--fk-porcion-queda); box-shadow: var(--fk-porcion-sombra); }
   .gru-cosa .ini-limite__barra { align-self: stretch; margin: 10px 0 2px; }
   .gru-porque { min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--tono-tinta); font: inherit; font-size: 1rem; font-weight: var(--fk-font-bold); text-align: left; cursor: pointer; }
   /* Los botones son una sola figura: el lleno, más ancho, y al lado el que la deja. */

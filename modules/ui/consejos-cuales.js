@@ -275,9 +275,10 @@ function _deEmergencia({ state, oculto, hoyISO, va, dinero, hayVencidos }) {
   const queda = dinero.queda - guarda;
   const porDia = Math.floor(queda / dinero.dias);
   return {
-    clave: 'emergencia', guarda, boton: { texto: 'Guardarlos', accion: 'consejo-guardar', ventana: true, hace: 'listo' },
-    titulo: oculto ? 'Guarda algo para una emergencia' : `Guarda ${f(guarda)} para una emergencia`,
-    lineas: [oculto ? 'Si sigues igual, te sobraría dinero este mes.' : `Si sigues igual, te sobrarían cerca de ${f(sobra)} este mes.`],
+    clave: 'emergencia', guarda, monto: guarda, porcion: { parte: guarda, de: sobra },
+    boton: { texto: 'Guardarlos', accion: 'consejo-guardar', ventana: true, hace: 'listo', ...(oculto ? {} : { largo: `Guardarlos. Guarda ${f(guarda)} para una emergencia` }) },
+    titulo: 'Guarda para una emergencia',
+    lineas: [oculto ? 'Si sigues igual, te sobraría dinero este mes.' : `Te quedarían cerca de ${f(sobra - guarda)} este mes.`],
     porque: {
       filas: [
         { nombre: 'Puedes gastar', dato: `Al descontar tus pagos hasta el ${dinero.ultimoDia}`, monto: dinero.queda },

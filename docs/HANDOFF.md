@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9181/9181 (2026-12-27, SW v1146) |
+| Tests unitarios + integración | 9181/9181 (2026-12-27, SW v1147) |
 | Tests E2E | 1.397/1.397 y uno que no aplica después del 24 (SW v1140). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Las categorías con grosor - 2026-12-27**
-Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1146.
+Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1147.
+
+**"Guarda para una emergencia" muestra cuánto te queda - 2026-12-27**
+Con una barra de lo que sobraría ([ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md)). SW v1146.
 
 **El tema claro con luz y "Te faltan" de un toque - 2026-12-27**
 [ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md). SW v1145.
@@ -40,9 +43,6 @@ Cuenta también cuánto pinta cada uno ([ADR 356](DECISIONS/356-los-logos-del-mi
 
 **Los cuadros de los bancos, parejos - 2026-12-27**
 Nombres de un renglón, todo al centro y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
-
-**La factura de papel térmico - 2026-12-27**
-Todo adentro, y como la que imprimen en la caja ([ADR 347](DECISIONS/347-la-factura-de-papel-termico.md)). SW v1141.
 
 ---
 

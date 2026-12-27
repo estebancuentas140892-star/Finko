@@ -14,12 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(iconos): ICO.8, las categorías con grosor · 2026-12-27
 
-SW v1146. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
+SW v1147. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
 
 - `node scripts/metal-iconos.js` escribe también `modules/infra/cantos.js`: al llegar un dibujo o cambiar un color, se corre igual que antes.
 - Un dibujo que deja un vacío por fuera entra solo a `CALADOS` y usa filtro en vez de `box-shadow`.
 - El banco de un gasto va junto al valor (`.dia-gasto__banco`), ya no en la esquina del dibujo.
 - `--canto-alto` es el grosor: 3px donde llena su cuadro, 2 en las fichas y 1,5 en los pequeños.
+
+### feat(inicio): CON.2, "Guarda para una emergencia" muestra cuánto te queda · 2026-12-27
+
+SW v1146. [ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md), ficha [consejos](contexto/consejos.md).
+
+- Un consejo puede traer `porcion: { parte, de }`: `htmlCosa()` pinta la barra y pone en negrita la cifra del dato.
+- El título ya no lleva el valor: el botón lo dice con `largo`, menos con el ojo cerrado.
 
 ### style(aspecto): ASP.19, el tema claro con luz y "Te faltan" de un toque · 2026-12-27
 
