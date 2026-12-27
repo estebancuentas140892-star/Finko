@@ -54,6 +54,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Día a día en dos cuadros (cuenta de Linay)
 - Publicado, por probar. Lo que sigue: [ADR 317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md), al final. [Revisión del 1j](relevo/revision-igual-a-la-app.md).
 
+### La parte de arriba de las secciones, como Inicio (cuenta de Linay)
+- ADR 320, rama `claude/portadas-como-inicio-179833182214120`. Sin la figura blanca. Fijos cambia solo por `aspecto.css`.
+
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
 - **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318) y las categorías (ADR 319).
