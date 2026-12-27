@@ -14,12 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(iconos): ICO.8, las categorías con grosor · 2026-12-27
 
-SW v1143. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
+SW v1144. [ADR 353](DECISIONS/353-las-categorias-con-grosor.md), ficha [categorias](contexto/categorias.md).
 
 - `node scripts/metal-iconos.js` escribe también `modules/infra/cantos.js`: al llegar un dibujo o cambiar un color, se corre igual que antes.
 - Un dibujo que deja un vacío por fuera entra solo a `CALADOS` y usa filtro en vez de `box-shadow`.
 - El banco de un gasto va junto al valor (`.dia-gasto__banco`), ya no en la esquina del dibujo.
 - `--canto-alto` es el grosor: 3px donde llena su cuadro, 2 en las fichas y 1,5 en los pequeños.
+
+### style(marcas): TIN.15, los logos del mismo tamaño a la vista · 2026-12-27
+
+SW v1143. [ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md).
+
+- `_ESCALA` (`infra/marcas.js`) se recalcula para todas las marcas: cuenta también cuánto pinta el dibujo. Sin medida propia, 0,74.
+- "Otro" lleva el +, y `htmlCuadroOtro()` ya no recibe `dibujo`.
 
 ### style(primer-uso): TIN.14, los cuadros de los bancos, parejos · 2026-12-27
 
