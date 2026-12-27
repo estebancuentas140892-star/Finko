@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(barra): ASP.10, la barra de abajo en metal · 2026-12-27
+
+SW v1113. [ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Los íconos de la barra usan degradados propios: los de siempre también pintan los sellos, los cuadros y las portadas.
+- En un celular sencillo van sin sombras.
+- Deudas vacía tiene seis cuadros iguales. "Un almacén" abre una compra a cuotas y pregunta el nombre, sin pasar por la lista de bancos.
+
 ### style(gastos): FIJ.8, Fijos y Deudas vacíos, en cuadros · 2026-12-27
 
 SW v1112. [ADR 329](DECISIONS/329-para-empezar-en-cuadros.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [deudas-telefono](contexto/deudas-telefono.md).

@@ -36,7 +36,7 @@ const _VE = {
 const _ve = () => _VE[nivelActual()] ?? _VE.principiante;
 
 /** Con quién se puede tener la primera deuda. */
-const A_QUIEN = [['persona', 'Una persona', 'i-personales', '#fd93c7'], ['banco', 'Un banco', 'i-cuentas', '#59a7d8'], ['tarjeta', 'Una tarjeta', 'i-deudas', '#be9afd'], ['tienda', 'La tienda', 'i-bolsa', '#fea975']]
+const A_QUIEN = [['persona', 'Una persona', 'i-personales', '#fd93c7'], ['banco', 'Un banco', 'i-cuentas', '#59a7d8'], ['tarjeta', 'Una tarjeta', 'i-deudas', '#be9afd'], ['almacen', 'Un almacén', 'i-bolsa', '#6ed8ad'], ['tienda', 'La tienda', 'c-tienda', '#fea975']]
   .map(([valor, nombre, dibujo, color]) => ({ valor, nombre, dibujo, color }));
 
 export const plataDeudas = n => (montosOcultos('deudas') ? SALDO_MASCARA : f(n));

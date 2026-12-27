@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: para empezar, en cuadros. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la barra de abajo en metal. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9106/9106 (2026-12-27, SW v1112) |
+| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1113) |
 | Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1109). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La barra de abajo en metal - 2026-12-27**
+Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md)). SW v1113.
 
 **Para empezar, en cuadros - 2026-12-27**
 Fijos y Deudas cuando están vacíos ([ADR 329](DECISIONS/329-para-empezar-en-cuadros.md)). SW v1112.
@@ -40,9 +43,6 @@ Cada dato entra como un renglón; lo que falta, abajo ([ADR 326](DECISIONS/326-l
 
 **Tino con luz, volumen y pelaje - 2026-12-27**
 El mismo dibujo, con relieve ([ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)). SW v1109.
-
-**Cinco dibujos nuevos - 2026-12-27**
-Mercado, Restaurantes, Cuidado personal, Salud y Tecnología ([plan](relevo/iconos-propios.md)). SW v1107.
 
 ---
 

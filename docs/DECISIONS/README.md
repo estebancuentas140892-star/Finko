@@ -324,3 +324,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 326 | [La factura se va llenando](326-la-factura-se-va-llenando.md) | Vigente (cambia el 324 D3 y D5, y el papel del 275) |
 | 327 | [La barra de metal y los cuadros sobre el borde](327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md) | Vigente (cambia la forma del 317 y la barra de Gastos y Ahorro) |
 | 329 | [Para empezar, en cuadros](329-para-empezar-en-cuadros.md) | Vigente (cambia la pantalla vacía del 277 y del 283) |
+| 330 | [La barra de abajo, en metal](330-la-barra-de-abajo-en-metal.md) | Vigente (cambia el fondo del 307 y del 318, y D2 del 329) |

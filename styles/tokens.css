@@ -437,10 +437,16 @@
   --fk-cuadro-gast-luz: rgba(233, 191, 164, 0.33);
   --fk-cuadro-gast-abierto: linear-gradient(145deg, #be5a20, #7a3410);
   --fk-cuadro-gast-abierto-luz: rgba(255, 199, 154, 0.53);
-  --fk-barra-1: #1f4b44;           /* la barra de abajo, de izquierda a derecha */
+  --fk-barra-1: #1f4b44;           /* la portada de Inicio, de izquierda a derecha */
   --fk-barra-2: #143c35;
   --fk-barra-3: #0e2c26;
-  --fk-barra-linea: #5d8a7e;       /* su borde de arriba */
+  --fk-barra-linea: #5d8a7e;       /* su borde */
+  --fk-barra-metal-1: #2b6a5e;     /* la barra de abajo, de arriba a abajo (ADR 330) */
+  --fk-barra-metal-2: #174a40;
+  --fk-barra-metal-3: #0d2e27;
+  --fk-barra-brillo: rgba(150, 214, 194, 0.36);  /* la luz en sus dos puntas */
+  --fk-barra-hondo: rgba(0, 0, 0, 0.5);          /* y la sombra de abajo */
+  --fk-barra-filo: rgba(255, 255, 255, 0.14);    /* debajo del borde dorado */
   --fk-barra-sombra: rgba(15, 48, 41, 0.12);
   --fk-barra-tinta: #ffffff;       /* los nombres */
   --fk-barra-aqui: #f3c03c;        /* donde está la persona */
@@ -455,6 +461,20 @@
   --fk-barra-plata-2: #b9bfbc;
   --fk-barra-oro-1: #ffdc7a;       /* el de la ventana abierta */
   --fk-barra-oro-2: #e0a92a;
+  --fk-barra-viva-plata-1: #ffffff;  /* los de la barra, con dos reflejos (ADR 330) */
+  --fk-barra-viva-plata-2: #e4eae7;
+  --fk-barra-viva-plata-3: #aab5b1;
+  --fk-barra-viva-plata-4: #f1f5f3;
+  --fk-barra-viva-plata-5: #9ca8a4;
+  --fk-barra-viva-oro-1: #fff6d2;
+  --fk-barra-viva-oro-2: #ffd65c;
+  --fk-barra-viva-oro-3: #e9ac25;
+  --fk-barra-viva-oro-4: #ffdb70;
+  --fk-barra-viva-oro-5: #d99b22;
+  --fk-barra-canto-plata: #55635f;   /* el grueso de cada figura, por debajo */
+  --fk-barra-canto-oro: #8a5a0a;
+  --fk-barra-caida: rgba(0, 0, 0, 0.5);          /* y la sombra que deja */
+  --fk-barra-resplandor: rgba(246, 198, 63, 0.5);
   --fk-portada-mas-1: #26382f;
   --fk-portada-mas-2: #141d1a;
   --fk-raya-gast: #f6b98c;          /* la pestaña de ahora y las barras, sobre la portada */
