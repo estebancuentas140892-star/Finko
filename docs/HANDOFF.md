@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: las categorías con grosor. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: el fondo verde claro. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9183/9183 (2026-12-27, SW v1148) |
+| Tests unitarios + integración | 9188/9188 (2026-12-27, SW v1149) |
 | Tests E2E | 1.401/1.401 y uno que no aplica después del 24 (SW v1146). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El fondo verde claro y los botones que flotan - 2026-12-27**
+También la primera vez, y textos más legibles ([ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)). SW v1149.
 
 **Las categorías con grosor - 2026-12-27**
 Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1148.
@@ -40,9 +43,6 @@ Con una barra de lo que sobraría ([ADR 358](DECISIONS/358-guardar-muestra-lo-qu
 
 **El tema claro con luz y "Te faltan" de un toque - 2026-12-27**
 [ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md). SW v1145.
-
-**Los logos, del mismo tamaño a la vista - 2026-12-27**
-Cuenta también cuánto pinta cada uno ([ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md)). SW v1143.
 
 ---
 

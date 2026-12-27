@@ -63,6 +63,7 @@
   .gru-cosa__botones { display: grid; grid-template-columns: minmax(max-content, 1.45fr) minmax(max-content, 1fr); gap: 4px; align-self: stretch; margin-top: 14px; }
   .gru-cosa__botones--iguales { grid-template-columns: repeat(2, 1fr); }
   .gru-porque + .gru-cosa__botones { margin-top: 4px; }
+  .gru-cosa__botones > .res-boton:not(.res-boton--principal, [data-metal]) { --metal: var(--fk-metal-plata-en-cuadro); }
   .gru-cosa__botones > .res-boton.ini-boton { min-height: 48px; padding-inline: 12px; border-radius: var(--figura); }
   /* Con la letra grande o un nombre largo, uno debajo del otro. Sus puntas cambian en el mismo ancho: `aspecto.css`, 1b. */
   @container (max-width: 15.5rem) {
@@ -77,6 +78,10 @@
   .gru-cosa__hoja--tino > .gru-cosa__botones { grid-column: 1 / -1; }
   .gru-cosa__hoja--tino > .semana-tino { --tino-sol: 100px; grid-area: 1 / 2 / span 3; align-self: end; margin-bottom: -14px; }
   .gru-todos { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px 8px 18px; border: 0; border-radius: 999px; background: var(--fk-pz-suave); color: var(--fk-pz-tinta); font: inherit; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
+  /* Encaja debajo de la tarjeta, como sus botones: rectos al centro y curvos afuera. */
+  body:not(.kid) .gru-todos { min-height: 54px; margin-top: -10px; padding-inline: 22px 16px; border-radius: 5px 5px var(--fk-redonda) var(--fk-redonda); }
+  .gru-cosa:has(+ .gru-todos) > .gru-cosa__hoja,
+  .res-lista:has(+ .gru-todos) { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
   .gru-todos .icon { --fk-icon-size: 20px; flex: none; }
   .gru-visto { display: flex; flex-direction: column; gap: 2px; }
   .gru-visto > p { margin: 0 6px 4px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }

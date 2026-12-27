@@ -112,7 +112,7 @@ function _elDia(iso, hoyISO) {
  *
  * @param {{ dinero: ReturnType<typeof import('./inicio.js').dineroDeInicio>,
  *   pago: { descripcion: string, dias: number } | null, hoyISO: string }} datos
- * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', icono: string, titulo: string, texto: string, usa?: number, queda?: number }[]}
+ * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', parte: string, titulo: string, texto: string, usa?: number, queda?: number }[]}
  *   `usa` y `queda`: lo que sale del fondo y lo que le quedaría. `no`: se explica, no se elige.
  */
 export function opcionesParaPagar({ dinero, pago, hoyISO }) {
@@ -127,7 +127,7 @@ export function opcionesParaPagar({ dinero, pago, hoyISO }) {
     const banco = acceso === 'banco';
     const usa = Math.min(falta, guardado);
     opciones.push({
-      id: 'fondo', icono: 'sello-fondo', usa, queda: guardado - usa,
+      id: 'fondo', parte: 'fondo', usa, queda: guardado - usa,
       titulo: `${banco ? 'Sacar' : 'Usar'} ${guardado > usa ? `${banco ? 'de ' : ''}tu fondo` : 'todo tu fondo'}`,
       texto: [banco ? _iralBanco(dias, hoyISO) : '', alcanza ? '' : `Aún te faltarían ${f(falta - usa)}.`].filter(Boolean).join(' '),
     });
@@ -135,19 +135,19 @@ export function opcionesParaPagar({ dinero, pago, hoyISO }) {
 
   // El que Finko ya espera antes de ese pago está contado (ADR 302).
   opciones.push({
-    id: 'esperar', icono: 'agenda', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
+    id: 'esperar', parte: 'agenda', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
     texto: `Te lo recordamos ${_elDia(recordarEl(dias, hoyISO), hoyISO)}`,
   });
 
   if (bloqueado || !alcanza) {
     opciones.push({
-      id: 'fecha', icono: 'personales', titulo: 'Acordar otra fecha',
+      id: 'fecha', parte: 'personales', titulo: 'Acordar otra fecha',
       texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''} y cambia la fecha del pago aquí`,
     });
   }
   if (bloqueado) {
     opciones.push({
-      id: 'no', icono: 'lock', titulo: 'El fondo no se puede usar',
+      id: 'no', parte: 'fondo', titulo: 'El fondo no se puede usar',
       texto: accesoHasta ? `Está en un CDT hasta el ${fechaDelFondo(accesoHasta, hoyISO)}` : 'Está en un CDT o en algo parecido',
     });
   }

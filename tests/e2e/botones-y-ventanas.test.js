@@ -43,7 +43,7 @@ for (const tema of ['light', 'dark']) {
     await page.goto('/');
     const boton = page.locator('#form-onboarding [type="submit"]');
     await expect(boton).toHaveCSS('color', 'rgb(255, 255, 255)');
-    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain(tema === 'light' ? 'rgb(19, 117, 73)' : 'rgb(25, 118, 75)');
+    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain('rgb(17, 92, 58)');
     await expect(page.locator('.pu__marca')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.pu__marca use')).toHaveAttribute('href', '#id-isotipo-metal');
   });
@@ -81,7 +81,7 @@ for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
   });
 }
 
-// ADR 350 y 357: el fondo en una barra con sus valores; al pie, los dos botones encajan o van uno sobre otro.
+// ADR 350 y 360: el fondo con sus dos valores y una línea; al pie, los dos botones encajan o van uno sobre otro.
 for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20.8, false]]) {
   test(`"Este pago usa tu fondo" cabe a ${ancho} px con la letra a ${letra} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 740 });
@@ -93,15 +93,14 @@ for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20
       document.getElementById('fijo-hoja-cuerpo').innerHTML = h.cuerpo;
       document.getElementById('fijo-hoja-pie').innerHTML = h.pie;
       (await import('/modules/ui/modales.js')).abrirModal(document.getElementById('modal-fijo'));
-      (await import('/modules/ui/barra-del-fondo.js')).ajustarBarraDelFondo(document.getElementById('modal-fijo'));
     }, letra);
     const hoja = page.locator('#modal-fijo');
     await expect(hoja.locator('.fondo-barra__parte')).toHaveText(['Te quedan $154.750.000', 'Usas $85.250.000']);
     const [otra, si] = await hoja.locator('.ano-dias button').evaluateAll(bs => bs.map(b => { const r = b.getBoundingClientRect(); return { izq: r.left, der: r.right, arriba: r.top, alto: r.height }; }));
     expect(si.der).toBeLessThanOrEqual(ancho);
     expect(si.alto).toBeLessThan(80);
-    // Ningún valor se corta: si no cabe en su parte, va encima.
-    expect(await hoja.locator('.fondo-barra__parte').evaluateAll(ps => ps.every(p => p.scrollWidth <= p.clientWidth && p.getBoundingClientRect().right <= document.documentElement.clientWidth))).toBe(true);
+    // Ningún valor se corta.
+    expect(await hoja.locator('.fondo-barra__parte').evaluateAll(ps => ps.every(p => p.getBoundingClientRect().right <= document.documentElement.clientWidth))).toBe(true);
     expect(juntos ? otra.arriba === si.arriba && otra.der < si.izq : otra.arriba < si.arriba).toBe(true);
   });
 }

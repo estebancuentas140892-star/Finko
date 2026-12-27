@@ -36,7 +36,6 @@ import { resumenDelMes } from '../dominio/compromisos/views/fijos.js';
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import * as anotar from './anotar-vista.js';
-import { ajustarBarraDelFondo } from './barra-del-fondo.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
 import { cifrasDelPago } from './cifras-del-pago.js';
 import { hojaCobro, hojaMoneda } from './en-moneda.js';
@@ -112,7 +111,7 @@ function _seguirPagando() {
     const cuenta = cuentas.find(x => x.id === _pago.cuentaId);
     if (!cuenta || (Number(cuenta.saldo) || 0) < _pago.monto) { _preguntarConQue(); return; }
     const fondo = _pago.conFondo ? null : fondoDelPago(_pago.monto);
-    if (fondo) { const h = vista.htmlUsaElFondo(fondo, _oculto()); _mostrar('Este pago usa tu fondo', h.cuerpo, h.pie); ajustarBarraDelFondo(document.getElementById('fijo-hoja-cuerpo')); return; }
+    if (fondo) { const h = vista.htmlUsaElFondo(fondo, _oculto()); _mostrar('Este pago usa tu fondo', h.cuerpo, h.pie); return; }
   }
   _hacerElPago(c);
 }

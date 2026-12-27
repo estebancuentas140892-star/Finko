@@ -1,6 +1,6 @@
 # Cómo diseñamos Finko
 
-> **Cómo se ve, habla y se comporta Finko hoy.** Se lee antes de tocar una pantalla o de pedirle algo a Claude Design.
+> **Cómo se ve, habla y se comporta Finko hoy.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-27.
@@ -25,7 +25,7 @@
 
 El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
-**Así se ve hoy la app:** [`capturas/`](capturas/README.md). **Nadie inventa su estilo:** se pide uno (sección 7).
+[`capturas/`](capturas/README.md): la app hoy. **Nadie inventa su estilo:** se pide (sección 7).
 
 ---
 
@@ -40,7 +40,7 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 3. Cómo se comporta
 
-- **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan como afuera. Lo anotado se refleja donde va.
+- **Como en la vida real.** Todo funciona como afuera. Lo anotado se refleja donde va.
 - **La persona corrige, no llena.**
 - **Ayuda a decidir, no rellena** (regla del usuario). Finko pregunta, deja escoger y muestra qué pasa con sus números. Lo demás no va.
 - **No inventa.** Si falta un dato, lo pide. Si es un cálculo, lo aclara.
@@ -65,7 +65,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Un consejo a la vez** ([286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): solo Inicio pregunta qué se anota. Hablar y leer un documento pesan igual ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
-- **La sección no repite el +** ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
+- **La sección no repite el +** ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón: ese mismo +.
 
 ---
 
@@ -73,17 +73,17 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 **Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; la [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
 
-- **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Sus cuadros, al borde.
+- **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color para cada parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
-- **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.
+- **Rojo** solo para lo vencido (o un logo), **ámbar** para cuidado, **verde** si va bien.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina.
-- **Pocas cajas;** la ficha llena el renglón. La cifra, lo más grande.
-- **Claro:** blanco con luz verde, sin gris ni negro ([357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)).
-- **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Sin logo, iniciales.
-- **Las piezas se separan por color, sin línea,** que no compite con los valores.
+- **Pocas cajas,** separadas por color; la ficha llena el renglón. La cifra manda.
+- **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel es solo de la factura.
+- **Todo flota:** relieve, brillo y sombra, nunca un contorno (salvo foco o apagado). Modelo: "Decidir después".
+- **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Si no, iniciales.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animaciones sin fin, rachas, puntos ni lecciones.
 
@@ -93,16 +93,16 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Los dólares, igual.
-- Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
-- **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; el resto, al tocar.
+- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
-- **Todo en una sola pantalla**, en secciones y formularios. Deslizar es el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
+- **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
-- **Lo que se toca va abajo,** cerca del pulgar, sin tapar nada.
+- **Lo que se toca va abajo,** cerca del pulgar, sin tapar.
 - **Los ejemplos cambian,** propios de su sección.
-- Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
-- Contraste de 4,5 a 1 en textos y 3 a 1 en gráficas. El color nunca es la única señal.
-- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
+- Ninguna palabra se parte ni cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
+- Contraste de 7 a 1 en textos (jamás menos de 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
+- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---
 
