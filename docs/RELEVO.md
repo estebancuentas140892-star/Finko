@@ -54,6 +54,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Por probar (cuenta de Linay)
 - La factura (ADR 326), Registrar y la primera vez (324), y Día a día (327).
 
+### Volver a Finko (cuenta de Linay)
+- **Rama:** `claude/ventana-regreso-1798387494`, ADR 337.
+
 ### Tino en cada espacio (cuenta de Linay)
 - Cinco dibujos nuevos ([332](DECISIONS/332-tino-asomado-en-las-hojas.md)), rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 24 dibujos](relevo/dibujos-de-tino.md).
