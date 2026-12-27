@@ -36,6 +36,7 @@ import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
 import { initShell, markActiveNav, initSidebarCollapse } from './shell.js';
+import { initFranja } from './franja.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
 import { initOnboarding } from './onboarding.js';
@@ -147,6 +148,7 @@ window.addEventListener('online', _indicadoresAlDia);
 
 aplicarDetalle();
 initShell();
+initFranja();
 initSidebarCollapse();
 // La franja de lentes del bloque Gastos (ADR 069) se inyecta ANTES del
 // router: markActiveNav corre en la primera pasada de initRouter y necesita
