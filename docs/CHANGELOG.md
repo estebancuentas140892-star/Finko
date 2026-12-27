@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(primer-uso): TIN.16, el logo y el nombre, al centro de su cuadro · 2026-12-27
+
+SW v1144. [ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md) D7.
+
+- Los tres "Banco..." llevan `cuadro` de un renglón y `aria-label` con el nombre completo; sale el espacio reservado de `.pu-otros`.
+
 ### style(marcas): TIN.15, los logos del mismo tamaño a la vista · 2026-12-27
 
 SW v1143. [ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md).

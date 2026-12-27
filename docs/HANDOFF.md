@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9172/9172 (2026-12-27, SW v1143) |
+| Tests unitarios + integración | 9172/9172 (2026-12-27, SW v1144) |
 | Tests E2E | 1.397/1.397 y uno que no aplica después del 24 (SW v1140). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -33,7 +33,7 @@
 Cuenta también cuánto pinta cada uno ([ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md)). SW v1143.
 
 **Los cuadros de los bancos, parejos - 2026-12-27**
-Logos a la misma altura y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
+Nombres de un renglón, todo al centro y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
 
 **La factura de papel térmico - 2026-12-27**
 Todo adentro, y como la que imprimen en la caja ([ADR 347](DECISIONS/347-la-factura-de-papel-termico.md)). SW v1141.
