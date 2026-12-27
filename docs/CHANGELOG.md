@@ -14,11 +14,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(aspecto): ICO.5, el metal de los bancos en los íconos propios, y el ojo con el $ · 2026-12-26
 
-SW v1098. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md), fichas [categorias](contexto/categorias.md) y [sistema-visual](contexto/sistema-visual.md).
+SW v1099. [ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md), fichas [categorias](contexto/categorias.md) y [sistema-visual](contexto/sistema-visual.md).
 
 - Categorías y Más: el metal de su color con las líneas en negro, igual en claro y en oscuro. Antes, en claro, parecían el negativo de una foto.
 - Antojos, Familia, Tecnología y Otros estrenan el mismo cuadro mientras llega su dibujo.
 - El ojo que tapa los valores lleva un $ en lugar del iris, en todas las secciones. El de la contraseña sigue igual.
+
+### style(aspecto): ASP.9, la portada de un solo color · 2026-12-26
+
+SW v1098. [ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md) D2, ficha [aspecto-telefono](contexto/aspecto-telefono.md). Solo el teléfono. El degradado va de izquierda a derecha en el nombre, las pestañas y la cifra: antes oscurecía hacia abajo y se veía una línea bajo las pestañas.
 
 ### style(categorias): ICO.4, el dibujo de Mascotas · 2026-12-26
 

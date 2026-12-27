@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': 'df1be0828c50',
-  './index.html': 'df1be0828c50',
+  './': 'cc52e8c81d7c',
+  './index.html': 'cc52e8c81d7c',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'ff48d50f0f84',
   './styles/tokens.css': 'cc98e0e8181f',
@@ -27,7 +27,7 @@ self.HUELLAS = {
   './styles/responsive.css': 'd7956e8289e7',
   './styles/identidad.css': '8a6d5547c71a',
   './styles/inicio.css': '7f9f7c30d9a5',
-  './styles/aspecto.css': 'c85e8e44fae8',
+  './styles/aspecto.css': '71d7cebd7009',
   './styles/por-resolver.css': 'b377f324d640',
   './styles/consejos.css': 'af738b7a403c',
   './styles/primer-uso.css': '5e6c278f5a7f',
@@ -35,7 +35,7 @@ self.HUELLAS = {
   './styles/anotar.css': '57f430686af7',
   './styles/mano.css': '457e2f599f50',
   './styles/apunte.css': '1150bc02f2c3',
-  './styles/dia.css': '0ef29e12be19',
+  './styles/dia.css': '1db847504476',
   './styles/fijos.css': 'c09a13e63c14',
   './styles/deudas.css': '11e5be866c45',
   './styles/limites.css': 'e4e65f640138',

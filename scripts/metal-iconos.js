@@ -5,7 +5,8 @@
  * Cada dibujo de assets/svg/iconos/propios/ empieza con el mismo cuadro de los
  * bancos (ADR 311) en su color: luces arriba, sombra abajo. Encima van las
  * líneas en negro. Este script escribe ese cuadro con los tonos de
- * infra/tonos.js; el dibujo no lo toca.
+ * infra/tonos.js; el dibujo no lo toca. Va en un <pattern> para que cada ícono
+ * en pantalla sea una sola figura, y no seis.
  *
  * Uso desde la raíz, al cambiar un color de tokens.css o al llegar un dibujo:
  *   node scripts/metal-iconos.js && python3 scripts/sync-sprite.py
@@ -43,17 +44,19 @@ export function colorDeIcono(nombre) {
  */
 export function metalDeIcono(nombre, cuadro) {
   const tonos = tonosDeMarca(colorDeIcono(nombre));
-  const pintar = relleno => `<path fill="${relleno}" fill-rule="evenodd" stroke="none" d="${cuadro}"/>`;
+  const pintar = relleno => `<path fill="${relleno}" stroke="none" d="M0 0h24v24H0z"/>`;
   const degradados = CAPAS.map(([capa, tono, donde, desde]) =>
     `<radialGradient id="metal-${capa}-${nombre}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="${donde}">`
     + `<stop offset="${desde}" stop-color="${tonos[tono]}"/><stop offset="1" stop-color="${tonos[tono]}" stop-opacity="0"/></radialGradient>`);
-  return `<defs>${degradados.join('')}</defs>${pintar(tonos.base)}${[...CAPAS].reverse().map(([capa]) => pintar(`url(#metal-${capa}-${nombre})`)).join('')}`;
+  const capas = [...CAPAS].reverse().map(([capa]) => pintar(`url(#metal-${capa}-${nombre})`));
+  return `<defs>${degradados.join('')}<pattern id="metal-${nombre}" width="24" height="24" patternUnits="userSpaceOnUse">${pintar(tonos.base)}${capas.join('')}</pattern></defs>`
+    + `<path fill="url(#metal-${nombre})" fill-rule="evenodd" stroke="none" d="${cuadro}"/>`;
 }
 
 /** Separa un archivo en su metal, el contorno y el dibujo. */
 export function partesDeIcono(svg) {
-  const [, metal, dibujo] = svg.match(/^<svg[^>]*>(<defs>.*?<\/defs>(?:<path fill="(?:#\w+|url\(#metal-[^"]+)"[^>]*>)+)(.*)<\/svg>\s*$/s);
-  return { metal, dibujo, cuadro: metal.match(/ d="([^"]+)"/)[1] };
+  const [, metal, cuadro, dibujo] = svg.match(/^<svg[^>]*>(<defs>.*?<\/defs><path fill="url\(#metal-[^>]* d="([^"]+)"\/>)(.*)<\/svg>\s*$/s);
+  return { metal, cuadro, dibujo };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

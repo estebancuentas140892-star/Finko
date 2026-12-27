@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9000/9000 (2026-12-26, SW v1098) |
-| Tests E2E | 1.356/1.356 y uno que no aplica después del 24 (SW v1098). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9000/9000 (2026-12-26, SW v1099) |
+| Tests E2E | 1.356/1.356 y uno que no aplica después del 24 (SW v1099). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El metal de los bancos en los íconos propios, y el ojo con el $ - 2026-12-26**
-Líneas negras sobre el metal de su color, igual en claro y en oscuro ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1098.
+Líneas negras sobre el metal de su color, igual en claro y en oscuro ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1099.
 
 **El dibujo de Mascotas - 2026-12-26**
 Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)). SW v1097.
