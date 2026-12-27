@@ -231,7 +231,9 @@ const _HABLAR = () => (hayVoz()
 function _pantalla() {
   const d = _contexto();
   if (_e.modo === 'voz') {
-    return { titulo: _tituloVacio(), arriba: vista.htmlEscucha({ previo: _e.texto, oido: _e.oido }), cuerpo: '', pie: [{ texto: 'Listo', accion: 'anotar-listo' }] };
+    return { titulo: _tituloVacio(), arriba: vista.htmlEscucha({ previo: _e.texto, oido: _e.oido, oye: Boolean(_escucha), ejemplo: _caja().placeholder.replace(/^Ejemplo: /, '') }), cuerpo: '',
+      pie: _escucha ? [{ texto: 'Terminar', accion: 'anotar-listo', icono: 'check' }]
+        : [{ texto: 'Escribirlo', accion: 'anotar-escribir', principal: false }, { texto: 'Empezar a hablar', accion: 'anotar-empezar', icono: 'micro' }] };
   }
   if (_e.modo === 'leyendo') {
     return { titulo: 'Leyendo tu archivo', cuerpo: vista.htmlLeyendo({ vista: _foto }), pie: [{ texto: 'Mejor lo escribo', accion: 'anotar-escribir', principal: false }] };
@@ -699,10 +701,18 @@ function _aMano(opciones) {
 
 // ── LA VOZ ───────────────────────────────────────────────────────
 
+/** La ventana de hablar, con el micrófono apagado: la persona decide cuándo empieza (ADR 338). */
 function _hablar() {
   if (!hayVoz()) { _escribir(); return; }
   _escucha?.soltar();
+  _escucha = null;
   Object.assign(_e, { modo: 'voz', oido: '', fallo: '' });
+  _pintar({ arriba: true });
+  _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
+}
+
+function _empezarAOir() {
+  if (_escucha) return;
   _escucha = escuchar({
     alOir: (oido) => {
       _e.oido = oido;
@@ -713,8 +723,9 @@ function _hablar() {
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;
+      if (fallo === 'aborted') { _hablar(); return; } // paró sin decir nada: puede empezar otra vez
       const texto = [_e.texto, oido].filter(Boolean).join(' ').slice(0, MAX_DICTADO);
-      Object.assign(_e, { texto, deVoz: Boolean(oido), modo: oido || fallo === 'aborted' ? '' : 'fallo-voz', fallo: oido ? '' : fallo });
+      Object.assign(_e, { texto, deVoz: Boolean(oido), modo: oido ? '' : 'fallo-voz', fallo: oido ? '' : fallo });
       _pintar({ decir: 'ya', arriba: true });
       _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
     },
@@ -1321,6 +1332,7 @@ function _registrar() {
   registrarMano();
   const acciones = {
     'anotar-hablar': _hablar,
+    'anotar-empezar': _empezarAOir,
     'anotar-listo': () => _escucha?.terminar(),
     'anotar-escribir': _escribir,
     'anotar-cerrar': () => cerrarModal(_overlay()),

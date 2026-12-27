@@ -29,7 +29,7 @@ const ANCHO_GRANDE = 760;
 const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado', 'tino-oreja', 'tino-cierra', 'tino-avion']);
 /** Los de las categorías (ADR 339): salen de unos 150 px y son muchos. */
 const ANCHO_CATEGORIA = 500;
-const CATEGORIAS = new Set(['tino-melena', 'tino-mercado', 'tino-restaurante', 'tino-cafe', 'tino-antojo']);
+const CATEGORIAS = new Set(['tino-melena', 'tino-mercado', 'tino-restaurante', 'tino-cafe', 'tino-antojo', 'tino-bus']);
 
 /** La hamaca no la pide ninguna pantalla (LIM.1). */
 const pedidas = process.argv.slice(2).map(p => (p === 'tino' ? p : `tino-${p}`));

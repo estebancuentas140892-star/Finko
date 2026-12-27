@@ -114,12 +114,18 @@ export const htmlMensaje = ({ texto, de, completo }) => `
     </div>
   </div>`;
 
-/** Lo que se va oyendo. */
-export const htmlEscucha = ({ previo, oido }) => `
+/** Las ondas: solo se ven con el micrófono encendido. */
+export const htmlOndas = () => '<span class="ano-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+
+/**
+ * Hablar: antes de empezar, cómo decirlo o lo que ya se llevaba; después, lo que se va oyendo.
+ * @param {{ previo: string, oido: string, oye: boolean, ejemplo: string }} d `oye`: el micrófono está encendido (ADR 338).
+ */
+export const htmlEscucha = ({ previo, oido, oye, ejemplo }) => `
   ${htmlTinoSol('oreja', { clase: 'oye-tino' })}
   <div class="ano-caja ano-caja--oye">
-    <p class="ano-caja__de"><span class="ano-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Te escucho</b></p>
-    <p class="ano-oido" id="anotar-oido">${htmlOido([previo, oido].filter(Boolean).join(' '))}</p>
+    <p class="ano-caja__de">${oye ? `${htmlOndas()}<b>Te escucho</b>` : `<b>${previo ? 'Llevas esto' : 'Puedes decir'}</b>`}</p>
+    <p class="ano-oido" id="anotar-oido">${oye ? htmlOido([previo, oido].filter(Boolean).join(' ')) : esc(previo || ejemplo)}</p>
   </div>`;
 
 /** Lo oído, con la última palabra más clara: todavía puede cambiar. */

@@ -80,7 +80,7 @@ let _m;
  * En "Apunte rápido" (`rapido`): `lugar`, 'gast' si el + se tocó en Día a
  * día; `escribe`, si ya se empezó a escribir a mano, y entonces las formas y
  * los ejemplos le dejan su lugar a Guardar y al teclado; `teclas`, si el teclado está a la vista;
- * `oyendo` y `oido`, la voz; `fallo`, por qué no se oyó; `parece`, la otra
+ * `oyendo` y `oido`, la ventana de hablar (el micrófono está encendido solo si hay `_escucha`); `fallo`, por qué no se oyó; `parece`, la otra
  * cosa que Finko cree que es; `nombres`, lo escrito de una cosa y de una
  * persona, para que ir y volver no lo borre.
  * @type {{ pantalla: 'form'|'todas'|'camino', desde?: 'form'|'camino', cambiar: boolean, mas: boolean, error: { campo: string, texto: string }|null, listo: boolean, rapido?: boolean, lugar?: string, escribe?: boolean, teclas?: boolean, oyendo?: boolean, oido?: string, fallo?: [string, string]|null, parece?: object|null, nombres?: Record<string, string> }}
@@ -520,7 +520,7 @@ function _siDelApunte(d) {
 }
 
 function _cuerpoDelApunte(d) {
-  if (_p.oyendo) return apunte.htmlOyendo(_p.oido);
+  if (_p.oyendo) return apunte.htmlOyendo(_p.oido, Boolean(_escucha));
   const error = campo => (_p.error?.campo === campo ? _p.error.texto : '');
   const dicho = apunte.palabras(_claseDelApunte(_m));
   const partes = [];
@@ -556,7 +556,7 @@ function _loQueMasAnotas(d) {
 }
 
 function _pieDelApunte(d) {
-  if (_p.oyendo) return apunte.htmlPieOyendo();
+  if (_p.oyendo) return apunte.htmlPieOyendo(Boolean(_escucha));
   if (!_escribe()) return apunte.htmlFormas(hayVoz());
   if (_p.parece?.seguir) return vista.htmlPie('', 'Seguir');
   const m = _loQueSeGuarda();
@@ -632,9 +632,16 @@ function _llegaLaFoto(archivo) {
 /** Si no se oyó, se vuelve a donde se puede intentar otra vez. */
 const _focoSinVoz = () => (_escribe() ? '#mano-monto' : '[data-action="apunte-hablar"]');
 
+/** La ventana de hablar, con el micrófono apagado: la persona decide cuándo empieza (ADR 338). */
 function _hablar() {
   _escucha?.soltar();
+  _escucha = null;
   Object.assign(_p, { oyendo: true, oido: '', fallo: null, error: null });
+  _pintar({ arriba: true, foco: '#mano-pie button' });
+}
+
+function _empezarAOir() {
+  if (_escucha) return;
   _escucha = escuchar({
     alOir: (oido) => {
       _p.oido = oido;
@@ -644,9 +651,10 @@ function _hablar() {
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;
+      if (fallo === 'aborted') { _hablar(); return; } // paró sin decir nada: puede empezar otra vez
       Object.assign(_p, { oyendo: false, teclas: false });
       if (oido) _loOido(oido);
-      else { _p.fallo = fallo && fallo !== 'aborted' ? queFalloAlOir(fallo) : null; _pintar({ foco: _focoSinVoz() }); if (_p.fallo) announce(_p.fallo.join('. '), 'assertive'); }
+      else { _p.fallo = queFalloAlOir(fallo); _pintar({ foco: _focoSinVoz() }); announce(_p.fallo.join('. '), 'assertive'); }
     },
   });
   _pintar({ arriba: true, foco: '#mano-pie button' });
@@ -1117,6 +1125,7 @@ export function registrarMano() {
     'mano-guardar': _guardar,
     'apunte-opcion': ({ dataset: { tipo, retiro } }) => _otraOpcion(tipo, retiro !== undefined),
     'apunte-hablar': _hablar,
+    'apunte-empezar': _empezarAOir,
     'apunte-listo': () => _escucha?.terminar(),
     'apunte-escribir': () => { if (!_p.oyendo) { _FORMAS.escribir(); return; } _escucha?.soltar(); _escucha = null; Object.assign(_p, { oyendo: false, escribe: true, teclas: true }); _pintar({ foco: '#mano-monto' }); },
     'apunte-formas': () => { Object.assign(_p, { escribe: false, teclas: false, error: null }); _pintar({ arriba: true, foco: '#mano-pie button' }); },

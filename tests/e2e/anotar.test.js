@@ -114,6 +114,9 @@ test.describe('Un gasto', () => {
     });
     await abrir(page);
     await page.locator('#anotar-caja-pie').getByRole('button', { name: 'Hablar', exact: true }).click();
+    await expect(page.locator('#anotar-arriba')).toContainText('Puedes decir');
+    expect(await page.evaluate(() => Boolean(window.__escucha))).toBe(false);
+    await page.locator('#modal-anotar').getByRole('button', { name: 'Empezar a hablar' }).click();
     await page.waitForFunction(() => window.__escucha);
     await page.evaluate(() => window.__escucha.onresult({ results: [[{ transcript: 'gasté 25 mil en el almuerzo' }]] }));
     await expect(page.locator('#modal-anotar')).toContainText('gasté 25 mil en el almuerzo');
