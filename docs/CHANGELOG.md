@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.18, el fondo verde sin restos beige · 2026-12-27
+
+SW v1150. [ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md) D1.
+
+- El teclado, las pestañas y las ranuras (`--fk-bg-elevated`, `--fk-riel`, `--fk-papel-ranura`, `--fk-cmp-fondo`) pasan de beige a verde en `claro.css`.
+- En la primera vez, la sombra de los botones de abajo no se corta y la franja de "Ver mi dinero" va de borde a borde.
+
 ### style(tema claro): ASP.20, fondo verde claro y botones que flotan · 2026-12-27
 
 SW v1149. [ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), ficha [aspecto](contexto/aspecto-telefono.md).
