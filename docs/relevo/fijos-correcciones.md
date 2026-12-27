@@ -2,7 +2,7 @@
 
 > Revisado: 2026-12-27, por la cuenta de Linay. **Estado: una parte dibujada, lo demás por pegar.**
 > **Ya quedó en el lienzo, revisado:** la nevera fuera, cada pago en su ficha, el teléfono del plan del celular, las sumas, y pagar y deshacer en "Tócalo".
-> **Falta** lo del mensaje de abajo. **No se pega todavía:** el usuario está escogiendo el acabado de los cuadros, y el punto 1 lo llevará. Va con cuatro imágenes: `tres-cuadros`, `factura-que-se-llena`, `suscripciones-botones-abajo` y `usas-todos-1`.
+> **Falta** lo del mensaje de abajo. **Entregado a Linay el 2026-12-27, por pegar,** con cinco imágenes: `cuadros-nuevos`, `cuadros-casos`, `factura-que-se-llena`, `suscripciones-botones-abajo` y `usas-todos-1`.
 
 ## Lo que se decidió
 
@@ -12,7 +12,7 @@
 3. **Las empresas y suscripciones, en filas de cuatro,** con las categorías como botones y solo la escogida a la vista. Lo escogió Linay entre cuatro formas: todo cabe sin bajar. Los botones van abajo, cerca del pulgar (regla suya del 2026-12-27), y no se mueven al cambiar de categoría. Descartado: todos los grupos en una hoja, fichas con un color por categoría, y "las más usadas" con buscador.
 4. **"¿Usas todos estos?" en lugar de "Tus servicios de video".** Idea de Linay ("me encantó esta estrategia"): la persona marca lo que casi no usa y ve cuánto se ahorraría. Finko no le dice cuáles cancelar, porque no sabe cuáles usa.
 
-5. **Los cuadros se quedan con su forma de hoy,** en Fijos y en Día a día ("sigo prefiriendo el actual"). Se probaron siete más y ninguna gustó: carpetas, bolsillos, tiquete, dentro de la portada, logos que se encienden al pagar, hojas que se pasan y una barrita abajo. **La forma no se reabre; el acabado sí:** pidió mejorarlo ("me gusta el actual, pero me gustaría mejorarle su diseño") y tiene tres para escoger: metal con luz dorada, mejor repartido, y los dos juntos (recomendado).
+5. **Los cuadros se quedan con su forma de hoy,** en Fijos y en Día a día ("sigo prefiriendo el actual"). Se probaron siete más y ninguna gustó: carpetas, bolsillos, tiquete, dentro de la portada, logos que se encienden al pagar, hojas que se pasan y una barrita abajo. **La forma no se reabre; el acabado sí:** pidió mejorarlo ("me gusta el actual, pero me gustaría mejorarle su diseño") y escogió "Las dos juntas": metal con luz dorada en el abierto y, adentro, lo importante en grande.
 6. **"En espera" es un tercer cuadro,** idea de Linay: ahí van "Este mes no tocan" y "En pausa", para no llenar la lista. Sale solo si hay algo adentro.
 7. **La factura que se va llenando,** aprobada por Linay: al anotar un pago fijo, cada dato entra como renglón y abajo queda solo lo que falta.
 
@@ -27,18 +27,26 @@
 ## El mensaje
 
 ```
-Fijos ya quedó con cada pago en su ficha, sin la nevera y con las sumas al día. Las fichas y las sumas se quedan como están. Falta lo que sigue, en la página 5, sobre los mismos teléfonos, sin crear otros de más.
+Fijos ya quedó con cada pago en su ficha, sin la nevera y con las sumas al día. Las fichas y las sumas se quedan como están. Falta lo que sigue, en la página 5, sobre los mismos teléfonos, sin crear otros de más. Los cuadros del punto 1 cambian también en la página 4, Día a día.
 Es este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Lee completa la página "Contexto" antes de cambiar algo. Te adjunto cuatro imágenes: tres-cuadros, factura-que-se-llena, suscripciones-botones-abajo y usas-todos-1. Así debe quedar.
+Lee completa la página "Contexto" antes de cambiar algo. Te adjunto cinco imágenes: cuadros-nuevos, cuadros-casos, factura-que-se-llena, suscripciones-botones-abajo y usas-todos-1. Así debe quedar.
 Las notas "Cambios" son mías: no las borres ni las muevas.
 
-1. EL CUADRO "EN ESPERA"
-Los cuadros "Por pagar" y "Pagados" se quedan como están. Se suma un tercero, igual a ellos: "En espera", con un reloj de arena. Los renglones "Este mes no tocan" y "En pausa" salen de debajo de la lista y pasan ahí, como en la imagen "tres-cuadros".
-- Los tres miden lo mismo y forman una sola figura, con 5 entre ellos. Cada uno lleva el ícono arriba, después el nombre y debajo cuántos hay. El abierto conserva su azul y la marca dorada.
-- Adentro de "En espera", dos grupos en sus fichas de siempre: "Este mes no tocan", con el agua y el SOAT, y "En pausa", con las clases de inglés y "Reactivar". Son 3 pagos y no se suman en diciembre. En enero solo quedan el SOAT y las clases: 2.
-- Si no hay nada en espera, ese cuadro no sale y los otros dos quedan como hoy, con el número a la derecha.
-- En 320 px, los nombres van en 15. Con la letra al 130 %, "Por pagar" y "Pagados" van arriba y "En espera" debajo, a lo ancho. Ningún nombre se parte.
-- En Principiante, la línea que dice para qué sirve: "Lo que este mes no se paga".
+1. LOS CUADROS, CON SU NUEVO ACABADO, Y "EN ESPERA"
+"Por pagar" y "Pagados", en Fijos, y "Historial" y "En qué se va", en Día a día, conservan su forma, su lugar y sus puntas. Cambia el acabado y lo que dicen, como en la imagen "cuadros-nuevos".
+- El acabado: el metal de los íconos y los logos. Un filo de luz arriba, un reflejo suave en la esquina de arriba a la derecha, lejos de las letras, y más oscuro abajo. El cerrado, en el gris azulado de Fijos o el café de Día a día.
+- El abierto, en el color de su sección, con la marca dorada arriba, un filo dorado muy delgado y su ícono en dorado con un poco de luz, como en la barra de abajo. Los íconos de los cerrados, en plata.
+- Adentro, tres renglones a la izquierda: el nombre, lo importante en grande y el detalle en pequeño. El ícono, abajo a la derecha.
+- Por pagar: "26 dic", la fecha del próximo pago, y "1 pago". La suma no se repite, porque ya está en la portada. Si algo está vencido, sale esa fecha y debajo "1 vencido". Con todo pagado, "Al día" y "0 pagos".
+- Pagados: "$351.200" y "4 pagos". Con el ojo cerrado, la suma va tapada.
+- En espera: "20 ene", la fecha del que vuelve primero, y "3 pagos". Si solo hay pagos en pausa, "Pausa".
+- Historial: "12 gastos" y "Hoy, 2". Si hoy no hay, "Hoy, ninguno".
+- En qué se va: "Mercado", la categoría donde más se gasta, y "47 % del mes".
+- "En espera" es un cuadro nuevo, igual a los otros, con un reloj de arena. Los renglones "Este mes no tocan" y "En pausa" salen de debajo de la lista y pasan ahí, en sus fichas de siempre: el agua y el SOAT, y las clases de inglés con "Reactivar". No se suman en diciembre. En enero solo quedan el SOAT y las clases: "14 ago" y "2 pagos".
+- Si no hay nada en espera, ese cuadro no sale y los otros dos se reparten el ancho.
+- Lo que no cabe, como en la imagen "cuadros-casos": con una suma enorme, o con la letra al 130 % en 320 px, "Por pagar" y "Pagados" van arriba y "En espera" debajo, a lo ancho. Los dos de Día a día, con esa letra, van uno debajo del otro. Una categoría larga baja a un segundo renglón entre palabras: "Cuidado" y "personal". Nada se corta ni se parte.
+- Las letras blancas, siempre con contraste de 4,5 a 1 sobre el metal, también donde da la luz.
+- En Principiante, la línea que dice para qué sirve "En espera": "Lo que este mes no se paga".
 - En Avanzado salen el % de cada pago, con su explicación, y "Fijos de diciembre", porque no ayudan a decidir. Queda una sola ficha: "En enero pagas $62.700 más" y debajo "Vuelve el agua y sube la luz", para saber cuánto guardar.
 
 2. LA FACTURA QUE SE VA LLENANDO
@@ -81,20 +89,20 @@ La hoja solo informa. Ahora ayuda a decidir: "¿Vas a volver?". Encima de "React
 - En los fijos de Elena, el agua y la luz llevan el mismo ícono, el enchufe, y no se distinguen. El agua lleva la gota y la luz, el bombillo, los mismos de "¿Qué servicio es?", en el metal de sus colores.
 
 7. SISTEMA FINKO
-En "Piezas de Fijos", suma "En espera" a "Los dos cuadros". Actualiza "Escoger en vez de escribir", "La empresa" y "Tus servicios de video", que pasa a ser "¿Usas todos estos?". Revisa también "Movimiento de Fijos" y "Lista de revisión de Fijos".
+En "Piezas de Fijos", suma "En espera" a "Los dos cuadros", con el nuevo acabado, y cámbialos también en las piezas de Día a día. Actualiza "Escoger en vez de escribir", "La empresa" y "Tus servicios de video", que pasa a ser "¿Usas todos estos?". Revisa también "Movimiento de Fijos" y "Lista de revisión de Fijos".
 
 8. PARA "CONTEXTO"
 - Regla para toda la app: lo que se toca va abajo, cerca del pulgar: los botones y lo que se escoge. Arriba queda lo que se lee. Se exceptúa solo si abajo tapa algo o confunde.
 - Regla para toda la app: Finko ayuda a decidir, no rellena. Donde un dato solo informa, pregunta, deja escoger y muestra el resultado con los números de la persona. Lo demás sobra.
 - Regla para toda la app: a la vista va lo principal. Los consejos y los detalles van en su ventana y se abren cuando la persona quiere. Finko recuerda, no presiona ni hace sentir que todo va mal.
 - Regla: más nivel no es más información, es decidir algo más avanzado. En los tres, lo que no lleva a una decisión no se muestra.
-- Regla: los cuadros de una sección son dos, o tres si hay algo en espera. El tercero no sale vacío. Su forma ya quedó decidida: no se cambia.
+- Regla: los cuadros de una sección son dos, o tres si hay algo en espera. El tercero no sale vacío. Su forma ya quedó decidida: no se cambia. Van en metal; el abierto, con luz dorada, como la barra de abajo. Cada uno dice en grande lo que ayuda a decidir, sin repetir la suma de la portada.
 - Regla: al anotar, la factura es el formulario y se va llenando.
 - Regla: para escoger una empresa, filas de cuatro. Hasta ocho van todas a la vista. Si hay categorías, son botones abajo, y arriba sale solo la escogida. Reemplaza lo de cinco, 3 y 2; seis, 3 y 3; y siete, 2, 3 y 2; y también "abre con dos grupos a la vista".
-- No cambies Deudas, Registrar ni las demás ventanas ahora.
+- En Día a día cambian solo los dos cuadros. No cambies Deudas, Registrar ni las demás ventanas ahora.
 
 9. CÓMO REVISAR
-En 320, 360, 393 y 430 px, con la letra al 130 %, en claro y en oscuro. Ninguna palabra se parte y ninguna cifra se corta. En "Tócalo": paga el arriendo, mira su fecha en "Pagados" y deshazlo. Abre "En espera" y cambia a enero.
+En 320, 360, 393 y 430 px, con la letra al 130 %, en claro y en oscuro. Ninguna palabra se parte y ninguna cifra se corta. En "Tócalo": paga el arriendo, mira su fecha en "Pagados" y deshazlo. Abre "En espera" y cambia a enero. En Día a día, abre los dos cuadros.
 
 10. AL TERMINAR
 Deja el rótulo "Por aprobar". Actualiza "Contexto". Dime en una lista corta y numerada qué cambiaste y qué se repite. Detente ahí.
