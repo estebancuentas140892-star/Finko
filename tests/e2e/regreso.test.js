@@ -1,16 +1,16 @@
 /**
- * regreso.test.js - "Qué bueno verte" y la hoja "Ponte al día" (REG.1, ADR 268).
+ * regreso.test.js - "Qué bueno verte" y la hoja "Ponte al día" (REG.1, ADR 268 y 337).
  *
  * Cubre en el navegador, en el teléfono:
- * - La tarjeta sale tras varios días sin anotar y "Ahora no" la guarda.
+ * - La ventana sube tras varios días sin anotar, una vez por regreso, y nunca
+ *   sobre otra. Si la hoja no se termina, Inicio guarda "Sigue donde ibas".
  * - Corregir el saldo y marcar un pago explica la diferencia, y "Listo" deja
  *   el pago, el ajuste y la cuenta como la persona dijo.
  * - Salir a contar un gasto conserva lo escrito.
  * - 320 px con la letra al 130 %: nada se desborda.
- * - Quien anotó hace poco, y escritorio, no ven la tarjeta.
+ * - Quien anotó hace poco, y escritorio, no la ven.
  * - ADR 295: el pago queda en el día en que vencía (o en el que se diga), el
- *   sueldo que debió llegar se pregunta, y con un solo gasto anotado la
- *   tarjeta gana a los primeros pasos.
+ *   sueldo que debió llegar se pregunta.
  */
 
 import { test, expect } from '@playwright/test';
@@ -39,21 +39,61 @@ async function abrir(page, st = estado()) {
   await page.waitForSelector('#sec-dash.active');
 }
 
+const ventana = (page) => page.locator('#modal-verte[data-open]');
 const tarjeta = (page) => page.locator('#panel-regreso');
 const nequi = (page) => page.locator('[data-regreso-cuenta="c1"]');
 
 test.describe('REG.1 - volver a Finko (ADR 268)', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-  test('saluda sin contar los días; "Ahora no" la guarda', async ({ page }) => {
+  test('saluda sin contar los días; "Ahora no" la cierra y no vuelve a salir', async ({ page }) => {
     await abrir(page);
-    await expect(tarjeta(page)).toContainText('Qué bueno verte, Laura');
-    await expect(tarjeta(page)).not.toContainText(/\d+ días/);
-    await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
+    await expect(ventana(page)).toContainText('Qué bueno verte, Laura');
+    await expect(ventana(page)).toContainText('Revisemos cuánto tienes hoy y un pago.');
+    await expect(ventana(page)).not.toContainText(/\d+ días/);
+    await ventana(page).getByRole('button', { name: 'Ahora no' }).tap();
+    await expect(ventana(page)).toHaveCount(0);
     await expect(tarjeta(page)).toBeHidden();
+    // Lo pendiente sigue en Inicio.
+    await expect(page.locator('#panel-atencion-hoy')).toContainText('EPM');
     await expect.poll(async () => (await leerEstado(page)).config?.regresoVisto).toBe('2026-12-22');
     await page.reload();
     await page.waitForSelector('#sec-dash.active');
+    await page.waitForTimeout(500);
+    await expect(ventana(page)).toHaveCount(0);
+  });
+
+  test('con otra ventana abierta o en otra sección espera a la próxima (ADR 337)', async ({ page }) => {
+    await abrir(page, { ...estado(), config: { ...estado().config, ultimaVersionVista: 0 } });
+    await expect(page.locator('.modal--novedades')).toBeVisible();
+    await expect(ventana(page)).toHaveCount(0);
+    await page.locator('.modal--novedades [data-role="cerrar"]').tap();
+    await expect.poll(async () => (await leerEstado(page)).config?.ultimaVersionVista).toBeGreaterThan(0);
+    await page.goto('/#gast');
+    await page.reload();
+    await page.waitForSelector('#sec-gast.active');
+    await page.waitForTimeout(500);
+    await expect(ventana(page)).toHaveCount(0);
+    await page.evaluate(() => { location.hash = '#dash'; });
+    await page.waitForSelector('#sec-dash.active');
+    await page.reload();
+    await expect(ventana(page)).toBeVisible();
+  });
+
+  test('pasa axe en claro y en oscuro, y si se cierra a medias queda "Sigue donde ibas"', async ({ page }) => {
+    await abrir(page);
+    await expect(ventana(page)).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+    for (const tema of ['claro', 'oscuro']) {
+      if (tema === 'oscuro') await page.evaluate(() => document.body.classList.remove('light-theme'));
+      const faltas = await page.evaluate(async () => (await window.axe.run('#modal-verte')).violations.map(v => v.id));
+      expect(faltas, tema).toEqual([]);
+    }
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await page.locator('#modal-regreso .modal__close').tap();
+    await expect(tarjeta(page)).toContainText('Falta confirmar cuánto tienes hoy.');
+    await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
     await expect(tarjeta(page)).toBeHidden();
   });
 
@@ -104,7 +144,7 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     const st = estado('2026-10-10');
     for (const x of [...st.cuentas, ...st.compromisos]) x.fechaCreacion = '2026-10-01T15:00:00.000Z';
     await abrir(page, st);
-    await tarjeta(page).getByRole('button', { name: 'Empezar desde hoy' }).tap();
+    await page.getByRole('button', { name: 'Empezar desde hoy' }).tap();
     await expect(page.locator('#form-regreso')).toContainText('¿Tienes esto hoy?');
     await expect(page.locator('#form-regreso')).not.toContainText('Si recuerdas algo más');
   });
@@ -133,20 +173,18 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     expect(fin.ajustesSaldo.map(a => a.monto)).toEqual([-62_000]);
   });
 
-  test('con un solo gasto anotado, saluda y los primeros pasos esperan (ADR 295 D5)', async ({ page }) => {
+  test('con un solo gasto anotado también saluda, y al cerrar siguen los primeros pasos (ADR 295 D5)', async ({ page }) => {
     await abrir(page, { ...estado(), compromisos: [] });
     await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'primer-gasto');
-    await expect(tarjeta(page)).toBeVisible();
-    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
-    await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
-    await expect(tarjeta(page)).toBeHidden();
+    await ventana(page).getByRole('button', { name: 'Ahora no' }).tap();
+    await expect(ventana(page)).toHaveCount(0);
     await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
   });
 
   test('quien anotó hace poco no la ve', async ({ page }) => {
     await abrir(page, estado('2026-12-20'));
     await expect(page.locator('#panel-atencion-hoy')).toBeVisible();
-    await expect(tarjeta(page)).toBeHidden();
+    await expect(ventana(page)).toHaveCount(0);
   });
 
   test('a 320 px con la letra al 130 % nada se desborda', async ({ page }) => {
@@ -156,7 +194,9 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     const desborda = (sel) => page.evaluate((s) => [...document.querySelectorAll(`${s}, ${s} *`)]
       .filter(e => !e.closest('.sr-only, svg') && e.clientWidth > 0 && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1)
       .map(e => e.className), sel);
-    expect(await desborda('#panel-regreso')).toEqual([]);
+    expect(await desborda('#modal-verte')).toEqual([]);
+    // Los dos botones y Tino entero caben sin desplazar.
+    for (const s of ['.verte__tino', '.verte__si', '.verte__no']) await expect(page.locator(s)).toBeInViewport({ ratio: 1 });
     await page.getByRole('button', { name: 'Ponerme al día' }).tap();
     await nequi(page).fill('610000');
     expect(await desborda('#form-regreso')).toEqual([]);
@@ -168,5 +208,6 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
 test('escritorio no la muestra', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await abrir(page);
-  await expect(tarjeta(page)).toBeHidden();
+  await page.waitForTimeout(500);
+  await expect(ventana(page)).toHaveCount(0);
 });
