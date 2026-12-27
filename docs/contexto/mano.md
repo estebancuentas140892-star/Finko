@@ -20,7 +20,7 @@
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
-| La factura | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
+| La factura | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md) y [347](../DECISIONS/347-la-factura-de-papel-termico.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
 | Las formas de contarlo | `modules/ui/formas.js` | puro: `htmlFormas()`, en el + y en Inicio recién llegado (`registrar-forma`) |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
 | "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |

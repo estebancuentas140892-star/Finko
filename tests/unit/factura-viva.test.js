@@ -1,9 +1,9 @@
-/** factura-viva.test.js - la factura que se va llenando (ADR 326). */
+/** factura-viva.test.js - la factura que se va llenando (ADR 326 y 347). */
 
 import { describe, expect, it } from 'vitest';
 import { datosDeLaFactura as datosDelMas } from '../../modules/ui/apunte.js';
-import { datosDeLaFactura, htmlColilla, htmlFactura, htmlLoQueFalta, htmlTarjeta } from '../../modules/ui/anotar-vista.js';
-import { htmlPorLlenar, htmlRenglones, recordarRenglones } from '../../modules/ui/factura-viva.js';
+import { datosDeLaFactura, htmlColilla, htmlFactura, htmlTarjeta } from '../../modules/ui/anotar-vista.js';
+import { htmlRenglones, recordarRenglones } from '../../modules/ui/factura-viva.js';
 
 const HOY = '2026-12-22';
 const NEQUI = { id: 'n', nombre: 'Nequi', banco: 'Nequi', saldo: 200000 };
@@ -38,16 +38,15 @@ describe('cada dato está una sola vez: en la factura o entre lo que falta', () 
   });
 });
 
-describe('lo que falta', () => {
-  it('lo necesario va primero y se nombra', () => {
-    const x = dom(htmlLoQueFalta(ingreso({ cuentaId: null }), D));
-    expect(textos(x, 'button')).toEqual(['¿A dónde llegó?', '¿Se repite?']);
-    expect(textos(x, '[data-necesario]')).toEqual(['¿A dónde llegó?']);
-    expect(x.querySelector('[role="group"]').getAttribute('aria-label')).toBe('Falta');
+describe('lo que falta espera en su renglón (ADR 347)', () => {
+  it('cada uno en su lugar, y lo necesario se nota', () => {
+    const x = dom(htmlTarjeta(ingreso({ cuentaId: null }), D));
+    expect(textos(x, '.fac__fila')).toEqual(['Llegó a Escoger', 'Fecha Hoy', 'Se repite Escoger']);
+    expect(textos(x, '[data-necesario]')).toEqual(['Llegó a Escoger']);
   });
-  it('si nada hace falta, se puede agregar; si no hay nada, no queda la caja', () => {
-    expect(dom(htmlLoQueFalta(gasto(), D)).querySelector('p').textContent).toBe('Puedes agregar');
-    expect(htmlPorLlenar([{ hoja: 'fecha', rotulo: 'Fecha', valor: 'Hoy' }], { accion: 'x' })).toBe('');
+  it('sin rótulo, el botón lo dice todo; lo que no se pide no sale', () => {
+    const x = dom(htmlRenglones([{ hoja: 'p', rotulo: '', falta: 'Fue para alguien más', icono: 'personales' }, { hoja: 'q', rotulo: 'Q', falta: '' }], { accion: 'x' }));
+    expect(textos(x, 'button')).toEqual(['Fue para alguien más']);
   });
 });
 
@@ -70,7 +69,7 @@ describe('lo que llega leído', () => {
   it('la hora va con la fecha y la foto es un renglón', () => {
     const filas = textos(leida('principiante'), 'button.fac__fila');
     expect(filas).toContain('Fecha Hoy, 6:42 p. m.');
-    expect(filas).toContain('Factura Ver la foto');
+    expect(filas).toContain('Foto Ver la foto');
   });
   it('lo que solo se leyó va aparte y no se toca; a quien empieza no se le muestra', () => {
     expect(textos(leida('intermedio'), '.fac__fila--leida span')).toEqual(['Número', 'NIT', 'IVA']);

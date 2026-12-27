@@ -1,7 +1,7 @@
 /**
- * factura-viva.js - la factura que se va llenando (ADR 326). Es el formulario
- * y el resultado a la vez: cada dato que se escoge entra como un renglón, y
- * lo que falta espera abajo, en un botón que se va al llenarlo.
+ * factura-viva.js - la factura que se va llenando (ADR 326 y 347). Es el
+ * formulario y el resultado a la vez: cada dato es un renglón, y el que falta
+ * se llena tocándolo ahí mismo.
  *
  * Funciones puras. La usan el + (`mano.js`, con `apunte.js`) y lo que llega
  * por voz, texto o foto (`anotar-vista.js`).
@@ -15,14 +15,15 @@ import { cadaCuanto } from './anotar-tipos.js';
 import { htmlFacturaBarras } from './factura.js';
 
 /**
- * Un dato de la factura. Con `valor` es un renglón; sin él, un botón abajo.
+ * Un dato de la factura. Sin `valor` ni `falta`, no sale.
  * @typedef {object} Dato
  * @property {string} hoja     La hoja que lo cambia.
  * @property {string} rotulo   Cómo se llama en la factura: "Pagaste con".
  * @property {string} [valor]  HTML ya escapado, o '' si falta.
- * @property {string} [falta]  Lo que dice su botón mientras falta.
+ * @property {string} [falta]  Lo que se pide mientras falta. Con rótulo, su botón dice `poner`.
+ * @property {string} [poner]  "Escoger", si no se dice otra cosa.
  * @property {string} [icono]  El de ese botón.
- * @property {boolean} [necesario] Conviene llenarlo: su botón va en verde y de primero.
+ * @property {boolean} [necesario] Conviene llenarlo: su botón va lleno.
  * @property {string} [accion] Si no abre una hoja con la acción de siempre.
  */
 
@@ -63,44 +64,40 @@ export const datoDeLoQueSeRepite = frecuencia => ({ hoja: 'repite', rotulo: 'Se 
 
 const _abre = (d, accion) => `data-action="${d.accion ?? accion}" data-hoja="${d.hoja}" aria-haspopup="dialog"`;
 
+const _lleno = (d, accion, nuevo) => `
+  <button type="button" class="fac__fila${nuevo ? ' fac__fila--nueva' : ''}" ${_abre(d, accion)}><span>${d.rotulo}</span> <b>${d.valor}${icon('chevron-down')}</b></button>`;
+
+/** Sin rótulo, el botón va solo y lo dice todo. */
+const _falta = (d, accion) => `
+  <button type="button" class="fac__fila fac__fila--falta"${d.necesario ? ' data-necesario' : ''} ${_abre(d, accion)}>${d.rotulo ? `<span>${d.rotulo}</span> ` : ''}<b>${icon(d.icono)}${d.rotulo ? d.poner ?? 'Escoger' : d.falta}</b></button>`;
+
 /**
- * Los renglones ya llenos. Se tocan para cambiarlos.
+ * Los renglones, cada uno en su lugar: el que falta espera ahí mismo a que lo
+ * llenen (ADR 347 D2).
  * @param {Dato[]} lista
  * @param {{ accion: string, nuevos?: Set<string> }} d `nuevos`: los que acaban de entrar, que se resaltan un momento.
  */
-export const htmlRenglones = (lista, { accion, nuevos = new Set() }) => lista.filter(d => d.valor).map(d => `
-  <button type="button" class="fac__fila${nuevos.has(d.hoja) ? ' fac__fila--nueva' : ''}" ${_abre(d, accion)}><span>${d.rotulo}</span> <b>${d.valor}${icon('chevron-down')}</b></button>`).join('');
+export const htmlRenglones = (lista, { accion, nuevos = new Set() }) => lista.map(d => (d.valor ? _lleno(d, accion, nuevos.has(d.hoja)) : d.falta ? _falta(d, accion) : '')).join('');
 
 /** Lo que Finko solo leyó: no se toca. @param {[string, string][]} filas Rótulo y valor. */
 export const htmlLeido = (titulo, filas) => (filas.length ? `
   <p class="fac__sub">${titulo}</p>
   ${filas.map(([rotulo, valor]) => `<p class="fac__fila fac__fila--leida"><span>${esc(rotulo)}</span> <b>${esc(valor)}</b></p>`).join('')}` : '');
 
-/**
- * Los datos que faltan, cerca del pulgar: lo necesario en verde y lo demás en
- * línea punteada.
- * @param {Dato[]} lista
- * @param {{ accion: string, titulo?: string }} d
- */
-export function htmlPorLlenar(lista, { accion, titulo }) {
-  const faltan = lista.filter(d => !d.valor && d.falta).sort((a, b) => Number(Boolean(b.necesario)) - Number(Boolean(a.necesario)));
-  if (!faltan.length) return '';
-  const dicho = titulo ?? (faltan.some(d => d.necesario) ? 'Falta' : 'Puedes agregar');
-  return `
-  <div class="fac-faltan" role="group" aria-label="${dicho || 'Más datos'}">${dicho ? `<p aria-hidden="true">${dicho}</p>` : ''}
-    ${faltan.map(d => `<button type="button"${d.necesario ? ' data-necesario' : ''} ${_abre(d, accion)}>${icon(d.icono)}<span>${d.falta}</span></button>`).join('')}
-  </div>`;
-}
+/** El renglón del valor. @param {string} valor El HTML del campo o del botón. */
+export const htmlTotal = valor => `<span class="fac__total" aria-hidden="true">Total</span>${valor}`;
 
 /**
- * El papel. El código de barras sale cuando ya está completa: lo decide el
- * CSS, mirando si quedó algo vacío.
- * @param {{ tipo: string, cambiar?: string, cuerpo: string }} d `cambiar`: el botón de cambiar qué es, si se puede.
+ * El papel, como el que imprimen en la caja. El código de barras sale cuando
+ * no falta nada necesario: lo decide el CSS.
+ * @param {{ tipo: string, cambiar?: string, cuerpo: string, pie?: string }} d
+ *   `cambiar`: el botón de cambiar qué es, si se puede. `pie`: cómo queda la cuenta.
  */
-export const htmlPapel = ({ tipo, cambiar = '', cuerpo }) => `
+export const htmlPapel = ({ tipo, cambiar = '', cuerpo, pie = '' }) => `
   <div class="fac__hoja">
     <div class="fac__cab"><span aria-hidden="true">${isotipo()}Finko</span>${cambiar || `<b>${esc(tipo)}</b>`}</div>
     ${cuerpo}
+    ${pie}
     <div class="fac__barras" aria-hidden="true">${htmlFacturaBarras(tipo)}</div>
   </div>`;
 

@@ -48,6 +48,15 @@
      fijos en los dos temas, los colores de factura-finko.svg. Tinta sobre
      papel 13,8:1; tinta-2 7,7:1; acento 5,5:1; marco 10,2:1. La franja de
      arriba usa el girasol y el coral del isotipo. */
+/* El tiquete de caja, igual en los dos temas (ADR 347). */
+  --fk-tiquete-tinta:  #25282d;
+  --fk-tiquete-tenue:  #565b62;
+  --fk-tiquete-blanco: #ffffff;
+  --fk-tiquete-raya:   rgba(37, 40, 45, 0.5);
+  --fk-tiquete-nuevo:  #ffe9a8;
+  --fk-tiquete-mesa:   #e3e8df;   /* el fondo en claro, para que el papel resalte */
+  --fk-tiquete: linear-gradient(90deg, rgba(40, 44, 50, 0.13), transparent 7% 93%, rgba(40, 44, 50, 0.13)), repeating-linear-gradient(180deg, rgba(40, 44, 50, 0.022) 0 1px, transparent 1px 3px), linear-gradient(175deg, #ffffff, #f6f6f3 55%, #fdfdfb);
+  --fk-font-tiquete: 'DM Mono', ui-monospace, monospace;
   --fk-factura-marco:   #123e2c;
   --fk-factura-papel:   #f3ecda;
   --fk-factura-tinta:   #10241a;
