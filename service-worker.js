@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1108';
+const CACHE_NAME = 'finko-v1109';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -459,30 +459,30 @@ const OPTIONAL_ASSETS = [
   './assets/fonts/dm-mono-400.woff2',
   './assets/fonts/dm-mono-500.woff2',
 
-  // Tino, los dibujos originales (ADR 127 D6): solo el adulto los pide como
-  // imagen; se precachean para que el vacío de una sección se vea sin red.
-  './assets/tino/tino.svg',
-  './assets/tino/tino-saluda.svg',
-  './assets/tino/tino-explica.svg',
-  './assets/tino/tino-celebra.svg',
-  './assets/tino/tino-celebra-grande.svg',
-  './assets/tino/tino-anima.svg',
+  // Tino, los dibujos originales (ADR 127 D6): con luz y pelo (ADR 325);
+  // se precachean para que el vacío de una sección se vea sin red.
+  './assets/tino/tino.webp',
+  './assets/tino/tino-saluda.webp',
+  './assets/tino/tino-explica.webp',
+  './assets/tino/tino-celebra.webp',
+  './assets/tino/tino-celebra-grande.webp',
+  './assets/tino/tino-anima.webp',
   // ADR 129: la ronda 2.
-  './assets/tino/tino-pensando.svg',
-  './assets/tino/tino-reserva.svg',
-  './assets/tino/tino-sembrar.svg',
-  './assets/tino/tino-compartir.svg',
-  './assets/tino/tino-con-lupa.svg',
-  './assets/tino/tino-con-calendario.svg',
-  './assets/tino/tino-meta-cumplida.svg',
-  './assets/tino/tino-tranquilo.svg',
+  './assets/tino/tino-pensando.webp',
+  './assets/tino/tino-reserva.webp',
+  './assets/tino/tino-sembrar.webp',
+  './assets/tino/tino-compartir.webp',
+  './assets/tino/tino-con-lupa.webp',
+  './assets/tino/tino-con-calendario.webp',
+  './assets/tino/tino-meta-cumplida.webp',
+  './assets/tino/tino-tranquilo.webp',
   // ORI.2 (ADR 215 D7): la pose de cada lugar.
-  './assets/tino/tino-anota.svg',
-  './assets/tino/tino-ataja.svg',
-  './assets/tino/tino-separa.svg',
-  './assets/tino/tino-factura.svg',
-  './assets/tino/tino-frasco.svg',
-  './assets/tino/tino-cuenta.svg',
+  './assets/tino/tino-anota.webp',
+  './assets/tino/tino-ataja.webp',
+  './assets/tino/tino-separa.webp',
+  './assets/tino/tino-factura.webp',
+  './assets/tino/tino-frasco.webp',
+  './assets/tino/tino-cuenta.webp',
   // ADR 155: "Todo al día" en Inicio.
 
   './assets/icons/favicon.svg',

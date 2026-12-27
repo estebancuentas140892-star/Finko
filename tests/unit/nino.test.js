@@ -104,7 +104,7 @@ describe('las cuatro pantallas del niño (D9)', () => {
   it('Inicio saluda con Tino y ofrece la lección que sigue con su duración (ADR 124 D2)', () => {
     const html = htmlInicioNino(perfil({ hechas: hechas('k1-l1') }));
     expect(html).toContain('¡Hola, Sofía!');
-    expect(html).toContain('href="#il-tino-saluda"');
+    expect(html).toContain('assets/tino/tino-saluda.webp');
     expect(html).toContain('¡Vas muy bien! Sigue tu lección de hoy.');
     expect(html).toContain('Unidad 1 · lección 2 de 3');
     expect(html).toContain('3 minutos');
@@ -125,12 +125,12 @@ describe('las cuatro pantallas del niño (D9)', () => {
     const meta = { id: 'm1', dibujo: 'audifonos', nombre: 'Audífonos', precio: 40_000, semanal: 5_000 };
     const html = htmlInicioNino(perfil({ hechas: hechas('k1-l1') }, { metas: [meta], movimientos: [{ frasco: 'ahorrar', monto: 45_000 }] }), '2026-10-25');
     // APR.5b: la meta lograda es un hito: Tino celebra en grande, con destellos.
-    expect(html).toContain('href="#il-tino-celebra-grande"');
+    expect(html).toContain('assets/tino/tino-celebra-grande.webp');
     expect(html).toContain('destellos__punto');
     expect(html).toContain('¡Lo lograste!');
     expect(html).toContain('Cuesta $40.000 y tienes $45.000 en Ahorrar.');
     expect(html).toContain('data-action="nino-meta-compre"');
-    expect(html).not.toContain('href="#il-tino-saluda"');
+    expect(html).not.toContain('assets/tino/tino-saluda.webp');
     expect(html).not.toContain('Tu meta');
   });
 
@@ -214,7 +214,7 @@ describe('la lección con la piel del niño (D7, D9)', () => {
 
   it('Tino explica la idea en su globo', () => {
     const html = htmlLeccion(crearSesion(leccion), leccion, ctx);
-    expect(html).toContain('href="#il-tino-explica"');
+    expect(html).toContain('assets/tino/tino-explica.webp');
     expect(html).toContain('leccion-nino__globo');
     expect(html).toContain('>Siguiente<');
   });
@@ -224,7 +224,7 @@ describe('la lección con la piel del niño (D7, D9)', () => {
     s = responderElegir(s, leccion, 1);
     const html = htmlLeccion(s, leccion, ctx);
     expect(html).toContain('¡Casi!');
-    expect(html).toContain('href="#il-tino-anima"');
+    expect(html).toContain('assets/tino/tino-anima.webp');
     expect(html).toContain('Esta era');
     expect(html).toContain('>Sigamos<');
     expect(html).not.toMatch(/danger|error/);
@@ -234,7 +234,7 @@ describe('la lección con la piel del niño (D7, D9)', () => {
     let s = avanzar(crearSesion(leccion), leccion).sesion;
     s = responderElegir(s, leccion, 1);
     const html = htmlLeccion(s, leccion, { ...ctx, nino: false });
-    expect(html).not.toContain('il-tino');
+    expect(html).not.toContain('assets/tino');
     expect(html).toContain('Esta es');
   });
 
@@ -248,7 +248,7 @@ describe('la lección con la piel del niño (D7, D9)', () => {
     expect(html).toContain('Terminaste la unidad 1');
     expect(html).toContain('¡Nueva insignia!');
     // La unidad terminada trae a Tino en grande y la insignia con el ícono de su unidad.
-    expect(html).toContain('href="#il-tino-celebra-grande"');
+    expect(html).toContain('assets/tino/tino-celebra-grande.webp');
     expect(html).toContain('destellos__punto');
     expect(html).toContain('href="#c-billete"');
     expect(html).toContain('En Gastar tienes $6.000. ¿Es para algo que necesitas o que quieres?');
@@ -256,8 +256,8 @@ describe('la lección con la piel del niño (D7, D9)', () => {
     expect(html).toMatch(/data-action="leccion-salir-a" data-vista="inicio">Volver al inicio/);
     const vacio = htmlLeccion(s, leccion, { ...ctx, terminada: true, unidad, celebrarUnidad: false, avance: { hechas: 1, total: 3 }, usalo: { frasco: 'ahorrar', saldo: 0, pregunta: '¿Cuánto?' } });
     expect(vacio).toContain('¡Lección lista!');
-    expect(vacio).toContain('href="#il-tino-celebra"');
-    expect(vacio).not.toContain('il-tino-celebra-grande');
+    expect(vacio).toContain('assets/tino/tino-celebra.webp');
+    expect(vacio).not.toContain('tino-celebra-grande.webp');
     expect(vacio).toContain('Tu frasco Ahorrar está vacío por ahora.');
   });
 });
@@ -456,7 +456,7 @@ describe('la meta del niño responde en semanas y en fecha (APR.3d, D9)', () => 
     const html = htmlPlanMeta(perfil(), 32_000, 4_000, '2026-10-24');
     expect(html).toContain('Lo tendrás en 8 semanas.');
     expect(html).toContain('¡Para el 19 de diciembre!');
-    expect(html).toContain('href="#il-tino-celebra"');
+    expect(html).toContain('assets/tino/tino-celebra.webp');
     // Con algo en Ahorrar, dice con cuánto ya cuenta.
     const conAhorro = perfil({}, { movimientos: [{ frasco: 'ahorrar', monto: 8_000 }] });
     expect(htmlPlanMeta(conAhorro, 32_000, 4_000, '2026-10-24')).toContain('Ya cuentas con los $8.000 que tienes en Ahorrar.');
@@ -536,15 +536,15 @@ describe('la ronda 2 de Tino en las pantallas del niño (APR.5b)', () => {
     const leccion = k6['k6-l1'];
     const ctx = { eyebrow: 'Unidad 6', tope: 20_000, terminada: false, entrada: false, nino: true, unidad: { id: 'k6' } };
     const html = htmlLeccion(crearSesion(leccion), leccion, ctx);
-    expect(html).toContain('href="#il-tino-compartir"');
-    expect(html).not.toContain('href="#il-tino-explica"');
+    expect(html).toContain('assets/tino/tino-compartir.webp');
+    expect(html).not.toContain('assets/tino/tino-explica.webp');
   });
 
   it('con la ruta terminada, Inicio celebra el hito en vez de saludar', () => {
     const todas = UNIDADES_NINO.flatMap(u => u.lecciones.map(l => l.id));
     const html = htmlInicioNino(perfil({ hechas: hechas(...todas) }), '2026-10-25');
     expect(html).toContain('Terminaste tu ruta');
-    expect(html).toContain('href="#il-tino-celebra-grande"');
+    expect(html).toContain('assets/tino/tino-celebra-grande.webp');
     expect(html).toContain('destellos__punto');
     expect(html).toContain('data-vista="aprender"');
     expect(html).not.toContain('Hiciste todo lo que hay por ahora.');
@@ -557,6 +557,6 @@ describe('la ronda 2 de Tino en las pantallas del niño (APR.5b)', () => {
       movimientos: [{ frasco: 'ahorrar', monto: 10_000 }],
     }), '2026-10-25');
     expect(html).toContain('Premio por ahorrar');
-    expect(html).toContain('href="#il-tino-sembrar"');
+    expect(html).toContain('assets/tino/tino-sembrar.webp');
   });
 });

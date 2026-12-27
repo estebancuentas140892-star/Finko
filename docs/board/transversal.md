@@ -24,7 +24,7 @@
 - Prioridad  : baja
 - Estado     : pendiente, pide confirmación (borra archivos y pruebas)
 - Área       : code
-- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas y `assets/tino/tino-hamaca.svg` (ADR 284, ya no se ven), `limiteDeLaAlerta()` de Límites y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
+- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas y `assets/tino/tino-hamaca.svg` (ADR 284, ya no se ven), `limiteDeLaAlerta()` de Límites y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); los símbolos `il-tino-*` del sprite y sus SVG de `assets/svg/ilustraciones/` (ADR 325, unos 100 KB de `index.html`); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
 - Secciones  : Inicio, Mis cuentas, Deudas
 - Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`, `modules/dominio/compromisos/views/`, `styles/identidad.css` (`.deudas-puerta*`, `.deuda-inv__*`: algunas clases siguen en uso)
 - Depende de : nada
@@ -105,7 +105,7 @@
 - Qué falta  :
   1. Prioridad 2: `tino-catalejo.svg` (Metas), `tino-grafica.svg` (Análisis).
   2. Prioridad 3 (avisos con datos): `tino-sorpresa.svg`, `tino-sorpresa-cabeza.svg`, `tino-fantasma.svg`.
-  3. Al llegar cada uno: medir su caja contra el `viewBox` (ficha [`identidad.md`](../contexto/identidad.md), Riesgos), sumarlo a `TINO_ORIGINAL`, `assets/tino/` y el SW, y borrar su línea de `POSE_TINO_INTERINA`. El código de cada pantalla ya pide la pose por su nombre.
+  3. Al llegar cada uno: medir su caja contra el `viewBox` (ficha [`identidad.md`](../contexto/identidad.md), Riesgos), sumarlo a `TINO_ORIGINAL` y `assets/tino/`, correr `node scripts/tino.mjs <pose>` ([ADR 325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)), poner el `.webp` en el SW, y borrar su línea de `POSE_TINO_INTERINA`. El código de cada pantalla ya pide la pose por su nombre.
 
 #### REV.3b - La app instalada tiene tus datos y la versión publicada
 - Prioridad  : alta

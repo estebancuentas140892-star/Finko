@@ -320,3 +320,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 322 | [El metal de los bancos en los íconos propios, con líneas negras](322-el-metal-de-los-bancos-en-los-iconos-propios.md) | Vigente (cambia el 319 D1 y D3, y el 320 D2) |
 | 323 | [Los logos vivos, y el metal en las categorías de Fijos](323-los-logos-vivos-y-el-metal-en-fijos.md) | Vigente (cambia los tonos del 311 D2 y extiende el 322; su D3 espera el visto del usuario) |
 | 324 | [Registrar y la primera vez, con el estilo de Inicio](324-registrar-y-la-primera-vez-como-inicio.md) | Vigente (cambia el + de Día a día y los tipos del 293, las pantallas del 271 y el 079 D2) |
+| 325 | [Tino con luz, volumen y pelaje](325-tino-con-luz-volumen-y-pelaje.md) | Vigente (cambia el 127 D6 y el 095) |

@@ -72,7 +72,7 @@ body.kid,
    Trae sus colores por rol desde el sprite (`--fk-tino-*`, themes.css);
    el tono de cada pose lo pone el panel que lo rodea. Nunca se ve triste. */
 .tino { display: block; flex-shrink: 0; }
-.tino svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tino__img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* ── DIBUJOS DEL CATÁLOGO (D8) ───────────────────────────────────
    El dibujo trae contorno, papel y sombra por rol (`--fk-il-*`); su

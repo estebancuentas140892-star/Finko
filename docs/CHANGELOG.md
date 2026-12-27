@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(tino): TIN.2, Tino con luz, volumen y pelaje · 2026-12-27
+
+SW v1109. [ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md), ficha [identidad](contexto/identidad.md).
+
+- Las 20 poses se ven con relieve y pelo, en toda la app y en el perfil del niño. La forma, la pose y los colores son los del dibujo del usuario.
+- El SVG sigue siendo el original: `scripts/tino.mjs` saca de él la imagen. Un dibujo nuevo pasa por ahí y sale igual a los demás.
+- Las líneas oscuras son las que separan las partes: un dibujo nuevo sin contorno saldría casi plano.
+
 ### style(primer-uso): "¿Dónde tienes tu dinero?" como la pantalla del nombre · 2026-12-27
 
 SW v1108. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D10, ficha [aspecto-telefono](contexto/aspecto-telefono.md).
