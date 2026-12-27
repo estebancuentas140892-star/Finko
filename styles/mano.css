@@ -98,7 +98,7 @@
   .mano-switch::after { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--fk-pz-sobre); content: ''; }
   [aria-checked="true"] > .mano-switch { background: var(--fk-pz-dinero); box-shadow: 0 0 0 2px var(--fk-pz-bien-icono); }
   [aria-checked="true"] > .mano-switch::after { left: 23px; }
-  .mano-queda { display: flex; gap: 10px; margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); }
+  .mano-queda { display: flex; justify-content: center; gap: 10px; margin: 0; padding: 0 6px; color: var(--fk-text-primary); font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); }
   .mano-queda .icon { --fk-icon-size: 22px; flex: none; }
   .anotar__pie:empty { display: none; }
   .mano .anotar__pie > .ini-boton { min-height: 56px; }

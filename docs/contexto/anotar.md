@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: MANO.6 (2026-12-27, SW v1102).
+- **Verificado contra**: MANO.7 (2026-12-27, SW v1110).
 
 **Dónde vive**
 
@@ -20,6 +20,7 @@
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
 | Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |
+| La factura | `modules/ui/factura-viva.js` | la misma del + ([`mano.md`](mano.md)); Pagos fijos sigue con sus fichas hasta su rediseño |
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
 | Las clases de cosas | `modules/ui/anotar-tipos.js` | título y ejemplos; lo que no se guarda aquí se termina en [`mano.md`](mano.md) |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |

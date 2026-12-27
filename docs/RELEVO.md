@@ -1,7 +1,7 @@
 # Relevo - Finko
 
 > Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
-> Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
+> Se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. **Lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-27.
@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
+- [La factura](DECISIONS/326-la-factura-se-va-llenando.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).

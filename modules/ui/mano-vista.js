@@ -94,16 +94,18 @@ export const htmlError = (campo, error) => (error ? `<p class="mano-error" id="m
 /** El ancho de una cifra, en letras: así queda centrada con su $. */
 export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (c === '.' ? 0.3 : 0.64), 0.04).toFixed(2);
 
-/** @param {{ cuanto?: string, que?: string, ejemplo?: string, alLado?: string }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). `alLado`: lo que va junto al nombre. */
+/** @param {{ cuanto?: string, que?: string, alLado?: string, enPapel?: boolean }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). `alLado`: lo que va junto al nombre. `enPapel`: en la factura la pregunta va dentro del campo. */
 export const htmlValor = (m, error, dicho = {}) => `
   <label for="mano-monto">${dicho.cuanto ?? claseDe(m)?.cuanto ?? FORMULARIOS[m.tipo].cuanto}</label>
   <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
   ${htmlError('monto', error)}`;
 
+const _pista = (m, dicho) => (dicho.enPapel ? dicho.que ?? FORMULARIOS[m.tipo].que : claseDe(m)?.ejemplo && `Ejemplo: ${claseDe(m).ejemplo}`);
+
 export const htmlNombre = (m, error, dicho = {}) => `
   <div class="mano-nombre"${error ? ' data-error' : ''}>
     <label for="mano-nombre">${dicho.que ?? claseDe(m)?.que ?? FORMULARIOS[m.tipo].que}</label>
-    <textarea id="mano-nombre" rows="1"${dicho.ejemplo ?? claseDe(m)?.ejemplo ? ` placeholder="Ejemplo: ${dicho.ejemplo ?? claseDe(m).ejemplo}"` : ''} maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>${dicho.alLado ?? ''}
+    <textarea id="mano-nombre" rows="1"${_pista(m, dicho) ? ` placeholder="${_pista(m, dicho)}"` : ''} maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>${dicho.alLado ?? ''}
     ${htmlError('nombre', error)}
   </div>`;
 

@@ -321,3 +321,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 323 | [Los logos vivos, y el metal en las categorías de Fijos](323-los-logos-vivos-y-el-metal-en-fijos.md) | Vigente (cambia los tonos del 311 D2 y extiende el 322; su D3 espera el visto del usuario) |
 | 324 | [Registrar y la primera vez, con el estilo de Inicio](324-registrar-y-la-primera-vez-como-inicio.md) | Vigente (cambia el + de Día a día y los tipos del 293, las pantallas del 271 y el 079 D2) |
 | 325 | [Tino con luz, volumen y pelaje](325-tino-con-luz-volumen-y-pelaje.md) | Vigente (cambia el 127 D6 y el 095) |
+| 326 | [La factura se va llenando](326-la-factura-se-va-llenando.md) | Vigente (cambia el 324 D3 y D5, y el papel del 275) |

@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" (así se llama en el código; en pantalla, "¿Qué anotamos?" o "¿En qué gastaste?") abre con el + de Inicio, de Día a día y de donde no se anota nada propio ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Verificado contra**: MANO.6 (2026-12-27, SW v1102).
+- **Verificado contra**: MANO.7 (2026-12-27, SW v1110).
 
 **Dónde vive**
 
@@ -20,6 +20,7 @@
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
+| La factura | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
 | Las formas de contarlo | `modules/ui/formas.js` | puro: `htmlFormas()`, en el + y en Inicio recién llegado (`registrar-forma`) |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
 | "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |
@@ -30,6 +31,8 @@
 
 - `#modal-mano` no lleva `<form>`: `hojas.js` preguntaría "¿Salir sin guardar?", y aquí queda un borrador.
 - Mientras se escribe solo se pintan `#mano-si`, las fichas y el pie. Repintar el campo cierra el teclado.
+- Un dato con `valor` es renglón; sin él, botón. El código de barras lo esconde el CSS (`:has`) mientras quede un campo vacío o un `data-necesario`.
+- `_pintarFichas()` no repinta si nada cambió: cortaría el resalte de lo que acaba de entrar.
 - El HTML de `detalle()` y `comoQueda()` ya sale escapado; el de `aviso()` se escapa en la vista.
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
 - `categoriaDicha`, `bancoDicho` y `repiteDicho` marcan lo que eligió la persona: sin ellas, el nombre lo vuelve a decidir.
