@@ -266,6 +266,37 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(page.locator('html[data-primer-uso]')).toHaveCount(0);
   });
 
+  test('con el teclado solo están el nombre y Continuar; la casilla sale después, y el aviso no agranda el campo (ADR 348)', async ({ page }) => {
+    await page.goto('/');
+    const casilla = onb(page).locator('.pu-casilla');
+    const alto = () => onb(page).locator('.pu-nombre').evaluate((c) => c.offsetHeight);
+    const continuar = page.locator('#form-onboarding [type="submit"]');
+    const teclado = (abierto) => page.evaluate((si) => {
+      const raiz = document.documentElement;
+      if (si) { raiz.dataset.teclado = 'abierto'; raiz.style.setProperty('--fk-vv-alto', '440px'); raiz.style.setProperty('--fk-vv-arriba', '0px'); }
+      else { delete raiz.dataset.teclado; raiz.style.removeProperty('--fk-vv-alto'); }
+    }, abierto);
+    await expect(casilla).toBeVisible();
+    const antes = await alto();
+    await continuar.click();
+    await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
+    expect(await alto()).toBe(antes);
+
+    await teclado(true);
+    await expect(casilla).toHaveCSS('opacity', '0');
+    await expect(continuar).toBeInViewport({ ratio: 1 });
+    await page.locator('#onboarding-nombre').fill('Camila');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveCount(0);
+    expect(await alto()).toBe(antes);
+    await continuar.click();
+    await expect(page.locator('#onboarding-acepto')).toBeFocused();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    await teclado(false);
+    await expect(casilla).toHaveCSS('opacity', '1');
+    await continuar.click();
+    await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+  });
+
   // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y
   // entraba a Inicio sin nombre. El atrás hace lo mismo que Escape.
   test('bajar el dedo desde arriba, Escape o el atrás no la cierran; en los lugares, el atrás devuelve al nombre', async ({ page }) => {

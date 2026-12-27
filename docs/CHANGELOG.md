@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
+
+SW v1135. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).
+
+- Con `data-teclado`, la casilla queda transparente y no con `display: none`: tiene que poder recibir el foco, que es lo que baja el teclado.
+- El aviso del nombre reemplaza al rótulo y el campo no cambia de alto.
+
 ### style(aspecto): ASP.15, el aviso de un pago y los logos en claro · 2026-12-27
 
 SW v1134. [ADR 349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
