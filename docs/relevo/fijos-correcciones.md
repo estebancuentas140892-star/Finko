@@ -1,26 +1,26 @@
 # Mensaje a Claude Design: correcciones de Fijos
 
-> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: en pausa, no se pega.** El punto 2, el logo y la fecha, se vuelve a decidir: la fecha pegada le quitaba la forma al cuadro. Fijos quedó dibujado con [su pedido](fijos-en-dos-cuadros.md) y se revisó en el lienzo: los dos cuadros, la portada, los tres niveles, los tamaños, las sumas, y pagar y deshacer en "Tócalo". Esto es lo único que cambia.
-> **Se pega con** una imagen que tiene Linay: `logo-y-fecha`.
+> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: por pegar.** Fijos quedó dibujado con [su pedido](fijos-en-dos-cuadros.md) y se revisó en el lienzo: los dos cuadros, la portada, los tres niveles, los tamaños, las sumas, y pagar y deshacer en "Tócalo". Esto es lo único que cambia.
+> **Se pega con** una imagen que tiene Linay: `ficha-logo-y-fecha`.
 
 ## Lo que se decidió
 
 1. **Una compra a cuotas va en Deudas, nunca en Fijos** (regla de Linay). Se debe y tiene final. Reemplaza la parte de "pagada aparte" del [ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md), D8, y deja una sola regla con el [243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md) y el [244](../DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md). Con tarjeta de crédito sigue adentro de la tarjeta.
-2. **El logo y la fecha, en una sola pieza.** Lo escogió Linay entre cinco formas: el logo arriba y la fecha pegada debajo. Pidió que la fecha no se cierre tanto abajo y que las puntas sigan la [tabla según el lugar](estilo/README.md). Se probó en 393 y 320 px, con la letra al 130 %, en oscuro y vencido.
+2. **Cada pago en su ficha.** Lo escogió Linay entre nueve formas. La lista deja de ser una tarjeta con rayas: cada pago es una ficha y las fichas van juntas, como en el resto de la app. El logo con su fecha debajo llena todo el lado izquierdo, así que los cuadros encajan solos. Descartado: los cuadros sueltos con la fecha pegada, porque las puntas distintas de cada uno no encajaban entre sí. Se probó en 393 y 320 px, con la letra al 130 %, en oscuro, vencido, pagado y en pausa.
 
 ## Qué cambia en la app, cuando se programe Fijos
 
 - **Las compras a cuotas que ya están en Fijos** no se mueven solas ni se borran: Finko propone pasarlas, con "Deshacer". Ya existe `pasarADeudas()` y conserva lo pagado.
 - **Los totales:** bajan "Falta pagar" y los conteos de Fijos, y sube "Debes en total". "Puedes gastar" y los avisos de Inicio no deben cambiar: cuentan los dos.
 - **Registrar:** `anotar-fijo.js` ofrece "Aparte, al almacén, va en Fijos". Pasa a decir que va en Deudas, también al dictarlo o leer una factura.
-- **La pieza del logo y la fecha** es nueva: va en Fijos y, después, en Deudas. En "Tu semana" y en Calendario el día se queda como está.
+- **La ficha del pago** es nueva: va en Fijos y, después, en Deudas. En "Tu semana" y en Calendario el día se queda como está.
 
 ## El mensaje
 
 ```
 Fijos quedó muy bien: los dos cuadros, la portada y los tres niveles se quedan como están. Corrige solo lo que sigue, en la página 5, sobre los mismos teléfonos, sin crear otros.
 Es este mismo lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Lee completa la página "Contexto" antes de cambiar algo. Te adjunto una imagen con el logo y la fecha en una sola pieza: así debe quedar.
+Lee completa la página "Contexto" antes de cambiar algo. Te adjunto una imagen con cada pago en su ficha: así debe quedar.
 Las notas "Cambios" son mías: no las borres ni las muevas.
 
 1. LA NEVERA SALE DE FIJOS
@@ -29,17 +29,16 @@ Una compra a cuotas se debe y tiene final: es una deuda. En Fijos solo va lo que
 - Quita también lo que solo servía para ella: la hoja "La nevera, a cuotas", en "Cambiarlo"; "Una compra a cuotas: Finko pregunta", en "Crear uno"; y "Ya terminaron", al final de "Pagados". No las borres del todo: pásalas al punto 14 de "Contexto", en Deudas.
 - En "Al límite", si la nevera está entre los ocho pagados, cámbiala por otro pago del mismo valor.
 
-2. EL LOGO Y LA FECHA, EN UNA SOLA PIEZA
-Hoy el cuadrito de la fecha va a la izquierda y el logo, pequeño, al lado del nombre. Ahora son una sola pieza, a la izquierda: el logo de la empresa, o el ícono de la categoría, arriba y la fecha pegada debajo, como en la imagen.
-- En las listas de "Por pagar" y en "Lo que sigue": el logo mide 48 por 48; la fecha, 48 por 23, en 13 y negrita, "26 ene"; entre los dos, 2. Al lado, el nombre, el valor y un solo dato: "En 14 días", "Cada 2 meses" o "El banco lo descuenta solo". La casilla sigue a la derecha.
-- En la tarjeta con botón: el logo, de 60 por 60; la fecha, de 60 por 28, en 15. Al lado, el nombre y el valor. La franja de arriba sigue.
-- La fecha va en el azul claro de Fijos. Si ya venció, en rojo con la letra blanca. En "Este mes no tocan", solo con el contorno, "20 ene", y sale "Vuelve en enero".
-- Las puntas siguen la misma tabla de siempre, según el lugar en la lista, y la pieza cuenta como un solo cuadro: el logo lleva las dos de arriba y la fecha, las dos de abajo. En orden (arriba izquierda, arriba derecha, abajo derecha, abajo izquierda):
-  Primero: 16, 6, 9, 3. Segundo: 6, 16, 9, 9. Los del medio: 11, 11, 7, 7. Penúltimo: 16, 16, 9, 3. Último: 6, 16, 3, 9.
-  Si son dos: 16, 6, 9, 3 y 6, 16, 3, 9. Si son tres, el del medio: 6, 16, 9, 3. Uno solo: 16, 6, 3, 9. En la tarjeta con botón: 18, 18, 11, 11.
-- La fecha se curva menos que el logo a propósito: es más bajita y, con la misma curva, se cierra. Donde se juntan los dos, 3.
-- El logo no lleva sombra sobre la fecha.
-- "Pagados" no cambia: el logo solo, con la fecha debajo del nombre. Sus puntas también siguen la tabla.
+2. CADA PAGO EN SU FICHA
+Hoy cada lista es una tarjeta con rayas, con el cuadrito de la fecha a la izquierda y el logo, pequeño, al lado del nombre. Ahora cada pago es una ficha blanca, y las fichas van juntas, como en la imagen.
+- Las fichas de una lista forman una sola figura: 4 de separación, 24 de curva en las dos puntas de arriba de la primera y en las dos de abajo de la última, y 5 en todas las demás. Una ficha sola lleva 24 en las cuatro. Sin rayas entre ellas.
+- El lado izquierdo de la ficha, 64 de ancho, es el logo de la empresa, o el ícono de la categoría, en un cuadro de 64 por 64, y la fecha pegada debajo, en 14 y negrita, "26 ene". Llegan hasta el borde de la ficha, sin margen y sin puntas propias: los recorta la ficha.
+- Si la ficha es más alta, por un nombre largo o por un botón, crece la parte de la fecha y el logo sigue cuadrado. En la última ficha, la fecha va un poco más arriba y a la derecha, para no quedar contra la curva.
+- Al lado, con 12 de separación, tres líneas: el nombre, el valor y un solo dato, "En 14 días", "Cada 2 meses" o "El banco lo descuenta solo". La casilla sigue a la derecha, con sus puntas de siempre.
+- El color de la fecha: azul claro de Fijos, por pagar; rojo con letra blanca, vencido; gris suave, lo que no está por pagar ahora.
+- Va en todas las listas: "También esta semana", "Después, en diciembre" y "Lo que sigue"; en "Este mes no tocan", con la fecha en gris y sin "Vuelve en enero"; y en "En pausa", con la palabra "Pausa" en lugar de la fecha y el botón "Reactivar" debajo del valor.
+- "Pagados" también, para que los dos cuadros se vean iguales: la fecha en que se pagó va debajo del logo, en gris, y sale de debajo del nombre. En Avanzado, el % va a la derecha.
+- La tarjeta grande con "Ya lo pagué" conserva su franja y su botón. Adentro, el logo con la fecha debajo es un solo cuadro de 62 de ancho, con 18 de curva en las cuatro puntas, sin espacio entre los dos.
 
 3. EL TELÉFONO QUE FALTÓ
 En "Crear uno", "El plan del celular quedó en Fijos" todavía muestra Fijos como antes. Déjalo igual a los demás: la portada, los dos cuadros con "Por pagar" abierto y la barra. Las hojas de ese grupo no cambian: van con Registrar.
@@ -60,8 +59,8 @@ Actualiza "Piezas de Fijos", "Las búsquedas que llegan a Fijos", "Movimiento de
 
 6. PARA "CONTEXTO"
 - Regla: una compra a cuotas va en Deudas. Con tarjeta de crédito, adentro de la tarjeta. En Fijos, solo lo que vuelve y no se termina.
-- Regla: en una lista de pagos por hacer, el logo y la fecha son una sola pieza, con las puntas de la tabla. En "Tu semana", en Inicio, y en Calendario, el día se queda como está.
-- Punto 14, en Deudas: entra la nevera de Laura, cuota 7 de 12, de $96.500, ya pagada en diciembre. Le faltan 5, que son $482.500, y "Debes en total" pasa de $6.866.000 a $7.348.500. Hay que volver a calcular el plan. Lleva la hoja de la nevera, la pregunta de cómo se paga y "Ya terminaron". Sale "La nevera, en Fijos". La fecha y el logo del banco, en una sola pieza.
+- Regla: en una lista de pagos, cada pago es una ficha y las fichas van juntas. El logo con la fecha debajo llena el lado izquierdo. En "Tu semana", en Inicio, y en Calendario, el día se queda como está.
+- Punto 14, en Deudas: entra la nevera de Laura, cuota 7 de 12, de $96.500, ya pagada en diciembre. Le faltan 5, que son $482.500, y "Debes en total" pasa de $6.866.000 a $7.348.500. Hay que volver a calcular el plan. Lleva la hoja de la nevera, la pregunta de cómo se paga y "Ya terminaron". Sale "La nevera, en Fijos". Cada deuda, en su ficha, con el logo del banco y la fecha a la izquierda.
 - Punto 14, en Registrar: al anotar una compra a cuotas, "Aparte, al almacén" dice "Va en Deudas, con sus cuotas".
 - No cambies Deudas, Registrar ni las demás ventanas ahora.
 
