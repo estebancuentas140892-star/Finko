@@ -626,6 +626,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   .modal.ini-hoja,
   .con-mini .mini-hoja__panel { --fk-bg-base: var(--fk-ini-hoja); --fk-pz-neutra: var(--fk-ini-hoja-ficha); --fk-pz-suave: var(--fk-ini-hoja-suave); }
 
+  /* "Qué bueno verte" (ADR 337): el verde de la barra de abajo, igual en claro y en oscuro. */
+  body:not(.kid) .verte .verte__si { background: linear-gradient(var(--fk-barra-metal-1), var(--fk-barra-metal-2)); box-shadow: inset 0 0 0 1.5px var(--fk-barra-oro-2); color: var(--fk-barra-tinta); }
+  body:not(.kid) .verte .verte__no { margin-top: 6px; background: none; box-shadow: none; color: var(--fk-text-primary); }
   /* El regreso: una tarjeta cálida, con Tino en la esquina. */
   body:not(.kid) #sec-dash #panel-regreso.regreso:not([hidden]) { margin: 0; padding: 14px 12px 14px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-ini-semana); box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) #sec-dash .regreso .regreso__titulo { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }

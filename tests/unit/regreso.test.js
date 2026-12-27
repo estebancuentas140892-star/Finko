@@ -7,12 +7,12 @@
  * - cobrosSinAnotar(): el sueldo que debió llegar y no está (ADR 295 D4).
  * - planDelRegreso(): de qué cuenta sale cada pago y el ajuste que queda.
  * - fraseDelRegreso(): cada forma de decir la diferencia.
- * - htmlTarjetaRegreso(), htmlPonteAlDia() y htmlRegresoListo(): copy y escape.
+ * - htmlVerte(), htmlTarjetaRegreso(), htmlPonteAlDia() y htmlRegresoListo(): copy y escape.
  */
 
 import { describe, it, expect } from 'vitest';
 import { ultimoDiaAnotado, regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../../modules/infra/regreso.js';
-import { htmlTarjetaRegreso, htmlPonteAlDia, htmlRegresoListo } from '../../modules/ui/regreso.js';
+import { htmlTarjetaRegreso, htmlVerte, htmlPonteAlDia, htmlRegresoListo } from '../../modules/ui/regreso.js';
 
 const HOY = '2026-12-22';
 const st = (fecha, o = {}) => ({
@@ -171,10 +171,19 @@ describe('fraseDelRegreso()', () => {
 
 describe('lo que se ve', () => {
   it('la tarjeta escapa el nombre y cambia si algo quedó a medias', () => {
-    const d = dom(htmlTarjetaRegreso('corto', { nombre: '<b>Ana</b>' }));
+    const d = dom(htmlVerte('corto', { nombre: '<b>Ana</b>' }));
     expect(d.querySelector('h2').textContent).toBe('Qué bueno verte, <b>Ana</b>');
-    expect(dom(htmlTarjetaRegreso('corto', { sigue: true })).querySelector('.btn-primary').textContent).toBe('Seguir');
-    expect(dom(htmlTarjetaRegreso('largo')).querySelector('.btn-primary').textContent).toBe('Empezar desde hoy');
+    expect(dom(htmlVerte('largo')).querySelector('[data-action="regreso-abrir"]').textContent).toBe('Empezar desde hoy');
+    expect(dom(htmlTarjetaRegreso()).textContent).toContain('Falta confirmar cuánto tienes hoy.');
+    expect(dom(htmlTarjetaRegreso({ cambios: true })).textContent).toContain('Lo que cambiaste sigue ahí.');
+  });
+
+  it('la ventana dice qué se va a revisar, sin contar los días (ADR 337)', () => {
+    const frase = (tipo, pagos) => dom(htmlVerte(tipo, { pagos })).querySelector('p').textContent;
+    expect(frase('corto', 0)).toBe('Revisemos cuánto tienes hoy. Es un minuto.');
+    expect(frase('corto', 1)).toBe('Revisemos cuánto tienes hoy y un pago. Es un minuto.');
+    expect(frase('corto', 3)).toBe('Revisemos cuánto tienes hoy y 3 pagos. Es un minuto.');
+    expect(frase('largo', 3)).not.toContain('pagos');
   });
 
   it('la hoja sin pagos no pregunta por ellos; un fijo atrasado dice cuántos', () => {

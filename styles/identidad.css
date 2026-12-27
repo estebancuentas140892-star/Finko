@@ -11076,7 +11076,25 @@ label.config-accion { cursor: pointer; }
     #panel-primeros-pasos[hidden] { display: none; }
   /* El cierre (3 de 3): Tino con su grano de café, una sola vez. */
   
-  /* REG.1 (ADR 268): "Qué bueno verte" y la hoja "Ponte al día". Las filas
+  /* "Qué bueno verte" (ADR 337): Tino despierta detrás de la ventana, apoyado
+     en su filo dorado. Cede con el alto del teléfono, no la letra. */
+  .modal--sheet.verte {
+    padding: 0 22px calc(18px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 2px solid var(--fk-barra-oro-2);
+    text-align: center;
+  }
+  .verte > .verte__tino { left: 50%; width: min(236px, 27dvh); translate: -50% 0; z-index: 0; }
+  .verte__cuerpo { min-height: 0; overflow-y: auto; padding-top: var(--fk-space-4); }
+  .verte__titulo { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
+  .verte__d { max-width: 18em; margin: 8px auto 20px; font-size: 1.125rem; line-height: 1.4; text-wrap: balance; color: var(--fk-text-secondary); }
+  .verte .ini-boton { width: 100%; flex: none; }
+  @media (max-height: 700px) {
+    .verte__titulo { font-size: 1.5rem; }
+    .verte__d { margin-bottom: 14px; font-size: 1rem; }
+  }
+
+  /* REG.1 (ADR 268): la hoja "Ponte al día" y su tarjeta. Las filas
      parten el valor o las respuestas a otra línea antes que desbordarse. */
   #panel-regreso.regreso {
     margin-top: var(--fk-space-3);

@@ -83,7 +83,7 @@ import { vigilarCifras } from '../infra/cifra-que-cabe.js';
 import { vigilarEnvios } from './toque.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
-import { initRegreso } from './regreso.js';
+import { initRegreso, saludarAlVolver } from './regreso.js';
 import { initSemana } from './semana.js';
 import { initInicioPlan } from './inicio-plan.js';
 import { initHojaPerfil } from './hoja-perfil.js';
@@ -248,6 +248,9 @@ function _gatesTrasCandado() {
   } else if (!ejecutarAccionDeArranque(_accionDeArranque)) {
     mostrarNovedadesSiHay();
   }
+  // ADR 337: quien vuelve encuentra primero el saludo; con otra ventana
+  // abierta no sale, y la de los débitos espera a la próxima apertura.
+  saludarAlVolver();
   // PA.1a (ADR 052 D1): el catch-up de pagos automáticos va al final de la
   // cadena y no escribe nada: solo abre la hoja de confirmación si hay débitos
   // vencidos. Si alguno de los gates de arriba dejó su overlay abierto, la hoja
