@@ -699,8 +699,8 @@ body:not(.light-theme) .cov__fill {
 .tino-asomado[data-pose="avion"] { width: min(270px, 78vw); translate: 0 1px; }
 .tino-asomado[data-pose="melena"] { width: 164px; translate: 0 3.4%; }
 .tino-asomado[data-pose="restaurante"] { width: 160px; translate: 0 6.4%; }
-.tino-asomado:is([data-pose="mercado"], [data-pose="cafe"], [data-pose="antojo"]) { width: 142px; translate: 0 1px; }
-.tino-asomado[data-pose="cafe"] { width: 158px; }
+.tino-asomado:is([data-pose="mercado"], [data-pose="cafe"], [data-pose="antojo"], [data-pose="bus"]) { width: 142px; translate: 0 1px; }
+.tino-asomado:is([data-pose="cafe"], [data-pose="bus"]) { width: 158px; }
 @media (min-height: 521px) {
   .modal-overlay:not(.leccion-overlay) > .modal:has(> .tino-asomado) {
     position: relative;

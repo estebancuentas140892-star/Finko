@@ -55,8 +55,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - La factura (ADR 326), Registrar y la primera vez (324), y Día a día (327).
 
 ### Tino en cada espacio (cuenta de Linay)
-- 17 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 12](relevo/dibujos-de-tino.md).
+- 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - [Lo escogido y lo que falta](relevo/iconos-propios.md).
