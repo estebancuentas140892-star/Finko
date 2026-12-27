@@ -195,6 +195,18 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
+// Del nombre a "Continuar" todo es un solo conjunto (ADR 351).
+test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 787 });
+  await page.goto('/');
+  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-leer', '.pu-boton', '.pu__salidas']
+    .map((q) => r.querySelector(q).getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
+  for (const c of cajas) expect([Math.round(c.left), Math.round(c.right)]).toEqual([Math.round(cajas[0].left), Math.round(cajas[0].right)]);
+  for (const i of [1, 2, 3]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
+  // Y todo cabe sin deslizar.
+  await expect.poll(() => page.locator('#onboarding').evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
+});
+
 // Los teléfonos fijos donde Tino no se puede perder (ADR 343): 393 x 787 es lo
 // que deja un Redmi Note 11 con los botones de Android a la vista.
 test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
