@@ -677,7 +677,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   #modal-deuda .deu-razon .deu-termina { margin: 0; color: var(--fk-text-primary); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
   #modal-deuda .fijo-bloque .deu-razon { padding-inline: 6px; }
 
-  body:not(.kid) .dia-cabeza + .fijo-pregunta { margin-top: 14px; }
 
   /* ── LÍMITES ──────────────────────────────────────────────── */
   .lim-hoja { position: relative; z-index: 1; padding-top: 14px; }
@@ -770,7 +769,8 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
+  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(6.1rem, 30%), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }
@@ -806,6 +806,14 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-lugares > .pu-lugar--otro { background: var(--fk-forma-plata); }
   body:not(.kid) .pu-lugares .pu-lugar__logo { flex: 0 1 calc(0.56 * var(--logo)); width: auto; height: auto; min-height: 0; background: none; }
   body:not(.kid) .pu-lugares .pu-lugar__logo > .icon { --fk-icon-size: 44px; }
+  /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
+  @media (max-height: 760px) {
+    body:not(.kid) .para-empezar { --logo: 62px; }
+    body:not(.kid) .para-empezar > .pu-lugar:nth-child(n) { gap: 4px; aspect-ratio: auto; min-height: 82px; padding-block: 8px; }
+    .pu-lugares.para-empezar .pu-lugar__logo > .icon { --fk-icon-size: 34px; }
+    .fijo-pregunta { padding-top: 14px; }
+    a.deu-siTeDeben { padding-top: 6px; }
+  }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
   body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
   body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }

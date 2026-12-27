@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(gastos): FIJ.8, Fijos y Deudas vacíos, en cuadros · 2026-12-27
+
+SW v1112. [ADR 329](DECISIONS/329-para-empezar-en-cuadros.md), fichas [fijos-telefono](contexto/fijos-telefono.md) y [deudas-telefono](contexto/deudas-telefono.md).
+
+- Por dónde empezar va en los cuadros de los bancos; "Otro pago" y "Otra deuda" son el último y reemplazan al botón verde.
+- Fijos ya no promete un recordatorio: dice que el pago se verá en Inicio cuando se acerque la fecha.
+- En un celular de hasta 760 px de alto los cuadros son más bajos, para que quepan sin mover la pantalla.
+
 ### style(gastos): DIA.4, la barra de metal y los cuadros sobre el borde · 2026-12-27
 
 SW v1111. [ADR 327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
