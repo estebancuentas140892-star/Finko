@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la barra de abajo en metal. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: Tino detrás del cuadro. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1113) |
-| Tests E2E | 1.358/1.358 y uno que no aplica después del 24 (SW v1109). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9108/9108 (2026-12-27, SW v1114) |
+| Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (rama del ADR 328). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tino detrás del cuadro - 2026-12-27**
+Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
 
 **La barra de abajo en metal - 2026-12-27**
 Con filo dorado e íconos con volumen ([ADR 330](DECISIONS/330-la-barra-de-abajo-en-metal.md)). SW v1113.
@@ -40,9 +43,6 @@ Gastos y Ahorro, y Día a día por dentro ([ADR 327](DECISIONS/327-la-barra-de-m
 
 **La factura se va llenando - 2026-12-27**
 Cada dato entra como un renglón; lo que falta, abajo ([ADR 326](DECISIONS/326-la-factura-se-va-llenando.md)). SW v1110.
-
-**Tino con luz, volumen y pelaje - 2026-12-27**
-El mismo dibujo, con relieve ([ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)). SW v1109.
 
 ---
 
