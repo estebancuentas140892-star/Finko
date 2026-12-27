@@ -16,7 +16,8 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 SW v1135. [ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
-- El metal de un botón se pide con `data-metal` (`cobre`, `acero`, `rojo`); sin nada, es de plata.
+- Aceptar y continuar pasan del dorado al esmeralda: el oro queda para el + y para dónde estás.
+- El metal de un botón se pide con `data-metal` (`cobre`, `acero`, `rojo`); sin nada, es de plata. En claro la plata es oscura.
 - Un par de botones al pie de una ventana va en `.ano-dias`, el que resuelve de segundo: ahí toma solo la forma.
 - Arreglado: cinco textos de color con poco contraste en las ventanas verdes, y "Siguiente" que se veía dorado sin haber escrito.
 - La letra sobre lo elegido usa `--fk-tinta-elegida`: `--fk-bg-surface` cambia dentro de una ventana.

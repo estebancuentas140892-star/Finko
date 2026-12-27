@@ -12,7 +12,8 @@ La línea alrededor de cada pieza separaba bien, pero se veía plana junto a la 
 
 - **D1. Las piezas van sin línea, con un degradado suave.** En claro, celeste lo que tienes y rosado lo que debes, el color de Deudas (`debe: true` en `cifras`). En oscuro, las dos sobre el verde.
 - **D2. Cada metal dice qué hace el botón,** con relieve, y se hunde al apretarlo. El texto siempre lo dice también.
-  - **Oro:** confirma o guarda. Uno por ventana.
+  - **Esmeralda, con letra blanca:** confirma, guarda o continúa. Uno por ventana. Cambia el dorado del [ADR 344](344-botones-dorados-y-ventanas-de-finko.md).
+  - **Oro:** solo el + de Registrar y dónde estás (el apartado abierto, la sección en la barra). Si aceptar también fuera dorado, un mismo metal diría dos cosas.
   - **Plata:** deshace o deja como está. Es el de siempre para un botón de apoyo.
   - **Cobre:** corrige un dato ("Me cobraron más").
   - **Acero azul:** cambia por otra opción ("Con otra cuenta").
