@@ -201,6 +201,23 @@ describe('el HTML', () => {
   });
 });
 
+describe('una parte de lo que sobra (ADR 358)', () => {
+  const guarda = { clave: 'consejo:emergencia', parte: 'fondo', que: 'Guarda para una emergencia', monto: 50_000, porcion: { parte: 50_000, de: 200_000 }, lineas: ['Te quedarían cerca de $150.000 este mes.'], botones: [{ texto: 'Guardarlos', accion: 'x' }] };
+
+  it('el valor, su barra y lo que queda, con la cifra en negrita', () => {
+    const d = dom(htmlCosa(guarda, { oculto: false }));
+    expect(d.querySelector('.gru-cosa__monto').textContent).toBe(f(50_000));
+    expect(d.querySelector('.gru-porcion').getAttribute('style')).toBe('--parte:25.0%');
+    expect(d.querySelector('.gru-cosa__dato b').textContent).toBe('$150.000');
+  });
+
+  it('con el ojo cerrado no hay barra: lo que mide también dice cuánto es', () => {
+    const d = dom(htmlCosa({ ...guarda, lineas: ['Si sigues igual, te sobraría dinero este mes.'] }, { oculto: true }));
+    expect(d.querySelector('.gru-porcion')).toBeNull();
+    expect(d.textContent).not.toMatch(/\$\s?\d/);
+  });
+});
+
 describe('"Ahora no"', () => {
   let antes;
   const lista = [vencido('Luz'), cosa('Agua'), cosa('Gas')];

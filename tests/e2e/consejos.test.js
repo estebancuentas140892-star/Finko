@@ -24,7 +24,11 @@ test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await page.goto('/#dash');
   await ficha(page, 'consejos').click();
   const tarjeta = cosa(page, 'consejo:');
-  await expect(tarjeta).toContainText('Guarda $50.000 para una emergencia');
+  await expect(tarjeta.locator('.gru-cosa__que')).toHaveText('Guarda para una emergencia');
+  await expect(tarjeta.locator('.gru-cosa__monto')).toHaveText('$50.000');
+  await expect(tarjeta.locator('.gru-porcion')).toBeVisible();
+  await expect(tarjeta).toContainText('Te quedarían cerca de $288.000 este mes');
+  await expect(tarjeta.getByRole('button', { name: 'Guardarlos. Guarda $50.000 para una emergencia' })).toBeVisible();
   await tarjeta.getByRole('button', { name: 'Ver por qué' }).click();
   const hoja = page.locator('#modal-consejo[data-open]');
   await expect(hoja).toContainText('Si sigues igual, gastarías cerca de');
@@ -40,7 +44,7 @@ test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await expect(tarjeta).toHaveCount(0);
   await expect(page.locator('#sec-dash')).toContainText('$345.000');
   await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
-  await expect(tarjeta).toContainText('Guarda $50.000');
+  await expect(tarjeta.locator('.gru-cosa__monto')).toHaveText('$50.000');
 });
 
 for (const nivel of ['principiante', 'intermedio']) {

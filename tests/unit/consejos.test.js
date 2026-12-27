@@ -132,7 +132,7 @@ describe('consejoDeHoy(): los gastos', () => {
 describe('consejoDeHoy(): lo que sobra', () => {
   it('guardar una parte chica, y cuánto le queda por día', () => {
     const c = consejo(estado());
-    expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000, titulo: `Guarda ${f(50_000)} para una emergencia`, lineas: [`Si sigues igual, te sobrarían cerca de ${f(338_000)} este mes.`] });
+    expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000, titulo: 'Guarda para una emergencia', monto: 50_000, porcion: { parte: 50_000, de: 338_000 }, lineas: [`Te quedarían cerca de ${f(288_000)} este mes.`] });
     expect(c.porque.textos[0]).toContain(`${f(38_500)} para cada día`);
     expect([30_000, 338_000, 90_000_000].map(cuantoGuardar)).toEqual([0, 50_000, 500_000]);
   });

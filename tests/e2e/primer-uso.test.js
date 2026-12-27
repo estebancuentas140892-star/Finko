@@ -246,7 +246,7 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   }
 });
 
-// Inicio sin cuentas y lo primero que se anota (ADR 358): todo cabe sobre la barra, nada
+// Inicio sin cuentas y lo primero que se anota (ADR 359): todo cabe sobre la barra, nada
 // se desliza y al recargar mide igual.
 for (const [ancho, alto, letra] of [[393, 787, 115], [360, 640, 100], [320, 568, 100]]) {
   test(`Inicio sin cuentas queda fijo y completo sobre la barra, ${ancho} x ${alto}`, async ({ page }) => {

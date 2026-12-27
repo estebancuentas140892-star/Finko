@@ -14,10 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(inicio): TIN.17, Inicio sin cuentas, fijo y completo · 2026-12-27
 
-SW v1146. [ADR 358](DECISIONS/358-inicio-sin-cuentas-queda-fijo.md).
+SW v1147. [ADR 359](DECISIONS/359-inicio-sin-cuentas-queda-fijo.md).
 
 - `#sec-dash` con `data-llegada` "lugares" o "empezar" va fijo sobre la barra (`aspecto.css`, sección 11); salen las medidas con `dvh`.
 - La ventana de los lugares ya no sube como hoja: el valor queda a la vista con el teclado abierto.
+
+### feat(inicio): CON.2, "Guarda para una emergencia" muestra cuánto te queda · 2026-12-27
+
+SW v1146. [ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md), ficha [consejos](contexto/consejos.md).
+
+- Un consejo puede traer `porcion: { parte, de }`: `htmlCosa()` pinta la barra y pone en negrita la cifra del dato.
+- El título ya no lleva el valor: el botón lo dice con `largo`, menos con el ojo cerrado.
 
 ### style(aspecto): ASP.19, el tema claro con luz y "Te faltan" de un toque · 2026-12-27
 

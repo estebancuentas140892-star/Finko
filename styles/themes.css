@@ -14,6 +14,8 @@ body.light-theme {
   --fk-luz: linear-gradient(100deg, #0a5a3a, #168a5c 55%, #0b6643);
   --fk-luz-suave: rgba(19, 117, 73, 0.12);
   --fk-luz-tinta: #0b5437;
+  --fk-porcion-queda: linear-gradient(180deg, #d3efff, #93cdf0);
+  --fk-porcion-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(13, 74, 56, 0.25);
 
   /* ── MARCA (sobre fondos claros el acento decorativo se oscurece
         para ganar presencia y contraste sobre blanco) ────────── */

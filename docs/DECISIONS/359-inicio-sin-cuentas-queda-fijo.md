@@ -1,6 +1,6 @@
-# ADR 358 - Inicio sin cuentas queda fijo y completo
+# ADR 359 - Inicio sin cuentas queda fijo y completo
 
-**Estado:** Aceptada (2026-12-27, SW v1146). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1147). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (lo vio en su celular: se deslizaba, cambiaba de tamaño al actualizar y la barra tapaba los bancos). Claude Opus 5.6 (causa e implementación).
 **Relación:** completa el [346](346-la-pantalla-del-nombre-queda-fija.md) y cambia la medida de Tino en Inicio del [324](324-registrar-y-la-primera-vez-como-inicio.md).
