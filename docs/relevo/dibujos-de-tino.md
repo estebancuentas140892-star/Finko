@@ -42,6 +42,8 @@
 
 ## 4. Cómo dibujarlos
 
+El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
+
 1. Como los anteriores: SVG, colores planos, sin fondo. El pelo y la luz los pone `scripts/tino.mjs`.
 2. La cara ocupa cerca de la mitad del alto.
 3. **Asomados (1, 2, 5 y 12):** el cuerpo termina en una línea recta, que es el borde del cuadro. En el 1 y el 5, solo las manos bajan de esa línea.
