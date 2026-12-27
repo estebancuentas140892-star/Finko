@@ -73,7 +73,7 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
       await falta.locator('[data-action="inicio-opciones"]').click();
       const hoja = page.locator('#modal-inicio-plan[data-open]');
       await expect(hoja).toContainText('Te faltan $300.000');
-      await expect(hoja).toContainText('Para tus pagos hasta el 29');
+      await expect(hoja).toContainText('Hasta el 29');
       await expect(hoja).toContainText('Esperar otro ingreso');
     });
   }
