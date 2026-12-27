@@ -167,6 +167,13 @@ export const saludo = (nombre, palabra = 'Hola') => {
   return primero ? `¡${palabra}, ${esc(primero)}!` : `¡${palabra}!`;
 };
 
+/** Cuánto ocupa el saludo, para que con el nombre siga en un renglón (ADR 348). */
+export const largoDelSaludo = (nombre, palabra = 'Hola') => {
+  const primero = (nombre ?? '').trim().split(/\s+/)[0];
+  const n = palabra.length + (primero ? primero.length + 4 : 2);
+  return n > 21 ? 'largo' : n > 9 ? 'medio' : 'corto';
+};
+
 /**
  * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino, con la
  * libreta, y debajo un cuadro con los lugares.
@@ -176,7 +183,7 @@ export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', arriba = ''
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
-        <p class="pu-globo"><b>${saludo(nombre, palabra)}</b><span>Toca un lugar y dime cuánto hay.</span></p>
+        <p class="pu-globo"><b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b><span>Toca un lugar y dime cuánto hay.</span></p>
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">

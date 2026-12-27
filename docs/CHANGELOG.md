@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
+
+SW v1134. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).
+
+- Con `data-teclado`, la casilla queda transparente y no con `display: none`: tiene que poder recibir el foco, que es lo que baja el teclado.
+- El aviso del nombre reemplaza al rótulo y el campo no cambia de alto.
+
 ### feat(inicio): INI.16, la tarjeta de un pago con el color de su sección · 2026-12-27
 
 SW v1133. [ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md), ficha [por-resolver](contexto/por-resolver.md).
