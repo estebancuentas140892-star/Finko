@@ -126,7 +126,9 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--nombre .pu__salidas > .pu-despues { flex: 1 1 100%; min-height: 52px; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); }
 .pu--lugares .pu-cuadro > .pu__salidas { margin-top: 1px; }
 /* Aire para la sombra del botón, sin ocupar más alto. */
-.pu--lugares > .pu-cuadro { margin-bottom: -20px; padding-bottom: 20px; }
+.pu--nombre > .pu-cuadro { margin-bottom: -20px; padding-bottom: 20px; }
+/* Con un lugar abierto, el botón va sobre una franja de borde a borde: no se le ven los lados. */
+.pu > .pu__pie { margin-inline: calc(-1 * var(--pu-lado)); padding-inline: calc(var(--pu-lado) + 4px); }
 /* En un celular corto se juntan los espacios, y todo sigue en una pantalla. */
 @media (max-height: 700px) {
   .modal__body:has(> .pu--nombre) { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
