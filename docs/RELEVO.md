@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-26.
+> Revisado: 2026-12-27.
 
 ---
 
@@ -61,9 +61,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3). Solo documentos.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
-- **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están. Falta ordenarlo y seguir con las demás.
 - **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app.
 - **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
@@ -79,6 +77,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | entregado el 2026-12-24, por pegar | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1b | Fijos en dos cuadros (cuenta de Linay) | por pegar | [`fijos-en-dos-cuadros.md`](relevo/fijos-en-dos-cuadros.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
