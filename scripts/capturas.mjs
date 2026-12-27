@@ -76,12 +76,11 @@ const APROBADAS = [
     estado: (e) => ({ ...e, compromisos: [], gastos: e.gastos.filter((g) => !g.compromisoId) }),
   },
   { nombre: 'mas-en-inicio', titulo: 'El + en Inicio', ruta: '#dash', antes: abrirMas, listo: '#modal-mano[data-open] #mano-monto' },
-  { nombre: 'mas-en-dia-a-dia', titulo: 'El + en Día a día', ruta: '#gast', antes: abrirMas, listo: '#modal-anotar[data-open]' },
+  { nombre: 'mas-en-dia-a-dia', titulo: 'El + en Día a día', ruta: '#gast', antes: abrirMas, listo: ':is(#modal-anotar, #modal-mano)[data-open]' },
   {
     nombre: 'llenar-a-mano', titulo: 'Llenar a mano', ruta: '#gast',
     antes: async (page) => {
       await abrirMas(page);
-      await page.locator('#modal-anotar [data-action="mano-abrir"]').first().click();
       await page.locator('#mano-monto').fill('22000');
       await page.locator('#mano-nombre').fill('Almuerzo');
     },
@@ -98,7 +97,7 @@ const APROBADAS = [
     nombre: 'primer-uso-2', titulo: 'Primer uso: dónde está el dinero', ruta: '', estado: null,
     antes: async (page) => {
       await page.locator('#onboarding-nombre').fill('Laura');
-      await page.locator('#onboarding .pu-casilla label').click();
+      await page.locator('#onboarding .pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();
       await page.locator('#onboarding [data-action="lugar-abrir"][data-lugar="nequi"]').click();
       await page.locator('#lugar-monto').fill('420000');

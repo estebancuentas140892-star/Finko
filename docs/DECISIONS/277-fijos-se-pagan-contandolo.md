@@ -43,6 +43,8 @@ Un pago que no corresponde a ningún fijo ofrece crearlo y lo deja pagado. Uno y
 
 ### D8. Compras a cuotas y pagos que no son de cada mes
 
+> **Cambia en parte desde el 2026-12-27:** una compra a cuotas pagada aparte va en Deudas, no en Fijos. Lo decidió la persona dueña del proyecto. La app sigue como dice abajo hasta que se programe Fijos: [qué cambia](../relevo/fijos-correcciones.md).
+
 "110 mil a 12 cuotas" es el valor de cada cuota, y se muestra el total. Pagada aparte es un fijo con última cuota; con tarjeta de crédito va a esa tarjeta, porque la tarjeta es una sola deuda (ADR 051 D2). Un pago cada dos, tres, seis o doce meses dice cuándo vuelve y no suma en los demás meses.
 
 ### D9. Un fijo atrasado sale una sola vez

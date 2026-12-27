@@ -51,14 +51,12 @@
 
 | Dibujo | Ajuste |
 |---|---|
-| Pizza | La masa hasta las esquinas. Separar más el pedazo, menos puntos, sin hilos de queso |
 | Claqueta | Abrirla un poco más, sin la cinta de atrás |
-| Mercado | Sin destellos, la fruta más grande |
 | Casa | La mitad de las tejas |
 | Carro | Sin limpiaparabrisas ni espejo. Las luces de abajo, más arriba y al centro |
 | Moto | Es un casco: que se note más la visera y que las rejillas de la quijada suban, porque el logo del banco las tapa |
 | Birrete | Que la borla no toque el borde |
-| Café y salud | Subir el grano y la cruz |
+| Café | Subir el grano |
 
 ## Moto y Carro, cada uno por su lado
 
@@ -101,7 +99,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `"#000"`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
+- **Dibujos de Día a día:** Antojos, Familia y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `"#000"`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
 - **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.
