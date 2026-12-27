@@ -100,6 +100,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
+- **La luz de los íconos** (PR 170, en borrador, sin publicar): el usuario los ve un poco oscuros. La rama tiene la 1, más luz; no lo convenció del todo. Se le mostraron además color vivo (la recomendada: 35 % más color, sin tocar la claridad), vivo con filo de luz y vivo sin reflejos. Se espera cuál escoge. Las líneas más delgadas borran detalles de Mascotas y del Carro.
 - **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `#000`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
