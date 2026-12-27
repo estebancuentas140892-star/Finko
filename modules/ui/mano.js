@@ -21,7 +21,8 @@ import { icon, iconoCategoria } from '../infra/icons.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra, seOfreceLugar } from '../infra/nivel.js';
-import { nombreDelServicio } from '../infra/marcas.js';
+import { marcaPorNombre } from '../infra/fila-pago.js';
+import { nombreDelServicio, tejaMarca } from '../infra/marcas.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
@@ -45,6 +46,7 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
+import { htmlPapel, htmlPorLlenar, htmlRenglones, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import * as datos from './mano-datos.js';
@@ -484,28 +486,25 @@ function _arribaDelApunte() {
   return _escribe() ? '' : apunte.htmlEjemplos(_claseDelApunte(_m), _p.lugar);
 }
 
-function _fichasDelApunte(d) {
-  if (_p.parece?.seguir) return '';
+const _recuerda = recordarRenglones();
+/** Lo que lleva la factura ahora mismo. */
+const _datosDelApunte = (d) => {
+  if (_p.parece?.seguir) return [];
   const m = _loQueSeGuarda();
-  const fecha = hojas.htmlFichaDeLaFecha(m, { hoyISO: d.hoyISO, accion: 'mano-hoja' });
-  if (m.tipo === 'transferir') {
-    if (_p.parece) return `<div class="ano-fichas">${fecha}</div>`;
-    if (!_esRetiro(m)) return apunte.htmlDeLaTransferencia({ fecha, falta: d.cuentas.length < 2 });
-    return `<div class="ano-fichas">${vista.htmlFichaCuenta(m, { ...d, tarjetas: [], pregunta: '¿De dónde salió?' })}${fecha}</div>`;
-  }
-  const conCuenta = d.cuentas.length || m.tipo === 'ingreso' || (m.tipo === 'gasto' && d.tarjetas.length);
-  return `<div class="ano-fichas">${[
-    conCuenta ? vista.htmlFichaCuenta(m, { ...d, tarjetas: m.tipo === 'gasto' ? d.tarjetas : [], pregunta: m.tipo === 'deudas' ? '¿A dónde llegó?' : _preguntaDeLaCuenta(m.tipo) }) : '', fecha,
-    sabe.esTarjeta(m.cuentaId) ? vista.ficha('cuotas', '', m.cuotas > 1 ? `${m.cuotas} cuotas` : 'Una cuota') : '',
-    _m.tipo === 'gasto' && !_p.parece && (_m.adjunto || _escribe()) ? apunte.fichaDeLaFactura(Boolean(_m.adjunto)) : '',
-  ].join('')}</div>`;
-}
+  return apunte.datosDeLaFactura(m, { ...d, personalizadas: S.categoriasPersonalizadas ?? [], retiro: _esRetiro(m), parece: Boolean(_p.parece) });
+};
 
-/** La categoría de un gasto, junto a "¿En qué fue?": se escoge sin escribir (ADR 324). */
-function _categoriaDelApunte() {
-  const m = _loQueSeGuarda();
-  return m.tipo === 'gasto' ? hojas.htmlFichaDeLaCategoria(m, { personalizadas: S.categoriasPersonalizadas ?? [], accion: 'mano-hoja', sinElegir: 'Categoría' }) : '';
-}
+let _pintados = '';
+const _renglones = (d) => {
+  const lista = _datosDelApunte(d);
+  _pintados = JSON.stringify(lista);
+  return htmlRenglones(lista, { accion: 'mano-hoja', nuevos: _recuerda(lista, _p) });
+};
+/** Lo que falta va abajo: junto a las formas de contarlo y, al escribir, sobre Guardar. */
+const _porLlenar = d => htmlPorLlenar(_datosDelApunte(d), { accion: 'mano-hoja', ...(_m.tipo === 'transferir' && _m.destinoId ? { titulo: '' } : {}) });
+
+/** El logo de la empresa que se nombró. */
+const _logoDelNombre = () => { const marca = marcaPorNombre(_m.nombre); return marca ? tejaMarca(marca) : ''; };
 
 /** Lo que conviene saber mientras se escribe. */
 function _siDelApunte(d) {
@@ -531,11 +530,18 @@ function _cuerpoDelApunte(d) {
   if (_p.lugar !== 'gast') partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
-  partes.push(`<div class="apu-campos juntas">
-    <div class="apu-valor">${vista.htmlValor(_m, error('monto'), dicho)}</div>
-    ${_esRetiro(_m) ? '' : _m.tipo === 'transferir' ? `<div>${vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S), sinElegir: '¿A dónde?' }, error('cuenta') || error('destino'))}</div>` : vista.htmlNombre(_m, error('nombre'), _m.tipo === 'gasto' ? { ...dicho, alLado: `<div id="apunte-categoria">${_categoriaDelApunte()}</div>` } : dicho)}
-    <div id="apunte-fichas">${_fichasDelApunte(d)}</div>
-  </div>`);
+  const retiro = _esRetiro(_m);
+  const conNombre = _m.tipo !== 'transferir';
+  const lapiz = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
+  partes.push(`<section class="fac fac--mano" aria-label="Tu factura">${htmlPapel({
+    tipo: apunte.nombreDeLaFactura(_m.tipo, retiro),
+    cuerpo: `
+    ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${lapiz}` }) : ''}
+    <div class="apu-valor${conNombre ? '' : ' apu-valor--solo'}">${vista.htmlValor(_m, error('monto'), dicho)}${lapiz}</div>
+    ${conNombre || retiro ? '' : vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S), sinElegir: '¿A dónde?' }, error('cuenta') || error('destino'))}
+    <div id="apunte-fichas">${_renglones(d)}</div>`,
+  })}</section>`);
+  if (!_escribe()) partes.push(_porLlenar(d));
   if ((_m.tipo !== 'transferir' || _esRetiro(_m)) && error('cuenta')) partes.push(vista.htmlError('dato', error('cuenta')));
   partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), apunte.htmlOtraCosa());
   return partes.join('');
@@ -554,7 +560,7 @@ function _pieDelApunte(d) {
   if (_p.parece?.seguir) return vista.htmlPie('', 'Seguir');
   const m = _loQueSeGuarda();
   const aviso = datos.aviso(m, S, d);
-  return vista.htmlPie(aviso?.frena ? '' : apunte.comoQueda(m, S, d), aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar')) + (datos.llevaAlgo(_m) ? '' : apunte.enlaceALasFormas());
+  return _porLlenar(d) + vista.htmlPie(aviso?.frena ? '' : apunte.comoQueda(m, S, d), aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar')) + (datos.llevaAlgo(_m) ? '' : apunte.enlaceALasFormas());
 }
 
 /** Al tocar un campo, las formas y los ejemplos se van, sin repintar el campo que se tocó. */
@@ -562,7 +568,7 @@ function _empezarAEscribir() {
   if (_escribe() && _overlay().hasAttribute('data-escribe')) return;
   _p.escribe = true;
   _overlay().setAttribute('data-escribe', '');
-  _pintarFichas();
+  _overlay().querySelector('#mano-cuerpo > .fac-faltan')?.remove();
   _el('mano-arriba').innerHTML = '';
   _el('mano-pie').innerHTML = _pieDelApunte(_d());
 }
@@ -714,8 +720,9 @@ function _pintarCuentas() {
 /** Las fichas dependen del nombre: la categoría de un gasto, el banco de una cuenta. */
 const _pintarFichas = () => {
   if (_enElApunte()) {
-    _el('apunte-fichas').innerHTML = _fichasDelApunte(_d());
-    if (_el('apunte-categoria')) _el('apunte-categoria').innerHTML = _categoriaDelApunte();
+    // Si nada cambió no se repinta: así termina de resaltarse lo que acaba de entrar.
+    if (JSON.stringify(_datosDelApunte(_d())) !== _pintados) _el('apunte-fichas').innerHTML = _renglones(_d());
+    if (_el('apunte-logo')) _el('apunte-logo').innerHTML = _logoDelNombre();
     return;
   }
   _el('mano-cuerpo').querySelector(':scope > .ano-fichas').outerHTML = _fichas(_d());
@@ -977,7 +984,7 @@ function _ponerCasilla() {
 
 // ── GUARDAR ──────────────────────────────────────────────────────
 
-const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', parte: '[data-campo="subcategoriaId"]', cuenta: '#mano-form [data-hoja="cuenta"]', destino: '#mano-form [data-hoja="destino"]', banco: '#mano-form [data-hoja="banco"]' };
+const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', parte: '[data-campo="subcategoriaId"]', cuenta: ':is(#mano-form, #mano-pie) [data-hoja="cuenta"]', destino: '#mano-form [data-hoja="destino"]', banco: '#mano-form [data-hoja="banco"]' };
 
 function _guardar() {
   if (_p.listo) return;

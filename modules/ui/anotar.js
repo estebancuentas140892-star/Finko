@@ -140,6 +140,7 @@ const _cuentas = () => datos.activas(S.cuentas ?? []);
 const _contexto = () => ({
   hoyISO: hoy(), nivel: nivelActual(), ocultos: montosOcultos(), cuentas: _cuentas(), tarjetas: tarjetasConCupo(),
   personalizadas: S.categoriasPersonalizadas ?? [], leido: _e.leido, adjunto: _e.adjunto, cadaMes: _e.cadaMes === 'si',
+  conFactura: Boolean(_e.adjunto), esPdf: _esPdf(_e.adjunto?.archivo), colilla: _e.leido?.colilla,
 });
 
 /** ¿Se está en el + de esa sección, sin haber elegido otra cosa? */
@@ -326,7 +327,6 @@ function _pantallaDelArchivoQueNo() {
 
 function _pantallaDelGasto(a, d) {
   const compra = _e.leido?.propuesta?.compra ?? null;
-  const conFactura = Boolean(_e.adjunto);
   const deLaFoto = Boolean(_e.leido);
   const ya = deLaFoto && !_e.repetidoVisto ? datos.facturaYaAnotada(compra, a.monto, S.gastos) : null;
   if (ya) {
@@ -339,8 +339,8 @@ function _pantallaDelGasto(a, d) {
   // La que está en otra moneda va como un gasto contado: los pesos son un cálculo, no lo que dice el papel.
   const enPapel = deLaFoto && !a.enMoneda;
   const tarjeta = enPapel ? vista.htmlFactura(a, {
-    ...d, compra, dudoso, rotulo: _e.leido.interpretacion?.numero ? 'Factura leída' : 'Recibo leído', impuestos: _e.leido.interpretacion?.impuestos, esPdf: _esPdf(_e.adjunto?.archivo),
-  }) : vista.htmlTarjeta(a, { ...d, conFactura });
+    ...d, compra, dudoso, rotulo: _e.leido.interpretacion?.numero ? 'Factura leída' : 'Recibo leído', impuestos: _e.leido.interpretacion?.impuestos,
+  }) : vista.htmlTarjeta(a, d);
   return {
     ...(deLaFoto && !enPapel ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, _esPdf(_e.adjunto?.archivo)) } : {}),
     titulo: enPapel ? 'La factura' : 'Tu gasto', cuerpo: `${tarjeta}<div id="anotar-cada">${_preguntaCadaMes(a)}</div><div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelGasto(a, dudoso),
@@ -438,8 +438,9 @@ function _pieDelGasto(a, dudoso = false) {
   if (problema?.tipo === 'repetido' && !deVarios) {
     return [{ texto: 'Guardar otro', accion: 'anotar-otro', principal: false }, { texto: 'No guardar, es el mismo', accion: 'anotar-cerrar' }];
   }
-  if (deVarios) return [{ texto: 'Listo', accion: 'anotar-cerrar-uno' }];
-  return [dudoso ? { ..._GUARDAR, texto: 'Está bien, guardar' } : _GUARDAR];
+  const falta = { html: vista.htmlLoQueFalta(a, _contexto()) };
+  if (deVarios) return [falta, { texto: 'Listo', accion: 'anotar-cerrar-uno' }];
+  return [falta, dudoso ? { ..._GUARDAR, texto: 'Está bien, guardar' } : _GUARDAR];
 }
 
 function _pantallaDeVarios(lista, d) {
@@ -459,7 +460,7 @@ const _repite = a => datos.repeticionDelIngreso(a, S);
 
 function _pantallaDelIngreso(a, d) {
   const repite = _repite(a);
-  const conTodo = { ...d, repite, colilla: _e.leido?.colilla };
+  const conTodo = { ...d, repite };
   return {
     titulo: 'Tu ingreso', cuerpo: `${_e.leido?.colilla ? vista.htmlColilla(a, conTodo) : vista.htmlTarjeta(a, conTodo)}<div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelIngreso(a),
     decir: a.monto > 0 ? `${a.nombre || 'Ingreso sin nombre'}, ${f(a.monto)}.` : `${a.nombre || 'Un ingreso'}. Falta cuánto fue.`,
@@ -494,7 +495,7 @@ function _pieDelIngreso(a) {
     return [{ texto: 'No, es otra cosa', accion: 'anotar-poner', datos: { campo: 'personaId', valor: '' }, principal: false }, { texto: 'Sí, bajar su deuda', accion: 'anotar-guardar' }];
   }
   if (a.bancoNuevo) return [{ texto: 'Usar otra cuenta', accion: 'anotar-hoja', datos: { hoja: 'cuenta' }, principal: false }, { texto: 'Guardar y agregar cuenta', accion: 'anotar-guardar' }];
-  return [{ texto: 'Guardar ingreso', accion: 'anotar-guardar' }];
+  return [{ html: vista.htmlLoQueFalta(a, { ..._contexto(), repite: _repite(a) }) }, { texto: 'Guardar ingreso', accion: 'anotar-guardar' }];
 }
 
 // ── LO QUE SE REVISA EN SU FORMULARIO ────────────────────────────
@@ -671,7 +672,7 @@ function _alFormulario() {
 
 /** "No, es una deuda": lo dicho sí era de aquí. En Día a día basta con releerlo; en las demás falta decir cuál. */
 function _noEsEso() {
-  if (_e.lugar === 'gast') { _ponerTipo('gasto'); _el('anotar-pie').querySelector('button')?.focus({ preventScroll: true }); return; }
+  if (_e.lugar === 'gast') { _ponerTipo('gasto'); _botonDelPie()?.focus({ preventScroll: true }); return; }
   const a = _actual();
   const [tipo] = SECCIONES[_e.lugar].suyos;
   const eraDe = a.tipo === 'ingreso-fijo' ? 'ingreso' : a.personaId ? 'me-pagaron' : a.tipo;
@@ -705,7 +706,7 @@ function _hablar() {
     },
   });
   _pintar();
-  _el('anotar-pie').querySelector('button')?.focus({ preventScroll: true });
+  _botonDelPie()?.focus({ preventScroll: true });
 }
 
 /** Deja la caja lista para escribir. */
@@ -1049,8 +1050,11 @@ function _poner(campo, valor) {
   _enfocar(hoja);
 }
 
+/** El botón que sigue. Lo que falta por llenar va antes, y no es lo que sigue. */
+const _botonDelPie = () => _el('anotar-pie').querySelector('.ini-boton') ?? _el('anotar-pie').querySelector('button');
+
 /** El foco vuelve a la ficha que se tocó, que se acaba de pintar otra vez. */
-const _enfocar = hoja => (_overlay().querySelector(`[data-hoja="${hoja}"]:not(.mini-hoja)`) ?? _el('anotar-pie').querySelector('button'))?.focus({ preventScroll: true });
+const _enfocar = hoja => (_overlay().querySelector(`[data-hoja="${hoja}"]:not(.mini-hoja)`) ?? _botonDelPie())?.focus({ preventScroll: true });
 
 /** Lo leído de un mensaje o de un archivo, como otra cosa: queda el valor, el nombre y la cuenta. */
 function _leidoComo(tipo, a) {
@@ -1194,7 +1198,7 @@ function _elegirFijo(id) {
 function _ponerReparto(r, foco = '') {
   _e.reparto = r;
   _pintar({ decir: 'ya' });
-  (foco && _overlay().querySelector(`#anotar-form ${foco}`) || _el('anotar-pie').querySelector('button') || _el('anotar-titulo'))?.focus({ preventScroll: true });
+  (foco && _overlay().querySelector(`#anotar-form ${foco}`) || _botonDelPie() || _el('anotar-titulo'))?.focus({ preventScroll: true });
 }
 
 /** Una compra a cuotas con tarjeta: el gasto entero, en la tarjeta (ADR 051). */

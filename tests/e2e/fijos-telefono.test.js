@@ -167,7 +167,7 @@ test.describe('Contarlo', () => {
     await expect(caja(page)).toContainText('Arriendo de diciembre');
     await caja(page).getByRole('button', { name: 'Cambiar cuál pagaste' }).click();
     await page.locator('#anotar-mini').getByRole('button', { name: 'Solo esta vez' }).click();
-    await expect(caja(page)).toContainText('Gasto del día a día');
+    await expect(caja(page).getByRole('button', { name: 'Gasto. Cambiar dónde va' })).toBeVisible();
   });
 
   test('lo ya pagado no se suma otra vez, pero se puede adelantar el que sigue', async ({ page }) => {

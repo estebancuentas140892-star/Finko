@@ -18,6 +18,7 @@ import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { primeroLosVehiculos } from '../infra/vehiculo.js';
 import { faltaLaTarjeta } from './anotar-datos.js';
 import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
+import { datoDeLaCategoria, datoDeLaCuenta, datoDeLaFecha, datoDeLoQueSeRepite, htmlLeido, htmlPapel, htmlPorLlenar, htmlRenglones, recordarRenglones } from './factura-viva.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
 
@@ -200,33 +201,50 @@ export const htmlFichaDeLaFecha = (a, { hoyISO, accion }) => htmlFicha('fecha', 
 
 export const htmlFichaDeLaCategoria = (a, { personalizadas, accion, sinElegir = '¿En qué fue?' }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${a.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : esc(a.categoria ?? sinElegir)}</span>`, { accion });
 
-/** Las fichas de un gasto o de un ingreso. */
-function _fichas(a, d) {
-  const lista = [htmlFichaDeLaCuenta(a, d), htmlFichaDeLaFecha(a, d)];
-  if (a.tipo === 'gasto') {
-    if (d.nivel !== 'principiante' || !a.nombre) {
-      lista.push(htmlFichaDeLaCategoria(a, d));
-    }
-    if (!d.sinFactura) lista.push(htmlFicha(d.conFactura ? 'foto' : 'archivo', `${icon(d.conFactura ? 'check' : 'camara')}<span>${d.conFactura ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: true }));
-    if (a.enMoneda && a.monto > 0) lista.push(htmlFichaDelCobro(a.enMoneda));
-  } else if (!a.personaId) {
-    lista.push(htmlFicha('repite', `${icon('recurring')}<span>${d.repite.frecuencia ? esc(cadaCuanto(d.repite.frecuencia)) : 'Solo esta vez'}</span>`));
-  }
-  return `<div class="ano-fichas">${lista.join('')}</div>`;
+const _ACCION = 'anotar-hoja';
+const _TIPO = { gasto: 'Gasto', ingreso: 'Ingreso' };
+const _LAPIZ = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
+const _recuerda = recordarRenglones();
+
+/**
+ * Lo que lleva la factura de un gasto o de un ingreso (ADR 326).
+ * @param {object} d `conFactura`: hay una foto o un PDF. `repite`: cada cuánto llega un ingreso. `hora`: la del papel.
+ * @returns {import('./factura-viva.js').Dato[]}
+ */
+export function datosDeLaFactura(a, d) {
+  const gasto = a.tipo === 'gasto';
+  const conCuenta = !gasto || d.cuentas.length || d.tarjetas.length;
+  return [
+    ...(gasto ? [datoDeLaCategoria(a, d.personalizadas)] : []),
+    ...(conCuenta ? datoDeLaCuenta(a, { ...d, rotulo: gasto ? 'Pagaste con' : 'Llegó a', falta: gasto ? '¿Con qué pagaste?' : '¿A dónde llegó?' }) : []),
+    datoDeLaFecha(a, d.hoyISO, d.hora),
+    ...(gasto || a.personaId ? [] : [datoDeLoQueSeRepite(d.repite?.frecuencia)]),
+    ...(gasto || d.colilla ? [{ hoja: d.conFactura ? 'foto' : 'archivo', rotulo: d.colilla ? 'Colilla' : 'Factura', valor: d.conFactura ? (d.esPdf ? 'Ver el archivo' : 'Ver la foto') : '', falta: 'Agregar factura', icono: 'camara' }] : []),
+    ...(gasto && a.enMoneda && a.monto > 0 ? [{ hoja: 'cobro', rotulo: '', falta: `${a.enMoneda.estimado ? 'Poner' : 'Cambiar'} lo que cobró el banco`, icono: 'edit' }] : []),
+  ];
 }
 
-/** La tarjeta de un gasto o de un ingreso contado con palabras. */
+/** Los botones de lo que falta, sobre Guardar. */
+export const htmlLoQueFalta = (a, d) => htmlPorLlenar(datosDeLaFactura(a, d), { accion: _ACCION });
+
+const _factura = ({ a, d, parte: parteDe, tipo, rotulo = tipo, valor, sinNombre, leido = '' }) => {
+  const lista = datosDeLaFactura(a, d);
+  return `
+  <section class="ano-tarjeta fac" data-parte="${parteDe}" aria-label="${esc(rotulo)}">${htmlPapel({
+    tipo,
+    cambiar: TIPOS[a.tipo].elegir && !a.personaId ? `<button type="button" class="ano-tarjeta__cambiar" data-action="${_ACCION}" data-hoja="parte" aria-haspopup="dialog" aria-label="${tipo}. Cambiar dónde va">${tipo}${icon('chevron-down')}</button>` : '',
+    cuerpo: `
+    <div class="fac__que">${htmlNombre(a.nombre, sinNombre)}${_LAPIZ}</div>
+    <div class="fac__cuanto">${valor}${_LAPIZ}</div>
+    <div>${htmlRenglones(lista, { accion: _ACCION, nuevos: _recuerda(lista, a.texto ?? a.tipo) })}</div>
+    ${leido}`,
+  })}</section>`;
+};
+
+/** La factura de un gasto o de un ingreso contado con palabras. */
 export function htmlTarjeta(a, d) {
   const t = TIPOS[a.tipo];
-  const parteDe = a.personaId ? 'personales' : t.parte;
-  const rotulo = a.personaId ? 'Te pagaron' : t.rotulo;
-  return `
-  <section class="ano-tarjeta" data-parte="${parteDe}" aria-label="${rotulo}">
-    <div class="ano-tarjeta__cabeza">${a.personaId ? `<span class="parte-icono" aria-hidden="true">${icon('entra')}</span>` : _icono(a.tipo)}<span>${rotulo}</span>${_cambiar(a.tipo)}</div>
-    ${htmlCuanto(a, d)}
-    ${htmlNombre(a.nombre, a.tipo === 'gasto' ? 'Gasto sin nombre' : 'Ingreso sin nombre')}
-    ${_fichas(a, d)}
-  </section>`;
+  return _factura({ a, d, parte: a.personaId ? 'personales' : t.parte, tipo: a.personaId ? 'Te pagaron' : _TIPO[a.tipo], rotulo: a.personaId ? 'Te pagaron' : t.rotulo, valor: htmlCuanto(a, d), sinNombre: a.tipo === 'gasto' ? 'Gasto sin nombre' : 'Ingreso sin nombre' });
 }
 
 /** La tarjeta de lo que se revisa en su formulario: solo lo que Finko entendió. */
@@ -326,20 +344,14 @@ export const htmlLeyendo = ({ vista }) => `
   <div class="ano-leyendo__barra" role="progressbar" aria-label="Leyendo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="anotar-barra"></i></div>
   <p class="ano-leyendo__frase" id="anotar-frase" role="status">Abriendo el archivo</p>`;
 
-const _papel = ({ arriba, abajo, valor, extra = '' }) => `
-  <div class="ano-papel"><div class="ano-papel__hoja">
-    ${arriba}${abajo ? `<p class="ano-papel__fecha">${esc(abajo)}</p>` : ''}${valor}${extra}
-  </div></div>`;
-
 export const filaPapel = (rotulo, valor) => `<p class="ano-papel__fila"><span>${rotulo}</span><b>${esc(valor)}</b></p>`;
 
 /**
- * La factura leída, como un papel sobre el color de los gastos.
+ * La factura leída: lo que se puede cambiar y, aparte, lo que dice el papel.
  * @param {object} a La anotación.
  * @param {object} d Lo de la tarjeta más `rotulo`, `dudoso` y `compra`.
  */
 export function htmlFactura(a, d) {
-  const cuando = d.compra?.hora ? `, ${_hora(d.compra.hora)}` : '';
   const valor = d.dudoso ? `
     <div class="ano-duda">
       <p>${icon('alert')}<b>¿El total es este?</b></p>
@@ -347,30 +359,19 @@ export function htmlFactura(a, d) {
       <p>Una cifra no se lee bien en la foto.</p>
       <button type="button" class="ini-boton" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog">Corregir el total</button>
     </div>` : htmlValor(a.monto);
-  const mas = d.nivel === 'avanzado' ? [
-    ...(d.impuestos ?? []).map(i => filaPapel(esc(i.nombre), f(i.valor))),
-    d.compra?.factura ? filaPapel('Factura número', d.compra.factura) : '',
-  ].join('') : '';
-  return `
-  <section class="ano-tarjeta ano-tarjeta--papel" data-parte="gast" aria-label="${esc(d.rotulo)}">
-    <div class="ano-tarjeta__cabeza">${_icono('gasto')}<span>${esc(d.dudoso ? 'Revisa un dato' : d.rotulo)}</span><button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="foto" aria-haspopup="dialog">${d.esPdf ? 'Ver el archivo' : 'Ver la foto'}</button></div>
-    ${_papel({ arriba: htmlNombre(a.nombre, 'Compra sin nombre'), abajo: `${diaCorto(a.fecha, d.hoyISO)}${cuando}`, valor, extra: mas })}
-    ${_fichas(a, { ...d, sinFactura: true })}
-  </section>`;
+  const { nit, factura } = d.compra ?? {};
+  // A quien empieza no se le llena de datos que no necesita: están en la foto.
+  const leido = d.nivel === 'principiante' ? [] : [
+    ...(factura ? [['Número', factura]] : []), ...(nit ? [['NIT', nit]] : []), ...(d.impuestos ?? []).map(i => [i.nombre, f(i.valor)]),
+  ];
+  return _factura({ a, d: { ...d, conFactura: true, hora: _hora(d.compra?.hora) }, parte: 'gast', tipo: _TIPO.gasto, rotulo: d.rotulo, valor, sinNombre: 'Compra sin nombre', leido: htmlLeido('Lo que dice tu factura', leido) });
 }
 
 /** La colilla de pago leída: un ingreso, con lo que se ganó y lo que se descontó. */
 export function htmlColilla(a, d) {
-  const extra = [
-    d.colilla.ganaste ? filaPapel('Ganaste', f(d.colilla.ganaste)) : '',
-    d.colilla.descuentos ? filaPapel('Te descontaron', f(d.colilla.descuentos)) : '',
-  ].join('');
-  return `
-  <section class="ano-tarjeta ano-tarjeta--papel" data-parte="tesoreria" aria-label="Colilla leída">
-    <div class="ano-tarjeta__cabeza">${_icono('ingreso')}<span>Colilla leída</span><button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="foto" aria-haspopup="dialog">Ver el archivo</button></div>
-    ${_papel({ arriba: htmlNombre(a.nombre, 'Ingreso sin nombre'), abajo: d.colilla.empresa, valor: htmlValor(a.monto), extra })}
-    ${_fichas(a, d)}
-  </section>`;
+  const { empresa, ganaste, descuentos } = d.colilla;
+  const leido = [...(empresa ? [['Empresa', empresa]] : []), ...(ganaste ? [['Ganaste', f(ganaste)]] : []), ...(descuentos ? [['Te descontaron', f(descuentos)]] : [])];
+  return _factura({ a, d: { ...d, conFactura: true, esPdf: true }, parte: 'tesoreria', tipo: _TIPO.ingreso, rotulo: 'Colilla leída', valor: htmlValor(a.monto), sinNombre: 'Ingreso sin nombre', leido: htmlLeido('Lo que dice tu colilla', leido) });
 }
 
 const _filaMovimiento = (m, marcado) => `

@@ -11,7 +11,8 @@ import { icon } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, sinPunto } from '../infra/utils.js';
 import { SECCIONES } from './anotar-seccion.js';
-import { boton, enlace, htmlFicha, htmlOido } from './anotar-vista.js';
+import { boton, enlace, htmlOido } from './anotar-vista.js';
+import { datoDeLaCategoria, datoDeLaCuenta, datoDeLaFecha, datoDeLoQueSeRepite } from './factura-viva.js';
 import { htmlFormas } from './formas.js';
 import * as datos from './mano-datos.js';
 import { FORMULARIOS } from './mano-tipos.js';
@@ -29,6 +30,8 @@ export const OPCIONES = Object.freeze([
   { nombre: 'Transferencia', tipos: ['transferir'], ejemplo: 'Pasé 100 mil a Nequi' },
   { nombre: 'Retiro', tipos: ['transferir'], retiro: true, ejemplo: 'Saqué 200 mil del cajero' },
 ]);
+/** Cómo se llama lo que se anota, en la cabeza de su factura. */
+export const nombreDeLaFactura = (tipo, retiro = false) => OPCIONES.find(o => _esEsta(o, tipo, retiro))?.nombre ?? FORMULARIOS[tipo].nombre;
 const _esEsta = (o, tipo, retiro) => o.tipos.includes(tipo) && Boolean(o.retiro) === (tipo === 'transferir' && retiro);
 
 /** ¿Se puede apuntar aquí? */
@@ -36,10 +39,10 @@ export const cabeEnElApunte = tipo => OPCIONES.some(o => o.tipos.includes(tipo))
 
 /** Lo que aquí se pregunta distinto que en el formulario completo. */
 const _PALABRAS = {
-  gasto: { que: '¿En qué fue?', ejemplo: 'Almuerzo' },
-  ingreso: { que: '¿De dónde llegó?', ejemplo: 'Sueldo' },
-  presto: { que: '¿A quién?', ejemplo: 'Andrés', nombre: 'Escribe a quién le prestaste.' },
-  deudas: { cuanto: '¿Cuánto te prestaron?', que: '¿Quién te prestó?', ejemplo: 'Ana', monto: 'Escribe cuánto te prestaron.', nombre: 'Escribe quién te prestó.' },
+  gasto: { que: '¿En qué fue?' },
+  ingreso: { que: '¿De dónde llegó?' },
+  presto: { que: '¿A quién?', nombre: 'Escribe a quién le prestaste.' },
+  deudas: { cuanto: '¿Cuánto te prestaron?', que: '¿Quién te prestó?', monto: 'Escribe cuánto te prestaron.', nombre: 'Escribe quién te prestó.' },
   transferir: { destino: 'Elige a dónde llegó.' },
   retiro: { cuanto: '¿Cuánto sacaste?', monto: 'Escribe cuánto sacaste.' },
 };
@@ -80,6 +83,40 @@ export function comoQueda(m, s, d) {
 /** Lo mismo, para el aviso: cada dato en su línea. */
 export const lineasDeComoQueda = (m, s, d) => (m.monto > 0 && !_PRESTAMO.has(m.tipo) ? datos.lineasDeComoQueda(m, s, d) : sinPunto(comoQueda(m, s, d)));
 
+// ── LOS DATOS DE LA FACTURA (ADR 326) ────────────────────────────
+
+const _CUENTA = {
+  gasto: ['Pagaste con', '¿Con qué pagaste?'], 'pago-fijo': ['Pagaste con', '¿Con qué pagaste?'], abono: ['Pagaste con', '¿Con qué pagaste?'],
+  ingreso: ['Llegó a', '¿A dónde llegó?'], 'me-pagaron': ['Llegó a', '¿A dónde llegó?'], deudas: ['Llegó a', '¿A dónde llegó?'],
+  presto: ['Salió de', '¿De dónde salió?'], transferir: ['Salió de', '¿De dónde salió?'],
+};
+
+/**
+ * Lo que lleva la factura de lo que se anota, en su orden.
+ * @param {{ cuentas: object[], tarjetas: object[], hoyISO: string, personalizadas: object[], retiro: boolean, parece: boolean }} d
+ *   `parece`: Finko cree que es otra cosa; lo que es solo de un gasto no se pide.
+ * @returns {import('./factura-viva.js').Dato[]}
+ */
+export function datosDeLaFactura(m, d) {
+  const fecha = datoDeLaFecha(m, d.hoyISO);
+  if (m.tipo === 'transferir' && !d.retiro) {
+    return [
+      { hoja: 'otraCuenta', rotulo: '', falta: !d.parece && d.cuentas.length < 2 ? 'Otra cuenta mía' : '', icono: 'cuentas', necesario: !m.destinoId }, fecha,
+      { hoja: 'paraQuien', rotulo: '', falta: d.parece ? '' : 'Fue para alguien más', icono: 'personales' },
+    ];
+  }
+  const deUnGasto = m.tipo === 'gasto';
+  const conCuenta = d.cuentas.length || m.tipo === 'ingreso' || (deUnGasto && d.tarjetas.length);
+  const [rotulo, falta] = _CUENTA[m.tipo] ?? _CUENTA.gasto;
+  return [
+    ...(deUnGasto ? [datoDeLaCategoria(m, d.personalizadas)] : []),
+    ...(conCuenta ? datoDeLaCuenta(m, { ...d, tarjetas: deUnGasto ? d.tarjetas : [], rotulo, falta }) : []),
+    fecha,
+    ...(m.tipo === 'ingreso' ? [datoDeLoQueSeRepite(m.frecuencia)] : []),
+    ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Factura', valor: m.adjunto ? 'Con factura' : '', falta: 'Agregar factura', icono: 'camara', accion: 'apunte-archivo' }] : []),
+  ];
+}
+
 // ── LO QUE SE VE ─────────────────────────────────────────────────
 
 /** Cómo decirlo, según lo que se va a anotar. En Inicio, el gasto también deja ver que cabe un ingreso. */
@@ -100,7 +137,7 @@ export const tituloDe = lugar => SECCIONES[lugar]?.titulo ?? '¿Qué anotamos?';
 export const htmlEjemplos = (tipo, lugar) => `
   <div class="apu-decir"><p>${icon('micro')}Puedes decir</p><ul role="list">${ejemplosDe(tipo, lugar).map(x => `<li>${x.replace(/^"|"$/g, '').replace(/^.*$/, '“$&”')}</li>`).join('')}</ul></div>`;
 
-export const htmlAMano = () => `<h3 class="apu-mano">${icon('edit')}O escríbelo a mano</h3>`;
+export const htmlAMano = () => `<h3 class="apu-mano">${icon('edit')}O llena la factura</h3>`;
 export const enlaceALasFormas = () => enlace({ texto: 'Hablar o leer un documento', accion: 'apunte-formas' });
 
 const _icono = tipo => icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono);
@@ -118,15 +155,6 @@ export const htmlQuienPresto = tipo => `
   <div class="apu-lados" role="group" aria-label="Quién prestó">${[['presto', 'Presté'], ['deudas', 'Me prestaron']].map(([t, texto]) => `
     <button type="button" class="apu-lado" data-action="apunte-opcion" data-tipo="${t}" aria-pressed="${t === tipo}">${t === tipo ? icon('check') : ''}<span>${texto}</span></button>`).join('')}
   </div>`;
-
-const _accion = (accion, icono, texto, con = {}) => `<button type="button" class="ano-ficha" data-action="${accion}"${Object.entries(con).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${icon(icono)}<span>${texto}</span></button>`;
-
-/**
- * Lo de una transferencia: a dónde más pudo llegar, cuándo y para quién.
- * @param {{ fecha: string, falta: boolean }} d `fecha`: su ficha. `falta`: no hay otra cuenta suya en Finko.
- */
-export const htmlDeLaTransferencia = ({ fecha, falta: sinOtra }) => `
-  <div class="ano-fichas">${sinOtra ? _accion('mano-hoja', 'cuentas', 'Otra cuenta mía', { hoja: 'otraCuenta' }) : ''}${fecha}${_accion('mano-hoja', 'personales', 'Fue para alguien más', { hoja: 'paraQuien' })}</div>`;
 
 /** "¿Fue para alguien más?": entonces no es una transferencia. */
 export const htmlParaQuien = () => `
@@ -152,4 +180,3 @@ export const htmlPieOyendo = () => boton({ texto: 'Listo', accion: 'apunte-listo
 
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });
 export const htmlTeclas = () => `<div class="kp-zona apu-teclas">${htmlTecladoFinko({ sistema: false })}</div>`;
-export const fichaDeLaFactura = puesta => htmlFicha('factura', `${icon(puesta ? 'check' : 'camara')}<span>${puesta ? 'Con factura' : 'Agregar factura'}</span>`, { accion: 'apunte-archivo', flecha: false });

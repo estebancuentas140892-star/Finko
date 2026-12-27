@@ -273,17 +273,21 @@ test('la primera foto avisa a dónde va; con el valor puesto, queda como factura
   await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
   const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
   await elegir.setFiles({ name: 'recibo.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
-  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Con factura');
+  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Factura Con factura');
+  await expect(page.locator('.fac-faltan [data-hoja="factura"]')).toHaveCount(0);
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
 });
 
 test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombre (ADR 324)', async ({ page }) => {
   await abrir(page);
-  const categoria = page.locator('#apunte-categoria [data-hoja="categoria"]');
-  await expect(categoria).toHaveText('Categoría');
-  await categoria.click();
+  const categoria = page.locator('#mano-form [data-hoja="categoria"]');
+  // Lo que falta espera sobre Guardar; al escogerlo entra en la factura y su botón se va (ADR 326).
+  await expect(categoria).toHaveCount(0);
+  await page.locator('.fac-faltan').getByRole('button', { name: 'Categoría' }).click();
   await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
-  await expect(categoria).toHaveText('Restaurantes');
+  await expect(categoria).toHaveText('Categoría Restaurantes');
+  await expect(categoria).toBeFocused();
+  await expect(page.locator('.fac-faltan')).toHaveText(/^\s*Puedes agregar\s*Agregar factura\s*$/);
   await page.click('#mano-monto');
   await teclas(page, '1', '8', '000');
   await boton(page).click();
@@ -294,9 +298,9 @@ test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombr
 test('al escribir, la categoría se llena sola en los tres niveles', async ({ page }) => {
   await abrir(page, { config: { ...estadoBase().config, nivel: 'principiante' } });
   await nombre(page, 'Almuerzo');
-  await expect(page.locator('#apunte-categoria')).toHaveText('Restaurantes');
+  await expect(page.locator('#mano-form [data-hoja="categoria"]')).toHaveText('Categoría Restaurantes');
   await opcion(page, 'ingreso');
-  await expect(page.locator('#apunte-categoria')).toHaveCount(0);
+  await expect(page.locator('#modal-mano [data-hoja="categoria"]')).toHaveCount(0);
 });
 
 test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
@@ -338,7 +342,8 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
       // Con el valor puesto, el teclado le deja el espacio a lo demás; vuelve al tocar el valor.
       await expect(page.locator('#mano-teclas')).toBeHidden();
       await page.click('#mano-monto');
-      const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, p, b, span, label)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
+      // Una pregunta de 1 px es solo para el lector de pantalla: a la vista va dentro del campo.
+      const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, p, b, span, label)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
       expect(seSale, tipo).toEqual([]);
       await expect(boton(page)).toBeInViewport({ ratio: 1 });
       await expect(page.locator('#mano-teclas [data-tecla="0"]')).toBeInViewport({ ratio: 1 });
@@ -462,13 +467,13 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     const COMPRA = 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.';
     await abrir(page, { compromisos: [TARJETA] });
     await pegar(page, COMPRA);
-    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('¿Con qué pagaste?');
+    await expect(page.locator('#anotar-pie [data-hoja="cuenta"]')).toHaveText('¿Con qué pagaste?');
     await page.locator('#modal-anotar').getByRole('button', { name: /Cerrar/ }).first().click();
     await sembrar(page, estadoBase({ ...BASE, compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }] }));
     await page.reload();
     await registrar(page);
     await pegar(page, COMPRA);
-    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Visa Bancolombia');
+    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Pagaste con Visa Bancolombia');
     await page.getByRole('button', { name: 'Guardar gasto' }).click();
     await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(945900);
     expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
