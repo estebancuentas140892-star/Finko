@@ -125,7 +125,7 @@ function _preguntarQuitar() {
   const queda = !parteDe ? `${nombre} pasa a “Sin límite” y se lo puedes volver a poner.`
     : d.presupuestos.some(x => x !== p && x.activo !== false && x.categoria === parteDe) ? `${parteDe} sigue con su límite.` : 'Se lo puedes volver a poner cuando quieras.';
   _mostrar(`¿Quitar el límite de ${nombre}?`, `<p class="lim-nota">${esc(gastos + queda)}</p>`,
-    boton({ texto: 'Quitar límite', accion: 'limite-quitar-si' }) + boton({ texto: 'Dejarlo', accion: 'limite-dejar', principal: false }));
+    `<div class="ano-dias">${boton({ texto: 'Dejarlo', accion: 'limite-dejar', principal: false })}${boton({ texto: 'Quitar límite', accion: 'limite-quitar-si', datos: { metal: 'rojo' }, principal: false })}</div>`);
 }
 
 function _quitar() {

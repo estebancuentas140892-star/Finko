@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { SALDO_MASCARA } from '../infra/render.js';
-import { esc, f, htmlEnLineas } from '../infra/utils.js';
+import { esc, f } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
 import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';
@@ -152,9 +152,12 @@ export const htmlCuantoLlego = ({ mes, valor, anterior, leer }) => ({
 /** El pago se lleva algo del fondo: se dice antes. */
 export const htmlUsaElFondo = ({ usa, queda }, oculto) => ({
   cuerpo: `
-    <p class="fijo-aviso">${htmlEnLineas([`Usarías <b>${esc(_plata(usa, oculto))}</b> de tu fondo`, `Quedaría en <b>${esc(_plata(queda, oculto))}</b>`])}</p>
-    ${oculto ? '' : `<div class="fijo-barra" aria-hidden="true"><i style="flex-grow:${queda}"></i><i style="flex-grow:${usa}"></i></div>`}`,
-  pie: boton({ texto: 'Sí, ya lo pagué', accion: 'fijo-si' }) + boton({ texto: 'Lo pagué con otra cuenta', accion: 'fijo-otra', principal: false }),
+    <div class="cifras-piezas">
+      <div class="cifra-pieza"><span class="cifra-pieza__icono cifra-pieza__icono--oro" aria-hidden="true">${icon('sello-fondo')}</span><p><span>Sale de tu fondo</span> <b>${esc(_plata(usa, oculto))}</b></p></div>
+      <div class="cifra-pieza"><span class="cifra-pieza__icono" aria-hidden="true">${icon('sello-fondo')}</span><p><span>Te queda en tu fondo</span> <b>${esc(_plata(queda, oculto))}</b></p>${oculto ? '' : `
+        <span class="cifra-pieza__barra" aria-hidden="true">${queda > 0 ? `<i style="flex-grow:${queda}"></i>` : ''}<i class="usado" style="flex-grow:${usa}"></i></span>`}</div>
+    </div>`,
+  pie: `<div class="ano-dias">${boton({ texto: 'Con otra cuenta', accion: 'fijo-otra', datos: { metal: 'acero' }, principal: false })}${boton({ texto: 'Sí, ya lo pagué', accion: 'fijo-si', icono: 'check' })}</div>`,
 });
 
 const _cuenta = ({ id, dibujo, nombre, sub, elegida = false }) => `

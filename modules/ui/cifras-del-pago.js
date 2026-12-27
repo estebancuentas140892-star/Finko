@@ -8,7 +8,7 @@ import { logoDeEntidad } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
 import { f } from '../infra/utils.js';
 
-const _sinLogo = icono => `<span class="fk-toast__sin-logo" aria-hidden="true">${icon(icono)}</span>`;
+const _sinLogo = icono => `<span class="cifra-pieza__icono" aria-hidden="true">${icon(icono)}</span>`;
 
 /** Las `cifras` de `mostrarToast()`. Vacío si no salió de ninguna cuenta. */
 export const cifrasDelPago = (cuenta, fondo = null) => (!cuenta ? [] : [

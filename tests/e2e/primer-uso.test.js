@@ -195,6 +195,18 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
+// Del nombre a "Continuar" todo es un solo conjunto (ADR 351).
+test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 787 });
+  await page.goto('/');
+  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-leer', '.pu-boton', '.pu__salidas']
+    .map((q) => r.querySelector(q).getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
+  for (const c of cajas) expect([Math.round(c.left), Math.round(c.right)]).toEqual([Math.round(cajas[0].left), Math.round(cajas[0].right)]);
+  for (const i of [1, 2, 3]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
+  // Y todo cabe sin deslizar.
+  await expect.poll(() => page.locator('#onboarding').evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
+});
+
 // Los teléfonos fijos donde Tino no se puede perder (ADR 343): 393 x 787 es lo
 // que deja un Redmi Note 11 con los botones de Android a la vista.
 test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
@@ -293,8 +305,17 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
     await teclado(false);
     await expect(casilla).toHaveCSS('opacity', '1');
+    const cuadro = () => onb(page).locator('.pu-cuadro').evaluate((c) => c.offsetHeight);
+    const sinAviso = await cuadro();
     await continuar.click();
     await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+    expect(await cuadro()).toBe(sinAviso);
+
+    // La pieza se toca en cualquier parte, y el aviso se va (D5).
+    await onb(page).locator('.pu-aceptar').click({ position: { x: 300, y: 30 } });
+    await expect(page.locator('#onboarding-acepto')).toBeChecked();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    await expect(onb(page).locator('.pu-aceptar')).toContainText('Acepto los términos y el tratamiento de mis datos');
   });
 
   // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y

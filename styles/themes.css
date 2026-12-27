@@ -5,6 +5,11 @@
    ============================================================ */
 
 body.light-theme {
+  /* La plata clara se pierde sobre una ventana blanca: aquí es más oscura (ADR 350). */
+  --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #1f8254, #137549 50%, #0a5032);
+  --fk-metal-plata: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(165deg, #66757a, #4f6062 50%, #334042);
+  --fk-metal-plata-tinta: #ffffff;
+
   /* ── MARCA (sobre fondos claros el acento decorativo se oscurece
         para ganar presencia y contraste sobre blanco) ────────── */
   /* ADR 127 D1: en claro la acción es el bosque del isotipo. */
@@ -62,12 +67,18 @@ body.light-theme {
   --fk-pz-sombra:      0 1px 2px rgba(23, 32, 29, 0.05), 0 5px 16px rgba(23, 32, 29, 0.07);
   --fk-pz-vencido:     #b4232f;
   --fk-pz-aviso:       linear-gradient(150deg, #fdf0cc, #f9de9c);
+  --fk-pieza-nombre: linear-gradient(150deg, #e3f5ea, #cbe8d8);
+  --fk-pieza-escribir: #ffffff;
+  --fk-pieza-suave: #ffffff;
+  --fk-aceptar-hueco: #ffffff;
+  --fk-aceptar-borde: #137549;
+  --fk-aceptar-falta: #a87408;
+  --fk-aceptado: linear-gradient(150deg, #c6efd7, #93d8b2);
+  --fk-aceptado-tinta: #0d3d2a;
+  --fk-tinta-elegida: var(--fk-bg-surface);
   --fk-aviso: linear-gradient(160deg, #f4f9f6, #e9f2ed);
-  --fk-aviso-pieza: #ffffff;
-  --fk-aviso-pieza-borde: #8dbba4;
-  --fk-aviso-boton: linear-gradient(180deg, #e6f2eb, #d8eadf);
-  --fk-aviso-boton-borde: #6fa88d;
-  --fk-aviso-boton-tinta: #0d3d2a;
+  --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
+  --fk-aviso-pieza-debe: var(--fk-parte-deudas);
   --fk-pz-bien:        linear-gradient(155deg, #ebf7f0, #d3ecde);
   --fk-pz-bien-icono:  #1b6a51;
   --fk-pz-bien-sobre:  #ffffff;

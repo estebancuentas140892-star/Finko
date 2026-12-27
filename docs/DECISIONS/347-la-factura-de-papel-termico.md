@@ -1,6 +1,6 @@
 # ADR 347 - La factura se ve como la que imprimen en la caja
 
-**Estado:** Aceptada (2026-12-27, SW v1136). El usuario aprobó la factura en una muestra; "Puedes decir" y el lugar de "¿Qué es?" esperan su visto en el celular.
+**Estado:** Aceptada (2026-12-27, SW v1140). El usuario aprobó la factura en una muestra; "Puedes decir" y el lugar de "¿Qué es?" esperan su visto en el celular.
 **Fecha:** 2026-12-27
 **Relación:** **cambia** el [326](326-la-factura-se-va-llenando.md) D3 (lo que falta iba abajo, sobre Guardar) y D5, y el [338](338-la-persona-enciende-el-microfono.md) D9 (qué es se cambiaba en la factura). **Conserva** el resto de los dos.
 

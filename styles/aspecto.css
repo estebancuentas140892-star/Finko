@@ -191,9 +191,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
 
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
-  .ini-barra i, .mas-cuentas__barra i, .fijo-barra i { border-radius: 3px; }
-  .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child, .fijo-barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-  .ini-barra i:last-child:last-child, .mas-cuentas__barra i:last-child, .fijo-barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+  .ini-barra i, .mas-cuentas__barra i { border-radius: 3px; }
+  .ini-barra i:first-child:first-child, .mas-cuentas__barra i:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+  .ini-barra i:last-child:last-child, .mas-cuentas__barra i:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
   .rep-barra > i, .fijo-hojas .fijo-hojita { border-radius: 4px; }
   .rep-barra > i:first-child, .fijo-hojas .fijo-hojita:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
   .rep-barra > i:last-child, .fijo-hojas .fijo-hojita:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
@@ -564,16 +564,27 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .fk-toast__pie { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 5px; margin-top: 14px; }
   body:not(.kid) .fk-toast__cifras { flex-direction: column; order: 0; }
   body:not(.kid) .fk-toast__cifras + .fk-toast__pie { margin-top: 5px; }
-  body:not(.kid) .fk-toast__cifra { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--fk-aviso-punta); background: var(--fk-aviso-pieza); box-shadow: inset 0 0 0 1.25px var(--fk-aviso-pieza-borde); }
-  body:not(.kid) .fk-toast__cifra:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
-  body:not(.kid) .fk-toast__cifra p { min-width: 0; margin: 0; }
-  body:not(.kid) .fk-toast__cifra p > * { display: block; overflow-wrap: anywhere; }
-  body:not(.kid) .fk-toast__cifra span { font-size: 1rem; line-height: 1.25; }
-  body:not(.kid) .fk-toast__cifra p > span { color: var(--fk-text-secondary); }
-  body:not(.kid) .fk-toast__cifra b { color: var(--fk-text-primary); font-size: min(1.4375rem, 7.4vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
-  body:not(.kid) .fk-toast__cifra > :is(.bank-avatar, .cat-teja, .fk-toast__sin-logo) { flex: none; width: 34px; height: 34px; border-radius: 32%; }
-  body:not(.kid) .fk-toast__sin-logo { display: grid; place-items: center; background: var(--fk-aviso-sello); color: var(--fk-pz-sobre); }
-  body:not(.kid) .fk-toast__sin-logo .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+  body:not(.kid) .cifra-pieza { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--fk-aviso-punta); background: var(--fk-aviso-pieza); }
+  body:not(.kid) .cifra-pieza--debe { background: var(--fk-aviso-pieza-debe); }
+  body:not(.kid) .cifra-pieza:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
+  body:not(.kid) .cifra-pieza p { min-width: 0; margin: 0; }
+  body:not(.kid) .cifra-pieza p > * { display: block; overflow-wrap: anywhere; }
+  body:not(.kid) .cifra-pieza span { font-size: 1rem; line-height: 1.25; }
+  body:not(.kid) .cifra-pieza p > span { color: var(--fk-text-secondary); }
+  body:not(.kid) .cifra-pieza b { color: var(--fk-text-primary); font-size: min(1.4375rem, 7.4vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  body:not(.kid) .cifra-pieza > :is(.bank-avatar, .cat-teja, .cifra-pieza__icono) { flex: none; width: 34px; height: 34px; border-radius: 32%; }
+  body:not(.kid) .cifra-pieza__icono { display: grid; place-items: center; background: var(--fk-aviso-sello); color: var(--fk-pz-sobre); }
+  body:not(.kid) .cifra-pieza__icono .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+  body:not(.kid) .cifra-pieza__icono--oro { background: var(--fk-metal-oro); box-shadow: var(--fk-metal-oro-borde); color: var(--fk-metal-oro-tinta); }
+  /* En una ventana (ADR 350) las mismas piezas, y la última puede llevar su barra. */
+  body:not(.kid) .cifras-piezas { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+  body:not(.kid) .cifras-piezas > .cifra-pieza { flex-wrap: wrap; padding: 13px 16px; }
+  body:not(.kid) .cifras-piezas > .cifra-pieza > p { flex: 1; }
+  .cifra-pieza__barra { display: flex; flex: 1 0 100%; gap: 3px; height: 14px; }
+  .cifra-pieza__barra i { flex: 1 1 0; min-width: 8px; border-radius: 3px; background: var(--fk-aviso-sello); }
+  .cifra-pieza__barra i:first-child { border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
+  .cifra-pieza__barra i:last-child { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
+  .cifra-pieza__barra .usado { background: var(--fk-metal-oro); }
 
   body:not(.kid) .fk-toast__pie { container-type: inline-size; }
   body:not(.kid) .fk-toast .fk-toast__pie > button {
@@ -587,9 +598,9 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     margin: 0;
     padding: 0 12px;
     border-radius: var(--fk-aviso-punta);
-    background: var(--fk-aviso-boton);
-    box-shadow: inset 0 0 0 1.5px var(--fk-aviso-boton-borde);
-    color: var(--fk-aviso-boton-tinta);
+    background: var(--metal, var(--fk-metal-plata));
+    box-shadow: var(--fk-metal-cuadro-borde);
+    color: var(--metal-tinta, var(--fk-metal-plata-tinta));
     font-size: 1rem;
     font-weight: var(--fk-font-bold);
   }
@@ -864,8 +875,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu__titulo.portada { padding: 0 8px 4px; font-size: min(1.6875rem, 7.35vw); letter-spacing: -0.035em; }
   body:not(.kid) .pu-abierto label { color: inherit; }
   body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
-  body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
-  body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
   /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;

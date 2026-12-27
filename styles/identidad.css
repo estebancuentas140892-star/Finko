@@ -5795,7 +5795,7 @@ label.config-accion { cursor: pointer; }
     height: 24px;
     border-radius: var(--fk-radius-full);
     background: var(--fk-text-primary);
-    color: var(--fk-bg-surface);
+    color: var(--fk-tinta-elegida);
     font-size: var(--fk-text-xs);
     font-weight: var(--fk-font-extrabold);
   }
@@ -6268,7 +6268,7 @@ label.config-accion { cursor: pointer; }
     height: 22px;
     border-radius: var(--fk-radius-full);
     background: var(--fk-text-primary);
-    color: var(--fk-bg-surface);
+    color: var(--fk-tinta-elegida);
   }
   .agregar-cuenta__check .icon { --fk-icon-size: 14px; }
   .agregar-cuenta__entidad-nombre {
