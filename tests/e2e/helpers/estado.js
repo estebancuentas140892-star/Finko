@@ -29,6 +29,9 @@
 import { STORAGE_KEY } from '../../../modules/core/storage.js';
 import { VERSION_LEGAL } from '../../../modules/dominio/config/legal.js';
 
+/** Una fecha que siempre queda adelante del reloj de la prueba. */
+const REGRESO_VISTO = '2099-01-01';
+
 /**
  * LEG.3: un estado sembrado sin `config.legalAceptado` pasa por la migración
  * v32 a v33, que lo da por aceptado en 'Borrador v0.1'. Al subir
@@ -36,12 +39,18 @@ import { VERSION_LEGAL } from '../../../modules/dominio/config/legal.js';
  * siembra al día con la versión vigente (mismo criterio que `SCHEMA_VERSION`:
  * un cambio de versión no pone los tests en rojo sin tocarlos). Quien prueba
  * el aviso lo declara (`legalAceptado: null` o una versión vieja).
+ *
+ * Lo mismo con "Qué bueno verte" (ADR 337): una siembra con fechas viejas
+ * abriría la ventana encima de lo que se prueba. Quien la prueba siembra
+ * `regresoVisto: null`.
  */
 export function conLegalAlDia(estado) {
   if (!estado || typeof estado !== 'object' || !estado.onboarded) return estado;
   const config = estado.config && typeof estado.config === 'object' ? estado.config : {};
-  if ('legalAceptado' in config) return estado;
-  return { ...estado, config: { ...config, legalAceptado: { version: VERSION_LEGAL, fecha: '2026-01-01' } } };
+  return {
+    ...estado,
+    config: { legalAceptado: { version: VERSION_LEGAL, fecha: '2026-01-01' }, regresoVisto: REGRESO_VISTO, ...config },
+  };
 }
 
 /**
@@ -103,11 +112,12 @@ export async function sembrarSiVacio(page, estado) {
 export async function parchar(page, parche) {
   await page.addInitScript(([clave, p]) => {
     const st = JSON.parse(localStorage.getItem(clave) || '{}');
-    // LEG.3: un `config` del parche no borra la aceptación legal sembrada.
-    const legal = st.config?.legalAceptado;
+    // LEG.3: un `config` del parche no borra lo que `conLegalAlDia` sembró.
+    const { legalAceptado, regresoVisto } = st.config ?? {};
     Object.assign(st, p);
-    if (legal !== undefined && st.config && typeof st.config === 'object' && !('legalAceptado' in st.config)) {
-      st.config = { ...st.config, legalAceptado: legal };
+    if (st.config && typeof st.config === 'object') {
+      if (legalAceptado !== undefined && !('legalAceptado' in st.config)) st.config = { ...st.config, legalAceptado };
+      if (regresoVisto !== undefined && !('regresoVisto' in st.config)) st.config = { ...st.config, regresoVisto };
     }
     localStorage.setItem(clave, JSON.stringify(st));
   }, [STORAGE_KEY, parche]);

@@ -539,7 +539,7 @@ export function updSaludo() {
     :                                       'Buenas noches';
 
   const nombre = typeof S.perfil?.nombre === 'string' ? S.perfil.nombre.trim() : '';
-  const enSaludo = _enEscritorio() ? nombre : _nombreParaSaludar(nombre);
+  const enSaludo = _enEscritorio() ? nombre : nombreParaSaludar(nombre);
 
   if (elFranja) elFranja.textContent = enSaludo ? `${momento},` : momento;
   if (elNombre) {
@@ -566,9 +566,11 @@ export function updSaludo() {
 /**
  * El nombre que cabe al lado del logo, en el teléfono: completo si es corto;
  * si no, el primero. Uno de una sola palabra larguísima no se corta: se saluda
- * sin él, y entero está en su perfil.
+ * sin él, y entero está en su perfil. "Qué bueno verte" saluda igual.
+ * @param {string} nombre
+ * @returns {string}
  */
-function _nombreParaSaludar(nombre) {
+export function nombreParaSaludar(nombre) {
   if (nombre.length <= 18 && nombre.split(/\s+/).every(p => p.length <= 14)) return nombre;
   const primero = nombre.split(/\s+/)[0];
   return primero.length <= 14 ? primero : '';
