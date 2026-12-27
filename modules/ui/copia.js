@@ -51,7 +51,7 @@ function _htmlClave(autocompletar, nota) {
         <label for="copia-clave">Contraseña de la copia</label>
         <div class="copia-clave__fila">
           <input type="password" id="copia-clave" autocomplete="${autocompletar}" autocapitalize="off" spellcheck="false" aria-describedby="copia-clave-nota copia-clave-error" />
-          <button type="button" class="copia-clave__ver" data-action="copia-ver-clave" aria-pressed="false" aria-label="Ver la contraseña">${icon('eye')}</button>
+          <button type="button" class="copia-clave__ver" data-action="copia-ver-clave" aria-pressed="false" aria-label="Ver la contraseña">${icon('ver')}</button>
         </div>
         <p id="copia-clave-nota">${nota}</p>
         <p id="copia-clave-error" class="copia-clave__error" role="alert"></p>
@@ -70,7 +70,7 @@ function _verClave(boton) {
   const ver = campo.type === 'password';
   campo.type = ver ? 'text' : 'password';
   boton.setAttribute('aria-pressed', String(ver));
-  boton.innerHTML = icon(ver ? 'eye-off' : 'eye');
+  boton.innerHTML = icon(ver ? 'eye-off' : 'ver');
 }
 
 /** Mientras se crea o se abre la copia (con contraseña tarda un momento). */

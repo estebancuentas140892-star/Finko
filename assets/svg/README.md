@@ -50,7 +50,7 @@ assets/svg/
 ├── iconos/                → identidad Finko: monocromos, theming por CSS
 │   ├── secciones/         → 35 símbolos de navegación (home, gastos, metas...); los 4 `barra-*`, figuras llenas, son los de la barra del teléfono (ADR 318) y los 17 `sello-*`, los de los apartados y los grupos de Inicio (ADR 309)
 │   ├── simbolos/          → 13 símbolos semánticos (alert, info, trophy, saldo...)
-│   ├── utilitarios/       → 27 glifos monolínea (x, edit, trash, search, eye...); los 6 `boton-*`, de trazo grueso, son los de los botones llenos de Inicio (ADR 309 D6)
+│   ├── utilitarios/       → 28 glifos monolínea (x, edit, trash, search, eye, ver...); los 6 `boton-*`, de trazo grueso, son los de los botones llenos de Inicio (ADR 309 D6)
 │   └── categorias/        → 43 glifos de categorías (mercado, bus, salud...)
 ├── logos/                 → marcas de terceros: silueta monocroma, color en catálogo
 │   ├── bancos/            → bancos y billeteras CO (nequi, nubank + 10 plantillas)

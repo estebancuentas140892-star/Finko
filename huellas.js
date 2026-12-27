@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': 'aef28503602b',
-  './index.html': 'aef28503602b',
+  './': 'e39cfe212339',
+  './index.html': 'e39cfe212339',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'ff48d50f0f84',
   './styles/tokens.css': '17fbc47b993b',
@@ -173,7 +173,7 @@ self.HUELLAS = {
   './modules/ui/shell.js': '82fa7446e374',
   './modules/ui/menu-mas.js': 'a8c54d8c9dcc',
   './modules/ui/buscar.js': '3d2b26add896',
-  './modules/ui/copia.js': 'c65b41facfb2',
+  './modules/ui/copia.js': '691ae6ecb5e8',
   './modules/ui/bloque-gastos.js': 'bfcdbf32dd5e',
   './modules/ui/resumen-apartado.js': '9ddee96ca44a',
   './modules/ui/bloque-ahorro.js': '662127238e64',
