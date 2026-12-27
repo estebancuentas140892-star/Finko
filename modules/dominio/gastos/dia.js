@@ -188,17 +188,20 @@ export function htmlArriba() {
 // ── DÍA POR DÍA ──────────────────────────────────────────────────
 
 /**
- * En qué fue y, en la esquina, con qué se pagó: el logo de la empresa si Finko
- * la conoce (ADR 281) o el dibujo de su categoría. `conQue`: solo con qué se
- * pagó, para una lista que ya es de una categoría.
+ * En qué fue: el logo de la empresa si Finko la conoce (ADR 281) o el dibujo de
+ * su categoría. Con qué se pagó va aparte, junto al valor, para no tapar el
+ * dibujo (ADR 353). `conQue`: con qué se pagó en su lugar, para una lista que ya
+ * es de una categoría.
+ * @returns {{ logo: string, banco: string }}
  */
-export function logoDelGasto(g, conQue = false) {
+function _logosDelGasto(g, conQue) {
   const c = (S.cuentas ?? []).find(x => x.id === g.cuentaId);
   const banco = c ? bancoAvatar(c.banco, c.icono) : g.consumoTC ? `<span class="dia-logo__tarjeta">${icon('deudas')}</span>` : '';
   const marca = marcaPorNombre(nombreDelGasto(g));
-  if (conQue && banco && !marca) return `<span class="dia-logo dia-logo--solo" aria-hidden="true">${banco}</span>`;
+  const enCuadro = dibujo => `<span class="dia-logo" aria-hidden="true">${dibujo}</span>`;
+  if (conQue && banco && !marca) return { logo: enCuadro(banco), banco: '' };
   const dibujo = marca ? tejaMarca(marca) : `<span class="dia-logo__de">${iconoCategoria(iconoDeCategoriaGasto(g.categoria ?? 'Otros', S.categoriasPersonalizadas ?? []))}</span>`;
-  return `<span class="dia-logo" aria-hidden="true">${dibujo}${banco}</span>`;
+  return { logo: enCuadro(dibujo), banco: banco && `<span class="dia-gasto__banco" aria-hidden="true">${banco}</span>` };
 }
 
 /** Cómo se llama un gasto: lo que la persona escribió, el negocio o su categoría. */
@@ -216,12 +219,13 @@ export const origenDelGasto = g => (g.consumoTC ? TARJETA_PREFIJO + g.compromiso
 export function htmlFilaGasto(g, sub, { enHoja = false } = {}) {
   const nombre = nombreDelGasto(g);
   const larga = Math.max(Math.min(16, _palabraLarga(nombre)), _palabraLarga(sub || ''));
+  const { logo, banco } = _logosDelGasto(g, enHoja);
   const callada = !enHoja && !sub && g.categoria && g.categoria !== nombre ? `<span class="sr-only">, ${esc(g.categoria)}</span>` : '';
   return `
         <li><button type="button" class="dia-gasto" data-action="gasto-detalle" data-id="${esc(g.id)}" aria-haspopup="dialog">
-          ${logoDelGasto(g, enHoja)}
+          ${logo}
           <span class="dia-gasto__textos" style="--p:${larga}"><b>${esc(nombre)}</b>${callada}${sub && sub !== nombre ? `<span>${esc(sub)}</span>` : ''}</span>
-          <span class="dia-gasto__fin"><b class="dia-gasto__monto">${esc(plata(g.monto))}</b>${enHoja ? icon('chevron-right') : ''}</span>
+          <span class="dia-gasto__fin">${banco}<b class="dia-gasto__monto">${esc(plata(g.monto))}</b>${enHoja ? icon('chevron-right') : ''}</span>
         </button></li>`;
 }
 

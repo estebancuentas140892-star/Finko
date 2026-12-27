@@ -26,6 +26,7 @@
 
 **Riesgos**
 
+- El banco de un gasto va junto al valor, no sobre el dibujo ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md) D6).
 - El logo de la empresa sale de `infra/fila-pago.js` y va con `aria-hidden` ([ADR 281](../DECISIONS/281-el-logo-de-la-empresa.md)); con iniciales suma letras al `textContent`.
 - `cobroEstimado` dice que `monto` se calculó con la tasa: cualquier otro valor lo quita ([ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md) D2).
 - `_pintarDia` no toca el DOM si el HTML no cambió: así la animación de entrada no se repite en cada `renderAll`. Las piezas crecen al abrir su cuadro.

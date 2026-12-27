@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la barra con relieve. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: las categorías con grosor. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9170/9170 (2026-12-27, SW v1139) |
+| Tests unitarios + integración | 9174/9174 (2026-12-27, SW v1140) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Las categorías con grosor - 2026-12-27**
+Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1140.
 
 **La barra con relieve y los botones de arriba parejos - 2026-12-27**
 Registrar es una tecla ([ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md)). SW v1139.
@@ -40,9 +43,6 @@ También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-bot
 
 **Aceptar los términos, en una sola pieza - 2026-12-27**
 Se toca completa y se pone verde ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5). SW v1136.
-
-**Tino saluda sin cuadro - 2026-12-27**
-Y el teclado ya no tapa lo de aceptar ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md)). SW v1135.
 
 ---
 
