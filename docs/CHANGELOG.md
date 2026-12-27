@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(portadas): ASP.13, la franja del celular es parte de Finko · 2026-12-27
+
+SW v1127. [ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `ui/franja.js` sale de `shell.js` y lee `--franja`, registrada con `@property`: sin eso, un `color-mix()` llega como texto.
+- Abrir y cerrar una mini-hoja también avisa con `modal:cambio`.
+
 ### feat(inicio): REG.3, "Qué bueno verte" vuelve hasta ponerse al día · 2026-12-27
 
 SW v1126. [ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md), ficha [regreso](contexto/regreso.md).
@@ -45,7 +52,7 @@ SW v1121. [ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md), ficha [identi
 
 - En Día a día, Tino se asoma en la hoja de Mercado, Restaurantes, Café, Antojos y Cuidado personal.
 - Al terminar una deuda, lanza un avioncito.
-- Bus, taxi y apps, en SW v1123. En v1127, la ventana hace el corte de Tino y la baranda llega hasta arriba.
+- Bus, taxi y apps, en SW v1123. En v1128, la ventana hace el corte de Tino y la baranda llega hasta arriba.
 
 ### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
 

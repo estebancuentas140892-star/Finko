@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.12 (2026-12-27, SW v1120).
+- **Verificado contra**: ASP.13 (2026-12-27, SW v1127).
 
 **Dónde vive**
 
@@ -30,7 +30,7 @@
 | La placa de pestañas de Gastos y Ahorro | `.bloque-tabs` en `styles/piezas-metal.css`, `--fk-metal-placa*` | pegada al borde de arriba y por encima de la luz de `.section::before` ([335](../DECISIONS/335-arriba-sin-nombre-y-en-placa.md)) |
 | El ojo junto a la cifra | `htmlOjoTarjeta(oculto, 'ojo-cifra')`, `.cifra-y-ojo` | si se repinta al tocarlo, con `repintarConElOjo()`; sin cifra, el ojo sigue junto al nombre |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
-| El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
+| El color de la franja de la hora | `modules/ui/franja.js`, `--franja` en la sección 2 de `aspecto.css` | es también el de la primera línea de la portada o la placa ([342](../DECISIONS/342-la-franja-del-celular-es-finko.md)); una pantalla completa lo pide con la clase `con-portada` |
 
 **Poner la portada en otra sección**: darle `--portada-1` y `--portada-2`, y la clase `.portada` al último bloque de arriba. Se ajusta con `--portada-aire` (cuánto baja del bloque). El color es `--portada-color`, siempre de izquierda a derecha y a todo el ancho: si cambia hacia abajo, aparece una línea entre un bloque y otro. Si el nombre y la cifra van en bloques separados, los dos la llevan y el de más abajo tapa al otro.
 
@@ -55,6 +55,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 ASP.13 (ADR 342): la franja de la hora, del color de lo que tiene debajo.
 - 2026-12-27 ASP.12 (ADR 335): sin nombre ni lupa arriba, las pestañas en placa y el ojo junto a la cifra.
 - 2026-12-27 ASP.11 (ADR 331): la parte de arriba con la luz de metal de los botones, en `.section::before`.
 - 2026-12-27 ASP.10 (ADR 330): la barra de abajo en metal, con filo dorado e íconos con volumen.

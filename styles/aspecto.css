@@ -16,6 +16,9 @@
    10. Registrar         11. Primer uso   12. Movimiento
    ============================================================ */
 
+/* Registrada, para que JavaScript la lea ya resuelta (ui/franja.js). */
+@property --franja { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
 /* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
    El dibujo de una categoría trae su metal y llega a los bordes: llena el
    lugar del ícono, sin otro cuadro detrás, y toma las puntas de su lugar. */
@@ -320,6 +323,30 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     content: '';
     pointer-events: none;
   }
+  /* La franja de la hora (ADR 342): el celular la pinta de un solo color, `--franja`.
+     Lo de arriba empieza en ese mismo color y se aclara al bajar, así no se ve
+     dónde termina una y empieza la otra. En iPhone Finko llega hasta el borde. */
+  body:not(.kid) :is(.section, .modal-overlay.con-portada) { --franja: color-mix(in srgb, var(--portada-1) 72%, var(--portada-2)); --reloj: var(--fk-zona-arriba); }
+  body:not(.kid) .modal-overlay.con-portada { --reloj: 0px; }
+  body:not(.kid) :is(#sec-gast, #sec-compromisos, #sec-presupuesto, #sec-fondo, #sec-apartados, #sec-metas, #sec-inversion) { --franja: color-mix(in srgb, color-mix(in srgb, var(--portada-1) 72%, var(--portada-2)) 70%, black); }
+  body:not(.kid) :is(#sec-dash, #sec-mas, #sec-tesoreria, #sec-agenda, .modal-overlay.con-portada)::after {
+    position: absolute;
+    top: calc(-1 * var(--reloj));
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: 56px;
+    margin-left: -50vw;
+    background: linear-gradient(var(--franja), transparent);
+    content: '';
+    pointer-events: none;
+  }
+  /* Donde la portada es solo el nombre, va dentro de ella: empieza 480 px arriba
+     del encabezado, que baja lo del aire de la sección. */
+  body:not(.kid) .section > .section__header.portada::before {
+    --reloj-y: calc(var(--portada-sube) - var(--fk-space-4) - var(--reloj));
+    background: linear-gradient(var(--franja) var(--reloj-y), transparent calc(var(--reloj-y) + 56px)), var(--fk-portada-hondo), var(--portada-color);
+  }
   /* El metal (ADR 331): dos luces en las puntas de arriba, encima de todo. Son una
      sola pieza y se apagan antes de su borde: así no hay cortes entre el nombre,
      las pestañas y la cifra. Donde la portada es solo el nombre, son más cortas. */
@@ -336,6 +363,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
     background:
       radial-gradient(62% 45% at 6% 47%, var(--fk-portada-luz), transparent),
       radial-gradient(44% 30% at 100% 44%, var(--fk-portada-luz-2), transparent);
+    mask-image: linear-gradient(transparent calc(50% - var(--reloj)), black calc(50% - var(--reloj) + 56px));
     content: '';
     pointer-events: none;
   }
@@ -732,7 +760,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .mas-buscar { --portada-aire: 18px; box-sizing: border-box; width: auto; margin-inline: 10px; padding-inline: 20px; border-radius: 999px; background: var(--fk-pz-neutra); box-shadow: none; }
   body:not(.kid) .mas-buscar:focus-visible { outline-color: var(--fk-portada-tinta); }
 
-  body:not(.kid) .buscar { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
+  body:not(.kid) .modal-overlay.buscar { --franja: var(--portada-1); --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
   body:not(.kid) .buscar__barra { padding-bottom: 26px; background: linear-gradient(var(--portada-1), var(--portada-2)); }
   body:not(.kid) .buscar__barra::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 18px; border-radius: 40px 40px 0 0 / 18px 18px 0 0; background: var(--fk-bg-base); content: ''; pointer-events: none; }
   body:not(.kid) .buscar__barra > .boton-cab { background: var(--fk-portada-boton); box-shadow: none; color: var(--fk-portada-tinta); }
@@ -757,7 +785,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   /* "Apunte rápido" (ADR 324): la portada termina en la curva de Inicio y baja
      con lo de arriba; el título, que no baja, lleva el mismo color. */
   body:not(.kid) .modal-overlay.mano[data-pantalla="apunte"] { background: var(--fk-bg-base); }
-  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: var(--portada-color); }
+  body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: linear-gradient(var(--franja), transparent 56px), var(--portada-color); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba { border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--portada-color); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
   body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
