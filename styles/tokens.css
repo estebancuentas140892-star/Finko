@@ -438,6 +438,15 @@
   --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
   --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
+  /* Las ventanas y el globo de Tino (ADR 344). */
+  --fk-ventana-filo: #e9bd48;
+  --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
+  --fk-ventana-fondo: #0b2a24;      /* donde termina */
+  --fk-ventana-apoyo: #c9dad3;      /* su texto de apoyo */
+  --fk-globo-1: #ffffff;
+  --fk-globo-2: #eef2ee;
+  --fk-globo-tinta: #16302a;
+  --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
   /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
   --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);
   --fk-metal-sombra-abajo: radial-gradient(90% 45% at 50% 112%, rgba(0, 0, 0, 0.4), transparent);
@@ -497,9 +506,9 @@
   --fk-lim-pequenos: #7a3f1c;       /* la teja de los gastos pequeños */
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
-  --fk-ini-hoja: #18211e;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
-  --fk-ini-hoja-ficha: #253029;     /* sus tarjetas */
-  --fk-ini-hoja-suave: #2d4a3d;     /* y sus botones de apoyo */
+  --fk-ini-hoja: #123a32;           /* la hoja que sube: un tono más clara, para que se separe del fondo */
+  --fk-ini-hoja-ficha: #1d4b41;     /* sus tarjetas */
+  --fk-ini-hoja-suave: #2a5d51;     /* y sus botones de apoyo */
   --fk-ini-vencido: linear-gradient(160deg, #4a2022, #3a181a);   /* un fijo vencido y un aviso de error */
   --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* "Qué bueno verte" */
   --fk-ini-semana-boton: #6e3e14;
@@ -521,8 +530,6 @@
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
   --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
   --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */
-  --fk-pz-boton: linear-gradient(180deg, #4be0ae, #2bd49a);   /* el botón principal */
-  --fk-pz-boton-tinta: #0d1f19;
   --fk-pz-tinta: #a9e8cf;           /* el texto de un botón de apoyo */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */

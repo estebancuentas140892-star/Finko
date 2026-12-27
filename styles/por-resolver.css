@@ -33,14 +33,23 @@
   .gru-franja > .icon { --fk-icon-size: 21px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
   .gru-franja > span { min-width: 0; text-wrap: balance; overflow-wrap: break-word; }
   .gru-cosa__hoja { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; border-radius: var(--fk-redonda); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
+  /* El color de su sección, al borde (ADR 345). */
+  .gru-cosa__hoja { background: var(--sello) left / 7px 100% no-repeat, var(--fk-pz-neutra); padding-left: 22px; }
   .gru-franja + .gru-cosa__hoja { border-top-left-radius: var(--fk-punta); border-top-right-radius: var(--fk-punta); }
   .gru-cosa__hoja > * { max-width: 100%; }
   .gru-cosa__cab { display: flex; align-items: center; gap: 12px; align-self: stretch; }
   .gru-cosa__nombre { flex: 1 1 0; min-width: 0; }
+  /* Con el valor al lado: en una pantalla angosta baja él y el nombre sigue de corrido. */
+  .gru-cosa__cab:has(> .gru-cosa__monto) { flex-wrap: wrap; gap: 8px 16px; }
+  .gru-cosa__cab:has(> .gru-cosa__monto) > .gru-cosa__nombre { flex-basis: auto; max-width: calc(100% - 62px); }
+  .gru-cosa__cab > .gru-cosa__monto { flex: none; margin: 0; font-size: 1.625rem; }
+  .gru-logo { position: relative; flex: none; display: flex; }
+  .gru-logo__parte { position: absolute; right: -8px; bottom: -7px; display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 9px; background: var(--sello); box-shadow: 0 0 0 2px var(--fk-pz-neutra); color: var(--fk-gru-tinta); }
+  .gru-logo__parte > .icon { --fk-icon-size: 16px; stroke-width: 2.8; }
   .gru-cosa__que { margin: 0; font-family: inherit; font-size: 1.1875rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; outline: none; }
   .gru-cosa__que.res-enlace { overflow-wrap: anywhere; }
   /* Con un valor, el valor es el que manda. */
-  .gru-cosa__hoja:has(> .gru-cosa__monto) .gru-cosa__que { font-size: 1.0625rem; letter-spacing: -0.01em; }
+  .gru-cosa__hoja:has(.gru-cosa__monto) .gru-cosa__que { font-size: 1.0625rem; letter-spacing: -0.01em; }
   /* Baja de tamaño antes de cortarse: `--n` es cuántas letras tiene. */
   .gru-cosa__monto { margin: 8px 0 0; color: inherit; font-size: min(2rem, calc(100cqi / var(--n) * 1.72)); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: proportional-nums; }
   .gru-cosa__monto small { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-secondary); }
@@ -71,8 +80,9 @@
   .gru-visto .ini-titulo { margin: 0; outline: none; }
 
   /* ── LA LISTA: en Avanzado y en la hoja ───────────────────── */
-  ul.res-lista { margin: 0; padding: 0 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
-  .res-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; color: var(--fk-text-primary); }
+  ul.res-lista { overflow: hidden; margin: 0; padding: 0 14px 0 20px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
+  .res-fila { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; color: var(--fk-text-primary); }
+  .res-fila::before { position: absolute; top: 0; bottom: 0; left: -20px; width: 7px; background: var(--sello); content: ''; }
   .res-fila--primera { row-gap: 12px; padding-top: 16px; }
   .res-fila + .res-fila,
   .res-final { border-top: 1px solid var(--fk-pz-borde); }

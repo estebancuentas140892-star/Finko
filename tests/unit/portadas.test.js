@@ -11,7 +11,7 @@ import { PARTES as PARTES_DE_FINKO } from '../../modules/infra/partes.js';
 const css = (archivo) => readFileSync(resolve(process.cwd(), 'styles', archivo), 'utf8');
 /** Un color que apunta a otro (`var(--fk-…)`), con el valor del otro. */
 const resuelto = (t, id) => { const otro = /^var\(--fk-([a-z0-9-]+)\)$/.exec(t[id]); return otro ? resuelto(t, otro[1]) : t[id]; };
-const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
+const tokens = (archivo) => Object.fromEntries([...css(archivo).matchAll(/--fk-((?:portada|barra|ini|pz|text|gru|sello|tono|metal|ventana|globo)-[a-z0-9-]+):\s*([^;]+);/g)].map(([, id, valor]) => [id, valor]));
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 /** `arriba` con esa opacidad, puesto sobre `abajo`. */
@@ -140,7 +140,8 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 
   it.each([
-    ['el botón principal', 'pz-boton-tinta', 'pz-boton'],
+    ['el botón principal', 'metal-oro-tinta', 'metal-oro'],
+    ['el botón que elimina', 'pz-sobre', 'metal-rojo'],
     ['un botón de apoyo', 'pz-tinta', 'pz-suave'],
     ['"venció el viernes 18"', 'pz-aviso-rojo', 'ini-vencido'],
     ['lo vencido', 'text-primary', 'ini-vencido'],

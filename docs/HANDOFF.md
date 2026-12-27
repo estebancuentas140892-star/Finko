@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: hablar, solo y con corrección. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la tarjeta de un pago. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9165/9165 (2026-12-27, SW v1132) |
+| Tests unitarios + integración | 9167/9167 (2026-12-27, SW v1133) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -29,6 +29,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La tarjeta de un pago con el color de su sección - 2026-12-27**
+Color e ícono en lugar del nombre ([ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md)). SW v1133.
+
+**Botones dorados y ventanas de Finko - 2026-12-27**
+También el logo y el globo de Tino ([ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)). SW v1133.
+
 **Hablar: empezar, terminar y corregir - 2026-12-27**
 Una ventana solo para hablar, y lo que oyó se corrige ([ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md)). SW v1131.
 
@@ -37,12 +43,6 @@ Ni deslizar, ni el teclado, ni el atrás se la saltan ([ADR 346](DECISIONS/346-l
 
 **A Tino se le ven la cara y las manos - 2026-12-27**
 En la primera vez, mide lo que deja el cuadro ([ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md)). SW v1129.
-
-**La franja del celular es parte de Finko - 2026-12-27**
-Toma el color de lo que tiene debajo ([ADR 342](DECISIONS/342-la-franja-del-celular-es-finko.md)). SW v1127.
-
-**"Qué bueno verte" vuelve hasta ponerse al día - 2026-12-27**
-Una vez al día, con "Listo" termina ([ADR 341](DECISIONS/341-que-bueno-verte-hasta-ponerse-al-dia.md)). SW v1126.
 
 ---
 
