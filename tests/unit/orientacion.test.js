@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   LUGARES, HOJAS_PARA_QUE, lugarDeHash, tituloParaQue, htmlHojaParaQue, htmlPuente,
-  htmlVerParaQue, htmlBotonAyuda, lugaresVistos, esPrimeraVisita, alCambiarDeLugar, _reiniciarPrimeraVisita,
+  ponerComoFunciona, lugaresVistos, esPrimeraVisita, alCambiarDeLugar, _reiniciarPrimeraVisita,
   htmlVacioCorto,
 } from '../../modules/ui/orientacion.js';
 
@@ -51,10 +51,10 @@ describe('lugarDeHash y tituloParaQue', () => {
     expect(lugarDeHash(undefined)).toBe('');
   });
 
-  it('el título nombra el lugar como la barra; el Fondo va entero', () => {
-    expect(tituloParaQue('gast')).toBe('¿Para qué sirve Día a día?');
-    expect(tituloParaQue('presupuesto')).toBe('¿Para qué sirve Límites?');
-    expect(tituloParaQue('fondo')).toBe('¿Para qué sirve el Fondo de emergencia?');
+  it('el título nombra el lugar como la barra; el Fondo, con su artículo', () => {
+    expect(tituloParaQue('gast')).toBe('¿Cómo funciona Día a día?');
+    expect(tituloParaQue('presupuesto')).toBe('¿Cómo funciona Límites?');
+    expect(tituloParaQue('fondo')).toBe('¿Cómo funciona el Fondo?');
   });
 });
 
@@ -65,7 +65,7 @@ describe('htmlHojaParaQue', () => {
 
   it('Día a día: el texto, "No va aquí" y la línea del botón', () => {
     const d = _dom(htmlHojaParaQue('gast'));
-    expect(d.querySelector('#para-que-titulo').textContent).toBe('¿Para qué sirve Día a día?');
+    expect(d.querySelector('#para-que-titulo').textContent).toBe('¿Cómo funciona Día a día?');
     expect(d.querySelector('.para-que__texto').textContent).toContain('lo que gastas cada día');
     expect(d.textContent).toContain('Si es más grande, te llevó más dinero.');
     expect([...d.querySelectorAll('.para-que__k')].map(k => k.textContent)).toEqual(['Bueno saber', 'No va aquí']);
@@ -99,7 +99,7 @@ describe('htmlHojaParaQue', () => {
   });
 });
 
-describe('htmlPuente, htmlVerParaQue y htmlBotonAyuda', () => {
+describe('htmlPuente y ponerComoFunciona', () => {
   it('por defecto navega y dice "Eso va en" con la ruta; la teja es la del destino', () => {
     const a = _dom(htmlPuente({ lugar: 'personales', pregunta: '¿Alguien te debe a ti?' })).firstElementChild;
     expect(a.tagName).toBe('A');
@@ -119,14 +119,20 @@ describe('htmlPuente, htmlVerParaQue y htmlBotonAyuda', () => {
     expect(b.querySelector('strong').textContent).toBe('Anótala como deuda');
   });
 
-  it('"Ver para qué sirve" abre la hoja de su lugar; el (?) la del lugar a la vista', () => {
-    const v = _dom(htmlVerParaQue('apartados')).firstElementChild;
-    expect(v.dataset.action).toBe('para-que-sirve');
-    expect(v.dataset.lugar).toBe('apartados');
-    const b = _dom(htmlBotonAyuda('x')).firstElementChild;
-    expect(b.dataset.action).toBe('para-que-sirve');
-    expect(b.dataset.lugar).toBeUndefined();
-    expect(b.getAttribute('aria-label')).toBe('Para qué sirve esta pantalla');
+  it('"¿Cómo funciona?" va una sola vez al final de la sección y dice la pestaña a la vista (ADR 335)', () => {
+    document.body.innerHTML = '<section id="sec-compromisos"><div>lista</div></section>';
+    const seccion = document.getElementById('sec-compromisos');
+    try {
+      for (const [hash, texto] of [['#fijos', '¿Cómo funciona Fijos?'], ['#deudas', '¿Cómo funciona Deudas?']]) {
+        location.hash = hash;
+        ponerComoFunciona();
+        expect(seccion.querySelectorAll('.como-funciona')).toHaveLength(1);
+        const b = seccion.lastElementChild;
+        expect(b.textContent).toBe(texto);
+        expect(b.dataset.action).toBe('para-que-sirve');
+        expect(b.dataset.lugar).toBe(hash.slice(1));
+      }
+    } finally { location.hash = ''; document.body.innerHTML = ''; }
   });
 });
 
@@ -176,7 +182,7 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     location.hash = '#apartados';
   });
 
-  it('la primera vez: Tino detrás de la tarjeta (ADR 328), el título, la línea, la acción y "Ver para qué sirve"; queda anotada', () => {
+  it('la primera vez: Tino detrás de la tarjeta (ADR 328), el título, la línea y la acción; queda anotada', () => {
     const st = { config: {} };
     const v = _dom(htmlVacioCorto({ ...BASE, state: st })).firstElementChild;
     expect(v.dataset.visita).toBe('primera');
@@ -186,19 +192,17 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.querySelector('.vacio-corto__linea').textContent).toBe(BASE.linea);
     expect(v.querySelector('.vacio-corto__primaria').dataset.action).toBe('nuevo-apartado');
     expect(v.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera reserva');
-    expect(v.querySelector('.ver-para-que').dataset.lugar).toBe('apartados');
     expect(v.querySelector('.tino-detras').nextElementSibling.className).toBe('vacio-corto__tarjeta');
     // ORI.2: la pose del lugar, el dibujo de Esteban.
     expect(v.querySelector('.tino-sol').dataset.pose).toBe('frasco');
     expect(st.config.seccionesVistas).toEqual(['apartados']);
   });
 
-  it('al volver: el mismo título, sin la línea ni "Ver para qué sirve", Tino igual', () => {
+  it('al volver: el mismo título, sin la línea, Tino igual', () => {
     const v = _dom(htmlVacioCorto({ ...BASE, state: { config: { seccionesVistas: ['apartados'] } } })).firstElementChild;
     expect(v.dataset.visita).toBe('vuelta');
     expect(v.querySelector('.vacio-corto__titulo').textContent).toBe(BASE.titulo);
     expect(v.querySelector('.vacio-corto__linea')).toBeNull();
-    expect(v.querySelector('.ver-para-que')).toBeNull();
     expect(v.querySelector('.tino-detras').nextElementSibling.className).toBe('vacio-corto__tarjeta');
     const suelto = _dom(htmlVacioCorto({ ...BASE, suelto: true, state: { config: {} } })).firstElementChild;
     expect(suelto.querySelector('.tino-detras')).toBeNull();

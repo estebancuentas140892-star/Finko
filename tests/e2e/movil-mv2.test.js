@@ -343,42 +343,42 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('html')).not.toHaveAttribute('data-teclado', /.*/);
   });
 
-  test('Día a día no tiene chips de categoría: buscar es la lupa de la cabecera (GAS.18, ADR 205 D1)', async ({ page }) => {
+  test('Día a día no tiene chips de categoría: buscar está en Más (ADR 335)', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
     await expect(page.locator('#lista-gastos .dia-gasto').first()).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#panel-filtros-gastos .filtros-bar')).toHaveCount(0);
     await expect(page.locator('#panel-filtros-gastos button.chip')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    await page.locator('#tabs-gast .bloque-gastos__lupa').click();
-    // ADR 273 D4: la lupa abre "Buscar en Finko", la misma en toda la app.
+    await expect(page.locator('#sec-gast [data-action="buscar-abrir"]')).toHaveCount(0);
+    await page.goto('/#mas');
+    await page.locator('.mas-buscar').click();
     await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
     await expect(page.locator('#buscar-campo')).toBeFocused();
   });
 
-  test('la fila del título: teja, nombre y ojo; crear es el botón central (GAS.4a, ADR 157 D2)', async ({ page }) => {
+  test('arriba van las pestañas, sin nombre a la vista; crear es el botón central (ADR 335)', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: CUENTAS,
       personales: [{ id: 'p1', persona: 'Camila', monto: 300_000, pagado: 0, fecha: fechaDelMes(1), liquidado: false, fechaCreacion: '2026-07-01T00:00:00.000Z' }],
     }));
     // MCD.1a (ADR 210 D1) devuelve la frase y el "+" a Mis cuentas
-    // (mis-cuentas-papel.test.js). AHO.1a (ADR 212 D1): en Metas la fila del
-    // título es la cabecera del bloque Ahorro (la de Gastos desde AHO.2,
-    // ADR 213); el encabezado propio se oculta.
+    // (mis-cuentas-papel.test.js). En Metas lo primero es la placa de pestañas
+    // del bloque Ahorro (ADR 335); el encabezado propio se oculta.
     await page.goto('/#metas');
     const propio = page.locator('#sec-metas > .section__header');
-    const hd = page.locator('#sec-metas .bloque-ahorro__cab');
-    await expect(hd.locator('.bloque-ahorro__titulo')).toBeVisible({ timeout: 10_000 });
+    const placa = page.locator('#sec-metas .bloque-tabs');
+    await expect(placa).toBeVisible({ timeout: 10_000 });
     await expect(propio).toBeHidden();
     // El primario sigue en el DOM (lo leen el central y la barra de escritorio),
     // pero no se ve.
     const crear = propio.locator(':scope > .btn-primary');
     await expect(crear).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     await expect(crear).toBeHidden();
-    const caja = async (l) => l.boundingBox();
-    const [h, t, o] = await Promise.all([hd, hd.locator('.bloque-ahorro__titulo'), hd.locator('.bloque-ahorro__ojo')].map(caja));
-    // Una sola fila: el ojo a la altura del nombre y el encabezado no pasa de 60px.
-    expect(Math.abs((o.y + o.height / 2) - (t.y + t.height / 2))).toBeLessThan(6);
+    // Pegada al borde de arriba y de lado a lado.
+    const h = await placa.boundingBox();
+    expect(h.y).toBeCloseTo(0, 0);
+    expect(h.x).toBeCloseTo(0, 0);
     expect(h.height).toBeLessThanOrEqual(60);
 
     // A 320 el título no se parte en dos líneas.
@@ -477,25 +477,22 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     }).toBeLessThanOrEqual(844 - 34);
   });
 
-  test('el ojo va en el encabezado de toda pantalla con montos (ADR 106 D3)', async ({ page }) => {
+  test('el ojo va junto a la cifra de arriba, o junto al nombre donde no hay cifra (ADR 335)', async ({ page }) => {
     await seedConTipos(page);
     await page.goto('/#movimientos');
+    const OJO = { fondo: '.ojo-cifra', metas: '.ojo-cifra', apartados: '.ojo-cifra', inversion: '.ojo-cifra', tesoreria: '.hero-tesoreria__ojo' };
     for (const sec of ['movimientos', 'fondo', 'metas', 'apartados', 'inversion', 'tesoreria', 'personales', 'agenda', 'analisis']) {
       await page.goto(`/#${sec}`);
       await expect(page.locator(`#sec-${sec}.active`)).toBeVisible({ timeout: 10_000 });
-      // ADR 273 D3: también en Me deben y en el Calendario, tengan o no datos.
-      // AHO.1a (ADR 212 D1): en Ahorro el ojo va en la cabecera del bloque.
-      if (['fondo', 'metas', 'apartados', 'inversion'].includes(sec)) {
-        await expect(page.locator(`#sec-${sec} .bloque-ahorro__ojo`), sec).toBeVisible({ timeout: 10_000 });
-        continue;
-      }
-      await expect(page.locator(`#sec-${sec} > .section__header .section__ojo`), sec).toBeVisible({ timeout: 10_000 });
+      const cual = page.locator(`#sec-${sec} ${OJO[sec] ?? '> .section__header .section__ojo'}`);
+      // Vacías no tienen cifra que tapar. El Calendario, sin nada con fecha, tampoco:
+      // su ojo sigue junto al nombre.
+      if (['metas', 'apartados', 'inversion'].includes(sec)) { await expect(cual, sec).toHaveCount(0); continue; }
+      await expect(cual, sec).toBeVisible({ timeout: 10_000 });
+      await expect(page.locator(`#sec-${sec} :is(.ojo-cifra, .section__ojo, [class*="__ojo"]):visible`), sec).toHaveCount(1);
     }
     // Ajustes no tiene montos: no lleva ojo.
     await expect(page.locator('#sec-config .section__ojo')).toHaveCount(0);
-    // El del hero de Mis cuentas se calla en el teléfono.
-    await page.goto('/#tesoreria');
-    await expect(page.locator('.hero-tesoreria__ojo')).toBeHidden();
 
     // En Movimientos, que antes no tenía ojo, la fila se enmascara.
     await page.goto('/#movimientos');
@@ -506,13 +503,32 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-movimientos .section__ojo')).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('en Metas, Reservas y el Fondo el ojo tapa todos los montos y el foco se queda en él (ADR 335)', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: CUENTAS,
+      metas: [{ id: 'm1', nombre: 'Viaje', montoObjetivo: 3_000_000, montoActual: 900_000, completada: false, fechaCreacion: '2026-01-01' }],
+      apartados: [{ id: 'r1', nombre: 'SOAT', montoObjetivo: 600_000, montoActual: 200_000, frecuencia: 'Anual', proximaFecha: '2027-05-01', activo: true, completado: false, fechaCreacion: '2026-01-01' }],
+      ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 100_000 }, aportes: [] },
+    }));
+    for (const [sec, monto] of [['metas', '$900.000'], ['apartados', '$200.000'], ['fondo', '$100.000']]) {
+      await page.goto(`/#${sec}`);
+      const seccion = page.locator(`#sec-${sec}.active`);
+      await expect(seccion).toContainText(monto, { timeout: 10_000 });
+      const ojo = seccion.locator('.ojo-cifra');
+      await ojo.click();
+      await expect(seccion, sec).not.toContainText(/\$[\d.]{4,}/);
+      await expect(ojo).toHaveAttribute('aria-pressed', 'true');
+      await expect(ojo).toBeFocused();
+    }
+  });
+
   test('un vacío, un mensaje: un título y queda un solo botón (ADR 107 D5; ORI.1c, ADR 215 D1)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#personales');
     const sec = page.locator('#sec-personales');
     // MCD.1f (ADR 210 D9): "Nadie te debe dinero" con un solo "Registrar un
     // préstamo" y el puente a Deudas. ORI.1c: la pregunta del banner sale en
-    // el teléfono; su texto queda en la hoja "¿Para qué sirve?".
+    // el teléfono; su texto queda en la hoja "¿Cómo funciona?".
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.banner-proposito')).toBeHidden();
     await expect(sec.locator('.empty-state__title')).toBeHidden();
@@ -785,10 +801,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const barra = page.locator('#sec-gast .bloque-tabs');
     await expect(barra).toBeVisible({ timeout: 10_000 });
     const alCargar = await barra.boundingBox();
-    // Al cargar va bajo la fila del nombre (GAS.13d, ADR 188 D4: vuelve la
-    // cabecera con la lupa).
-    expect(alCargar.y).toBeGreaterThan(40);
-    expect(alCargar.y).toBeLessThan(100);
+    // Al cargar ya es lo primero (ADR 335).
+    expect(alCargar.y).toBeCloseTo(0, 0);
 
     // Se desplaza dentro del sondeo: volver.js deja arriba la sección recién
     // abierta y puede pisar un desplazamiento hecho antes de asentarse.
@@ -1373,9 +1387,9 @@ test.describe('CYA.1 - Calendario en el teléfono (ADR 211)', () => {
     await expect(page.locator('#sec-agenda .section__linea')).toHaveText('Tus pagos e ingresos con fecha');
     await expect(page.locator('.cal-banda .hero-agenda__label')).toHaveText(/^Te (queda|falta) en [a-z]+$/);
     await expect(page.locator('.cal-banda .cal-banda__pill')).toHaveCount(2);
-    // ADR 273 D3: el ojo va en el encabezado, como en todas; el de la banda se calla.
-    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeHidden();
-    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeVisible();
+    // ADR 335: el ojo va junto a la cifra, y el del encabezado se calla.
+    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeVisible();
+    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
     await expect(page.locator('.cal-mes__s')).toContainText('8 pagos');
     await expect(page.locator('.cal-ley')).toContainText('Sale un pago');
     expect(await page.locator('#panel-agenda .cal-agenda .cal-ev').count()).toBeGreaterThan(0);

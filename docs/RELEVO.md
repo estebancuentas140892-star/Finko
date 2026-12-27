@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### Por probar (cuenta de Linay)
-- La factura (ADR 326), Registrar y la primera vez (324), arriba como Inicio (321), y la barra y Día a día (327).
+- La factura (ADR 326), Registrar y la primera vez (324), y Día a día (327).
 
 ### Tino en cada espacio (cuenta de Linay)
 - 17 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

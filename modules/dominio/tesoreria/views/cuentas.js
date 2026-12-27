@@ -124,9 +124,8 @@ export function renderHeroTesoreria() {
   el.innerHTML = `
     <div class="hero-tesoreria portada">
       <svg class="decor decor--bottom-right" aria-hidden="true"><use href="#d-onda"/></svg>
-      ${ojoHtml}
       <p class="hero-tesoreria__label">${label}</p>
-      <p class="hero-tesoreria__valor" data-cabe="tarjeta">${totalTxt}</p>
+      <div class="cifra-y-ojo"><p class="hero-tesoreria__valor" data-cabe="tarjeta">${totalTxt}</p>${ojoHtml}</div>
       ${compoHtml}
       ${resumenHtml}
       ${cuantasHtml}

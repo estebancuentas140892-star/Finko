@@ -25,7 +25,7 @@ import {
   ordenarMetasPorPlazo, resumenMetas,
 } from './logic.js';
 import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta } from './detalle.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 
 // ── LISTA DE METAS ───────────────────────────────────────────────
@@ -197,7 +197,7 @@ function _renderFranjaMetas(oculto, telefono = false) {
   return `
     <div class="hero-metas">
       <p class="hero-metas__label">Reunido ${alcance}</p>
-      <p class="hero-metas__valor" data-cabe="tarjeta">${m(reunido)}</p>
+      <div class="cifra-y-ojo"><p class="hero-metas__valor" data-cabe="tarjeta">${m(reunido)}</p>${telefono ? htmlOjoTarjeta(oculto, 'ojo-cifra') : ''}</div>
       <div class="hero-metas__barra" role="img" aria-label="${porcentaje}% de lo que suman tus objetivos">
         <div class="hero-metas__barra-fill" style="width:${porcentaje}%"></div>
       </div>

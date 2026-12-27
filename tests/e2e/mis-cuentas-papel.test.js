@@ -68,7 +68,7 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#lista-ingresos .ingreso-fijo__corto')).toHaveText('Llega el 28 · a Bancolombia');
   });
 
-  test('el ojo del encabezado tapa los saldos de Mis cuentas al tocarlo (ADR 166)', async ({ page }) => {
+  test('el ojo junto a la cifra tapa los saldos de Mis cuentas al tocarlo (ADR 166)', async ({ page }) => {
     // Bug: el ojo del teléfono se encendía y la sección no se repintaba, así
     // que el total, las cuentas y el ingreso seguían a la vista.
     await sembrar(page, ESTADO());
@@ -76,7 +76,7 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
 
-    const ojo = page.locator('#sec-tesoreria > .section__header [data-action="bloque-saldo-visibilidad"]');
+    const ojo = page.locator('#sec-tesoreria .hero-tesoreria__ojo');
     await ojo.tap();
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$••••••');
@@ -122,7 +122,7 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('.cuentas-vacio .vacio-corto__titulo')).toHaveText('Empieza por dónde tienes tu dinero');
     await expect(page.locator('#lista-tesoreria > .empty-state')).toBeHidden();
     await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
-    // ADR 273 D3: el ojo va siempre en el encabezado, también sin cuentas.
+    // Sin cifra al lado, el ojo sigue junto al nombre (ADR 335 D3).
     await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeVisible();
     await expect(page.locator('.tesoreria-sec--cuentas')).toBeHidden();
 

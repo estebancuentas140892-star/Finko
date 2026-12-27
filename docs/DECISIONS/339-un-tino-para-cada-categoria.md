@@ -1,6 +1,6 @@
 # ADR 339 - Un Tino para cada categoría
 
-**Estado:** Aceptada (2026-12-27, SW v1120). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1121). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (los dibujos y la regla). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **amplía** el [332](332-tino-asomado-en-las-hojas.md) y el [336](336-tino-en-buscar-y-en-el-lector.md).

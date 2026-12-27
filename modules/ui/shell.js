@@ -307,7 +307,7 @@ export function ajustarRieles(raiz = document) {
       else if (a.right > r.right) riel.scrollLeft += a.right - r.right + 32;
     }
     _marcarRiel(riel);
-    // En dos renglones cambian las puntas (`piezas-metal.css`, ADR 327).
+    // En dos renglones, cada una ocupa la mitad (`piezas-metal.css`, ADR 335).
     const [a, ...demas] = [...riel.querySelectorAll('.bloque-tabs__tab:not([hidden])')].map(t => t.offsetTop);
     riel.dataset.filas = demas.some(t => t > a + 4) ? '2' : '1';
   });

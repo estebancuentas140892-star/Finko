@@ -110,12 +110,12 @@ describe('el punto de Reservas (ADR 104 D3)', () => {
 });
 
 describe('htmlBloqueAhorro() (ADR 213)', () => {
-  it('es la cabecera de Gastos: el nombre con su ojo arriba y las pestañas debajo', () => {
+  it('es la cabecera de Gastos: el nombre, solo para el lector de pantalla, y las pestañas (ADR 335)', () => {
     document.body.innerHTML = htmlBloqueAhorro();
     const bloque = document.querySelector('.bloque-ahorro');
-    expect([...bloque.children].map(el => el.className)).toEqual(['bloque-ahorro__cab', 'bloque-tabs bloque-tabs--ahorro']);
-    expect(bloque.querySelector('.bloque-ahorro__titulo').textContent).toBe('Ahorro');
-    expect(bloque.querySelector('.bloque-ahorro__ojo').dataset.action).toBe('bloque-saldo-visibilidad');
+    expect([...bloque.children].map(el => el.className)).toEqual(['sr-only', 'bloque-tabs bloque-tabs--ahorro']);
+    expect(bloque.firstElementChild.textContent).toBe('Ahorro');
+    expect(bloque.querySelector('button')).toBeNull();
   });
 
   it('sin línea de para qué ni la lente Todo', () => {

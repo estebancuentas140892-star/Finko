@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Tino en Buscar y en el lector. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: arriba sin nombre y en placa. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1118) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1120) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Un Tino para cada categoría - 2026-12-27**
-Cinco categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1120.
+Cinco categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1121.
+
+**Arriba, sin nombre y en placa - 2026-12-27**
+Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1120.
 
 **Tino en Buscar, el lector, al hablar y Límites - 2026-12-27**
 Seis dibujos ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1119.
@@ -40,9 +43,6 @@ Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en
 
 **Los grupos de Inicio en metal - 2026-12-27**
 Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). En Deudas ya no se agrega la tarjeta ([ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)). SW v1116.
-
-**La parte de arriba en metal - 2026-12-27**
-La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
 
 ---
 

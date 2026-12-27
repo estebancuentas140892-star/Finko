@@ -13,7 +13,7 @@ import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, filasDeAporte } from '../../infra/crud.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
-import { renderSmart, updSaldo, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
+import { renderSmart, registrarRender, updSaldo, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { confirmar } from '../../ui/confirm.js';
@@ -766,6 +766,10 @@ export function initMetas() {
     renderBannerProposito('metas', S.metas.length > 0);
     renderSmart(renderListaMetas, 'metas');
   });
+
+  // El ojo repinta con renderAll(): sin esto se cerraba y los montos seguían
+  // a la vista (ADR 335).
+  registrarRender(() => renderSmart(renderListaMetas, 'metas'));
 
   renderBannerProposito('metas', S.metas.length > 0);
   renderSmart(renderListaMetas, 'metas');
