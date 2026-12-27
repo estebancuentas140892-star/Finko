@@ -132,10 +132,8 @@ export function htmlLoBueno({ cuidado, pagos, guardado, diasAnotados }) {
   if (diasAnotados) filas.push(_fila('edit', `Anotaste gastos en ${diasAnotados} días`, 'Por eso este resumen es tan claro'));
   if (!filas.length) return '';
   return `
-        <div class="regreso__cabeza">
-          ${htmlTinoSol('celebra', { tamano: 84, clase: 'regreso__tino' })}
-          <h3 class="semana__titulo" id="semana-paso-t" tabindex="-1">Esto lo hiciste muy bien</h3>
-        </div>
+        <h3 class="semana__titulo semana__titulo--solo" id="semana-paso-t" tabindex="-1">Esto lo hiciste muy bien</h3>
+        ${htmlTinoSol('festeja', { clase: 'tino-detras' })}
         <ul class="regreso__caja semana__lista" role="list">${filas.join('')}
         </ul>`;
 }

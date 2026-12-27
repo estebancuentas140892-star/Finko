@@ -168,6 +168,14 @@
 
   /* La barra de abajo, dentro del detalle de una deuda o de un pago fijo. */
   .ini-hoja:has(> .sidebar--hoja) { display: flex; flex-direction: column; max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px)); overflow: visible; }
+  /* Con Tino asomado por encima (ADR 332), la hoja le deja su espacio. En un
+     teléfono bajito, con la barra adentro, manda lo que se lee. */
+  @media (min-height: 601px) {
+    .ini-hoja:has(> .sidebar--hoja):has(> .tino-asomado) { max-height: calc(100dvh - 11.5rem); }
+  }
+  @media (max-height: 600px) {
+    .ini-hoja > .tino-asomado { display: none; }
+  }
   .ini-hoja:has(> .sidebar--hoja) > .ini-hoja__interior { flex: 0 1 auto; min-height: 0; max-height: none; padding-bottom: 14px; border-radius: inherit; }
   .modal > .sidebar.sidebar--hoja { position: relative; z-index: 1; flex: none; width: 100%; }
   html[data-teclado] .sidebar--hoja { display: none; }

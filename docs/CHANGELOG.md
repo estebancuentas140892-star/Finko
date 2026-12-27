@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(identidad): TIN.4, Tino asomado, celebra y con catalejo · 2026-12-27
+
+SW v1117. [ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md), ficha [identidad](contexto/identidad.md).
+
+- Cinco dibujos nuevos: `asomado`, `festeja`, `catalejo`, `grafica` y `piensa`. Metas y Análisis ya no usan una pose prestada.
+- En "¿Para qué sirve?", las ayudas y Novedades, Tino se asoma por encima de la hoja.
+- "Ya estás al día" y "Esto lo hiciste muy bien" llevan a Tino detrás del cuadro.
+- En el teléfono, el plan de deudas lleva a Tino pensando por encima de la hoja.
+
 ### fix(deudas): DEU.5, la tarjeta no se agrega en Deudas · 2026-12-27
 
 SW v1116. [ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md), ficha [deudas-telefono](contexto/deudas-telefono.md).

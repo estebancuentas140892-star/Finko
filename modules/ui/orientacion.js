@@ -295,7 +295,6 @@ export function htmlHojaParaQue(lugar) {
     </div>` : '';
   return `
     <div class="para-que__cab">
-      ${htmlTinoSol('explica', { tamano: 48, clase: 'para-que__tino' })}
       <h2 class="para-que__titulo" id="para-que-titulo">${esc(tituloParaQue(lugar))}</h2>
     </div>
     <p class="para-que__texto">${esc(h.texto)}</p>${bueno}${grupo}
@@ -428,6 +427,10 @@ function _abrir(el) {
   if (!lugar || !hoja || !cuerpo) return;
   cuerpo.innerHTML = htmlHojaParaQue(lugar);
   hoja.dataset.lugar = lugar;
+  // Tino se asoma por encima de la hoja: va fuera del cuerpo, que se desplaza.
+  if (!hoja.querySelector('.tino-asomado')) {
+    cuerpo.insertAdjacentHTML('beforebegin', htmlTinoSol('asomado', { clase: 'tino-asomado' }));
+  }
   abrirModal(hoja);
 }
 

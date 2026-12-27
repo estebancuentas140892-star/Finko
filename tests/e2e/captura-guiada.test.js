@@ -664,7 +664,7 @@ test.describe('GUI.7 (ADR 219 D9): "¿Qué significa?" con Tino', () => {
     await que.click();
     const mini = form.locator('#comp-tasa-ayuda');
     await expect(mini).toBeVisible();
-    await expect(mini.locator('.tino-sol[data-pose="explica"]')).toBeVisible();
+    await expect(mini.locator('.tino-sol[data-pose="asomado"]')).toBeVisible();
     await foto(page, 'gui7-1-tasa');
     await page.waitForTimeout(250);
     expect(await violaciones(page)).toEqual([]);
