@@ -135,8 +135,9 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
       expect(contraste(rgb(t['barra-aqui']), sobre(f2, 0.3, f1))).toBeGreaterThanOrEqual(3);
     }
   });
-  it.each(['barra-moneda-1', 'barra-moneda-2', 'barra-moneda-3'])('el + se distingue sobre --fk-%s', (oro) => {
-    expect(contraste(rgb(t['barra-mas']), rgb(t[oro]))).toBeGreaterThanOrEqual(3);
+  // ADR 352: Registrar es una tecla de metal.
+  it('el + se distingue en su tecla', () => {
+    for (const oro of puntas(t['barra-tecla'])) expect(contraste(rgb(t['metal-oro-tinta']), oro)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each([

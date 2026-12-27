@@ -438,6 +438,9 @@
   --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
   --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
+  /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
+  --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
+  --fk-metal-abierta-borde: inset 0 3px 7px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 -2.5px 0 var(--fk-barra-aqui), 0 0 9px rgba(246, 198, 63, 0.3);
   /* Las ventanas (ADR 344). */
   --fk-ventana-filo: #e9bd48;
   --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
@@ -521,8 +524,14 @@
   --fk-barra-viva-oro-3: #e9ac25;
   --fk-barra-viva-oro-4: #ffdb70;
   --fk-barra-viva-oro-5: #d99b22;
-  --fk-barra-canto-plata: #55635f;   /* el grueso de cada figura, por debajo */
-  --fk-barra-canto-oro: #8a5a0a;
+  --fk-barra-canto-plata: #46544f;   /* el grueso de cada figura, en dos pasos (ADR 352) */
+  --fk-barra-canto-plata-2: #1f2b27;
+  --fk-barra-canto-oro: #8f5f0c;
+  --fk-barra-canto-oro-2: #5f3e06;
+  /* Registrar, una tecla que sale de la barra; apretada, baja (ADR 352). */
+  --fk-barra-tecla: radial-gradient(60% 60% at 85% 0, #fffbe6, transparent), linear-gradient(165deg, #ffe28c, #f2bc38 50%, #cf921a);
+  --fk-barra-tecla-borde: inset 0 1.5px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.45), 0 4px 0 var(--fk-barra-canto-oro), 0 5px 0 var(--fk-barra-canto-oro-2), 0 10px 14px rgba(0, 0, 0, 0.5);
+  --fk-barra-tecla-apretada: inset 0 1.5px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.45), 0 1px 0 var(--fk-barra-canto-oro-2), 0 3px 5px rgba(0, 0, 0, 0.5);
   --fk-barra-caida: rgba(0, 0, 0, 0.5);          /* y la sombra que deja */
   --fk-barra-resplandor: rgba(246, 198, 63, 0.5);
   --fk-portada-mas-1: #26382f;

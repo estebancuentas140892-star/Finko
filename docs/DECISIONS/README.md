@@ -341,6 +341,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 343 | [A Tino se le ven la cara y las manos](343-a-tino-se-le-ven-la-cara-y-las-manos.md) | Vigente (cambia la medida de Tino del 324) |
 | 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
+| 352 | [La barra de abajo tiene relieve, y los botones de arriba miden lo mismo](352-la-barra-con-relieve-y-la-placa-pareja.md) | Vigente (ajusta el 330 y el 335) |
 | 350 | [Las piezas de una ventana llevan color sin línea, y sus botones se ven para apretar](350-piezas-de-color-y-botones-que-se-aprietan.md) | Vigente (ajusta el 344 y el 349) |
 | 349 | [El aviso de un pago en piezas que encajan, y logos con cuerpo en claro](349-el-aviso-de-un-pago-y-los-logos-en-claro.md) | Vigente (ajusta el 301 y el 311) |
 | 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |
