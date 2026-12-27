@@ -51,6 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
+### La barra de metal y los cuadros sobre el borde (cuenta de Linay)
+- **Rama:** `claude/barra-y-cuadros-179835789316702`. Gastos y Ahorro (barra), Día a día (cuadros). ADR 327.
+
 ### Por probar (cuenta de Linay)
 - [La factura](DECISIONS/326-la-factura-se-va-llenando.md), [Registrar y la primera vez](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md), [arriba como Inicio](DECISIONS/321-la-parte-de-arriba-como-inicio.md) y [Día a día en dos](DECISIONS/317-dia-a-dia-en-dos-cuadros.md). [Revisión](relevo/revision-igual-a-la-app.md).
 
