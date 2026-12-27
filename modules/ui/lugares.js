@@ -170,11 +170,8 @@ export function htmlOtrosLugares(usados = []) {
         <h2 id="otros-titulo" tabindex="-1">¿En qué otro lugar?</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
-      ${bancos.length ? `<div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}</div>` : ''}
-      <button type="button" class="pu-escribir" data-action="lugar-abrir" data-lugar="otro">
-        <span class="pu-escribir__icono" aria-hidden="true">${icon('edit')}</span>
-        <span><b>Otro: escribe el nombre</b><span>Cooperativa, alcancía</span></span>
-      </button>
+      <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
+        <button type="button" class="pu-lugar pu-lugar--otro" data-action="lugar-abrir" data-lugar="otro"><span class="pu-lugar__logo" aria-hidden="true">${icon('edit')}</span><span>Escribir otro</span></button></div>
     </section>`;
 }
 

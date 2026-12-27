@@ -112,7 +112,7 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#sec-dash')).toContainText('$90.000');
   });
 
-  test('los cuadros de los bancos miden igual y llevan todo al centro, aunque el nombre pida dos renglones', async ({ page }) => {
+  test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {
     await pasarNombre(page);
     const revisar = async (raiz) => {
       const cuadros = await page.locator(`${raiz} .pu-lugar`).evaluateAll(els => els.map((el) => {
@@ -122,10 +122,14 @@ test.describe('primer uso (ADR 271)', () => {
       }));
       expect(new Set(cuadros.map(c => `${c.ancho} x ${c.alto}`)).size, JSON.stringify(cuadros)).toBe(1);
       for (const c of cuadros) expect(Math.abs(c.arriba - c.abajo), JSON.stringify(c)).toBeLessThanOrEqual(1);
+      return cuadros;
     };
     await revisar('#onboarding .pu');
     await page.locator('#onboarding [data-action="lugar-otros"]').click();
-    await revisar('.pu-otros');
+    const otros = await revisar('.pu-otros');
+    expect(otros).toHaveLength(9);
+    expect(Math.abs(otros[0].ancho - otros[0].alto)).toBeLessThanOrEqual(1);
+    expect(await page.locator('.pu-otros .pu-lugares').evaluate(g => getComputedStyle(g).gridTemplateColumns.split(' ').length)).toBe(3);
   });
 });
 

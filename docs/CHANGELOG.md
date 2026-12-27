@@ -20,9 +20,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(primer-uso): los cuadros de los bancos, parejos · 2026-12-27
 
-SW v1104. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D8, ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+SW v1106. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D8, ficha [aspecto-telefono](contexto/aspecto-telefono.md).
 
 - Todos miden igual, también junto a un nombre de dos renglones: Nu ya no se ve aplastado. El logo y el nombre van juntos en el centro del cuadro.
+- En "Otro lugar" y en Inicio recién llegado van de a tres y no se estiran. "Escribir otro" es el noveno cuadro, y caben todos sin bajar.
 
 ### feat(registrar): MANO.6, Registrar y la primera vez con el estilo de Inicio · 2026-12-27
 
