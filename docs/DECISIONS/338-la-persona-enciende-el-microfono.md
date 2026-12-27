@@ -1,6 +1,6 @@
 # ADR 338 - La persona enciende y apaga el micrófono
 
-**Estado:** Aceptada (2026-12-27, SW v1124; D7 y D8, v1131). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1124; D7 a D9, v1131). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (la pidió). Claude Opus 5.6 (propuesta e implementación).
 **Relación:** **cambia** cómo empieza y termina la voz del [275](275-una-sola-pantalla-para-anotar.md) D8 y del [242](242-cuentale-a-finko.md). **Conserva** el dibujo del [336](336-tino-en-buscar-y-en-el-lector.md) D6.
@@ -21,6 +21,7 @@
 - **D6. En el computador** el botón ya empezaba y terminaba: solo gana D3 a D5.
 - **D7. Esa ventana es solo para hablar** (pedido del usuario al verla): Tino, los ejemplos o lo que se oye, y el botón. Salen "¿Cuánto fue?" y "Mejor lo escribo": escribir tiene su lugar. La flecha vuelve a las otras formas.
 - **D8. Lo que oyó se puede corregir.** La factura abre con "Finko oyó" y la frase: al tocarla se corrige, y la factura se llena otra vez. Igual si no entendió. En las secciones ya se corregía en la caja.
+- **D9. La factura de lo que se dijo cabe sin deslizar, bien repartida y sin apretarla** (regla del usuario). Finko ya puso qué es, así que los cinco botones salen de la pantalla: se cambia tocando "Gasto" en la factura, y ahí mismo está "Anotar otra cosa". En un teléfono bajito se va el código de barras. A 320 por 568 la fecha todavía pide deslizar.
 
 ## Alternativas descartadas
 

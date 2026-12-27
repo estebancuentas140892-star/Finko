@@ -157,6 +157,9 @@ export const htmlOpciones = (tipo, retiro = false) => `
     <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
   </div>`;
 
+/** En la factura de lo que se dijo: qué es, que se toca para cambiarlo. @param {string} tipo */
+export const htmlCambiarQueEs = tipo => `<button type="button" class="ano-tarjeta__cambiar" data-action="mano-hoja" data-hoja="queEs" aria-haspopup="dialog" aria-label="${tipo}. Cambiar qué es">${tipo}${icon('chevron-down')}</button>`;
+
 export { htmlFormas };
 
 /** Prestar o que presten: las dos son un préstamo, al revés. */

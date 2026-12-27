@@ -529,7 +529,9 @@ function _cuerpoDelApunte(d) {
   if (_p.fallo) partes.push(vista.htmlAviso({ titulo: _p.fallo[0], texto: _p.fallo[1], botones: [] }));
   if (borrador) partes.push(vista.htmlBorrador(borrador, datos.resumen(borrador).replace(/^[^:]+: /, ''), { seguir: 'apunte-seguir', quitar: 'apunte-descartar' }));
   if (!_escribe()) partes.push(apunte.htmlAMano());
-  if (_p.lugar !== 'gast') partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
+  // Al hablar, Finko ya puso qué es: se cambia en la factura y el espacio queda para los datos (ADR 338 D9).
+  const yaSabeQueEs = Boolean(_p.dicho) && !_p.fallo && _p.lugar !== 'gast';
+  if (_p.lugar !== 'gast' && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
   const retiro = _esRetiro(_m);
@@ -537,6 +539,7 @@ function _cuerpoDelApunte(d) {
   const lapiz = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
   partes.push(`<section class="fac fac--mano" aria-label="Tu factura">${htmlPapel({
     tipo: apunte.nombreDeLaFactura(_m.tipo, retiro),
+    cambiar: yaSabeQueEs ? apunte.htmlCambiarQueEs(apunte.nombreDeLaFactura(_m.tipo, retiro)) : '',
     cuerpo: `
     ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${lapiz}` }) : ''}
     <div class="apu-valor${conNombre ? '' : ' apu-valor--solo'}">${vista.htmlValor(_m, error('monto'), dicho)}${lapiz}</div>
@@ -545,7 +548,7 @@ function _cuerpoDelApunte(d) {
   })}</section>`);
   if (!_escribe()) partes.push(_porLlenar(d));
   if ((_m.tipo !== 'transferir' || _esRetiro(_m)) && error('cuenta')) partes.push(vista.htmlError('dato', error('cuenta')));
-  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), apunte.htmlOtraCosa());
+  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), yaSabeQueEs ? '' : apunte.htmlOtraCosa());
   return partes.join('');
 }
 
@@ -600,7 +603,7 @@ function _otraOpcion(tipo, retiro = false) {
     Object.assign(_p, { error: null, fallo: null, teclas: _escribe() && !(_m.monto > 0) });
   }
   const lado = ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"], ` : '';
-  _pintar({ foco: `${lado}.apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
+  _pintar({ foco: `${lado}#mano-cuerpo .fac__cab > button, .apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
 }
 
 function _ponerOtraCuenta(nombre) { _poner('destinoId', datos.cuentaNueva(nombre)); }
@@ -918,6 +921,7 @@ const HOJAS = {
     cuerpo: hojas.htmlHojaBancos({ accion: 'apunte-otra-cuenta', campo: 'banco', elegido: datos.destinoDe(_m, S)?.banco, otro: true }),
   }),
   dicho: () => ({ titulo: '¿Qué dijiste?', cuerpo: vista.htmlHojaDicho(_p.dicho), pie: _LISTO }),
+  queEs: () => ({ titulo: '¿Qué es?', cuerpo: apunte.htmlOpciones(_m.tipo, _esRetiro(_m)) + apunte.htmlOtraCosa() }),
   nombreDeOtra: () => _casilla('¿Cómo se llama esa cuenta?', 'texto', 'Su nombre', ''),
   paraQuien: () => ({ titulo: '¿Fue para alguien más?', cuerpo: apunte.htmlParaQuien() }),
   aviso: () => ({
@@ -1070,7 +1074,7 @@ export function registrarMano() {
   if (_listo) return;
   _listo = true;
   const acciones = {
-    'mano-cambiar': () => { Object.assign(_p, { desde: _p.pantalla, pantalla: 'todas', cambiar: true, error: null }); _pintar({ arriba: true, foco: '#mano-titulo' }); },
+    'mano-cambiar': () => { _cerrarHoja(); Object.assign(_p, { desde: _p.pantalla, pantalla: 'todas', cambiar: true, error: null }); _pintar({ arriba: true, foco: '#mano-titulo' }); },
     'mano-atras': () => {
       if (_p.oyendo) { _escucha?.soltar(); _escucha = null; _p.oyendo = false; _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
       Object.assign(_p, { pantalla: _p.desde, cambiar: false });

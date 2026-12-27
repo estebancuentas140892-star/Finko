@@ -254,7 +254,7 @@ test.describe('hablar', () => {
     await page.getByRole('button', { name: 'Volver' }).click();
     await expect(page.locator('[data-action="apunte-hablar"]')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
-    await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Préstamo');
+    await expect(page.locator('.fac__cab [data-hoja="queEs"]')).toHaveText('Préstamo');
     await expect(page.locator('#mano-monto')).toHaveValue('50.000');
     await expect(page.locator('#mano-nombre')).toHaveValue('Andrés');
   });
@@ -294,6 +294,32 @@ test.describe('hablar', () => {
       await expect(page.locator('.apu-dicho')).toContainText('almuerzo 18 mil con Bancolombia');
       await boton(page).click();
       await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
+    });
+  }
+
+  test('qué es se cambia en la factura, y ahí mismo se llega a lo demás (ADR 338 D9)', async ({ page }) => {
+    await abrir(page);
+    await decir(page, 'almuerzo 18 mil con Nequi');
+    const queEs = page.locator('.fac__cab [data-hoja="queEs"]');
+    await expect(page.locator('#mano-cuerpo .apu-opcion')).toHaveCount(0);
+    await queEs.click();
+    await page.click('#mano-mini [data-action="apunte-opcion"][data-tipo="ingreso"]');
+    await expect(queEs).toHaveText('Ingreso');
+    await expect(queEs).toBeFocused();
+    await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+    await queEs.click();
+    await page.click('#mano-mini [data-action="mano-cambiar"]');
+    await expect(page.locator('#mano-mini')).toBeHidden();
+    await expect(page.locator('#mano-titulo')).toHaveText('¿Qué es?');
+  });
+
+  for (const [ancho, alto] of [[360, 640], [393, 787]]) {
+    test(`a ${ancho} por ${alto}, todo lo que oyó se ve sin deslizar (ADR 338 D9)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await abrir(page);
+      await decir(page, 'almuerzo 18 mil con Nequi');
+      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      expect(await page.locator('#mano-form').evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
     });
   }
 

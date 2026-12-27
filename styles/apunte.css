@@ -47,6 +47,8 @@
   .apu-dicho__que { grid-column: 1 / -1; font-size: 1.125rem; line-height: 1.4; font-weight: var(--fk-font-semibold); overflow-wrap: break-word; }
   .con-mini .apu-dicho__campo { height: auto; padding-block: 14px; resize: none; line-height: 1.4; }
   html[data-teclado] .apu-dicho { display: none; }
+  /* En un teléfono bajito se va el adorno, para que los datos quepan sin deslizar (ADR 338 D9). */
+  @media (max-height: 720px) { .mano:has(.apu-dicho) .fac__barras { display: none; } }
 
   /* ── EN MEDIO: QUÉ SE ANOTA Y SU FACTURA (factura-viva.css) ──── */
   .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
