@@ -20,6 +20,7 @@ const HOY = new Date('2026-12-22T10:00:00');
 const CREADO = '2026-12-01T15:00:00.000Z';
 
 const estado = (fechaGasto = '2026-12-10') => estadoBase({
+  config: { regresoVisto: null },
   perfil: { nombre: 'Laura', smmlv: 1750905 },
   cuentas: [
     { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 842_000, activa: true, fechaCreacion: CREADO },
