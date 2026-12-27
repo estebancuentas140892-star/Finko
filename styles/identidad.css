@@ -711,6 +711,24 @@ body:not(.light-theme) .cov__fill {
   .tino-asomado { display: none; }
 }
 
+/* El lector (ADR 336): Tino detrás del cuadro con lo que se puede hacer,
+   también en el computador. El alto cede para que los botones se vean. */
+.escaner--con-cuadro { gap: 0; }
+.escaner--con-cuadro .escaner__tino .tino-sol { width: clamp(104px, calc(70svh - 20rem), 208px); margin-bottom: -4px; }
+.escaner__cuadro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-4);
+  width: 100%;
+  padding: var(--fk-space-4);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+}
+
 /* La bienvenida de Inicio (guía del usuario nuevo, ADR 126 D5): Tino
    saluda junto al título. */
 .hero-guia__bienvenida {

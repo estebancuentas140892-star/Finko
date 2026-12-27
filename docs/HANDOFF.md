@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1118) |
+| Tests unitarios + integración | 9142/9142 (2026-12-27, SW v1119) |
 | Tests E2E | 1.359/1.359 y uno que no aplica después del 24 (SW v1114). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Arriba, sin nombre y en placa - 2026-12-27**
-Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1118.
+Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1119.
+
+**Tino en Buscar y en el lector - 2026-12-27**
+Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
 
 **Cinco dibujos nuevos de Tino - 2026-12-27**
 Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1117.
@@ -40,9 +43,6 @@ Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECIS
 
 **La parte de arriba en metal - 2026-12-27**
 La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
-
-**Tino detrás del cuadro - 2026-12-27**
-Grande en los vacíos del teléfono ([ADR 328](DECISIONS/328-tino-detras-del-cuadro.md)). SW v1114.
 
 ---
 

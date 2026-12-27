@@ -139,6 +139,11 @@ export const TINO_ORIGINAL = Object.freeze({
   catalejo:         { ancho: 934, alto: 765 },
   grafica:          { ancho: 1019, alto: 1025 },
   piensa:           { ancho: 1080, alto: 761 },
+  // TIN.5 (ADR 336)
+  carriel:          { ancho: 1119, alto: 1105 },
+  despertando:      { ancho: 892, alto: 1047 },
+  foto:             { ancho: 1055, alto: 1142 },
+  enredado:         { ancho: 720, alto: 878 },
 });
 
 /**
