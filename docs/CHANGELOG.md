@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.9, la portada de un solo color · 2026-12-26
+
+SW v1098. [ADR 321](DECISIONS/321-la-parte-de-arriba-como-inicio.md) D2, ficha [aspecto-telefono](contexto/aspecto-telefono.md). Solo el teléfono. El degradado va de izquierda a derecha en el nombre, las pestañas y la cifra: antes oscurecía hacia abajo y se veía una línea bajo las pestañas.
+
 ### style(categorias): ICO.4, el dibujo de Mascotas · 2026-12-26
 
 SW v1097. [ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md), ficha [categorias](contexto/categorias.md). Mascotas estrena el dibujo del usuario. Faltan cuatro categorías: Antojos, Familia, Tecnología y Otros.

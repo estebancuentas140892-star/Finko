@@ -294,6 +294,9 @@
   body:not(.kid) #sec-mas,
   body:not(.kid) #sec-tesoreria,
   body:not(.kid) #sec-agenda { isolation: isolate; }
+  /* El color cambia solo de izquierda a derecha: así el nombre, las pestañas y la
+     cifra, que son bloques aparte, se ven como uno, también al bajar. */
+  body:not(.kid) .section { --portada-color: linear-gradient(90deg, var(--portada-1), color-mix(in srgb, var(--portada-1) 45%, var(--portada-2))); }
   body:not(.kid) .portada {
     --portada-sube: 480px;
     position: relative;
@@ -308,14 +311,14 @@
     width: 100vw;
     margin-left: -50vw;
     border-radius: 0 0 var(--barra-curva) var(--barra-curva);
-    background: linear-gradient(350deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px)));
+    background: var(--portada-color);
     box-shadow: inset 0 -1.5px 0 var(--portada-linea, var(--fk-portada-linea)), 0 8px 20px var(--fk-ini-sombra);
     content: '';
     pointer-events: none;
   }
   /* En el primer uso no hay curva abajo: sube una hoja clara. */
   body:not(.kid) .pu .portada::before,
-  body:not(.kid) .ini-lugares__pregunta::before { bottom: calc(-40px - var(--portada-aire, 0px)); border-radius: 0; box-shadow: none; }
+  body:not(.kid) .ini-lugares__pregunta::before { bottom: calc(-40px - var(--portada-aire, 0px)); border-radius: 0; background: linear-gradient(350deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px))); box-shadow: none; }
   body:not(.kid) .pu .portada::after,
   body:not(.kid) .ini-lugares__pregunta::after {
     position: absolute;
@@ -613,18 +616,18 @@
   body:not(.kid) #sec-dash .regreso .btn-secondary { padding-inline: 4px; font-weight: var(--fk-font-medium); }
 
   /* ── 6. LAS PESTAÑAS DE GASTOS Y DE AHORRO ────────────────────────────────
-     El riel va del color de arriba de la portada: así no se nota mientras
+     El riel va del mismo color de la portada: así no se nota mientras
      está en su lugar y sigue leyéndose cuando queda pegado sobre la hoja. */
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
   #sec-presupuesto { --raya: var(--fk-raya-presupuesto); }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab) { position: relative; z-index: var(--fk-z-dropdown); margin-inline: calc(-1 * var(--marco-seccion)); padding-inline: var(--marco-seccion); background: var(--portada-1); }
-  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab)::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--portada-1); content: ''; }
+  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab) { position: relative; z-index: var(--fk-z-dropdown); margin-inline: calc(-1 * var(--marco-seccion)); padding-inline: var(--marco-seccion); background: var(--portada-color); }
+  body:not(.kid) :is(.bloque-gastos__cab, .bloque-ahorro__cab)::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--portada-color); content: ''; }
   /* "‹ Calendario": va sobre la portada, por encima del color de la cabecera. */
   body:not(.kid) .section > .section__volver { position: relative; z-index: calc(var(--fk-z-dropdown) + 1); color: var(--fk-portada-tinta); }
   /* En la app instalada en iPhone, también tapa la zona del reloj. */
-  body:not(.kid) .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: env(safe-area-inset-top, 0px); background: var(--portada-1); content: ''; }
+  body:not(.kid) .bloque-tabs::before { position: absolute; right: 0; bottom: 100%; left: 0; height: env(safe-area-inset-top, 0px); background: var(--portada-color); content: ''; }
   #sec-gast,
   #sec-compromisos,
   #sec-presupuesto,
@@ -634,8 +637,10 @@
   #sec-inversion { --marco-seccion: var(--fk-space-4); }
 
   /* En Ahorro las pestañas son lo último de arriba: la curva es de ellas. */
-  body:not(.kid) .bloque-ahorro .bloque-tabs { margin-bottom: 18px; padding-bottom: 18px; border-radius: 0 0 var(--barra-curva) var(--barra-curva); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 -14px 0 var(--portada-1), 0 8px 20px var(--fk-ini-sombra); }
+  body:not(.kid) .bloque-ahorro .bloque-tabs { margin-bottom: 18px; padding-bottom: 18px; border-radius: 0 0 var(--barra-curva) var(--barra-curva); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
   .bloque-ahorro .bloque-tabs::after { bottom: 14px; }
+  /* Y llena el espacio que la separa del nombre. */
+  body:not(.kid) .bloque-ahorro .bloque-tabs::before { height: max(14px, env(safe-area-inset-top, 0px)); }
 
   /* Como en Inicio: a la izquierda, de qué es la cifra, la cifra y lo demás. */
   body:not(.kid) .dia-cabeza { padding: 8px 10px 20px; }
@@ -702,7 +707,7 @@
      sus hojas (la del nombre, en Ajustes) quedarían debajo de la barra. Donde también
      la cifra lleva portada, la encierra la sección, para que la cifra tape al nombre
      de arriba solo con su color; y va sin animación de entrada, que haría lo contrario. */
-  body:not(.kid) .section__header.portada { --portada-aire: 12px; --degrada-antes: 60px; isolation: isolate; margin-bottom: 26px; }
+  body:not(.kid) .section__header.portada { --portada-aire: 12px; isolation: isolate; margin-bottom: 26px; }
   body:not(.kid) #sec-tesoreria > .section__header,
   body:not(.kid) #sec-agenda > .section__header { isolation: auto; animation: none; }
   body:not(.kid) .hero-tesoreria.portada,
@@ -714,7 +719,7 @@
   body:not(.kid) .ana-hero { background: var(--fk-sello-analisis); }
 
   /* ── 9. MÁS Y BUSCAR ──────────────────────────────────────── */
-  body:not(.kid) .mas-buscar { --portada-aire: 18px; --degrada-antes: 80px; box-sizing: border-box; width: auto; margin-inline: 10px; padding-inline: 20px; border-radius: 999px; background: var(--fk-pz-neutra); box-shadow: none; }
+  body:not(.kid) .mas-buscar { --portada-aire: 18px; box-sizing: border-box; width: auto; margin-inline: 10px; padding-inline: 20px; border-radius: 999px; background: var(--fk-pz-neutra); box-shadow: none; }
   body:not(.kid) .mas-buscar:focus-visible { outline-color: var(--fk-portada-tinta); }
 
   body:not(.kid) .buscar { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }

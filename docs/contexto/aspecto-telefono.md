@@ -30,7 +30,7 @@
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
 | El color de la barra del sistema | `modules/ui/shell.js` | `sincronizarColorBarra()`; una pantalla completa lo pide con la clase `con-portada` |
 
-**Poner la portada en otra sección**: darle `--portada-1` y `--portada-2`, y la clase `.portada` al último bloque de arriba. Se ajusta con `--portada-aire` (cuánto baja del bloque) y `--degrada-antes`. Si el nombre y la cifra van en bloques separados, los dos la llevan y el de más abajo tapa al otro.
+**Poner la portada en otra sección**: darle `--portada-1` y `--portada-2`, y la clase `.portada` al último bloque de arriba. Se ajusta con `--portada-aire` (cuánto baja del bloque). El color es `--portada-color`, siempre de izquierda a derecha y a todo el ancho: si cambia hacia abajo, aparece una línea entre un bloque y otro. Si el nombre y la cifra van en bloques separados, los dos la llevan y el de más abajo tapa al otro.
 
 **Riesgos**
 
@@ -53,6 +53,7 @@
 
 **Cambios realizados**
 
+- 2026-12-26 ASP.9 (ADR 321): un solo color continuo en cada portada, sin la línea bajo las pestañas.
 - 2026-12-26 ASP.8 (ADR 321): todas las portadas como Inicio, sin la figura blanca.
 - 2026-12-25 PERF.20 (ADR 313): un toque ya no recalcula la página entera; el diseño sencillo, en equipos con poca memoria.
 - 2026-12-25 ASP.7 (ADR 308): la parte de arriba de Inicio, con el verde y el metal de la barra.
