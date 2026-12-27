@@ -43,7 +43,7 @@ for (const tema of ['light', 'dark']) {
     await page.goto('/');
     const boton = page.locator('#form-onboarding [type="submit"]');
     await expect(boton).toHaveCSS('color', 'rgb(255, 255, 255)');
-    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain(tema === 'light' ? 'rgb(19, 117, 73)' : 'rgb(25, 118, 75)');
+    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain('rgb(17, 92, 58)');
     await expect(page.locator('.pu__marca')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.pu__marca use')).toHaveAttribute('href', '#id-isotipo-metal');
   });

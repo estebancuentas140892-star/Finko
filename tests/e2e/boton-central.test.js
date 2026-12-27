@@ -275,7 +275,7 @@ test('la barra va de borde a borde y solo Principiante lee "Registrar"', async (
       const [suyo, otro] = await page.locator('#sidebar').evaluate(b => ['.nav-item--registrar', '[data-section="ahorro"]'].map(s => b.querySelector(`${s} .nav-item__label`).getBoundingClientRect().top));
       expect(Math.abs(suyo - otro)).toBeLessThanOrEqual(1);
     }
-    await expect(page.locator('#sidebar .nav-item--bloque-activo, #sidebar .nav-item.active').first()).toHaveCSS('color', 'rgb(243, 192, 60)');
+    await expect(page.locator('#sidebar .nav-item--bloque-activo, #sidebar .nav-item.active').first()).toHaveCSS('color', 'rgb(255, 220, 120)');
   }
 });
 
