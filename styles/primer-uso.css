@@ -75,6 +75,12 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu-cuadro > .pu__pie { margin-top: 0; padding: 2px 0; }
 .pu-cuadro .pu-enlace { min-width: 44px; padding: 4px 6px; font-size: min(1rem, 4.1vw); text-decoration: underline; text-underline-offset: 3px; }
 .pu-cuadro > .pu__salidas { justify-content: space-between; margin-top: -8px; }
+/* En un celular corto se juntan los espacios, y todo sigue en una pantalla. */
+@media (max-height: 700px) {
+  .pu--nombre .pu-llegada__marca { margin-bottom: 2px; }
+  .pu--nombre .pu__tino { margin-top: 4px; }
+  .pu--nombre .pu-cuadro { gap: 6px; padding-top: 10px; }
+}
 html[data-teclado] :is(.pu-llegada__marca, .pu__tino) { display: none; }
 html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 
@@ -96,16 +102,19 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-abierto { display: flex; flex-direction: column; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
 .pu-campo label { font-size: 1rem; line-height: 1.35; color: var(--fk-pz-dinero-2); }
 
-.pu-casilla { padding: 0 6px; color: var(--fk-text-primary); }
-.pu-casilla--falta { padding-block: 10px; border-radius: 20px; background: var(--fk-pz-aviso); }
-.pu-casilla label { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1rem; line-height: 1.5; cursor: pointer; }
-.pu-casilla__marca { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; border: 2.5px solid var(--fk-text-secondary); border-radius: 12px 5px; color: transparent; }
-.pu-casilla__marca .icon { --fk-icon-size: 20px; }
-.pu-casilla :checked + .pu-casilla__marca { border-color: var(--fk-pz-dinero); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-.pu-casilla :focus-visible + .pu-casilla__marca { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
-.pu-casilla .pu-falta { padding-left: 44px; }
-/* Los documentos van dentro de la frase; la zona de tocar crece sin separar los renglones. */
-.pu-casilla__texto button { display: inline-block; min-height: 44px; margin: -11px 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fk-font-semibold); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Aceptar es una pieza que se toca completa (ADR 348 D5): al hacerlo se pone
+   verde y su sello, dorado. Los documentos van aparte, para no abrirlos sin
+   querer. Si falta, el mismo renglón lo pide y nada cambia de tamaño. */
+.pu-aceptar { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 16px 8px 10px; border-radius: 26px 12px; background: var(--fk-aceptar); box-shadow: inset 0 0 0 1.5px var(--fk-aceptar-borde), 0 4px 10px rgb(0 0 0 / 0.16); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.7vw); line-height: 1.25; font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-casilla__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 18px 8px; background: var(--fk-aceptar-hueco); box-shadow: inset 0 0 0 2.5px var(--fk-aceptar-sello); color: transparent; }
+.pu-casilla__marca .icon { --fk-icon-size: 27px; }
+.pu-casilla--falta .pu-aceptar { box-shadow: inset 0 0 0 3px var(--fk-aceptar-sello), 0 0 14px rgb(243 193 60 / 0.35); }
+.pu-casilla--falta .pu-aceptar__texto:not(#onboarding-falta-casilla) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pu-aceptar:has(:checked) { background: var(--fk-aceptado); box-shadow: inset 0 0 0 1.5px var(--fk-aceptado-borde), 0 4px 12px rgb(0 0 0 / 0.2); color: var(--fk-aceptado-tinta); }
+.pu-aceptar :checked + .pu-casilla__marca { background: var(--fk-metal-oro); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 2px 5px rgb(0 0 0 / 0.33); color: var(--fk-metal-oro-tinta); }
+.pu-aceptar:has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+.pu-leer { display: flex; justify-content: space-between; margin: 2px 2px -8px; }
+.pu-leer button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--fk-text-secondary); font: inherit; font-size: min(1rem, 4.1vw); font-weight: var(--fk-font-semibold); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
 .pu-lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10.1rem, 34%)), 1fr)); gap: 8px; }

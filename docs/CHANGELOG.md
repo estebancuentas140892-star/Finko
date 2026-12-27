@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.12, aceptar los términos es una pieza que se toca completa · 2026-12-27
+
+SW v1136. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5 y D6.
+
+- `.pu-aceptar` lleva solo el consentimiento; los documentos van en `.pu-leer`, fuera del `label`. Sus colores: `--fk-aceptar*` y `--fk-aceptado*`.
+- El aviso reemplaza el texto de la pieza: conserva el id `onboarding-falta-casilla`.
+
 ### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
 
 SW v1135. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).

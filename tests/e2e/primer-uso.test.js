@@ -293,8 +293,17 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
     await teclado(false);
     await expect(casilla).toHaveCSS('opacity', '1');
+    const cuadro = () => onb(page).locator('.pu-cuadro').evaluate((c) => c.offsetHeight);
+    const sinAviso = await cuadro();
     await continuar.click();
     await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+    expect(await cuadro()).toBe(sinAviso);
+
+    // La pieza se toca en cualquier parte, y el aviso se va (D5).
+    await onb(page).locator('.pu-aceptar').click({ position: { x: 300, y: 30 } });
+    await expect(page.locator('#onboarding-acepto')).toBeChecked();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    await expect(onb(page).locator('.pu-aceptar')).toContainText('Acepto los términos y el tratamiento de mis datos');
   });
 
   // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y
