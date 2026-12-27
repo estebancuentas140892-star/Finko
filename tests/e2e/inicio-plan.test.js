@@ -26,9 +26,8 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     const hoja = page.locator('#modal-inicio-plan[data-open]');
     await expect(hoja).toBeVisible();
     await expect(hoja).toContainText('Arriendo');
-    const opcion = hoja.locator('.ini-opcion:has(input)').first();
-    await opcion.click();
-    await hoja.locator('.ini-boton--dinero').click();
+    // Un solo toque: la opción es el botón (ADR 357).
+    await hoja.locator('button.plan-opcion').first().click();
 
     await expect(page.locator('#panel-falta .ini-plan')).toBeVisible();
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
@@ -74,7 +73,7 @@ test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago'
       await falta.locator('[data-action="inicio-opciones"]').click();
       const hoja = page.locator('#modal-inicio-plan[data-open]');
       await expect(hoja).toContainText('Te faltan $300.000');
-      await expect(hoja).toContainText('Para tus pagos hasta el 29');
+      await expect(hoja).toContainText('Hasta el 29');
       await expect(hoja).toContainText('Esperar otro ingreso');
     });
   }

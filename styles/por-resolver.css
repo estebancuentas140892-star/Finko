@@ -51,7 +51,7 @@
   /* Con un valor, el valor es el que manda. */
   .gru-cosa__hoja:has(.gru-cosa__monto) .gru-cosa__que { font-size: 1.0625rem; letter-spacing: -0.01em; }
   /* Baja de tamaño antes de cortarse: `--n` es cuántas letras tiene. */
-  .gru-cosa__monto { margin: 8px 0 0; color: inherit; font-size: min(2rem, calc(100cqi / var(--n) * 1.72)); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: proportional-nums; }
+  .gru-cosa__monto { width: fit-content; margin: 8px 0 0; background: var(--fk-luz); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: min(2rem, calc(100cqi / var(--n) * 1.72)); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: proportional-nums; }
   .gru-cosa__monto small { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-secondary); }
   .gru-cosa__cab > .gru-cosa__monto small { text-align: right; }
   .gru-cosa__dato { margin: 8px 0 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; text-wrap: pretty; overflow-wrap: break-word; }
@@ -113,7 +113,7 @@
   /* Cada metal dice qué hace (ADR 350 y 354): esmeralda el que resuelve, con su ícono;
      plata el que la deja. El apartado se ve en el filo y en el ícono de la tarjeta. */
   .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 18px; font-size: 0.9375rem; font-weight: var(--fk-font-bold); text-decoration: none; }
-  .res-boton.ini-boton { border: 0; background: var(--metal, var(--fk-metal-plata)); box-shadow: var(--fk-metal-cuadro-borde); color: var(--metal-tinta, var(--fk-metal-plata-tinta)); }
+  .res-boton.ini-boton { border: 0; background: var(--metal, var(--fk-metal-plata)); box-shadow: var(--metal-borde, var(--fk-metal-plata-borde)); color: var(--metal-tinta, var(--fk-metal-plata-tinta)); }
   .res-boton.ini-boton:not(.res-boton--texto):active { translate: 0 2px; box-shadow: var(--fk-metal-hundido); }
   .ini-boton--tono.ini-boton { background: var(--tono); box-shadow: inset 0 0 0 1.5px var(--tono-borde); color: var(--tono-tinta); }
   :is(.res-boton, .ini-boton--parte) > .icon { --fk-icon-size: 20px; flex: none; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }

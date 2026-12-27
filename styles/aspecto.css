@@ -580,16 +580,10 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .cifra-pieza > :is(.bank-avatar, .cat-teja, .cifra-pieza__icono) { flex: none; width: 34px; height: 34px; border-radius: 32%; }
   body:not(.kid) .cifra-pieza__icono { display: grid; place-items: center; background: var(--fk-aviso-sello); color: var(--fk-pz-sobre); }
   body:not(.kid) .cifra-pieza__icono .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
-  body:not(.kid) .cifra-pieza__icono--oro { background: var(--fk-metal-oro); box-shadow: var(--fk-metal-oro-borde); color: var(--fk-metal-oro-tinta); }
   /* En una ventana (ADR 350) las mismas piezas, y la última puede llevar su barra. */
   body:not(.kid) .cifras-piezas { display: flex; flex-direction: column; gap: 5px; margin: 0; }
   body:not(.kid) .cifras-piezas > .cifra-pieza { flex-wrap: wrap; padding: 13px 16px; }
   body:not(.kid) .cifras-piezas > .cifra-pieza > p { flex: 1; }
-  .cifra-pieza__barra { display: flex; flex: 1 0 100%; gap: 3px; height: 14px; }
-  .cifra-pieza__barra i { flex: 1 1 0; min-width: 8px; border-radius: 3px; background: var(--fk-aviso-sello); }
-  .cifra-pieza__barra i:first-child { border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
-  .cifra-pieza__barra i:last-child { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
-  .cifra-pieza__barra .usado { background: var(--fk-metal-oro); }
 
   body:not(.kid) .fk-toast__pie { container-type: inline-size; }
   body:not(.kid) .fk-toast .fk-toast__pie > button {
@@ -604,7 +598,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     padding: 0 12px;
     border-radius: var(--fk-aviso-punta);
     background: var(--metal, var(--fk-metal-plata));
-    box-shadow: var(--fk-metal-cuadro-borde);
+    box-shadow: var(--metal-borde, var(--fk-metal-plata-borde));
     color: var(--metal-tinta, var(--fk-metal-plata-tinta));
     font-size: 1rem;
     font-weight: var(--fk-font-bold);

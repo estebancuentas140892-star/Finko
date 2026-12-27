@@ -162,3 +162,13 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
     for (const c of puntas(t[fondo])) expect(contraste(rgb(t[tinta]), c)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// ADR 357: donde la luz del tema claro es más fuerte, los textos se siguen leyendo.
+describe('el tema claro con luz', () => {
+  const hoja = css('claro.css');
+  const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
+  const [luces] = hoja.match(/--luces:[^;]+/);
+  it.each(['text-primary', 'ini-apoyo', 'text-muted'])('--fk-%s se lee', (tinta) => {
+    for (const v of luces.match(/rgba\([^)]+\)/g)) expect(contraste(color(tinta), velo(v, color('ini-papel')))).toBeGreaterThanOrEqual(4.5);
+  });
+});
