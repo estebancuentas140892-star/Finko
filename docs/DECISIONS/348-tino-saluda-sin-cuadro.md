@@ -1,6 +1,6 @@
 # ADR 348 - Tino saluda sin cuadro
 
-**Estado:** Aceptada (2026-12-27, SW v1134). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1135). Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (el pedido y la opción escogida). Claude Opus 5.6 (opciones e implementación).
 **Relación:** **cambia** D6 del [344](344-botones-dorados-y-ventanas-de-finko.md) (el globo claro con punta) y completa el [346](346-la-pantalla-del-nombre-queda-fija.md).

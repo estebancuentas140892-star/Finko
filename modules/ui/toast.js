@@ -27,7 +27,7 @@ const DURACION_ACCION_MS = 8000;
 
 /** Icono por tono cuando el caller no elige uno explicito. */
 const _ICONO_POR_TONO = {
-  ok:      'check-circle',
+  ok:      'check',
   alerta:  'alert',
   peligro: 'alert',
 };
@@ -52,6 +52,7 @@ let _cederLugar = null;
  * @param {{
  *   titulo:  string,
  *   detalle?: string | string[],
+ *   cifras?:  { logo: string, texto: string, valor: string }[],
  *   tono?:    'ok' | 'alerta' | 'peligro',
  *   icono?:   string,
  *   tino?:    string,
@@ -59,14 +60,15 @@ let _cederLugar = null;
  *   enlace?:  { texto: string, alTocar: () => void }|null,
  *   cede?:    boolean,
  * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
- *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
+ *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
+ *   cómo quedó cada lugar, con su logo (HTML ya seguro), qué es y cuánto (ADR 349). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
  *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
- *   lado de la acción ("¿Te cobraron más?", ADR 283 y 301). `cede`: se va
+ *   lado de la acción ("Me cobraron más", ADR 283 y 301). `cede`: se va
  *   apenas llega otro ("Queda para después" no puede tapar "Pagaste la luz").
  */
-export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null, enlace = null, cede = false }) {
-  _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace, cede });
+export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, accion = null, enlace = null, cede = false }) {
+  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace, cede });
   if (_activo) _cederLugar?.();
   else _siguiente();
 }
@@ -81,7 +83,11 @@ function _siguiente() {
 /** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
 const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
 
-function _crear({ titulo, detalle, tono, icono, tino, accion, enlace, cede }) {
+/** "Te queda en Bancolombia" y, debajo, "$2.460.000". */
+const _htmlCifra = ({ logo, texto, valor }) => `<div class="fk-toast__cifra">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
+const _htmlBoton = (clase, { texto }) => `<button type="button" class="fk-toast__${clase}">${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
+
+function _crear({ titulo, detalle, cifras, tono, icono, tino, accion, enlace, cede }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
   toast.setAttribute('role', 'status');
@@ -96,8 +102,9 @@ function _crear({ titulo, detalle, tono, icono, tino, accion, enlace, cede }) {
       <p class="fk-toast__titulo">${_esc(titulo)}</p>
       ${lineas ? `<p class="fk-toast__detalle">${lineas}</p>` : ''}
     </div>
-    ${accion || enlace ? `<div class="fk-toast__pie">${accion ? `<button type="button" class="fk-toast__accion">${_esc(accion.texto)}</button>` : ''}${enlace ? `<button type="button" class="fk-toast__enlace">${_esc(enlace.texto)}</button>` : ''}</div>` : ''}
-    <button type="button" class="fk-toast__cerrar" aria-label="Cerrar aviso">&times;</button>`;
+    ${cifras.length ? `<div class="fk-toast__cifras">${cifras.map(_htmlCifra).join('')}</div>` : ''}
+    ${accion || enlace ? `<div class="fk-toast__pie">${accion ? _htmlBoton('accion', accion) : ''}${enlace ? _htmlBoton('enlace', enlace) : ''}</div>` : ''}
+    <button type="button" class="fk-toast__cerrar" aria-label="Cerrar aviso">${icon('x')}</button>`;
 
   document.body.appendChild(toast);
 

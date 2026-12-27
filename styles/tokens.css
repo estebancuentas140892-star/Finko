@@ -446,6 +446,17 @@
   /* El saludo de Tino, sin cuadro (ADR 348). */
   --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
   --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
+  /* El aviso de lo que pasó y sus piezas (ADR 349). */
+  --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
+  --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+  --fk-aviso-pieza-borde: rgba(255, 255, 255, 0.2);
+  --fk-aviso-boton: rgba(143, 208, 181, 0.13);
+  --fk-aviso-boton-borde: rgba(143, 208, 181, 0.6);
+  --fk-aviso-boton-tinta: #ffffff;
+  --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
+  --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
+  --fk-aviso-curva: 26px;           /* la punta de afuera */
+  --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
   /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
   --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);
