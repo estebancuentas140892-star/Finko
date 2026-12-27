@@ -9,7 +9,7 @@
 
 ## Decisión
 
-- **D1. Buscar sin resultados:** Tino busca en su carriel, que cuelga por delante del cuadro.
+- **D1. Buscar sin resultados:** Tino busca en su carriel, que el cuadro tapa por debajo ([339](339-un-tino-para-cada-categoria.md) D4).
 - **D2. El lector:** al empezar, Tino le toma una foto a un recibo; si no se pudo leer, queda enredado en él. Lo que se lee y los botones van en el cuadro que lo tapa, también en el computador.
 - **D3. Lo serio no lleva chiste:** "Este mensaje dice que el pago no se hizo" conserva a Tino pensando.
 - **D4. `despertando` queda listo** para "Qué bueno verte", que se está rediseñando aparte.

@@ -12,7 +12,8 @@
 - **D1. Al tocar una categoría en Día a día,** Tino se asoma por encima de su hoja haciendo algo de esa categoría. Están Mercado, Restaurantes, Café, Antojos, Bus y Cuidado personal.
 - **D2. La categoría sin dibujo no lleva a Tino.** Uno prestado no contaría de qué trata. Al llegar el suyo se suma una línea a `TINO_DE_CATEGORIA`.
 - **D3. Al terminar de pagar una deuda,** Tino lanza un avioncito hecho con el recibo. También con la tarjeta en ceros.
-- **D4. De la cintura para arriba:** el borde de la hoja le tapa el corte. Lo que cuelga (el carriel, la arepa) queda por delante.
+- **D4. La ventana hace el corte** (regla del usuario, 2026-12-27): va por encima de Tino, que baja un poco detrás de ella, y empieza después de la curva de la esquina (40 px). También en Buscar. Un dibujo entero se apoya a ras de la línea. Única excepción: `asomado`, que pone las manos sobre el borde.
+- **D5. Lo que se sale del dibujo sigue hasta el borde de la pantalla:** la baranda del bus continúa con los mismos colores.
 
 ## Alternativas descartadas
 
