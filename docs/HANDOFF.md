@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la factura de papel térmico. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: los cuadros de los bancos. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9174/9174 (2026-12-27, SW v1141) |
+| Tests unitarios + integración | 9172/9172 (2026-12-27, SW v1142) |
 | Tests E2E | 1.397/1.397 y uno que no aplica después del 24 (SW v1140). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los cuadros de los bancos, parejos - 2026-12-27**
+Logos a la misma altura y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
 
 **La factura de papel térmico - 2026-12-27**
 Todo adentro, y como la que imprimen en la caja ([ADR 347](DECISIONS/347-la-factura-de-papel-termico.md)). SW v1141.
@@ -40,9 +43,6 @@ Registrar es una tecla ([ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-
 
 **La pantalla del nombre en piezas - 2026-12-27**
 Todo encaja, en verde ([ADR 351](DECISIONS/351-la-pantalla-del-nombre-en-piezas.md)). SW v1138.
-
-**Piezas de color y botones que se aprietan - 2026-12-27**
-También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)). SW v1137.
 
 ---
 

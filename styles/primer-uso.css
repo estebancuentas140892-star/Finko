@@ -69,7 +69,6 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu__tino::after { position: absolute; top: calc(0.338 * var(--tino-ancho)); left: calc(50% + 0.375 * var(--tino-ancho)); width: calc(0.17 * var(--tino-ancho)); aspect-ratio: 170 / 150; background: var(--fk-pz-girasol); -webkit-mask: var(--fk-rayitas) center / contain no-repeat; mask: var(--fk-rayitas) center / contain no-repeat; content: ''; }
 /* "¿Dónde tienes tu dinero?": Tino, con la libreta, espera lo que se toque. */
 .pu--lugares .pu__volver { margin: -8px 0 4px -8px; color: inherit; }
-.pu--lugares > .pu-cuadro > .pu__salidas { justify-content: center; margin-top: 0; }
 .pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 10px; margin: -28px var(--pu-salto) 0; padding: 16px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
 .pu-cuadro > .pu__titulo { font-size: min(1.75rem, 7.8vw); text-align: center; }
 .pu-cuadro > .pu__pie { margin-top: 0; padding: 2px 0; }
@@ -122,6 +121,12 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--nombre .pu__salidas > .pu-enlace { flex: 1 1 auto; min-height: 46px; padding: 0 6px; border-radius: var(--pu-punta); background: var(--fk-pieza-suave); color: var(--fk-text-primary); font-size: min(1rem, 3.9vw); text-decoration: none; }
 .pu--nombre .pu__salidas > :first-child { border-radius: var(--pu-curva) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
 .pu--nombre .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
+/* "Lo hago después" deja todo como está: en plata, y cierra el conjunto. */
+.pu__salidas > .pu-despues,
+.pu--nombre .pu__salidas > .pu-despues { flex: 1 1 100%; min-height: 52px; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-metal-plata-tinta); font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); }
+.pu--lugares .pu-cuadro > .pu__salidas { margin-top: 1px; }
+/* Aire para la sombra del botón, sin ocupar más alto. */
+.pu--lugares > .pu-cuadro { margin-bottom: -20px; padding-bottom: 20px; }
 /* En un celular corto se juntan los espacios, y todo sigue en una pantalla. */
 @media (max-height: 700px) {
   .modal__body:has(> .pu--nombre) { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
@@ -143,8 +148,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-otros .pu-lugar:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pu-lugar:active { transform: scale(0.98); }
 .pu-lugar > .bank-avatar { flex: none; width: 42px; height: 42px; border-radius: 13px; }
-.pu-lugar__logo { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 13px; background: var(--fk-bg-elevated); }
-.pu-lugar__logo > .icon { --fk-icon-size: 26px; }
 .pu-teja { display: flex; flex: none; align-items: center; justify-content: center; }
 .pu-teja > .bank-avatar { width: 42px; height: 42px; border-radius: 13px; }
 .pu-teja--otro { width: 42px; height: 42px; border-radius: 13px; background: var(--fk-bg-elevated); }
@@ -188,7 +191,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-codigo { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
 .pu-codigo label { font-size: 1rem; color: var(--fk-text-secondary); }
 .pu-codigo input { box-sizing: border-box; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 3px solid var(--fk-pz-bien-icono); border-radius: 0; background: none; color: inherit; font-family: var(--fk-font-display); font-size: 1.75rem; font-weight: var(--fk-font-extrabold); letter-spacing: 0.06em; text-transform: uppercase; }
-/* "¿En qué otro lugar?": más bancos y, al final, el que se escribe. */
+/* "¿Dónde más?": más bancos y, al final, el que se escribe. */
 .pu-otros h2:focus { outline: none; }
 .pu-otros > .pu-lugares { flex: none; }
 .pu-hoja__ayuda { margin: 0; padding: 0 6px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }

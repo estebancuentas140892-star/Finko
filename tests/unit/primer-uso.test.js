@@ -124,11 +124,18 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('[type="submit"]').textContent).toBe('Intentar otra vez');
   });
 
+  it('los nombres de dos renglones van juntos en su fila, y Colpatria conserva su nombre completo (ADR 355)', () => {
+    const nombres = [...div(htmlOtrosLugares()).querySelectorAll('.pu-lugar')].map(b => b.textContent.trim().split(' ').length);
+    expect(nombres).toEqual([1, 1, 1, 2, 2, 2, 1, 1, 1]);
+    expect(cuentaDelLugar({ id: 'scotiabank', monto: 0, nombre: '' }).nombre).toBe('Scotiabank Colpatria');
+  });
+
   it('"Otro lugar" abre más bancos: el que ya se usó no sale y el que falta se escribe', () => {
     expect(div(htmlPasoLugares(VACIO)).querySelector('[data-action="lugar-otros"]').textContent.trim()).toBe('Otro lugar');
     const d = div(htmlOtrosLugares([lugar('nu', 5)]));
     expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual([...OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'), 'otro']);
-    expect(d.querySelector('[data-lugar="otro"]').textContent.trim()).toBe('Escribir otro');
+    expect(d.querySelector('[data-lugar="otro"]').textContent.trim()).toBe('Otro');
+    expect(d.querySelector('h2').textContent).toBe('¿Dónde más?');
     expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelectorAll('.pu-lugar')).toHaveLength(1);
   });
 

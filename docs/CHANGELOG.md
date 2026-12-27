@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(primer-uso): TIN.14, los cuadros de los bancos, parejos · 2026-12-27
+
+SW v1142. [ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md).
+
+- `OTROS_LUGARES` lleva `cuadro`: cómo se lee en el cuadro, sin tocar el nombre de la cuenta. Un banco nuevo de dos renglones va con los otros.
+- "Otro" sale de `htmlCuadroOtro()` (`infra/cuadros.js`), también en Fijos y Deudas vacíos.
+
 ### feat(anotar): VOZ.3, la factura de papel térmico · 2026-12-27
 
 SW v1141. [ADR 347](DECISIONS/347-la-factura-de-papel-termico.md), ficha [anotar](contexto/anotar.md).
