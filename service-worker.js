@@ -137,6 +137,7 @@ const CORE_ASSETS = [
   './modules/infra/bancos.js',
   './modules/infra/marcas.js',
   './modules/infra/cuadros.js',
+  './modules/infra/cantos.js',
   './modules/infra/fila-pago.js',
   './modules/infra/sugerencias-categoria.js',
   './modules/infra/sugerencias-nombres.js',

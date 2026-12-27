@@ -1,0 +1,51 @@
+/**
+ * infra/cantos.js - el tono del canto de cada ícono propio (ADR 353), y cuáles
+ * dejan un vacío por fuera. Lo escribe scripts/metal-iconos.js: no se edita.
+ */
+
+export const CANTO = {
+  'administracion': '#523406',
+  'antojos': '#6e4e0b',
+  'arriendo': '#5e3c02',
+  'ayuda-familia': '#890759',
+  'bus': '#02597a',
+  'cafe': '#522808',
+  'carro-o-moto': '#00339c',
+  'carro': '#00339c',
+  'celular': '#002b90',
+  'cuidado': '#065e43',
+  'cuota-manejo': '#340698',
+  'donaciones': '#8c010f',
+  'educacion': '#340698',
+  'entretenimiento': '#592495',
+  'familia': '#890759',
+  'gimnasio': '#315901',
+  'hogar': '#64023d',
+  'impuestos': '#35435e',
+  'internet': '#035266',
+  'mascotas': '#591c4f',
+  'medicina': '#004e4b',
+  'mercado': '#7c3a03',
+  'moto': '#00345e',
+  'otros': '#3d403d',
+  'parqueadero': '#00339c',
+  'parte-agenda': '#564b80',
+  'parte-analisis': '#3b4a5f',
+  'parte-config': '#5e5338',
+  'parte-movimientos': '#5e3000',
+  'parte-personales': '#7e078b',
+  'parte-tesoreria': '#171c90',
+  'restaurantes': '#732b02',
+  'ropa': '#620273',
+  'salud': '#004e4b',
+  'seguridad-social': '#065e43',
+  'seguros': '#014566',
+  'servicio-domestico': '#64023d',
+  'servicios-publicos': '#675003',
+  'streaming': '#592495',
+  'suscripciones': '#620273',
+  'tecnologia': '#4d498b',
+  'transporte-escolar': '#6b4202',
+};
+
+export const CALADOS = ['entretenimiento', 'restaurantes'];

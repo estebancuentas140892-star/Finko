@@ -59,8 +59,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
-- [Lo escogido y lo que falta](relevo/iconos-propios.md).
-- **Rama:** `claude/project-thread-dy57rf`. En la app: la barra (ADR 318), las categorías (319), Más (320), metal y logos (322, 323).
+- **En curso:** las categorías con grosor, ADR 353. Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
