@@ -438,7 +438,7 @@
   --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
   --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
-  /* Las ventanas y el globo de Tino (ADR 344). */
+  /* Las ventanas (ADR 344). */
   --fk-ventana-filo: #e9bd48;
   --fk-ventana: radial-gradient(80% 160px at 12% 0, rgba(255, 255, 255, 0.12), transparent), linear-gradient(180deg, #1b5145, #103830 220px, #0b2a24);
   --fk-ventana-fondo: #0b2a24;      /* donde termina */
@@ -448,6 +448,9 @@
   --fk-ventana-peligro: #ffa3aa;
   --fk-ventana-debes: #fbafc6;
   --fk-ventana-te-deben: #f8bbe3;
+  /* El saludo de Tino, sin cuadro (ADR 348). */
+  --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
+  --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
   --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
@@ -456,9 +459,6 @@
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
   --fk-aviso-curva: 26px;           /* la punta de afuera */
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
-  --fk-globo-1: #ffffff;
-  --fk-globo-2: #eef2ee;
-  --fk-globo-tinta: #16302a;
   /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
   --fk-metal-esmeralda: radial-gradient(60% 55% at 85% 0, rgba(255, 255, 255, 0.45), transparent), linear-gradient(165deg, #24845a, #19764b 50%, #11593a);

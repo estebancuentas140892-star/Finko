@@ -34,7 +34,7 @@ import { vigilarHoja } from './hojas.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, saludo, textoSuma,
+  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, quitarLugar, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -156,17 +156,17 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <form class="pu pu--nombre" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
-        <p class="pu-globo"><b id="onboarding-saludo">${saludo(nombre)}</b><span>${t.tino}</span></p>
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(nombre)}">${saludo(nombre)}</b><span>${t.tino}</span></p>
         ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
         </section>
         <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
           <label>
@@ -189,11 +189,11 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <div id="onboarding-hoja"></div>`;
 }
 
-function _pintarNombre(falta = []) {
+function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
   _desdeInicio = false;
   // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
   if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
-  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : '#onboarding-titulo';
+  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : alAbrir;
   _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
 }
 
@@ -214,7 +214,9 @@ function _cambiarPara(nino) {
 function _enviarNombre() {
   _leerPaso1();
   const falta = [!_paso1.nombre && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
-  if (falta.length) { _pintarNombre(falta); return; }
+  // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
+  const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
+  if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
   if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); _permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};
@@ -318,7 +320,13 @@ function _quitarFalta(campo) {
 function _alEscribir(e) {
   const campo = e.target;
   if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim())) _quitarFalta(campo);
-  if (campo.id === 'onboarding-nombre') { _ajustarNombre(campo); document.getElementById('onboarding-saludo').innerHTML = saludo(campo.value); return; }
+  if (campo.id === 'onboarding-nombre') {
+    _ajustarNombre(campo);
+    const b = document.getElementById('onboarding-saludo');
+    b.innerHTML = saludo(campo.value);
+    b.dataset.largo = largoDelSaludo(campo.value);
+    return;
+  }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
   const b = _borrador();
   const lugar = b.lugares.find(l => l.id === b.abierto);
