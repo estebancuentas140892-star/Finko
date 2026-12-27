@@ -144,12 +144,13 @@ function _pintar(html, foco) {
  */
 export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falta = [], conSalidas = true } = {}) {
   const doc = (id, texto) => `<button type="button" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
-  const acepta = suyos => `cepto los ${doc('terminos-y-condiciones', 'términos')} y el tratamiento de ${doc('tratamiento-de-datos-personales', `${suyos} datos`)}. ${doc('politica-de-privacidad', 'Privacidad')}`;
   const t = nino
-    ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.',
-        casilla: `Soy su mamá, papá o quien lo cuida, y a${acepta('sus')}`, falta: 'Escribe su nombre para seguir.' }
-    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.',
-        casilla: `A${acepta('mis')}`, falta: 'Escribe tu nombre para seguir.' };
+    ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
+        acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
+        aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
+    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.', falta: 'Escribe tu nombre para seguir.',
+        acepto: 'Acepto los términos y el tratamiento de mis datos',
+        aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const faltaCasilla = falta.includes('casilla');
   return `
@@ -169,12 +170,13 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
         </section>
         <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
-          <label>
+          <label class="pu-aceptar">
             <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
-            <span class="pu-casilla__marca casilla" aria-hidden="true">${icon('check')}</span>
-            <span class="pu-casilla__texto">${t.casilla}</span>
+            <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+            <span class="pu-aceptar__texto">${t.acepto}</span>
+            ${faltaCasilla ? `<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">${t.aceptar}</span>` : ''}
           </label>
-          ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
+          <div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>
         </section>
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
