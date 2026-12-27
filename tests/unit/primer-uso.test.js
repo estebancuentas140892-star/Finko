@@ -124,9 +124,9 @@ describe('htmlPasoLugares()', () => {
   it('"Otro lugar" abre más bancos: el que ya se usó no sale y el que falta se escribe', () => {
     expect(div(htmlPasoLugares(VACIO)).querySelector('[data-action="lugar-otros"]').textContent.trim()).toBe('Otro lugar');
     const d = div(htmlOtrosLugares([lugar('nu', 5)]));
-    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual(OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'));
-    expect(d.querySelector('.pu-escribir').dataset.lugar).toBe('otro');
-    expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelector('.pu-lugares')).toBeNull();
+    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual([...OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'), 'otro']);
+    expect(d.querySelector('[data-lugar="otro"]').textContent.trim()).toBe('Escribir otro');
+    expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelectorAll('.pu-lugar')).toHaveLength(1);
   });
 
   it('el nombre de otro lugar se escapa', () => {

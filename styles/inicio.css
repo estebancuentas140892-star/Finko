@@ -387,13 +387,11 @@
   #sec-dash .ini-lugares { align-items: stretch; gap: 8px; max-width: none; text-align: left; }
   .ini-lugares__saludo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 0 10px; }
   .ini-lugares__saludo > p { flex: 1; min-width: 0; margin: 0; font-family: var(--fk-font-display); font-size: min(2.125rem, 10vw); line-height: 1.08; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; color: var(--fk-text-primary); }
-  /* Tino se apoya en la pieza verde. */
-  .ini-lugares__saludo > .tino-sol { --tino-sol: clamp(64px, 23vw, 92px); flex: none; margin-bottom: -16px; }
+  /* Tino se apoya en la pieza verde y crece con el alto libre: los lugares quedan cerca del pulgar. */
+  .ini-lugares__saludo > .tino-sol { --tino-sol: clamp(min(23vw, 92px), 100dvh - 640px, min(42vw, 190px)); flex: none; margin-bottom: -16px; }
   .ini-lugares__pregunta { padding: 24px var(--ini-adentro) 26px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .ini-lugares__pregunta > h2 { max-width: none; margin: 0 0 4px; font-family: var(--fk-font-display); font-size: min(1.6875rem, 7.35vw); line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; color: inherit; }
   .ini-lugares__pregunta > p { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: inherit; }
-  /* Las mismas de la primera vez. 440px: la portada de arriba y la barra de abajo. */
-  .ini-lugares .pu-lugares { grid-auto-rows: minmax(92px, calc((100dvh - 440px) / 3)); }
 
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */
