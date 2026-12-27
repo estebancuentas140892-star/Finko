@@ -43,6 +43,6 @@
 - `fechaInicio` de un fijo que nace pagado sale de `elQueCubre()`: con la fecha de hoy, ese pago cubriría el mes que viene.
 - El tope del arriendo sale de lo último que se pagó antes de la fecha (`pagadoAntesDe()`), no del valor anotado: si el valor ya cambió, el tope no crece con él.
 
-**Cambios pendientes**: ninguno.
+**Cambios pendientes**: las compras a cuotas pasan a Deudas y la fecha se dice en palabras ([qué cambia](../relevo/fijos-correcciones.md)). Van con los dos cuadros.
 
 **Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios. 2026-12-22 FIJ.3: pasar un gasto a Fijos y al revés. 2026-12-22 MON.3: otra moneda en pesos. 2026-12-22 REG.3: contar un pago pasa al botón Registrar. 2026-12-23: el logo sigue al nombre corregido. 2026-12-24 ARR.1: la ficha del contrato del arriendo y su tope.
