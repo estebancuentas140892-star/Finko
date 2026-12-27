@@ -134,7 +134,7 @@
   .dia-semanas > li + li { border-top: 1px solid var(--fk-pz-borde); }
   .dia-tarjeta.dia-semanas--sola { margin-top: 14px; }
   .dia-semanas .dia-dias { border-top: 1px solid var(--fk-pz-borde); }
-  .dia-semana { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; min-height: 62px; padding: 7px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .dia-semana { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; min-height: 62px; padding: 9px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   .dia-semana__textos { display: flex; flex: 1 1 5rem; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
   .dia-semana__textos b { font-size: 1rem; }
   .dia-semana__textos > span { color: var(--fk-text-secondary); }

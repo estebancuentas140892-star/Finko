@@ -94,16 +94,17 @@ export function partesDeIcono(svg) {
   return { metal, cuadro, dibujo };
 }
 
-/** El módulo que le dice a la app el canto de cada ícono. @param {string[]} nombres */
+/** El módulo que le dice a la app el canto de cada ícono. @param {string[]} nombres @param {(nombre: string) => string} cuadroDe */
 export function moduloDeCantos(nombres, cuadroDe) {
-  const calados = nombres.filter(n => cuadroDe(n) !== CUADRO_LLENO);
+  const enOrden = [...nombres].sort();
+  const calados = enOrden.filter(n => cuadroDe(n) !== CUADRO_LLENO);
   return `/**
  * infra/cantos.js - el tono del canto de cada ícono propio (ADR 353), y cuáles
  * dejan un vacío por fuera. Lo escribe scripts/metal-iconos.js: no se edita.
  */
 
 export const CANTO = {
-${nombres.map(n => `  '${n}': '${tonosDeIcono(colorDeIcono(n)).canto}',`).join('\n')}
+${enOrden.map(n => `  '${n}': '${tonosDeIcono(colorDeIcono(n)).canto}',`).join('\n')}
 };
 
 export const CALADOS = [${calados.map(n => `'${n}'`).join(', ')}];
@@ -112,7 +113,7 @@ export const CALADOS = [${calados.map(n => `'${n}'`).join(', ')}];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cuadros = {};
-  for (const archivo of readdirSync(CARPETA).filter(a => a.endsWith('.svg')).sort()) {
+  for (const archivo of readdirSync(CARPETA).filter(a => a.endsWith('.svg'))) {
     const ruta = join(CARPETA, archivo);
     const svg = readFileSync(ruta, 'utf8');
     const nombre = archivo.slice(0, -4);

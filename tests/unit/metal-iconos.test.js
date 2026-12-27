@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { CARPETA, LINEA, colorDeIcono, metalDeIcono, moduloDeCantos, partesDeIcono } from '../../scripts/metal-iconos.js';
+import { CARPETA, COLOR_FIJO, LINEA, colorDeIcono, metalDeIcono, moduloDeCantos, partesDeIcono } from '../../scripts/metal-iconos.js';
 import { blancoSeLee, tonosDeIcono } from '../../modules/infra/tonos.js';
 import { CANTO } from '../../modules/infra/cantos.js';
 import { icon, iconoCategoria } from '../../modules/infra/icons.js';
@@ -37,7 +37,7 @@ describe('el metal de los íconos propios (ADR 322)', () => {
 
 describe('el canto de los íconos propios (ADR 353)', () => {
   it('infra/cantos.js está al día (si falla: node scripts/metal-iconos.js)', () => {
-    expect(readFileSync('modules/infra/cantos.js', 'utf8')).toBe(moduloDeCantos([...NOMBRES].sort(), n => partes(n).cuadro));
+    expect(readFileSync('modules/infra/cantos.js', 'utf8')).toBe(moduloDeCantos(NOMBRES, n => partes(n).cuadro));
   });
 
   it('cada ícono lleva el canto de su color; los que dejan un vacío, el que sigue su figura', () => {
@@ -50,9 +50,21 @@ describe('el canto de los íconos propios (ADR 353)', () => {
     expect(iconoCategoria('c-libro') + icon('home')).not.toContain('--canto');
   });
 
-  it.each([['antojos', 'mercado'], ['mascotas', 'familia'], ['mascotas', 'hogar']])('%s no se confunde con %s', (a, b) => {
-    const rgb = n => [1, 3, 5].map(i => parseInt(tonosDeIcono(colorDeIcono(n)).base.slice(i, i + 2), 16));
-    const [x, y] = [rgb(a), rgb(b)];
-    expect(Math.hypot(...x.map((v, i) => v - y[i]))).toBeGreaterThan(45);
-  });
+});
+
+/** Un color en OKLab, donde la distancia entre dos se parece a la que ve el ojo. */
+function oklab(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const [l, m, s] = [[0.4122, 0.5363, 0.0514], [0.2119, 0.6807, 0.1074], [0.0883, 0.2817, 0.63]].map(([x, y, z]) => Math.cbrt(x * r + y * g + z * b));
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+}
+
+it('ninguna categoría de Día a día se confunde con otra (ADR 353)', () => {
+  const dibujadas = NOMBRES.filter(n => !(n in COLOR_FIJO) && !n.startsWith('parte-') && n !== 'carro-o-moto');
+  const colores = dibujadas.map(n => oklab(tonosDeIcono(colorDeIcono(n)).base));
+  const parecidas = dibujadas.flatMap((a, i) => dibujadas.slice(0, i)
+    .filter((b, j) => Math.hypot(...colores[i].map((v, k) => v - colores[j][k])) < 0.075)
+    .map(b => `${a} y ${b}`));
+  expect(dibujadas).toHaveLength(17);
+  expect(parecidas).toEqual([]);
 });
