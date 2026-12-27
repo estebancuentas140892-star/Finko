@@ -96,6 +96,7 @@ test('terminar una deuda se celebra y dice qué queda libre', async ({ page }) =
   await abrir(page, { ...ESTADO, compromisos: [deuda('u', 'Falabella', 90_000, 90_000, 24, 0), ESTADO.compromisos[2]] });
   await page.locator('.deu-toca [data-action="deuda-pagar"]').click();
   await expect(hoja(page)).toContainText('Ya no le debes nada a Falabella');
+  await expect(hoja(page).locator('.tino-asomado[data-pose="avion"]')).toBeVisible();
   await expect(hoja(page)).toContainText('Cada mes te quedan libres $90.000.');
   await hoja(page).locator('[data-action="deuda-pasar-cuota"]').click();
   await guardado(page, s => s.config.planDeudas?.extra === 90_000);

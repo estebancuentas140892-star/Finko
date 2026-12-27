@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Un Tino para cada categoría - 2026-12-27**
+Cinco categorías y el avioncito al terminar una deuda ([ADR 339](DECISIONS/339-un-tino-para-cada-categoria.md)). SW v1121.
+
 **Arriba, sin nombre y en placa - 2026-12-27**
 Las pestañas con filo dorado, el ojo junto al valor ([ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)). SW v1120.
 
@@ -40,9 +43,6 @@ Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en
 
 **Los grupos de Inicio en metal - 2026-12-27**
 Urgente, Pendientes y Consejos, como los cuadros de Día a día ([ADR 333](DECISIONS/333-los-grupos-de-inicio-en-metal.md)). En Deudas ya no se agrega la tarjeta ([ADR 334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)). SW v1116.
-
-**La parte de arriba en metal - 2026-12-27**
-La luz de los botones en cada sección ([ADR 331](DECISIONS/331-la-parte-de-arriba-en-metal.md)). SW v1115.
 
 ---
 

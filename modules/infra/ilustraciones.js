@@ -146,6 +146,25 @@ export const TINO_ORIGINAL = Object.freeze({
   enredado:         { ancho: 720, alto: 878 },
   oreja:            { ancho: 790, alto: 804 },
   cierra:           { ancho: 578, alto: 698 },
+  // TIN.7 (ADR 339)
+  avion:            { ancho: 2076, alto: 1280 },
+  melena:           { ancho: 1100, alto: 1177 },
+  mercado:          { ancho: 971, alto: 1243 },
+  restaurante:      { ancho: 948, alto: 1072 },
+  cafe:             { ancho: 817, alto: 908 },
+  antojo:           { ancho: 907, alto: 1100 },
+});
+
+/**
+ * El Tino de cada categoría (ADR 339): se asoma por encima de su hoja. La que
+ * no está acá no lleva ninguno: su dibujo todavía no llega.
+ */
+export const TINO_DE_CATEGORIA = Object.freeze({
+  Mercado: 'mercado',
+  Restaurantes: 'restaurante',
+  Café: 'cafe',
+  Antojos: 'antojo',
+  'Cuidado personal': 'melena',
 });
 
 /**
