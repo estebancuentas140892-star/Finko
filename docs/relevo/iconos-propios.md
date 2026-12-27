@@ -32,7 +32,7 @@
 
 ## La forma escogida (2026-12-26)
 
-**El metal de los bancos en el color de su categoría, con las líneas en negro.** Igual en claro y en oscuro.
+**El metal de los bancos en el color de su categoría, con las líneas en negro y un filo de luz.** Igual en claro y en oscuro. El usuario lo escogió entre cuatro: vivo, casi sin sombra.
 
 - **Sale del tono "En oscuro" de la tabla,** el más claro. El otro es el de las barras en el tema claro.
 - **Lo que el dibujo deja vacío por fuera** (la pizza, la claqueta) sigue vacío.
@@ -100,8 +100,7 @@ Queda en pausa y toca los mismos archivos. Al traer `main`:
 
 ## Lo que falta
 
-- **La luz de los íconos** (PR 170, en borrador, sin publicar): el usuario los ve un poco oscuros. La rama tiene la 1, más luz; no lo convenció del todo. Se le mostraron además color vivo (la recomendada: 35 % más color, sin tocar la claridad), vivo con filo de luz y vivo sin reflejos. Se espera cuál escoge. Las líneas más delgadas borran detalles de Mascotas y del Carro.
-- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `#000`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
+- **Dibujos de Día a día:** Antojos, Familia, Tecnología y Otros. Hoy llevan la figura de línea sobre su metal. Al llegar uno, se reemplaza el dibujo de su archivo en `assets/svg/iconos/propios/`, con las líneas en `"#000"`, y se corren `scripts/metal-iconos.js` y `scripts/sync-sprite.py`.
 - **El de Más,** para la barra: hoy son tres puntos.
 - **Ya están en Más** ([ADR 320](../DECISIONS/320-los-dibujos-propios-en-mas.md)): Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes.
 - **Para que los sellos de Inicio también lleven dibujos propios:** Fijos, Deudas, Límites, Reservas, Metas e Inversión.

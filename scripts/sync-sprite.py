@@ -90,7 +90,7 @@ PRIMITIVAS_PERMITIDAS = {'path', 'circle', 'rect', 'line'}
 # (script, foreignObject, image, text, filtros, mascaras).
 ETIQUETAS_FULLCOLOR = {
     'path', 'circle', 'rect', 'line', 'polygon', 'polyline', 'ellipse',
-    'g', 'defs', 'lineargradient', 'radialgradient', 'stop', 'pattern',
+    'g', 'defs', 'lineargradient', 'radialgradient', 'stop', 'pattern', 'use',
 }
 ATRIBUTOS_PROHIBIDOS_RAIZ = {'width', 'height', 'id', 'class', 'style'}
 

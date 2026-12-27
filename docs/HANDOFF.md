@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El metal de los bancos en los íconos propios, y el ojo con el $ - 2026-12-26**
-Líneas negras sobre el metal de su color, igual en claro y en oscuro, y con más luz ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1100.
+Líneas negras con filo de luz sobre el metal de su color ([ADR 322](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). SW v1100.
 
 **El dibujo de Mascotas - 2026-12-26**
 Faltan Antojos, Familia, Tecnología y Otros ([plan](relevo/iconos-propios.md)). SW v1097.

@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': '1a8e3808eb93',
-  './index.html': '1a8e3808eb93',
+  './': '882ce516bf2a',
+  './index.html': '882ce516bf2a',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'ff48d50f0f84',
   './styles/tokens.css': 'cc98e0e8181f',
@@ -27,7 +27,7 @@ self.HUELLAS = {
   './styles/responsive.css': 'd7956e8289e7',
   './styles/identidad.css': '8a6d5547c71a',
   './styles/inicio.css': '7f9f7c30d9a5',
-  './styles/aspecto.css': '71d7cebd7009',
+  './styles/aspecto.css': '48c8aafcb8a4',
   './styles/por-resolver.css': 'b377f324d640',
   './styles/consejos.css': 'af738b7a403c',
   './styles/primer-uso.css': '5e6c278f5a7f',
@@ -50,7 +50,7 @@ self.HUELLAS = {
   './modules/infra/crud.js': '3d4fbf5daffb',
   './modules/infra/adjuntos.js': '841bba5097ae',
   './modules/infra/taxonomia.js': 'e7a452584db0',
-  './modules/infra/tonos.js': '833510ff06ba',
+  './modules/infra/tonos.js': 'ef285819f87e',
   './modules/infra/cuenta-helper.js': '8fca5e164e13',
   './modules/infra/pago-compromiso.js': 'a012d0f3e8b3',
   './modules/infra/interes-deuda.js': '6b38cde63688',
