@@ -376,6 +376,11 @@ describe('calcularActivos()', () => {
 // ── calcularPasivos() ─────────────────────────────────────────────
 
 describe('calcularPasivos()', () => {
+  it('una tarjeta que no debe nada no es una deuda sin saldo (ADR 340)', () => {
+    const tc = { tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', cupoTotal: 3000000, saldoTotal: 0, activo: true };
+    expect(calcularPasivos([tc])).toEqual(calcularPasivos([]));
+  });
+
   it('suma saldoTotal de deudas activas', () => {
     const r = calcularPasivos([deuda()]);
     expect(r.total).toBe(12_000_000);

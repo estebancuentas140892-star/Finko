@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(compromisos): TAR.1, la tarjeta de crédito empieza en $0 · 2026-12-27
+
+SW v1123. [ADR 340](DECISIONS/340-la-tarjeta-empieza-en-cero.md), ficha [deudas](contexto/deudas.md).
+
+- `tarjetaEnCero()` (`infra/interes-deuda.js`) decide en toda la app qué tarjeta no es deuda. `empiezaADeber()` mueve `fechaInicio` al mes siguiente con la primera compra o avance: sin eso, los días de pago viejos salían vencidos.
+- `ui/agregar-tarjeta.js` abre el alta sobre el + y devuelve la tarjeta creada; el gasto a medias no se toca.
+
 ### feat(inicio): REG.2, "Qué bueno verte" en una ventana · 2026-12-27
 
 SW v1122. [ADR 337](DECISIONS/337-que-bueno-verte-en-una-ventana.md), ficha [regreso](contexto/regreso.md).

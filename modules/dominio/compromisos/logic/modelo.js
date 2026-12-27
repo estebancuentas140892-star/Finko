@@ -10,6 +10,7 @@ import { leerDecimal, pesosDe, esCodigoMoneda, infoMoneda, MONEDA_BASE } from '.
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
 import { ocurrenciasEnRango, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { marcaDePago } from '../../../infra/fila-pago.js';
+import { tarjetaEnCero } from '../../../infra/interes-deuda.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
 import { pareceTarjeta, limpiarLlave, errorFormatoLlave, esTipoLlave } from '../../../infra/llaves.js';
 
@@ -216,7 +217,7 @@ export function calcularFijosMensuales(compromisos) {
  * @returns {{ saldoTotal: number, cuotaMensual: number, cantidad: number, saldadas: number }}
  */
 export function resumenDeudas(compromisos) {
-  const deudas = compromisosActivos(compromisos).filter(c => esDeuda(c.tipo));
+  const deudas = compromisosActivos(compromisos).filter(c => esDeuda(c.tipo) && !tarjetaEnCero(c));
   return {
     saldoTotal:   deudas.reduce((acc, c) => acc + (Number(c.saldoTotal) || 0), 0),
     cuotaMensual: deudas.reduce((acc, c) => acc + calcularCompromisoMensual(c), 0),
@@ -559,15 +560,18 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
     }
   } else if (esDeuda(datos.tipo)) {
     const saldo = Number(datos.saldoTotal);
-    if (isNaN(saldo) || saldo <= 0) {
-      errores.push('Escribe cuánto debes hoy. Por ejemplo: 3.200.000');
+    // ADR 340: una tarjeta puede no deber nada. Vacío no es cero: hay que decirlo.
+    const esTarjeta = datos.tipo === 'deuda-entidad' && datos.categoria === 'Tarjeta de crédito';
+    const enCero = esTarjeta && saldo === 0 && String(datos.saldoTotal ?? '').trim() !== '';
+    if (!enCero && (isNaN(saldo) || saldo <= 0)) {
+      errores.push(esTarjeta ? 'Escribe cuánto debes hoy. Si no debes nada, escribe 0.' : 'Escribe cuánto debes hoy. Por ejemplo: 3.200.000');
     }
     // D.13: en deuda personal la cuota es opcional (fiado, préstamos sin
     // cuota fija se abonan libre). Si viene, debe ser > 0. En entidad sigue
     // siendo obligatoria: sin cuota no hay plan de pago que simular.
     const esPersonal = datos.tipo === 'deuda-personal';
     const cuotaVacia = datos.cuotaMensual === '' || datos.cuotaMensual === undefined || datos.cuotaMensual === null;
-    if (!(esPersonal && cuotaVacia)) {
+    if (!((esPersonal || enCero) && cuotaVacia)) {
       const cuota = Number(datos.cuotaMensual);
       if (isNaN(cuota) || cuota <= 0) {
         errores.push('Escribe cuánto pagas cada mes. Por ejemplo: 350.000');

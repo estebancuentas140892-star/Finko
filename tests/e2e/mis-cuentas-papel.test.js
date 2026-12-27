@@ -423,7 +423,7 @@ test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => 
     await teclear(form.locator('[data-pregunta-on]'), ['3', '5', '0', '000']);
     await form.locator('[data-preguntas-seguir]:visible').click();
     await form.locator('[data-pregunta-on] [data-dia="15"]').first().click();
-    await expect(form.locator('.deuda-tarjeta-nota')).toHaveText('Lo que debes también queda en Gastos, en Deudas.');
+    await expect(form.locator('.deuda-tarjeta-nota')).toHaveText('Al pagar con ella, lo que debes sale solo en Deudas.');
     await expect(form.locator('.papel__mas')).not.toContainText(['Cuotas que faltan']);
     const guardar = form.locator('button[type="submit"]:visible');
     await expect(guardar).toHaveText('Guardar tarjeta');

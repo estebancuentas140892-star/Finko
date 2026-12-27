@@ -43,6 +43,7 @@ import { cuotaDelMes, vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
 import { ve } from '../../../infra/nivel.js';
+import { tarjetaEnCero } from '../../../infra/interes-deuda.js';
 import { htmlAbajoDeudas } from './deudas-telefono.js';
 import { htmlAbajoFijos } from './fijos.js';
 
@@ -320,7 +321,7 @@ export function renderListaCompromisos() {
     return;
   }
 
-  const activos    = compromisosActivos(S.compromisos);
+  const activos    = _conAlgoPorPagar();
   const fijosTodos = activos.filter(c => c.tipo === 'fijo');
   const deudasTodas = activos.filter(c => esDeuda(c.tipo));
 
@@ -956,6 +957,9 @@ function _agruparPorUrgencia(items, atrasos, prefijoMes) {
   return { g, esActual, montosVencidos, falta };
 }
 
+/** Los compromisos activos. Una tarjeta en $0 está en Mis cuentas, no aquí (ADR 340). */
+const _conAlgoPorPagar = () => compromisosActivos(S.compromisos).filter(c => !tarjetaEnCero(c));
+
 /**
  * Lo que falta pagar en el mes que muestra el bloque (REV.2a, ADR 140): lo
  * vencido más lo que falta del mes, fijos y cuotas, con los montos de las
@@ -969,7 +973,7 @@ function _agruparPorUrgencia(items, atrasos, prefijoMes) {
 export function faltaPorPagarDelMes() {
   const prefijoMes = prefijoMesBloque();
   const lente = filtroDeLente();
-  const activos = compromisosActivos(S.compromisos).filter(c =>
+  const activos = _conAlgoPorPagar().filter(c =>
     lente === 'fijo' ? c.tipo === 'fijo'
       : lente === 'deuda' ? esDeuda(c.tipo)
       : c.tipo === 'fijo' || esDeuda(c.tipo));

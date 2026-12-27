@@ -45,6 +45,7 @@ import { anotarGastos } from '../dominio/gastos/index.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
 import { anotarDelExtracto, guardarConElGasto, leerArchivo, leerMensaje, tarjetasConCupo } from '../dominio/documentos/index.js';
+import { agregarTarjeta } from './agregar-tarjeta.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { empresaDicha } from '../dominio/documentos/apartado.js';
 import { bancoSinCuenta, cuentaDicha, entender, monedaDicha, pareceMensaje, pesosDelCobro, traeCodigo } from '../dominio/documentos/entender.js';
@@ -656,6 +657,17 @@ function _agregarCuenta() {
   vigia.observe(hoja, { attributes: true, attributeFilter: ['data-open'] });
 }
 
+/** Lo mismo con una tarjeta de crédito (ADR 340). */
+function _agregarTarjeta() {
+  const estado = _e;
+  _cerrarHoja();
+  cerrarModal(_overlay());
+  agregarTarjeta((origen) => {
+    abrirAnotar({ estado });
+    if (origen) _poner('cuentaId', origen);
+  });
+}
+
 /** Lo que se está anotando, en su formulario y con lo que ya se sabe. */
 function _alFormulario() {
   const a = _actual();
@@ -934,7 +946,7 @@ const HOJAS = {
     if (_e.extracto) return { titulo: '¿De qué cuenta es?', cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: [], elegida: _e.extracto.cuentaId, ocultos }) };
     return {
       titulo: ingreso ? '¿A dónde llegó?' : '¿Con qué pagaste?',
-      cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: ingreso ? [] : tarjetas, elegida: ingreso && _actual()?.bancoNuevo ? null : _actual()?.cuentaId, ocultos, otra: ingreso ? 'anotar-bancos' : 'anotar-agregar-cuenta' }),
+      cuerpo: vista.htmlHojaCuenta({ cuentas, tarjetas: ingreso ? [] : tarjetas, elegida: ingreso && _actual()?.bancoNuevo ? null : _actual()?.cuentaId, ocultos, otra: ingreso ? 'anotar-bancos' : 'anotar-agregar-cuenta', otraTarjeta: ingreso ? '' : 'anotar-agregar-tarjeta' }),
     };
   },
   bancos: () => ({ titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: vista.htmlHojaBancos() }),
@@ -1333,6 +1345,7 @@ function _registrar() {
     'anotar-hoja': el => _abrirHoja(el.dataset.hoja, el),
     'anotar-bancos': () => _abrirHoja('bancos'),
     'anotar-agregar-cuenta': _agregarCuenta,
+    'anotar-agregar-tarjeta': _agregarTarjeta,
     'anotar-poner': el => _poner(el.dataset.campo, el.dataset.valor),
     'anotar-dato': _ponerDato,
     'anotar-completar': (el) => {

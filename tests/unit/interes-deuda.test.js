@@ -1,6 +1,6 @@
 /** El interés de un pago y lo que baja la deuda (ADR 283). */
 import { describe, it, expect } from 'vitest';
-import { interesDelMes, interesDelPago, loQueBaja, tasaDelMes, tasaSabida } from '../../modules/infra/interes-deuda.js';
+import { interesDelMes, interesDelPago, loQueBaja, tasaDelMes, tasaSabida, empiezaADeber, tarjetaEnCero } from '../../modules/infra/interes-deuda.js';
 
 const credito = (x = {}) => ({ id: 'd', tipo: 'deuda-entidad', categoria: 'Libre inversión', saldoTotal: 1_000_000, cuotaMensual: 100_000, tasa: 0.24, tasaUnidad: 'EA', diaPago: 10, activo: true, ...x });
 const HOY = '2026-12-22';
@@ -48,5 +48,28 @@ describe('interes-deuda', () => {
 
   it('sin saber la tasa no se inventa un interés', () => {
     expect(interesDelPago(credito({ tasa: null }), [], 100_000, HOY)).toBe(0);
+  });
+});
+
+describe('la tarjeta como medio de pago (ADR 340)', () => {
+  const tc = (x = {}) => ({ tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', cupoTotal: 3_000_000, saldoTotal: 0, ...x });
+
+  it('en cero es la que tiene cupo y no debe; sin cupo sigue siendo una deuda', () => {
+    expect(tarjetaEnCero(tc())).toBe(true);
+    expect(tarjetaEnCero(tc({ saldoTotal: 1 }))).toBe(false);
+    expect(tarjetaEnCero(tc({ cupoTotal: null }))).toBe(false);
+    expect(tarjetaEnCero(tc({ saldoTotal: null }))).toBe(false);
+    expect(tarjetaEnCero(tc({ categoria: 'Vivienda' }))).toBe(false);
+  });
+
+  it('al usarla se empieza a pagar el mes siguiente, también al cambiar de año', () => {
+    expect(empiezaADeber(tc(), '2026-11-30')).toEqual({ fechaInicio: '2026-12-01' });
+    expect(empiezaADeber(tc(), '2026-12-22')).toEqual({ fechaInicio: '2027-01-01' });
+  });
+
+  it('si ya debía, la fecha no se mueve; editar su única compra, sí', () => {
+    expect(empiezaADeber(tc({ saldoTotal: 80_000 }), '2026-12-22')).toEqual({});
+    expect(empiezaADeber(tc({ saldoTotal: 80_000 }), '2026-12-22', 80_000)).toEqual({ fechaInicio: '2027-01-01' });
+    expect(empiezaADeber(tc(), undefined)).toEqual({});
   });
 });

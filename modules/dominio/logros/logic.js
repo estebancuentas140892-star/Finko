@@ -13,6 +13,7 @@
 
 import { hoy } from '../../infra/utils.js';
 import { memoizar } from '../../infra/memo.js';
+import { tarjetaEnCero } from '../../infra/interes-deuda.js';
 import { UMBRAL_GASTO_HORMIGA, topeHormiga, gastosHormiga, aprendidosDe } from '../../infra/hormiga.js';
 
 // ── TABLA DE LOGROS ──────────────────────────────────────────────
@@ -128,14 +129,18 @@ const _rachaMesesCompletosMemo = memoizar(rachaMesesCompletos, ['gastos']);
  * D4: "la deuda no se pagó, se transformó"). Una deuda archivada manualmente
  * DESPUÉS de llegar a saldo 0 sigue contando: sí se pagó.
  *
+ * Una tarjeta puede nacer en $0 (ADR 340): cuenta solo si se le hizo un pago.
+ *
  * @param {import('../../core/state.js').Compromiso[]} compromisos
+ * @param {import('../../core/state.js').Gasto[]} [gastos]
  * @returns {number}
  */
-export function deudasSaldadas(compromisos) {
+export function deudasSaldadas(compromisos, gastos = []) {
   if (!Array.isArray(compromisos)) return 0;
+  const conPago = new Set((gastos ?? []).filter(g => g?.compromisoId && !g.consumoTC).map(g => g.compromisoId));
   return compromisos.filter(c =>
     (c.tipo === 'deuda-entidad' || c.tipo === 'deuda-personal') &&
-    Number(c.saldoTotal) === 0
+    Number(c.saldoTotal) === 0 && (!tarjetaEnCero(c) || conPago.has(c.id))
   ).length;
 }
 
@@ -406,7 +411,7 @@ export const LOGROS = [
     emoji:   '🎉',
     desc:    'Saldaste una deuda por completo.',
     hint:    'Abona a una deuda hasta llevar su saldo a cero.',
-    eval:    s => deudasSaldadas(s.compromisos) >= 1,
+    eval:    s => deudasSaldadas(s.compromisos, s.gastos) >= 1,
   },
   {
     id:      'tres-deudas-saldadas',
@@ -416,8 +421,8 @@ export const LOGROS = [
     emoji:   '🏆',
     desc:    'Saldaste 3 deudas por completo.',
     hint:    'Sigue abonando: saldar 3 deudas te desbloquea este logro.',
-    eval:    s => deudasSaldadas(s.compromisos) >= 3,
-    progreso: s => ({ actual: Math.min(deudasSaldadas(s.compromisos), 3), meta: 3 }),
+    eval:    s => deudasSaldadas(s.compromisos, s.gastos) >= 3,
+    progreso: s => ({ actual: Math.min(deudasSaldadas(s.compromisos, s.gastos), 3), meta: 3 }),
   },
   {
     id:      'hormiga-a-raya',

@@ -33,6 +33,12 @@ describe('planDeDeudas()', () => {
     expect(plan([{ ...MAMA, saldoTotal: 0 }])).toMatchObject({ hay: true, deudas: [], debes: 0 });
   });
 
+  it('una tarjeta en $0 no cuenta como deuda, ni terminada', () => {
+    const enCero = { ...TARJETA, saldoTotal: 0, cupoTotal: 3_000_000 };
+    expect(plan([enCero])).toMatchObject({ hay: false, deudas: [], debes: 0 });
+    expect(plan([enCero, MAMA]).orden.map(d => d.id)).toEqual(['ma']);
+  });
+
   it('una deuda de banco sin su interés se dice y va después de las que sí lo tienen', () => {
     const m = plan([banco('x', 'Popular', 100_000, 50_000, 26, null), TARJETA, MAMA]);
     expect(m.faltaInteres.map(d => d.id)).toEqual(['x']);

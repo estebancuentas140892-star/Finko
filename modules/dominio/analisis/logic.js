@@ -20,6 +20,7 @@ import { UVT, TOPES_RENTA_UVT, UMBRAL_ALERTA_RENTA }    from '../../core/constan
 import { estimarIngresoAnual, FACTOR_ANUAL_INGRESO }    from '../../infra/financiero.js';
 import { gastosDeConsumo, esConsumo, saleDelIngreso, saleDeLoAhorrado } from '../../infra/naturaleza.js';
 import { pagosPendientesDelMes }                        from '../../infra/estado-obligacion.js';
+import { tarjetaEnCero }                                from '../../infra/interes-deuda.js';
 import { gastosHormiga }                                from '../../infra/hormiga.js';
 
 // Regex reutilizada en funciones de deteccion.
@@ -130,7 +131,7 @@ export function calcularActivos(cuentas, metas, apartados = [], inversiones = []
  * }}
  */
 export function calcularPasivos(compromisos) {
-  const deudasActivas = compromisosActivos(compromisos).filter(c => esDeuda(c.tipo));
+  const deudasActivas = compromisosActivos(compromisos).filter(c => esDeuda(c.tipo) && !tarjetaEnCero(c));
   let total = 0;
   let deudasSinSaldo = 0;
   // Ficha 16 (Z3): el aviso de deudas sin saldo sale prefiltrado a "Por pagar",
