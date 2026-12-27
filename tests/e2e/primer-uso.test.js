@@ -152,7 +152,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#onboarding [data-action="lugar-otros"]').click();
     const otros = await revisar('.pu-otros');
     expect(otros).toHaveLength(9);
-    // Ningún nombre roza el borde, y el logo va a la misma altura con uno o dos renglones (ADR 355).
+    // Ningún nombre roza el borde, y el logo va a la misma altura en todos (ADR 355).
     const nombres = await page.locator('.pu-otros .pu-lugar').evaluateAll(els => els.map((el) => {
       const c = el.getBoundingClientRect(), texto = document.createRange(), logo = el.firstElementChild.getBoundingClientRect();
       texto.selectNodeContents(el.lastElementChild);

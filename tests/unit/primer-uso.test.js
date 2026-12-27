@@ -124,9 +124,11 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('[type="submit"]').textContent).toBe('Intentar otra vez');
   });
 
-  it('los nombres de dos renglones van juntos en su fila, y Colpatria conserva su nombre completo (ADR 355)', () => {
-    const nombres = [...div(htmlOtrosLugares()).querySelectorAll('.pu-lugar')].map(b => b.textContent.trim().split(' ').length);
-    expect(nombres).toEqual([1, 1, 1, 2, 2, 2, 1, 1, 1]);
+  it('cada banco se lee en un renglón, y la cuenta y el lector de pantalla conservan el nombre completo (ADR 355 D7)', () => {
+    const cuadros = [...div(htmlOtrosLugares()).querySelectorAll('.pu-lugar')];
+    for (const c of cuadros) expect(c.textContent.trim()).not.toContain(' ');
+    expect(cuadros.find(c => c.dataset.lugar === 'bogota').getAttribute('aria-label')).toBe('Banco de Bogotá');
+    expect(cuadros.find(c => c.dataset.lugar === 'nu').hasAttribute('aria-label')).toBe(false);
     expect(cuentaDelLugar({ id: 'scotiabank', monto: 0, nombre: '' }).nombre).toBe('Scotiabank Colpatria');
   });
 

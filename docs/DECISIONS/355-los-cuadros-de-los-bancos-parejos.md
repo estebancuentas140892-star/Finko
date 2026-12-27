@@ -1,6 +1,6 @@
 # ADR 355 - Los cuadros de los bancos, parejos
 
-**Estado:** Aceptada (2026-12-27, SW v1142). Falta el visto del usuario en su celular.
+**Estado:** Aceptada (2026-12-27, SW v1142; D7, SW v1144). D7 cambia D2 y D3. Falta el visto del usuario en su celular.
 **Fecha:** 2026-12-27
 **Autores:** Linay (el pedido, punto por punto). Claude Opus 5.6 (reparto e implementación).
 **Relación:** **ajusta** el [324](324-registrar-y-la-primera-vez-como-inicio.md) y el [329](329-para-empezar-en-cuadros.md), y completa el [351](351-la-pantalla-del-nombre-en-piezas.md).
@@ -19,6 +19,7 @@ En "¿Dónde tienes tu dinero?" y su ventana, "Bancolombia" y "Escribir otro" ro
 - **D4. "Otro" es un cuadro más,** en acero (otra opción, ADR 350) y con el relieve de los logos. También en Fijos y Deudas vacíos.
 - **D5. "Lo hago después" va en plata** y cierra el conjunto, como "Continuar" en la pantalla del nombre.
 - **D6. La ventana se llama "¿Dónde más?",** en un renglón.
+- **D7. En "¿Dónde más?" todos los nombres van en un renglón.** Bogotá, Occidente y Popular se leen así solo en el cuadro, como Colpatria: la cuenta y el lector de pantalla dicen "Banco de Bogotá". Guardar el espacio de dos renglones en todos (D2) subía los logos de los que tenían uno, y Linay lo vio en su celular. Ahora el logo y su nombre van al centro, igual que en "¿Dónde tienes tu dinero?".
 
 ## Alternativas descartadas
 
