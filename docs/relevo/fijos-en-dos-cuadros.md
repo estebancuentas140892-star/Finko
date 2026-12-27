@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: Fijos en dos cuadros
 
-> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: por pegar.** Parte del Fijos que ya está dibujado y aprobado en el lienzo: no lo reemplaza, lo reparte.
+> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: dibujado.** Siguen [sus correcciones](fijos-correcciones.md). Parte del Fijos que ya está dibujado y aprobado en el lienzo: no lo reemplaza, lo reparte.
 > **Se pega con** tres imágenes y un archivo, que tiene Linay: `1-fijos-hoy`, `2-dia-a-dia-en-la-app`, `3-iconos-de-finko` e `iconos-y-logos-de-finko.txt`. El arte del archivo sale de `assets/svg/iconos/propios/` y los tonos, de `tonosDeMarca()`.
 > **Pegarlo aprueba tres propuestas de Claude:** los cuadros "Por pagar" y "Pagados" ([ADR 317](../DECISIONS/317-dia-a-dia-en-dos-cuadros.md)); el renglón de "Pagados" igual al de Día a día, sin el cuadrito del día; y "Sin tocar tu fondo" en vez de "De lo libre".
 > **Al programar:** lo aprobado antes está programado y sin publicar en el PR 150 ([su texto](https://github.com/estebancuentas140892-star/finko/pull/150)). Linay pidió no retomarlo hasta que Inicio, Día a día, Primera impresión y Registrar estén completos.

@@ -20,6 +20,12 @@ SW v1109. [ADR 325](DECISIONS/325-tino-con-luz-volumen-y-pelaje.md), ficha [iden
 - El SVG sigue siendo el original: `scripts/tino.mjs` saca de él la imagen. Un dibujo nuevo pasa por ahí y sale igual a los demás.
 - Las líneas oscuras son las que separan las partes: un dibujo nuevo sin contorno saldría casi plano.
 
+### style(categorias): ICO.8, los dibujos nuevos de cinco categorías · 2026-12-27
+
+- El usuario cambió Mercado (una bolsa), Restaurantes, Cuidado personal y Salud, y dibujó Tecnología. Van tal como los hizo, sobre el mismo metal.
+- En Restaurantes, el espacio entre la pizza y su pedazo queda vacío, como en el dibujo.
+- Faltan Antojos, Familia y Otros ([plan](relevo/iconos-propios.md)).
+
 ### style(primer-uso): los cuadros de los bancos, parejos · 2026-12-27
 
 SW v1106. [ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D8, ficha [aspecto-telefono](contexto/aspecto-telefono.md).
