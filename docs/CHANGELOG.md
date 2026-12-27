@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(inicio): ASP.18, la inversión dice cuánto recibes y los botones van en metal · 2026-12-27
+
+SW v1140. [ADR 354](DECISIONS/354-la-inversion-dice-cuanto-recibes.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `.res-boton` ya no lee `--tono` ni `--sello`: el que deja como está es de plata y el de en medio lleva `data-metal="acero"`.
+- `cuidadosDeHoy` da `monto` y `cerca` para una inversión. El calendario conserva su texto.
+
 ### style(aspecto): ASP.17, la barra con relieve y los botones de arriba parejos · 2026-12-27
 
 SW v1139. [ADR 352](DECISIONS/352-la-barra-con-relieve-y-la-placa-pareja.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).

@@ -13,6 +13,7 @@ import { logoDeEntidad } from '../infra/bancos.js';
 import { diasHastaFecha, planDeReferencia } from '../infra/bolsas.js';
 import { estimarSalarioMensual } from '../infra/financiero.js';
 import { iconoCategoria } from '../infra/icons.js';
+import { proyectarInversion } from '../infra/portafolio.js';
 import { f } from '../infra/utils.js';
 import { gastoDelMesQueSaleDelIngreso } from '../dominio/ahorro/logic.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
@@ -31,6 +32,16 @@ function _masDeLoQueRecibe(state, hoyISO) {
   const extra = (state.ingresosPuntuales ?? []).filter(i => i?.fecha?.startsWith(mes)).reduce((s, i) => s + (Number(i.monto) || 0), 0);
   const gastado = gastoDelMesQueSaleDelIngreso(state.gastos ?? [], mes);
   return gastado > fijo + extra ? { gastado, recibe: fijo + extra } : null;
+}
+
+/** Cuánto recibe y qué pasa si no hace nada. Sin tasa no hay ganancia que calcular: es lo que puso. */
+function _loQueRecibe(inv, vence, hoyISO) {
+  const recibe = proyectarInversion(inv)?.valorFuturo;
+  const dia = vence === hoyISO ? 'hoy' : `el ${fechaLarga(vence, hoyISO)}`;
+  return {
+    monto: Math.round(recibe ?? Number(inv.monto)), cerca: recibe !== undefined,
+    lineas: [`${recibe === undefined ? `Es lo que pusiste. Se cumple ${dia}` : `Lo recibes ${dia}`}. ${inv.tipo === 'CDT' ? 'Si no le avisas al banco, puede renovarse solo.' : 'Algunas inversiones se renuevan solas.'}`],
+  };
 }
 
 /**
@@ -64,7 +75,7 @@ export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
     if (dias === null || dias < 0 || dias > DIAS_INVERSION_POR_VENCER) continue;
     pendientes.push({
       clave: `inversion-por-vencer:${inv.id}`, parte: 'inversion', dibujo: logoDeEntidad(inv.entidad), titulo: nombreDeInversion(inv), cuando: franjaDe(dias), que: nombreDeInversion(inv), pasa: dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`,
-      lineas: ['Decide si retiras el dinero. Algunas inversiones se renuevan solas.'], botones: [{ texto: 'Revisar', accion: 'inversion-detalle', datos: { id: inv.id }, ventana: true }],
+      ..._loQueRecibe(inv, vence, hoyISO), botones: [{ texto: 'Revisar', accion: 'inversion-detalle', datos: { id: inv.id }, ventana: true }],
     });
   }
   for (const a of state.apartados ?? []) {
