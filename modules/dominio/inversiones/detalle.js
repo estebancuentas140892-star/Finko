@@ -34,7 +34,7 @@ import {
   yaVencio,
   rasgoTipo,
 } from './logic.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 
 const _m = (valor) => (montosOcultos('inversion') ? SALDO_MASCARA_CUENTA : f(valor));
@@ -183,7 +183,7 @@ export function htmlInversionTelefono(inversiones) {
   return `
     <section class="reservas-resumen" aria-labelledby="inv-resumen-titulo">
       <h2 class="reservas-resumen__rotulo" id="inv-resumen-titulo">Pusiste a crecer</h2>
-      <p class="reservas-resumen__total" data-cabe="tarjeta">${_m(total)}</p>
+      <div class="cifra-y-ojo"><p class="reservas-resumen__total" data-cabe="tarjeta">${_m(total)}</p>${htmlOjoTarjeta(montosOcultos('inversion'), 'ojo-cifra')}</div>
       ${pastilla}
     </section>
     ${etapa}

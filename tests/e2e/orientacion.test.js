@@ -1,7 +1,7 @@
 /**
  * orientacion.test.js - ORI.1 (ADR 215): la orientación del teléfono.
  *
- * El (?) del encabezado abre "¿Para qué sirve?" con el texto del lugar a la
+ * El botón del final de cada sección abre "¿Cómo funciona?" con el texto del lugar a la
  * vista; sus filas llevan al lugar correcto y cierran la hoja. La hoja pasa
  * axe y la zona de toque de 44 px en los dos temas (misma vara que
  * a11y-gastos.test.js). En escritorio el (?) no existe. Los vacíos de Ahorro
@@ -64,20 +64,20 @@ async function despejar(page) {
 }
 
 for (const tema of ['dark', 'light']) {
-  test.describe(`"¿Para qué sirve?", tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1a, ADR 215)`, () => {
+  test.describe(`"¿Cómo funciona?", tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1a, ADR 215)`, () => {
     test.use({ viewport: { width: 393, height: 740 }, colorScheme: tema });
     test.beforeEach(async ({ page }) => {
       if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
     });
 
-    test('el (?) de Gastos abre la hoja de Día a día; una fila lleva a Deudas y la cierra', async ({ page }) => {
+    test('el botón del final de Gastos abre la hoja de Día a día; una fila lleva a Deudas y la cierra', async ({ page }) => {
       await sembrar(page, CON_DATOS);
       await page.goto('/#gast');
       await expect(page.locator('#sec-gast.active')).toBeVisible({ timeout: 10_000 });
       await despejar(page);
-      await page.locator('#sec-gast .bloque-gastos__ayuda').click();
+      await page.locator('#sec-gast > .como-funciona').click();
       const hoja = page.locator('#modal-para-que[data-open]');
-      await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
+      await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Cómo funciona Día a día?');
       await expect(hoja.locator('.para-que__texto')).toContainText('lo que gastas cada día');
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
@@ -87,14 +87,14 @@ for (const tema of ['dark', 'light']) {
       await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
     });
 
-    test('en Ahorro el (?) abre la hoja de la pestaña, con los cuatro lugares', async ({ page }) => {
+    test('en Ahorro el botón del final abre la hoja de la pestaña, con los cuatro lugares', async ({ page }) => {
       await sembrar(page, UNA_CUENTA);
       await page.goto('/#apartados');
       await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
       await despejar(page);
-      await page.locator('#sec-apartados .bloque-ahorro__ayuda').click();
+      await page.locator('#sec-apartados > .como-funciona').click();
       const hoja = page.locator('#modal-para-que[data-open]');
-      await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Para qué sirve Reservas?');
+      await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Cómo funciona Reservas?');
       await expect(hoja.locator('.para-que__fila--aqui')).toContainText('Reservas · estás aquí');
       await expect(hoja.locator('a.para-que__fila')).toHaveCount(3);
       await page.waitForTimeout(250);
@@ -104,7 +104,7 @@ for (const tema of ['dark', 'light']) {
   });
 }
 
-test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () => {
+test.describe('la hoja "¿Cómo funciona?" se desplaza en un teléfono bajo (ADR 260)', () => {
   test.use({ viewport: { width: 320, height: 480 } });
 
   test('lo de abajo de la hoja se alcanza desplazando su cuerpo', async ({ page }) => {
@@ -112,7 +112,7 @@ test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () =
     await page.goto('/#apartados');
     await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
-    await page.locator('#sec-apartados .bloque-ahorro__ayuda').click();
+    await page.locator('#sec-apartados > .como-funciona').click();
     const hoja = page.locator('#modal-para-que[data-open]');
     await expect(hoja.locator('#para-que-titulo')).toBeVisible();
     const cuerpo = hoja.locator('#para-que-body');
@@ -127,30 +127,33 @@ test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () =
   });
 });
 
-test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
+test.describe('la explicación en las pantallas de Más (ORI.1a)', () => {
   test.use({ viewport: { width: 393, height: 740 } });
 
-  test('Me deben sin préstamos: el (?) sigue en el encabezado y abre su hoja', async ({ page }) => {
+  test('Me deben sin préstamos: la explicación está al final y abre su hoja', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#personales');
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
-    await page.locator('#sec-personales .section__ayuda').click();
-    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Me deben?');
+    await page.locator('#sec-personales > .como-funciona').click();
+    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Cómo funciona Me deben?');
   });
 
-  test('Mis cuentas con datos: el (?), la lupa y el ojo en una fila, sin tapar el título (ADR 273 D3)', async ({ page }) => {
+  test('Mis cuentas con datos: arriba solo la cifra con su ojo al lado; el nombre, para el lector de pantalla (ADR 335)', async ({ page }) => {
     await sembrar(page, CON_DATOS);
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
-    const caja = async (sel) => page.locator(`#sec-tesoreria > .section__header ${sel}`).boundingBox();
-    const [titulo, ayuda, lupa, ojo] = await Promise.all(['.section__title', '.section__ayuda', '.section__lupa', '.section__ojo'].map(caja));
-    expect(ayuda.y).toBeCloseTo(ojo.y, 0);
-    expect(ojo.y).toBeCloseTo(lupa.y, 0);
-    expect(titulo.x + titulo.width).toBeLessThanOrEqual(ayuda.x);
-    expect(ayuda.x + ayuda.width).toBeLessThanOrEqual(lupa.x);
-    expect(lupa.x + lupa.width).toBeLessThanOrEqual(ojo.x);
+    const titulo = page.locator('#title-tesoreria');
+    await expect(titulo).toHaveText('Mis cuentas');
+    expect((await page.locator('#sec-tesoreria > .section__header').boundingBox()).height).toBeLessThanOrEqual(1);
+    const [cifra, ojo] = await Promise.all(['.hero-tesoreria__valor', '.hero-tesoreria__ojo'].map(s => page.locator(s).boundingBox()));
+    expect(Math.abs(cifra.y + cifra.height / 2 - ojo.y - ojo.height / 2)).toBeLessThan(3);
+    expect(cifra.x + cifra.width).toBeLessThanOrEqual(ojo.x);
+    expect(cifra.y).toBeLessThan(60);
+    await page.locator('.hero-tesoreria__ojo').click();
+    await expect(page.locator('.hero-tesoreria__valor')).toContainText('•');
+    await expect(page.locator('.hero-tesoreria__ojo')).toBeFocused();
     // Agregar es el botón central de la barra.
     await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
   });
@@ -159,11 +162,11 @@ test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
 test.describe('escritorio no cambia (ORI.1a)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('sin (?) en ningún encabezado', async ({ page }) => {
+  test('sin "¿Cómo funciona?" en ninguna sección', async ({ page }) => {
     await sembrar(page, CON_DATOS);
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('.boton-ayuda:visible')).toHaveCount(0);
+    await expect(page.locator('.como-funciona:visible')).toHaveCount(0);
   });
 });
 
@@ -206,7 +209,7 @@ for (const tema of ['dark', 'light']) {
 test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D6)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Reservas la primera vez: la línea y "Ver para qué sirve"; queda anotada y al volver es más corta', async ({ page }) => {
+  test('Reservas la primera vez: la línea; queda anotada y al volver es más corta', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#apartados');
     await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
@@ -219,8 +222,8 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     await expect(page.locator('#sec-apartados .banner-proposito')).toBeHidden();
     await expect.poll(async () => (await leerEstado(page)).config?.seccionesVistas ?? []).toContain('apartados');
 
-    await v.locator('.ver-para-que').click();
-    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Reservas?');
+    await page.locator('#sec-apartados > .como-funciona').click();
+    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Cómo funciona Reservas?');
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
 
@@ -229,7 +232,6 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     await page.evaluate(() => { location.hash = '#apartados'; });
     await expect(v).toHaveAttribute('data-visita', 'vuelta');
     await expect(v.locator('.vacio-corto__linea')).toHaveCount(0);
-    await expect(v.locator('.ver-para-que')).toHaveCount(0);
   });
 
   test('Metas: el puente a Reservas reemplaza el aviso de 13 px', async ({ page }) => {
@@ -318,7 +320,7 @@ for (const tema of ['dark', 'light']) {
       expect(cajas[0][0]).toBe(cajas[2][0]);
       expect(cajas[1][0]).toBeGreaterThan(cajas[0][0]);
       await expect(v.locator('.vacio-cuentas__grupo')).toHaveText(['Tuyo', 'Tuyo', 'Tuyo', 'Prestado']);
-      await expect(v.locator('.ver-para-que')).toBeVisible();
+      await expect(page.locator('#sec-tesoreria > .como-funciona')).toBeVisible();
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
       expect(malos, malos.join('\n')).toEqual([]);
@@ -362,7 +364,6 @@ test.describe('Mis cuentas y Me deben en el teléfono (ORI.1c, ADR 215 D1, D4 y 
     await page.evaluate(() => { location.hash = '#tesoreria'; });
     await expect(v).toHaveAttribute('data-visita', 'vuelta');
     await expect(v.locator('.vacio-corto__linea')).toHaveCount(0);
-    await expect(v.locator('.ver-para-que')).toHaveCount(0);
   });
 
   test('Mis cuentas: al cruzar 1024 px vuelve el vacío de escritorio', async ({ page }) => {
@@ -435,14 +436,14 @@ const disparar = (page, accion, datos = {}) => page.evaluate(([a, d]) => {
 test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Día a día la primera vez: una frase, el botón de anotar y el (?) a la vista (ADR 276 D6)', async ({ page }) => {
+  test('Día a día la primera vez: una frase, el botón de anotar y la explicación al final (ADR 276 D6)', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#gast');
     await expect(page.locator('.dia-vacio')).toContainText('Anota lo que gastas', { timeout: 10_000 });
     await expect(page.locator('.dia-vacio__boton')).toBeInViewport();
     await despejar(page);
-    await page.locator('#sec-gast .bloque-gastos__ayuda').click();
-    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
+    await page.locator('#sec-gast > .como-funciona').click();
+    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Cómo funciona Día a día?');
   });
 
   test('en el formulario del fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {

@@ -45,7 +45,7 @@ import { debitosAutomaticosVencidos, creditosAutomaticosVencidos, resolverDebito
 import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado, resetearVistaAlMesActual } from './view.js';
 import { alternarPagados, cerrarPagados } from './telefono.js';
 import { initRecordatorios } from './hoja-recordatorio.js';
-import { alternarMontosOcultos } from '../../infra/privacidad.js';
+import { alternarMontosOcultos, repintarConElOjo } from '../../infra/privacidad.js';
 
 // ── HANDLERS DE NAVEGACIÓN ───────────────────────────────────────
 
@@ -626,11 +626,11 @@ export function initAgenda() {
   // (D.16a): un solo control de privacidad en toda la app. El flip con
   // `!== true` es defensivo, igual que en 'saldo-visibilidad' (ui/actions.js).
   // updSaldo() mantiene el hero de Inicio en sincronía.
-  registrarAccion('agenda-saldo-visibilidad', () => {
+  registrarAccion('agenda-saldo-visibilidad', (el) => {
     alternarMontosOcultos('agenda');
     save();
     updSaldo();
-    renderSmart(renderAgenda, 'agenda');
+    repintarConElOjo(el, () => renderSmart(renderAgenda, 'agenda'));
   });
 
   // ADR 021: el calendario también muestra los días de ingreso, así que un

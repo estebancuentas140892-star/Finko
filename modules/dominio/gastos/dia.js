@@ -14,7 +14,7 @@ import { icon, iconoCategoria, sello } from '../../infra/icons.js';
 import { tejaMarca } from '../../infra/marcas.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
-import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../infra/render.js';
 import { esc, f, formateadorFecha, hoy, parteEnPorciento } from '../../infra/utils.js';
 import { acomodo, limiteDeLaCategoria, piezasDelMes, rangoDeLaSemana, ritmoDelMes, semanasDelDia } from './dia-datos.js';
@@ -66,7 +66,7 @@ function _cabeza(delMes) {
   return `
     <div class="dia-cabeza portada">
       <p class="dia-cabeza__mes">Gastaste en <button type="button" class="dia-mes" data-action="dia-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button></p>
-      <p class="dia-cabeza__total">${_cifra(plata(totalGastos(delMes)), 'dia-total')}</p>
+      <p class="dia-cabeza__total">${_cifra(plata(totalGastos(delMes)), 'dia-total')}${htmlOjoTarjeta(montosOcultos('gast'), 'ojo-cifra')}</p>
       <p class="dia-cabeza__cuantos">${n ? 'Sin contar fijos ni deudas' : enCurso ? 'Todavía no hay gastos anotados' : 'Sin gastos anotados'}</p>
     </div>`;
 }

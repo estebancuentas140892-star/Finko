@@ -14,7 +14,7 @@ for (const width of [320, 393]) {
     for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'presupuesto'], ['mas', 'mas'],
       ...['fondo', 'apartados', 'metas', 'inversion', 'tesoreria', 'movimientos', 'personales', 'agenda', 'analisis', 'config'].map(s => [s, s])]) {
       await page.goto(`/#${hash}`);
-      await expect(page.locator('.section.active :is(.portada, .bloque-ahorro__cab):visible').first()).toBeVisible();
+      await expect(page.locator('.section.active :is(.portada, .bloque-tabs):visible').first()).toBeVisible();
       await expect(barra(page)).toHaveAttribute('content', await color(page, `--fk-portada-${parte}-1`));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     }
@@ -40,32 +40,32 @@ test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 3
   }
 });
 
-test('el nombre, las pestañas y la cifra llevan el mismo color, sin una línea entre ellos (ADR 321)', async ({ page }) => {
+test('lo de arriba lleva el color de la sección: la placa, más oscura; el nombre y la cifra, el mismo (ADR 321 y 335)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
-  await sembrar(page, estadoBase({ cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true }] }));
-  for (const [hash, partes] of [
-    ['gast', ['.bloque-gastos__cab', '.bloque-tabs', '.dia-cabeza::before']],
-    ['fondo', ['.bloque-ahorro__cab', '.bloque-tabs', '.bloque-tabs::before']],
-    ['tesoreria', ['.section__header::before', '.hero-tesoreria::before']],
-  ]) {
+  await sembrar(page, estadoBase({ cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true }],
+    compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: new Date().getDate(), activo: true }] }));
+  for (const hash of ['gast', 'fondo']) {
     await page.goto(`/#${hash}`);
-    await expect(page.locator(`.section.active ${partes[0].split('::')[0]}`)).toBeVisible();
-    const vistas = await page.evaluate(ps => ps.map(p => {
-      const [sel, pseudo] = p.split('::');
-      const el = document.querySelector(`.section.active ${sel}`);
-      const pintado = getComputedStyle(el, pseudo && `::${pseudo}`).backgroundImage;
-      // La sombra del metal (ADR 331) se apaga antes de llegar al bloque de arriba.
-      // Se mira en el último, que es el que se ve: tapa la portada del nombre.
-      const sombra = pintado.startsWith('linear-gradient(0deg') ? parseFloat(/rgba\(0, 0, 0, 0\) ?([\d.]*)/.exec(pintado)[1]) || 0 : 0;
-      return { fondo: pintado.slice(pintado.indexOf('linear-gradient(90deg')), cabe: sombra <= el.getBoundingClientRect().height, ancho: pseudo ? parseFloat(getComputedStyle(el, `::${pseudo}`).width) : el.getBoundingClientRect().width };
-    }), partes);
-    expect(vistas.filter((_, i) => !partes[i].endsWith('.bloque-tabs::before')).at(-1).cabe, hash).toBe(true);
-    // De izquierda a derecha y del mismo ancho: a cualquier altura el color es igual.
-    for (const v of vistas) {
-      expect(v.fondo).toContain('linear-gradient(90deg');
-      expect({ ...v, cabe: true }).toEqual({ ...vistas[0], cabe: true });
-    }
+    const placa = page.locator('.section.active .bloque-tabs');
+    await expect(placa).toBeVisible();
+    const vista = await placa.evaluate(el => {
+      const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+      const abierta = getComputedStyle(el.querySelector('[aria-current], .active'));
+      return { fondo: cs.backgroundImage, x: r.x, y: Math.round(r.y), ancho: r.width, abierta: abierta.backgroundImage };
+    });
+    // De borde a borde y pegada arriba: sin una franja de otro color alrededor.
+    expect(vista, hash).toMatchObject({ x: 0, y: 0, ancho: 393 });
+    expect(vista.fondo).toContain('gradient');
+    expect(vista.abierta).toContain('gradient');
   }
+  await page.goto('/#agenda');
+  await expect(page.locator('#sec-agenda .cal-banda')).toBeVisible();
+  const [nombre, cifra] = await page.evaluate(() => ['.section__header', '.cal-banda'].map(sel => {
+    const v = getComputedStyle(document.querySelector(`#sec-agenda ${sel}`), '::before');
+    return { fondo: v.backgroundImage.slice(v.backgroundImage.indexOf('linear-gradient(90deg')), ancho: v.width };
+  }));
+  expect(nombre.fondo).toContain('linear-gradient(90deg');
+  expect(cifra).toEqual(nombre);
 });
 
 test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de la sección', async ({ page }) => {
