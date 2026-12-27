@@ -137,8 +137,10 @@ function _boton(b, frase, peso) {
   const nombre = esc(b.largo ?? `${b.texto}. ${frase}`);
   const texto = `${peso === 'principal' ? icon(`boton-${b.hace ?? 'ir'}`) : ''}${esc(b.texto)}`;
   if (b.href) return `<a class="${clase}" href="${esc(b.href)}"${b.accion ? ` data-action="${b.accion}"` : ''} aria-label="${nombre}">${texto}</a>`;
+  // Cada metal dice qué hace el botón (ADR 350): lo que deja como está va en plata; otra opción, en acero.
+  const metal = peso || b.salta ? '' : ' data-metal="acero"';
   const datos = Object.entries(b.datos ?? {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
-  return `<button type="button" class="${clase}" data-action="${b.accion}"${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${texto}</button>`;
+  return `<button type="button" class="${clase}" data-action="${b.accion}"${metal}${datos}${b.ventana ? ' aria-haspopup="dialog"' : ''} aria-label="${nombre}">${texto}</button>`;
 }
 
 const _PORQUE = '<button type="button" class="gru-porque" data-action="consejo-porque" aria-haspopup="dialog">Ver por qué</button>';
@@ -169,7 +171,7 @@ export function htmlCosa(c, { oculto }) {
   const [salidas, otros] = [botones.filter(b => b.salta && b !== resuelve), botones.filter(b => !b.salta && b !== resuelve)];
   // Primero lo que resuelve y de último lo que la deja.
   const enOrden = c.iguales ? [...otros, resuelve, ...salidas] : [resuelve, ...otros, ...salidas];
-  // Lleno lo que resuelve; en el tono suave lo demás. Dos respuestas iguales van las dos llenas.
+  // En esmeralda lo que resuelve. Dos respuestas iguales van las dos llenas.
   const peso = b => (!b.salta && (c.iguales || b === resuelve) ? 'principal' : '');
   const valor = _valor(c, oculto);
   // El valor va al lado si el nombre cabe de corrido; si no, debajo y en grande. Una cifra ocupa casi el doble que una letra.
