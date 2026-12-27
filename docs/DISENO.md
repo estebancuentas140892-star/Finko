@@ -40,13 +40,13 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 3. Cómo se comporta
 
-- **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo que se anota una vez se refleja donde corresponde.
+- **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo anotado se refleja donde va.
 - **La persona corrige, no llena.**
-- **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
-- **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
-- **Todo se encuentra en máximo dos toques,** sin instrucciones ni tutoriales.
-- **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
-- **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
+- **Ayuda a decidir, no rellena** (regla del usuario, 2026-12-27). Donde un dato solo informa, Finko pregunta, deja escoger y muestra qué pasa con sus números.
+- **No inventa.** Si falta un dato, lo pide. Si es un cálculo, lo aclara.
+- **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
+- **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
+- **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo que no está a la mano va aparte. Lo de reservas, metas e inversiones ya salió.
 
 ---
 
@@ -90,7 +90,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Un cobro en dólares también se dice en pesos.
+- Pesos así: $1.350.000. Lo que va en dólares, también en pesos.
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
