@@ -388,8 +388,9 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
   const primeraVez = descargado ? '' : `
       <p class="escaner__nota" data-escaner-primera-vez>La primera vez Finko descarga su lector (unos ${PESO_LECTOR_MB} MB). Después funciona sin internet.</p>`;
   return `
-    <div class="escaner escaner--inicio" data-escaner-estado="inicio">
-      <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 88 })}</div>
+    <div class="escaner escaner--inicio escaner--con-cuadro" data-escaner-estado="inicio">
+      <div class="escaner__tino">${htmlTinoSol('foto')}</div>
+      <div class="escaner__cuadro">
       <p class="escaner__lead">¿Qué quieres que Finko lea?</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="camara">
@@ -400,6 +401,7 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
         </button>
       </div>
       <div class="escaner__acciones" data-escaner-guardados${guardados > 0 ? `>${htmlBotonDocumentos(guardados)}` : ' hidden>'}</div>${primeraVez}
+      </div>
     </div>`;
 }
 
@@ -414,8 +416,9 @@ export function htmlAntesDeElegir(fuente) {
   const c = CONSEJOS_ANTES[fuente] ?? CONSEJOS_ANTES.archivo;
   const f = fuente === 'camara' ? 'camara' : 'archivo';
   return `
-    <div class="escaner escaner--antes" data-escaner-estado="antes" data-fuente="${f}">
-      <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 72 })}</div>
+    <div class="escaner escaner--antes escaner--con-cuadro" data-escaner-estado="antes" data-fuente="${f}">
+      <div class="escaner__tino">${htmlTinoSol('foto')}</div>
+      <div class="escaner__cuadro">
       <p class="escaner__lead"><strong>${esc(c.titulo)}</strong></p>
       <p class="escaner__nota" data-escaner-consejo>${esc(c.texto)}</p>
       <div class="escaner__acciones">
@@ -423,6 +426,7 @@ export function htmlAntesDeElegir(fuente) {
           ${icon(c.icono)}<span>${esc(c.boton)}</span>
         </button>
         <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-otra-vez">Volver</button>
+      </div>
       </div>
     </div>`;
 }
@@ -974,12 +978,14 @@ export function htmlDocumento({ ficha, imagen, descarga, registrado = '' }) {
 export function htmlErrorEscaner(codigo) {
   const m = MENSAJES_ERROR[codigo] ?? MENSAJES_ERROR.motor;
   return `
-    <div class="escaner escaner--error" data-escaner-estado="error" data-codigo="${esc(codigo)}">
-      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+    <div class="escaner escaner--error escaner--con-cuadro" data-escaner-estado="error" data-codigo="${esc(codigo)}">
+      <div class="escaner__tino">${htmlTinoSol('enredado')}</div>
+      <div class="escaner__cuadro">
       <p class="escaner__lead"><strong>${esc(m.titulo)}</strong></p>
       <p class="escaner__nota">${esc(m.texto)}</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-otra-vez">Intentar otra vez</button>
+      </div>
       </div>
     </div>`;
 }
