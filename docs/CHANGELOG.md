@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(primer-uso): TIN.9, la pantalla del nombre queda fija · 2026-12-27
+
+SW v1130. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md).
+
+- La página de atrás no se mueve mientras se pregunta, y el fondo cubre toda la pantalla aunque el teclado achique la ventana.
+- Sin `--fk-vv-alto`, `html[data-teclado]` ya no hace desaparecer ninguna ventana.
+
 ### fix(primer-uso): TIN.8, a Tino se le ven la cara y las manos · 2026-12-27
 
 SW v1129. [ADR 343](DECISIONS/343-a-tino-se-le-ven-la-cara-y-las-manos.md).

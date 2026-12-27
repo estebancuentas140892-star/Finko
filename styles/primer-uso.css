@@ -12,9 +12,14 @@
 .primer-uso .modal__body { padding: 20px; }
 @media (max-width: 1023px) {
   .modal-overlay.primer-uso { display: block; padding: 0; overflow-y: auto; background: var(--fk-bg-base); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Mientras se responde, nada se mueve detrás (ADR 346): la página queda quieta
+     y el fondo cubre toda la pantalla aunque el teclado achique la ventana. */
+  html[data-primer-uso] { overflow: hidden; overscroll-behavior: none; }
+  .modal-overlay.primer-uso { overscroll-behavior: contain; }
+  .modal-overlay.primer-uso::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--fk-bg-base); }
   .primer-uso .modal--onboarding { width: 100%; max-width: 34rem; max-height: none; min-height: 100%; margin: 0 auto; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .modal-overlay.primer-uso > .modal--onboarding::before { display: none; }
-  .primer-uso .modal__body { display: flex; flex-direction: column; min-height: 100dvh; max-height: none; --pu-borde: var(--pu-lado); --pu-arriba: calc(16px + env(safe-area-inset-top, 0px)); padding: var(--pu-arriba) var(--pu-lado) calc(14px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
+  .primer-uso .modal__body { display: flex; flex-direction: column; min-height: 100svh; max-height: none; --pu-borde: var(--pu-lado); --pu-arriba: calc(16px + env(safe-area-inset-top, 0px)); padding: var(--pu-arriba) var(--pu-lado) calc(14px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
   html[data-teclado] .primer-uso .modal__body { min-height: 100%; }
 }
 
@@ -72,10 +77,10 @@ html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 .pu-nombre { padding: 8px 16px 10px; border-radius: 26px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-pz-girasol), var(--fk-pz-sombra); color: var(--fk-text-primary); text-align: center; }
 .pu-nombre:focus-within { box-shadow: inset 0 0 0 4px var(--fk-pz-girasol), var(--fk-pz-sombra); }
 .pu-nombre > label { display: block; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
-.pu-nombre textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 13rem; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: 2rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; overflow-wrap: break-word; resize: none; overflow: hidden; }
+.pu-nombre textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 13rem; padding: 0; border: 0; border-radius: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(2rem, 8.2vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; overflow-wrap: break-word; resize: none; overflow: hidden; }
 .pu .pu-nombre textarea:focus-visible { outline: none; }
-.pu-nombre textarea[data-largo="medio"] { font-size: 1.75rem; }
-.pu-nombre textarea[data-largo="largo"] { font-size: 1.5rem; }
+.pu-nombre textarea[data-largo="medio"] { font-size: min(1.625rem, 6.6vw); }
+.pu-nombre textarea[data-largo="largo"] { font-size: min(1.375rem, 5.4vw); }
 .pu-nombre textarea::placeholder { color: var(--fk-text-secondary); opacity: 0.8; }
 .pu-nombre .pu-falta { justify-content: center; }
 
