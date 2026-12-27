@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-26. Última tarea cerrada: los íconos propios de las categorías, y Moto aparte de Carro. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-26. Última tarea cerrada: la parte de arriba de cada sección, como Inicio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8943/8943 (2026-12-27, SW v1094) |
-| Tests E2E | 1.356/1.356 (SW v1094). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8951/8951 (2026-12-26, SW v1095) |
+| Tests E2E | 1.357 (SW v1095). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La parte de arriba de cada sección, como Inicio - 2026-12-26**
+Sin la figura blanca, con su color y todo a la izquierda ([ADR 320](DECISIONS/320-la-parte-de-arriba-como-inicio.md)). SW v1095.
 
 **Los íconos propios, y Moto aparte de Carro - 2026-12-26**
 Cada categoría con su dibujo y su color; faltan seis dibujos ([ADR 319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)). SW v1094.
@@ -40,9 +43,6 @@ Plateados, y dorado con luz el de la ventana abierta ([ADR 318](DECISIONS/318-la
 
 **Dos frases del consejo de guardar - 2026-12-26**
 Ya no parece que Finko mueve el dinero. SW v1091.
-
-**"Puedes gastar" en grande - 2026-12-26**
-Arriba en Inicio, lo que de verdad se puede gastar o lo que falta, y debajo el total y qué incluye ([ADR 314](DECISIONS/314-puedes-gastar-en-grande.md)). SW v1090.
 
 ---
 

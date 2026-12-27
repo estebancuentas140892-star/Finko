@@ -708,7 +708,7 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
   test.use({ viewport: { width: 393, height: 873 } });
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {
-    test(`a ${ancho} con la letra al ${pct} %: las de Gastos caben (dos y dos si hace falta) y las de Ahorro son un riel con la activa a la vista`, async ({ page }) => {
+    test(`a ${ancho} con la letra al ${pct} %: las de Gastos y las de Ahorro caben (dos y dos si hace falta), con la activa a la vista`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, UNA_CUENTA);
@@ -730,9 +730,9 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
             final: r.scrollLeft + r.clientWidth >= r.scrollWidth - 1,
           };
         });
-        // ADR 276: en Gastos no se desliza para encontrar una pestaña.
-        if (hash === 'presupuesto') expect(m.desplaza, hash).toBe(false);
-        else expect(m.filas, hash).toBe(1);
+        // ADR 276 y 320: no se desliza para encontrar una pestaña.
+        expect(m.desplaza, hash).toBe(false);
+        expect(m.filas, hash).toBeLessThanOrEqual(2);
         expect(m.activaDentro, hash).toBe(true);
         expect(m.salen, hash).toBe(0);
         // El desvanecido dice que hay más a la derecha, y solo entonces.
