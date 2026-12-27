@@ -81,7 +81,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista, [dorado](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md); eliminar, rojo.
 - **Pocas cajas, cifras grandes;** la ficha llena el renglón.
-- **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Si falta, las iniciales.
+- **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Sin logo, iniciales.
 - **En claro, las divisiones se notan:** blanco y línea suave. **El color no compite con los valores.**
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), que hace el corte, o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo la barra y los íconos), videos, animaciones que no paran, rachas, puntos ni lecciones.
@@ -95,8 +95,8 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - Letra de 16 px en lo que se lee; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; el resto, al tocar.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte.
-- **Todo en una sola pantalla** (regla del usuario), en cualquier sección y formulario. Deslizar es el último recurso (una lista larga). Se reparte mejor, **sin apretar ni achicar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
-- **El espacio se aprovecha,** sin huecos. **Un título o un texto corto va centrado en su cuadro.** Las listas, a la izquierda.
+- **Todo en una sola pantalla**, en secciones y formularios. Deslizar es el último recurso (una lista larga). Se reparte, **sin apretar ni achicar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
+- **El espacio se aprovecha,** sin huecos. **Un título o texto corto va centrado en su cuadro.** Las listas, a la izquierda.
 - **Lo que se toca va abajo,** cerca del pulgar, salvo que tape algo. Arriba, lo que se lee.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).

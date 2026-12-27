@@ -77,6 +77,6 @@ for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
     }, letra);
     const aviso = page.locator('.fk-toast');
     await expect(aviso.locator('.fk-toast__cifra')).toHaveText(['Te queda en Bancolombia $1.124.100.000', 'Te queda en tu fondo $246.290.000']);
-    expect(await aviso.evaluate(t => [...t.querySelectorAll('.fk-toast__cifra b, .fk-toast__pie button')].every(e => e.e.getBoundingClientRect().right <= t.getBoundingClientRect().right - 10))).toBe(true);
+    expect(await aviso.evaluate(t => [...t.querySelectorAll('.fk-toast__cifra b, .fk-toast__pie button')].every(e => e.getBoundingClientRect().right <= t.getBoundingClientRect().right - 10))).toBe(true);
   });
 }
