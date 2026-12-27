@@ -68,6 +68,11 @@ body.light-theme {
   --fk-pz-vencido:     #b4232f;
   --fk-pz-aviso:       linear-gradient(150deg, #fdf0cc, #f9de9c);
   --fk-tinta-elegida: var(--fk-bg-surface);
+  --fk-aceptar: #ffffff;
+  --fk-aceptar-borde: #8dbba4;
+  --fk-aceptar-hueco: #fff8e3;
+  --fk-aceptar-sello: #a87408;
+  --fk-aceptado-borde: #0b5b38;
   --fk-aviso: linear-gradient(160deg, #f4f9f6, #e9f2ed);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-aviso-pieza-debe: var(--fk-parte-deudas);

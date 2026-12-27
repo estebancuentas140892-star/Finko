@@ -22,6 +22,13 @@ SW v1137. [ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md),
 - Arreglado: cinco textos de color con poco contraste en las ventanas verdes, y "Siguiente" que se veía dorado sin haber escrito.
 - La letra sobre lo elegido usa `--fk-tinta-elegida`: `--fk-bg-surface` cambia dentro de una ventana.
 
+### style(primer-uso): TIN.12, aceptar los términos es una pieza que se toca completa · 2026-12-27
+
+SW v1136. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5 y D6.
+
+- `.pu-aceptar` lleva solo el consentimiento; los documentos van en `.pu-leer`, fuera del `label`. Sus colores: `--fk-aceptar*` y `--fk-aceptado*`.
+- El aviso reemplaza el texto de la pieza: conserva el id `onboarding-falta-casilla`.
+
 ### style(primer-uso): TIN.11, Tino saluda sin cuadro · 2026-12-27
 
 SW v1135. [ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md).

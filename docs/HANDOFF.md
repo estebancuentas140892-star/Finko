@@ -32,6 +32,9 @@
 **Piezas de color y botones que se aprietan - 2026-12-27**
 También "Este pago usa tu fondo" ([ADR 350](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md)). SW v1137.
 
+**Aceptar los términos, en una sola pieza - 2026-12-27**
+Se toca completa y se pone verde ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md) D5). SW v1136.
+
 **Tino saluda sin cuadro - 2026-12-27**
 Y el teclado ya no tapa lo de aceptar ([ADR 348](DECISIONS/348-tino-saluda-sin-cuadro.md)). SW v1135.
 
@@ -40,9 +43,6 @@ Piezas que encajan y logos con más cuerpo ([ADR 349](DECISIONS/349-el-aviso-de-
 
 **La tarjeta de un pago con el color de su sección - 2026-12-27**
 Color e ícono en lugar del nombre ([ADR 345](DECISIONS/345-la-tarjeta-de-un-pago.md)). SW v1133.
-
-**Botones dorados y ventanas de Finko - 2026-12-27**
-También el logo y el globo de Tino ([ADR 344](DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)). SW v1133.
 
 ---
 

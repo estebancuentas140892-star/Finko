@@ -29,13 +29,16 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
     expect(d.querySelector('[name="acepto"]').checked).toBe(false);
     expect([...d.querySelectorAll('[data-action="abrir-legal"]')].map(b => b.dataset.doc))
       .toEqual(['terminos-y-condiciones', 'tratamiento-de-datos-personales', 'politica-de-privacidad']);
+    // Los documentos van fuera de lo que se toca para aceptar (ADR 348 D5).
+    expect(d.querySelector('.pu-aceptar [data-action]')).toBeNull();
     expect(d.querySelector('[data-action="nube-codigo-nino"]')).not.toBeNull();
     expect(d.querySelector('.pu-falta')).toBeNull();
   });
 
   it('dice qué falta, junto a cada campo', () => {
     const d = div(htmlPasoNombre({ falta: ['nombre', 'casilla'] }));
-    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.', 'Marca la casilla para seguir.']);
+    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.']);
+    expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Para seguir, acepta los términos y el tratamiento de tus datos');
     expect(d.querySelector('[name="nombre"]').getAttribute('aria-describedby')).toBe('onboarding-falta-nombre');
     expect(d.querySelector('[name="acepto"]').getAttribute('aria-describedby')).toBe('onboarding-falta-casilla');
   });

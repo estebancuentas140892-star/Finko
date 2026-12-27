@@ -875,8 +875,6 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu__titulo.portada { padding: 0 8px 4px; font-size: min(1.6875rem, 7.35vw); letter-spacing: -0.035em; }
   body:not(.kid) .pu-abierto label { color: inherit; }
   body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
-  body:not(.kid) .pu-casilla .pu-falta { color: var(--fk-pz-limite-paso); }
-  body:not(.kid) .pu-casilla__marca { width: 28px; height: 28px; border-width: 2px; }
   /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
