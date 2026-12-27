@@ -340,6 +340,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 342 | [La franja del celular es parte de Finko](342-la-franja-del-celular-es-finko.md) | Vigente (completa D11 del 098; ajusta el 331 y el 335) |
 | 343 | [A Tino se le ven la cara y las manos](343-a-tino-se-le-ven-la-cara-y-las-manos.md) | Vigente (cambia la medida de Tino del 324) |
 | 344 | [El botón principal es dorado y las ventanas son de Finko](344-botones-dorados-y-ventanas-de-finko.md) | Vigente (cambia el botón del 301 en el teléfono) |
+| 350 | [Las piezas de una ventana llevan color sin línea, y sus botones se ven para apretar](350-piezas-de-color-y-botones-que-se-aprietan.md) | Vigente (ajusta el 344 y el 349) |
 | 349 | [El aviso de un pago en piezas que encajan, y logos con cuerpo en claro](349-el-aviso-de-un-pago-y-los-logos-en-claro.md) | Vigente (ajusta el 301 y el 311) |
 | 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |
 | 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |

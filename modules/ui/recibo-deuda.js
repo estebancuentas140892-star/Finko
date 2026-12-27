@@ -120,8 +120,8 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   mostrarToast({
     titulo: esLaCuota ? `Pagaste ${esTarjeta(c) ? `el mínimo ${antes.de}` : `la cuota ${antes.de}`}` : `Abonaste ${antes.a}`,
     detalle: cuenta ? '' : 'Tus cuentas no cambian.',
-    cifras: _oculto() ? [] : [{ logo: tejaDePago(c, '', S.categoriasPersonalizadas ?? []), texto: 'Te falta por pagar', valor: f(r.saldo) }, ...cifrasDelPago(cuenta, fondo)],
-    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: 'Me cobraron más', alTocar: () => _abrirCargo(r.gastoId) } : null,
+    cifras: _oculto() ? [] : [{ logo: tejaDePago(c, '', S.categoriasPersonalizadas ?? []), texto: 'Te falta por pagar', valor: f(r.saldo), debe: true }, ...cifrasDelPago(cuenta, fondo)],
+    enlace: c.tipo === 'deuda-entidad' && !cargo ? { texto: 'Me cobraron más', metal: 'cobre', alTocar: () => _abrirCargo(r.gastoId) } : null,
     accion: _deshacer(r.deshacer),
   });
 }
