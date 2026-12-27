@@ -913,11 +913,7 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { height: 110%; max-height: calc(0.62 * var(--logo)); }
   /* El de Efectivo es un círculo lleno: un poco menos, y queda como los logos de al lado (ADR 356). */
   body:not(.kid) .pu-lugar[data-lugar="efectivo"] > .bank-avatar > .icon { max-height: calc(0.54 * var(--logo)); }
-  /* En "¿Dónde más?" todos dejan dos renglones para el nombre: el logo queda a la
-     misma altura en todos, y el nombre de uno, al centro de ese espacio (ADR 355). */
   body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: min(84px, 21vw); }
-  body:not(.kid) .pu-otros .pu-lugar { gap: 6px; padding-block: 7px; line-height: 1.2; }
-  body:not(.kid) .pu-otros .pu-lugar > span:last-child { display: flex; flex: none; align-items: center; justify-content: center; width: min-content; min-height: 2.4em; }
   /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
   @media (max-height: 760px) {
     body:not(.kid) .para-empezar { --logo: 62px; }
