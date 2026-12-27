@@ -145,6 +145,19 @@ describe('el atrás del sistema y Escape (ADR 118)', () => {
     expect(vigias).toHaveLength(0);
   });
 
+  it('una bloqueante con `data-atras` sí lo tiene, sin cerrarse: su módulo devuelve un paso (ADR 346 D5)', () => {
+    hoja('gate').dataset.atras = '';
+    const teclas = [];
+    const anotar = (e) => teclas.push(e.key);
+    document.addEventListener('keydown', anotar);
+    abrirModal(hoja('gate'));
+    expect(vigias).toHaveLength(1);
+    vigias[0].disparar();
+    document.removeEventListener('keydown', anotar);
+    expect(teclas).toEqual(['Escape']);
+    expect('open' in hoja('gate').dataset).toBe(true);
+  });
+
   it('en escritorio no hay vigías', () => {
     window.matchMedia = () => ({ matches: false, addEventListener() {} });
     abrirModal(hoja('hoja-a'));

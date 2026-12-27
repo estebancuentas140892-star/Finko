@@ -129,6 +129,8 @@ function _terminar() {
   // piezas del adulto (logros, instalar).
   const overlay = document.getElementById('onboarding');
   if (overlay) cerrarModal(overlay);
+  overlay?.removeAttribute('data-bloqueante');
+  overlay?.removeAttribute('data-atras');
   document.body.classList.add('kid-propio');
   entrarComo(perfil.id);
   announce(`¡Hola, ${perfil.nombre}! Ya puedes empezar.`);

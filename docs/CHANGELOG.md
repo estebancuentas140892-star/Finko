@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(primer-uso): TIN.10, bajar el dedo no se salta el nombre · 2026-12-27
+
+SW v1132. [ADR 346](DECISIONS/346-la-pantalla-del-nombre-queda-fija.md), D5.
+
+- La primera vez es bloqueante mientras está abierta: el gesto de bajar, Escape y el atrás ya no la cierran.
+- `data-atras` deja que una hoja bloqueante reciba el atrás del sistema para devolver un paso.
+
 ### feat(anotar): VOZ.2, solo para hablar, y corregir lo que oyó · 2026-12-27
 
 SW v1131. [ADR 338](DECISIONS/338-la-persona-enciende-el-microfono.md) D7 y D8, ficha [anotar](contexto/anotar.md).
