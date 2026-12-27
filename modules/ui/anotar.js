@@ -696,6 +696,8 @@ function _hablar() {
       _e.oido = oido;
       const lugar = _el('anotar-oido');
       if (lugar) lugar.innerHTML = vista.htmlOido([_e.texto, oido].filter(Boolean).join(' '));
+      const hoja = _el('anotar-form');
+      hoja.scrollTop = hoja.scrollHeight;
     },
     alTerminar: ({ oido, fallo }) => {
       _escucha = null;

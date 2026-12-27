@@ -29,8 +29,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**Tino en Buscar y en el lector - 2026-12-27**
-Cuatro dibujos más ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1118.
+**Tino en Buscar, el lector, al hablar y Límites - 2026-12-27**
+Seis dibujos ([ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md)). SW v1119.
 
 **Cinco dibujos nuevos de Tino - 2026-12-27**
 Cinco dibujos a la medida de su espacio ([ADR 332](DECISIONS/332-tino-asomado-en-las-hojas.md)). SW v1117.
