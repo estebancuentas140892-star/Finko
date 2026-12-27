@@ -346,6 +346,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 358 | ["Guarda para una emergencia" muestra cuánto te queda](358-guardar-muestra-lo-que-te-queda.md) | Vigente (ajusta el 286) |
 | 359 | [Inicio sin cuentas queda fijo y completo](359-inicio-sin-cuentas-queda-fijo.md) | Vigente (completa el 346; ajusta el 324) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
+| 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |
 | 352 | [La barra de abajo tiene relieve, y los botones de arriba miden lo mismo](352-la-barra-con-relieve-y-la-placa-pareja.md) | Vigente (ajusta el 330 y el 335) |
 | 350 | [Las piezas de una ventana llevan color sin línea, y sus botones se ven para apretar](350-piezas-de-color-y-botones-que-se-aprietan.md) | Vigente (ajusta el 344 y el 349) |

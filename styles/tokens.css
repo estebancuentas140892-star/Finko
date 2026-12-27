@@ -208,13 +208,13 @@
   --fk-cat-mercado:         #fea975;
   --fk-cat-restaurantes:    #e4916d;
   --fk-cat-cafe:            #a27c65;
-  --fk-cat-antojos:         #fabe9f;
+  --fk-cat-antojos:         #efd395;
   --fk-cat-bus:             #7bd1fd;
   --fk-cat-carro:           #6b9efe;
   --fk-cat-moto:            #5c84ad;
   --fk-cat-hogar:           #bd688f;
   --fk-cat-familia:         #fd93c7;
-  --fk-cat-mascotas:        #c79bbc;
+  --fk-cat-mascotas:        #b586b0;
   --fk-cat-salud:           #5ab8b2;
   --fk-cat-cuidado:         #6ed8ad;
   --fk-cat-educacion:       #7e77fa;
@@ -578,6 +578,7 @@
   --fk-ini-semana: linear-gradient(155deg, #3d2a1a, #312114);   /* "Qué bueno verte" */
   --fk-ini-semana-boton: #6e3e14;
   --fk-ini-semana-tinta: #ffd3ae;   /* también el ícono de Día a día */
+  --fk-icono-caida: rgba(0, 0, 0, 0.5);      /* la sombra de un ícono propio (ADR 353) */
   /* El cuadro de una marca (ADR 311): luz arriba, sombra abajo y un borde con brillo. */
   --fk-logo-filo: rgba(255, 255, 255, 0.35);
   --fk-logo-borde: rgba(255, 255, 255, 0.22);

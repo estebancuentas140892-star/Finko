@@ -88,8 +88,8 @@ const APROBADAS = [
   },
   { nombre: 'mas', titulo: 'Más', ruta: '#mas', listo: '#sec-mas.active' },
   {
-    nombre: 'buscar', titulo: 'Buscar', ruta: '#dash',
-    antes: (page) => page.locator('#sec-dash [data-action="buscar-abrir"]:visible').click(),
+    nombre: 'buscar', titulo: 'Buscar', ruta: '#mas',
+    antes: (page) => page.locator('#sec-mas [data-action="buscar-abrir"]:visible').click(),
     listo: '#modal-buscar[data-open]',
   },
   { nombre: 'primer-uso-1', titulo: 'Primer uso: el nombre', ruta: '', estado: null, listo: '#onboarding-nombre' },

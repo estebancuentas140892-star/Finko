@@ -8,6 +8,8 @@
  * Los ids disponibles se definen como <symbol id="i-*"> en index.html.
  */
 
+import { CALADOS, CANTO } from './cantos.js';
+
 /**
  * Devuelve un SVG inline que referencia el sprite por id.
  * @param {string} id  - nombre del symbol sin '#i-' (ej: 'home', 'alert')
@@ -36,14 +38,17 @@ export function isotipo({ metal = false } = {}) {
  * ('c-mercado', 'i-home'...). Es la forma que guardan los catálogos
  * CATEGORIA_*_ICONO de constants.js (ID.3): un glifo de categoría puede
  * reusar un símbolo estructural i-* cuando la metáfora ya existe. Los `p-*`
- * traen su color y llenan su lugar (ADR 319, `.icono-propio` en atoms.css).
+ * traen su color y llenan su lugar (ADR 319), con un canto de su mismo color
+ * (ADR 353): `.icono-propio` en aspecto.css.
  *
  * @param {string} id  - id completo del symbol (ej: 'c-libro', 'i-deudas')
  * @param {string} cls - clases CSS del svg (por defecto 'icon')
  * @returns {string}
  */
 export function iconoCategoria(id, cls = 'icon') {
-  return `<svg class="${cls}${id?.startsWith('p-') ? ' icono-propio' : ''}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  if (!id?.startsWith('p-')) return `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const propio = id.slice(2);
+  return `<svg class="${cls} icono-propio${CALADOS.includes(propio) ? ' icono-propio--calado' : ''}" style="--canto:${CANTO[propio] ?? 'transparent'}" aria-hidden="true"><use href="#${id}"/></svg>`;
 }
 
 /**

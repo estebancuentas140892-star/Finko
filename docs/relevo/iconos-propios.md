@@ -15,13 +15,13 @@
 | Comida | Mercado | `#ce6404` | `#fea975` |
 |  | Restaurantes | `#a55027` | `#e4916d` |
 |  | Café | `#603a23` | `#a27c65` |
-|  | Antojos | `#c38464` | `#fabe9f` |
+|  | Antojos | `#aa7c41` | `#efd395` |
 | Transporte | Bus, taxi y apps | `#1998cb` | `#7bd1fd` |
 |  | Carro | `#1e59cd` | `#6b9efe` |
 |  | Moto | `#16426b` | `#5c84ad` |
 | Casa y familia | Hogar | `#78204f` | `#bd688f` |
 |  | Familia | `#d13d91` | `#fd93c7` |
-|  | Mascotas | `#8a5e80` | `#c79bbc` |
+|  | Mascotas | `#8a5e80` | `#b586b0` |
 | Salud y cuidado | Salud | `#067974` | `#5ab8b2` |
 |  | Cuidado personal | `#029e72` | `#6ed8ad` |
 | Estudio y gustos | Educación | `#4527b9` | `#7e77fa` |
@@ -36,6 +36,7 @@
 
 - **Sale del tono "En oscuro" de la tabla,** el más claro. El otro es el de las barras en el tema claro.
 - **Lo que el dibujo deja vacío por fuera** (la pizza, la claqueta) sigue vacío.
+- **Con grosor, como la barra de abajo** (escogido el 2026-12-27, [ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)): un canto hondo de su propio color.
 - El color va solo en el ícono y en su barra. El fondo de "En qué se va" queda neutro.
 - **En una lista, las puntas cambian según su lugar** (escogido el 2026-12-26): el primero, los del medio y el último, con las medidas de `styles/aspecto.css` (sección 1b). El dibujo no se voltea: solo se redondean sus esquinas. En "En qué se va" también.
 - **Se descartaron:** las líneas como huecos (en claro, Mascotas parecía un negativo), el fondo negro y el plateado; que cada ícono conserve siempre su propia silueta; el color con las líneas en plata (en oscuro se apaga) y la plata sobre un cuadro (el dibujo sale más pequeño).

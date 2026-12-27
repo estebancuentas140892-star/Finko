@@ -57,14 +57,14 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     expect(mayor, `al abrir Registrar, de ${conHoja} elementos`).toBeLessThan(conHoja / 3);
   });
 
-  test(`${nivel}: la moneda de la barra cambia de tamaño con su nombre`, async ({ page }) => {
+  test(`${nivel}: la tecla de Registrar cambia de tamaño con su nombre`, async ({ page }) => {
     await sembrar(page, estadoBase({ ...DATOS, config: { nivel } }));
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active');
     const conNombre = nivel === 'principiante';
     await expect(page.locator('[data-pieza="nombre-registrar"]')).toBeVisible({ visible: conNombre });
     const medida = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--barra-mas').trim());
-    expect(medida).toBe(conNombre ? '48px' : '56px');
+    expect(medida).toBe(conNombre ? '52px' : '58px');
   });
 }
 

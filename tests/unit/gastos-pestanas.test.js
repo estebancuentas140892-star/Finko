@@ -315,7 +315,9 @@ describe('Día a día en el teléfono (ADR 276)', () => {
     expect(compra.querySelector('.dia-gasto__textos b').textContent).toBe('Compra <b>grande</b>');
     // Para un lector de pantalla sigue escrita.
     expect([...compra.querySelectorAll('.dia-gasto__textos > span')].map(e => [e.className, e.textContent])).toEqual([['sr-only', ', Mercado']]);
-    expect(compra.querySelector('.dia-logo .bank-avatar')).not.toBeNull();
+    // Con qué se pagó va junto al valor, sin tapar el dibujo (ADR 353 D6).
+    expect(compra.querySelector('.dia-logo .bank-avatar')).toBeNull();
+    expect(compra.querySelector('.dia-gasto__fin > .dia-gasto__banco .bank-avatar')).not.toBeNull();
     // Si se llama igual que su categoría, no se repite.
     expect(cafe.querySelector('.dia-gasto__textos > span')).toBeNull();
   });

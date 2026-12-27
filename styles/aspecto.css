@@ -22,17 +22,21 @@
 /* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
    El dibujo de una categoría trae su metal y llega a los bordes: llena el
    lugar del ícono, sin otro cuadro detrás, y toma las puntas de su lugar. */
-.icon.icono-propio { border-radius: 24%; }
-.icon--sm.icono-propio { --fk-icon-size: 22px; }
+.icon.icono-propio { border-radius: 24%; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--canto) 45%, transparent), 0 var(--canto-alto, 2px) 0 var(--canto), 0 calc(var(--canto-alto, 2px) + 2px) 4px var(--fk-icono-caida); }
+/* La pizza y la claqueta dejan un vacío por fuera: su canto sigue la figura. */
+.icon.icono-propio--calado { box-shadow: none; filter: drop-shadow(0 var(--canto-alto, 2px) 0 var(--canto)) drop-shadow(0 2px 2px var(--fk-icono-caida)); }
+.icon--sm.icono-propio { --canto-alto: 1.5px; --fk-icon-size: 22px; }
 .chip-cat > .icono-propio { --fk-icon-size: 28px; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
   .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja, .familia-ico):has(> .icono-propio) { background: none; box-shadow: none; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
-  .teja-op__teja, .familia-ico) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
+  .teja-op__teja, .familia-ico) > .icon.icono-propio { --canto-alto: 3px; width: 100%; height: 100%; border-radius: inherit; }
 /* El filo de luz: la misma línea en blanco, corrida, debajo de la negra (ADR 322). */
 pattern[id^="metal-"] > use { --fk-icono-linea: white; opacity: 0.62; }
 /* En un celular limitado (ADR 313), una luz, una sombra y sin filo. */
 html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz2"], [fill^="url(#metal-lado"], [fill^="url(#metal-hondo1"], use) { display: none; }
+html[data-detalle="sencillo"] .icon.icono-propio { box-shadow: 0 var(--canto-alto, 2px) 0 var(--canto); filter: none; }
+html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
 
 @media (max-width: 1023.98px) {
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */
@@ -272,9 +276,8 @@ html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz
   html[data-detalle="sencillo"] body:not(.kid) .bank-avatar { box-shadow: none; }
   html[data-detalle="sencillo"] body:not(.kid) .bank-avatar::before { background: linear-gradient(160deg, var(--marca-luz), var(--marca-color) 38%, var(--marca-hondo) 115%); }
   html[data-detalle="sencillo"] body:not(.kid) .bank-avatar:not(.bank-avatar--claro)::after { box-shadow: none; }
-  body:not(.kid) .dia-logo > .bank-avatar:nth-child(2) { position: absolute; box-shadow: 0 0 0 2px var(--fk-pz-neutra); }
   /* En una lista el cuadro es pequeño: media sombra. */
-  :is(.logo-marca, .dia-logo, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
+  :is(.logo-marca, .dia-logo, .dia-gasto__banco, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
   body:not(.kid) .bank-avatar__glifo--logo { translate: var(--fk-logo-corrido, 0); scale: var(--fk-logo-escala, 0.74); }
   symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
   symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }

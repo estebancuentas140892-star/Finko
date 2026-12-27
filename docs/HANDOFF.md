@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: Inicio sin cuentas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: las categorías con grosor. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9179/9179 (2026-12-27, SW v1147) |
-| Tests E2E | 1.397/1.397 y uno que no aplica después del 24 (SW v1140). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9183/9183 (2026-12-27, SW v1148) |
+| Tests E2E | 1.401/1.401 y uno que no aplica después del 24 (SW v1146). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Las categorías con grosor - 2026-12-27**
+Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1148.
 
 **Inicio sin cuentas, fijo y completo - 2026-12-27**
 Nada se desliza ni cambia de tamaño al recargar ([ADR 359](DECISIONS/359-inicio-sin-cuentas-queda-fijo.md)). SW v1147.
@@ -40,9 +43,6 @@ Con una barra de lo que sobraría ([ADR 358](DECISIONS/358-guardar-muestra-lo-qu
 
 **Los logos, del mismo tamaño a la vista - 2026-12-27**
 Cuenta también cuánto pinta cada uno ([ADR 356](DECISIONS/356-los-logos-del-mismo-tamano-a-la-vista.md)). SW v1143.
-
-**Los cuadros de los bancos, parejos - 2026-12-27**
-Nombres de un renglón, todo al centro y "Otro" en acero ([ADR 355](DECISIONS/355-los-cuadros-de-los-bancos-parejos.md)). SW v1142.
 
 ---
 
