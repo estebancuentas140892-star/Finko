@@ -52,6 +52,7 @@ test('"Ya lo pagué" separa el interés, dice qué sigue y se puede deshacer', a
   await abrir(page);
   await page.locator('.deu-toca [data-action="deuda-pagar"]').click();
   await expect(page.locator('.fk-toast')).toContainText('Pagaste la cuota de Davivienda');
+  await expect(page.locator('.fk-toast__cifra')).toHaveText([/^Te falta por pagar \$[\d.]+$/, 'Te queda en Bancolombia $2.590.000']);
   await expect(page.locator('.deu-nota')).toHaveText('Ya estás al día con Davivienda. Ahora sigue la tarjeta.');
   const st = await guardado(page, s => s.gastos.length === 1);
   const [g] = st.gastos;
