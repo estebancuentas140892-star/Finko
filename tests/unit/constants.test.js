@@ -342,9 +342,9 @@ describe('TX.4 - Consistencia de íconos entre catálogos (ADR 014, ids de sprit
 
   it('toda etiqueta compartida usa el mismo ícono en todos los catálogos', () => {
     for (const [label, todas] of compartidas) {
-      // ADR 319: una meta no es una categoría de gasto; sigue en línea como las demás metas.
+      // ADR 319 y 323: una meta o un ingreso no son una categoría de gasto; siguen en línea.
       const propio = todas.some(o => o.icono.startsWith('p-'));
-      const ocurrencias = todas.filter(o => !(propio && o.fuente === 'Metas'));
+      const ocurrencias = todas.filter(o => !(propio && ['Metas', 'Ingresos'].includes(o.fuente)));
       const iconosDistintos = [...new Set(ocurrencias.map(o => o.icono))];
       expect(
         iconosDistintos,
@@ -399,7 +399,7 @@ describe('iconoDeCategoriaGasto()', () => {
   });
 
   it('resuelve una categoría nativa de Gastos fijos desde CATEGORIA_AGENDA_ICONO (resolutora global, ADR 058 D2)', () => {
-    expect(iconoDeCategoriaGasto('Arriendo')).toBe('i-home');
+    expect(iconoDeCategoriaGasto('Arriendo')).toBe('p-arriendo');
   });
 
   it('resuelve una categoría personalizada por nombre', () => {
@@ -414,7 +414,7 @@ describe('iconoDeCategoriaGasto()', () => {
 
   it('nativa de Agenda tiene prioridad sobre una personalizada homónima', () => {
     const personalizadas = [{ nombre: 'Arriendo', icono: 'c-pesa' }];
-    expect(iconoDeCategoriaGasto('Arriendo', personalizadas)).toBe('i-home');
+    expect(iconoDeCategoriaGasto('Arriendo', personalizadas)).toBe('p-arriendo');
   });
 
   it('cae al genérico i-gastos sin categoría nativa ni personalizada', () => {

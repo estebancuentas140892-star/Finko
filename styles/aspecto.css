@@ -23,9 +23,9 @@
 .icon--sm.icono-propio { --fk-icon-size: 22px; }
 .chip-cat > .icono-propio { --fk-icon-size: 28px; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
-  .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja):has(> .icono-propio) { background: none; box-shadow: none; }
+  .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja, .familia-ico):has(> .icono-propio) { background: none; box-shadow: none; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
-  .teja-op__teja) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
+  .teja-op__teja, .familia-ico) > .icon.icono-propio { width: 100%; height: 100%; border-radius: inherit; }
 /* El filo de luz: la misma línea en blanco, corrida, debajo de la negra (ADR 322). */
 pattern[id^="metal-"] > use { --fk-icono-linea: white; opacity: 0.62; }
 /* En un celular limitado (ADR 313), una luz, una sombra y sin filo. */

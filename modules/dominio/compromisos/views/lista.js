@@ -10,7 +10,7 @@
 
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, fechaLegible, hoy } from '../../../infra/utils.js';
-import { icon, emptyArt, tejaCategoria } from '../../../infra/icons.js';
+import { icon, iconoCategoria, emptyArt, tejaCategoria } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlPuente } from '../../../ui/orientacion.js';
 import { SALDO_MASCARA_CUENTA, inicialesDe } from '../../../infra/render.js';
@@ -486,7 +486,7 @@ function _renderFijoItem(compromiso, oculto, prefijoMes, atrasos) {
 
   const catChipLabel = compromiso.categoria ? _esc(compromiso.categoria) : 'Gasto fijo';
   const catChipIcono = iconoCat
-    ? `<svg class="icon" aria-hidden="true"><use href="#${_esc(iconoCat)}"/></svg>`
+    ? iconoCategoria(_esc(iconoCat))
     : icon('recurring');
 
   const btnPagar = pagado ? '' : `

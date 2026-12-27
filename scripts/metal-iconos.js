@@ -23,6 +23,18 @@ const TOKENS = readFileSync(resolve('styles/tokens.css'), 'utf8');
 /** El dibujo que no se llama como su color. */
 const COLOR_DE = { 'carro-o-moto': 'carro' };
 
+/**
+ * Los de las categorías que solo están en Fijos (ADR 323 D3): su figura de línea
+ * sobre el metal, mientras el usuario las dibuja. No pintan barras: no son tokens.
+ */
+export const COLOR_FIJO = {
+  'arriendo': '#c9a06a', 'administracion': '#a98f6f', 'servicios-publicos': '#f2c230', 'servicio-domestico': '#bd688f',
+  'parqueadero': '#6b9efe', 'ayuda-familia': '#fd93c7', 'donaciones': '#ff8a80',
+  'internet': '#4fc3e8', 'celular': '#5b8def', 'streaming': '#be9afd', 'suscripciones': '#c474d6',
+  'medicina': '#5ab8b2', 'seguridad-social': '#6ed8ad', 'seguros': '#59a7d8', 'gimnasio': '#8fcf5a',
+  'transporte-escolar': '#f5a742', 'cuota-manejo': '#7e77fa', 'impuestos': '#9aa6bd',
+};
+
 /** El color de las líneas. El filo de luz lo cambia a blanco en aspecto.css. */
 export const LINEA = 'var(--fk-icono-linea, #000)';
 
@@ -37,6 +49,7 @@ const CAPAS = [
 
 /** @param {string} nombre El del archivo, sin `.svg`. @returns {string} Su color claro, el mismo en los dos temas. */
 export function colorDeIcono(nombre) {
+  if (COLOR_FIJO[nombre]) return COLOR_FIJO[nombre];
   const token = nombre.startsWith('parte-') ? `${nombre}-fuerte` : `cat-${COLOR_DE[nombre] ?? nombre}`;
   return TOKENS.match(new RegExp(`--fk-${token}:\\s*(#\\w{6})`))[1];
 }
