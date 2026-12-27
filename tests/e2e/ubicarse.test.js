@@ -47,27 +47,24 @@ const violaciones = async (page, sel) => {
 test.describe('Ubicarse en el teléfono (ADR 273)', () => {
   test.use({ viewport: { width: 393, height: 852 }, hasTouch: true });
 
-  test('la lupa está en el mismo lugar en todas las secciones y abre con el foco en el campo', async ({ page }) => {
+  test('ninguna sección lleva lupa: se busca desde Más, con el foco en el campo (ADR 335)', async ({ page }) => {
     await sembrar(page, ESTADO());
-    const sitios = new Set();
-    for (const s of ['gast', 'fondo', 'metas', 'tesoreria', 'movimientos', 'personales', 'agenda', 'analisis']) {
+    for (const s of ['dash', 'gast', 'fondo', 'metas', 'tesoreria', 'movimientos', 'personales', 'agenda', 'analisis']) {
       await ir(page, s);
-      const lupa = page.locator(`#sec-${s} [data-action="buscar-abrir"]:visible`);
-      await expect(lupa).toHaveCount(1);
-      sitios.add(Math.round((await lupa.boundingBox()).x));
-      await lupa.click();
-      await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
-      await expect(page.locator('#buscar-campo')).toBeFocused();
-      await page.keyboard.press('Escape');
-      await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(0);
+      await expect(page.locator(`#sec-${s} [data-action="buscar-abrir"]`), s).toHaveCount(0);
     }
-    expect([...sitios]).toHaveLength(1);
+    await ir(page, 'mas');
+    await page.locator('.mas-buscar').click();
+    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
+    await expect(page.locator('#buscar-campo')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(0);
   });
 
   test('sin escribir hay una ficha por parte; "tope" lleva a Límites', async ({ page }) => {
     await sembrar(page, ESTADO());
-    await ir(page, 'tesoreria');
-    await page.locator('#sec-tesoreria .section__lupa').click();
+    await ir(page, 'mas');
+    await page.locator('.mas-buscar').click();
     await expect(page.locator('#buscar-body h3')).toHaveText(['Gastos', 'Ahorro', 'Más']);
 
     const cuerpo = await buscar(page, 'tope');
@@ -79,8 +76,8 @@ test.describe('Ubicarse en el teléfono (ADR 273)', () => {
 
   test('encuentra un gasto, un pago y una persona, y cada uno abre lo suyo', async ({ page }) => {
     await sembrar(page, ESTADO());
-    await ir(page, 'tesoreria');
-    const lupa = page.locator('#sec-tesoreria .section__lupa');
+    await ir(page, 'mas');
+    const lupa = page.locator('.mas-buscar');
 
     await lupa.click();
     let cuerpo = await buscar(page, 'más de 100 mil');
@@ -116,14 +113,14 @@ test.describe('Ubicarse en el teléfono (ADR 273)', () => {
 
   test('con el ojo cerrado en esta sección o en la del dato, buscar no lo destapa', async ({ page }) => {
     await sembrar(page, ESTADO({ config: { ocultarPorSeccion: { movimientos: true, tesoreria: true } } }));
-    await ir(page, 'gast');
-    await page.locator('#tabs-gast .bloque-gastos__lupa').click();
+    await ir(page, 'mas');
+    await page.locator('.mas-buscar').click();
     let cuerpo = await buscar(page, 'tenis');
     await expect(cuerpo.locator('.buscar-fila__monto')).toHaveText(/•/);
     await page.keyboard.press('Escape');
 
-    await ir(page, 'tesoreria');
-    await page.locator('#sec-tesoreria .section__lupa').click();
+    await ir(page, 'mas');
+    await page.locator('.mas-buscar').click();
     cuerpo = await buscar(page, 'arriendo');
     await expect(cuerpo.locator('.buscar-fila__monto')).toHaveText(/•/);
   });
@@ -276,7 +273,7 @@ test.describe('en el computador no cambia', () => {
     await page.goto('/#mas');
     await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
     await ir(page, 'tesoreria');
-    await expect(page.locator('#sec-tesoreria .section__lupa')).toBeHidden();
+    await expect(page.locator('#sec-tesoreria [data-action="buscar-abrir"]')).toHaveCount(0);
     await expect(page.locator('#topbar-primario')).toBeVisible();
   });
 });

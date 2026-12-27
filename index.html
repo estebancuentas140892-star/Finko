@@ -737,19 +737,12 @@
             <p class="perfil-inicio__franja" id="saludo-franja"></p>
             <p class="perfil-inicio__nombre" id="saludo-inicio" hidden></p>
           </div>
-          <!-- ADR 126 D1: lupa y avatar van juntos a la derecha; el avatar
-               cierra la fila. Solo se ven bajo 1024px (responsive.css).
-               Lupa (ADR 098 D5): buscar en todo el historial era un toque
-               escondido en Más, Movimientos. El engranaje que la acompañaba
-               salió del DOM con MV2.15c (ADR 099 D7).
+          <!-- ADR 126 D1: el avatar cierra la fila. Solo se ve bajo 1024px
+               (responsive.css). La lupa vive en Más (ADR 335).
                El ojo va al lado de la cifra, que es lo que esconde.
                Avatar (MV2.15c, ADR 099 D6): un botón neutro que abre la hoja
                de perfil. render.js (updSaludo) lo llena. -->
           <div class="perfil-inicio__acciones">
-            <button class="perfil-inicio__buscar" type="button"
-                    data-action="buscar-abrir" aria-haspopup="dialog" aria-label="Buscar en Finko">
-              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-            </button>
             <button class="perfil-inicio__avatar-btn" id="perfil-boton" type="button"
                     data-action="perfil-abrir" aria-haspopup="dialog"
                     aria-label="Tu perfil, Familia y Ajustes"></button>
@@ -1048,15 +1041,6 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
-          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
-          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
-                  aria-label="Para qué sirve esta pantalla">
-            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
-          </button>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1183,15 +1167,6 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
-          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
-          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
-                  aria-label="Para qué sirve esta pantalla">
-            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
-          </button>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1220,15 +1195,6 @@
                el aria-label dice lo mismo que la pantalla. -->
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
-          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
-          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
-                  aria-label="Para qué sirve esta pantalla">
-            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
-          </button>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1266,15 +1232,6 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
-          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
-          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
-                  aria-label="Para qué sirve esta pantalla">
-            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
-          </button>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1585,15 +1542,6 @@
                declaran su propio alcance junto a su título). -->
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
-          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
-          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
-                  aria-label="Para qué sirve esta pantalla">
-            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
-          </button>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1632,10 +1580,6 @@
               <p class="section__linea">Tu perfil, tus datos y cómo funciona Finko</p>
             </div>
           </div>
-          <button class="section__lupa" type="button" data-action="buscar-abrir"
-                  aria-haspopup="dialog" aria-label="Buscar en Finko">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          </button>
         </header>
         <div id="panel-config">
           <!-- Fase 12: config/view.js renderiza aquí -->
@@ -2527,8 +2471,8 @@
     </div>
   </div>
 
-  <!-- Hoja "¿Para qué sirve?" (ORI.1a, ADR 215 D2): la abre el (?) del
-       encabezado o "Ver para qué sirve" en un vacío. ui/orientacion.js la
+  <!-- Hoja "¿Cómo funciona?" (ORI.1a, ADR 215 D2): la abre el botón del
+       final de cada sección (ADR 335). ui/orientacion.js la
        arma al abrirla con el texto del lugar a la vista. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-para-que"
        role="dialog" aria-modal="true"

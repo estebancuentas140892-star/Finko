@@ -23,7 +23,7 @@
   .dia-cabeza .dia-cabeza__mes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: 1.0625rem; }
   .dia-mes { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 6px 4px 4px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-bold); cursor: pointer; }
   .dia-mes .icon { --fk-icon-size: 18px; }
-  .dia-total { display: block; color: var(--fk-text-primary); font-size: min(3.625rem, calc((100cqi - 20px) / var(--n) * 1.72)); }
+  .dia-total { display: block; color: var(--fk-text-primary); font-size: min(3.625rem, calc((100cqi - 72px) / var(--n) * 1.72)); }
   .dia-cabeza .dia-cabeza__cuantos { padding-top: 6px; }
 
   .dia-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; margin-top: 14px; padding: 0 10px; }

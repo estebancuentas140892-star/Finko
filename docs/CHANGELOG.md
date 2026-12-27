@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(portadas): ASP.12, arriba sin nombre y en placa · 2026-12-27
+
+SW v1120. [ADR 335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) y [orientacion](contexto/orientacion.md).
+
+- El ojo va dentro de lo que se repinta: `repintarConElOjo()` le devuelve el foco, que antes no se perdía porque vivía en el encabezado.
+- En Metas y Reservas el ojo se cerraba y los montos seguían a la vista: faltaba registrar su repintado en `renderAll()`.
+- La cifra y su ojo van en `.cifra-y-ojo` cuando hay más texto en la tarjeta; sin eso, con la letra grande se montaban.
+- "¿Cómo funciona?" es un solo botón por sección, puesto por `ponerComoFunciona()`: una sección nueva lo recibe sola si está en `LUGARES`.
+
 ### style(identidad): TIN.6, Tino escucha y cierra el carriel · 2026-12-27
 
 SW v1119. [ADR 336](DECISIONS/336-tino-en-buscar-y-en-el-lector.md) D6 y D7.
@@ -238,6 +247,7 @@ SW v1089. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-
 - Los recibos llevan el sello y los botones con el color de su apartado. En las cuatro ventanas de Gastos, el aviso sale arriba.
 - "Gastos fantasma" sale del teléfono: ese consejo ya lo da Inicio. El computador no cambia.
 - Un aviso ya leído da paso al de lo que se hizo después, sin esperar sus 8 segundos.
+
 ### perf(estilos): PERF.20, un toque ya no recalcula la página entera · 2026-12-25
 
 SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).

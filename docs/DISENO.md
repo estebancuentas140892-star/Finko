@@ -73,7 +73,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 
 **Un solo estilo para todo Finko** ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest), tarjetas blancas con sombra suave y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche. [Así se ve](relevo/estilo/README.md).
 
-- **Portada** ([321](DECISIONS/321-la-parte-de-arriba-como-inicio.md)): como Inicio. El degradado de la sección, liso y curvo abajo; a la izquierda, el rótulo dorado y la cifra. Sus cuadros, al borde.
+- **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Sus cuadros, al borde.
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md) de metal vivo, con líneas negras.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para tener cuidado, **verde** para lo que va bien.

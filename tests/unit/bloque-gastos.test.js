@@ -343,28 +343,30 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     expect(document.querySelector('#sec-gast > .section__header > .btn-primary')).not.toBeNull();
   });
 
-  it('GAS.18 (ADR 205 D2) y ORI.1a (ADR 215 D2): la fila del nombre con la teja, "Gastos", el (?), la lupa y el ojo; luego las pestañas', () => {
+  it('ADR 335: el nombre es para el lector de pantalla y lo primero que se ve son las pestañas, sin botones', () => {
     montar();
     const bloque = document.querySelector('#sec-gast .bloque-gastos');
-    expect([...bloque.children].map(el => el.className)).toEqual(['bloque-gastos__cab', 'bloque-tabs']);
-    expect(bloque.querySelector('.bloque-gastos__titulo').textContent).toBe('Gastos');
-    expect([...bloque.querySelectorAll('.bloque-gastos__cab button')].map(b => b.dataset.action))
-      .toEqual(['para-que-sirve', 'buscar-abrir', 'bloque-saldo-visibilidad']);
+    expect([...bloque.children].map(el => el.className)).toEqual(['sr-only', 'bloque-tabs']);
+    expect(bloque.firstElementChild.textContent).toBe('Gastos');
+    expect(bloque.querySelector('button')).toBeNull();
   });
 
-  it('GAS.18 (ADR 205 D2): el ojo de la cabecera tapa su pestaña; Fijos y Deudas, cada una el suyo', () => {
+  it('ADR 335: el ojo junto a la cifra tapa su pestaña; Fijos y Deudas, cada una el suyo', () => {
     const configAntes = S.config;
     try {
       montar();
       S.config = { ocultarPorSeccion: { gast: true, fijos: true } };
-      const ojo = (slot) => document.querySelector(`#tabs-${slot} [data-action="bloque-saldo-visibilidad"]`);
+      for (const s of ['gast', 'compromisos', 'presupuesto']) {
+        document.getElementById(`sec-${s}`).insertAdjacentHTML('beforeend', htmlOjoTarjeta(false, 'ojo-cifra'));
+      }
+      const ojo = (s) => document.querySelector(`#sec-${s} .ojo-cifra`);
       location.hash = '#fijos';
       sincronizarOjos();
       expect(ojo('gast').getAttribute('aria-pressed')).toBe('true');
       expect(ojo('compromisos').getAttribute('aria-pressed')).toBe('true');
       expect(ojo('compromisos').getAttribute('aria-label')).toBe('Mostrar tus saldos');
       expect(ojo('presupuesto').getAttribute('aria-pressed')).toBe('false');
-      // Al pasar a Deudas la cabecera es la misma, pero el ojo dice el suyo.
+      // Fijos y Deudas comparten sección, pero no ojo.
       location.hash = '#deudas';
       window.dispatchEvent(new Event('hashchange'));
       expect(ojo('compromisos').getAttribute('aria-pressed')).toBe('false');

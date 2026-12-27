@@ -276,7 +276,7 @@ test.describe('Navegación entre las cuatro pestañas (GAS.9a, ADR 183 D1)', () 
 });
 
 test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () => {
-  test('la fila del nombre con la lupa, las pestañas, el ojo junto a la cifra y la lupa abre Movimientos', async ({ page }) => {
+  test('las pestañas son lo primero y el ojo va junto a la cifra (ADR 335)', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
       compromisos: [
@@ -289,33 +289,28 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     await page.goto('/#gast');
     const tabs = page.locator('#sec-gast .bloque-tabs');
     await expect(tabs).toBeVisible({ timeout: 10_000 });
-    // GAS.13d: la fila del nombre arriba (teja, "Gastos", la lupa y, desde
-    // GAS.18, el ojo) y las pestañas debajo; sin franja ni
+    // ADR 335: sin nombre ni lupa, la placa está pegada al borde de arriba; sin
     // aviso de lo vencido, que está en Inicio (ADR 284).
-    const cab = await page.locator('#sec-gast .bloque-gastos__cab').boundingBox();
     const arriba = await tabs.boundingBox();
-    expect(cab.y).toBeLessThan(40);
-    expect(arriba.y).toBeGreaterThan(cab.y + cab.height - 1);
-    await expect(page.locator('#sec-gast .bloque-gastos__titulo')).toHaveText('Gastos');
+    expect(arriba.y).toBeCloseTo(0, 0);
     await expect(page.locator('#sec-gast .franja-alerta')).toHaveCount(0);
     await expect(page.locator('#sec-gast .bloque-tabs__badge:visible')).toHaveCount(0);
     await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos');
-    // GAS.18 (ADR 205 D2): el ojo, a la derecha de la lupa y en su fila; la
-    // tarjeta se queda con la cifra sola.
-    const ojo = page.locator('#tabs-gast .bloque-gastos__ojo');
+    const ojo = page.locator('#sec-gast .ojo-cifra');
     await expect(ojo).toBeVisible();
-    const lupa = await page.locator('#tabs-gast .bloque-gastos__lupa').boundingBox();
+    const cifra = await page.locator('#sec-gast .dia-total').boundingBox();
     const caja = await ojo.boundingBox();
-    expect(Math.abs(caja.y - lupa.y)).toBeLessThan(2);
-    expect(caja.x).toBeGreaterThan(lupa.x + lupa.width);
+    expect(Math.abs(caja.y + caja.height / 2 - cifra.y - cifra.height / 2)).toBeLessThan(3);
+    expect(caja.x).toBeGreaterThan(cifra.x + cifra.width);
     expect(caja.width).toBe(44);
     await ojo.click();
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
+    await expect(ojo).toBeFocused();
     await expect(page.locator('#sec-gast .dia-total')).toContainText('••');
     // Cada pestaña tiene su ojo: Deudas sigue a la vista, aunque comparta
-    // cabecera con Fijos.
+    // sección con Fijos.
     await page.locator('#sec-gast .bloque-tabs__tab[data-section="deudas"]').click();
-    const ojoPorPagar = page.locator('#tabs-compromisos .bloque-gastos__ojo');
+    const ojoPorPagar = page.locator('#compromisos-hero .ojo-cifra');
     await expect(ojoPorPagar).toHaveAttribute('aria-pressed', 'false');
     await ojoPorPagar.click();
     await expect(page.locator('#compromisos-hero .dia-total')).toContainText('••');
@@ -324,11 +319,6 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="gast"]').click();
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
     await ojo.click();
-
-    // ADR 273 D4: la lupa abre "Buscar en Finko" con el foco en el campo.
-    await page.locator('#tabs-gast .bloque-gastos__lupa').click();
-    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
-    await expect(page.locator('#buscar-campo')).toBeFocused();
   });
 });
 

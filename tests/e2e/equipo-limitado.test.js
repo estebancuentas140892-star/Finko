@@ -52,7 +52,9 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
       await page.locator('.sidebar__nav .nav-item--registrar').tap();
       await expect(hoja).toHaveCount(1);
     });
-    expect(mayor, `al abrir Registrar, de ${total} elementos`).toBeLessThan(total / 3);
+    // La hoja que se abre también se calcula: cuenta en el total.
+    const conHoja = total + await hoja.locator('*').count();
+    expect(mayor, `al abrir Registrar, de ${conHoja} elementos`).toBeLessThan(conHoja / 3);
   });
 
   test(`${nivel}: la moneda de la barra cambia de tamaño con su nombre`, async ({ page }) => {

@@ -113,8 +113,9 @@ function _htmlBanda({ eventos, year, month, hoyISO }) {
 
   return `
     <section class="hero-agenda cal-banda portada" aria-label="${_esc(rotulo)}">
-      <div class="cal-banda__arriba">
-        <p class="hero-agenda__label">${rotulo}</p>
+      <p class="hero-agenda__label">${rotulo}</p>
+      <div class="cifra-y-ojo">
+        <p class="hero-agenda__valor" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(Math.abs(queda))}</p>
         <button class="hero-agenda__ojo" type="button" id="agenda-saldo-ojo"
                 data-action="agenda-saldo-visibilidad"
                 aria-pressed="${oculto}"
@@ -122,7 +123,6 @@ function _htmlBanda({ eventos, year, month, hoyISO }) {
           <svg class="icon" aria-hidden="true"><use href="#i-eye${oculto ? '-off' : ''}"/></svg>
         </button>
       </div>
-      <p class="hero-agenda__valor" data-cabe="tarjeta">${oculto ? SALDO_MASCARA : f(Math.abs(queda))}</p>
       <div class="cal-banda__pie">
         ${pastilla('entra', 'Entra', entra)}
         ${pastilla('sale', 'Sale', sale)}

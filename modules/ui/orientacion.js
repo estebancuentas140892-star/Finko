@@ -4,8 +4,8 @@
  * Que cada lugar se explique solo y diga a dónde ir cuando lo que se busca
  * vive en otro. Tres piezas, todas puras salvo el cableado del final:
  *
- * - La hoja "¿Para qué sirve?" (D2): la abre el (?) del encabezado, con datos
- *   o sin ellos. Una o dos frases de qué es, lo que conviene saber y las
+ * - La hoja "¿Cómo funciona?" (D2): la abre el botón del final de la sección
+ *   (ADR 335), con datos o sin ellos. Una o dos frases de qué es, lo que conviene saber y las
  *   filas que llevan al lugar correcto (corta desde el ADR 260).
  * - El puente (D3): una fila punteada que habla con la duda ("¿Alguien te
  *   debe a ti?") y nombra la ruta tal como se ve en la barra ("Más › Me
@@ -14,7 +14,7 @@
  *   defensiva, para separar "es la primera vez" de "ya lo conoces y sigue
  *   vacío".
  *
- * Solo existe bajo 1024px: el (?) no se ve en escritorio, que no cambia.
+ * Solo existe bajo 1024px: el botón no se ve en escritorio, que no cambia.
  */
 
 import { S } from '../core/state.js';
@@ -23,7 +23,7 @@ import { save } from '../core/storage.js';
 import { esc } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { navigate } from '../infra/router.js';
+import { navigate, seccionDelHash } from '../infra/router.js';
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -195,14 +195,13 @@ export function lugarDeHash(hash) {
 }
 
 /**
- * El título de la hoja: el nombre del lugar, salvo el Fondo, que se llama
- * entero como en su texto.
+ * El título de la hoja: el nombre del lugar, con su artículo en el Fondo.
  * @param {string} lugar
  * @returns {string}
  */
 export function tituloParaQue(lugar) {
-  if (lugar === 'fondo') return '¿Para qué sirve el Fondo de emergencia?';
-  return `¿Para qué sirve ${LUGARES[lugar]?.nombre ?? ''}?`;
+  if (lugar === 'fondo') return '¿Cómo funciona el Fondo?';
+  return `¿Cómo funciona ${LUGARES[lugar]?.nombre ?? ''}?`;
 }
 
 /** La teja de un lugar: su color y su ícono. */
@@ -237,27 +236,7 @@ export function htmlPuente({ lugar, pregunta, destino = null, accion = '', datos
 }
 
 /**
- * "Ver para qué sirve" (D4): el enlace al pie del vacío en la primera visita.
- * @param {string} lugar
- * @returns {string}
- */
-export function htmlVerParaQue(lugar) {
-  return `<button type="button" class="ver-para-que" data-action="para-que-sirve" data-lugar="${esc(lugar)}">${icon('ayuda')}Ver para qué sirve</button>`;
-}
-
-/**
- * El (?) del encabezado (D2): solo bajo 1024px, en el color de acción. Sin
- * `lugar`, la hoja es la del lugar a la vista (el bloque Gastos y el de
- * Ahorro comparten encabezado entre sus pestañas).
- * @param {string} [clase]
- * @returns {string}
- */
-export function htmlBotonAyuda(clase = '') {
-  return `<button type="button" class="boton-ayuda${clase ? ` ${esc(clase)}` : ''}" data-action="para-que-sirve" aria-label="Para qué sirve esta pantalla">${icon('ayuda')}</button>`;
-}
-
-/**
- * La hoja "¿Para qué sirve?" de un lugar. Pura.
+ * La hoja "¿Cómo funciona?" de un lugar. Pura.
  * @param {string} lugar
  * @returns {string}
  */
@@ -370,8 +349,7 @@ function _botonVacio({ texto, accion = '', href = '', icono = 'plus', dom = '' }
  * El vacío de un lugar en el teléfono (D1): Tino asomado detrás de la
  * tarjeta (ADR 328); en el suelto, que no la tiene, con su pose al lado del
  * título, una línea con un ejemplo y la acción, que hace lo mismo que el +
- * de la barra. La primera visita (D4) trae la línea, Tino grande y "Ver para
- * qué sirve"; al volver queda el título, Tino pequeño y la acción más arriba.
+ * de la barra. La primera visita (D4) trae la línea y Tino grande; al volver queda el título, Tino pequeño y la acción más arriba.
  * El tamaño de Tino según el ancho y la letra (D6) lo pone el CSS.
  *
  * Marca el lugar como visto si está a la vista: llamarla solo bajo 1024px.
@@ -413,8 +391,7 @@ ${suelto ? '' : `
       <div class="vacio-corto__acciones">
         ${_botonVacio(primaria, 'btn btn-primary vacio-corto__primaria')}${secundaria ? `
         ${_botonVacio(secundaria, 'btn-dominio vacio-corto__secundaria')}` : ''}
-      </div>` : ''}${pie}${puentes.join('')}${primera ? `
-      ${htmlVerParaQue(lugar)}` : ''}
+      </div>` : ''}${pie}${puentes.join('')}
     </section>`;
 }
 
@@ -434,9 +411,32 @@ function _abrir(el) {
   abrirModal(hoja);
 }
 
+/**
+ * El botón que abre la hoja, al final de cada sección (ADR 335). Se pone una
+ * vez; al cambiar de lugar solo cambia su texto, porque Fijos y Deudas
+ * comparten sección.
+ */
+export function ponerComoFunciona() {
+  const lugar = _lugarActual();
+  const seccion = lugar && document.getElementById(`sec-${seccionDelHash(lugar)}`);
+  if (!seccion) return;
+  let boton = seccion.querySelector('.como-funciona');
+  if (!boton) {
+    boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'como-funciona';
+    boton.dataset.action = 'para-que-sirve';
+    seccion.append(boton);
+  }
+  if (boton.dataset.lugar === lugar) return;
+  boton.dataset.lugar = lugar;
+  boton.innerHTML = `${icon('ayuda')}<span>${esc(tituloParaQue(lugar))}</span>`;
+}
+
 /** Se llama una vez desde bootstrap.js. */
 export function initOrientacion() {
-  window.addEventListener('hashchange', alCambiarDeLugar);
+  window.addEventListener('hashchange', () => { alCambiarDeLugar(); ponerComoFunciona(); });
+  ponerComoFunciona();
   registrarAccion('para-que-sirve', _abrir);
   // Las filas de la hoja son enlaces: cierran la hoja y el hash hace
   // el resto. Si el destino es el lugar de la hoja, solo la cierra.

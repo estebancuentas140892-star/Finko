@@ -38,7 +38,7 @@
 .parte-icono { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 11px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
 .parte-icono .icon { --fk-icon-size: 17px; --fk-icon-dot: currentColor; }
 
-:is(.section__lupa, .section__tema, .bloque-ahorro__lupa) { display: none; }
+.section__tema { display: none; }
 
 @media (max-width: 1023px) {
   .bloque-tabs__tab[data-section="gast"] { --marca-apartado: var(--fk-parte-gast-fuerte); }
@@ -51,12 +51,10 @@
   .bloque-tabs__tab[data-section="inversion"] { --marca-apartado: var(--fk-parte-inversion-fuerte); }
 
   /* ── EL ENCABEZADO DE CADA SECCIÓN ────────────────────────────
-     El nombre, para qué sirve, la lupa y el ojo, siempre en ese orden y en
-     ese lugar. La línea que explicaba la sección vive en el (?), y el "+"
+     El nombre y el ojo. Para qué sirve, al final de la sección (ADR 335), y el "+"
      es el botón Registrar de la barra: queda en el DOM porque la barra lo
      toca (ADR 148). */
-  .section > .section__header:not(.perfil-inicio),
-  :is(.bloque-gastos__cab, .bloque-ahorro__cab) {
+  .section > .section__header:not(.perfil-inicio) {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -68,10 +66,8 @@
   #sec-movimientos.mov-buscando > .section__header:not(.perfil-inicio) { display: none; }
   :is(#sec-gast, #sec-compromisos, #sec-presupuesto, #sec-fondo, #sec-apartados, #sec-metas, #sec-inversion) > .section__header:not(.perfil-inicio) { display: none; }
   .section > .section__header:not(.perfil-inicio) :is(.section__icon, .section__linea),
-  .section > .section__header:not(.perfil-inicio) > .btn-primary,
-  :is(.bloque-gastos__teja, .bloque-ahorro__teja).cat-teja { display: none; }
-  .section > .section__header:not(.perfil-inicio) .section__title,
-  :is(.bloque-gastos__titulo, .bloque-ahorro__titulo) {
+  .section > .section__header:not(.perfil-inicio) > .btn-primary { display: none; }
+  .section > .section__header:not(.perfil-inicio) .section__title {
     flex: 1;
     min-width: 0;
     margin: 0;
@@ -84,8 +80,7 @@
     letter-spacing: -0.035em;
     color: var(--fk-text-primary);
   }
-  .section > .section__header:not(.perfil-inicio) > :is(.section__ayuda, .section__lupa, .section__tema, .section__ojo),
-  :is(.bloque-gastos__cab, .bloque-ahorro__cab) > button,
+  .section > .section__header:not(.perfil-inicio) > :is(.section__tema, .section__ojo),
   .boton-cab {
     display: flex;
     flex: none;
@@ -103,18 +98,17 @@
     cursor: pointer;
   }
   .section > .section__header:not(.perfil-inicio) > button .icon,
-  :is(.bloque-gastos__cab, .bloque-ahorro__cab) > button .icon,
   .boton-cab .icon { --fk-icon-size: 22px; }
-  :is(.section__ojo, .bloque-gastos__ojo, .bloque-ahorro__ojo)[aria-pressed="true"] { background: var(--fk-pz-bien); }
-  :is(.section__header, .bloque-gastos__cab, .bloque-ahorro__cab) > button:focus-visible,
+  .section__ojo[aria-pressed="true"] { background: var(--fk-pz-bien); }
+  .section__header > button:focus-visible,
   .boton-cab:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 
-  /* El ojo ya está arriba. */
-  .hero-agenda__ojo { display: none; }
+  /* Donde la cifra va arriba, el ojo está junto a ella (ADR 335). */
+  #sec-agenda:has(.cal-banda) > .section__header > .section__ojo,
+  #sec-tesoreria:has(.hero-tesoreria__ojo) > .section__header > .section__ojo { display: none; }
 
   @media (max-width: 345px) {
-    .section > .section__header:not(.perfil-inicio) .section__title,
-    :is(.bloque-gastos__titulo, .bloque-ahorro__titulo) { font-size: min(1.875rem, 6.5vw); }
+    .section > .section__header:not(.perfil-inicio) .section__title { font-size: min(1.875rem, 6.5vw); }
   }
 
   /* ── MÁS ──────────────────────────────────────────────────────
