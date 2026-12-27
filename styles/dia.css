@@ -6,19 +6,6 @@
    ============================================================ */
 
 @media (max-width: 1023px) {
-  /* ── LAS PESTAÑAS DE GASTOS Y DE AHORRO ───────────────────────
-     Un riel sobre la portada: la que se ve va en blanco, con la letra del color
-     oscuro de su parte. Siempre en un renglón: la letra crece hasta donde caben
-     las cuatro. No llevan avisos, que van en Inicio (ADR 284). */
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { flex-wrap: wrap; gap: 0; overflow: visible; margin: 0 calc(-1 * var(--marco-seccion)) 0; padding: 10px 16px 4px; border: 0; border-radius: 0; background: var(--portada-color); box-shadow: none; }
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::after { position: absolute; inset: 6px 12px 0; border-radius: 26px; background: var(--fk-portada-riel); content: ''; pointer-events: none; }
-  /* Con la letra grande, dos y dos: la letra no se achica (ADR 276). */
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { display: flex; flex: 1 1 auto; gap: 0; }
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab { position: relative; z-index: 1; flex: 1 1 auto; min-height: 44px; padding: 6px; border-radius: 22px; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1.2; font-weight: var(--fk-font-medium); white-space: nowrap; }
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active { background: var(--fk-portada-tinta); box-shadow: none; color: var(--portada-2); font-weight: var(--fk-font-bold); }
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab::before, :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active::after { content: none; }
-  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab:focus-visible { outline: 3px solid var(--fk-portada-tinta); outline-offset: 2px; }
-
   /* La barra de abajo marca dónde estás en verde: el rojo de antes en Gastos
      se confundía con el de lo vencido. */
   .sidebar .nav-item { --fk-nav-text: var(--fk-pz-bien-icono); }
@@ -47,21 +34,6 @@
   .dia-enlace .icon { --fk-icon-size: 18px; }
   .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; }
 
-  /* ── LOS DOS CUADROS (ADR 317) ────────────────────────────────
-     La pieza de los cuadros de Inicio, con el color de Gastos. Cuando no
-     caben el ícono y cuántos hay en un renglón, cuántos hay baja del nombre. */
-  .dia-cuadros { margin-top: 14px; }
-  .gru-ficha.dia-cuadro { --abierto: var(--fk-sello-gast); --cerrado: var(--fk-gru-gast-cerrado); container-type: inline-size; display: flex; min-width: 0; min-height: 76px; padding: 0; }
-  .dia-cuadro__dentro { display: grid; flex: 1; grid-template: "icono cuantos" "nombre nombre" / auto 1fr; align-content: space-between; align-items: center; gap: 7px 8px; min-width: 0; padding: 11px 14px 10px; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-medium); }
-  .dia-cuadro .icon { --fk-icon-size: 25px; grid-area: icono; stroke: url("#barra-plata") var(--fk-barra-plata-1); stroke-width: 2.7; }
-  .dia-cuadro__nombre { grid-area: nombre; font-size: 1.0625rem; font-weight: var(--fk-font-bold); text-wrap: balance; }
-  .dia-cuadro__cuantos { grid-area: cuantos; justify-self: end; }
-  .dia-cuadro__cuantos b { font-size: 1.25rem; line-height: 1; font-weight: var(--fk-font-extrabold); }
-  @container (max-width: 10.25rem) {
-    .dia-cuadro__dentro { grid-template: "icono" "nombre" "cuantos" / 1fr; align-content: start; gap: 5px; padding: 10px 10px 9px; }
-    .dia-cuadro__cuantos { justify-self: start; }
-  }
-  .dia-cuadro:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
   .gru-para.dia-para { margin: 9px 10px 0; }
   .sr-only + .dia-piezas { margin-top: 12px; }
 

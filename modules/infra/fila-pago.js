@@ -14,7 +14,7 @@
  * llama le pasa el compromiso.
  */
 
-import { CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto } from '../core/constants.js';
+import { CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto, seConocePorSuIcono } from '../core/constants.js';
 import { esc } from './utils.js';
 import { icon, tejaCategoria } from './icons.js';
 import { marcaPorId, normalizarAlias, resolverMarca, servicioPorNombre, tejaMarca } from './marcas.js';
@@ -85,6 +85,14 @@ export function marcaPorNombre(nombre) {
   const marca = marcaPorId(resolverMarca(nombre)?.id);
   return marca?.id === 'claro' && !_ES_CLARO.test(normalizarAlias(nombre)) ? null : marca;
 }
+
+/**
+ * La categoría que la fila de un gasto escribe bajo su nombre (ADR 327 D7): solo
+ * si el dibujo no la dice. Con el logo de una empresa no va: ya dice en qué fue.
+ * @param {string|null|undefined} categoria
+ * @param {string} nombre
+ */
+export const categoriaALaVista = (categoria, nombre) => (!categoria || categoria === nombre || seConocePorSuIcono(categoria) || marcaPorNombre(nombre) ? '' : categoria);
 
 /** El logo que va delante de un nombre, del alto de su letra; '' sin empresa conocida. */
 export const logoEnElNombre = marca => (marca ? `<span class="logo-marca" aria-hidden="true">${tejaMarca(marca)}</span>` : '');
