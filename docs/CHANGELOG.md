@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(ventanas): CON.4, la línea del fondo con sus colores · 2026-12-27
+
+SW v1158. [ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md), ficha [aspecto](contexto/aspecto-telefono.md).
+
+- `.fondo-barra` usa los `--cons-*`; sobre un botón, `--fondo-placa`. Sale `--fk-fondo-llena`.
+- Con letra grande, "Usarías" baja y queda alineada con "Te quedarían".
+
 ### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
 
 SW v1157. [ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
