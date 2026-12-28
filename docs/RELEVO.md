@@ -45,8 +45,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
+### El total arriba, en la Primera impresión (cuenta de Astrid)
+- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 5:30 p. m. [La que escogió](relevo/total-arriba/README.md).
+- Subido, sin publicar. **En prueba:** todo el navegador.
+- **Siguiente paso:** unir el PR 246 (ya lo aprobó) y poner al día el lienzo.
+
 ### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app: las diez sugerencias del lienzo (PR 251) y el total arriba, que escogió Astrid (PR 246, ADR 383).
+- En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
@@ -54,11 +59,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3), programados: commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
-- **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
+- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -83,7 +88,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
-- **En pausa:** el 1 ya no se pega. Los demás se ajustan cuando le toque a su ventana.
+- **En pausa:** se ajustan cuando le toque a su ventana.
 - **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
 
 ---
