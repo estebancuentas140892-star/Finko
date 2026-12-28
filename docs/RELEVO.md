@@ -47,17 +47,20 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La Primera impresión, hasta lo más mínimo (cuenta de Astrid)
 - **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 378. 2026-12-28, 4:35 p. m.
-- **Ya funciona:** los siete arreglos del ADR 378 y el total arriba (opción 3, la escogió Astrid).
-- **Siguiente paso:** publicarlo. **Después:** una sola mano (volver, la X, "Quitar"), sin repetir las sugerencias 7 a 10.
+- En la app al unirse: siete arreglos y el total arriba (ADR 378).
+- **Se espera:** dónde va el botón de volver. Lo define el formulario de la factura; acá va igual. Abajo no: se toca por error.
+
+### Los valores legales de 2027 (cuenta de Astrid)
+- En la app: salario y auxilio, con su decreto (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, con la resolución de la DIAN; cerca del 8 de enero, el IPC. En un PR nuevo.
 
 ### El lienzo, igual a la app (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-9fkvli`, PR 249. 2026-12-28, 3:50 p. m.
-- **Ya está:** el lienzo con solo Primera impresión, como está hoy, y diez sugerencias ([cómo](relevo/lienzo-al-dia.md)). Seis salen del PR 246 (Astrid).
-- **Se espera:** que el usuario escoja las sugerencias 7 a 10 y diga si se unen el 246 y el 249.
-- **Siguiente paso:** al unir el 246, pasar sus seis a "Hoy".
+- **Ya está:** el lienzo con solo Primera impresión, como está hoy, y sus sugerencias ([cómo](relevo/lienzo-al-dia.md)).
+- **Se espera:** que el usuario escoja las 4 sugerencias que quedan. Las seis del PR 246 ya pasan a "Hoy".
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3), programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -111,7 +114,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-28, en la Primera impresión el total va arriba** y "Otro lugar" siempre se lee completo.
 - **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte, con hoy y el cambio. Quien implementa un diseño lo actualiza ahí ([cómo](relevo/lienzo-al-dia.md)). Se prueba como quien menos sabe usar un celular.
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
