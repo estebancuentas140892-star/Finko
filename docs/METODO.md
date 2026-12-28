@@ -15,7 +15,7 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
 
 ---
 

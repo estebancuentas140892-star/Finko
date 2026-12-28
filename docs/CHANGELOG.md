@@ -19,7 +19,7 @@ Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), seccio
 - `docs/MAPA.md` sale de mirar cada pantalla con datos inventados, no de la memoria. Reemplaza las tablas 13.1 a 13.3 de ARCHITECTURE, que no conocían las vistas del teléfono.
 - `scripts/relevo.js` lee la rama de cada PR y no solo `main`: una sesión que se quedó sin uso no alcanza a unir su bloque.
 - `scripts/sin-uso.json` y las listas de `misma-linea.test.js` son lo que ya sobraba: solo pueden achicarse.
-- Las instrucciones de cada proyecto pasaron de RELEVO a `relevo/instrucciones-del-proyecto.md`: no hace falta cargarlas en cada sesión.
+- Las instrucciones para pegar en cada proyecto se quitaron de RELEVO: las reglas viven en el repositorio y Claude las lee solo.
 
 ### docs(relevo): de dos a cuatro cuentas · 2026-12-28
 
