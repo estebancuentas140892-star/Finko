@@ -57,7 +57,8 @@ describe('consejoDeHoy(): las deudas', () => {
     expect(c).toMatchObject({
       clave: 'deudas', titulo: `Podrías ahorrar cerca de ${f(miles(plan.ahorra))} en intereses`, lineas: [`Abona ${f(100_000)} más al mes a la tarjeta.`], boton: { texto: 'Ver mi plan' },
     });
-    expect(c.porque.compara.barras[0].monto).toBe(miles(plan.solo.intereses));
+    expect(c.porque.renglones[0].monto).toBe(miles(plan.solo.intereses));
+    expect(c.porque.cifra.monto).toBe(miles(plan.ahorra));
   });
 
   it('si las dos formas dan el mismo orden, también dice a cuál abonar', () => {
@@ -70,15 +71,16 @@ describe('consejoDeHoy(): las deudas', () => {
     compromisos[0] = { ...compromisos[0], diaPago: 18, fechaCreacion: '2026-12-01' };
     const c = consejo(estado({ compromisos }));
     expect(c).toMatchObject({ clave: 'deudas-vencida', titulo: expect.stringMatching(/^Podrías ahorrar cerca de .* en intereses$/), lineas: [`Ponte al día con Davivienda. Después, abona ${f(100_000)} más al mes a la tarjeta.`] });
-    expect(c.porque.filas[0].dato).toEqual(['Ya venció', expect.stringContaining('de interés al mes')]);
-    expect(c.porque.textos[0]).toBe('Davivienda va primero porque ya venció. Después sigue la tarjeta, que es la que más interés cobra.');
+    // Este mes no le alcanza: eso va antes que el orden.
+    expect(c.porque.cierre.titulo).toBe('Todavía no abones de más');
+    expect(consejo(estado({ compromisos, cuentas: [cuenta('a', 'Nequi', 4_000_000)] })).porque.cierre).toEqual({ titulo: 'Davivienda va primero', texto: 'Ya venció. Después sigue la tarjeta' });
     expect(consejo(estado({ compromisos }), { nivel: 'avanzado' })).toMatchObject({ titulo: 'Davivienda venció y ahora va primero en tu plan', lineas: ['Cuando te pongas al día, sigue la tarjeta.'] });
   });
 
   it('si el dinero no alcanza, la hoja pide no abonar de más', () => {
-    expect(consejo(estado({ compromisos: dosDeudas() })).porque.aviso).toMatch(/^Este mes te faltan .* No abones de más todavía\.$/);
+    expect(consejo(estado({ compromisos: dosDeudas() })).porque.cierre).toEqual({ titulo: 'Todavía no abones de más', texto: expect.stringMatching(/^Este mes te faltan .* para tus pagos$/) });
     // Con el sueldo que llega antes de las cuotas, sí alcanza (ADR 302).
-    expect(consejo(estado({ compromisos: dosDeudas(), ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 25, activo: true }] })).porque.aviso).toBe('');
+    expect(consejo(estado({ compromisos: dosDeudas(), ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 25, activo: true }] })).porque.cierre).toEqual({ titulo: 'Empieza por la tarjeta', texto: expect.stringMatching(/^Es la que más interés cobra: [\d,]+\s% al mes$/) });
   });
 
   it('calla si ya eligió una forma, si falta un interés o si es Avanzado y nada cambió', () => {
@@ -94,7 +96,8 @@ describe('consejoDeHoy(): los gastos', () => {
     const c = consejo(estado({ gastos: [...deTodo(), ...cafes()] }));
     expect(c).toMatchObject({ clave: 'hormiga:Café', titulo: `Llevas 4 cafés este mes: ${f(38_000)}` });
     expect(c.lineas).toEqual([`A este ritmo serían cerca de ${f(54_000)} en diciembre.`]);
-    expect(c.porque.filas[0]).toEqual({ nombre: 'Café con pan', dato: 'Martes 22', monto: 9_500 });
+    expect(c.porque.cifra).toEqual({ monto: 54_000, texto: 'Cerca de lo que gastarías en café este mes' });
+    expect(c.porque.renglones.map(x => [x.nombre, x.signo, x.monto])).toEqual([['Llevas 4 cafés', undefined, 38_000], ['Gastarías hasta el 31', '+', 16_000]]);
   });
 
   it('del 1 al 7 no calcula a cuánto llegaría', () => {
@@ -102,7 +105,8 @@ describe('consejoDeHoy(): los gastos', () => {
     const c = consejo(estado({ gastos }), { hoyISO: '2027-01-05' });
     expect(c.titulo).toBe(`Llevas 2 cafés este mes: ${f(19_000)}`);
     expect(c.lineas).toEqual(['Desde el día 8 te decimos a cuánto llegarías en enero.']);
-    expect(c.porque.compara.barras).toHaveLength(1);
+    expect(c.porque.cifra.monto).toBe(19_000);
+    expect(c.porque.renglones.map(x => x.linea)).toEqual([undefined, undefined]);
   });
 
   it('no insiste si ya tiene límite o si dijo que es una necesidad', () => {
@@ -133,7 +137,8 @@ describe('consejoDeHoy(): lo que sobra', () => {
   it('guardar una parte chica, y cuánto le queda por día', () => {
     const c = consejo(estado());
     expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000, titulo: 'Guarda para una emergencia', monto: 50_000, porcion: { parte: 50_000, de: 338_000 }, lineas: [`Te quedarían cerca de ${f(288_000)} este mes.`] });
-    expect(c.porque.textos[0]).toContain(`${f(38_500)} para cada día`);
+    expect(c.porque.renglones.map(x => x.monto)).toEqual([435_000, 97_000, 50_000]);
+    expect(c.porque).toMatchObject({ cifra: { monto: 288_000 }, boton: `Guardar ${f(50_000)}` });
     expect([30_000, 338_000, 90_000_000].map(cuantoGuardar)).toEqual([0, 50_000, 500_000]);
   });
 
@@ -167,7 +172,7 @@ describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
       clave: 'avances', titulo: 'Antes de pedir otro avance, mira qué puede esperar', lineas: ['El avance cobra interés desde el primer día. Hay gastos que pueden quedar para enero.'],
       boton: { texto: 'Ver gastos', href: '#gast', accion: 'gastos-ver-en-que' },
     });
-    expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`2 avances con tarjetaEn los últimos tres meses${f(800_000)}`);
+    expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`${f(800_000)} Sacaste con 2 avances en los últimos tres meses`);
   });
 
   it('un límite que se acerca: cuánto queda; el último día del mes ya no', () => {
@@ -215,10 +220,43 @@ describe('el HTML', () => {
       for (const nivel of ['principiante', 'intermedio']) {
         const c = consejo(st, { nivel, oculto: true });
         expect(htmlCosa(cosaDelConsejo(c), { oculto: true }), c.clave).not.toMatch(/\$\s?\d/);
-        expect(htmlPorque(c, { oculto: true }), c.clave).not.toMatch(/\$\s?\d|width:/);
+        expect(htmlPorque(c, { oculto: true }), c.clave).not.toMatch(/\$\s?\d|cons-linea|--mide/);
       }
     }
     expect(htmlVideo([{ c: video[0], id: 'x', nombre: 'Netflix', cuando: 'Cada mes, el 30', monto: 44_900, alMes: 44_900 }], { oculto: true })).not.toMatch(/\$\s?\d/);
+  });
+
+  it('por qué: la cuenta de cada consejo cuadra y sus líneas van a la misma escala (ADR 362)', () => {
+    const video = ['Netflix', 'Disney+', 'Prime Video', 'Max'].map((d, i) => fijo(d, 30, 44_900 + i, { categoria: 'Streaming' }));
+    const bajo = estado({ cuentas: [cuenta('a', 'Nequi', 60_000)], gastos: [gasto('Restaurantes', 186_000, '2026-11-10'), gasto('Restaurantes', 150_000, '2026-12-02'), gasto('Mercado', 5_000, '2026-12-21')] });
+    const casos = [estado(), estado({ cuentas: [cuenta('a', 'Nequi', 481_237)] }), estado({ cuentas: [cuenta('a', 'Nequi', 48_000_499)] }), estado({ gastos: [] }), estado({ compromisos: dosDeudas() }), estado({ gastos: [...deTodo(), ...cafes()] }), estado({ compromisos: video }), bajo];
+    const vistos = new Set();
+    for (const st of casos) {
+      const { clave, porque: { cifra, renglones } } = consejo(st, { nivel: 'intermedio' });
+      vistos.add(clave);
+      const suma = l => l.reduce((s, [, m]) => s + m, 0);
+      const con = signo => renglones.filter(x => x.signo === signo).reduce((s, x) => s + x.monto, 0);
+      const [primero] = renglones;
+      // Ningún pedazo se sale de la línea más larga, y cada uno es un valor que se lee.
+      for (const x of renglones.filter(y => y.linea)) for (const [, m] of x.linea) expect(m, clave).toBeGreaterThanOrEqual(0);
+      if (clave === 'emergencia') expect(primero.monto - con('−')).toBe(cifra.monto);
+      if (clave === 'por-dia') expect(primero.monto - con('−')).toBe(435_000);
+      if (clave.startsWith('hormiga')) expect(primero.monto + con('+')).toBe(cifra.monto);
+      if (clave === 'video') expect(suma(renglones.map(x => ['', x.monto]))).toBe(cifra.monto);
+      if (clave === 'deudas' || clave.startsWith('menos')) {
+        expect(primero.monto - renglones[1].monto).toBe(cifra.monto);
+        expect(suma(renglones[1].linea)).toBe(primero.monto);
+      }
+    }
+    expect([...vistos].sort()).toEqual(['deudas', 'emergencia', 'hormiga:Café', 'menos:Restaurantes', 'por-dia', 'video']);
+  });
+
+  it('por qué: cada pedazo va debajo de su nombre, con la misma marca', () => {
+    const d = dom(htmlPorque(consejo(estado()), { oculto: false }));
+    const filas = [...d.querySelectorAll('.cons-renglon')];
+    expect(filas.map(x => x.querySelector('.cons-marca').dataset.pedazo)).toEqual(['queda', 'gasta', 'guarda']);
+    expect(filas.map(x => [...x.querySelectorAll('.cons-linea > i')].map(i => i.dataset.pedazo))).toEqual([['queda'], ['queda', 'gasta'], ['queda', 'guarda']]);
+    expect(limpio(d.querySelector('.ini-boton'))).toBe(`Guardar ${f(50_000)}`);
   });
 
   it('un nombre escrito por la persona se escapa', () => {

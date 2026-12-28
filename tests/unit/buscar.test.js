@@ -31,6 +31,10 @@ describe('partesDe()', () => {
     expect(ids('nequi')).toEqual([]);
   });
 
+  it('el tema se encuentra con las palabras de la gente (ADR 370)', () => {
+    for (const q of ['tema', 'tema oscuro', 'modo oscuro', 'apariencia']) expect(ids(q), q).toEqual(['tema']);
+  });
+
   it('no ofrece lo que el nivel no muestra', () => {
     expect(ids('inversión', { ofrece: id => id !== 'inversion' })).toEqual([]);
   });

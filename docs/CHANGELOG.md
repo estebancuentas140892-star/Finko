@@ -14,10 +14,34 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(cuentas): MC.21, ver pasar el dinero al transferir y al retirar · 2026-12-27
 
-SW v1156. [ADR 368](DECISIONS/368-ver-pasar-el-dinero.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
+SW v1159. [ADR 368](DECISIONS/368-ver-pasar-el-dinero.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
 
 - `mostrarToast()` recibe `escena`; la arma `loQuePaso()` (`ui/dinero-pasa.js`) y se quita sola si el aviso no cabe.
 - Transferir o retirar desde Mis cuentas ahora muestra el aviso, con "Deshacer", que también quita el Efectivo que creó el retiro.
+
+### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
+
+SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
+
+- Sin cuentas, "Apunte rápido" pasa antes por `abrirParaRegistrar()` (`onboarding.js`), que llama `ui/pedir-lugar.js`.
+- Al guardar algo ya lleno se pide cuánto queda: `guardarLugares(b, pedido)` suma `pedido.sale` a la cuenta que paga.
+- También al pagar un fijo o una cuota y al guardar en el fondo.
+- `llegada()` devuelve `lugares` a quien borró sus cuentas, y sus cuadros ya no tocan los bordes: faltaba el valor por defecto de `--tras-barra`.
+
+### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
+
+SW v1157. [ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
+
+- `fk_theme` guarda lo escogido, con `auto` para seguir al celular en vivo; `temaElegido()` y `elegirTema()` en `ui/shell.js`.
+- Sale el botón del tema de Más. Buscar "tema oscuro" llevaba a Ajustes, donde ya no estaba: ahora abre la hoja (`SOLO_AL_BUSCAR` en `infra/partes.js`).
+
+### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
+
+SW v1156. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+
+- El redondeo de "Guarda para una emergencia" lo absorbe lo que gastaría, para que la resta cuadre.
+- En un servicio de video que no se cobra cada mes, el renglón dice lo que pesa al mes.
+- Lo que ajusta la cabeza y el pie en pantallas bajas está en `botones-y-ventanas.css`: su capa le gana a `consejos.css`.
 
 ### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
 

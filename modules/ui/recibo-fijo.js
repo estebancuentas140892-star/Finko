@@ -45,6 +45,7 @@ import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { devolverADiaADia, eraSoloEstaVez } from './pasar-a-fijos.js';
 import { pasarADeudas } from './recibo-deuda.js';
+import { pedirAlGuardar } from './pedir-lugar.js';
 import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
@@ -106,7 +107,12 @@ function _seguirPagando() {
   const c = fijoPorId(_pago.id);
   if (!(_pago.monto > 0)) { _preguntarCuanto(c); return; }
   const cuentas = activas(S.cuentas ?? []);
-  if (!cuentas.length) _pago.cuentaId = null;
+  if (!cuentas.length) {
+    const pago = _pago;
+    _cerrar();
+    pedirAlGuardar({ que: 'pago', sale: pago.monto, alListo: (cuentaId) => { _pago = { ...pago, cuentaId }; _hacerElPago(c); } });
+    return;
+  }
   if (_pago.cuentaId !== null) {
     const cuenta = cuentas.find(x => x.id === _pago.cuentaId);
     if (!cuenta || (Number(cuenta.saldo) || 0) < _pago.monto) { _preguntarConQue(); return; }
