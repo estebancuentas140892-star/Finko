@@ -18,12 +18,12 @@
 
 **Para que sigan iguales:**
 
-1. Regla nueva del usuario: se escribe acá el mismo día, y el siguiente pedido la lleva para "Contexto".
-2. Si nació en el lienzo, se trae acá antes de programar ese diseño.
-3. Antes de cada pedido se compara "Contexto" con este archivo.
-4. Si se contradicen, decide el usuario.
+1. **Quien publica un diseño lo actualiza en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
+2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
+3. Si nació en el lienzo, se trae acá antes de programar.
+4. Antes de cada pedido se comparan. Si chocan, decide el usuario.
 
-El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
+El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
 [`capturas/`](capturas/README.md): la app hoy.
 
@@ -120,11 +120,11 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 
 **El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
 
-- **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
-- **Adentro, cinco filas:** Hoy; el cambio en claro; en oscuro; Tamaños (en claro); Para tocar. Cada teléfono, una vez.
-- **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
-- **"Hoy"** es la app. Se borra al publicar.
-- **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono, sin crear otro. "Sigue" la aprueba con su lista de cambios.
+- **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
+- **Se crea una a la vez.** Por ahora, solo la 1.
+- **Adentro:** la app de hoy, con todo lo que pasa al usarla (llenar, preguntas, errores, casos extremos, tamaños), en claro y oscuro; "Tócalo"; y **Sugerencias, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
+- **"Hoy"** es la app: manda sobre los dibujos.
+- **Un cambio se dibuja en Sugerencias,** en la página de su ventana. Publicado, pasa a "Hoy".
 
 ---
 
