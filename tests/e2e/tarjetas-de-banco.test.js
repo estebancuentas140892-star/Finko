@@ -36,8 +36,8 @@ test.describe('las tarjetas de banco en el teléfono (ADR 372)', () => {
       await expect(tarjeta(page, 'c1').locator('.cuenta-card__cuerpo')).toBeHidden();
       await expect(tarjeta(page, 't1').locator('.cuenta-card__cifra')).toHaveText('$734.500');
       await expect(tarjeta(page, 't1').locator('.cuenta-card__dato')).toHaveCount(nivel === 'avanzado' ? 6 : 4);
-      const abajo = await tarjeta(page, 't1').evaluate(e => [e.getBoundingClientRect().bottom, document.querySelector('.bottom-nav, #sidebar').getBoundingClientRect().top]);
-      expect(abajo[0]).toBeLessThanOrEqual(abajo[1]);
+      // La página se desliza hasta la tarjeta: se mide donde termina.
+      await expect.poll(() => tarjeta(page, 't1').evaluate(e => e.getBoundingClientRect().bottom - document.querySelector('.bottom-nav, #sidebar').getBoundingClientRect().top)).toBeLessThanOrEqual(0);
 
       // Otro toque, su ficha.
       await tarjeta(page, 't1').locator('.list-item__detalle').click();
