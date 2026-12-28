@@ -70,13 +70,13 @@ const LEGAL_POR_ANIO = {
     auxilioTransporte:   294_254, // +18,13 %
     uvt:                  55_673,
     vigenciaDesde: '2027-01-01',
-    // Revisado 2026-12-21. El salario y el auxilio salieron del acuerdo de la
-    // Comisión de Concertación del 15-12-2026; la UVT, del proyecto de
-    // resolución DIAN del 25-11-2026. Confirmar contra el decreto y la
-    // resolución definitivos cuando se publiquen y poner aquí su número.
+    // Revisado 2026-12-28. El salario y el auxilio ya tienen decreto; sus
+    // cifras se tomaron de la prensa que lo reseña (falta cotejarlas con el
+    // texto firmado). La UVT es la del proyecto de resolución de la DIAN:
+    // confirmarla y poner aquí su número cuando salga la definitiva.
     fuentes: {
-      smmlv:   'Acuerdo de la Comisión de Concertación del 15-12-2026 (decreto por publicar)',
-      auxilio: 'Acuerdo de la Comisión de Concertación del 15-12-2026 (decreto por publicar)',
+      smmlv:   'Decreto 1985 del 23-12-2026 (Mintrabajo)',
+      auxilio: 'Decreto 1986 del 23-12-2026 (Mintrabajo)',
       uvt:     'Proyecto de resolución DIAN del 25-11-2026 (resolución final por publicar)',
     },
   },
@@ -238,7 +238,7 @@ export const UMBRAL_ALERTA_RENTA = 0.80;
  *  enero). Revisar: cada enero, al salir el boletín. Sin la cifra del año,
  *  Finko dice que la espera y no calcula nada.
  *
- *  Revisado: 2026-12-24.
+ *  Revisado: 2026-12-28.
  *  @type {Record<number, number>} */
 export const IPC_ARRIENDO_POR_ANIO = {
   2025: 0.0510, // DANE, IPC de diciembre de 2025: 5,10 % (boletín del 2026-01-08)

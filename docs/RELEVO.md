@@ -47,8 +47,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- **Rama:** `claude/project-thread-uuteto`, sin ADR. 2026-12-28, 2:10 p. m. Tarjeta E.2-2027.
-- **Siguiente paso:** cotejar en `LEGAL_POR_ANIO` (`constants.js`) los decretos 1985 y 1986 con su texto oficial.
+- **Rama:** `claude/project-thread-uuteto`, PR 242, tarjeta E.2-2027. 2026-12-28, 2:30 p. m.
+- **Ya funciona:** salario y auxilio con su decreto, y el cambio de año en los tres niveles.
+- **Siguiente paso:** cotejar los dos valores con el PDF firmado. **Se espera:** la resolución de la UVT y, cerca del 8 de enero, el IPC.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -107,11 +108,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
-- **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, para qué sirve cada sección.** En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
+- **2026-12-23, qué espera el usuario de cada nivel.** En [niveles](contexto/niveles.md). Además decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
   2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
 
@@ -119,10 +118,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 5. Texto para las instrucciones de cada proyecto
 
-Para el chat principal. Se pega **igual en los dos proyectos**:
+Para el chat principal. Se pega **igual en los cuatro proyectos**:
 
 ```
-Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
+Finko se trabaja desde 4 cuentas de Claude, la de Esteban, la de Astrid, la de Carlos Mario y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
 - Antes de empezar algo, lee ese archivo en main y revisa los PR abiertos, también los borradores. Si la otra cuenta ya lo está haciendo, dímelo y no lo repitas.
 - Antes de responderme, lee docs/OBJETIVO.md: qué busco, para qué sirve cada sección, qué aprobé y qué descarté. No me pidas que lo repita.
 - Trabaja como dice docs/METODO.md y diseña como dice docs/DISENO.md. Si te pido una regla nueva, escríbela ahí para que la otra cuenta también la siga.
