@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: el fondo verde claro. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la parte de arriba de Inicio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9188/9188 (2026-12-27, SW v1150) |
+| Tests unitarios + integración | 9188/9188 (2026-12-27, SW v1151) |
 | Tests E2E | 1.401/1.401 y uno que no aplica después del 24 (SW v1146). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La parte de arriba de Inicio, una sola figura - 2026-12-27**
+De "Ver opciones" a los grupos ([ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)). SW v1151.
 
 **El fondo verde claro y los botones que flotan - 2026-12-27**
 También la primera vez, y textos más legibles ([ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)). SW v1149.
@@ -40,9 +43,6 @@ Nada se desliza ni cambia de tamaño al recargar ([ADR 359](DECISIONS/359-inicio
 
 **"Guarda para una emergencia" muestra cuánto te queda - 2026-12-27**
 Con una barra de lo que sobraría ([ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md)). SW v1146.
-
-**El tema claro con luz y "Te faltan" de un toque - 2026-12-27**
-[ADR 357](DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md). SW v1145.
 
 ---
 

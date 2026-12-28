@@ -585,6 +585,7 @@
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
   --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-capa: rgba(255, 255, 255, 0.11);      /* y las de bancos, efectivo y fondo */
+  --fk-ini-relieve: inset 0 1.5px 0 rgba(255, 255, 255, 0.26), inset 0 -2.5px 0 rgba(0, 0, 0, 0.28), 0 5px 10px -3px rgba(0, 0, 0, 0.4);
   --fk-ini-apoyo-portada: #dbe7e1;               /* su texto de apoyo */
   --fk-ini-cifra-2: #c3cbc7;                     /* donde termina el blanco del total */
   --fk-ini-sombra: rgba(0, 0, 0, 0.4);           /* bajo la portada de Inicio */

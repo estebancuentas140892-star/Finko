@@ -93,6 +93,8 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      contenedor lo dice con una clase:
      - `juntas`: una debajo de otra.
      - `juntas-en-dos`: en dos columnas, o en una si no caben.
+     Si la figura sigue en la pieza de arriba o de abajo, el contenedor cambia
+     `--redonda-arriba` o `--redonda-abajo` (ADR 361).
      - `alternan`: una lista de renglones, sin fichas. Solo cuentan sus íconos.
      - `alternan-sueltos`: varias en un renglón, cada una de su ancho. */
   .juntas > *,
@@ -106,20 +108,20 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     --fk-forma-ficha: var(--figura);
   }
   .juntas > :first-child,
-  .juntas-en-dos > :first-child { --arriba: var(--fk-redonda); }
+  .juntas-en-dos > :first-child { --arriba: var(--redonda-arriba, var(--fk-redonda)); }
   .juntas > :last-child,
-  .juntas-en-dos > :last-child { --abajo: var(--fk-redonda); }
+  .juntas-en-dos > :last-child { --abajo: var(--redonda-abajo, var(--fk-redonda)); }
 
   /* En dos columnas cada esquina de afuera es de otra ficha, y la impar del
      final ocupa el renglón. */
   .juntas-en-dos { container-type: inline-size; }
   .juntas-en-dos > * { --e1: var(--fk-punta); --e2: var(--fk-punta); --e3: var(--fk-punta); --e4: var(--fk-punta); --figura: var(--e1) var(--e2) var(--e3) var(--e4); --fk-forma-icono: var(--icono-en-dos); }
-  .juntas-en-dos > :first-child { --e1: var(--fk-redonda); }
+  .juntas-en-dos > :first-child { --e1: var(--redonda-arriba, var(--fk-redonda)); }
   .juntas-en-dos > :nth-child(2),
-  .juntas-en-dos > :only-child { --e2: var(--fk-redonda); }
-  .juntas-en-dos > :last-child { --e3: var(--fk-redonda); }
-  .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --e4: var(--fk-redonda); }
-  .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--fk-redonda); grid-column: 1 / -1; }
+  .juntas-en-dos > :only-child { --e2: var(--redonda-arriba, var(--fk-redonda)); }
+  .juntas-en-dos > :last-child { --e3: var(--redonda-abajo, var(--fk-redonda)); }
+  .juntas-en-dos > :nth-last-child(2):nth-child(odd) { --e4: var(--redonda-abajo, var(--fk-redonda)); }
+  .juntas-en-dos > :last-child:nth-child(odd) { --e4: var(--redonda-abajo, var(--fk-redonda)); grid-column: 1 / -1; }
   /* Desde qué ancho caben dos: dos veces el mínimo de su cuadrícula, más los
      8 px de en medio. Si cambia allá, cambia acá. En una sola columna, los
      íconos llevan la forma de una lista. */
@@ -129,11 +131,11 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   @container (max-width: calc(17.4rem + 7.5px)) {
     .mas-pareja > * { --figura: var(--en-una); --fk-forma-icono: var(--icono-lista); }
   }
-  /* La figura de Inicio deja 4 px en medio (ADR 308). */
-  @container (max-width: calc(18rem + 3.5px)) {
+  /* La figura de Inicio deja 5 px en medio (ADR 361). */
+  @container (max-width: calc(18rem + 4.5px)) {
     .ini-partes > * { --figura: var(--en-una); }
   }
-  @container (max-width: calc(29rem + 3.5px)) {
+  @container (max-width: calc(29rem + 4.5px)) {
     .ini-partes--largas > * { --figura: var(--en-una); }
   }
   /* Los botones de una cosa de Inicio (ADR 309 D8). */
@@ -617,7 +619,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) #sec-dash { --ini-lado: clamp(8px, 10vw - 24px, 12px); --fk-cifra-saldo: min(3.25rem, 12.1vw); }
   body:not(.kid) #sec-dash .bento--dash { gap: 14px; }
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }
-  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 calc(18px + var(--sobre, 0px)); border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
+  body:not(.kid) #sec-dash .banda-inicio { display: block; min-height: 0; margin: 0 0 2px; padding: 0 0 calc(var(--pie, 18px) + var(--sobre, 0px)); border: 0; overflow: visible; background: none; box-shadow: none; transform: none; }
   /* El mismo verde de la barra de abajo (ADR 308 D4). Los px saltan lo que la portada sube y el encabezado, que va
      antes de la banda: así el degradado empieza en la esquina que se ve. */
   body:not(.kid) #sec-dash .banda-inicio::before {
@@ -653,15 +655,18 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   .ini-plan__cambiar { flex: none; min-height: 44px; margin-left: auto; padding: 6px 20px; border: 0; border-radius: 999px; background: var(--fk-portada-boton); color: var(--fk-portada-tinta); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-semibold); cursor: pointer; }
 
   /* La figura: el total, dónde está y el fondo (ADR 308). Van pegadas, y solo la
-     de arriba y la de abajo son redondas. */
+     de arriba y la de abajo son redondas. "Ver opciones" la empieza y los cuadros
+     de los grupos la terminan (ADR 361): `por-resolver.css` dice cuándo van pegados. */
   body:not(.kid) .ini-partes { --fk-punta: 5px; }
-  body:not(.kid) #saldo-partes { margin: 12px -10px 0; color: var(--fk-portada-tinta); }
-  body:not(.kid) .ini-parte--total { margin-bottom: 4px; border-radius: var(--fk-redonda) var(--fk-redonda) 5px 5px; }
+  body:not(.kid) #saldo-partes { --redonda-abajo: var(--pegados, var(--fk-redonda)); margin: 12px -10px 0; color: var(--fk-portada-tinta); }
+  body:not(.kid) .hero-inicio:has(#saldo-partes:not([hidden])) .ini-dice__boton { width: calc(100% + 20px); min-height: 54px; margin: 14px -10px 0; border-radius: var(--fk-redonda) var(--fk-redonda) 5px 5px; }
+  body:not(.kid) .hero-inicio:has(.ini-dice__boton) #saldo-partes { --redonda-arriba: 5px; margin-top: 5px; }
+  body:not(.kid) .ini-parte--total { min-height: 52px; margin-bottom: 5px; border-radius: var(--redonda-arriba, var(--fk-redonda)) var(--redonda-arriba, var(--fk-redonda)) 5px 5px; }
   .ini-parte--total > span { font-weight: var(--fk-font-semibold); }
   .ini-parte--total small { font-weight: var(--fk-font-regular); text-wrap: balance; }
-  body:not(.kid) .ini-parte--total + .ini-partes .ini-parte { --arriba: var(--fk-punta); --e1: var(--fk-punta); --e2: var(--fk-punta); }
-  body:not(.kid) .ini-partes { gap: 4px; }
-  body:not(.kid) .ini-parte { padding: 11px 14px; border: 0; background: var(--fk-ini-capa); font-family: inherit; text-align: left; }
+  body:not(.kid) .ini-parte--total + .ini-partes { --redonda-arriba: 5px; }
+  body:not(.kid) .ini-partes { gap: 5px; }
+  body:not(.kid) .ini-parte { padding: 11px 14px; border: 0; background: var(--fk-ini-capa); box-shadow: var(--fk-ini-relieve); font-family: inherit; text-align: left; }
   body:not(.kid) .ini-parte > b { font-size: min(1.3125rem, 5.7vw); }
   body:not(.kid) .ini-parte:is(.ini-parte--fondo, .ini-parte--todo) { padding: 10px 16px; }
   body:not(.kid) .ini-parte--todo { padding-left: 12px; }

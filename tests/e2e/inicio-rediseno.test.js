@@ -113,7 +113,7 @@ test.describe('la parte de arriba de Inicio (ADR 304 y 308)', () => {
         const junto = b.top === e.top;
         return {
           bordes: [b.left, window.innerWidth - e.right],
-          espacios: [b.top - t.bottom, junto ? e.left - b.right : e.top - b.bottom, f.top - e.bottom],
+          espacios: [b.top - t.bottom, junto ? e.left - b.right : e.top - b.bottom, f.top - e.bottom, document.querySelector('.gru-fichas').getBoundingClientRect().top - f.bottom],
           puntas: [puntas(document.querySelector('.ini-parte--total')), puntas(document.querySelector('.ini-partes .ini-parte--fondo'))],
           aLoAncho: [t, f].every(x => Math.abs(x.left - b.left) < 1 && Math.abs(x.right - e.right) < 1),
           alto: Math.min(t.height, b.height, e.height, f.height),
@@ -123,9 +123,9 @@ test.describe('la parte de arriba de Inicio (ADR 304 y 308)', () => {
       });
       const lado = ancho === 320 ? 8 : 12;
       for (const borde of m.bordes) expect(borde).toBeCloseTo(lado, 0);
-      for (const espacio of m.espacios) expect(espacio).toBeCloseTo(4, 0);
-      // Redonda por fuera y en punta entre una y otra.
-      expect(m.puntas).toEqual([[26, 26, 5, 5], [5, 5, 26, 26]]);
+      for (const espacio of m.espacios) expect(espacio).toBeCloseTo(5, 0);
+      // Redonda por fuera y en punta entre una y otra; abajo sigue en los cuadros (ADR 361).
+      expect(m.puntas).toEqual([[26, 26, 5, 5], [5, 5, 5, 5]]);
       expect(m.aLoAncho).toBe(true);
       expect(m.alto).toBeGreaterThanOrEqual(44);
       expect(m.enteros).toBe(true);

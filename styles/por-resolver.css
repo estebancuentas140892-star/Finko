@@ -19,6 +19,9 @@
   /* Si son lo primero después de la portada, van sobre su borde. Con "Estás al
      día", o algo antes, van debajo. */
   #sec-dash:not([data-llegada]) .bento--dash:has(#panel-atencion-hoy:not([hidden]) .sr-only + .gru-marco):not(:has(> :is(#panel-regreso, #panel-primeros-pasos):not([hidden]))) { --sobre: 46px; }
+  /* Con el dinero encima, los cuadros terminan su figura: quedan a 5 px (ADR 361). */
+  #sec-dash:not([data-llegada]) .bento--dash:has(#saldo-partes:not([hidden])):has(#panel-atencion-hoy:not([hidden]) .sr-only + .gru-marco):not(:has(> :is(#panel-regreso, #panel-primeros-pasos):not([hidden]))) { --pegados: 5px; --pie: -11px; }
+  .gru-fichas { --punta: var(--fk-redonda); --recta: 5px; --redonda-arriba: var(--pegados, var(--punta)); }
   #sec-dash .bento--dash .atencion-hoy .sr-only + .gru-marco { margin-top: calc(-1 * var(--sobre, 0px)); }
   .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
 
