@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-28.
 
 **Para qué sirve este archivo**
 
@@ -415,52 +415,13 @@ dominio/*/index.js  ← logic.js, view.js, EventBus
 
 ## 13. Mapa operativo: dónde vive cada cosa
 
-Las secciones 1 a 12 explican **cómo está construido**; esta responde **dónde está** y **qué mirar primero**. Absorbe el ex `docs/MAPA.md` (2026-07-24).
+Las secciones 1 a 12 explican **cómo está construido**; esta responde **qué mirar primero**.
 
-### 13.1 Sección visible → carpeta real
+### 13.1 Qué tiene cada pantalla y en qué archivo está
 
-En la app, el nombre visible de una sección casi nunca coincide con el nombre de su carpeta:
+Vive en el [**MAPA**](MAPA.md), pieza por pieza, con su ficha y sus estilos. Lo cuida `tests/unit/mapa.test.js`. Dos cosas que confunden: "Inicio" no tiene carpeta propia, y casi ninguna carpeta se llama como su sección.
 
-| Ves en la app | Carpeta real |
-|---|---|
-| Inicio | `dash` (no tiene dominio propio, ver 13.2) |
-| Gastos | `gastos` |
-| Calendario | `agenda` |
-| Por pagar | `compromisos` (los tres tipos: gastos fijos y las dos clases de deuda) |
-| Mis cuentas | `tesoreria` |
-| Me deben | `personales` |
-
-### 13.2 "Inicio" no es un dominio
-
-El dashboard (`#dash`) no tiene carpeta propia: compone widgets de otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, mirar el dominio dueño del dato: no hay un archivo "dash".
-
-### 13.3 Dónde tocar por sección: archivos, estilos y test
-
-**"Archivos clave":** "los 3 estándar" son `logic.js`, `view.js` e `index.js` (sección 2.4). La columna dice **qué abrir primero**; cómo está partido cada dominio vive en la tabla de la 2.4.
-
-| Sección visible | Carpeta (`modules/dominio/`) | Archivos clave | Estilos (`styles/components/`) | Test unitario |
-|---|---|---|---|---|
-| Inicio | *(sin carpeta propia, ver 13.2)* | `ui/bootstrap.js`, `infra/render.js` | `domain.css` (hero-saldo, vencidos-card, prioridades-card, resumen-card, balance-tira) | `resumen.test.js`, `render.test.js` |
-| Gastos (portada del bloque; sus otras dos lentes son Por pagar y Presupuesto) | `gastos/` | los 3 estándar; la franja de pestañas es `ui/bloque-gastos.js` (ADR 069) | `domain.css` (mes-nav, filtros-bar/chip, gastos-resumen), `layout.css` (`.bloque-tabs`) | `gastos.test.js`, `bloque-gastos.test.js` |
-| Calendario | `agenda/` | los 3 estándar | `config.css` (bloque AGENDA, línea 449) | `agenda.test.js` |
-| Por pagar (lente del bloque Gastos) | `compromisos/` | entrar por `logic/` o `views/` según el corte de la 2.4; `index.js` es el wiring. Desde la ficha 05 (ADR 069) también viven acá el alta de gasto fijo y el pago en lote (`views/lote.js`) | `charts.css` (estrategia de pago), `domain.css` (deuda-card, cal-lote, lote-row) | `compromisos.test.js`, `estrategia-pago.test.js` (e2e) |
-| Mis cuentas | `tesoreria/` | entrar por `logic/`, `views/` o `acciones/` según el subsistema (ver 2.4); `index.js` es el coordinador | `domain.css` (ingresos-card, distribuir-card, distribuir-edu, distribucion-clasicos), `forms.css` (bloque `.distribuir__*` del asistente) | `tesoreria.test.js`, `cuenta-helper.test.js`, `distribuir-pago.test.js` |
-| Apartados | `apartados/` | los 3 estándar | `domain.css` (bloques APARTADOS y form de apartados) | `apartados.test.js` |
-| Ahorro (abre en `#fondo`; `#ahorro` redirige, ADR 125) | `ahorro/` | los 3 estándar; la barra es `ui/bloque-ahorro.js` | `analysis.css` (J.1/J.1b), `responsive.css` (`.bloque-tabs--ahorro`) | `ahorro.test.js`, `bloque-ahorro.test.js`, `hub-ahorros.test.js` y `ahorro-inversion.test.js` (e2e) |
-| Presupuesto | `presupuesto/` | los 3 estándar | `analysis.css` (D.5 envelope budgeting, MC.8b) | `presupuesto.test.js` |
-| Metas | `metas/` | los 3 estándar | `analysis.css` | `metas.test.js` |
-| Me deben | `personales/` | los 3 estándar | `domain.css` (personales-resumen) | `personales.test.js` |
-| Inversiones | `inversiones/` | los 3 estándar | `analysis.css` (bloque J.2a/J.2b/J.2c) | `inversiones.test.js` |
-| Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
-| Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
-| Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `logic.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
-| Tu informe (Análisis y Ajustes) | `informes/` | los 3 estándar + `extracto.js`, `excel.js`, `pdf.js` | `domain.css` (TU INFORME), `analysis.css` (`.informe-entrada`) | `informes.test.js`, `informes-extracto.test.js` |
-| *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
-| *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
-| Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
-| Logros (se calculan y se guardan en silencio, ADR 101) | `logros/` | `index.js` + `logic.js` | `nudges.css` (bloque LOGRO TOAST) | `logros.test.js` |
-| Panel de avisos de Inicio | `resumen/` | `index.js` + `view.js` | `domain.css` | `render.test.js` |
-| Movimientos (card "Actividad reciente" en Inicio + ruta `#movimientos` sin ícono de nav) | `movimientos/` | los 3 estándar (TX.8a panel, TX.8b vista completa, [ADR 028](DECISIONS/028-inicio-centro-de-control.md)) | `domain.css` (ACTIVIDAD-RECIENTE, MOVIMIENTOS), `atoms.css` (`.list-item__amount--ingreso`) | `movimientos.test.js` |
+La prueba de cada dominio es `tests/unit/<carpeta>.test.js`; la del teléfono, `<sección>-telefono.test.js`.
 
 ### 13.4 Índice de estilos por widget (`styles/components/`)
 
@@ -508,4 +469,4 @@ Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles
 3. Estilos: los del dominio, en un bloque nuevo del archivo de `styles/components/` que mejor encaje (13.4); antes de un patrón nuevo, buscar si ya existe.
 4. Registrar el dominio en `ui/bootstrap.js` y la navegación en `index.html`.
 5. Crear `tests/unit/<nombre>.test.js`.
-6. Actualizar la tabla de dominios de la sección 2.4 y las tablas 13.3 y 13.4 de este documento.
+6. Actualizar la tabla de dominios de la sección 2.4 y la tabla 13.4 de este documento, y el [MAPA](MAPA.md).

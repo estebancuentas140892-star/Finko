@@ -1,11 +1,22 @@
 #!/bin/sh
 #
-# commit-msg - Un avance a medias (FK_AVANCE=1) se llama "wip". Por ese nombre
-# lo reconoce scripts/necesita-e2e.js y pide la E2E antes del commit normal.
+# commit-msg - Un avance a medias (FK_AVANCE=1) se llama "wip" y dice qué sigue.
+#
+# Por el nombre lo reconoce scripts/necesita-e2e.js y pide la E2E antes del
+# commit normal. El "Sigue:" es para la cuenta que lo retome: una sesión se
+# puede quedar sin uso sin avisar, y lo último que subió es todo lo que dejó.
+# Lo lee scripts/relevo.js.
 #
 set -e
 
-if [ "$FK_AVANCE" = "1" ] && ! head -n 1 "$1" | grep -qE '^wip(\([^)]+\))?: '; then
-  echo "BLOQUEADO: un avance se escribe \"wip(area): que ya funciona\"."
-  exit 1
+if [ "$FK_AVANCE" = "1" ]; then
+  if ! head -n 1 "$1" | grep -qE '^wip(\([^)]+\))?: '; then
+    echo "BLOQUEADO: un avance se escribe \"wip(area): que ya funciona\"."
+    exit 1
+  fi
+  if ! grep -qE '^Sigue: *[^ ]' "$1"; then
+    echo "BLOQUEADO: falta el siguiente paso, por si otra cuenta lo termina."
+    echo "  Agrega otro mensaje:  -m \"Sigue: archivo, funcion y que falta\""
+    exit 1
+  fi
 fi
