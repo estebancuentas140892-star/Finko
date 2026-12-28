@@ -1,7 +1,7 @@
 # Relevo - Finko
 
 > Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
-> Se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. **Lo que no queda acá, la otra no lo sabe.**
+> Se trabaja desde cuatro cuentas de Claude: Esteban, Linay, Astrid y Carlos Mario. **Lo que no queda acá, las otras no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-28.
@@ -45,6 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ---
 
 ## 2. Frentes abiertos
+
+### Los valores legales de 2027 (cuenta de Astrid)
+- **Rama:** `claude/project-thread-uuteto`, sin ADR. 2026-12-28, 2:10 p. m. Tarjeta E.2-2027.
+- **Siguiente paso:** cotejar en `LEGAL_POR_ANIO` (`constants.js`) los decretos 1985 y 1986 con su texto oficial.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
