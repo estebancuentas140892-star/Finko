@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): MC.21, ver pasar el dinero al transferir y al retirar · 2026-12-27
+
+SW v1159. [ADR 368](DECISIONS/368-ver-pasar-el-dinero.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
+
+- `mostrarToast()` recibe `escena`; la arma `loQuePaso()` (`ui/dinero-pasa.js`) y se quita sola si el aviso no cabe.
+- Transferir o retirar desde Mis cuentas ahora muestra el aviso, con "Deshacer", que también quita el Efectivo que creó el retiro.
+
 ### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
 
 SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).

@@ -113,7 +113,9 @@ test('una transferencia mueve el dinero y no cuenta como gasto', async ({ page }
   await expect(page.locator('#mano-si')).toContainText('Solo cambia de lugar. No cuenta como gasto ni como ingreso.');
   await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000. Nequi queda en $400.000.');
   await boton(page).click();
-  await expect(page.locator('.fk-toast')).toContainText('De Bancolombia a Nequi, $200.000');
+  await expect(page.locator('.fk-toast__titulo')).toHaveText('Pasaste $200.000 a Nequi');
+  await expect(page.locator('.fk-toast .escena__nombres > span')).toHaveText(['Bancolombia', 'Nequi']);
+  await expect(page.locator('.fk-toast__cifra b')).toHaveText(['$800.000', '$400.000']);
   await expect.poll(async () => { const s = await datos(page); return [...s.cuentas.map(c => c.saldo), s.gastos.length]; }).toEqual([800000, 400000, 0]);
 });
 

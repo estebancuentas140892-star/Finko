@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: un lugar antes de registrar. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: ver pasar el dinero. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9204/9204 (2026-12-27, SW v1158) |
+| Tests unitarios + integración | 9208/9208 (2026-12-27, SW v1159) |
 | Tests E2E | 1.407/1.407 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Ver pasar el dinero al transferir y retirar - 2026-12-27**
+Los billetes cruzan de un banco a otro o salen del cajero ([ADR 368](DECISIONS/368-ver-pasar-el-dinero.md)). SW v1159.
 
 **Un lugar antes de registrar - 2026-12-27**
 Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1158.
@@ -40,9 +43,6 @@ La cuenta de cada consejo, en renglones ([ADR 362](DECISIONS/362-por-que-te-lo-d
 
 **Se nota qué se puede llenar en la factura - 2026-12-27**
 Lo que falta va resaltado y la foto dice "Opcional" ([ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md)). SW v1155.
-
-**Volver y cerrar con aro de metal - 2026-12-27**
-Un solo par en toda la app ([ADR 367](DECISIONS/367-volver-y-cerrar.md)). SW v1154.
 
 ---
 
