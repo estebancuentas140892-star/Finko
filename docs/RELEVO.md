@@ -46,6 +46,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### El relevo para cuatro cuentas (cuenta de Astrid)
+- Rama `claude/project-thread-34mpib`. 2026-12-28, 2:10 p. m. Solo documentos, sin ADR.
+- **Siguiente paso:** el visto del usuario para unirlo; al unir, borrar este bloque.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
