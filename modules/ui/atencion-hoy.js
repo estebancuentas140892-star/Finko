@@ -48,6 +48,7 @@ import { cosaDelConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
 import { cuidadosDeHoy } from './inicio-cuidado.js';
+import { ingresosPorConfirmar, initIngresosPorLlegar, losQueSeEsperan } from './ingresos-por-llegar.js';
 import { cosaDeLaSemana } from './semana.js';
 import { horaLegible } from '../dominio/agenda/recordatorios.js';
 
@@ -807,12 +808,16 @@ function _deAhora() {
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
   const oculto = montosOcultos('dash');
   const avisos = avisosDeHoy(S, hoyISO);
-  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisos)).filter(g => g.seccion !== 'compromisos');
+  // De un ingreso que se espera, la pregunta es si llegó: su aviso de siempre sobra (ADR 376).
+  const porLlegar = ingresosPorConfirmar(S, hoyISO);
+  const seEsperan = losQueSeEsperan(S);
+  const sinRepetir = avisos.filter(a => !(a.tipo === 'dia-de-pago' && seEsperan.has(a.id.replace('dia-de-pago:', ''))) && !(porLlegar.length && a.tipo === 'ingreso-por-distribuir'));
+  const grupos = ordenarGruposAtencion(gruposAtencionHoy(sinRepetir)).filter(g => g.seccion !== 'compromisos');
   const cuidado = cuidadosDeHoy(S, { hoyISO, avisos });
   const pendientes = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, usura: usuraHoy(),
     descontado: !oculto && nivel === 'principiante' && portadaDeInicio(dinero) === 'gastar',
-    otras: [...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes],
+    otras: [...porLlegar, ...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes],
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
     // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
@@ -919,6 +924,7 @@ function _render() {
 export function initAtencionHoy() {
   initPorResolver(_deAhora, renderAtencionHoy);
   initConsejos(_deAhora);
+  initIngresosPorLlegar();
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
   EventBus.on('state:change', () => programarRenderDeInicio(_render));

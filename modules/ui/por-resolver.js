@@ -217,7 +217,7 @@ export function pendientesDelArriendo(state, { hoyISO, nivel }) {
  * @param {object} state
  * @param {{ hoyISO: string, nivel: string, pagos: { ahora: object[], delMes: object[], despues: object[] },
  *   usura?: { valor: number }|null, descontado?: boolean, otras?: object[], sinSaldo?: string[], repetido?: object|null, completar?: object[] }} datos
- *   `otras`: los demás avisos de hoy, ya como pendientes. `sinSaldo`: pagos automáticos que ya avisan que la cuenta no
+ *   `otras`: los demás avisos de hoy, ya como pendientes; con `deHoy`, van antes de lo que vence otro día. `sinSaldo`: pagos automáticos que ya avisan que la cuenta no
  *   alcanza. `descontado`: arriba se ve lo que puede gastar.
  * @returns {{ lista: (import('./inicio-grupos.js').Cosa & { fuerte?: boolean })[], consejos: (import('./inicio-grupos.js').Cosa & { fuerte?: boolean })[] }}
  *   `consejos`: lo que no tiene fecha. `fuerte`: en la lista lleva la señal de alerta.
@@ -229,12 +229,17 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
   const lista = [];
   const consejos = [];
 
+  // Lo que se pregunta hoy va después de lo que ya se debía pagar y antes de lo que vence otro día.
+  const deHoy = otras.filter(o => o.deHoy);
+  let yaVan = 0;
   for (const p of [...pagos.ahora, ...pagos.delMes, ...pagos.despues]) {
     const c = porId.get(p.id);
     // Lo que el banco descuenta solo no pide nada antes de su fecha.
     if (!c || p.dias > DIAS_DE_ESTA_SEMANA || (c.debitoAutomatico && p.dias > 0) || sinSaldo.includes(p.id)) continue;
     lista.push(_pago(p, c, { hoyISO, vivas, descontado, propias }));
+    if (p.dias <= 0) yaVan = lista.length;
   }
+  lista.splice(yaVan, 0, ...deHoy);
   lista.push(...otras.filter(o => o.urgente));
 
   const [anio, mes] = hoyISO.split('-').map(Number);
@@ -256,7 +261,7 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, usura = null, 
 
   lista.push(...pendientesDelArriendo(state, { hoyISO, nivel }));
 
-  lista.push(...otras.filter(o => !o.urgente), ..._faltantes(state, hoyISO, propias));
+  lista.push(...otras.filter(o => !o.urgente && !o.deHoy), ..._faltantes(state, hoyISO, propias));
 
   if (repetido) {
     const datos = { clave: repetido.clave };

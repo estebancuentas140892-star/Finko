@@ -9,6 +9,7 @@
 
 import { FRECUENCIAS, CATEGORIAS_INGRESO, SMMLV, AUXILIO_TRANSPORTE, legalVigente, legalDelAnio, aniosPublicados } from '../../../core/constants.js';
 import { FACTOR_MENSUAL_INGRESO } from '../../../infra/financiero.js';
+import { fechaLegible } from '../../../infra/utils.js';
 import { FRECUENCIAS_DATABLES, ultimoVencimientoHasta } from '../../../infra/vencimientos.js';
 
 // Reexporta la tabla única de infra (ARQ.2 punto 1): antes una copia idéntica
@@ -166,6 +167,9 @@ const _CADA_INGRESO = {
   Bimestral: 'Cada dos meses', Trimestral: 'Cada tres meses', Semestral: 'Cada seis meses', Anual: 'Cada año',
 };
 
+/** Uno que no se repite y todavía no llega (ADR 376 D5): tiene fecha, no frecuencia. */
+const _deUnaVez = ingreso => ingreso?.frecuencia === 'Única vez' && Boolean(ingreso.fechaInicio);
+
 /**
  * Cuándo llega un ingreso fijo, en una línea (ADR 135 D2): "Cada mes, el día 1
  * · el próximo llega en 18 días". Sin día de pago, solo la frecuencia; sin
@@ -177,6 +181,7 @@ const _CADA_INGRESO = {
  */
 export function cuandoLlegaIngreso(ingreso, hoy = new Date()) {
   const frecuencia = ingreso?.frecuencia ?? '';
+  if (_deUnaVez(ingreso)) return `Lo esperas el ${fechaLegible(ingreso.fechaInicio)}`;
   const dia = Number(ingreso?.diaPago) || 0;
   const cada = _CADA_INGRESO[frecuencia] ?? frecuencia;
   const cuando = dia && frecuencia === 'Mensual' ? `${cada}, el día ${dia}`
@@ -214,7 +219,8 @@ export function cadaIngreso(frecuencia) {
 export function lineaLlegaIngreso(ingreso, cuenta = '') {
   const frecuencia = ingreso?.frecuencia ?? '';
   const dia = Number(ingreso?.diaPago) || 0;
-  const cuando = dia && frecuencia === 'Mensual' ? `Llega el ${dia}`
+  const cuando = _deUnaVez(ingreso) ? `Lo esperas el ${fechaLegible(ingreso.fechaInicio)}`
+    : dia && frecuencia === 'Mensual' ? `Llega el ${dia}`
     : dia && frecuencia === 'Quincenal' ? `Llega el ${dia} y el ${dia + 15}`
     : (_CADA_INGRESO[frecuencia] ?? frecuencia);
   const a = String(cuenta ?? '').trim();

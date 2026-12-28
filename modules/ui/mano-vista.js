@@ -94,9 +94,13 @@ export const htmlError = (campo, error) => (error ? `<p class="mano-error" id="m
 /** El ancho de una cifra, en letras: así queda centrada con su $. */
 export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (c === '.' ? 0.3 : 0.64), 0.04).toFixed(2);
 
+/** Con "Todavía no", se pregunta en futuro (ADR 376 D5). */
+const _PREGUNTAS_POR_LLEGAR = { cuanto: '¿Cuánto te va a llegar?', que: '¿De qué es?' };
+const _pregunta = (m, dicho, cual) => dicho[cual] ?? (m.porLlegar ? _PREGUNTAS_POR_LLEGAR[cual] : claseDe(m)?.[cual] ?? FORMULARIOS[m.tipo][cual]);
+
 /** @param {{ cuanto?: string, que?: string, alLado?: string, enPapel?: boolean }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). `alLado`: lo que va junto al nombre. `enPapel`: en la factura la pregunta va dentro del campo. */
 export const htmlValor = (m, error, dicho = {}) => `
-  <label for="mano-monto">${dicho.cuanto ?? claseDe(m)?.cuanto ?? FORMULARIOS[m.tipo].cuanto}</label>
+  <label for="mano-monto">${_pregunta(m, dicho, 'cuanto')}</label>
   <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))};--letras:${miles(m.monto ?? '').length || 1}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="${dicho.enPapel ? '¿Cuánto?' : '0'}" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
   ${htmlError('monto', error)}`;
 
@@ -104,7 +108,7 @@ const _pista = (m, dicho) => (dicho.enPapel ? dicho.que ?? FORMULARIOS[m.tipo].q
 
 export const htmlNombre = (m, error, dicho = {}) => `
   <div class="mano-nombre"${error ? ' data-error' : ''}>
-    <label for="mano-nombre">${dicho.que ?? claseDe(m)?.que ?? FORMULARIOS[m.tipo].que}</label>
+    <label for="mano-nombre">${_pregunta(m, dicho, 'que')}</label>
     <textarea id="mano-nombre" rows="1"${_pista(m, dicho) ? ` placeholder="${_pista(m, dicho)}"` : ''} maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>${dicho.alLado ?? ''}
     ${htmlError('nombre', error)}
   </div>`;
@@ -150,6 +154,15 @@ const _lado = (hoja, rotulo, c, sinElegir = 'Elige una cuenta') => `
     ${c ? bancoAvatar(c.banco, c.icono) : `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span>`}<span class="mano-textos"><span>${rotulo}</span><b>${c ? esc(c.nombre) : sinElegir}</b></span>${icon('chevron-down')}
   </button>`;
 
+/** "¿Ya te llegó?", de un ingreso (ADR 376). */
+export const htmlYaTeLlego = m => _seccion('¿Ya te llegó?', _deUnToque('porLlegar', [{ id: '', nombre: 'Sí' }, { id: '1', nombre: 'Todavía no' }], m.porLlegar ? '1' : ''), '', 'llego');
+
+/** "¿Cuándo piensas pagarlo?", lo que fió la tienda. @param {string} dia "El 28 de enero", o ''. */
+export const htmlCuandoPagas = (m, dia) => _seccion('¿Cuándo piensas pagarlo?', `<div class="ano-fichas">
+    <button type="button" class="ano-ficha" data-action="mano-poner" data-campo="diaPago" data-valor="" aria-pressed="${!m.diaPago}"><span>Sin fecha</span></button>
+    <button type="button" class="ano-ficha" data-action="mano-hoja" data-hoja="dia" aria-haspopup="dialog" aria-pressed="${Boolean(m.diaPago)}">${icon('agenda')}<span>${esc(dia || 'Elegir un día')}</span></button>
+  </div>`, '', 'pagas');
+
 /** De qué cuenta sale y a cuál llega. @param {{ sale: object|null, llega: object|null, sinElegir?: string }} cuentas */
 export const htmlEntre = ({ sale, llega, sinElegir }, error) => `
   <div class="mano-entre"${error ? ' data-error' : ''}>
@@ -192,9 +205,10 @@ const _fila = x => ('puesto' in x
   : `<button type="button" class="mano-fila" data-action="mano-hoja" data-hoja="${x.hoja}" aria-haspopup="dialog">${icon(x.icono)}<span class="mano-fila__rotulo">${x.rotulo}</span><b>${esc(x.valor || 'Agregar')}</b>${icon('chevron-right')}</button>`);
 
 /** "¿Cómo la pagas?": lo que se puede dejar así si no se sabe. */
-export const htmlComoLaPagas = (filas, sub) => `
-  <section class="mano-cual" aria-labelledby="mano-como-t">
+export const htmlComoLaPagas = (filas, sub, error = '') => `
+  <section class="mano-cual" aria-labelledby="mano-como-t"${error ? ' data-error' : ''}>
     <div class="mano-cual__cab"><h3 id="mano-como-t">¿Cómo la pagas?</h3></div><p class="mano-cual__sub">${sub}</p>
+    ${htmlError('como', error)}
     <div class="mano-bloque">${filas.map(_fila).join('')}</div>
   </section>`;
 
@@ -238,15 +252,20 @@ export const htmlHojaDia = (elegido, sin) => `
   <div class="fijo-opciones fijo-opciones--dias" role="group" aria-label="Qué día">${Array.from({ length: 31 }, (_, i) => `<button type="button" data-action="mano-poner" data-campo="diaPago" data-valor="${i + 1}" aria-pressed="${i + 1 === elegido}" aria-label="Día ${i + 1}">${i + 1}</button>`).join('')}</div>
   <button type="button" class="ano-enlace" data-action="mano-poner" data-campo="diaPago" data-valor="">${sin}</button>`;
 
+/** El interés, al mes o al año: así viene en el extracto (ADR 376). @param {{ valor: string, alMes: boolean }} d */
+export const htmlHojaInteres = ({ valor, alMes }) => `${htmlHojaCasilla({ tipo: 'porcentaje', rotulo: 'El interés', valor })}
+  <div class="fijo-opciones" role="group" aria-label="Cada cuánto">${[['mensual', 'Al mes', alMes], ['EA', 'Al año', !alMes]].map(([valorDe, texto, va]) => `<button type="button" data-action="mano-unidad" data-valor="${valorDe}" aria-pressed="${va}">${texto}</button>`).join('')}</div>
+  <button type="button" class="ano-enlace" data-action="mano-poner" data-campo="interes" data-valor="0">No me cobran interés</button>`;
+
 /** Lo que Finko oyó, para corregirlo (ADR 338 D8). */
 export const htmlHojaDicho = dicho => `
   <div class="ano-dato"><label for="mano-casilla">Finko oyó</label><textarea id="mano-casilla" class="ano-dato__texto apu-dicho__campo" rows="3" maxlength="500" autocomplete="off" autocapitalize="sentences">${esc(dicho)}</textarea></div>`;
 
-/** Una sola casilla: pesos, porcentaje o texto. @param {{ tipo: 'pesos'|'porcentaje'|'texto', rotulo: string, valor: any }} d */
+/** Una sola casilla: pesos, porcentaje o texto. @param {{ tipo: 'pesos'|'porcentaje'|'texto'|'numero', rotulo: string, valor: any }} d */
 export const htmlHojaCasilla = ({ tipo, rotulo, valor }) => `
   <div class="ano-dato"><label for="mano-casilla">${rotulo}</label>${tipo === 'texto'
     ? `<input type="text" id="mano-casilla" class="ano-dato__texto" maxlength="120" autocomplete="off" value="${esc(valor ?? '')}">`
-    : `<span class="ano-falta__campo">${tipo === 'pesos' ? '<span aria-hidden="true">$</span>' : ''}<input type="text" id="mano-casilla" inputmode="${tipo === 'pesos' ? 'numeric' : 'decimal'}" autocomplete="off"${tipo === 'pesos' ? ' data-miles' : ' placeholder="0"'} value="${esc(tipo === 'pesos' ? miles(valor || '') : valor ?? '')}">${tipo === 'porcentaje' ? '<span aria-hidden="true">%</span>' : ''}</span>`}
+    : `<span class="ano-falta__campo">${tipo === 'pesos' ? '<span aria-hidden="true">$</span>' : ''}<input type="text" id="mano-casilla" inputmode="${['pesos', 'numero'].includes(tipo) ? 'numeric' : 'decimal'}" autocomplete="off"${tipo === 'pesos' ? ' data-miles' : ' placeholder="0"'} value="${esc(tipo === 'pesos' ? miles(valor || '') : valor ?? '')}">${tipo === 'porcentaje' ? '<span aria-hidden="true">%</span>' : ''}</span>`}
   </div>`;
 
 /** Lo que se sabe de cada cosa que ya existe. */

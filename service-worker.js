@@ -270,6 +270,7 @@ const CORE_ASSETS = [
   './modules/ui/semana.js',
   './modules/ui/inicio-avanzado.js',
   './modules/ui/inicio-cuidado.js',
+  './modules/ui/ingresos-por-llegar.js',
   './modules/ui/inicio-mes.js',
   './modules/ui/inicio-grupos.js',
   './modules/ui/barra-del-fondo.js',

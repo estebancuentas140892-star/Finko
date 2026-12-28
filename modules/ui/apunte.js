@@ -113,7 +113,7 @@ export function datosDeLaFactura(m, d) {
     ...(deUnGasto ? [datoDeLaCategoria(m, d.personalizadas)] : []),
     ...(conCuenta ? datoDeLaCuenta(m, { ...d, tarjetas: deUnGasto ? d.tarjetas : [], rotulo, falta }) : []),
     fecha,
-    ...(m.tipo === 'ingreso' ? [datoDeLoQueSeRepite(m.frecuencia)] : []),
+    ...(m.tipo === 'ingreso' ? [datoDeLoQueSeRepite(m.frecuencia), { hoja: 'llegaEl', rotulo: '', falta: d.parece ? '' : 'Todavía no me llega', opcional: true, icono: 'clock', accion: 'apunte-por-llegar' }] : []),
     ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Foto', valor: m.adjunto ? 'Guardada' : '', falta: 'Agregar factura', opcional: true, icono: 'camara', accion: 'apunte-archivo' }] : []),
   ];
 }

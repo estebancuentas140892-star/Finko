@@ -268,8 +268,6 @@ const _terminada = d => `
           </button>
         </li>`;
 
-const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-agregar" data-action="deuda-agregar" aria-haspopup="dialog">${icon('plus')}<span>Agregar una deuda</span></button>`;
-
 const _vacio = () => `
     <h2 class="fijo-pregunta">¿A quién le debes?</h2>
     ${htmlCuadrosParaEmpezar({ accion: 'deuda-agregar', dato: 'quien', otro: 'Otra deuda', cuadros: A_QUIEN })}
@@ -284,6 +282,5 @@ export function htmlAbajoDeudas(m = deudasDeHoy()) {
     partes.push(_seccion(`${_titulo(m.deudas.length > 1 ? 'Tus deudas, en orden' : 'Tu deuda')}<ul class="deu-lista" role="list">${m.orden.map((d, i) => _fila(d, i, m)).join('')}</ul>`));
   }
   if (m.terminadas.length) partes.push(_seccion(`${m.deudas.length ? _titulo('Ya las terminaste') : ''}<ul class="fijo-renglones alternan" role="list">${m.terminadas.map(_terminada).join('')}</ul>`));
-  partes.push(_AGREGAR);
   return `<div class="fijo-partes" data-parte="deudas">${partes.join('')}</div>`;
 }

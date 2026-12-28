@@ -899,6 +899,9 @@ export function etiquetaPeriodo(frecuencia) {
   }
 }
 
+/** Uno de una sola vez que se espera (ADR 376) no dice cada cuánto cobra. */
+const _losQueSeRepiten = ingresos => (ingresos ?? []).filter(i => i.activo !== false && i.frecuencia !== 'Única vez');
+
 /**
  * Frecuencia real con la que cobra el usuario: la más común entre sus ingresos
  * activos, mapeada a una de FRECUENCIAS_APORTE. Sin ingresos activos devuelve
@@ -913,7 +916,7 @@ export function etiquetaPeriodo(frecuencia) {
  * @returns {string} Una de FRECUENCIAS_APORTE.
  */
 export function frecuenciaPrincipalIngresos(ingresos) {
-  const activos = (ingresos ?? []).filter(i => i.activo !== false);
+  const activos = _losQueSeRepiten(ingresos);
   if (activos.length === 0) return 'Mensual';
 
   const conteo = {};
@@ -947,7 +950,7 @@ export function frecuenciaPrincipalIngresos(ingresos) {
  * @returns {number} COP recibidos en el cobro de la frecuencia principal.
  */
 export function montoCobroPrincipal(ingresos) {
-  const activos = (ingresos ?? []).filter(i => i.activo !== false);
+  const activos = _losQueSeRepiten(ingresos);
   if (activos.length === 0) return 0;
 
   const principal = frecuenciaPrincipalIngresos(activos);

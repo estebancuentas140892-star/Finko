@@ -423,7 +423,7 @@ export const htmlHojaParte = elegido => `
     <button type="button" class="ficha-parte" data-action="anotar-poner" data-campo="tipo" data-valor="${tipo}" data-parte="${TIPOS[tipo].parte}" aria-pressed="${tipo === elegido}">${_icono(tipo)}<span>${nombre}</span>${tipo === elegido ? icon('check') : ''}</button>`).join('')}
   </div>`;
 
-export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, otraTarjeta = '', accion, porFuera = false }) {
+export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra = '', otraTarjeta = '', accion, porFuera = false }) {
   return `
   <ul class="ano-opciones juntas" role="list">
     ${cuentas.map(c => opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
