@@ -12,6 +12,23 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
+
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1170, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+
+- Abrir bloquea una tercera parte menos en la simulación. Los toques responden igual o un poco antes.
+- Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
+- Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
+- `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
+
+### fix(tesoreria): BUG-063, Distribuir paga cada fijo desde su cuenta · 2026-12-28
+
+[ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md), cambia R2 del 018. Ficha: [`mis-cuentas`](contexto/mis-cuentas.md).
+
+- Lo que sale de su propia cuenta no gasta el ingreso: "Asignado", el ahorro sugerido y lo que falta se calculan sin ese pago.
+- El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
+- La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
+
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 
 SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.

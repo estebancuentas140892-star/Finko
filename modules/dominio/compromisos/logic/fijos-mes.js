@@ -8,6 +8,7 @@
  * de Inicio, Por pagar y el Calendario.
  */
 
+import { unaPorVuelta } from '../../../infra/misma-vuelta.js';
 import { esFijoEnOtraMoneda } from '../../../infra/monedas.js';
 import {
   NOTA_PAGO_REPARTIDO, coberturaDeVencimientos, etapaDelFijo, ocurrenciasEnRango, vencimientoDeCadaPago, vencimientosSinPagar,
@@ -142,7 +143,14 @@ function _pagado(c, p, prefijoMes, anterior) {
  *   `cuantos` y `hechos` cuentan pagos: una quincena son dos. `proximo`: lo
  *   que sigue después de este mes.
  */
-export function fijosDelMes({ compromisos = [], gastos = [], prefijoMes, hoyISO }) {
+export const fijosDelMes = unaPorVuelta(_fijosDelMes, _copiaDelMes, ({ compromisos, gastos, prefijoMes, hoyISO }) => [compromisos, gastos, prefijoMes, hoyISO]);
+
+/** Cada lista, aparte: quien ordena la suya no mueve la de los demás. */
+function _copiaDelMes(mes) {
+  return Object.fromEntries(Object.entries(mes).map(([k, v]) => [k, Array.isArray(v) ? [...v] : v]));
+}
+
+function _fijosDelMes({ compromisos = [], gastos = [], prefijoMes, hoyISO }) {
   const esteMes = hoyISO.slice(0, 7);
   const momento = prefijoMes === esteMes ? 'ahora' : prefijoMes < esteMes ? 'antes' : 'despues';
   const fin = _finDeMes(prefijoMes);

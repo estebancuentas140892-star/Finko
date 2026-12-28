@@ -45,6 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
+### La app rápida, publicada (cuenta de Carlos Mario)
+- En la app desde el PR 247 (ADR 379), con tope automático.
+- **Se espera:** que el usuario la pruebe en su Redmi.
+
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
@@ -123,4 +127,4 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
-  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva el análisis completo y, desde el 2026-12-28, solo CDT y fondos ([Guardado](relevo/ahorro-sin-meta.md)). La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.

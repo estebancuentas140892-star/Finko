@@ -78,6 +78,7 @@ export {
   construirContextoDistribucion,
   sugerirDistribucionIngreso,
   resumirPlanDistribucion,
+  cuentaDeCadaNecesidad,
   planComplementoDeficit,
   topeAbonoExtraDeuda,
   construirPlanInversiones,

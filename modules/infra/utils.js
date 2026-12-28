@@ -213,20 +213,54 @@ export function tiempoRelativo(dias) {
  */
 const _cacheFormatoFecha = new Map();
 
+const _DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** Las fechas largas que la app dice, según lo que se le pide. */
+const _ESCRITAS = {
+  weekday: ({ semana }) => _DIAS[semana],
+  month: ({ mes }) => _MESES[mes],
+  'day,month': ({ dia, mes }) => `${dia} de ${_MESES[mes]}`,
+  'day,month,year': ({ dia, mes, anio }) => `${dia} de ${_MESES[mes]} de ${anio}`,
+  'month,year': ({ mes, anio }) => `${_MESES[mes]} de ${anio}`,
+};
+
 /**
- * Devuelve un `Intl.DateTimeFormat` cacheado para `locale` + `opciones`.
+ * Las fechas en español de siempre, sin `Intl`: la primera vez que se usa carga su
+ * catálogo de idiomas, y en un celular modesto eso frenaba la apertura (PERF.22).
+ * Dice lo mismo, letra por letra; lo que no conoce lo sigue haciendo `Intl`.
+ *
+ * @returns {{ format: (fecha: Date) => string } | null}
+ */
+function _fechaEscrita(locale, { timeZone, ...pide }) {
+  const largas = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+  const escribir = _ESCRITAS[Object.keys(pide).sort().join()];
+  if (locale !== 'es-CO' || !escribir || ![undefined, 'UTC'].includes(timeZone)) return null;
+  if (Object.entries(pide).some(([k, v]) => largas[k] !== v)) return null;
+  return {
+    format: (d) => {
+      if (Number.isNaN(d.getTime())) throw new RangeError('Invalid time value');
+      return escribir(timeZone
+        ? { semana: d.getUTCDay(), dia: d.getUTCDate(), mes: d.getUTCMonth(), anio: d.getUTCFullYear() }
+        : { semana: d.getDay(), dia: d.getDate(), mes: d.getMonth(), anio: d.getFullYear() });
+    },
+  };
+}
+
+/**
+ * Devuelve un formateador de fecha cacheado para `locale` + `opciones`.
  * La firma de caché serializa las opciones: dos llamadas con el mismo locale y
  * las mismas opciones (mismo orden de claves) comparten instancia.
  *
  * @param {string} locale
  * @param {Intl.DateTimeFormatOptions} opciones
- * @returns {Intl.DateTimeFormat}
+ * @returns {{ format: (fecha: Date) => string }}
  */
 export function formateadorFecha(locale, opciones) {
   const clave = `${locale}|${JSON.stringify(opciones)}`;
   let fmt = _cacheFormatoFecha.get(clave);
   if (fmt === undefined) {
-    fmt = new Intl.DateTimeFormat(locale, opciones);
+    fmt = _fechaEscrita(locale, opciones) ?? new Intl.DateTimeFormat(locale, opciones);
     _cacheFormatoFecha.set(clave, fmt);
   }
   return fmt;

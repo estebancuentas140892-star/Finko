@@ -527,3 +527,33 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 | comparar reglas, seis toques (ms, sin freno) | 66 | 82 | 47 |
 
 **Lo que no se recuperó:** el + abre hoy la factura completa, que es más grande que la hoja del 26. Pintar (en otro hilo) sigue en unas tres veces lo de ese día: son los relieves aprobados.
+
+## PERF.22 (2026-12-28): abrir, y un tope para no volver atrás
+
+**Por qué.** Que funcione bien en cualquier celular y no se frene con cada cambio ([ADR 379](../../docs/DECISIONS/379-la-app-rapida-en-cualquier-celular.md)).
+
+**Abrir la app ya instalada.** Navegador recién abierto, con Service Worker, CPU 6x, 600 gastos, mediana de 5.
+
+| ms | v1165 | con PERF.22 |
+|---|---|---|
+| aparece lo primero | 692 | 564 |
+| bloqueo | 889 | 571 |
+| cuadro más largo | 776 | 486 |
+| estilo | 519 | 352 |
+| todo el trabajo | 1.908 | 1.581 |
+
+**Tocar.** Las dos versiones alternadas en la misma corrida, CPU 6x, 600 gastos, promedio de dos corridas de 4.
+
+| Respuesta (ms) | v1165 | con PERF.22 |
+|---|---|---|
+| tab Gastos | 216 | 215 |
+| tab Ahorro | 184 | 178 |
+| tab Inicio | 172 | 159 |
+| tab Gastos (otra) | 152 | 148 |
+| abrir Registrar | 262 | 257 |
+| cerrar Registrar | 89 | 92 |
+| abrir Más | 174 | 166 |
+| Más a Análisis | 236 | 246 |
+| tab Inicio (otra) | 180 | 172 |
+
+**Lo que no mejoró:** la mayoría de los toques queda dentro del ruido (cerca de 5 %). Lo que se lleva ese tiempo es pintar la sección completa.

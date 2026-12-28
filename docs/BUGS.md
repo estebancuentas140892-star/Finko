@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-28 (seis abiertos: dos de anotar, uno del plan de deudas, uno de Distribuir, uno del computador y uno de Mis cuentas).
+> Revisado: 2026-12-28 (cinco abiertos: dos de anotar, uno del plan de deudas, uno del computador y uno de Mis cuentas).
 
 **Para qué sirve este archivo**
 
@@ -59,16 +59,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `apartadoDelDictado()`, `categoria` de la deuda
 - Líneas    : 537-539
 - Secciones : Anotar, Deudas
-
-### BUG-063 - Distribuir paga un fijo con otra cuenta
-- Estado    : pendiente. Lo decide el usuario: cambia el [ADR 018](DECISIONS/018-asistente-distribuir-ingreso.md) (R2), que saca todo de la cuenta del ingreso
-- Prioridad : media
-- Problema  : "Distribuir mi ingreso" paga los fijos marcados desde la cuenta donde llegó el sueldo, aunque el fijo se pague con otra o el banco lo descuente solo de otra. Pagarlo desde su ficha sí usa la suya.
-- Causa     : el ADR 018 es anterior a la cuenta de cada fijo (ADR 277): `_aplicarNecesidad()` no lee `cuentaPagoId` ni `cuentaDebitoId`.
-- Archivo   : `modules/dominio/tesoreria/acciones/distribucion.js`
-- Función   : `_aplicarNecesidad()`, `_confirmarDistribucion()`
-- Líneas    : 877-887, 1073
-- Secciones : Mis cuentas, Fijos. Va con el diseño nuevo de Mis cuentas, que redibuja Distribuir
 
 ### BUG-065 - "Saqué 100 mil de la meta" se entiende como un retiro del cajero
 - Estado    : pendiente

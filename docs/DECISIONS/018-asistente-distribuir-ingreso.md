@@ -93,6 +93,8 @@ Cada item de la checklist (gastos fijos de Agenda + cuotas de deudas entidad y p
 
 ### R2. Cuentas: una sola pregunta al confirmar (patrón cuenta-helper)
 
+> Cambiada por el [ADR 380](380-distribuir-paga-desde-la-cuenta-de-cada-pago.md): cada pago sale de su propia cuenta.
+
 La pregunta "¿de qué cuenta sale el dinero?" se hace **una sola vez**, al confirmar el asistente completo, con el patrón `cuenta-helper` que ya usa todo movimiento de dinero: con **una sola cuenta activa no se pregunta** (regla de cuenta única); con varias, el selector de tarjetas. El ingreso se acredita primero a esa cuenta y todos los pagos y aportes se descuentan de ella, igual que hace MC.4 hoy. No se pregunta cuenta por cada item: sería fricción sin beneficio para el caso común (un cobro llega a una cuenta y de ahí se paga).
 
 ### R3. Presupuesto encadenado: los pasos operan sobre el remanente real

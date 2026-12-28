@@ -49,6 +49,7 @@ import {
   AREAS_GASTO, ICONOS_CATEGORIA_GASTO_PROPIA, TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA,
   paraQueSirve,
 } from '../../core/constants.js';
+import { despertarOverlay } from '../../infra/a11y.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
@@ -562,6 +563,8 @@ export function limpiarCabeceraGasto(overlay) {
  */
 export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   const overlay = form.closest('.modal-overlay');
+  // Se mide mientras se arma, y una ventana sin abrir mide cero (PERF.22).
+  despertarOverlay(overlay);
   const cab = overlay?.querySelector('.modal__header');
   const tituloEl = overlay?.querySelector('.modal__title');
   const cuerpo = form.closest('.modal__body');

@@ -18,6 +18,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { textoHuellas } from './huellas.js';
+import { apartarDibujos, sinRelleno } from './html-ligero.js';
 import { repartirSelectores } from './repartir-selectores.js';
 
 /**
@@ -100,7 +101,8 @@ async function juntar(raiz, dist, entrada) {
 function htmlPublicado(html, js, css) {
   let r = reemplazarUna(html, /<link rel="stylesheet" href="styles\/main\.css" \/>/, `<link rel="stylesheet" href="${css}" />`, 'index.html');
   r = reemplazarUna(r, /(?:[ \t]*<link rel="modulepreload" href="modules\/[^"]+" \/>\r?\n)+/, `  <link rel="modulepreload" href="${js}" />\n`, 'index.html');
-  return reemplazarUna(r, /<script type="module" src="modules\/ui\/bootstrap\.js"><\/script>/, `<script type="module" src="${js}"></script>`, 'index.html');
+  r = reemplazarUna(r, /<script type="module" src="modules\/ui\/bootstrap\.js"><\/script>/, `<script type="module" src="${js}"></script>`, 'index.html');
+  return apartarDibujos(sinRelleno(r));
 }
 
 /** El Service Worker guarda los dos archivos juntos en vez de los sueltos. */

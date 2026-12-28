@@ -31,6 +31,7 @@
  * dominio importa al otro; lo hace infra, como el motor de avisos). Sin DOM.
  */
 
+import { unaPorVuelta } from './misma-vuelta.js';
 import { vencidosSinPagar } from '../dominio/compromisos/logic.js';
 import { eventosDelMes, pendientesDePagoDelMes } from '../dominio/agenda/logic.js';
 import { diasHastaFecha } from './bolsas.js';
@@ -212,7 +213,9 @@ export function tituloObligaciones(r) {
  *   tipo: string, parcial: boolean, diasRestantes: number, estado: EstadoObligacion }>}
  *   Del más antiguo al más nuevo.
  */
-export function pagosPendientesDelMes(compromisos, gastos, prefijoMes, hoyISO) {
+export const pagosPendientesDelMes = unaPorVuelta(_pagosPendientesDelMes, (pagos) => pagos.map(p => ({ ...p })));
+
+function _pagosPendientesDelMes(compromisos, gastos, prefijoMes, hoyISO) {
   const m = /^(\d{4})-(\d{2})$/.exec(prefijoMes ?? '');
   if (!m || !/^\d{4}-\d{2}-\d{2}$/.test(hoyISO ?? '')) return [];
   const lista = Array.isArray(compromisos) ? compromisos : [];
