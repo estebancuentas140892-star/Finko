@@ -33,7 +33,7 @@ function commit(archivo, mensaje, env) {
   }
 }
 
-const avance = (archivo, mensaje) => commit(archivo, mensaje, { FK_AVANCE: '1' });
+const avance = (archivo, mensaje) => commit(archivo, `${mensaje}\n\nSigue: lo que falta`, { FK_AVANCE: '1' });
 
 /** Lo que deja `pnpm run test:e2e` al salir en verde. */
 const sellar = () => execFileSync(process.execPath, ['scripts/e2e-sello.js'], { cwd: repo, stdio: 'pipe', env: ENTORNO });
@@ -76,7 +76,7 @@ describe('avance a medias', () => {
   it('el guion largo se bloquea igual', () => {
     writeFileSync(join(repo, 'nota.md'), 'uno \u2014 dos\n');
     git(['add', 'nota.md']);
-    expect(() => git(['commit', '-m', 'wip(docs): nota'], { FK_AVANCE: '1' })).toThrow();
+    expect(() => git(['commit', '-m', 'wip(docs): nota\n\nSigue: nada'], { FK_AVANCE: '1' })).toThrow();
   });
 });
 

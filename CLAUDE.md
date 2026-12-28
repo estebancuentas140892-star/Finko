@@ -27,11 +27,12 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | al arrancar: métricas y lo último | historia, comandos, runbooks |
 | [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | la forma de las secciones sin diseño propio (OBJETIVO, sección 5) |
+| [`docs/MAPA.md`](docs/MAPA.md) | **antes de tocar una sección:** qué tiene, dónde está cada pieza y qué más cambia | riesgos |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13:** índice de estilos y síntoma → dónde mirar | qué tiene cada pantalla: está en el MAPA |
 | [`docs/BUGS.md`](docs/BUGS.md) | errores abiertos, verificados contra el código | sospechas sin verificar: esas son tarjetas |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | qué cambió y cuándo (mes corriente; meses cerrados en `docs/changelog/`) | por qué se decidió algo |
 | [`docs/DECISIONS/`](docs/DECISIONS/) | **por qué** se decidió algo, con alternativas rechazadas | estado de avance |
@@ -45,13 +46,15 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 ## 2. Workflow obligatorio
 
-Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
+Reglas del usuario. Aplican siempre, sin pedirlas.
 
-**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: el relevo en `main` y los PR abiertos, también los borradores; si otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte que ya funciona se sube ([`METODO.md`](docs/METODO.md), sección 8).
+**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos** (sección 6).
+
+**Una sección a la vez, hasta que el usuario quede satisfecho,** probada hasta lo más mínimo. **Al quitar algo, se va también su código** (`METODO.md`, sección 3).
 
 **Todo se entrega completo y un paso a la vez,** revisado contra [`OBJETIVO.md`](docs/OBJETIVO.md). Solo se pregunta lo que solo el usuario puede decidir ([`METODO.md`](docs/METODO.md), sección 5).
 
-**Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. El frente abierto en el relevo no se abandona por ideas nuevas.
+**Una tarea a la vez,** verificada en la app y commiteada antes de la siguiente.
 
 **Toda idea nueva pasa por triaje antes de implementarse:** ¿ya existe?, ¿modifica algo aprobado?, ¿se integra a una iniciativa?, ¿depende de algo?, ¿se difiere? Tres reglas siempre activas: **continuidad** (no cambiar de frente a mitad de tarea), **fuente única** (una funcionalidad, una sola entrada canónica en el tablero) y **nunca revertir un ADR en silencio** (se dice y se decide con el usuario). El procedimiento completo: skill `triaje-tarea`.
 
@@ -94,9 +97,9 @@ Gana la que **sigue una convención ya escrita en el archivo que se está tocand
 
 ## 3. Antes de explorar el proyecto
 
-Consultar la **sección 13** de [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (ubicación gruesa por dominio y tabla síntoma → dónde mirar) y la ficha de la sección en [`docs/contexto/`](docs/contexto/README.md). Solo recorrer el proyecto desde cero si el bloque no existe o quedó desactualizado (campo `Verificado contra` + `git log` sobre los archivos que lista).
+Consultar el [`MAPA`](docs/MAPA.md), la ficha de la sección en [`docs/contexto/`](docs/contexto/README.md) y, ante un error, la **sección 13** de [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Solo recorrer el código si el bloque no existe o quedó desactualizado (campo `Verificado contra` + `git log` sobre los archivos que lista).
 
-Si no existe, el primer paso de la tarea es el análisis profundo y **escribir el bloque antes de codificar**. Cada funcionalidad se analiza a fondo una sola vez.
+Si no existe, el primer paso de la tarea es el análisis profundo y **escribir el bloque antes de codificar**.
 
 ---
 

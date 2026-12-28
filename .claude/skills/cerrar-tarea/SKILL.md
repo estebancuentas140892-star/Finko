@@ -7,13 +7,13 @@ description: Ejecuta el cierre de una tarea de Finko: las compuertas de verifica
 
 **Punto único de ejecución del cierre.** `CONTRIBUTING.md` es dueño de qué se exige; este archivo, de cómo se ejecuta.
 
-Orden: compuertas, commit, capturas, documentos, techos, reporte. No saltarse el orden: commitear antes de verificar deja la rama en rojo, y actualizar documentos antes del commit deja el hash sin conocer.
+Orden: compuertas, commit, capturas, documentos, techos, reporte. No se salta.
 
 ---
 
 ## 1. Compuertas antes de commitear
 
-Las seis son obligatorias (un avance `wip`: `METODO.md` sección 8). Si alguna falla, se arregla la causa: nunca `--no-verify`.
+Las siete son obligatorias (un avance `wip`: `METODO.md` sección 8). Si alguna falla, se arregla la causa: nunca `--no-verify`.
 
 | # | Compuerta | Cómo se ejecuta | Cuándo aplica |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Las seis son obligatorias (un avance `wip`: `METODO.md` sección 8). Si alguna f
 | 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js` y correr `node scripts/huellas.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
 | 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no quien cierra |
 | 6 | Probado varias veces en los tres niveles | los pasos de `docs/contexto/niveles.md` | igual que la 5 |
+| 7 | Nada suelto | `pnpm run sin-uso`; al borrar, buscar antes el nombre en todo el repo. Corregir su renglón en `docs/MAPA.md` | siempre que se tocó la app |
 
 Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
 
@@ -32,7 +33,7 @@ git ls-files -z '*.md' '*.js' '*.css' '*.html' | LC_ALL=C.UTF-8 xargs -0 grep -n
 
 El `LC_ALL` va **sobre el `xargs`** (antes del `git` no llega al `grep -P`, que falla sin UTF-8), y `git ls-files` evita `node_modules` y el `coverage/` generado.
 
-**Compuerta 5.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó y `.githooks/pre-commit` bloquea el commit sin ese sello. Si el hook no está activo en el clon: `pnpm run hooks:on`. Diseño: `OPERACION.md` runbook 5.
+**Compuerta 5.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó y `.githooks/pre-commit` bloquea el commit sin ese sello. Diseño: `OPERACION.md` runbook 5.
 
 Si la tarea fue **solo de documentación**, aplica solo la 3: decirlo en el reporte ("sin tocar `modules/`, no hay tests que correr").
 
@@ -81,7 +82,9 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 |---|---|
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
-| `docs/OBJETIVO.md`, `docs/METODO.md` | 9 |
+| `docs/OBJETIVO.md` | 9 |
+| `docs/METODO.md` | 11 |
+| `docs/MAPA.md` | 26 |
 | `docs/RELEVO.md`, `docs/DISENO.md` | 10 |
 | `docs/BOARD.md` | 40 |
 | `docs/BUGS.md` | 9 |
@@ -93,11 +96,11 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | `docs/OPERACION.md` | 10 |
 | ficha de `docs/contexto/` | 40 (objetivo 25) |
 | ADR | 20 |
-| `SKILL.md` | 8 |
+| `SKILL.md` | 9 |
 | mes cerrado de `docs/changelog/` | 200 |
 
 ```bash
-for f in CLAUDE.md docs/OBJETIVO.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
+for f in CLAUDE.md docs/OBJETIVO.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/MAPA.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
 ```
 
 **Vigencia:** todo documento que se toque actualiza su sello `Revisado: YYYY-MM-DD`. Los que pasen de 90 días sin cambios se verifican contra el código antes de citarlos como fuente de verdad:
