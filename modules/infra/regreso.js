@@ -68,25 +68,34 @@ export function regresoDesde(state, hoyISO) {
 }
 
 /**
- * ¿Toca el saludo? `corto` tras `DIAS_REGRESO` días sin anotar, `largo` tras
- * `DIAS_REGRESO_LARGO`. Hace falta una cuenta activa y algún gasto o ingreso:
- * quien apenas empieza tiene su guía. Sale una vez al día (`config.regresoVisto`)
- * hasta que se termina "Ponte al día" (ADR 341).
+ * ¿Falta ponerse al día? `corto` tras `DIAS_REGRESO` días sin anotar, `largo`
+ * tras `DIAS_REGRESO_LARGO`. Hace falta una cuenta activa y algún gasto o
+ * ingreso: quien apenas empieza tiene su guía. Dura hasta que la persona dice
+ * cuánto tiene (ADR 376 D2).
  *
  * @param {object} state
  * @param {string} hoyISO
  * @returns {'corto'|'largo'|null}
  */
-export function regresoPendiente(state, hoyISO) {
+export function tipoDeRegreso(state, hoyISO) {
   if (!(state?.cuentas ?? []).some(c => c.activa !== false)) return null;
   if (!(state.gastos ?? []).length && !(state.ingresosPuntuales ?? []).length) return null;
   const desde = regresoDesde(state, hoyISO);
   const visto = fechaLocalISO(state.config?.regresoVisto);
-  if (!desde || (visto && visto >= hoyISO)) return null;
+  if (!desde || (visto && visto > hoyISO)) return null;
   const dias = _diasEntre(desde, hoyISO);
   if (dias >= DIAS_REGRESO_LARGO) return 'largo';
   return dias >= DIAS_REGRESO ? 'corto' : null;
 }
+
+/**
+ * ¿Toca el saludo? Sale una vez al día (`config.regresoVisto`) hasta ponerse
+ * al día (ADR 341).
+ * @param {object} state
+ * @param {string} hoyISO
+ * @returns {'corto'|'largo'|null}
+ */
+export const regresoPendiente = (state, hoyISO) => (fechaLocalISO(state?.config?.regresoVisto) === hoyISO ? null : tipoDeRegreso(state, hoyISO));
 
 /** Un ingreso anotado a esta distancia de su día es el de ese día: puede llegar antes o después. */
 const _DIAS_CERCA = 7;

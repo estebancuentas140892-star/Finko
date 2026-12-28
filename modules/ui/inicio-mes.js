@@ -80,6 +80,13 @@ export function cosaDelFondoUsado(dinero) {
   };
 }
 
+/** Al día y sin fijos ni deudas: lo que sigue es lo que se gastó hoy (ADR 376 D3). `yaAnoto`: hoy ya anotó algo. */
+export function htmlAnotaHoy(yaAnoto) {
+  return `<div class="ini-fila ini-fila--anota">${sello('gast')}
+      <span class="ini-fila__textos"><span class="ini-nombre" id="anota-hoy">¿Gastaste algo ${yaAnoto ? 'más ' : ''}hoy?</span></span>
+      <button type="button" class="ini-boton res-boton res-boton--principal" data-action="gasto-elegir-forma" aria-haspopup="dialog" aria-describedby="anota-hoy">Anotar</button></div>`;
+}
+
 /**
  * Los pagos que faltan este mes, cuando ya no queda nada por ver (ADR 309 D7).
  * Con uno solo no se suma.

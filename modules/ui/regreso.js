@@ -12,6 +12,10 @@
  * "Seguir", porque lo que se anote por ese camino cambia la diferencia que
  * falta por explicar.
  *
+ * Mientras no diga cuánto tiene, Inicio se lo pregunta en Pendientes:
+ * "¿Todavía tienes eso?" ([ADR 376](../../docs/DECISIONS/376-los-tres-casos-de-inicio.md) D2).
+ * Con una sola cuenta y nada más por revisar, contesta sin abrir la hoja.
+ *
  * Solo en el teléfono, como "Tus primeros pasos".
  */
 
@@ -23,7 +27,9 @@ import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { registrarRender, programarRender, programarRenderDeInicio, nombreParaSaludar, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nombreCortoCuenta } from '../infra/cuenta-helper.js';
-import { guardar, editar } from '../infra/crud.js';
+import { guardar, editar, eliminar } from '../infra/crud.js';
+import { cifraDeInicio } from '../infra/inicio.js';
+import { announce } from '../infra/a11y.js';
 import { miles, desdeMiles } from '../infra/miles.js';
 import { pagosPendientesDelMes } from '../infra/estado-obligacion.js';
 import { loQueBaja } from '../infra/interes-deuda.js';
@@ -32,9 +38,12 @@ import { situacionDelFijo } from '../infra/vencimientos.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { diaDelProximo } from '../infra/fila-pago.js';
 import { compromisosProximos, pendientesDeObligacion } from '../dominio/compromisos/logic.js';
-import { regresoDesde, regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
+import { regresoDesde, regresoPendiente, tipoDeRegreso, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
 import { registrarAccion, dispatch } from './actions.js';
+import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { mostrarEnHoja, repintarGrupos, seResolvio } from './por-resolver.js';
+import { mostrarToast } from './toast.js';
 
 const MQ_TELEFONO = '(max-width: 1023.98px)';
 
@@ -91,11 +100,104 @@ export function saludarAlVolver() {
   if (!ventana || !tipo || !window.matchMedia?.(MQ_TELEFONO).matches) return false;
   if (document.body.classList.contains('kid') || !document.querySelector('#sec-dash.active')) return false;
   if (document.querySelector('.modal-overlay[data-open]')) return false;
-  ventana.dataset.tipo = tipo;
   ventana.querySelector('.verte').innerHTML = htmlVerte(tipo, { nombre: nombreParaSaludar((S.perfil?.nombre ?? '').trim()), pagos: _pagos().length });
   abrirModal(ventana);
   _anotarVisto(regresoDesde(S, hoy()));
   return true;
+}
+
+// ── "¿TODAVÍA TIENES ESO?" ───────────────────────────────────────
+
+/**
+ * La pregunta de Inicio, en Pendientes. Si un sueldo debió llegar, no basta
+ * con decir que sigue igual: hay que revisarlo.
+ * @param {ReturnType<typeof import('../infra/inicio.js').dineroDeInicio>} dinero
+ * @returns {import('./inicio-grupos.js').Cosa|null}
+ */
+export function cosaDelRegreso(dinero) {
+  if (_empezada || !tipoDeRegreso(S, hoy())) return null;
+  const cobros = _cobros();
+  const total = _cuentas().reduce((a, c) => a + (Number(c.saldo) || 0), 0);
+  return {
+    clave: 'regreso', parte: 'tesoreria', que: '¿Todavía tienes eso?',
+    // "Eso" es la cifra de la portada, si es el total. Si no, se dice cuál.
+    monto: cifraDeInicio(dinero).rotulo === 'En total tienes' ? 0 : total,
+    ...(cobros.length ? {
+      sub: `Mira también si ya te llegó ${cobros.length === 1 ? cobros[0].descripcion : 'tu ingreso'}`,
+      botones: [{ texto: 'Revisar', accion: 'regreso-abrir', ventana: true }],
+    } : {
+      sub: 'Con eso quedas al día. No tienes que anotar lo de antes', iguales: true,
+      botones: [
+        { texto: 'Sí, sigue igual', accion: 'regreso-igual', hace: 'listo' },
+        { texto: 'No, cambió', accion: 'regreso-cambio', ventana: true },
+      ],
+    }),
+  };
+}
+
+/** Lo que falta o sobra frente a lo que Finko tenía. Es un ajuste, no un gasto inventado (ADR 268 D3). */
+const _diferencia = dif => (dif ? `${f(Math.abs(dif))} ${dif < 0 ? 'menos' : 'más'}, sin detalle` : '');
+
+/** "¿Cuánto tienes hoy?", con una sola cuenta. */
+export function htmlCuantoTienes({ nombre, saldo }, { oculto }) {
+  return `
+    <header class="ini-hoja__cabeza"><h2 class="ini-hoja__titulo" id="resolver-titulo" tabindex="-1">¿Cuánto tienes hoy?</h2></header>
+    <div class="ini-hoja__cuerpo">
+      <div class="dia-dato"><label for="regreso-hoy">En ${esc(nombre)}</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="regreso-hoy" inputmode="numeric" autocomplete="off" data-miles data-regreso-hoy aria-describedby="regreso-hoy-dif"></span></div>
+      <p class="regreso-hoy__dif" id="regreso-hoy-dif" role="status"><span>Tenías ${oculto ? MASCARA : f(saldo)}</span><span id="regreso-hoy-cambio"></span></p>
+    </div>
+    <div class="ini-hoja__pie">
+      <button type="button" class="ini-boton ini-boton--dinero" data-action="resolver-cuanto-tienes">Escribe cuánto tienes</button>
+    </div>`;
+}
+
+/** Lo escrito en "¿Cuánto tienes hoy?", o null si no hay nada. */
+const _loDeHoy = () => desdeMiles(document.getElementById('regreso-hoy')?.value);
+
+function _decirCambio() {
+  const [c] = _cuentas();
+  const real = _loDeHoy();
+  const dif = real === null || montosOcultos('dash') ? '' : _diferencia(real - Math.round(Number(c.saldo) || 0));
+  document.getElementById('regreso-hoy-cambio').textContent = dif && `Anotamos ${dif}`;
+  document.querySelector('[data-action="resolver-cuanto-tienes"]').textContent = real === null ? 'Escribe cuánto tienes' : `Guardar ${f(real)}`;
+}
+
+/** Queda al día y se puede deshacer. `real`: lo que tiene hoy en su única cuenta; sin él, todo sigue igual. */
+function _quedarAlDia(real = null) {
+  const { regresoDesde: desde, regresoVisto: visto } = S.config ?? {};
+  const [c] = _cuentas();
+  const saldo = Number(c?.saldo) || 0;
+  const monto = real === null || real === Math.round(saldo) ? 0 : Math.round((real - saldo) * 100) / 100;
+  if (monto) _guardar({ ingresos: [], pagos: [], ajustes: [{ cuentaId: c.id, monto }] }, [], []);
+  const ajusteId = monto ? S.ajustesSaldo.at(-1).id : null;
+  _anotarVisto(null);
+  seResolvio();
+  mostrarToast({
+    titulo: 'Quedaste al día', detalle: !monto ? 'Todo sigue igual' : montosOcultos('dash') ? '' : `Anotamos ${_diferencia(monto)}`,
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        if (ajusteId && eliminar('ajustesSaldo', ajusteId)) _moverSaldo(c.id, -monto);
+        Object.assign(S.config, { regresoDesde: desde, regresoVisto: visto });
+        save();
+        EventBus.emit('state:change', { section: 'config' });
+      },
+    },
+  });
+}
+
+/** "No, cambió": con una cuenta y nada más por revisar se pregunta solo cuánto hay; si no, "Ponte al día". */
+function _cambio() {
+  const cuentas = _cuentas();
+  if (cuentas.length !== 1 || _pagos().length || _cobros().length) { _abrir(); return; }
+  mostrarEnHoja(htmlCuantoTienes({ nombre: nombreCortoCuenta(cuentas[0]), saldo: Number(cuentas[0].saldo) || 0 }, { oculto: montosOcultos('dash') }));
+  document.getElementById('regreso-hoy').focus({ preventScroll: true });
+}
+
+function _guardarHoy() {
+  const real = _loDeHoy();
+  if (real === null) { document.getElementById('regreso-hoy').focus(); announce('Escribe cuánto tienes.', 'assertive'); return; }
+  _quedarAlDia(real);
 }
 
 // ── LA TARJETA ───────────────────────────────────────────────────
@@ -132,6 +234,9 @@ export function renderRegreso() {
   if (html) el.setAttribute('aria-labelledby', 'regreso-t');
   else el.removeAttribute('aria-labelledby');
 }
+
+/** La tarjeta y la pregunta de Pendientes no salen a la vez. */
+const _pintar = () => { renderRegreso(); repintarGrupos(); };
 
 /** El campo mide lo que su valor, para que el $ quede pegado a la cifra. */
 const _ancho = (valor) => Math.max(3, String(valor).length);
@@ -238,8 +343,8 @@ function _leer(form) {
     const saldo = Number(c.saldo) || 0;
     const campo = form.querySelector(`[data-regreso-cuenta="${CSS.escape(c.id)}"]`);
     const escrito = desdeMiles(campo?.value ?? '');
-    const igual = escrito === '' || Number(escrito) === Math.round(saldo);
-    return { id: c.id, saldo, real: igual ? saldo : Number(escrito) };
+    const igual = escrito === null || escrito === Math.round(saldo);
+    return { id: c.id, saldo, real: igual ? saldo : escrito };
   });
   const marcados = que => new Map([...form.querySelectorAll(`[data-regreso-${que}]`)]
     .filter(x => x.querySelector('input:checked')?.value === 'si')
@@ -274,7 +379,7 @@ function _abrir() {
   const overlay = _overlay();
   const cuerpo = overlay?.querySelector('.modal__body');
   if (!cuerpo) return;
-  const tipo = _empezada ?? _ventana()?.dataset.tipo ?? 'corto';
+  const tipo = _empezada ?? tipoDeRegreso(S, hoy()) ?? 'corto';
   if (_ventana() && 'open' in _ventana().dataset) cerrarModal(_ventana());
   _empezada = tipo;
   overlay.classList.remove('regreso--fin');
@@ -288,7 +393,7 @@ function _abrir() {
   _borrador = null;
   _decirDiferencia();
   abrirModal(overlay);
-  renderRegreso();
+  _pintar();
 }
 
 /** Sale a contar un gasto o a leer el extracto, sin perder lo escrito. */
@@ -303,7 +408,7 @@ function _irA(el, e) {
     fechas: Object.fromEntries(pagos.filter(p => p.fechas.length === 1).map(p => [p.id, p.fechas[0]])),
   };
   cerrarModal(_overlay());
-  renderRegreso();
+  _pintar();
   const b = document.createElement('button');
   b.dataset.action = el.dataset.destino;
   dispatch(b, e);
@@ -389,8 +494,12 @@ export function initRegreso() {
     if (_ventana() && 'open' in _ventana().dataset) cerrarModal(_ventana());
     _borrador = null;
     _empezada = null;
-    renderRegreso();
+    _pintar();
   });
+  registrarAccion('regreso-igual', () => _quedarAlDia());
+  registrarAccion('regreso-cambio', _cambio);
+  registrarAccion('resolver-cuanto-tienes', _guardarHoy);
+  document.addEventListener('input', (e) => { if (e.target.matches?.('[data-regreso-hoy]')) _decirCambio(); });
   registrarAccion('regreso-ir', _irA);
   registrarAccion('regreso-listo', _listo);
   const overlay = _overlay();

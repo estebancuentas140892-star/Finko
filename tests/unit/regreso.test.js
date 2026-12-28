@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { ultimoDiaAnotado, regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../../modules/infra/regreso.js';
+import { ultimoDiaAnotado, regresoPendiente, tipoDeRegreso, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../../modules/infra/regreso.js';
 import { htmlTarjetaRegreso, htmlVerte, htmlPonteAlDia, htmlRegresoListo } from '../../modules/ui/regreso.js';
 
 const HOY = '2026-12-22';
@@ -231,5 +231,19 @@ describe('lo que se ve', () => {
     expect(dom(htmlRegresoListo({ total: '$1', faltan: ['EPM'], proximo: null })).textContent).toContain('Queda por pagar EPM.');
     expect(dom(htmlRegresoListo({ total: '$1', faltan: ['EPM'], proximo: null })).textContent).not.toContain('Ya estás al día');
     expect(dom(htmlRegresoListo({ total: '$1', faltan: [], proximo: null })).textContent).toContain('Ya estás al día');
+  });
+});
+
+describe('tipoDeRegreso() (ADR 376 D2)', () => {
+  const base = { cuentas: [{ id: 'c1' }], gastos: [{ id: 'g1', fecha: '2026-12-10' }] };
+  it('sigue pendiente aunque el saludo ya haya salido hoy', () => {
+    const s = { ...base, config: { regresoVisto: '2026-12-22', regresoDesde: '2026-12-10' } };
+    expect(tipoDeRegreso(s, '2026-12-22')).toBe('corto');
+    expect(regresoPendiente(s, '2026-12-22')).toBeNull();
+  });
+  it('se acaba al ponerse al día y no sale a quien anotó hace poco', () => {
+    expect(tipoDeRegreso({ ...base, config: { regresoVisto: '2026-12-22', regresoDesde: null } }, '2026-12-22')).toBeNull();
+    expect(tipoDeRegreso(base, '2026-12-14')).toBeNull();
+    expect(tipoDeRegreso(base, '2026-12-15')).toBe('corto');
   });
 });

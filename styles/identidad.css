@@ -11130,17 +11130,6 @@ label.config-accion { cursor: pointer; }
   .semana__botones .btn { flex: 1; min-height: 50px; }
   .semana__botones .btn-primary { flex: 2; }
 
-  #sec-dash .atencion-hoy__explica {
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-3);
-    padding: 12px 14px;
-    border: 1px dashed var(--fk-border-default);
-    border-radius: var(--fk-radius-lg);
-    color: var(--fk-text-secondary);
-  }
-  #sec-dash .atencion-hoy__explica .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-muted); }
-  #sec-dash .atencion-hoy__explica-t { margin: 0; font-size: 0.875rem; line-height: 1.45; }
   /* D5 (ORI.1g): con el error de saldo, "Elegir otra cuenta" va primero y
      "Guardar gasto" al lado, apagado. Si los dos no caben con su texto en
      una línea (320 px, letra al 130 %), se apilan. */

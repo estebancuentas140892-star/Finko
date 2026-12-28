@@ -373,6 +373,9 @@ export function verGrupo(id) {
   if (_hoja()?.hasAttribute('data-open')) cerrarModal(_hoja());
 }
 
+/** Muestra algo en la hoja de Inicio. Su título lleva `id="resolver-titulo"`. */
+export const mostrarEnHoja = html => _mostrar(html);
+
 function _mostrar(html, grupo = null) {
   _enHoja = grupo;
   _cuerpo().innerHTML = html;
@@ -438,7 +441,17 @@ function _vehiculoDeLosDos() {
 const _panel = () => document.getElementById('panel-atencion-hoy');
 
 /** Lo que cambió en Inicio recibe el foco: lo que sigue o, sin nada, "Por hoy es todo". */
-const _alSiguiente = () => _panel()?.querySelector('.gru-cosa__que, .gru-visto .ini-titulo, .res-lista .res-boton')?.focus({ preventScroll: true });
+const _alSiguiente = () => _panel()?.querySelector('.gru-cosa__que, .gru-visto .ini-titulo, .res-lista .res-boton, .res-al-dia')?.focus({ preventScroll: true });
+
+export const repintarGrupos = () => _repintar();
+
+/** Algo de Inicio se resolvió desde otro módulo: cierra la hoja y el foco pasa a lo que sigue. */
+export function seResolvio() {
+  if (_hoja()?.hasAttribute('data-open')) cerrarModal(_hoja());
+  _elegido = null;
+  _repintar();
+  _alSiguiente();
+}
 
 function _abrirGrupo(id) {
   _elegido = id;

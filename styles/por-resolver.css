@@ -32,6 +32,9 @@
   .gru-fallo > p { min-width: 0; margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.4; text-wrap: pretty; }
   .gru-fallo b { display: block; font-size: 1.0625rem; line-height: 1.3; }
 
+  /* "¿Cuánto tienes hoy?" (ADR 376): lo que había y lo que se anota. */
+  .regreso-hoy__dif { display: flex; flex-direction: column; min-height: 2.8em; margin: 0 6px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.4; }
+
   /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
   body:not(.kid).aviso-arriba .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
 

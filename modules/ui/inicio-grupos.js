@@ -230,7 +230,7 @@ export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, pr
   const abierto = grupoAbierto(grupos, elegido);
   const alDia = !grupos.some(g => g.id !== 'consejos');
   const titulo = alDia
-    ? `<h2 class="ini-titulo res-al-dia" id="atencion-hoy-titulo"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Estás al día</h2>`
+    ? `<h2 class="ini-titulo res-al-dia" id="atencion-hoy-titulo" tabindex="-1"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Estás al día</h2>`
     : '<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>';
   const renglon = calendario ? `<ul class="ini-renglones alternan" role="list"><li>${calendario}</li></ul>` : '';
   const fichas = grupos.length ? `<div class="cuadros gru-marco"><div class="cuadros__fila gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
