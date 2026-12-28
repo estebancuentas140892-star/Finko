@@ -13,7 +13,7 @@ Con cinco lugares o más, "Suman" iba fijo abajo, junto al botón, y cortaba a "
 - **D1. El total es el primer renglón del cuadro,** en esmeralda: "En total tienes" y la cifra. Sale desde dos lugares, también mientras se llena el segundo, para que nada salte al escribir.
 - **D2. "Otro lugar" va fijo encima de "Ver mi dinero",** cerca del pulgar. Los bancos que faltan siguen en su cuadrícula y se deslizan por detrás.
 - **D3. Los renglones son más bajos** (52 px), para que quepan más sin deslizar.
-- **D4. La flecha y "¿Dónde más tienes?" van en el mismo renglón,** sobre el verde (pedido de Carlos Mario, 2026-12-28). La lista sube un renglón. En las otras pantallas de la primera vez la flecha queda en el mismo sitio.
+- **D4. El ícono de cada lugar es su casilla en pequeño** (pedido de Carlos Mario, 2026-12-28): el primero con la forma del logo, el último con su espejo y los de en medio, suaves.
 
 ## Alternativas rechazadas
 
@@ -21,6 +21,8 @@ El usuario escogió entre tres, con imágenes y una muestra para tocar:
 
 - **El total sobre el verde, y los dos botones en un renglón.** Era la recomendada.
 - **El total sobre el verde, y los lugares de a dos.**
+
+Después, Carlos Mario vio la flecha y la pregunta en un mismo renglón, sobre el verde, y prefirió dejarlas como estaban: la flecha arriba y la pregunta dentro del cuadro.
 
 ## Lo que se apartó de la muestra
 

@@ -398,18 +398,15 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  // La pregunta va junto a la flecha, para no gastar un renglón aparte (ADR 383 D4).
   // Con la lista larga no hay campo para Tino: primero, lo que se toca.
   return `
     <form class="pu pu--nombre pu--lugares pu--lista" id="form-lugares" novalidate>
       <div class="pu-llegada">
-        <div class="pu-cabeza">
-          ${atras}
-          <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
-        </div>
+        ${atras}
         ${b.lugares.length > 2 ? '' : htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
+        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
         ${fallo ? `
         <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
         ${_htmlTotal(suma)}
