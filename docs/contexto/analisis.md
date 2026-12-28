@@ -88,6 +88,7 @@
 - **Casos no ejercitados:** el score en bandas excelente, buena y crítica (se revisó ajustada); un criterio de renta en estado "supera"; el aviso de vigencia de la UVT; el panel con 10+ categorías; `proyectarPatrimonio` existe en `logic.js` y no aparece en el panel, y nadie averiguó si está desconectada a propósito.
 
 **Cambios realizados**:
+- 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): "Gastos fijos" y "Deudas" llevan el sello y la barra de su parte.
 - 2026-12-24 (**BUG-044**, [ADR 303](../DECISIONS/303-la-salud-se-mide-con-meses-completos.md)): el primer gasto del mes ya no mueve la salud; sin deudas, Deuda es 100; Control dice lo que mide.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D1 y D7): "Lo que tienes" cuenta metas y reservas completas sin usar (`metasSinUsar()`, `apartadosActivos()`); la renta suma las compras con tarjeta.
 - 2026-12-03 (**CYA.2c**, ADR 211 D16, cierra el lienzo): Tu situación con la escala por tramos y "A 1 punto de Buena", los factores en la tarjeta (sale su hoja) y tienes y debes en la misma escala.

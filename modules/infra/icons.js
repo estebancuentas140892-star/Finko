@@ -51,6 +51,9 @@ export function iconoCategoria(id, cls = 'icon') {
   return `<svg class="${cls} icono-propio${CALADOS.includes(propio) ? ' icono-propio--calado' : ''}" style="--canto:${CANTO[propio] ?? 'transparent'}" aria-hidden="true"><use href="#${id}"/></svg>`;
 }
 
+/** Lo que se pagó en otra parte lleva el color de esa parte, no el de quien lo muestra (ADR 365). */
+const _DE_SU_PARTE = { fijos: 'fijos', deudas: 'compromisos' };
+
 /**
  * Teja de categoría (ADR 025 D1/D3): el glifo de categoría dentro del
  * contenedor redondeado teñido con el color del dominio (`--fk-dom-*` al
@@ -75,7 +78,7 @@ export function iconoCategoria(id, cls = 'icon') {
  */
 export function tejaCategoria(id, dominio, tono) {
   const cat = tono ? ` data-cat="${tono}"` : '';
-  return `<span class="cat-teja" data-dom="${dominio}"${cat} aria-hidden="true">${iconoCategoria(id)}</span>`;
+  return `<span class="cat-teja" data-dom="${_DE_SU_PARTE[tono] ?? dominio}"${cat} aria-hidden="true">${iconoCategoria(id)}</span>`;
 }
 
 /**

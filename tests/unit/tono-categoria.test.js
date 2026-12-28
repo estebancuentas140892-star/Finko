@@ -43,6 +43,21 @@ describe('tonoDeCategoria (ADR 182 D1)', () => {
   });
 });
 
+describe('lo que se pagó en otra parte lleva el color de esa parte (ADR 365)', () => {
+  it('un gasto fijo y una deuda, aunque los muestre Análisis', () => {
+    expect(tejaCategoria('i-recurring', 'gastos', tonoDeCategoria('Gastos fijos'))).toContain('data-dom="fijos"');
+    expect(tejaCategoria('i-deudas', 'gastos', tonoDeCategoria('Deudas'))).toContain('data-dom="compromisos"');
+    expect(tejaCategoria('p-mercado', 'gastos', tonoDeCategoria('Mercado'))).toContain('data-dom="gastos"');
+  });
+
+  it('en el teléfono, cada una va en su sello', () => {
+    const aspecto = leer('styles/aspecto.css');
+    for (const [dom, parte] of [['fijos', 'fijos'], ['compromisos', 'deudas'], ['personales', 'personales']]) {
+      expect(aspecto).toContain(`.cat-teja[data-dom="${dom}"] { background: var(--fk-sello-${parte});`);
+    }
+  });
+});
+
 describe('tejaCategoria con tono', () => {
   it('lleva data-cat solo si recibe tono', () => {
     expect(tejaCategoria('c-mercado', 'gastos', 'mercado')).toContain('data-cat="mercado"');
