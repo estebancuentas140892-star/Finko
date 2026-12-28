@@ -80,7 +80,7 @@ export function cosaDelFondoUsado(dinero) {
   };
 }
 
-/** Al día y sin fijos ni deudas: lo que sigue es lo que se gastó hoy (ADR 376 D3). `yaAnoto`: hoy ya anotó algo. */
+/** Al día y sin fijos ni deudas: lo que sigue es lo que se gastó hoy (ADR 377 D3). `yaAnoto`: hoy ya anotó algo. */
 export function htmlAnotaHoy(yaAnoto) {
   return `<div class="ini-fila ini-fila--anota">${sello('gast')}
       <span class="ini-fila__textos"><span class="ini-nombre" id="anota-hoy">¿Gastaste algo ${yaAnoto ? 'más ' : ''}hoy?</span></span>

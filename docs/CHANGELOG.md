@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): ASP.3, los tres casos que le faltaban a Inicio · 2026-12-28
+
+SW v1166. [ADR 377](DECISIONS/377-los-tres-casos-de-inicio.md), ficha [por-resolver](contexto/por-resolver.md).
+
+- `save()` no dice si pudo: donde un "Listo" falso hace daño se usa `comprobarGuardado()`, que escribe ya y deshace si no cupo.
+- `tipoDeRegreso()` dice si falta ponerse al día; `regresoPendiente()`, si además toca la ventana hoy.
+- Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
+- Sale `.atencion-hoy__explica`, que ya nadie usaba.
+
 ### docs(relevo): de dos a cuatro cuentas · 2026-12-28
 
 Finko se trabaja desde las cuentas de Esteban, Astrid, Carlos Mario y Linay. Sin cambios en la app.

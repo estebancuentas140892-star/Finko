@@ -227,7 +227,7 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
   });
 });
 
-// ── ADR 376 D2: la pregunta de Inicio ─────────────────────────────
+// ── ADR 377 D2: la pregunta de Inicio ─────────────────────────────
 
 const unaCuenta = (nivel, extra = {}) => ({
   ...estado(),
@@ -238,7 +238,7 @@ const unaCuenta = (nivel, extra = {}) => ({
   ...extra,
 });
 
-test.describe('"¿Todavía tienes eso?" (ADR 376 D2)', () => {
+test.describe('"¿Todavía tienes eso?" (ADR 377 D2)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
   const pregunta = page => page.locator('#panel-atencion-hoy :is(article, li)[data-clave="regreso"]');
   const boton = (page, name) => pregunta(page).getByRole('button', { name });

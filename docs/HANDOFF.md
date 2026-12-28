@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: el relevo para cuatro cuentas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: los tres casos de Inicio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9251/9251 (2026-12-28, SW v1165) |
+| Tests unitarios + integración | 9259/9259 (2026-12-28, SW v1166) |
 | Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los tres casos de Inicio - 2026-12-28**
+El pago que no se guardó, "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" ([ADR 377](DECISIONS/377-los-tres-casos-de-inicio.md)). SW v1166.
 
 **El relevo para cuatro cuentas - 2026-12-28**
 Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
@@ -40,9 +43,6 @@ El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-
 
 **La app responde al toque - 2026-12-27**
 Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
-
-**Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
-Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
 
 ---
 

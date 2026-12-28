@@ -234,7 +234,7 @@ describe('lo que se ve', () => {
   });
 });
 
-describe('tipoDeRegreso() (ADR 376 D2)', () => {
+describe('tipoDeRegreso() (ADR 377 D2)', () => {
   const base = { cuentas: [{ id: 'c1' }], gastos: [{ id: 'g1', fecha: '2026-12-10' }] };
   it('sigue pendiente aunque el saludo ya haya salido hoy', () => {
     const s = { ...base, config: { regresoVisto: '2026-12-22', regresoDesde: '2026-12-10' } };

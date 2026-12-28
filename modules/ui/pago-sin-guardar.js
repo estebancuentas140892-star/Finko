@@ -1,6 +1,6 @@
 /**
  * pago-sin-guardar.js - "No se guardó el pago", en el teléfono
- * ([ADR 376](../../docs/DECISIONS/376-los-tres-casos-de-inicio.md) D1).
+ * ([ADR 377](../../docs/DECISIONS/377-los-tres-casos-de-inicio.md) D1).
  *
  * Al celular le falta espacio y el pago no quedó. El pago sigue pendiente y
  * "Intentar otra vez" lo repite con lo mismo que la persona ya había dicho:

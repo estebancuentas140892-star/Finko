@@ -47,10 +47,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Los tres casos de Inicio (cuenta de Astrid)
-- **Rama:** `claude/project-thread-og3107`, ADR 376. 2026-12-28, 2:11 p. m.
-- **Qué es:** ASP.3: el pago que no se guardó, "¿Todavía tienes eso?" y el primer renglón de quien empieza.
-- **Ya funciona:** el pago que no se guardó (`ui/pago-sin-guardar.js`).
-- **Siguiente paso:** "¿Todavía tienes eso?", en `infra/regreso.js` y `ui/regreso.js`.
+- **Rama:** `claude/project-thread-og3107`, PR 244, ADR 377. 2026-12-28, 2:32 p. m.
+- **En pausa** hasta que se pase a Inicio. Los tres casos funcionan.
+- **Siguiente paso:** traer `main`, `pnpm run test:e2e`, y mostrarlo al usuario antes de unir.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

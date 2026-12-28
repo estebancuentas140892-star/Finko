@@ -1,6 +1,6 @@
 /**
  * guardado.js - ¿el celular alcanzó a guardar lo que se acaba de hacer?
- * ([ADR 376](../../docs/DECISIONS/376-los-tres-casos-de-inicio.md) D1).
+ * ([ADR 377](../../docs/DECISIONS/377-los-tres-casos-de-inicio.md) D1).
  *
  * `save()` escribe un momento después y sin decir si pudo. Donde un "Listo" que
  * no es cierto hace daño, como en un pago, se escribe de una vez y se mira.

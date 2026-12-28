@@ -13,7 +13,7 @@
  * falta por explicar.
  *
  * Mientras no diga cuánto tiene, Inicio se lo pregunta en Pendientes:
- * "¿Todavía tienes eso?" ([ADR 376](../../docs/DECISIONS/376-los-tres-casos-de-inicio.md) D2).
+ * "¿Todavía tienes eso?" ([ADR 377](../../docs/DECISIONS/377-los-tres-casos-de-inicio.md) D2).
  * Con una sola cuenta y nada más por revisar, contesta sin abrir la hoja.
  *
  * Solo en el teléfono, como "Tus primeros pasos".

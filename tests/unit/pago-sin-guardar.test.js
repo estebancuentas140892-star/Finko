@@ -1,5 +1,5 @@
 /**
- * pago-sin-guardar.test.js - el pago que no cupo en el celular (ADR 376 D1).
+ * pago-sin-guardar.test.js - el pago que no cupo en el celular (ADR 377 D1).
  */
 
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';

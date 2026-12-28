@@ -876,7 +876,7 @@ export function renderAtencionHoy() {
   // Se pagó, se borró o se dejó por otro lado: ya no hay nada que intentar.
   if (pagoSinGuardar() && !_conElPago(grupos, pagoSinGuardar().id)) olvidarPagoSinGuardar(pagoSinGuardar().id);
   const aviso = pagoSinGuardar() ? htmlPagoSinGuardar(pagoSinGuardar()) : '';
-  // ADR 376 D3: sin fijos ni deudas no hay calendario que mostrar; el renglón invita a anotar.
+  // ADR 377 D3: sin fijos ni deudas no hay calendario que mostrar; el renglón invita a anotar.
   const alDia = !grupos.some(g => g.id !== 'consejos');
   const alFinal = calendario || (alDia ? htmlAnotaHoy((S.gastos ?? []).some(g => g.fecha === hoy() && !g.compromisoId)) : '');
   const html = `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${htmlGrupos(grupos, {

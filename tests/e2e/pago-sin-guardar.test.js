@@ -1,5 +1,5 @@
 /**
- * pago-sin-guardar.test.js - al celular le falta espacio y el pago no queda (ADR 376 D1).
+ * pago-sin-guardar.test.js - al celular le falta espacio y el pago no queda (ADR 377 D1).
  *
  * El celular "lleno" se simula: guardar falla si lo que se escribe pesa más
  * que lo que ya había. Así lo de antes cabe y el pago nuevo no.
@@ -46,7 +46,7 @@ async function abrir(page, nivel) {
 const boton = (page, clave, texto) => cosa(page, clave).getByRole('button', { name: new RegExp(`^${texto}`) });
 const cuadro = page => page.locator('#pago-sin-guardar');
 
-test.describe('ADR 376 D1 - No se guardó el pago', () => {
+test.describe('ADR 377 D1 - No se guardó el pago', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {

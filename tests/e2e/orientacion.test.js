@@ -696,7 +696,7 @@ test.describe('Inicio en el teléfono: una cosa por vez al llegar (ADR 271, supe
   });
 
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-    test(`${nivel}: con dos gastos y sin fijos, "Estás al día" y lo que se gastó hoy (ADR 376 D3)`, async ({ page }) => {
+    test(`${nivel}: con dos gastos y sin fijos, "Estás al día" y lo que se gastó hoy (ADR 377 D3)`, async ({ page }) => {
       const st = estadoBase({ config: { nivel }, cuentas: [NEQUI], gastos: [GASTO, { ...GASTO, id: 'g2' }] });
       await abrirInicio(page, st);
       const panel = page.locator('#panel-atencion-hoy');

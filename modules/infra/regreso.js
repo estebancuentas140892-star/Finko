@@ -71,7 +71,7 @@ export function regresoDesde(state, hoyISO) {
  * ¿Falta ponerse al día? `corto` tras `DIAS_REGRESO` días sin anotar, `largo`
  * tras `DIAS_REGRESO_LARGO`. Hace falta una cuenta activa y algún gasto o
  * ingreso: quien apenas empieza tiene su guía. Dura hasta que la persona dice
- * cuánto tiene (ADR 376 D2).
+ * cuánto tiene (ADR 377 D2).
  *
  * @param {object} state
  * @param {string} hoyISO
