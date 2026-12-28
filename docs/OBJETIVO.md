@@ -116,7 +116,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | "Haz lo que consideres mejor" | Claude decide, lo hace y cuenta qué escogió |
 | Algo que contradice lo anterior | Vale lo último. Se corrige acá y se le dice qué más cambia |
 
-- Pide varias opciones solo cuando lo dice. Si no, una, la recomendada.
+- Un diseño lo escoge viendo tres opciones, con la recomendada marcada.
 - Prefiere rehacer un dibujo a quedarse con una solución regular.
 - Quiere una muestra primero, no todo de una vez.
 

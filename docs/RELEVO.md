@@ -106,6 +106,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-28, todo diseño se muestra en imagen, con tres opciones y una recomendada** ([METODO](METODO.md), sección 5). Antes era una sola.
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
