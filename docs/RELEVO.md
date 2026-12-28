@@ -46,10 +46,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### Distribuir paga cada fijo desde su cuenta (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-g304y9`, ADR 380, BUG-063, PR 248. 2026-12-28, 3:15 p. m.
+- **Rama:** `claude/project-thread-g304y9`, ADR 380, BUG-063, PR 248. 2026-12-28, 3:33 p. m.
 - **Qué es:** un error que deja mal los saldos. Solo el cálculo; no abre Mis cuentas ni la rediseña.
-- **Ya funciona:** todo, con las pruebas completas en verde.
+- **Ya funciona:** todo, con lo último de `main` (SW v1167).
+- **Sin probar:** la tanda completa del navegador después de traer `main`. Antes de traerlo pasó entera. Se corre justo antes de unir.
 - **Se espera:** que el usuario apruebe cambiar R2 del ADR 018, y unir.
+
+### Los otros dos casos de Inicio (cuenta de Astrid)
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

@@ -222,10 +222,11 @@ const _ficha = (g, abierto) => `<button type="button" class="cuadro gru-ficha" d
  * Lo que va debajo de la portada.
  *
  * @param {ReturnType<typeof enGrupos>} grupos
- * @param {{ elegido?: string|null, oculto: boolean, enLista?: boolean, primeraVez?: boolean, calendario?: string }} opciones
+ * @param {{ elegido?: string|null, oculto: boolean, enLista?: boolean, primeraVez?: boolean, calendario?: string, aviso?: string }} opciones
  *   `enLista`: debajo de la primera van las que siguen (Avanzado). `calendario`: el renglón que va cuando no queda nada por ver.
+ *   `aviso`: lo que va encima de los grupos, ya en HTML.
  */
-export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, primeraVez = false, calendario = '' }) {
+export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, primeraVez = false, calendario = '', aviso = '' }) {
   const abierto = grupoAbierto(grupos, elegido);
   const alDia = !grupos.some(g => g.id !== 'consejos');
   const titulo = alDia
@@ -235,14 +236,14 @@ export function htmlGrupos(grupos, { elegido = null, oculto, enLista = false, pr
   const fichas = grupos.length ? `<div class="cuadros gru-marco"><div class="cuadros__fila gru-fichas" role="group" aria-labelledby="atencion-hoy-titulo">${grupos.map(g => _ficha(g, abierto)).join('')}</div></div>` : '';
   if (!abierto) {
     const visto = grupos.length ? `<div class="gru-visto"><h3 class="ini-titulo res-al-dia" tabindex="-1"><span class="ini-hecho" aria-hidden="true">${icon('check')}</span>Por hoy es todo</h3><p>Lo que dejaste sigue arriba, para cuando quieras.</p></div>` : '';
-    return `${titulo}${fichas}${visto}${renglon}`;
+    return `${titulo}${aviso}${fichas}${visto}${renglon}`;
   }
   const aLaVista = abierto.cosas.slice(0, enLista ? MAX_EN_LISTA : 1);
   const faltan = abierto.cosas.length - aLaVista.length;
   const despues = `Después ${faltan === 1 ? 'sigue 1 más' : `siguen ${faltan} más`}`;
   const todos = faltan > 0
     ? `<button type="button" class="gru-todos" data-action="resolver-todos" data-grupo="${abierto.id}" aria-haspopup="dialog" aria-label="${despues}. Ver todos los de ${abierto.nombre}">${despues}${icon('chevron-right')}</button>` : '';
-  return `${titulo}${fichas}
+  return `${titulo}${aviso}${fichas}
     ${primeraVez ? `<p class="gru-para">${abierto.para}</p>` : ''}${htmlCosa(aLaVista[0], { oculto })}${enLista ? _lista(aLaVista.slice(1), { oculto, sigue: true, alFinal: abierto.id === 'pendientes' && !faltan ? calendario : '' }) : ''}${todos}${alDia ? renglon : ''}`;
 }
 

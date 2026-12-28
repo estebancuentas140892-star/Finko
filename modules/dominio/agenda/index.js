@@ -27,6 +27,7 @@ import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { editar } from '../../infra/crud.js';
+import { recordarDinero } from '../../infra/guardado.js';
 import { fechaPagoDelMes, aplicarPagosCompromisos } from '../../infra/pago-compromiso.js';
 import { estadoDelFijoEnMes } from '../../infra/vencimientos.js';
 import { ingresoPuntualDeCreditoAutomatico } from '../../infra/credito-ingreso.js';
@@ -37,6 +38,7 @@ import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { hoy, f } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { quedoElPago } from '../../ui/pago-sin-guardar.js';
 import { resolverPagoConSelector, cuentaHabitualDe, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { tejaDePago } from '../../infra/fila-pago.js';
 import { htmlPapelPago } from '../../ui/papel.js';
@@ -258,14 +260,17 @@ async function _marcarPagadoGastoFijo(el) {
 
   // LEC.5b (ADR 232 D6): el documento del recibo con que se pagó.
   const adjuntoId = el.dataset.adjuntoId || null;
+  const deshacer = recordarDinero();
   aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, adjuntoId, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
 
   const antes = Number(comp.monto) || 0;
   const actualiza = 'actualizarValor' in el.dataset && delRecibo > 0 && delRecibo !== antes;
   if (actualiza) editar('compromisos', comp.id, { monto: delRecibo });
+  const quedo = quedoElPago({ id, deshacer, reintentar: () => _marcarPagadoGastoFijo(el) });
 
   renderAgenda();
   updSaldo();
+  if (!quedo) return;
   announce(`Pago de ${f(monto)} registrado para "${comp.descripcion}".`);
   if (actualiza) _avisarValorNuevo(comp, antes, delRecibo);
 }
@@ -441,6 +446,12 @@ function _registrarCobrosIngresos(cobros) {
   }
 }
 
+/** El título del aviso, según lo que no cupo. */
+const _noSeGuardo = (pagos, cobros) => {
+  if (pagos + cobros > 1) return cobros ? 'No se guardaron los movimientos' : 'No se guardaron los pagos';
+  return cobros ? 'No se guardó el ingreso' : undefined;
+};
+
 /**
  * Registra los débitos y créditos automáticos que el usuario confirmó (PA.1a +
  * PA.1b, misma hoja).
@@ -491,14 +502,17 @@ function _confirmarAutomaticos() {
   }
   if (pagos.length === 0 && cobros.length === 0) return;
 
+  const deshacer = recordarDinero();
   if (pagos.length > 0) aplicarPagosCompromisos(pagos);
   if (cobros.length > 0) _registrarCobrosIngresos(cobros);
 
   const total = pagos.reduce((acc, p) => acc + p.partes[0].monto, 0)
     + cobros.reduce((acc, c) => acc + c.monto, 0);
   const cantidad = pagos.length + cobros.length;
+  const quedaron = quedoElPago({ id: null, titulo: _noSeGuardo(pagos.length, cobros.length), deshacer, reintentar: revisarDebitosAutomaticos });
   renderAgenda();
   updSaldo();
+  if (!quedaron) return;
   announce(cantidad === 1
     ? `1 movimiento automático confirmado por ${f(total)}.`
     : `${cantidad} movimientos automáticos confirmados por ${f(total)}.`);

@@ -238,8 +238,8 @@ function _leer(form) {
     const saldo = Number(c.saldo) || 0;
     const campo = form.querySelector(`[data-regreso-cuenta="${CSS.escape(c.id)}"]`);
     const escrito = desdeMiles(campo?.value ?? '');
-    const igual = escrito === '' || Number(escrito) === Math.round(saldo);
-    return { id: c.id, saldo, real: igual ? saldo : Number(escrito) };
+    const igual = escrito === null || escrito === Math.round(saldo);
+    return { id: c.id, saldo, real: igual ? saldo : escrito };
   });
   const marcados = que => new Map([...form.querySelectorAll(`[data-regreso-${que}]`)]
     .filter(x => x.querySelector('input:checked')?.value === 'si')
