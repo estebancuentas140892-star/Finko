@@ -11,6 +11,8 @@
  *                                 más detalle, para adjuntarlas a un pedido a Claude Design
  *   pnpm capturas <carpeta> a,b   solo las pantallas "a" y "b"
  *
+ * El lienzo "Finko · Rediseño" se arma con `pnpm run lienzo` (scripts/lienzo.mjs).
+ *
  * Variables:
  *   CHROMIUM=<ruta>       otro navegador ya instalado
  *   FK_VIEWPORT=320x568   otro tamaño de teléfono
@@ -32,7 +34,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APROBADO = path.join(RAIZ, 'docs', 'capturas');
 
 /** Redmi Note 11: el teléfono de referencia del proyecto. */
-const TELEFONO = {
+export const TELEFONO = {
   viewport: { width: 393, height: 873 },
   isMobile: true,
   hasTouch: true,
@@ -128,7 +130,7 @@ const SIN_DISENO = [
 
 // El mismo "hoy" de las pantallas del lienzo: así una captura solo cambia
 // cuando cambia la app, no porque pasó un día.
-const HOY = new Date('2026-12-22T12:00:00');
+export const HOY = new Date('2026-12-22T12:00:00');
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -279,11 +281,11 @@ function puertoLibre() {
 }
 
 /** El servidor de los E2E, con su comando y su espera, en un puerto propio. */
-async function levantarServidor() {
+export async function levantarServidor(carpeta = RAIZ) {
   const puerto = await puertoLibre();
   const [programa, ...args] = configE2E.webServer.command.split(' ');
   args[args.length - 1] = String(puerto);
-  const proceso = spawn(programa, args, { cwd: RAIZ, stdio: 'ignore', windowsHide: true });
+  const proceso = spawn(programa, args, { cwd: carpeta, stdio: 'ignore', windowsHide: true });
   const url = `http://localhost:${puerto}`;
   const limite = Date.now() + (configE2E.webServer.timeout ?? 15_000);
   while (Date.now() < limite) {
@@ -300,13 +302,13 @@ async function levantarServidor() {
 // ── CAPTURA ──────────────────────────────────────────────────────
 
 /** Espera a que las letras carguen y a que pasen los fundidos de entrada. */
-async function asentar(page) {
-  await page.evaluate(async () => {
+export async function asentar(page, conFoco = false) {
+  await page.evaluate(async (foco) => {
     await document.fonts.ready;
     const el = document.activeElement;
-    if (el && el.matches('input, textarea')) el.blur();
+    if (!foco && el && el.matches('input, textarea')) el.blur();
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  });
+  }, conFoco);
   await page.waitForTimeout(400);
 }
 
@@ -341,7 +343,7 @@ async function sacarPantalla(navegador, opciones, { pantalla, tema }, archivo) {
 
 // ── ÍNDICE DE LO APROBADO ────────────────────────────────────────
 
-async function cacheName() {
+export async function cacheName() {
   const sw = await readFile(path.join(RAIZ, 'service-worker.js'), 'utf8');
   return sw.match(/const CACHE_NAME\s*=\s*'([^']+)'/)?.[1] ?? 'desconocido';
 }
@@ -408,14 +410,20 @@ async function main() {
     navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
     // En el repositorio, lo justo para leer cada texto sin que pese.
     const opciones = { baseURL: servidor.url, deviceScaleFactor: carpeta ? 2 : 1.5 };
-    for (const t of lista) {
-      try {
-        await sacarPantalla(navegador, opciones, t, path.join(salida, t.archivo));
-        hechos.push(t);
-      } catch (err) {
-        fallas.push(`${t.archivo}: ${String(err.message).split('\n')[0]}`);
+    // De a tres a la vez, cada una en su contexto. El índice sale en el orden de la lista.
+    const listas = new Set();
+    const pendientes = [...lista];
+    await Promise.all([1, 2, 3].map(async () => {
+      for (let t = pendientes.shift(); t; t = pendientes.shift()) {
+        try {
+          await sacarPantalla(navegador, opciones, t, path.join(salida, t.archivo));
+          listas.add(t);
+        } catch (err) {
+          fallas.push(`${t.archivo}: ${String(err.message).split('\n')[0]}`);
+        }
       }
-    }
+    }));
+    hechos.push(...lista.filter((t) => listas.has(t)));
   } finally {
     await navegador?.close();
     servidor.cerrar();
@@ -430,7 +438,10 @@ async function main() {
   if (hechos.length === 0 || (!carpeta && fallas.length)) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+// `scripts/lienzo.mjs` usa sus piezas sin sacar las capturas.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

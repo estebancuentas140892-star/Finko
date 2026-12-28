@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: el pago que no se guardó. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: el lienzo igual a la app. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9259/9259 (2026-12-28, SW v1166) |
+| Tests unitarios + integración | 9283/9283 (2026-12-28, SW v1166) |
 | Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El lienzo igual a la app - 2026-12-28**
+"Finko · Rediseño" muestra la app de hoy, una ventana a la vez, con las sugerencias aparte ([cómo](relevo/lienzo-al-dia.md)). Sin cambios en la app.
 
 **El pago que no se guardó - 2026-12-28**
 Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
@@ -41,8 +44,7 @@ Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos
 **Registrar cabe sin deslizar - 2026-12-28**
 Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
 
-**"Guarda para una emergencia" - 2026-12-27**
-El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)). SW v1164.
+---
 
 ## 3. Qué sigue
 
