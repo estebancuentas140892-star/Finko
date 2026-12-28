@@ -63,10 +63,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes entra{0%,40%{background:var(--toque)}}
 
 #extra{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;height:48px}
-#extra button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.9375rem;line-height:1.1;box-shadow:var(--borde);border-radius:8px;background:var(--plata);color:#0d3327;padding:0 6px}
-#extra .oro{background:var(--oro);color:#3a2703}
-#extra button:first-child{border-radius:22px 8px 8px 22px}#extra button:last-child{border-radius:8px 22px 22px 8px}
-@media(max-width:345px){#extra svg{display:none}}
+#extra:not(.cuadros) button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.9375rem;line-height:1.1;box-shadow:var(--borde);border-radius:8px;background:var(--plata);color:#0d3327;padding:0 6px}
+#extra:not(.cuadros) button:first-child{border-radius:22px 8px 8px 22px}#extra:not(.cuadros) button:last-child{border-radius:8px 22px 22px 8px}
+@media(max-width:345px){#extra:not(.cuadros) svg{display:none}}
 
 #panel{flex:none;height:var(--panel);display:grid;gap:5px}
 #panel.teclas{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
@@ -206,20 +205,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-width:345px){.pie-f{grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr);gap:4px}#b-tipo{font-size:.875rem;gap:3px}#llenar .boton{font-size:.9375rem;gap:5px}#preguntas .preg .q{font-size:.8125rem!important}#preguntas .preg .r{font-size:.8125rem!important}#llenar .cuerpo{padding-inline:10px}}
 
 /* hablar y leer documento, lo primero que se nota */
-#extra.dos{height:clamp(68px,12.4dvh,108px);grid-auto-columns:1fr 1fr;gap:6px}
-#extra .g{flex-direction:column;gap:1px;font-size:1.1875rem;font-weight:700;border-radius:14px;line-height:1.12;color:#2e1e00;box-shadow:var(--borde),0 0 0 2px light-dark(#fff,#0d1211)}
-#extra .g svg{display:block;width:clamp(26px,4.4dvh,36px);height:clamp(26px,4.4dvh,36px);stroke-width:2.1}
-#extra .g small{font-size:.875rem;font-weight:500}
-#extra.dos .g:first-child{border-radius:26px 10px 10px 26px}#extra.dos .g:nth-child(2){border-radius:10px 26px 26px 10px}
 
 
 #llenar.inicio #preguntas,#llenar.inicio #panel,#nada{display:none}
 
-#llenar.inicio #extra{height:auto;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-template-rows:clamp(170px,38dvh,320px)}
-#llenar.inicio #extra .g{font-size:1.375rem;gap:6px}#llenar.inicio #extra .g svg{width:clamp(44px,9dvh,72px);height:clamp(44px,9dvh,72px);stroke-width:1.7}#llenar.inicio #extra .g small{font-size:.9375rem;padding:0 8px}
-#llenar.inicio #extra .g:first-child{border-radius:28px 10px 10px 10px}#llenar.inicio #extra .g:nth-child(2){border-radius:10px 28px 10px 10px}
 
-@media(max-width:345px){#extra.dos:has(small){height:78px}#extra.dos .g svg{width:22px;height:22px}#llenar.inicio #extra{height:auto}#extra .g{font-size:1.0625rem}#extra .g small{font-size:.8125rem}#llenar.inicio #extra .g{font-size:1.125rem}}
 
 /* hablar */
 #voz{background:var(--bg)}
@@ -253,25 +243,50 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #abre .leer{justify-content:flex-end;gap:2px}#abre .leer p{color:#f7dc94;font-weight:500;font-size:1.0625rem}#abre h1{flex:none;font-size:clamp(1.375rem,3.8dvh,1.875rem);font-weight:700}
 #abre .tino{height:auto;flex:1 1 0;max-height:250px;margin:4px 0 8px}
 #abre .cuerpo{flex:none;display:grid;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
-.que-es{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.que-es button,.fin button:last-child{height:clamp(64px,11.6dvh,100px);background:var(--card);box-shadow:var(--lift);border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:1.125rem;font-weight:600;text-align:left}
-[data-o="3"] .que-es button,[data-o="3"] .fin button:last-child{height:clamp(56px,9.2dvh,78px)}
-.que-es button:first-child{border-top-left-radius:26px}.que-es button:nth-child(2){border-top-right-radius:26px}
-.fin{display:grid;grid-template-columns:56px 1fr;gap:6px}.fin button:last-child{border-radius:12px 12px 26px 26px;font-size:1.3125rem;justify-content:center;border-radius:26px}
+[data-o="1"] .que-es button,[data-o="1"] .fin button:last-child{height:clamp(56px,9.2dvh,78px)}
 .ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:35% 13%;color:#fff;background:linear-gradient(165deg,var(--a),var(--b));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4),inset 0 -2px 0 rgb(0 0 0/.3),0 2px 4px rgb(23 32 29/.3)}.ico svg{width:26px;height:26px}
-.oros{display:grid;grid-template-columns:1fr 1fr;gap:6px}.oros button{height:clamp(84px,16dvh,140px);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--oro);box-shadow:var(--borde);color:#2e1e00;font-size:1.25rem;font-weight:700;line-height:1.12;gap:2px;border-radius:26px 10px 10px 26px}.oros button:last-child{border-radius:10px 26px 26px 10px}
-.oros svg{width:clamp(28px,5.4dvh,46px)!important;height:clamp(28px,5.4dvh,46px)!important}.oros small{padding:0 8px;line-height:1.1;font-size:.875rem;font-weight:500}
 #llenar .pie-f.dos{grid-template-columns:56px 1fr}.pie-f.dos #b-tipo{display:none}.pie-f.dos .boton{border-radius:28px}
-#llenar.inicio .pie-f{grid-template-columns:56px 1fr 1fr}#llenar.inicio #b-tipo{display:flex}
 @media(max-height:600px){#abre .tino{display:none}#abre .leer{justify-content:center}}
-@media(max-width:345px){.que-es button{font-size:1rem;gap:8px;padding:0 9px}.ico{width:36px;height:36px}.oros button{font-size:1.0625rem}.oros small{font-size:.8125rem}}
-.dias [data-k="000"]{visibility:hidden}#extra button:only-child{border-radius:22px}
+/* cuadros de Finko: una figura, todo centrado, sin blanco ni dorado */
+.cuadros{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(76px,15.2dvh,128px);gap:5px}
+.cu{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.8dvh,7px);padding:6px 8px;border-radius:8px;font-size:1.1875rem;font-weight:700;line-height:1.1;text-align:center}
+.cu small{font-size:.875rem;font-weight:500;line-height:1.15}
+.cu .dib{display:grid;place-items:center}.cu .dib svg{width:clamp(30px,5.4dvh,44px);height:clamp(30px,5.4dvh,44px)}
+.cuadros .cu:nth-child(1){border-top-left-radius:28px}.cuadros .cu:nth-child(2){border-top-right-radius:28px}
+.cuadros .cu:nth-child(5){grid-column:1/-1;flex-direction:row;gap:14px;border-radius:8px 8px 28px 28px}
+.cuadros:not(.como){grid-template-rows:repeat(2,clamp(76px,15.2dvh,128px)) clamp(62px,10.6dvh,90px)}
+.cuadros.como{height:auto!important;gap:5px!important;grid-auto-flow:row!important;grid-template-rows:clamp(104px,18.4dvh,156px) clamp(58px,10dvh,84px)}
+.como .cu:nth-child(3){border-bottom-left-radius:28px!important}.como .cu:nth-child(4){border-bottom-right-radius:28px!important}
+.como .cu .dib svg{width:clamp(34px,6.2dvh,52px);height:clamp(34px,6.2dvh,52px)}
+.cu.pl{flex-direction:row;gap:9px;background:var(--plata)!important;color:#0d3327!important;box-shadow:var(--borde)!important;font-size:1.0625rem}.como .cu.pl .dib{background:none!important;box-shadow:none!important;color:inherit!important;width:auto!important;height:auto!important}.como .cu.pl .dib svg{width:24px!important;height:24px!important;position:static!important;opacity:1!important}
+
+#abre .volver,#llenar.inicio #b-x{justify-self:center;margin:4px auto 2px}
+#llenar.inicio .pie-f{display:block}#llenar.inicio #b-tipo,#llenar.inicio #b-ok{display:none}#llenar.inicio #b-x{display:grid}
+#llenar.inicio .leer{justify-content:flex-end;gap:2px}#llenar.inicio .leer h1{color:#fff;font-size:clamp(1.375rem,3.8dvh,1.875rem);font-weight:700}
+#llenar.inicio .cab{padding-bottom:14px}
+#llenar.inicio .tino{height:auto;flex:1 1 0;max-height:250px;margin:4px 0 8px}
+.es{display:flex;align-items:center;gap:9px;color:#f7dc94;font-size:1.1875rem;font-weight:600}.es .ico{width:34px;height:34px}.es .ico svg{width:21px;height:21px}
+/* 1. metal vivo, como "Que pagas cada mes" */
+[data-o="1"] .cu,[data-o="1"] .ico{color:#000;background:radial-gradient(62% 70% at 96% 0,rgb(255 255 255/.62),transparent),radial-gradient(50% 55% at 0 0,rgb(255 255 255/.28),transparent),linear-gradient(178deg,color-mix(in srgb,var(--m),#fff 8%),var(--m) 48%,color-mix(in srgb,var(--m),#000 15%));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 -2px 1px rgb(0 0 0/.22),0 4px 9px rgb(13 60 44/.28)}
+[data-o="1"] .cu svg{stroke-width:2.3}
+/* 2. color profundo y letra blanca */
+[data-o="2"] .cu{color:#fff;background:radial-gradient(58% 80% at 95% 0,rgb(255 255 255/.3),transparent),linear-gradient(165deg,color-mix(in srgb,var(--a),#fff 9%),var(--a) 45%,var(--b));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4),inset 0 -2px 0 rgb(0 0 0/.3),0 4px 9px rgb(13 60 44/.3)}
+/* 3. color suave con su sello */
+[data-o="3"] .cu{color:light-dark(var(--b),#fff);background:linear-gradient(175deg,light-dark(color-mix(in srgb,var(--m),#fff 74%),color-mix(in srgb,var(--a),#000 35%)),light-dark(color-mix(in srgb,var(--m),#fff 52%),color-mix(in srgb,var(--b),#000 20%)));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),var(--lift)}
+[data-o="3"] .cu .dib{width:clamp(42px,7.4dvh,60px);height:clamp(42px,7.4dvh,60px);border-radius:35% 13%;color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--a),#fff 12%),var(--b));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4),inset 0 -2px 0 rgb(0 0 0/.3),0 2px 5px rgb(23 32 29/.35)}
+[data-o="3"] .cu:nth-child(even) .dib{border-radius:13% 35%}
+[data-o="3"] .cu .dib svg{width:62%;height:62%}
+@media(max-height:700px){.cu small{display:none}#llenar.inicio .cab,#abre .cab{padding-bottom:9px}}
+@media(max-height:600px){#llenar.inicio .tino{display:none}#llenar.inicio .leer{justify-content:center}.cuadros:not(.como){grid-template-rows:repeat(2,86px) 66px}}
+@media(max-width:375px){.como .cu{font-size:1.0625rem;padding-inline:4px}}
+@media(max-width:345px){.cu{font-size:1.0625rem;padding:4px}.como .cu.pl{font-size:1rem}}
+.dias [data-k="000"]{visibility:hidden}#extra:not(.cuadros) button:only-child{border-radius:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="f" viewBox="0 0 799.26 940.9"><path d="M330.38,289.33c-74.81.09-146.62,25.1-206.58,67.66-49.32,35-88.49,80.99-115.37,134.85-1.05,2.11-2.67,2.72-4.47,2.55C2.5,494.24,0,492.76,0,489.89l.46-211.34C1.88,190.33,44.53,107.76,114.88,55,159.35,21.65,214.1.13,270.46.12L749.96,0c27.2,0,49.12,24.86,49.14,51.06l.16,184.55c.02,29.07-23.1,53.18-52.52,53.21l-416.35.5Z"/><path d="M435.72,618.53l-224.5.51c-82.54.19-158.43,43.75-203.45,112.15-1.17,1.78-3.19,1.86-4.4,1.45-1.8-.6-3.14-2.45-3.14-4.78v-69.84c1.67-94.64,43.28-184.22,115.38-245.58,59.47-50.61,134.86-80.96,213.54-81.1l352.75-.62c2.61,0,4.41,2.08,4.4,4.15l-.16,34.38c-.1,22.56-4,44.01-10.09,65.8-29.9,107.01-129.62,183.23-240.35,183.48Z"/><path d="M315.74,940.9H46.26c-26.25-2.61-45.5-24.17-46.12-50.28l.04-26.59c3.07-116.33,99.3-208.11,215.44-206.85l141.17.12c2.65,0,4.14,1.16,4.14,4.12l.03,231.18c-1.45,25.13-19.71,44.88-45.23,48.32Z"/></symbol>
 </svg>
-<div id="app" data-o="3">
+<div id="app" data-o="1">
 <section class="vista" id="ver" hidden><header class="cab"><p id="ver-t"></p><div class="total" id="ver-n"></div></header><div class="lista" id="filas"></div>
 <nav class="barra"><button id="b-dia">Día a día</button><button id="b-fij">Fijos</button><button class="mas" id="b-mas" aria-label="Anotar algo nuevo"></button><button id="b-mov">Movimientos</button></nav></section>
 <section class="vista" id="llenar"><header class="cab"><div class="leer" id="leer" aria-live="polite"></div></header>
@@ -295,17 +310,17 @@ const CTAS=['Bancolombia','Nequi','Daviplata','Efectivo'];
 const CATS=['Mercado','Restaurantes','Café','Antojos','Bus, taxi y apps','Moto','Salud','Hogar','Carro','Educación','Entretenimiento','Ropa','Mascotas','Cuidado personal','Otros'];
 const PISTAS=[[/almuerz|cena|desayun|pizza|hambur|restaur/i,'Restaurantes'],[/mercad|\bd1\b|\bara\b|[ée]xito|fruta/i,'Mercado'],[/tinto|caf[eé]/i,'Café'],[/\bbus|taxi|metro|uber|didi/i,'Bus, taxi y apps'],[/farmac|droga|m[eé]dic/i,'Salud'],[/helado|dulce|empanada|gaseosa/i,'Antojos'],[/gasolina|moto/i,'Moto'],[/cine|concierto/i,'Entretenimiento'],[/perro|gato/i,'Mascotas'],[/camis|zapat|pantal/i,'Ropa']];
 const T={
-gasto:{v:'Gasté',i:'qg',a:'#893e14',z:'#682a0c',c:['Cuánto','En qué','Con qué'],n:'Gasto',q:['¿Cuánto fue?','¿En qué fue?','¿Con qué pagaste?'],p:['cat','cta'],r:['Categoría','Pagaste con'],s:-1},
-ingreso:{v:'Me llegó',i:'qe',a:'#185e38',z:'#0c3d22',c:['Cuánto','De qué','A dónde'],n:'Ingreso',q:['¿Cuánto te llegó?','¿De qué fue?','¿A dónde llegó?'],p:['de','cta'],r:['Fue de','Llegó a'],s:1,ops:['Sueldo','Una venta','Trabajo extra','Arriendo','Un regalo','Otro']},
-prestamo:{v:'Presté',i:'qp',a:'#8d2b90',z:'#561459',c:['Cuánto','A quién','De dónde'],n:'Préstamo',q:['¿Cuánto prestaste?','¿A quién?','¿De dónde salió?'],p:['quien','cta'],r:['Le prestaste a','Salió de'],s:-1,ops:['Laura','Marta','Daniel','Camilo','Elena']},
-transf:{v:'Transferí',i:'qt',a:'#2a4ea9',z:'#132a66',c:['Cuánto','De dónde','A dónde'],n:'Transferencia',q:['¿Cuánto pasaste?','¿De dónde salió?','¿A dónde llegó?'],p:['desde','cta'],r:['Salió de','Llegó a'],s:0},
-fijo:{c:['Cuánto','Qué es','Qué día'],v:'Un pago fijo',i:'cal',a:'#0e597a',z:'#0a4359',n:'Pago fijo',q:['¿Cuánto es?','¿Qué pago es?','¿Qué día se paga?'],p:['fi','diames'],r:['Es','Se paga'],s:-1,ops:['Internet','Arriendo','Luz','Agua','Gas','Celular','Streaming','Gimnasio','Otro']},
-retiro:{v:'Retiré',i:'qr',a:'#0d5d58',z:'#063b38',c:['Cuánto','De dónde','A dónde'],n:'Retiro',q:['¿Cuánto sacaste?','¿De dónde lo sacaste?','Ahora está en'],p:['desde','fijo'],r:['Salió de','Llegó a'],s:0}};
+gasto:{v:'Gasté',i:'qg',m:'#ec8052',a:'#893e14',z:'#682a0c',c:['Cuánto','En qué','Con qué'],n:'Gasto',q:['¿Cuánto fue?','¿En qué fue?','¿Con qué pagaste?'],p:['cat','cta'],r:['Categoría','Pagaste con'],s:-1},
+ingreso:{v:'Me llegó',i:'qe',m:'#45c483',a:'#185e38',z:'#0c3d22',c:['Cuánto','De qué','A dónde'],n:'Ingreso',q:['¿Cuánto te llegó?','¿De qué fue?','¿A dónde llegó?'],p:['de','cta'],r:['Fue de','Llegó a'],s:1,ops:['Sueldo','Una venta','Trabajo extra','Arriendo','Un regalo','Otro']},
+prestamo:{v:'Presté',i:'qp',m:'#c58bea',a:'#8d2b90',z:'#561459',c:['Cuánto','A quién','De dónde'],n:'Préstamo',q:['¿Cuánto prestaste?','¿A quién?','¿De dónde salió?'],p:['quien','cta'],r:['Le prestaste a','Salió de'],s:-1,ops:['Laura','Marta','Daniel','Camilo','Elena']},
+transf:{v:'Transferí',i:'qt',m:'#66a6f2',a:'#2a4ea9',z:'#132a66',c:['Cuánto','De dónde','A dónde'],n:'Transferencia',q:['¿Cuánto pasaste?','¿De dónde salió?','¿A dónde llegó?'],p:['desde','cta'],r:['Salió de','Llegó a'],s:0},
+fijo:{c:['Cuánto','Qué es','Qué día'],v:'Un pago fijo',i:'cal',m:'#5fc3ea',a:'#0e597a',z:'#0a4359',n:'Pago fijo',q:['¿Cuánto es?','¿Qué pago es?','¿Qué día se paga?'],p:['fi','diames'],r:['Es','Se paga'],s:-1,ops:['Internet','Arriendo','Luz','Agua','Gas','Celular','Streaming','Gimnasio','Otro']},
+retiro:{v:'Retiré',i:'qr',m:'#3fc0b6',a:'#0d5d58',z:'#063b38',c:['Cuánto','De dónde','A dónde'],n:'Retiro',q:['¿Cuánto sacaste?','¿De dónde lo sacaste?','Ahora está en'],p:['desde','fijo'],r:['Salió de','Llegó a'],s:0}};
 const DIA=864e5,hoy0=new Date();hoy0.setHours(0,0,0,0);
 const fecha=d=>new Date(hoy0-d*DIA).toLocaleDateString('es-CO',{day:'numeric',month:'short'}).replace(/ de |\./g,' ').trim();
 const dia=d=>d==0?'Hoy':d==1?'Ayer':fecha(d);
 const vacio=(tipo='gasto')=>tipo=='fijo'?{tipo,monto:'',a:'',b:'',nombre:'',dia:0,foto:false}:({tipo,monto:'',a:tipo=='transf'||tipo=='retiro'?'Bancolombia':'',b:tipo=='transf'?'Nequi':tipo=='retiro'?'Efectivo':'Bancolombia',nombre:'',dia:0,foto:false});
-let E={saldo:{Bancolombia:1000000,Nequi:200000,Daviplata:65000,Efectivo:80000},m:vacio(),paso:0,mal:'',edita:null,tab:'dia',primera:true,directo:'',como:false,oido:false,o:'3',veces:0,vista:'llenar',
+let E={saldo:{Bancolombia:1000000,Nequi:200000,Daviplata:65000,Efectivo:80000},m:vacio(),paso:0,mal:'',edita:null,tab:'dia',primera:true,directo:'',como:false,oido:false,o:'1',veces:0,vista:'llenar',
 L:[{id:12,tipo:'fijo',monto:900000,a:'Arriendo',b:'Cada 5',nombre:'',dia:0,queda:'Se paga el 5 de cada mes'},{id:11,tipo:'fijo',monto:78000,a:'Luz',b:'Cada 12',nombre:'',dia:0,queda:'Se paga el 12 de cada mes'},{id:3,tipo:'gasto',monto:84500,a:'Mercado',b:'Bancolombia',nombre:'Mercado del barrio',dia:1},{id:2,tipo:'gasto',monto:6500,a:'Café',b:'Efectivo',nombre:'Tinto y pandebono',dia:1},{id:1,tipo:'ingreso',monto:950000,a:'Trabajo extra',b:'Bancolombia',nombre:'',dia:3}],n:20};
 const h=window.claude?.hot;let tAviso,abierta=null,anim=[];
 
@@ -338,14 +353,14 @@ function pinta(conPanel=true){
  $('preguntas').innerHTML=t.c.map((q,i)=>{const on=i==p?'aria-current="step"':'',fijo=t.p[1]=='fijo'&&i==2?'disabled':'',no=i==2&&sp?' mal':'';
   return`<button class="preg" data-paso="${i}" ${on} ${fijo}><span class="q">${q}</span><span class="r${i?'':' valor'}${no}" style="--n:${tx(0).length}">${(i?v[i]:+m.monto)?esc(tx(i)):'<span class="pend">Falta</span>'}</span></button>`}).join('');
  const nada=!+m.monto&&!m.nombre&&!E.edita&&p==0;
- const ini=nada&&E.como,oro=nada&&(ini||E.o=='2');$('llenar').classList.toggle('inicio',ini);$('extra').className=oro?'dos':'';
- if(ini)$('leer').innerHTML=`${ico(m.tipo)}<div class="gran">${t.v}</div><h1>¿Cómo lo anotas?</h1>`;
- $('extra').innerHTML=oro?`<button class="oro g" data-x="voz">${ic('mic')}<span>Hablar</span><small>${ini?'Dilo como lo contarías':'Dilo y listo'}</small></button><button class="oro g" data-x="doc">${ic('cam')}<span>Leer documento</span><small>${ini?'Una factura, un recibo':'Foto, archivo, mensaje'}</small></button>`:`${m.tipo=='fijo'?'':`<button data-x="dia">${ic('cal')}${dia(m.dia)}</button>`}<button data-x="foto">${ic(m.foto?'ok':'cam')}${m.foto?'Con foto':'Agregar foto'}</button>`;
+ const ini=nada&&E.como;$('llenar').classList.toggle('inicio',ini);$('extra').className=ini?'cuadros como':'';
+ if(ini)$('leer').innerHTML=`<img class="tino" src="${IMG.tino}" alt=""><p class="es">${ico(m.tipo)}${t.v}</p><h1>¿Cómo lo anotas?</h1>`;
+ $('extra').innerHTML=ini?cua(m.tipo,'data-x="voz"','mic','Hablar','Dilo como lo contarías')+cua(m.tipo,'data-x="doc"','cam','Leer documento','Una factura, un recibo')+cua('','data-x="msj"','msj','Mensaje','','pl')+cua('','data-x="mano"','lapiz','A mano','','pl'):`${m.tipo=='fijo'?'':`<button data-x="dia">${ic('cal')}${dia(m.dia)}</button>`}<button data-x="foto">${ic(m.foto?'ok':'cam')}${m.foto?'Con foto':'Agregar foto'}</button>`;
  if(conPanel)panel();
- const vuelta=p||!E.edita&&(!E.directo||E.o!='2'&&!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');
+ const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');
  $('b-tipo').innerHTML=t.n+ic('sube');$('b-tipo').setAttribute('aria-label',`Estás anotando: ${t.n}. Cambiar`);
  const listo=f<0&&!sp;$('b-ok').className='boton'+(listo?'':' espera');$('b-ok').innerHTML=listo?ic('ok')+'Aprobar':'Seguir';
- document.querySelector('.pie-f').classList.toggle('dos',!ini&&(!E.oido||!!E.directo));if(ini){$('b-tipo').innerHTML=ic('msj')+'Mensaje';$('b-ok').innerHTML=ic('lapiz')+'A mano'}
+ document.querySelector('.pie-f').classList.toggle('dos',!ini&&(!E.oido||!!E.directo));
 }
 const esDia=()=>E.m.tipo=='fijo'&&E.paso==2;
 function panel(){$('panel').classList.toggle('x',esDia());
@@ -393,8 +408,8 @@ $('v-x').onclick=()=>vozSale();
 $('v-ok').onclick=()=>{if(V.n<0)return vozOye();const k=V.k;if(!V.n)return;E.veces++;const d=E.m;E.m={...vacio(tDe(k)),dia:d.dia};V.ini=false;E.como=false;E.oido=true;vozSale();dicho(DICE[k].o,`Finko oyó: “${frase(k)}”`)};
 const hoja=(t,c,h)=>{$('todas-t').textContent=t;$('todas-r').className='rej'+c;$('todas-r').innerHTML=h;$('todas').hidden=false;$('b-tx').focus()};
 const cambia=k=>{if(k=='otra')return avisa('Un pago fijo, una deuda o una meta siguen este mismo orden. No están en la muestra');const v=E.m;E.m={...vacio(k),monto:v.monto,dia:v.dia,foto:v.foto};ir(+v.monto?(falta(E.m)<0?1:falta(E.m)):0)};
-$('b-tipo').onclick=()=>$('llenar').classList.contains('inicio')?lee('msj'):hoja('¿Qué anotas?',' tip',[...Object.entries(T).filter(x=>x[0]!='fijo').map(([k,v])=>`<button data-tipo="${k}" aria-pressed="${k==E.m.tipo}">${v.n}</button>`),'<button data-tipo="otra" aria-pressed="false">Otra cosa</button>'].join(''));
-document.querySelector('.ops').onclick=e=>{const o=e.target.closest('[data-op]')?.dataset.op;if(o){E.o=o;abre_()}};
+$('b-tipo').onclick=()=>hoja('¿Qué anotas?',' tip',[...Object.entries(T).filter(x=>x[0]!='fijo').map(([k,v])=>`<button data-tipo="${k}" aria-pressed="${k==E.m.tipo}">${v.n}</button>`),'<button data-tipo="otra" aria-pressed="false">Otra cosa</button>'].join(''));
+document.querySelector('.ops').onclick=e=>{const o=e.target.closest('[data-op]')?.dataset.op;if(o){E.o=o;$('app').dataset.o=o;pinta();if(!$('abre').hidden)abre_()}};
 $('preguntas').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.paso!=E.paso)ir(+b.dataset.paso)};
 $('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=E.m,k=b.dataset.k;
  if(k&&esDia()){if(k=='000')return;const d=(m.b||'').replace(/\D/g,''),j=k=='del'?d.slice(0,-1):+(d+k)>31?k:d+k;m.b=+j?'Cada '+ +j:'';E.mal='';return pinta()}
@@ -410,7 +425,7 @@ $('todas').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.fue){$('
 $('extra').onclick=e=>{const x=e.target.closest('button')?.dataset.x,m=E.m;
  if(x=='voz')return vozAbre();
  if(x=='doc')return abreDoc();
- if(x=='msj')lee('msj');
+ if(x=='msj')return lee('msj');if(x=='mano'){E.como=false;return pinta()}
  if(x=='dia'){m.dia=(m.dia+1)%4;pinta()}
  if(x=='foto'){if(m.foto){m.foto=false;pinta()}else $('foto').click()}};
 function abreDoc(){hoja('¿Qué lee Finko?',' fue',`<button data-fue="foto">${ic('cam')}Tomar una foto</button><button data-fue="archivo">${ic('img')}Escoger un archivo</button>${E.como?'':`<button data-fue="msj">${ic('msj')}Pegar un mensaje del banco</button>`}`)}
@@ -419,7 +434,7 @@ function lee(x){const m=E.m;$('abre').hidden=true;$('llenar').hidden=false;E.com
  if(x=='msj')m.tipo=='gasto'?dicho({monto:'32000',a:'Salud',b:'Bancolombia',nombre:'Farmacia'},'De ejemplo, Finko leyó el mensaje del banco'):dicho({monto:'80000',a:'Otro',b:'Bancolombia'},'De ejemplo, Finko leyó el mensaje del banco');
 }
 $('foto').onchange=e=>{if(e.target.files[0]){E.m.foto=true;pinta()}e.target.value=''};
-$('b-ok').onclick=()=>{if($('llenar').classList.contains('inicio')){E.como=false;return pinta()}
+$('b-ok').onclick=()=>{
  const m=E.m,f=falta(m);
  if(f>=0){const aqui=E.paso==f;E.paso=f;E.mal=aqui?'si':'';pinta();return}
  if(sinPlata(m))return ir(T[m.tipo].p[1]=='fijo'?1:2);
@@ -434,15 +449,16 @@ function aprobar(){$('aviso').hidden=true;
 }
 
 // la factura
-const ico=k=>`<span class="ico" style="--a:${T[k].a};--b:${T[k].z}">${ic(T[k].i)}</span>`;
+const tono=k=>`--m:${T[k].m};--a:${T[k].a};--b:${T[k].z}`;
+const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?tono(k):''}"><span class="dib">${ic(i)}</span><span class="nom">${n}</span>${x?`<small>${x}</small>`:''}</button>`;
+const ico=k=>`<span class="ico" style="${tono(k)}">${ic(T[k].i)}</span>`;
 function abre_(){para();for(const i of['capa','ver','llenar','voz'])$(i).hidden=true;$('abre').hidden=false;E.vista='llenar';E.directo='';E.oido=false;$('app').dataset.o=E.o;
  document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==E.o));$('tino-a').src=IMG.anota;
- const b=k=>`<button data-es="${k}">${ico(k)}<span>${T[k].v}</span></button>`;
- $('abre-c').innerHTML=(E.o=='3'?`<div class="oros"><button data-es="voz">${ic('mic')}<span>Hablar</span><small>Dilo y listo</small></button><button data-es="doc">${ic('cam')}<span>Leer documento</span><small>Foto, archivo, mensaje</small></button></div>`:'')+`<div class="que-es">${['ingreso','prestamo','transf','retiro'].map(b).join('')}</div><div class="fin"><button class="volver" data-es="x" aria-label="Cerrar">${ic('x')}</button>${b('gasto')}</div>`;
+ $('abre-c').innerHTML=`<div class="cuadros">${['gasto','ingreso','prestamo','retiro','transf'].map(k=>cua(k,`data-es="${k}"`,T[k].i,T[k].v)).join('')}</div><button class="volver" data-es="x" aria-label="Cerrar">${ic('x')}</button>`;
  $('abre-t').focus({preventScroll:true})}
 $('abre-c').onclick=e=>{const k=e.target.closest('button')?.dataset.es;if(!k)return;
- if(k=='x')return cerrar();if(k=='voz')return vozAbre(true);if(k=='doc'){E.como=false;return abreDoc()}
- const v=E.m;if(v.tipo!=k)E.m={...vacio(k),monto:v.monto,dia:v.dia,foto:v.foto};E.como=E.o=='1'&&!+v.monto;$('abre').hidden=true;$('llenar').hidden=false;ir(0)};
+ if(k=='x')return cerrar();
+ const v=E.m;if(v.tipo!=k)E.m={...vacio(k),monto:v.monto,dia:v.dia,foto:v.foto};E.como=!+v.monto;$('abre').hidden=true;$('llenar').hidden=false;ir(0)};
 const LET=(()=>{let s='';for(let i=0;i<46;i++){const a=i*137.5,r=8+(i*29)%50;s+=`<circle cx="${(64+Math.cos(a)*r).toFixed(1)}" cy="${(64+Math.sin(a)*r).toFixed(1)}" r="${(.5+(i%4)*.3).toFixed(1)}"/>`}return s})();
 const sello=x=>`<svg viewBox="0 0 128 128" role="img" aria-label="Sello de Finko: anotado"><defs><path id="aro" d="M64 64m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/><mask id="gast"><rect width="128" height="128" fill="#fff"/><g fill="#000">${LET}</g></mask></defs><g mask="url(#gast)" fill="currentColor"><circle cx="64" cy="64" r="60" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/><text font-family="Onest,sans-serif" font-size="13" font-weight="700" textLength="284" lengthAdjust="spacing"><textPath href="#aro">FINKO · FINKO · FINKO · FINKO ·</textPath></text><use href="#f" x="53" y="29" width="22" height="26"/><rect x="8" y="58" width="112" height="25" rx="4" fill="#fff"/><rect x="8" y="58" width="112" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><text x="64" y="76.5" text-anchor="middle" font-family="Onest,sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">ANOTADO</text><text x="64" y="96" text-anchor="middle" font-family="Onest,sans-serif" font-size="11.5" font-weight="700">${fecha(x.dia).toUpperCase()}</text></g></svg>`;
 const papel=x=>{const t=T[x.tipo],d=(k,v)=>`<div class="dato"><span>${k}</span><b>${v}</b></div>`;return`<div class="hoja"><div class="enc"><b><svg fill="currentColor" aria-hidden="true"><use href="#f"/></svg>FINKO</b><span>${t.n}</span></div><div class="que">${esc(nombre(x))}</div><div class="tot"><span>TOTAL</span><b style="--n:${plata(x.monto).length}">${plata(x.monto)}</b></div>${d(t.r[0],(IMG[x.a]?cara(x.a):'')+esc(x.a))}${d(t.r[1],(x.tipo=='fijo'?'':cara(x.b))+esc(x.b))}${d('Fecha',dia(x.dia))}${x.foto?d('Foto','Guardada'):''}${x.corregida?d('Corregida','Hoy'):''}<div class="pie"><p>${x.queda?esc(x.queda):'Quedó en '+esc(x.b)}<small>Tu registro en Finko. No es comprobante de pago.</small></p><div class="sello">${sello(x)}</div></div><div class="barras"></div></div>`};
@@ -495,11 +511,11 @@ $('acc').onclick=e=>{const a=e.target.closest('button')?.dataset.a,x=abierta;
  if(a=='corregir'){E.edita=x;E.m={tipo:x.tipo,monto:String(x.monto),a:x.a,b:x.b,nombre:x.nombre,dia:x.dia,foto:x.foto};form(true)}
  if(a=='borrar'){const i=E.L.indexOf(x);mueve(x,-1);E.L.splice(i,1);abierta=null;guarda();avisa('Borrado',"Deshacer",()=>{E.L.splice(i,0,x);mueve(x,1);lista();filaDe(x.id)?.classList.add('nueva')})}};
 $('papel').onclick=e=>{const c=$('capa');if(!c.classList.contains('quieta')){anim.forEach(a=>a.finish());c.classList.add('quieta')}else if(e.target.closest('.sello')&&!quieto){para();golpe(0,260)}};
-function form(conserva,directo){$('aviso').hidden=true;$('abre').hidden=true;E.como=false;E.oido=false;if(!conserva)E.directo=directo||'';para();$('capa').hidden=true;$('ver').hidden=true;$('llenar').hidden=false;E.vista='llenar';if(!conserva){E.m=vacio(directo||'gasto');E.edita=null;if(!directo)return abre_();E.como=E.o!='2'}ir(0)}
+function form(conserva,directo){$('aviso').hidden=true;$('abre').hidden=true;E.como=false;E.oido=false;if(!conserva)E.directo=directo||'';para();$('capa').hidden=true;$('ver').hidden=true;$('llenar').hidden=false;E.vista='llenar';if(!conserva){E.m=vacio(directo||'gasto');E.edita=null;if(!directo)return abre_();E.como=true}ir(0)}
 const cierra=()=>{if(!$('capa').classList.contains('velo'))E.tab=tabDe(abierta);guarda()};
 const sal=()=>{E.edita=null;lista();$('llenar').hidden=true;$('ver').hidden=false;E.vista='ver'};
 const cerrar=()=>{const m=E.m,ed=E.edita;$('abre').hidden=true;sal();if(+m.monto||m.nombre)avisa('No se guardó',ed?'Seguir corrigiendo':'Seguir llenándolo',()=>{E.m=m;E.edita=ed;form(true)})};
-$('b-x').onclick=()=>{if(E.paso)return ir(E.paso-1);if(E.edita)return cerrar();if(!E.como&&!+E.m.monto&&!E.oido&&(E.directo?E.o!='2':E.o=='1')){E.como=true;return pinta()}E.directo?cerrar():abre_()};
+$('b-x').onclick=()=>{if(E.paso)return ir(E.paso-1);if(E.edita)return cerrar();if(!E.como&&!+E.m.monto&&!E.oido){E.como=true;return pinta()}E.directo?cerrar():abre_()};
 
 // las listas
 function lista(){

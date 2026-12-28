@@ -1,11 +1,11 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. Falta escoger cómo empieza el + de Inicio, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Falta escoger el aspecto de los cuadros, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
 - Quien programe esto empieza por acá, desde cualquier cuenta.
-- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador, se toca y arriba se cambia entre 1, 2 y 3. No usa datos de nadie.
+- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador, se toca y arriba se cambia entre los tres aspectos. No usa datos de nadie.
 - Al quedar todo en la app, se borra esta carpeta.
 
 ## Cuándo
@@ -20,7 +20,7 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 | Parte | Qué se hace | Dónde |
 |---|---|---|
 | 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
-| 1b. Cómo empieza el + | En Inicio, qué se anota. En una sección, directo a cómo | `ui/apunte.js`, `ui/anotar-seccion.js`, `ui/formas.js` |
+| 1b. Cómo empieza el + | En Inicio, qué se anota. En una sección, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío | `ui/apunte.js`, `ui/anotar-seccion.js`, `ui/formas.js` |
 | 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
 | 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
 | 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |

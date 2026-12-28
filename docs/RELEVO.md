@@ -61,9 +61,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366: el papel se queda, llenar sobre él lo cambia el 381. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final (cuenta de Astrid)
-- **Rama:** `claude/project-thread-8t1vrg`, PR 250, ADR 381. 2026-12-28, 3:40 p. m.
+- **Rama:** `claude/project-thread-8t1vrg`, PR 250, ADR 381. 2026-12-28, 4:35 p. m.
 - **Aprobado por Astrid:** se responden tres preguntas y la factura sale al aprobar, con sello. **Reemplaza llenar sobre el papel** (347 D2 y 366, de la cuenta de Linay): eso ya no se mejora.
-- **Se espera:** que escoja cómo empieza el + de Inicio: 1, 2 o 3 (ADR 381, D13).
+- **Se espera:** que escoja el aspecto de los cuadros: 1, 2 o 3 (ADR 381, D15). El + va por pasos: qué, cómo y formulario.
 - **Siguiente paso:** la parte 1 del [plan](relevo/factura-al-final/README.md), en el turno de Registrar y con el PR 243 en `main`.
 
 ### Tino en cada espacio (cuenta de Linay)
