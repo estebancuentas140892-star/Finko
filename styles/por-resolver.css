@@ -55,6 +55,8 @@
   .gru-cosa__hoja:has(.gru-cosa__monto) .gru-cosa__que { font-size: 1.0625rem; letter-spacing: -0.01em; }
   /* Baja de tamaño antes de cortarse: `--n` es cuántas letras tiene. */
   .gru-cosa__monto { width: fit-content; margin: 8px 0 0; background: var(--fk-luz); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: min(2rem, calc(100cqi / var(--n) * 1.72)); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: proportional-nums; }
+  /* Lo que falta pagar va en el color de la letra: el verde es de lo que entra o va bien (ADR 365). */
+  .gru-cosa[data-clave^="pago:"] .gru-cosa__monto { background: none; color: var(--fk-text-primary); }
   .gru-cosa__monto small { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-secondary); }
   .gru-cosa__cab > .gru-cosa__monto small { text-align: right; }
   .gru-cosa__dato { margin: 8px 0 0; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; text-wrap: pretty; overflow-wrap: break-word; }

@@ -64,7 +64,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Los avisos viven en Inicio** ([284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones van sin tarjetas de alerta.
 - **Un consejo a la vez** ([286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): solo Inicio pregunta qué se anota. Hablar y leer un documento pesan igual ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
+- **El + no ofrece pagar.** "Pagué la luz" marca ese pago y no crea otro. Una factura deja su valor, sin pagarla. Excepción: guardar y sacar del fondo, mientras no exista en su sección.
 - **La sección no repite el +** ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón: ese mismo +.
 
 ---
@@ -74,17 +74,17 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 **Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; la [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
-- **Un color para cada parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), siempre con su nombre o ícono.
+- **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
-- **Rojo** solo para lo vencido (o un logo), **ámbar** para cuidado, **verde** si va bien.
+- **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina.
-- **Pocas cajas,** separadas por color; la ficha llena el renglón. La cifra manda.
+- **Pocas cajas,** separadas por color. La cifra manda.
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel es solo de la factura.
-- **Todo flota:** relieve, brillo y sombra, nunca un contorno (salvo foco o apagado). Modelo: "Decidir después".
+- **Todo flota:** relieve, brillo y sombra, sin contorno (salvo foco o apagado).
 - **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Si no, iniciales.
-- **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**
+- **Tino:** uno por pantalla. Lo que hace dice de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animaciones sin fin, rachas, puntos ni lecciones.
 
 ---

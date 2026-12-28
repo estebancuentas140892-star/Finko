@@ -32,6 +32,7 @@ import {
   prepararMovimientos, aplicarFiltros, filtrosVacios, chipsActivos, cuantosFiltros, resumen,
   grupoPorClave, plano, salidasSinResultados, fraseSinResultados, criterioActivo,
 } from './filtros.js';
+import { iconoDeCategoriaGasto } from '../../core/constants.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { vigilarPlaceholder } from '../../ui/placeholder.js';
 
@@ -309,6 +310,13 @@ export function tituloMovimiento(m) {
   return descripcionMovimiento(m, S.cuentas);
 }
 
+/** El dibujo del gasto fijo que se pagó, como en Fijos; sin categoría, el del grupo (ADR 365). */
+function _iconoDelFijo(m) {
+  if (m.grupo !== 'fijos') return null;
+  const fijo = S.compromisos?.find(c => c.id === m.compromisoId);
+  return fijo?.icono || (fijo?.categoria ? iconoDeCategoriaGasto(fijo.categoria, S.categoriasPersonalizadas) : null);
+}
+
 /**
  * La segunda línea de la fila: qué es, en palabras (S1, 7). El tipo se dice
  * en palabras para que el color nunca vaya solo.
@@ -452,14 +460,14 @@ function _renderMovimientoItem(m) {
   // La transferencia no lleva cuenta: su nombre ya dice de dónde a dónde.
   const cuenta     = m.tipo === 'transferencia' ? null : _nombreCuenta(m.cuentaId);
   const grupo      = grupoPorClave(m.grupo);
-  // El gasto fijo usa el color de Por pagar (dom-agenda); ahorro y metas, el suyo.
+  // Cada grupo usa el color de su parte (ADR 365); ahorro y metas, el suyo.
   const dom        = m.grupo === 'ahorro' ? m.dominio : (grupo?.dom ?? m.dominio);
 
   // ADR 098 D4: con acciones, en móvil la fila abre la hoja de detalle
   // (ui/detalle-fila.js) y los botones salen de la fila. En escritorio no.
   // ADR 281: la empresa, si se conoce; si no, el dibujo de lo que es.
   const marca = m.grupo === 'gastos' ? marcaPorNombre(titulo) : ['fijos', 'deudas'].includes(m.grupo) ? marcaDePago(null, titulo) : null;
-  const teja  = marca ? tejaMarca(marca) : tejaCategoria(m.icono, dom === 'neutro' ? '' : dom);
+  const teja  = marca ? tejaMarca(marca) : tejaCategoria(_iconoDelFijo(m) ?? m.icono, dom === 'neutro' ? '' : dom);
 
   const conAcciones = Boolean(_ACCIONES_POR_TIPO[m.tipo]);
   // ADR 134 D6: un gasto abre la hoja del gasto; el resto, la de la fila.

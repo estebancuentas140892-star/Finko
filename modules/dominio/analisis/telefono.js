@@ -938,7 +938,7 @@ const _colorDe = categoria => `--cat:var(--fk-cat-${tonoDeCategoria(categoria)})
 function _filaCategoria(x, m) {
   return `
         <li><button type="button" class="ana-parte ana-parte--abre" style="${_colorDe(x.categoria)}" data-action="analisis-categoria" data-categoria="${_esc(x.categoria)}">
-          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
+          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos', tonoDeCategoria(x.categoria))}</span>
           <span class="ana-parte__info">
             <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(x.categoria)}</span><span class="ana-parte__monto">${m(x.total)}</span></span>
             <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${x.pct}%"></span></span><span class="ana-parte__pct">${parteEnPorciento(x.pct, x.total)}</span></span>
@@ -1012,7 +1012,7 @@ function _htmlGastosDelDia(p, hoyISO, m) {
     const l = _lineasDelGasto(g);
     return `
         <li class="ana-parte ana-parte--gasto">
-          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(g.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
+          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(g.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos', tonoDeCategoria(g.categoria))}</span>
           <span class="ana-parte__info"><span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(l.nombre)}</span><span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span></span>${l.categoria ? `<span class="ana-parte__sub">${_esc(l.categoria)}</span>` : ''}${l.cuenta ? `<span class="ana-parte__sub">${_esc(l.cuenta)}</span>` : ''}</span>
         </li>`;
   }).join('')}
@@ -1285,7 +1285,7 @@ export function htmlHojaHormiga(hoyISO) {
   return `${_cabezaHoja({ teja: `<span class="detalle-fila__icono" aria-hidden="true">${tejaCategoria('c-hormiga', 'gastos')}</span>`, titulo: 'Gastos hormiga', sub: `${h.cuantos} ${h.cuantos === 1 ? 'compra' : 'compras'} ${donde}: ${m(h.total)}` })}
     <div class="ana-tarjeta ana-hoja iconos-lista">${h.porCategoria.map(c => `
       <div class="ana-parte" style="${_colorDe(c.categoria)}">
-        <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
+        <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos', tonoDeCategoria(c.categoria))}</span>
         <span class="ana-parte__info"><span class="ana-parte__nombre">${_esc(c.categoria)}</span><span class="ana-parte__sub">${c.cuantos} ${c.cuantos === 1 ? 'compra' : 'compras'}</span></span>
         <span class="ana-parte__monto">${m(c.total)}</span>
       </div>`).join('')}
@@ -1460,7 +1460,7 @@ function _htmlCategoria(hoyISO) {
       <div class="ana-pastilla-periodo" role="group" aria-label="Periodo de tus gastos">${htmlPastillaPeriodo(hoyISO, primerGastoDe(S.gastos))}
       </div>
     </div>`;
-  const teja = tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos');
+  const teja = tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos', tonoDeCategoria(c.categoria));
   const cabeza = `
     <section class="ana-cat" aria-labelledby="ana-cat-titulo">
       <div class="ana-cat__cabeza">${teja}<div><h2 class="ana-cat__titulo" id="ana-cat-titulo">${_esc(c.categoria)}</h2>

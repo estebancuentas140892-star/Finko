@@ -14,10 +14,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
 
-SW v1153. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
+SW v1154. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
 
 - Un `Dato` acepta `opcional`: dice "Opcional" en línea de puntos. Lo demás que falta va resaltado, y el CSS marca lo que sigue (`--resalta`).
 - `LAPIZ` sale de `factura-viva.js`; `htmlTotal()` lo lleva.
+
+### style(colores): COL.1, un color, una sola idea · 2026-12-27
+
+SW v1153. [ADR 365](DECISIONS/365-un-color-una-sola-idea.md), ficha [categorias](contexto/categorias.md).
+
+- Deudas pasa a vino y Me deben a violeta: portada, sello y tono.
+- Un gasto fijo lleva el dibujo de su categoría, o el sello de Fijos, también en Movimientos, Calendario y Análisis.
+- En Inicio, el valor de un pago va en el color de la letra; el verde queda para lo que entra o va bien.
 
 ### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
 

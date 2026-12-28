@@ -41,6 +41,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): lo pagado en Fijos y en Deudas tiene tono propio (`fijos`, `deudas`) y `tejaCategoria()` lo pinta con el sello de su parte.
 - 2026-12-27 ICO.8 ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)): los `p-*` con canto de su color (`infra/cantos.js`, lo escribe `scripts/metal-iconos.js`) y tonos nuevos en Antojos y Mascotas.
 - 2026-12-27 ICO.7 ([ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md) D3): las que solo están en Fijos también son `p-*`; su color está en `COLOR_FIJO` (`scripts/metal-iconos.js`).
 - 2026-12-26 ICO.5 ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)): los `p-*` llevan el metal de los bancos en su color y las líneas en negro, iguales en los dos temas.
