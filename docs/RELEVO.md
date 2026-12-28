@@ -45,10 +45,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La primera vez, a prueba de todo (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, PR 251, ADR 382. 2026-12-28, 4:20 p. m. Trae adentro el PR 246 (Astrid, ADR 378), ya al día con `main`.
-- **Ya funciona:** las diez sugerencias del lienzo y poder escribir 0 (ADR 382).
-- **Siguiente paso:** el visto del usuario para unir. Después, pasar las diez a "Hoy" en el lienzo.
+### Primera impresión, publicada (cuenta de Carlos Mario)
+- En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
+- **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
+
+### Los valores legales de 2027 (cuenta de Astrid)
+- En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
 - "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.

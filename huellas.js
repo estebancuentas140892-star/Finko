@@ -49,7 +49,7 @@ self.HUELLAS = {
   './styles/tarjetas-de-banco.css': '0886ca7e5c27',
   './modules/core/state.js': '3f80fbf0bfa5',
   './modules/core/storage.js': '4c855028145d',
-  './modules/core/constants.js': '8c00985bbed9',
+  './modules/core/constants.js': '37739a8a9a9f',
   './modules/infra/miles.js': '018fcce855c5',
   './modules/infra/lector-pesos.js': '1d311e6b0f7c',
   './modules/infra/utils.js': 'b44376621de1',

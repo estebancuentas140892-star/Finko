@@ -14,12 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 
-SW v1167. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.
+SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.
 
 - `infra/nombre-persona.js`: un número o un correo no pasan por nombre, y "maria" queda "Maria".
 - `desdeMiles()` entiende "50 mil" y "2 millones 300 mil" en todo campo de dinero.
 - `dudaEnLugar()`: con menos de $1.000 o desde $1.000 millones pregunta y sigue con lo que se iba a hacer.
 - Error de antes, corregido: el teclado de Finko no dejaba escribir 0 donde se pedía.
+
+### chore(E.2): el salario y el auxilio de 2027, con su decreto · 2026-12-28
+
+SW v1167. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
+
+- Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026, cotejados con el texto firmado.
+- `valores-del-anio.test.js` prueba el paso de diciembre a enero en los tres niveles; cuando entre el IPC de 2026, comprueba el tope del arriendo sin tocarla.
 
 ### docs(diseno): ORD.4, el lienzo igual a la app · 2026-12-28
 
