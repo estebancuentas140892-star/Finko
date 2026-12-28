@@ -14,7 +14,7 @@
 
 #### AHO.5 - Un lugar para lo que se ahorra sin meta
 - Prioridad  : media
-- Estado     : requiere ADR; espera que el usuario escoja nombre y niveles
+- Estado     : requiere ADR; se llama "Guardado" (2026-12-28); falta qué ve Intermedio
 - Área       : ambos
 - Objetivo   : la parte Inversión pasa a guardar también natillera, alcancía y dinero en casa, según el nivel
 - Riesgo     : contar dos veces el mismo dinero (alcancía como cuenta y como ahorro)

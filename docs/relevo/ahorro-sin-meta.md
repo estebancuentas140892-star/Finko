@@ -1,6 +1,6 @@
 # Propuesta: un lugar para lo que se ahorra sin meta
 
-> Revisado: 2026-12-28. **Estado: propuesta, espera que el usuario escoja.** Tarjeta AHO.5 ([tablero](../board/ahorro.md)). No se programa ni se dibuja antes del turno de la ventana 11.
+> Revisado: 2026-12-28. **Estado: el nombre ya está escogido, "Guardado" (2026-12-28). Falta qué ve Intermedio.** Tarjeta AHO.5 ([tablero](../board/ahorro.md)). No se programa ni se dibuja antes del turno de la ventana 11.
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Punto | Propuesta |
 |---|---|
-| Nombre | "Guardado". Otras: "Alcancía", "Ahorro libre" |
+| Nombre | **"Guardado", escogido por el usuario** el 2026-12-28 |
 | Principiante | Natillera, alcancía, dinero en casa, otro |
 | Intermedio | Lo anterior, CDT y fondos |
 | Avanzado | Lo anterior, acciones y Bitcoin, con tasas |
