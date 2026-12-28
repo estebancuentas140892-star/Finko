@@ -11,7 +11,7 @@
 import { S } from '../core/state.js';
 import { f, esc as _esc, hoy } from './utils.js';
 import { countUp, stopCount } from './animate.js';
-import { ajustarCifra } from './cifra-que-cabe.js';
+import { ajustarCifrasAlPintar } from './cifra-que-cabe.js';
 import { bancoAvatar, bancoClase } from './bancos.js';
 // INI.3 (ADR 153 D1 y D3): el total y el nombre corto salen de la lógica pura
 // de Mis cuentas, como en `ui/menu-mas.js`: una sola suma del dinero disponible.
@@ -295,10 +295,11 @@ export function updSaldo() {
     } else {
       const onDash = (location.hash.slice(1) || 'dash') === 'dash';
       // TEL.1b (ADR 199 D9): la cifra se mide con su valor final, no con
-      // el del conteo: así no cambia de tamaño a mitad de camino.
+      // el del conteo: así no cambia de tamaño a mitad de camino. Al pintar, no
+      // acá: medir en el toque maqueta la pantalla dos veces (PERF.21).
       cifra.dataset.cabeFinal = _sinSigno(enGrande);
       cifra.textContent = _sinSigno(enGrande);
-      ajustarCifra(elSaldo);
+      ajustarCifrasAlPintar();
       // countUp respeta prefers-reduced-motion por su cuenta.
       if (onDash && _prevSaldo !== enGrande) {
         countUp(cifra, enGrande, { from: _prevSaldo ?? 0, formato: _sinSigno });
@@ -615,4 +616,40 @@ export function renderAll() {
   // el oculto por falta de datos que ya aplicó resumen/view.js (registrado
   // arriba, en _renders).
   _repartoCierreInicio();
+}
+
+// ── LOS PANELES DE INICIO, SIN HACER ESPERAR (PERF.21) ──────────
+
+/** Renders de Inicio que esperan: la persona está en otra sección. */
+const _enEspera = new Set();
+let _reposo = false;
+
+const _enInicio = () => seccionDelHash(location.hash.slice(1) || 'dash') === 'dash';
+
+function _alReposar() {
+  _reposo = false;
+  const fns = [..._enEspera];
+  _enEspera.clear();
+  fns.forEach(programarRender);
+}
+
+/**
+ * Como `programarRender`, para los paneles de Inicio. Repasan todos los fijos y
+ * deudas, y corrían con cada cosa guardada en cualquier sección, antes de que la
+ * persona viera la respuesta a su toque. Fuera de Inicio esperan a que el
+ * teléfono quede libre; si vuelve antes, se pintan al llegar.
+ *
+ * @param {() => void} fn - render de Inicio, idempotente y con identidad estable.
+ */
+export function programarRenderDeInicio(fn) {
+  if (_enInicio()) { programarRender(fn); return; }
+  _enEspera.add(fn);
+  if (_reposo) return;
+  _reposo = true;
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(_alReposar, { timeout: 2000 });
+  else setTimeout(_alReposar, 300);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => { if (_enEspera.size && _enInicio()) _alReposar(); });
 }

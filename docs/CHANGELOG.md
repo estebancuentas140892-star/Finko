@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(publicar): PERF.21, la app responde al toque · 2026-12-27
+
+SW v1163. [ADR 373](DECISIONS/373-la-app-responde-al-toque.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).
+
+- Una regla que termina en `:is(.a, .b)` se le prueba a todos los elementos. Eran 18 y llegaron a 298 con el estilo nuevo: `scripts/repartir-selectores.js` las separa al publicar, con su mismo peso.
+- Al navegar, el foco, las pestañas y la cifra grande se miden una vez, antes de pintar.
+- Los paneles de Inicio ya no se rehacen en el toque cuando se guarda algo en otra sección.
+- `perf:fluidez` se había quedado sin medir el +: ahora abre la factura.
+
 ### feat(tesoreria): TC.1, tarjetas y cuentas con el aspecto de su banco · 2026-12-27
 
 SW v1162. [ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md), ficha [mis-cuentas](contexto/mis-cuentas.md).

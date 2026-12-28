@@ -4,7 +4,7 @@
 
 import { EventBus } from '../core/state.js';
 import { updSaldo } from '../infra/render.js';
-import { seccionDelHash } from '../infra/router.js';
+import { antesDePintar, seccionDelHash } from '../infra/router.js';
 import { sincronizarFranja, pedirFranja } from './franja.js';
 import { initLetra } from './letra.js';
 
@@ -268,7 +268,7 @@ export function markActiveNav(hash) {
   }
 
   _syncSubnavAhorro(hash);
-  ajustarRieles();
+  antesDePintar(() => ajustarRieles());
 
   _syncTopbar(hash);
 

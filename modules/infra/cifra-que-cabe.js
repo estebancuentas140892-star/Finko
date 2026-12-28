@@ -96,8 +96,9 @@ export function ajustarCifras(raiz = document) {
 }
 
 let _pendiente = false;
-function _agendar() {
-  if (_pendiente) return;
+/** Ajusta todas las cifras una vez, justo antes de pintar el próximo cuadro. */
+export function ajustarCifrasAlPintar() {
+  if (_pendiente || typeof requestAnimationFrame !== 'function') return;
   _pendiente = true;
   requestAnimationFrame(() => {
     _pendiente = false;
@@ -116,9 +117,9 @@ export function vigilarCifras() {
   if (_vigilando || typeof MutationObserver === 'undefined') return;
   _vigilando = true;
   new MutationObserver((registros) => {
-    if (registros.some(r => [...r.addedNodes].some(n => n.nodeType === 1))) _agendar();
+    if (registros.some(r => [...r.addedNodes].some(n => n.nodeType === 1))) ajustarCifrasAlPintar();
   }).observe(document.body, { childList: true, subtree: true });
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(_agendar).observe(document.documentElement);
-  window.addEventListener('hashchange', _agendar);
-  document.fonts?.ready?.then(_agendar);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ajustarCifrasAlPintar).observe(document.documentElement);
+  window.addEventListener('hashchange', ajustarCifrasAlPintar);
+  document.fonts?.ready?.then(ajustarCifrasAlPintar);
 }
