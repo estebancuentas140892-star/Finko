@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9251/9251 (2026-12-28, SW v1165) |
+| Tests unitarios + integración | 9286/9286 (2026-12-28, SW v1166) |
 | Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **6** (BUG-052, 060, 063, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **5** (BUG-052, 060, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Distribuir paga cada fijo desde su cuenta - 2026-12-28**
+Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1166.
 
 **Una sola línea de trabajo - 2026-12-28**
 El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
@@ -40,9 +43,6 @@ Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375
 
 **"Guarda para una emergencia" - 2026-12-27**
 El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)). SW v1164.
-
-**La app responde al toque - 2026-12-27**
-Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
 
 ---
 
