@@ -23,8 +23,24 @@
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
 
-  /* Volver deja todo como está: en plata, y se ve que se aprieta (ADR 363). */
-  body:not(.kid) .pu__volver { gap: 8px; margin: -8px 0 4px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-bold); }
+  /* ── VOLVER Y CERRAR (ADR 367) ───────────────────────────────
+     Un par en toda la app: aro de plata, centro abombado con brillo y la figura
+     en metal. El nombre del destino queda para el lector de pantalla. El centro
+     toma el color de la parte donde se está. */
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not(.mas-sheet__close, .ini-hoja__cerrar) { position: relative; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not([hidden]) { isolation: isolate; flex: none; box-sizing: border-box; width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fk-aro); box-shadow: var(--fk-aro-borde); font-size: 0; gap: 0; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::before { position: absolute; inset: 3.5px; z-index: -1; border-radius: 50%; background: var(--fk-aro-brillo), var(--aro-centro, var(--fk-aro-centro)); box-shadow: var(--fk-aro-hondo); content: ''; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::after { position: absolute; inset: 0; background: var(--fk-glifo-cerrar) center / 22px no-repeat; content: ''; }
+  body:not(.kid) :is(.pu__volver, #anotar-atras, #mano-atras, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, [aria-label="Volver"])::after { background-image: var(--fk-glifo-volver); }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 0; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
+  body:not(.kid) :is(.anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab, .section) { --aro-centro: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 9%); }
+  body:not(.kid) .pu__volver { margin: -1px 0 -3px; }
+  body:not(.kid) .modal__header:has(> .modal__atras:not([hidden])) { padding-left: 14px; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+  @media (forced-colors: active) {
+    body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 1; }
+  }
 
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
   body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
@@ -85,6 +101,21 @@
     body:not(.kid) :is(.ini-hoja__pie, .mini-hoja__pie) > .ano-dias > .ini-boton:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
 
+  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 370) ────────────────
+     Tres teclas de plata que encajan. La escogida queda apretada, con la
+     luz dorada de "estás aquí", igual en claro y en oscuro. */
+  .hoja-perfil__tema { display: flex; flex-direction: column; gap: 8px; }
+  .hoja-perfil__tema > .hoja-perfil__t { margin: 0; }
+  .tema-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .tema-tecla { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 8px 4px; border: 0; border-radius: var(--fk-aviso-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-bold); text-align: center; cursor: pointer; }
+  .tema-tecla > .icon { --fk-icon-size: 24px; stroke-width: 2.3; }
+  .tema-tecla:first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
+  .tema-tecla:last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+  .tema-tecla:active { box-shadow: var(--fk-metal-hundido); filter: brightness(0.9); }
+  .tema-tecla[aria-pressed="true"] { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-portada-tinta); }
+  .tema-tecla[aria-pressed="true"] > .icon { color: var(--fk-barra-aqui-letra); }
+  .tema-tecla:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+
   /* ── LA VENTANA DE UN VALOR (ADR 357) ─────────────────────────
      Arriba, de qué se trata y hasta cuándo, y el valor como lo más grande.
      Debajo, cada opción es un botón: se toca y queda. */
@@ -94,6 +125,7 @@
   .valor-hasta { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 6px 0 0; padding: 4px 12px 4px 9px; border-radius: 999px; background: var(--fk-luz-suave); color: var(--fk-luz-tinta); font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); }
   .valor-hasta > .icon { --fk-icon-size: 17px; flex: none; }
   .ini-hoja__cabeza--valor > .ini-hoja__sub { margin-top: 8px; }
+  .cons-cabeza > .ini-hoja__sub { margin-top: 4px; }
   /* Si cabe, la etiqueta va en el renglón de "Te faltan". */
   @media (min-width: 351px) { .ini-hoja__cabeza--valor > .valor-hasta { position: absolute; top: 26px; left: 7.25rem; margin: 0; } }
 
@@ -117,6 +149,11 @@
   body:not(.kid) .plan-opciones .ano-boton-suave { width: 100%; min-height: 56px; border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
   .ini-hoja__candado { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; padding: 6px 20px 18px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.3; }
   .ini-hoja__candado > .icon { --fk-icon-size: 17px; flex: none; }
+  /* "Por qué te lo decimos" en un celular bajo o angosto: más junto, para no deslizar (ADR 362). */
+  @media (max-width: 359.98px), (max-height: 700px) {
+    .cons-cabeza { padding-top: 18px; padding-bottom: 8px; }
+    .cons-cuenta + .ini-hoja__candado { padding: 2px 10px 10px; font-size: 0.875rem; }
+  }
 
   /* Lo que queda del fondo y lo que se usa: dos valores y una línea que los
      compara. No lleva relieve, para que no parezca un botón. */

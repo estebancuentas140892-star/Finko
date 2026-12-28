@@ -47,7 +47,7 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
-import { htmlPapel, htmlRenglones, htmlTotal, recordarRenglones } from './factura-viva.js';
+import { htmlPapel, htmlRenglones, htmlTotal, LAPIZ, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import * as datos from './mano-datos.js';
@@ -550,12 +550,11 @@ function _cuerpoDelApunte(d) {
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
   const retiro = _esRetiro(_m);
   const conNombre = _m.tipo !== 'transferir';
-  const lapiz = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
   partes.push(`<section class="fac fac--mano" aria-label="Tu factura">${htmlPapel({
     tipo: apunte.nombreDeLaFactura(_m.tipo, retiro),
     cuerpo: `
-    ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${lapiz}` }) : ''}
-    <div class="apu-valor">${htmlTotal(vista.htmlValor(_m, error('monto'), dicho))}</div>
+    ${conNombre ? vista.htmlNombre(_m, error('nombre'), { ...dicho, enPapel: true, alLado: `<span class="fac__logo" id="apunte-logo" aria-hidden="true">${_logoDelNombre()}</span>${LAPIZ}` }) : ''}
+    <div class="apu-valor">${htmlTotal(vista.htmlValor(_m, error('monto'), { ...dicho, enPapel: true }))}</div>
     ${conNombre || retiro ? '' : vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S), sinElegir: '¿A dónde?' }, error('cuenta') || error('destino'))}
     <div id="apunte-fichas">${_renglones(d)}</div>`,
     pie: `<div id="apunte-queda">${_quedaDelApunte(d)}</div>`,

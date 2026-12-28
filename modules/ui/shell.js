@@ -10,6 +10,7 @@ import { initLetra } from './letra.js';
 
 const THEME_KEY    = 'fk_theme';
 const LIGHT_CLASS  = 'light-theme';
+const MQ_CLARO     = '(prefers-color-scheme: light)';
 const SIDEBAR_KEY  = 'fk_sidebar_collapsed';
 
 /**
@@ -114,13 +115,38 @@ let _transitionTimer = null;
  * @param {boolean} light - true = tema claro, false = tema oscuro.
  */
 function applyTheme(light) {
-  conFundido(() => _ponerTema(light));
+  if (light === document.body.classList.contains(LIGHT_CLASS)) _ponerTema(light);
+  else conFundido(() => _ponerTema(light));
+}
+
+/**
+ * Lo que la persona escogió (ADR 370): claro, oscuro o como el celular. Sin
+ * nada guardado, oscuro.
+ *
+ * @returns {'light'|'dark'|'auto'}
+ */
+export function temaElegido() {
+  const t = localStorage.getItem(THEME_KEY);
+  return t === 'light' || t === 'auto' ? t : 'dark';
+}
+
+/** ¿Va claro con lo que se escogió? Con `auto` lo dice el sistema. */
+const _vaClaro = (tema) => (tema === 'auto' ? Boolean(window.matchMedia?.(MQ_CLARO).matches) : tema === 'light');
+
+/**
+ * Guarda el tema y lo pone de una vez.
+ *
+ * @param {'light'|'dark'|'auto'} tema
+ */
+export function elegirTema(tema) {
+  if (!['light', 'dark', 'auto'].includes(tema)) return;
+  localStorage.setItem(THEME_KEY, tema);
+  applyTheme(_vaClaro(tema));
 }
 
 /** El cambio de tema en sí, sin fundido: lo envuelve `applyTheme`. */
 function _ponerTema(light, { alArrancar = false } = {}) {
   document.body.classList.toggle(LIGHT_CLASS, light);
-  localStorage.setItem(THEME_KEY, light ? 'light' : 'dark');
   _syncThemeButton(light);
   // Al arrancar, un cuadro después (MV2.28): `getComputedStyle` obliga a
   // estilizar el documento entero en el acto (40 ms a 4x en pleno arranque).
@@ -164,8 +190,12 @@ export function conFundido(swap) {
 }
 
 function _syncThemeButton(light) {
-  // Puede haber más de un toggle a la vez: el checkbox de "Apariencia" en
-  // Ajustes y el botón de icono del menú "Más" (NAV2.1a, ADR 040 D3).
+  // Las tres teclas de "Tu perfil", en el teléfono (ADR 370).
+  const tema = temaElegido();
+  document.querySelectorAll('[data-action="tema-elegir"]').forEach((el) => {
+    el.setAttribute('aria-pressed', String(el.dataset.tema === tema));
+  });
+  // El botón de la barra de arriba, en el computador.
   document.querySelectorAll('[data-action="theme-toggle"]').forEach((el) => {
     if (el.type === 'checkbox') {
       setTimeout(() => { el.checked = light; }, 0);
@@ -180,7 +210,7 @@ function _syncThemeButton(light) {
 }
 
 export function toggleTheme() {
-  applyTheme(!document.body.classList.contains(LIGHT_CLASS));
+  elegirTema(document.body.classList.contains(LIGHT_CLASS) ? 'dark' : 'light');
 }
 
 // ── ACTIVE NAV ──────────────────────────────────────────────────
@@ -485,12 +515,15 @@ export function initSidebarCollapse() {
 // ── INIT ────────────────────────────────────────────────────────
 
 export function initShell() {
-  const saved = localStorage.getItem(THEME_KEY);
   // Al arrancar no hay tema anterior que fundir. Con fundido, el arranque
   // abría una View Transition: el tema claro llegaba un cuadro tarde (220 ms
   // de oscuro a claro en cada apertura) y, con la página oculta o el hilo
   // ocupado, la transición se abortaba con error en consola (PERF.11).
-  _ponerTema(saved === 'light', { alArrancar: true });
+  _ponerTema(_vaClaro(temaElegido()), { alArrancar: true });
+  // Con "Como el celular", Finko cambia a la vez que el sistema.
+  window.matchMedia?.(MQ_CLARO).addEventListener?.('change', () => {
+    if (temaElegido() === 'auto') applyTheme(_vaClaro('auto'));
+  });
   // ADR 265: borra el tamaño de letra que hubiera quedado de MEJ.3a.
   initLetra();
 

@@ -73,6 +73,10 @@ export function initOnboarding() {
     _pintarLugares();
   });
   document.addEventListener('input', _alEscribir);
+  // Con ratón, soltar el foco al apretar baja el teclado: el botón se corría y el clic caía por fuera.
+  document.addEventListener('mousedown', (e) => {
+    if (e.target?.closest?.('#form-lugares button')) e.preventDefault();
+  });
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { _atras(e); return; }

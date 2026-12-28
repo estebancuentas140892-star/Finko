@@ -57,29 +57,30 @@ export function cosaDelConsejo(c) {
 
 const _cabeza = (titulo, sub = '') => `<header class="ini-hoja__cabeza"><h2 class="ini-hoja__titulo" id="consejo-titulo" tabindex="-1">${esc(titulo)}</h2>${sub ? `<p class="ini-hoja__sub">${esc(sub)}</p>` : ''}</header>`;
 
-function _comparacion({ titulo, barras }, oculto) {
-  const mayor = Math.max(...barras.map(b => b.monto));
-  return `
-      <section class="cons-compara" aria-label="${esc(titulo)}"><h3>${esc(titulo)}</h3>${barras.map(b => `
-        <div class="cons-barra${b.buena ? ' cons-barra--buena' : ''}"><p><span>${esc(b.texto)}</span><b>${f(b.monto)}</b></p>
-          ${oculto ? '' : `<span class="cons-barra__raya" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, Math.round((b.monto / (b.de ?? mayor)) * 100)))}%"></i></span>`}${b.nota ? `<small>${esc(b.nota)}</small>` : ''}</div>`).join('')}
-      </section>`;
-}
+/** Los pedazos de un renglón, a la misma escala que los demás. Su nombre y su valor van encima. */
+const _linea = (pedazos, de) => `<span class="cons-linea" aria-hidden="true">${pedazos.filter(([, n]) => n > 0).map(([parte, n]) => `<i data-pedazo="${parte}" style="--mide:${((n / de) * 100).toFixed(2)}%"></i>`).join('')}</span>`;
+const _marca = parte => (parte ? `<i class="cons-marca" data-pedazo="${parte}" aria-hidden="true"></i>` : '');
 
-/** "Por qué te lo decimos": los números que Finko miró y la palabra nueva. */
+/** "Por qué te lo decimos": la cuenta en renglones, con una línea que se va gastando de uno al otro (ADR 362). */
 export function htmlPorque(c, { oculto }) {
-  const { filas, mas = 0, compara, textos, aviso, palabra } = c.porque;
+  const { cifra, renglones, cierre, pie = 'Lo calculamos con lo que has anotado.', boton } = c.porque;
+  const de = Math.max(1, ...renglones.map(r => (r.linea ?? []).reduce((s, [, n]) => s + n, 0)));
+  const textos = (nombre, nota) => `<span class="cons-renglon__textos"><b>${_texto(nombre)}</b>${nota ? `<span>${_texto(nota)}</span>` : ''}</span>`;
+  // Con el ojo cerrado no hay línea: lo que mide también dice cuánto es.
+  const conLinea = x => (oculto ? '' : x);
   const html = `
-    ${_cabeza('Por qué te lo decimos')}
-    <div class="ini-hoja__cuerpo">
-      ${filas.length ? `<h3 class="cons-parte">Lo que vimos</h3><ul class="cons-filas" role="list">${filas.map(x => `<li><span><b>${esc(x.nombre)}</b>${x.dato ? `<span>${htmlEnLineas([x.dato].flat().map(esc))}</span>` : ''}</span><b>${f(x.monto)}</b></li>`).join('')}</ul>${mas > 0 ? `<p>Y ${mas} más.</p>` : ''}` : ''}
-      ${compara ? _comparacion(compara, oculto) : ''}
-      ${textos.map(t => `<p>${_texto(t)}</p>`).join('')}
-      ${aviso ? `<p><b>${esc(aviso)}</b></p>` : ''}
-      ${palabra ? `<p class="cons-palabra"><b>${esc(palabra[0])}:</b> ${esc(palabra[1])}</p>` : ''}
-      <p class="cons-nota">Lo calculamos con lo que has anotado. Si anotas algo nuevo, puede cambiar.</p>
+    ${cifra ? `<header class="ini-hoja__cabeza ini-hoja__cabeza--valor cons-cabeza">
+      <h2 class="ini-hoja__titulo" id="consejo-titulo" tabindex="-1"><span class="valor-que">Por qué te lo decimos</span> <span class="valor-luz">${f(cifra.monto)}</span></h2>
+      <p class="ini-hoja__sub">${conLinea(_marca(cifra.parte))}<span>${_texto(cifra.texto)}</span></p>
+    </header>` : _cabeza('Por qué te lo decimos')}
+    <div class="ini-hoja__cuerpo cons-cuenta">
+      <ul class="cons-renglones" role="list">${renglones.map(r => `
+        <li class="cons-renglon"><p>${conLinea(_marca(r.parte))}${textos(r.nombre, r.nota)}${r.monto === undefined ? '' : ` <b class="cons-renglon__valor">${r.signo ? `${r.signo} ` : ''}${f(r.monto)}</b>`}</p>${r.linea ? conLinea(_linea(r.linea, de)) : ''}</li>`).join('')}${cierre ? `
+        <li class="cons-renglon cons-renglon--cierre"><p>${textos(cierre.titulo, cierre.texto)}</p></li>` : ''}
+      </ul>
+      ${c.boton && !c.boton.href ? `<button type="button" class="ini-boton ini-boton--dinero" data-action="${c.boton.accion}">${boton ? icon('check') : ''}${esc(oculto || !boton ? c.boton.texto : boton)}</button>` : ''}
     </div>
-    ${c.boton && !c.boton.href ? `<div class="ini-hoja__pie"><button type="button" class="ini-boton ini-boton--dinero" data-action="${c.boton.accion}">${esc(c.boton.texto)}</button></div>` : ''}`;
+    <p class="ini-hoja__candado"><span>${esc(pie)}</span></p>`;
   // Con el ojo cerrado tampoco se dicen aquí.
   return oculto ? html.replace(/\$\s?[\d.]*\d/g, MASCARA) : html;
 }

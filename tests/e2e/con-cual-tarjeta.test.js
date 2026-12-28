@@ -34,7 +34,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await page.fill('#mano-nombre', 'Almuerzo 30 mil con tarjeta de crédito');
     await page.locator('#mano-nombre').blur();
     const con = page.locator('#mano-form [data-hoja="cuenta"]');
-    await expect(con).toHaveText('Pagaste con Escoger');
+    await expect(con).toHaveText('Pagaste con ¿Cuál?');
     await page.locator('#mano-pie [data-action="mano-guardar"]').click();
     await expect(page.locator('#mano-form')).toContainText(CON_CUAL);
     expect((await como(page)).gastos).toBe(0);
