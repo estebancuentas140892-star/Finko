@@ -182,10 +182,10 @@ test('Urgente, Pendientes y Consejos van sobre el borde de la portada (ADR 333)'
     const portada = document.querySelector('.banda-inicio');
     return { sube: Math.round(portada.getBoundingClientRect().bottom - cuadros[0].top), libre: Math.round(cuadros[0].top - document.querySelector('#saldo-partes').getBoundingClientRect().bottom), altos: new Set(cuadros.map(r => Math.round(r.height))).size };
   });
+  // Terminan la figura del dinero: a 5 px, como todas sus piezas (ADR 361).
+  await expect.poll(async () => (await medir()).libre, 'cuando acaba la entrada').toBe(5);
   const encima = await medir();
   expect(encima.sube).toBeGreaterThan(20);
-  // Terminan la figura del dinero: a 5 px, como todas sus piezas (ADR 361).
-  expect(Math.abs(encima.libre - 5)).toBeLessThanOrEqual(1);
   expect(encima.altos).toBe(1);
 });
 
@@ -197,6 +197,7 @@ test('de "Ver opciones" a los cuadros, la parte de arriba es una sola figura (AD
   await page.goto('/#dash');
   await expect(page.locator('.ini-dice__boton')).toBeVisible();
   await expect(ficha(page, 'urgente')).toBeVisible();
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
   const m = await page.evaluate(() => {
     const piezas = ['.ini-dice__boton', '.ini-parte--total', '.ini-partes', '.gru-fichas'].map(q => document.querySelector(q).getBoundingClientRect());
     const puntas = el => { const s = getComputedStyle(el); return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(parseFloat); };
