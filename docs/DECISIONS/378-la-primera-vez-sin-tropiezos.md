@@ -1,7 +1,7 @@
 # ADR 378: La primera vez, sin tropiezos
 
 - **Fecha:** 2026-12-28
-- **Estado:** Vigente. Cambia la última parte del D5 del [ADR 346](346-la-pantalla-del-nombre-queda-fija.md) (a dónde lleva el atrás) y completa el [ADR 363](363-un-lugar-a-la-vez.md).
+- **Estado:** Vigente, salvo el D4: lo reemplaza el [ADR 383](383-el-total-es-el-primer-renglon.md). Cambia la última parte del D5 del [ADR 346](346-la-pantalla-del-nombre-queda-fija.md) (a dónde lleva el atrás) y completa el [ADR 363](363-un-lugar-a-la-vez.md).
 - **Alcance:** la Primera impresión, los documentos legales y todo campo de dinero.
 
 ## Contexto
@@ -21,7 +21,7 @@ El usuario pidió dejar cada sección lista antes de pasar a la siguiente, prob�
 - **D1. El documento se abre encima de quien lo pide.** Entre dos ventanas abiertas se ve la última de `index.html`: `#modal-legal` va después de `#onboarding` y de `#aceptacion-legal`.
 - **D2. Un toque doble cuenta como uno.** Si la pantalla cambió, un segundo toque en el mismo sitio antes de 0,4 segundos no hace nada. Solo rige en la primera vez.
 - **D3. Volver devuelve un paso.** Con un lugar abierto lleva a los lugares; de ahí, al nombre. Si el valor ya está escrito, se conserva. Quien tocó un solo lugar en Inicio vuelve a Inicio. El atrás y tocar afuera cierran la hoja del código.
-- **D4. El total es el primer renglón,** desde dos lugares: "En total tienes" y la cifra. "Otro lugar" va fijo encima de "Ver mi dinero", cerca del pulgar, y siempre se lee completo. Lo que pasa por debajo no se ve. El usuario la escogió el 2026-12-28 entre tres; las otras ponían el total sobre el verde, con los dos botones en un renglón o con los lugares de a dos. "Suman" en el pie tapaba "Otro lugar".
+- **D4. Lo que pasa por debajo de "Suman" no se ve.** El pie de la lista tiene fondo.
 - **D5. Un valor pegado con centavos se lee bien,** en toda la app: sin "Mostrar centavos", la coma con dos cifras al final se quita. Un lugar no arranca en negativo.
 
 ## Alternativas rechazadas

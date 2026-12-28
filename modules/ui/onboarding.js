@@ -26,19 +26,24 @@ import { announce } from '../infra/a11y.js';
 import { esc, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { desdeMiles } from '../infra/miles.js';
+import { desdeMiles, miles } from '../infra/miles.js';
+import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
 import { vigilarHoja } from './hojas.js';
+import { DIGITOS_MAX } from './teclado-finko.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, saludo, textoSuma,
+  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
 const _cuerpo = () => document.querySelector('#onboarding #onboarding-body');
+
+/** A quién saluda Tino mientras se escribe: con la mayúscula que va a quedar. */
+const _aQuien = (nombre) => (noEsNombre(nombre) ? '' : conMayuscula(nombre));
 
 /** Lo escrito en la primera pantalla, para no perderlo al cambiar de "para quién". */
 let _paso1 = { nombre: '', acepto: false, nino: false };
@@ -71,6 +76,12 @@ export function initOnboarding() {
   registrarAccion('lugar-quitar', (el) => {
     _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
     _pintarLugares();
+  });
+  registrarAccion('lugar-son-mil', () => _responder(true));
+  registrarAccion('lugar-seguro', () => _responder());
+  registrarAccion('lugar-corregir', () => {
+    _pintarLugares();
+    document.getElementById('lugar-monto').select();
   });
   document.addEventListener('click', _soltarDobleToque, { capture: true });
   document.addEventListener('input', _alEscribir);
@@ -179,6 +190,8 @@ function _pintar(html, foco) {
 
 // ── 1. EL NOMBRE ─────────────────────────────────────────────────
 
+const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
+
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
  * @param {{ nombre?: string, acepto?: boolean, nino?: boolean, falta?: Array<'nombre' | 'casilla'>, conSalidas?: boolean }} [d]
@@ -196,19 +209,21 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         acepto: 'Acepto los términos y el tratamiento de mis datos',
         aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
+  const otro = noEsNombre(nombre);
+  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
   const faltaCasilla = falta.includes('casilla');
   return `
     <form class="pu pu--nombre" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
-        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(nombre)}">${saludo(nombre)}</b><span>${t.tino}</span></p>
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${saludo(_aQuien(nombre))}</b><span>${t.tino}</span></p>
         ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
@@ -246,7 +261,7 @@ function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
 function _leerPaso1() {
   const form = document.getElementById('form-onboarding');
   if (!form) return;
-  _paso1.nombre = String(form.elements.nombre.value).replace(/\s+/g, ' ').trim();
+  _paso1.nombre = conMayuscula(String(form.elements.nombre.value).replace(/\s+/g, ' ').trim());
   _paso1.acepto = form.elements.acepto.checked;
 }
 
@@ -259,7 +274,7 @@ function _cambiarPara(nino) {
 
 function _enviarNombre() {
   _leerPaso1();
-  const falta = [!_paso1.nombre && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
+  const falta = [(!_paso1.nombre || noEsNombre(_paso1.nombre)) && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
   // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
   const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
   if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
@@ -308,9 +323,28 @@ function _anotarBorrador(b) {
   save();
 }
 
+/** Termina el lugar abierto, o pregunta lo que falta. `sigue`: lo que se quería hacer. */
+function _terminado(sigue) {
+  const b = _borrador();
+  const falta = faltaEnBorrador(b) ?? dudaEnBorrador(b);
+  if (!falta) return true;
+  _alResponder = sigue;
+  _pintarLugares({ falta });
+  return false;
+}
+
+/** Lo que se quería hacer cuando Finko preguntó por un valor raro. */
+let _alResponder = null;
+
+function _responder(mil) {
+  _anotarBorrador(responderDuda(_borrador(), mil));
+  _alResponder?.();
+}
+
 function _pintarLugares({ falta = null, fallo = false } = {}) {
   const b = _borrador();
-  const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
+  const duda = falta === 'poco' || falta === 'mucho';
+  const campo = b.abierto && (duda ? 'duda' : falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
   _pintar(
     htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _vuelveALosLugares(b) ? 'Los lugares' : _pedido?.volver ?? (_desdeInicio ? 'Inicio' : 'Tu nombre'), falta, fallo, pedido: _pedido }),
     campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
@@ -318,33 +352,29 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
 }
 
 /** Lo que se empezó a escribir y quedó sin nombre o sin monto se termina antes de seguir. */
-function _quedaAMedias() {
+function _quedaAMedias(sigue) {
   const b = _borrador();
-  const falta = faltaEnBorrador(b);
   const abierto = b.lugares.find(l => l.id === b.abierto);
-  if (!falta || (abierto.monto === null && !abierto.nombre.trim())) return false;
-  _pintarLugares({ falta });
-  return true;
+  if (!abierto || (abierto.monto === null && !abierto.nombre.trim())) return false;
+  return !_terminado(sigue);
 }
 
 function _tocarLugar(id) {
-  if (_quedaAMedias()) return;
+  if (_quedaAMedias(() => _tocarLugar(id))) return;
   _anotarBorrador(abrirLugar(_borrador(), id));
   _pintarLugares();
 }
 
 /** Termina el lugar abierto y vuelve a mostrar los demás. */
 function _agregarOtro() {
-  const b = _borrador();
-  const falta = faltaEnBorrador(b);
-  if (falta) { _pintarLugares({ falta }); return; }
-  _anotarBorrador({ ...b, abierto: null });
+  if (!_terminado(_agregarOtro)) return;
+  _anotarBorrador({ ..._borrador(), abierto: null });
   _pintarLugares();
 }
 
 /** "Otro lugar": más bancos en una hoja, sobre la misma pantalla. */
 function _abrirOtros() {
-  if (_quedaAMedias()) return;
+  if (_quedaAMedias(_abrirOtros)) return;
   document.getElementById('onboarding-hoja').innerHTML = htmlOtrosLugares(_borrador().lugares);
   document.getElementById('form-lugares').setAttribute('inert', '');
   _cambioLaPantalla();
@@ -389,17 +419,24 @@ function _quitarFalta(campo) {
 function _alEscribir(e) {
   const campo = e.target;
   _toque = null; // quien escribió ya vio la pantalla nueva
-  if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim())) _quitarFalta(campo);
+  if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim() && !noEsNombre(campo.value))) _quitarFalta(campo);
   if (campo.id === 'onboarding-nombre') {
     _ajustarNombre(campo);
     const b = document.getElementById('onboarding-saludo');
-    b.innerHTML = saludo(campo.value);
-    b.dataset.largo = largoDelSaludo(campo.value);
+    b.innerHTML = saludo(_aQuien(campo.value));
+    b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
   // Un lugar no arranca debiendo: el menos que trae un valor pegado se quita.
   if (campo.id === 'lugar-monto' && campo.value.includes('-')) campo.value = campo.value.replace(/-/g, '');
+  // Un número larguísimo no pasa de lo que cabe (ADR 382 D5).
+  const digitos = campo.id === 'lugar-monto' ? miles(campo.value).replace(/\D/g, '') : '';
+  if (digitos.length > DIGITOS_MAX) campo.value = miles(digitos.slice(0, DIGITOS_MAX));
+  if (campo.id === 'lugar-monto' && document.getElementById('lugar-duda')) {
+    document.getElementById('lugar-duda').remove();
+    document.getElementById('lugar-falta')?.remove();
+  }
   if (campo.hasAttribute('aria-invalid') && campo.value.trim()) _quitarFalta(campo);
   const b = _borrador();
   const lugar = b.lugares.find(l => l.id === b.abierto);
@@ -420,12 +457,15 @@ function _alEscribir(e) {
 }
 
 function _enviarLugares() {
+  if (!_terminado(_enviarLugares)) return;
   const b = _borrador();
-  const falta = faltaEnBorrador(b);
-  if (falta) { _pintarLugares({ falta }); return; }
-  // Un lugar cerrado siempre está completo salvo que venga de un borrador viejo.
-  const pendiente = b.lugares.find(l => l.monto === null);
-  if (pendiente) { _tocarLugar(pendiente.id); return; }
+  // Un lugar cerrado siempre está completo salvo que venga de un borrador viejo o de volver sin contestar.
+  const pendiente = b.lugares.find(l => l.monto === null || dudaEnLugar(l));
+  if (pendiente) {
+    _tocarLugar(pendiente.id);
+    if (pendiente.monto !== null) _terminado(_enviarLugares);
+    return;
+  }
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   if (!guardarLugares({ ...b, abierto: null }, _pedido)) { _pintarLugares({ fallo: true }); return; }
   const nuevas = S.cuentas.filter(c => !antes.has(c.id));

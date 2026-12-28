@@ -113,7 +113,7 @@ describe('htmlPasoLugares()', () => {
     expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(3);
   });
 
-  it('el total va arriba y "Otro lugar" en el pie, también sin lugares por ofrecer (ADR 378 D4)', () => {
+  it('el total va arriba y "Otro lugar" en el pie, también sin lugares por ofrecer (ADR 383)', () => {
     const todos = LUGARES.filter(l => l.id !== 'otro').map(l => lugar(l.id, 10_000));
     const d = div(htmlPasoLugares({ lugares: todos, abierto: null }));
     expect(d.querySelector('.pu-cuadro .pu-total').textContent.replace(/\s+/g, ' ')).toBe('En total tienes $50.000');

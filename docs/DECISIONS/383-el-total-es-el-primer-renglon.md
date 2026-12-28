@@ -1,0 +1,31 @@
+# ADR 383: El total es el primer renglón, y "Otro lugar" siempre se lee completo
+
+- **Fecha:** 2026-12-28
+- **Estado:** Vigente. Reemplaza el D4 del [ADR 378](378-la-primera-vez-sin-tropiezos.md).
+- **Alcance:** "¿Dónde tienes tu dinero?", en la primera vez y al registrar sin cuentas.
+
+## Contexto
+
+Con cinco lugares o más, "Suman" iba fijo abajo, junto al botón, y cortaba a "Otro lugar". El usuario pidió el total arriba y que ese texto no se perdiera.
+
+## Decisión
+
+- **D1. El total es el primer renglón del cuadro,** en esmeralda: "En total tienes" y la cifra. Sale desde dos lugares, también mientras se llena el segundo, para que nada salte al escribir.
+- **D2. "Otro lugar" va fijo encima de "Ver mi dinero",** cerca del pulgar. Los bancos que faltan siguen en su cuadrícula y se deslizan por detrás.
+- **D3. Los renglones son más bajos** (52 px), para que quepan más sin deslizar.
+
+## Alternativas rechazadas
+
+El usuario escogió entre tres, con imágenes y una muestra para tocar:
+
+- **El total sobre el verde, y los dos botones en un renglón.** Era la recomendada.
+- **El total sobre el verde, y los lugares de a dos.**
+
+## Lo que se apartó de la muestra
+
+En la muestra, "Otro lugar" era el último renglón de la lista. En un celular pequeño se habría vuelto a cortar: por eso va fijo.
+
+## Consecuencias
+
+- `textoSuma()` cuenta el lugar abierto aunque no tenga valor todavía.
+- Pruebas: `primer-uso.test.js`, en las unitarias y en el navegador (320, 360 al 130 % y 393 px, con siete lugares).

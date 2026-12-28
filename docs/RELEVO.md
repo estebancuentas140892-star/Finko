@@ -45,22 +45,16 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La Primera impresión, hasta lo más mínimo (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 378. 2026-12-28, 4:35 p. m.
-- En la app al unirse: siete arreglos y el total arriba (ADR 378).
-- **Se espera:** dónde va el botón de volver. Lo define el formulario de la factura; acá va igual. Abajo no: se toca por error.
+### Primera impresión, publicada (cuenta de Carlos Mario)
+- En la app: las diez sugerencias del lienzo (PR 251) y el total arriba, que escogió Astrid (PR 246, ADR 383).
+- **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- En la app: salario y auxilio, con su decreto (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, con la resolución de la DIAN; cerca del 8 de enero, el IPC. En un PR nuevo.
-
-### El lienzo, igual a la app (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, PR 249. 2026-12-28, 3:50 p. m.
-- **Ya está:** el lienzo con solo Primera impresión, como está hoy, y sus sugerencias ([cómo](relevo/lienzo-al-dia.md)).
-- **Se espera:** que el usuario escoja las 4 sugerencias que quedan. Las seis del PR 246 ya pasan a "Hoy".
+- En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3), programados: se traen del commit `feda4f04` cuando toque Inicio.
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -72,7 +66,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+
+### Llenar fácil y la factura al final (cuenta de Astrid)
+- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:45 p. m. Todo aprobado (ADR 381).
+- **Siguiente paso:** la parte 1, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

@@ -76,6 +76,8 @@ export function leerBorrador(crudo) {
       id: String(l.id),
       monto: Number.isFinite(l.monto) && l.monto >= 0 ? l.monto : null,
       nombre: typeof l.nombre === 'string' ? l.nombre.slice(0, NOMBRE_LUGAR_MAX) : '',
+      // El valor raro que la persona ya dijo que sí es.
+      ...(Number.isFinite(l.seguro) && { seguro: l.seguro }),
     }));
   const abierto = lugares.some(l => l.id === crudo?.abierto) ? crudo.abierto : null;
   return { lugares, abierto };
@@ -94,6 +96,34 @@ export function faltaEnLugar(lugar) {
 export function faltaEnBorrador(b) {
   const abierto = b.lugares.find(l => l.id === b.abierto);
   return abierto ? faltaEnLugar(abierto) : null;
+}
+
+/** Desde aquí un valor se revisa; y por debajo de mil pesos, también (ADR 382 D4). */
+const _MUY_ALTO = 1_000_000_000;
+
+/**
+ * Un valor que casi siempre es un error al escribir: "50" por 50 mil, o un dedo pegado.
+ * @returns {'poco' | 'mucho' | null}
+ */
+export function dudaEnLugar({ monto, seguro }) {
+  if (!monto || monto === seguro) return null;
+  if (monto < 1_000) return 'poco';
+  return monto >= _MUY_ALTO ? 'mucho' : null;
+}
+
+/** Lo que hay que preguntar del lugar abierto, o null. */
+export function dudaEnBorrador(b) {
+  const abierto = b.lugares.find(l => l.id === b.abierto);
+  return abierto ? dudaEnLugar(abierto) : null;
+}
+
+/** La respuesta: ese valor (`mil`: el mismo, en miles) queda como seguro. */
+export function responderDuda(b, mil = false) {
+  return { ...b, lugares: b.lugares.map(l => {
+    if (l.id !== b.abierto) return l;
+    const monto = mil ? l.monto * 1_000 : l.monto;
+    return { ...l, monto, seguro: monto };
+  }) };
 }
 
 /**
@@ -140,7 +170,18 @@ const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
 export const htmlFalta = (id, texto) =>
   `<p class="pu-falta" id="${id}" role="alert">${icon('alert')}<span>${texto}</span></p>`;
 
+/** La pregunta de un valor raro, con sus dos respuestas. */
+function _htmlDuda(duda, monto) {
+  const boton = (accion, texto) => `<button type="button" data-action="${accion}">${texto}</button>`;
+  return `<div class="pu-duda" id="lugar-duda" role="group" aria-labelledby="lugar-falta" tabindex="-1">
+              ${duda === 'poco'
+    ? boton('lugar-son-mil', `Son ${f(monto * 1_000)}`) + boton('lugar-seguro', `Son ${f(monto)}`)
+    : boton('lugar-corregir', 'Corregir') + boton('lugar-seguro', 'Sí, es ese')}
+            </div>`;
+}
+
 const _FALTA = {
+  mucho: 'Es un valor muy alto. Revísalo.',
   nombre: 'Escribe cómo lo llamas.',
   monto: 'Escribe cuánto tienes. Si no hay nada, escribe 0.',
 };
@@ -167,7 +208,7 @@ export const htmlTejasLugares = () =>
   `<div class="pu-lugares juntas-en-dos">${_DE_SIEMPRE.map(_htmlLugar).join('')}
       ${htmlCuadroOtro({ texto: 'Otro lugar', datos: 'data-action="lugar-otros"' })}</div>`;
 
-/** Los que faltan por usar, debajo de la lista: ahí "Otro lugar" va en el pie (ADR 378 D4). */
+/** Los que faltan por usar, debajo de la lista: ahí "Otro lugar" va en el pie (ADR 383). */
 function _htmlLosQueFaltan(usados) {
   const faltan = _sinUsar(_DE_SIEMPRE, usados);
   return faltan.length ? `<div class="pu-lugares juntas-en-dos">${faltan.map(_htmlLugar).join('')}</div>` : '';
@@ -279,6 +320,7 @@ function _htmlAbierto(l, falta, b, pedido) {
   const { color, texto } = _esOtro(l.id) ? { color: ACERO, texto: '#ffffff' } : BANCOS_CO.find(b => b.id === base.banco);
   const nombre = esc(base.nombre);
   const aviso = (campo) => (falta === campo ? htmlFalta('lugar-falta', _FALTA[campo]) : '');
+  const duda = falta === 'poco' || falta === 'mucho' ? falta : null;
   const invalido = (campo) => (falta === campo ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
   return `
         <div class="pu-abierto">
@@ -294,9 +336,10 @@ function _htmlAbierto(l, falta, b, pedido) {
           </div>` : ''}
           <div class="pu-nombre pu-dato">
             <label for="lugar-monto">${_preguntaLoQueQueda(b, l.id, pedido) ? '¿Cuánto te queda ahí hoy?' : '¿Cuánto tienes ahí?'}</label>
-            ${aviso('monto')}
-            <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
+            ${duda ? htmlFalta('lugar-falta', duda === 'poco' ? `¿Son ${f(l.monto)} o ${f(l.monto * 1_000)}?` : _FALTA.mucho) : aviso('monto')}
+            <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles data-con-cero value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
             <p class="pu-dato__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
+            ${duda ? _htmlDuda(duda, l.monto) : ''}
           </div>
         </div>`;
 }
@@ -307,7 +350,7 @@ export function textoSuma(b) {
   return b.lugares.length < 2 || !conMonto.length ? '' : f(conMonto.reduce((s, l) => s + l.monto, 0));
 }
 
-/** El total, el primer renglón del cuadro (ADR 378 D4). */
+/** El total, el primer renglón del cuadro (ADR 383). */
 const _htmlTotal = (suma) => `<p class="pu-total"${suma ? '' : ' hidden'}><span>En total tienes</span> <b id="lugares-suma" data-largo="${largoDelTotal(suma)}">${suma}</b></p>`;
 
 /** Cuánto ocupa el total, para que quepa junto a su rótulo. */
@@ -316,7 +359,7 @@ export const largoDelTotal = (suma) => (suma.length > 13 ? 'largo' : suma.length
 /**
  * La pantalla completa.
  * @param {ReturnType<typeof leerBorrador>} b
- * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean, pedido?: Pedido|null }} [opciones]
+ * @param {{ volver?: string, falta?: 'nombre' | 'monto' | 'poco' | 'mucho' | null, fallo?: boolean, pedido?: Pedido|null }} [opciones]
  *   `volver`: a dónde lleva la flecha. `fallo`: el celular no pudo guardar.
  */
 export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false, pedido = null } = {}) {

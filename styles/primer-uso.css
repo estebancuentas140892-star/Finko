@@ -141,7 +141,8 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
   .pu--nombre .pu-cuadro > .pu__salidas { margin-top: 7px; }
   .pu--abierto .pu-globo,
-  .pu--lista .pu__tino { display: none; }
+  .pu--lista .pu__tino,
+  .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
   .pu--lista .pu-llegada { padding-bottom: 40px; }
 }
 
@@ -171,10 +172,15 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-dato__texto { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0; border: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(1.625rem, 6.6vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
 .pu-dato__nota { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--fk-text-secondary); }
 .pu .pu-dato input:focus-visible { outline: none; }
+/* Un valor raro se pregunta ahí mismo, con dos respuestas que encajan (ADR 382). */
+.pu-duda { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; outline: none; }
+.pu-duda > button { flex: 1 1 auto; text-align: center; min-height: 52px; padding: 6px 10px; border: 0; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-duda > :first-child { border-radius: var(--pu-curva) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
+.pu-duda > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
 .pu--lista > .pu-cuadro { gap: 8px; }
 /* El total es el primer renglón del cuadro, y "Otro lugar" va fijo con el botón,
-   para que siempre se lea completo (ADR 378 D4). */
+   para que siempre se lea completo (ADR 383). */
 .pu-total:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 0; padding: 8px 18px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-esmeralda); box-shadow: var(--fk-pz-sombra); color: var(--fk-metal-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-semibold); }
 .pu .pu-total > b { margin-left: auto; color: inherit; font-family: var(--fk-font-display); font-size: min(1.75rem, 7.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
 .pu .pu-total > b[data-largo="largo"] { font-size: min(1.5rem, 6.4vw); }
