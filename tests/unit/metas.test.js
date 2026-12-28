@@ -1594,7 +1594,7 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     S.ingresos = [];
     S.ahorro = { fondoEmergencia: { activo: false } };
     S.metas = [
-      metaBase({ id: 'viaje', nombre: 'Viaje', categoria: 'Viajes', montoActual: 2_610_000, montoObjetivo: 4_500_000, fechaLimite: isoEnDias(60) }),
+      metaBase({ id: 'viaje', nombre: 'Computador', categoria: 'Computador', montoActual: 2_610_000, montoObjetivo: 4_500_000, fechaLimite: isoEnDias(60) }),
       metaBase({ id: 'carro', nombre: 'Carro', montoActual: 4_200_000, montoObjetivo: 85_000_000 }),
       metaBase({ id: 'maestria', nombre: 'Maestría', montoActual: 36_500_000, montoObjetivo: 36_500_000, completada: true }),
     ];
@@ -1681,6 +1681,60 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     renderListaMetas();
     expect(document.getElementById('lista-metas').textContent).not.toMatch(/\$\d/);
     expect(document.querySelector('.meta-sig__aportar').textContent).toBe('Aportar');
+  });
+});
+
+describe('la meta de un viaje: la ruta con el avión (ADR 369)', () => {
+  const viaje = (extra = {}) => metaBase({ id: 'v', nombre: 'Viaje <b>', categoria: 'Viajes', montoActual: 1_200_000, montoObjetivo: 3_000_000, fechaLimite: isoEnDias(170), ...extra });
+  const matchMediaReal = window.matchMedia;
+  const pintar = (metas) => { S.metas = metas; renderListaMetas(); return document.getElementById('lista-metas'); };
+  beforeEach(() => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+    document.body.innerHTML = '<div id="lista-metas"></div>';
+    S.config = {}; S.ingresos = []; S.compromisos = []; S.ahorro = { fondoEmergencia: { activo: false } };
+  });
+  afterEach(() => { window.matchMedia = matchMediaReal; });
+
+  it('empieza en 0 y el avión está donde va el ahorro', () => {
+    expect(pintar([viaje({ id: 'v0', montoActual: 0 })]).querySelector('.ruta-viaje').style.getPropertyValue('--p')).toBe('0');
+    const t = pintar([viaje({ id: 'v1' })]).querySelector('.meta-sig--viaje');
+    expect(t.querySelector('.ruta-viaje').style.getPropertyValue('--p')).toBe('40');
+    expect(t.querySelector('.viaje__pct').textContent).toBe('40%');
+    expect(t.querySelector('.viaje__nombre').textContent).toBe('Viaje <b>');
+    expect(t.textContent).toMatch(/Llevas\$1\.200\.000\s*Necesitas\$3\.000\.000/);
+    expect(t.querySelector('.meta-sig__aportar').dataset.action).toBe('abonar-meta');
+    expect(t.querySelector('.ruta-viaje--vuela')).toBeNull();
+  });
+
+  it('al aportar vuela desde donde estaba, y otra pintada sigue ese vuelo', () => {
+    pintar([viaje({ id: 'v2' })]);
+    for (let i = 0; i < 2; i++) {
+      const ruta = pintar([viaje({ id: 'v2', montoActual: 1_500_000 })]).querySelector('.ruta-viaje--vuela');
+      expect(ruta.style.getPropertyValue('--desde')).toBe('40');
+      expect(ruta.style.getPropertyValue('--p')).toBe('50');
+    }
+  });
+
+  it('completa dice "¡Llegaste!" y ofrece "Ya la usé"; usada, baja a su fila', () => {
+    const llego = { id: 'v3', montoActual: 3_000_000, completada: true };
+    const t = pintar([viaje(llego)]).querySelector('.meta-sig--viaje');
+    expect(t.querySelector('.viaje__pct').textContent).toBe('¡Llegaste!');
+    expect(t.querySelector('.ruta-viaje--llego')).not.toBeNull();
+    expect(t.querySelector('.meta-sig__aportar').dataset.action).toBe('usar-meta');
+    const lista = pintar([viaje({ ...llego, usadaEl: '2026-12-01' })]);
+    expect(lista.querySelector('.meta-sig--viaje')).toBeNull();
+    expect(lista.querySelector('.meta-linea[data-id="v3"] .ruta-viaje')).toBeNull();
+  });
+
+  it('un viaje sin fecha lleva la ruta en su fila; otra meta, no', () => {
+    const lista = pintar([viaje({ id: 'v4', fechaLimite: null }), metaBase({ id: 'x', categoria: 'Educación' })]);
+    expect(lista.querySelector('.meta-linea[data-id="v4"] .ruta-viaje--fila')).not.toBeNull();
+    expect(lista.querySelector('.meta-linea[data-id="x"] .ruta-viaje')).toBeNull();
+  });
+
+  it('con el ojo cerrado no dice ninguna cifra', () => {
+    S.config = { ocultarSaldo: true };
+    expect(pintar([viaje({ id: 'v5' })]).textContent).not.toMatch(/\$\d/);
   });
 });
 

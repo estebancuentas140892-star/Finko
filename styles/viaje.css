@@ -1,0 +1,65 @@
+/* ════════════════════════════════════════════════════════════
+   La meta de un viaje: la ruta con el avión (ADR 369). Solo teléfono.
+   `--p` es el avance (0 a 100); `--desde`, dónde estaba el avión.
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  .ruta-viaje { --lado: 50px; display: block; position: relative; height: var(--lado); margin: 0 22px; color: var(--fk-hero-texto); }
+  .ruta-viaje__falta { position: absolute; inset: calc(50% - 1.5px) 0 auto; border-top: 3px dotted var(--fk-viaje-falta); }
+  .ruta-viaje__hecho { position: absolute; top: calc(50% - 2px); left: 0; width: calc(var(--p) * 1%); height: 4px; border-radius: 4px; background: var(--fk-brand-girasol); }
+  .ruta-viaje__punto { position: absolute; top: calc(50% - 7px); box-sizing: border-box; width: 14px; height: 14px; border: 3px solid currentColor; border-radius: 50%; }
+  .ruta-viaje__punto--sale { left: -20px; border-color: var(--fk-brand-girasol); background: var(--fk-brand-girasol); }
+  .ruta-viaje__punto--llega { right: -20px; }
+  .ruta-viaje--llego .ruta-viaje__punto--llega { border-color: var(--fk-brand-girasol); background: var(--fk-brand-girasol); }
+  .ruta-viaje__avion {
+    position: absolute;
+    top: 0;
+    left: calc(var(--p) * 1%);
+    width: var(--lado);
+    height: var(--lado);
+    margin-left: calc(var(--lado) / -2);
+    fill: currentColor;
+    transform: rotate(90deg);
+    filter: drop-shadow(3px 0 2px var(--fk-viaje-sombra));
+  }
+
+  /* La tarjeta */
+  #lista-metas .meta-sig--viaje { gap: 0; padding: 0; border: 0; overflow: hidden; }
+  .viaje__cielo { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 16px; color: var(--fk-hero-texto); background: linear-gradient(180deg, var(--fk-viaje-1), var(--fk-viaje-2)); }
+  .viaje__pie { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
+  .meta-sig--viaje p { margin: 0; }
+  .viaje__cielo p { color: inherit; }
+  .viaje__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .viaje__nombre { min-width: 0; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-bold); line-height: 1.25; overflow-wrap: anywhere; }
+  .viaje__pct { flex: none; font-size: 1rem; font-weight: var(--fk-font-bold); }
+  .viaje__datos { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 14px; }
+  .viaje__datos > p + p { margin-left: auto; text-align: right; }
+  .viaje__datos b { font-size: 1.0625rem; font-weight: var(--fk-font-bold); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .viaje__datos .viaje__falta { font-family: var(--fk-font-display); font-size: 1.375rem; font-weight: var(--fk-font-extrabold); }
+  .viaje__k { display: block; font-size: 0.8125rem; line-height: 1.35; }
+  .viaje__pie .viaje__k { color: var(--fk-text-secondary); }
+  .viaje__plan { font-size: 0.875rem; line-height: 1.4; text-align: center; color: var(--fk-text-secondary); }
+
+  /* La misma ruta, en la fila de otro viaje y al aportar */
+  .ruta-viaje--fila { --lado: 30px; flex: 1 0 calc(100% - 28px); margin: 4px 14px 0; color: var(--fk-dom-metas-text); }
+  .ruta-viaje--fila > * { --fk-viaje-falta: currentColor; }
+  .ruta-viaje--fila .ruta-viaje__hecho { background: currentColor; }
+  .ruta-viaje--fila .ruta-viaje__punto { display: none; }
+  .viaje__aporte { display: block; }
+  .viaje__aporte .ruta-viaje { --lado: 38px; }
+  .papel-tira--extra .papel-tira__teja { display: none; }
+  /* La cifra manda: si es larga, la ruta se encoge y, sin espacio, no sale. */
+  .papel-tira--extra { container-type: inline-size; }
+  .form-papel[data-papel-viva] .papel-tira--extra .papel-tira__txt { flex: none; container-type: normal; }
+  .form-papel[data-papel-viva] .papel-tira--extra .papel-tira__t--cifra { font-size: clamp(0.875rem, calc((100cqi - 100px) / (var(--tv-largo, 8) * 0.64)), 1.1875rem); }
+  .papel-tira--extra .viaje__aporte { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+  @container (max-width: 90px) { .papel-tira--extra .ruta-viaje { display: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viaje__aporte .ruta-viaje__avion { transition: left 450ms ease-out; }
+    .viaje__aporte .ruta-viaje__hecho { transition: width 450ms ease-out; }
+    .ruta-viaje--vuela .ruta-viaje__avion { animation: viaje-vuela 1000ms ease-in-out var(--espera) backwards; }
+    .ruta-viaje--vuela .ruta-viaje__hecho { animation: viaje-traza 1000ms ease-in-out var(--espera) backwards; }
+  }
+}
+@keyframes viaje-vuela { from { left: calc(var(--desde) * 1%); } }
+@keyframes viaje-traza { from { width: calc(var(--desde) * 1%); } }

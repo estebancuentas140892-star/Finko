@@ -309,6 +309,8 @@ function _pintarVivaAporteMeta(form, meta) {
   poner('#aporte-meta-fig', viva.figura);
   poner('#aporte-meta-papel-monto', viva.cifra, monto > 0 ? `Aportas ${f(monto)}. Cambiar` : 'Aportas: sin responder');
   poner('#aporte-meta-consec', viva.consec);
+  // ADR 369: en un viaje, el avión va a donde llega con este aporte.
+  form.querySelectorAll('.ruta-viaje').forEach(r => r.style.setProperty('--p', String(viva.llega)));
   form.toggleAttribute('data-viva-logro', viva.logra);
   const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
   const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
