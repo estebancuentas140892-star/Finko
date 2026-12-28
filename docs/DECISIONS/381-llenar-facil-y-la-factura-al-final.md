@@ -21,7 +21,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D8. Se usa con una sola mano.** Arriba solo se lee: la pregunta y la respuesta en grande. Abajo se toca todo: respuestas, teclado, cerrar, volver, el tipo y aprobar. Las respuestas van junto al teclado.
 - **D9. Cerrar a medias no pierde nada:** lo dice y deja seguir llenando.
 - **D10. Hablar y Leer documento son lo que más se nota,** los dos por igual, porque ahorran trabajo. Tres formas en la muestra: **1**, grandes sobre los números; **2** (recomendada), ocupan la pantalla al empezar, y Mensaje y Escribir van debajo; **3**, bajo los números. Al escribir el valor dejan su lugar a la fecha y la foto.
-- **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-y-apaga-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
+- **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
 ## Alternativas rechazadas
