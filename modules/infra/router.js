@@ -90,9 +90,26 @@ function showSection(hash) {
  * tick (ir-a-crear-cuenta) le sacaría el foco al modal, porque el `inert` del
  * fondo llega un cuadro después de abrirlo (PERF.11, modales.js).
  */
-function enfocarSeccion(targetId) {
+function enfocarSeccion(targetId, focoPrevio) {
   if (document.querySelector('.modal-overlay[data-open]')) return;
-  document.getElementById(targetId)?.focus({ preventScroll: true });
+  // Mientras llegaba el cuadro, alguien puso el foco en otro lado: se respeta.
+  const foco = document.activeElement;
+  if (foco && foco !== document.body && foco !== focoPrevio) return;
+  const seccion = document.getElementById(targetId);
+  if (seccion?.classList.contains('active')) seccion.focus({ preventScroll: true });
+}
+
+/**
+ * Corre `fn` una vez, justo antes de pintar el próximo cuadro. Para lo que mide
+ * la pantalla o mueve el foco al navegar: las dos cosas obligan a estilizar y
+ * maquetar en el acto, y hechas en el toque se repiten con cada panel que se
+ * pinta después. Acá ya está todo puesto y se hace una sola vez.
+ *
+ * @param {() => void} fn
+ */
+export function antesDePintar(fn) {
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fn);
+  else fn();
 }
 
 export function initRouter(onNavigate) {
@@ -107,9 +124,13 @@ export function initRouter(onNavigate) {
     // a estilizar y maquetar en el acto la sección recién mostrada (~120 ms
     // con Gastos en un teléfono de gama media), y si onNavigate toca clases
     // después, el cuadro vuelve a estilizar ~900 elementos. Al final, una sola
-    // pasada. En la carga inicial no se mueve, para no robar el foco antes
-    // del skip link.
-    if (!inicial) enfocarSeccion(targetId);
+    // pasada; y desde PERF.21, justo antes de pintar, porque los paneles que se
+    // pintan después de este listener obligaban a otra. En la carga inicial no
+    // se mueve, para no robar el foco antes del skip link.
+    if (!inicial) {
+      const focoPrevio = document.activeElement;
+      antesDePintar(() => enfocarSeccion(targetId, focoPrevio));
+    }
     inicial = false;
   };
 

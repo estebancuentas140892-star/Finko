@@ -20,7 +20,7 @@ import { save } from '../core/storage.js';
 import { esc, f, hoy, fechaDiaMes } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { registrarRender, programarRender, nombreParaSaludar, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { registrarRender, programarRender, programarRenderDeInicio, nombreParaSaludar, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nombreCortoCuenta } from '../infra/cuenta-helper.js';
 import { guardar, editar } from '../infra/crud.js';
@@ -382,7 +382,7 @@ function _render() {
 /** Se llama una vez desde bootstrap.js. */
 export function initRegreso() {
   registrarRender(_render);
-  EventBus.on('state:change', () => programarRender(_render));
+  EventBus.on('state:change', () => programarRenderDeInicio(_render));
   window.matchMedia?.(MQ_TELEFONO).addEventListener?.('change', () => programarRender(_render));
   registrarAccion('regreso-abrir', _abrir);
   registrarAccion('regreso-ahora-no', () => {

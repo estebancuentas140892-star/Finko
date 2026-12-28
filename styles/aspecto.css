@@ -475,7 +475,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .sidebar .nav-item__label { flex: none; font-weight: var(--fk-font-bold); line-height: 1.2; }
   /* Cada enlace trae dos dibujos: el de siempre y el de la barra. Si el
      degradado no carga, queda el color liso. */
-  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 34px; margin-block: -1px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata)) drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata-2)) drop-shadow(0 4px 3px var(--fk-barra-caida)); transition: translate var(--fk-transition-fast); }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 34px; margin-block: -1px; fill: url("#barra-plata-viva") var(--fk-barra-tinta); stroke: none; filter: drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata)) drop-shadow(0 1.5px 0 var(--fk-barra-canto-plata-2)) drop-shadow(0 4px 3px var(--fk-barra-caida)); transition: translate var(--fk-transition-fast); will-change: translate; }
   body:not(.kid) .sidebar .nav-item__icon > use { display: none; }
   body:not(.kid) .sidebar .nav-item__icon > .nav-item__trazo { display: inline; }
   /* Donde está la persona. */

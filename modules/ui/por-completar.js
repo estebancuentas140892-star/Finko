@@ -24,7 +24,7 @@ import { f, esc, hoy, fechaLegible } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { topeHormiga, aprendidosDe } from '../infra/hormiga.js';
 import { pendientesPorCompletar } from '../infra/pendientes.js';
-import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { registrarRender, programarRender, programarRenderDeInicio, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { montosOcultos } from '../infra/privacidad.js';
 
 /** Los montos obedecen al ojo de la pantalla (ADR 106 D3), como en Atención hoy. */
@@ -149,5 +149,5 @@ function _render() {
 export function initPorCompletar() {
   registrarRender(_render);
   window.matchMedia?.('(min-width: 1024px)').addEventListener?.('change', () => programarRender(_render));
-  EventBus.on('state:change', () => programarRender(_render));
+  EventBus.on('state:change', () => programarRenderDeInicio(_render));
 }

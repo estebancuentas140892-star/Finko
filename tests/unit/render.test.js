@@ -22,7 +22,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import {
   updSaldo, updSaludo, renderAll,
-  programarRender, vaciarRendersProgramados,
+  programarRender, programarRenderDeInicio, vaciarRendersProgramados,
   SALDO_MASCARA, SALDO_MASCARA_CUENTA, fichasCuentas, tipoDeCuenta,
 } from '../../modules/infra/render.js';
 import { initAcciones, dispatch } from '../../modules/ui/actions.js';
@@ -752,6 +752,56 @@ describe('programarRender() - coalescer de renders reactivos (PERF.6)', () => {
     const fn = vi.fn();
     programarRender(fn);
     vaciarRendersProgramados();
+    vaciarRendersProgramados();
+    expect(fn).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ── LOS PANELES DE INICIO (PERF.21) ─────────────────────────────
+
+describe('programarRenderDeInicio()', () => {
+  const _idle = globalThis.requestIdleCallback;
+  let reposar;
+
+  beforeEach(() => {
+    reposar = null;
+    globalThis.requestIdleCallback = (fn) => { reposar = fn; };
+  });
+  afterEach(() => {
+    globalThis.requestIdleCallback = _idle;
+    location.hash = '#gast';
+  });
+
+  it('en Inicio se pinta al final del tick, como siempre', () => {
+    location.hash = '#dash';
+    const fn = vi.fn();
+    programarRenderDeInicio(fn);
+    vaciarRendersProgramados();
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(reposar).toBeNull();
+  });
+
+  it('en otra sección espera a que el teléfono quede libre, y una sola vez', () => {
+    location.hash = '#gast';
+    const fn = vi.fn();
+    programarRenderDeInicio(fn);
+    programarRenderDeInicio(fn);
+    vaciarRendersProgramados();
+    expect(fn).not.toHaveBeenCalled();
+    reposar();
+    vaciarRendersProgramados();
+    expect(fn).toHaveBeenCalledTimes(1);
+  });
+
+  it('si la persona vuelve a Inicio antes, se pinta al llegar', () => {
+    location.hash = '#gast';
+    const fn = vi.fn();
+    programarRenderDeInicio(fn);
+    location.hash = '#dash';
+    window.dispatchEvent(new Event('hashchange'));
+    vaciarRendersProgramados();
+    expect(fn).toHaveBeenCalledTimes(1);
+    reposar();
     vaciarRendersProgramados();
     expect(fn).toHaveBeenCalledTimes(1);
   });

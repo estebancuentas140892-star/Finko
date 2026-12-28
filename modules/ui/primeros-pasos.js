@@ -25,7 +25,7 @@ import { icon, iconoCategoria } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { elegirNivel, nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { registrarRender, programarRender, programarRenderDeInicio, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { diasEntre } from '../infra/cotizaciones.js';
 import { esc, f, fechaLegible, hoy, htmlEnLineas } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
@@ -177,7 +177,7 @@ function _render() {
 /** Se llama una vez desde bootstrap.js. */
 export function initPrimerosPasos() {
   registrarRender(_render);
-  EventBus.on('state:change', () => programarRender(_render));
+  EventBus.on('state:change', () => programarRenderDeInicio(_render));
   window.matchMedia?.(MQ_TELEFONO).addEventListener?.('change', () => programarRender(_render));
   registrarAccion('mas-detalle', _responderMasDetalle);
 }

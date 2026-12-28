@@ -268,8 +268,9 @@ const INTERACCIONES = [
   ['tab Inicio',       '.sidebar__nav [data-section="dash"]',    'document.getElementById("sec-dash").classList.contains("active")'],
   ['tab Gastos (otra)', '.sidebar__nav [data-section="gast"]',   'document.getElementById("sec-gast").classList.contains("active")'],
   // La hoja de anotar es una sola desde el ADR 275, y Más es una sección desde el 273.
-  ['abrir Registrar',  '.sidebar__nav .nav-item--registrar',     'document.getElementById("modal-anotar").hasAttribute("data-open")'],
-  ['cerrar Registrar', '#modal-anotar [data-action="modal-close"]', '!document.getElementById("modal-anotar").hasAttribute("data-open")'],
+  // Desde el ADR 324 el + de Gastos abre la factura (#modal-mano) y no la hoja de anotar.
+  ['abrir Registrar',  '.sidebar__nav .nav-item--registrar',     'document.querySelector("#modal-mano[data-open], #modal-anotar[data-open]")'],
+  ['cerrar Registrar', ':is(#modal-mano, #modal-anotar)[data-open] [data-action="modal-close"]', '!document.querySelector("#modal-mano[data-open], #modal-anotar[data-open]")'],
   ['abrir Más',        '.sidebar__nav [data-section="mas"]',     'document.getElementById("sec-mas").classList.contains("active")'],
   ['Más a Análisis',   '#sec-mas a[href="#analisis"]',           'document.getElementById("sec-analisis").classList.contains("active")'],
   ['tab Inicio (otra)', '.sidebar__nav [data-section="dash"]',   'document.getElementById("sec-dash").classList.contains("active")'],

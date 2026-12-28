@@ -150,7 +150,8 @@ describe('Accesibilidad - index.html (axe-core WCAG 2.1 AA)', () => {
     }
 
     expect(results.violations).toHaveLength(0);
-  });
+    // axe recorre los ~6.000 nodos del sprite: tarda más que el tope de siempre.
+  }, 40_000);
 
   it('tiene skip link apuntando a #main-content (WCAG 2.4.1)', () => {
     // El skip link debe ser el primer enlace del body para que sea util.

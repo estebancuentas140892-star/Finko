@@ -15,9 +15,10 @@
 
 import { build } from 'esbuild';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { textoHuellas } from './huellas.js';
+import { repartirSelectores } from './repartir-selectores.js';
 
 /**
  * Lo que se publica tal cual. `modules/` y `styles/` van aunque la app ya no los
@@ -55,6 +56,19 @@ const rutaPropia = (raiz) => ({
   },
 });
 
+/**
+ * Las reglas que terminan en `:is(...)` se reparten antes de poner la huella al
+ * nombre: así un arreglo de `repartir-selectores.js` también cambia de archivo.
+ */
+const selectoresRapidos = {
+  name: 'selectores-rapidos',
+  setup({ onLoad }) {
+    onLoad({ filter: /\.css$/ }, ({ path }) => ({
+      contents: repartirSelectores(readFileSync(path, 'utf-8')), loader: 'css', resolveDir: dirname(path),
+    }));
+  },
+};
+
 /** Junta una entrada y todo lo que importa en `app/`; devuelve su ruta en el sitio. */
 async function juntar(raiz, dist, entrada) {
   const { metafile } = await build({
@@ -74,7 +88,7 @@ async function juntar(raiz, dist, entrada) {
     sourcemap: true,
     sourcesContent: false,
     external: ['*.woff2'],
-    plugins: [rutaPropia(raiz)],
+    plugins: [rutaPropia(raiz), selectoresRapidos],
     metafile: true,
     logLevel: 'error',
   });
