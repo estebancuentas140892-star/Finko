@@ -68,13 +68,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366: el papel se queda, llenar sobre él lo cambia el 381. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (llenar sobre el papel lo cambia el 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final (cuenta de Astrid)
-- **Rama:** `claude/project-thread-8t1vrg`, PR 250, ADR 381. 2026-12-28, 4:35 p. m.
-- **Aprobado por Astrid:** se responden tres preguntas y la factura sale al aprobar, con sello. **Reemplaza llenar sobre el papel** (347 D2 y 366, de la cuenta de Linay): eso ya no se mejora.
-- **Se espera:** que escoja el aspecto de los cuadros: 1, 2 o 3 (ADR 381, D15). El + va por pasos: qué, cómo y formulario.
-- **Siguiente paso:** la parte 1 del [plan](relevo/factura-al-final/README.md), en el turno de Registrar y con el PR 243 en `main`.
+- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:40 p. m. **Aprobado:** tres preguntas, y la factura al final.
+- **Se espera:** el aspecto de los cuadros: 1, 2 o 3 (ADR 381, D15).
+- **Siguiente paso:** la parte 1, en el turno de Registrar y con el PR 243 en `main`.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
@@ -116,7 +115,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-28, todo diseño se muestra con la app de hoy y tres opciones, en imágenes que se lean sin zoom** ([METODO](METODO.md), sección 5). **Y todo se usa con una sola mano** ([DISENO](DISENO.md), sección 6).
 - **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte, con hoy y el cambio. Quien implementa un diseño lo actualiza ahí ([cómo](relevo/lienzo-al-dia.md)). Se prueba como quien menos sabe usar un celular.
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
