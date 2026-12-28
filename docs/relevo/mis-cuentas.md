@@ -5,6 +5,8 @@
 > **Al pegarlo se aceptan dos propuestas:** el + de esta sección pregunta lo suyo (cuenta, ingreso o transferencia), que el [ADR 298](../DECISIONS/298-el-mas-solo-registra.md) dejó para cuando hubiera diseño; y Avanzado ve cuánto se le va en cuota de manejo y 4x1000.
 > **Al programar:** "Agregar cuenta" e "Ingreso fijo" salen de la sección cuando el + pida el cupo de una tarjeta y un ingreso que todavía no llega ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3, MANO.2).
 
+> **2026-12-27, ya en la app y aprobado** ([ADR 372](../DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)): cada cuenta y tarjeta con los colores de su banco, y "Transferir o retirar" debajo. Rehacer las dos imágenes antes de pegarlo.
+
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
@@ -22,8 +24,8 @@ REGLAS (súmalas a "Contexto")
 - Aquí se mueve, se corrige y se ve el historial. Crear algo nuevo es del +.
 
 NO SE PUEDE PERDER
-- Cuánto hay en total, y cuánto en bancos y cuánto en efectivo.
-- Cada cuenta con su logo, su tipo y su saldo, y si está exenta del 4x1000.
+- Cuánto hay en total.
+- Las tarjetas como están en la app, que ya aprobé: cada cuenta y cada tarjeta de crédito con los colores de su banco, montadas y una abierta a la vez con sus datos. No las cambies. "Transferir o retirar" va debajo.
 - "Transferir o retirar": a otra cuenta tuya, lo saqué en efectivo, le pagué algo a alguien o le presté dinero. Al retirar se puede anotar lo que cobró el cajero, y el dinero llega a Efectivo.
 - Tu ingreso: cuál es, qué día llega, el último que llegó, y los meses anteriores en Movimientos.
 - "Distribuir mi ingreso": repartir lo que llegó entre pagos, ahorro y lo que queda, en tres pasos cortos. Hoy parece un formulario: hazlo sencillo.

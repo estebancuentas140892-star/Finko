@@ -6,6 +6,8 @@
 > **Lo que se sumó:** pagar es de Deudas y de Inicio, no del + ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)); comprar después de haber pagado (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2) y no decir cuál tarjeta (BUG-057).
 > **Lo que se movió:** el límite sugerido y el interés "Al año" pasaron a las correcciones, porque esas pantallas se dibujan otra vez ahí.
 
+> **2026-12-27, ya en la app y aprobado** ([ADR 372](../DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)): en Mis cuentas la tarjeta lleva los colores de su banco, y guarda el corte y la cuota de manejo.
+
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
@@ -31,7 +33,7 @@ Pide:
 - Banco o nombre.
 - Cupo.
 - Cuánto debes hoy. Puede ser $0: una tarjeta nueva no debe nada. Ya está en la app, con "No debo nada", igual que "Agregar tarjeta de crédito" en "¿De dónde salió?" (ADR 340): partir de ahí. Lo que ya debía queda en una sola línea: "Lo que ya debías".
-- Día de corte y día de pago, con una línea: "Están en tu extracto".
+- Día de corte y día de pago, con una línea: "Están en tu extracto". El corte y la cuota de manejo ya se pueden poner en la app: partir de ahí.
 - Si debe algo, el pago mínimo del último extracto.
 En "Agregar más datos": interés al mes, cuota de manejo y "Me cobra interés desde el día de la compra" (apagado; algunas tarjetas lo hacen aunque sea a una cuota).
 Solo son obligatorios el nombre y el cupo. Lo que falte lo completa el extracto o se pide cuando haga falta.
@@ -61,7 +63,7 @@ Tres opciones: "Pago mínimo", "Total del extracto" y "Otro valor", hasta todo l
 - En Deudas, solo si debe algo: una fila por tarjeta, con cuánto debe y qué paga este mes. Sus compras van adentro.
 - Si solo tiene compras a una cuota y no paga intereses, no lleva número en el plan. Su fila dice "Págala completa el 10 de enero y no pagas intereses".
 - Si queda en $0, sale de Deudas y sigue en "¿Con qué pagaste?" y con las cuentas, con todo su historial.
-- Con las cuentas va en un grupo aparte, "Tarjetas de crédito": cupo que queda y cuánto debe. Mis cuentas no tiene diseño todavía: muéstrame solo esa fila.
+- Con las cuentas va en un grupo aparte, "Tarjetas de crédito": con los colores y el logo de su banco, montadas y una abierta a la vez: debes, qué pagas y qué día, cupo que te queda, fecha de corte y cuota de manejo. Así está en la app y ya lo aprobé: cópialo, no lo cambies.
 
 7. CASOS DE LA VIDA REAL
 - Avance: "Saqué 200 mil con la tarjeta". No es un gasto: Efectivo sube de $95.000 a $295.000 y lo que debe, de $710.000 a $910.000. Dice antes de guardar que cobra interés desde hoy, y deja anotar la comisión. El gasto se cuenta cuando use ese efectivo.

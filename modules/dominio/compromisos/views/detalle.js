@@ -424,6 +424,15 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
     filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: valorCuotas, sub: progreso.estimadas ? 'Con tu cuota y tu tasa' : '', chev: true }),
       { etiqueta: `Cuotas que faltan: ${valorCuotas}. Cambiar` }));
   } else if (!persona && !tarjeta) agrega.push('Cuotas que faltan');
+  // ADR 372: el corte y la cuota de manejo de la tarjeta.
+  if (tarjeta) {
+    const dato = (rotulo, valor, dicho = valor) => {
+      if (!valor) { agrega.push(rotulo); return; }
+      filas.push(_renglonDeuda(id, rotulo, htmlFilaPapel({ icono: 'i-agenda', rotulo, valor, chev: true }), { etiqueta: `${rotulo}: ${dicho}. Cambiar` }));
+    };
+    dato('Fecha de corte', c.diaCorte ? `El ${c.diaCorte} de cada mes` : '');
+    dato('Cuota de manejo', c.cuotaManejo == null ? '' : c.cuotaManejo > 0 ? `${m(c.cuotaManejo)} al mes` : 'No te cobran', oculto && c.cuotaManejo > 0 ? 'monto oculto' : undefined);
+  }
   const nota = String(c.nota ?? '').trim();
   if (nota) {
     filas.push(_renglonDeuda(id, 'Nota', htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota, chev: true }),

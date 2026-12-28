@@ -13,7 +13,7 @@ import { f, hoy, esc as _esc } from '../../../infra/utils.js';
 import { icon, emptyArt } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { bancoAvatar, bancoClase } from '../../../infra/bancos.js';
-import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
+import { coloresDeTarjeta, resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
@@ -29,12 +29,14 @@ import {
   calcularCostoGMF,
   detectarNudgeGMF,
   tarjetasCredito,
+  pagoDeTarjeta,
   textoLlave,
   cuentasConGastoGMF,
-  repartoBancosEfectivo,
   nombreCortoCuenta,
   cuentasArchivadas,
 } from '../logic/cuentas.js';
+import { ve } from '../../../infra/nivel.js';
+import { tasaDelMes, tasaSabida } from '../../../infra/interes-deuda.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { guardadoEnCuenta, espacioEnPalabras } from '../../../infra/guardado-en.js';
 
@@ -104,23 +106,6 @@ export function renderHeroTesoreria() {
     ? `<p class="hero-tesoreria__resumen">${_esc(resumen)}</p>`
     : '';
 
-  // MCD.1a (ADR 210 D1): en el teléfono la composición cede su lugar a dos
-  // pastillas, cuánto es de bancos y billeteras y cuánto efectivo (sin uno de
-  // los dos, una sola); desde 1024px sigue la barra (CSS).
-  const reparto = sinCuentas ? null : repartoBancosEfectivo(S.cuentas);
-  const parte = (svg, rotulo, total) => `
-        <p class="hero-tesoreria__parte">
-          <span class="hero-tesoreria__parte-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${svg}"/></svg></span>
-          <span class="hero-tesoreria__parte-txt"><span class="hero-tesoreria__parte-k">${rotulo}</span><span class="hero-tesoreria__parte-v">${oculto ? SALDO_MASCARA_CUENTA : f(total)}</span></span>
-        </p>`;
-  const partes = reparto ? [
-    reparto.bancos.cuentas.length > 0 && parte('i-cuentas', 'Bancos y billeteras', reparto.bancos.total),
-    reparto.efectivo.cuentas.length > 0 && parte('c-billete', 'Efectivo', reparto.efectivo.total),
-  ].filter(Boolean) : [];
-  const cuantasHtml = partes.length === 0 ? '' : `
-      <div class="hero-tesoreria__partes">${partes.join('')}
-      </div>`;
-
   el.innerHTML = `
     <div class="hero-tesoreria portada">
       <svg class="decor decor--bottom-right" aria-hidden="true"><use href="#d-onda"/></svg>
@@ -128,7 +113,6 @@ export function renderHeroTesoreria() {
       <div class="cifra-y-ojo"><p class="hero-tesoreria__valor" data-cabe="tarjeta">${totalTxt}</p>${ojoHtml}</div>
       ${compoHtml}
       ${resumenHtml}
-      ${cuantasHtml}
     </div>`;
 
   // Ancho y opacidad por peso van como propiedad JS tras el innerHTML
@@ -158,6 +142,94 @@ let _cuentaNueva = null;
  */
 export function marcarCuentaNueva(id) {
   _cuentaNueva = id ?? null;
+  _abierta = id ?? null;
+}
+
+// ── LAS TARJETAS DE BANCO, EN EL TELÉFONO (ADR 372) ───────────────
+
+/** La cuenta o tarjeta que está abierta; las demás, solo su franja. null: la primera. */
+let _abierta = null;
+
+/**
+ * Abre una y cierra las demás, sin volver a pintar: el foco no se pierde. La
+ * abierta, al tocarla, lleva a su ficha; una cerrada se abre.
+ * @param {string} [id]
+ */
+export function abrirTarjetaDeBanco(id = _abierta) {
+  const todas = [...document.querySelectorAll('#lista-tesoreria .cuenta-card, #tesoreria-tarjetas .cuenta-card')];
+  _abierta = id;
+  const abierta = todas.find(t => t.dataset.id === id) ?? todas[0];
+  for (const t of todas) {
+    const si = t === abierta;
+    const boton = t.querySelector('.list-item__detalle');
+    t.classList.toggle('cuenta-card--abierta', si);
+    boton.dataset.action = si ? boton.dataset.ficha : 'cuenta-abrir';
+    boton.setAttribute('aria-expanded', String(si));
+  }
+}
+
+/**
+ * Lo que la tarjeta dice abierta: su cifra y sus datos. Un dato que falta se
+ * pide ahí mismo (`pide`), con el botón que abre su pregunta.
+ * @param {{ simbolo?: string, k: string, cifra: string, pct?: number|null, datos: Array<{ k: string, v: string, pide?: string }> }} d
+ */
+function _htmlPorDentro({ simbolo, k, cifra, pct = null, datos }) {
+  const marca = simbolo ? `
+      <svg class="cuenta-card__marca" aria-hidden="true"><use href="#${simbolo}"/></svg>` : '';
+  const filas = datos.map(d => `
+          <div class="cuenta-card__dato"><dt>${d.k}</dt><dd>${d.pide ? `<button type="button" class="cuenta-card__pide" ${d.pide}>${d.v}</button>` : d.v}</dd></div>`).join('');
+  return `${marca}
+      <div class="cuenta-card__cuerpo">
+        <p class="cuenta-card__k">${k}</p>
+        <p class="cuenta-card__cifra" data-cabe="tarjeta">${cifra}</p>${pct === null ? '' : `
+        <span class="cuenta-card__barra" aria-hidden="true"><span class="cuenta-card__barra-uso" data-pct="${pct}"></span></span>`}${filas ? `
+        <dl class="cuenta-card__datos">${filas}
+        </dl>` : ''}
+      </div>`;
+}
+
+/** El 4x1000 y la cuota de manejo de una cuenta. El efectivo no tiene ninguno. */
+function _datosDeCuenta(cuenta, m) {
+  const regimen = regimenGMF(cuenta).tipo;
+  if (regimen === 'no-aplica') return [];
+  const pide = (paso, que) => `data-action="editar-cuenta" data-id="${_esc(cuenta.id)}" data-paso="${paso}" aria-label="${_esc(`${que} de ${nombreCortoCuenta(cuenta)}`)}"`;
+  const gmf = { exenta: 'Exenta', sujeta: 'Lo paga' }[regimen];
+  const cuota = cuenta.cuotaManejo ? `${m(cuenta.cuotaManejo.monto)} al mes`
+    : cuenta.sinCuotaManejo || esBajoMonto(cuenta) ? 'No cobra' : '';
+  return [
+    { k: '4x1000', v: gmf ?? '¿Es exenta?', pide: gmf ? '' : pide('gmf', 'Di si es exenta del 4x1000 la cuenta') },
+    { k: 'Cuota de manejo', v: cuota || 'Agrégala', pide: cuota ? '' : pide('Cuota de manejo', 'Agrega la cuota de manejo') },
+  ];
+}
+
+/** El tipo de cuenta entero, para la tarjeta abierta. */
+const _LARGO = { Ahorros: 'Cuenta de ahorros', Corriente: 'Cuenta corriente' };
+
+const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** Lo que se paga, el cupo, el corte y la cuota de manejo; en Avanzado, también el interés. */
+function _datosDeTarjeta(t, m) {
+  const cupo = Number(t.cupoTotal) || 0;
+  const debe = Number(t.saldoTotal) || 0;
+  const pide = (paso, que) => `data-action="editar-compromiso" data-id="${_esc(t.id)}" data-paso="${paso}" aria-label="${_esc(`${que} de ${t.descripcion ?? ''}`)}"`;
+  const pago = pagoDeTarjeta(t, S.gastos ?? [], hoy());
+  const dia = pago ? `${Number(pago.fecha.slice(8))} de ${_MESES[Number(pago.fecha.slice(5, 7)) - 1]}` : '';
+  const datos = [
+    pago ? { k: `${pago.vencido ? 'Venció' : 'Paga'} el ${dia}`, v: m(pago.monto) }
+      : { k: 'Este mes', v: debe > 0 ? 'Sin pago anotado' : 'Nada por pagar' },
+    debe > cupo ? { k: 'Pasaste el cupo por', v: m(debe - cupo) } : { k: 'Cupo que te queda', v: m(cupo - debe) },
+    t.diaCorte ? { k: 'Fecha de corte', v: `Día ${t.diaCorte}` }
+      : { k: 'Fecha de corte', v: 'Agrégala', pide: pide('Fecha de corte', 'Agrega la fecha de corte') },
+    t.cuotaManejo == null ? { k: 'Cuota de manejo', v: 'Agrégala', pide: pide('Cuota de manejo', 'Agrega la cuota de manejo') }
+      : { k: 'Cuota de manejo', v: t.cuotaManejo > 0 ? `${m(t.cuotaManejo)} al mes` : 'No cobra' },
+  ];
+  if (!ve('tarjeta-detalle')) return datos;
+  const tasa = tasaSabida(t);
+  return [...datos,
+    tasa === null ? { k: 'Interés', v: 'Agrégalo', pide: pide('Tasa de interés', 'Agrega el interés') }
+      : { k: 'Interés', v: `${(tasaDelMes(tasa) * 100).toFixed(2).replace(/0$/, '').replace('.', ',')} % al mes` },
+    { k: 'Cupo total', v: m(cupo) },
+  ];
 }
 
 export function renderListaCuentas() {
@@ -175,6 +247,7 @@ export function renderListaCuentas() {
     : cuentas.map(c => _renderCuentaItem(c, oculto, c === nueva)).join('') + `
     <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`)
     + _htmlEnlaceArchivadas();
+  abrirTarjetaDeBanco();
 }
 
 /**
@@ -305,21 +378,21 @@ function _renderCuentaItem(cuenta, oculto, nueva = false) {
           </span>`)).join('');
 
   // MC-DIS.9 C11: sin subtítulo (clase efectivo) el párrafo no se emite.
-  // ADR 135 D1: en el teléfono los chips se callan y el 4x1000 viaja en la
-  // línea; desde 1024px lo dice su chip y esta parte se oculta (CSS).
-  // MCD.1a (ADR 210 D1): "paga 4x1000", como lo dice el lienzo.
-  const gmfHtml = regimen.tipo === 'sujeta' ? '<span class="cuenta-card__gmf" data-solo-fila> · paga 4x1000</span>'
-    : regimen.tipo === 'exenta' && !esBajoMonto(cuenta) ? '<span class="cuenta-card__gmf" data-solo-fila> · exenta del 4x1000</span>' : '';
   const subtituloHtml = subtitulo
-    ? `<p class="cuenta-card__tipo">${_esc(subtitulo)}${gmfHtml}</p>`
+    ? `<p class="cuenta-card__tipo">${_esc(subtitulo)}</p>${_LARGO[subtitulo] ? `<p class="cuenta-card__largo">${_LARGO[subtitulo]}</p>` : ''}`
     : '';
+  // ADR 372: en el teléfono es la tarjeta de su banco, con sus datos adentro.
+  const marca = banco === 'Otro' ? null : BANCOS_CO.find(b => b.id === banco);
+  const porDentro = _htmlPorDentro({
+    simbolo: marca?.simbolo, k: 'Tienes', cifra: saldoTxt, datos: _datosDeCuenta(cuenta, n => (oculto ? SALDO_MASCARA_CUENTA : f(n))),
+  });
 
   // ADR 109 (MV2.9): en móvil la tarjeta es una fila de una línea que abre la
   // hoja de detalle (ui/detalle-fila.js) con sus acciones y sus chips. En
   // escritorio el botón no se ve y la tarjeta sigue como siempre.
   return `
-    <article class="cuenta-card list-item--detalle${nueva ? ' cuenta-card--nueva' : ''}" data-id="${_esc(cuenta.id)}">
-      <button class="list-item__detalle" type="button" data-action="cuenta-detalle" data-id="${_esc(cuenta.id)}"
+    <article class="cuenta-card list-item--detalle${nueva ? ' cuenta-card--nueva' : ''}" data-id="${_esc(cuenta.id)}" style="${coloresDeTarjeta(marca)}">
+      <button class="list-item__detalle" type="button" data-action="cuenta-detalle" data-ficha="cuenta-detalle" data-id="${_esc(cuenta.id)}"
               aria-label="Ver detalle: ${nombre}, ${saldoTxt}${nueva ? ', nueva' : ''}"></button>
       <div class="cuenta-card__top">
         <div class="cuenta-card__icon" aria-hidden="true">${_bankAvatarHtml(cuenta.banco, cuenta.icono)}</div>
@@ -328,7 +401,7 @@ function _renderCuentaItem(cuenta, oculto, nueva = false) {
           ${subtituloHtml}
         </div>
         <span class="cuenta-card__saldo">${saldoTxt}</span>
-      </div>
+      </div>${porDentro}
       <div class="cuenta-card__bottom">
         <div class="cuenta-card__chips">${chipsHtml}</div>
         <div class="cuenta-card__actions">
@@ -421,6 +494,9 @@ export function htmlDetalleCuenta(cuenta) {
       const cuota = `${m(cuenta.cuotaManejo.monto)} el día ${cuenta.cuotaManejo.diaCobro}`;
       filas.push(renglon('Cuota de manejo', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Cuota de manejo', valor: cuota, chev: true }),
         { etiqueta: `Cuota de manejo: ${oculto ? 'monto oculto' : cuota}. Cambiar` }));
+    } else if (cuenta.sinCuotaManejo) {
+      filas.push(renglon('Cuota de manejo', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Cuota de manejo', valor: 'No te cobran', chev: true }),
+        { etiqueta: 'Cuota de manejo: no te cobran. Cambiar' }));
     } else agrega.push('Cuota de manejo');
 
     // Para recibir: cada dato con su "Copiar" (el dato enmascarado no va en
@@ -751,6 +827,7 @@ export function renderTarjetasTC() {
     ${tarjetas.map(t => _renderTarjetaTC(t, oculto)).join('')}`;
   // Cero style="" en el HTML generado: el ancho de lo usado va por JS.
   el.querySelectorAll('.cuenta-card__barra-uso[data-pct]').forEach(b => { b.style.width = `${b.dataset.pct}%`; });
+  abrirTarjetaDeBanco();
 }
 
 /**
@@ -778,21 +855,28 @@ function _renderTarjetaTC(tarjeta, oculto) {
   const pctUsado       = cupoTotal > 0 ? Math.min(100, Math.round((usado / cupoTotal) * 100)) : 0;
   const logo           = marca ? tejaMarca(marca) : _bankAvatarHtml('otro');
 
+  // ADR 372: en el teléfono, la tarjeta de su banco. "Tarjeta" ya lo dice la línea de abajo.
+  const sinTarjeta = nombre.replace(/^(tarjeta\s+(?:de\s+)?(?:cr[eé]dito\s+)?(?:de\s+)?)(?=\S)(?!cr[eé]dito$|de\b)/i, '<span class="cuenta-card__sobra">$1</span>');
+  const m = n => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const porDentro = _htmlPorDentro({
+    simbolo: marca?.simbolo, k: usado > 0 ? 'Debes' : 'No debes nada', cifra: usadoTxt, pct: oculto ? 0 : pctUsado, datos: _datosDeTarjeta(tarjeta, m),
+  });
+
   // ADR 109: misma fila con hoja que las cuentas; lo usado viaja como nota.
   return `
-    <article class="cuenta-card list-item--detalle cuenta-card--tarjeta" data-id="${_esc(tarjeta.id)}">
-      <button class="list-item__detalle" type="button" data-action="compromiso-detalle" data-id="${_esc(tarjeta.id)}"
-              aria-label="Ver detalle: ${nombre}, disponible ${disponibleTxt}"></button>
+    <article class="cuenta-card list-item--detalle cuenta-card--tarjeta" data-id="${_esc(tarjeta.id)}" style="${coloresDeTarjeta(marca)}">
+      <button class="list-item__detalle" type="button" data-action="compromiso-detalle" data-ficha="compromiso-detalle" data-id="${_esc(tarjeta.id)}"
+              aria-label="Ver detalle: ${nombre}, debes ${usadoTxt}"></button>
       <div class="cuenta-card__top">
         <div class="cuenta-card__icon" aria-hidden="true">${logo}</div>
-        <span class="tarjeta-mini" aria-hidden="true"><span class="tarjeta-mini__logo">${logo}</span></span>
         <div class="cuenta-card__info">
-          <p class="cuenta-card__nombre">${nombre}</p>
-          <p class="cuenta-card__tipo"><span class="cuenta-card__cupo">Cupo ${f(cupoTotal)}</span><span class="cuenta-card__usaste" data-solo-fila>Usaste ${usadoTxt} de ${oculto ? SALDO_MASCARA_CUENTA : f(cupoTotal)}</span></p>
+          <p class="cuenta-card__nombre">${sinTarjeta}</p>
+          <p class="cuenta-card__tipo"><span class="cuenta-card__cupo">Cupo ${f(cupoTotal)}</span><span class="cuenta-card__credito">Crédito</span></p><p class="cuenta-card__largo">Tarjeta de crédito</p>
         </div>
-        <span class="cuenta-card__saldo" aria-label="Disponible ${disponibleTxt}">${disponibleTxt}<span class="cuenta-card__saldo-k" data-solo-fila>disponible</span></span>
-        <span class="cuenta-card__barra" aria-hidden="true"><span class="cuenta-card__barra-uso" data-pct="${pctUsado}"></span></span>
-      </div>
+        <span class="cuenta-card__saldo" aria-label="Disponible ${disponibleTxt}">${disponibleTxt}</span>
+        <span class="cuenta-card__debes">${usadoTxt}<span>debes</span></span>
+        <span class="cuenta-card__chip" aria-hidden="true"></span>
+      </div>${porDentro}
       <div class="cuenta-card__bottom">
         <div class="cuenta-card__chips">
           <span class="chip"><span class="chip__label">Usado ${usadoTxt}</span></span>
@@ -965,6 +1049,7 @@ export function renderFormCuenta() {
            escritorio, el interruptor y sus campos de siempre. -->
       <div data-opcional="Cuota de manejo" data-opcional-abre="cuota cuotaDia" id="cuenta-cuota-opcional">
       <span hidden data-resumen-valor></span>
+      <input type="hidden" name="sinCuotaManejo" value="" />
       <div class="form-group form-group--checkbox">
         <label class="checkbox-row">
           <input type="checkbox"
@@ -982,7 +1067,7 @@ export function renderFormCuenta() {
       <fieldset id="cuenta-cuota-fieldset" class="cuota-fieldset" hidden>
         <div class="form-group" data-pregunta="¿Cuánto te cobran de cuota de manejo?" data-pregunta-id="cuota" data-resumen="Cuota de manejo" data-ayuda-tino="cuenta-cuota-ayuda"
              data-ayuda="Lo que el banco te descuenta cada mes por tener la cuenta." data-falta="Escribe cuánto te cobran de cuota de manejo."
-             data-saltar="Quitar la cuota" data-saltar-quita="#cuenta-cuota-toggle" hidden>
+             data-saltar="No me cobran" data-saltar-quita="#cuenta-cuota-toggle" hidden>
           <label for="cuenta-cuota-monto" class="label">
             Monto de la cuota
           </label>

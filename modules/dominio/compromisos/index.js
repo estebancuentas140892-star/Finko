@@ -736,7 +736,9 @@ function _wireCupoTarjeta(body) {
   if (!form || !grupo) return;
   if (form.querySelector('input[name="tipo"]')?.value !== 'deuda-entidad') return;
 
-  const aplicar = (valor) => { grupo.hidden = valor !== 'Tarjeta de crédito'; };
+  // El corte y la cuota de manejo (ADR 372) son de la tarjeta, como el cupo.
+  const grupos = [grupo, ...form.querySelectorAll('[data-solo-tarjeta]')];
+  const aplicar = (valor) => { for (const g of grupos) g.hidden = valor !== 'Tarjeta de crédito'; };
   form.addEventListener('change', (e) => {
     if (e.target.name === 'categoria') aplicar(e.target.value);
   });

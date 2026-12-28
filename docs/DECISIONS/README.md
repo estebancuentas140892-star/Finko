@@ -357,6 +357,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
+| 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
 | 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |

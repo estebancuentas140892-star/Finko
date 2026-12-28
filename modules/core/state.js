@@ -66,6 +66,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                             dominio tesoreria crea
  *                                             automáticamente un Compromiso
  *                                             fijo mensual vinculado.
+ * @property {boolean} [sinCuotaManejo] ADR 372: true si la persona dijo que no se la
+ *                                     cobran. Ausente o false, sin `cuotaManejo`: no se sabe.
  * @property {boolean|null} [exenta4x1000] GMF.1 (ADR 165): true si es la cuenta
  *                                     marcada exenta del 4x1000 (una sola), false si
  *                                     no lo es, null/ausente si no aplica o no se dijo.
@@ -412,6 +414,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       disponible (cupoTotal - saldoTotal, derivado,
  *                                       nunca almacenado); sin cupoTotal es una deuda
  *                                       vieja capturada a posteriori. Solo deuda-entidad.
+ * @property {number|null} [diaCorte]    ADR 372, solo tarjeta de crédito: 1-31, el día en que
+ *                                       cierra su extracto. null o ausente: no se sabe.
+ * @property {number|null} [cuotaManejo] ADR 372, solo tarjeta de crédito: COP al mes. 0: el
+ *                                       banco no la cobra. null o ausente: no se sabe. Es un
+ *                                       dato: ya viene en el pago mínimo, no crea un gasto fijo.
  */
 
 /**

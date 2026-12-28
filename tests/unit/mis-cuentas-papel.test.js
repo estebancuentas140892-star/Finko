@@ -50,32 +50,14 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); });
 
-describe('MCD.1a: el total dice cuánto es de bancos y cuánto efectivo (ADR 210 D1)', () => {
-  beforeEach(() => { document.body.innerHTML = '<div id="tesoreria-hero"></div>'; });
-
-  it('con las dos clases, dos pastillas con su cifra', () => {
-    S.cuentas = [cuenta(), cuenta({ id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 132_500 }), efectivo()];
+describe('el total, sin pastillas (ADR 372: cada tarjeta dice lo suyo)', () => {
+  it('ya no reparte entre bancos y efectivo, con cuentas ni sin ellas', () => {
+    document.body.innerHTML = '<div id="tesoreria-hero"></div>';
     renderHeroTesoreria();
-    const partes = [...document.querySelectorAll('.hero-tesoreria__parte')];
-    expect(partes.map(p => p.querySelector('.hero-tesoreria__parte-k').textContent)).toEqual(['Bancos y billeteras', 'Efectivo']);
-    expect(partes.map(p => p.querySelector('.hero-tesoreria__parte-v').textContent)).toEqual(['$2.532.500', '$95.000']);
-  });
-
-  it('sin efectivo, una sola pastilla', () => {
-    S.cuentas = [cuenta()];
-    renderHeroTesoreria();
-    expect(document.querySelectorAll('.hero-tesoreria__parte')).toHaveLength(1);
-  });
-
-  it('con el ojo puesto, las pastillas no dicen la cifra', () => {
+    expect(document.querySelector('.hero-tesoreria__partes')).toBeNull();
     S.cuentas = [cuenta(), efectivo()];
-    S.config.ocultarSaldo = true;
     renderHeroTesoreria();
-    for (const v of document.querySelectorAll('.hero-tesoreria__parte-v')) expect(v.textContent).not.toMatch(/\d/);
-  });
-
-  it('sin cuentas, no hay pastillas', () => {
-    renderHeroTesoreria();
+    expect(document.querySelector('.hero-tesoreria__valor').textContent).toBe('$2.495.000');
     expect(document.querySelector('.hero-tesoreria__partes')).toBeNull();
   });
 });
@@ -96,7 +78,7 @@ describe('MCD.1a: la lista de cuentas (ADR 210 D1, D2, D13)', () => {
     S.cuentas = [cuenta({ nombre: 'Bancolombia', exenta4x1000: true })];
     renderListaCuentas();
     expect(document.querySelector('.cuenta-card__nombre').textContent).toBe('Bancolombia');
-    expect(document.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · exenta del 4x1000');
+    expect(document.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros');
   });
 
   it('sin cuentas, en escritorio: el vacío de siempre y nada del teléfono (ORI.1c)', () => {
@@ -153,15 +135,15 @@ describe('MCD.1a: "Transferir o retirar" es una fila (ADR 210 D1)', () => {
 describe('MCD.1a: "Tus tarjetas" (ADR 210 D1)', () => {
   beforeEach(() => { document.body.innerHTML = '<div id="tesoreria-tarjetas"></div>'; });
 
-  it('el rótulo con "Dinero prestado: no suma" y la tarjeta dibujada con su logo', () => {
+  it('el rótulo con "Dinero prestado: no suma" y la tarjeta de su banco con lo que debes', () => {
     S.compromisos = [{
       id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito',
       saldoTotal: 1_250_000, cupoTotal: 4_000_000, cuotaMensual: 350_000, activo: true,
     }];
     renderTarjetasTC();
     expect(document.querySelector('.tesoreria-sec__s').textContent).toBe('Dinero prestado: no suma');
-    expect(document.querySelector('.tarjeta-mini .tarjeta-mini__logo').children).toHaveLength(1);
-    expect(document.querySelector('.cuenta-card__usaste').textContent).toBe('Usaste $1.250.000 de $4.000.000');
+    expect(document.querySelector('.cuenta-card__marca use').getAttribute('href')).toBe('#b-bancolombia');
+    expect(document.querySelector('.cuenta-card__debes').textContent).toBe('$1.250.000debes');
     expect(document.querySelector('.cuenta-card__barra-uso').style.width).toBe('31%');
   });
 });

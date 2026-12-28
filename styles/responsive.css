@@ -2274,38 +2274,7 @@
      bajaban a otro renglón y dejaban ocho papeleras a la vista. Ahora cada
      una es una fila de 64px que abre la hoja de detalle (receta D4 de
      arriba), y cada bloque se lee como una lista. */
-  #lista-tesoreria { gap: 0; }
-  .cuenta-card.list-item--detalle {
-    display: flex;
-    align-items: center;
-    min-height: 64px;
-    padding: var(--fk-space-2) var(--fk-space-3);
-    margin: 0;
-    border-radius: 0;
-    border-bottom-width: 0;
-    box-shadow: none;
-  }
-  .cuenta-card.list-item--detalle > .cuenta-card__top { flex: 1; min-width: 0; }
   .cuenta-card.list-item--detalle > .cuenta-card__bottom { display: none; }
-  .cuenta-card.list-item--detalle .cuenta-card__icon .bank-avatar {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .cuenta-card.list-item--detalle .cuenta-card__nombre,
-  .cuenta-card.list-item--detalle .cuenta-card__tipo {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .cuenta-card.list-item--detalle:nth-child(1 of .cuenta-card) {
-    border-top-left-radius: var(--fk-radius-lg);
-    border-top-right-radius: var(--fk-radius-lg);
-  }
-  .cuenta-card.list-item--detalle:nth-last-child(1 of .cuenta-card) {
-    border-bottom-width: 1px;
-    border-bottom-left-radius: var(--fk-radius-lg);
-    border-bottom-right-radius: var(--fk-radius-lg);
-  }
 
   /* Fijos y puntuales comparten encabezado (ADR 035 D7): una sola lista
      aunque vivan en dos contenedores. La primera fila redondea arriba y la
