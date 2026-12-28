@@ -46,7 +46,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### El total arriba, en la Primera impresión (cuenta de Carlos Mario, lo dejó Astrid)
-- **Rama:** `claude/project-thread-nemk8s`, continúa el PR 246, ADR 383. 2026-12-28, 5:35 p. m. [La que escogió](relevo/total-arriba/README.md).
+- **Rama:** `claude/project-thread-nemk8s`, continúa el PR 246, ADR 383. 2026-12-28, 5:50 p. m. **El 246 ya no se sigue.** [La que escogió](relevo/total-arriba/README.md).
 - **Ya funciona:** todo, con `main` al día. **En prueba:** todo el navegador.
 - **Siguiente paso:** el visto del usuario, unirlo y poner al día el lienzo.
 
@@ -73,9 +73,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (cuenta de Astrid)
-- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:45 p. m. Todo aprobado (ADR 381).
-- **Siguiente paso:** la parte 1, en el turno de Registrar.
+### Llenar fácil y la factura al final (la tomó la cuenta de Carlos Mario, lo dejó Astrid)
+- PR 252, [plan](relevo/factura-al-final/README.md), ADR 381. 2026-12-28, 5:50 p. m. **Astrid no lo sigue** sin acordarlo.
+- **Se espera:** la opción de las casillas azules, y Tino de Gasté y Carro.
+- **Siguiente paso:** lo escogido, a la muestra. Programar, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
