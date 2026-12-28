@@ -54,11 +54,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
+- En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; hacia el 8 de enero, el IPC.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) están en el commit `feda4f04` para Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -73,9 +73,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final (cuenta de Astrid)
-- [Plan](relevo/factura-al-final/README.md), ADR 381. PR 252, 2026-12-28, 5:30 p. m.
-- **Sin decidir:** cómo se distinguen Me llegó, Retiré y Transferí. **Se espera:** Tino de Gasté y Carro.
-- **Siguiente paso:** lo que escoja, a la muestra. Programar, en su turno.
+- [Plan](relevo/factura-al-final/README.md), ADR 381. PR 252, rama `claude/project-thread-8t1vrg`. 2026-12-28, 7 p. m.
+- **Sin decidir:** distinguir Me llegó, Retiré y Transferí. **Se espera:** Tino de Gasté y Carro.
+- **Siguiente paso:** lo que escoja, a la muestra.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
@@ -95,9 +95,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 3. Claude Design
 
-**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Carlos Mario, desde el 2026-12-28 (antes, la de Esteban).
+**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Carlos Mario, desde el 2026-12-28.
 
-**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). Todo se dibuja con él en "Finko · Rediseño". **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** los pedidos de abajo esperan a que llegue la suya.
+**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** los pedidos de abajo esperan a que llegue la suya.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
