@@ -43,6 +43,7 @@ import * as vista from './fijo-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { quedoElPago } from './pago-sin-guardar.js';
 import { devolverADiaADia, eraSoloEstaVez } from './pasar-a-fijos.js';
 import { pasarADeudas } from './recibo-deuda.js';
 import { pedirAlGuardar } from './pedir-lugar.js';
@@ -147,13 +148,15 @@ function _preguntarConQue({ volver = false } = {}) {
 }
 
 function _hacerElPago(c) {
-  const { id, monto, cuentaId, veces, mes, enMoneda } = _pago;
+  const pago = _pago;
+  const { id, monto, cuentaId, veces, mes, enMoneda } = pago;
   const delMes = mes && mes !== hoy().slice(0, 7) ? fechaPagoDelMes(c, mes) : null;
   const fondo = cuentaId ? fondoDelPago(monto) : null;
   const r = pagarFijo({ id, monto, cuentaId, veces, enMoneda, fecha: delMes ?? hoy() });
   if (!r.ok) { _preguntarConQue(); return; }
   _pago = null;
   _cerrar();
+  if (!quedoElPago({ id, deshacer: r.deshacer, reintentar: () => { _pago = pago; _seguirPagando(); } })) return;
   avisarPago({ id, cuentaId, fondo, deshacer: r.deshacer });
 }
 

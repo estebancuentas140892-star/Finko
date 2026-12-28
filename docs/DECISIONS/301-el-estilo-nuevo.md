@@ -78,7 +78,7 @@ Lo que sale después de "Ya la pagué" es una tarjeta: qué se pagó, cómo qued
 ## Lo que falta
 
 - **Las ventanas sin dibujo:** Registrar y Gastos conservan su orden de antes. Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes tienen la base, no una forma nueva.
-- **Tres casos especiales del lienzo de Inicio:** la tarjeta "No se guardó el pago", la pregunta "¿Todavía tienes eso?" después de mucho tiempo y el primer renglón de quien empieza. Hoy siguen como estaban (ASP.3 en el [tablero](../BOARD.md)).
+- **Tres casos especiales del lienzo de Inicio:** la tarjeta "No se guardó el pago", la pregunta "¿Todavía tienes eso?" después de mucho tiempo y el primer renglón de quien empieza. El primero ya está ([377](377-el-pago-que-no-se-guardo.md)); los otros dos siguen como estaban (ASP.3 en el [tablero](../BOARD.md)).
 - **Las casillas de los bancos con el color de su logo,** que el usuario escogió después: esperan su dibujo ([`estilo/`](../relevo/estilo/README.md)).
 - **Verlo en un iPhone y un Android reales.**
 

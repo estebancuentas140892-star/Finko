@@ -12,9 +12,9 @@
 
 ### ASP.3 - Lo que falta del estilo nuevo en Inicio
 - Prioridad  : media
-- Estado     : pendiente, dibujado y aprobado en la ventana 2 del lienzo
+- Estado     : dibujado, aprobado y programado. Espera el turno de Inicio en el commit `feda4f04`
 - Área       : code
-- Objetivo   : tres casos que ASP.2 dejó por fuera porque piden lógica nueva ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md), "Lo que falta"): la tarjeta "No se guardó el pago", con lo que la persona alcanzó a escribir; la pregunta "¿Todavía tienes eso?" cuando vuelve después de mucho tiempo; y el primer renglón de quien empieza.
+- Objetivo   : dos casos que ASP.2 dejó por fuera porque piden lógica nueva ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md), "Lo que falta"): la pregunta "¿Todavía tienes eso?" cuando vuelve después de mucho tiempo; y el primer renglón de quien empieza.
 - Secciones  : Inicio
 - Archivos   : `modules/ui/atencion-hoy.js`, `modules/ui/regreso.js`, `modules/ui/primeros-pasos.js`, `styles/aspecto.css`
 - Depende de : nada

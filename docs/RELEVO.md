@@ -50,6 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya está:** la fila "Hoy" en las 8 ventanas del lienzo, en claro y oscuro, "Contexto" al día y la [regla](relevo/lienzo-al-dia.md).
 - **Se espera:** unir el PR 249, y que el usuario diga si se borran los dibujos viejos de lo que ya está en la app.
 
+### Los otros dos casos de Inicio (cuenta de Astrid)
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.

@@ -16,6 +16,7 @@ import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { guardar, editar, eliminar, genId } from '../../infra/crud.js';
+import { recordarDinero } from '../../infra/guardado.js';
 import { soltarLosDeAdentro } from './acciones-fijo.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { prepararHojaTelefono, refrescarCampoFinko, fechaCorta } from '../../ui/captura-telefono.js';
@@ -31,6 +32,7 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { quedoElPago } from '../../ui/pago-sin-guardar.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
 import { interesDelPago, loQueBaja, tarjetaEnCero } from '../../infra/interes-deuda.js';
@@ -2185,6 +2187,7 @@ async function _guardarAbono() {
   // MOV.3 (ADR 154 D3): las partes del abono se deshacen juntas.
   const operacionId = repartido ? genId() : null;
   let bajaLaDeuda = 0;
+  const deshacer = recordarDinero();
   for (const s of splits) {
     // GMF.1b (ADR 165 D4): el abono también paga su 4x1000.
     const gmf = gmfDeRetiro(s.cuentaId, s.monto, datos.fecha);
@@ -2205,6 +2208,9 @@ async function _guardarAbono() {
 
   // El saldo baja una vez, sin el interés del mes (ARQ.2 punto 2, ADR 283).
   bajarSaldoDeuda(deuda, bajaLaDeuda);
+
+  // Si no cupo, el formulario sigue abierto con lo que la persona escribió.
+  if (!quedoElPago({ id: null, titulo: 'No se guardó el abono', deshacer, reintentar: _guardarAbono })) return;
 
   const overlay = document.getElementById('modal-abono');
   if (overlay) cerrarModal(overlay);
@@ -3061,11 +3067,19 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
   }
   if (pagos.length === 0) return;
 
+  const deshacer = recordarDinero();
   aplicarPagosCompromisos(pagos);
+  const quedaron = quedoElPago({
+    id: null,
+    titulo: pagos.length === 1 ? undefined : 'No se guardaron los pagos',
+    deshacer,
+    reintentar: () => _abrirLote(prefijo, ids),
+  });
 
   _renderTodo();
   _renderDashboardPanels();
   updSaldo();
+  if (!quedaron) return;
   announce(pagos.length === 1
     ? `1 pago registrado por ${f(total)}.`
     : `${pagos.length} pagos registrados por ${f(total)}.`);

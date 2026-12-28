@@ -20,6 +20,14 @@ Pedido del usuario. Sin cambios en la app. Pasos en [`lienzo-al-dia.md`](relevo/
 - `pnpm capturas <carpeta> --lienzo 2,4` arma una sola imagen por ventana. `LIENZO`, en `scripts/capturas.mjs`, dice qué va en cada una.
 - Las capturas salen de a tres a la vez.
 
+### fix(pagos): el pago que no se guardó · 2026-12-28
+
+SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resolver](contexto/por-resolver.md). Primer caso de ASP.3.
+
+- Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
+- `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
+- Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
+
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 
 Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.

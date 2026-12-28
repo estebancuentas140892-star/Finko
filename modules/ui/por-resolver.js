@@ -46,6 +46,7 @@ import { htmlContrato } from './fijo-vista.js';
 import { dejadasVigentes, htmlTodos } from './inicio-grupos.js';
 import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { olvidarPagoSinGuardar } from './pago-sin-guardar.js';
 import { dejarSemana } from './semana.js';
 import { mostrarToast } from './toast.js';
 
@@ -366,6 +367,12 @@ let _enHoja = null;
 
 export const grupoElegido = () => _elegido;
 
+/** Deja a la vista ese grupo, con la hoja cerrada. */
+export function verGrupo(id) {
+  _elegido = id;
+  if (_hoja()?.hasAttribute('data-open')) cerrarModal(_hoja());
+}
+
 function _mostrar(html, grupo = null) {
   _enHoja = grupo;
   _cuerpo().innerHTML = html;
@@ -458,6 +465,7 @@ function _anotarDejada(clave, grupo) {
 function _dejarParaDespues(clave) {
   const grupo = _deAhora().grupos.find(g => g.cosas.some(c => c.clave === clave));
   if (!grupo) return;
+  olvidarPagoSinGuardar(clave.slice('pago:'.length));
   const elegido = _elegido;
   const { deshacer, ...dice } = _anotarDejada(clave, grupo);
   S.config.gruposVistos = true;
