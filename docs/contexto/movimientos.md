@@ -85,6 +85,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): un gasto fijo lleva el dibujo de su categoría (`_iconoDelFijo()`), y las deudas y lo que te deben, su sello.
 - 2026-12-25 BUG-046: lo que sale de una cuenta hacia una inversión tiene su fila, también lo que pone Distribuir.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D3): la compra con tarjeta, sin signo y con su tarjeta en la fila; "Más" cuenta lo que salió.
 - 2026-11-25 MOV.4 ([ADR 200](../DECISIONS/200-movimientos-buscar-y-filtrar.md) D1 a D11): el buscador que entiende criterios, el botón Filtros con la hoja de ocho criterios, la fila de lo puesto con Deshacer, la fila v2, el estado de cada pago, las llegadas como chips, la barra pegada y los vacíos con salida.

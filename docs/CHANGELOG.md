@@ -12,6 +12,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(colores): COL.1, un color, una sola idea · 2026-12-27
+
+SW v1153. [ADR 365](DECISIONS/365-un-color-una-sola-idea.md), ficha [categorias](contexto/categorias.md).
+
+- Deudas pasa a vino y Me deben a violeta: portada, sello y tono.
+- Un gasto fijo lleva el dibujo de su categoría, o el sello de Fijos, también en Movimientos, Calendario y Análisis.
+- En Inicio, el valor de un pago va en el color de la letra; el verde queda para lo que entra o va bien.
+
+### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
+
+SW v1152. [ADR 363](DECISIONS/363-un-lugar-a-la-vez.md).
+
+- Con un lugar abierto, `htmlPasoLugares()` pinta solo ese, en piezas; `lugar-agregar` lo cierra y vuelve a mostrar los demás.
+- "¿Dónde más tienes?" ya no lleva "Lo hago después": lo escrito se conserva al salir con la flecha.
+- `.pu__volver` va en plata, con relieve (`botones-y-ventanas.css`).
+- Se puede escribir más de un "Otro": el segundo abría el primero.
+- `ACERO` sale de `infra/cuadros.js`.
+
 ### style(inicio): ASP.21, la parte de arriba en una sola figura · 2026-12-27
 
 SW v1151. [ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md), ficha [inicio](contexto/inicio.md).
