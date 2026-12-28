@@ -16,6 +16,34 @@ import { centavosActivos } from './nivel.js';
 const _conCentavos = () => centavosActivos();
 
 /**
+ * Un valor copiado del banco trae sus centavos ("$2.500.000,00"). Sin centavos
+ * se quitan: leídos como dígitos, multiplicaban el valor por cien (ADR 378 D5).
+ */
+const _sinCentavosPegados = (texto) => (_conCentavos() ? texto : texto.replace(/,\d{2}\s*$/, ''));
+
+const _NUM = '\\d[\\d.,]*';
+const _CON_PALABRA = new RegExp(`^\\s*\\$?\\s*(${_NUM})\\s*(mil|mill[oó]n|millones)(?:\\s*(${_NUM})\\s*mil)?(?:\\s+(?:de\\s+)?pesos)?\\s*$`, 'i');
+const _A_MEDIAS = new RegExp(`^\\s*\\$?\\s*${_NUM}\\s*(?:m|mi|mil|mill|millo|mill[oó]n|millone|millones|mill(?:[oó]n|ones)\\s*${_NUM}\\s*(?:m|mi|mil)?)\\s*$`, 'i');
+
+/** "50 mil", "1,5 millones" o "2 millones 300 mil" en dígitos; lo demás, igual (ADR 382 D3). */
+function _sinPalabras(texto) {
+  const m = _CON_PALABRA.exec(texto);
+  if (!m) return texto;
+  const [, n, palabra, resto] = m;
+  const veces = /^mil$/i.test(palabra) ? 1_000 : 1_000_000;
+  if (resto && veces === 1_000) return texto;
+  // Un punto con tres cifras separa miles; con una o dos, o una coma, es decimal.
+  const valor = (t) => Number(/^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, '') : t.replace(',', '.'));
+  const total = Math.round(valor(n) * veces) + (resto ? valor(resto) * 1_000 : 0);
+  return Number.isFinite(total) ? String(total) : texto;
+}
+
+/** ¿Se está escribiendo "50 mil" o "2 millones"? Mientras tanto las letras se dejan ver. */
+export const conPalabraAMedias = (texto) => _A_MEDIAS.test(String(texto ?? ''));
+
+const _sinCentavos = (texto) => _sinCentavosPegados(_sinPalabras(texto));
+
+/**
  * Agrupa miles con punto para mostrar dentro de un campo de texto.
  * Devuelve '' si no hay dígitos. Conserva un "-" al comienzo: el saldo de una
  * cuenta puede estar en negativo (sobregiro) y editarla no debe volverlo
@@ -31,7 +59,7 @@ export function miles(valor) {
     if (!c) return miles(Math.round(valor));
     return miles(`${valor < 0 ? '-' : ''}${Math.trunc(Math.abs(valor))},${String(c).padStart(2, '0')}`);
   }
-  const texto = String(valor ?? '');
+  const texto = _sinCentavos(String(valor ?? ''));
   const signo = /^\s*-/.test(texto) ? '-' : '';
   const coma = _conCentavos() ? texto.indexOf(',') : -1;
   const entero = coma >= 0 ? texto.slice(0, coma) : texto;
@@ -49,7 +77,7 @@ export function miles(valor) {
  * @returns {number | null}
  */
 export function desdeMiles(texto) {
-  const crudo = String(texto ?? '');
+  const crudo = _sinCentavos(String(texto ?? ''));
   const signo = /^\s*-/.test(crudo) ? -1 : 1;
   if (_conCentavos()) {
     // "5.000,60" (el campo) o "5000.6" (lo que entrega el formulario).

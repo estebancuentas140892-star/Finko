@@ -1,0 +1,51 @@
+# ADR 381: Se llena un formulario fácil, y la factura sale al final
+
+- **Fecha:** 2026-12-28
+- **Estado:** Aceptada. Astrid la aprobó en una muestra que se toca. Ese mismo día pidió que se use con una sola mano: le gustó, y pidió destacar Hablar y Leer documento. Después pidió que el + pregunte primero qué se anota. Escogió una cosa por pantalla (D13). También escogió el aspecto de los cuadros (D15). **Todavía no está en la app:** hasta entonces, la app sigue como dicen el 347 y el 366.
+- **Relación:** cambia el [347](347-la-factura-de-papel-termico.md) D2 y D3, y reemplaza el [366](366-se-nota-que-se-puede-llenar.md) y el recibo de un gasto del [276](276-dia-a-dia-por-piezas.md). Conserva el papel del 347, las formas de contarlo del [324](324-registrar-y-la-primera-vez-como-inicio.md) y que quepa sin deslizar del [375](375-registrar-cabe-sin-deslizar.md).
+- **Alcance:** el teléfono, en los tres niveles. El computador no cambia.
+
+## Contexto
+
+Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular. El usuario pidió un formulario fácil de entender, que la factura se genere al aprobar, con una animación y un sello de Finko, y que esa factura sea lo que se ve después al tocar el registro en Movimientos o en su sección.
+
+## Decisión
+
+- **D1. Tres preguntas a la vista:** cuánto, en qué y con qué. La que se responde va resaltada, y lo que se toca (teclado, categorías o cuentas) está siempre abajo, en el mismo lugar.
+- **D2. Al responder una se abre la siguiente.** Tocar una ya respondida la corrige. La cuenta de siempre llega puesta.
+- **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
+- **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
+- **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.
+- **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko. No es comprobante de pago".
+- **D7. La factura se enrolla en su renglón** de la lista y, al tocarlo, se desenrolla ya sellada. Ahí se corrige, se borra, se ve la foto y se pasa a Fijos.
+- **D8. Se usa con una sola mano.** Arriba solo se lee: la pregunta y la respuesta en grande. Abajo se toca todo: respuestas, teclado, cerrar, volver, el tipo y aprobar. Las respuestas van junto al teclado.
+- **D9. Cerrar a medias no pierde nada:** lo dice y deja seguir llenando.
+- **D10. Hablar y Leer documento son lo que más se nota,** los dos por igual, porque ahorran trabajo.
+- **D13. El + de Inicio pregunta primero qué se anota** (pedido de Astrid): Gasté, Me llegó, Presté, Transferí o Retiré. Es para lo que pasa de afán, y sale "Otra cosa": lo demás se anota en su sección, o hablando. Escogió **una cosa por pantalla: qué, cómo y formulario**. Todo junto abruma, y así se sabe qué se está escogiendo. Son 9 toques a mano y 6 hablando (hoy, 8 y 5), y ninguno pide escribir.
+- **D14. En cada sección no pregunta qué es:** va directo a cómo se anota y al formulario de esa sección, con sus propias preguntas y la misma forma de responder. Donde no se anota nada propio (Movimientos, Calendario, Análisis, Más y Ajustes) es el de Inicio, como hoy ([324](324-registrar-y-la-primera-vez-como-inicio.md) D6).
+- **D15. Los cuadros de esas dos pantallas** (correcciones de Astrid):
+  - Una sola figura de cinco, redonda por fuera, con todo centrado ([301](301-el-estilo-nuevo.md) D2). Gasté va en la cuadrícula, y Transferí, la palabra más larga, ocupa el renglón ancho.
+  - Cada cuadro va lleno con el color de lo que es, sin blanco. El color sigue a la persona: en "¿Cómo lo anotas?", Hablar y Leer documento van en el color de lo que escogió. En una sección, en el de esa sección. Mensaje y A mano, en plata.
+  - **Hablar y Leer documento ya no van en dorado.** El oro es solo del + de Registrar y de dónde estás ([350](350-piezas-de-color-y-botones-que-se-aprietan.md) D2, [352](352-la-barra-con-relieve-y-la-placa-pareja.md) D1). El [324](324-registrar-y-la-primera-vez-como-inicio.md) D1 los había puesto dorados: al programar esto se cambian también en Inicio vacío y en lo que hoy abre el +.
+  - Miden parecido a los demás cuadros, sin estirarse.
+  - **Color profundo, con dibujo y letra blancos** (lo escogió entre tres): los de la portada de cada parte (`--fk-portada-*`), con relieve y brillo arriba a la derecha.
+- **D16. Volver y cerrar van arriba, en toda la app** (lo escogió Astrid entre tres): volver a la izquierda y cerrar a la derecha, con la pieza del [367](367-volver-y-cerrar.md). Abajo quedaban junto a lo que más se toca, y era fácil salirse sin querer.
+  - Como arriba el pulgar no llega fácil, **deslizar el dedo hacia la derecha también vuelve un paso.** Es nuevo en la app: al programarlo se cuida que no choque con lo que ya se desliza (cerrar una ventana hacia abajo, las listas).
+  - Salir con algo escrito no lo pierde: "No se guardó" y "Seguir llenándolo". En las demás ventanas sigue la pregunta "¿Salir sin guardar?" ([142](142-formularios-por-tarea.md) D8).
+- **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
+- **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
+
+## Alternativas rechazadas
+
+- **Volver y cerrar abajo, los dos arriba a la izquierda, o en el borde de la portada:** abajo se tocan por error; las otras dos obligan a moverlos en toda la app.
+- **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
+- **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.
+- **Seguir llenando sobre el papel, con lo que falta resaltado (366):** es lo que no se sentía bien.
+- **La animación completa cada vez:** cansa a quien anota varios gastos al día.
+- **Un sello que diga "Aprobado":** Finko no confirma pagos, y alguien podría mostrar esa factura como si fuera un comprobante.
+
+## Consecuencias
+
+- Cambia el + de todas las secciones, porque comparten la factura.
+- Al programarla sale el código que solo servía para llenar sobre el papel.
+- La muestra y el orden para programarla: [`relevo/factura-al-final`](../relevo/factura-al-final/README.md).

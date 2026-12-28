@@ -1,0 +1,65 @@
+# El formulario fácil y la factura al final: cómo se programa
+
+> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado; falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+
+## Para qué sirve este archivo
+
+- Quien programe esto empieza por acá, desde cualquier cuenta.
+- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador y se toca. No usa datos de nadie.
+- Al quedar todo en la app, se borra esta carpeta.
+
+## Cuándo
+
+1. Cuando el usuario cierre lo que va antes: una sección a la vez, y esto es de Registrar.
+2. Con el [PR 243](https://github.com/estebancuentas140892-star/Finko/pull/243) ya en `main`: cambia `mano.js`, `mano-datos.js`, `mano-vista.js` y `mano-guardar.js`.
+
+## En qué orden
+
+Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las seis estén, para que nadie vea la app a medias.
+
+| Parte | Qué se hace | Dónde |
+|---|---|---|
+| 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
+| 1b. Cómo empieza el + | En Inicio, qué se anota. En una sección, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío | `ui/apunte.js`, `ui/anotar-seccion.js`, `ui/formas.js` |
+| 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
+| 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
+| 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
+| 4. Volver a abrirla | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
+| 5. Las demás puertas | El + de las otras secciones, y lo que llega por voz, foto o mensaje | `ui/anotar.js`, `ui/anotar-vista.js`, `ui/mano.js` |
+| 6. Quitar lo que sobra | El resaltador y los campos dentro del papel, con sus pruebas | `pnpm run sin-uso` |
+
+## Qué pregunta cada sección
+
+*Propuesta. Cada formulario se dibuja y se aprueba en el turno de su sección. La muestra trae Día a día y Fijos.*
+
+| Sección | Sus preguntas |
+|---|---|
+| Día a día | cuánto fue, en qué, con qué pagaste |
+| Fijos | cuánto es, qué pago es, qué día se paga |
+| Deudas | cuánto debes, a quién, qué cuota y qué día |
+| Límites | en qué categoría, cuánto es lo máximo al mes |
+| Fondo | cuánto, guardar o sacar, de qué cuenta |
+| Reservas | para qué es, cuánto necesitas, para cuándo |
+| Metas | qué quieres lograr, cuánto cuesta, para cuándo |
+| Inversión | cuánto, dónde está, cuándo vence |
+| Me deben | cuánto prestaste, a quién, de qué cuenta salió |
+| Mis cuentas | el de Inicio, con la transferencia escogida, como hoy |
+
+## Lo que la muestra no trae
+
+| Qué | Dónde va |
+|---|---|
+| Las cuotas, al pagar con tarjeta | un botón junto a la fecha y la foto, solo con tarjeta |
+| Otra moneda | igual, desde Intermedio, o si ya la usa ([ADR 230](../../DECISIONS/230-niveles-de-experiencia.md) D17) |
+| "Fue para alguien más", en una transferencia | igual |
+| "Esto parece un pago fijo" y los avisos de dinero | en la pregunta que se está respondiendo |
+| Si se presta o le prestan | dos botones en "¿A quién?" |
+| Los montos ocultos | la factura también los oculta |
+
+## Lo que hay que cuidar
+
+- Guardar pasa por las mismas funciones de hoy (`guardarLoDeMano()`), y Deshacer usa lo que ellas devuelven.
+- Lo que se deja a medias se sigue guardando como borrador.
+- Las pruebas que hoy buscan la factura al llenar: `apunte`, `mano` y `boton-central` (navegador) y `factura-viva` (rápidas).
+- Un préstamo que se recibe ya no sale en Inicio: va en Deudas, o hablando.
+- Los ejemplos de Hablar los entiende la app de hoy (`entender()`). En la muestra, oír y leer son de mentira. Falta verla en un iPhone y un Android reales.

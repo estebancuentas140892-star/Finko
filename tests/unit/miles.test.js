@@ -21,6 +21,20 @@ describe('miles() y desdeMiles()', () => {
     expect(miles(null)).toBe('');
   });
 
+  it('un valor copiado del banco con sus centavos no se multiplica por cien (ADR 378 D5)', () => {
+    expect(miles('$ 2.500.000,00')).toBe('2.500.000');
+    expect(desdeMiles('$2.500.000,50 ')).toBe(2_500_000);
+    expect(miles('1,500')).toBe('1.500');
+  });
+
+  it('"50 mil" y "2 millones" se entienden; "50" sigue siendo 50 (ADR 382 D3)', () => {
+    for (const [texto, n] of [['50 mil', 50_000], ['50mil', 50_000], ['$50 MIL pesos', 50_000], ['1,5 millones', 1_500_000], ['1.5 millones', 1_500_000],
+      ['1 millón', 1_000_000], ['2 millones 300 mil', 2_300_000], ['1.200 mil', 1_200_000], ['50', 50], ['50 m', 50], ['50 mi casa', 50]]) {
+      expect(desdeMiles(texto), texto).toBe(n);
+    }
+    expect(miles('50 mil')).toBe('50.000');
+  });
+
   it('desdeMiles devuelve el número, o null si no quedó ningún dígito', () => {
     expect(desdeMiles('1.500.000')).toBe(1_500_000);
     expect(desdeMiles('46900')).toBe(46_900);
@@ -49,6 +63,15 @@ describe('initMiles()', () => {
         <input id="nota" name="nota" type="text">
         <input id="suelto" type="text" inputmode="numeric" data-miles>
       </form>`;
+  });
+
+  it('las letras de "50 mil" se dejan ver y toman sus ceros al salir del campo', () => {
+    const c = document.getElementById('monto');
+    for (const v of ['50m', '50mi', '50mil']) { escribir(c, v); expect(c.value).toBe(v); }
+    c.dispatchEvent(new Event('focusout', { bubbles: true }));
+    expect(c.value).toBe('50.000');
+    escribir(c, '50 manzanas');
+    expect(c.value).toBe('50');
   });
 
   const escribir = (campo, valor, cursor = valor.length) => {

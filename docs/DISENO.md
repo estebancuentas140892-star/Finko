@@ -1,7 +1,7 @@
 # Cómo diseñamos Finko
 
 > **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
-> Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
+> Rige el **teléfono**. El computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-28.
 
@@ -31,10 +31,9 @@ El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdm
 
 ## 2. Para quién
 
-- Para cualquier edad, sobre todo quien no sabe de finanzas o entra poco
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
-- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
-- **Nada abruma**: a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
+- **En los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
+- **Nada abruma**: a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera.
 
 ---
 
@@ -93,15 +92,15 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Los dólares, igual.
-- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- Pesos así: $1.350.000. Dólares, igual.
+- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
-- **Lo que se toca va abajo,** cerca del pulgar, sin tapar.
+- **Se usa con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
 - **Los ejemplos cambian,** propios de su sección.
-- Ninguna palabra se parte ni cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
+- Ninguna palabra se parte ni cifra se corta. Antes baja de renglón que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
 - **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
