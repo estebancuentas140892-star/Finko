@@ -12,7 +12,7 @@
 
 ### ASP.3 - Lo que falta del estilo nuevo en Inicio
 - Prioridad  : media
-- Estado     : dibujado, aprobado y programado. Espera el turno de Inicio en el commit `feda4f04`, de la rama `claude/project-thread-og3107`
+- Estado     : dibujado, aprobado y programado. Espera el turno de Inicio en el commit `feda4f04`
 - Área       : code
 - Objetivo   : dos casos que ASP.2 dejó por fuera porque piden lógica nueva ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md), "Lo que falta"): la pregunta "¿Todavía tienes eso?" cuando vuelve después de mucho tiempo; y el primer renglón de quien empieza.
 - Secciones  : Inicio
