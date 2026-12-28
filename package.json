@@ -21,7 +21,8 @@
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\"",
     "hooks:on": "git config core.hooksPath .githooks && node -e \"console.log('Hook de pre-commit activado (.githooks).')\"",
     "lighthouse": "node scripts/lighthouse.js",
-    "capturas": "node scripts/capturas.mjs"
+    "capturas": "node scripts/capturas.mjs",
+    "lienzo": "node scripts/lienzo.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
