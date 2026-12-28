@@ -41,6 +41,7 @@ import {
   calcularFijosNoEsencialesMensuales,
   esDistribucionPersonalizadaValida,
   resumirPlanDistribucion,
+  cuentaDeCadaNecesidad,
   planComplementoDeficit,
   topeAbonoExtraDeuda,
   construirPlanInversiones,
@@ -5825,5 +5826,34 @@ describe('migración v57: las llaves de una cuenta (MC.19)', () => {
   it('lo que no cumple el formato se conserva como está, y sin datos queda en null', () => {
     expect(migrar({ llave: '12-34', tipoLlave: 'Celular' }).llaves).toEqual([{ tipo: 'Celular', valor: '12-34' }]);
     expect(migrar(null)).toBeNull();
+  });
+});
+
+// ── DE QUÉ CUENTA SALE CADA NECESIDAD (ADR 380, BUG-063) ──────────
+describe('cuentaDeCadaNecesidad()', () => {
+  const cuentas = [
+    { id: 'sueldo', saldo: 0, activa: true }, { id: 'nequi', saldo: 100, activa: true }, { id: 'vieja', saldo: 900, activa: false },
+  ];
+  const con = (compromisos, necesidades, cuentaOrigenId = 'sueldo') =>
+    cuentaDeCadaNecesidad(necesidades, { compromisos, cuentas, cuentaOrigenId }).map(n => [n.cuentaId, n.noAlcanza]);
+
+  it('usa la del descuento automático o la que la persona eligió', () => {
+    expect(con([{ id: 'a', cuentaPagoId: 'nequi' }], [{ id: 'a', monto: 60 }])).toEqual([['nequi', null]]);
+    expect(con([{ id: 'a', debitoAutomatico: true, cuentaDebitoId: 'nequi', cuentaPagoId: 'sueldo' }], [{ id: 'a', monto: 60 }])).toEqual([['nequi', null]]);
+  });
+
+  it('sale del ingreso sin cuenta, con la misma del ingreso o con una archivada o borrada', () => {
+    for (const cuentaPagoId of [undefined, null, 'sueldo', 'vieja', 'borrada']) {
+      expect(con([{ id: 'a', cuentaPagoId }], [{ id: 'a', monto: 60 }])).toEqual([[null, null]]);
+    }
+  });
+
+  it('dos pagos no cuentan dos veces el mismo dinero', () => {
+    const c = [{ id: 'a', cuentaPagoId: 'nequi' }, { id: 'b', cuentaPagoId: 'nequi' }];
+    expect(con(c, [{ id: 'a', monto: 60 }, { id: 'b', monto: 60 }])).toEqual([['nequi', null], [null, 'nequi']]);
+  });
+
+  it('sin datos no falla', () => {
+    expect(cuentaDeCadaNecesidad(undefined)).toEqual([]);
   });
 });

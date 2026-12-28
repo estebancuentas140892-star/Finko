@@ -45,10 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### El total arriba, en la Primera impresión (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 5:30 p. m. [La que escogió](relevo/total-arriba/README.md).
-- Subido, sin publicar. **En prueba:** todo el navegador.
-- **Siguiente paso:** unir el PR 246 (ya lo aprobó) y poner al día el lienzo.
+### El total arriba, en la Primera impresión (cuenta de Carlos Mario, lo dejó Astrid)
+- **Rama:** `claude/project-thread-nemk8s`, continúa el PR 246, ADR 383. 2026-12-28, 5:35 p. m. [La que escogió](relevo/total-arriba/README.md).
+- **Ya funciona:** todo, con `main` al día. **En prueba:** todo el navegador.
+- **Siguiente paso:** el visto del usuario, unirlo y poner al día el lienzo.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
