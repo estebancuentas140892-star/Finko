@@ -68,7 +68,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+
+### Llenar fácil y la factura al final (cuenta de Astrid)
+- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:45 p. m. Todo aprobado (ADR 381).
+- **Siguiente paso:** la parte 1, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

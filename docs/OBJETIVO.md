@@ -85,6 +85,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | "Ver opciones", el dinero y los grupos de Inicio como figuras aparte | Una sola figura, y el color dice qué es cada cosa ([361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)) |
 | Las cuentas en filas iguales | Cada una con los colores de su banco ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)) |
 | Papel en toda la app, y contornos en botones y ventanas | El papel, solo en la factura; lo demás flota, con relieve y sombra ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
+| Llenar sobre la factura de papel | Tres preguntas; la factura sale al aprobar, con sello ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) |
 | "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
 | Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
@@ -98,7 +99,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 - **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Se ve en [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
 - **Completos en la app:** Inicio, Primera impresión, Registrar y Día a día ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Con dibujo aprobado, falta en la app:** Fijos, en espera del visto del usuario a los cuatro de arriba.
+- **Aprobado, falta en la app:** Fijos, en espera del visto a los cuatro de arriba, y la factura al final.
 - **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
 - **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo nuevo va sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
 - **Qué sigue:** [RELEVO](RELEVO.md), sección 3. Rige lo que el usuario aprueba.
@@ -115,7 +116,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | "Haz lo que consideres mejor" | Claude decide, lo hace y cuenta qué escogió |
 | Algo que contradice lo anterior | Vale lo último. Se corrige acá y se le dice qué más cambia |
 
-- Pide varias opciones solo cuando lo dice. Si no, una, la recomendada.
+- Un diseño lo escoge viendo tres opciones, con la recomendada marcada.
 - Prefiere rehacer un dibujo a quedarse con una solución regular.
 - Quiere una muestra primero, no todo de una vez.
 
