@@ -1,12 +1,12 @@
 # Cómo trabajamos - Finko
 
-> Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las dos cuentas.
+> Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 9 KB.
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-28.
 
 ---
 
-## 1. Las cuatro páginas que comparten las dos cuentas
+## 1. Las cuatro páginas que comparten las cuentas
 
 | Página | Qué responde | Cada cuánto cambia |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ## 2. Al abrir una sesión
 
-1. Leer [RELEVO](RELEVO.md) en `main` y los PR abiertos: qué hace la otra cuenta y qué quedó a medias.
+1. Leer [RELEVO](RELEVO.md) en `main` y los PR abiertos: qué hacen las otras cuentas y qué quedó a medias.
 2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Leer la ficha de la sección en [`contexto/`](contexto/README.md).
 4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
@@ -34,14 +34,14 @@
 | Paso | Qué se hace | Termina cuando | Detalle |
 |---|---|---|---|
 | 1. Entender | Qué quiere lograr la persona, qué otra función toca y si hay una idea mejor | el usuario decidió | skill `triaje-tarea` |
-| 2. Avisar | Rama, PR en borrador y bloque en el relevo, **antes** de programar | la otra cuenta lo puede ver | [RELEVO](RELEVO.md), sección 1 |
+| 2. Avisar | Rama, PR en borrador y bloque en el relevo, **antes** de programar | las otras cuentas lo pueden ver | [RELEVO](RELEVO.md), sección 1 |
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Programar | Una parte pequeña a la vez, cada una completa | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
 | 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las seis compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 7. Mostrar | Decirle al usuario qué cambió, cómo verlo paso a paso y qué no se alcanzó | dio el visto bueno | [CLAUDE.md](../CLAUDE.md), sección 2 |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien | [OPERACION](OPERACION.md) |
-| 9. Cerrar | Documentos al día y bloque del relevo borrado | la otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
+| 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 6. Ningún otro se salta.
 
@@ -117,7 +117,7 @@ ADR, CHANGELOG y fichas de contexto conservan su plantilla.
 
 ---
 
-## 8. Que la otra cuenta pueda seguir
+## 8. Que otra cuenta pueda seguir
 
 Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en GitHub se pierde.**
 
@@ -131,7 +131,7 @@ Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en G
 2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función, y la fecha con la hora.
 3. **La copia de prueba,** el enlace de Vercel para ver un cambio, no se crea sola: gastaba el cupo del día para publicar. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true` y se sube. Se quita cuando ya lo miró, siempre antes de unir (regla del usuario, 2026-12-24).
 
-**Para seguir lo que dejó la otra cuenta**
+**Para seguir lo que dejó otra cuenta**
 
 1. Leer su bloque y su PR. Se sigue desde su siguiente paso, con sus decisiones: **no se rediseña ni se empieza de cero**.
 2. Traer su rama a la propia y subirla:

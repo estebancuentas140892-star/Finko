@@ -1,7 +1,7 @@
 # Relevo - Finko
 
 > Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
-> Se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. **Lo que no queda acá, la otra no lo sabe.**
+> Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-28.
@@ -16,7 +16,7 @@
    ```bash
    gh api 'repos/estebancuentas140892-star/Finko/pulls?state=open' --jq '.[] | "\(.number) \(.head.ref) \(.title)"'
    ```
-2. **Si la otra cuenta ya tiene ese frente, no se hace:** se le dice al usuario en qué va.
+2. **Si otra cuenta ya tiene ese frente, no se hace:** se le dice al usuario en qué va.
 3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso. El bloque dice:
    - **Rama,** PR, cuenta y última subida, con hora. **Qué es,** en una línea.
    - **Ya funciona:** lo que está subido y probado.
@@ -28,14 +28,14 @@
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si la otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia ahí.
+3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia ahí.
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
 ### Al terminar o hacer una pausa
 
 - **Terminado:** se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
-- **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de la otra: [METODO](METODO.md), sección 8.
+- **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
 - **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
 
 ### Qué no va acá
@@ -103,10 +103,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
-- **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, para qué sirve cada sección.** En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
   2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
@@ -115,10 +113,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 5. Texto para las instrucciones de cada proyecto
 
-Para el chat principal. Se pega **igual en los dos proyectos**:
+Para el chat principal. Se pega **igual en los cuatro proyectos**:
 
 ```
-Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
+Finko se trabaja desde 4 cuentas de Claude, la de Esteban, la de Astrid, la de Carlos Mario y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
 - Antes de empezar algo, lee ese archivo en main y revisa los PR abiertos, también los borradores. Si la otra cuenta ya lo está haciendo, dímelo y no lo repitas.
 - Antes de responderme, lee docs/OBJETIVO.md: qué busco, para qué sirve cada sección, qué aprobé y qué descarté. No me pidas que lo repita.
 - Trabaja como dice docs/METODO.md y diseña como dice docs/DISENO.md. Si te pido una regla nueva, escríbela ahí para que la otra cuenta también la siga.

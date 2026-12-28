@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: Registrar sin deslizar. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: el relevo para cuatro cuentas. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El relevo para cuatro cuentas - 2026-12-28**
+Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
+
 **Registrar cabe sin deslizar - 2026-12-28**
 Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
 
@@ -40,9 +43,6 @@ Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/3
 
 **Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
 Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
-
-**La línea de "Te faltan" - 2026-12-27**
-El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md)). SW v1161.
 
 ---
 

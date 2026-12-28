@@ -96,7 +96,7 @@ const esAvance = asunto => /^wip(\([^)]+\))?: /.test(asunto);
 /**
  * Hay en la rama un avance que tocó la app y que ningún commit normal cerró.
  *
- * Un avance se guarda sin E2E para que la otra cuenta lo pueda seguir. Si el
+ * Un avance se guarda sin E2E para que otra cuenta lo pueda seguir. Si el
  * commit que lo cierra solo trae documentos, su diff no toca la app y la
  * compuerta no se enteraría: por eso se mira la rama y no solo el diff.
  * Un commit normal que descienda del avance ya pasó por acá, así que lo cierra.
