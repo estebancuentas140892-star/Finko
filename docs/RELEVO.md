@@ -46,7 +46,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
+- En la app desde el PR 251 (ADR 378 y 382), y en "Hoy" del lienzo: las diez sugerencias.
+- **Para el PR 246 (Astrid):** sus siete arreglos ya están en `main`. Le queda lo que sumó después: el total arriba y "Otro lugar" completo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
