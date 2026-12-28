@@ -58,6 +58,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Qué es:** [APROBADO](APROBADO.md) y que `pnpm run relevo` lo muestre. Sin tocar la app.
 - **Siguiente paso:** el visto del usuario para unirlo.
 
+### En pausa, para quien siga
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), pasar las pruebas del navegador y pedir el visto.
+- **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
