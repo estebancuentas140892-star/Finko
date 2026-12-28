@@ -46,6 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### Lo que falta en el + (cuenta de Astrid)
+- **Rama:** `claude/project-thread-74y8vb`, ADR 376. MANO.2. 2026-12-28, 2:20 p. m.
+- **Qué es:** el cupo de una tarjeta, los datos para pagar una deuda, el ingreso que no ha llegado y los meses del fondo.
+- **Ya funciona:** nada todavía. **Siguiente paso:** los datos de una deuda, en `modules/ui/mano.js`, `_filas()`.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
