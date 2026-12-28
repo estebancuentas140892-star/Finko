@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(consejos): CON.5, "Guarda para una emergencia" con el valor en grande · 2026-12-27
+
+SW v1163. [ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+
+- `htmlBarraDelFondo()` acepta `guarda`: lo que sale va en azul (`--sale`).
+- Con la letra al 130 % en 320 x 740 cabe sin deslizar.
+
 ### feat(tesoreria): TC.1, tarjetas y cuentas con el aspecto de su banco · 2026-12-27
 
 SW v1162. [ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md), ficha [mis-cuentas](contexto/mis-cuentas.md).

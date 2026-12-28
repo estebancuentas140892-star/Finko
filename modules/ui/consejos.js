@@ -20,13 +20,13 @@ import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { conQueAlcanza, cualesPagos } from '../infra/inicio.js';
 import { desdeMiles, miles as conPuntos } from '../infra/miles.js';
-import { esc, f, hoy, htmlEnLineas } from '../infra/utils.js';
+import { esc, f, hoy } from '../infra/utils.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { calcularMontoTotalFondo, calcularObjetivoFondo, calcularProgresoFondo } from '../dominio/ahorro/logic.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
 import { cuentasActivas } from '../dominio/tesoreria/logic/cuentas.js';
 import { accionRegistrada, registrarAccion } from './actions.js';
-import { htmlLineas } from './anotar-vista.js';
+import { htmlBarraDelFondo } from './barra-del-fondo.js';
 import { dejadosVigentes, limiteParaEmpezar, serviciosDeVideo } from './consejos-cuales.js';
 import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -87,14 +87,19 @@ export function htmlPorque(c, { oculto }) {
 
 const _campo = (id, titulo, valor) => `<div class="dia-dato"><label for="${id}">${titulo}</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="${id}" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(conPuntos(valor || ''))}"></span></div>`;
 
+/** El valor arriba, en grande, y se escribe ahí mismo (ADR 374). `--n`: cuántos signos tiene, para que quepa. */
 export const htmlGuardar = ({ monto, cuentas, cuentaId }) => `
-    ${_cabeza('Para una emergencia')}
-    <div class="ini-hoja__cuerpo">
-      ${_campo('consejo-monto', 'Cuánto guardas', monto)}
-      <div class="fijo-aparte"><h3 id="consejo-de">De qué cuenta</h3><div class="fijo-opciones deu-cuentas" role="group" aria-labelledby="consejo-de">${cuentas.map(c => `<button type="button" data-action="consejo-cuenta" data-id="${esc(c.id)}" aria-pressed="${c.id === cuentaId}">${bancoAvatar(c.banco, c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}</div></div>
+    <header class="ini-hoja__cabeza ini-hoja__cabeza--valor cons-cabeza">
+      <h2 class="ini-hoja__titulo" id="consejo-titulo" tabindex="-1"><span class="valor-que">Guarda para una emergencia</span></h2>
+      <label class="cons-monto" for="consejo-monto"><span class="cons-monto__valor" aria-hidden="true">$</span><input class="cons-monto__valor" type="text" id="consejo-monto" aria-label="Cuánto guardas" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(conPuntos(monto || ''))}"><span class="cons-monto__lapiz" aria-hidden="true">${icon('edit')}</span></label>
+    </header>
+    <div class="ini-hoja__cuerpo cons-cuenta">
+      <h3 class="cons-de" id="consejo-de">¿De qué cuenta?</h3>
+      <div class="cons-cuentas" role="group" aria-labelledby="consejo-de"><div>${cuentas.map(c => `<button type="button" class="tema-tecla" data-action="consejo-cuenta" data-id="${esc(c.id)}" aria-pressed="${c.id === cuentaId}">${bancoAvatar(c.banco, c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}</div></div>
       <div id="consejo-resultado" aria-live="polite"></div>
+      <button type="button" class="ini-boton ini-boton--dinero" data-action="consejo-guardar-listo">${icon('check')}Guardar</button>
     </div>
-    <div class="ini-hoja__pie"><button type="button" class="ini-boton ini-boton--dinero" data-action="consejo-guardar-listo">Guardar</button></div>`;
+    <p class="ini-hoja__candado">${icon('lock')}<span id="consejo-sigue"></span></p>`;
 
 export const htmlPonerLimite = ({ categoria, gastado, propuesto }, { oculto }) => `
     ${_cabeza(`Límite para ${categoria === 'Café' ? 'café' : categoria}`, oculto ? '' : `Llevas ${f(gastado)} este mes.`)}
@@ -179,12 +184,16 @@ function _decirGuardar() {
   const impide = monto > 0 ? _loQueImpide(_guarda) : '';
   const queda = (dinero?.queda ?? 0) - monto;
   const falta = monto - (dinero?.minimo ?? 0);
-  const lineas = [
-    dinero && !oculto ? { icono: 'saldo', html: queda >= 0 ? htmlEnLineas([`Te quedan ${f(queda)}`, `Son ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}`])
-      : falta <= 0 ? `Para tus pagos te alcanza con ${conQueAlcanza(dinero)}.` : `Te faltarían ${f(falta)} para tus pagos ${cualesPagos(dinero)}.` } : null,
-    { icono: 'ahorro', html: `Siguen en ${esc(cuentas.find(c => c.id === cuentaId).nombre)}. En Finko cuentan como tu fondo.` },
-  ].filter(Boolean);
-  _el('consejo-resultado').innerHTML = impide ? `<p class="deu-aviso">${icon('alert')}<span>${esc(impide)}</span></p>` : monto > 0 ? htmlLineas('', lineas) : '';
+  const texto = (icono, t) => `<p class="cons-renglon cons-renglon--texto">${icon(icono)}<span>${_texto(t)}</span></p>`;
+  let html = '';
+  if (impide) html = texto('alert', impide);
+  else if (monto > 0 && dinero && !oculto) {
+    if (queda >= 0) html = `<div class="cons-renglon">${htmlBarraDelFondo({ queda, usa: monto, guarda: true })} <p>${_texto(queda > 0 ? `Son ${f(Math.floor(queda / dinero.dias))} para cada día, hasta el ${dinero.ultimoDia}` : `Te quedan ${f(0)} hasta el ${dinero.ultimoDia}`)}</p></div>`;
+    else html = falta <= 0 ? texto('saldo', `Para tus pagos te alcanza con ${conQueAlcanza(dinero)}.`) : texto('alert', `Te faltarían ${f(falta)} para tus pagos ${cualesPagos(dinero)}.`);
+  }
+  _el('consejo-resultado').innerHTML = html;
+  _el('consejo-sigue').textContent = `Sigue en ${cuentas.find(c => c.id === cuentaId).nombre}, guardado en tu fondo`;
+  _el('consejo-monto').parentElement.style.setProperty('--n', String(conPuntos(monto || '').length + 1));
 }
 
 function _guardarFondo() {

@@ -358,6 +358,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
+| 374 | [Guardar para una emergencia, con el valor en grande y su línea](374-guardar-para-una-emergencia-con-su-linea.md) | Vigente (ajusta el 286) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

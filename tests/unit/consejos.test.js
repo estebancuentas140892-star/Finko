@@ -285,7 +285,8 @@ describe('los botones', () => {
 
   it('guardar: empieza el fondo sin mover la cuenta, y se puede deshacer', () => {
     toca('consejo-guardar');
-    expect(limpio(document.getElementById('consejo-resultado'))).toContain(`Te quedan ${f(385_000)} Son ${f(38_500)} para cada día, hasta el 31`);
+    expect(limpio(document.getElementById('consejo-resultado'))).toBe(`Te quedan ${f(385_000)} Guardas ${f(50_000)} Son ${f(38_500)} para cada día, hasta el 31`);
+    expect(limpio(document.getElementById('consejo-sigue'))).toBe('Sigue en Nequi, guardado en tu fondo');
     toca('consejo-guardar-listo');
     expect(S.ahorro.aportes).toMatchObject([{ monto: 50_000, fecha: HOY }]);
     expect(S.ahorro.fondoEmergencia).toMatchObject({ activo: true, guardadoEn: { cuentaId: 'a' } });
@@ -306,6 +307,17 @@ describe('los botones', () => {
     S.ingresos = [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 27, activo: true }];
     guardar(200_000);
     expect(resultado()).toContain('Para tus pagos te alcanza con tu ingreso del 27.');
+  });
+
+  it('guardar con el ojo cerrado no muestra ni el valor ni la línea', () => {
+    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, ingresos: S.ingresos, hoyISO: HOY }), oculto: true }));
+    toca('consejo-guardar');
+    const campo = document.getElementById('consejo-monto');
+    expect(campo.value).toBe('');
+    campo.value = '50000';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(document.getElementById('consejo-resultado').innerHTML).toBe('');
+    expect(document.getElementById('consejo-cuerpo').textContent).not.toMatch(/\d/);
   });
 
   it('guardar más de lo que hay en la cuenta no se puede', () => {
