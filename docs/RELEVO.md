@@ -46,6 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### La app rápida en celulares modestos (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-xcng0a`, ADR 379. 2026-12-28, 3:10 p. m.
+- **Qué es:** que abrir y tocar sea rápido en un Redmi Note 11, sin cambiar diseño ni funciones, con un tope para que no vuelva a pasar. Sigue el ADR 373.
+- **Siguiente paso:** medir con `perf:fluidez` sobre `dist/` y quitar lo que más frena.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
