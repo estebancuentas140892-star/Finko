@@ -46,6 +46,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### Tarjetas y cuentas con el aspecto de su banco (cuenta de Linay)
+- **Rama:** `claude/project-thread-i8k8ut`, ADR 370. 2026-12-27, 10:35 p. m. Mis cuentas en el teléfono, aprobado en muestra.
+- **Siguiente paso:** guardar el corte y la cuota de manejo de la tarjeta de crédito (`compromisos/logic/modelo.js`); después, dibujarlas (`tesoreria/views/cuentas.js`).
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan".
 
