@@ -147,6 +147,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): el valor de un pago va en el color de la letra, no en verde.
 - 2026-12-27 INI.15 ([ADR 333](../DECISIONS/333-los-grupos-de-inicio-en-metal.md)): los tres grupos en los cuadros de metal de Día a día, sobre el borde de la portada.
 - 2026-12-25 ASP.7 ([ADR 308](../DECISIONS/308-el-total-y-lo-que-puedes-gastar.md)): el total en grande, lo que se puede gastar en una casilla dorada y el verde de la barra.
 - 2026-12-25 ASP.4 ([ADR 304](../DECISIONS/304-la-portada-de-inicio-verde-noche.md)): verde noche, saludo junto al logo, un solo ojo al lado de la cifra, y las cuentas y el fondo en la portada.

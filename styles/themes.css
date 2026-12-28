@@ -51,7 +51,7 @@ body.light-theme {
   /* El tono suave de cada apartado (ADR 309 D8) */
   --fk-tono-gast: #f5ded3; --fk-tono-gast-tinta: #682a0c; --fk-tono-gast-borde: #c08469;
   --fk-tono-fijos: #d3e6ee; --fk-tono-fijos-tinta: #0a4359; --fk-tono-fijos-borde: #6799ae;
-  --fk-tono-deudas: #f3dce7; --fk-tono-deudas-tinta: #560a31; --fk-tono-deudas-borde: #bf819f;
+  --fk-tono-deudas: #f4dce2; --fk-tono-deudas-tinta: #450a1e; --fk-tono-deudas-borde: #bf8193;
   --fk-tono-presupuesto: #e7e4d0; --fk-tono-presupuesto-tinta: #443c04; --fk-tono-presupuesto-borde: #9b9466;
   --fk-tono-fondo: #d5e9db; --fk-tono-fondo-tinta: #0c3d22; --fk-tono-fondo-borde: #6f9e7f;
   --fk-tono-apartados: #e1e6d3; --fk-tono-apartados-tinta: #2a330a; --fk-tono-apartados-borde: #8e986b;
@@ -59,7 +59,7 @@ body.light-theme {
   --fk-tono-inversion: #d5e8e5; --fk-tono-inversion-tinta: #063b38; --fk-tono-inversion-borde: #6f9c97;
   --fk-tono-tesoreria: #d9e4f8; --fk-tono-tesoreria-tinta: #132a66; --fk-tono-tesoreria-borde: #7a93c8;
   --fk-tono-movimientos: #eee1d5; --fk-tono-movimientos-tinta: #3d2203; --fk-tono-movimientos-borde: #ac8e74;
-  --fk-tono-personales: #f1dceb; --fk-tono-personales-tinta: #4e1145; --fk-tono-personales-borde: #b883ac;
+  --fk-tono-personales: #f0dcf2; --fk-tono-personales-tinta: #561459; --fk-tono-personales-borde: #b684b9;
   --fk-tono-agenda: #e0e1f7; --fk-tono-agenda-tinta: #2f2878; --fk-tono-agenda-borde: #8d8ec8;
   --fk-tono-analisis: #dee4ec; --fk-tono-analisis-tinta: #222d40; --fk-tono-analisis-borde: #8894a8;
   --fk-tono-config: #e4e3e0; --fk-tono-config-tinta: #35332c; --fk-tono-config-borde: #96938c;
@@ -138,7 +138,7 @@ body.light-theme {
   --fk-parte-movimientos: linear-gradient(150deg, #dcc9a6, #c4a97c);
   --fk-parte-movimientos-fuerte: #4d2800;
   --fk-parte-personales: linear-gradient(150deg, #fbcffb, #f4a9f4);
-  --fk-parte-personales-fuerte: #93207f;
+  --fk-parte-personales-fuerte: #8d2b90;
   --fk-parte-agenda: linear-gradient(150deg, #e6e9ff, #c9cfff);
   --fk-parte-agenda-fuerte: #665cd0;
   --fk-parte-analisis: linear-gradient(150deg, #cdd6e2, #afbbcd);
@@ -155,8 +155,8 @@ body.light-theme {
   --fk-portada-gast-2: #682a0c;
   --fk-portada-fijos-1: #0e597a;
   --fk-portada-fijos-2: #0a4359;
-  --fk-portada-deudas-1: #94235a;
-  --fk-portada-deudas-2: #560a31;
+  --fk-portada-deudas-1: #7d1638;
+  --fk-portada-deudas-2: #450a1e;
   --fk-portada-presupuesto-1: #5e5406;
   --fk-portada-presupuesto-2: #443c04;
   --fk-portada-tesoreria-1: #2a4ea9;
@@ -169,8 +169,8 @@ body.light-theme {
   --fk-portada-metas-2: #361656;
   --fk-portada-inversion-1: #0d5d58;
   --fk-portada-inversion-2: #063b38;
-  --fk-portada-personales-1: #8b297c;
-  --fk-portada-personales-2: #4e1145;
+  --fk-portada-personales-1: #8d2b90;
+  --fk-portada-personales-2: #561459;
   --fk-portada-movimientos-1: #754a1e;
   --fk-portada-movimientos-2: #3d2203;
   --fk-portada-agenda-1: #4f47a1;
@@ -294,6 +294,8 @@ body.light-theme {
   --fk-cat-tecnologia:      #8784d5;
   --fk-cat-servicios:       #56627a;
   --fk-cat-otros:           #5b5f5b;
+  --fk-cat-fijos:           #12719b;
+  --fk-cat-deudas:          #8a1c40;
 
   /* ── BOTÓN PRIMARIO ──────────────────────────────────────── */
   --fk-btn-primary-bg:    #184e40;   /* el bosque del isotipo: blanco a 9,5:1 */

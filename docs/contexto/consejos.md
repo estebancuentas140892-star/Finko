@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: CON.3 (2026-12-27, SW v1153).
+- **Verificado contra**: CON.3 (2026-12-27, SW v1156).
 
 **Dónde vive**
 

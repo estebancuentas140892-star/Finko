@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan" (`ui/barra-del-fondo.js`).
+- En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan".
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -55,14 +55,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- ADR 347. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
-- En la app, con grosor (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md).
+- En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)

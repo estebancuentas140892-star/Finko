@@ -14,11 +14,33 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
 
-SW v1153. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+SW v1156. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
 
 - El redondeo de "Guarda para una emergencia" lo absorbe lo que gastaría, para que la resta cuadre.
 - En un servicio de video que no se cobra cada mes, el renglón dice lo que pesa al mes.
 - Lo que ajusta la cabeza y el pie en pantallas bajas está en `botones-y-ventanas.css`: su capa le gana a `consejos.css`.
+
+### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
+
+SW v1155. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
+
+- Un `Dato` acepta `opcional`: dice "Opcional" en línea de puntos. Lo demás que falta va resaltado, y el CSS marca lo que sigue (`--resalta`).
+- `LAPIZ` sale de `factura-viva.js`; `htmlTotal()` lo lleva.
+
+### style(app): TIN.20, volver y cerrar con aro de metal · 2026-12-27
+
+SW v1154. [ADR 367](DECISIONS/367-volver-y-cerrar.md).
+
+- Una sola regla en `botones-y-ventanas.css` viste todas las flechas de volver y las X del teléfono; el dibujo son `--fk-glifo-volver` y `--fk-glifo-cerrar`.
+- Con ratón, el clic en la pantalla de los lugares ya no se pierde al bajar el teclado (`onboarding.js`).
+
+### style(colores): COL.1, un color, una sola idea · 2026-12-27
+
+SW v1153. [ADR 365](DECISIONS/365-un-color-una-sola-idea.md), ficha [categorias](contexto/categorias.md).
+
+- Deudas pasa a vino y Me deben a violeta: portada, sello y tono.
+- Un gasto fijo lleva el dibujo de su categoría, o el sello de Fijos, también en Movimientos, Calendario y Análisis.
+- En Inicio, el valor de un pago va en el color de la letra; el verde queda para lo que entra o va bien.
 
 ### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
 

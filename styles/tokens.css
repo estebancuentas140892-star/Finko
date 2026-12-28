@@ -54,6 +54,9 @@
   --fk-tiquete-blanco: #ffffff;
   --fk-tiquete-raya:   rgba(37, 40, 45, 0.5);
   --fk-tiquete-nuevo:  #ffe9a8;
+  --fk-tiquete-hueco:  #dcf6e4;   /* el resaltador de lo que falta (ADR 366) */
+  --fk-tiquete-sigue:  #a5ebbf;   /* y el de lo que sigue */
+  --fk-tiquete-lapiz:  #0b3d2b;   /* su pregunta y su raya: 7 a 1 o más en los dos */
   --fk-tiquete-mesa:   #e3e8df;   /* el fondo en claro, para que el papel resalte */
   --fk-tiquete: linear-gradient(90deg, rgba(40, 44, 50, 0.13), transparent 7% 93%, rgba(40, 44, 50, 0.13)), repeating-linear-gradient(180deg, rgba(40, 44, 50, 0.022) 0 1px, transparent 1px 3px), linear-gradient(175deg, #ffffff, #f6f6f3 55%, #fdfdfb);
   --fk-font-tiquete: 'DM Mono', ui-monospace, monospace;
@@ -223,6 +226,8 @@
   --fk-cat-tecnologia:      #c1c1fe;
   --fk-cat-servicios:       #9aa6bd;
   --fk-cat-otros:           #999d99;
+  --fk-cat-fijos:           #45a5cb;   /* lo que pagan Fijos y Deudas lleva el color de su parte (ADR 365) */
+  --fk-cat-deudas:          #d9728f;
 
   /* Relieve de la identidad (ADR 127 D3 y D4): el filo de luz de lo que
      tiene color propio (primario, "Registrar"), el hundido al presionar y
@@ -342,7 +347,7 @@
      El color es el de su portada en claro. */
   --fk-sello-gast: linear-gradient(135deg, #ae4f1a, #682a0c);
   --fk-sello-fijos: linear-gradient(135deg, #12719b, #0a4359);
-  --fk-sello-deudas: linear-gradient(135deg, #94235a, #560a31);
+  --fk-sello-deudas: linear-gradient(135deg, #8a1c40, #450a1e);
   --fk-sello-presupuesto: linear-gradient(135deg, #766907, #443c04);
   --fk-sello-fondo: linear-gradient(135deg, #1f7a49, #0c3d22);
   --fk-sello-apartados: linear-gradient(135deg, #5e6c18, #2a330a);
@@ -350,7 +355,7 @@
   --fk-sello-inversion: linear-gradient(135deg, #107069, #063b38);
   --fk-sello-tesoreria: linear-gradient(135deg, #3059c2, #132a66);
   --fk-sello-movimientos: linear-gradient(135deg, #7a4d1f, #3d2203);
-  --fk-sello-personales: linear-gradient(135deg, #a23090, #4e1145);
+  --fk-sello-personales: linear-gradient(135deg, #a236a5, #561459);
   --fk-sello-agenda: linear-gradient(135deg, #6057c4, #2f2878);
   --fk-sello-analisis: linear-gradient(135deg, #4d5f7d, #222d40);
   --fk-sello-config: linear-gradient(135deg, #6f6b60, #35332c);
@@ -393,8 +398,8 @@
   --fk-portada-gast-2: #451c07;
   --fk-portada-fijos-1: #0f5371;
   --fk-portada-fijos-2: #072e40;
-  --fk-portada-deudas-1: #651a3d;
-  --fk-portada-deudas-2: #3b0b23;
+  --fk-portada-deudas-1: #5f1531;
+  --fk-portada-deudas-2: #360a1a;
   --fk-portada-presupuesto-1: #554c08;
   --fk-portada-presupuesto-2: #312b03;
   --fk-portada-tesoreria-1: #223f86;
@@ -407,8 +412,8 @@
   --fk-portada-metas-2: #2a1244;
   --fk-portada-inversion-1: #0e5753;
   --fk-portada-inversion-2: #052c2a;
-  --fk-portada-personales-1: #702364;
-  --fk-portada-personales-2: #3a0d33;
+  --fk-portada-personales-1: #6e2476;
+  --fk-portada-personales-2: #3b0f42;
   --fk-portada-registrar-1: var(--fk-portada-inicio-1);
   --fk-portada-registrar-2: var(--fk-portada-inicio-2);
   --fk-portada-registrar-tinta: #ffffff;
@@ -435,6 +440,14 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  /* Volver y cerrar (ADR 367): aro de plata, centro abombado y su figura en metal. */
+  --fk-aro: linear-gradient(150deg, #ffffff, #dfe7e3 35%, #98a5a0 75%, #dbe3df);
+  --fk-aro-borde: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.35), 0 8px 14px -2px rgba(0, 0, 0, 0.42);
+  --fk-aro-centro: #17684a;
+  --fk-aro-brillo: radial-gradient(42% 28% at 50% 12%, rgba(255, 255, 255, 0.45), transparent), radial-gradient(circle at 50% 30%, transparent, rgba(0, 0, 0, 0.34) 85%);
+  --fk-aro-hondo: 0 0 0 0.75px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  --fk-glifo-volver: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3ClinearGradient id='p' x1='0' y1='2' x2='0' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f2f6f4'/%3E%3Cstop offset='1' stop-color='%23c3cec9'/%3E%3C/linearGradient%3E%3Cpath d='M11.4 2.4h6L11 12l6.4 9.6h-6L5 12z' transform='translate(0 1.4)' fill='%23000' stroke='%23000' stroke-width='.9' stroke-linejoin='round' opacity='.45'/%3E%3Cpath d='M11.4 2.4h6L11 12l6.4 9.6h-6L5 12z' fill='url(%23p)' stroke='url(%23p)' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --fk-glifo-cerrar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3ClinearGradient id='p' x1='0' y1='2' x2='0' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f2f6f4'/%3E%3Cstop offset='1' stop-color='%23c3cec9'/%3E%3C/linearGradient%3E%3Cpath d='M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8' transform='translate(0 1.4)' stroke='%23000' stroke-width='4.2' fill='none' opacity='.45'/%3E%3Cpath d='M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8' stroke='url(%23p)' stroke-width='4.2' fill='none'/%3E%3C/svg%3E");
   --fk-portada-luz: rgba(255, 255, 255, 0.2);    /* el metal (ADR 331): la luz de la izquierda */
   --fk-portada-luz-2: rgba(255, 255, 255, 0.12);   /* la de la derecha */
   --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
