@@ -18,6 +18,7 @@ SW v1167. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
 
 - Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
 - `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
+- El total es el primer renglón (`_htmlTotal`) y "Otro lugar" va en el pie, encima de "Ver mi dinero".
 - `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
 
 ### docs(diseno): ORD.4, el lienzo igual a la app · 2026-12-28

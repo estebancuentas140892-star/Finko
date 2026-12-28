@@ -86,13 +86,13 @@ test.describe('primer uso (ADR 271)', () => {
     // Con el teclado abierto ese botón espera: "Listo" lo baja.
     await page.locator('#lugar-monto').blur();
     await page.locator('[data-action="lugar-agregar"]').click();
-    await expect(cuadros).toHaveCount(6);
+    await expect(cuadros).toHaveCount(5);
     await expect(onb(page).locator('.pu-listo')).toContainText('Cooperativa');
     expect(await sobra()).toBeLessThanOrEqual(1);
 
     await otro();
     await onb(page).locator('[data-action="lugar-quitar"]').click();
-    await expect(cuadros).toHaveCount(6);
+    await expect(cuadros).toHaveCount(5);
     await expect(onb(page).locator('.pu-listo')).toContainText('$250.000');
   });
 
@@ -218,6 +218,24 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('.pu-velo').click({ position: { x: 190, y: 30 } });
     await expect(hoja).toHaveCount(0);
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
+  });
+
+  test('con todos los lugares llenos, el total va arriba y los dos botones quedan completos abajo (ADR 378 D4)', async ({ page }) => {
+    for (const [width, height, letra] of [[320, 568, 100], [360, 640, 130], [393, 700, 100]]) {
+      await page.setViewportSize({ width, height });
+      const lugares = ['nequi', 'daviplata', 'bancolombia', 'davivienda', 'efectivo', 'nu', 'lulo'].map(id => ({ id, monto: 99_000_000, nombre: '' }));
+      await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await expect(page.locator('#lugares-suma')).toHaveText('$693.000.000');
+      const m = await page.evaluate(() => {
+        const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
+        const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
+        const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
+        return { primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+      });
+      expect(m, `${width} x ${height}`).toEqual({ primero: true, abajo: true, enOrden: true, caben: true });
+    }
   });
 
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {

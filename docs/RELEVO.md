@@ -46,9 +46,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La Primera impresión, hasta lo más mínimo (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 378. 2026-12-28, 2:50 p. m.
-- **Ya funciona:** los siete arreglos del ADR 378.
-- **Se espera:** que Astrid diga si se publican. **Después:** tres opciones para una sola mano (volver, la X, "Quitar"), sin repetir las sugerencias 7 a 10.
+- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 378. 2026-12-28, 4:35 p. m.
+- **Ya funciona:** los siete arreglos del ADR 378 y el total arriba (opción 3, la escogió Astrid).
+- **Siguiente paso:** publicarlo. **Después:** una sola mano (volver, la X, "Quitar"), sin repetir las sugerencias 7 a 10.
 
 ### El lienzo, igual a la app (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-9fkvli`, PR 249. 2026-12-28, 3:50 p. m.
@@ -111,6 +111,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-28, en la Primera impresión el total va arriba** y "Otro lugar" siempre se lee completo.
 - **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte, con hoy y el cambio. Quien implementa un diseño lo actualiza ahí ([cómo](relevo/lienzo-al-dia.md)). Se prueba como quien menos sabe usar un celular.
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.

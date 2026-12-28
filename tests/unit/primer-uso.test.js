@@ -15,7 +15,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlPasoNombre } from '../../modules/ui/onboarding.js';
 import {
-  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, leerBorrador, quitarLugar, textoSuma,
+  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, largoDelTotal, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -110,7 +110,24 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('#lugares-suma').textContent).toBe('$480.000');
     const lista = div(htmlPasoLugares({ ...b, abierto: null }));
     expect(lista.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
-    expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(4);
+    expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(3);
+  });
+
+  it('el total va arriba y "Otro lugar" en el pie, también sin lugares por ofrecer (ADR 378 D4)', () => {
+    const todos = LUGARES.filter(l => l.id !== 'otro').map(l => lugar(l.id, 10_000));
+    const d = div(htmlPasoLugares({ lugares: todos, abierto: null }));
+    expect(d.querySelector('.pu-cuadro .pu-total').textContent.replace(/\s+/g, ' ')).toBe('En total tienes $50.000');
+    expect([...d.querySelectorAll('.pu__pie button')].map(b => b.textContent.trim())).toEqual(['Otro lugar', 'Ver mi dinero']);
+    expect(d.querySelector('.pu-lugares')).toBeNull();
+    expect(div(htmlPasoLugares({ lugares: [lugar('nequi', 5)], abierto: null })).querySelector('.pu-total').hidden).toBe(true);
+  });
+
+  it('el total ya está cuando se abre el segundo lugar, antes de escribir', () => {
+    expect(textoSuma({ lugares: [lugar('nequi', 5_000), lugar('efectivo')], abierto: 'efectivo' })).toBe('$5.000');
+  });
+
+  it('un total larguísimo baja de tamaño', () => {
+    expect(['$1.500.000', '$75.000.000', '$750.000.000.000'].map(largoDelTotal)).toEqual(['corto', 'medio', 'largo']);
   });
 
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {

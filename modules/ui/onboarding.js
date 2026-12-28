@@ -34,7 +34,7 @@ import { vigilarHoja } from './hojas.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, saludo, textoSuma,
+  abrirLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -415,11 +415,8 @@ function _alEscribir(e) {
   nota.hidden = !nota.textContent;
   const suma = document.getElementById('lugares-suma');
   suma.textContent = textoSuma(b);
-  const renglon = suma.closest('.pu-suma');
-  const aparece = renglon.hidden && !!suma.textContent;
-  renglon.hidden = !suma.textContent;
-  // El pie crece hacia arriba: la hoja sube lo mismo y el monto no queda tapado.
-  if (aparece) _overlay().scrollTop += renglon.offsetHeight;
+  suma.dataset.largo = largoDelTotal(suma.textContent);
+  suma.closest('.pu-total').hidden = !suma.textContent;
 }
 
 function _enviarLugares() {

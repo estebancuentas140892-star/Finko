@@ -933,8 +933,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      ventana en camino quedaba por fuera, con el teclado abierto (ADR 359). */
   body:not(.kid) .primer-uso > .modal--onboarding { animation: none; transition: none; }
   body:not(.kid) .pu-monto input { scroll-margin-top: 2.6rem; }
-  body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
-  body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
