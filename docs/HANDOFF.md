@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: Registrar sin deslizar. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: una sola línea de trabajo. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,23 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9251/9251 (2026-12-28, SW v1165) |
-| Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9276/9276 (2026-12-28, SW v1166) |
+| Tests E2E | 1.460/1.460 y tres que dependen del día (SW v1166). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **5** (BUG-052, 060, 063, 065 y 068). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **6** (BUG-052, 060, 063, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Una sola línea de trabajo - 2026-12-28**
+El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
+
+**El relevo para cuatro cuentas - 2026-12-28**
+Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
 
 **Registrar cabe sin deslizar - 2026-12-28**
 Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
@@ -38,15 +44,11 @@ El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-
 **La app responde al toque - 2026-12-27**
 Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
 
-**Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
-Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
-
-**La línea de "Te faltan" - 2026-12-27**
-El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md)). SW v1161.
-
 ---
 
 ## 3. Qué sigue
+
+**Primero, la sección en la que vamos:** [RELEVO](RELEVO.md), sección 2. Lo de abajo espera su turno.
 
 - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): siguen MEJ.6b, MEJ.7 y MEJ.8; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d y NIV.3 a NIV.5; NIV.3 espera el diseño de Análisis.
@@ -61,4 +63,4 @@ El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-lin
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
 - **Iniciativa APR** ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), solo del niño desde el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md)): APR.5b cerrada (Tino, ronda 2, [095](DECISIONS/095-tino-en-el-sprite.md)); la revisión pedagógica es trabajo externo.
-- **Antes de tocar una sección:** su ficha en [`contexto/`](contexto/README.md); antes de explorar el código, [`ARCHITECTURE.md`](ARCHITECTURE.md) sección 13.
+- **Antes de tocar una sección:** su ficha en [`contexto/`](contexto/README.md); antes de explorar el código, el [`MAPA`](MAPA.md).

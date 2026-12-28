@@ -19,6 +19,23 @@ SW v1166. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
 - Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026, cotejados con el texto firmado.
 - `valores-del-anio.test.js` prueba el paso de diciembre a enero en los tres niveles; cuando entre el IPC de 2026, comprueba el tope del arriendo sin tocarla.
 
+### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.
+
+- `docs/MAPA.md` sale de mirar cada pantalla con datos inventados, no de la memoria. Reemplaza las tablas 13.1 a 13.3 de ARCHITECTURE, que no conocían las vistas del teléfono.
+- `scripts/relevo.js` lee la rama de cada PR y no solo `main`: una sesión que se quedó sin uso no alcanza a unir su bloque.
+- `scripts/sin-uso.json` y las listas de `misma-linea.test.js` son lo que ya sobraba: solo pueden achicarse.
+- Las instrucciones para pegar en cada proyecto se quitaron de RELEVO: las reglas viven en el repositorio y Claude las lee solo.
+
+### docs(relevo): de dos a cuatro cuentas · 2026-12-28
+
+Finko se trabaja desde las cuentas de Esteban, Astrid, Carlos Mario y Linay. Sin cambios en la app.
+
+- La sección 5 del relevo es la copia literal de las instrucciones de cada proyecto: si cambia una, cambia la otra.
+- Salieron de la sección 4 del relevo dos decisiones que ya están en OBJETIVO, sección 3, y en DISENO, sección 1.
+- Los ADR y las entradas viejas conservan "dos cuentas": era cierto en su fecha.
+
 ### style(registrar): MANO.8, Registrar cabe sin deslizar · 2026-12-28
 
 SW v1165. [ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md), ficha [mano](contexto/mano.md).

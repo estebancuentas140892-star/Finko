@@ -16,6 +16,9 @@
     "test:e2e": "playwright test && node scripts/e2e-sello.js",
     "test:e2e:ui": "playwright test --ui",
     "e2e:check": "node scripts/necesita-e2e.js",
+    "sin-uso": "node scripts/sin-uso.js",
+    "relevo": "node scripts/relevo.js",
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\"",
     "hooks:on": "git config core.hooksPath .githooks && node -e \"console.log('Hook de pre-commit activado (.githooks).')\"",
     "lighthouse": "node scripts/lighthouse.js",
     "capturas": "node scripts/capturas.mjs"

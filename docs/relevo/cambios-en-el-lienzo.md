@@ -1,7 +1,7 @@
 # "Cambios": el espacio del usuario en cada página del lienzo
 
-> Revisado: 2026-12-26. **Estado: puesto en las 9 páginas del lienzo.**
-> Lo puso la cuenta de Linay. Las dos lo leen y lo atienden.
+> Revisado: 2026-12-28. **Estado: puesto en las 9 páginas del lienzo.**
+> Lo puso la cuenta de Linay. Todas lo leen y lo atienden.
 
 ## Para qué sirve
 
