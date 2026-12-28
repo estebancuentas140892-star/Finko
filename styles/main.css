@@ -44,6 +44,7 @@
 @import './fijos.css' layer(captura);
 @import './deudas.css' layer(captura);
 @import './limites.css' layer(captura);
+@import './viaje.css' layer(captura);
 @import './por-resolver.css' layer(captura);
 @import './consejos.css' layer(captura);
 @import './reparto.css' layer(captura);

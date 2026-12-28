@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9208/9208 (2026-12-27, SW v1159) |
-| Tests E2E | 1.407/1.407 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9227/9227 (2026-12-27, SW v1162) |
+| Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,19 +30,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
-Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1160.
+Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
+
+**La línea de "Te faltan" - 2026-12-27**
+El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md)). SW v1161.
+
+**La meta de un viaje, con un avión que avanza - 2026-12-27**
+Empieza en 0 y se mueve con cada aporte ([ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). SW v1160.
 
 **Ver pasar el dinero al transferir y retirar - 2026-12-27**
 Los billetes cruzan de un banco a otro o salen del cajero ([ADR 368](DECISIONS/368-ver-pasar-el-dinero.md)). SW v1159.
 
 **Un lugar antes de registrar - 2026-12-27**
 Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1158.
-
-**El tema claro y oscuro en "Tu perfil" - 2026-12-27**
-Al tocar la inicial, con "Como el celular" ([ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md)). SW v1157.
-
-**"Por qué te lo decimos" con su línea - 2026-12-27**
-La cuenta de cada consejo, en renglones ([ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md)). SW v1156.
 
 ---
 

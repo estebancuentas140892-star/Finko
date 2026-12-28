@@ -143,6 +143,11 @@
   /* Tarjeta de identidad (ADR 127 D5): el total de cada sección va en el
      tono profundo de su color, igual en los dos temas. La tinta es el
      fondo del bosque más oscuro; el texto y las capas de adentro, blanco. */
+  /* ADR 369: el cielo de la meta de un viaje, con texto blanco (5,6 y 9,3 a 1). */
+  --fk-viaje-1:      #7446d6;
+  --fk-viaje-2:      #4e2aa3;
+  --fk-viaje-falta:  rgba(255, 255, 255, 0.72);
+  --fk-viaje-sombra: rgba(20, 5, 60, 0.45);
   --fk-hero-tinta:   #0a0f0e;
   --fk-hero-texto:   #ffffff;
   --fk-hero-texto-2: rgba(255, 255, 255, 0.86);
@@ -508,11 +513,10 @@
   --fk-cajero-hueco: inset 0 2px 4px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.7);
   --fk-cajero-luz: #2fd07f;
   --fk-aviso-curva: 26px;           /* la punta de afuera */
-  /* Un valor con luz y su etiqueta; y la línea del fondo (ADR 360). */
+  /* Un valor con luz y su etiqueta (ADR 360). */
   --fk-luz: linear-gradient(100deg, #ffffff, #8ff0c4 60%, #d9ffec);
   --fk-luz-suave: rgba(255, 255, 255, 0.14);
   --fk-luz-tinta: #e6fff3;
-  --fk-fondo-llena: linear-gradient(180deg, #ffffff, #bfe8d2);
   /* Una parte de lo que sobra, en Inicio (ADR 358). */
   --fk-porcion-guarda: linear-gradient(180deg, #2fa777, #0f6b49);
   /* "Por qué te lo decimos" (ADR 362): los metales del claro, con más luz para verse sobre el verde. */
@@ -520,6 +524,7 @@
   --cons-cierre: linear-gradient(150deg, rgba(120, 235, 180, 0.26), rgba(120, 235, 180, 0.14));
   --cons-sombra: none;
   --cons-apoyo: #e4efe9;
+  --fondo-placa: #12382f;   /* la línea del fondo sobre un botón (ADR 371) */
   --cons-canal: #0b2c24;
   --cons-orilla: 0px;   /* sin orilla: en oscuro se lee como un contorno negro */
   --cons-hueco: inset 0 1px 4px rgba(0, 0, 0, 0.35);
