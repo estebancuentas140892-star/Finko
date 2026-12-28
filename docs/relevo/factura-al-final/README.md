@@ -1,6 +1,6 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. Falta escoger cómo se destacan Hablar y Leer documento, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. Falta escoger cómo empieza el + de Inicio, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
@@ -20,12 +20,30 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 | Parte | Qué se hace | Dónde |
 |---|---|---|
 | 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
+| 1b. Cómo empieza el + | En Inicio, qué se anota. En una sección, directo a cómo | `ui/apunte.js`, `ui/anotar-seccion.js`, `ui/formas.js` |
 | 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
 | 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
 | 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
 | 4. Volver a abrirla | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
 | 5. Las demás puertas | El + de las otras secciones, y lo que llega por voz, foto o mensaje | `ui/anotar.js`, `ui/anotar-vista.js`, `ui/mano.js` |
 | 6. Quitar lo que sobra | El resaltador y los campos dentro del papel, con sus pruebas | `pnpm run sin-uso` |
+
+## Qué pregunta cada sección
+
+*Propuesta. Cada formulario se dibuja y se aprueba en el turno de su sección. La muestra trae Día a día y Fijos.*
+
+| Sección | Sus preguntas |
+|---|---|
+| Día a día | cuánto fue, en qué, con qué pagaste |
+| Fijos | cuánto es, qué pago es, qué día se paga |
+| Deudas | cuánto debes, a quién, qué cuota y qué día |
+| Límites | en qué categoría, cuánto es lo máximo al mes |
+| Fondo | cuánto, guardar o sacar, de qué cuenta |
+| Reservas | para qué es, cuánto necesitas, para cuándo |
+| Metas | qué quieres lograr, cuánto cuesta, para cuándo |
+| Inversión | cuánto, dónde está, cuándo vence |
+| Me deben | cuánto prestaste, a quién, de qué cuenta salió |
+| Mis cuentas | el de Inicio, con la transferencia escogida, como hoy |
 
 ## Lo que la muestra no trae
 
@@ -43,4 +61,5 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 - Guardar pasa por las mismas funciones de hoy (`guardarLoDeMano()`), y Deshacer usa lo que ellas devuelven.
 - Lo que se deja a medias se sigue guardando como borrador.
 - Las pruebas que hoy buscan la factura al llenar: `apunte`, `mano` y `boton-central` (navegador) y `factura-viva` (rápidas).
-- Los cinco ejemplos de Hablar los entiende la app de hoy (`entender()`). En la muestra, oír y leer son de mentira. Falta verla en un iPhone y un Android reales.
+- Un préstamo que se recibe ya no sale en Inicio: va en Deudas, o hablando.
+- Los ejemplos de Hablar los entiende la app de hoy (`entender()`). En la muestra, oír y leer son de mentira. Falta verla en un iPhone y un Android reales.
