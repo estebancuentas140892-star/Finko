@@ -30,11 +30,16 @@ async function ir(hash) {
   const llego = new Promise((ok) => window.addEventListener('hashchange', ok, { once: true }));
   location.hash = hash;
   await llego;
+  focoAlLlegar = document.activeElement;
+  // El foco llega con el cuadro (PERF.21), no en el toque.
+  await new Promise((ok) => requestAnimationFrame(ok));
 }
 
 /** Quién tenía el foco cuando corrió onNavigate, y con qué hash. */
 let focoEnOnNavigate = null;
 let hashEnOnNavigate = null;
+/** Quién lo tenía al terminar el toque, antes del cuadro. */
+let focoAlLlegar = null;
 
 beforeAll(async () => {
   montarDom();
@@ -63,7 +68,15 @@ describe('el foco al navegar', () => {
   it('llega después de onNavigate, no antes', async () => {
     await ir('#dash');
     expect(focoEnOnNavigate).not.toBe(document.getElementById('sec-dash'));
+    expect(focoAlLlegar).not.toBe(document.getElementById('sec-dash'));
     expect(document.activeElement).toBe(document.getElementById('sec-dash'));
+  });
+
+  it('no le quita el foco a quien lo tomó mientras llegaba el cuadro', async () => {
+    const campo = document.getElementById('campo');
+    window.addEventListener('hashchange', () => queueMicrotask(() => campo.focus()), { once: true });
+    await ir('#gast');
+    expect(document.activeElement).toBe(campo);
   });
 });
 

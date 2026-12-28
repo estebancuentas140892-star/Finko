@@ -143,19 +143,21 @@ export function repartir(selector) {
 /** Reglas cuyo bloque no lleva selectores adentro. */
 const SIN_SELECTORES = /^@(?:-webkit-)?(?:keyframes|font-face|property|page|counter-style|view-transition|font-feature-values)/;
 
+/** Sin comentarios: una comilla suelta en uno se leería como texto abierto. */
+const sinComentarios = (css) => css.replace(/("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|\/\*[\s\S]*?\*\//g, (_, texto) => texto ?? ' ');
+
 /**
- * El mismo CSS con sus selectores repartidos. Espera el que arma esbuild: sin
- * comentarios y sin reglas anidadas.
- * @param {string} css
+ * El mismo CSS con sus selectores repartidos. No admite reglas anidadas.
+ * @param {string} fuente
  * @returns {string}
  */
-export function repartirSelectores(css) {
+export function repartirSelectores(fuente) {
+  const css = sinComentarios(fuente);
   let out = '';
   let desde = 0;
   for (let i = 0; i < css.length; i++) {
     const c = css[i];
     if (c === '\\') i++;
-    else if (c === '/' && css[i + 1] === '*') i = css.indexOf('*/', i) + 1;
     else if ('(["\''.includes(c)) i = cierre(css, i);
     else if (c === ';' || c === '}') { out += css.slice(desde, i + 1); desde = i + 1; }
     else if (c === '{') {

@@ -32,7 +32,7 @@ import {
   textoEstadoObligacion, diasRestantesDeAviso, resumenObligaciones,
   fraseObligaciones, detalleObligaciones, tituloObligaciones,
 } from '../infra/estado-obligacion.js';
-import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { registrarRender, programarRender, programarRenderDeInicio, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual } from '../infra/nivel.js';
@@ -921,7 +921,7 @@ export function initAtencionHoy() {
   initConsejos(_deAhora);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
-  EventBus.on('state:change', () => programarRender(_render));
+  EventBus.on('state:change', () => programarRenderDeInicio(_render));
   // Cruzar los 1024px sin cambio de estado no repinta nada más.
   window.matchMedia?.('(min-width: 1024px)').addEventListener?.('change', () => programarRender(_render));
 }

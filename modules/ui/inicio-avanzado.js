@@ -14,7 +14,7 @@ import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio } from '../infra/inicio.js';
 import { avisosDeHoy } from '../infra/avisos.js';
-import { registrarRender, programarRender } from '../infra/render.js';
+import { registrarRender, programarRender, programarRenderDeInicio } from '../infra/render.js';
 import { calcularActivos, calcularPasivos } from '../dominio/analisis/logic.js';
 import { esDeuda } from '../dominio/compromisos/logic.js';
 import { calcularTotalCuentas, cuentasActivas, nombreCortoCuenta } from '../dominio/tesoreria/logic/cuentas.js';
@@ -207,7 +207,7 @@ function _render() {
 /** Se llama una vez desde bootstrap.js. */
 export function initInicioAvanzado() {
   registrarRender(_render);
-  EventBus.on('state:change', () => programarRender(_render));
+  EventBus.on('state:change', () => programarRenderDeInicio(_render));
   EventBus.on('nivel:cambio', () => programarRender(_render));
   window.matchMedia?.('(min-width: 1024px)').addEventListener?.('change', () => programarRender(_render));
 }
