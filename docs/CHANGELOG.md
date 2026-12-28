@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
+
+SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
+
+- Sin cuentas, "Apunte rápido" pasa antes por `abrirParaRegistrar()` (`onboarding.js`), que llama `ui/pedir-lugar.js`.
+- Al guardar algo ya lleno se pide cuánto queda: `guardarLugares(b, pedido)` suma `pedido.sale` a la cuenta que paga.
+- También al pagar un fijo o una cuota y al guardar en el fondo.
+- `llegada()` devuelve `lugares` a quien borró sus cuentas, y sus cuadros ya no tocan los bordes: faltaba el valor por defecto de `--tras-barra`.
+
 ### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
 
 SW v1157. [ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).

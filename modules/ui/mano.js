@@ -57,6 +57,7 @@ import * as vista from './mano-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { noPreguntarMas, yaDijoQueNo } from './pasar-a-fijos.js';
+import { pedirAlGuardar, pedirParaElFondo, sinLugar } from './pedir-lugar.js';
 import { decirDondeQuedo } from './quedo-en.js';
 import { montarTecladoFinko } from './teclado-finko.js';
 import { mostrarToast } from './toast.js';
@@ -1027,6 +1028,26 @@ function _ponerCasilla() {
 
 const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', parte: '[data-campo="subcategoriaId"]', cuenta: ':is(#mano-form, #mano-pie) [data-hoja="cuenta"]', destino: '#mano-form [data-hoja="destino"]', banco: '#mano-form [data-hoja="banco"]' };
 
+/** Cómo se llama lo que sale, para pedir su lugar. */
+const _QUE_SALE = { gasto: 'gasto', presto: 'préstamo', inversion: 'dinero' };
+
+/**
+ * Lo que salió de una cuenta, sin ninguna cuenta: se pregunta de dónde y después
+ * se guarda (ADR 364). Lo prestado desde Me deben puede ser viejo: no se pide.
+ */
+function _pideLugar(m) {
+  const sale = datos.loQueSale(m, S);
+  const alFondo = m.tipo === 'fondo';
+  if (!sinLugar() || !(sale > 0 || alFondo) || m.tipo === 'transferir' || sabe.esTarjeta(m.cuentaId) || sabe.faltaLaTarjeta(m) || (m.tipo === 'presto' && !_enElApunte())) return false;
+  const estado = { m: _m, p: _p, campo: 'cuentaId' };
+  _cerrarHoja();
+  _m = null; // Sin esto, al cerrar diría "Guardamos lo que llevabas".
+  cerrarModal(_overlay());
+  const con = { alVolver: () => _regresar(estado, null), alListo: (cuentaId) => { _regresar(estado, cuentaId); _guardar(); } };
+  if (alFondo) pedirParaElFondo(con); else pedirAlGuardar({ que: _QUE_SALE[m.tipo] ?? 'pago', sale, banco: m.bancoNuevo, ...con });
+  return true;
+}
+
 function _guardar() {
   if (_p.listo) return;
   if (_p.parece?.seguir) { _p.parece.seguir(); return; }
@@ -1042,6 +1063,7 @@ function _guardar() {
     announce(falta.texto, 'assertive');
     return;
   }
+  if (_pideLugar(m)) return;
   const d = _d();
   const aviso = datos.aviso(m, S, d);
   if (aviso?.frena) {

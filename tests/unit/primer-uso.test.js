@@ -15,7 +15,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlPasoNombre } from '../../modules/ui/onboarding.js';
 import {
-  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, leerBorrador, quitarLugar, textoSuma,
+  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -116,7 +116,7 @@ describe('htmlPasoLugares()', () => {
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {
     const b = { lugares: [lugar('daviplata', 0)], abierto: 'daviplata' };
     expect(textoSuma(b)).toBe('');
-    expect(div(htmlPasoLugares(b)).querySelector('#lugar-cero').hidden).toBe(false);
+    expect(div(htmlPasoLugares(b)).querySelector('#lugar-nota').hidden).toBe(false);
   });
 
   it('dice qué falta y qué pasó si no se guardó', () => {
@@ -180,5 +180,34 @@ describe('guardar los lugares (D3)', () => {
     expect(S.config.primerUso).toEqual(b);
     vi.unstubAllGlobals();
     expect(guardarLugares(b)).toBe(true);
+  });
+});
+
+describe('El lugar que se pide al registrar (ADR 364)', () => {
+  const PEDIDO = { titulo: 'Falta un dato', dice: 'Dime cuánto te queda.', boton: 'Guardar el gasto', volver: 'Tu gasto', sale: 18_500, banco: 'Bancolombia' };
+  beforeEach(() => { Object.assign(S, createInitialState()); });
+
+  it('paga el banco que se nombró o, si no está, el primero', () => {
+    const b = { lugares: [lugar('nequi', 1), lugar('bancolombia', 2)], abierto: null };
+    expect(elQuePaga(b, PEDIDO)).toBe('bancolombia');
+    expect(elQuePaga(b, { ...PEDIDO, banco: null })).toBe('nequi');
+  });
+
+  it('pregunta cuánto queda solo en el que paga', () => {
+    const b = { lugares: [lugar('nequi'), lugar('bancolombia', 2)], abierto: 'nequi' };
+    const pregunta = abierto => div(htmlPasoLugares({ ...b, abierto }, { pedido: PEDIDO })).querySelector('label[for="lugar-monto"]').textContent;
+    expect(pregunta('nequi')).toBe('¿Cuánto tienes ahí?');
+    expect(pregunta('bancolombia')).toBe('¿Cuánto te queda ahí hoy?');
+  });
+
+  it('suma lo que salió a su cuenta y no toca las demás', () => {
+    expect(guardarLugares({ lugares: [lugar('nequi', 1000), lugar('bancolombia', 300_000)], abierto: null }, PEDIDO)).toBe(true);
+    expect(S.cuentas.map(c => c.saldo)).toEqual([1000, 318_500]);
+  });
+
+  it('no deja para después, y un nombre largo no va en el título', () => {
+    const d = div(htmlPasoLugares(VACIO, { nombre: 'Maximiliano', pedido: { ...PEDIDO, titulo: 'Antes de anotar' } }));
+    expect(d.querySelector('.pu-despues')).toBeNull();
+    expect(d.querySelector('.pu-globo b').textContent).toBe('Antes de anotar');
   });
 });

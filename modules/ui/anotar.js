@@ -61,6 +61,7 @@ import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import { htmlCuando } from './fijo-vista.js';
 import { noPreguntarMas, yaDijoQueNo } from './pasar-a-fijos.js';
 import { decirDondeQuedo } from './quedo-en.js';
+import { antesDeAnotar, pedirAlGuardar, sinLugar } from './pedir-lugar.js';
 import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
@@ -402,7 +403,8 @@ function _siSeGuarda(a, d = _contexto()) {
   const lineas = [];
   if (datos.faltaLaTarjeta(a)) lineas.push({ icono: 'info', html: CON_CUAL_TARJETA });
   if (!a.nombre) lineas.push({ icono: 'info', html: 'Puedes guardarlo así y ponerle nombre después.' });
-  if (a.bancoNuevo && !a.cuentaDicha) lineas.push({ icono: 'info', html: `No tienes una cuenta de ${esc(a.bancoNuevo)}. ${a.cuentaId ? 'Revisa con cuál pagaste.' : ''}` });
+  if (sinLugar() && _sale(a)) lineas.push({ icono: 'info', html: a.bancoNuevo ? `Falta cuánto tienes en ${esc(a.bancoNuevo)}.` : 'Falta de dónde salió.' });
+  else if (a.bancoNuevo && !a.cuentaDicha) lineas.push({ icono: 'info', html: `No tienes una cuenta de ${esc(a.bancoNuevo)}. ${a.cuentaId ? 'Revisa con cuál pagaste.' : ''}` });
   if (_e.leido?.lectura?.lector === 'telefono') {
     lineas.push({ icono: 'alert', aviso: true, html: `${_e.leido.lectura.sinIa === 'sin-red' ? 'Se leyó sin internet, y así' : 'La leyó tu celular, y así'} Finko se equivoca más. Mira que el total sea el de tu factura.` });
   }
@@ -442,6 +444,7 @@ function _pieDelGasto(a, dudoso = false) {
     return [{ texto: 'Guardar otro', accion: 'anotar-otro', principal: false }, { texto: 'No guardar, es el mismo', accion: 'anotar-cerrar' }];
   }
   if (deVarios) return [{ texto: 'Listo', accion: 'anotar-cerrar-uno' }];
+  if (sinLugar() && _sale(a)) return [{ ..._GUARDAR, texto: 'Seguir' }];
   return [dudoso ? { ..._GUARDAR, texto: 'Está bien, guardar' } : _GUARDAR];
 }
 
@@ -591,7 +594,12 @@ function _pintarCuentas() {
  */
 export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', deVoz = false, archivo = null, rapido = false, forma = '', estado = null } = {}) {
   _registrar();
-  if (rapido) { abrirMano({ rapido, lugar, tipo, forma }); return; }
+  if (rapido) {
+    const abrir = () => abrirMano({ rapido, lugar, tipo, forma });
+    // Con una tarjeta de crédito sí hay con qué pagar (ADR 364).
+    if (sinLugar() && !tarjetasConCupo().length) antesDeAnotar(abrir); else abrir();
+    return;
+  }
   _cerrarHoja();
   _e = estado ?? { ..._nuevo(), tipo, lugar, texto, deVoz, fijoId };
   _pedidas.clear();
@@ -1155,11 +1163,38 @@ function _datosDelGasto(a) {
   };
 }
 
+/** Lo que sale de una cuenta y no de una tarjeta. */
+const _sale = a => (a.tipo === 'gasto' || a.tipo === 'pago-fijo' || (a.tipo === 'fijos' && a.yaPago)) && !datos.esTarjeta(a.cuentaId) && !a.enMoneda?.estimado && !datos.faltaLaTarjeta(a);
+
+/**
+ * Sin ningún lugar, lo que ya se pagó pregunta de dónde salió y después se guarda (ADR 364).
+ * @returns {boolean} si se fue a preguntar
+ */
+function _pideLugar(lista, seguir = _guardar) {
+  if (!sinLugar()) return false;
+  const cuales = lista.map((a, i) => ({ a, i })).filter(({ a }) => _sale(a));
+  const sale = cuales.reduce((t, { a }) => t + (a.tipo === 'pago-fijo' ? fijo.montoDelPago(a, _contexto()) : a.monto || 0), 0);
+  if (!(sale > 0)) return false;
+  const estado = _e;
+  _cerrarHoja();
+  cerrarModal(_overlay());
+  pedirAlGuardar({
+    que: cuales[0].a.tipo === 'gasto' ? 'gasto' : 'pago', sale, banco: cuales[0].a.bancoNuevo,
+    alVolver: () => abrirAnotar({ estado }),
+    alListo: (cuentaId) => {
+      for (const { i } of cuales) estado.corregido[i] = { ...(estado.corregido[i] ?? {}), cuentaId, bancoNuevo: null, cuentaDicha: true };
+      abrirAnotar({ estado });
+      seguir();
+    },
+  });
+  return true;
+}
+
 function _guardar() {
   const { lista } = _pensar();
   const a = lista[0];
   if (!a) return;
-  if (lista.length > 1) { _guardarVarios(lista); return; }
+  if (lista.length > 1) { if (lista.some(x => !(x.monto > 0)) || !_pideLugar(lista)) _guardarVarios(lista); return; }
   // Un fijo nuevo en otra moneda se guarda sin sus pesos: se calculan cuando se sepa la tasa.
   const sinTasa = a.tipo === 'fijos' && a.enMoneda && !a.yaPago;
   if (!(_valorALaVista() > 0) && !sinTasa) {
@@ -1168,6 +1203,7 @@ function _guardar() {
     announce('Escribe cuánto fue.', 'assertive');
     return;
   }
+  if (_pideLugar(lista)) return;
   if (a.tipo === 'ingreso') _guardarIngreso(a);
   else if (a.tipo === 'pago-fijo') _guardarPago(a);
   else if (a.tipo === 'fijos') _guardarFijo(a);
@@ -1397,7 +1433,7 @@ function _registrar() {
     'anotar-extracto': _guardarExtracto,
     ...accionesDelReparto({
       reparto: _reparto, poner: _ponerReparto, contexto: _contexto, anotacion: _actual, cerrarHoja: _cerrarHoja, factura: _guardarFactura,
-      hoja: (contenido, origen) => _abrirHoja('reparto', origen, contenido), elegirCuenta: () => _abrirHoja('cuenta'), cerrar: () => cerrarModal(_overlay()),
+      hoja: (contenido, origen) => _abrirHoja('reparto', origen, contenido), elegirCuenta: () => _abrirHoja('cuenta'), pedirLugar: seguir => _pideLugar([_actual()], seguir), cerrar: () => cerrarModal(_overlay()),
     }),
   };
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
