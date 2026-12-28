@@ -42,11 +42,12 @@ import { usuraHoy } from '../infra/indicadores.js';
 import { cosaDelFondoUsado, htmlCalendario, htmlPortada, htmlPlan } from './inicio-mes.js';
 import { enGrupos, htmlGrupos } from './inicio-grupos.js';
 import { pendientesDeHoy } from './por-completar.js';
-import { cuandoVence, franjaDe, grupoElegido, haceCuanto, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
+import { cuandoVence, franjaDe, grupoElegido, haceCuanto, initPorResolver, pendientesDeInicio, refrescarTodos, verGrupo } from './por-resolver.js';
 import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
 import { cosaDelConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
+import { conPagoSinGuardar, htmlPagoSinGuardar, initPagoSinGuardar, olvidarPagoSinGuardar, pagoSinGuardar } from './pago-sin-guardar.js';
 import { cuidadosDeHoy } from './inicio-cuidado.js';
 import { cosaDeLaSemana } from './semana.js';
 import { horaLegible } from '../dominio/agenda/recordatorios.js';
@@ -830,7 +831,7 @@ function _deAhora() {
   const conPagos = datos.compromisos.some(c => c.activo !== false);
   const sinFechas = pendientes.lista.some(c => /^dato:(?:cuando|dia):/.test(c.clave));
   return {
-    grupos: enGrupos({ lista: pendientes.lista, consejos, dejadas: S.config?.cosasDejadas, hoyISO }),
+    grupos: conPagoSinGuardar(enGrupos({ lista: pendientes.lista, consejos, dejadas: S.config?.cosasDejadas, hoyISO }), pagoSinGuardar()?.id),
     oculto, juntos: pagos.ahora.length, nivel, dinero, consejo, calendario: conPagos ? htmlCalendario(dinero, pagosDelMes(pagos), { oculto, sinFechas }) : '',
   };
 }
@@ -840,6 +841,18 @@ let _pintado = null;
 
 /** Los pagos que faltan este mes: uno que venció y vuelve a tocar cuenta por dos. */
 const pagosDelMes = ({ ahora, delMes }) => ahora.length + delMes.length;
+
+const _conElPago = (grupos, id) => grupos.find(g => g.cosas.some(c => c.clave === `pago:${id}`));
+
+/** El pago que no se guardó, a la vista y con el foco en lo que pasó. `false` si no está en Inicio. */
+function _mostrarPagoSinGuardar(id) {
+  const grupo = _enEscritorio() || !document.getElementById('sec-dash')?.classList.contains('active') ? null : _conElPago(_deAhora().grupos, id);
+  if (!grupo) return false;
+  verGrupo(grupo.id);
+  renderAtencionHoy();
+  document.getElementById('pago-sin-guardar')?.focus();
+  return true;
+}
 
 /**
  * Los grupos de Inicio, en `#panel-atencion-hoy`. Sin cuentas y sin nada
@@ -859,10 +872,13 @@ export function renderAtencionHoy() {
   }
   el.hidden = false;
   const { grupos, oculto, nivel, calendario } = ahora;
+  // Se pagó, se borró o se dejó por otro lado: ya no hay nada que intentar.
+  if (pagoSinGuardar() && !_conElPago(grupos, pagoSinGuardar().id)) olvidarPagoSinGuardar(pagoSinGuardar().id);
+  const aviso = pagoSinGuardar() ? htmlPagoSinGuardar(pagoSinGuardar()) : '';
   // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; una
   // línea dice qué va a mostrar.
   const html = `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${grupos.length || calendario ? htmlGrupos(grupos, {
-    elegido: grupoElegido(), oculto, calendario, enLista: nivel === 'avanzado', primeraVez: !S.config?.gruposVistos,
+    elegido: grupoElegido(), oculto, calendario, aviso, enLista: nivel === 'avanzado', primeraVez: !S.config?.gruposVistos,
   }) : `<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>
     <div class="atencion-hoy__explica">
       ${icon('agenda')}
@@ -919,6 +935,7 @@ function _render() {
 export function initAtencionHoy() {
   initPorResolver(_deAhora, renderAtencionHoy);
   initConsejos(_deAhora);
+  initPagoSinGuardar(_mostrarPagoSinGuardar);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
   EventBus.on('state:change', () => programarRenderDeInicio(_render));

@@ -14,11 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(primer-uso): TIN.20, la primera vez sin tropiezos · 2026-12-28
 
-SW v1166. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
+SW v1167. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
 
 - Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
 - `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
 - `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
+
+### fix(pagos): el pago que no se guardó · 2026-12-28
+
+SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resolver](contexto/por-resolver.md). Primer caso de ASP.3.
+
+- Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
+- `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
+- Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
 
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 
