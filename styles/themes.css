@@ -20,6 +20,7 @@ body.light-theme {
   --cons-cierre: linear-gradient(150deg, #e2f7ea, #bfe5cf);
   --cons-sombra: 0 1px 2px rgba(13, 60, 44, 0.16), 0 12px 20px -8px rgba(13, 60, 44, 0.3);
   --cons-apoyo: #17392c;
+  --fondo-placa: #ffffff;
   --cons-canal: #dbe4de;
   --cons-orilla: 3px;
   --cons-hueco: inset 0 2px 3px rgba(13, 60, 44, 0.28);

@@ -57,6 +57,7 @@
 **Cambios realizados**
 
 - 2026-12-27 ASP.20 (ADR 360): fondo verde claro parejo (`--fondo` en `styles/claro.css`), plata sin filo, sello sobre metal y el fondo en una línea que compara.
+- 2026-12-27 CON.4 (ADR 371): la línea del fondo usa los colores de "Por qué te lo decimos" (`--cons-*`); sobre un botón va en su placa.
 - 2026-12-27 ASP.19 (ADR 357): el tema claro con luces verdes (`styles/claro.css`), la plata blanca y el valor con luz.
 - 2026-12-27 ASP.18 (ADR 354): "Tu CDT" dice cuánto recibes, y los botones de Inicio van en metal.
 - 2026-12-27 ASP.17 (ADR 352): Registrar es una tecla, los íconos de abajo con grosor y los botones de arriba del mismo ancho.

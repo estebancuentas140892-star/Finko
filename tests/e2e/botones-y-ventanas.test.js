@@ -81,7 +81,7 @@ for (const [ancho, letra] of [[393, 16], [320, 20.8]]) {
   });
 }
 
-// ADR 350 y 360: el fondo con sus dos valores y una línea; al pie, los dos botones encajan o van uno sobre otro.
+// ADR 350, 360 y 371: el fondo con sus dos valores y una línea; al pie, los dos botones encajan o van uno sobre otro.
 for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20.8, false]]) {
   test(`"Este pago usa tu fondo" cabe a ${ancho} px con la letra a ${letra} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 740 });
@@ -104,3 +104,36 @@ for (const [ancho, letra, juntos] of [[393, 16, true], [360, 16, true], [320, 20
     expect(juntos ? otra.arriba === si.arriba && otra.der < si.izq : otra.arriba < si.arriba).toBe(true);
   });
 }
+
+// ADR 371: cada valor lleva el color de su pedazo; si se usa todo, no queda pedazo verde.
+test('la línea del fondo dice con el color qué queda y qué se usa', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  const ver = (queda, usa) => page.evaluate(async ([queda, usa]) => {
+    document.documentElement.style.fontSize = '20.8px';
+    const { htmlBarraDelFondo } = await import('/modules/ui/barra-del-fondo.js');
+    const caja = Object.assign(document.createElement('div'), { innerHTML: htmlBarraDelFondo({ queda, usa, esPlan: true }) });
+    caja.style.width = '260px';
+    document.body.append(caja);
+    const [linea, ...partes] = [caja.querySelector('.fondo-barra__linea'), ...caja.querySelectorAll('.fondo-barra__parte')];
+    const de = (e, p) => getComputedStyle(e, p);
+    const r = {
+      pedazos: ['::before', '::after'].filter(p => de(linea, p).display !== 'none').map(p => de(linea, p).backgroundImage),
+      marcas: partes.map(p => de(p, '::before').backgroundImage),
+      izquierda: new Set(partes.map(p => Math.round(p.getBoundingClientRect().left))).size,
+      chico: parseFloat(de(linea, '::after').width),
+    };
+    caja.remove();
+    return r;
+  }, [queda, usa]);
+
+  const larga = await ver(154_750_000, 85_250_000);
+  expect(larga.pedazos).toEqual(larga.marcas);
+  expect(new Set(larga.marcas).size).toBe(2);
+  // Con la letra grande bajan de renglón y quedan una debajo de la otra.
+  expect(larga.izquierda).toBe(1);
+  // Un pedazo pequeño se alcanza a ver.
+  expect((await ver(29_000_000, 50_000)).chico).toBeGreaterThanOrEqual(12);
+  const toda = await ver(0, 1_200_000);
+  expect(toda.pedazos).toEqual([larga.marcas[1]]);
+});
