@@ -1,6 +1,6 @@
-# Propuesta: un lugar para lo que se ahorra sin meta
+# Guardado: un lugar para lo que se ahorra sin meta
 
-> Revisado: 2026-12-28. **Estado: el nombre ya está escogido, "Guardado" (2026-12-28). Falta qué ve Intermedio.** Tarjeta AHO.5 ([tablero](../board/ahorro.md)). No se programa ni se dibuja antes del turno de la ventana 11.
+> Revisado: 2026-12-28. **Estado: el nombre ya está escogido, "Guardado" (2026-12-28). También qué ve Intermedio: CDT y fondos.** El resto es propuesta de Claude y se confirma al aprobar el dibujo. Tarjeta AHO.5 ([tablero](../board/ahorro.md)). No se programa ni se dibuja antes del turno de la ventana 11.
 
 **Para qué sirve este archivo**
 
@@ -19,7 +19,7 @@
 |---|---|
 | Nombre | **"Guardado", escogido por el usuario** el 2026-12-28 |
 | Principiante | Natillera, alcancía, dinero en casa, otro |
-| Intermedio | Lo anterior, CDT y fondos |
+| Intermedio | Lo anterior, CDT y fondos. **Escogido por el usuario** el 2026-12-28 |
 | Avanzado | Lo anterior, acciones y Bitcoin, con tasas |
 | Lo ya anotado | Se ve siempre, en cualquier nivel ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md) D2) |
 | El dinero | Al guardar sale de la cuenta y de "Puedes gastar"; al sacarlo, vuelve. "Ya lo tenía" no mueve cuentas |
@@ -31,7 +31,7 @@
 
 - [ADR 259](../DECISIONS/259-las-categorias-que-finko-reconoce.md) D5: la natillera sale de Metas. Las ya creadas pasan solas, con sus aportes.
 - [ADR 230](../DECISIONS/230-niveles-de-experiencia.md) D12: Principiante vuelve a tener cuatro partes en Ahorro.
-- Lo del 2026-12-23: "Intermedio conserva inversión". Con la propuesta pierde acciones y Bitcoin, salvo lo ya anotado. **Lo confirma el usuario.**
+- Lo del 2026-12-23: "Intermedio conserva inversión". Desde el 2026-12-28 se le ofrecen solo CDT y fondos, por decisión del usuario.
 
 ## Qué más toca
 
