@@ -58,6 +58,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
+### Un lugar antes de registrar (cuenta de Linay)
+- Rama `claude/project-thread-77u5vl`, ADR 364. Espera su visto.
+
 ### Los íconos propios (cuenta de Linay)
 - En la app, con grosor (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
