@@ -95,6 +95,8 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  *   Lo que se escribe o se dicta en dólares se entiende en todos.
  * - `nombre-registrar`: la palabra "Registrar" debajo del + (ADR 305 D3). A
  *   quien empieza le dice qué hace; los demás ven solo el +.
+ * - `tarjeta-detalle`: el interés y el cupo total en la tarjeta de crédito de
+ *   Mis cuentas (ADR 372). Los demás los ven al abrir su ficha.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -111,6 +113,7 @@ const _PIEZAS = Object.freeze({
   'centavos': Object.freeze(['intermedio', 'avanzado']),
   'otra-moneda': Object.freeze(['intermedio', 'avanzado']),
   'nombre-registrar': Object.freeze(['principiante']),
+  'tarjeta-detalle': Object.freeze(['avanzado']),
 });
 
 /**

@@ -124,7 +124,7 @@ describe('la fila de la tarjeta en Mis cuentas (GAS.9g)', () => {
     renderTarjetasTC();
     const fila = document.querySelector('#tesoreria-tarjetas .cuenta-card--tarjeta');
     expect(fila.querySelector('.cuenta-card__nombre').textContent).toBe('Visa Bancolombia');
-    expect(fila.querySelector('.list-item__detalle').getAttribute('aria-label')).toBe('Ver detalle: Visa Bancolombia, disponible $2.200.000');
+    expect(fila.querySelector('.list-item__detalle').getAttribute('aria-label')).toBe('Ver detalle: Visa Bancolombia, debes $800.000');
     expect(fila.querySelector('.cuenta-card__icon').innerHTML).not.toContain('?');
   });
 });

@@ -6830,7 +6830,7 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     // El nombre no se pregunta: sale de lo elegido.
     expect(form.querySelector('#comp-descripcion').type).toBe('hidden');
     // Lo opcional al final del papel; la tasa, sugerida.
-    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Pago automático', 'Recibí este dinero', 'Nota', 'Ícono']);
+    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Fecha de corte', 'Cuota de manejo', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Pago automático', 'Recibí este dinero', 'Nota', 'Ícono']);
     expect('papelSugerida' in form.querySelector('#grupo-comp-tasa').dataset).toBe(true);
     // El papel: oculto hasta que el teléfono lo arma, con sus renglones.
     const papel = form.querySelector('[data-papel-hoja]');

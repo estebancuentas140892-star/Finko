@@ -355,7 +355,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     for (const ancho of [320, 360]) {
       await page.setViewportSize({ width: ancho, height: 780 });
       await page.waitForTimeout(150);
-      const minimo = await form.locator('.dias__rejilla').evaluate(g => Math.min(...[...g.querySelectorAll('.dia:not(.dia--ancho)')].map(d => d.getBoundingClientRect().width)));
+      const minimo = await form.locator('[data-pregunta-on] .dias__rejilla').evaluate(g => Math.min(...[...g.querySelectorAll('.dia:not(.dia--ancho)')].map(d => d.getBoundingClientRect().width)));
       expect(minimo, `${ancho}px: ancho del día`).toBeGreaterThanOrEqual(44);
     }
   });

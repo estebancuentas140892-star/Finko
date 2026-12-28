@@ -23,6 +23,7 @@ export {
   calcularTotalCuentas,
   repartoBancosEfectivo,
   tarjetasCredito,
+  pagoDeTarjeta,
   composicionCuentas,
   resumenCuentas,
   validarCuenta,

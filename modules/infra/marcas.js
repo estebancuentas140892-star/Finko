@@ -28,7 +28,7 @@
 
 import { MARCAS, BANCOS_CO, TAGS_CATEGORIA_AGENDA } from '../core/constants.js';
 import { hijosDeCategoria, hijoPorId } from './taxonomia.js';
-import { blancoSeLee, tonosDeMarca } from './tonos.js';
+import { blancoSeLee, tonosDeMarca, tonosDeTarjeta } from './tonos.js';
 
 /**
  * Normaliza un texto libre para el match por alias: minúsculas, sin tildes
@@ -170,6 +170,17 @@ export function marcaEnCategoriaAgenda(id, categoria) {
 
 /** El fondo de una marca, para CSS: su degradado si lo tiene, o su color. */
 export const fondoDeMarca = (marca) => (marca?.fondo ? `linear-gradient(${marca.fondo}) border-box` : marca?.color ?? '#6B7280');
+
+/**
+ * Los colores de la tarjeta de una marca, para el `style` de la que los usa
+ * (ADR 372, `styles/tarjetas-de-banco.css`). Sin marca, el azul de Mis cuentas.
+ * @param {{ color: string, texto?: string } | null} marca
+ */
+export function coloresDeTarjeta(marca) {
+  const { color, texto: letra = '#ffffff' } = marca ?? { color: '#2f55c8' };
+  const t = tonosDeTarjeta(color, letra);
+  return `--tj-letra:${letra};--tj-alto:${t.alto};--tj-bajo:${t.bajo};--tj-luz:${t.luz};--tj-franja:${t.franja}`;
+}
 
 /** Los tonos de cada color, para CSS. Se calculan una vez: en una lista se repiten. */
 const _TONOS = new Map();

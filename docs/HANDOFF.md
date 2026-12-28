@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la línea de "Te faltan". En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: tarjetas con el aspecto de su banco. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9213/9213 (2026-12-27, SW v1161) |
-| Tests E2E | 1.407/1.407 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9227/9227 (2026-12-27, SW v1162) |
+| Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
+Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
 
 **La línea de "Te faltan" - 2026-12-27**
 El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md)). SW v1161.
@@ -40,9 +43,6 @@ Los billetes cruzan de un banco a otro o salen del cajero ([ADR 368](DECISIONS/3
 
 **Un lugar antes de registrar - 2026-12-27**
 Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1158.
-
-**El tema claro y oscuro en "Tu perfil" - 2026-12-27**
-Al tocar la inicial, con "Como el celular" ([ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md)). SW v1157.
 
 ---
 

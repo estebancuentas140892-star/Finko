@@ -102,3 +102,27 @@ const _seVeLoBlanco = hex => { const c = _contraste(hex); return c >= 4.5 || (c 
 
 /** ¿Se lee una letra blanca sobre ese color, a 4,5 a 1? @param {string} hex */
 export const blancoSeLee = hex => _contraste(hex) >= 4.5;
+
+/** Lo que pide un texto de 14 px sobre su tarjeta, con aire para el brillo de encima. */
+const _EN_TARJETA = 5.6;
+
+/**
+ * Los de una tarjeta entera (ADR 372), donde se lee texto pequeño: `alto` arriba,
+ * `bajo` abajo, `luz` en la esquina y `franja` en la de crédito. Con letra blanca,
+ * un color muy vivo (el rojo de Daviplata) se oscurece hasta que se lee.
+ * @param {string} color El de la marca, '#rrggbb'.
+ * @param {string} letra La que va encima, '#rrggbb'.
+ * @returns {{ alto: string, bajo: string, luz: string, franja: string }}
+ */
+export function tonosDeTarjeta(color, letra) {
+  if (letra.toLowerCase() !== '#ffffff') {
+    const t = tonosDeMarca(color);
+    return { alto: t.color, bajo: t.base, luz: t.luz, franja: t.color };
+  }
+  const [claridad, C, h] = _aOklch(color);
+  let L = Math.max(0.3, claridad);
+  while (L > 0.2 && _contraste(_aHex(L, C, h)) < _EN_TARJETA) L -= 0.01;
+  let luz = L + 0.09;
+  while (luz > L && !blancoSeLee(_aHex(luz, C, h))) luz -= 0.01;
+  return { alto: _aHex(L, C, h), bajo: _aHex(L * 0.68, C * 0.9, h), luz: _aHex(luz, C, h), franja: _aHex(Math.min(luz, L + 0.05), C, h) };
+}
