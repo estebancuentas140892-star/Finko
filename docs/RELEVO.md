@@ -62,7 +62,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Llenar fácil y la factura al final (cuenta de Astrid)
 - **Rama:** `claude/project-thread-8t1vrg`, PR 250, ADR 381. 2026-12-28, 3:40 p. m.
-- **Aprobado por Astrid en una muestra:** se responden tres preguntas y la factura sale al aprobar, con sello. **Reemplaza llenar sobre el papel** (347 D2 y 366, de la cuenta de Linay): eso ya no se mejora.
+- **Aprobado por Astrid:** se responden tres preguntas y la factura sale al aprobar, con sello. **Reemplaza llenar sobre el papel** (347 D2 y 366, de la cuenta de Linay): eso ya no se mejora.
+- **Se espera:** que escoja A, B o C, ya rehechas para una sola mano.
 - **Siguiente paso:** la parte 1 del [plan](relevo/factura-al-final/README.md), en el turno de Registrar y con el PR 243 en `main`.
 
 ### Tino en cada espacio (cuenta de Linay)
@@ -106,7 +107,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-28, todo diseño se muestra en imagen: la app de hoy, tres opciones y una recomendada** ([METODO](METODO.md), sección 5). Antes era una sola.
+- **2026-12-28, todo diseño se muestra con la app de hoy y tres opciones, en imágenes que se lean sin zoom** ([METODO](METODO.md), sección 5). **Y todo se usa con una sola mano** ([DISENO](DISENO.md), sección 6).
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).

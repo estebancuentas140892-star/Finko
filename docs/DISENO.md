@@ -31,7 +31,6 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 2. Para quién
 
-- Para cualquier edad, sobre todo quien no sabe de finanzas o entra poco
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
 - **Nada abruma**: a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
@@ -99,7 +98,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
-- **Lo que se toca va abajo,** cerca del pulgar, sin tapar.
+- **Se usa con una sola mano.** Primero se decide lo de abajo, cerca del pulgar: ahí se toca todo, hasta cerrar. Arriba se lee.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte ni cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.

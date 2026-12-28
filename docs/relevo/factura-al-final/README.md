@@ -1,11 +1,11 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-28. **Estado: aprobado el 2026-12-28, falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. Falta escoger A, B o C, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
 - Quien programe esto empieza por acá, desde cualquier cuenta.
-- **La muestra aprobada es [`muestra.html`](muestra.html):** se abre en el navegador y se toca. No usa datos de nadie.
+- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador, se toca y arriba se cambia entre A, B y C. No usa datos de nadie.
 - Al quedar todo en la app, se borra esta carpeta.
 
 ## Cuándo
@@ -42,4 +42,4 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 - Guardar pasa por las mismas funciones de hoy (`guardarLoDeMano()`), y Deshacer usa lo que ellas devuelven.
 - Lo que se deja a medias se sigue guardando como borrador.
 - Las pruebas que hoy buscan la factura al llenar: `apunte`, `mano` y `boton-central` (navegador) y `factura-viva` (rápidas).
-- En 320 por 568 los tipos se deslizan hacia un lado. Falta verla en un iPhone y un Android reales.
+- La C no cabe completa en 360 por 640 ni en 320 por 568 con un nombre muy largo. La A y la B sí caben. Falta verla en un iPhone y un Android reales.
