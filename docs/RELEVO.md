@@ -46,10 +46,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La app rápida en celulares modestos (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-xcng0a`, PR 247, ADR 379. 2026-12-28, 6:30 p. m.
+- **Rama:** `claude/project-thread-xcng0a`, PR 247, ADR 379. 2026-12-28, 3:44 p. m.
 - **Qué es:** abrir y tocar rápido en un Redmi Note 11, sin cambiar diseño ni funciones, con un tope para que no vuelva a pasar.
 - **Ya funciona:** todo, con el tope automático (`rendimiento.test.js`) y los documentos.
 - **Siguiente paso:** que el usuario diga que se publica. **Sin probar:** en un Redmi de verdad.
+
+### Los otros dos casos de Inicio (cuenta de Astrid)
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

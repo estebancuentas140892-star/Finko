@@ -14,12 +14,20 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
 
-Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1166, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1167, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
 
 - Abrir bloquea 37 % menos en la simulación. Casi todos los toques responden antes; ir a Análisis, igual.
 - Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
 - Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
 - `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
+
+### fix(pagos): el pago que no se guardó · 2026-12-28
+
+SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resolver](contexto/por-resolver.md). Primer caso de ASP.3.
+
+- Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
+- `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
+- Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
 
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 

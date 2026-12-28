@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9297/9297 (2026-12-28, SW v1166) |
+| Tests unitarios + integración | 9304/9304 (2026-12-28, SW v1167) |
 | Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La app rápida en cualquier celular - 2026-12-28**
-Abre y responde antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1166.
+Abre y responde antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1167.
+
+**El pago que no se guardó - 2026-12-28**
+Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
 
 **Una sola línea de trabajo - 2026-12-28**
 El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
@@ -40,9 +43,6 @@ Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos
 
 **Registrar cabe sin deslizar - 2026-12-28**
 Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
-
-**"Guarda para una emergencia" - 2026-12-27**
-El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)). SW v1164.
 
 ---
 

@@ -137,6 +137,16 @@ test.describe('REG.1 - volver a Finko (ADR 268)', () => {
     await expect(page.locator('#panel-atencion-hoy')).not.toContainText('EPM');
   });
 
+  test('borrar el saldo de una cuenta y no escribir otro la deja como estaba', async ({ page }) => {
+    await abrir(page);
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await nequi(page).fill('');
+    await expect(page.locator('#regreso-diferencia')).toBeEmpty();
+    await page.getByRole('button', { name: 'Listo, estoy al día' }).tap();
+    await expect.poll(async () => (await leerEstado(page)).config.regresoDesde).toBeNull();
+    expect((await leerEstado(page)).cuentas[0].saldo).toBe(842_000);
+  });
+
   test('salir a contar un gasto no pierde lo escrito', async ({ page }) => {
     await abrir(page);
     await page.getByRole('button', { name: 'Ponerme al día' }).tap();
