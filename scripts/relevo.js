@@ -37,7 +37,7 @@ export function campo(texto, rotulo) {
 /** El "Sigue:" más reciente. Los mensajes llegan del último al primero. */
 export function sigueDe(mensajes) {
   for (const mensaje of mensajes) {
-    const m = mensaje.match(/^Sigue:\s*([\s\S]*?)(?=\n\s*\n|\n[A-Z][\w-]+: |$)/m);
+    const m = mensaje.match(/^Sigue:\s*([\s\S]*?)(?=\n\s*\n|\n[A-Z][\w-]+: |(?![\s\S]))/m);
     if (m?.[1].trim()) return m[1].replace(/\s+/g, ' ').trim();
   }
   return null;
@@ -61,17 +61,8 @@ export function adrRepetidos(prs) {
   return [...porNumero].filter(([, quienes]) => quienes.length > 1);
 }
 
-/**
- * La primera tarjeta del tablero que nadie tiene y no depende de nada:
- * `{ id, titulo }`. El índice de `docs/BOARD.md` ya va en orden de valor.
- */
-export function siguienteTarjeta(tablero, ocupado) {
-  for (const [, id, titulo, , prioridad, depende] of tablero.matchAll(/^\| ([A-Z]+[\w.-]*) \| (.*?) \| (.*?) \| (.*?) \| (.*?) \|$/gm)) {
-    const tomada = new RegExp(`(^|[^\\w.-])${id.replaceAll('.', '\\.')}(?![\\w-])`).test(ocupado);
-    if (/^nada\b/.test(depende) && !/no iniciar/.test(prioridad) && !tomada) return { id, titulo };
-  }
-  return null;
-}
+/** La sección en la que trabajan las cuatro cuentas (`docs/METODO.md`, sección 3). */
+export const vamosEn = relevo => relevo.match(/^\*\*Vamos en:\*\*\s*([^.\n]+)/m)?.[1].trim() ?? null;
 
 export function haceCuanto(horas) {
   if (horas < 1) return `hace ${Math.max(1, Math.round(horas * 60))} min`;
@@ -143,7 +134,8 @@ async function principal() {
   }
 
   const frentes = propios.map(frente).sort((a, b) => a.horas - b.horas);
-  console.log(`${frentes.length} frentes abiertos.`);
+  const seccion = vamosEn(git('show', 'origin/main:docs/RELEVO.md'));
+  console.log(`VAMOS EN: ${seccion ?? 'no lo dice'}. ${frentes.length} frentes abiertos.`);
   frentes.forEach(resumen);
 
   const avisos = adrRepetidos(prs).map(([n, quienes]) => `El ADR ${n} lo tomaron dos PR: ${quienes.map(q => `#${q}`).join(' y ')}. El que se una de segundo toma otro número.`);
@@ -164,12 +156,9 @@ async function principal() {
 
   // "Llegue el que llegue, siempre sabe qué tiene que hacer" (el usuario, 2026-12-28).
   const libres = frentes.filter(f => situacion(f.horas, f.espera).startsWith('LIBRE'));
-  const ocupado = frentes.map(f => `${f.pr.title}\n${f.bloque?.titulo}\n${f.bloque?.texto}`).join('\n');
-  const tarjeta = siguienteTarjeta(git('show', 'origin/main:docs/BOARD.md'), ocupado);
   console.log('\nQUÉ HACER AHORA, si el usuario no pidió otra cosa:');
-  if (libres.length) console.log(`  1. Terminar lo que quedó a medias: ${libres.map(f => `#${f.pr.number} (${f.bloque?.titulo ?? f.pr.title})`).join(', ')}. Ver cómo: pnpm run relevo ${libres[0].pr.number}`);
-  if (tarjeta) console.log(`  ${libres.length ? 2 : 1}. Lo siguiente del tablero: ${tarjeta.id}, ${tarjeta.titulo}`);
-  if (!libres.length && !tarjeta) console.log('  Nada está libre. Preguntarle al usuario.');
+  console.log(`  1. Seguir con ${seccion ?? 'la sección que diga docs/RELEVO.md'}, hasta que él diga que quedó satisfecho. No se abre otra.`);
+  if (libres.length) console.log(`  2. Si algo quedó a medias, terminarlo: ${libres.map(f => `#${f.pr.number}`).join(', ')}. Primero lo de esa sección. Cómo: pnpm run relevo ${libres[0].pr.number}`);
 }
 
 const esPrincipal = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.
+
+- `docs/MAPA.md` sale de mirar cada pantalla con datos inventados, no de la memoria. Reemplaza las tablas 13.1 a 13.3 de ARCHITECTURE, que no conocían las vistas del teléfono.
+- `scripts/relevo.js` lee la rama de cada PR y no solo `main`: una sesión que se quedó sin uso no alcanza a unir su bloque.
+- `scripts/sin-uso.json` y las listas de `misma-linea.test.js` son lo que ya sobraba: solo pueden achicarse.
+- Las instrucciones de cada proyecto pasaron de RELEVO a `relevo/instrucciones-del-proyecto.md`: no hace falta cargarlas en cada sesión.
+
 ### docs(relevo): de dos a cuatro cuentas · 2026-12-28
 
 Finko se trabaja desde las cuentas de Esteban, Astrid, Carlos Mario y Linay. Sin cambios en la app.

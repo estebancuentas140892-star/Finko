@@ -50,8 +50,8 @@ Finko es una app (PWA) para organizar el dinero personal en Colombia.
 El proyecto usa **pnpm**. El porqué está en [`docs/SECURITY.md`](docs/SECURITY.md). Primero, una sola vez:
 
 ```bash
-pnpm install          # instala las herramientas de desarrollo
-pnpm run hooks:on     # activa la revisión automática antes de cada commit
+pnpm install          # instala las herramientas y activa la revisión de cada commit
+pnpm run relevo       # en qué sección vamos, qué hace cada cuenta y qué quedó a medias
 ```
 
 **Pruebas**
@@ -69,6 +69,7 @@ pnpm run hooks:on     # activa la revisión automática antes de cada commit
 
 | Comando | Qué hace |
 |---|---|
+| `pnpm run sin-uso` | Dice qué quedó en el código sin que la app lo use. Con `--todo`, también lo que ya sobraba |
 | `pnpm run lint` | Revisa el código con ESLint |
 | `pnpm run format` | Da formato a los archivos con Prettier |
 | `pnpm run lighthouse` | Auditoría Lighthouse (necesita el servidor en el puerto 8080). El reporte queda en `coverage/lighthouse-report.html` |

@@ -61,7 +61,7 @@ a11y(modales): implementar focus trap en todos los modales
 
 ## Qué se exige antes de commitear
 
-Son seis compuertas. Aquí está **qué** se exige; el paso a paso está en la skill `cerrar-tarea`.
+Son siete compuertas. Aquí está **qué** se exige; el paso a paso está en la skill `cerrar-tarea`.
 
 | # | Compuerta | Cuándo aplica |
 |---|---|---|
@@ -71,17 +71,18 @@ Son seis compuertas. Aquí está **qué** se exige; el paso a paso está en la s
 | 4 | Bump de `CACHE_NAME` | cambió un archivo que el SW precachea |
 | 5 | E2E en verde | el cambio toca runtime. Lo responde `pnpm run e2e:check` |
 | 6 | Probado en los tres niveles (cómo: [`contexto/niveles.md`](contexto/niveles.md)) | igual que la 5 |
+| 7 | Nada suelto: lo que se quitó se fue completo, y el [`MAPA`](MAPA.md) dice lo nuevo. Lo revisa `pnpm test` | se tocó la app |
 
 - Ninguna se salta con `--no-verify`.
-- Si una queda en rojo, se arregla la causa o se reporta sin hacer el commit.
+- Si una falla, se arregla la causa o se reporta sin commit.
 
 ### Compuerta 5, en detalle
 
 - **Cuándo es obligatoria:** al tocar `index.html`, `modules/`, `styles/` o `service-worker.js`. No la activan `docs/`, `scripts/` ni `tests/unit/`.
 - **Quién la vigila:** `.githooks/pre-commit` bloquea el commit si falta un sello E2E verde para ese código exacto.
-- **Por qué es rápida:** el hook no corre Playwright, solo compara huellas. La suite se corre una vez por lote, no una vez por commit.
+- **Por qué es rápida:** el hook no corre Playwright, solo compara huellas. La suite se corre una vez por lote.
 - **Cómo se gana el sello:** `pnpm run test:e2e` lo escribe al salir en verde.
-- **En un clon nuevo:** `pnpm run hooks:on`. Detalle y motivo: [`OPERACION.md`](OPERACION.md), runbook 5.
+- **En un clon nuevo:** `pnpm install` lo activa. Detalle: [`OPERACION.md`](OPERACION.md), runbook 5.
 
 ---
 

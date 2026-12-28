@@ -30,7 +30,6 @@
 import { readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { transformSync } from 'esbuild';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LISTA = 'scripts/sin-uso.json';
@@ -50,10 +49,13 @@ function archivos(dir, extension) {
 
 const leer = ruta => readFileSync(join(RAIZ, ruta), 'utf8');
 
-/** El código sin comentarios: uno que nombra algo borrado no es un uso. */
-function sinComentarios(codigo) {
-  return transformSync(codigo, { charset: 'utf8', legalComments: 'none' }).code;
-}
+/**
+ * El código sin comentarios: uno que nombra algo borrado no es un uso. Pide un
+ * espacio antes, así no confunde `https://` ni `image/*` con un comentario.
+ */
+export const sinComentarios = codigo => codigo
+  .replace(/(^|\s)\/\*[\s\S]*?\*\//g, '$1')
+  .replace(/(^|\s)\/\/.*$/gm, '$1');
 
 /** Los archivos a los que se llega desde las entradas: cada import y cada worker. */
 export function alcanzables(codigos, entradas = ENTRADAS) {
@@ -74,7 +76,6 @@ export function alcanzables(codigos, entradas = ENTRADAS) {
 /** Lo que cada archivo exporta con nombre, declarado ahí mismo. */
 export function exportados(codigo) {
   const nombres = new Set();
-  // esbuild conserva `export function x` y `export const x` tal cual.
   for (const m of codigo.matchAll(/^export (?:async )?(?:function\*?|const|let|class) ([\w$]+)/gm)) nombres.add(m[1]);
   return nombres;
 }
