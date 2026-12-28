@@ -2,7 +2,7 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-28.
 
 ---
 
@@ -47,7 +47,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
-**Dos cuentas, un solo hilo.** Finko se trabaja desde la cuenta de Esteban y la de Linay, que no ven los chats de la otra. Antes de empezar: el relevo en `main` y los PR abiertos, también los borradores; si la otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte que ya funciona se sube ([`METODO.md`](docs/METODO.md), sección 8).
+**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: el relevo en `main` y los PR abiertos, también los borradores; si otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte que ya funciona se sube ([`METODO.md`](docs/METODO.md), sección 8).
 
 **Todo se entrega completo y un paso a la vez,** revisado contra [`OBJETIVO.md`](docs/OBJETIVO.md). Solo se pregunta lo que solo el usuario puede decidir ([`METODO.md`](docs/METODO.md), sección 5).
 
