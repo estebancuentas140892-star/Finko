@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9198/9198 (2026-12-27, SW v1156) |
-| Tests E2E | 1.404/1.404 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9205/9205 (2026-12-27, SW v1158) |
+| Tests E2E | 1.407/1.407 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,19 +30,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La meta de un viaje, con un avión que avanza - 2026-12-27**
-Empieza en 0 y se mueve con cada aporte ([ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). SW v1156.
+Empieza en 0 y se mueve con cada aporte ([ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). SW v1158.
+
+**El tema claro y oscuro en "Tu perfil" - 2026-12-27**
+Al tocar la inicial, con "Como el celular" ([ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md)). SW v1157.
+
+**"Por qué te lo decimos" con su línea - 2026-12-27**
+La cuenta de cada consejo, en renglones ([ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md)). SW v1156.
 
 **Se nota qué se puede llenar en la factura - 2026-12-27**
 Lo que falta va resaltado y la foto dice "Opcional" ([ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md)). SW v1155.
 
 **Volver y cerrar con aro de metal - 2026-12-27**
 Un solo par en toda la app ([ADR 367](DECISIONS/367-volver-y-cerrar.md)). SW v1154.
-
-**Un color, una sola idea - 2026-12-27**
-Deudas en vino, Me deben en violeta y cada gasto fijo igual en toda la app ([ADR 365](DECISIONS/365-un-color-una-sola-idea.md)). SW v1153.
-
-**Un lugar a la vez, y el botón de volver en plata - 2026-12-27**
-Al tocar "Otro" o un banco, los demás se van ([ADR 363](DECISIONS/363-un-lugar-a-la-vez.md)). SW v1152.
 
 ---
 

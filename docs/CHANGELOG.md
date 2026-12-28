@@ -14,10 +14,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(metas): MT.8, la meta de un viaje con el avión que avanza · 2026-12-27
 
-SW v1156. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
+SW v1158. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
 
 - `metas/viaje.js` y `styles/viaje.css`, nuevos. `view.js` recuerda dónde iba cada avión: la lista se pinta varias veces por aporte y la segunda sigue el vuelo.
 - `data-papel-tira-extra` en `ui/preguntas.js` lleva la ruta a la tira.
+
+### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
+
+SW v1157. [ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
+
+- `fk_theme` guarda lo escogido, con `auto` para seguir al celular en vivo; `temaElegido()` y `elegirTema()` en `ui/shell.js`.
+- Sale el botón del tema de Más. Buscar "tema oscuro" llevaba a Ajustes, donde ya no estaba: ahora abre la hoja (`SOLO_AL_BUSCAR` en `infra/partes.js`).
+
+### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
+
+SW v1156. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+
+- El redondeo de "Guarda para una emergencia" lo absorbe lo que gastaría, para que la resta cuadre.
+- En un servicio de video que no se cobra cada mes, el renglón dice lo que pesa al mes.
+- Lo que ajusta la cabeza y el pie en pantallas bajas está en `botones-y-ventanas.css`: su capa le gana a `consejos.css`.
 
 ### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
 

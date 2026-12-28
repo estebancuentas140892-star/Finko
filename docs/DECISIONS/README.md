@@ -347,11 +347,13 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 359 | [Inicio sin cuentas queda fijo y completo](359-inicio-sin-cuentas-queda-fijo.md) | Vigente (completa el 346; ajusta el 324) |
 | 360 | [El fondo verde claro y los botones que flotan](360-el-fondo-verde-claro-y-los-botones-que-flotan.md) | Vigente (ajusta el 357) |
 | 361 | [La parte de arriba de Inicio es una sola figura](361-la-parte-de-arriba-de-inicio-una-sola-figura.md) | Vigente (ajusta el 308 y el 333) |
+| 362 | ["Por qué te lo decimos" es una cuenta con su línea](362-por-que-te-lo-decimos-con-su-linea.md) | Vigente (ajusta el 286) |
 | 365 | [Un color, una sola idea](365-un-color-una-sola-idea.md) | Vigente (completa el 272; ajusta el 357) |
 | 363 | [Un lugar a la vez, y volver en plata](363-un-lugar-a-la-vez.md) | Vigente (ajusta el 271 y el 355) |
 | 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |
 | 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
+| 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

@@ -3,7 +3,7 @@
  *
  * Cubre:
  * - Menú "Más" v2 (NAV2.1a, ADR 040): hoja agrupada, tile activo por dominio,
- *   toggle de tema.
+ *   el tema en Tu perfil.
  * - Ahorro abre en el fondo (AHO.2, ADR 213, revisa el 212 D2): sin Todo,
  *   `#ahorro` lleva al fondo y las cuatro lentes se recorren con las
  *   pestañas de Gastos, sin "volver" a una pantalla de arriba.
@@ -87,18 +87,37 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await expect(page.locator('#sec-mas.active')).toBeVisible();
   });
 
-  test('el botón de tema de Más alterna y dice su estado (NAV2.1a, ADR 040 D3, ADR 273 D2)', async ({ page }) => {
+  test('el tema se escoge en Tu perfil y Más ya no lo repite (ADR 370)', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await seedVacio(page);
     await page.goto('/#mas');
-    const tema = page.locator('#sec-mas.active .section__tema');
-    await tema.click({ timeout: 10_000 });
-    await expect(page.locator('body')).toHaveClass(/light-theme/);
-    await expect(tema).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#sec-mas.active')).toBeVisible();
+    await expect(page.locator('#sec-mas [data-action="theme-toggle"]')).toHaveCount(0);
 
-    // Vuelta a oscuro para no filtrar estado a otros tests.
-    await tema.click();
+    // Buscarlo lleva a la hoja.
+    await page.locator('[data-action="buscar-abrir"]').first().click();
+    await page.locator('#buscar-campo').fill('tema oscuro');
+    await page.locator('#modal-buscar [data-parte="tema"]').click();
+    const hoja = page.locator('#modal-perfil');
+    await expect(hoja).toHaveAttribute('data-open', '');
+    const tecla = nombre => hoja.getByRole('button', { name: nombre, exact: true });
+    await expect(tecla('Oscuro')).toHaveAttribute('aria-pressed', 'true');
+
+    // Cambia al tocarlo, sin cerrar la hoja.
+    await tecla('Claro').click();
+    await expect(page.locator('body')).toHaveClass(/light-theme/);
+    await tecla('Oscuro').click();
     await expect(page.locator('body')).not.toHaveClass(/light-theme/);
+    await tecla('Como el celular').click();
+    await expect(page.locator('body')).toHaveClass(/light-theme/);
+    await expect(hoja).toHaveAttribute('data-open', '');
+
+    // Sigue al celular en vivo y después de recargar.
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('body')).not.toHaveClass(/light-theme/);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.reload();
+    await expect(page.locator('body')).toHaveClass(/light-theme/);
   });
 
   // ADR 213: la lente Todo se retiró. Un enlace viejo a `#ahorro` llega al
@@ -222,7 +241,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
 
   // ADR 273 D2: Más es una pantalla y se desplaza (supera el techo de 444 px
   // del ADR 069 D6). Lo que no puede pasar es que algo se corte o se salga.
-  test('a 320 las líneas de Más se leen enteras y el botón del tema sigue a la vista (ADR 273 D2)', async ({ page }) => {
+  test('a 320 las líneas de Más se leen enteras (ADR 273 D2)', async ({ page }) => {
     await seedVacio(page);
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/#mas');
@@ -230,11 +249,9 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
       .toHaveText(/^Nivel .+, avisos, familia y datos$/, { timeout: 10_000 });
 
     const medida = await page.evaluate(() => ({
-      temaDerecha: document.querySelector('#sec-mas .section__tema').getBoundingClientRect().right,
       cortadas: [...document.querySelectorAll('#sec-mas .mas-parte__linea')].filter(l => l.scrollWidth > l.clientWidth + 1).length,
       pagina: document.documentElement.scrollWidth,
     }));
-    expect(medida.temaDerecha).toBeLessThanOrEqual(320);
     expect(medida.cortadas).toBe(0);
     expect(medida.pagina).toBeLessThanOrEqual(320);
   });

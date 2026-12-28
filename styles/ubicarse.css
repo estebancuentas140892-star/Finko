@@ -19,7 +19,7 @@
 [data-parte="personales"] { --parte: var(--fk-parte-personales); --parte-fuerte: var(--fk-parte-personales-fuerte); --sello: var(--fk-sello-personales); --tono: var(--fk-tono-personales); --tono-tinta: var(--fk-tono-personales-tinta); --tono-borde: var(--fk-tono-personales-borde); }
 [data-parte="agenda"] { --parte: var(--fk-parte-agenda); --parte-fuerte: var(--fk-parte-agenda-fuerte); --sello: var(--fk-sello-agenda); --tono: var(--fk-tono-agenda); --tono-tinta: var(--fk-tono-agenda-tinta); --tono-borde: var(--fk-tono-agenda-borde); }
 [data-parte="analisis"] { --parte: var(--fk-parte-analisis); --parte-fuerte: var(--fk-parte-analisis-fuerte); --sello: var(--fk-sello-analisis); --tono: var(--fk-tono-analisis); --tono-tinta: var(--fk-tono-analisis-tinta); --tono-borde: var(--fk-tono-analisis-borde); }
-[data-parte="config"], [data-parte="copia"] { --parte: var(--fk-parte-config); --parte-fuerte: var(--fk-parte-config-fuerte); --sello: var(--fk-sello-config); --tono: var(--fk-tono-config); --tono-tinta: var(--fk-tono-config-tinta); --tono-borde: var(--fk-tono-config-borde); }
+[data-parte="config"], [data-parte="copia"], [data-parte="tema"] { --parte: var(--fk-parte-config); --parte-fuerte: var(--fk-parte-config-fuerte); --sello: var(--fk-sello-config); --tono: var(--fk-tono-config); --tono-tinta: var(--fk-tono-config-tinta); --tono-borde: var(--fk-tono-config-borde); }
 
 /* El sello de un apartado: su ícono grueso y plateado, sobre su color. Es el
    mismo en los dos temas. `--lado` dice de qué tamaño va. */
@@ -37,8 +37,6 @@
 /* El ícono de una parte: el fuerte de fondo y el dibujo encima. */
 .parte-icono { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 11px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
 .parte-icono .icon { --fk-icon-size: 17px; --fk-icon-dot: currentColor; }
-
-.section__tema { display: none; }
 
 @media (max-width: 1023px) {
   .bloque-tabs__tab[data-section="gast"] { --marca-apartado: var(--fk-parte-gast-fuerte); }
@@ -80,7 +78,7 @@
     letter-spacing: -0.035em;
     color: var(--fk-text-primary);
   }
-  .section > .section__header:not(.perfil-inicio) > :is(.section__tema, .section__ojo),
+  .section > .section__header:not(.perfil-inicio) > .section__ojo,
   .boton-cab {
     display: flex;
     flex: none;

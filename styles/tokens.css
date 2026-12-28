@@ -468,6 +468,7 @@
   --fk-metal-oro-tinta: #3a2703;
   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
   --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
+  --fk-metal-abierta-sola: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), #0b3a2b;   /* sin placa debajo */
   --fk-metal-abierta-borde: inset 0 3px 7px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 -2.5px 0 var(--fk-barra-aqui), 0 0 9px rgba(246, 198, 63, 0.3);
   /* Las ventanas (ADR 344). */
   --fk-ventana-filo: #e9bd48;
@@ -505,6 +506,19 @@
   --fk-fondo-llena: linear-gradient(180deg, #ffffff, #bfe8d2);
   /* Una parte de lo que sobra, en Inicio (ADR 358). */
   --fk-porcion-guarda: linear-gradient(180deg, #2fa777, #0f6b49);
+  /* "Por qué te lo decimos" (ADR 362): los metales del claro, con más luz para verse sobre el verde. */
+  --cons-cuadro: rgba(255, 255, 255, 0.1);
+  --cons-cierre: linear-gradient(150deg, rgba(120, 235, 180, 0.26), rgba(120, 235, 180, 0.14));
+  --cons-sombra: none;
+  --cons-apoyo: #e4efe9;
+  --cons-canal: #0b2c24;
+  --cons-orilla: 0px;   /* sin orilla: en oscuro se lee como un contorno negro */
+  --cons-hueco: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+  --cons-relieve: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --cons-queda: linear-gradient(180deg, #2ea878, #17805a);
+  --cons-gasta: linear-gradient(180deg, #d3783a, #b05820);
+  --cons-guarda: linear-gradient(180deg, #458fd2, #2b6cad);
+  --cons-ya: linear-gradient(180deg, #d3c0a8, #b39b81);
   --fk-porcion-queda: linear-gradient(180deg, #8fc4e6, #4d8cb5);
   --fk-porcion-corte: #ffffff;
   --fk-porcion-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
