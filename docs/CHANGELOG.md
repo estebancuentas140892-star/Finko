@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(diseno): ORD.4, el lienzo igual a la app · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Pasos en [`lienzo-al-dia.md`](relevo/lienzo-al-dia.md).
+
+- "Finko · Rediseño" tenía dibujos de antes del 27 de diciembre: cada página lleva ahora arriba la fila "Hoy", con la app real, y esa fila manda sobre los dibujos.
+- `pnpm capturas <carpeta> --lienzo 2,4` arma una sola imagen por ventana. `LIENZO`, en `scripts/capturas.mjs`, dice qué va en cada una.
+- Las capturas salen de a tres a la vez.
+
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 
 Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.

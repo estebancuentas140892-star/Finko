@@ -25,13 +25,13 @@
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia ahí.
+3. **Dibujar en el lienzo, una cuenta a la vez:** la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario. **La fila "Hoy" no espera turno:** la cambia quien publica, solo la de su ventana ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
 ### Al terminar o hacer una pausa
 
-- **Terminado:** se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
+- **Terminado:** si cambió lo que se ve, su ventana queda al día en el lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
 - **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
 - **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
 
@@ -47,8 +47,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### El lienzo igual a la app (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-9fkvli`. 2026-12-28, 3:05 p. m.
-- **Qué es:** "Finko · Rediseño" muestra lo mismo que la app, y cada cuenta lo actualiza al publicar un diseño.
-- **Siguiente paso:** poner en cada página del lienzo la fila "Hoy" con las capturas de `main`, y escribir la regla en METODO y DISENO.
+- **Ya está:** la fila "Hoy" en las 8 ventanas del lienzo, en claro y oscuro, "Contexto" al día y la [regla](relevo/lienzo-al-dia.md).
+- **Se espera:** unir el PR 249, y que el usuario diga si se borran los dibujos viejos de lo que ya está en la app.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -103,6 +103,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-28, quien implementa un diseño lo actualiza también en "Finko · Rediseño",** para que las cuatro cuentas vean lo mismo ([cómo](relevo/lienzo-al-dia.md)).
 - **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
