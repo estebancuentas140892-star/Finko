@@ -61,6 +61,7 @@ export function initOnboarding() {
     else _abrirDesdeInicio();
   });
   registrarAccion('lugar-otros-cerrar', _cerrarOtros);
+  registrarAccion('lugar-agregar', _agregarOtro);
   registrarAccion('lugar-quitar', (el) => {
     _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
     _pintarLugares();
@@ -285,6 +286,15 @@ function _quedaAMedias() {
 function _tocarLugar(id) {
   if (_quedaAMedias()) return;
   _anotarBorrador(abrirLugar(_borrador(), id));
+  _pintarLugares();
+}
+
+/** Termina el lugar abierto y vuelve a mostrar los demás. */
+function _agregarOtro() {
+  const b = _borrador();
+  const falta = faltaEnBorrador(b);
+  if (falta) { _pintarLugares({ falta }); return; }
+  _anotarBorrador({ ...b, abierto: null });
   _pintarLugares();
 }
 

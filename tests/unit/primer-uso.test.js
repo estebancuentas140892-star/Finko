@@ -100,14 +100,17 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('[data-action="onboarding-despues"]').textContent).toBe('Lo hago después');
   });
 
-  it('el abierto pide el monto, el listo se toca para cambiarlo y los dos suman', () => {
+  it('el abierto va solo y suma con el listo, que se cambia al volver a la lista (ADR 362)', () => {
     const b = { lugares: [lugar('nequi', 420_000), lugar('efectivo', 60_000)], abierto: 'efectivo' };
     const d = div(htmlPasoLugares(b));
-    expect(d.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
     expect(d.querySelector('#lugar-monto').value).toBe('60.000');
     expect(d.querySelector('#lugar-nombre')).toBeNull();
-    expect(d.querySelectorAll('.pu-lugar')).toHaveLength(4);
+    expect(d.querySelectorAll('.pu-lugar, .pu-listo')).toHaveLength(0);
+    expect(d.querySelector('[data-action="lugar-agregar"]')).not.toBeNull();
     expect(d.querySelector('#lugares-suma').textContent).toBe('$480.000');
+    const lista = div(htmlPasoLugares({ ...b, abierto: null }));
+    expect(lista.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
+    expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(4);
   });
 
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {

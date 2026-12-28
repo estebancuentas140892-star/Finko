@@ -29,14 +29,14 @@ export function htmlCuadros({ accion, rotulo, abierto, cuadros }) {
 }
 
 /** Lo mismo que `--fk-metal-acero`: el metal de "otra opción" (ADR 350), con el relieve de los logos. */
-const _ACERO = '#2d6490';
+export const ACERO = '#2d6490';
 
 /**
  * El cuadro para lo que no está en la lista, del mismo metal que los demás.
  * @param {{ texto: string, datos: string }} d - `texto` y `datos` (sus atributos) ya son HTML.
  */
 export const htmlCuadroOtro = ({ texto, datos }) =>
-  `<button type="button" class="pu-lugar pu-lugar--otro" ${datos} style="--marca-fondo:${_ACERO};--marca-tinta:#fff">${tejaMarca({ color: _ACERO, texto: '#ffffff', simbolo: 'i-plus' })}<span>${texto}</span></button>`;
+  `<button type="button" class="pu-lugar pu-lugar--otro" ${datos} style="--marca-fondo:${ACERO};--marca-tinta:#fff">${tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' })}<span>${texto}</span></button>`;
 
 /**
  * Por dónde empezar en una sección vacía: cuadros de metal como los de los
