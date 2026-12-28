@@ -1,7 +1,7 @@
 # Cómo trabajamos - Finko
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
-> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 9 KB.
+> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 11 KB.
 > Revisado: 2026-12-28.
 
 ---
@@ -15,17 +15,17 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
 
 ---
 
 ## 2. Al abrir una sesión
 
-1. Leer [RELEVO](RELEVO.md) en `main` y los PR abiertos: qué hacen las otras cuentas y qué quedó a medias.
+1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, qué quedó a medias y qué se cruza. Sin ese comando: [RELEVO](RELEVO.md) en `main` y los PR abiertos.
 2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
-3. Leer la ficha de la sección en [`contexto/`](contexto/README.md).
+3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md). **No se recorre el código para entender la app.**
 4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
-5. **Si dice "sigamos",** este es el orden: lo que quedó a medias ([RELEVO](RELEVO.md), sección 2), el siguiente pedido de Claude Design (sección 3) y la tarjeta más alta de [BOARD](BOARD.md) que no dependa de nada.
+5. **Si dice "sigamos",** se sigue con la sección en la que vamos ([RELEVO](RELEVO.md), sección 2): primero lo que otra cuenta dejó a medias en ella.
 
 ---
 
@@ -38,12 +38,21 @@
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Programar | Una parte pequeña a la vez, cada una completa | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
-| 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las seis compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 7. Mostrar | Decirle al usuario qué cambió, cómo verlo paso a paso y qué no se alcanzó | dio el visto bueno | [CLAUDE.md](../CLAUDE.md), sección 2 |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 6. Ningún otro se salta.
+
+**Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas trabajan en la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina, pero no se abre nada nuevo; solo se salta el turno un error que daña datos o un valor legal con fecha. Está lista cuando:
+
+1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), hasta lo más mínimo: cada botón, campo, ventana y mensaje, en los tres niveles y con los casos extremos.
+2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
+3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
+4. **El usuario dijo que quedó satisfecho.** Ahí se cambia la sección en el relevo.
+
+**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto, y las pruebas fallan si queda algo. Lo que otra pantalla todavía usa se cambia, no se borra.
 
 ---
 
@@ -81,12 +90,14 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte. Él no tiene que decir "agrégale esto".
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
-4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. Lo demás lo decide Claude y lo cuenta.
+4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
 5. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
 
 ---
 
 ## 6. Dónde se escribe una regla nueva
+
+**Lo que cualquiera de las cuatro personas decide en su chat vale para todas las cuentas** (regla del usuario, 2026-12-28: "ser todos en 1"). Se escribe el mismo día, sin que lo pida, en un PR de solo documentos para que se una pronto: mientras esté en una rama, las demás no la ven. Si contradice otra regla, vale la última y se le dice.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.
 
@@ -119,24 +130,21 @@ ADR, CHANGELOG y fichas de contexto conservan su plantilla.
 
 ## 8. Que otra cuenta pueda seguir
 
-Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en GitHub se pierde.**
+Una sesión se queda sin uso **sin avisar**, a mitad de una frase. Nadie alcanza a despedirse: lo último que subió es todo lo que dejó.
 
 **Mientras se trabaja**
 
-1. Cada parte que ya funciona se sube, aunque la tarea no haya terminado:
+1. Se sube cada parte que ya funciona, y **nunca pasa media hora sin subir**, aunque esté a medias:
    ```bash
-   FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" && git push
+   FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" -m "Sigue: archivo, función y qué falta" && git push
    ```
-   Se guarda sin esperar las pruebas del navegador (las rápidas de lo que se tocó, sí). No sirve en `main`, y el commit que cierra la tarea las pide todas. En una copia nueva, antes: `pnpm run hooks:on`.
-2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función, y la fecha con la hora.
-3. **La copia de prueba,** el enlace de Vercel para ver un cambio, no se crea sola: gastaba el cupo del día para publicar. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true` y se sube. Se quita cuando ya lo miró, siempre antes de unir (regla del usuario, 2026-12-24).
+   Sin el "Sigue:" no deja guardar. No espera las pruebas del navegador (las rápidas de lo que se tocó, sí) ni sirve en `main`; el commit que cierra la tarea las pide todas.
+2. El bloque del [RELEVO](RELEVO.md) dice lo que no cabe ahí: lo decidido, lo que se espera y lo que falta probar.
+3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
 
 **Para seguir lo que dejó otra cuenta**
 
-1. Leer su bloque y su PR. Se sigue desde su siguiente paso, con sus decisiones: **no se rediseña ni se empieza de cero**.
-2. Traer su rama a la propia y subirla:
-   ```bash
-   git fetch origin <su-rama> && git merge --no-edit FETCH_HEAD
-   ```
-3. Abrir un PR en borrador que diga "Continúa el #N" y poner la rama nueva en el bloque. El PR anterior lo cierra el usuario, o Claude si él lo pide.
-4. **¿Ya paró?** Se toma si el usuario lo pide o dice que esa cuenta se quedó sin uso. Si solo parece quieta, se le pregunta a él. Lo que no alcanzó a subir se perdió: se sigue desde lo último de su rama.
+1. `pnpm run relevo <número del PR>`: en qué iba, sus avances, sus archivos y cómo traerlo. Se sigue desde su "Sigue:", con sus decisiones: **no se rediseña ni se empieza de cero**.
+2. Traer su rama a la propia: `git fetch origin <su-rama> && git merge --no-edit FETCH_HEAD`
+3. Abrir un PR en borrador que diga "Continúa el #N" y poner la rama nueva en el bloque. Cuando el nuevo se une, se cierra el anterior.
+4. **¿Ya paró?** Con más de **24 horas** sin subir nada, está libre: se sigue sin preguntar. Antes, solo si el usuario lo pide o dice que esa cuenta se quedó sin uso. Si espera algo del usuario, se le recuerda.
