@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1158';
+const CACHE_NAME = 'finko-v1161';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -80,11 +80,13 @@ const CORE_ASSETS = [
   './styles/factura-viva.css',
   './styles/dia.css',
   './styles/piezas-metal.css',
+  './styles/dinero-pasa.css',
   './styles/botones-y-ventanas.css',
   './styles/claro.css',
   './styles/fijos.css',
   './styles/deudas.css',
   './styles/limites.css',
+  './styles/viaje.css',
   './styles/reparto.css',
 
   // Core
@@ -214,6 +216,7 @@ const CORE_ASSETS = [
   './modules/ui/voz.js',
   './modules/ui/toast.js',
   './modules/ui/cifras-del-pago.js',
+  './modules/ui/dinero-pasa.js',
   './modules/ui/celebraciones.js',
   './modules/ui/modales.js',
   './modules/ui/confirm.js',
@@ -378,6 +381,7 @@ const CORE_ASSETS = [
   './modules/dominio/metas/logic.js',
   './modules/dominio/metas/view.js',
   './modules/dominio/metas/detalle.js',
+  './modules/dominio/metas/viaje.js',
   './modules/dominio/metas/index.js',
   './modules/dominio/apartados/logic.js',
   './modules/dominio/apartados/view.js',

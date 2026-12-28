@@ -30,6 +30,7 @@ import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { figuraViva, htmlCifraViva, htmlConsecuenciaViva, htmlLineaViva, htmlCaminoViva, htmlFichaViva } from '../../ui/tarjeta-viva.js';
 import { fechaPapel } from '../../ui/papel.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
+import { htmlTarjetaViaje, rutaViaje } from './viaje.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { lugarGuardado } from '../../infra/guardado-en.js';
@@ -71,6 +72,15 @@ export function formaSilueta(meta) {
   if (!meta?.categoria) return null;
   if (meta.categoria === 'Otra' && meta.icono) return null;
   return CATEGORIA_META_SILUETA[meta.categoria] ?? null;
+}
+
+/**
+ * ¿La meta es un viaje? Lo es la que lleva la figura del avión (ADR 369).
+ * @param {import('../../core/state.js').Meta} meta
+ * @returns {boolean}
+ */
+export function esViaje(meta) {
+  return formaSilueta(meta) === 'avion';
 }
 
 /**
@@ -138,9 +148,10 @@ export function planMeta(ahorro, enCero, m) {
  * @param {import('../../core/state.js').Meta} meta
  * @param {string} frecuencia frecuencia de ingresos (MT.4).
  * @param {boolean} oculto `S.config.ocultarSaldo` (R20).
+ * @param {{ desde?: number, pasado?: number }} [vuelo] - de un viaje: ver `rutaViaje()`.
  * @returns {string}
  */
-export function htmlFilaMeta(meta, frecuencia, oculto) {
+export function htmlFilaMeta(meta, frecuencia, oculto, vuelo = {}) {
   const id     = _esc(meta.id);
   const nombre = _esc(meta.nombre || 'Meta');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
@@ -182,7 +193,7 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
       <div class="meta-linea__info">
         <p class="meta-linea__nombre">${nombre}</p>
         ${lineas}
-      </div>${derecha}
+      </div>${derecha}${esViaje(meta) && !cumplida ? rutaViaje({ porcentaje, clase: 'ruta-viaje--fila', ...vuelo }) : ''}
     </article>`;
 }
 
@@ -197,9 +208,11 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
  * @param {string} frecuencia frecuencia de ingresos (MT.4).
  * @param {boolean} oculto `S.config.ocultarSaldo` (R20).
  * @param {string} [hoyISO=hoy()]
+ * @param {{ desde?: number, pasado?: number }} [vuelo] - de un viaje: ver `rutaViaje()`.
  * @returns {string}
  */
-export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy()) {
+export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy(), vuelo = {}) {
+  if (esViaje(meta)) return htmlTarjetaViaje(meta, { frecuencia, oculto, vuelo, hoyISO, cuando: cuandoMeta });
   const id     = _esc(meta.id);
   const nombre = _esc(meta.nombre || 'Meta');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
@@ -674,7 +687,8 @@ export function vivaNuevaMeta(d, hoyISO = hoy()) {
  *
  * @param {import('../../core/state.js').Meta} meta
  * @param {number} monto
- * @returns {{ figura: string, cifra: string, consec: string, logra: boolean }} HTML.
+ * @returns {{ figura: string, cifra: string, consec: string, logra: boolean, llega: number }} HTML y
+ *   `llega`: el porcentaje con este aporte.
  */
 export function vivaAporteMeta(meta, monto) {
   const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
@@ -700,5 +714,5 @@ export function vivaAporteMeta(meta, monto) {
   } else {
     consec = '<p class="papel__falta"><span class="papel__falta-ico" aria-hidden="true"></span><span>Falta cuánto aportas</span></p>';
   }
-  return { figura, cifra, consec, logra };
+  return { figura, cifra, consec, logra, llega: pd };
 }

@@ -20,6 +20,7 @@ body.light-theme {
   --cons-cierre: linear-gradient(150deg, #e2f7ea, #bfe5cf);
   --cons-sombra: 0 1px 2px rgba(13, 60, 44, 0.16), 0 12px 20px -8px rgba(13, 60, 44, 0.3);
   --cons-apoyo: #17392c;
+  --fondo-placa: #ffffff;
   --cons-canal: #dbe4de;
   --cons-orilla: 3px;
   --cons-hueco: inset 0 2px 3px rgba(13, 60, 44, 0.28);
@@ -100,6 +101,7 @@ body.light-theme {
   --fk-aviso: linear-gradient(160deg, #f4f9f6, #e9f2ed);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-aviso-pieza-debe: var(--fk-parte-deudas);
+  --fk-escena: linear-gradient(180deg, #cfead9, #e3f3e9);
   --fk-pz-bien:        linear-gradient(155deg, #ebf7f0, #d3ecde);
   --fk-pz-bien-icono:  #1b6a51;
   --fk-pz-bien-sobre:  #ffffff;

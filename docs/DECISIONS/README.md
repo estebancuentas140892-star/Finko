@@ -351,9 +351,12 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 365 | [Un color, una sola idea](365-un-color-una-sola-idea.md) | Vigente (completa el 272; ajusta el 357) |
 | 363 | [Un lugar a la vez, y volver en plata](363-un-lugar-a-la-vez.md) | Vigente (ajusta el 271 y el 355) |
 | 364 | [Un lugar antes de registrar](364-un-lugar-antes-de-registrar.md) | Vigente (extiende el 271 y el 293) |
+| 368 | [Al transferir o retirar se ve pasar el dinero](368-ver-pasar-el-dinero.md) | Vigente (completa el 349) |
 | 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |
+| 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
+| 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

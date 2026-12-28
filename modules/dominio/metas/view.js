@@ -24,7 +24,8 @@ import {
   etiquetaPeriodoAhorro, frecuenciaPrincipalIngresos,
   ordenarMetasPorPlazo, resumenMetas,
 } from './logic.js';
-import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta } from './detalle.js';
+import { rutaViaje } from './viaje.js';
+import { esViaje, htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta } from './detalle.js';
 import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 
@@ -110,6 +111,25 @@ export function renderListaMetas() {
     ${cumplidasHtml}`;
 }
 
+/** Dónde iba el avión de cada viaje la última vez que se pintó (ADR 369). */
+const _vuelos = new Map();
+
+/**
+ * De dónde a dónde vuela el avión de un viaje: si su avance cambió, sale de
+ * donde estaba. La lista se pinta varias veces por aporte; `pasado` deja que
+ * la segunda siga el vuelo.
+ * @param {import('../../core/state.js').Meta} meta
+ * @returns {{ desde?: number, pasado?: number }}
+ */
+function _vueloDe(meta) {
+  if (!esViaje(meta)) return {};
+  const { porcentaje } = calcularProgreso(meta);
+  const antes = _vuelos.get(meta.id);
+  if (!antes || antes.llega !== porcentaje) _vuelos.set(meta.id, { desde: antes?.llega ?? porcentaje, llega: porcentaje, cuando: Date.now() });
+  const { desde, cuando } = _vuelos.get(meta.id);
+  return { desde, pasado: Date.now() - cuando };
+}
+
 /** Bajo 1024px la lista se pinta en filas con su hoja (ADR 133 D5). */
 export function metasEnTelefono() {
   return window.matchMedia?.('(max-width: 1023.98px)').matches === true;
@@ -120,12 +140,13 @@ export function metasEnTelefono() {
  * identidad, el aviso del fondo y los grupos en frase. "Con plazo" abre con
  * la meta más cercana en grande (`htmlSiguienteMeta`) y sigue con las demás
  * en filas; "Sin plazo" ofrece ponerles fecha; "Cumplidas" dice cuándo se
- * lograron. Una nueva se agrega con el + (ADR 288). La pista "Toca + para aportar" sale: el
+ * lograron, y un viaje completo sin usar conserva su tarjeta con el avión en
+ * el destino (ADR 369). Una nueva se agrega con el + (ADR 288). La pista "Toca + para aportar" sale: el
  * botón de la siguiente meta ya lo dice.
  */
 function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaIngresos, oculto }) {
   const lista = metas => (metas.length === 0 ? ''
-    : `<div class="bolsa-lista">${metas.map(meta => htmlFilaMeta(meta, frecuenciaIngresos, oculto)).join('')}</div>`);
+    : `<div class="bolsa-lista">${metas.map(meta => htmlFilaMeta(meta, frecuenciaIngresos, oculto, _vueloDe(meta))).join('')}</div>`);
   const grupo = (titulo, sub, cuerpo) => `
     <section class="bolsa-grupo metas-grupo" aria-label="${_esc(titulo)}">
       <div class="bolsa-grupo__head"><h2 class="bolsa-grupo__titulo">${_esc(titulo)}</h2>${sub ? `<span class="bolsa-grupo__sub">${_esc(sub)}</span>` : ''}</div>
@@ -133,10 +154,13 @@ function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaI
     </section>`;
 
   const [siguiente, ...resto] = conPlazo;
+  const grande = meta => htmlSiguienteMeta(meta, frecuenciaIngresos, oculto, undefined, _vueloDe(meta));
+  const llegaron = cumplidas.filter(meta => esViaje(meta) && !meta.usadaEl);
+  const demas = cumplidas.filter(meta => !llegaron.includes(meta));
   const grupos = [
-    siguiente ? grupo('Con plazo', 'La más cercana primero', htmlSiguienteMeta(siguiente, frecuenciaIngresos, oculto) + lista(resto)) : '',
+    siguiente ? grupo('Con plazo', 'La más cercana primero', grande(siguiente) + lista(resto)) : '',
     sinPlazo.length > 0 ? grupo('Sin plazo', `Con fecha, Finko calcula cuánto guardar ${etiquetaPeriodoAhorro(frecuenciaIngresos)}`, lista(sinPlazo)) : '',
-    cumplidas.length > 0 ? grupo(`Cumplidas · ${cumplidas.length}`, '', lista(cumplidas)) : '',
+    cumplidas.length > 0 ? grupo(`Cumplidas · ${cumplidas.length}`, '', llegaron.map(grande).join('') + lista(demas)) : '',
   ].join('');
 
   return `
@@ -593,6 +617,8 @@ function _htmlVivaAporteMeta(meta, conCuenta) {
               <button type="button" class="papel__l tviva__cifra" id="aporte-meta-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto aportas" data-papel-cifra></button>
             </div>
           </div>
+${esViaje(meta) ? `
+          <span class="viaje__aporte" data-papel-tira-extra>${rutaViaje({ porcentaje: calcularProgreso(meta).porcentaje })}</span>` : ''}
           <div class="tviva__consecs" id="aporte-meta-consec"></div>${conCuenta ? `
           <button type="button" class="papel__l tviva__fila" id="aporte-meta-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-falta="de qué cuenta sale" data-papel-resumen></button>` : ''}
         </div>

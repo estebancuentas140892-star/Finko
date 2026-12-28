@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-6zynj6`, ADR 373. 2026-12-27, 11 p. m. **Siguiente paso:** pintar menos al abrir ventanas.
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan".
+- En la app: "Por qué te lo decimos" (ADR 362) y la línea de "Te faltan" (371). **Siguiente paso:** muestra de "Para una emergencia".
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -117,7 +117,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 5. Texto para las instrucciones de cada proyecto
 
-Los hilos que abren el repositorio ya leen esta regla en [`CLAUDE.md`](../CLAUDE.md). El chat principal no: este texto se pega **igual en los dos proyectos**:
+Para el chat principal. Se pega **igual en los dos proyectos**:
 
 ```
 Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
