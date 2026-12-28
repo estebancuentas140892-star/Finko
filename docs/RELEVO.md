@@ -46,6 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### Los tres casos de Inicio (cuenta de Astrid)
+- **Rama:** `claude/project-thread-og3107`, ADR 376. 2026-12-28, 2:20 p. m.
+- **Qué es:** ASP.3: el pago que no se guardó, "¿Todavía tienes eso?" y el primer renglón de quien empieza.
+- **Siguiente paso:** el pago que no se guardó, en `_pagar` de `ui/recibo-fijo.js` y `_pagarCuota` de `ui/recibo-deuda.js`.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
@@ -106,7 +111,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-25, la parte de arriba de Inicio y la barra de abajo quedaron aprobadas en la app** ([ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md) y [307](DECISIONS/307-la-barra-con-la-moneda-dorada.md)). El lienzo las copia, no al revés.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, para qué sirve cada sección.** En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
   2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
