@@ -358,6 +358,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
+| 380 | [Distribuir paga cada fijo desde su cuenta](380-distribuir-paga-desde-la-cuenta-de-cada-pago.md) | Vigente (cambia R2 del 018) |
 | 377 | [El pago que no se guardó](377-el-pago-que-no-se-guardo.md) | Vigente (completa el 301) |
 | 382 | [La primera vez, a prueba de todo](382-la-primera-vez-a-prueba-de-todo.md) | Vigente (completa el 378, 271 y 120) |
 | 378 | [La primera vez, sin tropiezos](378-la-primera-vez-sin-tropiezos.md) | Vigente (cambia parte de D5 del 346; completa el 363) |

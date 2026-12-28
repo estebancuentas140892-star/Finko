@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9291/9291 (2026-12-28, SW v1168) |
-| Tests E2E | 1.487/1.487 y tres que dependen del día (SW v1168). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9301/9301 (2026-12-28, SW v1169) |
+| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1169). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **6** (BUG-052, 060, 063, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **5** (BUG-052, 060, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Distribuir paga cada fijo desde su cuenta - 2026-12-28**
+Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1169.
 
 **La primera vez a prueba de todo - 2026-12-28**
 Entiende "50 mil", duda de $50 y nota cuando no es un nombre ([ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)). SW v1168.
@@ -40,9 +43,6 @@ Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/3
 
 **La primera vez sin tropiezos - 2026-12-28**
 Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
-
-**Una sola línea de trabajo - 2026-12-28**
-El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
 
 ---
 

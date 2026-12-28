@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tesoreria): BUG-063, Distribuir paga cada fijo desde su cuenta · 2026-12-28
+
+[ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md), cambia R2 del 018. Ficha: [`mis-cuentas`](contexto/mis-cuentas.md).
+
+- Lo que sale de su propia cuenta no gasta el ingreso: "Asignado", el ahorro sugerido y lo que falta se calculan sin ese pago.
+- El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
+- La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
+
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 
 SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.
