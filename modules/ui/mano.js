@@ -57,7 +57,7 @@ import * as vista from './mano-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { noPreguntarMas, yaDijoQueNo } from './pasar-a-fijos.js';
-import { pedirAlGuardar, sinLugar } from './pedir-lugar.js';
+import { pedirAlGuardar, pedirParaElFondo, sinLugar } from './pedir-lugar.js';
 import { decirDondeQuedo } from './quedo-en.js';
 import { montarTecladoFinko } from './teclado-finko.js';
 import { mostrarToast } from './toast.js';
@@ -1038,16 +1038,14 @@ const _QUE_SALE = { gasto: 'gasto', presto: 'préstamo', inversion: 'dinero' };
  */
 function _pideLugar(m) {
   const sale = datos.loQueSale(m, S);
-  if (!sinLugar() || !(sale > 0) || m.tipo === 'transferir' || sabe.esTarjeta(m.cuentaId) || sabe.faltaLaTarjeta(m) || (m.tipo === 'presto' && !_enElApunte())) return false;
+  const alFondo = m.tipo === 'fondo';
+  if (!sinLugar() || !(sale > 0 || alFondo) || m.tipo === 'transferir' || sabe.esTarjeta(m.cuentaId) || sabe.faltaLaTarjeta(m) || (m.tipo === 'presto' && !_enElApunte())) return false;
   const estado = { m: _m, p: _p, campo: 'cuentaId' };
   _cerrarHoja();
   _m = null; // Sin esto, al cerrar diría "Guardamos lo que llevabas".
   cerrarModal(_overlay());
-  pedirAlGuardar({
-    que: _QUE_SALE[m.tipo] ?? 'pago', sale, banco: m.bancoNuevo,
-    alVolver: () => _regresar(estado, null),
-    alListo: (cuentaId) => { _regresar(estado, cuentaId); _guardar(); },
-  });
+  const con = { alVolver: () => _regresar(estado, null), alListo: (cuentaId) => { _regresar(estado, cuentaId); _guardar(); } };
+  if (alFondo) pedirParaElFondo(con); else pedirAlGuardar({ que: _QUE_SALE[m.tipo] ?? 'pago', sale, banco: m.bancoNuevo, ...con });
   return true;
 }
 

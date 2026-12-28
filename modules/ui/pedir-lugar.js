@@ -21,8 +21,14 @@ const _yaAnotaba = () => [S.gastos, S.ingresosPuntuales].some(x => x?.length);
 export function antesDeAnotar(alListo) {
   abrirParaRegistrar({
     ...(_yaAnotaba() ? { titulo: 'Hola otra vez', dice: 'Dime dónde está tu dinero hoy.' } : { titulo: 'Antes de anotar', dice: '¿De dónde descuento lo que gastas?' }),
+    conCero: 'Con $0 no hay de dónde descontar un gasto. Un valor aproximado sirve.',
     boton: 'Guardar y seguir', volver: _enInicio() ? 'Inicio' : 'Volver', alListo,
   });
+}
+
+/** Guardar en el fondo no saca dinero: solo falta saber dónde está. */
+export function pedirParaElFondo({ alListo, alVolver }) {
+  abrirParaRegistrar({ titulo: 'Falta un dato', dice: 'Dime dónde lo guardas y cuánto hay.', boton: 'Guardar en el fondo', volver: 'Tu fondo', alListo, alVolver });
 }
 
 /**

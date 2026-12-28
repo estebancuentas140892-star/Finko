@@ -175,8 +175,8 @@ export const saludo = (nombre, palabra = 'Hola') => {
 /**
  * Lo que se dice cuando el lugar se pide al registrar (ADR 364). Al guardar algo
  * que ya pasó, `sale` es lo que salió: se pregunta cuánto queda y Finko lo suma,
- * para no descontarlo dos veces.
- * @typedef {{ titulo: string, dice: string, boton: string, volver: string, banco?: string|null, sale?: number }} Pedido
+ * para no descontarlo dos veces. `conCero`: lo que se dice si escribe 0.
+ * @typedef {{ titulo: string, dice: string, boton: string, volver: string, banco?: string|null, sale?: number, conCero?: string }} Pedido
  */
 
 /** El lugar de donde salió lo que se anota: el que se dijo o, si no, el primero. */
@@ -193,7 +193,7 @@ export function notaDelMonto(b, id, pedido = null) {
   const { monto } = b.lugares.find(l => l.id === id);
   if (!pedido) return monto === 0 ? 'Está bien empezar en cero.' : '';
   if (_preguntaLoQueQueda(b, id, pedido)) return BANCOS_CO.find(x => x.id === _base(id).banco)?.clase === 'efectivo' || _esOtro(id) ? 'Sin contar lo que ya gastaste.' : 'Lo que ves hoy en tu banco.';
-  return monto === 0 && !(pedido.sale > 0) ? 'Con $0 no hay de dónde descontar un gasto. Un valor aproximado sirve.' : 'Un valor aproximado sirve.';
+  return (monto === 0 && pedido.conCero) || 'Un valor aproximado sirve.';
 }
 
 /** Con el nombre solo si cabe en un renglón. */
