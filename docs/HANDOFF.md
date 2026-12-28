@@ -35,6 +35,9 @@
 **El pago que no se guardó - 2026-12-28**
 Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
 
+**La primera vez sin tropiezos - 2026-12-28**
+Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
+
 **Una sola línea de trabajo - 2026-12-28**
 El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
 

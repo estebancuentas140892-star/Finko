@@ -28,6 +28,14 @@ SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resol
 - `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
 - Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
 
+### fix(primer-uso): TIN.20, la primera vez sin tropiezos · 2026-12-28
+
+SW v1166. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
+
+- Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
+- `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
+- `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
+
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 
 Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.

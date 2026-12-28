@@ -45,11 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### El lienzo, igual a la app (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, PR 249. 2026-12-28, 3:50 p. m.
-- **Ya está:** el lienzo con solo Primera impresión, como está hoy, y diez sugerencias ([cómo](relevo/lienzo-al-dia.md)). Seis salen del PR 246 (Astrid).
-- **Se espera:** que el usuario escoja las sugerencias 7 a 10 y diga si se unen el 246 y el 249.
-- **Siguiente paso:** al unir el 246, pasar sus seis a "Hoy".
+### La primera vez, a prueba de todo (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-9fkvli`, ADR 382. 2026-12-28, 4:05 p. m. Trae adentro el PR 246 (Astrid, ADR 378), ya al día con `main`.
+- **Decidido:** el usuario aprobó las sugerencias 7 a 10: el nombre que es un número o un correo, su mayúscula, "50 mil" y $50, y el valor enorme.
+- **Siguiente paso:** programarlas en `onboarding.js`, `lugares.js` y `miles.js`. Al unir, pasar las diez a "Hoy" en el lienzo.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
 - "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.

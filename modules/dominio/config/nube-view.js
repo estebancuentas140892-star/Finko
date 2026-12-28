@@ -259,7 +259,7 @@ export function htmlVincularNino(e) {
  */
 export function htmlCodigoNino(e) {
   return `
-    <div class="pu-velo"></div>
+    <div class="pu-velo" data-action="nube-codigo-nino-volver"></div>
     <form class="pu-hoja" id="form-nube-codigo-nino" aria-labelledby="nube-codigo-titulo" novalidate>
       <div class="pu-hoja__cabeza">
         <h2 id="nube-codigo-titulo">Entra con tu familia</h2>

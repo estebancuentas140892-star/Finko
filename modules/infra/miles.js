@@ -16,6 +16,12 @@ import { centavosActivos } from './nivel.js';
 const _conCentavos = () => centavosActivos();
 
 /**
+ * Un valor copiado del banco trae sus centavos ("$2.500.000,00"). Sin centavos
+ * se quitan: leídos como dígitos, multiplicaban el valor por cien (ADR 378 D5).
+ */
+const _sinCentavos = (texto) => (_conCentavos() ? texto : texto.replace(/,\d{2}\s*$/, ''));
+
+/**
  * Agrupa miles con punto para mostrar dentro de un campo de texto.
  * Devuelve '' si no hay dígitos. Conserva un "-" al comienzo: el saldo de una
  * cuenta puede estar en negativo (sobregiro) y editarla no debe volverlo
@@ -31,7 +37,7 @@ export function miles(valor) {
     if (!c) return miles(Math.round(valor));
     return miles(`${valor < 0 ? '-' : ''}${Math.trunc(Math.abs(valor))},${String(c).padStart(2, '0')}`);
   }
-  const texto = String(valor ?? '');
+  const texto = _sinCentavos(String(valor ?? ''));
   const signo = /^\s*-/.test(texto) ? '-' : '';
   const coma = _conCentavos() ? texto.indexOf(',') : -1;
   const entero = coma >= 0 ? texto.slice(0, coma) : texto;
@@ -49,7 +55,7 @@ export function miles(valor) {
  * @returns {number | null}
  */
 export function desdeMiles(texto) {
-  const crudo = String(texto ?? '');
+  const crudo = _sinCentavos(String(texto ?? ''));
   const signo = /^\s*-/.test(crudo) ? -1 : 1;
   if (_conCentavos()) {
     // "5.000,60" (el campo) o "5000.6" (lo que entrega el formulario).

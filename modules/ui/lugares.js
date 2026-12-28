@@ -308,9 +308,8 @@ export function textoSuma(b) {
  */
 export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false, pedido = null } = {}) {
   const suma = textoSuma(b);
-  const aDonde = pedido?.volver ?? volver;
-  const aria = aDonde === 'Volver' ? aDonde : `Volver a ${aDonde === 'Inicio' ? aDonde : aDonde[0].toLowerCase() + aDonde.slice(1)}`;
-  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="${aria}">${icon('arrow-left')}<span>${aDonde}</span></button>`;
+  const aria = volver === 'Volver' ? volver : `Volver a ${volver === 'Inicio' ? volver : volver[0].toLowerCase() + volver.slice(1)}`;
+  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="${aria}">${icon('arrow-left')}<span>${volver}</span></button>`;
   // Al registrar, sin un lugar no se sigue: solo se vuelve (ADR 364).
   const despues = pedido ? '' : `<div class="pu__salidas">
         <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>

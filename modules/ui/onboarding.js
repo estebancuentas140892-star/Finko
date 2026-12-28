@@ -55,7 +55,7 @@ let _pedido = null;
 export function initOnboarding() {
   registrarAccion('onboarding-nino', () => _cambiarPara(true));
   registrarAccion('onboarding-adulto', () => _cambiarPara(false));
-  registrarAccion('onboarding-volver', () => (_desdeInicio ? _dejarParaDespues() : _pintarNombre()));
+  registrarAccion('onboarding-volver', _volver);
   registrarAccion('onboarding-despues', _dejarParaDespues);
   registrarAccion('lugar-abrir', (el) => {
     const id = el?.dataset?.lugar ?? '';
@@ -72,6 +72,7 @@ export function initOnboarding() {
     _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
     _pintarLugares();
   });
+  document.addEventListener('click', _soltarDobleToque, { capture: true });
   document.addEventListener('input', _alEscribir);
   // Con ratón, soltar el foco al apretar baja el teclado: el botón se corría y el clic caía por fuera.
   document.addEventListener('mousedown', (e) => {
@@ -95,6 +96,24 @@ export function initOnboarding() {
   }
 }
 
+/** El último toque, y si desde entonces cambió la pantalla. */
+let _toque = null;
+
+/**
+ * Un toque doble no hace dos cosas (ADR 378 D2): el segundo caía en lo que
+ * apareció debajo del dedo, y al tocar dos veces "Continuar" se abría un banco.
+ */
+function _soltarDobleToque(e) {
+  const t = _toque;
+  _toque = { x: e.clientX, y: e.clientY, cuando: e.timeStamp, cambio: false };
+  // Con el teclado (detail 0) no hay dedo que caiga en otro lado.
+  if (!t?.cambio || !e.detail || e.timeStamp - t.cuando > 400 || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 24) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}
+
+const _cambioLaPantalla = () => { if (_toque) _toque.cambio = true; };
+
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
@@ -114,17 +133,30 @@ function _atras(e) {
   if (!overlay || [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) !== overlay) return;
   // Una sola vez: sin esto, la tecla también dispara el vigía del atrás.
   e.preventDefault();
-  if (overlay.querySelector('.pu-otros')) _cerrarOtros();
-  else if (overlay.querySelector('#form-lugares') && _desdeInicio) _dejarParaDespues();
-  else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _pintarNombre();
+  if (overlay.querySelector('#form-nube-codigo-nino')) cerrarHojaCodigo();
+  else if (overlay.querySelector('.pu-otros')) _cerrarOtros();
+  else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _volver();
   else return;
-  _permitirAtras();
+  permitirAtras();
 }
 
+/** Un paso atrás. Con un lugar abierto, a los lugares; lo que quedó sin terminar no se guarda (ADR 378 D3). */
+function _volver() {
+  const b = _borrador();
+  if (document.getElementById('form-lugares') && _vuelveALosLugares(b)) {
+    _anotarBorrador(faltaEnBorrador(b) ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
+    _pintarLugares();
+  } else if (_desdeInicio) _dejarParaDespues();
+  else _pintarNombre();
+}
+
+/** Quien tocó un solo lugar en Inicio, o lo abrió para registrar algo, vuelve allá. */
+const _vuelveALosLugares = (b) => b.abierto !== null && (!_desdeInicio || b.lugares.length > 1);
+
 /** Un vigía del atrás sirve una sola vez: se arma en cada paso que tenga uno anterior. */
-function _permitirAtras() {
+export function permitirAtras() {
   const overlay = _overlay();
-  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino') != null);
+  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino, #form-nube-codigo-nino') != null);
   vigilarHoja(overlay.querySelector('.modal'));
 }
 
@@ -137,7 +169,8 @@ function _pintar(html, foco) {
   // La página de atrás no se mueve mientras se pregunta (ADR 346).
   document.documentElement.dataset.primerUso = '';
   cuerpo.innerHTML = html;
-  _permitirAtras();
+  _cambioLaPantalla();
+  permitirAtras();
   _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
@@ -230,7 +263,7 @@ function _enviarNombre() {
   // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
   const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
   if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
-  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); _permitirAtras(); return; }
+  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};
   S.perfil.nombre = _paso1.nombre;
@@ -261,6 +294,7 @@ function _ajustarNombre(campo) {
 export function cerrarHojaCodigo() {
   const hoja = document.getElementById('onboarding-hoja');
   if (hoja) hoja.innerHTML = '';
+  permitirAtras();
   document.getElementById('form-onboarding')?.removeAttribute('inert');
   document.querySelector('#onboarding [data-action="nube-codigo-nino"]')?.focus();
 }
@@ -278,7 +312,7 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
   const b = _borrador();
   const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
   _pintar(
-    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo, pedido: _pedido }),
+    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _vuelveALosLugares(b) ? 'Los lugares' : _pedido?.volver ?? (_desdeInicio ? 'Inicio' : 'Tu nombre'), falta, fallo, pedido: _pedido }),
     campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
   );
 }
@@ -313,11 +347,13 @@ function _abrirOtros() {
   if (_quedaAMedias()) return;
   document.getElementById('onboarding-hoja').innerHTML = htmlOtrosLugares(_borrador().lugares);
   document.getElementById('form-lugares').setAttribute('inert', '');
+  _cambioLaPantalla();
   document.getElementById('otros-titulo').focus();
 }
 
 function _cerrarOtros() {
   document.getElementById('onboarding-hoja').innerHTML = '';
+  _cambioLaPantalla();
   document.getElementById('form-lugares').removeAttribute('inert');
   document.querySelector('#onboarding [data-action="lugar-otros"]')?.focus();
 }
@@ -352,6 +388,7 @@ function _quitarFalta(campo) {
 
 function _alEscribir(e) {
   const campo = e.target;
+  _toque = null; // quien escribió ya vio la pantalla nueva
   if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim())) _quitarFalta(campo);
   if (campo.id === 'onboarding-nombre') {
     _ajustarNombre(campo);
@@ -361,6 +398,9 @@ function _alEscribir(e) {
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
+  // Un lugar no arranca debiendo: el menos que trae un valor pegado se quita.
+  if (campo.id === 'lugar-monto' && campo.value.includes('-')) campo.value = campo.value.replace(/-/g, '');
+  if (campo.hasAttribute('aria-invalid') && campo.value.trim()) _quitarFalta(campo);
   const b = _borrador();
   const lugar = b.lugares.find(l => l.id === b.abierto);
   if (!lugar) return;
@@ -418,6 +458,7 @@ function _entrar(listo) {
   _pedido = null;
   _desdeInicio = false;
   const overlay = _overlay();
+  _cambioLaPantalla();
   if (overlay) cerrarModal(overlay);
   overlay?.removeAttribute('data-bloqueante');
   overlay?.removeAttribute('data-atras');

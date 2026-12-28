@@ -38,7 +38,7 @@ import { renderAll } from '../../infra/render.js';
 import { hoy } from '../../infra/utils.js';
 import { ninos } from '../../infra/perfiles.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
-import { cerrarHojaCodigo } from '../../ui/onboarding.js';
+import { cerrarHojaCodigo, permitirAtras } from '../../ui/onboarding.js';
 import {
   ErrorNube, leerSesion, guardarSesion, resultadoEnlace, pedirAcceso, entrarConCodigo, cerrarSesion,
   leerLibro, guardarLibro, olvidarLibro, hayRegistros, ultimoCambioNube, bajarRegistros, subirRegistros,
@@ -511,6 +511,7 @@ function _pintarCanje() {
   if (!hoja) return;
   hoja.innerHTML = htmlCodigoNino(_canje);
   document.getElementById('form-onboarding')?.setAttribute('inert', '');
+  permitirAtras();
   hoja.querySelector('#nube-codigo-nino')?.focus();
 }
 

@@ -359,6 +359,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
 | 377 | [El pago que no se guardó](377-el-pago-que-no-se-guardo.md) | Vigente (completa el 301) |
+| 378 | [La primera vez, sin tropiezos](378-la-primera-vez-sin-tropiezos.md) | Vigente (cambia parte de D5 del 346; completa el 363) |
 | 375 | [Registrar cabe entero, sin deslizar](375-registrar-cabe-sin-deslizar.md) | Vigente (ajusta el 324) |
 | 374 | [Guardar para una emergencia, con el valor en grande y su línea](374-guardar-para-una-emergencia-con-su-linea.md) | Vigente (ajusta el 286) |
 | 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294) |
