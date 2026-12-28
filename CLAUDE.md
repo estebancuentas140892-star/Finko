@@ -46,7 +46,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 ## 2. Workflow obligatorio
 
-Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
+Reglas del usuario. Aplican siempre, sin pedirlas.
 
 **Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos** (sección 6).
 
