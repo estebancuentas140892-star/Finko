@@ -317,6 +317,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #abre .leer .tino{translate:0 9.5%}#abre .cuerpo{padding-top:clamp(9px,1.7dvh,14px)!important}
 #llenar.inicio .leer .hueco{width:auto;translate:0 12%}#llenar.inicio .cuerpo:has(.como){padding-top:clamp(9px,1.7dvh,14px)!important}
 #abre .cuerpo,#voz .cuerpo,#llenar.inicio .cuerpo{box-shadow:inset 0 2px 0 #e9bd48;position:relative}
+/* Tino solo donde cabe en proporcion: si no, la ventana va sin el y las casillas toman su lugar */
+.sin-tino .leer .tino{display:none!important}.sin-tino .cab{flex:none!important}.sin-tino .leer{position:static!important}.sin-tino .leer .tit{padding-bottom:clamp(8px,1.8dvh,16px)!important}
+.sin-tino .cuerpo{flex:1 1 0!important;min-height:0;max-height:none!important;display:flex!important;flex-direction:column;overflow-y:auto}
+.sin-tino .cuadros{flex:1 0 auto!important;height:auto!important}.sin-tino .cuadros:not(.como){grid-template-rows:minmax(62px,1fr) minmax(62px,1fr) minmax(52px,.72fr)!important}.sin-tino .cuadros.como{grid-template-rows:minmax(76px,1.6fr) minmax(52px,1fr)!important}
+.sin-tino .decir{flex:1 0 auto}
+#llenar.inicio #extra{display:grid!important}
+.sin-tino .pie-v{position:sticky;bottom:0;z-index:1;margin-top:auto}
 .dias [data-k="000"]{visibility:hidden}#extra:not(.cuadros) button:only-child{border-radius:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -572,6 +579,8 @@ $('b-dia').onclick=()=>{E.tab='dia';lista()};$('b-fij').onclick=()=>{E.tab='fijo
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('todas').hidden)$('todas').hidden=true;else if(V)vozSale();else if(!$('capa').hidden)cierra()}
  if(!$('llenar').hidden&&E.paso==0&&!e.ctrlKey&&!e.metaKey){const k=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'del':0;if(k)$('panel').querySelector(`[data-k="${k}"]`)?.click()}});
 $('b-mas').innerHTML=ic('mas');$('v-x').innerHTML=ic('vuelve');$('a-x').innerHTML=ic('x');$('a-x').onclick=()=>cerrar();
+const mide=()=>['abre','llenar','voz'].forEach(i=>{const v=$(i),l=v.querySelector('.leer');if(v.hidden)return;v.classList.remove('sin-tino');if(!l.querySelector('.tino'))return;const alto=l.clientHeight-l.querySelector('.placa').offsetHeight-l.querySelector('.tit').offsetHeight;v.classList.toggle('sin-tino',alto<$('app').clientWidth*.55)});
+new MutationObserver(mide).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',mide);
 const op=o=>{OP=o;$('app').dataset.t=o;document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==o))};op('4');$('app').ondblclick=null;const nada_=e=>{const o=e.target.closest('[data-op]')?.dataset.op;if(o){op(o);pinta();abre_()}};
 let toca=null;$('app').addEventListener('touchstart',e=>{const t=e.touches[0];toca=e.target.closest('input')||e.touches.length>1?null:[t.clientX,t.clientY]},{passive:true});
 $('app').addEventListener('touchend',e=>{if(!toca)return;const t=e.changedTouches[0],dx=t.clientX-toca[0],dy=Math.abs(t.clientY-toca[1]);toca=null;if(dx>80&&dy<dx/2&&$('todas').hidden)(!$('abre').hidden?$('a-x'):!$('voz').hidden?$('v-x'):!$('llenar').hidden?$('b-x'):null)?.click()},{passive:true});

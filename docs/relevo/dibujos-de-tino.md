@@ -19,6 +19,11 @@
 
 **Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío para acomodar a Tino (regla de Astrid, 2026-12-28): él se adapta al espacio que queda. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
+**Grande o no sale.** Tino nunca se encoge para caber (regla de Astrid, 2026-12-28). La medida es "¿Qué quieres anotar?" en 393 x 787: mide el 80 % del ancho, no tapa texto y deja las casillas en su lugar.
+
+- Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
+- En la muestra, con 393 px de ancho, sale desde este alto: "¿Cómo lo anotas?", 500; "¿Qué quieres anotar?", 590; Hablar, 790.
+
 **Lo que lleva o en lo que se apoya termina en algo real:** la ventana o el borde del celular (regla de Astrid, 2026-12-28). La cabrilla se une a la derecha de la pantalla, como si el celular fuera el carro.
 
 ## 2. Los que ya sirven, sin dibujar nada
