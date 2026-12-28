@@ -1,6 +1,6 @@
 # Cómo diseñamos Finko
 
-> **Cómo se ve, habla y se comporta Finko hoy.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
+> **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-27.
@@ -78,11 +78,11 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
 - **Rojo** solo para lo vencido (o un logo), **ámbar** para cuidado, **verde** si va bien.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; llena y con opciones, en punta abajo. En cuadrícula, todas iguales y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
-- **Detalle** completo o sencillo, según el celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina.
+- **Detalle** completo o sencillo, por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
+- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **Pocas cajas,** separadas por color; la ficha llena el renglón. La cifra manda.
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel es solo de la factura.
-- **Todo flota:** relieve, brillo y sombra, nunca un contorno (salvo foco o apagado). Modelo: "Decidir después".
+- **Todo flota:** relieve, brillo y sombra, nunca un contorno (salvo foco o apagado).
 - **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Si no, iniciales.
 - **Tino:** uno por pantalla. Lo que hace cuenta de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animaciones sin fin, rachas, puntos ni lecciones.
@@ -101,7 +101,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Lo que se toca va abajo,** cerca del pulgar, sin tapar.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte ni cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
-- Contraste de 7 a 1 en textos (jamás menos de 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
+- Contraste de 7 a 1 en textos (mínimo 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
 - **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---

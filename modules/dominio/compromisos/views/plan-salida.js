@@ -148,7 +148,7 @@ function _teja(d) {
 function _barra(titulo, subtitulo = '') {
   return `
     <header class="plan-hoja__barra">
-      <button type="button" class="plan-hoja__volver" data-action="plan-volver" aria-label="Volver">${icon('volver')}</button>
+      <button type="button" class="plan-hoja__volver" data-action="plan-volver" aria-label="Volver">${icon('arrow-left')}</button>
       <span class="plan-hoja__barra-textos">
         <h2 class="plan-hoja__titulo" id="plan-hoja-titulo" tabindex="-1">${_esc(titulo)}</h2>
         ${subtitulo ? `<span class="plan-hoja__subtitulo">${_esc(subtitulo)}</span>` : ''}

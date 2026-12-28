@@ -822,8 +822,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .modal-overlay.buscar { --franja: var(--portada-1); --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
   body:not(.kid) .buscar__barra { padding-bottom: 26px; background: linear-gradient(var(--portada-1), var(--portada-2)); }
   body:not(.kid) .buscar__barra::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 18px; border-radius: 40px 40px 0 0 / 18px 18px 0 0; background: var(--fk-bg-base); content: ''; pointer-events: none; }
-  body:not(.kid) .buscar__barra > .boton-cab { background: var(--fk-portada-boton); box-shadow: none; color: var(--fk-portada-tinta); }
-  body:not(.kid) .buscar__barra > .boton-cab:focus-visible { outline-color: var(--fk-portada-tinta); }
   body:not(.kid) .buscar__campo input { padding-left: 22px; border: 0; border-radius: 999px; }
   body:not(.kid) .buscar__campo input:focus-visible { box-shadow: 0 0 0 3px var(--fk-raya-presupuesto); }
 
@@ -832,7 +830,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      después de la caja. */
   body:not(.kid) .modal-overlay.anotar { --portada-1: var(--fk-portada-registrar-1); --portada-2: var(--fk-portada-registrar-2); --portada-color: linear-gradient(90deg, var(--portada-1), color-mix(in srgb, var(--portada-1) 45%, var(--portada-2))); background: var(--portada-color); }
   body:not(.kid) .anotar__cab { padding-bottom: 10px; color: var(--fk-portada-registrar-tinta); }
-  body:not(.kid) .anotar__cab > .boton-cab { background: var(--fk-portada-registrar-boton); box-shadow: none; color: var(--fk-portada-registrar-tinta); }
   body:not(.kid) .anotar__cuerpo { display: flex; flex-direction: column; padding: 0; }
   body:not(.kid) .anotar__cuerpo > .ano-caja { flex: none; margin: 0 10px 18px; border-radius: var(--fk-forma-compacta); box-shadow: none; }
   body:not(.kid) .ano-caja:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
@@ -863,8 +860,8 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .modal-overlay.anotar[data-parte="personales"] { --portada-1: var(--fk-portada-personales-1); --portada-2: var(--fk-portada-personales-2); }
   body:not(.kid) .modal-overlay.anotar[data-parte="tesoreria"] { --portada-1: var(--fk-portada-tesoreria-1); --portada-2: var(--fk-portada-tesoreria-2); }
   body:not(.kid) .anotar[data-parte]:not([data-parte="registrar"]) :is(.anotar__cab, .mano-arriba) { --fk-border-focus: var(--fk-portada-tinta); color: var(--fk-portada-tinta); }
+  body:not(.kid) .anotar[data-parte]:not([data-parte="registrar"]) .mano-cambiar { background: var(--fk-portada-boton); color: var(--fk-portada-tinta); }
   body:not(.kid) .mano[data-parte="registrar"] .mano-arriba { color: var(--fk-portada-registrar-tinta); }
-  body:not(.kid) .anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab > button { background: var(--fk-portada-boton); color: var(--fk-portada-tinta); }
 
   /* ── 11. PRIMER USO ───────────────────────────────────────── */
   body:not(.kid) .primer-uso,

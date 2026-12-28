@@ -272,7 +272,7 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
   const b = _borrador();
   const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
   _pintar(
-    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'tu nombre', falta, fallo }),
+    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo }),
     campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
   );
 }

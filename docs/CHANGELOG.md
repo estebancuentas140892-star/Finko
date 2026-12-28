@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(app): TIN.20, volver y cerrar con aro de metal · 2026-12-27
+
+SW v1153. [ADR 367](DECISIONS/367-volver-y-cerrar.md).
+
+- Una sola regla en `botones-y-ventanas.css` viste todas las flechas de volver y las X del teléfono; el dibujo son `--fk-glifo-volver` y `--fk-glifo-cerrar`.
+- Con ratón, el clic en la pantalla de los lugares ya no se pierde al bajar el teclado (`onboarding.js`).
+
 ### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
 
 SW v1152. [ADR 363](DECISIONS/363-un-lugar-a-la-vez.md).

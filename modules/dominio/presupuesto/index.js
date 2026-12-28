@@ -177,7 +177,7 @@ function _pintarHojaNueva() {
   // categoría, como en el lienzo.
   const cab = document.querySelector('#modal-presupuesto .modal__header');
   if (cab && !cab.querySelector('[data-limite-atras]')) {
-    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-action="limite-paso" data-paso="1" data-limite-atras aria-label="Volver a la categoría" hidden><svg class="icon" aria-hidden="true"><use href="#i-volver"/></svg></button>');
+    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-action="limite-paso" data-paso="1" data-limite-atras aria-label="Volver a la categoría" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>');
   }
   // GAS.20d (ADR 209 D10): en el papel se corrige tocando el renglón, sin Atrás.
   const atras = cab?.querySelector('[data-limite-atras]');
