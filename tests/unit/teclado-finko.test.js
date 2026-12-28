@@ -29,6 +29,11 @@ describe('aplicarTecla()', () => {
     expect(aplicarTecla('45', '000')).toBe('45000');
   });
 
+  it('cuánto hay en una cuenta sí puede ser cero (ADR 382 D6)', () => {
+    expect(aplicarTecla('', '0', { cero: true })).toBe('0');
+    expect(aplicarTecla('', '000', { cero: true })).toBe('0');
+  });
+
   it('un monto no empieza en cero', () => {
     expect(aplicarTecla('', '0')).toBe('');
     expect(aplicarTecla('', '000')).toBe('');

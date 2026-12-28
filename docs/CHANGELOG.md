@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
+
+SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.
+
+- `infra/nombre-persona.js`: un número o un correo no pasan por nombre, y "maria" queda "Maria".
+- `desdeMiles()` entiende "50 mil" y "2 millones 300 mil" en todo campo de dinero.
+- `dudaEnLugar()`: con menos de $1.000 o desde $1.000 millones pregunta y sigue con lo que se iba a hacer.
+- Error de antes, corregido: el teclado de Finko no dejaba escribir 0 donde se pedía.
+
 ### chore(E.2): el salario y el auxilio de 2027, con su decreto · 2026-12-28
 
 SW v1167. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
@@ -34,6 +43,14 @@ SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resol
 - Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
 - `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
 - Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
+
+### fix(primer-uso): TIN.20, la primera vez sin tropiezos · 2026-12-28
+
+SW v1166. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
+
+- Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
+- `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
+- `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
 
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 

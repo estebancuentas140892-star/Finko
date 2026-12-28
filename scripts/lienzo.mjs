@@ -240,7 +240,7 @@ function acomodar(ventana, tableros, version) {
   titulo('tocar', 0, y - 170, 'Tócalo: recorre todo como en el celular', 2400, 96);
   y += tocar.h + 700;
   titulo('sugerencias', 0, y - 420, 'Sugerencias: hoy y con el cambio', 3400, 150);
-  notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' };
+  notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: ventana.sugerencias.length ? 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' : 'Todas las que escogiste ya están en la app.\n\n¿Quieres cambiar algo? Dilo en el chat o en la nota ESCRIBE AQUÍ.' };
   const filas = { lista: 'Ya programadas, falta publicarlas', propuesta: 'Propuestas para que decidas' };
   for (const [estado, texto] of Object.entries(filas)) {
     const fila = tableros.filter((t) => t.estado === estado);
