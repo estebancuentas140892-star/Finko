@@ -8,6 +8,15 @@
 
 **Lo que hace y lo que lleva en las manos cuentan de qué trata el lugar.** En Movimientos busca con una lupa en una factura; en "¿Dónde tienes tu dinero?" anota en su libreta. Gracioso donde se pueda, para que la gente le coja aprecio; serio donde el tema lo es: deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
 
+**Cada ventana tiene su Tino, hecho para ese espacio** (regla de Astrid, 2026-12-28). Al trabajar una ventana, y una a la vez:
+
+1. Claude mira el espacio que queda y revisa esta lista, para no pedir dos veces el mismo dibujo.
+2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Con una plantilla SVG del tamaño del espacio.
+3. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
+4. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
+
+**La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
+
 ## 2. Los que ya sirven, sin dibujar nada
 
 En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimientos, Fondo, Reservas, Inversión, Metas y Análisis.
@@ -41,7 +50,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro. **Ya está dibujado:** [`tino-carro.svg`](tino-carro.svg), falta en la app | Al timón, con gafas de sol | gracioso |
+| 20 | Carro. **Ya está dibujado:** [`tino-carro.svg`](tino/tino-carro.svg), falta en la app | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
 | 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
 | 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
@@ -51,6 +60,13 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | 27 | Familia | Abraza una foto de tres guatines | cálido |
 | 28 | Tecnología | Enredado en cables | gracioso |
 | 29 | Regalos y cumpleaños | Con el moño en la cabeza y cinta en los dedos | gracioso |
+
+**Las ventanas de Registrar.** Aparte de las categorías.
+
+| Ventana | Qué hace Tino | Estado |
+|---|---|---|
+| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante y señala hacia abajo | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
+| Me llegó, Presté, Retiré y Transferí | Por definir, uno a la vez. Mientras tanto, `anota` | después de Gasté |
 
 ## 4. Cómo dibujarlos
 

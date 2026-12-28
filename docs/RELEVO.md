@@ -71,7 +71,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final (cuenta de Astrid)
-- [Plan](relevo/factura-al-final/README.md), ADR 381. 2026-12-28, 5 p. m. Falta escoger dónde va Tino.
+- [Plan](relevo/factura-al-final/README.md), ADR 381. 2026-12-28, 5 p. m. Espera el Tino de Gasté.
 - **Siguiente paso:** la parte 1, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
