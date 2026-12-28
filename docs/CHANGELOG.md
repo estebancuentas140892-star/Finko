@@ -26,6 +26,14 @@ SW v1170. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
 - El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
 - La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
 
+### docs(repo): ORD.5, lo aprobado en cada chat lo ven las cuatro cuentas · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Regla en [METODO](METODO.md), sección 6.
+
+- [`APROBADO.md`](APROBADO.md) reemplaza la sección 5 de OBJETIVO y lo que RELEVO guardaba por ventana en la 4. Se carga solo.
+- `pnpm run relevo` muestra lo aprobado que todavía está en la rama de un PR.
+- Fijos tenía su dibujo aprobado solo en la rama del PR 136, y dos casos de Inicio, solo en un commit: ya tienen imagen en `docs/aprobado/`.
+
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 
 SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.

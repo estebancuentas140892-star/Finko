@@ -33,7 +33,7 @@
 
 - **Terminado:** si cambió lo que se ve, su ventana queda al día en el lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
 - **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
-- **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
+- **Lo que el usuario aprobó** ya está en [APROBADO](APROBADO.md): se escribe en el momento, no al final.
 
 ### Qué no va acá
 
@@ -45,9 +45,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### El total arriba, en la Primera impresión (cuenta de Carlos Mario, lo dejó Astrid)
-- **Rama:** `claude/project-thread-nemk8s`, continúa el PR 246, ADR 383. 2026-12-28, 5:50 p. m. **El 246 ya no se sigue.** [La que escogió](relevo/total-arriba/README.md).
-- **Ya funciona:** todo, con `main` al día. **En prueba:** todo el navegador.
+### Lo que dejó Astrid, en un solo PR (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-nemk8s`, PR 255. 2026-12-28, 6 p. m. **Trae los PR 246, 252 y 254: ya no se siguen por aparte.**
+- **Qué es:** el total arriba (ADR 383), la muestra del formulario (ADR 381) y [APROBADO](APROBADO.md).
 - **Siguiente paso:** el visto del usuario, unirlo y poner al día el lienzo.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
@@ -58,8 +58,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
-### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3), programados: commit `feda4f04` cuando toque Inicio.
+### En pausa, para quien siga
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), pasar las pruebas del navegador y pedir el visto.
+- **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -73,9 +75,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (la tomó la cuenta de Carlos Mario, lo dejó Astrid)
-- PR 252, [plan](relevo/factura-al-final/README.md), ADR 381. 2026-12-28, 5:50 p. m. **Astrid no lo sigue** sin acordarlo.
-- **Se espera:** Tino de Gasté y Carro.
+### Llenar fácil y la factura al final (cuenta de Carlos Mario, lo dejó Astrid)
+- [Plan](relevo/factura-al-final/README.md), ADR 381. **Se espera:** Tino de Gasté y Carro.
 - **Siguiente paso:** ponerlos en la muestra. Programar, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
@@ -116,16 +117,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ---
 
-## 4. Decidido en el chat hace poco
+## 4. Decidido en el chat
 
-- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte, con hoy y el cambio. Quien implementa un diseño lo actualiza ahí ([cómo](relevo/lienzo-al-dia.md)). Se prueba como quien menos sabe usar un celular.
-- **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
-- **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
-- **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
+Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
+
+- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte ([cómo](relevo/lienzo-al-dia.md)).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
-- **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
-- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
-- **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
-  1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
-  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
+- **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
