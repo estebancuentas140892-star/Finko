@@ -26,7 +26,7 @@ import { copiarTexto } from '../../infra/portapapeles.js';
 import { datosDePago, nombreDatoPago, textoLlave, limpiarLlave } from '../../infra/llaves.js';
 import { renderSmart, updSaldo, registrarRender, programarRender, inicialesDe } from '../../infra/render.js';
 import { seccionDelHash } from '../../infra/router.js';
-import { announce } from '../../infra/a11y.js';
+import { announce, despertarOverlay } from '../../infra/a11y.js';
 import { resaltarFilaNueva } from '../../infra/animate.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
@@ -2081,6 +2081,8 @@ function _abrirAbono(el) {
     body.querySelector('#abono-monto')?.addEventListener('input', _actualizarTipProyeccion);
     _actualizarTipProyeccion();
     if (form) {
+      // Se mide mientras se arma, y una ventana sin abrir mide cero (PERF.22).
+      despertarOverlay(overlay);
       const pintar = () => _pintarPapelAbono(form, deuda);
       form.addEventListener('input', pintar);
       form.addEventListener('change', pintar);

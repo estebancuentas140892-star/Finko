@@ -17,7 +17,7 @@ import { registrarAccion }           from '../../ui/actions.js';
 import { abrirModal, cerrarModal }   from '../../ui/modales.js';
 import { montarTecladoFinko }        from '../../ui/teclado-finko.js';
 import { renderSmart, registrarRender, programarRender } from '../../infra/render.js';
-import { announce }                  from '../../infra/a11y.js';
+import { announce, despertarOverlay } from '../../infra/a11y.js';
 import { mostrarErroresForm }        from '../../infra/form-errors.js';
 import { confirmar }                 from '../../ui/confirm.js';
 import { separarLimiteDeVehiculo, validarPresupuesto, normalizarPresupuesto, validarHormiga, progresoHormiga } from './logic.js';
@@ -135,6 +135,8 @@ function _wireForm() {
 function _nuevoPresupuesto(el) {
   const overlay = _getOverlay();
   if (!overlay) return;
+  // Se mide mientras se arma, y una ventana sin abrir mide cero (PERF.22).
+  despertarOverlay(overlay);
   // GAS.8g (ADR 182 D7): en el teléfono, la hoja de dos pasos.
   if (_enTelefono()) {
     // GAS.9e (ADR 183 D5): la sugerencia al registrar puede traer la parte.

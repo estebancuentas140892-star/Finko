@@ -468,6 +468,9 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     background: none;
     color: var(--fk-barra-tinta);
     font-size: var(--barra-letra);
+    /* Solo se mueve lo que el teléfono mueve sin volver a pintar: con el color,
+       cada cuadro rehacía los íconos y sus sombras (PERF.22). */
+    transition: transform var(--fk-transition-fast);
   }
   body:not(.kid) .sidebar .nav-item[data-section="dash"] { padding-left: calc(2 * var(--barra-corre)); }
   body:not(.kid) .sidebar .nav-item[data-section="mas"] { padding-right: calc(2 * var(--barra-corre)); }
@@ -910,6 +913,16 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
+  /* Debajo de la lista, los que faltan miden igual entre sí: cuatro o dos, de a dos.
+     Si queda uno solo, es un renglón más (ADR 383 D5). */
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3):last-child)) { grid-template-columns: 1fr 1fr; }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3):last-child)) > .pu-lugar:nth-child(n) { grid-column: auto; aspect-ratio: auto; }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):nth-last-child(2) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(2):nth-last-child(3) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu--lista .pu-lugares:has(> :only-child) { display: block; --logo: 56px; }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):only-child { --cuadro: var(--en-punta); flex-direction: row; width: 100%; min-height: 56px; padding-block: 4px; }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:only-child > .bank-avatar { flex: 0 0 var(--logo); }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }

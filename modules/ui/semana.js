@@ -14,7 +14,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { esc, f, hoy, fechaLocalISO } from '../infra/utils.js';
+import { esc, f, hoy, fechaLocalISO, formateadorFecha } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { SALDO_MASCARA_CUENTA } from '../infra/render.js';
@@ -58,7 +58,7 @@ function _fechas() {
   const dia = (resta) => new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() - resta);
   const fin = dia(1);
   const inicio = dia(7);
-  const mes = (d) => d.toLocaleDateString('es-CO', { month: 'long' });
+  const mes = (d) => formateadorFecha('es-CO', { month: 'long' }).format(d);
   return `Del ${inicio.getDate()}${inicio.getMonth() === fin.getMonth() ? '' : ` de ${mes(inicio)}`} al ${fin.getDate()} de ${mes(fin)}`;
 }
 

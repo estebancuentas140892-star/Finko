@@ -14,10 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): TIN.22, el total es el primer renglón · 2026-12-28
 
-SW v1170. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
+SW v1171. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
 
 - `_htmlTotal()` va antes de los lugares; "Otro lugar" pasa al pie, encima de "Ver mi dinero".
-- El ícono de cada lugar de la lista lleva la forma de su casilla.
+- El ícono de cada lugar conserva la forma de su casilla, los que faltan miden igual y "Ver mi dinero" cierra el conjunto.
+
+### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
+
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1170, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+
+- Abrir bloquea una tercera parte menos en la simulación. Los toques responden igual o un poco antes.
+- Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
+- Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
+- `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
 
 ### fix(tesoreria): BUG-063, Distribuir paga cada fijo desde su cuenta · 2026-12-28
 

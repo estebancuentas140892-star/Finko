@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9301/9301 (2026-12-28, SW v1169) |
-| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1169). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9323/9323 (2026-12-28, SW v1170) |
+| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1170). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El total es el primer renglón - 2026-12-28**
-En "¿Dónde tienes tu dinero?", y "Otro lugar" siempre se lee completo ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1170.
+En "¿Dónde tienes tu dinero?", y "Otro lugar" siempre se lee completo ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1171.
+
+**La app rápida en cualquier celular - 2026-12-28**
+Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1170.
 
 **Distribuir paga cada fijo desde su cuenta - 2026-12-28**
 Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1169.

@@ -13,7 +13,9 @@ Con cinco lugares o más, "Suman" iba fijo abajo, junto al botón, y cortaba a "
 - **D1. El total es el primer renglón del cuadro,** en esmeralda: "En total tienes" y la cifra. Sale desde dos lugares, también mientras se llena el segundo, para que nada salte al escribir.
 - **D2. "Otro lugar" va fijo encima de "Ver mi dinero",** cerca del pulgar. Los bancos que faltan siguen en su cuadrícula y se deslizan por detrás.
 - **D3. Los renglones son más bajos** (52 px), para que quepan más sin deslizar.
-- **D4. El ícono de cada lugar es su casilla en pequeño** (pedido de Carlos Mario, 2026-12-28): el primero con la forma del logo, el último con su espejo y los de en medio, suaves.
+- **D4. El ícono de cada lugar es su casilla en pequeño** (pedido de Carlos Mario, 2026-12-28): cada uno conserva las puntas que tiene en la cuadrícula, esté en el renglón que esté. Bancolombia y Davivienda llevan el espejo; Nequi, la forma del logo; Daviplata y Efectivo, las cuatro suaves. Va en `forma`, en `LUGARES`.
+- **D5. Los que faltan miden igual entre sí,** debajo de la lista: cuatro o dos van de a dos, y tres, en una fila. Si queda uno solo, es un renglón. Antes Efectivo quedaba estirado de lado a lado.
+- **D6. "Ver mi dinero" cierra el conjunto:** recto arriba y curvo abajo, al revés de "En total tienes". "Otro lugar" queda igual.
 
 ## Alternativas rechazadas
 

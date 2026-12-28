@@ -149,9 +149,10 @@ const sinComentarios = (css) => css.replace(/("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S
 /**
  * El mismo CSS con sus selectores repartidos. No admite reglas anidadas.
  * @param {string} fuente
+ * @param {(selector: string) => string[]} [cadaUno] - qué se hace con cada selector.
  * @returns {string}
  */
-export function repartirSelectores(fuente) {
+export function repartirSelectores(fuente, cadaUno = repartir) {
   const css = sinComentarios(fuente);
   let out = '';
   let desde = 0;
@@ -174,10 +175,31 @@ export function repartirSelectores(fuente) {
         else if (css[j] === '{') hondo++;
         else if (css[j] === '}') hondo--;
       }
-      out += (grupo ? cabeza : [...new Set(porComas(cabeza).flatMap(repartir))].join(',')) + css.slice(i, j);
+      out += (grupo ? cabeza : [...new Set(porComas(cabeza).flatMap((s) => cadaUno(s)))].join(',')) + css.slice(i, j);
       i = j - 1;
       desde = j;
     }
   }
   return out + css.slice(desde);
+}
+
+/** Un `:is()` de una sola opción sí se archiva: el navegador mira adentro. */
+const quedaArchivada = (pieza) => seArchiva(pieza) || simples(pieza).some((s) => {
+  if (!/^:(?:is|where)\(/.test(s)) return false;
+  const opciones = porComas(adentro(s));
+  return opciones.length === 1 && quedaArchivada(opciones[0].slice(inicioDeLaUltima(opciones[0])));
+});
+
+/**
+ * Las reglas de un CSS que se le prueban a todos los elementos, en cada toque.
+ * @param {string} css
+ * @returns {string[]}
+ */
+export function sinArchivar(css) {
+  const lista = new Set();
+  repartirSelectores(css, (s) => {
+    if (!quedaArchivada(s.slice(inicioDeLaUltima(s)))) lista.add(s);
+    return [s];
+  });
+  return [...lista];
 }

@@ -57,6 +57,8 @@ Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco 
 
 **Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto, y las pruebas fallan si queda algo. Lo que otra pantalla todavía usa se cambia, no se borra.
 
+**Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
+
 ---
 
 ## 4. Quién hace qué
