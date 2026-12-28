@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(relevo): de dos a cuatro cuentas · 2026-12-28
+
+Finko se trabaja desde las cuentas de Esteban, Astrid, Carlos Mario y Linay. Sin cambios en la app.
+
+- La sección 5 del relevo es la copia literal de las instrucciones de cada proyecto: si cambia una, cambia la otra.
+- Salieron de la sección 4 del relevo dos decisiones que ya están en OBJETIVO, sección 3, y en DISENO, sección 1.
+- Los ADR y las entradas viejas conservan "dos cuentas": era cierto en su fecha.
+
 ### style(registrar): MANO.8, Registrar cabe sin deslizar · 2026-12-28
 
 SW v1165. [ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md), ficha [mano](contexto/mano.md).

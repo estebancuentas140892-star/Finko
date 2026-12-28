@@ -16,7 +16,7 @@
  *   FK_VIEWPORT=320x568   otro tamaño de teléfono
  *
  * Si una pantalla falla, sigue con las demás y al final dice cuáles. Sale con
- * código 1 si falla alguna de las aprobadas: es la referencia de las dos cuentas.
+ * código 1 si falla alguna de las aprobadas: es la referencia de todas las cuentas.
  */
 
 import { chromium } from '@playwright/test';
@@ -360,7 +360,7 @@ async function escribirIndice(hechos) {
   await writeFile(path.join(APROBADO, 'README.md'), [
     '# Así se ve lo aprobado',
     '',
-    '> Este archivo responde **una sola pregunta: cómo se ve hoy en la app lo que el usuario ya aprobó.** Lo miran las dos cuentas antes de tocar una pantalla.',
+    '> Este archivo responde **una sola pregunta: cómo se ve hoy en la app lo que el usuario ya aprobó.** Lo miran todas las cuentas antes de tocar una pantalla.',
     `> Lo escribe \`pnpm capturas\` (\`scripts/capturas.mjs\`): no se edita a mano. Sacado de la versión \`${await cacheName()}\`.`,
     '',
     '- **Datos inventados,** los mismos en todas: Laura, martes 22 de diciembre de 2026.',

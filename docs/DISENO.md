@@ -3,7 +3,7 @@
 > **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-28.
 
 ---
 
@@ -11,8 +11,8 @@
 
 | Sobre... | Manda | Por qué |
 |---|---|---|
-| las reglas de diseño | **este archivo** | lo leen las dos cuentas. "Contexto", en el lienzo, es su copia |
-| una pantalla que ya está en la app | **la app y su ADR** | es lo que la gente usa. El lienzo se corrige |
+| las reglas de diseño | **este archivo** | lo lee cada cuenta. "Contexto", en el lienzo, es su copia |
+| una pantalla que ya está en la app | **la app y su ADR** | es lo que se usa. El lienzo se corrige |
 | una pantalla aprobada que falta programar | **el lienzo** | es lo último que el usuario aprobó |
 | un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | tienen pruebas de contraste |
 
