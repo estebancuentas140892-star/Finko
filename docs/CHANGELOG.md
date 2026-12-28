@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-28.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### style(registrar): MANO.8, Registrar cabe sin deslizar · 2026-12-28
+
+SW v1165. [ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md), ficha [mano](contexto/mano.md).
+
+- Un solo ejemplo (`ejemploDe()`), "Otra cosa" como sexto botón y formas más bajas solo dentro del +.
 
 ### style(consejos): CON.5, "Guarda para una emergencia" con el valor en grande · 2026-12-27
 

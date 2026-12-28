@@ -69,9 +69,9 @@ describe('un retiro es una transferencia al efectivo (ADR 324)', () => {
 it('lo que propone decir, Finko lo entiende', () => {
   const tipos = ['gasto', 'ingreso', 'presto', 'deudas', 'transferir', 'retiro'];
   for (const t of tipos) for (const lugar of ['', 'gast']) {
-    const frases = [...apunte.htmlEjemplos(t, lugar).matchAll(/<li>(.*?)<\/li>/g)].map(x => x[1].replace(/[“”"]|&quot;/g, ''));
-    expect(frases.length).toBeGreaterThan(0);
-    for (const frase of frases) expect(leerFrase(frase).lista, frase).toEqual([expect.objectContaining({ monto: expect.any(Number) })]);
+    const frase = apunte.ejemploDe(t, lugar);
+    expect(apunte.htmlEjemplo(t, lugar)).toContain(`“${frase}”`);
+    expect(leerFrase(frase).lista, frase).toEqual([expect.objectContaining({ monto: expect.any(Number) })]);
   }
 });
 
