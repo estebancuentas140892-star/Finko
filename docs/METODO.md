@@ -91,7 +91,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
-5. **Un diseño se decide viéndolo** (regla del usuario, 2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes que se lean sin zoom (máximo dos teléfonos), más una muestra para tocar. **Junto a ellas, la tarjeta para escoger.**
+5. **Un diseño se decide viéndolo** (regla del usuario, 2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes que se lean sin zoom (dos teléfonos) y una muestra. **Al lado, la tarjeta para escoger.**
 6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
 
 ---
