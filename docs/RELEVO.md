@@ -48,7 +48,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Distribuir paga cada fijo desde su cuenta (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-g304y9`, ADR 380, BUG-063, PR 248. 2026-12-28, 3:15 p. m.
 - **Qué es:** un error que deja mal los saldos. Solo el cálculo; no abre Mis cuentas ni la rediseña.
-- **Ya funciona:** todo, con sus pruebas.
+- **Ya funciona:** todo, con las pruebas completas en verde.
 - **Se espera:** que el usuario apruebe cambiar R2 del ADR 018, y unir.
 
 ### Las ventanas de consejos (cuenta de Linay)
