@@ -173,7 +173,7 @@ export const fondoDeMarca = (marca) => (marca?.fondo ? `linear-gradient(${marca.
 
 /**
  * Los colores de la tarjeta de una marca, para el `style` de la que los usa
- * (ADR 370, `styles/tarjetas-de-banco.css`). Sin marca, el azul de Mis cuentas.
+ * (ADR 372, `styles/tarjetas-de-banco.css`). Sin marca, el azul de Mis cuentas.
  * @param {{ color: string, texto?: string } | null} marca
  */
 export function coloresDeTarjeta(marca) {

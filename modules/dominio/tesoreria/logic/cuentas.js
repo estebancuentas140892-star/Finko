@@ -139,7 +139,7 @@ const _diaEnMes = (mes, dia) => {
 };
 
 /**
- * Lo próximo que se paga de una tarjeta de crédito (ADR 370): lo que falta de
+ * Lo próximo que se paga de una tarjeta de crédito (ADR 372): lo que falta de
  * este mes, con el motor de Deudas y de Inicio para que den lo mismo, o, si ya
  * se pagó, lo del mes siguiente. `null` si no debe nada o no tiene pago ni día.
  *
@@ -448,7 +448,7 @@ export function normalizarCuenta(datos) {
     icono,
     activa: true,
     cuotaManejo: parseCuotaManejo(datos),
-    // ADR 370: "No me cobran" es una respuesta; callar, no.
+    // ADR 372: "No me cobran" es una respuesta; callar, no.
     sinCuotaManejo: !_cuotaActiva(datos) && datos.sinCuotaManejo === 'si',
     // El efectivo nunca está sujeto al GMF (no hay movimiento financiero).
     aplica4x1000: regimen.tipo === 'sujeta',

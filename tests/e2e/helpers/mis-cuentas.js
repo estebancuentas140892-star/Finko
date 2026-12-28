@@ -1,5 +1,5 @@
 /**
- * Abre la ficha de una cuenta o tarjeta de Mis cuentas en el teléfono (ADR 370):
+ * Abre la ficha de una cuenta o tarjeta de Mis cuentas en el teléfono (ADR 372):
  * si su tarjeta está cerrada, un toque la abre y otro lleva a la ficha.
  */
 export async function abrirFicha(page, id) {

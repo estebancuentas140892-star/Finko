@@ -59,7 +59,7 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     const tarjetas = await y('#tesoreria-tarjetas .tesoreria-sec');
     const ingreso = await y('#sec-tesoreria .section__sub-header');
     const informativo = await y('.tesoreria-lb--informativo');
-    // ADR 370: las tarjetas van juntas, y debajo lo que se hace con ellas.
+    // ADR 372: las tarjetas van juntas, y debajo lo que se hace con ellas.
     const agregar = await y('#lista-tesoreria .cuentas-mas');
     expect(tarjetas).toBeLessThan(transferir);
     expect(transferir).toBeLessThan(agregar);

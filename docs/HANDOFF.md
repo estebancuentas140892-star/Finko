@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: un lugar antes de registrar. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: tarjetas con el aspecto de su banco. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
+Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1159.
+
 **Un lugar antes de registrar - 2026-12-27**
 Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1158.
 
@@ -40,9 +43,6 @@ La cuenta de cada consejo, en renglones ([ADR 362](DECISIONS/362-por-que-te-lo-d
 
 **Se nota qué se puede llenar en la factura - 2026-12-27**
 Lo que falta va resaltado y la foto dice "Opcional" ([ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md)). SW v1155.
-
-**Volver y cerrar con aro de metal - 2026-12-27**
-Un solo par en toda la app ([ADR 367](DECISIONS/367-volver-y-cerrar.md)). SW v1154.
 
 ---
 

@@ -1424,7 +1424,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
       </div>`;
 
-  // ADR 370: lo que la tarjeta dice de sí misma en Mis cuentas. Las dos están
+  // ADR 372: lo que la tarjeta dice de sí misma en Mis cuentas. Las dos están
   // en el extracto; ninguna crea un gasto: ya vienen en el pago mínimo.
   const oculta = catSel === 'Tarjeta de crédito' || tarjeta ? '' : ' hidden';
   const extrasTarjeta = !esEntidad ? '' : `

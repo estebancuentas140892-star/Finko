@@ -584,7 +584,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await seedMisCuentas(page);
     await page.goto('/#tesoreria');
     const sec = page.locator('#sec-tesoreria');
-    // ADR 370: una cuenta va abierta con sus datos; la cerrada, en una franja
+    // ADR 372: una cuenta va abierta con sus datos; la cerrada, en una franja
     // que la siguiente tapa en parte.
     await expect(sec.locator('#lista-tesoreria .cuenta-card')).toHaveCount(2, { timeout: 10_000 });
     expect((await sec.locator('.cuenta-card:not(.cuenta-card--abierta)').first().boundingBox()).height).toBeLessThan(80);
@@ -1612,7 +1612,7 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
-    // ADR 370: sin pastillas; cuánto hay en cada lugar lo dice su tarjeta.
+    // ADR 372: sin pastillas; cuánto hay en cada lugar lo dice su tarjeta.
     await expect(page.locator('.hero-tesoreria__partes')).toHaveCount(0);
     await expect(page.locator('.hero-tesoreria__compo')).toBeHidden();
     await expect(page.locator('.tesoreria-col--cuentas .tesoreria-lb')).toBeVisible();

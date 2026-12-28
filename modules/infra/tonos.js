@@ -107,7 +107,7 @@ export const blancoSeLee = hex => _contraste(hex) >= 4.5;
 const _EN_TARJETA = 5.6;
 
 /**
- * Los de una tarjeta entera (ADR 370), donde se lee texto pequeño: `alto` arriba,
+ * Los de una tarjeta entera (ADR 372), donde se lee texto pequeño: `alto` arriba,
  * `bajo` abajo, `luz` en la esquina y `franja` en la de crédito. Con letra blanca,
  * un color muy vivo (el rojo de Daviplata) se oscurece hasta que se lee.
  * @param {string} color El de la marca, '#rrggbb'.

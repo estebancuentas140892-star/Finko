@@ -96,7 +96,7 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  * - `nombre-registrar`: la palabra "Registrar" debajo del + (ADR 305 D3). A
  *   quien empieza le dice qué hace; los demás ven solo el +.
  * - `tarjeta-detalle`: el interés y el cupo total en la tarjeta de crédito de
- *   Mis cuentas (ADR 370). Los demás los ven al abrir su ficha.
+ *   Mis cuentas (ADR 372). Los demás los ven al abrir su ficha.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */

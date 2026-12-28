@@ -1,5 +1,5 @@
 /**
- * tarjetas-de-banco.test.js - ADR 370: cada cuenta y tarjeta de crédito con los
+ * tarjetas-de-banco.test.js - ADR 372: cada cuenta y tarjeta de crédito con los
  * colores de su banco, y la fecha de corte y la cuota de manejo que guardan.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

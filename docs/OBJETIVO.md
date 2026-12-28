@@ -83,6 +83,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
 | Tema claro con blanco liso, blanco con luces azuladas o gris oscuro, y ventanas verdes oscuras en claro | Verde muy claro y parejo ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
 | "Ver opciones", el dinero y los grupos de Inicio como figuras aparte | Una sola figura, y el color dice qué es cada cosa ([361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)) |
+| Las cuentas en filas iguales | Cada una con los colores de su banco ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)) |
 | Papel en toda la app, y contornos en botones y ventanas | El papel, solo en la factura; lo demás flota, con relieve y sombra ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
 | "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
 | Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |

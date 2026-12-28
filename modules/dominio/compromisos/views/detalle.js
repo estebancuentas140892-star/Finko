@@ -424,7 +424,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
     filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: valorCuotas, sub: progreso.estimadas ? 'Con tu cuota y tu tasa' : '', chev: true }),
       { etiqueta: `Cuotas que faltan: ${valorCuotas}. Cambiar` }));
   } else if (!persona && !tarjeta) agrega.push('Cuotas que faltan');
-  // ADR 370: el corte y la cuota de manejo de la tarjeta.
+  // ADR 372: el corte y la cuota de manejo de la tarjeta.
   if (tarjeta) {
     const dato = (rotulo, valor, dicho = valor) => {
       if (!valor) { agrega.push(rotulo); return; }

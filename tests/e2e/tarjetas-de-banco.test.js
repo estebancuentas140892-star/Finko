@@ -1,5 +1,5 @@
 /**
- * tarjetas-de-banco.test.js - ADR 370: Mis cuentas en el teléfono, con cada
+ * tarjetas-de-banco.test.js - ADR 372: Mis cuentas en el teléfono, con cada
  * cuenta y tarjeta de crédito en los colores de su banco, en los tres niveles.
  */
 import { test, expect } from '@playwright/test';
@@ -21,7 +21,7 @@ const ESTADO = (nivel) => estadoBase({
 });
 const tarjeta = (page, id) => page.locator(`#sec-tesoreria .cuenta-card[data-id="${id}"]`);
 
-test.describe('las tarjetas de banco en el teléfono (ADR 370)', () => {
+test.describe('las tarjetas de banco en el teléfono (ADR 372)', () => {
   test.use({ viewport: { width: 393, height: 787 }, hasTouch: true });
 
   for (const nivel of ['principiante', 'intermedio', 'avanzado']) {

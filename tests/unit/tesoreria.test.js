@@ -1349,7 +1349,7 @@ describe('renderListaCuentas() - MC.18b: tarjeta de cuenta con nombre + tipo + c
     expect(el.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · Nequi');
   });
 
-  it('con 4x1000, lo dice entre los datos de su tarjeta y no en la línea (ADR 370)', () => {
+  it('con 4x1000, lo dice entre los datos de su tarjeta y no en la línea (ADR 372)', () => {
     S.cuentas = [cuentaBase({ nombre: 'Nequi principal', banco: 'Nequi', tipo: 'Ahorros', aplica4x1000: true })];
     renderListaCuentas();
     expect(document.querySelector('.cuenta-card__tipo').textContent).not.toContain('4x1000');
@@ -1399,7 +1399,7 @@ describe('renderTarjetasTC()', () => {
     const el = document.getElementById('tesoreria-tarjetas');
     expect(el.querySelector('.cuenta-card__nombre').textContent).toBe('Tarjeta Bancolombia Visa');
     expect(el.querySelector('.cuenta-card__cupo').textContent).toBe('Cupo $1.000.000');
-    // ADR 370: la tarjeta del teléfono dice lo que debes; el saldo es el de escritorio.
+    // ADR 372: la tarjeta del teléfono dice lo que debes; el saldo es el de escritorio.
     expect(el.querySelector('.cuenta-card__debes').textContent).toBe('$320.000debes');
     expect(el.querySelector('.cuenta-card__saldo').textContent).toBe('$680.000');
     expect(el.querySelector('.cuenta-card__barra-uso').style.width).toBe('32%');

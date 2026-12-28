@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(tesoreria): TC.1, tarjetas y cuentas con el aspecto de su banco · 2026-12-27
+
+SW v1159. [ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
+
+- Es la misma `.cuenta-card` de siempre: el computador no cambia. Los colores llegan en `--tj-*` desde `coloresDeTarjeta()`.
+- Abrir una no vuelve a pintar (`abrirTarjetaDeBanco()`), para no perder el foco; si queda bajo la barra, sube sola.
+- `#lista-tesoreria` es `display: contents` en el teléfono: "Agregar cuenta" se ordena después de las tarjetas.
+- La cuota de manejo de la tarjeta de crédito no crea un gasto fijo; la de la cuenta sí, como antes.
+
 ### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
 
 SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).

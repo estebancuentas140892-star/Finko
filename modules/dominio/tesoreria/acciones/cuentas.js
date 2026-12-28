@@ -889,7 +889,7 @@ export function inyectarFormCuenta() {
 
   // Toggle para mostrar/ocultar el fieldset de cuota de manejo.
   body.querySelector('[data-cuota-toggle]')?.addEventListener('change', (e) => {
-    // ADR 370: apagarla es decir que no la cobran.
+    // ADR 372: apagarla es decir que no la cobran.
     const no = body.querySelector('[name="sinCuotaManejo"]');
     if (no) no.value = e.target.checked ? '' : 'si';
     _toggleCuotaFieldset();

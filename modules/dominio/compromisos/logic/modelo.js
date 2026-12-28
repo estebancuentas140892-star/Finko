@@ -835,7 +835,7 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
     const tieneCupo = datos.cupoTotal !== '' && datos.cupoTotal !== undefined && datos.cupoTotal !== null
       && !isNaN(cupoPct) && cupoPct > 0;
     base.cupoTotal = (base.categoria === 'Tarjeta de crédito' && tieneCupo) ? cupoPct : null;
-    // ADR 370: el corte y la cuota de manejo, explícitos por lo mismo. Una
+    // ADR 372: el corte y la cuota de manejo, explícitos por lo mismo. Una
     // cuota en 0 es una respuesta ("No me cobran"); sin escribir, null.
     const esTarjeta = datos.tipo === 'deuda-entidad' && base.categoria === 'Tarjeta de crédito';
     base.diaCorte = esTarjeta ? _diaDelMes(datos.diaCorte) : null;

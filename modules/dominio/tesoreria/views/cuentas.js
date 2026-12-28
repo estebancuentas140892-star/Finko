@@ -145,7 +145,7 @@ export function marcarCuentaNueva(id) {
   _abierta = id ?? null;
 }
 
-// ── LAS TARJETAS DE BANCO, EN EL TELÉFONO (ADR 370) ───────────────
+// ── LAS TARJETAS DE BANCO, EN EL TELÉFONO (ADR 372) ───────────────
 
 /** La cuenta o tarjeta que está abierta; las demás, solo su franja. null: la primera. */
 let _abierta = null;
@@ -381,7 +381,7 @@ function _renderCuentaItem(cuenta, oculto, nueva = false) {
   const subtituloHtml = subtitulo
     ? `<p class="cuenta-card__tipo">${_esc(subtitulo)}</p>${_LARGO[subtitulo] ? `<p class="cuenta-card__largo">${_LARGO[subtitulo]}</p>` : ''}`
     : '';
-  // ADR 370: en el teléfono es la tarjeta de su banco, con sus datos adentro.
+  // ADR 372: en el teléfono es la tarjeta de su banco, con sus datos adentro.
   const marca = banco === 'Otro' ? null : BANCOS_CO.find(b => b.id === banco);
   const porDentro = _htmlPorDentro({
     simbolo: marca?.simbolo, k: 'Tienes', cifra: saldoTxt, datos: _datosDeCuenta(cuenta, n => (oculto ? SALDO_MASCARA_CUENTA : f(n))),
@@ -855,7 +855,7 @@ function _renderTarjetaTC(tarjeta, oculto) {
   const pctUsado       = cupoTotal > 0 ? Math.min(100, Math.round((usado / cupoTotal) * 100)) : 0;
   const logo           = marca ? tejaMarca(marca) : _bankAvatarHtml('otro');
 
-  // ADR 370: en el teléfono, la tarjeta de su banco. "Tarjeta" ya lo dice la línea de abajo.
+  // ADR 372: en el teléfono, la tarjeta de su banco. "Tarjeta" ya lo dice la línea de abajo.
   const sinTarjeta = nombre.replace(/^(tarjeta\s+(?:de\s+)?(?:cr[eé]dito\s+)?(?:de\s+)?)(?=\S)(?!cr[eé]dito$|de\b)/i, '<span class="cuenta-card__sobra">$1</span>');
   const m = n => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const porDentro = _htmlPorDentro({

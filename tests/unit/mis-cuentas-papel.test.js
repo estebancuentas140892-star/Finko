@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); });
 
-describe('el total, sin pastillas (ADR 370: cada tarjeta dice lo suyo)', () => {
+describe('el total, sin pastillas (ADR 372: cada tarjeta dice lo suyo)', () => {
   it('ya no reparte entre bancos y efectivo, con cuentas ni sin ellas', () => {
     document.body.innerHTML = '<div id="tesoreria-hero"></div>';
     renderHeroTesoreria();

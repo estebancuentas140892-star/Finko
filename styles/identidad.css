@@ -8786,11 +8786,11 @@ label.config-accion { cursor: pointer; }
   #sec-tesoreria:has(.cuentas-vacio) > .section__header > :is(.section__ojo, .btn-primary),
   #sec-tesoreria:has(.cuentas-vacio) .tesoreria-sec--cuentas { display: none; }
 
-  /* D1: una columna; el orden lo pone `tarjetas-de-banco.css` (ADR 370). Los
+  /* D1: una columna; el orden lo pone `tarjetas-de-banco.css` (ADR 372). Los
      envoltorios de escritorio ya son `display: contents` aquí. */
   #sec-tesoreria.active { display: flex; flex-direction: column; }
 
-  /* El total, en el bosque con anillos (como Gastos), sin pastillas (ADR 370). */
+  /* El total, en el bosque con anillos (como Gastos), sin pastillas (ADR 372). */
   .hero-tesoreria {
     --fk-hero-texto-2: var(--fk-resumen-texto-2);
     padding: 18px 20px 20px; /* sin token: el lienzo */
@@ -8857,7 +8857,7 @@ label.config-accion { cursor: pointer; }
 
   .agregar-cuenta__teja { background: var(--fk-dom-tesoreria-bg); color: var(--fk-dom-tesoreria-text); }
 
-  /* "+ Agregar cuenta" (ADR 370: suelta, al final de las tarjetas). */
+  /* "+ Agregar cuenta" (ADR 372: suelta, al final de las tarjetas). */
   #lista-tesoreria .cuentas-mas {
     display: flex;
     align-items: center;
