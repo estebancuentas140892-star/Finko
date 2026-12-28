@@ -368,7 +368,7 @@ async function escribirIndice(hechos) {
     '- **Datos inventados,** los mismos en todas: Laura, martes 22 de diciembre de 2026.',
     '- **Sirven para arreglar una pantalla que ya está,** con sus mismas piezas: la portada de color con la cifra grande, la hoja curva, las filas y los botones redondos. Las reglas están en [DISENO](../DISENO.md).',
     '- **Todas tienen el estilo aprobado** ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md)). Inicio y Primer uso, completos; las demás conservan su orden hasta que tengan su dibujo.',
-    '- **Lo que no está aquí no se copia:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes funcionan, pero esperan su diseño: [OBJETIVO](../OBJETIVO.md), sección 5.',
+    '- **Lo que no está aquí no se copia:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes funcionan, pero esperan su diseño: [APROBADO](../APROBADO.md).',
     '',
     ...galeria(hechos),
     '',

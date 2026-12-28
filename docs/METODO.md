@@ -1,28 +1,29 @@
 # Cómo trabajamos - Finko
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
-> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 11 KB.
+> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
 > Revisado: 2026-12-28.
 
 ---
 
-## 1. Las cuatro páginas que comparten las cuentas
+## 1. Las cinco páginas que comparten las cuentas
 
 | Página | Qué responde | Cada cuánto cambia |
 |---|---|---|
-| [**OBJETIVO**](OBJETIVO.md) | Qué se busca, para qué sirve cada sección, qué se aprobó y qué se descartó | cuando el usuario decide algo |
+| [**OBJETIVO**](OBJETIVO.md) | Qué se busca, para qué sirve cada sección y qué se descartó | cuando el usuario decide algo |
+| [**APROBADO**](APROBADO.md) | Qué se aprobó en cada ventana, en qué va y qué sigue | cada vez que aprueba |
 | **METODO** (esta) | Cómo trabajamos | casi nunca |
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
 
 ---
 
 ## 2. Al abrir una sesión
 
 1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, qué quedó a medias y qué se cruza. Sin ese comando: [RELEVO](RELEVO.md) en `main` y los PR abiertos.
-2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
+2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md). **No se recorre el código para entender la app.**
 4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
 5. **Si dice "sigamos",** se sigue con la sección en la que vamos ([RELEVO](RELEVO.md), sección 2): primero lo que otra cuenta dejó a medias en ella.
@@ -98,18 +99,25 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 ## 6. Dónde se escribe una regla nueva
 
-**Lo que cualquiera de las cuatro personas decide en su chat vale para todas las cuentas** (regla del usuario, 2026-12-28: "ser todos en 1"). Se escribe el mismo día, sin que lo pida, en un PR de solo documentos para que se una pronto: mientras esté en una rama, las demás no la ven. Si contradice otra regla, vale la última y se le dice.
+**Lo que cualquiera de las cuatro personas decide en su chat vale para todas las cuentas** (regla del usuario, 2026-12-28: "ser todos en 1"). Si contradice otra regla, vale la última y se le dice.
+
+**Cuando aprueba, escoge o descarta algo, se guarda en ese momento,** antes de seguir (2026-12-28): si la sesión se queda sin uso, nadie más lo sabe.
+
+1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día.
+2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
+3. Commit y `git push`. `pnpm run relevo` ya lo muestra a las demás cuentas, aunque el PR siga abierto.
+4. La opción que escoge dice "Queda aprobada y la ven las cuatro cuentas": con eso, un PR de solo documentos se une sin preguntar otra vez.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.
 
 | La regla es sobre... | Va en |
 |---|---|
 | lo que nunca se puede romper | [CLAUDE.md](../CLAUDE.md) |
+| qué aprobó en una ventana | [APROBADO](APROBADO.md) |
 | qué se busca, para qué sirve una sección o qué se descartó | [OBJETIVO](OBJETIVO.md) |
 | cómo trabajamos | esta página |
 | cómo se ve, habla o se comporta Finko | [DISENO](DISENO.md) |
 | una sola sección | su ficha en [`contexto/`](contexto/README.md) |
-| algo que el usuario decidió hoy y todavía no tiene lugar | [RELEVO](RELEVO.md), sección 4 |
 
 El porqué de una decisión con alternativas descartadas va en un [ADR](DECISIONS/README.md).
 
