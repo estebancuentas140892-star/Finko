@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(inicio): ASP.21, la parte de arriba en una sola figura · 2026-12-27
+
+SW v1151. [ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md), ficha [inicio](contexto/inicio.md).
+
+- "Ver opciones", el dinero y los cuadros de los grupos tienen el mismo ancho, las mismas puntas y 5 px en medio.
+- Con "Estás al día", o con una tarjeta antes, la figura termina en las cuentas y se cierra redonda.
+
 ### style(primer-uso): TIN.18, el fondo verde sin restos beige · 2026-12-27
 
 SW v1150. [ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md) D1.

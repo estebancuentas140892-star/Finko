@@ -184,6 +184,36 @@ test('Urgente, Pendientes y Consejos van sobre el borde de la portada (ADR 333)'
   });
   const encima = await medir();
   expect(encima.sube).toBeGreaterThan(20);
-  expect(encima.libre).toBeGreaterThan(8);
+  // Terminan la figura del dinero: a 5 px, como todas sus piezas (ADR 361).
+  expect(Math.abs(encima.libre - 5)).toBeLessThanOrEqual(1);
   expect(encima.altos).toBe(1);
+});
+
+test('de "Ver opciones" a los cuadros, la parte de arriba es una sola figura (ADR 361)', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.clock.setFixedTime(HOY);
+  const datos = completo();
+  await sembrar(page, { ...datos, cuentas: datos.cuentas.map(c => ({ ...c, saldo: 1000 })) });
+  await page.goto('/#dash');
+  await expect(page.locator('.ini-dice__boton')).toBeVisible();
+  await expect(ficha(page, 'urgente')).toBeVisible();
+  const m = await page.evaluate(() => {
+    const piezas = ['.ini-dice__boton', '.ini-parte--total', '.ini-partes', '.gru-fichas'].map(q => document.querySelector(q).getBoundingClientRect());
+    const puntas = el => { const s = getComputedStyle(el); return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(parseFloat); };
+    const cuadros = document.querySelectorAll('.gru-fichas > .cuadro');
+    return {
+      lados: piezas.every(r => Math.abs(r.left - piezas[0].left) < 1 && Math.abs(r.right - piezas[0].right) < 1),
+      espacios: piezas.slice(1).map((r, i) => r.top - piezas[i].bottom),
+      boton: puntas(document.querySelector('.ini-dice__boton')),
+      total: puntas(document.querySelector('.ini-parte--total')),
+      abajo: [puntas(cuadros[0])[3], puntas(cuadros[cuadros.length - 1])[2]],
+      sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  expect(m.lados).toBe(true);
+  for (const espacio of m.espacios) expect(Math.abs(espacio - 5)).toBeLessThanOrEqual(1);
+  expect(m.boton).toEqual([26, 26, 5, 5]);
+  expect(m.total).toEqual([5, 5, 5, 5]);
+  expect(m.abajo).toEqual([26, 26]);
+  expect(m.sobra).toBe(0);
 });
