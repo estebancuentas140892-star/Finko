@@ -86,6 +86,7 @@ const CORE_ASSETS = [
   './styles/deudas.css',
   './styles/limites.css',
   './styles/reparto.css',
+  './styles/tarjetas-de-banco.css',
 
   // Core
   './modules/core/state.js',

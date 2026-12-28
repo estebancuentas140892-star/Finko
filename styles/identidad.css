@@ -3211,11 +3211,6 @@ body:not(.light-theme) .cov__fill {
    ADR 135 (rediseño4), tanda 1: Mis cuentas, tu ingreso y "Reparte".
    ════════════════════════════════════════════════════════════ */
 
-/* D1: la parte del 4x1000 de la línea de la cuenta vive solo en el teléfono
-   (en escritorio lo dice su chip). MCD.1a: las pastillas del total también. */
-.hero-tesoreria__partes,
-.cuenta-card__gmf { display: none; }
-
 /* D2: el monto de un ingreso fijo va en el verde de lo que entra, la nota
    bajo "Ingreso fijo" y "De una vez", y el vacío como tarjeta. */
 .ingreso-fijo__monto { color: var(--fk-dom-ingresos-text); }
@@ -3247,7 +3242,6 @@ body:not(.light-theme) .cov__fill {
   /* D1: dentro de la tarjeta de identidad, la pastilla en vez de la barra. */
   .hero-tesoreria__compo,
   .hero-tesoreria__resumen { display: none; }
-  .cuenta-card__gmf { display: inline; }
 
   /* "Tus cuentas" a la vista (ADR 075 D4 lo dejaba solo para lectores). */
   .tesoreria-sec--cuentas > .tesoreria-lb {
@@ -8757,10 +8751,6 @@ label.config-accion { cursor: pointer; }
 .distribuir-card__ico,
 .distribuir-card__que,
 .distribuir-card__chev,
-.tarjeta-mini,
-.cuenta-card__usaste,
-.cuenta-card__saldo-k,
-.cuenta-card__barra,
 .ingreso-fijo__corto { display: none; }
 
 @media (max-width: 1023px) {
@@ -8796,16 +8786,11 @@ label.config-accion { cursor: pointer; }
   #sec-tesoreria:has(.cuentas-vacio) > .section__header > :is(.section__ojo, .btn-primary),
   #sec-tesoreria:has(.cuentas-vacio) .tesoreria-sec--cuentas { display: none; }
 
-  /* D1: el orden de la sección. Las tarjetas suben bajo las cuentas, antes
-     de tu ingreso; "Solo informativo" queda al pie con el 4x1000. Los
+  /* D1: una columna; el orden lo pone `tarjetas-de-banco.css` (ADR 370). Los
      envoltorios de escritorio ya son `display: contents` aquí. */
   #sec-tesoreria.active { display: flex; flex-direction: column; }
-  #sec-tesoreria #tesoreria-tarjetas { order: 1; }
-  #sec-tesoreria .tesoreria-col--ingresos > * { order: 2; }
-  #sec-tesoreria .tesoreria-lb--informativo,
-  #sec-tesoreria #tesoreria-gmf { order: 3; }
 
-  /* El total, en el bosque con anillos (como Gastos), con sus dos pastillas. */
+  /* El total, en el bosque con anillos (como Gastos), sin pastillas (ADR 370). */
   .hero-tesoreria {
     --fk-hero-texto-2: var(--fk-resumen-texto-2);
     padding: 18px 20px 20px; /* sin token: el lienzo */
@@ -8819,43 +8804,6 @@ label.config-accion { cursor: pointer; }
       var(--fk-resumen);
     box-shadow: var(--fk-resumen-sombra);
     margin-block-end: 0; /* el aire lo pone el rótulo de abajo: en la columna flex no se juntan */
-  }
-  .hero-tesoreria__partes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--fk-space-2);
-    margin-top: 14px; /* sin token: el lienzo */
-  }
-  .hero-tesoreria__parte {
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-2);
-    min-width: 0;
-    margin: 0;
-    padding: 7px 14px 7px 7px; /* sin token: el lienzo */
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-hero-capa);
-  }
-  .hero-tesoreria__parte-ico {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-hero-capa);
-    color: var(--fk-hero-texto);
-  }
-  .hero-tesoreria__parte-ico .icon { --fk-icon-size: 18px; }
-  .hero-tesoreria__parte-txt { display: flex; flex-direction: column; min-width: 0; }
-  .hero-tesoreria__parte-k { font-size: 0.6875rem; line-height: 1.2; color: var(--fk-hero-texto-2); }
-  .hero-tesoreria__parte-v {
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-hero-texto);
   }
 
   /* Los rótulos de bloque: "Tus cuentas · Suman a tu dinero", "Tus
@@ -8907,28 +8855,9 @@ label.config-accion { cursor: pointer; }
     color: var(--fk-text-secondary);
   }
 
-  /* D13: la línea de cada cuenta baja de renglón antes que cortarse. */
-  .cuenta-card.list-item--detalle .cuenta-card__nombre,
-  .cuenta-card.list-item--detalle .cuenta-card__tipo {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    overflow-wrap: anywhere;
-  }
-  .cuenta-card.list-item--detalle .cuenta-card__tipo { line-height: 1.35; text-wrap: pretty; }
-  /* Si el nombre y la cifra no caben lado a lado (320 px, letra al 130 %),
-     la cifra baja a su renglón, a la derecha. */
-  .cuenta-card.list-item--detalle > .cuenta-card__top { flex-wrap: wrap; row-gap: 2px; }
-  .cuenta-card.list-item--detalle .cuenta-card__info { flex: 1 1 8.5rem; }
-  .cuenta-card.list-item--detalle .cuenta-card__saldo { margin-left: auto; }
   .agregar-cuenta__teja { background: var(--fk-dom-tesoreria-bg); color: var(--fk-dom-tesoreria-text); }
 
-  /* La lista cierra con "+ Agregar cuenta", dentro de la misma tarjeta. */
-  #lista-tesoreria:has(.cuentas-mas) .cuenta-card.list-item--detalle:nth-last-child(1 of .cuenta-card) {
-    border-bottom-width: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
+  /* "+ Agregar cuenta" (ADR 370: suelta, al final de las tarjetas). */
   #lista-tesoreria .cuentas-mas {
     display: flex;
     align-items: center;
@@ -9058,53 +8987,6 @@ label.config-accion { cursor: pointer; }
     outline-offset: 2px;
   }
 
-  /* D1: "Tus tarjetas": la tarjeta dibujada con su logo, cuánto usaste, lo
-     disponible y la barra de lo usado. */
-  .cuenta-card--tarjeta.list-item--detalle > .cuenta-card__top { flex-wrap: wrap; row-gap: 0; }
-  .cuenta-card--tarjeta .cuenta-card__icon,
-  .cuenta-card--tarjeta .cuenta-card__cupo { display: none; }
-  .cuenta-card--tarjeta .cuenta-card__usaste,
-  .cuenta-card--tarjeta .cuenta-card__saldo-k { display: block; }
-  .cuenta-card--tarjeta .cuenta-card__saldo { text-align: end; }
-  .cuenta-card__saldo-k {
-    font-family: var(--fk-font-sans);
-    font-size: 0.75rem;
-    font-weight: var(--fk-font-regular);
-    color: var(--fk-text-muted);
-  }
-  .tarjeta-mini {
-    position: relative;
-    display: block;
-    flex: none;
-    width: 44px;
-    height: 30px;
-    margin-block: 7px;
-    border-radius: 6px;
-    background: var(--fk-tarjeta-dibujo);
-    box-shadow: var(--fk-shadow-sm);
-  }
-  /* El chip dorado y la raya de la tarjeta dibujada (sin token: el dibujo). */
-  .tarjeta-mini::before { content: ""; position: absolute; left: 6px; top: 8px; width: 9px; height: 7px; border-radius: 2px; background: #d9b55a; }
-  .tarjeta-mini::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.4); }
-  .tarjeta-mini__logo { position: absolute; right: -6px; bottom: -7px; display: flex; }
-  .tarjeta-mini__logo > * {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    font-size: 9px;
-    box-shadow: 0 0 0 2px var(--fk-bg-surface);
-  }
-  .cuenta-card__barra {
-    display: block;
-    flex-basis: 100%;
-    height: 6px;
-    margin: 6px 0 2px calc(44px + var(--fk-space-3));
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-border-default);
-    overflow: hidden;
-  }
-  .cuenta-card__barra-uso { display: block; height: 100%; border-radius: inherit; background: var(--fk-dom-compromisos); }
-
   /* D13: "Ingreso fijo" y "De una vez" se apilan si no caben lado a lado. */
   #ingresos-altas { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 
@@ -9142,18 +9024,6 @@ label.config-accion { cursor: pointer; }
   .agregar-cuenta[data-paso="1"] .agregar-cuenta__grupo-t { font-size: 0.8125rem; letter-spacing: 0; text-transform: none; }
   .agregar-cuenta__cabeza { margin: 0; }
   .agregar-cuenta__grupo-de { margin: 0; }
-  .cuenta-card--nueva.list-item--detalle { background: var(--fk-dom-tesoreria-bg); }
-  .cuenta-card--nueva .cuenta-card__saldo::after {
-    content: 'Nueva';
-    display: block;
-    font-family: var(--fk-font-sans);
-    font-size: 0.75rem;
-    font-weight: var(--fk-font-semibold);
-    text-align: end;
-    color: var(--fk-dom-tesoreria-text);
-  }
-  /* Sobre el tinte azul, el azul de texto del tema claro queda en 4,4:1. */
-  body.light-theme .cuenta-card--nueva .cuenta-card__saldo::after { color: var(--fk-papel-azul); }
 }
 @media (max-width: 1023px) {
   /* La pregunta de "Agregar" en 20 px, como la de las hojas en papel. */

@@ -1307,6 +1307,8 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     ? Number((Number(deuda.tasa) * 100).toFixed(4)) : '';
   const vDia   = modoEdit ? (deuda.diaPago ?? '') : '';
   const vCupo  = modoEdit && deuda.cupoTotal != null ? deuda.cupoTotal : '';
+  const vCorte = modoEdit && deuda.diaCorte ? deuda.diaCorte : '';
+  const vManejo = modoEdit && deuda.cuotaManejo != null ? deuda.cuotaManejo : '';
   const vNota  = modoEdit ? _esc(deuda.nota ?? '') : '';
   const catSel = modoEdit ? deuda.categoria : null;
 
@@ -1422,6 +1424,26 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
       </div>`;
 
+  // ADR 370: lo que la tarjeta dice de sí misma en Mis cuentas. Las dos están
+  // en el extracto; ninguna crea un gasto: ya vienen en el pago mínimo.
+  const oculta = catSel === 'Tarjeta de crédito' || tarjeta ? '' : ' hidden';
+  const extrasTarjeta = !esEntidad ? '' : `
+      <div class="form-group" id="grupo-comp-corte" data-opcional="Fecha de corte" data-titulo-opcional="¿Qué día es el corte?" data-control="dia" data-solo-tarjeta${oculta}>
+        <label for="comp-corte" class="label">Fecha de corte <span class="form-optional">Opcional</span></label>
+        <input id="comp-corte" name="diaCorte" class="input" type="number" min="1" max="31" step="1" placeholder="Del 1 al 31" value="${vCorte}" />
+        <p class="form-hint">El día en que cierra tu extracto. No es el día en que pagas.</p>
+      </div>
+      <div class="form-group" id="grupo-comp-manejo" data-opcional="Cuota de manejo" data-titulo-opcional="¿Cuánto te cobran de cuota de manejo?" data-solo-tarjeta
+           data-atajos="${_esc(JSON.stringify([{ t: 'No me cobran', v: 0, cero: true }]))}"${oculta}>
+        <label for="comp-manejo" class="label">Cuota de manejo al mes <span class="form-optional">Opcional</span></label>
+        <div class="input-group">
+          <span class="input-prefix" aria-hidden="true">$</span>
+          <input id="comp-manejo" name="cuotaManejo" class="input input--has-prefix" type="text" inputmode="numeric" data-miles data-cero placeholder="0"
+                 autocomplete="off" value="${vManejo === 0 ? '0' : miles(vManejo)}" />
+        </div>
+        <p class="form-hint">Está en tu extracto. Si no te la cobran, escribe 0.</p>
+      </div>`;
+
   const nota = `
       <div class="form-group" data-opcional="Nota">
         <label for="comp-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
@@ -1472,7 +1494,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu ${tarjeta ? 'tarjeta' : 'deuda'}"
           data-preguntas-inicio="${modoEdit ? 'resumen' : tarjeta ? 'cupo' : ''}" data-papel
-          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
+          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Fecha de corte|Cuota de manejo|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <input type="hidden" id="comp-descripcion" name="descripcion" value="${_esc(vDesc)}"${auto ? ' data-auto' : ''} />
       ${_htmlPapelDeuda(true, { tarjeta })}
@@ -1556,6 +1578,7 @@ ${tarjeta ? '' : cupoHtml}
         <p class="form-hint">Está en tu extracto o en la app del banco. Si no lo sabes, déjalo en blanco.</p>
       </div>
 
+      ${extrasTarjeta}
       ${nota}
       ${bloqueOrigen}
       ${debito}

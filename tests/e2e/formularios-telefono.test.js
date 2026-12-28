@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -209,7 +210,7 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     await sembrar(page, estadoBase({ cuentas: CUENTAS, compromisos: [VISA] }));
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
-    await page.locator('#tesoreria-tarjetas .cuenta-card--tarjeta[data-id="t1"] .list-item__detalle').click();
+    await abrirFicha(page, 't1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Visa Bancolombia');
     // MCD.1e (ADR 210 D7): la tarjeta dibujada con su cupo y lo disponible.

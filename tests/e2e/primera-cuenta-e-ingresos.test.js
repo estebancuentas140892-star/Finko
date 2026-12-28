@@ -18,6 +18,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 import { hacer } from './helpers/registrar.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_400_000, activa: true, fechaCreacion: CREADA };
@@ -144,7 +145,7 @@ test.describe('ADR 227 D6: archivar una cuenta', () => {
   });
 
   async function archivarDesdeLaFicha(page) {
-    await page.locator('#lista-tesoreria .cuenta-card[data-id="c2"] .list-item__detalle').click();
+    await abrirFicha(page, 'c2');
     await page.locator('#modal-detalle-fila[data-open] [data-target-action="archivar-cuenta"]').click();
     const hoja = page.locator('.modal-overlay[data-open]').filter({ has: page.locator('#confirm-title') });
     await expect(hoja.locator('#confirm-title')).toHaveText('¿Archivar Davivienda?');

@@ -11,6 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 const NEQUI = {
   id: 'n1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 300_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z',
@@ -30,7 +31,7 @@ test.describe('MC.19 - "Para recibir" a 390 px', () => {
     await sembrar(page, estadoBase({ cuentas: [NEQUI] }));
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
-    await page.locator('.cuenta-card[data-id="n1"] .list-item__detalle').click();
+    await abrirFicha(page, 'n1');
     const hoja = page.locator('#modal-detalle-fila');
     // MCD.1b (ADR 210 D6): cada dato es una fila del papel con su "Copiar".
     const filas = hoja.locator('.papel__fila--copia');
@@ -54,7 +55,7 @@ test.describe('MC.19 - "Para recibir" a 390 px', () => {
       S.config.ocultarPorSeccion = { ...(S.config.ocultarPorSeccion ?? {}), tesoreria: true };
     });
     await hoja.locator('[data-action="modal-close"]').first().click();
-    await page.locator('.cuenta-card[data-id="n1"] .list-item__detalle').click();
+    await abrirFicha(page, 'n1');
     await expect(filas.locator('.papel__v-fila')).toHaveText(['•••• 4567', '•••• 4050', '•••• 6789']);
   });
 });

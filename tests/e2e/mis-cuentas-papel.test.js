@@ -12,6 +12,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
 import { hacer } from './helpers/registrar.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const hoyIso = () => {
@@ -46,9 +47,9 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(cab.locator('.section__linea')).toBeHidden();
     await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeHidden();
 
-    await expect(page.locator('.hero-tesoreria__parte')).toHaveText([/Bancos y billeteras\s*\$3\.080\.000/, /Efectivo\s*\$95\.000/]);
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
     await expect(page.locator('.tesoreria-sec--cuentas .tesoreria-sec__s')).toHaveText('Suman a tu dinero');
-    await expect(page.locator('.cuenta-card[data-id="c2"] .cuenta-card__tipo')).toHaveText('Corriente · paga 4x1000');
+    await expect(page.locator('.cuenta-card[data-id="c2"] .cuenta-card__tipo')).toHaveText('Corriente');
     await expect(page.locator('#lista-tesoreria .cuentas-mas')).toBeVisible();
 
     // Las tarjetas suben bajo las cuentas y antes de tu ingreso; "Solo
@@ -58,11 +59,13 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     const tarjetas = await y('#tesoreria-tarjetas .tesoreria-sec');
     const ingreso = await y('#sec-tesoreria .section__sub-header');
     const informativo = await y('.tesoreria-lb--informativo');
-    expect(transferir).toBeLessThan(tarjetas);
-    expect(tarjetas).toBeLessThan(ingreso);
+    // ADR 370: las tarjetas van juntas, y debajo lo que se hace con ellas.
+    const agregar = await y('#lista-tesoreria .cuentas-mas');
+    expect(tarjetas).toBeLessThan(transferir);
+    expect(transferir).toBeLessThan(agregar);
+    expect(agregar).toBeLessThan(ingreso);
     expect(ingreso).toBeLessThan(informativo);
-    await expect(page.locator('#tesoreria-tarjetas .cuenta-card__usaste')).toHaveText('Usaste $1.250.000 de $4.000.000');
-    await expect(page.locator('#tesoreria-tarjetas .tarjeta-mini')).toBeVisible();
+    await expect(page.locator('#tesoreria-tarjetas .cuenta-card__debes')).toHaveText('$1.250.000debes');
     await expect(page.locator('.tesoreria-lb--informativo')).toBeVisible();
     await expect(page.locator('#tesoreria-gmf .gmf-insight__desc')).toHaveText('Por $680.000 en gastos desde Davivienda.');
     await expect(page.locator('#lista-ingresos .ingreso-fijo__corto')).toHaveText('Llega el 28 · a Bancolombia');
@@ -80,7 +83,6 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await ojo.tap();
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$••••••');
-    await expect(page.locator('.hero-tesoreria__parte-v')).toHaveText(['••••', '••••']);
     await expect(page.locator('#lista-tesoreria')).not.toContainText('$2.400.000');
     await expect(page.locator('#sec-tesoreria')).not.toContainText('$3.200.000');
     await expect(page.locator('#sec-tesoreria')).not.toContainText('$680.000');
@@ -148,7 +150,7 @@ test.describe('MCD.1a - nada se sale a 320 px con la letra al 130 % (ADR 210 D13
     expect(ancho).toBeLessThanOrEqual(320);
     const cortados = await page.evaluate(() => [...document.querySelectorAll(
       '#sec-tesoreria .cuenta-card__nombre, #sec-tesoreria .cuenta-card__tipo, #sec-tesoreria .cuenta-card__saldo, '
-      + '.hero-tesoreria__parte-v, .transferir-accion__t, .distribuir-card__title, #ingresos-altas .btn',
+      + '#sec-tesoreria .cuenta-card__cifra, #sec-tesoreria .cuenta-card__dato > *, .transferir-accion__t, .distribuir-card__title, #ingresos-altas .btn',
     )].filter(e => e.getBoundingClientRect().width > 0)
       .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > 320)
       .map(e => e.textContent.trim()));
@@ -173,7 +175,7 @@ test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => 
   test('el papel con sus renglones; "Tienes" abre la pregunta del saldo con el valor puesto', async ({ page }) => {
     await sembrar(page, conCuota());
     await page.goto('/#tesoreria');
-    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'c1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.ficha-fijo__titulo')).toHaveText('Bancolombia');
     await expect(hoja.locator('.papel__cifra .papel__monto')).toHaveText('$2.400.000');
@@ -192,7 +194,7 @@ test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => 
   test('la papelera confirma diciendo qué cambia y elimina la cuenta con su cuota', async ({ page }) => {
     await sembrar(page, conCuota());
     await page.goto('/#tesoreria');
-    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'c1');
     await page.locator('#modal-detalle-fila[data-open] .ficha-fijo__papelera').click();
     const dialogo = page.locator('.modal--confirm');
     await expect(dialogo.locator('.modal__title')).toHaveText('¿Eliminar Bancolombia?');
@@ -222,7 +224,7 @@ test.describe('MCD.1b - la ficha a 320 px con la letra al 130 % (ADR 210 D13)', 
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
     });
     await page.goto('/#tesoreria');
-    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'c1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.ficha-papel')).toBeVisible();
     const cortados = await hoja.evaluate((h) => {
@@ -274,8 +276,8 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await expect(aviso).toContainText('Tu dinero en cuentas sube a $4.675.000');
     const nueva = page.locator('#lista-tesoreria .cuenta-card').first();
     await expect(nueva).toHaveClass(/cuenta-card--nueva/);
-    await expect(nueva.locator('.cuenta-card__saldo')).toHaveText('$1.500.000');
-    expect(await nueva.locator('.cuenta-card__saldo').evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Nueva"');
+    await expect(nueva.locator('.cuenta-card__cifra')).toHaveText('$1.500.000');
+    expect(await nueva.locator('.cuenta-card__nombre').evaluate(el => getComputedStyle(el, '::after').content)).toBe('" · Nueva"');
     await aviso.getByRole('button', { name: 'Ver' }).click();
     await expect(page.locator('#modal-detalle-fila[data-open] .ficha-fijo__titulo')).toHaveText('Banco de Bogotá');
   });
@@ -360,7 +362,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     expect(st.fijo).toEqual([[18_000, 5]]);
   });
 
-  test('"Quitar la cuota" la saca y vuelve a "Agrega si quieres"', async ({ page }) => {
+  test('"No me cobran" la saca y vuelve a "Agrega si quieres"', async ({ page }) => {
     const form = await hastaElPapel(page);
     await form.locator('.papel__mas', { hasText: 'Cuota de manejo' }).click();
     await form.locator('[data-preguntas-saltar]:visible').click();
@@ -375,14 +377,14 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     e.cuentas[0] = { ...e.cuentas[0], cuotaManejo: { monto: 18_000, diaCobro: 5 }, datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] } };
     await sembrar(page, e);
     await page.goto('/#tesoreria');
-    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'c1');
     await page.locator('#modal-detalle-fila[data-open] [data-paso="Cuota de manejo"]').click();
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto te cobran de cuota de manejo?');
     await expect(form.locator('[name="cuotaManejoMonto"]')).toHaveValue('18.000');
     await page.locator('#modal-cuenta [data-action="modal-close"]').first().click();
 
-    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click();
+    await abrirFicha(page, 'c1');
     await page.locator('#modal-detalle-fila[data-open] .papel__mas', { hasText: 'Número de cuenta' }).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
     await expect(form.locator('[data-pregunta-on] [name="llaveValor"]').first()).toHaveValue('3001234567');
@@ -440,7 +442,7 @@ test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => 
   test('su ficha: la tarjeta dibujada, lo disponible y lo usado, "Pagar" y en par "Sacar un avance" y "Ver en Deudas"', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#tesoreria-tarjetas .cuenta-card--tarjeta[data-id="d1"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'd1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.factura__tipo')).toHaveText('Tarjeta de crédito');
     await expect(hoja.locator('.papel-tarjeta__cupo strong')).toHaveText('$4.000.000');

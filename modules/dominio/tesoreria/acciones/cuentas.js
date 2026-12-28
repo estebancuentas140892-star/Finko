@@ -41,7 +41,7 @@ import {
   calcularTotalCuentas,
   unidosACuenta,
 } from '../logic/cuentas.js';
-import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta, htmlEfectosArchivarCuenta, htmlCuentasArchivadas } from '../view.js';
+import { abrirTarjetaDeBanco, renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta, htmlEfectosArchivarCuenta, htmlCuentasArchivadas } from '../view.js';
 import { alternarMontosOcultos, repintarConElOjo } from '../../../infra/privacidad.js';
 import { vestirTexto } from '../../../ui/texto-telefono.js';
 
@@ -690,6 +690,8 @@ function _editarCuenta(el) {
   const cuotaDia    = form.querySelector('[name="cuotaManejoDia"]');
   const tieneCuota  = !!cuenta.cuotaManejo;
   if (cuotaToggle) cuotaToggle.checked = tieneCuota;
+  const sinCuota = form.querySelector('[name="sinCuotaManejo"]');
+  if (sinCuota) sinCuota.value = cuenta.sinCuotaManejo ? 'si' : '';
   if (cuotaMonto)  cuotaMonto.value    = tieneCuota ? miles(cuenta.cuotaManejo.monto) : '';
   if (cuotaDia)    cuotaDia.value      = tieneCuota ? cuenta.cuotaManejo.diaCobro : '';
   _toggleCuotaFieldset();
@@ -886,7 +888,12 @@ export function inyectarFormCuenta() {
   body.querySelector('#form-cuenta')?.addEventListener('change', _pintarPapelCuenta);
 
   // Toggle para mostrar/ocultar el fieldset de cuota de manejo.
-  body.querySelector('[data-cuota-toggle]')?.addEventListener('change', _toggleCuotaFieldset);
+  body.querySelector('[data-cuota-toggle]')?.addEventListener('change', (e) => {
+    // ADR 370: apagarla es decir que no la cobran.
+    const no = body.querySelector('[name="sinCuotaManejo"]');
+    if (no) no.value = e.target.checked ? '' : 'si';
+    _toggleCuotaFieldset();
+  });
 
   // MC.14: toggle para mostrar/ocultar el fieldset de datos de transferencia.
   body.querySelector('[data-transferencia-toggle]')?.addEventListener('change', _toggleTransferenciaFieldset);
@@ -1391,6 +1398,10 @@ export function initAccionesCuentas() {
   registrarAccion('cuenta-ver-movimientos', _verMovimientosDeCuenta);
   // ADR 135 D4: la fila de una cuenta abre su hoja propia (tipo, 4x1000,
   // cuota de manejo, sus movimientos), en `#modal-detalle-fila`.
+  registrarAccion('cuenta-abrir', (el) => {
+    abrirTarjetaDeBanco(el.dataset.id);
+    el.closest('.cuenta-card')?.scrollIntoView?.({ block: 'nearest' });
+  });
   registrarAccion('cuenta-detalle', (el) => {
     _abrirFichaCuenta(el?.dataset?.id);
   });

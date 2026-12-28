@@ -8,6 +8,7 @@
 
 import { GMF, BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
 import { pareceTarjeta, limpiarLlave, errorFormatoLlave, textoLlave } from '../../../infra/llaves.js';
+import { pagosPendientesDelMes } from '../../../infra/estado-obligacion.js';
 import { regimenGMF, puedeSerMarcada } from '../../../infra/gmf.js';
 import { esCuentaEfectivo } from './transferencias.js';
 
@@ -129,6 +130,38 @@ export function tarjetasCredito(compromisos) {
     && (Number(c.cupoTotal) || 0) > 0
     && c.activo !== false,
   );
+}
+
+/** 'YYYY-MM-DD' de ese día en ese mes ('YYYY-MM'), o el último día si no lo tiene. */
+const _diaEnMes = (mes, dia) => {
+  const [a, m] = mes.split('-').map(Number);
+  return `${mes}-${String(Math.min(dia, new Date(a, m, 0).getDate())).padStart(2, '0')}`;
+};
+
+/**
+ * Lo próximo que se paga de una tarjeta de crédito (ADR 370): lo que falta de
+ * este mes, con el motor de Deudas y de Inicio para que den lo mismo, o, si ya
+ * se pagó, lo del mes siguiente. `null` si no debe nada o no tiene pago ni día.
+ *
+ * @param {import('../../../core/state.js').Compromiso} t
+ * @param {import('../../../core/state.js').Gasto[]} gastos
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {{ fecha: string, monto: number, vencido: boolean } | null}
+ */
+export function pagoDeTarjeta(t, gastos, hoyISO) {
+  const debe = Number(t.saldoTotal) || 0;
+  if (debe <= 0) return null;
+  const mes = hoyISO.slice(0, 7);
+  const [falta] = pagosPendientesDelMes([t], gastos, mes, _diaEnMes(mes, 31));
+  if (falta) {
+    const fecha = falta.desde ?? _diaEnMes(mes, falta.dia);
+    return { fecha, monto: falta.monto, vencido: fecha < hoyISO };
+  }
+  const cuota = Math.min(Number(t.cuotaMensual) || 0, debe);
+  if (!(cuota > 0) || !(t.diaPago > 0)) return null;
+  const [a, m] = mes.split('-').map(Number);
+  const sigue = m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`;
+  return { fecha: _diaEnMes(sigue, t.diaPago), monto: cuota, vencido: false };
 }
 
 /**
@@ -415,6 +448,8 @@ export function normalizarCuenta(datos) {
     icono,
     activa: true,
     cuotaManejo: parseCuotaManejo(datos),
+    // ADR 370: "No me cobran" es una respuesta; callar, no.
+    sinCuotaManejo: !_cuotaActiva(datos) && datos.sinCuotaManejo === 'si',
     // El efectivo nunca está sujeto al GMF (no hay movimiento financiero).
     aplica4x1000: regimen.tipo === 'sujeta',
     exenta4x1000,

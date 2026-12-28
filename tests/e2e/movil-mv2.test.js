@@ -59,6 +59,7 @@ async function pasarDetalle(form) {
   await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
 }
 import { createInitialState } from '../../modules/core/state.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 const CUENTAS = [
   { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 900_000, activa: true, fechaCreacion: '2026-07-01T00:00:00.000Z' },
@@ -579,12 +580,16 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(await fila.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'la fila de filtros se desborda a 320px').toBe(true);
   });
 
-  test('Mis cuentas: filas de una línea, ninguna papelera y la hoja con sus acciones (ADR 109)', async ({ page }) => {
+  test('Mis cuentas: tarjetas y filas de una línea, ninguna papelera y la hoja con sus acciones (ADR 109)', async ({ page }) => {
     await seedMisCuentas(page);
     await page.goto('/#tesoreria');
     const sec = page.locator('#sec-tesoreria');
-    const filas = sec.locator('#lista-tesoreria .cuenta-card, #lista-ingresos .list-item, #lista-ingresos-puntuales .list-item');
-    await expect(filas).toHaveCount(4, { timeout: 10_000 });
+    // ADR 370: una cuenta va abierta con sus datos; la cerrada, en una franja
+    // que la siguiente tapa en parte.
+    await expect(sec.locator('#lista-tesoreria .cuenta-card')).toHaveCount(2, { timeout: 10_000 });
+    expect((await sec.locator('.cuenta-card:not(.cuenta-card--abierta)').first().boundingBox()).height).toBeLessThan(80);
+    const filas = sec.locator('#lista-ingresos .list-item, #lista-ingresos-puntuales .list-item');
+    await expect(filas).toHaveCount(2);
     // ADR 135 D2: la fila de un ingreso fijo dice cuándo llega y puede ir en
     // dos líneas; las demás siguen en una.
     const altos = await filas.evaluateAll(els => els.map(e => [e.closest('#lista-ingresos') !== null, e.getBoundingClientRect().height]));
@@ -595,7 +600,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
 
     // La cuenta: su papel (MCD.1b, ADR 210 D6) con el 4x1000 en sus filas,
     // "Ver sus movimientos" abajo y la papelera junto a la ✕.
-    await sec.locator('.cuenta-card[data-id="c2"] .list-item__detalle').click();
+    await abrirFicha(page, 'c2');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.papel__filas')).toContainText('4x1000');
     await expect(hoja.locator('.ficha-papel__acciones')).toContainText('Ver sus movimientos');
@@ -1596,7 +1601,7 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
 test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('la pastilla con las cuentas, "Tus cuentas", cuándo llega el ingreso y "Reparte"', async ({ page }) => {
+  test('el total, "Tus cuentas", cuándo llega el ingreso y "Reparte"', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [
         ...CUENTAS,
@@ -1607,9 +1612,8 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
-    // MCD.1a (ADR 210 D1): la pastilla de cuántas cuentas pasa a dos, bancos
-    // y efectivo (mis-cuentas-papel.test.js).
-    await expect(page.locator('.hero-tesoreria__parte-k')).toHaveText(['Bancos y billeteras', 'Efectivo']);
+    // ADR 370: sin pastillas; cuánto hay en cada lugar lo dice su tarjeta.
+    await expect(page.locator('.hero-tesoreria__partes')).toHaveCount(0);
     await expect(page.locator('.hero-tesoreria__compo')).toBeHidden();
     await expect(page.locator('.tesoreria-col--cuentas .tesoreria-lb')).toBeVisible();
     await expect(page.locator('.cuenta-card', { hasText: 'Efectivo' }).locator('.cuenta-card__tipo')).toHaveText('Lo que llevas encima');

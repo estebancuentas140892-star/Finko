@@ -16,6 +16,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFicha } from './helpers/mis-cuentas.js';
 
 const CUENTAS = [
   { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
@@ -70,8 +71,7 @@ test.describe('¿Dónde lo guardas? (AH.9, ADR 174; GUA.1, ADR 217)', () => {
     const guardadoEn = { cuentaId: 'c2', lugar: 'separado', espacio: 'nequi-bolsillo', bolsillo: 'Viaje' };
     await sembrar(page, estadoBase({ cuentas: CUENTAS, metas: [META({ guardadoEn })] }));
     await page.goto('/#tesoreria');
-    const sec = page.locator('#sec-tesoreria');
-    await sec.locator('.cuenta-card[data-id="c2"] .list-item__detalle').click({ timeout: 10_000 });
+    await abrirFicha(page, 'c2');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     // MCD.1b (ADR 210 D6): "Guardado aquí" es una fila del papel de la cuenta.
     const aqui = hoja.locator('.papel__fila--guardado');
@@ -82,7 +82,7 @@ test.describe('¿Dónde lo guardas? (AH.9, ADR 174; GUA.1, ADR 217)', () => {
     await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
 
     // Bancolombia no tiene nada guardado.
-    await sec.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click();
+    await abrirFicha(page, 'c1');
     await expect(page.locator('#modal-detalle-fila[data-open] .detalle-fila__titulo')).toHaveText('Bancolombia');
     await expect(page.locator('#modal-detalle-fila[data-open] .papel__fila--guardado')).toHaveCount(0);
     await page.keyboard.press('Escape');
