@@ -172,7 +172,7 @@ self.HUELLAS = {
   './modules/ui/en-moneda.js': '661eb928e2b8',
   './modules/ui/deshacer-movimiento.js': '71edca58bf7c',
   './modules/ui/lugares.js': '2daa34d0ce24',
-  './modules/ui/onboarding.js': '52043cb915c4',
+  './modules/ui/onboarding.js': '051b737b8b03',
   './modules/ui/onboarding-nino.js': '20c8f6a9d1b3',
   './modules/ui/telefono-adulto.js': '6563874f2d0c',
   './modules/ui/aceptacion-legal.js': '45a888dab11d',
