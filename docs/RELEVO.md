@@ -46,6 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### Una sola línea de trabajo (cuenta de Astrid)
+- **Rama:** `claude/project-thread-81ynwd`, sin ADR. 2026-12-28, 2:30 p. m.
+- **Qué es:** revisar lo que queda sin uso, seguir lo que otra dejó y el mapa de la app. Sin tocar la app.
+- **Siguiente paso:** `scripts/sin-uso.js`.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
