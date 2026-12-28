@@ -19,7 +19,9 @@
    dentro (regla de abajo). Los 40 overlays con sus formularios eran ~310 ms
    de los 672 que el arranque bloqueaba a 4x. `despertarOverlay()`
    (infra/a11y.js) pone `data-vivo` antes de abrir y ahí se queda: la hoja
-   conserva su animación de entrada y de salida, y reabrirla no paga nada. */
+   conserva su animación de entrada y de salida, y reabrirla no paga nada.
+   PERF.22: es `display: none` y no `content-visibility: hidden`, porque con
+   esa el navegador todavía maquetaba los campos al terminar de cargar. */
 .modal-overlay {
   position: fixed;
   inset: 0;

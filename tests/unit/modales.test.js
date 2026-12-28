@@ -160,7 +160,7 @@ describe('abrirModal() - el foco no cae en el ícono de la teja (ADR 123)', () =
 });
 
 // PERF.16: un overlay cerrado y sin abrir nunca no se maqueta por dentro
-// (`content-visibility: hidden` en modals.css); se despierta antes de abrirlo.
+// (`display: none` en modals.css); se despierta antes de abrirlo.
 describe('despertarOverlay() (PERF.16)', () => {
   const overlayNuevo = () => {
     document.body.innerHTML = '<div class="app-shell"></div><div class="modal-overlay" id="m"><div class="modal"><button>ok</button></div></div>';

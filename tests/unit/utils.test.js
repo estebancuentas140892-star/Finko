@@ -105,6 +105,32 @@ describe('fechaDiaMes() - día y mes, para listas agrupadas por mes (ADR 102 D2)
 });
 
 describe('formateadorFecha() - Intl.DateTimeFormat cacheado (PERF.7)', () => {
+  // PERF.22: las fechas largas se escriben sin `Intl`, y dicen exactamente lo mismo.
+  it('las escritas a mano son iguales a las de Intl, los 366 días de un bisiesto', () => {
+    const FORMAS = [
+      { weekday: 'long' }, { month: 'long' }, { day: 'numeric', month: 'long' }, { month: 'long', day: 'numeric' },
+      { month: 'long', year: 'numeric' }, { day: 'numeric', month: 'long', year: 'numeric' },
+    ];
+    for (const forma of FORMAS) {
+      for (const opciones of [forma, { ...forma, timeZone: 'UTC' }]) {
+        const mia = formateadorFecha('es-CO', opciones);
+        const suya = new Intl.DateTimeFormat('es-CO', opciones);
+        expect(mia).not.toBeInstanceOf(Intl.DateTimeFormat);
+        for (let i = 0; i < 366; i++) {
+          const d = new Date(Date.UTC(2028, 0, 1 + i, 2, 30)); // en Colombia todavía es el día anterior
+          expect(mia.format(d), JSON.stringify(opciones)).toBe(suya.format(d));
+        }
+      }
+    }
+  });
+
+  it('lo que no conoce lo hace Intl, y una fecha rota falla igual', () => {
+    for (const [idioma, opciones] of [['es-CO', { month: 'short' }], ['es-CO', { weekday: 'long', day: 'numeric' }], ['en-US', { month: 'long' }], ['es-CO', { month: 'long', timeZone: 'America/Bogota' }]]) {
+      expect(formateadorFecha(idioma, opciones)).toBeInstanceOf(Intl.DateTimeFormat);
+    }
+    expect(() => formateadorFecha('es-CO', { month: 'long' }).format(new Date('x'))).toThrow(RangeError);
+  });
+
   it('devuelve un Intl.DateTimeFormat con format()', () => {
     const fmt = formateadorFecha('es-CO', { year: 'numeric', timeZone: 'UTC' });
     expect(typeof fmt.format).toBe('function');

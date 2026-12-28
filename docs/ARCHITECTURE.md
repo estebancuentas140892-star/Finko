@@ -94,6 +94,7 @@ Utilidades transversales sin dependencias de dominio.
 | `credito-ingreso.js` | Registrar el cobro de un crédito automático de ingreso fijo, espejo de `pago-compromiso.js` desde el otro lado (PA.1b, ADR 052) |
 | `sugerencias-categoria.js` | Motor único de sugerencia por categoría ([ADR 044](DECISIONS/044-motor-unico-de-sugerencia-por-categoria.md)) |
 | `memo.js` | Memoización de derivaciones puras, invalidada por `state:change` |
+| `misma-vuelta.js` | `unaPorVuelta()`: una cuenta de dinero que piden varias piezas se hace una vez por pintada ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)) |
 | `marcas.js` | Resolución de identidad de marca desde texto libre ([ADR 025](DECISIONS/025-logotipos-de-marca-y-tejas.md) D4) |
 | `lector-pesos.js` | Montos, fechas, horas y NIT en un texto leído (puro, ADR 228) |
 | `adjuntos.js` | El único almacén de archivos: IndexedDB `fk_adjuntos` (ADR 228 D10, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)) |
