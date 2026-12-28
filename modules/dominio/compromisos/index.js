@@ -16,6 +16,7 @@ import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { guardar, editar, eliminar, genId } from '../../infra/crud.js';
+import { aplicarDeshacer, planDeshacer } from '../../infra/deshacer.js';
 import { soltarLosDeAdentro } from './acciones-fijo.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { prepararHojaTelefono, refrescarCampoFinko, fechaCorta } from '../../ui/captura-telefono.js';
@@ -31,6 +32,7 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { quedoElPago } from '../../ui/pago-sin-guardar.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
 import { interesDelPago, loQueBaja, tarjetaEnCero } from '../../infra/interes-deuda.js';
@@ -3061,11 +3063,22 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
   }
   if (pagos.length === 0) return;
 
+  const deAntes = new Set(S.gastos.map(g => g.id));
+  const tasas = pagos.filter(p => p.cotizacion).map(({ comp: { id, monto, tasaCambio = null, tasaFecha = null, tasaFuente = null, tasaIndirecta = null } }) => ({ id, monto, tasaCambio, tasaFecha, tasaFuente, tasaIndirecta }));
   aplicarPagosCompromisos(pagos);
+  const quedaron = quedoElPago({
+    id: null,
+    deshacer: () => {
+      for (const { id } of S.gastos.filter(g => !deAntes.has(g.id))) aplicarDeshacer(planDeshacer(S, id));
+      for (const { id, ...antes } of tasas) editar('compromisos', id, antes);
+    },
+    reintentar: () => _abrirLote(prefijo, ids),
+  });
 
   _renderTodo();
   _renderDashboardPanels();
   updSaldo();
+  if (!quedaron) return;
   announce(pagos.length === 1
     ? `1 pago registrado por ${f(total)}.`
     : `${pagos.length} pagos registrados por ${f(total)}.`);

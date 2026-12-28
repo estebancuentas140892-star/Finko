@@ -25,6 +25,13 @@
   #sec-dash .bento--dash .atencion-hoy .sr-only + .gru-marco { margin-top: calc(-1 * var(--sobre, 0px)); }
   .gru-para { margin: 0 6px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
 
+  /* El pago que no se guardó (ADR 376): encima de los grupos, en ámbar. */
+  .gru-fallo { display: flex; gap: 12px; padding: 14px 16px 14px 14px; border-radius: var(--fk-redonda); background: var(--fk-pz-aviso); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
+  .gru-fallo:focus:not(:focus-visible) { outline: none; }
+  .gru-fallo > .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-pz-limite-paso); }
+  .gru-fallo > p { min-width: 0; margin: 0; color: inherit; font-size: 0.9375rem; line-height: 1.4; text-wrap: pretty; }
+  .gru-fallo b { display: block; font-size: 1.0625rem; line-height: 1.3; }
+
   /* El aviso de lo recién hecho espera arriba: abajo taparía los botones de la cosa que sigue. */
   body:not(.kid).aviso-arriba .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
 

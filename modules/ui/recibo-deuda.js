@@ -35,6 +35,7 @@ import { cifrasDelPago } from './cifras-del-pago.js';
 import * as vista from './deuda-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { quedoElPago } from './pago-sin-guardar.js';
 import { pedirAlGuardar } from './pedir-lugar.js';
 import { mostrarToast } from './toast.js';
 
@@ -117,6 +118,7 @@ function _guardarPago({ id, monto, cuentaId, cargo = null }) {
   const fondo = cuentaId ? fondoDelPago(monto) : null;
   const r = _conElOrden('pago', id, () => pagarDeuda({ id, monto, cuentaId, cargo }));
   if (!r.ok) { _abrirAbono(id, monto); return; }
+  if (!quedoElPago({ id, deshacer: () => _deshacer(r.deshacer).alTocar(), reintentar: () => _guardarPago({ id, monto, cuentaId, cargo }) })) { _cerrar(); return; }
   const cuenta = (S.cuentas ?? []).find(x => x.id === cuentaId);
   const queda = !cuenta ? ['Tus cuentas no cambian'] : _oculto() ? [] : [`${cuenta.nombre} queda en ${f(cuenta.saldo)}`, ...(fondo ? [`Tu fondo queda en ${f(fondo.queda)}`] : [])];
   if (r.saldo <= 0) {
