@@ -70,6 +70,8 @@
   /* El fondo de la primera vez sigue al de su cuadro. */
   body:not(.kid, .light-theme) .modal-overlay.primer-uso { --fk-bg-base: var(--fk-ventana-fondo); }
   body:not(.kid) .pu-cuadro > .pu__pie { background: none; }
+  /* Con la lista de lugares el pie queda fijo: lo que pasa por debajo no se lee entre "Suman" (ADR 378 D4). */
+  body:not(.kid) .pu--lista > .pu-cuadro > .pu__pie { margin-inline: -12px; padding: 6px 12px 0; background: var(--fk-bg-base); }
 
   /* ── CADA METAL, UNA COSA (ADR 350) ──────────────────────────
      Sin decirlo, un botón de apoyo es de plata. */

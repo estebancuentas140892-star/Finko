@@ -26,6 +26,8 @@ async function pasarNombre(page, nombre = 'Camila') {
   await onb(page).locator('.pu-casilla__marca').click();
   await page.locator('#form-onboarding [type="submit"]').click();
   await expect(page.locator('#lugares-titulo')).toBeVisible();
+  // Dos toques seguidos en el mismo sitio cuentan como uno (ADR 378 D2).
+  await page.waitForTimeout(410);
 }
 
 const lugar = (page, id) => page.locator(`#onboarding [data-action="lugar-abrir"][data-lugar="${id}"]`);
@@ -147,6 +149,75 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#form-lugares [type="submit"]').click();
     await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
     await expect(page.locator('#sec-dash')).toContainText('$90.000');
+  });
+
+  test('los documentos se abren encima, se leen y al cerrar todo sigue como estaba (ADR 378 D1)', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Camila');
+    const encima = () => page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)?.closest('.modal-overlay')?.id);
+    for (const [id, titulo] of [['terminos-y-condiciones', 'Términos'], ['tratamiento-de-datos-personales', 'Tratamiento'], ['politica-de-privacidad', 'Política']]) {
+      await onb(page).locator(`[data-doc="${id}"]`).click();
+      await expect(page.locator('#modal-legal-title')).toContainText(titulo);
+      await expect(page.locator('#modal-legal-body h1, #modal-legal-body h2, #modal-legal-body h3').first()).toBeVisible();
+      await expect.poll(encima).toBe('modal-legal');
+      if (id.startsWith('politica')) await page.keyboard.press('Escape');
+      else await page.locator('#modal-legal [data-action="modal-close"]').click();
+      await expect(page.locator('#modal-legal[data-open]')).toHaveCount(0);
+      await expect.poll(encima).toBe('onboarding');
+    }
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
+  });
+
+  test('un toque doble no abre lo que aparece debajo del dedo (ADR 378 D2)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Camila');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await page.locator('#form-onboarding [type="submit"]').dblclick();
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await onb(page).locator('[data-action="lugar-otros"]').dblclick();
+    await expect(onb(page).locator('.pu-otros')).toBeVisible();
+    await expect(page.locator('#lugar-monto')).toHaveCount(0);
+    await onb(page).locator('.pu-hoja__cerrar').click();
+    await lugar(page, 'efectivo').dblclick();
+    await expect(page.locator('#lugar-monto')).toBeFocused();
+    await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
+  });
+
+  test('con un lugar abierto, volver y el atrás llevan a los lugares; el aviso se va al escribir (ADR 378 D3)', async ({ page }) => {
+    await pasarNombre(page);
+    const volver = onb(page).locator('.pu__volver');
+    await lugar(page, 'nequi').click();
+    await expect(volver).toHaveAttribute('aria-label', 'Volver a los lugares');
+    await volver.click();
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await expect(volver).toHaveAttribute('aria-label', 'Volver a tu nombre');
+
+    await lugar(page, 'nequi').click();
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(onb(page).locator('.pu-falta')).toBeVisible();
+    await page.locator('#lugar-monto').fill('-$ 420.000,00');
+    await expect(page.locator('#lugar-monto')).toHaveValue('420.000');
+    await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(onb(page).locator('.pu-listo')).toContainText('$420.000');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
+  });
+
+  test('la hoja del código se cierra con el atrás y tocando afuera (ADR 378 D3)', async ({ page }) => {
+    await page.goto('/');
+    const abrir = onb(page).locator('[data-action="nube-codigo-nino"]');
+    const hoja = page.locator('#form-nube-codigo-nino');
+    await abrir.click();
+    await expect(page.locator('#nube-codigo-nino')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(hoja).toHaveCount(0);
+    await expect(abrir).toBeFocused();
+    await abrir.click();
+    await page.locator('.pu-velo').click({ position: { x: 190, y: 30 } });
+    await expect(hoja).toHaveCount(0);
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
   });
 
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
