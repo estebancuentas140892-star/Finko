@@ -39,10 +39,13 @@ const _campo = () => document.getElementById('buscar-campo');
 
 // ── PINTAR ───────────────────────────────────────────────────────
 
-/** Lleva a una parte: un enlace, o la hoja de la copia. */
+/** Las partes que abren una hoja, con su acción. */
+const _HOJAS = { copia: 'copia-abrir', tema: 'perfil-abrir' };
+
+/** Lleva a una parte: un enlace, o su hoja. */
 function _ir(p, clase, dentro) {
-  return p.id === 'copia'
-    ? `<button type="button" class="${clase}" data-parte="copia" data-action="buscar-ir-copia" aria-haspopup="dialog">${dentro}</button>`
+  return _HOJAS[p.id]
+    ? `<button type="button" class="${clase}" data-parte="${p.id}" data-action="buscar-ir-hoja" aria-haspopup="dialog">${dentro}</button>`
     : `<a class="${clase}" data-parte="${p.id}" href="#${p.id}">${dentro}</a>`;
 }
 
@@ -221,7 +224,7 @@ export function initBuscar() {
     _pintar();
     campo.focus({ preventScroll: true });
   });
-  registrarAccion('buscar-ir-copia', (el, e) => _hacer({ action: 'copia-abrir' }, e));
+  registrarAccion('buscar-ir-hoja', (el, e) => _hacer({ action: _HOJAS[el.dataset.parte] }, e));
   registrarAccion('buscar-pago', (el, e) => _hacer({ action: 'compromiso-detalle', id: el.dataset.id }, e));
   const modal = _modal();
   modal?.addEventListener('input', (e) => {

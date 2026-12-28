@@ -9,7 +9,9 @@
  * `texto` ya en minúsculas y sin tildes (`movimientos/filtros.js`).
  */
 
-import { PARTES } from './partes.js';
+import { PARTES, SOLO_AL_BUSCAR } from './partes.js';
+
+const _TODAS = [...PARTES, ...SOLO_AL_BUSCAR];
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -100,7 +102,7 @@ export function partesDe(texto, { ofrece = () => true, cuentas = [] } = {}) {
   if (q.length < 2) return [];
   const porNombre = [];
   const porPalabra = [];
-  for (const p of PARTES) {
+  for (const p of _TODAS) {
     if (!ofrece(p.id)) continue;
     const palabras = p.id === 'tesoreria' ? [...p.palabras, ...cuentas] : p.palabras;
     if (llano(p.nombre).startsWith(q) || _dice(q, p.nombre)) porNombre.push(p);
@@ -143,7 +145,7 @@ function _distancia(a, b) {
  */
 export function partesCercanas(texto, { ofrece = () => true } = {}) {
   const q = llano(texto).slice(0, 30);
-  const parecidas = PARTES
+  const parecidas = _TODAS
     .filter(p => ofrece(p.id))
     .map(p => ({ p, d: Math.min(...[p.nombre, ...p.palabras].map(w => _distancia(q, llano(w)))) }))
     .filter(({ d }) => d <= Math.max(1, Math.floor(q.length / 3)))
