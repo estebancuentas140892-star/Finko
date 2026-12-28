@@ -116,7 +116,7 @@ describe('htmlPasoLugares()', () => {
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {
     const b = { lugares: [lugar('daviplata', 0)], abierto: 'daviplata' };
     expect(textoSuma(b)).toBe('');
-    expect(div(htmlPasoLugares(b)).querySelector('#lugar-cero').hidden).toBe(false);
+    expect(div(htmlPasoLugares(b)).querySelector('#lugar-nota').hidden).toBe(false);
   });
 
   it('dice qué falta y qué pasó si no se guardó', () => {
