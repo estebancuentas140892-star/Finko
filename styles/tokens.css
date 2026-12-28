@@ -498,6 +498,20 @@
   --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
   --fk-aviso-sello-borde: inset 0 0 0 1.25px #07502e, inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 0 3px 7px -1px rgba(4, 74, 42, 0.6);
+  /* El dinero que pasa y el cajero (ADR 368). */
+  --fk-escena: var(--fk-aviso-pieza);
+  --fk-billete-a: #dcf8e2;
+  --fk-billete-b: #93d9a8;
+  --fk-billete-c: #57b27d;
+  --fk-billete-tinta: #0c5a37;
+  --fk-billete-centro: #f2fdf4;
+  --fk-billete-sombra: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  --fk-cajero: linear-gradient(180deg, #e9f0ed, #b9c8c1 60%, #92a59c);
+  --fk-cajero-borde: inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 6px 12px -3px rgba(0, 0, 0, 0.4);
+  --fk-cajero-pantalla: linear-gradient(160deg, #14463a, #072a21);
+  --fk-cajero-ranura: linear-gradient(180deg, #0a1512, #26332e);
+  --fk-cajero-hueco: inset 0 2px 4px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.7);
+  --fk-cajero-luz: #2fd07f;
   --fk-aviso-curva: 26px;           /* la punta de afuera */
   /* Un valor con luz y su etiqueta; y la línea del fondo (ADR 360). */
   --fk-luz: linear-gradient(100deg, #ffffff, #8ff0c4 60%, #d9ffec);

@@ -14,10 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(metas): MT.8, la meta de un viaje con el avión que avanza · 2026-12-27
 
-SW v1159. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
+SW v1160. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
 
 - `metas/viaje.js` y `styles/viaje.css`, nuevos. `view.js` recuerda dónde iba cada avión: la lista se pinta varias veces por aporte y la segunda sigue el vuelo.
 - `data-papel-tira-extra` en `ui/preguntas.js` lleva la ruta a la tira.
+
+### feat(cuentas): MC.21, ver pasar el dinero al transferir y al retirar · 2026-12-27
+
+SW v1159. [ADR 368](DECISIONS/368-ver-pasar-el-dinero.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
+
+- `mostrarToast()` recibe `escena`; la arma `loQuePaso()` (`ui/dinero-pasa.js`) y se quita sola si el aviso no cabe.
+- Transferir o retirar desde Mis cuentas ahora muestra el aviso, con "Deshacer", que también quita el Efectivo que creó el retiro.
 
 ### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
 

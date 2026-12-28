@@ -19,12 +19,13 @@ function _irA(accion, datos) {
  * @param {import('./mano-guardar.js').Guardado} r `parte`: dónde quedó. `ver`:
  *   lo que abre su detalle; sin él, "Ver" va a la parte. `titulo`: lo que se
  *   dice si no es "Quedó en ...". `despues`: lo que se ofrece al terminar.
- *   `otro`: apuntar otro, en lugar de "Ver" ("Apunte rápido").
+ *   `otro`: apuntar otro, en lugar de "Ver" ("Apunte rápido"). `cifras` y
+ *   `escena`: las de `mostrarToast()`.
  */
-export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro }) {
+export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, cifras, escena }) {
   if (donde === 'gast') verCuadroDelDia();
   mostrarToast({
-    titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle,
+    titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle, cifras, escena,
     accion: { texto: 'Deshacer', alTocar: deshacer },
     enlace: otro ? { texto: 'Anotar otro', alTocar: otro } : { texto: 'Ver', alTocar: () => (ver ? _irA(ver.accion, { id: ver.id }) : _irA('ir-a-seccion', { target: donde })) },
   });
