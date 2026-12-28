@@ -17,6 +17,8 @@
 
 **La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
 
+**Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío para acomodar a Tino (regla de Astrid, 2026-12-28): él se adapta al espacio que queda. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
+
 **Lo que lleva o en lo que se apoya termina en algo real:** la ventana o el borde del celular (regla de Astrid, 2026-12-28). La cabrilla se une a la derecha de la pantalla, como si el celular fuera el carro.
 
 ## 2. Los que ya sirven, sin dibujar nada
@@ -67,7 +69,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 
 | Ventana | Qué hace Tino | Estado |
 |---|---|---|
-| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante y señala hacia abajo | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
+| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
 | Me llegó, Presté, Retiré y Transferí | Por definir, uno a la vez. Mientras tanto, `anota` | después de Gasté |
 
 ## 4. Cómo dibujarlos

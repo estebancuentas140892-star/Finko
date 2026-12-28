@@ -304,16 +304,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .larga .dato{min-height:27px}.larga .sello{width:88px!important;height:88px!important}.larga .pie{padding-top:4px!important}.larga .que{font-size:1.125rem}
 @media(max-height:660px){.larga .sello{width:72px!important;height:72px!important}.larga .pie .barras{height:28px}.larga .que{font-size:1rem}.larga .enc{padding-bottom:3px}.larga .que{padding-top:3px}.larga .dato{min-height:24px}}
 @media(max-height:600px){.larga .dato{min-height:21px;line-height:1.2}.sello{width:76px!important;height:76px!important}}
+@media(min-height:700px){.cuadros.como{grid-template-rows:clamp(104px,20.6dvh,176px) clamp(58px,11.6dvh,98px)}}
+#tit-c:empty,#tit-v:empty,.inicio #preguntas,.inicio #panel{display:none!important}
 /* la barra con el nombre, la pregunta y Tino apoyado en los cuadros */
-#abre .leer,#voz .leer,#llenar.inicio .leer{inset:0!important;padding:0!important;justify-content:space-between!important;overflow:visible!important}
+#abre .leer,#voz .leer,#llenar.inicio .leer{inset:0!important;padding:0!important;justify-content:flex-start!important;overflow:visible!important}
 #abre .cab,#voz .cab,#llenar.inicio .cab{border-radius:0!important;box-shadow:none!important;z-index:2;pointer-events:none}.cab .volver{pointer-events:auto}
 #abre .volver,#voz .volver,#llenar.inicio .volver{z-index:3;top:calc(6px + env(safe-area-inset-top,0px))!important}
 .placa{align-self:stretch;flex:none;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 66px 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--z));border-radius:0 0 26px 26px;box-shadow:inset 0 -2px 0 #e9bd48,0 6px 14px rgb(0 0 0/.3)}
 .placa p{margin:0!important;display:flex;gap:9px;align-items:center;font-size:1.1875rem!important;font-weight:600!important;color:#fff!important;white-space:nowrap}
-.leer .tit{order:0!important;margin:0!important;padding:clamp(8px,1.8dvh,16px) 14px 6px!important;flex:none}
+.leer .tit{order:0!important;margin:0 0 auto!important;padding:clamp(8px,1.8dvh,16px) 14px 6px!important;flex:none}
 #abre .leer .tino,#voz .leer .tino,#llenar.inicio .leer .tino{max-height:none!important;max-width:96%!important;flex:0 1 min(48dvh,400px)!important;min-height:0;order:2}
-#abre .leer .tino{translate:0 9.5%}#abre .cuerpo{padding-top:clamp(26px,5dvh,40px)!important}
-#llenar.inicio .leer .hueco{width:auto;translate:0 12%}#llenar.inicio .cuerpo:has(.como){padding-top:clamp(30px,5.6dvh,46px)!important}
+#abre .leer .tino{translate:0 9.5%}#abre .cuerpo{padding-top:clamp(9px,1.7dvh,14px)!important}
+#llenar.inicio .leer .hueco{width:auto;translate:0 12%}#llenar.inicio .cuerpo:has(.como){padding-top:clamp(9px,1.7dvh,14px)!important}
 #abre .cuerpo,#voz .cuerpo,#llenar.inicio .cuerpo{box-shadow:inset 0 2px 0 #e9bd48;position:relative}
 .dias [data-k="000"]{visibility:hidden}#extra:not(.cuadros) button:only-child{border-radius:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -488,7 +490,7 @@ const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?tono(k):
 let OP='1';
 const T4=t=>{const i=t.indexOf('</p>');return i<0?['',t]:[t.slice(0,i+4),t.slice(i+4)]};
 const escena=(t,p,m)=>{const[n,q]=T4(t);return`<div class="placa" style="--a:${m?T[m].a:'#1f5447'};--z:${m?T[m].z:'#0f3029'}">${n}</div><div class="tit">${q}</div>${p=='hueco'?HUECO:`<img class="tino p-${p}" src="${IMG[p]}" alt="">`}`};
-const HUECO=`<svg class="tino hueco" viewBox="0 0 1000 1000" role="img" aria-label="Aquí va el dibujo de Tino"><g fill="rgb(255 255 255/.1)" stroke="#f7dc94" stroke-width="9" stroke-dasharray="26 17" stroke-linejoin="round" stroke-linecap="round"><path d="M250 880C225 760 245 640 330 560 285 500 270 420 300 340 230 330 190 270 205 205 225 140 310 130 350 185 375 200 385 215 390 235 430 205 470 195 515 200 510 130 545 80 590 90 640 105 645 180 620 235 680 270 700 320 715 375 780 400 850 430 885 465 905 500 870 535 820 532 740 535 660 540 600 545 640 600 665 660 668 730L668 880Z"/><path d="M655 690 735 745 800 700"/><path d="M770 540 940 560 915 800 745 780Z" fill="rgb(255 255 255/.22)"/><path d="M335 640C300 720 330 790 400 830L430 965C440 1000 480 1000 485 965L480 800C440 760 420 720 425 670" fill="rgb(255 255 255/.22)"/></g></svg>`;
+const HUECO=`<svg class="tino hueco" viewBox="0 0 1000 1000" role="img" aria-label="Aquí va el dibujo de Tino"><g fill="rgb(255 255 255/.1)" stroke="#f7dc94" stroke-width="9" stroke-dasharray="26 17" stroke-linejoin="round" stroke-linecap="round"><path d="M250 880C225 760 245 640 330 560 285 500 270 420 300 340 230 330 190 270 205 205 225 140 310 130 350 185 375 200 385 215 390 235 430 205 470 195 515 200 510 130 545 80 590 90 640 105 645 180 620 235 680 270 700 320 715 375 780 400 850 430 885 465 905 500 870 535 820 532 740 535 660 540 600 545 640 600 665 660 668 730L668 880Z"/><path d="M655 690 735 745 800 700"/><path d="M770 540 940 560 915 800 745 780Z" fill="rgb(255 255 255/.22)"/><path d="M335 640C300 730 350 800 445 830L472 958C480 990 520 990 526 958L528 800C470 770 425 730 425 670" fill="rgb(255 255 255/.22)"/></g></svg>`;
 const enHoja=t=>OP=='1'?`<div class="tit hoj">${t}</div>`:'';
 const ico=k=>`<span class="ico" style="${tono(k)}">${ic(T[k].i)}</span>`;
 function abre_(){para();for(const i of['capa','ver','llenar','voz'])$(i).hidden=true;$('abre').hidden=false;E.vista='llenar';E.directo='';E.oido=false;
