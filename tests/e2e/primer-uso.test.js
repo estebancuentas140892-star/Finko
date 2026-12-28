@@ -313,11 +313,11 @@ test.describe('primer uso (ADR 271)', () => {
       await expect(page.locator('#lugares-suma')).toHaveText('$693.000.000');
       const m = await page.evaluate(() => {
         const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
-        const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
+        const [total, titulo, fila, otro, ver, flecha] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]', '.pu__volver'].map(r);
         const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        return { primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+        return { mismoRenglon: flecha.right <= titulo.left && Math.abs((flecha.top + flecha.bottom) - (titulo.top + titulo.bottom)) <= 4 && cabe('#lugares-titulo'), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
-      expect(m, `${width} x ${height}`).toEqual({ primero: true, abajo: true, enOrden: true, caben: true });
+      expect(m, `${width} x ${height}`).toEqual({ mismoRenglon: true, primero: true, abajo: true, enOrden: true, caben: true });
     }
   });
 

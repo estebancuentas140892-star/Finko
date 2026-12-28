@@ -17,6 +17,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 SW v1170. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
 
 - `_htmlTotal()` va antes de los lugares; "Otro lugar" pasa al pie, encima de "Ver mi dinero".
+- La flecha y "¿Dónde más tienes?" comparten renglón (`.pu-cabeza`).
 
 ### fix(tesoreria): BUG-063, Distribuir paga cada fijo desde su cuenta · 2026-12-28
 

@@ -143,7 +143,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--abierto .pu-globo,
   .pu--lista .pu__tino,
   .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
-  .pu--lista .pu-llegada { padding-bottom: 40px; }
+  .pu--lista .pu-llegada { flex: none; padding-bottom: 40px; }
 }
 
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
@@ -179,6 +179,11 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-duda > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
 .pu--lista > .pu-cuadro { gap: 8px; }
+/* La flecha y la pregunta, en el mismo renglón: el hueco de la derecha mide lo
+   que la flecha, para que la pregunta quede al centro (ADR 383 D4). */
+.pu-cabeza { display: grid; grid-template-columns: 46px 1fr 46px; gap: 4px; align-items: center; width: calc(100% + 16px); margin-bottom: 4px; }
+.pu--lugares .pu-cabeza > .pu__volver { margin: 0; }
+.pu--nombre .pu-cabeza > .pu__titulo { margin: 0; color: inherit; font-size: min(1.75rem, 6.7vw); text-align: center; }
 /* El total es el primer renglón del cuadro, y "Otro lugar" va fijo con el botón,
    para que siempre se lea completo (ADR 383). */
 .pu-total:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 0; padding: 8px 18px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-esmeralda); box-shadow: var(--fk-pz-sombra); color: var(--fk-metal-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-semibold); }
