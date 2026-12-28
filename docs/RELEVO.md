@@ -62,6 +62,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
+### La meta de viaje con el avión (cuenta de Linay)
+- Rama `claude/project-thread-gr367l`, ADR 369. 2026-12-27, 10:25 p. m. Solo la tarjeta del viaje y su aporte.
+- **Siguiente paso:** crear `modules/dominio/metas/viaje.js` y usarlo en `htmlSiguienteMeta()`.
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
