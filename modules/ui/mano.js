@@ -486,7 +486,7 @@ function _soloElNombre() {
 function _arribaDelApunte() {
   if (_p.oyendo) return '';
   if (_p.dicho) return apunte.htmlDicho(_p.dicho);
-  return _escribe() ? '' : apunte.htmlEjemplos(_claseDelApunte(_m), _p.lugar);
+  return _escribe() ? '' : apunte.htmlEjemplo(_claseDelApunte(_m), _p.lugar);
 }
 
 const _recuerda = recordarRenglones();
@@ -545,7 +545,8 @@ function _cuerpoDelApunte(d) {
   if (borrador) partes.push(vista.htmlBorrador(borrador, datos.resumen(borrador).replace(/^[^:]+: /, ''), { seguir: 'apunte-seguir', quitar: 'apunte-descartar' }));
   if (!_escribe()) partes.push(apunte.htmlAMano());
   const yaSabeQueEs = _yaSabeQueEs();
-  if (_p.lugar !== 'gast' && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
+  const enGastos = _p.lugar === 'gast';
+  if (!enGastos && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
   const retiro = _esRetiro(_m);
@@ -560,7 +561,7 @@ function _cuerpoDelApunte(d) {
     pie: `<div id="apunte-queda">${_quedaDelApunte(d)}</div>`,
   })}</section>`);
   if ((_m.tipo !== 'transferir' || _esRetiro(_m)) && error('cuenta')) partes.push(vista.htmlError('dato', error('cuenta')));
-  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), yaSabeQueEs ? '' : apunte.htmlOtraCosa());
+  partes.push(`<div id="mano-si">${_siDelApunte(d)}</div>`, _loQueMasAnotas(d), enGastos && !yaSabeQueEs ? apunte.htmlOtraCosa() : '');
   return partes.join('');
 }
 

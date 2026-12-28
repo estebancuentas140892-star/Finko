@@ -25,22 +25,30 @@
   .formas .formas__otra { gap: 9px; min-height: 52px; padding: 6px; border-radius: var(--fk-punta) var(--fk-punta) var(--fk-punta) var(--fk-redonda); background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); font-size: min(1.0625rem, 4.6vw); }
   .formas .formas__otra:last-child { border-radius: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-punta); }
   .formas__otra .icon { --fk-icon-size: 23px; }
+  /* Bajo la factura van más bajas, para que ella quepa entera (ADR 375). Hablar y el documento, iguales. */
+  .mano .formas__hablar,
+  .mano .formas__documento { min-height: 88px; }
+  .mano .formas .formas__hablar { gap: 5px; padding: 4px 6px; }
+  .mano .formas__hablar .icon { --fk-icon-size: 38px; }
+  .mano .formas__documento { gap: 3px 4px; padding: 4px 6px 6px; }
+  .mano .formas__documento > p { padding: 0; }
+  .mano .formas .formas__de { gap: 2px; min-height: 52px; padding: 3px 2px; }
+  .mano .formas .formas__otra { min-height: 46px; }
   html[data-detalle="sencillo"] .formas :is(button, div) { box-shadow: none; }
 
   /* ── ARRIBA: QUÉ SE PUEDE DECIR ───────────────────────────── */
   .mano[data-pantalla="apunte"] .anotar__cab { padding-bottom: 6px; }
   .mano[data-pantalla="apunte"] .anotar__titulo { flex: 1 1 auto; font-size: min(1.6875rem, 7.4vw); }
   .mano[data-pantalla="apunte"] .anotar__cab > .boton-cab { background: none; }
-  .mano[data-pantalla="apunte"] .mano-arriba { padding: 0 14px 16px; }
+  .mano[data-pantalla="apunte"] .mano-arriba { padding: 0 14px 10px; }
   .mano[data-pantalla="apunte"] .mano-arriba:empty { padding-bottom: 8px; }
-  .apu-decir { box-sizing: border-box; width: 100%; padding: 11px 16px 13px; border-radius: 22px 22px 22px 6px; background: var(--fk-ini-capa); color: inherit; text-align: left; }
-  .apu-decir > p { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .apu-decir { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: 100%; margin: 0; padding: 9px 12px; border-radius: 22px 22px 22px 6px; background: var(--fk-ini-capa); color: inherit; }
+  .apu-decir__t { display: flex; flex: none; align-items: center; gap: 7px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .apu-decir__que { min-width: 0; font-size: min(1.125rem, 4.75vw); line-height: 1.4; font-weight: var(--fk-font-semibold); text-align: center; text-wrap: balance; }
   .apu-decir .icon { --fk-icon-size: 19px; flex: none; }
-  .apu-decir li { font-size: 1.0625rem; line-height: 1.4; }
-  .apu-decir li:first-child { font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
 
   /* Lo que Finko oyó, que se toca para corregirlo. Con el teclado puesto deja su lugar. */
-  .apu-dicho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; min-height: 44px; border: 0; font: inherit; cursor: pointer; }
+  .apu-dicho { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; justify-content: stretch; gap: 3px 10px; min-height: 44px; padding: 11px 16px 13px; border: 0; font: inherit; text-align: left; cursor: pointer; }
   .apu-dicho > span { min-width: 0; }
   .apu-dicho :is(.apu-dicho__t, .apu-dicho__corregir) { display: flex; align-items: center; gap: 7px; color: var(--fk-portada-rotulo); font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
   .apu-dicho__corregir { grid-area: 1 / 2; }
@@ -67,20 +75,24 @@
   .que-es > [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--fk-barra-aqui), var(--fk-metal-cuadro-borde); }
 
   /* ── EN MEDIO: QUÉ SE ANOTA Y SU FACTURA (factura-viva.css) ──── */
-  .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
+  .apu-mano { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 -2px; color: var(--fk-text-primary); font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
   .apu-mano .icon { --fk-icon-size: 20px; }
   .mano[data-escribe] .apu-mano,
   .mano[data-escribe] .anotar__resto > [data-parte="gast"]:has(.ano-lista) { display: none; }
-  .apu-opciones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; width: 100%; }
-  .apu-opcion { display: flex; grid-column: span 2; align-items: center; justify-content: center; min-height: 44px; padding: 4px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
-  .apu-opcion:nth-child(n + 4) { grid-column: span 3; }
+  .apu-opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .apu-opcion { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
   .apu-opcion:nth-child(1) { border-top-left-radius: 23px; }
   .apu-opcion:nth-child(3) { border-top-right-radius: 23px; }
   .apu-opcion:nth-child(4) { border-bottom-left-radius: 23px; }
-  .apu-opcion:nth-child(5) { border-bottom-right-radius: 23px; }
+  .apu-opcion:nth-child(6) { border-bottom-right-radius: 23px; }
   .apu-opcion > b { font-weight: var(--fk-font-semibold); }
   .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
   .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
+
+  /* Mientras se ven las formas, la factura va más junta: todo cabe sin deslizar (ADR 375). */
+  .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__pie { padding-top: 8px; }
+  .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__resto { gap: 6px; padding-block: 9px 0; }
+  .mano[data-pantalla="apunte"]:not([data-escribe]) .fac__hoja { padding-block: 11px 12px; }
 
   /* ── LOS DATOS ────────────────────────────────────────────── */
   .mano[data-pantalla="apunte"] .anotar__resto { gap: 8px; }
@@ -129,8 +141,6 @@
   .apu-teclas .kp__k:last-child { border-bottom-right-radius: 22px; }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
   #modal-mano[data-open][data-pantalla="apunte"] ~ .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
-  @media (max-height: 860px) { .apu-decir li:nth-child(3) { display: none; } }
-  @media (max-height: 640px) { .apu-decir li:nth-child(2) { display: none; } }
   /* En una pantalla baja todo se junta, para que nada quede detrás de las formas. */
   @media (max-height: 760px) {
     .formas__hablar,
@@ -138,6 +148,13 @@
     .formas .formas__de { min-height: 58px; }
     .formas__hablar .icon { --fk-icon-size: 34px; }
     .formas .formas__otra { min-height: 48px; }
+    .mano .formas__hablar,
+    .mano .formas__documento { min-height: 80px; }
+    .mano .formas .formas__de { min-height: 46px; }
+    .mano .formas .formas__otra { min-height: 44px; }
+    .mano:not([data-escribe]) .apu-mano { display: none; }
+    .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__resto { gap: 4px; padding-top: 7px; }
+    .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__pie { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     .apu-teclas .kp__k { min-height: 44px; }
     .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
   }

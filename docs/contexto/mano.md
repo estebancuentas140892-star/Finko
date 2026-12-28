@@ -1,6 +1,6 @@
 # Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-28.
 
 > El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
@@ -58,3 +58,4 @@
 - 2026-12-24 MANO.5: salen pagar, abonar, aportar y "Me pagaron"; las palabras largas ya no se parten en 320 y 360 px.
 - 2026-12-27 MANO.6: formas abajo, cinco tipos, la categoría junto al nombre y el mismo + en Día a día.
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.
+- 2026-12-28 MANO.8: cabe sin deslizar; una medida nueva se mira también en 360 x 740 ([ADR 375](../DECISIONS/375-registrar-cabe-sin-deslizar.md)).

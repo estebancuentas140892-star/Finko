@@ -120,23 +120,20 @@ export function datosDeLaFactura(m, d) {
 
 // ── LO QUE SE VE ─────────────────────────────────────────────────
 
-/** Cómo decirlo, según lo que se va a anotar. En Inicio, el gasto también deja ver que cabe un ingreso. */
-const _EJEMPLOS = {
-  gasto: ['"Almuerzo, 18 mil con Nequi"', '"Me llegaron 250 mil"'],
-  ingreso: ['"Me llegaron 250 mil"', '"Me pagaron 900 mil en Bancolombia"'],
-  transferir: ['"Pasé 100 mil de Nequi a Bancolombia"', '"Saqué 200 mil del cajero"'],
-  retiro: ['"Saqué 200 mil del cajero"', '"Retiré 50 mil de Nequi"'],
-  presto: ['"Le presté 50 mil a Andrés"', '"Ana me prestó 80 mil"'],
-  deudas: ['"Ana me prestó 80 mil"', '"Le presté 50 mil a Andrés"'],
-};
-export const ejemplosDe = (tipo, lugar) => SECCIONES[lugar]?.ejemplos ?? _EJEMPLOS[tipo] ?? _EJEMPLOS.gasto;
+/**
+ * Cómo decirlo, con un solo ejemplo para que todo quepa (ADR 375). Los de
+ * "Hablar" sirven, menos estos dos: el gasto dice con qué se pagó, y que le presten es al revés.
+ */
+const _EJEMPLO = { gasto: 'Almuerzo, 18 mil con Nequi', deudas: 'Ana me prestó 80 mil' };
+export const ejemploDe = (tipo, lugar) => SECCIONES[lugar]?.ejemplos[0].replace(/^"|"$/g, '')
+  ?? _EJEMPLO[tipo] ?? OPCIONES.find(o => _esEsta(o, tipo === 'retiro' ? 'transferir' : tipo, tipo === 'retiro')).ejemplo;
 
 /** El título del +, según dónde se tocó. */
 export const tituloDe = lugar => SECCIONES[lugar]?.titulo ?? '¿Qué anotamos?';
 
-/** "Puedes decir", en la portada. */
-export const htmlEjemplos = (tipo, lugar) => `
-  <div class="apu-decir"><p>${icon('micro')}Puedes decir</p><ul role="list">${ejemplosDe(tipo, lugar).map(x => `<li>${x.replace(/^"|"$/g, '').replace(/^.*$/, '“$&”')}</li>`).join('')}</ul></div>`;
+/** Qué se puede decir, en la portada. */
+export const htmlEjemplo = (tipo, lugar) => `
+  <p class="apu-decir"><span class="apu-decir__t">${icon('micro')}Di</span> <span class="apu-decir__que">“${ejemploDe(tipo, lugar)}”</span></p>`;
 
 /** Lo que Finko oyó: se toca para corregirlo, y lo lee otra vez (ADR 338 D8). */
 export const htmlDicho = dicho => `
@@ -151,10 +148,11 @@ export const enlaceALasFormas = () => enlace({ texto: 'Hablar o leer un document
 
 const _icono = tipo => icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono);
 
-/** Los cinco, sobre los campos. @param {boolean} [retiro] */
+/** Los cinco y "Otra cosa", sobre los campos. @param {boolean} [retiro] */
 export const htmlOpciones = (tipo, retiro = false) => `
   <div class="apu-opciones" role="group" aria-label="Qué vas a apuntar">${OPCIONES.map(o => `
     <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
+    <button type="button" class="apu-opcion" data-action="mano-cambiar"><b>Otra cosa</b></button>
   </div>`;
 
 /**
@@ -207,5 +205,6 @@ export const htmlLoOido = oido => (oido ? `<p class="ano-oido">${htmlOido(oido)}
   : `<ul class="apu-ejemplos" role="list">${OPCIONES.map(o => `<li><span class="apu-ejemplos__icono" data-es="${o.es}" aria-hidden="true">${icon(o.icono)}</span><span class="apu-ejemplos__t"><b>“${o.ejemplo}”</b> <small>${o.nombre}</small></span></li>`).join('')}</ul>`);
 export const htmlPieOyendo = oye => boton(oye ? { texto: 'Terminar', accion: 'apunte-listo', icono: 'check' } : { texto: 'Empezar a hablar', accion: 'apunte-empezar', icono: 'micro' });
 
+/** En Día a día, donde no están los seis. */
 export const htmlOtraCosa = () => enlace({ texto: 'Anotar otra cosa', accion: 'mano-cambiar' });
 export const htmlTeclas = () => `<div class="kp-zona apu-teclas">${htmlTecladoFinko({ sistema: false })}</div>`;

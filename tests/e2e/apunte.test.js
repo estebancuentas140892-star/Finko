@@ -57,7 +57,7 @@ const decir = async (page, texto) => {
 
 test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre', async ({ page }) => {
   await abrir(page);
-  await expect(page.locator('.apu-opcion')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro']);
+  await expect(page.locator('.apu-opcion')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro', 'Otra cosa']);
   await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Gasto');
   await expect(page.locator('#mano-monto')).toBeFocused();
   await expect(page.locator('#mano-monto')).toHaveAttribute('inputmode', 'none');
@@ -425,7 +425,7 @@ test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
   await expect(page.locator('#mano-nombre')).toHaveValue('Taxi');
 });
 
-test('"Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', async ({ page }) => {
+test('"Otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', async ({ page }) => {
   await abrir(page);
   await teclas(page, '4', '0', '000');
   await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
@@ -440,6 +440,23 @@ test('"Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuel
   await expect(page.locator('#mano-titulo')).toHaveText('Meta');
   await expect(page.locator('#mano-monto')).toHaveValue('40.000');
 });
+
+// ADR 375: la factura entera sobre las formas, sin deslizar.
+for (const [ancho, alto] of [[360, 740], [393, 787], [430, 932]]) {
+  test(`a ${ancho} por ${alto} cabe todo sin deslizar, y hablar pesa como el documento`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await abrir(page, { cuentas: [cta('a', 'Bancolombia', 'Bancolombia', 1000000), cta('b', 'Nequi', 'Nequi', 200000)] }, false);
+    for (const cual of ['[data-tipo="gasto"]', '[data-tipo="ingreso"]', '[data-tipo="presto"]', '[data-tipo="transferir"]:not([data-retiro])', '[data-retiro]']) {
+      await page.click(`.apu-opcion${cual}`);
+      const [sobra, ...altos] = await page.evaluate(() => {
+        const cuerpo = document.getElementById('mano-form');
+        return [cuerpo.scrollHeight - cuerpo.clientHeight, ...['.formas__hablar', '.formas__documento'].map(x => Math.round(document.querySelector(`#mano-pie ${x}`).getBoundingClientRect().height))];
+      });
+      expect(sobra, cual).toBeLessThanOrEqual(1);
+      expect(altos[0], cual).toBe(altos[1]);
+    }
+  });
+}
 
 for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
   test(`a ${ancho}px caben las cinco, con el teclado puesto`, async ({ page }) => {

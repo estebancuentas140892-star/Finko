@@ -4,7 +4,7 @@
 > Se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. **Lo que no queda acá, la otra no lo sabe.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-28.
 
 ---
 
@@ -47,7 +47,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: las siete (la última, ADR 374). **Siguiente paso:** muestra de lo que obliga a deslizar, una pantalla a la vez.
+- En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
+- **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
