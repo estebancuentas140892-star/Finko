@@ -14,12 +14,36 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
 
-Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1167, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1169, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
 
-- Abrir bloquea cerca de 40 % menos en la simulación. Casi todos los toques responden antes; ir a Análisis, igual.
+- Abrir bloquea una tercera parte menos en la simulación. Los toques responden igual o un poco antes.
 - Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
 - Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
 - `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
+
+### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
+
+SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.
+
+- `infra/nombre-persona.js`: un número o un correo no pasan por nombre, y "maria" queda "Maria".
+- `desdeMiles()` entiende "50 mil" y "2 millones 300 mil" en todo campo de dinero.
+- `dudaEnLugar()`: con menos de $1.000 o desde $1.000 millones pregunta y sigue con lo que se iba a hacer.
+- Error de antes, corregido: el teclado de Finko no dejaba escribir 0 donde se pedía.
+
+### chore(E.2): el salario y el auxilio de 2027, con su decreto · 2026-12-28
+
+SW v1167. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
+
+- Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026, cotejados con el texto firmado.
+- `valores-del-anio.test.js` prueba el paso de diciembre a enero en los tres niveles; cuando entre el IPC de 2026, comprueba el tope del arriendo sin tocarla.
+
+### docs(diseno): ORD.4, el lienzo igual a la app · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Pasos en [`lienzo-al-dia.md`](relevo/lienzo-al-dia.md).
+
+- "Finko · Rediseño" empezó de nuevo: quedó solo Primera impresión, con 54 pantallas de la app real (errores, casos extremos y tamaños), "Tócalo" y diez sugerencias con hoy y el cambio.
+- `pnpm run lienzo <carpeta> <ventana>` arma la página. El recorrido de cada ventana vive en `scripts/lienzo/`.
+- `pnpm capturas` las saca de a tres a la vez.
 
 ### fix(pagos): el pago que no se guardó · 2026-12-28
 
@@ -28,6 +52,14 @@ SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resol
 - Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
 - `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
 - Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
+
+### fix(primer-uso): TIN.20, la primera vez sin tropiezos · 2026-12-28
+
+SW v1166. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
+
+- Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
+- `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
+- `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
 
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 

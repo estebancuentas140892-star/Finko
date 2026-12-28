@@ -1,6 +1,6 @@
 # Tablero de trabajo pendiente
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-28.
 
 **Para qué sirve este archivo**
 
@@ -58,7 +58,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | ANA.2 | Análisis en el escritorio con la estructura del teléfono | Análisis | no iniciar | ANA.1 completa y un tablero de escritorio |
 | NUBE.4 | Bancos: extracto, conciliación y Finko Conectado (absorbe HF.4 y HF.5a) | Transversal | no iniciar | su propio ADR (finanzas abiertas) |
 | A.5 | Dominio custom en Vercel | Mantenimiento | baja | que el usuario tenga el dominio registrado |
-| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 y el IPC de 2026 | Mantenimiento | alta (enero 2027) | publicación oficial de los decretos 2027 y del boletín del IPC |
+| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 y el IPC de 2026 | Mantenimiento | alta (enero 2027) | la resolución de la UVT 2027 y el boletín del IPC |
 | E.3 | Verificar GMF y otras tasas si hay reforma tributaria | Mantenimiento | baja | que ocurra una reforma |
 ---
 
@@ -149,11 +149,11 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 
 #### E.2-2027 - Actualizar SMMLV + UVT a valores 2027
 - Prioridad  : alta (cuando llegue la fecha)
-- Estado     : pendiente, programada para enero 2027
-- Objetivo   : confirmar la entrada 2027 de `LEGAL_POR_ANIO` (cargada con el acuerdo del 15-12-2026) contra el decreto de Mintrabajo y la resolución de la DIAN, con su número. Agregar el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
+- Estado     : en curso (2026-12-28). Salario y auxilio, confirmados con los decretos 1985 y 1986 del 23-12-2026
+- Objetivo   : lo que falta en `constants.js`: (1) la UVT de `LEGAL_POR_ANIO[2027]`, hoy la del proyecto de la DIAN, con la resolución definitiva y su número; (2) el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
 - Secciones  : Transversal (constantes legales), Inicio (Por resolver)
 - Archivos   : `modules/core/constants.js`
-- Depende de : publicación oficial de los decretos/resoluciones 2027 y del IPC de diciembre de 2026
+- Depende de : la resolución de la UVT 2027 (DIAN) y el IPC de diciembre de 2026 (DANE)
 - Modelo     : Ligero
 
 #### E.3 - Verificar GMF y otras tasas si hay reforma tributaria

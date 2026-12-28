@@ -1,6 +1,6 @@
 # "Cambios": el espacio del usuario en cada página del lienzo
 
-> Revisado: 2026-12-28. **Estado: puesto en las 9 páginas del lienzo.**
+> Revisado: 2026-12-28. **Estado: puesto en las páginas del lienzo.**
 > Lo puso la cuenta de Linay. Todas lo leen y lo atienden.
 
 ## Para qué sirve
@@ -18,7 +18,7 @@ Debajo del título "Cambios", a la izquierda de la primera fila, van dos notas, 
 | **Escribe aquí** (rosada) | el usuario | Lo que quiere cambiar, como le salga |
 | **Cómo van** (azul) | Claude | Cada cambio con su estado: `Pendiente`, `En el diseño` o `Ya en la app` |
 
-- Está en cada página que ya existe: 1 a 7, 12 y Sistema Finko. La de Sistema es para lo que cambia en toda la app.
+- Está en "1 Primera impresión" y en "Contexto". La de "Contexto" es para lo que cambia en toda la app.
 - Una página nueva nace con el suyo, en el mismo sitio.
 - En `project/canvas.json` son las notas `cambios-<página>-t`, `cambios-<página>` y `cambios-<página>-van`.
 

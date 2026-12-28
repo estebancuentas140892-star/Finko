@@ -40,7 +40,7 @@
 | 5. Programar | Una parte pequeña a la vez, cada una completa | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
 | 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 7. Mostrar | Decirle al usuario qué cambió, cómo verlo paso a paso y qué no se alcanzó | dio el visto bueno | [CLAUDE.md](../CLAUDE.md), sección 2 |
-| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien | [OPERACION](OPERACION.md) |
+| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **Si cambió lo que se ve, la misma cuenta lo actualiza en "Finko · Rediseño"** | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) y [el lienzo al día](relevo/lienzo-al-dia.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 6. Ningún otro se salta.
@@ -93,7 +93,8 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
-5. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
+5. **Un diseño se decide viéndolo** (regla del usuario, 2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
+6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
 
 ---
 

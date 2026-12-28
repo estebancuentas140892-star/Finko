@@ -171,6 +171,11 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-dato__texto { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0; border: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(1.625rem, 6.6vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
 .pu-dato__nota { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--fk-text-secondary); }
 .pu .pu-dato input:focus-visible { outline: none; }
+/* Un valor raro se pregunta ahí mismo, con dos respuestas que encajan (ADR 382). */
+.pu-duda { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; outline: none; }
+.pu-duda > button { flex: 1 1 auto; text-align: center; min-height: 52px; padding: 6px 10px; border: 0; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-duda > :first-child { border-radius: var(--pu-curva) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
+.pu-duda > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
 .pu--lista > .pu-cuadro { gap: 8px; }
 .pu--lista .pu-listo { min-height: 60px; padding-block: 6px; }

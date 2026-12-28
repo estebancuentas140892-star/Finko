@@ -83,6 +83,7 @@ pnpm run relevo       # en qué sección vamos, qué hace cada cuenta y qué que
 | `pnpm run serve` | Arranca el servidor local en http://localhost:8080 |
 | `pnpm run publicado` | Sirve la app tal como la recibe el teléfono: la versión armada en `dist/` ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)) |
 | `pnpm capturas` | Rehace las capturas de lo aprobado en [`docs/capturas/`](docs/capturas/README.md). Con una carpeta, `pnpm capturas <ruta>`, saca todas las secciones en claro y oscuro para adjuntarlas a Claude Design |
+| `pnpm run lienzo <ruta> <ventana>` | Arma una página del lienzo de diseño con la app real: [cómo](docs/relevo/lienzo-al-dia.md) |
 
 ---
 

@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9306/9306 (2026-12-28, SW v1167) |
-| Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9313/9313 (2026-12-28, SW v1169) |
+| Tests E2E | 1.487/1.487 y tres que dependen del día (SW v1169). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,19 +30,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La app rápida en cualquier celular - 2026-12-28**
-Abre y responde antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1167.
+Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1169.
+
+**La primera vez a prueba de todo - 2026-12-28**
+Entiende "50 mil", duda de $50 y nota cuando no es un nombre ([ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)). SW v1168.
+
+**El lienzo igual a la app - 2026-12-28**
+"Finko · Rediseño" muestra la app de hoy, una ventana a la vez, con las sugerencias aparte ([cómo](relevo/lienzo-al-dia.md)). Sin cambios en la app.
 
 **El pago que no se guardó - 2026-12-28**
 Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
 
-**Una sola línea de trabajo - 2026-12-28**
-El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
-
-**El relevo para cuatro cuentas - 2026-12-28**
-Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
-
-**Registrar cabe sin deslizar - 2026-12-28**
-Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
+**La primera vez sin tropiezos - 2026-12-28**
+Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
 
 ---
 

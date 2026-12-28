@@ -1,0 +1,47 @@
+# El lienzo, igual a la app
+
+> Reglas del usuario (2026-12-28): **quien implementa un diseño lo actualiza también en "Finko · Rediseño",** y ahí cada ventana se ve **como está hoy, con las sugerencias aparte.**
+> Revisado: 2026-12-28.
+
+## Para qué sirve este archivo
+
+- Decir qué lleva cada página del lienzo.
+- Decir cómo se arma y cómo se pone al día después de publicar.
+- Evitar que una cuenta borre lo que hizo otra.
+
+## Qué hay hoy en el lienzo
+
+- **"1 Primera impresión"** y **"Contexto"** (las reglas que lee Claude Design). Nada más.
+- Los dibujos anteriores se quitaron el 2026-12-28 porque ya no eran la app. Hay copia completa en los archivos del proyecto de Carlos Mario, en `lienzo/completo-2026-12-28/`. Ahí está Fijos, aprobado y sin llegar a la app.
+- **Las demás ventanas se crean una por una,** en el orden de [DISENO](../DISENO.md), sección 7, cuando el usuario diga que la anterior quedó lista.
+
+## Qué lleva cada página
+
+| Parte | Qué muestra | Quién la cambia |
+|---|---|---|
+| **Hoy** | La app real, un renglón por tema: abrir, llenar, preguntas, errores, casos extremos, cerrar a la mitad y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
+| **Tócalo** | El recorrido, para tocarlo como en el celular | Sale solo |
+| **Sugerencias** | Aparte, abajo. Cada una con dos celulares, hoy y con el cambio, por qué conviene y si ya está programada o la decide el usuario | Cualquier cuenta |
+| **Cambios, "Escribe aquí"** | Lo que pide el usuario | Solo el usuario ([más](cambios-en-el-lienzo.md)) |
+
+- **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
+- Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
+- Una sugerencia que se publica pasa a "Hoy" y sale de Sugerencias.
+
+## Pasos
+
+1. Traer `main`. El recorrido de cada ventana es un archivo de `scripts/lienzo/`. Una ventana nueva copia el de `primera-impresion.mjs`; qué significa cada campo está en `scripts/lienzo.mjs`.
+2. Leer `list_files` y `project/canvas.json` del lienzo **en ese momento** y guardar ese índice en `~/lienzo/project/canvas.json`, fuera del repositorio.
+3. Armar la página. Cambia en el índice solo esa ventana:
+   ```bash
+   pnpm run lienzo ~/lienzo primera-impresion
+   ```
+   Si una sugerencia ya está programada en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
+4. Mirar las imágenes y los tableros antes de subir.
+5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
+6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.
+7. En "Cómo van" de esa página, pasar el cambio a `Ya en la app`.
+
+**Si responde que alguien guardó antes:** no se fuerza. Se vuelve al paso 2. El lienzo no guarda versiones que se puedan recuperar: antes de quitar algo, se copia.
+
+**Si la sesión no puede editar el lienzo:** se anota en el bloque del relevo "Falta en el lienzo: ventana N" y se le dice al usuario.

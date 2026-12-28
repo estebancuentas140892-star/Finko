@@ -536,24 +536,24 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 
 | ms | v1165 | con PERF.22 |
 |---|---|---|
-| aparece lo primero | 616 | 524 |
-| bloqueo | 833 | 493 |
-| cuadro más largo | 738 | 440 |
-| estilo | 453 | 348 |
-| todo el trabajo | 1.846 | 1.459 |
+| aparece lo primero | 692 | 564 |
+| bloqueo | 889 | 571 |
+| cuadro más largo | 776 | 486 |
+| estilo | 519 | 352 |
+| todo el trabajo | 1.908 | 1.581 |
 
-**Tocar.** `perf:fluidez` sobre lo publicado, CPU 6x, 600 gastos, 2 rondas.
+**Tocar.** Las dos versiones alternadas en la misma corrida, CPU 6x, 600 gastos, promedio de dos corridas de 4.
 
 | Respuesta (ms) | v1165 | con PERF.22 |
 |---|---|---|
-| tab Gastos | 206 | 175 |
-| tab Ahorro | 200 | 171 |
-| tab Inicio | 187 | 149 |
-| tab Gastos (otra) | 160 | 114 |
-| abrir Registrar | 196 | 171 |
-| cerrar Registrar | 119 | 106 |
-| abrir Más | 198 | 164 |
-| Más a Análisis | 244 | 241 |
-| tab Inicio (otra) | 223 | 171 |
+| tab Gastos | 216 | 215 |
+| tab Ahorro | 184 | 178 |
+| tab Inicio | 172 | 159 |
+| tab Gastos (otra) | 152 | 148 |
+| abrir Registrar | 262 | 257 |
+| cerrar Registrar | 89 | 92 |
+| abrir Más | 174 | 166 |
+| Más a Análisis | 236 | 246 |
+| tab Inicio (otra) | 180 | 172 |
 
-**Lo que no mejoró:** ir a Análisis por primera vez. Lo que se lleva ese tiempo es pintar la sección completa.
+**Lo que no mejoró:** la mayoría de los toques queda dentro del ruido (cerca de 5 %). Lo que se lleva ese tiempo es pintar la sección completa.

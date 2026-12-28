@@ -290,7 +290,7 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Las dos primeras pantallas | El nombre y dónde está el dinero | `ui/onboarding.js`, `ui/lugares.js` |
+| Las dos primeras pantallas | El nombre y dónde está el dinero | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
 | Aceptar lo legal | Cada vez que cambian los términos | `ui/aceptacion-legal.js` |
 | Candado | Pide el PIN al abrir | `ui/bloqueo-acceso.js` |
 | La app del niño | Su primera vez, quién la usa y el teléfono de un adulto | `ui/onboarding-nino.js`, `ui/quien-usa.js`, `ui/telefono-adulto.js`; ficha [`nino`](contexto/nino.md) |
