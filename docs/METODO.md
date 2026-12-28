@@ -38,13 +38,15 @@
 | 2. Avisar | Rama, PR en borrador y bloque en el relevo, **antes** de programar | las otras cuentas lo pueden ver | [RELEVO](RELEVO.md), sección 1 |
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
-| 5. Programar | Una parte pequeña a la vez, cada una completa | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
-| 6. Probar | Varias veces, en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
-| 7. Mostrar | Decirle al usuario qué cambió, cómo verlo paso a paso y qué no se alcanzó | dio el visto bueno | [CLAUDE.md](../CLAUDE.md), sección 2 |
+| 5. Programar | Una parte pequeña a la vez, con las pruebas rápidas de lo que se tocó | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
+| 6. Mostrar | Una imagen de cómo quedó, qué cambió y qué falta. Se corrige hasta que le guste | lo aprobó | sección 5 |
+| 7. Probar | **Todo, una vez aprobado:** en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **Si cambió lo que se ve, la misma cuenta lo actualiza en "Finko · Rediseño"** | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) y [el lienzo al día](relevo/lienzo-al-dia.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 6. Ningún otro se salta.
+Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 7. Ningún otro se salta.
+
+**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le vuelve a mostrar si un arreglo cambia lo que aprobó.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas trabajan en la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina, pero no se abre nada nuevo; solo se salta el turno un error que daña datos o un valor legal con fecha. Está lista cuando:
 
@@ -59,7 +61,7 @@ Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco 
 
 ## 4. Quién hace qué
 
-- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main`.
+- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (aprobar el diseño ya lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 - **Una duda que no frena:** se sigue con lo recomendado y se dice. Solo se espera respuesta si no se puede deshacer.
 
@@ -91,7 +93,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte. Él no tiene que decir "agrégale esto".
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
-4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
+4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
 5. **Un diseño se decide viéndolo** (regla del usuario, 2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
 6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
 

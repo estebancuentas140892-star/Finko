@@ -63,7 +63,7 @@ Reglas del usuario. Aplican siempre, sin pedirlas.
 
 **Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
 
-**Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+**Primero se aprueba el diseño, después se prueba todo y se publica,** sin preguntar otra vez (`METODO.md`, sección 3). Se prueba varias veces en los tres niveles, como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
 
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. No se improvisa la secuencia.
 

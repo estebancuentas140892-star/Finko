@@ -48,7 +48,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que dejó Astrid, en un solo PR (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-nemk8s`, PR 255. 2026-12-28, 6 p. m. **Trae los PR 246, 252 y 254: ya no se siguen por aparte.**
 - **Qué es:** el total arriba (ADR 383), la muestra del formulario (ADR 381) y [APROBADO](APROBADO.md).
-- **Siguiente paso:** el visto del usuario, unirlo y poner al día el lienzo.
+- **Se espera:** que apruebe los íconos con la forma de su casilla ([imagen](aprobado/primera-impresion-total.jpg)).
+- **Siguiente paso:** al aprobar, todas las pruebas, unirlo sin preguntar otra vez y poner al día el lienzo.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
@@ -59,7 +60,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), pasar las pruebas del navegador y pedir el visto.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 

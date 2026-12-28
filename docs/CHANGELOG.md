@@ -27,6 +27,10 @@ SW v1170. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
 - El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
 - La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
 
+### docs(repo): primero se aprueba el diseño, después se prueba y se publica · 2026-12-28
+
+- Regla del usuario, en [`METODO`](METODO.md) sección 3: las pruebas completas corren una vez, sobre el diseño aprobado, y se publica sin preguntar otra vez.
+
 ### docs(repo): ORD.5, lo aprobado en cada chat lo ven las cuatro cuentas · 2026-12-28
 
 Pedido del usuario. Sin cambios en la app. Regla en [METODO](METODO.md), sección 6.
