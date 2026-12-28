@@ -25,11 +25,11 @@ import { calcularTransferencia, normalizarTransferencia } from '../dominio/tesor
 import { bancoClase } from '../infra/bancos.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { editar, eliminar, genId, guardar } from '../infra/crud.js';
-import { aplicarDeshacer, planDeshacer } from '../infra/deshacer.js';
 import { renderAll } from '../infra/render.js';
 import { f, hoy } from '../infra/utils.js';
 import { detalleDe } from './anotar-datos.js';
 import { guardarElNuevo, guardarElPago } from './anotar-fijo.js';
+import { deshacerTransferencia, loQuePaso } from './dinero-pasa.js';
 import { categoriaDelFijo, cobroDelGobierno, destinoDe, enUnaFecha, esNueva, limiteDe, limiteDeLaParte, mesesHasta, nombreDelLimite, proximoDia, tasaDe } from './mano-datos.js';
 import { claseDe } from './mano-tipos.js';
 
@@ -40,7 +40,9 @@ import { claseDe } from './mano-tipos.js';
  * @property {() => void} deshacer
  * @property {{ accion: string, id: string }|null} [ver]  Lo que abre su detalle; sin él, se va a la parte.
  * @property {string} [titulo]  Lo que dice el aviso, si no es "Quedó en …".
- * @property {string} [detalle]
+ * @property {string|string[]} [detalle]
+ * @property {object[]} [cifras] Cómo quedó cada cuenta.
+ * @property {string} [escena]   Lo que se ve moverse (ui/dinero-pasa.js).
  * @property {() => void} [despues] Lo que se ofrece al terminar.
  */
 
@@ -125,12 +127,8 @@ const _GUARDAR = {
     const { id } = guardar('transferencias', t);
     return {
       parte: 'movimientos',
-      deshacer: () => {
-        const plan = planDeshacer(S, id);
-        if (!plan.ok) return;
-        aplicarDeshacer(plan);
-        if (nueva && !_n(S.cuentas.find(c => c.id === nueva)?.saldo)) eliminar('cuentas', nueva);
-      },
+      ...loQuePaso(t, S.cuentas),
+      deshacer: () => deshacerTransferencia(id, nueva),
     };
   },
 

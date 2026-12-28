@@ -62,9 +62,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
-### Ver pasar el dinero: transferir y retirar (cuenta de Linay)
-- Rama `claude/project-thread-86qf4c`, ADR 368. **Se espera:** que escoja en la muestra.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.

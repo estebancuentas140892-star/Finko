@@ -59,6 +59,7 @@ let _cederLugar = null;
  *   accion?:  { texto: string, alTocar: () => void },
  *   enlace?:  { texto: string, metal?: string, alTocar: () => void }|null,
  *   cede?:    boolean,
+ *   escena?:  string,
  * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
  *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
  *   cómo quedó cada lugar, con su logo (HTML ya seguro), qué es y cuánto (ADR 349). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
@@ -66,9 +67,10 @@ let _cederLugar = null;
  *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
  *   lado de la acción ("Me cobraron más", ADR 283 y 301). `cede`: se va
  *   apenas llega otro ("Queda para después" no puede tapar "Pagaste la luz").
+ *   `escena`: HTML ya seguro que muestra lo que pasó, encima de las cifras (ADR 368).
  */
-export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, accion = null, enlace = null, cede = false }) {
-  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace, cede });
+export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, accion = null, enlace = null, cede = false, escena = '' }) {
+  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace, cede, escena });
   if (_activo) _cederLugar?.();
   else _siguiente();
 }
@@ -87,7 +89,7 @@ const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''))
 const _htmlCifra = ({ logo, texto, valor, debe = false }) => `<div class="fk-toast__cifra cifra-pieza${debe ? ' cifra-pieza--debe' : ''}">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
 const _htmlBoton = (clase, { texto, metal }) => `<button type="button" class="fk-toast__${clase}"${metal ? ` data-metal="${metal}"` : ''}>${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
 
-function _crear({ titulo, detalle, cifras, tono, icono, tino, accion, enlace, cede }) {
+function _crear({ titulo, detalle, cifras, tono, icono, tino, accion, enlace, cede, escena }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
   toast.setAttribute('role', 'status');
@@ -102,11 +104,17 @@ function _crear({ titulo, detalle, cifras, tono, icono, tino, accion, enlace, ce
       <p class="fk-toast__titulo">${_esc(titulo)}</p>
       ${lineas ? `<p class="fk-toast__detalle">${lineas}</p>` : ''}
     </div>
+    ${escena}
     ${cifras.length ? `<div class="fk-toast__cifras">${cifras.map(_htmlCifra).join('')}</div>` : ''}
     ${accion || enlace ? `<div class="fk-toast__pie">${accion ? _htmlBoton('accion', accion) : ''}${enlace ? _htmlBoton('enlace', enlace) : ''}</div>` : ''}
     <button type="button" class="fk-toast__cerrar" aria-label="Cerrar aviso">${icon('x')}</button>`;
 
   document.body.appendChild(toast);
+  // Celular pequeño con letra grande: antes que tapar qué pasó, se va la escena.
+  if (escena && toast.offsetTop < 0) {
+    toast.querySelector('.escena').remove();
+    if (toast.offsetTop < 0) Object.assign(toast.style, { maxHeight: `${toast.offsetHeight + toast.offsetTop - 8}px`, overflowY: 'auto' });
+  }
 
   // Nota: NO armar un `animationend` defensivo global. La animacion de
   // entrada (`toastIn`) dispara `animationend` ~350ms despues; el listener

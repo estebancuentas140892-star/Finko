@@ -88,6 +88,7 @@ body.light-theme {
   --fk-aviso: linear-gradient(160deg, #f4f9f6, #e9f2ed);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-aviso-pieza-debe: var(--fk-parte-deudas);
+  --fk-escena: linear-gradient(180deg, #cfead9, #e3f3e9);
   --fk-pz-bien:        linear-gradient(155deg, #ebf7f0, #d3ecde);
   --fk-pz-bien-icono:  #1b6a51;
   --fk-pz-bien-sobre:  #ffffff;
