@@ -62,6 +62,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
+### Ver pasar el dinero: transferir y retirar (cuenta de Linay)
+- Rama `claude/project-thread-86qf4c`, ADR 368. 2026-12-27, 10:30 p. m. **Se espera:** que escoja en la muestra.
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
@@ -111,7 +114,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 5. Texto para las instrucciones de cada proyecto
 
-Los hilos que abren el repositorio ya leen esta regla en [`CLAUDE.md`](../CLAUDE.md). El chat principal no: este texto se pega **igual en los dos proyectos**:
+Para el chat principal. Se pega **igual en los dos proyectos**:
 
 ```
 Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
