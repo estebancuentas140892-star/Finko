@@ -355,11 +355,11 @@ const CATS=['Mercado','Restaurantes','Café','Antojos','Bus, taxi y apps','Moto'
 const PISTAS=[[/almuerz|cena|desayun|pizza|hambur|restaur/i,'Restaurantes'],[/mercad|\bd1\b|\bara\b|[ée]xito|fruta/i,'Mercado'],[/tinto|caf[eé]/i,'Café'],[/\bbus|taxi|metro|uber|didi/i,'Bus, taxi y apps'],[/farmac|droga|m[eé]dic/i,'Salud'],[/helado|dulce|empanada|gaseosa/i,'Antojos'],[/gasolina|moto/i,'Moto'],[/cine|concierto/i,'Entretenimiento'],[/perro|gato/i,'Mascotas'],[/camis|zapat|pantal/i,'Ropa']];
 const T={
 gasto:{v:'Gasté',i:'qg',a:'#893e14',z:'#682a0c',c:['Cuánto','En qué','Con qué'],n:'Gasto',q:['¿Cuánto fue?','¿En qué fue?','¿Con qué pagaste?'],p:['cat','cta'],r:['Categoría','Pagaste con'],s:-1},
-ingreso:{v:'Me llegó',i:'qe',a:'#185e38',z:'#0c3d22',c:['Cuánto','De qué','A dónde'],n:'Ingreso',q:['¿Cuánto te llegó?','¿De qué fue?','¿A dónde llegó?'],p:['de','cta'],r:['Fue de','Llegó a'],s:1,ops:['Sueldo','Una venta','Trabajo extra','Arriendo','Un regalo','Otro']},
+ingreso:{v:'Me llegó',i:'qe',a:'#2a4ea9',z:'#132a66',c:['Cuánto','De qué','A dónde'],n:'Ingreso',q:['¿Cuánto te llegó?','¿De qué fue?','¿A dónde llegó?'],p:['de','cta'],r:['Fue de','Llegó a'],s:1,ops:['Sueldo','Una venta','Trabajo extra','Arriendo','Un regalo','Otro']},
 prestamo:{v:'Presté',i:'qp',a:'#8d2b90',z:'#561459',c:['Cuánto','A quién','De dónde'],n:'Préstamo',q:['¿Cuánto prestaste?','¿A quién?','¿De dónde salió?'],p:['quien','cta'],r:['Le prestaste a','Salió de'],s:-1,ops:['Laura','Marta','Daniel','Camilo','Elena']},
 transf:{v:'Transferí',i:'qt',a:'#2a4ea9',z:'#132a66',c:['Cuánto','De dónde','A dónde'],n:'Transferencia',q:['¿Cuánto pasaste?','¿De dónde salió?','¿A dónde llegó?'],p:['desde','cta'],r:['Salió de','Llegó a'],s:0},
 fijo:{c:['Cuánto','Qué es','Qué día'],v:'Un pago fijo',i:'cal',a:'#0e597a',z:'#0a4359',n:'Pago fijo',q:['¿Cuánto es?','¿Qué pago es?','¿Qué día se paga?'],p:['fi','diames'],r:['Es','Se paga'],s:-1,ops:['Internet','Arriendo','Luz','Agua','Gas','Celular','Streaming','Gimnasio','Otro']},
-retiro:{v:'Retiré',i:'qr',a:'#0d5d58',z:'#063b38',c:['Cuánto','De dónde','A dónde'],n:'Retiro',q:['¿Cuánto sacaste?','¿De dónde lo sacaste?','Ahora está en'],p:['desde','fijo'],r:['Salió de','Llegó a'],s:0}};
+retiro:{v:'Retiré',i:'qr',a:'#2a4ea9',z:'#132a66',c:['Cuánto','De dónde','A dónde'],n:'Retiro',q:['¿Cuánto sacaste?','¿De dónde lo sacaste?','Ahora está en'],p:['desde','fijo'],r:['Salió de','Llegó a'],s:0}};
 const DIA=864e5,hoy0=new Date();hoy0.setHours(0,0,0,0);
 const fecha=d=>new Date(hoy0-d*DIA).toLocaleDateString('es-CO',{day:'numeric',month:'short'}).replace(/ de |\./g,' ').trim();
 const dia=d=>d==0?'Hoy':d==1?'Ayer':fecha(d);
@@ -493,17 +493,18 @@ function aprobar(){$('aviso').hidden=true;
 
 // la factura
 const tono=k=>`--a:${T[k].a};--b:${T[k].z}`;
-const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?tono(k):''}"><span class="dib">${ic(i)}</span><span class="nom">${n}</span>${x?`<small>${x}</small>`:''}</button>`;
+const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?(d.includes('style-x')&&TONO[k]?`--a:${TONO[k][0]};--b:${TONO[k][1]}`:tono(k)):''}"><span class="dib">${ic(i)}</span><span class="nom">${n}</span>${x?`<small>${x}</small>`:''}</button>`;
 let OP='1';
 const T4=t=>{const i=t.indexOf('</p>');return i<0?['',t]:[t.slice(0,i+4),t.slice(i+4)]};
 const escena=(t,p,m)=>{const[n,q]=T4(t);return`<div class="placa" style="--a:${m?T[m].a:'#1f5447'};--z:${m?T[m].z:'#0f3029'}">${n}</div><div class="tit">${q}</div>${p=='hueco'?HUECO:`<img class="tino p-${p}" src="${IMG[p]}" alt="">`}`};
 const HUECO=`<svg class="tino hueco" viewBox="0 0 1000 1000" role="img" aria-label="Aquí va el dibujo de Tino"><g fill="rgb(255 255 255/.1)" stroke="#f7dc94" stroke-width="9" stroke-dasharray="26 17" stroke-linejoin="round" stroke-linecap="round"><path d="M250 880C225 760 245 640 330 560 285 500 270 420 300 340 230 330 190 270 205 205 225 140 310 130 350 185 375 200 385 215 390 235 430 205 470 195 515 200 510 130 545 80 590 90 640 105 645 180 620 235 680 270 700 320 715 375 780 400 850 430 885 465 905 500 870 535 820 532 740 535 660 540 600 545 640 600 665 660 668 730L668 880Z"/><path d="M655 690 735 745 800 700"/><path d="M770 540 940 560 915 800 745 780Z" fill="rgb(255 255 255/.22)"/><path d="M335 640C300 730 350 800 445 830L472 958C480 990 520 990 526 958L528 800C470 770 425 730 425 670" fill="rgb(255 255 255/.22)"/></g></svg>`;
 const enHoja=t=>OP=='1'?`<div class="tit hoj">${t}</div>`:'';
+const TONO={1:{},2:{ingreso:['#3a63c4','#2347a0'],transf:['#1d3b88','#0e2155']},3:{ingreso:['#185e38','#0c3d22'],retiro:['#0d5d58','#063b38']}}[new URLSearchParams(location.search).get('o')||1]||{};
 const ico=k=>`<span class="ico" style="${tono(k)}">${ic(T[k].i)}</span>`;
 function abre_(){para();for(const i of['capa','ver','llenar','voz'])$(i).hidden=true;$('abre').hidden=false;E.vista='llenar';E.directo='';E.oido=false;
  
  const tq='<p>Apunte rápido</p><h1 tabindex="-1">¿Qué quieres anotar?</h1>';$('abre-l').innerHTML=escena(tq,'asomado');
- $('abre-c').innerHTML=`${enHoja(tq)}<div class="cuadros">${['gasto','ingreso','prestamo','retiro','transf'].map(k=>cua(k,`data-es="${k}"`,T[k].i,T[k].v)).join('')}</div>`;
+ $('abre-c').innerHTML=`${enHoja(tq)}<div class="cuadros">${['gasto','ingreso','prestamo','retiro','transf'].map(k=>cua(k,`style-x data-es="${k}"`,T[k].i,T[k].v)).join('')}</div>`;
  $('abre').querySelector('h1').focus({preventScroll:true})}
 $('abre-c').onclick=e=>{const k=e.target.closest('button')?.dataset.es;if(!k)return;
  if(k=='x')return cerrar();
