@@ -58,7 +58,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; hacia el 8 de enero, el IPC.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) están en el commit `feda4f04` para Inicio.
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) en el commit `feda4f04`, para Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
