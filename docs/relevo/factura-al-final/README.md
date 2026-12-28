@@ -1,0 +1,45 @@
+# El formulario fácil y la factura al final: cómo se programa
+
+> Revisado: 2026-12-28. **Estado: aprobado el 2026-12-28, falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+
+## Para qué sirve este archivo
+
+- Quien programe esto empieza por acá, desde cualquier cuenta.
+- **La muestra aprobada es [`muestra.html`](muestra.html):** se abre en el navegador y se toca. No usa datos de nadie.
+- Al quedar todo en la app, se borra esta carpeta.
+
+## Cuándo
+
+1. Cuando el usuario cierre lo que va antes: una sección a la vez, y esto es de Registrar.
+2. Con el [PR 243](https://github.com/estebancuentas140892-star/Finko/pull/243) ya en `main`: cambia `mano.js`, `mano-datos.js`, `mano-vista.js` y `mano-guardar.js`.
+
+## En qué orden
+
+Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las seis estén, para que nadie vea la app a medias.
+
+| Parte | Qué se hace | Dónde |
+|---|---|---|
+| 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
+| 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
+| 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
+| 4. Volver a abrirla | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
+| 5. Las demás puertas | El + de las otras secciones, y lo que llega por voz, foto o mensaje | `ui/anotar.js`, `ui/anotar-vista.js`, `ui/mano.js` |
+| 6. Quitar lo que sobra | El resaltador y los campos dentro del papel, con sus pruebas | `pnpm run sin-uso` |
+
+## Lo que la muestra no trae
+
+| Qué | Dónde va |
+|---|---|
+| Las cuotas, al pagar con tarjeta | un botón junto a la fecha y la foto, solo con tarjeta |
+| Otra moneda | igual, desde Intermedio, o si ya la usa ([ADR 230](../../DECISIONS/230-niveles-de-experiencia.md) D17) |
+| "Fue para alguien más", en una transferencia | igual |
+| "Esto parece un pago fijo" y los avisos de dinero | en la pregunta que se está respondiendo |
+| Si se presta o le prestan | dos botones en "¿A quién?" |
+| Los montos ocultos | la factura también los oculta |
+
+## Lo que hay que cuidar
+
+- Guardar pasa por las mismas funciones de hoy (`guardarLoDeMano()`), y Deshacer usa lo que ellas devuelven.
+- Lo que se deja a medias se sigue guardando como borrador.
+- Las pruebas que hoy buscan la factura al llenar: `apunte`, `mano` y `boton-central` (navegador) y `factura-viva` (rápidas).
+- En 320 por 568 los tipos se deslizan hacia un lado. Falta verla en un iPhone y un Android reales.
