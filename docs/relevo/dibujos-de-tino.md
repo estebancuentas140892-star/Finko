@@ -8,6 +8,34 @@
 
 **Lo que hace y lo que lleva en las manos cuentan de qué trata el lugar.** En Movimientos busca con una lupa en una factura; en "¿Dónde tienes tu dinero?" anota en su libreta. Gracioso donde se pueda, para que la gente le coja aprecio; serio donde el tema lo es: deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
 
+**Cada ventana tiene su Tino, hecho para ese espacio** (regla de Astrid, 2026-12-28). Al trabajar una ventana, y una a la vez:
+
+1. Claude mira el espacio que queda y revisa esta lista, para no pedir dos veces el mismo dibujo.
+2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Le da tres cosas: una imagen de guía, una plantilla SVG del tamaño del espacio y **un prompt listo para copiar**, que se guarda en [`prompts-de-tino.md`](prompts-de-tino.md).
+3. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
+4. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
+
+**La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
+
+**Nunca está por estar** (regla de Astrid, 2026-12-28). En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
+
+| Ventana de Registrar | Para qué está |
+|---|---|
+| ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas |
+| Gasté, ¿cómo lo anotas? | Muestra el recibo de lo que compró y señala dónde anotarlo |
+| Me llegó, Presté, Retiré y Transferí | Toma nota de lo que le vas a contar, hasta que llegue el dibujo de cada una |
+| Hablar | Se estira la oreja: te está escuchando |
+| Las preguntas, los errores y la factura | No va: ahí se escribe o se lee, y en la factura habla el sello |
+
+**Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío para acomodar a Tino (regla de Astrid, 2026-12-28): él se adapta al espacio que queda. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
+
+**Grande o no sale.** Tino nunca se encoge para caber (regla de Astrid, 2026-12-28). La medida es "¿Qué quieres anotar?" en 393 x 787: mide el 80 % del ancho, no tapa texto y deja las casillas en su lugar.
+
+- Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
+- En la muestra, con 393 px de ancho, sale desde este alto: "¿Cómo lo anotas?", 500; "¿Qué quieres anotar?", 590; Hablar, 790.
+
+**Lo que lleva o en lo que se apoya termina en algo real:** la ventana o el borde del celular (regla de Astrid, 2026-12-28). La cabrilla se une a la derecha de la pantalla, como si el celular fuera el carro.
+
 ## 2. Los que ya sirven, sin dibujar nada
 
 En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimientos, Fondo, Reservas, Inversión, Metas y Análisis.
@@ -41,7 +69,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro | Al timón, con gafas de sol | gracioso |
+| 20 | Carro. [Dibujado](tino/tino-carro.svg); falta completar la cabrilla. Va pegado a la derecha y el borde del celular tapa parte del aro, como si fuera el carro (lo escogió Astrid, sin tablero) | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
 | 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
 | 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
@@ -51,6 +79,13 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | 27 | Familia | Abraza una foto de tres guatines | cálido |
 | 28 | Tecnología | Enredado en cables | gracioso |
 | 29 | Regalos y cumpleaños | Con el moño en la cabeza y cinta en los dedos | gracioso |
+
+**Las ventanas de Registrar.** Aparte de las categorías.
+
+| Ventana | Qué hace Tino | Estado |
+|---|---|---|
+| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
+| Me llegó, Presté, Retiré y Transferí | Por definir, uno a la vez. Mientras tanto, `anota` | después de Gasté |
 
 ## 4. Cómo dibujarlos
 

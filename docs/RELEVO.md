@@ -75,12 +75,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Llenar fácil y la factura al final (la tomó la cuenta de Carlos Mario, lo dejó Astrid)
 - PR 252, [plan](relevo/factura-al-final/README.md), ADR 381. 2026-12-28, 5:50 p. m. **Astrid no lo sigue** sin acordarlo.
-- **Se espera:** la opción de las casillas azules, y Tino de Gasté y Carro.
-- **Siguiente paso:** lo escogido, a la muestra. Programar, en el turno de Registrar.
+- **Se espera:** Tino de Gasté y Carro.
+- **Siguiente paso:** ponerlos en la muestra. Programar, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
+- **Se espera:** [los otros 10](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
