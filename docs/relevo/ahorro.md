@@ -1,6 +1,7 @@
 # Pedido a Claude Design: Ahorro
 
-> Revisado: 2026-12-27. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-28. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> **Antes de pegarlo, corregir la parte 4 (Inversión) y "Principiante":** el usuario pidió que esa parte guarde también lo que se ahorra sin meta ([propuesta](ahorro-sin-meta.md), 2026-12-28).
 > **Se pega con** las ocho imágenes `hoy-8` a `hoy-11`, dos por ventana (la app de hoy con datos inventados). Son las ventanas 8 a 11 del lienzo.
 > **Al pegarlo se aceptan tres propuestas:** "Sacar" pasa del + a la sección Fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md) ya lo prevé), el aviso de "completa primero tu fondo" pasa a Inicio ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md) D6 lo dejó pendiente), y un CDT vencido pregunta qué pasó con ese dinero (BUG-047).
 > **Al programar:** "Empezar mi fondo" no sale de la app hasta que el + pregunte los meses ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3).
