@@ -3267,17 +3267,9 @@ body:not(.light-theme) .cov__fill {
 
   /* D2: lo que llega ya lo dice cada fila; el aviso suelto se calla. */
   #ingresos-nudge-proximo { display: none; }
-  #ingresos-altas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--fk-space-2);
-  }
-  #ingresos-altas .ingresos-altas__fuente { min-height: 48px; }
-  /* ADR 282: en el teléfono, contarlo es del botón Registrar. */
-  :is(#ingresos-altas, .ingresos-vacio) [data-action="dictar-abrir"],
-  #ingresos-altas [data-action="nuevo-ingreso-puntual"],
-  .ingresos-altas__suelto { display: none; }
-  .ingresos-altas__nota { grid-column: 1 / -1; }
+  /* ADR 376: lo nuevo se anota desde el +. ADR 282: contarlo, también. */
+  #ingresos-altas,
+  .ingresos-vacio [data-action="dictar-abrir"] { display: none; }
 
   /* D3: la tarjeta de reparto, con el aire de las demás. */
   #ingresos-distribucion { margin-top: var(--fk-space-6); }
@@ -3291,7 +3283,6 @@ body:not(.light-theme) .cov__fill {
     overflow: visible;
     text-overflow: clip;
   }
-  #ingresos-altas { margin-top: var(--fk-space-3); }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -8986,9 +8977,6 @@ label.config-accion { cursor: pointer; }
     outline: 2px solid var(--fk-border-focus);
     outline-offset: 2px;
   }
-
-  /* D13: "Ingreso fijo" y "De una vez" se apilan si no caben lado a lado. */
-  #ingresos-altas { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 
   /* Tu ingreso: la línea corta con la cuenta y el monto en la tinta. */
   #lista-ingresos .ingreso-fijo__cuando { display: none; }

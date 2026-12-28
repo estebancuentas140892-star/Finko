@@ -18,6 +18,7 @@ import { announce } from '../infra/a11y.js';
 import { bancoClase } from '../infra/bancos.js';
 import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
+import { leerDatoPago } from '../infra/llaves.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seMuestra, seOfreceLugar } from '../infra/nivel.js';
@@ -36,6 +37,8 @@ import { cuandoSePaga, fechaLarga } from '../dominio/compromisos/fijos-textos.js
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { entender, pareceMensaje } from '../dominio/documentos/entender.js';
 import { guardarConElGasto, tarjetasConCupo } from '../dominio/documentos/index.js';
+import { NIVELES_FONDO } from '../dominio/ahorro/logic.js';
+import { TASA_IMPOSIBLE } from '../dominio/compromisos/logic/modelo.js';
 import { TIPOS_INVERSION } from '../dominio/inversiones/logic.js';
 import { igualarSaldo } from '../dominio/tesoreria/acciones/cuentas.js';
 import { dispatch, registrarAccion } from './actions.js';
@@ -52,7 +55,7 @@ import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import * as datos from './mano-datos.js';
 import { guardarLoDeMano, sumarALaDeuda } from './mano-guardar.js';
-import { CLASES, FORMULARIOS, claseDe, grandeDe } from './mano-tipos.js';
+import { CLASES, FORMULARIOS, claseDe, esDePalabra, grandeDe } from './mano-tipos.js';
 import * as vista from './mano-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -144,6 +147,7 @@ function _completar(m) {
   const fondo = S.ahorro?.fondoEmergencia;
   if (m.tipo === 'fondo' && fondo?.activo) m.cuentaId = fondo.guardadoEn?.cuentaId ?? null;
   if (m.tipo === 'deudas') m.aQuien ??= 'persona';
+  if (m.tipo === 'tarjeta') m.aQuien = 'tarjeta';
   _porElNombre(m);
   if (m.tipo === 'fijos') m.queEs ??= _CLASE_DE[m.categoria] ?? 'otro';
   return m;
@@ -209,8 +213,8 @@ function _pasarA(tipo, con = {}) {
 /** ¿Se ofrece? Inversión, por ejemplo, no se le ofrece a Principiante. */
 const _ofrece = tipo => (tipo === 'gasto' ? true : seOfreceLugar(FORMULARIOS[tipo].parte));
 
-/** ¿Se pregunta algo antes? De qué clase es lo nuevo o, si hay dinero en el fondo, si se guarda o se saca. */
-const _preguntaCual = tipo => Boolean(FORMULARIOS[tipo].clases || (FORMULARIOS[tipo].caminos && datos.totalDelFondo(S) > 0));
+/** ¿Se pregunta algo antes? De qué clase es lo nuevo o, si hay dinero en el fondo, si se guarda o se saca. En Cuenta, si es una tarjeta. */
+const _preguntaCual = tipo => Boolean(FORMULARIOS[tipo].clases || (FORMULARIOS[tipo].caminos && (tipo !== 'fondo' || datos.totalDelFondo(S) > 0)));
 
 /** Entre cuáles se elige: los que se ofrecen y el que ya se eligió, aunque no toque. Con lo que se dice de cada uno. */
 function _entreCuales() {
@@ -232,7 +236,7 @@ function _enPesos() {
 // ── LAS PIEZAS DE CADA FORMULARIO ────────────────────────────────
 
 const _A_DONDE = new Set(['ingreso', 'me-pagaron']);
-const _preguntaDeLaCuenta = tipo => (_A_DONDE.has(tipo) ? '¿A dónde llegó?' : tipo === 'fondo' ? '¿Dónde está?' : tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿Con qué pagaste?');
+const _preguntaDeLaCuenta = tipo => (_m.porLlegar ? '¿A dónde llega?' : _A_DONDE.has(tipo) ? '¿A dónde llegó?' : tipo === 'fondo' ? '¿Dónde está?' : tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿Con qué pagaste?');
 
 function _fichas(d) {
   const m = _m;
@@ -248,7 +252,7 @@ function _fichas(d) {
       lista.push(fecha());
       if (d.nivel !== 'principiante' || !m.nombre.trim()) lista.push(hojas.htmlFichaDeLaCategoria(m, { personalizadas: S.categoriasPersonalizadas ?? [], accion: 'mano-hoja' }));
       break;
-    case 'ingreso': lista.push(cuenta(), fecha(), vista.ficha('repite', 'recurring', m.frecuencia ? cadaCuanto(m.frecuencia) : 'Solo esta vez')); break;
+    case 'ingreso': lista.push(cuenta(), ...(!m.porLlegar ? [fecha()] : m.frecuencia === 'Quincenal' ? [] : [vista.ficha('llegaEl', 'agenda', m.llegaEl ? `El ${fechaLarga(m.llegaEl, d.hoyISO)}` : '¿Qué día llega?')]), vista.ficha('repite', 'recurring', m.frecuencia ? cadaCuanto(m.frecuencia) : 'Solo esta vez')); break;
     case 'transferir': case 'fondo-sacar': lista.push(fecha()); break;
     case 'fijos':
       if (d.cuentas.length) lista.push(cuenta());
@@ -263,6 +267,7 @@ function _fichas(d) {
       lista.push(`<span class="mano-dicho">${icon('agenda')}Cada mes</span>`);
       break;
     case 'fondo': if (d.cuentas.length && !S.ahorro?.fondoEmergencia?.activo) lista.push(cuenta()); lista.push(fecha()); break;
+    case 'tarjeta': lista.push(`<span class="mano-dicho">${icon('deudas')}Tarjeta de crédito</span>`, vista.ficha('cupo', '', m.cupo ? `Cupo total: ${f(m.cupo)}` : '¿Cuál es el cupo?')); break;
     case 'metas': case 'apartados': lista.push(mes('Para', '¿Para cuándo?')); break;
     case 'inversion': if (d.cuentas.length) lista.push(cuenta()); lista.push(fecha(), mes('Hasta', 'Sin fecha de salida')); break;
     case 'presto': if (d.cuentas.length) lista.push(cuenta()); lista.push(fecha(), mes('Te paga en', 'Sin fecha de pago')); break;
@@ -280,16 +285,24 @@ const _elDia = (m, hoyISO) => (m.frecuencia === 'Mensual' ? `El ${m.diaPago}`
 
 /** Lo que dice el extracto de una deuda con una entidad: va a la vista, y se puede dejar así. */
 const _filasDeLaDeuda = m => [
-  { hoja: 'cuota', icono: 'recurring', rotulo: 'Cuota de cada mes', valor: m.cuota ? f(m.cuota) : '' },
-  { hoja: 'interes', icono: 'percent', rotulo: _interesDelMes() ? 'Interés al mes' : 'Interés al año', valor: m.interes ? `${m.interes} %` : '' },
+  { hoja: 'cuota', icono: 'recurring', rotulo: m.aQuien === 'tarjeta' ? 'Pago mínimo' : 'Cuota de cada mes', valor: m.cuota ? f(m.cuota) : '' },
+  ...(m.aQuien === 'almacen' ? [{ hoja: 'cuotasRestantes', icono: 'nota', rotulo: 'Cuotas que faltan', valor: m.cuotasRestantes ? String(m.cuotasRestantes) : '' }] : []),
+  { hoja: 'interes', icono: 'percent', rotulo: 'Interés', valor: datos.textoDelInteres(m) },
 ];
+const _filaDelDia = m => ({ hoja: 'dia', icono: 'agenda', rotulo: 'Día de pago', valor: m.diaPago ? _cadaMes(m) : '' });
+
+/** "Se paga sola": el banco la descuenta y ese día se confirma con un toque (ADR 052). Solo una entidad. */
+const _filasDeSola = m => (esDePalabra(m) || !sabe.activas(S.cuentas).length ? [] : [
+  { campo: 'automatico', icono: 'recurring', rotulo: 'Se paga sola', puesto: Boolean(m.automatico) },
+  ...(m.automatico ? [{ hoja: 'cuentaDebito', icono: 'cuentas', rotulo: 'De qué cuenta sale', valor: datos.cuentaDe(m, S, m.cuentaDebitoId)?.nombre ?? 'Elegir' }] : []),
+]);
 const _partesDe = categoria => hijosDeCategoria(SUBCATEGORIAS_GASTO, categoria);
 
 /** Lo que no hace falta para guardar. */
 function _filas() {
   const m = _m;
   const nota = { hoja: 'nota', icono: 'nota', rotulo: 'Una nota', valor: m.nota };
-  const interes = { hoja: 'interes', icono: 'percent', rotulo: m.tipo === 'inversion' ? 'Cuánto te da al año' : _interesDelMes() ? 'Interés al mes' : 'Interés al año', valor: m.interes ? `${m.interes} %` : '' };
+  const interes = { hoja: 'interes', icono: 'percent', rotulo: m.tipo === 'inversion' ? 'Cuánto te da al año' : 'Interés al mes', valor: m.interes ? `${m.interes} %` : '' };
   const moneda = { hoja: 'moneda', icono: 'saldo', rotulo: m.tipo === 'gasto' ? 'Pagué en otra moneda' : 'Me lo cobran en otra moneda', valor: m.moneda ? textoEnMoneda(m.montoOriginal, m.moneda) : '' };
   // Lo que ya viene en otra moneda se puede corregir en todos los niveles (ADR 230 D17).
   const enOtra = m.moneda || seMuestra('otra-moneda') ? [moneda] : [];
@@ -303,7 +316,8 @@ function _filas() {
     ];
     case 'deudas': return [
       ...(m.aQuien === 'persona' ? _filasDeLaDeuda(m) : []),
-      ...(sabe.activas(S.cuentas).length ? [{ campo: 'meEntro', icono: 'entra', rotulo: 'Ese dinero me entró hoy', puesto: Boolean(m.meEntro) }] : []),
+      { hoja: 'pago', icono: 'transferencia', rotulo: 'Datos para pagar', valor: m.pago ?? '' }, ..._filasDeSola(m),
+      ...(!['almacen', 'tienda'].includes(m.aQuien) && sabe.activas(S.cuentas).length ? [{ campo: 'meEntro', icono: 'entra', rotulo: 'Ese dinero me entró hoy', puesto: Boolean(m.meEntro) }] : []),
       ...(m.meEntro ? [{ hoja: 'cuenta', icono: 'cuentas', rotulo: 'A qué cuenta entró', valor: datos.cuentaDe(m, S)?.nombre ?? 'Elegir' }] : []), nota,
     ];
     case 'pago-fijo': return [factura];
@@ -311,13 +325,12 @@ function _filas() {
     case 'presupuesto': return m.categoria && !datos.cambiaSuLimite(m) && _partesDe(m.categoria).length ? [{ campo: 'soloParte', icono: 'filtro', rotulo: 'Solo una parte', puesto: Boolean(m.soloParte) }] : [];
     case 'inversion': return [{ hoja: 'claseInversion', icono: 'inversion', rotulo: 'Qué es', valor: m.clase ?? '' }, interes];
     case 'presto': return [interes, nota];
-    case 'fondo': case 'fondo-sacar': case 'metas': case 'apartados': return [nota];
+    case 'tarjeta': return [..._filasDeLaDeuda(m), _filaDelDia(m), nota];
+    case 'fondo': return [...(S.ahorro?.fondoEmergencia?.activo ? [] : [{ hoja: 'meses', icono: 'agenda', rotulo: 'Meses', valor: String(m.meses ?? 3) }]), nota];
+    case 'fondo-sacar': case 'metas': case 'apartados': return [nota];
     default: return [];
   }
 }
-
-/** Una persona cobra al mes; un banco dice su tasa al año. */
-const _interesDelMes = () => _m.tipo === 'presto' || (_m.tipo === 'deudas' && _m.aQuien === 'persona');
 
 /** "¿Lo pagas cada mes?", cuando el nombre suena a pago fijo. */
 function _siEsFijo(d) {
@@ -358,16 +371,18 @@ function _cuerpo(d) {
   const partes = [];
   if (_m.tipo === 'transferir') partes.push(vista.htmlEntre({ sale: datos.cuentaDe(_m, S), llega: datos.destinoDe(_m, S) }, error('cuenta') || error('destino')));
   if (t.que) partes.push(vista.htmlNombre(_m, error('nombre')));
+  if (_m.tipo === 'ingreso' && !_m.esperado) partes.push(vista.htmlYaTeLlego(_m));
   if (_m.tipo === 'fijos') partes.push(vista.htmlCadaCuanto(_m, cadaCuanto(_m.frecuencia)));
   if (t.cual && _m.tipo === 'presupuesto') {
     partes.push(vista.htmlEnQue(_m, _categorias(d), error('cual')));
     if (_m.soloParte && _m.categoria) { const todas = _partesDe(_m.categoria); partes.push(vista.htmlCualParte(_m, _aLaVista(todas), todas.length > PARTES_A_LA_VISTA, error('parte'))); }
   } else if (t.cual) partes.push(vista.htmlCual(_m, _entreCuales(), error('cual')));
   partes.push(_fichas(d));
-  if (_m.tipo === 'deudas' && _m.aQuien !== 'persona') {
-    partes.push(vista.htmlComoLaPagas([..._filasDeLaDeuda(_m), { hoja: 'dia', icono: 'agenda', rotulo: 'Día de pago', valor: _m.diaPago ? _cadaMes(_m) : '' }], `${['banco', 'tarjeta'].includes(_m.aQuien) ? 'Está en tu extracto. ' : ''}Si no lo sabes, déjalo así.`));
+  if (_m.tipo === 'deudas' && _m.aQuien === 'tienda') partes.push(vista.htmlCuandoPagas(_m, datos.enUnaFecha(_m) ? `El ${fechaLarga(datos.proximoDia(_m.diaPago, d.hoyISO), d.hoyISO)}` : ''));
+  if (_m.tipo === 'deudas' && !esDePalabra(_m)) {
+    partes.push(vista.htmlComoLaPagas([..._filasDeLaDeuda(_m), _filaDelDia(_m)], `${['banco', 'tarjeta'].includes(_m.aQuien) ? 'Está en tu extracto. ' : ''}Si no lo sabes, déjalo así.`, error('cuota') || error('dia')));
   }
-  const suelto = ['cuenta', 'banco'].map(error).find(Boolean);
+  const suelto = ['cuenta', 'banco', 'cupo', 'llegaEl'].map(error).find(Boolean);
   if (suelto && _m.tipo !== 'transferir') partes.push(vista.htmlError('dato', suelto));
   partes.push(`<div id="mano-si">${_htmlSi(d)}</div>`, vista.htmlMas(_filas(), _p.mas), _loUltimo(d));
   return partes.join('');
@@ -726,7 +741,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   if (foco) overlay.querySelector(foco)?.focus({ preventScroll: true });
 }
 
-const _QUE_ES = { fondo: '¿Qué vas a hacer?', fijos: '¿Qué pago fijo es?', deudas: '¿Qué deuda es?' };
+const _QUE_ES = { fondo: '¿Qué vas a hacer?', cuenta: '¿Qué vas a agregar?', fijos: '¿Qué pago fijo es?', deudas: '¿Qué deuda es?' };
 
 /** El nombre crece con lo que se escribe, en vez de cortarse. */
 function _crecer() {
@@ -874,6 +889,7 @@ function _regresar({ m, p, campo }, cuentaId) {
 
 const _LISTO = hojas.boton({ texto: 'Listo', accion: 'mano-casilla' });
 const _PONER = 'mano-poner';
+const _faltaEnLaHoja = (texto) => { const campo = _el('mano-casilla'); _mini().querySelector('.mano-error')?.remove(); campo.closest('.ano-dato').insertAdjacentHTML('beforeend', vista.htmlError('casilla', texto)); campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', 'mano-error-casilla'); campo.focus(); };
 const _casilla = (titulo, tipo, rotulo, valor, sub = null) => ({ titulo, sub, cuerpo: vista.htmlHojaCasilla({ tipo, rotulo, valor }), pie: _LISTO });
 
 const _TITULO_CUENTA = { ingreso: '¿A dónde llegó?', 'me-pagaron': '¿A dónde llegó?', transferir: '¿De dónde sale?', fondo: '¿Dónde está?', deudas: '¿A qué cuenta entró?' };
@@ -885,10 +901,11 @@ const HOJAS = {
     const { cuentas, tarjetas, ocultos } = _d();
     if (!cuentas.length && _m.tipo === 'ingreso') return { titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: hojas.htmlHojaBancos({ accion: _PONER, elegido: _m.bancoNuevo }) };
     return {
-      titulo: _TITULO_CUENTA[_m.tipo] ?? (_m.tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿De dónde salió?'),
+      titulo: _m.porLlegar ? '¿A dónde llega?' : _TITULO_CUENTA[_m.tipo] ?? (_m.tipo === 'fijos' && !_m.yaPago ? '¿Con qué lo pagas?' : '¿De dónde salió?'),
       cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: _m.tipo === 'gasto' ? tarjetas : [], elegida: _m.cuentaId, ocultos, accion: _PONER, otra: 'mano-agregar-cuenta', otraTarjeta: _m.tipo === 'gasto' ? 'mano-agregar-tarjeta' : '', porFuera: _POR_FUERA.has(_m.tipo) }),
     };
   },
+  cuentaDebito: () => { const { cuentas, ocultos } = _d(); return { titulo: '¿De qué cuenta sale?', cuerpo: hojas.htmlHojaCuenta({ cuentas, tarjetas: [], elegida: _m.cuentaDebitoId, ocultos, accion: 'mano-debito' }) }; },
   destino: () => {
     const { cuentas, ocultos } = _d();
     const conEfectivo = cuentas.some(c => bancoClase(c.banco) === 'efectivo');
@@ -910,11 +927,22 @@ const HOJAS = {
     _cuando = { frecuencia: _m.frecuencia, dia: _m.diaPago, mes: primero.slice(0, 7), semana: new Date(`${primero}T12:00:00`).getDay() };
     return { titulo: '¿Cuándo se paga?', cuerpo: _htmlCuando(), pie: hojas.boton({ texto: 'Listo', accion: 'mano-cuando-listo' }) };
   },
+  llegaEl: () => ({ titulo: '¿Qué día llega?', sub: _m.frecuencia === 'Mensual' ? 'El primero. Después, el mismo día de cada mes.' : null, cuerpo: htmlCalendario() }),
   mes: () => {
     _anio = Number((_m.hasta ?? hoy()).slice(0, 4)) + (!_m.hasta && hoy().slice(5, 7) === '12' ? 1 : 0);
     return { titulo: { presto: '¿Cuándo te paga?', inversion: '¿Hasta cuándo?' }[_m.tipo] ?? '¿Para cuándo es?', cuerpo: _htmlMes() };
   },
   dia: () => ({ titulo: '¿Qué día pagas?', cuerpo: vista.htmlHojaDia(_m.diaPago, 'No tiene fecha') }),
+  cupo: () => _casilla('¿Cuál es el cupo?', 'pesos', 'El cupo total', _m.cupo, 'Es lo máximo que te presta la tarjeta. Está en tu extracto.'),
+  cuotasRestantes: () => _casilla('¿Cuántas cuotas te faltan?', 'numero', 'Las que faltan', _m.cuotasRestantes),
+  pago: () => _casilla('Datos para pagar', 'texto', 'Llave o número de cuenta', _m.pago, 'Cuando vayas a pagar, los copias con un toque.'),
+  meses: () => {
+    const alMes = datos.objetivoDelFondo(_m, S, 1);
+    return {
+      titulo: '¿Para cuántos meses?', sub: alMes ? 'Es lo que necesitas para tus pagos fijos si un mes no te llega dinero.' : 'Se mide con tus pagos fijos. Cuando los anotes, Finko te dice cuánto es.',
+      cuerpo: _opciones('meses', NIVELES_FONDO.map(n => [String(n.meses), n.titulo, alMes ? f(alMes * n.meses) : '']), String(_m.meses ?? 3)),
+    };
+  },
   clase: () => {
     const campo = FORMULARIOS[_m.tipo].clases;
     return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).filter(([id]) => id !== 'tarjeta' || _m[campo] === id).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
@@ -925,8 +953,10 @@ const HOJAS = {
   cuota: () => _casilla('¿Cuánto pagas cada mes?', 'pesos', 'La cuota', _m.cuota),
   comision: () => _casilla('¿Cuánto te cobró el banco?', 'pesos', 'El cobro', _m.comision),
   interes: () => {
-    const titulo = _m.tipo === 'inversion' ? '¿Cuánto te da al año?' : _interesDelMes() ? '¿Cuánto cobran al mes?' : '¿Cuánto cobra al año?';
-    return _casilla(_m.tipo === 'presto' ? '¿Cuánto le cobras al mes?' : titulo, 'porcentaje', 'El interés', _m.interes, _m.tipo === 'deudas' && !_interesDelMes() ? 'Está en tu extracto como E.A.' : null);
+    if (_m.tipo === 'presto' || _m.tipo === 'inversion') return _casilla(_m.tipo === 'presto' ? '¿Cuánto le cobras al mes?' : '¿Cuánto te da al año?', 'porcentaje', 'El interés', _m.interes);
+    // El extracto suele traer los dos: se empieza por el del mes.
+    const alMes = !(datos.tasaDe(_m) > 0) || datos.alMesElInteres(_m);
+    return { titulo: '¿Cuánto interés te cobran?', sub: ['banco', 'tarjeta'].includes(_m.aQuien) ? 'Está en tu extracto.' : null, cuerpo: vista.htmlHojaInteres({ valor: datos.tasaDe(_m) > 0 ? _m.interes : '', alMes }), pie: _LISTO };
   },
   nota: () => _casilla('Una nota', 'texto', 'Lo que quieras recordar', _m.nota),
   otraCuenta: () => ({
@@ -971,10 +1001,11 @@ function _abrirHoja(nombre, origen = null) {
   mini.dataset.hoja = nombre;
   abrirMiniHoja(mini, { origen });
   if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _m.fecha, alElegir: iso => _poner('fecha', iso) });
+  if (nombre === 'llegaEl') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _m.llegaEl ?? '', futura: true, alElegir: iso => _poner('llegaEl', iso) });
 }
 
-const _SI_NO = new Set(['automatico', 'yaPago', 'cambia', 'meEntro', 'soloParte']);
-const _NUMEROS = new Set(['cuotas', 'diaPago', 'monto', 'cuota', 'comision']);
+const _SI_NO = new Set(['automatico', 'yaPago', 'cambia', 'meEntro', 'soloParte', 'porLlegar']);
+const _NUMEROS = new Set(['cuotas', 'diaPago', 'monto', 'cuota', 'comision', 'cupo', 'cuotasRestantes', 'meses']);
 
 /** Lo que se eligió de una hoja, una ficha o un aviso. */
 function _poner(campo, valor) {
@@ -997,6 +1028,9 @@ function _poner(campo, valor) {
   if (campo === 'banco') _m.bancoDicho = true;
   if (campo === 'frecuencia') Object.assign(_m, { repiteDicho: true, fijoId: null });
   if (campo === 'meEntro' && _m.meEntro) _m.cuentaId = sabe.cuentaDeSiempre(sabe.activas(S.cuentas), S.gastos ?? []) ?? sabe.activas(S.cuentas)[0]?.id;
+  if (campo === 'automatico' && _m.tipo === 'deudas') _m.cuentaDebitoId ??= sabe.cuentaDeSiempre(sabe.activas(S.cuentas), S.gastos ?? []) ?? sabe.activas(S.cuentas)[0]?.id ?? null;
+  if (campo === 'aQuien' && esDePalabra(_m)) _m.automatico = false;
+  if (campo === 'aQuien' && ['almacen', 'tienda'].includes(valor)) _m.meEntro = false;
   if (campo === 'monto') _m.pesosDichos = true;
   _p.error = null;
   _pintar({ foco: hoja ? `#mano-form [data-hoja="${hoja}"]` : campo === 'monto' ? '#mano-pie .ini-boton' : `#mano-form [data-campo="${campo}"]${campo === 'id' || campo === 'categoria' ? `[data-valor="${CSS.escape(valor)}"]` : ''}` });
@@ -1022,12 +1056,18 @@ function _ponerCasilla() {
   }
   if (hoja === 'dicho') { if (!texto) { _el('mano-casilla').focus(); return; } _cerrarHoja(); if (texto !== _p.dicho) _loOido(texto); return; }
   if (hoja === 'nombreDeOtra') { if (texto) _ponerOtraCuenta(texto); else _el('mano-casilla').focus(); return; }
-  _poner(hoja, hoja === 'nota' || hoja === 'interes' ? texto : String(desdeMiles(texto) ?? ''));
+  if (hoja === 'pago') { const { error } = leerDatoPago(texto); if (error) { _faltaEnLaHoja(error); return; } }
+  if (hoja === 'interes' && ['deudas', 'tarjeta'].includes(_m.tipo)) {
+    const alMes = _mini().querySelector('[data-action="mano-unidad"][aria-pressed="true"]').dataset.valor === 'mensual';
+    if (datos.tasaDe({ interes: texto }) > (alMes ? TASA_IMPOSIBLE.mensual : TASA_IMPOSIBLE.EA)) { _faltaEnLaHoja('Ese interés es demasiado alto. Revísalo.'); return; }
+    _m.interesUnidad = alMes ? 'mensual' : 'EA';
+  }
+  _poner(hoja, ['nota', 'interes', 'pago'].includes(hoja) ? texto : String(desdeMiles(texto) ?? ''));
 }
 
 // ── GUARDAR ──────────────────────────────────────────────────────
 
-const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', parte: '[data-campo="subcategoriaId"]', cuenta: ':is(#mano-form, #mano-pie) [data-hoja="cuenta"]', destino: '#mano-form [data-hoja="destino"]', banco: '#mano-form [data-hoja="banco"]' };
+const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', parte: '[data-campo="subcategoriaId"]', cuenta: ':is(#mano-form, #mano-pie) [data-hoja="cuenta"]', destino: '#mano-form [data-hoja="destino"]', banco: '#mano-form [data-hoja="banco"]', cupo: '#mano-form [data-hoja="cupo"]', llegaEl: '#mano-form [data-hoja="llegaEl"]', cuota: '#mano-form [data-hoja="cuota"]', dia: '#mano-form [data-hoja="dia"]' };
 
 /** Cómo se llama lo que sale, para pedir su lugar. */
 const _QUE_SALE = { gasto: 'gasto', presto: 'préstamo', inversion: 'dinero' };
@@ -1126,6 +1166,8 @@ export function registrarMano() {
     'mano-hoja': el => _abrirHoja(el.dataset.hoja, el),
     [_PONER]: el => _poner(el.dataset.campo, el.dataset.valor),
     'mano-destino': el => _poner('destinoId', el.dataset.valor),
+    'mano-debito': el => _poner('cuentaDebitoId', el.dataset.valor),
+    'mano-unidad': (el) => { for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el)); },
     'mano-voltear': () => {
       if (datos.esNueva(_m.destinoId) || !_m.destinoId) { announce('Esa cuenta todavía no tiene dinero.', 'assertive'); return; }
       Object.assign(_m, { cuentaId: _m.destinoId, destinoId: _m.cuentaId });
@@ -1182,6 +1224,7 @@ export function registrarMano() {
     'apunte-otra-cuenta': ({ dataset: { valor } }) => { if (valor === 'Otro') _abrirHoja('nombreDeOtra'); else _ponerOtraCuenta(valor); },
     'apunte-no-es': () => { _m.noEs = true; _pintar({ foco: '#mano-pie .ini-boton' }); },
     'apunte-mensaje': _FORMAS.mensaje,
+    'apunte-por-llegar': () => { _p.rapido = false; _pasarA('ingreso', { porLlegar: true }); _pintar({ arriba: true, foco: '[data-campo="porLlegar"][aria-pressed="true"]' }); },
     'apunte-seguido': ({ dataset: { id } }) => {
       const g = (S.gastos ?? []).find(x => x.id === id);
       if (!g) return;

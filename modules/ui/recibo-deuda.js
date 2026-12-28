@@ -287,6 +287,7 @@ export function abrirDeuda(id) {
     if (d.tarjeta) partes.push(_porDentroDeLaTarjeta(d, c));
     else partes.push(vista.htmlComoVas(d, con), d.noBaja ? '' : vista.htmlADondeVa(d, { ...con, explica: con.nivel !== 'avanzado' }));
   }
+  if (!d.terminada) partes.push(vista.htmlParaPagar(c, con));
   if (!basico || d.terminada) partes.push(vista.htmlPagos(d.pagos, con));
   _mostrar(d.tarjeta ? 'Tu tarjeta' : 'Tu deuda', { cuerpo: partes.join(''), pie: vista.htmlPieDeuda({ ...d, puedePasar: !d.tarjeta && !d.terminada }) });
   return true;
@@ -511,14 +512,6 @@ function _pasarLaCuota() {
 
 // ── CONECTAR ─────────────────────────────────────────────────────
 
-/** Qué formulario abre "¿A quién le debes?": lo que no es un banco pregunta el nombre de una vez. */
-const _QUIEN = {
-  persona: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal' }], banco: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad' }],
-  cooperativa: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra' }],
-  almacen: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', entidad: 'otra', categoria: 'Compra a cuotas' }],
-  tienda: ['comp-nueva-deuda-con-datos', { tipo: 'deuda-personal', nombre: 'La tienda' }],
-};
-
 /** Se llama una vez desde bootstrap.js, después de los pagos fijos. */
 export function initReciboDeuda() {
   if (!_overlay()) return;
@@ -578,7 +571,8 @@ export function initReciboDeuda() {
     'deuda-pasar-cuota': _pasarLaCuota,
     'deuda-deshacer-final': () => { _abono.deshacer(); decirQueCambio(''); _cerrar(); renderAll(); announce('Listo. El pago se deshizo.'); },
     'deuda-al-fondo': () => { _cerrar(); location.hash = '#fondo'; },
-    'deuda-agregar': (el) => { const [accion, datos] = _QUIEN[el.dataset.quien] ?? ['comp-elegir-tipo-nuevo-mano']; _irA(accion, datos); },
+    // Con a quién ya elegido, sigue el formulario del +; "Otra deuda" abre el + (ADR 376).
+    'deuda-agregar': async ({ dataset: { quien } }) => { if (quien) (await import('./mano.js')).abrirMano({ tipo: 'deudas', con: { aQuien: quien } }); else _irA('registrar-segun-seccion'); },
   };
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
   _overlay().addEventListener('input', (e) => {

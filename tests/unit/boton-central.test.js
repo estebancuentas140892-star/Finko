@@ -62,7 +62,7 @@ describe('los formularios de "Llenar a mano"', () => {
   it('pagar, abonar y cobrar se muestran en su parte, pero no se ofrecen (ADR 298)', () => {
     expect([grandeDe('pago-fijo'), grandeDe('abono'), grandeDe('me-pagaron')]).toEqual(['fijos', 'deudas', 'presto']);
     const caminos = Object.entries(FORMULARIOS).filter(([, t]) => t.caminos);
-    expect(caminos.map(([tipo]) => tipo)).toEqual(['fondo']);
+    expect(caminos.map(([tipo]) => tipo)).toEqual(['fondo', 'cuenta']);
     expect(caminos[0][1].caminos.map(c => c.tipo)).toEqual(['fondo', 'fondo-sacar']);
     for (const tipo of ['metas-aporte', 'apartados-aporte']) expect(FORMULARIOS).not.toHaveProperty([tipo]);
   });

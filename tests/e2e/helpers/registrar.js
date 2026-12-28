@@ -59,9 +59,9 @@ export async function abrirFichaDeLaDeuda(page, id) {
   await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
 }
 
-/** Desde #deudas en el teléfono, "Agregar una deuda" y con quién es. */
+/** El formulario de una deuda del computador, y con quién es: en el teléfono ya no tiene botón (ADR 376). */
 export async function agregarDeuda(page, tipo = 'deuda-entidad') {
-  await page.locator('#lista-compromisos [data-action="deuda-agregar"]:not([data-quien])').click({ timeout: 10_000 });
+  await hacer(page, 'comp-elegir-tipo-nuevo-mano');
   await page.locator('#modal-compromiso[data-open] .deuda-con__op').nth(tipo === 'deuda-entidad' ? 0 : 1).click();
 }
 

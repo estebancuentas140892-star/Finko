@@ -20,18 +20,21 @@ import { normalizarPersonal } from '../dominio/personales/logic.js';
 import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
+import { normalizarIngreso } from '../dominio/tesoreria/logic/ingresos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { calcularTransferencia, normalizarTransferencia } from '../dominio/tesoreria/logic/transferencias.js';
 import { bancoClase } from '../infra/bancos.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { editar, eliminar, genId, guardar } from '../infra/crud.js';
 import { renderAll } from '../infra/render.js';
+import { leerDatoPago } from '../infra/llaves.js';
 import { f, hoy } from '../infra/utils.js';
 import { detalleDe } from './anotar-datos.js';
 import { guardarElNuevo, guardarElPago } from './anotar-fijo.js';
 import { deshacerTransferencia, loQuePaso } from './dinero-pasa.js';
-import { categoriaDelFijo, cobroDelGobierno, destinoDe, enUnaFecha, esNueva, limiteDe, limiteDeLaParte, mesesHasta, nombreDelLimite, proximoDia, tasaDe } from './mano-datos.js';
-import { claseDe } from './mano-tipos.js';
+import { anotarElQueSeEsperaba } from './ingresos-por-llegar.js';
+import { alMesElInteres, categoriaDelFijo, cobroDelGobierno, cuandoLlega, destinoDe, enUnaFecha, esNueva, limiteDe, limiteDeLaParte, mesesHasta, nombreDelLimite, proximoDia, tasaDe } from './mano-datos.js';
+import { claseDe, esDePalabra } from './mano-tipos.js';
 
 /** @typedef {import('./mano-datos.js').Mano & Record<string, any>} Mano */
 /**
@@ -75,7 +78,7 @@ function _alFondo(monto, m) {
   const fondo = ahorro.fondoEmergencia ??= { activo: false, metaMeses: 3, montoActual: 0 };
   const aporte = { id: genId(), monto, fecha: m.fecha, nota: m.nota?.trim() || (monto < 0 ? 'Lo que sacaste del fondo' : undefined) };
   // El primer guardado empieza el fondo, en la cuenta donde está el dinero.
-  if (!fondo.activo) Object.assign(fondo, { activo: true, ...(m.cuentaId ? { guardadoEn: { cuentaId: m.cuentaId, lugar: 'disponible', espacio: null, bolsillo: null } } : {}) });
+  if (!fondo.activo) Object.assign(fondo, { activo: true, metaMeses: m.meses ?? fondo.metaMeses ?? 3, ...(m.cuentaId ? { guardadoEn: { cuentaId: m.cuentaId, lugar: 'disponible', espacio: null, bolsillo: null } } : {}) });
   ahorro.aportes = [...(ahorro.aportes ?? []), aporte];
   const contar = () => {
     fondo.completado = calcularProgresoFondo(calcularMontoTotalFondo(fondo.montoActual, ahorro.aportes), calcularObjetivoFondo(gastosFijosMensuales(S.compromisos), fondo.metaMeses)).completado;
@@ -93,6 +96,18 @@ function _alFondo(monto, m) {
   };
 }
 
+/** El interés como se dijo: vacío es "no sé" y 0, "no me cobran". */
+const _interesDe = m => (String(m.interes ?? '').trim() ? { tasa: Math.round(tasaDe(m) * 1e6) / 1e8, tasaUnidad: alMesElInteres(m) ? 'mensual' : 'EA' } : {});
+
+/** Un ingreso que todavía no llega: Inicio pregunta por él ese día (ADR 376). */
+function _esperar(m) {
+  const fechaInicio = cuandoLlega(m, hoy());
+  const diaPago = m.frecuencia === 'Quincenal' ? 15 : Number(fechaInicio.slice(8));
+  const ingreso = normalizarIngreso({ descripcion: m.nombre.trim() || 'Ingreso', monto: m.monto, categoria: m.categoria ?? '', cuentaId: m.cuentaId ?? '', frecuencia: m.frecuencia || 'Única vez', diaPago });
+  const { deshacer } = _nuevo('ingresos', { ...ingreso, diaPago, fechaInicio, porConfirmar: true });
+  return { parte: 'agenda', deshacer };
+}
+
 const _cuentaEn = (banco, nombre, saldo) => normalizarCuenta({ banco, nombre, tipo: bancoClase(banco) === 'banco' || banco === 'Otro' ? 'Ahorros' : '', saldo });
 
 /** @type {Record<string, (m: Mano, d: object) => Guardado>} */
@@ -107,6 +122,8 @@ const _GUARDAR = {
   },
 
   ingreso(m) {
+    if (m.porLlegar) return _esperar(m);
+    if (m.esperado) return { parte: 'movimientos', deshacer: anotarElQueSeEsperaba(m.esperado, { monto: m.monto, descripcion: m.nombre.trim() || 'Ingreso', categoria: m.categoria ?? '', fecha: m.fecha, cuentaId: m.cuentaId ?? '' }, m.bancoNuevo ? _cuentaEn(m.bancoNuevo, m.bancoNuevo, 0) : null) };
     const { deshacer } = anotarIngreso(
       { monto: m.monto, descripcion: m.nombre.trim() || 'Ingreso', categoria: m.categoria ?? '', fecha: m.fecha, cuentaId: m.cuentaId ?? '' },
       {
@@ -148,13 +165,17 @@ const _GUARDAR = {
   },
 
   deudas(m) {
-    const persona = m.aQuien === 'persona';
+    const persona = esDePalabra(m);
+    const tienda = m.aQuien === 'tienda';
     const recibe = m.meEntro && m.cuentaId ? m.cuentaId : null;
     const deuda = normalizarCompromiso(datosDeFormaPago({
-      tipo: persona ? 'deuda-personal' : 'deuda-entidad', descripcion: m.nombre, saldoTotal: m.monto, cuotaMensual: m.cuota ?? '', diaPago: m.diaPago ?? '', frecuencia: 'Mensual',
-      categoria: claseDe(m)?.categoria ?? '', tasa: tasaDe(m) || '', tasaUnidad: persona ? 'mensual' : 'EA', nota: m.nota ?? '',
-      ...(persona ? { formaPago: enUnaFecha(m) ? 'fecha' : m.cuota > 0 ? 'cuotas' : 'cuando', fechaInicio: enUnaFecha(m) ? proximoDia(m.diaPago, hoy()) : '', cobraInteres: 'on' } : {}),
+      tipo: persona ? 'deuda-personal' : 'deuda-entidad', descripcion: m.nombre, saldoTotal: m.monto, cuotaMensual: tienda ? '' : m.cuota ?? '', diaPago: m.diaPago ?? '', frecuencia: 'Mensual',
+      categoria: claseDe(m)?.categoria ?? '', nota: m.nota ?? '', cuotasRestantes: m.aQuien === 'almacen' ? m.cuotasRestantes ?? '' : '',
+      ...(m.automatico && !persona ? { debitoAutomatico: 'on', cuentaDebitoId: m.cuentaDebitoId } : {}),
+      ...(persona ? { formaPago: enUnaFecha(m) ? 'fecha' : m.cuota > 0 && !tienda ? 'cuotas' : 'cuando', fechaInicio: enUnaFecha(m) ? proximoDia(m.diaPago, hoy()) : '', cobraInteres: 'on' } : {}),
     }));
+    const { pago } = leerDatoPago(m.pago);
+    Object.assign(deuda, tienda ? {} : _interesDe(m), pago ? { datosPago: pago } : {});
     if (recibe) Object.assign(deuda, { cuentaOrigenId: recibe, montoAcreditado: deuda.saldoTotal });
     const { id } = guardar('compromisos', deuda);
     _mover(recibe, m.monto);
@@ -211,6 +232,17 @@ const _GUARDAR = {
   },
 
   'me-pagaron': m => ({ parte: 'personales', deshacer: anotarPagoPersonal({ id: m.id, monto: m.monto, cuentaId: m.cuentaId, fecha: m.fecha }).deshacer }),
+
+  tarjeta(m) {
+    const { id, deshacer } = _nuevo('compromisos', {
+      ...normalizarCompromiso({
+        tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', descripcion: m.nombre, saldoTotal: m.monto, cupoTotal: m.cupo, cuotaMensual: m.cuota ?? '',
+        diaPago: m.diaPago ?? '', frecuencia: 'Mensual', nota: m.nota ?? '',
+      }), ..._interesDe(m),
+    });
+    // En $0 no es una deuda: sale en Mis cuentas (ADR 340 D2).
+    return m.monto > 0 ? { parte: 'deudas', deshacer, ver: { accion: 'deuda-ver', id } } : { parte: 'tesoreria', deshacer };
+  },
 
   cuenta(m) {
     return { parte: 'tesoreria', deshacer: _nuevo('cuentas', _cuentaEn(m.banco, m.nombre, m.monto)).deshacer };
