@@ -518,7 +518,7 @@ Corrige el dibujo adjunto de Tino manejando. Es la mascota de una app: conserva 
 
 QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
 
-QUÉ CAMBIAR: la cabrilla está cortada en diagonal por abajo a la derecha. Dibújala completa: un aro entero y redondo, sin ningún corte, del mismo color y grosor, con sus tres brazos y el centro. De su centro sale la columna de dirección, gruesa y café oscura, que baja en diagonal hacia la derecha y llega hasta la esquina inferior derecha del lienzo.
+QUÉ CAMBIAR: la cabrilla (el volante del carro) está cortada en diagonal por abajo a la derecha. Dibújala completa: un aro entero y redondo, sin ningún corte, del mismo color y grosor, con sus tres brazos y el centro. De su centro sale la columna de dirección, gruesa y café oscura, que baja en diagonal hacia la derecha y llega hasta la esquina inferior derecha del lienzo.
 
 POSTURA: Tino va sentado de lado, mirando a la derecha. La mano del fondo agarra la cabrilla por arriba y el otro brazo descansa sobre el carriel, igual que ahora.
 
