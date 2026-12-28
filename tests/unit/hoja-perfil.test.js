@@ -61,7 +61,7 @@ describe('htmlHojaPerfil()', () => {
     expect(d.querySelector('.hoja-perfil__avatar').textContent).toBe('LG');
   });
 
-  it('el tema va arriba, con sus tres teclas y la escogida apretada (ADR 368)', () => {
+  it('el tema va arriba, con sus tres teclas y la escogida apretada (ADR 370)', () => {
     const d = div(htmlHojaPerfil({ ...base, hijos: [SOFIA], tema: 'auto' }));
     const teclas = [...d.querySelectorAll('[data-action="tema-elegir"]')];
     expect(teclas.map(b => b.textContent.trim())).toEqual(['Claro', 'Oscuro', 'Como el celular']);

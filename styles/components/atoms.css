@@ -300,6 +300,7 @@
 .cat-teja[data-dom="ahorro"]      { --cat-dom: var(--fk-dom-ahorro);      --cat-dom-text: var(--fk-dom-ahorro-text); }
 .cat-teja[data-dom="inversion"]   { --cat-dom: var(--fk-dom-inversion);   --cat-dom-text: var(--fk-dom-inversion-text); }
 .cat-teja[data-dom="agenda"]      { --cat-dom: var(--fk-dom-agenda);      --cat-dom-text: var(--fk-dom-agenda-text); }
+.cat-teja[data-dom="fijos"]       { --cat-dom: var(--fk-cat-fijos);       --cat-dom-text: var(--fk-cat-fijos); }
 
 /* ADR 182 D1: la teja de un gasto lleva el tono de su categoría (tokens
    `--fk-cat-*`; el claro los oscurece en themes.css). Va después de los
@@ -322,6 +323,8 @@
 .cat-teja[data-cat="tecnologia"]      { --cat-dom: var(--fk-cat-tecnologia); --cat-dom-text: var(--fk-cat-tecnologia); }
 .cat-teja[data-cat="servicios"]       { --cat-dom: var(--fk-cat-servicios); --cat-dom-text: var(--fk-cat-servicios); }
 .cat-teja[data-cat="otros"]           { --cat-dom: var(--fk-cat-otros); --cat-dom-text: var(--fk-cat-otros); }
+.cat-teja[data-cat="fijos"]           { --cat-dom: var(--fk-cat-fijos); --cat-dom-text: var(--fk-cat-fijos); }
+.cat-teja[data-cat="deudas"]          { --cat-dom: var(--fk-cat-deudas); --cat-dom-text: var(--fk-cat-deudas); }
 
 /* ── Estado de un pago (AH.1, ADR 150 D1) ─────────────────────────
    Ícono y palabra, nunca solo color; uno por fila y el monto queda

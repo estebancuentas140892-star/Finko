@@ -1,7 +1,7 @@
 # ADR 363: Un lugar a la vez, y volver en plata
 
 - **Fecha:** 2026-12-27
-- **Estado:** Vigente. Ajusta el [ADR 271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) (el lugar abierto) y el [ADR 355](355-los-cuadros-de-los-bancos-parejos.md).
+- **Estado:** Vigente (D4 lo cambia el [ADR 367](367-volver-y-cerrar.md)). Ajusta el [ADR 271](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) (el lugar abierto) y el [ADR 355](355-los-cuadros-de-los-bancos-parejos.md).
 - **Alcance:** "¿Dónde tienes tu dinero?" en la primera vez y al abrirla desde Inicio, en los tres niveles.
 
 ## Contexto

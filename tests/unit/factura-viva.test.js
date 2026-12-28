@@ -41,13 +41,29 @@ describe('cada dato está una sola vez: en la factura o entre lo que falta', () 
 describe('lo que falta espera en su renglón (ADR 347)', () => {
   it('cada uno en su lugar, y lo necesario se nota', () => {
     const x = dom(htmlTarjeta(ingreso({ cuentaId: null }), D));
-    expect(textos(x, '.fac__fila')).toEqual(['Llegó a Escoger', 'Fecha Hoy', 'Se repite Escoger']);
-    expect(textos(x, '[data-necesario]')).toEqual(['Llegó a Escoger']);
+    expect(textos(x, '.fac__fila')).toEqual(['Llegó a ¿Cuál?', 'Fecha Hoy', 'Se repite Opcional']);
+    expect(textos(x, '[data-necesario]')).toEqual(['Llegó a ¿Cuál?']);
+    expect(textos(x, '[data-opcional]')).toEqual(['Se repite Opcional']);
   });
   it('sin rótulo, el botón lo dice todo; lo que no se pide no sale', () => {
     const x = dom(htmlRenglones([{ hoja: 'p', rotulo: '', falta: 'Fue para alguien más', icono: 'personales' }, { hoja: 'q', rotulo: 'Q', falta: '' }], { accion: 'x' }));
     expect(textos(x, 'button')).toEqual(['Fue para alguien más']);
   });
+});
+
+describe('se nota qué se puede llenar (ADR 366)', () => {
+  const falta = html => textos(dom(html), '.fac__fila--falta');
+  it('la foto se puede dejar así; la categoría, no', () => {
+    const x = dom(htmlTarjeta(gasto(), D));
+    expect(textos(x, '.fac__fila--falta:not([data-opcional])')).toEqual(['Categoría ¿Cuál?']);
+    expect(textos(x, '[data-opcional]')).toEqual(['Foto Opcional']);
+  });
+  it('sin nombre, el espacio pregunta; con nombre, queda impreso', () => {
+    expect(textos(dom(htmlTarjeta(gasto({ nombre: '' }), D)), '.ano-nombre--falta')).toEqual(['¿En qué fue?']);
+    expect(textos(dom(htmlTarjeta(ingreso({ nombre: '' }), D)), '.ano-nombre--falta')).toEqual(['¿De dónde llegó?']);
+    expect(textos(dom(htmlTarjeta(gasto(), D)), '.ano-nombre--falta')).toEqual([]);
+  });
+  it('ya llena, no pide nada', () => expect(falta(htmlTarjeta(gasto({ categoria: 'Restaurantes' }), { ...D, conFactura: true }))).toEqual([]));
 });
 
 describe('lo que se resalta', () => {

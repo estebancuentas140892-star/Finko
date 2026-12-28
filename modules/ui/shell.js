@@ -120,7 +120,7 @@ function applyTheme(light) {
 }
 
 /**
- * Lo que la persona escogió (ADR 368): claro, oscuro o como el celular. Sin
+ * Lo que la persona escogió (ADR 370): claro, oscuro o como el celular. Sin
  * nada guardado, oscuro.
  *
  * @returns {'light'|'dark'|'auto'}
@@ -190,7 +190,7 @@ export function conFundido(swap) {
 }
 
 function _syncThemeButton(light) {
-  // Las tres teclas de "Tu perfil", en el teléfono (ADR 368).
+  // Las tres teclas de "Tu perfil", en el teléfono (ADR 370).
   const tema = temaElegido();
   document.querySelectorAll('[data-action="tema-elegir"]').forEach((el) => {
     el.setAttribute('aria-pressed', String(el.dataset.tema === tema));

@@ -23,8 +23,24 @@
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
 
-  /* Volver deja todo como está: en plata, y se ve que se aprieta (ADR 363). */
-  body:not(.kid) .pu__volver { gap: 8px; margin: -8px 0 4px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-bold); }
+  /* ── VOLVER Y CERRAR (ADR 367) ───────────────────────────────
+     Un par en toda la app: aro de plata, centro abombado con brillo y la figura
+     en metal. El nombre del destino queda para el lector de pantalla. El centro
+     toma el color de la parte donde se está. */
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not(.mas-sheet__close, .ini-hoja__cerrar) { position: relative; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not([hidden]) { isolation: isolate; flex: none; box-sizing: border-box; width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fk-aro); box-shadow: var(--fk-aro-borde); font-size: 0; gap: 0; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::before { position: absolute; inset: 3.5px; z-index: -1; border-radius: 50%; background: var(--fk-aro-brillo), var(--aro-centro, var(--fk-aro-centro)); box-shadow: var(--fk-aro-hondo); content: ''; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::after { position: absolute; inset: 0; background: var(--fk-glifo-cerrar) center / 22px no-repeat; content: ''; }
+  body:not(.kid) :is(.pu__volver, #anotar-atras, #mano-atras, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, [aria-label="Volver"])::after { background-image: var(--fk-glifo-volver); }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 0; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
+  body:not(.kid) :is(.anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab, .section) { --aro-centro: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 9%); }
+  body:not(.kid) .pu__volver { margin: -1px 0 -3px; }
+  body:not(.kid) .modal__header:has(> .modal__atras:not([hidden])) { padding-left: 14px; }
+  body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+  @media (forced-colors: active) {
+    body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 1; }
+  }
 
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
   body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
@@ -85,7 +101,7 @@
     body:not(.kid) :is(.ini-hoja__pie, .mini-hoja__pie) > .ano-dias > .ini-boton:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
 
-  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 368) ────────────────
+  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 370) ────────────────
      Tres teclas de plata que encajan. La escogida queda apretada, con la
      luz dorada de "estás aquí", igual en claro y en oscuro. */
   .hoja-perfil__tema { display: flex; flex-direction: column; gap: 8px; }

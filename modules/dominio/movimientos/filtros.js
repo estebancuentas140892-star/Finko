@@ -29,7 +29,7 @@ import { claseMovimiento, descripcionMovimiento, SALE_SIN_GASTARSE } from './log
  */
 export const GRUPOS_TIPO = Object.freeze([
   { clave: 'gastos',         nombre: 'Gastos del día a día', corto: 'Día a día',      dom: 'gastos',      icono: 'i-gastos' },
-  { clave: 'fijos',          nombre: 'Gastos fijos',         corto: 'Gastos fijos',   dom: 'agenda',      icono: 'i-recurring' },
+  { clave: 'fijos',          nombre: 'Gastos fijos',         corto: 'Gastos fijos',   dom: 'fijos',       icono: 'i-recurring' },
   { clave: 'deudas',         nombre: 'Pagos de deudas',      corto: 'Deudas',         dom: 'compromisos', icono: 'i-deudas' },
   { clave: 'ingresos',       nombre: 'Ingresos',             corto: 'Ingresos',       dom: 'ingresos',    icono: 'i-saldo' },
   { clave: 'transferencias', nombre: 'Transferencias',       corto: 'Transferencias', dom: 'tesoreria',   icono: 'i-transferencia' },

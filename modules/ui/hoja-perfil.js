@@ -10,7 +10,7 @@
  * - Cada fila lleva a su bloque de Ajustes, que ya existe.
  * - "Comparte Finko" (ADR 226 D4) abre la hoja de compartir del sistema o,
  *   sin ella, lleva a su bloque de Ajustes.
- * - El tema se escoge aquí y se ve de una vez, sin cerrar la hoja (ADR 368).
+ * - El tema se escoge aquí y se ve de una vez, sin cerrar la hoja (ADR 370).
  *   Es su único lugar en el teléfono.
  * - "Pasarle el teléfono a {nombre}" usa el cambio de perfil de siempre
  *   (`entrarComo`, ADR 093 D1): de adulto a niño es libre, y volver pide el
@@ -38,7 +38,7 @@ const TITULO_BLOQUE = {
   nube:      'config-nube-title',
 };
 
-/** Las tres formas de ver Finko (ADR 368). */
+/** Las tres formas de ver Finko (ADR 370). */
 const TEMAS = [
   { tema: 'light', nombre: 'Claro', icono: 'sun' },
   { tema: 'dark', nombre: 'Oscuro', icono: 'moon' },

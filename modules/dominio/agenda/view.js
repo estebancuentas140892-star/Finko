@@ -1229,7 +1229,7 @@ function _renderDetalleItem(c, viewYear, viewMonth, dia) {
     ? (c.icono || (c.categoria ? iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) : null))
     : null;
   const icono   = marca ? tejaMarca(marca)
-    : simboloCategoria ? tejaCategoria(simboloCategoria, 'presupuesto')
+    : simboloCategoria ? tejaCategoria(simboloCategoria, 'fijos')
     : icon(ICONO_TIPO[tipo] ?? 'recurring');
   // AG.4: con categoría predefinida, el título (desc) ya ES la categoría
   // (normalizarCompromiso), así que repetirla aquí sería redundante. Solo se

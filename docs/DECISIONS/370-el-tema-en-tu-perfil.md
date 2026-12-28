@@ -1,4 +1,4 @@
-# ADR 368: El tema claro y oscuro se escoge en "Tu perfil"
+# ADR 370: El tema claro y oscuro se escoge en "Tu perfil"
 
 - **Fecha:** 2026-12-27
 - **Estado:** Vigente. Cambia el [ADR 273](273-ubicarse-mas-y-buscar.md) D2 (el botón del tema en Más) y completa el [ADR 265](265-ajustes-solo-lo-que-sirve.md) D1.
