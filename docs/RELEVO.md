@@ -46,6 +46,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### La Primera impresión, hasta lo más mínimo (cuenta de Astrid)
+- **Rama:** `claude/project-thread-qj7g1a`, ADR 378 si hace falta. 2026-12-28, 2:40 p. m.
+- **Siguiente paso:** recorrerla en los tres niveles y anotar qué falla.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
