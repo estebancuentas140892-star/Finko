@@ -143,6 +143,11 @@
   /* Tarjeta de identidad (ADR 127 D5): el total de cada sección va en el
      tono profundo de su color, igual en los dos temas. La tinta es el
      fondo del bosque más oscuro; el texto y las capas de adentro, blanco. */
+  /* ADR 369: el cielo de la meta de un viaje, con texto blanco (5,6 y 9,3 a 1). */
+  --fk-viaje-1:      #7446d6;
+  --fk-viaje-2:      #4e2aa3;
+  --fk-viaje-falta:  rgba(255, 255, 255, 0.72);
+  --fk-viaje-sombra: rgba(20, 5, 60, 0.45);
   --fk-hero-tinta:   #0a0f0e;
   --fk-hero-texto:   #ffffff;
   --fk-hero-texto-2: rgba(255, 255, 255, 0.86);

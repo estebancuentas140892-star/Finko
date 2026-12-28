@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Ahorro
 
-> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-27. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** las ocho imágenes `hoy-8` a `hoy-11`, dos por ventana (la app de hoy con datos inventados). Son las ventanas 8 a 11 del lienzo.
 > **Al pegarlo se aceptan tres propuestas:** "Sacar" pasa del + a la sección Fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md) ya lo prevé), el aviso de "completa primero tu fondo" pasa a Inicio ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md) D6 lo dejó pendiente), y un CDT vencido pregunta qué pasó con ese dinero (BUG-047).
 > **Al programar:** "Empezar mi fondo" no sale de la app hasta que el + pregunte los meses ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3).
@@ -44,6 +44,7 @@ Responde "¿cuánto me falta para lo que quiero?". Una meta es algo que la perso
 - No se puede perder: cuánto ha reunido entre todas y qué parte es; las que tienen plazo, de la más cercana a la más lejana, con cuánto falta, en cuántos días y cuánto aportar; las que no tienen plazo; las logradas.
 - Al tocar una: cuánto necesita, para cuándo, qué es, dónde lo guarda, una nota y sus aportes. Se corrige tocando el dato.
 - Al aportar: de qué cuenta sale y cuánto queda en ella, su cuota o lo que falta, y cómo sube el avance.
+- La meta de un viaje ya está aprobada y en la app: una ruta con un avión que empieza en 0 y avanza con cada aporte. No la rediseñes: ponla en su lugar y dime si otras metas deberían tener su propio recorrido.
 - Casos: vacía, con el puente a Reservas; una sola; muchas; atrasada; sin plazo; recién lograda, con "Ya la usé"; la cuenta no alcanza para aportar.
 
 4. INVERSIÓN

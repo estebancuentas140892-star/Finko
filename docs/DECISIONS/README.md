@@ -353,6 +353,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 364 | [Un lugar antes de registrar](364-un-lugar-antes-de-registrar.md) | Vigente (extiende el 271 y el 293) |
 | 368 | [Al transferir o retirar se ve pasar el dinero](368-ver-pasar-el-dinero.md) | Vigente (completa el 349) |
 | 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |
+| 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
