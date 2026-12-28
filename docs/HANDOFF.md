@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la parte de arriba de Inicio. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: "Por qué te lo decimos". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**"Por qué te lo decimos" con su línea - 2026-12-27**
+La cuenta de cada consejo, en renglones ([ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md)). SW v1152.
+
 **La parte de arriba de Inicio, una sola figura - 2026-12-27**
 De "Ver opciones" a los grupos ([ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)). SW v1151.
 
@@ -40,9 +43,6 @@ Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISION
 
 **Inicio sin cuentas, fijo y completo - 2026-12-27**
 Nada se desliza ni cambia de tamaño al recargar ([ADR 359](DECISIONS/359-inicio-sin-cuentas-queda-fijo.md)). SW v1147.
-
-**"Guarda para una emergencia" muestra cuánto te queda - 2026-12-27**
-Con una barra de lo que sobraría ([ADR 358](DECISIONS/358-guardar-muestra-lo-que-te-queda.md)). SW v1146.
 
 ---
 

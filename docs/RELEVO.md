@@ -46,6 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
+### Las ventanas de consejos (cuenta de Linay)
+- **Rama:** `claude/project-thread-olpd8h`, ADR 362. 2026-12-27, 9:20 p. m.
+- **Qué es:** "Por qué te lo decimos" con su línea; después la línea de "Te faltan" y "Para una emergencia".
+- **Siguiente paso:** pruebas de `htmlPorque` (`ui/consejos.js`) y el visto de Linay a los colores en oscuro.
+
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
 - **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago

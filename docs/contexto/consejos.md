@@ -1,6 +1,6 @@
 # Ficha de contexto: Finko te aconseja
 
-> Revisado: 2026-12-25.
+> Revisado: 2026-12-27.
 
 > El consejo de Inicio en el celular ([ADR 286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: CON.2 (2026-12-27, SW v1146).
+- **Verificado contra**: CON.3 (2026-12-27, SW v1152).
 
 **Dónde vive**
 
@@ -16,6 +16,7 @@
 |---|---|---|
 | Cuál sale, sus textos y sus cifras | `modules/ui/consejos-cuales.js` | puro; el orden está en `_EN_ORDEN` |
 | La hoja `#modal-consejo` y los botones | `modules/ui/consejos.js` | acciones `consejo-*`; `cosaDelConsejo()` lo pasa a la tarjeta de Inicio, que pinta [`por-resolver.md`](por-resolver.md) |
+| "Por qué te lo decimos" | `htmlPorque()` en `consejos.js` | `porque`: `cifra`, `renglones` (con su `linea`), `cierre`, `pie` y `boton`. Colores `--cons-*` en `tokens.css` (oscuro) y `themes.css` (claro) |
 | Cuándo se pinta | `modules/ui/atencion-hoy.js` | `_deAhora()` lo calcula con las cifras de Inicio |
 | Lo que se dejó | `config.consejosDejados` | `{ clave: 'YYYY-MM-DD' }`, una semana |
 | Estilos | `styles/consejos.css` | capa `captura` |
@@ -28,6 +29,7 @@
 - No regaña, no promete un aviso que la app no da y no recomienda bancos.
 - Con el ojo cerrado no hay cifras ni barras.
 - La cifra se pide a la función de su sección; no se vuelve a calcular.
+- La cuenta de `porque` cuadra: los renglones suman o restan la `cifra` ([ADR 362](../DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md)).
 
 **Pendiente**
 
@@ -36,6 +38,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 CON.3 (ADR 362): "Por qué te lo decimos" es una cuenta en renglones con su línea.
 - 2026-12-27 CON.2 ([ADR 358](../DECISIONS/358-guardar-muestra-lo-que-te-queda.md)): guardar para una emergencia lleva el valor grande, una barra (`porcion`) y lo que queda.
 - 2026-12-26: "Al descontar tus pagos hasta el 31" y "En Finko cuentan como tu fondo".
 - 2026-12-25 INI.14 ([ADR 309](../DECISIONS/309-inicio-por-grupos.md)): va en el grupo Consejos; sin consejo no sale nada y Deshacer está en el aviso.

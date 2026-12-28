@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
+
+SW v1152. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+
+- El redondeo de "Guarda para una emergencia" lo absorbe lo que gastaría, para que la resta cuadre.
+- En un servicio de video que no se cobra cada mes, el renglón dice lo que pesa al mes.
+- Lo que ajusta la cabeza y el pie en pantallas bajas está en `botones-y-ventanas.css`: su capa le gana a `consejos.css`.
+
 ### style(inicio): ASP.21, la parte de arriba en una sola figura · 2026-12-27
 
 SW v1151. [ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md), ficha [inicio](contexto/inicio.md).
