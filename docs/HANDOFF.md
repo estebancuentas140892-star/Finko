@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: la primera vez a prueba de todo. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: la app rápida en cualquier celular. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9301/9301 (2026-12-28, SW v1169) |
-| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1169). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9323/9323 (2026-12-28, SW v1170) |
+| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1170). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La app rápida en cualquier celular - 2026-12-28**
+Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). SW v1170.
 
 **Distribuir paga cada fijo desde su cuenta - 2026-12-28**
 Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1169.
@@ -40,9 +43,6 @@ Entiende "50 mil", duda de $50 y nota cuando no es un nombre ([ADR 382](DECISION
 
 **El pago que no se guardó - 2026-12-28**
 Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
-
-**La primera vez sin tropiezos - 2026-12-28**
-Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
 
 ---
 

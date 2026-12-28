@@ -32,6 +32,7 @@
  */
 
 import { loadData, initFlushOnHide } from '../core/storage.js';
+import { abrirVueltaDeArranque } from '../infra/misma-vuelta.js';
 import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
@@ -110,6 +111,7 @@ import { mostrarNovedadesSiHay } from './novedades.js';
 import { initCelebraciones } from './celebraciones.js';
 
 loadData();
+abrirVueltaDeArranque();
 initFlushOnHide();
 // El enlace del correo de acceso (NUBE.1) trae la sesión en el hash: se
 // guarda y se limpia antes de que el router lo lea como una ruta.

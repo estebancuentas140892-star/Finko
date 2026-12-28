@@ -21,10 +21,16 @@ export const MONEDAS_FRECUENTES = Object.freeze([
 ]);
 
 const _ES = 'es-CO';
-const _hayNombres = typeof Intl.DisplayNames === 'function';
-const _nombres = _hayNombres ? new Intl.DisplayNames(['es'], { type: 'currency', fallback: 'none' }) : null;
-const _regiones = _hayNombres ? new Intl.DisplayNames(['es'], { type: 'region', fallback: 'none' }) : null;
-const _soportadas = typeof Intl.supportedValuesOf === 'function' ? new Set(Intl.supportedValuesOf('currency')) : null;
+
+/** Se arma la primera vez que se pide: al abrir la app costaba más que toda la lógica (PERF.22). */
+const _unaVez = (crear) => {
+  let valor;
+  return () => (valor === undefined ? (valor = crear()) : valor);
+};
+const _nombresDe = (type) => _unaVez(() => (typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['es'], { type, fallback: 'none' }) : null));
+const _nombres = _nombresDe('currency');
+const _regiones = _nombresDe('region');
+const _soportadas = _unaVez(() => (typeof Intl.supportedValuesOf === 'function' ? new Set(Intl.supportedValuesOf('currency')) : null));
 
 /**
  * ¿Es una moneda de verdad (ISO 4217) que el navegador conoce? Deja fuera
@@ -34,7 +40,8 @@ const _soportadas = typeof Intl.supportedValuesOf === 'function' ? new Set(Intl.
 export function esCodigoMoneda(codigo) {
   const c = String(codigo ?? '').toUpperCase();
   if (!/^[A-Z]{3}$/.test(c) || c.startsWith('X')) return false;
-  if (_soportadas) return _soportadas.has(c);
+  const soportadas = _soportadas();
+  if (soportadas) return soportadas.has(c);
   try {
     new Intl.NumberFormat(_ES, { style: 'currency', currency: c });
     return true;
@@ -56,9 +63,9 @@ export function infoMoneda(codigo) {
   const simbolo = fmt.formatToParts(0).find(p => p.type === 'currency')?.value ?? c;
   const decimales = fmt.resolvedOptions().maximumFractionDigits ?? 2;
   let nombre = c;
-  try { nombre = _nombres?.of(c) || c; } catch { /* sin nombre */ }
+  try { nombre = _nombres()?.of(c) || c; } catch { /* sin nombre */ }
   let region = '';
-  try { region = _regiones?.of(c.slice(0, 2)) || ''; } catch { /* sin región */ }
+  try { region = _regiones()?.of(c.slice(0, 2)) || ''; } catch { /* sin región */ }
   return { codigo: c, nombre: nombre.charAt(0).toUpperCase() + nombre.slice(1), simbolo, decimales, region };
 }
 

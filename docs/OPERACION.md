@@ -1,6 +1,6 @@
 # Operación: procedimientos (runbooks)
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-28.
 
 **Para qué sirve este archivo**
 
@@ -131,7 +131,9 @@ Vercel no publica los archivos sueltos: publica `dist/`, que arma `scripts/publi
 
 ## 4. Harness de rendimiento
 
-Hay dos herramientas. Ninguna corre con `pnpm test` ni lo bloquea.
+**El tope sí corre con `pnpm test`:** `rendimiento.test.js` falla si lo publicado pesa de más ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). Primero se quita lo que sobra; se sube solo midiendo, y se dice en el PR.
+
+Para medir hay dos herramientas, que no corren con `pnpm test`:
 
 | Herramienta | Qué mide | Cuándo |
 |---|---|---|
@@ -140,7 +142,7 @@ Hay dos herramientas. Ninguna corre con `pnpm test` ni lo bloquea.
 
 **Reglas**
 
-- Una optimización sin medición de antes y después no se acepta. Dos que parecían obvias se descartaron al medir ([ADR 030](DECISIONS/030-persistencia-diferir-rewrite-salvaguarda-cuota.md)).
+- Una optimización sin medición de antes y después no se acepta. Dos obvias se descartaron al medir ([ADR 030](DECISIONS/030-persistencia-diferir-rewrite-salvaguarda-cuota.md)).
 - Importa la tendencia, no el número suelto: lo que crece con los datos será un problema; lo que queda plano ya no lo es.
 
 ---
@@ -174,6 +176,6 @@ pnpm run hooks:on
 
 **Decisiones de diseño**
 
-- **El hook no corre Playwright, solo compara huellas:** es instantáneo. Uno que tardara 3,5 minutos se terminaría saltando con `--no-verify`.
-- **La regla va por carpeta, no por contenido:** un `display: none` o un texto cambiado también rompen pruebas. Es mejor pedir de más que dejar pasar un error.
-- **`.e2e-sello.json` no se sube al repositorio:** vale para una máquina y un momento. Si el hook bloquea, la salida es correr la suite.
+- **El hook solo compara huellas:** uno que tardara 3,5 minutos se terminaría saltando con `--no-verify`.
+- **La regla va por carpeta, no por contenido:** un `display: none` o un texto cambiado también rompen pruebas.
+- **`.e2e-sello.json` no se sube al repositorio:** vale para una máquina y un momento. Si bloquea, se corre la suite.
