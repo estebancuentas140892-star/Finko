@@ -20,6 +20,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
 - La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
 
+### chore(E.2): el salario y el auxilio de 2027, con su decreto · 2026-12-28
+
+SW v1167. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
+
+- Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026, cotejados con el texto firmado.
+- `valores-del-anio.test.js` prueba el paso de diciembre a enero en los tres niveles; cuando entre el IPC de 2026, comprueba el tope del arriendo sin tocarla.
+
+### docs(diseno): ORD.4, el lienzo igual a la app · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Pasos en [`lienzo-al-dia.md`](relevo/lienzo-al-dia.md).
+
+- "Finko · Rediseño" empezó de nuevo: quedó solo Primera impresión, con 54 pantallas de la app real (errores, casos extremos y tamaños), "Tócalo" y diez sugerencias con hoy y el cambio.
+- `pnpm run lienzo <carpeta> <ventana>` arma la página. El recorrido de cada ventana vive en `scripts/lienzo/`.
+- `pnpm capturas` las saca de a tres a la vez.
+
 ### fix(pagos): el pago que no se guardó · 2026-12-28
 
 SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resolver](contexto/por-resolver.md). Primer caso de ASP.3.
