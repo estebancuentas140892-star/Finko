@@ -72,10 +72,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (cuenta de Astrid)
-- [Plan](relevo/factura-al-final/README.md), ADR 381. PR 252, rama `claude/project-thread-8t1vrg`. 2026-12-28, 7 p. m.
-- **Sin decidir:** distinguir Me llegó, Retiré y Transferí. **Se espera:** Tino de Gasté y Carro.
-- **Siguiente paso:** lo que escoja, a la muestra.
+### Llenar fácil y la factura al final (la sigue la cuenta de Carlos Mario)
+- **Se sigue en el PR 255,** rama `claude/project-thread-nemk8s`: ya trae todo el PR 252, que no se toca más. ADR 381.
+- **Decidido:** cada cuadro, con dibujo y frase. **Se espera:** Tino de Gasté y Carro.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
