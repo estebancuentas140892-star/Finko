@@ -272,7 +272,7 @@ export function textoSuma(b) {
  */
 export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false } = {}) {
   const suma = textoSuma(b);
-  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>`;
+  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="Volver a ${volver === 'Inicio' ? volver : 'tu nombre'}">${icon('arrow-left')}<span>${volver}</span></button>`;
   const despues = `<div class="pu__salidas">
         <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
       </div>`;
