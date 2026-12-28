@@ -10,9 +10,8 @@
  *   pnpm capturas <carpeta>       todas las secciones, en claro y en oscuro y con
  *                                 más detalle, para adjuntarlas a un pedido a Claude Design
  *   pnpm capturas <carpeta> a,b   solo las pantallas "a" y "b"
- *   pnpm capturas <carpeta> --lienzo [2,4]
- *                                 la fila "Hoy" de cada ventana de "Finko · Rediseño" (o solo
- *                                 la 2 y la 4), lista para subir: docs/relevo/lienzo-al-dia.md
+ *
+ * El lienzo "Finko · Rediseño" se arma con `pnpm run lienzo` (scripts/lienzo.mjs).
  *
  * Variables:
  *   CHROMIUM=<ruta>       otro navegador ya instalado
@@ -35,7 +34,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APROBADO = path.join(RAIZ, 'docs', 'capturas');
 
 /** Redmi Note 11: el teléfono de referencia del proyecto. */
-const TELEFONO = {
+export const TELEFONO = {
   viewport: { width: 393, height: 873 },
   isMobile: true,
   hasTouch: true,
@@ -123,36 +122,6 @@ const SIN_DISENO = [
   { nombre: 'ajustes', titulo: 'Ajustes', ruta: '#config', listo: '#sec-config.active', entera: true },
 ];
 
-/**
- * La fila "Hoy" del lienzo, una entrada por ventana ("2" es "2 Inicio"). Cada
- * columna es una de las aprobadas o ella misma con otro nivel; todas salen en
- * claro y, a su derecha, en oscuro. `tablero` es su archivo en el lienzo: no cambia.
- */
-const aprobada = (nombre, cambios = {}) => ({ ...APROBADAS.find((p) => p.nombre === nombre), ...cambios });
-const tresNiveles = (nombre) => ['Principiante', 'Intermedio', 'Avanzado'].map((titulo) => {
-  const nivel = titulo.toLowerCase();
-  return aprobada(nombre, { nombre: `${nombre}-${nivel}`, titulo, estado: conNivel(nivel) });
-});
-const elMasEn = (nombre, titulo, ruta) => ({ nombre, titulo, ruta, antes: abrirMas, listo: ':is(#modal-anotar, #modal-mano)[data-open]' });
-
-const LIENZO = {
-  1: { ventana: 'Primera impresión', tablero: 'P1-hoy', pantallas: [aprobada('primer-uso-1', { titulo: 'Tu nombre' }), aprobada('primer-uso-2', { titulo: 'Dónde está tu dinero' })] },
-  2: { ventana: 'Inicio', tablero: 'I1-hoy', pantallas: ['principiante', 'intermedio', 'avanzado'].map((n) => aprobada(`inicio-${n}`)) },
-  3: {
-    ventana: 'Registrar', tablero: 'R1-hoy',
-    pantallas: [
-      aprobada('mas-en-inicio'), aprobada('mas-en-dia-a-dia'), aprobada('llenar-a-mano'),
-      elMasEn('mas-en-fijos', 'El + en Fijos', '#fijos'), elMasEn('mas-en-deudas', 'El + en Deudas', '#deudas'),
-      elMasEn('mas-en-limites', 'El + en Límites', '#presupuesto'),
-    ],
-  },
-  4: { ventana: 'Día a día', tablero: 'G1-hoy', pantallas: tresNiveles('dia-a-dia') },
-  5: { ventana: 'Fijos', tablero: 'F1-hoy', pantallas: [...tresNiveles('fijos'), aprobada('fijos-vacio')] },
-  6: { ventana: 'Deudas', tablero: 'E1-hoy', pantallas: tresNiveles('deudas') },
-  7: { ventana: 'Límites', tablero: 'L1-hoy', pantallas: tresNiveles('limites') },
-  12: { ventana: 'Más y el buscador', tablero: 'M1-hoy', pantallas: [aprobada('mas', { entera: true }), aprobada('buscar')] },
-};
-
 // ── ESCENARIO ────────────────────────────────────────────────────
 //
 // Una persona con un mes normal: tres cuentas, el salario, gastos del mes,
@@ -161,7 +130,7 @@ const LIENZO = {
 
 // El mismo "hoy" de las pantallas del lienzo: así una captura solo cambia
 // cuando cambia la app, no porque pasó un día.
-const HOY = new Date('2026-12-22T12:00:00');
+export const HOY = new Date('2026-12-22T12:00:00');
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -312,11 +281,11 @@ function puertoLibre() {
 }
 
 /** El servidor de los E2E, con su comando y su espera, en un puerto propio. */
-async function levantarServidor() {
+export async function levantarServidor(carpeta = RAIZ) {
   const puerto = await puertoLibre();
   const [programa, ...args] = configE2E.webServer.command.split(' ');
   args[args.length - 1] = String(puerto);
-  const proceso = spawn(programa, args, { cwd: RAIZ, stdio: 'ignore', windowsHide: true });
+  const proceso = spawn(programa, args, { cwd: carpeta, stdio: 'ignore', windowsHide: true });
   const url = `http://localhost:${puerto}`;
   const limite = Date.now() + (configE2E.webServer.timeout ?? 15_000);
   while (Date.now() < limite) {
@@ -333,13 +302,13 @@ async function levantarServidor() {
 // ── CAPTURA ──────────────────────────────────────────────────────
 
 /** Espera a que las letras carguen y a que pasen los fundidos de entrada. */
-async function asentar(page) {
-  await page.evaluate(async () => {
+export async function asentar(page, conFoco = false) {
+  await page.evaluate(async (foco) => {
     await document.fonts.ready;
     const el = document.activeElement;
-    if (el && el.matches('input, textarea')) el.blur();
+    if (!foco && el && el.matches('input, textarea')) el.blur();
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  });
+  }, conFoco);
   await page.waitForTimeout(400);
 }
 
@@ -374,7 +343,7 @@ async function sacarPantalla(navegador, opciones, { pantalla, tema }, archivo) {
 
 // ── ÍNDICE DE LO APROBADO ────────────────────────────────────────
 
-async function cacheName() {
+export async function cacheName() {
   const sw = await readFile(path.join(RAIZ, 'service-worker.js'), 'utf8');
   return sw.match(/const CACHE_NAME\s*=\s*'([^']+)'/)?.[1] ?? 'desconocido';
 }
@@ -406,94 +375,10 @@ async function escribirIndice(hechos) {
   ].join('\n'), 'utf8');
 }
 
-// ── FILA "HOY" DEL LIENZO ────────────────────────────────────────
-
-const ESCALA_LIENZO = 1.5;
-
-/** Los teléfonos de una ventana en una sola fila: se convierte en la imagen que se sube. */
-function filaDeTelefonos(columnas, version) {
-  const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'America/Bogota' }).format(new Date());
-  return `<!doctype html><meta charset="utf-8"><style>
-body{margin:0}
-#fila{width:max-content;padding:28px 40px 40px;background:#e9ece6;color:#17201d;font-family:'Helvetica Neue',Arial,sans-serif}
-p{margin:0 0 28px;font:700 26px/36px 'Helvetica Neue',Arial,sans-serif}
-#fila div{display:flex;align-items:flex-start;gap:32px}
-figure{margin:0;width:393px}
-figcaption{margin-bottom:12px;font:600 18px/24px 'Helvetica Neue',Arial,sans-serif}
-img{display:block;width:393px;border-radius:28px}
-</style><section id="fila"><p>Así está en la app. Versión ${version.replace('finko-', '')}, ${fecha}</p><div>${
-  columnas.map((c) => `<figure><figcaption>${c.titulo}</figcaption><img src="data:image/jpeg;base64,${c.imagen}" alt=""></figure>`).join('')
-}</div></section>`;
-}
-
-/** Un tablero de Claude Design que solo muestra esa imagen. */
-const tableroHoy = ({ titulo, imagen, descripcion, w, h }) => `<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<title>${titulo}</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<style>
-body{margin:0}
-a{color:inherit}a:hover{color:inherit}
-</style>
-</helmet>
-<div style="width: ${w}px; height: ${h}px; background: #E9ECE6"><img src="${imagen}" width="${w}" height="${h}" alt="${descripcion}" style="display: block; width: ${w}px; height: ${h}px"></div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${w},"height":${h}}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
-</body>
-</html>
-`;
-
-const temasDelLienzo = [['light', 'claro'], ['dark', 'oscuro']];
-
-/** Por ventana, su imagen y su tablero en `<carpeta>/project/`. Las medidas van a `medidas.json`. */
-async function escribirLienzo(navegador, salida, ventanas) {
-  const version = await cacheName();
-  const project = path.join(salida, 'project');
-  await mkdir(path.join(project, 'hoy'), { recursive: true });
-  const page = await navegador.newPage({ deviceScaleFactor: ESCALA_LIENZO });
-  const medidas = {};
-  for (const n of ventanas) {
-    const { ventana, tablero, pantallas } = LIENZO[n];
-    const columnas = await Promise.all(temasDelLienzo.flatMap(([, sub]) => pantallas.map(async (p) => ({
-      titulo: `${p.titulo}, ${sub}`,
-      imagen: await readFile(path.join(salida, 'telefonos', `${p.nombre}-${sub}.jpg`), 'base64'),
-    }))));
-    await page.setContent(filaDeTelefonos(columnas, version), { waitUntil: 'load' });
-    const fila = page.locator('#fila');
-    const caja = await fila.boundingBox();
-    const [w, h] = [Math.round(caja.width), Math.round(caja.height)];
-    const titulo = `${n} ${ventana} · Hoy en la app`;
-    const imagen = `hoy/${tablero}.jpg`;
-    await fila.screenshot({ path: path.join(project, imagen), quality: 80 });
-    await writeFile(path.join(project, `${tablero}.dc.html`), tableroHoy({
-      titulo, imagen, w, h, descripcion: `${ventana}, como está hoy en la app: ${columnas.map((c) => c.titulo).join('; ')}`,
-    }), 'utf8');
-    medidas[`${tablero}.dc.html`] = { w, h, title: titulo };
-  }
-  await page.close();
-  await writeFile(path.join(salida, 'medidas.json'), `${JSON.stringify(medidas, null, 2)}\n`, 'utf8');
-}
-
 // ── PRINCIPAL ────────────────────────────────────────────────────
 
 /** Qué sacar: `[pantalla, tema, archivo]` de cada captura. */
-function trabajos(carpeta, solo, ventanas) {
-  if (ventanas) {
-    return ventanas.flatMap((n) => LIENZO[n].pantallas).flatMap((p) => temasDelLienzo
-      .map(([tema, sub]) => ({ pantalla: p, tema, archivo: `telefonos/${p.nombre}-${sub}.jpg`, titulo: p.titulo })));
-  }
+function trabajos(carpeta, solo) {
   if (!carpeta) {
     return APROBADAS.flatMap((p) => [
       { pantalla: p, tema: 'light', archivo: `${p.nombre}.jpg`, titulo: p.titulo },
@@ -509,13 +394,9 @@ function trabajos(carpeta, solo, ventanas) {
 async function main() {
   const carpeta = process.argv[2];
   const salida = carpeta ? path.resolve(carpeta) : APROBADO;
-  const alLienzo = process.argv[3] === '--lienzo';
-  const ventanas = alLienzo ? (process.argv[4]?.split(',') ?? Object.keys(LIENZO)) : null;
-  const rara = ventanas?.find((n) => !LIENZO[n]);
-  if (rara) throw new Error(`El lienzo no tiene la ventana ${rara}. Tiene: ${Object.keys(LIENZO).join(', ')}`);
-  const lista = trabajos(carpeta, process.argv[3]?.split(','), ventanas);
+  const lista = trabajos(carpeta, process.argv[3]?.split(','));
 
-  for (const sub of alLienzo ? ['telefonos'] : carpeta ? ['claro', 'oscuro'] : ['']) {
+  for (const sub of carpeta ? ['claro', 'oscuro'] : ['']) {
     await rm(path.join(salida, sub), { recursive: true, force: true });
     await mkdir(path.join(salida, sub), { recursive: true });
   }
@@ -528,7 +409,7 @@ async function main() {
     // Dentro del try: si el navegador no abre, el servidor se cierra igual.
     navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
     // En el repositorio, lo justo para leer cada texto sin que pese.
-    const opciones = { baseURL: servidor.url, deviceScaleFactor: carpeta && !alLienzo ? 2 : ESCALA_LIENZO };
+    const opciones = { baseURL: servidor.url, deviceScaleFactor: carpeta ? 2 : 1.5 };
     // De a tres a la vez, cada una en su contexto. El índice sale en el orden de la lista.
     const listas = new Set();
     const pendientes = [...lista];
@@ -543,7 +424,6 @@ async function main() {
       }
     }));
     hechos.push(...lista.filter((t) => listas.has(t)));
-    if (alLienzo && !fallas.length) await escribirLienzo(navegador, salida, ventanas);
   } finally {
     await navegador?.close();
     servidor.cerrar();
@@ -555,10 +435,13 @@ async function main() {
     console.log(`\nFallaron ${fallas.length}:`);
     for (const f of fallas) console.log(`- ${f}`);
   }
-  if (hechos.length === 0 || ((!carpeta || alLienzo) && fallas.length)) process.exitCode = 1;
+  if (hechos.length === 0 || (!carpeta && fallas.length)) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+// `scripts/lienzo.mjs` usa sus piezas sin sacar las capturas.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
