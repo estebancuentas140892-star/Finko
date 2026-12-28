@@ -58,7 +58,8 @@ export const OTROS_LUGARES = Object.freeze([
 /** Largo máximo del nombre de "Otro lugar". */
 const NOMBRE_LUGAR_MAX = 40;
 
-// "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3.
+// "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3. El cuadro pide "otro-nuevo",
+// para no abrir el que ya está escrito.
 const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
@@ -243,7 +244,7 @@ export function htmlOtrosLugares(usados = []) {
         <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro"' })}</div>
+        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}</div>
     </section>`;
 }
 
@@ -262,7 +263,7 @@ export const largoDelMonto = (monto) => {
 };
 
 /**
- * El lugar que se está llenando, en piezas que encajan (ADR 362): arriba, el metal de
+ * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, el metal de
  * su logo; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
  */
 function _htmlAbierto(l, falta, b, pedido) {

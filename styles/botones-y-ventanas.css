@@ -23,7 +23,7 @@
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
 
-  /* Volver deja todo como está: en plata, y se ve que se aprieta (ADR 362). */
+  /* Volver deja todo como está: en plata, y se ve que se aprieta (ADR 363). */
   body:not(.kid) .pu__volver { gap: 8px; margin: -8px 0 4px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-bold); }
 
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
