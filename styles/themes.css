@@ -16,6 +16,18 @@ body.light-theme {
   --fk-luz: linear-gradient(100deg, #0a5a3a, #168a5c 55%, #0b6643);
   --fk-luz-suave: rgba(19, 117, 73, 0.12);
   --fk-luz-tinta: #0b5437;
+  --cons-cuadro: #ffffff;
+  --cons-cierre: linear-gradient(150deg, #e2f7ea, #bfe5cf);
+  --cons-sombra: 0 1px 2px rgba(13, 60, 44, 0.16), 0 12px 20px -8px rgba(13, 60, 44, 0.3);
+  --cons-apoyo: #17392c;
+  --cons-canal: #dbe4de;
+  --cons-orilla: 3px;
+  --cons-hueco: inset 0 2px 3px rgba(13, 60, 44, 0.28);
+  --cons-relieve: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --cons-queda: linear-gradient(180deg, #1a7850, #0d5c3b);
+  --cons-gasta: linear-gradient(180deg, #cc6920, #bb5a17);
+  --cons-guarda: linear-gradient(180deg, #3b82cd, #2465b0);
+  --cons-ya: linear-gradient(180deg, #84430f, #653006);
   --fk-porcion-queda: linear-gradient(180deg, #d3efff, #93cdf0);
   --fk-porcion-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(13, 74, 56, 0.25);
 

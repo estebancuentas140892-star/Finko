@@ -1,10 +1,9 @@
 /*
- * consejos.css - la hoja de los consejos de Inicio, en el teléfono (ADR 286).
+ * consejos.css - la hoja de los consejos de Inicio, en el teléfono (ADR 286 y 362).
  */
 @media (max-width: 1023.98px) {
   /* ── LA HOJA ──────────────────────────────────────────────── */
   #consejo-cuerpo .ini-hoja__cuerpo > p { margin: 0; color: var(--fk-text-primary); padding: 0 6px; font-size: 1rem; line-height: 1.45; }
-  .cons-parte { margin: 0; padding: 0 6px; font-family: var(--fk-font-display); font-size: 1.1875rem; line-height: 1.3; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
   .cons-filas { margin: 0; padding: 0; list-style: none; }
   .cons-filas li + li { border-top: 1.5px solid var(--fk-pz-borde); }
   .cons-filas li, .cons-filas button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
@@ -12,21 +11,50 @@
   .cons-filas span { min-width: 0; }
   .cons-filas li > span, .cons-filas button > span { flex: 1 1 11rem; font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); overflow-wrap: break-word; }
   .cons-filas span > b { display: block; color: var(--fk-text-primary); font-size: 1.0625rem; }
-  .cons-filas li > b, .cons-filas button > b, .cons-suma b, .cons-barra p b { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cons-filas li > b, .cons-filas button > b, .cons-suma b { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cons-filas--tocar li { padding: 0; }
   .cons-filas button { width: 100%; min-height: 60px; padding: 9px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .cons-filas button > .icon { --fk-icon-size: 20px; flex: none; }
-  .cons-compara { color: var(--fk-text-primary); display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 18px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); }
-  .cons-compara h3 { margin: 0; font-family: inherit; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-bold); letter-spacing: 0; }
-  .cons-barra { display: flex; flex-direction: column; gap: 5px; }
-  .cons-barra p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; color: inherit; font-size: 1rem; line-height: 1.35; }
-  .cons-barra p span { flex: 1 1 9rem; min-width: 0; }
-  .cons-barra__raya { overflow: hidden; height: 12px; border-radius: 6px; background: var(--fk-pz-neutra); }
-  .cons-barra__raya i { display: block; height: 100%; border-radius: 6px; background: var(--fk-text-secondary); }
-  .cons-barra--buena .cons-barra__raya i { background: var(--fk-pz-bien-icono); }
-  .cons-barra small { font-size: 0.9375rem; line-height: 1.35; }
-  #consejo-cuerpo .ini-hoja__cuerpo > .cons-palabra { padding: 13px 16px 14px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-suave); }
-  #consejo-cuerpo .ini-hoja__cuerpo > .cons-nota { font-size: 0.9375rem; color: var(--fk-text-secondary); }
+
+  /* ── POR QUÉ TE LO DECIMOS (ADR 362) ──────────────────────────
+     Una cuenta en renglones. La línea empieza llena y en cada renglón se ve
+     qué pedazo sale: va hundida en su canal, para que no parezca un botón. */
+  .cons-cabeza .valor-que { padding-right: 34px; }
+  .cons-cabeza > .ini-hoja__sub { display: flex; align-items: center; gap: 9px; }
+  .cons-cuenta, .cons-renglones { display: flex; flex-direction: column; gap: 5px; margin: 0; list-style: none; }
+  .cons-cuenta { padding-top: 0; padding-bottom: 6px; }
+  .cons-renglones { padding: 0; }
+  .cons-renglon { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 14px; border-radius: var(--fk-aviso-punta); background: var(--cons-cuadro); box-shadow: var(--cons-sombra); color: var(--fk-text-primary); }
+  .cons-renglon:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
+  .cons-renglones:last-child > :last-child { border-bottom-left-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+  .cons-renglon--cierre { background: var(--cons-cierre); }
+  .cons-renglon > p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+  .cons-renglon__textos { flex: 1 1 0; min-width: min(7.2rem, 78%); overflow-wrap: break-word; }
+  .cons-renglon__textos > * { display: block; line-height: 1.35; text-wrap: pretty; }
+  .cons-renglon__textos > b, .cons-renglon__valor { color: var(--fk-text-primary); }
+  .cons-renglon__textos > b { font-size: 1.125rem; letter-spacing: -0.01em; }
+  .cons-renglon__textos > span { color: var(--cons-apoyo); font-size: 1rem; }
+  .cons-renglon__valor { margin-left: auto; font-size: 1.3125rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cons-linea { display: flex; gap: 3px; box-sizing: border-box; height: calc(14px + 2 * var(--cons-orilla)); padding: var(--cons-orilla); border-radius: 10px; background: var(--cons-canal); box-shadow: var(--cons-hueco); }
+  .cons-linea > i { flex: 0 1 var(--mide); min-width: 12px; border-radius: 3px; }
+  .cons-linea > i:first-child { border-top-left-radius: 7px; border-bottom-left-radius: 7px; }
+  .cons-linea > i:last-child { border-top-right-radius: 7px; border-bottom-right-radius: 7px; }
+  .cons-marca { flex: none; width: 18px; height: 18px; border-radius: 6px; }
+  .cons-linea > i, .cons-marca { background: var(--pedazo); box-shadow: var(--cons-relieve); }
+  [data-pedazo="queda"] { --pedazo: var(--cons-queda); }
+  [data-pedazo="gasta"] { --pedazo: var(--cons-gasta); }
+  [data-pedazo="guarda"] { --pedazo: var(--cons-guarda); }
+  [data-pedazo="ya"] { --pedazo: var(--cons-ya); }
+  .cons-cuenta > .ini-boton { width: 100%; min-height: 56px; border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
+
+  /* En un celular bajo o angosto, lo mismo más junto: el botón se ve sin deslizar. */
+  @media (max-width: 359.98px), (max-height: 700px) {
+    .cons-cuenta, .cons-renglones { gap: 3px; }
+    .cons-renglon { gap: 5px; padding: 6px 14px 8px; }
+    .cons-renglon__textos > * { line-height: 1.2; }
+    .cons-linea { height: 15px; padding: min(2px, var(--cons-orilla)); }
+  }
+
   .cons-suma { color: inherit; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: var(--fk-font-bold); }
   .cons-queda:empty { display: none; }
   #consejo-resultado .deu-aviso { margin: 0; font-size: 1rem; line-height: 1.45; }

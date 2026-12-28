@@ -347,6 +347,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 359 | [Inicio sin cuentas queda fijo y completo](359-inicio-sin-cuentas-queda-fijo.md) | Vigente (completa el 346; ajusta el 324) |
 | 360 | [El fondo verde claro y los botones que flotan](360-el-fondo-verde-claro-y-los-botones-que-flotan.md) | Vigente (ajusta el 357) |
 | 361 | [La parte de arriba de Inicio es una sola figura](361-la-parte-de-arriba-de-inicio-una-sola-figura.md) | Vigente (ajusta el 308 y el 333) |
+| 362 | ["Por qué te lo decimos" es una cuenta con su línea](362-por-que-te-lo-decimos-con-su-linea.md) | Vigente (ajusta el 286) |
 | 365 | [Un color, una sola idea](365-un-color-una-sola-idea.md) | Vigente (completa el 272; ajusta el 357) |
 | 363 | [Un lugar a la vez, y volver en plata](363-un-lugar-a-la-vez.md) | Vigente (ajusta el 271 y el 355) |
 | 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |

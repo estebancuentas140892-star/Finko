@@ -31,10 +31,11 @@ test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
   await expect(tarjeta.getByRole('button', { name: 'Guardarlos. Guarda $50.000 para una emergencia' })).toBeVisible();
   await tarjeta.getByRole('button', { name: 'Ver por qué' }).click();
   const hoja = page.locator('#modal-consejo[data-open]');
-  await expect(hoja).toContainText('Si sigues igual, gastarías cerca de');
+  await expect(hoja).toContainText('Gastarías hasta el 31');
+  await expect(hoja.locator('.cons-linea')).toHaveCount(3);
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
   expect(await page.evaluate(async () => (await window.axe.run('#modal-consejo', { runOnly: ['wcag2a', 'wcag2aa', 'wcag22aa'] })).violations.map(v => v.id))).toEqual([]);
-  await hoja.getByRole('button', { name: 'Guardarlos' }).click();
+  await hoja.getByRole('button', { name: 'Guardar $50.000' }).click();
   await hoja.getByRole('button', { name: 'Efectivo' }).click();
   await hoja.getByLabel('Cuánto guardas').fill('90000');
   await expect(hoja).toContainText('En Efectivo tienes $60.000.');
@@ -54,9 +55,22 @@ for (const nivel of ['principiante', 'intermedio']) {
     await ficha(page, 'consejos').click();
     await cosa(page, 'consejo:').getByRole('button', { name: 'Ver por qué' }).click();
     const hoja = page.locator('#modal-consejo[data-open]');
-    await expect(hoja).toContainText('Al descontar tus pagos hasta el 31');
-    await hoja.getByRole('button', { name: 'Guardarlos' }).click();
+    await expect(hoja).toContainText('Ya sin tus pagos');
+    await hoja.getByRole('button', { name: 'Guardar $50.000' }).click();
     await expect(hoja).toContainText('Siguen en Nequi. En Finko cuentan como tu fondo.');
+  });
+}
+
+for (const [width, height] of [[320, 640], [360, 740], [393, 787]]) {
+  test(`por qué cabe sin deslizar en ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await sembrar(page, marta());
+    await page.goto('/#dash');
+    await ficha(page, 'consejos').click();
+    await cosa(page, 'consejo:').getByRole('button', { name: 'Ver por qué' }).click();
+    const cuerpo = page.locator('#modal-consejo[data-open] #consejo-cuerpo');
+    await expect(cuerpo.getByRole('button', { name: 'Guardar $50.000' })).toBeInViewport({ ratio: 1 });
+    expect(await cuerpo.evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
   });
 }
 
