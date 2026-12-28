@@ -62,9 +62,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app, con grosor (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md).
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
-### El tema a mano (cuenta de Linay)
-- Rama `claude/project-thread-z84dtq`, ADR 367. 2026-12-27, 9:55 p. m. Claro, Oscuro y Como el celular en "Tu perfil". **Siguiente paso:** programarlo.
-
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.

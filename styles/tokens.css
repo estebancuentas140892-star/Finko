@@ -450,6 +450,7 @@
   --fk-metal-oro-tinta: #3a2703;
   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
   --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
+  --fk-metal-abierta-sola: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), #0b3a2b;   /* sin placa debajo */
   --fk-metal-abierta-borde: inset 0 3px 7px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 -2.5px 0 var(--fk-barra-aqui), 0 0 9px rgba(246, 198, 63, 0.3);
   /* Las ventanas (ADR 344). */
   --fk-ventana-filo: #e9bd48;

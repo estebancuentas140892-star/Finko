@@ -13,9 +13,9 @@
  *   alterna el glifo luna/sol y aria-pressed).
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  markActiveNav, toggleTheme, toggleSidebarCollapse, initSidebarCollapse,
+  markActiveNav, toggleTheme, elegirTema, temaElegido, initShell, toggleSidebarCollapse, initSidebarCollapse,
 } from '../../modules/ui/shell.js';
 
 describe('markActiveNav()', () => {
@@ -309,7 +309,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     document.body.classList.remove('light-theme');
     localStorage.removeItem('fk_theme');
     document.body.innerHTML = `
-      <button class="section__tema" data-action="theme-toggle" aria-pressed="false">
+      <button class="topbar__theme" data-action="theme-toggle" aria-pressed="false">
         <svg class="icon"><use href="#i-moon"></use></svg>
       </button>
       <input type="checkbox" data-action="theme-toggle">
@@ -320,7 +320,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     toggleTheme();
     expect(document.body.classList.contains('light-theme')).toBe(true);
 
-    const btn = document.querySelector('.section__tema');
+    const btn = document.querySelector('.topbar__theme');
     expect(btn.querySelector('use').getAttribute('href')).toBe('#i-sun');
     expect(btn.getAttribute('aria-pressed')).toBe('true');
 
@@ -334,12 +334,61 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     toggleTheme();
     expect(document.body.classList.contains('light-theme')).toBe(false);
 
-    const btn = document.querySelector('.section__tema');
+    const btn = document.querySelector('.topbar__theme');
     expect(btn.querySelector('use').getAttribute('href')).toBe('#i-moon');
     expect(btn.getAttribute('aria-pressed')).toBe('false');
 
     await new Promise((r) => setTimeout(r, 0));
     expect(document.querySelector('input[type="checkbox"]').checked).toBe(false);
+  });
+});
+
+describe('elegirTema(): claro, oscuro o como el celular (ADR 367)', () => {
+  /** El sistema en claro o en oscuro, y quien escucha cuando cambia. */
+  const sistema = (claro) => {
+    const mq = { matches: claro, oyentes: [], addEventListener: (_, fn) => mq.oyentes.push(fn) };
+    vi.spyOn(window, 'matchMedia').mockImplementation(q => (q === '(prefers-color-scheme: light)' ? mq : { matches: false, addEventListener() {} }));
+    return mq;
+  };
+  const claro = () => document.body.classList.contains('light-theme');
+
+  beforeEach(() => {
+    localStorage.removeItem('fk_theme');
+    document.body.classList.remove('light-theme');
+    document.body.innerHTML = ['light', 'dark', 'auto'].map(t => `<button data-action="tema-elegir" data-tema="${t}"></button>`).join('');
+  });
+  afterEach(() => { vi.restoreAllMocks(); document.body.classList.remove('light-theme'); });
+
+  it('sin nada guardado, o con algo raro, es oscuro', () => {
+    expect(temaElegido()).toBe('dark');
+    localStorage.setItem('fk_theme', 'raro');
+    expect(temaElegido()).toBe('dark');
+    elegirTema('raro');
+    expect(localStorage.getItem('fk_theme')).toBe('raro');
+  });
+
+  it('se guarda lo escogido y solo esa tecla queda apretada', () => {
+    sistema(true);
+    for (const t of ['light', 'dark', 'auto']) {
+      elegirTema(t);
+      expect(localStorage.getItem('fk_theme')).toBe(t);
+      expect([...document.querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.tema)).toEqual([t]);
+    }
+  });
+
+  it('como el celular sigue al sistema, también cuando cambia; lo escogido a mano no', () => {
+    const mq = sistema(false);
+    localStorage.setItem('fk_theme', 'auto');
+    initShell();
+    expect(claro()).toBe(false);
+    mq.matches = true;
+    mq.oyentes.forEach(fn => fn());
+    expect(claro()).toBe(true);
+    expect(localStorage.getItem('fk_theme')).toBe('auto');
+
+    elegirTema('dark');
+    mq.oyentes.forEach(fn => fn());
+    expect(claro()).toBe(false);
   });
 });
 

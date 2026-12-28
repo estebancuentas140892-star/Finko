@@ -63,6 +63,7 @@
 | Saludo dinámico según hora, dos líneas + iniciales (IN.6a, IN.8d); llena también el botón de móvil (MV2.15c) | `modules/infra/render.js` | `updSaludo()`, `inicialesDe()` | |
 | Header de perfil en el DOM (IN.8d; MV2.15c: botón de avatar en móvil, sin engranaje; ADR 126 D1: lupa, ojo y avatar juntos al final) | `index.html` | `.perfil-inicio`, `#perfil-avatar`, `.perfil-inicio__acciones` > `#perfil-boton`, `#saludo-franja`, `#saludo-inicio`, `#title-dash` (sr-only) | |
 | Hoja "Tu perfil" (MV2.15c, ADR 099 D6) | `modules/ui/hoja-perfil.js`, `index.html` | `htmlHojaPerfil()`, acciones `perfil-abrir`, `perfil-ir`, `perfil-pasar`; `#modal-perfil` | |
+| El tema: Claro, Oscuro y Como el celular (ADR 367) | `modules/ui/hoja-perfil.js`, `modules/ui/shell.js` | `_htmlTema()`, acción `tema-elegir`; `temaElegido()`, `elegirTema()`, `fk_theme` | CSS `.tema-teclas` en `styles/botones-y-ventanas.css` |
 | Estilos del header de perfil | `styles/components/domain.css` | `.perfil-inicio*` | ~785 |
 | Tokens del avatar (fijos en ambos temas, criterio ADR 025) | `styles/tokens.css` | `--fk-avatar-grad-a/-grad-b/-ink` | ~144 |
 | Panel "Pendientes del mes" (compromisos vencidos, sin línea roja desde IN.8e) | `modules/dominio/compromisos/views/dashboard.js` | `renderPanelVencidos()` | ~35 |

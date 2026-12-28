@@ -10,6 +10,8 @@
  * - Cada fila lleva a su bloque de Ajustes, que ya existe.
  * - "Comparte Finko" (ADR 226 D4) abre la hoja de compartir del sistema o,
  *   sin ella, lleva a su bloque de Ajustes.
+ * - El tema se escoge aquí y se ve de una vez, sin cerrar la hoja (ADR 367).
+ *   Es su único lugar en el teléfono.
  * - "Pasarle el teléfono a {nombre}" usa el cambio de perfil de siempre
  *   (`entrarComo`, ADR 093 D1): de adulto a niño es libre, y volver pide el
  *   PIN en "¿Quién usa Finko?". Nada del adulto entra a la app del niño.
@@ -27,6 +29,7 @@ import { leerSesion, leerToken, estadoSync, haceCuanto } from '../infra/nube.js'
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { compartirFinko } from './compartir-finko.js';
+import { temaElegido, elegirTema } from './shell.js';
 
 /** El bloque de Ajustes al que lleva cada fila: su título es el ancla. */
 const TITULO_BLOQUE = {
@@ -34,6 +37,13 @@ const TITULO_BLOQUE = {
   familia:   'config-familia-title',
   nube:      'config-nube-title',
 };
+
+/** Las tres formas de ver Finko (ADR 367). */
+const TEMAS = [
+  { tema: 'light', nombre: 'Claro', icono: 'sun' },
+  { tema: 'dark', nombre: 'Oscuro', icono: 'moon' },
+  { tema: 'auto', nombre: 'Como el celular', icono: 'celular' },
+];
 
 // ── PURAS ────────────────────────────────────────────────────────
 
@@ -85,6 +95,7 @@ export function datosHojaPerfil(state = S, sesion = leerSesion()) {
     hijos: ninos(state).map(p => ({ id: p.id, nombre: p.nombre, edad: p.edad })),
     correo,
     nube,
+    tema: temaElegido(),
   };
 }
 
@@ -99,6 +110,20 @@ function _fila({ icono, dom, titulo, sub, datos }) {
           </span>
           ${icon('chevron-right', 'icon icon--sm hoja-perfil__seguir')}
         </button>`;
+}
+
+/** Tres teclas que encajan; la escogida queda apretada. */
+function _htmlTema(tema) {
+  const teclas = TEMAS.map(t => `
+        <button type="button" class="tema-tecla" data-action="tema-elegir" data-tema="${t.tema}" aria-pressed="${t.tema === tema}">
+          ${icon(t.icono)}<span>${t.nombre}</span>
+        </button>`).join('');
+  return `
+    <div class="hoja-perfil__tema" role="group" aria-labelledby="perfil-tema-titulo">
+      <h3 class="hoja-perfil__t" id="perfil-tema-titulo">Cómo se ve Finko</h3>
+      <div class="tema-teclas">${teclas}
+      </div>
+    </div>`;
 }
 
 /**
@@ -141,6 +166,7 @@ export function htmlHojaPerfil(d) {
         <p class="hoja-perfil__s">Tu perfil en este teléfono</p>
       </div>
     </div>
+    ${_htmlTema(d.tema)}
     ${pasar}
     <div class="hoja-perfil__lista">${filas}
     </div>`;
@@ -185,6 +211,8 @@ function _irABloque(bloque) {
 /** Se llama una vez desde bootstrap.js. */
 export function initHojaPerfil() {
   registrarAccion('perfil-abrir', _abrir);
+
+  registrarAccion('tema-elegir', (el) => elegirTema(el.dataset.tema));
 
   registrarAccion('perfil-ir', (el) => {
     _cerrarHoja(el);

@@ -61,6 +61,14 @@ describe('htmlHojaPerfil()', () => {
     expect(d.querySelector('.hoja-perfil__avatar').textContent).toBe('LG');
   });
 
+  it('el tema va arriba, con sus tres teclas y la escogida apretada (ADR 367)', () => {
+    const d = div(htmlHojaPerfil({ ...base, hijos: [SOFIA], tema: 'auto' }));
+    const teclas = [...d.querySelectorAll('[data-action="tema-elegir"]')];
+    expect(teclas.map(b => b.textContent.trim())).toEqual(['Claro', 'Oscuro', 'Como el celular']);
+    expect(teclas.map(b => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    expect(d.innerHTML.indexOf('tema-elegir')).toBeLessThan(d.innerHTML.indexOf('perfil-pasar'));
+  });
+
   it('pasarle el teléfono a un niño va primero, uno por niño, con el cambio de perfil de siempre', () => {
     const d = div(htmlHojaPerfil({ ...base, hijos: [SOFIA, TOMAS] }));
     const pasar = [...d.querySelectorAll('[data-action="perfil-pasar"]')];

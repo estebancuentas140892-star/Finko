@@ -85,6 +85,21 @@
     body:not(.kid) :is(.ini-hoja__pie, .mini-hoja__pie) > .ano-dias > .ini-boton:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
 
+  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 367) ────────────────
+     Tres teclas de plata que encajan. La escogida queda apretada, con la
+     luz dorada de "estás aquí", igual en claro y en oscuro. */
+  .hoja-perfil__tema { display: flex; flex-direction: column; gap: 8px; }
+  .hoja-perfil__tema > .hoja-perfil__t { margin: 0; }
+  .tema-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .tema-tecla { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 8px 4px; border: 0; border-radius: var(--fk-aviso-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-bold); text-align: center; cursor: pointer; }
+  .tema-tecla > .icon { --fk-icon-size: 24px; stroke-width: 2.3; }
+  .tema-tecla:first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
+  .tema-tecla:last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+  .tema-tecla:active { box-shadow: var(--fk-metal-hundido); filter: brightness(0.9); }
+  .tema-tecla[aria-pressed="true"] { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-portada-tinta); }
+  .tema-tecla[aria-pressed="true"] > .icon { color: var(--fk-barra-aqui-letra); }
+  .tema-tecla:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+
   /* ── LA VENTANA DE UN VALOR (ADR 357) ─────────────────────────
      Arriba, de qué se trata y hasta cuándo, y el valor como lo más grande.
      Debajo, cada opción es un botón: se toca y queda. */
