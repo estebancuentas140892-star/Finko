@@ -46,9 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- **Rama:** `claude/project-thread-uuteto`, PR 242, tarjeta E.2-2027. 2026-12-28, 3:15 p. m.
-- **Ya funciona:** salario y auxilio cotejados con su decreto firmado, y el cambio de año en los tres niveles.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC.
+- En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
+
+### Los otros dos casos de Inicio (cuenta de Astrid)
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: una sola línea de trabajo. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: el pago que no se guardó. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El pago que no se guardó - 2026-12-28**
+Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md)). SW v1166.
+
 **Una sola línea de trabajo - 2026-12-28**
 El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
 
@@ -40,11 +43,6 @@ Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375
 
 **"Guarda para una emergencia" - 2026-12-27**
 El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)). SW v1164.
-
-**La app responde al toque - 2026-12-27**
-Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
-
----
 
 ## 3. Qué sigue
 

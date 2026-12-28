@@ -1,6 +1,6 @@
 # Ficha de contexto: Por resolver
 
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-28.
 
 > Lo que hay para hoy en Inicio, en el celular: tres grupos y una cosa a la vez ([ADR 309](../DECISIONS/309-inicio-por-grupos.md)). Junta los avisos y los pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: INI.16 (2026-12-27, SW v1133).
+- **Verificado contra**: ASP.3 (2026-12-28, SW v1166).
 
 **Dónde vive**
 
@@ -27,6 +27,7 @@
 | "Calendario": al final de Pendientes o cuando no queda nada | `modules/ui/inicio-mes.js` | `htmlCalendario()` ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md) D4) |
 | Lo que va debajo de "Puedes gastar" o "Te faltan", y el plan | `modules/ui/inicio-mes.js` (`htmlPortada()`, `htmlPlan()`) | van en la portada, en `#panel-falta`: no son de la lista ([314](../DECISIONS/314-puedes-gastar-en-grande.md)) |
 | "Usaste $X de tu fondo" | `modules/ui/inicio-mes.js` (`cosaDelFondoUsado()`) | sale si las cuentas tienen menos que el fondo marcado |
+| "No se guardó el pago" | `modules/ui/pago-sin-guardar.js`, `modules/infra/guardado.js` | `quedoElPago()` después de pagar: si no cupo, deshace y lo dice ([377](../DECISIONS/377-el-pago-que-no-se-guardo.md) D1) |
 | Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
 | Lo que se dejó | `config.cosasDejadas` | `{ clave: día }`: lo pendiente, hasta mañana; un consejo, una semana |
 | Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }`: datos que faltan e inversión vencida |
@@ -49,6 +50,7 @@
 
 **Pendiente**
 
+- Anotar desde el +, "Ponte al día" y "Distribuir mi ingreso" no comprueban si cupo (ADR 377).
 - El ícono de Deudas (`trending-down`) es provisional.
 - Sin lugar en Inicio todavía, siguen en su sección: ver Consecuencias del ADR 287.
 - Verlo en un iPhone y un Android reales, y con lector de pantalla.
@@ -64,3 +66,4 @@
 - 2026-12-25 BUG-047: entra la inversión que ya venció.
 - 2026-12-25 INI.14 (ADR 309): tres grupos, una cosa a la vez, la franja que dice cuándo, el valor en grande, los sellos y los botones con el color de su apartado. Entran el consejo, "Ten cuidado", Novedades y Tu semana.
 - 2026-12-27 INI.16 (ADR 345): la sección se dice con color e ícono, y el nombre va de corrido.
+- 2026-12-28 ASP.3 (ADR 377): el pago que no se guardó.
