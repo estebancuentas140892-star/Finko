@@ -71,7 +71,7 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 | Quien reúne todo | Junta los avisos y repinta | `ui/atencion-hoy.js`, `renderAtencionHoy()` |
 | Recién llegado | Lo que se ve con casi nada anotado | `ui/primeros-pasos.js`, `renderPrimerosPasos()` |
 
-**Se abre desde aquí:** "Ver opciones" (`ui/inicio-plan.js`), el perfil y el tema (`ui/hoja-perfil.js`), "Qué bueno verte" y "Ponte al día" (`ui/regreso.js`), pagar un fijo (`ui/recibo-fijo.js`) o una deuda (`ui/recibo-deuda.js`).
+**Se abre desde aquí:** "Ver opciones" (`ui/inicio-plan.js`), el perfil, el nivel y el tema (`ui/hoja-perfil.js`), "Qué bueno verte" y "Ponte al día" (`ui/regreso.js`), pagar un fijo (`ui/recibo-fijo.js`) o una deuda (`ui/recibo-deuda.js`).
 
 **Solo en el computador:** `ui/por-completar.js`, `dominio/resumen/view.js` y `dominio/compromisos/views/dashboard.js`.
 
@@ -278,7 +278,7 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 
 | Pieza | Qué muestra | Dónde |
 |---|---|---|
-| Tú | El nombre y el nivel | `dominio/config/view.js`, `_htmlYo()` |
+| Tú | El nombre. El nivel, en Inicio: `ui/hoja-perfil.js` (en el computador, `_renderNivel()`) | `dominio/config/view.js`, `_htmlYo()` |
 | Valores al día | Dólar, usura y salario mínimo | `dominio/config/view.js`, `_htmlValoresTelefono()`; los trae `infra/indicadores.js` |
 | Tu información | Copia, nube y candado | `dominio/config/nube-view.js`, `dominio/config/bloqueo.js` |
 | Finko y Borrar todo | Instalar, compartir, documentos legales | `dominio/config/view.js`, `_renderTelefono()`; `ui/compartir-finko.js` |

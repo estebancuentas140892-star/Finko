@@ -1,7 +1,7 @@
 /**
  * NIV.1 (ADR 230): niveles de experiencia. En Principiante, Análisis cuenta
  * el mes en sencillo con consejos (ADR 266) y "Ver el análisis completo" muestra lo de
- * siempre; el nivel se cambia en Ajustes y se guarda en `config.nivel`.
+ * siempre; el nivel se cambia en "Tu perfil" (en el computador, en Ajustes) y se guarda en `config.nivel`.
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
@@ -112,19 +112,80 @@ test.describe('teléfono', () => {
     await expect(esencial.locator('[data-consejo="ahorros"]')).toContainText('Usaste lo que habías guardado');
   });
 
-  test('Ajustes: elegir Principiante cambia Análisis y se guarda', async ({ page }) => {
+  test('Tu perfil: el nivel se cambia con un toque, sin cerrar la hoja, y se guarda (ADR 384)', async ({ page }) => {
     await sembrarSiVacio(page, conDatos());
-    await page.goto('/#config');
-    // ADR 267: el nivel se cambia con un toque en la tarjeta de arriba.
-    await expect(page.locator('.config-yo__nivel[aria-pressed="true"]')).toHaveText('Intermedio');
-    await page.locator('.config-yo__nivel', { hasText: 'Principiante' }).click();
-    await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe('principiante');
-    await expect(page.locator('.config-yo__nivel[aria-pressed="true"]')).toHaveText('Principiante');
-    await expect(page.locator('.config-yo__nivel[value="principiante"]')).toBeFocused();
+    await page.goto('/#dash');
+    await page.locator('#perfil-boton').click();
+    const hoja = page.locator('#modal-perfil');
+    const escogido = hoja.locator('[data-nivel][aria-pressed="true"]');
+    await expect(escogido).toHaveText('Intermedio');
+    const antes = await leerEstado(page);
+    const alto = () => hoja.locator('.hoja-perfil').evaluate(el => el.offsetHeight);
+    const altoAntes = await alto();
+    for (const [nombre, id, frase] of [
+      ['Avanzado', 'avanzado', 'Todo lo de Intermedio'], ['Principiante', 'principiante', 'Lo esencial'],
+      ['Intermedio', 'intermedio', 'Más control'], ['Principiante', 'principiante', 'Lo esencial'],
+    ]) {
+      await hoja.getByRole('button', { name: nombre, exact: true }).click();
+      await expect(escogido).toHaveText(nombre);
+      await expect(escogido).toBeFocused();
+      await expect(hoja.locator('#perfil-nivel-frase')).toContainText(frase);
+      await expect(hoja).toHaveAttribute('data-open', '');
+      // La hoja no crece: las teclas no se mueven bajo el dedo.
+      expect(await alto()).toBe(altoAntes);
+      await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe(id);
+      // La app de atrás ya cambió: "Registrar" escrito es solo de Principiante.
+      await expect(page.locator('[data-pieza="nombre-registrar"]')).toHaveJSProperty('hidden', id !== 'principiante');
+    }
+    // Nada de lo anotado cambia, y sigue al volver a abrir.
+    const despues = await leerEstado(page);
+    expect([despues.cuentas, despues.gastos]).toEqual([antes.cuentas, antes.gastos]);
+    await page.reload();
+    await page.locator('#perfil-boton').click();
+    await expect(escogido).toHaveText('Principiante');
+    await hoja.locator('[data-action="modal-close"]').click();
+    await expect(hoja).not.toHaveAttribute('data-open', '');
 
     await page.goto('/#analisis');
     await expect(page.locator('#panel-analisis .ana-esencial')).toBeVisible();
+    // En Ajustes no se repite; Buscar lleva a la hoja.
+    await page.goto('/#config');
+    await expect(page.locator('.config-yo')).toBeVisible();
+    await expect(page.locator('[data-action="config-nivel"]')).toHaveCount(0);
+    await page.goto('/#mas');
+    await page.locator('#sec-mas [data-action="buscar-abrir"]').click();
+    await page.locator('#buscar-campo').fill('nivel');
+    await page.locator('#modal-buscar [data-parte="nivel"]').click();
+    await expect(hoja).toHaveAttribute('data-open', '');
+    await expect(escogido).toHaveText('Principiante');
   });
+
+  for (const tema of ['light', 'dark']) for (const [ancho, letra] of [[320, 100], [360, 100], [393, 100], [430, 100], [320, 130], [393, 130]]) {
+    test(`Tu perfil a ${ancho} px, letra al ${letra} %, ${tema}: los niveles caben enteros (ADR 384)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      await page.addInitScript(([l, t]) => {
+        localStorage.setItem('fk_theme', t);
+        document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = `${l}%`; });
+      }, [letra, tema]);
+      await sembrar(page, conDatos());
+      await page.goto('/#dash');
+      await page.locator('#perfil-boton').click();
+      await expect(page.locator('#modal-perfil[data-open]')).toBeVisible();
+      const mal = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const problemas = [];
+        for (const t of document.querySelectorAll('#modal-perfil [data-nivel]')) {
+          const c = t.getBoundingClientRect();
+          const rango = document.createRange(); rango.selectNodeContents(t.querySelector('span'));
+          const r = rango.getClientRects();
+          if (r.length !== 1 || r[0].left < c.left || r[0].right > c.right) problemas.push(`no cabe ${t.textContent.trim()}`);
+          if (c.height < 44 || c.right > window.innerWidth) problemas.push(`tamaño ${t.textContent.trim()}`);
+        }
+        return problemas;
+      });
+      expect(mal).toEqual([]);
+    });
+  }
 });
 
 test('escritorio: Principiante ve te entró, salió y te queda como una cuenta', async ({ page }) => {
@@ -235,7 +296,7 @@ test.describe('pagar en otra moneda (ADR 230 D17)', () => {
     await expect(otra).toHaveCount(0);
     await page.goto('/#config');
     await page.reload();
-    await page.locator('.config-nivel__opcion, .config-yo__nivel').filter({ hasText: 'Intermedio' }).first().click();
+    await page.locator('.config-nivel__opcion').filter({ hasText: 'Intermedio' }).first().click();
     await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe('intermedio');
     await page.goto('/#fijos');
     await nuevo();

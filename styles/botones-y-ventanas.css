@@ -108,6 +108,13 @@
      luz dorada de "estás aquí", igual en claro y en oscuro. */
   .hoja-perfil__tema { display: flex; flex-direction: column; gap: 8px; }
   .hoja-perfil__tema > .hoja-perfil__t { margin: 0; }
+  /* El nivel, con las mismas teclas (ADR 384). Si los tres nombres no caben
+     en fila (celular angosto o letra grande), uno debajo del otro. */
+  .hoja-perfil__nivel { container-type: inline-size; }
+  /* Siempre dos renglones: al cambiar de nivel, las teclas no se mueven bajo el dedo. */
+  .hoja-perfil__frase { display: grid; place-content: center; min-height: 2.7em; margin: 0; font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-primary); text-align: center; text-wrap: balance; }
+  .nivel-barras { flex: none; width: 26px; height: 26px; fill: currentColor; }
+  .nivel-barras__off { opacity: 0.28; }
   .tema-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .tema-tecla { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 8px 4px; border: 0; border-radius: var(--fk-aviso-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-bold); text-align: center; cursor: pointer; }
   .tema-tecla > .icon { --fk-icon-size: 24px; stroke-width: 2.3; }
@@ -126,9 +133,19 @@
     .cons-cuentas .tema-tecla:nth-child(2) { border-top-right-radius: var(--fk-aviso-curva); }
     .cons-cuentas .tema-tecla:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
+  .hoja-perfil__nivel .tema-tecla { padding-inline: 2px; }
+  @container (max-width: 18.5rem) {
+    .hoja-perfil__nivel .tema-tecla { font-size: 0.8125rem; }
+  }
+  @container (max-width: 15.5rem) {
+    .hoja-perfil__nivel .tema-teclas { grid-template-columns: minmax(0, 1fr); }
+    .hoja-perfil__nivel .tema-tecla { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 8px 20px; border-radius: var(--fk-aviso-punta); font-size: 0.9375rem; }
+    .hoja-perfil__nivel .tema-tecla:first-child { border-radius: var(--fk-aviso-curva) var(--fk-aviso-curva) var(--fk-aviso-punta) var(--fk-aviso-punta); }
+    .hoja-perfil__nivel .tema-tecla:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
+  }
   .tema-tecla:active { box-shadow: var(--fk-metal-hundido); filter: brightness(0.9); }
   .tema-tecla[aria-pressed="true"] { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-portada-tinta); }
-  .tema-tecla[aria-pressed="true"] > .icon { color: var(--fk-barra-aqui-letra); }
+  .tema-tecla[aria-pressed="true"] > :is(.icon, .nivel-barras) { color: var(--fk-barra-aqui-letra); }
   .tema-tecla:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
 
   /* ── LA VENTANA DE UN VALOR (ADR 357) ─────────────────────────

@@ -61,7 +61,7 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Análisis** | *¿En qué se va mi dinero y cómo voy?* | Comparaciones, consejos y, en Avanzado, estadísticas | *Lo urgente: va en Inicio* |
 | **Mis cuentas** | *¿Cuánto tengo y dónde está?* | Bancos, billeteras, efectivo, tarjetas e ingresos; transferir y retirar | *Sumar lo propio con lo prestado* |
 | **Me deben** | ¿Quién me debe, cuánto y desde cuándo? | Lo que prestó, y marcar lo que le pagan | Lo que él debe: va en Deudas |
-| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, nivel, valores al día, su información y la app | *Nada del día a día* |
+| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, valores al día, su información y la app | *Nada del día a día* |
 
 - **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
 - En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.

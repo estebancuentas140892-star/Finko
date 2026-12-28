@@ -3610,7 +3610,7 @@ label.config-accion { cursor: pointer; }
 }
 #panel-config .config-grupo--tel .config-fila__estado { line-height: var(--fk-leading-snug); }
 
-/* Tu nombre y tu nivel: la tarjeta bosque de la marca. */
+/* Tu nombre: la tarjeta bosque de la marca. */
 .config-yo {
   display: flex;
   flex-direction: column;
@@ -3666,51 +3666,9 @@ label.config-accion { cursor: pointer; }
 .config-yo__form > form > .form-group,
 .config-yo__form .ajustes-lista,
 .config-yo__form .config-form__guardar { display: none; }
-#panel-config .config-yo__rotulo {
-  margin: 0 0 calc(var(--fk-space-2) * -1);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-brand-on-2);
-}
-.config-yo__niveles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fk-space-2);
-}
-.config-yo__nivel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--fk-space-1);
-  min-height: 72px;
-  padding: var(--fk-space-2) var(--fk-space-1);
-  border: 0;
-  border-radius: var(--fk-radius-lg);
-  background: color-mix(in srgb, var(--fk-brand-on) 12%, transparent);
-  color: var(--fk-brand-on);
-  font: inherit;
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  cursor: pointer;
-}
-.config-yo__nivel[aria-pressed="true"] {
-  background: var(--fk-brand-on);
-  color: var(--fk-brand-bosque);
-}
-/* Celular angosto o letra grande: si los tres nombres no caben uno al
-   lado del otro, van uno debajo del otro, enteros. El corte va en em, así
-   que crece con la letra del teléfono. */
+/* Celular angosto o letra grande: el nombre y la inicial, más pequeños. */
 .config-yo { container: yo / inline-size; }
 @container yo (max-width: 19.5em) {
-  .config-yo__niveles { grid-template-columns: minmax(0, 1fr); }
-  .config-yo__nivel {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: var(--fk-space-3);
-    min-height: 48px;
-    padding-inline: var(--fk-space-4);
-  }
   #panel-config .config-yo__nombre { font-size: var(--fk-text-lg); }
   .config-yo__inicial { width: var(--fk-space-10); height: var(--fk-space-10); }
 }
@@ -3724,18 +3682,6 @@ label.config-accion { cursor: pointer; }
 .config-lista { container: lista / inline-size; }
 @container lista (max-width: 17em) {
   #panel-config .config-lista .config-fila__boton { gap: var(--fk-space-2); padding-inline: var(--fk-space-3); }
-}
-.config-yo__barras {
-  width: var(--fk-space-6);
-  height: var(--fk-space-6);
-  fill: currentColor;
-}
-.config-yo__barra-off { opacity: 0.35; }
-#panel-config .config-yo__frase {
-  margin: 0;
-  font-size: var(--fk-text-sm);
-  line-height: var(--fk-leading-snug);
-  color: var(--fk-brand-on-2);
 }
 
 /* Valores al día: para leer, no para tocar. */
