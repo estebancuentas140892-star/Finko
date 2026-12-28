@@ -63,7 +63,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Ver pasar el dinero: transferir y retirar (cuenta de Linay)
-- Rama `claude/project-thread-86qf4c`, ADR 368. 2026-12-27, 10:30 p. m. **Se espera:** que escoja en la muestra.
+- Rama `claude/project-thread-86qf4c`, ADR 368. **Se espera:** que escoja en la muestra.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
