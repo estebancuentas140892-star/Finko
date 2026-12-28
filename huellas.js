@@ -64,7 +64,7 @@ self.HUELLAS = {
   './modules/infra/credito-ingreso.js': '8c26a1679699',
   './modules/infra/regreso.js': '4b589bfb5ec2',
   './modules/infra/semana.js': '70b2da633d6c',
-  './modules/infra/render.js': '91a726d9f890',
+  './modules/infra/render.js': '96db46a570fa',
   './modules/infra/memo.js': 'fdaa751b3485',
   './modules/infra/hormiga.js': '3eb60e7f5ca7',
   './modules/infra/nivel.js': '74603177a3e4',

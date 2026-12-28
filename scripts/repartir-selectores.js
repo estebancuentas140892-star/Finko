@@ -55,7 +55,7 @@ function inicioDeLaUltima(s) {
   return ini;
 }
 
-const SIMPLE = /^(?:::?[\w-]+|[.#]?(?:[\w-]|[^\x00-\x7F]|\\.)+|\*|&)/; // eslint-disable-line no-control-regex
+const SIMPLE = /^(?:::?[\w-]+|[.#]?(?:[\w-]|[^\x00-\x7F]|\\.)+|\*|&)/;
 
 /** Parte una pieza (`button.a:is(.b)::before`) en sus selectores simples. */
 function simples(pieza) {

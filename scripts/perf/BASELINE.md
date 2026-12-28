@@ -500,3 +500,30 @@ Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso 
 Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin freno, eran unos 60 ms por toque en el hilo principal; quedó en unos 15.
 
 **El diseño sencillo** (estilo por toque, ms, CPU 6x): Gastos de 107 a 49, Inicio de 148 a 79, Registrar de 123 a 114.
+
+---
+
+## PERF.21 (2026-12-27): un toque, después del estilo nuevo
+
+**Por qué.** Finko se sentía lenta en todas partes en un Redmi Note 11 ([ADR 373](../../docs/DECISIONS/373-la-app-responde-al-toque.md)).
+
+**Cómo se midió.** `perf:fluidez` sobre lo publicado, CPU 6x, 600 gastos, 2 rondas. La causa salió de `SelectorStats` (`disabled-by-default-blink.debug`): cuántas reglas se le prueban a todos los elementos.
+
+| Respuesta (ms) | 26 de diciembre | v1161 | con PERF.21 |
+|---|---|---|---|
+| tab Gastos | 373 | 365 | 247 |
+| tab Ahorro | 206 | 239 | 214 |
+| tab Inicio | 205 | 258 | 189 |
+| tab Gastos (otra) | 163 | 169 | 155 |
+| abrir Registrar | 171 | 253 | 212 |
+| cerrar Registrar | 120 | 163 | 130 |
+| abrir Más | 188 | 226 | 205 |
+| Más a Análisis | 286 | 328 | 278 |
+| tab Inicio (otra) | 214 | 285 | 223 |
+
+| | 26 de diciembre | v1158 | con PERF.21 |
+|---|---|---|---|
+| reglas probadas a todos los elementos | 18 | 298 | 127 |
+| comparar reglas, seis toques (ms, sin freno) | 66 | 82 | 47 |
+
+**Lo que no se recuperó:** el + abre hoy la factura completa, que es más grande que la hoja del 26. Pintar (en otro hilo) sigue en unas tres veces lo de ese día: son los relieves aprobados.

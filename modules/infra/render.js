@@ -646,7 +646,7 @@ export function programarRenderDeInicio(fn) {
   _enEspera.add(fn);
   if (_reposo) return;
   _reposo = true;
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(_alReposar, { timeout: 2000 });
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(_alReposar, { timeout: 2000 });
   else setTimeout(_alReposar, 300);
 }
 

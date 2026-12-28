@@ -293,7 +293,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 291 | [Finko reconoce un servicio por su nombre corto](291-el-servicio-por-su-nombre-corto.md) | Vigente (amplía el 025 y el 281) |
 | 292 | [Tus recordatorios en el Calendario](292-tus-recordatorios.md) | Vigente (completa el 237; suma una fuente al 066 y al 284; revisa cuándo se pide el permiso del 066 y 144) |
 | 293 | [En el teléfono, el + pregunta lo de la sección donde se toca](293-el-mas-pregunta-lo-de-la-seccion.md) | Vigente (cambia el 288 D1; precisa el 275 y el 282; D2 y D4 superados por el 298, que cambia D1 y D3 en Fijos y Deudas) |
-| 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097) |
+| 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097; el 373 lo amplía) |
 | 295 | [Lo reunido cuenta hasta que se usa, y otros cinco arreglos de la revisión](295-errores-pequenos-de-la-revision.md) | Vigente (cambia AP.5 del 216, el 268 D2 y D3 y un caso del 271 D5; extiende el 145 D4; completa el 139) |
 | 297 | [Finko dice cuánto puede subir el arriendo](297-el-tope-del-arriendo-con-el-ipc.md) | Vigente (suma una fila al 284 y una ficha al 277; respeta el 225 D5) |
 | 298 | [En el teléfono, el + solo registra: lo que ya existe se paga en su sección](298-el-mas-solo-registra.md) | Vigente (supera el 293 D2 y D4 y el 288 D4, salvo el fondo; extiende el 289 D4) |
@@ -357,6 +357,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
+| 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

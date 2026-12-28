@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la línea de "Te faltan". En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: la app responde al toque. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La app responde al toque - 2026-12-27**
+Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1162.
+
 **La línea de "Te faltan" - 2026-12-27**
 El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md)). SW v1161.
 
@@ -40,9 +43,6 @@ Los billetes cruzan de un banco a otro o salen del cajero ([ADR 368](DECISIONS/3
 
 **Un lugar antes de registrar - 2026-12-27**
 Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1158.
-
-**El tema claro y oscuro en "Tu perfil" - 2026-12-27**
-Al tocar la inicial, con "Como el celular" ([ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md)). SW v1157.
 
 ---
 
