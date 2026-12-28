@@ -4,7 +4,7 @@
  * [ADR 271](../../docs/DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)).
  *
  * Una sola cosa por vez, según los datos y sin guardar marcas:
- * - Sin cuentas: "¿Dónde tienes tu dinero?" y los lugares para tocar.
+ * - Sin cuentas, también si las borró: "¿Dónde tienes tu dinero?" y los lugares para tocar.
  * - Con cuentas y nada más: la pieza de Tino con lo primero que conviene
  *   anotar (un gasto o, si todo está en $0, el dinero que llegue) y las
  *   formas de contarlo, a la vista (ADR 324).
@@ -49,12 +49,15 @@ const _hay = (lista) => (lista ?? []).length > 0;
  * @returns {'lugares' | 'empezar' | 'primer-gasto' | null}
  */
 export function llegada(state = S) {
-  const algoMas = [state.ingresos, state.ingresosPuntuales, state.metas, state.apartados, state.inversiones, state.personales].some(_hay)
+  const sinLugar = _activas(state).length === 0;
+  // Quien borró sus cuentas tiene historia: lo que le falta es decir dónde está su dinero (ADR 364).
+  const algoMas = [state.ingresos, sinLugar ? [] : state.ingresosPuntuales, state.metas, state.apartados, state.inversiones, state.personales].some(_hay)
     || (state.compromisos ?? []).some(c => c.activo !== false)
     || Number(state.ahorro?.fondoEmergencia?.montoActual) > 0;
   const gastos = (state.gastos ?? []).length;
-  if (algoMas || gastos > 1) return null;
-  if (_activas(state).length === 0) return gastos ? null : 'lugares';
+  if (algoMas) return null;
+  if (sinLugar) return 'lugares';
+  if (gastos > 1) return null;
   return gastos ? 'primer-gasto' : 'empezar';
 }
 

@@ -35,6 +35,7 @@ import { cifrasDelPago } from './cifras-del-pago.js';
 import * as vista from './deuda-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { pedirAlGuardar } from './pedir-lugar.js';
 import { mostrarToast } from './toast.js';
 
 const _el = id => document.getElementById(id);
@@ -98,9 +99,16 @@ function _pagarCuota(id) {
   const monto = cuotaPendiente(c)?.monto ?? 0;
   const cuentas = activas(S.cuentas ?? []);
   const cuenta = cuentaDeLaDeuda(c);
-  const directo = monto > 0 && (!cuentas.length || (cuenta && (Number(cuenta.saldo) || 0) >= monto && !fondoDelPago(monto)));
+  if (monto > 0 && !cuentas.length) { _pedirLugar({ id, monto }); return; }
+  const directo = monto > 0 && cuenta && (Number(cuenta.saldo) || 0) >= monto && !fondoDelPago(monto);
   if (!directo) { _abrirAbono(id, monto); return; }
-  _guardarPago({ id, monto, cuentaId: cuenta?.id ?? null });
+  _guardarPago({ id, monto, cuentaId: cuenta.id });
+}
+
+/** Sin ninguna cuenta: de dónde salió, y después se guarda (ADR 364). */
+function _pedirLugar(pago, alVolver) {
+  _cerrar();
+  pedirAlGuardar({ que: 'pago', sale: pago.monto, alListo: cuentaId => _guardarPago({ ...pago, cuentaId }), alVolver });
 }
 
 function _guardarPago({ id, monto, cuentaId, cargo = null }) {
@@ -206,7 +214,9 @@ function _guardarAbono() {
     return;
   }
   const { id, monto, cuentaId } = _abono;
-  _guardarPago({ id, monto, cuentaId, cargo: _cargoDelAbono(_abono) });
+  const pago = { id, monto, cuentaId, cargo: _cargoDelAbono(_abono) };
+  if (_abono.cuentas.length) _guardarPago(pago);
+  else _pedirLugar(pago, () => _abrirAbono(id, monto));
 }
 
 // ── LO QUE COBRARON DE MÁS ───────────────────────────────────────

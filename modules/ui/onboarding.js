@@ -34,7 +34,7 @@ import { vigilarHoja } from './hojas.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, quitarLugar, saludo, textoSuma,
+  abrirLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -45,6 +45,12 @@ let _paso1 = { nombre: '', acepto: false, nino: false };
 
 /** La segunda pantalla se abrió desde Inicio: su flecha vuelve ahí. */
 let _desdeInicio = false;
+
+/**
+ * Se abrió al registrar algo sin tener ningún lugar (ADR 364, ui/pedir-lugar.js).
+ * @type {(import('./lugares.js').Pedido & { alListo: (cuentaId: string) => void, alVolver?: () => void }) | null}
+ */
+let _pedido = null;
 
 export function initOnboarding() {
   registrarAccion('onboarding-nino', () => _cambiarPara(true));
@@ -272,7 +278,7 @@ function _pintarLugares({ falta = null, fallo = false } = {}) {
   const b = _borrador();
   const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
   _pintar(
-    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo }),
+    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo, pedido: _pedido }),
     campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
   );
 }
@@ -325,6 +331,17 @@ function _abrirDesdeInicio(id) {
   if (!id) _abrirOtros();
 }
 
+/** Lo mismo, porque se va a registrar algo: al guardar sigue con eso, y la flecha vuelve a donde estaba. */
+export function abrirParaRegistrar(pedido) {
+  _desdeInicio = true;
+  _pedido = pedido;
+  const id = lugarDelBanco(pedido.banco);
+  // El de siempre empieza por la pregunta; lo que se dejó escrito sigue en la lista.
+  _anotarBorrador(id ? abrirLugar(_borrador(), id) : { ..._borrador(), abierto: null });
+  _abrir();
+  _pintarLugares();
+}
+
 /** Lo que faltaba ya está: se va su aviso. */
 function _quitarFalta(campo) {
   document.getElementById(campo.getAttribute('aria-describedby') ?? '')?.remove();
@@ -353,7 +370,9 @@ function _alEscribir(e) {
 
   // Solo lo que depende de lo escrito: repintar todo cerraría el teclado.
   campo.closest('.pu-monto')?.setAttribute('data-largo', largoDelMonto(lugar.monto));
-  document.getElementById('lugar-cero').hidden = lugar.monto !== 0;
+  const nota = document.getElementById('lugar-nota');
+  nota.textContent = notaDelMonto(b, lugar.id, _pedido);
+  nota.hidden = !nota.textContent;
   const suma = document.getElementById('lugares-suma');
   suma.textContent = textoSuma(b);
   const renglon = suma.closest('.pu-suma');
@@ -370,8 +389,11 @@ function _enviarLugares() {
   // Un lugar cerrado siempre está completo salvo que venga de un borrador viejo.
   const pendiente = b.lugares.find(l => l.monto === null);
   if (pendiente) { _tocarLugar(pendiente.id); return; }
-  if (!guardarLugares({ ...b, abierto: null })) { _pintarLugares({ fallo: true }); return; }
-  _entrar();
+  const antes = new Set((S.cuentas ?? []).map(c => c.id));
+  if (!guardarLugares({ ...b, abierto: null }, _pedido)) { _pintarLugares({ fallo: true }); return; }
+  const nuevas = S.cuentas.filter(c => !antes.has(c.id));
+  const paga = b.lugares.findIndex(l => l.id === elQuePaga(b, _pedido));
+  _entrar(alListo => alListo(nuevas[paga].id));
 }
 
 /** Lo escrito se queda: vuelve al tocar un lugar en Inicio. */
@@ -390,7 +412,10 @@ function _alEnviar(e) {
   else manejarFormNino(form);
 }
 
-function _entrar() {
+/** @param {(alListo: (cuentaId: string) => void) => void} [listo] Con el lugar ya guardado. */
+function _entrar(listo) {
+  const pedido = _pedido;
+  _pedido = null;
   _desdeInicio = false;
   const overlay = _overlay();
   if (overlay) cerrarModal(overlay);
@@ -399,6 +424,7 @@ function _entrar() {
   overlay?.classList.remove('primer-uso');
   delete document.documentElement.dataset.primerUso;
   renderAll();
+  if (pedido) { if (listo) listo(pedido.alListo); else pedido.alVolver?.(); return; }
   _arrancarArriba();
   announce(`Hola, ${S.perfil?.nombre ?? ''}. Este es tu Inicio.`);
 }

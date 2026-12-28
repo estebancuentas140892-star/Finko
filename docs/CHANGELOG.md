@@ -12,6 +12,22 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
+
+SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
+
+- Sin cuentas, "Apunte rápido" pasa antes por `abrirParaRegistrar()` (`onboarding.js`), que llama `ui/pedir-lugar.js`.
+- Al guardar algo ya lleno se pide cuánto queda: `guardarLugares(b, pedido)` suma `pedido.sale` a la cuenta que paga.
+- También al pagar un fijo o una cuota y al guardar en el fondo.
+- `llegada()` devuelve `lugares` a quien borró sus cuentas, y sus cuadros ya no tocan los bordes: faltaba el valor por defecto de `--tras-barra`.
+
+### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
+
+SW v1157. [ADR 370](DECISIONS/370-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
+
+- `fk_theme` guarda lo escogido, con `auto` para seguir al celular en vivo; `temaElegido()` y `elegirTema()` en `ui/shell.js`.
+- Sale el botón del tema de Más. Buscar "tema oscuro" llevaba a Ajustes, donde ya no estaba: ahora abre la hoja (`SOLO_AL_BUSCAR` en `infra/partes.js`).
+
 ### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
 
 SW v1156. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).

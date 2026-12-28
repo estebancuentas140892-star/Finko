@@ -15,7 +15,7 @@
  * @property {string} id
  * @property {string} nombre
  * @property {string} para      Para qué sirve, en una línea.
- * @property {'Gastos'|'Ahorro'|'Más'} grupo  Dónde está, como dice la barra.
+ * @property {'Gastos'|'Ahorro'|'Más'|'Inicio'} grupo  Dónde está, como dice la barra.
  * @property {string} icono     Símbolo del sprite, sin el prefijo.
  * @property {string[]} palabras Con qué otras palabras la busca la gente.
  */
@@ -51,7 +51,13 @@ export const PARTES = Object.freeze([
   { id: 'copia',       nombre: 'Guardar una copia', grupo: 'Más', icono: 'download', para: 'Para no perder lo que has anotado',
     palabras: ['respaldo', 'cambié de celular', 'copia de seguridad', 'exportar', 'nube'] },
   { id: 'config',      nombre: 'Ajustes',     grupo: 'Más',    icono: 'ajustes',     para: 'Tu nivel, avisos, familia y datos',
-    palabras: ['cambiar mi nivel', 'nivel', 'configuración', 'perfil', 'tema oscuro', 'clave', 'avisos', 'familia', 'mi nombre'] },
+    palabras: ['cambiar mi nivel', 'nivel', 'configuración', 'perfil', 'clave', 'avisos', 'familia', 'mi nombre'] },
+]);
+
+/** Lo que solo sale al buscar: no es una parte, pero se pregunta por ella (ADR 370). */
+export const SOLO_AL_BUSCAR = Object.freeze([
+  { id: 'tema',        nombre: 'Tema claro u oscuro', grupo: 'Inicio', icono: 'moon', para: 'Cómo se ve Finko, al tocar tu inicial',
+    palabras: ['tema oscuro', 'modo oscuro', 'modo claro', 'fondo negro', 'fondo blanco', 'apariencia', 'colores'] },
 ]);
 
 const _POR_ID = new Map(PARTES.map(p => [p.id, p]));
