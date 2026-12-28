@@ -39,7 +39,7 @@ import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio, pagosDeInicio, portadaDeInicio } from '../infra/inicio.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
-import { cosaDelFondoUsado, htmlAnotaHoy, htmlCalendario, htmlPortada, htmlPlan } from './inicio-mes.js';
+import { cosaDelFondoUsado, htmlCalendario, htmlPortada, htmlPlan } from './inicio-mes.js';
 import { enGrupos, htmlGrupos } from './inicio-grupos.js';
 import { pendientesDeHoy } from './por-completar.js';
 import { cuandoVence, franjaDe, grupoElegido, haceCuanto, initPorResolver, pendientesDeInicio, refrescarTodos, verGrupo } from './por-resolver.js';
@@ -49,7 +49,6 @@ import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
 import { conPagoSinGuardar, htmlPagoSinGuardar, initPagoSinGuardar, olvidarPagoSinGuardar, pagoSinGuardar } from './pago-sin-guardar.js';
 import { cuidadosDeHoy } from './inicio-cuidado.js';
-import { cosaDelRegreso } from './regreso.js';
 import { cosaDeLaSemana } from './semana.js';
 import { horaLegible } from '../dominio/agenda/recordatorios.js';
 
@@ -814,7 +813,7 @@ function _deAhora() {
   const pendientes = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, usura: usuraHoy(),
     descontado: !oculto && nivel === 'principiante' && portadaDeInicio(dinero) === 'gastar',
-    otras: [...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes, cosaDelRegreso(dinero)].filter(Boolean),
+    otras: [...grupos.flatMap(pendientesDeGrupo), ...cuidado.pendientes],
     sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
     // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
@@ -876,12 +875,15 @@ export function renderAtencionHoy() {
   // Se pagó, se borró o se dejó por otro lado: ya no hay nada que intentar.
   if (pagoSinGuardar() && !_conElPago(grupos, pagoSinGuardar().id)) olvidarPagoSinGuardar(pagoSinGuardar().id);
   const aviso = pagoSinGuardar() ? htmlPagoSinGuardar(pagoSinGuardar()) : '';
-  // ADR 377 D3: sin fijos ni deudas no hay calendario que mostrar; el renglón invita a anotar.
-  const alDia = !grupos.some(g => g.id !== 'consejos');
-  const alFinal = calendario || (alDia ? htmlAnotaHoy((S.gastos ?? []).some(g => g.fecha === hoy() && !g.compromisoId)) : '');
-  const html = `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${htmlGrupos(grupos, {
-    elegido: grupoElegido(), oculto, calendario: alFinal, aviso, enLista: nivel === 'avanzado', primeraVez: !S.config?.gruposVistos,
-  })}</section>`;
+  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; una
+  // línea dice qué va a mostrar.
+  const html = `<section class="ini-parte-hoja" aria-labelledby="atencion-hoy-titulo">${grupos.length || calendario ? htmlGrupos(grupos, {
+    elegido: grupoElegido(), oculto, calendario, aviso, enLista: nivel === 'avanzado', primeraVez: !S.config?.gruposVistos,
+  }) : `<h2 class="sr-only" id="atencion-hoy-titulo">Lo que hay para hoy</h2>
+    <div class="atencion-hoy__explica">
+      ${icon('agenda')}
+      <p class="atencion-hoy__explica-t">Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.</p>
+    </div>`}</section>`;
   if (_pintado?.el !== el || _pintado.html !== html || !el.firstChild) {
     el.innerHTML = html;
     _pintado = { el, html };

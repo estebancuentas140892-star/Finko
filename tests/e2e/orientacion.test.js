@@ -676,6 +676,7 @@ for (const tema of ['dark', 'light']) {
 const RELOJ = new Date('2026-11-16T10:00:00');
 const FIJO = { id: 'k9', descripcion: 'Seguro', tipo: 'fijo', categoria: 'Servicios', monto: 90_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-11-01T15:00:00.000Z' };
 const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1' };
+const EXPLICA = 'Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.';
 
 async function abrirInicio(page, st) {
   await page.clock.setFixedTime(RELOJ);
@@ -692,25 +693,14 @@ test.describe('Inicio en el teléfono: una cosa por vez al llegar (ADR 271, supe
     await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [{ ...FIJO, diaPago: 10, fechaCreacion: '2026-11-12T15:00:00.000Z' }] }));
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
     await expect(page.locator('#panel-atencion-hoy .res-al-dia')).toBeVisible();
-    await expect(page.locator('#panel-atencion-hoy .ini-fila--anota')).toHaveCount(0);
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveCount(0);
   });
 
-  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-    test(`${nivel}: con dos gastos y sin fijos, "Estás al día" y lo que se gastó hoy (ADR 377 D3)`, async ({ page }) => {
-      const st = estadoBase({ config: { nivel }, cuentas: [NEQUI], gastos: [GASTO, { ...GASTO, id: 'g2' }] });
-      await abrirInicio(page, st);
-      const panel = page.locator('#panel-atencion-hoy');
-      await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
-      await expect(panel.locator('.res-al-dia')).toHaveText('Estás al día');
-      await expect(panel).toContainText('¿Gastaste algo hoy?');
-      await panel.getByRole('button', { name: 'Anotar' }).click();
-      await expect(page.getByRole('heading', { name: 'Un gasto', exact: true })).toBeVisible();
-    });
-  }
-
-  test('si ya anotó algo hoy, pregunta si hubo algo más', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO, { ...GASTO, id: 'g2', fecha: '2026-11-16' }] }));
-    await expect(page.locator('#panel-atencion-hoy')).toContainText('¿Gastaste algo más hoy?');
+  test('con dos gastos y sin fijos, la lista de pagos explica y no dice "Estás al día"', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO, { ...GASTO, id: 'g2' }] }));
+    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveText(EXPLICA);
+    await expect(page.locator('#panel-atencion-hoy .res-al-dia')).toHaveCount(0);
   });
 
   test('en escritorio no hay tarjeta', async ({ page }) => {

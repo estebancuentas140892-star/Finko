@@ -137,4 +137,87 @@ test.describe('ADR 377 D1 - No se guardó el pago', () => {
     await expect(page.locator('.fk-toast')).toContainText('No se guardó el pago');
     expect((await leerEstado(page)).gastos).toHaveLength(0);
   });
+
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`${nivel}: los automáticos tampoco quedan a medias`, async ({ page }) => {
+      const base = estado(nivel);
+      base.compromisos = [{ ...fijo('k2', 'Internet', 90_000, 8), debitoAutomatico: true, cuentaDebitoId: 'c1' }];
+      base.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 10, activo: true, cuentaId: 'c1', creditoAutomatico: true, fechaCreacion: '2026-08-01T15:00:00.000Z' }];
+      await page.clock.setFixedTime(new Date('2026-08-13T10:00:00'));
+      await sembrar(page, base);
+      await page.goto('/#dash');
+      const hoja = page.locator('#modal-automaticos[data-open]');
+      await expect(hoja).toBeVisible();
+      await page.waitForTimeout(600);
+      await llenar(page);
+      await hoja.locator('[data-action="agenda-confirmar-automaticos"]').click();
+      const aviso = page.locator('.fk-toast');
+      await expect(aviso).toContainText('No se guardaron los movimientos');
+      const st = await leerEstado(page);
+      expect(st.gastos).toHaveLength(0);
+      expect(st.ingresosPuntuales ?? []).toHaveLength(0);
+      expect(st.cuentas[0].saldo).toBe(3_000_000);
+
+      await liberar(page);
+      await aviso.getByRole('button', { name: 'Intentar otra vez' }).click();
+      await expect(hoja).toBeVisible();
+      await hoja.locator('[data-action="agenda-confirmar-automaticos"]').click();
+      await expect.poll(async () => (await leerEstado(page)).cuentas[0].saldo).toBe(4_910_000);
+      expect((await leerEstado(page)).gastos).toHaveLength(1);
+    });
+  }
+
+  test('desde Calendario lo dice un aviso y no lo da por pagado', async ({ page }) => {
+    await abrir(page, 'intermedio');
+    await llenar(page);
+    // La misma acción que usan Calendario y la factura escaneada, con el valor nuevo.
+    const pagar = () => page.evaluate(() => {
+      const b = Object.assign(document.createElement('button'), { type: 'button' });
+      Object.assign(b.dataset, { action: 'agenda-marcar-pagado-fijo', id: 'k2', mes: '2026-08', monto: '95000', actualizarValor: '' });
+      document.getElementById('sec-agenda').append(b);
+      b.click();
+    });
+    await page.goto('/#agenda');
+    await pagar();
+    const aviso = page.locator('.fk-toast');
+    await expect(aviso).toContainText('No se guardó el pago');
+    const st = await leerEstado(page);
+    expect(st.gastos).toHaveLength(0);
+    expect(st.cuentas[0].saldo).toBe(3_000_000);
+    expect(st.compromisos.find(c => c.id === 'k2').monto).toBe(90_000);
+
+    await liberar(page);
+    await aviso.getByRole('button', { name: 'Intentar otra vez' }).click();
+    await expect.poll(async () => (await leerEstado(page)).cuentas[0].saldo).toBe(2_905_000);
+    expect((await leerEstado(page)).compromisos.find(c => c.id === 'k2').monto).toBe(95_000);
+  });
+
+  test('un abono: el formulario sigue abierto con lo escrito', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.clock.setFixedTime(new Date('2026-08-13T10:00:00'));
+    await sembrar(page, estado('intermedio'));
+    await page.goto('/#compromisos');
+    await page.waitForTimeout(600);
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      Object.assign(b.dataset, { action: 'abrir-abono', id: 'd1' });
+      document.getElementById('sec-compromisos').append(b);
+      b.click();
+    });
+    const form = page.locator('#form-abono');
+    await form.locator('[name="monto"]').fill('5000');
+    await llenar(page);
+    await form.evaluate(f => f.requestSubmit());
+    await expect(page.locator('.fk-toast')).toContainText('No se guardó el abono');
+    await expect(form.locator('[name="monto"]')).toHaveValue('5.000');
+    const st = await leerEstado(page);
+    expect(st.compromisos.find(c => c.id === 'd1').saldoTotal).toBe(9_000);
+    expect(st.cuentas[0].saldo).toBe(3_000_000);
+
+    await liberar(page);
+    await page.locator('.fk-toast').getByRole('button', { name: 'Intentar otra vez' }).click();
+    await expect.poll(async () => (await leerEstado(page)).compromisos.find(c => c.id === 'd1').saldoTotal).toBe(4_000);
+    expect((await leerEstado(page)).cuentas[0].saldo).toBe(2_995_000);
+    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(0);
+  });
 });

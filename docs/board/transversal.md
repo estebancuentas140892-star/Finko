@@ -10,6 +10,16 @@
 
 ## Transversal (afecta varias secciones)
 
+### ASP.3 - Lo que falta del estilo nuevo en Inicio
+- Prioridad  : media
+- Estado     : dibujado, aprobado y programado. Espera el turno de Inicio en el commit `feda4f04`, de la rama `claude/project-thread-og3107`
+- Área       : code
+- Objetivo   : dos casos que ASP.2 dejó por fuera porque piden lógica nueva ([ADR 301](../DECISIONS/301-el-estilo-nuevo.md), "Lo que falta"): la pregunta "¿Todavía tienes eso?" cuando vuelve después de mucho tiempo; y el primer renglón de quien empieza.
+- Secciones  : Inicio
+- Archivos   : `modules/ui/atencion-hoy.js`, `modules/ui/regreso.js`, `modules/ui/primeros-pasos.js`, `styles/aspecto.css`
+- Depende de : nada
+- Modelo     : ver la skill `elegir-modelo`
+
 ### LIM.1 - Borrar la hamaca y lo que el primer uso dejó sin entrada
 - Prioridad  : baja
 - Estado     : pendiente, pide confirmación (borra archivos y pruebas)
@@ -105,6 +115,7 @@
 - Archivos   : `modules/ui/install-prompt.js`, `index.html` (`#modal-install-ios`), `modules/ui/onboarding.js`, `modules/infra/sw-register.js`, `modules/infra/actualizacion.js`, `modules/ui/sw-aviso.js`, `service-worker.js`
 - Depende de : la prueba en el iPhone y esos datos
 - Aceptación : en un iPhone, quien instala Finko encuentra sus datos (o fue avisado antes de registrarse), y en el teléfono de Esteban Acerca de Finko muestra la versión publicada. En la misma prueba: el modo escritura de FORM.2a (con el teclado abierto en Nueva deuda se ven la pregunta, el campo, su ayuda y el botón; la ✕ no queda bajo la hora en la app instalada) y el campo sobre el teclado de REV.2b, y toda la iniciativa FORM.2 (ADR 142): Registrar gasto con el teclado de Finko, las mini-hojas, las preguntas de crear y la ficha del gasto. Y la Nota de Registrar gasto sin el destello de arriba al abrir el teclado (GAS.3, ADR 156 D8: verificado solo con el área visible emulada)
+
 
 
 > **Iniciativa SUS: Finko reconoce el tipo de gasto** ([ADR 146](../DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md)). Hormiga, fantasma y vampiro sin preguntarle al usuario qué son. SUS.1a (la plataforma de cada suscripción, `marcaId`) SUS.1b (el chip de hormiga sale del formulario) SUS.2a (Mecato, subcategorías y "¿gusto o necesidad?", [ADR 147](../DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)) SUS.2b (hormiga es lo pequeño que es un gusto), SUS.2c (la pregunta al repetirse) y SUS.2d (corregir y ver lo aprendido) cerraron el 2026-11-15: SUS.2 completa. SUS.1c (el aviso de varias suscripciones) también. El ícono de Mecato es cola de diseño de Esteban: hoy usa `c-hormiga`. Los vectores de las seis plataformas nuevas son cola de diseño de Esteban, sin tarjeta: entran a `assets/svg/logos/streaming/` y se suman con su `simbolo`.

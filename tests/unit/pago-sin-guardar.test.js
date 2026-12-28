@@ -5,7 +5,8 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { save } from '../../modules/core/storage.js';
-import { comprobarGuardado } from '../../modules/infra/guardado.js';
+import { aplicarPagosCompromisos } from '../../modules/infra/pago-compromiso.js';
+import { comprobarGuardado, recordarDinero } from '../../modules/infra/guardado.js';
 import { conPagoSinGuardar, htmlPagoSinGuardar } from '../../modules/ui/pago-sin-guardar.js';
 import { htmlGrupos } from '../../modules/ui/inicio-grupos.js';
 
@@ -54,6 +55,24 @@ describe('comprobarGuardado()', () => {
     expect(comprobarGuardado(deshacer)).toEqual({ ok: false, lodemas: false });
     expect(htmlPagoSinGuardar({ lodemas: false })).not.toContain('sigue guardado');
     expect(htmlPagoSinGuardar({ lodemas: true })).toContain('Todo lo demás sigue guardado.');
+  });
+});
+
+describe('recordarDinero()', () => {
+  test('devuelve los saldos, la deuda y los registros, aunque se pague de más', () => {
+    S.gastos = [{ id: 'g0', monto: 1 }];
+    S.ingresosPuntuales = [{ id: 'i0', monto: 1 }];
+    S.cuentas = [{ id: 'c1', saldo: 100_000 }];
+    S.compromisos = [{ id: 'd1', descripcion: 'Prueba', tipo: 'deuda-personal', saldoTotal: 9_000, cuotaMensual: 9_000, monto: 9_000 }];
+    const antes = JSON.stringify([S.gastos, S.ingresosPuntuales, S.cuentas, S.compromisos]);
+    const deshacer = recordarDinero();
+    aplicarPagosCompromisos([{ comp: S.compromisos[0], fecha: '2026-08-13', partes: [{ cuentaId: 'c1', monto: 20_000 }] }]);
+    S.ingresosPuntuales.push({ id: 'i1', monto: 5 });
+    expect(S.compromisos[0].saldoTotal).toBe(0);
+    expect(S.cuentas[0].saldo).toBe(80_000);
+    deshacer();
+    expect(JSON.stringify([S.gastos, S.ingresosPuntuales, S.cuentas, S.compromisos])).toBe(antes);
+    S.gastos = []; S.ingresosPuntuales = []; S.cuentas = []; S.compromisos = [];
   });
 });
 

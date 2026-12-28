@@ -12,14 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### feat(inicio): ASP.3, los tres casos que le faltaban a Inicio · 2026-12-28
+### fix(pagos): el pago que no se guardó · 2026-12-28
 
-SW v1166. [ADR 377](DECISIONS/377-los-tres-casos-de-inicio.md), ficha [por-resolver](contexto/por-resolver.md).
+SW v1166. [ADR 377](DECISIONS/377-el-pago-que-no-se-guardo.md), ficha [por-resolver](contexto/por-resolver.md). Primer caso de ASP.3.
 
-- `save()` no dice si pudo: donde un "Listo" falso hace daño se usa `comprobarGuardado()`, que escribe ya y deshace si no cupo.
-- `tipoDeRegreso()` dice si falta ponerse al día; `regresoPendiente()`, si además toca la ventana hoy.
+- Con el celular lleno, Finko decía "Pagaste" y el pago se perdía. Ahora `quedoElPago()` lo comprueba, lo deshace y ofrece "Intentar otra vez": Inicio, Fijos, Deudas, varios juntos, el abono, Calendario, la factura escaneada y los automáticos.
+- `recordarDinero()` deja todo como estaba. Restar el pago al revés inflaba una deuda pagada de más.
 - Error de antes, corregido: en "Ponte al día", un saldo borrado dejaba la cuenta en $0 (`desdeMiles('')` es `null`, no `''`).
-- Sale `.atencion-hoy__explica`, que ya nadie usaba.
 
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 

@@ -364,7 +364,7 @@
 
   /* ── 9. LO DE SIEMPRE, CON ESTAS FORMAS ───────────────────── */
   #sec-dash .atencion-hoy__cabeza { min-height: 0; margin: 0; padding: 10px 0 0 10px; }
-  #sec-dash .atencion-hoy__lista {
+  #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__explica) {
     border: 0;
     border-radius: var(--fk-forma-compacta);
     background: var(--fk-pz-neutra);

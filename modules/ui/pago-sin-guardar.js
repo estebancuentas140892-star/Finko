@@ -1,6 +1,6 @@
 /**
  * pago-sin-guardar.js - "No se guardó el pago", en el teléfono
- * ([ADR 377](../../docs/DECISIONS/377-los-tres-casos-de-inicio.md) D1).
+ * ([ADR 377](../../docs/DECISIONS/377-el-pago-que-no-se-guardo.md) D1).
  *
  * Al celular le falta espacio y el pago no quedó. El pago sigue pendiente y
  * "Intentar otra vez" lo repite con lo mismo que la persona ya había dicho:
@@ -28,7 +28,6 @@ export function olvidarPagoSinGuardar(id) {
 }
 
 const _TITULO = 'No se guardó el pago';
-const _VARIOS = 'No se guardaron los pagos';
 const _porQue = lodemas => `A tu celular le falta espacio. Libera un poco e intenta otra vez.${lodemas ? ' Todo lo demás sigue guardado.' : ''}`;
 
 export const htmlPagoSinGuardar = ({ lodemas }) => `
@@ -52,16 +51,16 @@ export function conPagoSinGuardar(grupos, id) {
 
 /**
  * ¿Quedó guardado el pago que se acaba de hacer? Si no, lo quita y lo dice.
- * @param {{ id: string|null, deshacer: () => void, reintentar: () => void }} pago `id` null: varios a la vez.
+ * @param {{ id: string|null, titulo?: string, deshacer: () => void, reintentar: () => void }} pago `id` null: no es un solo pago, y se dice con `titulo`.
  * @returns {boolean}
  */
-export function quedoElPago({ id, deshacer, reintentar }) {
+export function quedoElPago({ id, titulo = _TITULO, deshacer, reintentar }) {
   const r = comprobarGuardado(deshacer);
   if (r.ok) { olvidarPagoSinGuardar(id); return true; }
   _fallo = id ? { id, lodemas: r.lodemas, reintentar } : null;
   if (!_fallo || !_enInicio(id)) {
     _fallo = null;
-    mostrarToast({ titulo: id ? _TITULO : _VARIOS, detalle: _porQue(r.lodemas), tono: 'alerta', accion: { texto: 'Intentar otra vez', alTocar: reintentar } });
+    mostrarToast({ titulo, detalle: _porQue(r.lodemas), tono: 'alerta', accion: { texto: 'Intentar otra vez', alTocar: reintentar } });
   }
   return false;
 }

@@ -45,10 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### Los tres casos de Inicio (cuenta de Astrid)
-- **Rama:** `claude/project-thread-og3107`, PR 244, ADR 377. 2026-12-28, 2:32 p. m.
-- **En pausa** hasta que se pase a Inicio. Los tres casos funcionan.
-- **Siguiente paso:** traer `main`, `pnpm run test:e2e`, y mostrarlo al usuario antes de unir.
+### El pago que no se guardó (cuenta de Astrid)
+- **Rama:** `claude/project-thread-og3107`, PR 244, ADR 377. 2026-12-28, 8 p. m.
+- **Ya funciona:** al pagar en Inicio, Gastos, Calendario y los automáticos. **Se espera:** el visto del usuario para publicar.
+- **Los otros dos casos de Inicio** (ASP.3) ya están programados: esperan su turno en el commit `feda4f04`.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
