@@ -45,6 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
+### Los valores legales de 2027 (cuenta de Astrid)
+- En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
+
 ### El lienzo, igual a la app (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-9fkvli`, PR 249. 2026-12-28, 3:50 p. m.
 - **Ya está:** el lienzo con solo Primera impresión, como está hoy, y diez sugerencias ([cómo](relevo/lienzo-al-dia.md)). Seis salen del PR 246 (Astrid).
