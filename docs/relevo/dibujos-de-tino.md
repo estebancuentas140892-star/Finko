@@ -11,7 +11,7 @@
 **Cada ventana tiene su Tino, hecho para ese espacio** (regla de Astrid, 2026-12-28). Al trabajar una ventana, y una a la vez:
 
 1. Claude mira el espacio que queda y revisa esta lista, para no pedir dos veces el mismo dibujo.
-2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Con una plantilla SVG del tamaño del espacio.
+2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Le da tres cosas: una imagen de guía, una plantilla SVG del tamaño del espacio y **un prompt listo para copiar**, que se guarda en [`prompts-de-tino.md`](prompts-de-tino.md).
 3. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
 4. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
 
@@ -54,7 +54,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro. [Dibujado](tino/tino-carro.svg); le falta completar el aro de la cabrilla y un tablero que llegue al borde derecho y siga detrás de la ventana ([plantilla](tino/plantilla-carro.svg)). En la app va pegado a la derecha | Al timón, con gafas de sol | gracioso |
+| 20 | Carro. [Dibujado](tino/tino-carro.svg); falta completar la cabrilla. Va pegado a la derecha y el borde del celular tapa parte del aro, como si fuera el carro (lo escogió Astrid, sin tablero) | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
 | 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
 | 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
