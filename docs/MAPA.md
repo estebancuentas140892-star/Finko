@@ -67,6 +67,7 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 | | El consejo del día | `ui/consejos-cuales.js` escoge; `ui/consejos.js` lo muestra |
 | | "Tu semana con Tino" | `ui/semana.js` |
 | La tarjeta de una cosa | Franja, valor y botones | `ui/inicio-grupos.js`, `htmlCosa()` |
+| "No se guardó el pago" | Al celular le falta espacio: el pago no quedó y se intenta otra vez | `ui/pago-sin-guardar.js`, `quedoElPago()` |
 | Quien reúne todo | Junta los avisos y repinta | `ui/atencion-hoy.js`, `renderAtencionHoy()` |
 | Recién llegado | Lo que se ve con casi nada anotado | `ui/primeros-pasos.js`, `renderPrimerosPasos()` |
 
