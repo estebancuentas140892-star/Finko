@@ -17,6 +17,8 @@
 
 **La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
 
+**Lo que lleva o en lo que se apoya termina en algo real:** la ventana o el borde del celular (regla de Astrid, 2026-12-28). La cabrilla se une a la derecha de la pantalla, como si el celular fuera el carro.
+
 ## 2. Los que ya sirven, sin dibujar nada
 
 En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimientos, Fondo, Reservas, Inversión, Metas y Análisis.
@@ -50,7 +52,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro. **Ya está dibujado:** [`tino-carro.svg`](tino/tino-carro.svg), falta en la app | Al timón, con gafas de sol | gracioso |
+| 20 | Carro. [Dibujado](tino/tino-carro.svg); le falta completar el aro de la cabrilla y un tablero que llegue al borde derecho y siga detrás de la ventana ([plantilla](tino/plantilla-carro.svg)). En la app va pegado a la derecha | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
 | 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
 | 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
