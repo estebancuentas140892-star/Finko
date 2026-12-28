@@ -45,11 +45,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### Una sola línea de trabajo (cuenta de Astrid)
-- **Rama:** `claude/project-thread-81ynwd`, sin ADR. 2026-12-28, 2:30 p. m.
-- **Qué es:** revisar lo que queda sin uso, seguir lo que otra dejó y el mapa de la app. Sin tocar la app.
-- **Siguiente paso:** el visto del usuario para unirlo; después, borrar lo que ya sobraba (LIM.1).
-
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
