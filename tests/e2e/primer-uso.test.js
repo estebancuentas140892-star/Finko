@@ -205,6 +205,89 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
   });
 
+  test('un número o un correo no pasan por nombre, y el nombre queda con mayúscula (ADR 382 D1 y D2)', async ({ page }) => {
+    await page.goto('/');
+    const nombre = page.locator('#onboarding-nombre');
+    const seguir = page.locator('#form-onboarding [type="submit"]');
+    await nombre.fill('3001234567');
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola!');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await seguir.click();
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre.');
+    await expect(nombre).toBeFocused();
+    await expect(nombre).toHaveValue('3001234567');
+    await nombre.fill('alguien@ejemplo.com');
+    await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
+    await seguir.click();
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un correo. Escribe tu nombre.');
+    await nombre.fill('maria de los angeles');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveCount(0);
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola, Maria!');
+    await seguir.click();
+    await expect(onb(page).locator('.pu-globo')).toContainText('¡Mucho gusto, Maria!');
+    await expect.poll(async () => (await leerEstado(page)).perfil.nombre).toBe('Maria de los Angeles');
+  });
+
+  test('"50 mil" toma sus ceros; con $50 pregunta y sigue con lo que se iba a hacer (ADR 382 D3 y D4)', async ({ page }) => {
+    await pasarNombre(page);
+    await lugar(page, 'nequi').click();
+    const monto = page.locator('#lugar-monto');
+    await monto.pressSequentially('50 mil');
+    await monto.blur();
+    await expect(monto).toHaveValue('50.000');
+
+    await monto.fill('50');
+    await monto.blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await expect(page.locator('#lugar-falta')).toHaveText('¿Son $50 o $50.000?');
+    await page.locator('[data-action="lugar-son-mil"]').click();
+    await expect(onb(page).locator('.pu-listo__monto')).toHaveText('$50.000');
+
+    // Quien sí tiene $350 lo dice una vez, y no se le vuelve a preguntar.
+    await page.waitForTimeout(410);
+    await lugar(page, 'efectivo').click();
+    await monto.fill('350');
+    await monto.blur();
+    // Salir sin contestar no borra el valor: se pregunta al guardar.
+    await onb(page).locator('[data-action="onboarding-volver"]').click();
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(page.locator('#lugar-falta')).toHaveText('¿Son $350 o $350.000?');
+    await page.locator('[data-action="lugar-seguro"]').click();
+    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).cuentas.map(c => c.saldo)).toEqual([50_000, 350]);
+  });
+
+  test('con el teclado de Finko se puede escribir 0, y el número que sigue lo reemplaza (ADR 382 D6)', async ({ page }) => {
+    await pasarNombre(page);
+    await lugar(page, 'nequi').click();
+    const tecla = (t) => page.locator(`.bandeja--flotante [data-tecla="${t}"]`).click();
+    await tecla('0');
+    await expect(page.locator('#lugar-monto')).toHaveValue('0');
+    await expect(page.locator('#lugar-nota')).toHaveText('Está bien empezar en cero.');
+    await tecla('5');
+    await expect(page.locator('#lugar-monto')).toHaveValue('5');
+  });
+
+  test('un valor enorme no se corta y pide revisarlo (ADR 382 D5)', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await pasarNombre(page);
+    await lugar(page, 'nequi').click();
+    const monto = page.locator('#lugar-monto');
+    await monto.fill('9999999999999999');
+    await expect(monto).toHaveValue('999.999.999.999');
+    expect(await monto.evaluate(c => c.scrollWidth - c.clientWidth)).toBeLessThanOrEqual(1);
+    await monto.blur();
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(page.locator('#lugar-falta')).toHaveText('Es un valor muy alto. Revísalo.');
+    await page.locator('[data-action="lugar-corregir"]').click();
+    await expect(monto).toBeFocused();
+    await monto.fill('999999');
+    await expect(page.locator('#lugar-duda')).toHaveCount(0);
+    await monto.blur();
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+  });
+
   test('la hoja del código se cierra con el atrás y tocando afuera (ADR 378 D3)', async ({ page }) => {
     await page.goto('/');
     const abrir = onb(page).locator('[data-action="nube-codigo-nino"]');
@@ -303,7 +386,12 @@ for (const tema of ['light', 'dark']) {
       await lugar(page, 'nequi').click();
       await revisar('#onboarding');
       await page.locator('#lugar-monto').fill('1234567890');
+      await page.locator('#lugar-monto').blur();
       await page.locator('#form-lugares [type="submit"]').click();
+      // Un valor tan alto se pregunta primero (ADR 382 D5).
+      await expect(page.locator('#lugar-duda')).toBeVisible();
+      await revisar('#onboarding');
+      await page.locator('[data-action="lugar-seguro"]').click();
       await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
       await revisar('#panel-primeros-pasos');
     });

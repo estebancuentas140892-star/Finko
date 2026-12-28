@@ -46,9 +46,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La primera vez, a prueba de todo (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, ADR 382. 2026-12-28, 4:05 p. m. Trae adentro el PR 246 (Astrid, ADR 378), ya al día con `main`.
-- **Decidido:** el usuario aprobó las sugerencias 7 a 10: el nombre que es un número o un correo, su mayúscula, "50 mil" y $50, y el valor enorme.
-- **Siguiente paso:** programarlas en `onboarding.js`, `lugares.js` y `miles.js`. Al unir, pasar las diez a "Hoy" en el lienzo.
+- **Rama:** `claude/project-thread-9fkvli`, PR 251, ADR 382. 2026-12-28, 4:20 p. m. Trae adentro el PR 246 (Astrid, ADR 378), ya al día con `main`.
+- **Ya funciona:** las diez sugerencias del lienzo y poder escribir 0 (ADR 382).
+- **Siguiente paso:** el visto del usuario para unir. Después, pasar las diez a "Hoy" en el lienzo.
 
 ### Los otros dos casos de Inicio (cuenta de Astrid)
 - "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.

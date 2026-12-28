@@ -46,7 +46,8 @@ export const DIGITOS_MAX = 12;
  * Lo que queda escrito al tocar una tecla. Pura.
  *
  * - Un dígito se agrega al final; "000" agrega tres ceros. Un monto no
- *   empieza en cero: "0" y "000" sobre un campo vacío no escriben nada.
+ *   empieza en cero: "0" y "000" sobre un campo vacío no escriben nada, salvo
+ *   con `cero` (`data-con-cero` en el campo: cuánto hay en una cuenta).
  * - "borrar" quita el último carácter.
  * - Con `decimales` (las tasas), "," agrega la coma una sola vez y después de
  *   ella caben hasta `decimales` dígitos; "0,5" sí empieza en cero.
@@ -54,10 +55,10 @@ export const DIGITOS_MAX = 12;
  *
  * @param {string} actual Lo escrito: solo dígitos (y una coma, con decimales).
  * @param {string} tecla '0'-'9', '000', ',' o 'borrar'.
- * @param {{ max?: number, decimales?: number }} [opciones]
+ * @param {{ max?: number, decimales?: number, cero?: boolean }} [opciones]
  * @returns {string}
  */
-export function aplicarTecla(actual, tecla, { max = DIGITOS_MAX, decimales = 0 } = {}) {
+export function aplicarTecla(actual, tecla, { max = DIGITOS_MAX, decimales = 0, cero = false } = {}) {
   const valor = String(actual ?? '');
   if (tecla === 'borrar') return valor.slice(0, -1);
 
@@ -74,7 +75,7 @@ export function aplicarTecla(actual, tecla, { max = DIGITOS_MAX, decimales = 0 }
     const cabe = decimales - fraccion.length;
     return cabe > 0 ? valor + tecla.slice(0, cabe) : valor;
   }
-  if (entero === '' && /^0+$/.test(tecla)) return valor;
+  if (entero === '' && /^0+$/.test(tecla)) return cero ? '0' : valor;
   const nuevo = entero + tecla;
   return nuevo.length > max ? valor : nuevo;
 }
@@ -480,6 +481,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   const boton = raiz.querySelector('[data-kp-sistema]');
   // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
   const unidad = campo.dataset.tecladoUnidad ?? '';
+  const cero = 'conCero' in campo.dataset;
   // CEN.1: con centavos, el dinero escribe la coma y hasta dos decimales.
   const centavos = _dineroConCentavos(modo);
   const coma = _conComa(modo) || centavos;
@@ -553,11 +555,11 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
         const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, max });
         campo.value = nuevo;
       } else if (centavos) {
-        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales });
+        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, cero });
         campo.value = nuevo ? miles(nuevo) : '';
       } else {
         const digitos = String(desdeMiles(campo.value) ?? '');
-        const nuevo = aplicarTecla(digitos, boton.dataset.tecla);
+        const nuevo = aplicarTecla(digitos, boton.dataset.tecla, { cero });
         campo.value = nuevo ? miles(Number(nuevo)) : '';
       }
       campo.dispatchEvent(new Event('input', { bubbles: true }));

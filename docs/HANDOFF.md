@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: el lienzo igual a la app. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: la primera vez a prueba de todo. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La primera vez a prueba de todo - 2026-12-28**
+Entiende "50 mil", duda de $50 y nota cuando no es un nombre ([ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)). SW v1167.
+
 **El lienzo igual a la app - 2026-12-28**
 "Finko · Rediseño" muestra la app de hoy, una ventana a la vez, con las sugerencias aparte ([cómo](relevo/lienzo-al-dia.md)). Sin cambios en la app.
 
@@ -40,12 +43,6 @@ Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISI
 
 **Una sola línea de trabajo - 2026-12-28**
 El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
-
-**El relevo para cuatro cuentas - 2026-12-28**
-Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
-
-**Registrar cabe sin deslizar - 2026-12-28**
-Un ejemplo, "Otra cosa" como botón y formas más bajas ([ADR 375](DECISIONS/375-registrar-cabe-sin-deslizar.md)). SW v1165.
 
 ---
 
