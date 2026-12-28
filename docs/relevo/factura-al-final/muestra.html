@@ -183,11 +183,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 
 #preguntas .mal{color:var(--ambar)}
-.pie-f{flex:none;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:6px}
+.pie-f{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px}
 .pie-f button{min-height:56px}
 #b-tipo{background:var(--plata);color:#0d3327;box-shadow:var(--borde);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
 :root[data-theme=dark] #b-tipo{color:#0d3327}
-#b-x{width:48px;height:48px;min-height:0;align-self:center;justify-self:center;color:#fff;display:grid;place-items:center;border-radius:50%;background:var(--verde);box-shadow:0 0 0 2.5px #cdd6d3,0 0 0 3.5px #7f8d88,0 4px 8px rgb(0 0 0/.35)}#b-tipo{border-radius:28px 9px 9px 28px;font-size:min(1rem,4.1vw);gap:3px;letter-spacing:-.02em;padding:0 3px}#b-tipo svg{width:16px}
+#b-tipo{border-radius:28px 9px 9px 28px;font-size:min(1rem,4.1vw);gap:3px;letter-spacing:-.02em;padding:0 3px}#b-tipo svg{width:16px}
 .pie-f .boton{border-radius:9px 28px 28px 9px}
 #llenar .boton{font-size:1.0625rem}
 #aviso.abajo{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -199,7 +199,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-height:600px){.leer .sub:not(.mal){display:none}.leer .sub.mal{font-size:.9375rem}}
 @media(max-height:600px){.cerrar{height:46px}.pie{min-height:92px}.dato{min-height:26px}.acc{gap:6px;padding-top:6px}}
 @media(max-height:500px){#preguntas,#extra{display:none!important}#llenar .cuerpo{--panel:176px!important}}
-@media(max-width:345px){.pie-f{grid-template-columns:46px minmax(0,1.1fr) minmax(0,1fr);gap:4px}#b-tipo{font-size:.875rem;gap:3px}#llenar .boton{font-size:.9375rem;gap:5px}#preguntas .preg .q{font-size:.8125rem!important}#preguntas .preg .r{font-size:.8125rem!important}#llenar .cuerpo{padding-inline:10px}}
+@media(max-width:345px){#b-tipo{font-size:.875rem;gap:3px}#llenar .boton{font-size:.9375rem;gap:5px}#preguntas .preg .q{font-size:.8125rem!important}#preguntas .preg .r{font-size:.8125rem!important}#llenar .cuerpo{padding-inline:10px}}
 
 /* hablar y leer documento, lo primero que se nota */
 
@@ -228,8 +228,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .decir [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--aqui),inset 0 -5px 0 #f0bd3b,var(--lift)}
 .decir.oye{grid-auto-rows:1fr}.decir.oye>*{justify-content:space-between;font-size:1.125rem}.decir.oye b{flex:none;text-align:right}.decir.oye .si{animation:entra .9s}.decir.oye .falta{color:var(--soft);font-weight:400}
 .decir.oye svg{color:light-dark(#1a7049,#8fe3c0);width:24px;height:24px;margin-left:8px;vertical-align:-6px}
-.pie-v{display:grid;grid-template-columns:56px 1fr;gap:6px}.pie-v .boton{min-height:60px;font-size:1.1875rem}
-.volver{width:48px;height:48px;align-self:center;justify-self:center;color:#fff;display:grid;place-items:center;border-radius:50%;background:var(--verde);box-shadow:0 0 0 2.5px #cdd6d3,0 0 0 3.5px #7f8d88,0 4px 8px rgb(0 0 0/.35)}
+.pie-v{display:grid}.pie-v .boton{min-height:60px;font-size:1.1875rem}
 @media(max-height:600px){.tino{display:none}#voz h1{margin-top:0}#voz .cab{justify-content:center}.frase{min-height:0}}
 @media(max-width:375px){.frase span{font-size:1rem}.decir>*{padding-inline:12px;font-size:.9375rem}}
 @media(max-width:345px){.frase{gap:6px 4px}.frase span{font-size:.9375rem}.frase span b{padding:4px 6px}.decir>*{font-size:.875rem;gap:6px}.decir small{font-size:.8125rem}}
@@ -241,7 +240,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #abre .tino{height:auto;flex:1 1 0;max-height:250px;margin:4px 0 8px}
 #abre .cuerpo{flex:none;display:grid;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
 .ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:35% 13%;color:#fff;background:linear-gradient(165deg,var(--a),var(--b));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4),inset 0 -2px 0 rgb(0 0 0/.3),0 2px 4px rgb(23 32 29/.3)}.ico svg{width:26px;height:26px}
-#llenar .pie-f.dos{grid-template-columns:56px 1fr}.pie-f.dos #b-tipo{display:none}.pie-f.dos .boton{border-radius:28px}
+#llenar .pie-f.dos{grid-template-columns:1fr}.pie-f.dos #b-tipo{display:none}.pie-f.dos .boton{border-radius:28px}
 @media(max-height:600px){#abre .tino{display:none}#abre .leer{justify-content:center}}
 /* cuadros de Finko: una figura, todo centrado, sin blanco ni dorado */
 .cuadros{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(76px,15.2dvh,128px);gap:5px}
@@ -256,8 +255,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .como .cu .dib svg{width:clamp(34px,6.2dvh,52px);height:clamp(34px,6.2dvh,52px)}
 .cu.pl{flex-direction:row;gap:9px;background:var(--plata)!important;color:#0d3327!important;box-shadow:var(--borde)!important;font-size:1.0625rem}.como .cu.pl .dib{background:none!important;box-shadow:none!important;color:inherit!important;width:auto!important;height:auto!important}.como .cu.pl .dib svg{width:24px!important;height:24px!important;position:static!important;opacity:1!important}
 
-#abre .volver,#llenar.inicio #b-x{justify-self:center;margin:4px auto 2px}
-#llenar.inicio .pie-f{display:block}#llenar.inicio #b-tipo,#llenar.inicio #b-ok{display:none}#llenar.inicio #b-x{display:grid}
+#llenar.inicio .pie-f{display:none}
 #llenar.inicio .leer{justify-content:flex-end;gap:2px}#llenar.inicio .leer h1{color:#fff;font-size:clamp(1.375rem,3.8dvh,1.875rem);font-weight:700}
 #llenar.inicio .cab{padding-bottom:14px}
 #llenar.inicio .tino{height:auto;flex:1 1 0;max-height:250px;margin:4px 0 8px}
@@ -268,6 +266,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-height:600px){#llenar.inicio .tino{display:none}#llenar.inicio .leer{justify-content:center}.cuadros:not(.como){grid-template-rows:repeat(2,86px) 66px}}
 @media(max-width:375px){.como .cu{font-size:1.0625rem;padding-inline:4px}}
 @media(max-width:345px){.cu{font-size:1.0625rem;padding:4px}.como .cu.pl{font-size:1rem}}
+/* volver y cerrar */
+.cab{position:relative}
+.volver{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));left:14px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#eef4f0;background:radial-gradient(70% 46% at 50% 12%,rgb(255 255 255/.45),transparent),radial-gradient(circle at 50% 40%,#1f6a50,#0d3b2e 75%);box-shadow:inset 0 -3px 5px rgb(0 0 0/.35),0 0 0 2px #cfd8d4,0 0 0 3px #7f8d88,0 4px 8px rgb(0 0 0/.35)}
+.volver svg{width:24px;height:24px;stroke-width:3.4;stroke-linecap:butt;stroke-linejoin:miter;filter:drop-shadow(0 1px 1px rgb(0 0 0/.6))}
+.volver::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.volver.x{left:auto;right:14px}
+#voz-lee{display:contents}
+#llenar .leer{padding-inline:4px}
 .dias [data-k="000"]{visibility:hidden}#extra:not(.cuadros) button:only-child{border-radius:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -277,10 +283,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="app">
 <section class="vista" id="ver" hidden><header class="cab"><p id="ver-t"></p><div class="total" id="ver-n"></div></header><div class="lista" id="filas"></div>
 <nav class="barra"><button id="b-dia">Día a día</button><button id="b-fij">Fijos</button><button class="mas" id="b-mas" aria-label="Anotar algo nuevo"></button><button id="b-mov">Movimientos</button></nav></section>
-<section class="vista" id="llenar"><header class="cab"><div class="leer" id="leer" aria-live="polite"></div></header>
-<div class="cuerpo"><div id="preguntas"></div><div id="extra"></div><div id="panel"></div><div class="pie-f"><button id="b-x"></button><button id="b-tipo" aria-haspopup="dialog"></button><button class="boton" id="b-ok"></button></div></div></section>
-<section class="vista" id="abre" hidden><header class="cab"><div class="leer"><img class="tino" id="tino-a" alt=""><p>Apunte rápido</p><h1 tabindex="-1" id="abre-t">¿Qué quieres anotar?</h1></div></header><div class="cuerpo" id="abre-c"></div></section>
-<section class="vista" id="voz" hidden><header class="cab" id="voz-lee" aria-live="polite"></header><div class="cuerpo"><div class="decir" id="decir"></div><div class="pie-v"><button class="volver" id="v-x" aria-label="Volver"></button><button class="boton" id="v-ok"></button></div></div></section>
+<section class="vista" id="llenar"><header class="cab"><button id="b-x" class="volver"></button><div class="leer" id="leer" aria-live="polite"></div></header>
+<div class="cuerpo"><div id="preguntas"></div><div id="extra"></div><div id="panel"></div><div class="pie-f"><button id="b-tipo" aria-haspopup="dialog"></button><button class="boton" id="b-ok"></button></div></div></section>
+<section class="vista" id="abre" hidden><header class="cab"><button class="volver x" id="a-x" aria-label="Cerrar"></button><div class="leer"><img class="tino" id="tino-a" alt=""><p>Apunte rápido</p><h1 tabindex="-1" id="abre-t">¿Qué quieres anotar?</h1></div></header><div class="cuerpo" id="abre-c"></div></section>
+<section class="vista" id="voz" hidden><header class="cab" id="voz-cab"><button class="volver" id="v-x" aria-label="Volver"></button><div id="voz-lee" aria-live="polite"></div></header><div class="cuerpo"><div class="decir" id="decir"></div><div class="pie-v"><button class="boton" id="v-ok"></button></div></div></section>
 <section class="vista" id="capa" hidden role="dialog" aria-modal="true" aria-labelledby="capa-t"><div class="alto"><h1 id="capa-t" tabindex="-1"></h1></div><div class="ranura"></div><div class="boca"><div class="papel" id="papel"></div></div><div class="acc" id="acc"></div></section>
 <section class="vista" id="todas" hidden role="dialog" aria-modal="true" aria-labelledby="todas-t"><div><header><h2 id="todas-t"></h2></header><div class="rej" id="todas-r"></div><button class="cerrar" id="b-tx">Cerrar</button></div></section>
 <div id="aviso" hidden role="status"><span></span><button hidden></button></div>
@@ -345,7 +351,7 @@ function pinta(conPanel=true){
  if(ini)$('leer').innerHTML=`<img class="tino" src="${IMG.tino}" alt=""><p class="es">${ico(m.tipo)}${t.v}</p><h1>¿Cómo lo anotas?</h1>`;
  $('extra').innerHTML=ini?cua(m.tipo,'data-x="voz"','mic','Hablar','Dilo como lo contarías')+cua(m.tipo,'data-x="doc"','cam','Leer documento','Una factura, un recibo')+cua('','data-x="msj"','msj','Mensaje','','pl')+cua('','data-x="mano"','lapiz','A mano','','pl'):`${m.tipo=='fijo'?'':`<button data-x="dia">${ic('cal')}${dia(m.dia)}</button>`}<button data-x="foto">${ic(m.foto?'ok':'cam')}${m.foto?'Con foto':'Agregar foto'}</button>`;
  if(conPanel)panel();
- const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');
+ const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');$('b-x').classList.toggle('x',!vuelta);
  $('b-tipo').innerHTML=t.n+ic('sube');$('b-tipo').setAttribute('aria-label',`Estás anotando: ${t.n}. Cambiar`);
  const listo=f<0&&!sp;$('b-ok').className='boton'+(listo?'':' espera');$('b-ok').innerHTML=listo?ic('ok')+'Aprobar':'Seguir';
  document.querySelector('.pie-f').classList.toggle('dos',!ini&&(!E.oido||!!E.directo));
@@ -441,7 +447,7 @@ const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?tono(k):
 const ico=k=>`<span class="ico" style="${tono(k)}">${ic(T[k].i)}</span>`;
 function abre_(){para();for(const i of['capa','ver','llenar','voz'])$(i).hidden=true;$('abre').hidden=false;E.vista='llenar';E.directo='';E.oido=false;
  $('tino-a').src=IMG.anota;
- $('abre-c').innerHTML=`<div class="cuadros">${['gasto','ingreso','prestamo','retiro','transf'].map(k=>cua(k,`data-es="${k}"`,T[k].i,T[k].v)).join('')}</div><button class="volver" data-es="x" aria-label="Cerrar">${ic('x')}</button>`;
+ $('abre-c').innerHTML=`<div class="cuadros">${['gasto','ingreso','prestamo','retiro','transf'].map(k=>cua(k,`data-es="${k}"`,T[k].i,T[k].v)).join('')}</div>`;
  $('abre-t').focus({preventScroll:true})}
 $('abre-c').onclick=e=>{const k=e.target.closest('button')?.dataset.es;if(!k)return;
  if(k=='x')return cerrar();
@@ -516,7 +522,9 @@ $('filas').onclick=e=>{const b=e.target.closest('.fila');if(b)abre(E.L.find(x=>x
 $('b-dia').onclick=()=>{E.tab='dia';lista()};$('b-fij').onclick=()=>{E.tab='fijo';lista()};$('b-mov').onclick=()=>{E.tab='mov';lista()};$('b-mas').onclick=()=>form(false,E.tab=='dia'?'gasto':E.tab=='fijo'?'fijo':'');
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('todas').hidden)$('todas').hidden=true;else if(V)vozSale();else if(!$('capa').hidden)cierra()}
  if(!$('llenar').hidden&&E.paso==0&&!e.ctrlKey&&!e.metaKey){const k=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'del':0;if(k)$('panel').querySelector(`[data-k="${k}"]`)?.click()}});
-$('b-mas').innerHTML=ic('mas');$('v-x').innerHTML=ic('vuelve');
+$('b-mas').innerHTML=ic('mas');$('v-x').innerHTML=ic('vuelve');$('a-x').innerHTML=ic('x');$('a-x').onclick=()=>cerrar();
+let toca=null;$('app').addEventListener('touchstart',e=>{const t=e.touches[0];toca=e.target.closest('input')||e.touches.length>1?null:[t.clientX,t.clientY]},{passive:true});
+$('app').addEventListener('touchend',e=>{if(!toca)return;const t=e.changedTouches[0],dx=t.clientX-toca[0],dy=Math.abs(t.clientY-toca[1]);toca=null;if(dx>80&&dy<dx/2&&$('todas').hidden)(!$('abre').hidden?$('a-x'):!$('voz').hidden?$('v-x'):!$('llenar').hidden?$('b-x'):null)?.click()},{passive:true});
 h?.snapshot?.(()=>({E:{...E,edita:null}}));
 const arranca=d=>{if(d?.E)E={...E,...d.E};if(E.vista=='llenar')abre_();else{form(true);sal()}};
 h?.ready?h.ready(arranca):arranca(h?.data);

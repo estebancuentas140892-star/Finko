@@ -27,13 +27,17 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Una sola figura de cinco, redonda por fuera, con todo centrado ([301](301-el-estilo-nuevo.md) D2). Gasté va en la cuadrícula, y Transferí, la palabra más larga, ocupa el renglón ancho.
   - Cada cuadro va lleno con el color de lo que es, sin blanco. El color sigue a la persona: en "¿Cómo lo anotas?", Hablar y Leer documento van en el color de lo que escogió. En una sección, en el de esa sección. Mensaje y A mano, en plata.
   - **Hablar y Leer documento ya no van en dorado.** El oro es solo del + de Registrar y de dónde estás ([350](350-piezas-de-color-y-botones-que-se-aprietan.md) D2, [352](352-la-barra-con-relieve-y-la-placa-pareja.md) D1). El [324](324-registrar-y-la-primera-vez-como-inicio.md) D1 los había puesto dorados: al programar esto se cambian también en Inicio vacío y en lo que hoy abre el +.
-  - Miden parecido a los demás cuadros, sin estirarse. Volver y cerrar quedan solos abajo, en el centro.
+  - Miden parecido a los demás cuadros, sin estirarse.
   - **Color profundo, con dibujo y letra blancos** (lo escogió entre tres): los de la portada de cada parte (`--fk-portada-*`), con relieve y brillo arriba a la derecha.
+- **D16. Volver y cerrar van arriba, en toda la app** (lo escogió Astrid entre tres): volver a la izquierda y cerrar a la derecha, con la pieza del [367](367-volver-y-cerrar.md). Abajo quedaban junto a lo que más se toca, y era fácil salirse sin querer.
+  - Como arriba el pulgar no llega fácil, **deslizar el dedo hacia la derecha también vuelve un paso.** Es nuevo en la app: al programarlo se cuida que no choque con lo que ya se desliza (cerrar una ventana hacia abajo, las listas).
+  - Salir con algo escrito no lo pierde: "No se guardó" y "Seguir llenándolo". En las demás ventanas sigue la pregunta "¿Salir sin guardar?" ([142](142-formularios-por-tarea.md) D8).
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
 ## Alternativas rechazadas
 
+- **Volver y cerrar abajo, los dos arriba a la izquierda, o en el borde de la portada:** abajo se tocan por error; las otras dos obligan a moverlos en toda la app.
 - **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
 - **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.
 - **Seguir llenando sobre el papel, con lo que falta resaltado (366):** es lo que no se sentía bien.

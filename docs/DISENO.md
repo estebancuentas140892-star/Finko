@@ -1,7 +1,7 @@
 # Cómo diseñamos Finko
 
 > **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla o pedirle algo a Claude Design.
-> Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
+> Rige el **teléfono**. El computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-28.
 
@@ -93,14 +93,14 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Los dólares, igual.
-- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
 - **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
-- **Se usa con una sola mano.** Primero se decide lo de abajo, cerca del pulgar: ahí se toca todo, hasta cerrar. Arriba se lee.
+- **Se usa con una sola mano.** Abajo se toca; arriba se lee. **Arriba, volver a la izquierda y cerrar a la derecha.** Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
 - **Los ejemplos cambian,** propios de su sección.
-- Ninguna palabra se parte ni cifra se corta. Un texto baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
+- Ninguna palabra se parte ni cifra se corta. Antes baja de renglón que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
 - **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
