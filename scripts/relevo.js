@@ -43,6 +43,13 @@ export function sigueDe(mensajes) {
   return null;
 }
 
+/**
+ * En qué iba. Si lo último que subió es un avance, su "Sigue:" es lo más nuevo;
+ * si después cerró una parte, manda el bloque, que se escribió con ese cierre.
+ */
+export const siguientePaso = (mensajes, bloque) => sigueDe(mensajes.slice(0, 1))
+  ?? campo(bloque?.texto, 'Siguiente paso') ?? sigueDe(mensajes);
+
 /** Si otra cuenta lo puede seguir. */
 export function situacion(horas, espera) {
   if (horas < HORAS_LIBRE) return 'EN CURSO: no se toca, salvo que el usuario lo pida';
@@ -94,7 +101,7 @@ function frente(pr) {
   const enMain = campo(bloqueDe(git('show', 'origin/main:docs/RELEVO.md'), rama)?.texto, 'Siguiente paso');
   return {
     pr, rama, bloque, enMain, horas, registro,
-    sigue: sigueDe(registro) ?? campo(bloque?.texto, 'Siguiente paso'),
+    sigue: siguientePaso(registro, bloque),
     espera: campo(bloque?.texto, '(?:Se|Lo que se) espera'),
     archivos: git('diff', '--name-only', `origin/main...${ref}`).split('\n').filter(Boolean),
     atras: Number(git('rev-list', '--count', `${ref}..origin/main`)),

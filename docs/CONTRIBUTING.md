@@ -74,13 +74,13 @@ Son siete compuertas. Aquí está **qué** se exige; el paso a paso está en la 
 | 7 | Nada suelto: lo que se quitó se fue completo, y el [`MAPA`](MAPA.md) dice lo nuevo. Lo revisa `pnpm test` | se tocó la app |
 
 - Ninguna se salta con `--no-verify`.
-- Si una falla, se arregla la causa o se reporta sin commit.
+- Si una falla, se arregla o se reporta sin commit.
 
 ### Compuerta 5, en detalle
 
 - **Cuándo es obligatoria:** al tocar `index.html`, `modules/`, `styles/` o `service-worker.js`. No la activan `docs/`, `scripts/` ni `tests/unit/`.
 - **Quién la vigila:** `.githooks/pre-commit` bloquea el commit si falta un sello E2E verde para ese código exacto.
-- **Por qué es rápida:** el hook no corre Playwright, solo compara huellas. La suite se corre una vez por lote.
+- **Por qué es rápida:** el hook no corre Playwright, solo compara huellas. Se corre una vez por lote.
 - **Cómo se gana el sello:** `pnpm run test:e2e` lo escribe al salir en verde.
 - **En un clon nuevo:** `pnpm install` lo activa. Detalle: [`OPERACION.md`](OPERACION.md), runbook 5.
 

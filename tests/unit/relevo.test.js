@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { adrRepetidos, bloqueDe, campo, haceCuanto, sigueDe, situacion, vamosEn } from '../../scripts/relevo.js';
+import { adrRepetidos, bloqueDe, campo, haceCuanto, sigueDe, siguientePaso, situacion, vamosEn } from '../../scripts/relevo.js';
 
 const RELEVO = `## 2. Frentes abiertos
 
@@ -44,6 +44,13 @@ describe('relevo.js - leer en qué iba', () => {
   it('manda el "Sigue:" más reciente, y no se lleva la firma del commit', () => {
     expect(sigueDe(['docs: nada', 'wip(a): dos\n\nSigue: b.js,\nfalta guardar\n\nCo-Authored-By: X <x@y>', 'wip(a): uno\n\nSigue: viejo'])).toBe('b.js, falta guardar');
     expect(sigueDe(['wip(a): uno'])).toBeNull();
+  });
+
+  it('un avance viejo no le gana al bloque que se escribió después', () => {
+    const bloque = { texto: '- **Siguiente paso:** unirlo.' };
+    expect(siguientePaso(['wip(a): x\n\nSigue: c.js', 'docs: y'], bloque)).toBe('c.js');
+    expect(siguientePaso(['docs: cierre', 'wip(a): x\n\nSigue: c.js'], bloque)).toBe('unirlo.');
+    expect(siguientePaso(['docs: cierre', 'wip(a): x\n\nSigue: c.js'], null)).toBe('c.js');
   });
 
   it('es libre al pasar un día, salvo que espere algo', () => {
