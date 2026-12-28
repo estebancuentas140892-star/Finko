@@ -32,7 +32,8 @@
   /* ── EL NOMBRE Y EL VALOR ─────────────────────────────────── */
   .fac__lapiz { display: flex; flex: none; margin-left: auto; color: var(--fk-text-secondary); pointer-events: none; }
   .fac__lapiz .icon { --fk-icon-size: 18px; }
-  :is(.fac__que, .fac__cuanto):has(input, .ano-duda) > .fac__lapiz,
+  .fac__total > .fac__lapiz { display: inline-flex; margin-left: 8px; vertical-align: -3px; }
+  .fac :is(.fac__cuanto, .apu-valor):has(:placeholder-shown, .ano-duda, p.ano-valor) .fac__total > .fac__lapiz,
   .fac :focus-within > .fac__lapiz { visibility: hidden; }
   .fac__que,
   .fac__cuanto { display: flex; align-items: center; gap: 8px; }
@@ -69,7 +70,6 @@
   .fac .mano-lado > :is(.bank-avatar, .ano-logo) { order: 2; width: 26px; height: 26px; background: none; }
   .fac .mano-lado .mano-textos > b { order: 3; font-size: 1rem; font-weight: 500; -webkit-text-stroke: 0.35px currentColor; }
   .fac .mano-lado > .icon { --fk-icon-size: 16px; order: 4; color: var(--fk-text-secondary); }
-  .fac .mano-lado--falta > .mano-textos > b { text-decoration: underline; text-underline-offset: 3px; }
   .fac .mano-voltear { right: auto; left: 5.4rem; background: none; }
 
   /* ── LOS RENGLONES ────────────────────────────────────────── */
@@ -81,15 +81,44 @@
   .fac__fila > b > .ano-logo { border-radius: 8px; background: none; }
   .fac__fila .ano-logo > .icon.icono-propio { --canto-alto: 2px; --fk-icon-size: 26px; }
   .fac__fila > b > .icon:last-child { --fk-icon-size: 16px; flex: none; color: var(--fk-text-secondary); }
-  /* Lo que falta espera en su renglón: línea punteada si se puede agregar, lleno si hace falta. */
-  .fac__fila--falta > b { min-height: 34px; padding: 3px 11px; border: 1.75px dashed currentColor; border-radius: 3px; }
-  .fac__fila--falta > b > .icon:first-child { --fk-icon-size: 18px; flex: none; color: inherit; stroke-width: 2.3; }
+  .fac__fila--falta > b { min-height: 34px; }
+  .fac__fila--falta > b > .icon:first-child { flex: none; color: inherit; stroke-width: 2.3; }
   .fac__fila--falta > b:only-child { margin-inline: auto; text-align: center; }
-  .fac__fila--falta[data-necesario] > b { border-style: solid; border-color: var(--fk-tiquete-tinta); background: var(--fk-tiquete-tinta); color: var(--fk-tiquete-blanco); }
   .fac__sub { margin: 0; padding: 9px 0 3px; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; font-weight: 500; }
   .fac__fila--leida { min-height: 0; padding-block: 3px; border: 0; font-size: 0.9375rem; }
   .fac .mano-queda { padding: 11px 0 0; color: inherit; font-size: 1rem; font-weight: 500; }
   .fac .mano-queda .icon { --fk-icon-size: 19px; color: inherit; }
+
+  /* ── LO QUE SE PUEDE LLENAR (ADR 366) ─────────────────────────
+     Un espacio en blanco del papel: resaltador, su pregunta y la raya donde se
+     escribe. El primero que falta, más fuerte. Lo opcional, solo una línea de
+     puntos. Al llenarse queda impreso como lo demás. */
+  .fac .mano-nombre:has(:placeholder-shown),
+  .fac .mano-valor__campo:has(:placeholder-shown),
+  .fac .ano-falta__campo:has(:placeholder-shown),
+  .fac .ano-nombre--falta,
+  .fac .mano-lado--falta .mano-textos > b,
+  .fac__fila--falta > b { --resalta: var(--fk-tiquete-hueco); --raya: 2px; padding: 3px 8px; border: 0; border-radius: 0; background: linear-gradient(100deg, transparent, var(--resalta) 5px calc(100% - 5px), transparent); box-shadow: inset 0 calc(-1 * var(--raya)) 0 var(--fk-tiquete-lapiz); color: var(--fk-tiquete-lapiz); text-decoration: none; }
+  .fac .mano-nombre:has(:placeholder-shown),
+  .fac .ano-nombre--falta,
+  .fac:not(:has(.mano-nombre :placeholder-shown, .ano-nombre--falta)) :is(.mano-valor__campo, .ano-falta__campo):has(:placeholder-shown),
+  .fac:not(:has(:placeholder-shown, .ano-nombre--falta)) .mano-lado--falta:not(.mano-lado--falta ~ *) .mano-textos > b,
+  .fac:not(:has(:placeholder-shown, .ano-nombre--falta, .mano-lado--falta)) .fac__fila--falta:not([data-opcional], .fac__fila--falta:not([data-opcional]) ~ *) > b { --resalta: var(--fk-tiquete-sigue); --raya: 3px; }
+  .fac__fila--falta[data-opcional] > b { background: none; box-shadow: none; border-bottom: 2px dotted var(--fk-tiquete-lapiz); }
+  .fac__fila--falta > span + b { justify-content: space-between; width: 9.4rem; text-align: left; }
+  .fac__fila--falta > b > .icon:last-child,
+  .fac .mano-nombre:has(:placeholder-shown) > .fac__lapiz { color: inherit; }
+  .fac__fila--falta > b > .icon.icon { --fk-icon-size: 18px; }
+  .fac .mano-nombre:has(:placeholder-shown) { margin-block: 3px; padding-block: 0; }
+  .con-mini .fac--mano .mano-nombre textarea:placeholder-shown::placeholder { color: inherit; }
+  .fac .apu-valor:has(:placeholder-shown) { flex-wrap: nowrap; }
+  .fac .apu-valor:has([data-error], .mano-error) { flex-wrap: wrap; }
+  .fac .mano-valor__campo:has(:placeholder-shown) { box-sizing: border-box; flex: 0 1 9.4rem; min-width: 0; align-items: center; min-height: 44px; font-size: 1.25rem; -webkit-text-stroke: 0; }
+  .fac .mano-valor__campo:has(:placeholder-shown) > span { display: none; }
+  .fac .mano-valor__campo input:placeholder-shown { width: 100%; min-width: 0; text-align: left; }
+  .fac :is(.mano-valor__campo, .ano-falta__campo) input:placeholder-shown::placeholder { color: inherit; opacity: 1; }
+  .fac--mano .fac__cab + .apu-valor:has(:placeholder-shown) { padding-top: 3px; }
+
   /* Sale cuando no queda nada vacío. */
   .fac__barras { height: 32px; margin: 11px 0 0; color: var(--fk-tiquete-tinta); }
   .fac__barras > .factura__barras { display: block; width: 100%; height: 100%; margin: 0; fill: currentColor; color: inherit; }

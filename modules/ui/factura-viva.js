@@ -21,11 +21,15 @@ import { htmlFacturaBarras } from './factura.js';
  * @property {string} rotulo   Cómo se llama en la factura: "Pagaste con".
  * @property {string} [valor]  HTML ya escapado, o '' si falta.
  * @property {string} [falta]  Lo que se pide mientras falta. Con rótulo, su botón dice `poner`.
- * @property {string} [poner]  "Escoger", si no se dice otra cosa.
- * @property {string} [icono]  El de ese botón.
+ * @property {string} [poner]  "¿Cuál?", si no se dice otra cosa.
+ * @property {boolean} [opcional] Se puede dejar así: sin resaltador, y su botón dice "Opcional" (ADR 366).
+ * @property {string} [icono]  El de lo opcional y el de un botón sin rótulo.
  * @property {boolean} [necesario] Conviene llenarlo: su botón va lleno.
  * @property {string} [accion] Si no abre una hoja con la acción de siempre.
  */
+
+/** Lo que ya está se escribe encima: su señal de que se puede corregir. */
+export const LAPIZ = `<span class="fac__lapiz" aria-hidden="true">${icon('edit')}</span>`;
 
 const _logo = html => `<span class="ano-logo" aria-hidden="true">${html}</span>`;
 
@@ -58,7 +62,7 @@ export const datoDeLaCategoria = (a, personalizadas) => ({
 });
 
 /** @returns {Dato} */
-export const datoDeLoQueSeRepite = frecuencia => ({ hoja: 'repite', rotulo: 'Se repite', valor: frecuencia ? esc(cadaCuanto(frecuencia)) : '', falta: '¿Se repite?', icono: 'recurring' });
+export const datoDeLoQueSeRepite = frecuencia => ({ hoja: 'repite', rotulo: 'Se repite', valor: frecuencia ? esc(cadaCuanto(frecuencia)) : '', falta: '¿Se repite?', opcional: true, icono: 'recurring' });
 
 // ── LO QUE SE VE ─────────────────────────────────────────────────
 
@@ -67,9 +71,12 @@ const _abre = (d, accion) => `data-action="${d.accion ?? accion}" data-hoja="${d
 const _lleno = (d, accion, nuevo) => `
   <button type="button" class="fac__fila${nuevo ? ' fac__fila--nueva' : ''}" ${_abre(d, accion)}><span>${d.rotulo}</span> <b>${d.valor}${icon('chevron-down')}</b></button>`;
 
-/** Sin rótulo, el botón va solo y lo dice todo. */
+/**
+ * El espacio por llenar: resaltado, con su pregunta. Lo opcional, en línea de
+ * puntos. Sin rótulo, el botón va solo y lo dice todo.
+ */
 const _falta = (d, accion) => `
-  <button type="button" class="fac__fila fac__fila--falta"${d.necesario ? ' data-necesario' : ''} ${_abre(d, accion)}>${d.rotulo ? `<span>${d.rotulo}</span> ` : ''}<b>${icon(d.icono)}${d.rotulo ? d.poner ?? 'Escoger' : d.falta}</b></button>`;
+  <button type="button" class="fac__fila fac__fila--falta"${d.necesario ? ' data-necesario' : ''}${d.opcional ? ' data-opcional' : ''} ${_abre(d, accion)}>${d.rotulo ? `<span>${d.rotulo}</span> <b>${d.opcional ? 'Opcional' : d.poner ?? '¿Cuál?'}${icon(d.opcional ? d.icono : 'chevron-down')}` : `<b>${icon(d.icono)}${d.falta}`}</b></button>`;
 
 /**
  * Los renglones, cada uno en su lugar: el que falta espera ahí mismo a que lo
@@ -85,7 +92,7 @@ export const htmlLeido = (titulo, filas) => (filas.length ? `
   ${filas.map(([rotulo, valor]) => `<p class="fac__fila fac__fila--leida"><span>${esc(rotulo)}</span> <b>${esc(valor)}</b></p>`).join('')}` : '');
 
 /** El renglón del valor. @param {string} valor El HTML del campo o del botón. */
-export const htmlTotal = valor => `<span class="fac__total" aria-hidden="true">Total</span>${valor}`;
+export const htmlTotal = valor => `<span class="fac__total" aria-hidden="true">Total${LAPIZ}</span>${valor}`;
 
 /**
  * El papel, como el que imprimen en la caja. El código de barras sale cuando

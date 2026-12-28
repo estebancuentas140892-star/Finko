@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (qué se puede llenar). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

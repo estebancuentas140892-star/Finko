@@ -97,7 +97,7 @@ export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (
 /** @param {{ cuanto?: string, que?: string, alLado?: string, enPapel?: boolean }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). `alLado`: lo que va junto al nombre. `enPapel`: en la factura la pregunta va dentro del campo. */
 export const htmlValor = (m, error, dicho = {}) => `
   <label for="mano-monto">${dicho.cuanto ?? claseDe(m)?.cuanto ?? FORMULARIOS[m.tipo].cuanto}</label>
-  <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))};--letras:${miles(m.monto ?? '').length || 1}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
+  <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))};--letras:${miles(m.monto ?? '').length || 1}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="${dicho.enPapel ? '¿Cuánto?' : '0'}" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
   ${htmlError('monto', error)}`;
 
 const _pista = (m, dicho) => (dicho.enPapel ? dicho.que ?? FORMULARIOS[m.tipo].que : claseDe(m)?.ejemplo && `Ejemplo: ${claseDe(m).ejemplo}`);

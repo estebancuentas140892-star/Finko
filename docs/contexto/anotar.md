@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: ADR 347 (2026-12-27, SW v1141).
+- **Verificado contra**: ADR 366 (2026-12-27, SW v1155).
 
 **Dónde vive**
 
@@ -20,7 +20,7 @@
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
 | Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |
-| La factura | `modules/ui/factura-viva.js` | la misma del + ([`mano.md`](mano.md)), en papel térmico y con lo que falta en su renglón ([ADR 347](../DECISIONS/347-la-factura-de-papel-termico.md)); Pagos fijos sigue con sus fichas hasta su rediseño |
+| La factura | `modules/ui/factura-viva.js` | la misma del + ([`mano.md`](mano.md)), en papel térmico y con lo que falta en su renglón ([ADR 347](../DECISIONS/347-la-factura-de-papel-termico.md)), resaltado ([366](../DECISIONS/366-se-nota-que-se-puede-llenar.md)); Pagos fijos sigue con sus fichas hasta su rediseño |
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
 | Las clases de cosas | `modules/ui/anotar-tipos.js` | título y ejemplos; lo que no se guarda aquí se termina en [`mano.md`](mano.md) |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
