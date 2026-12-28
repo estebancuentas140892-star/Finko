@@ -159,7 +159,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-listo__nombre { flex: 1 1 6rem; min-width: min-content; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); }
 .pu-listo__monto { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.25rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
 
-/* El lugar abierto (ADR 362): el metal de su logo arriba y, encajados debajo, los
+/* El lugar abierto (ADR 363): el metal de su logo arriba y, encajados debajo, los
    datos que se escriben. Los demás lugares esperan en "Agregar otro lugar". */
 .pu-abierto { display: flex; flex-direction: column; gap: 5px; }
 .pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 12px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: color-mix(in srgb, var(--marca-fondo), black 12%); color: var(--marca-tinta); }
