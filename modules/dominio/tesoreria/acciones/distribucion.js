@@ -17,7 +17,7 @@ import { announce } from '../../../infra/a11y.js';
 import { f, hoy } from '../../../infra/utils.js';
 import { resolverCuenta } from '../../../infra/cuenta-helper.js';
 import { loQueBaja } from '../../../infra/interes-deuda.js';
-import { gastoDePagoCompromiso, bajarSaldoDeuda } from '../../../infra/pago-compromiso.js';
+import { gastoDePagoCompromiso, bajarSaldoDeuda, gmfDeRetiro } from '../../../infra/pago-compromiso.js';
 import { abrirModal, cerrarModal } from '../../../ui/modales.js';
 import {
   esDistribucionPersonalizadaValida,
@@ -34,6 +34,7 @@ import {
   motivoSinDistribuir,
   unirNombres,
   pagosDeNecesidadPorMes,
+  cuentaDeCadaNecesidad,
 } from '../logic/distribucion.js';
 import { renderDistribucionIngreso, renderAsistenteDistribucion, htmlResultadoDistribucion } from '../view.js';
 
@@ -402,9 +403,14 @@ function _leerTransferenciasCuentas(panel) {
  * Necesidad ya pagada (BUG-003). `tipo` distingue 'necesidad-fijo'/
  * 'necesidad-deuda' del tipo 'deuda' de los abonos extra (Paso 2), para que
  * `_confirmarDistribucion` los aplique distinto.
+ *
+ * ADR 380: cada una dice de qué cuenta sale (`cuentaId`; `null`, del ingreso).
+ *
+ * @param {Element} panel
+ * @param {string|null} [cuentaOrigenId] Cuenta a la que entra el ingreso.
  */
-function _leerNecesidadesMarcadas(panel) {
-  return [...panel.querySelectorAll('[data-nec-toggle]')]
+function _leerNecesidadesMarcadas(panel, cuentaOrigenId = _cuentaOrigenDistribucion()) {
+  const marcadas = [...panel.querySelectorAll('[data-nec-toggle]')]
     .filter(chk => chk.checked && !chk.disabled)
     .map(chk => ({
       tipo:  chk.dataset.necTipo === 'deuda' ? 'necesidad-deuda' : 'necesidad-fijo',
@@ -415,6 +421,32 @@ function _leerNecesidadesMarcadas(panel) {
       fechas: (chk.dataset.necFechas ?? '').split(',').filter(Boolean),
     }))
     .filter(it => it.monto > 0);
+  return cuentaDeCadaNecesidad(marcadas, { compromisos: S.compromisos ?? [], cuentas: S.cuentas ?? [], cuentaOrigenId });
+}
+
+/** Las Necesidades que paga el ingreso: las que no salen de su propia cuenta (ADR 380). */
+const _delIngreso = (necesidades) => necesidades.filter(n => !n.cuentaId);
+
+/**
+ * Las cuentas con lo que les queda después de pagar sus propias Necesidades
+ * (ADR 380): el complemento del déficit no puede contar con ese dinero.
+ */
+function _cuentasTrasSusPagos(necesidades) {
+  return (S.cuentas ?? []).map(c => ({
+    ...c,
+    saldo: (Number(c.saldo) || 0) - necesidades.filter(n => n.cuentaId === c.id).reduce((s, n) => s + n.monto, 0),
+  }));
+}
+
+/** Escribe en cada fila de Necesidades de qué cuenta sale, si no es del ingreso (ADR 380). */
+function _actualizarCuentaDeCadaPago(panel, necesidades) {
+  panel.querySelectorAll('[data-nec-cuenta]').forEach(el => {
+    const n = necesidades.find(x => x.id === el.dataset.necCuenta);
+    const texto = n?.cuentaId ? `Sale de ${_nombreCuenta(n.cuentaId)}`
+      : n?.noAlcanza ? `${_nombreCuenta(n.noAlcanza)} no alcanza: sale de este ingreso` : '';
+    el.textContent = texto;
+    el.hidden = texto === '';
+  });
 }
 
 /**
@@ -433,7 +465,7 @@ function _leerNecesidadesMarcadas(panel) {
  *   tener que releer el DOM que esta misma función acaba de escribir).
  */
 function _actualizarSugerenciasRemanente(panel, monto, necesidades) {
-  const totalNec = necesidades.reduce((s, n) => s + n.monto, 0);
+  const totalNec = _delIngreso(necesidades).reduce((s, n) => s + n.monto, 0);
   const { ahorro, estiloVida } = presupuestosSobreRemanente(
     monto,
     totalNec,
@@ -474,6 +506,9 @@ function _cuentaOrigenDistribucion() {
   // ADR 110 D4: en el teléfono la cuenta se elige al empezar; manda lo elegido.
   const elegida = document.getElementById('distribuir-cuenta')?.value;
   if (elegida) return elegida;
+  // ADR 380: la que ya se respondió al confirmar, si el plan pidió otro ajuste.
+  const respondida = document.getElementById('distribuir-ingreso-panel')?.dataset.cuentaOrigen;
+  if (respondida) return respondida;
   const activas   = (S.cuentas ?? []).filter(c => c.activa !== false);
   const preferida = cuentaIngresoPrincipal(S.ingresos ?? []);
   if (preferida && activas.some(c => c.id === preferida)) return preferida;
@@ -498,11 +533,12 @@ function _nombreCuenta(id) {
  *
  * @param {Element} panel
  * @param {number} deficit Salida de `resumirPlanDistribucion`.
+ * @param {ReturnType<typeof _leerNecesidadesMarcadas>} necesidades
  * @returns {{plan: ReturnType<typeof planComplementoDeficit>, aplicable: boolean}}
  *   `aplicable`: hay con qué cubrirlo Y el usuario lo aceptó.
  */
-function _actualizarBloqueDeficit(panel, deficit) {
-  const plan  = planComplementoDeficit(S.cuentas ?? [], deficit, _cuentaOrigenDistribucion());
+function _actualizarBloqueDeficit(panel, deficit, necesidades) {
+  const plan  = planComplementoDeficit(_cuentasTrasSusPagos(necesidades), deficit, _cuentaOrigenDistribucion());
   const bloque = panel.querySelector('#distribuir-deficit');
   const msg    = panel.querySelector('#distribuir-deficit-msg');
   const opcion = panel.querySelector('#distribuir-deficit-opcion');
@@ -611,7 +647,7 @@ function _elegirDestinoRemanente(radio) {
 
   const monto       = desdeMiles(document.getElementById('distribuir-monto')?.value) ?? 0;
   const necesidades = _leerNecesidadesMarcadas(panel);
-  const items       = [...necesidades, ..._leerItemsDistribucion(panel, necesidades)];
+  const items       = [..._delIngreso(necesidades), ..._leerItemsDistribucion(panel, necesidades)];
   const { sinAsignar } = resumirPlanDistribucion(monto, items);
 
   const inp = _filaDestinoRemanente(panel, radio.value);
@@ -773,12 +809,15 @@ function _recalcularDistribucion() {
   // R3: primero refrescar las sugerencias sobre el remanente, para que el
   // resumen de abajo sume los montos ya actualizados.
   const { estiloVida: evBudget } = _actualizarSugerenciasRemanente(panel, monto, necesidades);
-  const items       = [...necesidades, ..._leerItemsDistribucion(panel, necesidades)];
+  const items       = [..._delIngreso(necesidades), ..._leerItemsDistribucion(panel, necesidades)];
   const { asignado, sinAsignar, excede, deficit } = resumirPlanDistribucion(monto, items);
+  // ADR 380: lo que sale de otras cuentas no gasta el ingreso, pero es un pago por registrar.
+  _actualizarCuentaDeCadaPago(panel, necesidades);
+  const porRegistrar = asignado + necesidades.filter(n => n.cuentaId).reduce((s, n) => s + n.monto, 0);
 
   // MC.13e-2e: el déficit no bloquea por sí solo; se puede completar con el
   // saldo de otras cuentas si el usuario lo acepta explícitamente.
-  const { aplicable: deficitCubierto } = _actualizarBloqueDeficit(panel, deficit);
+  const { aplicable: deficitCubierto } = _actualizarBloqueDeficit(panel, deficit, necesidades);
 
   // MC.13e-2f-2: lo que queda sin asignar exige una decisión explícita antes de
   // confirmar (punto 18). No es un error que corregir: es una pregunta pendiente.
@@ -807,7 +846,7 @@ function _recalcularDistribucion() {
   // ADR 110 D4: con la pregunta de la cuenta a la vista (teléfono), sin
   // respuesta no hay de dónde sacar el dinero.
   const faltaCuenta = document.getElementById('distribuir-cuenta')?.value === '';
-  const valido    = monto > 0 && (asignado > 0 || transferido > 0)
+  const valido    = monto > 0 && (porRegistrar > 0 || transferido > 0)
     && (!excede || deficitCubierto) && !excedeTransferencia && !faltaDecidirRemanente
     && recibido.resuelto && !faltaCuenta;
   _actualizarQueSeReparte(panel, monto);
@@ -820,7 +859,7 @@ function _recalcularDistribucion() {
     // por qué en el pie, en vez de apagarse en silencio.
     const enUltimo = _pasoActualDistribucion(panel) === _pasosDistribucion(panel).length - 1;
     const motivo = !excede && enUltimo && !valido
-      ? motivoSinDistribuir({ monto, asignado, transferido, sinAsignar, recibido, excedeTransferencia, faltaDecidirRemanente, faltaCuenta })
+      ? motivoSinDistribuir({ monto, asignado: porRegistrar, transferido, sinAsignar, recibido, excedeTransferencia, faltaDecidirRemanente, faltaCuenta })
       : '';
     resumenEl.textContent = excede
       ? `Asignaste ${f(asignado)}, ${f(deficit)} más que tu ingreso de ${f(monto)}.`
@@ -871,16 +910,29 @@ function _restaurarSlices(snap) {
  * y la hoja de automáticos lo volvería a ofrecer. El saldo de la deuda baja una
  * sola vez con el total, igual que en `aplicarPagosCompromisos`.
  *
- * @param {{tipo:'necesidad-fijo'|'necesidad-deuda', id:string, monto:number, fechas?:string[]}} item
- * @param {string} cuentaId
+ * ADR 380: si sale de su propia cuenta (`item.cuentaId`), el dinero se
+ * descuenta acá, con su 4x1000. Lo que paga el ingreso ya lo descontó
+ * `_confirmarDistribucion` de la cuenta de origen.
+ *
+ * @param {{tipo:'necesidad-fijo'|'necesidad-deuda', id:string, monto:number, fechas?:string[], cuentaId:string|null}} item
+ * @param {string} cuentaOrigenId
+ * @param {number} porSalir Lo que todavía tienen que pagar otras Necesidades
+ *   de esa misma cuenta: el 4x1000 no se lo puede llevar.
  */
-function _aplicarNecesidad(item, cuentaId) {
+function _aplicarNecesidad(item, cuentaOrigenId, porSalir) {
   const comp = (S.compromisos ?? []).find(c => c.id === item.id);
   if (!comp) return;
 
   let baja = 0;
+  let falta = item.monto;
   for (const p of pagosDeNecesidadPorMes(item.monto, item.fechas, hoy())) {
-    if (p.monto > 0) baja += loQueBaja(gastoDePagoCompromiso(comp, { monto: p.monto, fecha: p.fecha, cuentaId }));
+    if (p.monto <= 0) continue;
+    const suya = item.cuentaId ? S.cuentas.find(c => c.id === item.cuentaId) : null;
+    falta -= p.monto;
+    const costoGMF = suya
+      ? gmfDeRetiro(suya.id, p.monto, p.fecha, { disponible: (Number(suya.saldo) || 0) - falta - porSalir }) : 0;
+    baja += loQueBaja(gastoDePagoCompromiso(comp, { monto: p.monto, fecha: p.fecha, cuentaId: suya?.id ?? cuentaOrigenId, costoGMF }));
+    if (suya) editar('cuentas', suya.id, { saldo: (Number(suya.saldo) || 0) - p.monto - costoGMF });
   }
   if (item.tipo === 'necesidad-deuda') bajarSaldoDeuda(comp, baja);
 }
@@ -945,16 +997,33 @@ async function _confirmarDistribucion() {
   const panel = document.getElementById('distribuir-ingreso-panel');
   if (!panel) return;
 
+  // ADR 380: de qué cuenta sale cada pago depende de a cuál entró el ingreso.
+  // Si todavía no se sabe, se pregunta primero y el plan se lee con la respuesta.
+  // MC.13e-2f-1: parte de la cuenta que el ingreso principal ya tiene guardada
+  // (MC.13d) en vez de preguntar siempre; solo si esa cuenta sigue activa (o es
+  // la única). Sin ella, cae al flujo de siempre (`resolverCuenta`).
+  const sabida = _cuentaOrigenDistribucion();
+  const cuentaId = sabida ?? await resolverCuenta(S.cuentas ?? [], 'distribuir tu ingreso');
+  if (!cuentaId) return; // 0 cuentas (guía) o el usuario canceló.
+  if (!sabida) {
+    // Con la respuesta puede faltar dinero o quedar algo por decidir: el panel
+    // lo muestra, y al volver a confirmar no se pregunta otra vez.
+    panel.dataset.cuentaOrigen = cuentaId;
+    _recalcularDistribucion();
+  }
+
   const monto       = desdeMiles(document.getElementById('distribuir-monto')?.value) ?? 0;
-  const necesidades = _leerNecesidadesMarcadas(panel);
+  const necesidades = _leerNecesidadesMarcadas(panel, cuentaId);
+  const deSuCuenta  = necesidades.filter(n => n.cuentaId);
+  const pagadoAparte = deSuCuenta.reduce((s, n) => s + n.monto, 0);
   const items       = _leerItemsDistribucion(panel, necesidades);
-  const todos       = [...necesidades, ...items];
+  const todos       = [..._delIngreso(necesidades), ...items];
   const { asignado, sinAsignar, excede, deficit } = resumirPlanDistribucion(monto, todos);
 
   // Paso 3 (MC.7e): las transferencias a otras cuentas se validan contra el
   // presupuesto de Estilo de vida sobre el remanente real (R3), no contra el
   // ingreso total (mismo cálculo que `_recalcularDistribucion`).
-  const totalNec = necesidades.reduce((s, n) => s + n.monto, 0);
+  const totalNec = _delIngreso(necesidades).reduce((s, n) => s + n.monto, 0);
   const { estiloVida: evBudget } = presupuestosSobreRemanente(
     monto, totalNec,
     Number(panel.dataset.ahorroPct) || 0,
@@ -965,7 +1034,7 @@ async function _confirmarDistribucion() {
 
   // Igual que en `_recalcularDistribucion`: una transferencia entre cuentas
   // (MC.7e) por sí sola ya es una acción válida, aunque nada más esté marcado.
-  if (monto <= 0 || (asignado <= 0 && transferido <= 0) || excedeTransferencia) return;
+  if (monto <= 0 || (asignado + pagadoAparte <= 0 && transferido <= 0) || excedeTransferencia) return;
 
   // MC.13e-2e: lo marcado excede el monto a distribuir. Solo se puede confirmar
   // si el usuario aceptó completar la diferencia con otras cuentas.
@@ -985,20 +1054,13 @@ async function _confirmarDistribucion() {
   const recibido = _resolverRecibido(panel, monto);
   if (!recibido.resuelto) return;
 
-  // MC.13e-2f-1: parte de la cuenta que el ingreso principal ya tiene guardada
-  // (MC.13d) en vez de preguntar siempre; solo si esa cuenta sigue activa (o es
-  // la única). Sin ella, cae al flujo de siempre (`resolverCuenta`).
-  const cuentaId = _cuentaOrigenDistribucion()
-    ?? await resolverCuenta(S.cuentas ?? [], 'distribuir tu ingreso');
-  if (!cuentaId) return; // 0 cuentas (guía) o el usuario canceló.
-
   // El reparto del complemento se recalcula con la cuenta de origen ya
   // resuelta: mientras el usuario elegía, ella dejó de ser elegible (el dinero
   // no puede salir de la misma cuenta que lo recibe), así que lo que el panel
   // mostró podía contarla. Si con la cuenta real ya no alcanza, no se aplica
   // nada: sobregirar en silencio sería justo lo que esta rebanada evita.
   const complemento = excede
-    ? planComplementoDeficit(S.cuentas ?? [], deficit, cuentaId)
+    ? planComplementoDeficit(_cuentasTrasSusPagos(necesidades), deficit, cuentaId)
     : { splits: [], cubre: false };
   if (excede && !complemento.cubre) {
     announce('Tus otras cuentas no alcanzan para completar lo que marcaste. Ajusta algún destino.');
@@ -1071,16 +1133,20 @@ async function _confirmarDistribucion() {
   }
 
   // Necesidades (Paso 1, R1): tesorería aplica directo el pago real.
-  for (const it of necesidades) _aplicarNecesidad(it, cuentaId);
+  for (const [i, it] of necesidades.entries()) {
+    const porSalir = necesidades.slice(i + 1).filter(n => n.cuentaId === it.cuentaId).reduce((s, n) => s + n.monto, 0);
+    _aplicarNecesidad(it, cuentaId, porSalir);
+  }
 
   // Ahorro, abonos extra a deudas e inversiones: cada dominio aplica su
   // porción con su propia lógica por EventBus (ADN #10).
   EventBus.emit('distribucion:aplicar', { items, cuentaOrigenId: cuentaId });
 
   updSaldo();
-  announce(totalComplemento > 0
+  announce((totalComplemento > 0
     ? `Distribuiste ${f(asignado)}: ${f(monto)} de tu ingreso y ${f(totalComplemento)} del saldo de tus otras cuentas.`
-    : `Distribuiste ${f(asignado)} de tu ingreso.`);
+    : `Distribuiste ${f(asignado)} de tu ingreso.`)
+    + (pagadoAparte > 0 ? ` Además pagaste ${f(pagadoAparte)} desde otras cuentas.` : ''));
 
   // ADR 110 D6 (MV2.19c): en el teléfono la hoja dice qué quedó, con
   // "Deshacer" ahí mismo; el aviso con "Deshacer" aparece al cerrarla. Se
@@ -1091,8 +1157,12 @@ async function _confirmarDistribucion() {
       distribuido: asignado,
       ingreso: monto,
       // Un abono extra a una deuda también es un pago; lo demás, aportes.
-      pagos: [...necesidades, ...items.filter(i => i.tipo === 'deuda')],
+      pagos: [..._delIngreso(necesidades), ...items.filter(i => i.tipo === 'deuda')],
       aportes: items.filter(i => i.tipo !== 'deuda'),
+      // ADR 380: lo que salió de su propia cuenta va aparte: no gastó el ingreso.
+      deOtras: [...new Set(deSuCuenta.map(n => n.cuentaId))].map(id => ({
+        cuenta: _nombreCuenta(id), pagos: deSuCuenta.filter(n => n.cuentaId === id),
+      })),
       movido: totalTransferido,
       diaADia: Math.max(0, sinAsignar - totalTransferido),
       cuenta: cuenta ? { nombre: cuenta.nombre, antes: saldoAntes, despues: S.cuentas.find(c => c.id === cuentaId)?.saldo ?? saldoAntes } : null,
