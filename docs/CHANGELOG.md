@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(metas): MT.8, la meta de un viaje con el avión que avanza · 2026-12-27
+
+SW v1156. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
+
+- `metas/viaje.js` y `styles/viaje.css`, nuevos. `view.js` recuerda dónde iba cada avión: la lista se pinta varias veces por aporte y la segunda sigue el vuelo.
+- `data-papel-tira-extra` en `ui/preguntas.js` lleva la ruta a la tira.
+
 ### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
 
 SW v1155. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).

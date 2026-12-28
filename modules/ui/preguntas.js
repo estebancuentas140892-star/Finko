@@ -448,6 +448,13 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   // GAS.20a (ADR 209 D3): la tira, la línea de lo que falta y "Sigues en".
   const zona = papel ? form.querySelector('.papel-zona') : null;
   const tira = papel ? form.querySelector('[data-papel-tira]') : null;
+  // ADR 369: lo que la tarjeta marca con `data-papel-tira-extra` (la ruta de un
+  // viaje) va también en la tira, en vez de la teja.
+  const extra = tira && papel.querySelector('[data-papel-tira-extra]');
+  if (extra) {
+    tira.classList.add('papel-tira--extra');
+    tira.querySelector('.papel-tira__abre').before(extra.cloneNode(true));
+  }
   const teclado = papel ? form.querySelector('.papel-teclado') : null;
   const sigues = papel ? form.querySelector('[data-papel-sigues]') : null;
   const cabTxt = form.querySelector('.preguntas__cab');
