@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9291/9291 (2026-12-28, SW v1168) |
-| Tests E2E | 1.487/1.487 y tres que dependen del día (SW v1168). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9301/9301 (2026-12-28, SW v1169) |
+| Tests E2E | 1.491/1.491 y tres que dependen del día (SW v1169). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -43,9 +43,6 @@ Con el celular lleno, Finko lo dice y no lo da por pagado ([ADR 377](DECISIONS/3
 
 **La primera vez sin tropiezos - 2026-12-28**
 Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
-
-**Una sola línea de trabajo - 2026-12-28**
-El [mapa](MAPA.md) de la app, `pnpm run relevo` y `pnpm run sin-uso`. Sin cambios en la app.
 
 ---
 
