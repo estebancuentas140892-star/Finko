@@ -13,13 +13,14 @@
 import { miles, desdeMiles } from '../../../infra/miles.js';
 import { S } from '../../../core/state.js';
 import { guardar, editar } from '../../../infra/crud.js';
-import { registrarAccion } from '../../../ui/actions.js';
+import { dispatch, registrarAccion } from '../../../ui/actions.js';
+import { deshacerTransferencia, loQuePaso } from '../../../ui/dinero-pasa.js';
 import { abrirModal, cerrarModal } from '../../../ui/modales.js';
 import { confirmar } from '../../../ui/confirm.js';
 import { mensajeSinSaldo, resolverCuenta } from '../../../infra/cuenta-helper.js';
 import { deshacerConConfirmacion } from '../../../ui/deshacer-movimiento.js';
+import { mostrarToast } from '../../../ui/toast.js';
 import { updSaldo } from '../../../infra/render.js';
-import { announce } from '../../../infra/a11y.js';
 import { mostrarErroresForm } from '../../../infra/form-errors.js';
 import { f, hoy } from '../../../infra/utils.js';
 import { TARJETA_PREFIJO } from '../../../core/constants.js';
@@ -304,9 +305,8 @@ async function _guardarTransferencia() {
   }
 
   // Sin cuenta Efectivo, el retiro la crea en $0 y la sube (ADR 171 D3).
-  if (retiro && datos.cuentaDestinoId === EFECTIVO_NUEVO) {
-    datos.cuentaDestinoId = guardar('cuentas', cuentaEfectivoNueva()).id;
-  }
+  const nueva = retiro && datos.cuentaDestinoId === EFECTIVO_NUEVO ? guardar('cuentas', cuentaEfectivoNueva()).id : null;
+  if (nueva) datos.cuentaDestinoId = nueva;
   const transferencia = normalizarTransferencia(datos, costoGMF, comision);
   const plan = calcularTransferencia(transferencia, S.cuentas ?? []);
   // Guard defensivo: no debería pasar tras validarTransferencia, pero calcularTransferencia
@@ -316,17 +316,24 @@ async function _guardarTransferencia() {
   for (const { cuentaId, saldo } of plan.actualizaciones) {
     editar('cuentas', cuentaId, { saldo });
   }
-  guardar('transferencias', transferencia);
+  const { id } = guardar('transferencias', transferencia);
 
   const overlay = document.getElementById('modal-transferencia');
   if (overlay) cerrarModal(overlay);
 
   updSaldo();
-  const descontado = [comision > 0 && `${f(comision)} del cajero`, costoGMF > 0 && `${f(costoGMF)} de 4x1000`].filter(Boolean);
-  const verbo = retiro ? 'Retiraste' : 'Transferiste';
-  announce(descontado.length
-    ? `${verbo} ${f(transferencia.monto)}. Se descontaron ${descontado.join(' y ')}.`
-    : `${verbo} ${f(transferencia.monto)}.`);
+  mostrarToast({
+    ...loQuePaso(transferencia, S.cuentas),
+    accion: { texto: 'Deshacer', alTocar: () => deshacerTransferencia(id, nueva) },
+    enlace: { texto: 'Ver', alTocar: _verEnMovimientos },
+  });
+}
+
+/** "Ver" del aviso: lleva a Movimientos, donde queda. */
+function _verEnMovimientos() {
+  const puente = document.createElement('button');
+  Object.assign(puente.dataset, { action: 'ir-a-seccion', target: 'movimientos' });
+  dispatch(puente, new Event('click'));
 }
 
 // ── DESHACER (MC.17f) ─────────────────────────────────────────────

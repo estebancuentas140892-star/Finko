@@ -134,7 +134,8 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 **Cambios realizados**:
 
-- 2026-07-12 a 2026-08-12: MC.17a a MC.17f (colección y lógica pura, botón y modal, ledger, GMF del retiro, teja en Registrar, deshacer). Detalle en [2026-07](../changelog/2026-07.md) y [2026-08](../changelog/2026-08.md).
+- 2026-12-27 MC.21: el aviso muestra pasar el dinero, `ui/dinero-pasa.js` ([ADR 368](../DECISIONS/368-ver-pasar-el-dinero.md)).
+- 2026-07-12 a 2026-08-12: MC.17a a MC.17f, en [2026-07](../changelog/2026-07.md) y [2026-08](../changelog/2026-08.md).
 
 ---
 
