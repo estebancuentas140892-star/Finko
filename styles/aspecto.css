@@ -27,6 +27,12 @@
 .icon.icono-propio--calado { box-shadow: none; filter: drop-shadow(0 var(--canto-alto, 2px) 0 var(--canto)) drop-shadow(0 2px 2px var(--fk-icono-caida)); }
 .icon--sm.icono-propio { --canto-alto: 1.5px; --fk-icon-size: 22px; }
 .chip-cat > .icono-propio { --fk-icon-size: 28px; }
+/* El ícono de Fijos, de Deudas y de Me deben va en el sello de su parte, esté donde esté (ADR 365). */
+@media (max-width: 1023.98px) {
+  :where(body:not(.kid)) .cat-teja[data-dom="fijos"] { background: var(--fk-sello-fijos); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
+  :where(body:not(.kid)) .cat-teja[data-dom="compromisos"] { background: var(--fk-sello-deudas); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
+  :where(body:not(.kid)) .cat-teja[data-dom="personales"] { background: var(--fk-sello-personales); box-shadow: var(--fk-sello-sombra); color: var(--fk-gru-tinta); }
+}
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
   .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja, .familia-ico):has(> .icono-propio) { background: none; box-shadow: none; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
