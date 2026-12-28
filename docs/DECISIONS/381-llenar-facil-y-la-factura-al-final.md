@@ -1,7 +1,7 @@
 # ADR 381: Se llena un formulario fácil, y la factura sale al final
 
 - **Fecha:** 2026-12-28
-- **Estado:** Aceptada. Astrid la aprobó en una muestra que se toca. Ese mismo día pidió que se use con una sola mano: le gustó, y pidió destacar Hablar y Leer documento. Después pidió que el + pregunte primero qué se anota. Escogió una cosa por pantalla (D13). Falta que escoja el aspecto de los cuadros (D15). **Todavía no está en la app:** hasta entonces, la app sigue como dicen el 347 y el 366.
+- **Estado:** Aceptada. Astrid la aprobó en una muestra que se toca. Ese mismo día pidió que se use con una sola mano: le gustó, y pidió destacar Hablar y Leer documento. Después pidió que el + pregunte primero qué se anota. Escogió una cosa por pantalla (D13). También escogió el aspecto de los cuadros (D15). **Todavía no está en la app:** hasta entonces, la app sigue como dicen el 347 y el 366.
 - **Relación:** cambia el [347](347-la-factura-de-papel-termico.md) D2 y D3, y reemplaza el [366](366-se-nota-que-se-puede-llenar.md) y el recibo de un gasto del [276](276-dia-a-dia-por-piezas.md). Conserva el papel del 347, las formas de contarlo del [324](324-registrar-y-la-primera-vez-como-inicio.md) y que quepa sin deslizar del [375](375-registrar-cabe-sin-deslizar.md).
 - **Alcance:** el teléfono, en los tres niveles. El computador no cambia.
 
@@ -28,12 +28,13 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Cada cuadro va lleno con el color de lo que es, sin blanco. El color sigue a la persona: en "¿Cómo lo anotas?", Hablar y Leer documento van en el color de lo que escogió. En una sección, en el de esa sección. Mensaje y A mano, en plata.
   - **Hablar y Leer documento ya no van en dorado.** El oro es solo del + de Registrar y de dónde estás ([350](350-piezas-de-color-y-botones-que-se-aprietan.md) D2, [352](352-la-barra-con-relieve-y-la-placa-pareja.md) D1). El [324](324-registrar-y-la-primera-vez-como-inicio.md) D1 los había puesto dorados: al programar esto se cambian también en Inicio vacío y en lo que hoy abre el +.
   - Miden parecido a los demás cuadros, sin estirarse. Volver y cerrar quedan solos abajo, en el centro.
-  - Tres aspectos en la muestra: **1** (recomendado), color vivo con dibujo negro, como "¿Qué pagas cada mes?" ([329](329-para-empezar-en-cuadros.md)); **2**, color profundo con letra blanca; **3**, color suave con su sello.
+  - **Color profundo, con dibujo y letra blancos** (lo escogió entre tres): los de la portada de cada parte (`--fk-portada-*`), con relieve y brillo arriba a la derecha.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
 ## Alternativas rechazadas
 
+- **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
 - **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.
 - **Seguir llenando sobre el papel, con lo que falta resaltado (366):** es lo que no se sentía bien.
 - **La animación completa cada vez:** cansa a quien anota varios gastos al día.

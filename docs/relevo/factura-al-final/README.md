@@ -1,11 +1,11 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Falta escoger el aspecto de los cuadros, y falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado; falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
 - Quien programe esto empieza por acá, desde cualquier cuenta.
-- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador, se toca y arriba se cambia entre los tres aspectos. No usa datos de nadie.
+- **La muestra es [`muestra.html`](muestra.html):** se abre en el navegador y se toca. No usa datos de nadie.
 - Al quedar todo en la app, se borra esta carpeta.
 
 ## Cuándo
