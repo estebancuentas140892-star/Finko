@@ -110,6 +110,7 @@
 [data-dom="gastos"]      { --fk-section-accent: var(--fk-dom-gastos-text); }
 [data-dom="compromisos"] { --fk-section-accent: var(--fk-dom-compromisos-text); }
 [data-dom="agenda"]      { --fk-section-accent: var(--fk-dom-agenda-text); }
+[data-dom="fijos"]       { --fk-section-accent: var(--fk-cat-fijos); }
 [data-dom="personales"]  { --fk-section-accent: var(--fk-dom-personales-text); }
 [data-dom="tesoreria"]   { --fk-section-accent: var(--fk-dom-tesoreria-text); }
 [data-dom="presupuesto"] { --fk-section-accent: var(--fk-dom-presupuesto-text); }
