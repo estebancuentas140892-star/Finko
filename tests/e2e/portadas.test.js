@@ -86,7 +86,7 @@ test('lo de arriba lleva el color de la sección: la placa, más oscura; el nomb
 
 test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de la sección', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
-  await sembrar(page, estadoBase());
+  await sembrar(page, estadoBase({ cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Nequi', banco: 'Nequi', saldo: 200_000, activa: true }] }));
   await page.goto('/#dash');
   await expect.poll(() => salto(page)).toBeLessThanOrEqual(24);
   const inicio = await barra(page).getAttribute('content');
