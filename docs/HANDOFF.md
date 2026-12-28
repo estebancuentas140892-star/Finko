@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9193/9193 (2026-12-27, SW v1154) |
+| Tests unitarios + integración | 9193/9193 (2026-12-27, SW v1155) |
 | Tests E2E | 1.404/1.404 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Se nota qué se puede llenar en la factura - 2026-12-27**
-Lo que falta va resaltado y la foto dice "Opcional" ([ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md)). SW v1154.
+Lo que falta va resaltado y la foto dice "Opcional" ([ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md)). SW v1155.
+
+**Volver y cerrar con aro de metal - 2026-12-27**
+Un solo par en toda la app ([ADR 367](DECISIONS/367-volver-y-cerrar.md)). SW v1154.
 
 **Un color, una sola idea - 2026-12-27**
 Deudas en vino, Me deben en violeta y cada gasto fijo igual en toda la app ([ADR 365](DECISIONS/365-un-color-una-sola-idea.md)). SW v1153.
@@ -40,9 +43,6 @@ Al tocar "Otro" o un banco, los demás se van ([ADR 363](DECISIONS/363-un-lugar-
 
 **La parte de arriba de Inicio, una sola figura - 2026-12-27**
 De "Ver opciones" a los grupos ([ADR 361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)). SW v1151.
-
-**El fondo verde claro y los botones que flotan - 2026-12-27**
-También la primera vez, y textos más legibles ([ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)). SW v1149.
 
 ---
 

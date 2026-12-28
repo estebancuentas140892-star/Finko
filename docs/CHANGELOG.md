@@ -14,10 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
 
-SW v1154. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
+SW v1155. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
 
 - Un `Dato` acepta `opcional`: dice "Opcional" en línea de puntos. Lo demás que falta va resaltado, y el CSS marca lo que sigue (`--resalta`).
 - `LAPIZ` sale de `factura-viva.js`; `htmlTotal()` lo lleva.
+
+### style(app): TIN.20, volver y cerrar con aro de metal · 2026-12-27
+
+SW v1154. [ADR 367](DECISIONS/367-volver-y-cerrar.md).
+
+- Una sola regla en `botones-y-ventanas.css` viste todas las flechas de volver y las X del teléfono; el dibujo son `--fk-glifo-volver` y `--fk-glifo-cerrar`.
+- Con ratón, el clic en la pantalla de los lugares ya no se pierde al bajar el teclado (`onboarding.js`).
 
 ### style(colores): COL.1, un color, una sola idea · 2026-12-27
 

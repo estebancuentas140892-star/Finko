@@ -440,6 +440,14 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  /* Volver y cerrar (ADR 367): aro de plata, centro abombado y su figura en metal. */
+  --fk-aro: linear-gradient(150deg, #ffffff, #dfe7e3 35%, #98a5a0 75%, #dbe3df);
+  --fk-aro-borde: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.35), 0 8px 14px -2px rgba(0, 0, 0, 0.42);
+  --fk-aro-centro: #17684a;
+  --fk-aro-brillo: radial-gradient(42% 28% at 50% 12%, rgba(255, 255, 255, 0.45), transparent), radial-gradient(circle at 50% 30%, transparent, rgba(0, 0, 0, 0.34) 85%);
+  --fk-aro-hondo: 0 0 0 0.75px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  --fk-glifo-volver: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3ClinearGradient id='p' x1='0' y1='2' x2='0' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f2f6f4'/%3E%3Cstop offset='1' stop-color='%23c3cec9'/%3E%3C/linearGradient%3E%3Cpath d='M11.4 2.4h6L11 12l6.4 9.6h-6L5 12z' transform='translate(0 1.4)' fill='%23000' stroke='%23000' stroke-width='.9' stroke-linejoin='round' opacity='.45'/%3E%3Cpath d='M11.4 2.4h6L11 12l6.4 9.6h-6L5 12z' fill='url(%23p)' stroke='url(%23p)' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --fk-glifo-cerrar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3ClinearGradient id='p' x1='0' y1='2' x2='0' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23f2f6f4'/%3E%3Cstop offset='1' stop-color='%23c3cec9'/%3E%3C/linearGradient%3E%3Cpath d='M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8' transform='translate(0 1.4)' stroke='%23000' stroke-width='4.2' fill='none' opacity='.45'/%3E%3Cpath d='M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8' stroke='url(%23p)' stroke-width='4.2' fill='none'/%3E%3C/svg%3E");
   --fk-portada-luz: rgba(255, 255, 255, 0.2);    /* el metal (ADR 331): la luz de la izquierda */
   --fk-portada-luz-2: rgba(255, 255, 255, 0.12);   /* la de la derecha */
   --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);

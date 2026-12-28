@@ -1,6 +1,6 @@
 # ADR 366 - En la factura se nota qué se puede llenar
 
-**Estado:** Aceptada (2026-12-27, SW v1154). El usuario la aprobó en una muestra; falta su visto en el celular.
+**Estado:** Aceptada (2026-12-27, SW v1155). El usuario la aprobó en una muestra; falta su visto en el celular.
 **Fecha:** 2026-12-27
 **Relación:** **ajusta** el [347](347-la-factura-de-papel-termico.md) D2 (cómo se ve lo que falta). El papel, la letra, los picos y el código de barras no cambian.
 
