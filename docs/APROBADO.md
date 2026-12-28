@@ -108,10 +108,11 @@
 - **Aprobado:** dice cuánto queda ([290](DECISIONS/290-limites-dice-cuanto-queda.md)), y un límite pasado va en ámbar, no en rojo.
 - **Sigue:** su turno.
 
-## 8 a 11. Ahorro: Fondo, Reservas, Metas e Inversión
+## 8 a 11. Ahorro: Fondo, Reservas, Metas y Guardado
 
 - **Estado:** sin dibujo
 - **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). Los dos, en la app.
+  - 2026-12-28. La cuarta parte, hoy Inversión, se llama **Guardado:** lo que se ahorra sin un plan. Intermedio ve además CDT y fondos ([propuesta](relevo/ahorro-sin-meta.md)).
 - **Sigue:** su turno. El pedido: [`ahorro.md`](relevo/ahorro.md).
 
 ## 12. Más y el buscador
