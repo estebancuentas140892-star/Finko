@@ -14,10 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(metas): MT.8, la meta de un viaje con el avión que avanza · 2026-12-27
 
-SW v1158. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
+SW v1159. [ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md), ficha [metas](contexto/metas.md).
 
 - `metas/viaje.js` y `styles/viaje.css`, nuevos. `view.js` recuerda dónde iba cada avión: la lista se pinta varias veces por aporte y la segunda sigue el vuelo.
 - `data-papel-tira-extra` en `ui/preguntas.js` lleva la ruta a la tira.
+
+### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
+
+SW v1158. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
+
+- Sin cuentas, "Apunte rápido" pasa antes por `abrirParaRegistrar()` (`onboarding.js`), que llama `ui/pedir-lugar.js`.
+- Al guardar algo ya lleno se pide cuánto queda: `guardarLugares(b, pedido)` suma `pedido.sale` a la cuenta que paga.
+- También al pagar un fijo o una cuota y al guardar en el fondo.
+- `llegada()` devuelve `lugares` a quien borró sus cuentas, y sus cuadros ya no tocan los bordes: faltaba el valor por defecto de `--tras-barra`.
 
 ### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
 

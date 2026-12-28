@@ -172,6 +172,41 @@ export const saludo = (nombre, palabra = 'Hola') => {
   return primero ? `¡${palabra}, ${esc(primero)}!` : `¡${palabra}!`;
 };
 
+/**
+ * Lo que se dice cuando el lugar se pide al registrar (ADR 364). Al guardar algo
+ * que ya pasó, `sale` es lo que salió: se pregunta cuánto queda y Finko lo suma,
+ * para no descontarlo dos veces. `conCero`: lo que se dice si escribe 0.
+ * @typedef {{ titulo: string, dice: string, boton: string, volver: string, banco?: string|null, sale?: number, conCero?: string }} Pedido
+ */
+
+/** El lugar de donde salió lo que se anota: el que se dijo o, si no, el primero. */
+export const elQuePaga = (b, pedido) => (b.lugares.find(l => _base(l.id).banco === pedido?.banco) ?? b.lugares[0])?.id ?? null;
+
+/** El lugar de ese banco, o null si no está entre los que se ofrecen. */
+export const lugarDelBanco = banco => [...LUGARES, ...OTROS_LUGARES].find(l => l.banco === banco && l.id !== 'otro')?.id ?? null;
+
+/** ¿Aquí se pregunta cuánto queda, en vez de cuánto hay? */
+const _preguntaLoQueQueda = (b, id, pedido) => pedido?.sale > 0 && elQuePaga(b, pedido) === id;
+
+/** La línea debajo del monto, o ''. */
+export function notaDelMonto(b, id, pedido = null) {
+  const { monto } = b.lugares.find(l => l.id === id);
+  if (!pedido) return monto === 0 ? 'Está bien empezar en cero.' : '';
+  if (_preguntaLoQueQueda(b, id, pedido)) return BANCOS_CO.find(x => x.id === _base(id).banco)?.clase === 'efectivo' || _esOtro(id) ? 'Sin contar lo que ya gastaste.' : 'Lo que ves hoy en tu banco.';
+  return (monto === 0 && pedido.conCero) || 'Un valor aproximado sirve.';
+}
+
+/** Con el nombre solo si cabe en un renglón. */
+const _tituloCon = (titulo, nombre) => {
+  const primero = (nombre ?? '').trim().split(/\s+/)[0];
+  const conNombre = `${titulo}, ${primero}`;
+  return primero && conNombre.length <= 24 ? conNombre : titulo;
+};
+const _htmlTitulo = (titulo, nombre) => {
+  const t = _tituloCon(titulo, nombre);
+  return `<b data-largo="${t.length > 21 ? 'largo' : 'medio'}">${esc(t)}</b>`;
+};
+
 /** Cuánto ocupa el saludo, para que con el nombre siga en un renglón (ADR 348). */
 export const largoDelSaludo = (nombre, palabra = 'Hola') => {
   const primero = (nombre ?? '').trim().split(/\s+/)[0];
@@ -182,13 +217,13 @@ export const largoDelSaludo = (nombre, palabra = 'Hola') => {
 /**
  * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino, con la
  * libreta, y debajo un cuadro con los lugares.
- * @param {{ nombre?: string, palabra?: string, arriba?: string, pie?: string, clase?: string, id?: string }} [d]
+ * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string }} [d]
  */
-export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', arriba = '', pie = '', clase = '', id = 'lugares-titulo' } = {}) {
+export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo' } = {}) {
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
-        <p class="pu-globo"><b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b><span>Toca un lugar y dime cuánto hay.</span></p>
+        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
@@ -231,7 +266,8 @@ export const largoDelMonto = (monto) => {
  * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, el metal de
  * su logo; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
  */
-function _htmlAbierto(l, falta) {
+function _htmlAbierto(l, falta, b, pedido) {
+  const nota = notaDelMonto(b, l.id, pedido);
   const base = _base(l.id);
   const { color, texto } = _esOtro(l.id) ? { color: ACERO, texto: '#ffffff' } : BANCOS_CO.find(b => b.id === base.banco);
   const nombre = esc(base.nombre);
@@ -250,10 +286,10 @@ function _htmlAbierto(l, falta) {
             <input class="pu-dato__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
           </div>` : ''}
           <div class="pu-nombre pu-dato">
-            <label for="lugar-monto">¿Cuánto tienes ahí?</label>
+            <label for="lugar-monto">${_preguntaLoQueQueda(b, l.id, pedido) ? '¿Cuánto te queda ahí hoy?' : '¿Cuánto tienes ahí?'}</label>
             ${aviso('monto')}
             <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
-            <p class="pu-dato__nota" id="lugar-cero"${l.monto === 0 ? '' : ' hidden'}>Está bien empezar en cero.</p>
+            <p class="pu-dato__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
           </div>
         </div>`;
 }
@@ -267,24 +303,27 @@ export function textoSuma(b) {
 /**
  * La pantalla completa.
  * @param {ReturnType<typeof leerBorrador>} b
- * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean }} [opciones]
+ * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean, pedido?: Pedido|null }} [opciones]
  *   `volver`: a dónde lleva la flecha. `fallo`: el celular no pudo guardar.
  */
-export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false } = {}) {
+export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false, pedido = null } = {}) {
   const suma = textoSuma(b);
-  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="Volver a ${volver === 'Inicio' ? volver : 'tu nombre'}">${icon('arrow-left')}<span>${volver}</span></button>`;
-  const despues = `<div class="pu__salidas">
+  const aDonde = pedido?.volver ?? volver;
+  const aria = aDonde === 'Volver' ? aDonde : `Volver a ${aDonde === 'Inicio' ? aDonde : aDonde[0].toLowerCase() + aDonde.slice(1)}`;
+  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="${aria}">${icon('arrow-left')}<span>${aDonde}</span></button>`;
+  // Al registrar, sin un lugar no se sigue: solo se vuelve (ADR 364).
+  const despues = pedido ? '' : `<div class="pu__salidas">
         <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
       </div>`;
   if (!b.lugares.length) {
     return `
-    <form class="pu pu--nombre pu--lugares" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', arriba: atras, pie: despues })}
+    <form class="pu pu--nombre pu--lugares" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', pedido, arriba: atras, pie: despues })}
     </form>
     <div id="onboarding-hoja"></div>`;
   }
   const pie = `<div class="pu__pie">
         <p class="pu-suma"${suma ? '' : ' hidden'}><span>Suman</span> <b id="lugares-suma">${suma}</b></p>
-        <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : 'Ver mi dinero'}</button>
+        <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? 'Ver mi dinero'}</button>
       </div>`;
   const abierto = b.lugares.find(l => l.id === b.abierto);
   // Con un lugar abierto solo se ve ese lugar: los demás vuelven con "Agregar otro lugar".
@@ -293,11 +332,11 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     <form class="pu pu--nombre pu--lugares pu--abierto" id="form-lugares" novalidate>
       <div class="pu-llegada">
         ${atras}
-        <p class="pu-globo"><b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b><span>Dime cuánto hay y yo lo anoto.</span></p>
+        <p class="pu-globo">${pedido?.sale > 0 ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b>`}<span>${pedido?.sale > 0 ? pedido.dice : 'Dime cuánto hay y yo lo anoto.'}</span></p>
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
-        ${_htmlAbierto(abierto, falta)}
+        ${_htmlAbierto(abierto, falta, b, pedido)}
         ${pie}
         <div class="pu__salidas">
           <button type="button" class="pu-enlace pu-despues" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
@@ -330,10 +369,12 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
 /**
  * Crea una cuenta por lugar y comprueba que el celular las guardó. Si no
  * pudo, las quita y deja el borrador como estaba.
+ * @param {Pedido|null} [pedido] Lo que ya salió vuelve a sumarse a su lugar: al anotarlo se descuenta.
  * @returns {boolean} si quedó guardado
  */
-export function guardarLugares(b) {
-  const nuevas = b.lugares.map(l => guardar('cuentas', cuentaDelLugar(l)).id);
+export function guardarLugares(b, pedido = null) {
+  const paga = elQuePaga(b, pedido);
+  const nuevas = b.lugares.map(l => guardar('cuentas', cuentaDelLugar(l.id === paga ? { ...l, monto: l.monto + (pedido?.sale ?? 0) } : l)).id);
   delete S.config.primerUso;
   _flushNow();
   if (!estadoCuota().falloUltimoGuardado) return true;

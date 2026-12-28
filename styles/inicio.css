@@ -388,7 +388,7 @@
   @media (max-height: 640px) {
     .ini-lugares .pu-llegada { margin-top: -28px; }
   }
-  .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px calc(var(--tras-barra) + 14px); }
+  .ini-lugares .pu-cuadro { z-index: 1; margin: -44px calc(50% - 50vw) 0; padding: 20px 14px calc(var(--tras-barra, 0px) + 14px); }
 
   /* Lo primero que conviene anotar, a pantalla llena: entre la portada y la barra. */
   #sec-dash[data-llegada="empezar"] > .bento--dash,

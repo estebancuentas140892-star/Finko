@@ -40,6 +40,8 @@ describe('llegada() (ADR 271)', () => {
     expect(llegada(estado({ cuentas: [CUENTA], compromisos: [{ id: 'k' }] }))).toBeNull();
     expect(llegada(estado({ cuentas: [CUENTA], ingresosPuntuales: [{ id: 'i' }] }))).toBeNull();
     expect(llegada(estado({ compromisos: [{ id: 'k' }] }))).toBeNull();
+    // Borró sus cuentas: vuelve a la pregunta, con su historia guardada (ADR 364).
+    expect(llegada(estado({ gastos: [GASTO, GASTO], ingresosPuntuales: [{ id: 'i' }] }))).toBe('lugares');
     expect(llegada(estado({ cuentas: [CUENTA], ahorro: { fondoEmergencia: { montoActual: 50_000 } } }))).toBeNull();
   });
 });

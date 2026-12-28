@@ -63,7 +63,7 @@ function _contenido(r, nombre, k, d, a) {
 /**
  * Las acciones de la pantalla.
  * @param {{ reparto: () => object, poner: (r: object, foco?: string) => void, contexto: () => object, anotacion: () => object,
- *   hoja: (contenido: object, origen: HTMLElement) => void, cerrarHoja: () => void, elegirCuenta: () => void, factura: () => string|null, cerrar: () => void }} en
+ *   pedirLugar: (seguir: () => void) => boolean, hoja: (contenido: object, origen: HTMLElement) => void, cerrarHoja: () => void, elegirCuenta: () => void, factura: () => string|null, cerrar: () => void }} en
  */
 export function accionesDelReparto(en) {
   const poner = (r, foco) => { en.cerrarHoja(); en.poner({ ...r, fallo: false }, foco); };
@@ -72,6 +72,7 @@ export function accionesDelReparto(en) {
     const [r, d, a] = [en.reparto(), en.contexto(), en.anotacion()];
     const c = reparto.cuentasDelReparto(r, a, d.cuentas);
     if (!c.listo) { en.poner({ ...r, fallo: true }, '[data-action="reparto-guardar"]'); return; }
+    if (!soloValor && en.pedirLugar(() => guardar(false))) return;
     if (!soloValor && (c.cuentaId === '' || c.corto > 0)) { en.elegirCuenta(); return; }
     const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura, { soloValor });
     en.cerrar();
