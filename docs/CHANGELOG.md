@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(anotar): VOZ.4, se nota qué se puede llenar en la factura · 2026-12-27
+
+SW v1153. [ADR 366](DECISIONS/366-se-nota-que-se-puede-llenar.md), ficha [anotar](contexto/anotar.md).
+
+- Un `Dato` acepta `opcional`: dice "Opcional" en línea de puntos. Lo demás que falta va resaltado, y el CSS marca lo que sigue (`--resalta`).
+- `LAPIZ` sale de `factura-viva.js`; `htmlTotal()` lo lleva.
+
 ### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
 
 SW v1152. [ADR 363](DECISIONS/363-un-lugar-a-la-vez.md).
