@@ -1,7 +1,7 @@
 # ADR 380: Distribuir paga cada fijo desde su cuenta
 
 - **Fecha:** 2026-12-28
-- **Estado:** Propuesta. Rige cuando el usuario la apruebe y se una a `main`. Cambia R2 del [ADR 018](018-asistente-distribuir-ingreso.md).
+- **Estado:** Vigente. Aprobada por el usuario el 2026-12-28. Cambia R2 del [ADR 018](018-asistente-distribuir-ingreso.md).
 - **Alcance:** "Distribuir mi ingreso", en el teléfono y el computador. Solo de dónde sale cada pago; la ventana no se rediseña.
 
 ## Contexto
