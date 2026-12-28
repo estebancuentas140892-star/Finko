@@ -67,7 +67,7 @@ describe('lo que ya se arregló no se devuelve', () => {
   });
 
   it('una ventana que no se ha abierto no se prepara', () => {
-    expect(css).toMatch(/\.modal-overlay:not\(\[data-vivo\]\):not\(\[data-open\]\)\{display:none!important\}/);
+    expect(css).toContain('.modal-overlay:not([data-vivo]):not([data-open]){display:none!important}');
   });
 
   it('la barra de abajo solo anima lo que se mueve sin volver a pintar', () => {

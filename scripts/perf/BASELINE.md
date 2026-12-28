@@ -536,11 +536,11 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 
 | ms | v1165 | con PERF.22 |
 |---|---|---|
-| aparece lo primero | 708 | 596 |
-| bloqueo | 947 | 594 |
-| cuadro más largo | 812 | 487 |
-| estilo | 522 | 360 |
-| todo el trabajo | 1.996 | 1.612 |
+| aparece lo primero | 616 | 524 |
+| bloqueo | 833 | 493 |
+| cuadro más largo | 738 | 440 |
+| estilo | 453 | 348 |
+| todo el trabajo | 1.846 | 1.459 |
 
 **Tocar.** `perf:fluidez` sobre lo publicado, CPU 6x, 600 gastos, 2 rondas.
 

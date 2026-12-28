@@ -15,7 +15,8 @@ El 373 mejoró el toque. Al abrir, un celular como el Redmi Note 11 seguía cerc
 
 ### D1. Lo que no se ve no se prepara
 
-- **Ventanas sin abrir:** `display: none` hasta que `despertarOverlay()` las despierta. Con `content-visibility: hidden` el navegador todavía medía sus campos al terminar de cargar.
+- **Ventanas sin abrir:** van en `display: none` hasta que `despertarOverlay()` las despierta. Con `content-visibility: hidden` el navegador todavía armaba los formularios para revisar sus campos.
+- **Lo que se mide antes de abrir despierta primero su ventana:** registrar un gasto, crear un límite y abonar. Apagada, todo mide cero. Se buscaron con toda la suite E2E y un detector de medidas: son esas tres.
 - **Dibujos:** al publicar, `scripts/html-ligero.js` pasa los `<symbol>` a un `<svg>` apagado. Los degradados no se mueven: apagados dejan de pintar. También quita comentarios y sangría.
 
 ### D2. Una cuenta de dinero se hace una vez por pintada
@@ -36,6 +37,7 @@ El color del nombre cambia de una vez en lugar de fundirse en 0,12 segundos: cad
 
 ## Alternativas rechazadas
 
+- **Pasar las ventanas a `hidden` después de arrancar:** la revisión de los formularios se corría para el primer +, unos 90 ms más lento.
 - **Un tope en milisegundos:** el mismo código da distinto en cada computador; fallaría sin razón.
 - **Acortar los nombres del código al publicar:** pesa 23 % menos, pero abrir mejoró cerca de 5 %, casi lo que varía una medición, y los errores dejarían de leerse.
 - **Quitar degradados, sombras o animaciones:** cambia lo aprobado.

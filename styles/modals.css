@@ -20,8 +20,10 @@
    de los 672 que el arranque bloqueaba a 4x. `despertarOverlay()`
    (infra/a11y.js) pone `data-vivo` antes de abrir y ahí se queda: la hoja
    conserva su animación de entrada y de salida, y reabrirla no paga nada.
-   PERF.22: es `display: none` y no `content-visibility: hidden`, porque con
-   esa el navegador todavía maquetaba los campos al terminar de cargar. */
+   PERF.22: es `display: none` y no `content-visibility: hidden`: con esa el
+   navegador todavía armaba los formularios para revisar sus campos, al cargar
+   o al abrir la primera hoja. Lo que se mida antes de abrir llama primero a
+   `despertarOverlay()`: apagada, todo mide cero. */
 .modal-overlay {
   position: fixed;
   inset: 0;

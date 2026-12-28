@@ -7,6 +7,8 @@
  *   por el trap, también los que no usan `abrirModal`).
  */
 
+import { ajustarCifrasAlPintar } from './cifra-que-cabe.js';
+
 /** Suscriptores de `observarTrap`. */
 const _observadores = new Set();
 
@@ -130,6 +132,7 @@ export function releaseFocus() {
 export function despertarOverlay(overlay) {
   if (!overlay || 'vivo' in overlay.dataset) return;
   overlay.dataset.vivo = '';
+  ajustarCifrasAlPintar();
   const panel = overlay.querySelector('.modal');
   if (panel && typeof getComputedStyle === 'function') void getComputedStyle(panel).transform;
 }

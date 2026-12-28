@@ -10,7 +10,7 @@
  * esperan ese cuadro con `cuadro()` antes de afirmar sobre él.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { abrirModal, cerrarModal, resetModal, registrarAlAbrir, despertarOverlaysEnIdle } from '../../modules/ui/modales.js';
 import { despertarOverlay } from '../../modules/infra/a11y.js';
 
@@ -220,5 +220,16 @@ describe('despertarOverlaysEnIdle() (PERF.16)', () => {
     } finally {
       globalThis.requestAnimationFrame = raf;
     }
+  });
+});
+
+// PERF.22: sin abrir, sus cifras miden cero; se ajustan al despertarla.
+describe('las cifras de una ventana se ajustan al despertarla', () => {
+  it('por primera vez, antes de que se vea', async () => {
+    document.body.innerHTML = '<div class="modal-overlay"><div class="modal"><b data-cabe="monto">$1</b></div></div>';
+    let medidas = 0;
+    document.querySelector('b').getClientRects = () => { medidas += 1; return []; };
+    despertarOverlay(document.querySelector('.modal-overlay'));
+    await vi.waitFor(() => expect(medidas).toBe(1));
   });
 });
