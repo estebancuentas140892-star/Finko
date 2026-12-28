@@ -46,7 +46,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La app rápida en celulares modestos (cuenta de Carlos Mario)
-- `claude/project-thread-xcng0a`, PR 247, ADR 379. 2026-12-28, 5:45 p. m.
+- `claude/project-thread-xcng0a`, PR 247, ADR 379. 2026-12-28, 6:07 p. m. Probada.
 - **Se espera:** su visto para publicar. Sin probar en un Redmi.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
