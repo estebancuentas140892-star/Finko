@@ -47,9 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Las ventanas de consejos (cuenta de Linay)
-- **Rama:** `claude/project-thread-olpd8h`, ADR 362. 2026-12-27, 9:20 p. m.
-- **Qué es:** "Por qué te lo decimos" con su línea; después la línea de "Te faltan" y "Para una emergencia".
-- **Siguiente paso:** pruebas de `htmlPorque` (`ui/consejos.js`) y el visto de Linay a los colores en oscuro.
+- En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan" (`ui/barra-del-fondo.js`).
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -57,7 +55,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- ADR 347. Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
