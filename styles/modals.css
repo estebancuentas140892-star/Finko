@@ -40,7 +40,7 @@
 }
 
 .modal-overlay:not([data-vivo]):not([data-open]) {
-  content-visibility: hidden;
+  display: none !important;
 }
 
 .modal-overlay[data-open] {

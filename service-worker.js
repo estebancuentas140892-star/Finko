@@ -113,6 +113,7 @@ const CORE_ASSETS = [
   './modules/infra/semana.js',
   './modules/infra/render.js',
   './modules/infra/memo.js',
+  './modules/infra/misma-vuelta.js',
   './modules/infra/hormiga.js',
   './modules/infra/nivel.js',
   './modules/infra/equipo.js',

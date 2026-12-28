@@ -121,5 +121,7 @@ export function vigilarCifras() {
   }).observe(document.body, { childList: true, subtree: true });
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ajustarCifrasAlPintar).observe(document.documentElement);
   window.addEventListener('hashchange', ajustarCifrasAlPintar);
-  document.fonts?.ready?.then(ajustarCifrasAlPintar);
+  // Preguntar por las letras maqueta la pantalla: se espera al cuadro, que la
+  // maqueta de todos modos (PERF.22).
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => document.fonts?.ready?.then(ajustarCifrasAlPintar));
 }
