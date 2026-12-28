@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(primer-uso): TIN.20, la primera vez sin tropiezos · 2026-12-28
+
+SW v1166. [ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md).
+
+- Los documentos legales se abrían detrás de la primera vez y del aviso de aceptar de nuevo: `#modal-legal` cambió de lugar en `index.html`.
+- `_soltarDobleToque()` (`onboarding.js`) mira el lugar y el tiempo del toque; escribir lo reinicia.
+- `miles()` quita los centavos pegados: aplica a todos los campos de dinero.
+
 ### docs(relevo): de dos a cuatro cuentas · 2026-12-28
 
 Finko se trabaja desde las cuentas de Esteban, Astrid, Carlos Mario y Linay. Sin cambios en la app.

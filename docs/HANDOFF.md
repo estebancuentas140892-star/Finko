@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: el relevo para cuatro cuentas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: la primera vez sin tropiezos. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La primera vez sin tropiezos - 2026-12-28**
+Los documentos se pueden leer y un toque doble cuenta como uno ([ADR 378](DECISIONS/378-la-primera-vez-sin-tropiezos.md)). SW v1166.
+
 **El relevo para cuatro cuentas - 2026-12-28**
 Esteban, Astrid, Carlos Mario y Linay comparten el mismo relevo. Solo documentos.
 
@@ -40,9 +43,6 @@ El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-
 
 **La app responde al toque - 2026-12-27**
 Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
-
-**Tarjetas y cuentas con el aspecto de su banco - 2026-12-27**
-Mis cuentas como una billetera, con corte y cuota de manejo ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). SW v1162.
 
 ---
 

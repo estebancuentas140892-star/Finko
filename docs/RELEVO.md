@@ -47,8 +47,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### La Primera impresión, hasta lo más mínimo (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, ADR 378 si hace falta. 2026-12-28, 2:40 p. m.
-- **Siguiente paso:** recorrerla en los tres niveles y anotar qué falla.
+- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 378. 2026-12-28, 2:50 p. m.
+- **Ya funciona:** los siete arreglos del ADR 378.
+- **Siguiente paso:** publicarlos y esperar su visto.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -105,7 +106,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 - **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
 - **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
+- **2026-12-25, un apartado a la vez.** Se publica y él lo mira, sin copia de prueba. **Desde el 2026-12-28, cada uno se prueba hasta lo más mínimo** y no se pasa al siguiente sin su visto.
 - **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
 - **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
