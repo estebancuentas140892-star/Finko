@@ -187,7 +187,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-total:not([hidden]) ~ .pu-listo { border-radius: var(--pu-punta); }
 .pu-total:not([hidden]) + .pu-abierto > .pu-abierto__cabeza { border-radius: var(--pu-punta); }
 .pu--lista .pu__pie { display: flex; flex-direction: column; gap: 8px; }
-.pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
+.pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 16px; background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
 .pu--lista .pu-listo { min-height: 52px; padding-block: 4px; }
 /* El ícono de cada lugar es su casilla en pequeño, con las mismas puntas que

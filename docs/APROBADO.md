@@ -50,9 +50,9 @@
 - **Estado:** en la app
 - **Aprobado:**
   - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)), publicados.
-  - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). Falta su visto: el ícono conserva la forma de su casilla, los que faltan miden igual y "Ver mi dinero" cierra el conjunto. **Programado, sin publicar:** PR 255, ADR 383.
-- **Descartado:** el total sobre el verde, los lugares de a dos, y la flecha en el mismo renglón de la pregunta.
-- **Sigue:** publicar el PR 255. Después, que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
+  - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). El ícono conserva la forma de su casilla, los que faltan van en una fila, cuadrados y con las puntas siguiendo a su vecina, y "Ver mi dinero" cierra el conjunto ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Sin publicar: PR 255, espera el visto de la fila.
+- **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, y una casilla estirada de lado a lado.
+- **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
 ## 2. Inicio
 

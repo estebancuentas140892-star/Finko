@@ -323,9 +323,9 @@ test.describe('primer uso (ADR 271)', () => {
   });
 
   test('debajo de la lista, los que faltan miden igual, y uno solo es un renglón (ADR 383 D5)', async ({ page }) => {
-    for (const [width, height] of [[320, 568], [393, 787]]) {
+    for (const [width, height] of [[320, 568], [360, 740], [393, 787]]) {
       await page.setViewportSize({ width, height });
-      for (const [usados, porFila] of [[1, 2], [2, 3], [3, 2], [4, 1]]) {
+      for (const [usados, porFila] of [[1, width < 360 ? 2 : 4], [2, 3], [3, 2], [4, 1]]) {
         const lugares = ['nequi', 'bancolombia', 'daviplata', 'davivienda'].slice(0, usados).map(id => ({ id, monto: 250_000, nombre: '' }));
         await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
         await page.goto('/');
@@ -335,6 +335,7 @@ test.describe('primer uso (ADR 271)', () => {
         expect(m, caso).toHaveLength(5 - usados);
         expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
         expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
+        if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
         if (usados === 4) expect(m[0].alto, caso).toBeLessThanOrEqual(64);
       }
     }
