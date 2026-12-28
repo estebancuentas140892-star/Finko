@@ -153,7 +153,11 @@ select:focus {
 }
 
 /* ── SELECCIÓN DE TEXTO ─────────────────────────────────────── */
-::selection {
+/* Desde `body`, nunca suelto: un `::selection` que alcance a `<html>` obliga al
+   navegador a recalcular la página entera al empezar y al terminar el fundido
+   del cambio de tema (PERF.23). */
+body::selection,
+body ::selection {
   background: var(--fk-accent-subtle);
   color: var(--fk-text-primary);
 }

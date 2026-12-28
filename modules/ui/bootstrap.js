@@ -36,7 +36,7 @@ import { abrirVueltaDeArranque } from '../infra/misma-vuelta.js';
 import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
-import { initShell, markActiveNav, initSidebarCollapse } from './shell.js';
+import { initShell, markActiveNav, initSidebarCollapse, apartarDegradados } from './shell.js';
 import { initFranja } from './franja.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
@@ -294,3 +294,4 @@ _idleWarmUp(precalentarMas);
 // PERF.16: los overlays cerrados no se maquetan en el arranque; las hojas más
 // usadas se despiertan después, para que su primera apertura no lo pague.
 _idleWarmUp(() => despertarOverlaysEnIdle(_idleWarmUp));
+_idleWarmUp(apartarDegradados);
