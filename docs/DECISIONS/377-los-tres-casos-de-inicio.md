@@ -36,7 +36,7 @@ El primero escondía un error: con el celular sin espacio, Finko decía "Pagaste
 
 | En el dibujo | En la app | Por qué |
 |---|---|---|
-| "Anotamos $60.000 como gastos sin detallar" | "Anotamos $60.000 menos, sin detalle" | No sabemos si fueron gastos. Es un ajuste de saldo ([268](268-regreso-sin-regano.md) D3) y no infla los gastos del mes |
+| "Anotamos $60.000 como gastos sin detallar" | "Ahora hay $60.000 menos. No tienes que decir por qué" | Se entiende en los tres niveles, y no sabemos si fueron gastos. Es un ajuste de saldo ([268](268-regreso-sin-regano.md) D3) y no infla los gastos del mes |
 | Dos botones | También "Ahora no" | Toda cosa de Inicio se puede dejar para después ([309](309-inicio-por-grupos.md)) |
 | Una cuenta y nada más | Varias cuentas, pagos vencidos y sueldos | No estaban dibujados: usan "Ponte al día" |
 | "¿Gastaste algo hoy?" siempre | "¿Gastaste algo más hoy?" si ya anotó | No parece que Finko olvidó lo de hoy |

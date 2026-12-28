@@ -136,7 +136,7 @@ export function cosaDelRegreso(dinero) {
 }
 
 /** Lo que falta o sobra frente a lo que Finko tenía. Es un ajuste, no un gasto inventado (ADR 268 D3). */
-const _diferencia = dif => (dif ? `${f(Math.abs(dif))} ${dif < 0 ? 'menos' : 'más'}, sin detalle` : '');
+const _diferencia = dif => (dif ? `Ahora hay ${f(Math.abs(dif))} ${dif < 0 ? 'menos' : 'más'}` : '');
 
 /** "¿Cuánto tienes hoy?", con una sola cuenta. */
 export function htmlCuantoTienes({ nombre, saldo }, { oculto }) {
@@ -158,7 +158,7 @@ function _decirCambio() {
   const [c] = _cuentas();
   const real = _loDeHoy();
   const dif = real === null || montosOcultos('dash') ? '' : _diferencia(real - Math.round(Number(c.saldo) || 0));
-  document.getElementById('regreso-hoy-cambio').textContent = dif && `Anotamos ${dif}`;
+  document.getElementById('regreso-hoy-cambio').textContent = dif && `${dif}\nNo tienes que decir por qué`;
   document.querySelector('[data-action="resolver-cuanto-tienes"]').textContent = real === null ? 'Escribe cuánto tienes' : `Guardar ${f(real)}`;
 }
 
@@ -173,7 +173,7 @@ function _quedarAlDia(real = null) {
   _anotarVisto(null);
   seResolvio();
   mostrarToast({
-    titulo: 'Quedaste al día', detalle: !monto ? 'Todo sigue igual' : montosOcultos('dash') ? '' : `Anotamos ${_diferencia(monto)}`,
+    titulo: 'Quedaste al día', detalle: !monto ? 'Todo sigue igual' : montosOcultos('dash') ? '' : _diferencia(monto),
     accion: {
       texto: 'Deshacer',
       alTocar: () => {

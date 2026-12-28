@@ -270,11 +270,11 @@ test.describe('"¿Todavía tienes eso?" (ADR 377 D2)', () => {
       await guardar.click();
       await expect(hoja).toBeVisible();
       await page.locator('#regreso-hoy').fill('120000');
-      await expect(hoja).toContainText('Anotamos $60.000 menos, sin detalle');
+      await expect(hoja).toContainText('Ahora hay $60.000 menos No tienes que decir por qué');
       await expect(guardar).toHaveText('Guardar $120.000');
       await guardar.click();
       await expect(hoja).toHaveCount(0);
-      await expect(aviso(page)).toContainText('Anotamos $60.000 menos, sin detalle');
+      await expect(aviso(page)).toContainText('Ahora hay $60.000 menos');
       await expect.poll(async () => (await leerEstado(page)).cuentas[0].saldo).toBe(120_000);
       const st = await leerEstado(page);
       expect(st.gastos).toHaveLength(2);
