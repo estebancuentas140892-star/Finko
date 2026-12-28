@@ -940,10 +940,12 @@ export const seConocePorSuIcono = categoria => !['Otros', 'Otro'].includes(categ
 /**
  * El tono de cada categoría de gasto (ADR 182 D1; ADR 319 D2, uno propio dentro
  * de su familia): el sufijo del token `--fk-cat-*` que pinta su dibujo y su
- * parte de la barra del resumen. Lo que no está (las internas, las propias) va
- * en el de Otros.
+ * parte de la barra del resumen. Lo pagado en Fijos y en Deudas lleva el de su
+ * parte (ADR 365); lo que no está (las propias) va en el de Otros.
  */
 export const TONO_CATEGORIA = Object.freeze({
+  'Gastos fijos':       'fijos',
+  'Deudas':             'deudas',
   'Mercado':            'mercado',
   'Alimentación':       'mercado',
   'Restaurantes':       'restaurantes',

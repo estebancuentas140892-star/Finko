@@ -42,7 +42,7 @@ export function iconoEvento(c) {
   const simbolo = tipo === 'fijo'
     ? (c.icono || (c.categoria ? iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) : null))
     : null;
-  return simbolo ? tejaCategoria(simbolo, 'presupuesto') : tejaCategoria(`i-${ICONO_TIPO[tipo] ?? 'recurring'}`, 'compromisos');
+  return tejaCategoria(simbolo ?? `i-${ICONO_TIPO[tipo] ?? 'recurring'}`, tipo === 'fijo' ? 'fijos' : 'compromisos');
 }
 
 const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',

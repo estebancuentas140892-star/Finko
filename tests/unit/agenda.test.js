@@ -610,7 +610,7 @@ describe('renderAgenda() - emoji de categoría como ícono principal', () => {
     const iconoEl = document.querySelector('.cal-detail__icon');
     const teja = iconoEl.querySelector('.cat-teja');
     expect(teja).not.toBeNull();
-    expect(teja.getAttribute('data-dom')).toBe('presupuesto');
+    expect(teja.getAttribute('data-dom')).toBe('fijos');
     expect(teja.innerHTML).toContain(`#${CATEGORIA_AGENDA_ICONO['Internet']}`);
   });
 

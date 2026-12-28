@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9192/9192 (2026-12-27, SW v1153) |
-| Tests E2E | 1.401/1.401 y uno que no aplica después del 24 (SW v1146). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9194/9194 (2026-12-27, SW v1154) |
+| Tests E2E | 1.404/1.404 y tres que dependen del día (SW v1153). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,11 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Un lugar antes de registrar - 2026-12-27**
-Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1153.
+Sin cuentas, el + pregunta dónde está el dinero y sigue ([ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md)). SW v1154.
+
+**Un color, una sola idea - 2026-12-27**
+Deudas en vino, Me deben en violeta y cada gasto fijo igual en toda la app ([ADR 365](DECISIONS/365-un-color-una-sola-idea.md)). SW v1153.
+
 **Un lugar a la vez, y el botón de volver en plata - 2026-12-27**
 Al tocar "Otro" o un banco, los demás se van ([ADR 363](DECISIONS/363-un-lugar-a-la-vez.md)). SW v1152.
 
@@ -39,9 +43,6 @@ De "Ver opciones" a los grupos ([ADR 361](DECISIONS/361-la-parte-de-arriba-de-in
 
 **El fondo verde claro y los botones que flotan - 2026-12-27**
 También la primera vez, y textos más legibles ([ADR 360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)). SW v1149.
-
-**Las categorías con grosor - 2026-12-27**
-Más grandes en la lista, y Antojos y Mascotas con otro tono ([ADR 353](DECISIONS/353-las-categorias-con-grosor.md)). SW v1148.
 
 ---
 

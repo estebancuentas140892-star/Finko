@@ -14,12 +14,20 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
 
-SW v1153. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
+SW v1154. [ADR 364](DECISIONS/364-un-lugar-antes-de-registrar.md), ficha [anotar](contexto/anotar.md).
 
 - Sin cuentas, "Apunte rápido" pasa antes por `abrirParaRegistrar()` (`onboarding.js`), que llama `ui/pedir-lugar.js`.
 - Al guardar algo ya lleno se pide cuánto queda: `guardarLugares(b, pedido)` suma `pedido.sale` a la cuenta que paga.
 - También al pagar un fijo o una cuota y al guardar en el fondo.
 - `llegada()` devuelve `lugares` a quien borró sus cuentas, y sus cuadros ya no tocan los bordes: faltaba el valor por defecto de `--tras-barra`.
+
+### style(colores): COL.1, un color, una sola idea · 2026-12-27
+
+SW v1153. [ADR 365](DECISIONS/365-un-color-una-sola-idea.md), ficha [categorias](contexto/categorias.md).
+
+- Deudas pasa a vino y Me deben a violeta: portada, sello y tono.
+- Un gasto fijo lleva el dibujo de su categoría, o el sello de Fijos, también en Movimientos, Calendario y Análisis.
+- En Inicio, el valor de un pago va en el color de la letra; el verde queda para lo que entra o va bien.
 
 ### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
 

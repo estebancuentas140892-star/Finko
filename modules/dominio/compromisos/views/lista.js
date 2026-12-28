@@ -473,7 +473,7 @@ function _renderFijoItem(compromiso, oculto, prefijoMes, atrasos) {
     || (compromiso.categoria ? iconoDeCategoriaGasto(compromiso.categoria, S.categoriasPersonalizadas) : null);
   const icono = marca
     ? tejaMarca(marca)
-    : tejaCategoria(iconoCat ?? 'i-recurring', 'agenda');
+    : tejaCategoria(iconoCat ?? 'i-recurring', 'fijos');
 
   const monto = Number(compromiso.monto) || 0;
   const montoTxt = oculto ? SALDO_MASCARA_CUENTA : f(monto);
@@ -1114,7 +1114,7 @@ export function tejaCompromiso(c) {
   const iconoCat = esFijo
     ? (c.icono || (c.categoria ? iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) : null))
     : (c.icono || _ICONO_DEUDA[c.categoria]);
-  const dominio = esFijo ? 'agenda' : c.tipo === 'deuda-personal' ? 'personales' : 'compromisos';
+  const dominio = esFijo ? 'fijos' : c.tipo === 'deuda-personal' ? 'personales' : 'compromisos';
   return tejaCategoria(iconoCat ?? (esFijo ? 'i-recurring' : `i-${ICONO_TIPO[c.tipo] ?? 'recurring'}`), dominio);
 }
 
