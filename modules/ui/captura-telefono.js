@@ -408,7 +408,7 @@ export function montarEtapasMonto(form) {
   // Cabecera: "Volver" en "Revisar".
   let atras = cab?.querySelector('[data-etapa-atras]');
   if (cab && !atras) {
-    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-etapa-atras aria-label="Volver al monto" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>');
+    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-etapa-atras aria-label="Volver al monto" hidden><svg class="icon" aria-hidden="true"><use href="#i-volver"/></svg></button>');
     atras = cab.querySelector('[data-etapa-atras]');
   }
 

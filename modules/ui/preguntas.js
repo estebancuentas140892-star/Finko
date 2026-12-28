@@ -511,7 +511,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   // Atrás en la cabecera.
   let atras = cab?.querySelector('[data-preguntas-atras]');
   if (cab && !atras) {
-    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-preguntas-atras aria-label="Volver a la pregunta anterior" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>');
+    cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-preguntas-atras aria-label="Volver a la pregunta anterior" hidden><svg class="icon" aria-hidden="true"><use href="#i-volver"/></svg></button>');
     atras = cab.querySelector('[data-preguntas-atras]');
   }
 

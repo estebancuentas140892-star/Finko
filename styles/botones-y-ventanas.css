@@ -23,8 +23,17 @@
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
 
-  /* Volver deja todo como está: en plata, y se ve que se aprieta (ADR 363). */
-  body:not(.kid) .pu__volver { gap: 8px; margin: -8px 0 4px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-bold); }
+  /* Volver y cerrar son un par (ADR 366): redondos, sin texto, y flotan. Sobre una
+     portada son del mismo verde, más claro; sobre un fondo claro, como la X. */
+  body:not(.kid) :is(.pu__volver, .modal__atras, .plan-hoja__volver) { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 46px; height: 46px; min-height: 0; padding: 0; border: 0; border-radius: 50%; }
+  body:not(.kid) :is(.modal__atras, .plan-hoja__volver) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
+  body:not(.kid) .modal__atras[hidden] { display: none; }
+  body:not(.kid) .pu__volver,
+  body:not(.kid) .anotar__cab > .boton-cab:nth-child(n) { background: var(--fk-vidrio); box-shadow: var(--fk-vidrio-borde); color: var(--fk-portada-tinta); }
+  body:not(.kid) .pu__volver { margin: -1px 0 -3px; }
+  body:not(.kid) .anotar__cab > .boton-cab { width: 46px; height: 46px; }
+  body:not(.kid) :is(.pu__volver, .modal__atras, .plan-hoja__volver) > .icon,
+  body:not(.kid) .anotar__cab > .boton-cab > .icon { --fk-icon-size: 24px; width: 24px; height: 24px; stroke-width: 2.4; }
 
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
   body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,

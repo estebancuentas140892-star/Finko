@@ -270,9 +270,9 @@ export function textoSuma(b) {
  * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean }} [opciones]
  *   `volver`: a dónde lleva la flecha. `fallo`: el celular no pudo guardar.
  */
-export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = null, fallo = false } = {}) {
+export function htmlPasoLugares(b, { nombre = '', volver = 'tu nombre', falta = null, fallo = false } = {}) {
   const suma = textoSuma(b);
-  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>`;
+  const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver">${icon('volver')}<span class="sr-only">Volver a ${volver}</span></button>`;
   const despues = `<div class="pu__salidas">
         <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
       </div>`;

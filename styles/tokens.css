@@ -435,6 +435,9 @@
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */
   --fk-portada-linea: rgba(255, 255, 255, 0.3);   /* el borde de abajo */
   --fk-portada-boton: rgba(255, 255, 255, 0.16);
+  /* Volver y cerrar sobre una portada: su mismo color, más claro, con luz arriba. */
+  --fk-vidrio: radial-gradient(70% 60% at 32% 8%, rgba(255, 255, 255, 0.24), transparent), linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.07));
+  --fk-vidrio-borde: inset 0 1.5px 1px rgba(255, 255, 255, 0.42), inset 0 -2px 2px rgba(0, 0, 0, 0.22), 0 2px 3px rgba(0, 0, 0, 0.22), 0 8px 16px -2px rgba(0, 0, 0, 0.42);
   --fk-portada-luz: rgba(255, 255, 255, 0.2);    /* el metal (ADR 331): la luz de la izquierda */
   --fk-portada-luz-2: rgba(255, 255, 255, 0.12);   /* la de la derecha */
   --fk-portada-hondo-1: rgba(0, 0, 0, 0.34);
