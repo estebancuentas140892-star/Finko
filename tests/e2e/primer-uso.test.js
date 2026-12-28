@@ -36,6 +36,9 @@ test.describe('primer uso (ADR 271)', () => {
     await lugar(page, 'nequi').click();
     await page.locator('#lugar-monto').fill('420000');
     await expect(page.locator('#lugar-monto')).toHaveValue('420.000');
+    // Con el teclado abierto ese botón espera: "Listo" lo baja.
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
     await lugar(page, 'efectivo').click();
     await page.locator('#lugar-monto').fill('60000');
     await expect(page.locator('#lugares-suma')).toHaveText('$480.000');
@@ -56,6 +59,39 @@ test.describe('primer uso (ADR 271)', () => {
 
     await page.locator('#panel-primeros-pasos [data-forma="escribir"]').click();
     await expect(page.locator('.modal-overlay[data-open]').first()).toBeVisible();
+  });
+
+  test('"Otro" deja solo ese lugar, sin deslizar; los bancos vuelven al agregar otro o al quitarlo (ADR 363)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await pasarNombre(page);
+    const sobra = () => onb(page).evaluate(o => o.scrollHeight - o.clientHeight);
+    const cuadros = onb(page).locator('.pu-lugar');
+    const otro = async () => {
+      await onb(page).locator('[data-action="lugar-otros"]').click();
+      await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').click();
+    };
+    await otro();
+    await expect(page.locator('#lugar-nombre')).toBeFocused();
+    await expect(cuadros).toHaveCount(0);
+    expect(await sobra()).toBeLessThanOrEqual(1);
+
+    // Sin nombre no se guarda a medias: lo pide en el mismo lugar.
+    await page.locator('#lugar-nombre').blur();
+    await onb(page).locator('[data-action="lugar-agregar"]').click();
+    await expect(onb(page).locator('.pu-falta')).toContainText('Escribe cómo lo llamas.');
+    await page.locator('#lugar-nombre').fill('Cooperativa');
+    await page.locator('#lugar-monto').fill('250000');
+    // Con el teclado abierto ese botón espera: "Listo" lo baja.
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await expect(cuadros).toHaveCount(6);
+    await expect(onb(page).locator('.pu-listo')).toContainText('Cooperativa');
+    expect(await sobra()).toBeLessThanOrEqual(1);
+
+    await otro();
+    await onb(page).locator('[data-action="lugar-quitar"]').click();
+    await expect(cuadros).toHaveCount(6);
+    await expect(onb(page).locator('.pu-listo')).toContainText('$250.000');
   });
 
   test('con el primer gasto, Inicio lo muestra y se toca para corregirlo', async ({ page }) => {

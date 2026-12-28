@@ -19,7 +19,8 @@ import { _flushNow, estadoCuota } from '../core/storage.js';
 import { guardar } from '../infra/crud.js';
 import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { htmlCuadroOtro } from '../infra/cuadros.js';
+import { ACERO, htmlCuadroOtro } from '../infra/cuadros.js';
+import { tejaMarca } from '../infra/marcas.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
@@ -57,7 +58,8 @@ export const OTROS_LUGARES = Object.freeze([
 /** Largo máximo del nombre de "Otro lugar". */
 const NOMBRE_LUGAR_MAX = 40;
 
-// "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3.
+// "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3. El cuadro pide "otro-nuevo",
+// para no abrir el que ya está escrito.
 const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
@@ -129,9 +131,8 @@ export function cuentaDelLugar(lugar) {
 
 // ── EL HTML (puro) ───────────────────────────────────────────────
 
-const _teja = (id) => (_esOtro(id)
-  ? `<span class="pu-teja pu-teja--otro" aria-hidden="true">${icon('plus')}</span>`
-  : `<span class="pu-teja" aria-hidden="true">${bancoAvatar(_base(id).banco)}</span>`);
+const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
+const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
 const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
 
@@ -208,7 +209,7 @@ export function htmlOtrosLugares(usados = []) {
         <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro"' })}</div>
+        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}</div>
     </section>`;
 }
 
@@ -226,29 +227,35 @@ export const largoDelMonto = (monto) => {
   return n > 10 ? 'largo' : n > 7 ? 'medio' : 'corto';
 };
 
+/**
+ * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, el metal de
+ * su logo; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
+ */
 function _htmlAbierto(l, falta) {
-  const nombre = esc(_base(l.id).nombre);
+  const base = _base(l.id);
+  const { color, texto } = _esOtro(l.id) ? { color: ACERO, texto: '#ffffff' } : BANCOS_CO.find(b => b.id === base.banco);
+  const nombre = esc(base.nombre);
   const aviso = (campo) => (falta === campo ? htmlFalta('lugar-falta', _FALTA[campo]) : '');
   const invalido = (campo) => (falta === campo ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
   return `
-      <section class="pu-abierto" aria-label="${nombre}">
-        <div class="pu-abierto__cabeza">
-          ${_teja(l.id)}<b>${nombre}</b>
-          <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">Quitar</button>
-        </div>
-        ${_esOtro(l.id) ? `
-        <div class="pu-campo">
-          <label for="lugar-nombre">¿Cómo lo llamas?</label>
-          <input class="pu-campo__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
-          ${aviso('nombre')}
-        </div>` : ''}
-        <div class="pu-campo">
-          <label for="lugar-monto">¿Cuánto tienes ahí?</label>
-          <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
-          ${aviso('monto')}
-          <p class="pu-campo__nota" id="lugar-cero"${l.monto === 0 ? '' : ' hidden'}>Está bien empezar en cero.</p>
-        </div>
-      </section>`;
+        <div class="pu-abierto">
+          <div class="pu-abierto__cabeza" style="--marca-fondo:${color};--marca-tinta:${texto}">
+            ${_logo(l.id)}<h2 id="lugares-titulo" tabindex="-1">${nombre}</h2>
+            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">Quitar</button>
+          </div>
+          ${_esOtro(l.id) ? `
+          <div class="pu-nombre pu-dato">
+            <label for="lugar-nombre">¿Cómo lo llamas?</label>
+            ${aviso('nombre')}
+            <input class="pu-dato__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
+          </div>` : ''}
+          <div class="pu-nombre pu-dato">
+            <label for="lugar-monto">¿Cuánto tienes ahí?</label>
+            ${aviso('monto')}
+            <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
+            <p class="pu-dato__nota" id="lugar-cero"${l.monto === 0 ? '' : ' hidden'}>Está bien empezar en cero.</p>
+          </div>
+        </div>`;
 }
 
 /** Cuánto suman, desde dos lugares con monto. '' con menos. */
@@ -275,19 +282,45 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  return `
-    <form class="pu" id="form-lugares" novalidate>
-      ${atras}
-      <h2 class="pu__titulo portada" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
-      ${fallo ? `
-      <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
-      ${b.lugares.map(l => (l.id === b.abierto ? _htmlAbierto(l, falta) : _htmlListo(l))).join('')}
-      ${htmlTejasLugares(b.lugares)}
-      <div class="pu__pie">
+  const pie = `<div class="pu__pie">
         <p class="pu-suma"${suma ? '' : ' hidden'}><span>Suman</span> <b id="lugares-suma">${suma}</b></p>
         <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : 'Ver mi dinero'}</button>
+      </div>`;
+  const abierto = b.lugares.find(l => l.id === b.abierto);
+  // Con un lugar abierto solo se ve ese lugar: los demás vuelven con "Agregar otro lugar".
+  if (abierto) {
+    return `
+    <form class="pu pu--nombre pu--lugares pu--abierto" id="form-lugares" novalidate>
+      <div class="pu-llegada">
+        ${atras}
+        <p class="pu-globo"><b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b><span>Dime cuánto hay y yo lo anoto.</span></p>
+        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
-      ${despues}
+      <div class="pu-cuadro">
+        ${_htmlAbierto(abierto, falta)}
+        ${pie}
+        <div class="pu__salidas">
+          <button type="button" class="pu-enlace pu-despues" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
+        </div>
+      </div>
+    </form>
+    <div id="onboarding-hoja"></div>`;
+  }
+  // Con la lista larga no hay campo para Tino: primero, lo que se toca.
+  return `
+    <form class="pu pu--nombre pu--lugares pu--lista" id="form-lugares" novalidate>
+      <div class="pu-llegada">
+        ${atras}
+        ${b.lugares.length > 2 ? '' : htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+      </div>
+      <div class="pu-cuadro">
+        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
+        ${fallo ? `
+        <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
+        ${b.lugares.map(_htmlListo).join('')}
+        ${htmlTejasLugares(b.lugares)}
+        ${pie}
+      </div>
     </form>
     <div id="onboarding-hoja"></div>`;
 }
