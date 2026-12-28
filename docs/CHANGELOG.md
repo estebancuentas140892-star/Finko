@@ -14,10 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(ventanas): CON.4, la línea del fondo con sus colores · 2026-12-27
 
-SW v1159. [ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md), ficha [aspecto](contexto/aspecto-telefono.md).
+SW v1160. [ADR 371](DECISIONS/371-la-linea-del-fondo-con-sus-colores.md), ficha [aspecto](contexto/aspecto-telefono.md).
 
 - `.fondo-barra` usa los `--cons-*`; sobre un botón, `--fondo-placa`. Sale `--fk-fondo-llena`.
 - Con letra grande, "Usarías" baja y queda alineada con "Te quedarían".
+
+### feat(cuentas): MC.21, ver pasar el dinero al transferir y al retirar · 2026-12-27
+
+SW v1159. [ADR 368](DECISIONS/368-ver-pasar-el-dinero.md), ficha [mis-cuentas](contexto/mis-cuentas.md).
+
+- `mostrarToast()` recibe `escena`; la arma `loQuePaso()` (`ui/dinero-pasa.js`) y se quita sola si el aviso no cabe.
+- Transferir o retirar desde Mis cuentas ahora muestra el aviso, con "Deshacer", que también quita el Efectivo que creó el retiro.
 
 ### feat(registrar): MEJ.9, un lugar antes de registrar · 2026-12-27
 
