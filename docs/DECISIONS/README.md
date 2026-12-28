@@ -360,7 +360,8 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
 | 375 | [Registrar cabe entero, sin deslizar](375-registrar-cabe-sin-deslizar.md) | Vigente (ajusta el 324) |
 | 374 | [Guardar para una emergencia, con el valor en grande y su línea](374-guardar-para-una-emergencia-con-su-linea.md) | Vigente (ajusta el 286) |
-| 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294) |
+| 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294; el 379 lo sigue) |
+| 379 | [La app rápida en cualquier celular, y un tope para que siga así](379-la-app-rapida-en-cualquier-celular.md) | Vigente (sigue el 373; amplía el 294) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

@@ -48,8 +48,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La app rápida en celulares modestos (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-xcng0a`, PR 247, ADR 379. 2026-12-28, 6:30 p. m.
 - **Qué es:** abrir y tocar rápido en un Redmi Note 11, sin cambiar diseño ni funciones, con un tope para que no vuelva a pasar.
-- **Ya funciona:** abrir bloquea cerca de 40 % menos en la simulación.
-- **Siguiente paso:** el tope en `tests/unit/` sobre lo que arma `scripts/publicar.js`. **Sin probar:** los tres niveles.
+- **Ya funciona:** todo, con el tope automático (`rendimiento.test.js`) y los documentos.
+- **Siguiente paso:** que el usuario diga que se publica. **Sin probar:** en un Redmi de verdad.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
+
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1166, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+
+- Abrir bloquea 37 % menos en la simulación. Casi todos los toques responden antes; ir a Análisis, igual.
+- Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
+- Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
+- `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
+
 ### docs(repo): ORD.3, una sola línea de trabajo para las cuatro cuentas · 2026-12-28
 
 Pedido del usuario. Sin cambios en la app. Reglas en [METODO](METODO.md), secciones 3, 6 y 8.
