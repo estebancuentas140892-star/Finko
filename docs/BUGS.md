@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-25 (cinco abiertos: dos de anotar, uno del plan de deudas, uno de Distribuir y uno del computador).
+> Revisado: 2026-12-28 (seis abiertos: dos de anotar, uno del plan de deudas, uno de Distribuir, uno del computador y uno de Mis cuentas).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-068`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-069`.
 
 ---
 
@@ -89,3 +89,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `.list-item__body`, `.cal-detail__name`, `.hero-agenda__linea`, `.prioridades-card__name`
 - Líneas    : 148; 1162 y 1530; 3212
 - Secciones : Me deben, Calendario e Inicio, solo en el computador. Va con su diseño
+
+### BUG-069 - "Solo informativo" sale sin nada debajo en Mis cuentas
+- Estado    : pendiente
+- Prioridad : baja
+- Problema  : en el teléfono, al final de Mis cuentas, el título "Solo informativo" queda solo. Se ve con tres cuentas y una tarjeta de crédito, sin 4x1000 del mes.
+- Causa     : sin investigar. La regla que lo esconde pregunta si hay tarjetas, y ahora las tarjetas salen arriba (ADR 372).
+- Archivo   : `styles/components/domain.css`, `index.html`
+- Función   : `.tesoreria-informativo:not(:has(...))`
+- Líneas    : 2497 y 1334
+- Secciones : Mis cuentas
