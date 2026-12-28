@@ -94,7 +94,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Dólares, igual.
 - Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
-- **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; más, al tocar.
+- **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**

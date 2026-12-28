@@ -16,7 +16,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
 - **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
 - **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.
-- **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko. No es comprobante de pago".
+- **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko" y, en otra línea, "No es comprobante de pago".
 - **D7. La factura se enrolla en su renglón** de la lista y, al tocarlo, se desenrolla ya sellada. Ahí se corrige, se borra, se ve la foto y se pasa a Fijos.
 - **D8. Se usa con una sola mano.** Arriba solo se lee: la pregunta y la respuesta en grande. Abajo se toca todo: respuestas, teclado, cerrar, volver, el tipo y aprobar. Las respuestas van junto al teclado.
 - **D9. Cerrar a medias no pierde nada:** lo dice y deja seguir llenando.
@@ -32,6 +32,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D16. Volver y cerrar van arriba, en toda la app** (lo escogió Astrid entre tres): volver a la izquierda y cerrar a la derecha, con la pieza del [367](367-volver-y-cerrar.md). Abajo quedaban junto a lo que más se toca, y era fácil salirse sin querer.
   - Como arriba el pulgar no llega fácil, **deslizar el dedo hacia la derecha también vuelve un paso.** Es nuevo en la app: al programarlo se cuida que no choque con lo que ya se desliza (cerrar una ventana hacia abajo, las listas).
   - Salir con algo escrito no lo pierde: "No se guardó" y "Seguir llenándolo". En las demás ventanas sigue la pregunta "¿Salir sin guardar?" ([142](142-formularios-por-tarea.md) D8).
+- **D17. El papel no lleva íconos ni logos, y cada dato va en su casilla** (pedido de Astrid, 2026-12-28; así lo había acordado también con la cuenta de Linay). Lo que queda en la cuenta tiene su renglón: "Te quedan" o "Ahora tienes". El código de barras va al lado del sello, y las dos frases de abajo, centradas, una por línea. Partir en dos renglones es el último recurso: solo un nombre larguísimo. Con foto, corrección y saldo, la factura se aprieta para caber sin deslizar.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 

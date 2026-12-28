@@ -41,7 +41,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | # | Categoría | Qué hace Tino | Tono |
 |---|---|---|---|
 | 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro | Al timón, con gafas de sol | gracioso |
+| 20 | Carro. **Ya está dibujado:** [`tino-carro.svg`](tino-carro.svg), falta en la app | Al timón, con gafas de sol | gracioso |
 | 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
 | 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
 | 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
