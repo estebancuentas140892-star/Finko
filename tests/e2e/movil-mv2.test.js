@@ -176,10 +176,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('desde el contenido, volver regresa al origen y a la misma altura (D1-D2)', async ({ page }) => {
-    // Los 24 gastos son de este mes: los primeros días caben en uno o dos
-    // días plegados y la lista no alcanza a desplazarse.
-    test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
-    await seedConGastos(page);
+    // Todos de hoy: las semanas anteriores van plegadas, y un lunes la lista
+    // de esta semana no alcanzaría a desplazarse. Un día largo también se
+    // recorta, así que el teléfono es de los bajitos.
+    await page.setViewportSize({ width: 390, height: 667 });
+    const hoy = fechaDelMes(31);
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: gastos().map(g => ({ ...g, fecha: hoy, creado: hoy })) }));
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active #lista-gastos .dia-gasto', { timeout: 10_000 });
 
