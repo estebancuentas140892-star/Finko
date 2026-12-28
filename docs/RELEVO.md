@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: "Por qué te lo decimos" (ADR 362). **Siguiente paso:** muestra de la línea de "Te faltan".
+- Rama `claude/project-thread-olpd8h`, ADR 371: la línea de "Te faltan" (`ui/barra-del-fondo.js`). **Después:** muestra de "Para una emergencia".
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -108,7 +108,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-24, para qué sirve cada sección.** En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
-  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo.
 
 ---
 
