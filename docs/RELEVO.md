@@ -45,6 +45,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
+### Distribuir paga cada fijo desde su cuenta (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-g304y9`, ADR 380, BUG-063. 2026-12-28, 3:00 p. m.
+- **Qué es:** un error que deja mal los saldos. Solo el cálculo; no abre Mis cuentas ni la rediseña.
+- **Siguiente paso:** `_aplicarNecesidad()` y `_confirmarDistribucion()`, en `tesoreria/acciones/distribucion.js`.
+
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
 - **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
