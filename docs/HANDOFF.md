@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El tema claro y oscuro en "Tu perfil" - 2026-12-27**
-Al tocar la inicial, con "Como el celular" ([ADR 367](DECISIONS/367-el-tema-en-tu-perfil.md)). SW v1153.
+Al tocar la inicial, con "Como el celular" ([ADR 368](DECISIONS/368-el-tema-en-tu-perfil.md)). SW v1153.
 
 **Un lugar a la vez, y el botón de volver en plata - 2026-12-27**
 Al tocar "Otro" o un banco, los demás se van ([ADR 363](DECISIONS/363-un-lugar-a-la-vez.md)). SW v1152.

@@ -85,7 +85,7 @@
     body:not(.kid) :is(.ini-hoja__pie, .mini-hoja__pie) > .ano-dias > .ini-boton:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
 
-  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 367) ────────────────
+  /* ── CLARO, OSCURO O COMO EL CELULAR (ADR 368) ────────────────
      Tres teclas de plata que encajan. La escogida queda apretada, con la
      luz dorada de "estás aquí", igual en claro y en oscuro. */
   .hoja-perfil__tema { display: flex; flex-direction: column; gap: 8px; }

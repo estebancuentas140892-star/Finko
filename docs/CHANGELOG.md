@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(perfil): el tema claro y oscuro en "Tu perfil" · 2026-12-27
 
-SW v1153. [ADR 367](DECISIONS/367-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
+SW v1153. [ADR 368](DECISIONS/368-el-tema-en-tu-perfil.md), ficha [inicio](contexto/inicio.md).
 
 - `fk_theme` guarda lo escogido, con `auto` para seguir al celular en vivo; `temaElegido()` y `elegirTema()` en `ui/shell.js`.
 - Sale el botón del tema de Más. Buscar "tema oscuro" llevaba a Ajustes, donde ya no estaba: ahora abre la hoja (`SOLO_AL_BUSCAR` en `infra/partes.js`).

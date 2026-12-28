@@ -343,7 +343,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
   });
 });
 
-describe('elegirTema(): claro, oscuro o como el celular (ADR 367)', () => {
+describe('elegirTema(): claro, oscuro o como el celular (ADR 368)', () => {
   /** El sistema en claro o en oscuro, y quien escucha cuando cambia. */
   const sistema = (claro) => {
     const mq = { matches: claro, oyentes: [], addEventListener: (_, fn) => mq.oyentes.push(fn) };

@@ -87,7 +87,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await expect(page.locator('#sec-mas.active')).toBeVisible();
   });
 
-  test('el tema se escoge en Tu perfil y Más ya no lo repite (ADR 367)', async ({ page }) => {
+  test('el tema se escoge en Tu perfil y Más ya no lo repite (ADR 368)', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await seedVacio(page);
     await page.goto('/#mas');

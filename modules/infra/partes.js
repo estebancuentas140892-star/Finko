@@ -54,7 +54,7 @@ export const PARTES = Object.freeze([
     palabras: ['cambiar mi nivel', 'nivel', 'configuración', 'perfil', 'clave', 'avisos', 'familia', 'mi nombre'] },
 ]);
 
-/** Lo que solo sale al buscar: no es una parte, pero se pregunta por ella (ADR 367). */
+/** Lo que solo sale al buscar: no es una parte, pero se pregunta por ella (ADR 368). */
 export const SOLO_AL_BUSCAR = Object.freeze([
   { id: 'tema',        nombre: 'Tema claro u oscuro', grupo: 'Inicio', icono: 'moon', para: 'Cómo se ve Finko, al tocar tu inicial',
     palabras: ['tema oscuro', 'modo oscuro', 'modo claro', 'fondo negro', 'fondo blanco', 'apariencia', 'colores'] },
