@@ -17,6 +17,16 @@
 
 **La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
 
+**Nunca está por estar** (regla de Astrid, 2026-12-28). En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
+
+| Ventana de Registrar | Para qué está |
+|---|---|
+| ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas |
+| Gasté, ¿cómo lo anotas? | Muestra el recibo de lo que compró y señala dónde anotarlo |
+| Me llegó, Presté, Retiré y Transferí | Toma nota de lo que le vas a contar, hasta que llegue el dibujo de cada una |
+| Hablar | Se estira la oreja: te está escuchando |
+| Las preguntas, los errores y la factura | No va: ahí se escribe o se lee, y en la factura habla el sello |
+
 **Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío para acomodar a Tino (regla de Astrid, 2026-12-28): él se adapta al espacio que queda. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
 **Grande o no sale.** Tino nunca se encoge para caber (regla de Astrid, 2026-12-28). La medida es "¿Qué quieres anotar?" en 393 x 787: mide el 80 % del ancho, no tapa texto y deja las casillas en su lugar.
