@@ -367,16 +367,34 @@ test('la primera foto avisa a dónde va; con el valor puesto, queda como factura
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
 });
 
+test('lo que falta va resaltado, y lo que sigue más fuerte, hasta que queda impreso (ADR 366)', async ({ page }) => {
+  await abrir(page);
+  const resalta = sel => page.locator(`#mano-form ${sel}`).evaluate(el => getComputedStyle(el).getPropertyValue('--resalta').trim());
+  const huecos = async () => [await resalta('.mano-nombre'), await resalta('.mano-valor__campo'), await resalta('[data-hoja="categoria"] > b')];
+  const [SIGUE, FALTA] = await page.evaluate(() => ['sigue', 'hueco'].map(x => getComputedStyle(document.documentElement).getPropertyValue(`--fk-tiquete-${x}`).trim()));
+  expect(await huecos()).toEqual([SIGUE, FALTA, FALTA]);
+  await page.fill('#mano-nombre', 'Cosas del trasteo');
+  await page.locator('#mano-nombre').blur();
+  expect(await huecos()).toEqual(['', SIGUE, FALTA]);
+  await page.click('#mano-monto');
+  await teclas(page, '1', '8', '000');
+  expect(await huecos()).toEqual(['', '', SIGUE]);
+  await page.locator('#mano-form [data-hoja="categoria"]').click();
+  await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
+  expect(await huecos()).toEqual(['', '', '']);
+  await expect(page.locator('#mano-form .fac__total .fac__lapiz')).toBeVisible();
+});
+
 test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombre (ADR 324)', async ({ page }) => {
   await abrir(page);
   const categoria = page.locator('#mano-form [data-hoja="categoria"]');
   // Lo que falta espera en su renglón de la factura y se llena ahí mismo (ADR 347).
-  await expect(categoria).toHaveText('Categoría Escoger');
+  await expect(categoria).toHaveText('Categoría ¿Cuál?');
   await categoria.click();
   await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
   await expect(categoria).toHaveText('Categoría Restaurantes');
   await expect(categoria).toBeFocused();
-  await expect(page.locator('#mano-form .fac__fila--falta')).toHaveText(['Foto Agregar']);
+  await expect(page.locator('#mano-form .fac__fila--falta')).toHaveText(['Foto Opcional']);
   await page.click('#mano-monto');
   await teclas(page, '1', '8', '000');
   await boton(page).click();
@@ -563,7 +581,7 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     const COMPRA = 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.';
     await abrir(page, { compromisos: [TARJETA] });
     await pegar(page, COMPRA);
-    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Pagaste con Escoger');
+    await expect(page.locator('#anotar-cuerpo [data-hoja="cuenta"]')).toHaveText('Pagaste con ¿Cuál?');
     await page.locator('#modal-anotar').getByRole('button', { name: /Cerrar/ }).first().click();
     await sembrar(page, estadoBase({ ...BASE, compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }] }));
     await page.reload();

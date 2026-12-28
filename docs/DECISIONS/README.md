@@ -349,6 +349,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 361 | [La parte de arriba de Inicio es una sola figura](361-la-parte-de-arriba-de-inicio-una-sola-figura.md) | Vigente (ajusta el 308 y el 333) |
 | 365 | [Un color, una sola idea](365-un-color-una-sola-idea.md) | Vigente (completa el 272; ajusta el 357) |
 | 363 | [Un lugar a la vez, y volver en plata](363-un-lugar-a-la-vez.md) | Vigente (ajusta el 271 y el 355) |
+| 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |

@@ -103,7 +103,7 @@ export function datosDeLaFactura(m, d) {
   if (m.tipo === 'transferir' && !d.retiro) {
     return [
       { hoja: 'otraCuenta', rotulo: '', falta: !d.parece && d.cuentas.length < 2 ? 'Otra cuenta mía' : '', icono: 'cuentas', necesario: !m.destinoId }, fecha,
-      { hoja: 'paraQuien', rotulo: '', falta: d.parece ? '' : 'Fue para alguien más', icono: 'personales' },
+      { hoja: 'paraQuien', rotulo: '', falta: d.parece ? '' : 'Fue para alguien más', opcional: true, icono: 'personales' },
     ];
   }
   const deUnGasto = m.tipo === 'gasto';
@@ -114,7 +114,7 @@ export function datosDeLaFactura(m, d) {
     ...(conCuenta ? datoDeLaCuenta(m, { ...d, tarjetas: deUnGasto ? d.tarjetas : [], rotulo, falta }) : []),
     fecha,
     ...(m.tipo === 'ingreso' ? [datoDeLoQueSeRepite(m.frecuencia)] : []),
-    ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Foto', valor: m.adjunto ? 'Guardada' : '', falta: 'Agregar factura', poner: 'Agregar', icono: 'camara', accion: 'apunte-archivo' }] : []),
+    ...(deUnGasto && !d.parece ? [{ hoja: 'factura', rotulo: 'Foto', valor: m.adjunto ? 'Guardada' : '', falta: 'Agregar factura', opcional: true, icono: 'camara', accion: 'apunte-archivo' }] : []),
   ];
 }
 

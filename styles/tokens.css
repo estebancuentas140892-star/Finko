@@ -54,6 +54,9 @@
   --fk-tiquete-blanco: #ffffff;
   --fk-tiquete-raya:   rgba(37, 40, 45, 0.5);
   --fk-tiquete-nuevo:  #ffe9a8;
+  --fk-tiquete-hueco:  #dcf6e4;   /* el resaltador de lo que falta (ADR 366) */
+  --fk-tiquete-sigue:  #a5ebbf;   /* y el de lo que sigue */
+  --fk-tiquete-lapiz:  #0b3d2b;   /* su pregunta y su raya: 7 a 1 o más en los dos */
   --fk-tiquete-mesa:   #e3e8df;   /* el fondo en claro, para que el papel resalte */
   --fk-tiquete: linear-gradient(90deg, rgba(40, 44, 50, 0.13), transparent 7% 93%, rgba(40, 44, 50, 0.13)), repeating-linear-gradient(180deg, rgba(40, 44, 50, 0.022) 0 1px, transparent 1px 3px), linear-gradient(175deg, #ffffff, #f6f6f3 55%, #fdfdfb);
   --fk-font-tiquete: 'DM Mono', ui-monospace, monospace;
