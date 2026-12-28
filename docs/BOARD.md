@@ -149,8 +149,8 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 
 #### E.2-2027 - Actualizar SMMLV + UVT a valores 2027
 - Prioridad  : alta (cuando llegue la fecha)
-- Estado     : en curso (2026-12-28). Salario y auxilio ya citan su decreto (1985 y 1986 del 23-12-2026)
-- Objetivo   : lo que falta en `constants.js`: (1) cotejar el salario y el auxilio con el PDF firmado de la Presidencia, que no se deja leer desde Claude; (2) la UVT de `LEGAL_POR_ANIO[2027]`, hoy la del proyecto de la DIAN, con la resolución definitiva y su número; (3) el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
+- Estado     : en curso (2026-12-28). Salario y auxilio, confirmados con los decretos 1985 y 1986 del 23-12-2026
+- Objetivo   : lo que falta en `constants.js`: (1) la UVT de `LEGAL_POR_ANIO[2027]`, hoy la del proyecto de la DIAN, con la resolución definitiva y su número; (2) el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
 - Secciones  : Transversal (constantes legales), Inicio (Por resolver)
 - Archivos   : `modules/core/constants.js`
 - Depende de : la resolución de la UVT 2027 (DIAN) y el IPC de diciembre de 2026 (DANE)

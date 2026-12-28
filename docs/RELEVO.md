@@ -48,8 +48,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - **Rama:** `claude/project-thread-uuteto`, PR 242, tarjeta E.2-2027. 2026-12-28, 2:30 p. m.
-- **Ya funciona:** salario y auxilio con su decreto, y el cambio de año en los tres niveles.
-- **Siguiente paso:** cotejar los dos valores con el PDF firmado. **Se espera:** la resolución de la UVT y, cerca del 8 de enero, el IPC.
+- **Ya funciona:** salario y auxilio cotejados con su decreto firmado, y el cambio de año en los tres niveles.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

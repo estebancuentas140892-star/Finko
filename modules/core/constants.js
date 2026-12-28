@@ -70,10 +70,9 @@ const LEGAL_POR_ANIO = {
     auxilioTransporte:   294_254, // +18,13 %
     uvt:                  55_673,
     vigenciaDesde: '2027-01-01',
-    // Revisado 2026-12-28. El salario y el auxilio ya tienen decreto; sus
-    // cifras se tomaron de la prensa que lo reseña (falta cotejarlas con el
-    // texto firmado). La UVT es la del proyecto de resolución de la DIAN:
-    // confirmarla y poner aquí su número cuando salga la definitiva.
+    // Revisado 2026-12-28. El salario y el auxilio, cotejados con el artículo 1
+    // de cada decreto firmado. La UVT es la del proyecto de resolución de la
+    // DIAN: confirmarla y poner aquí su número cuando salga la definitiva.
     fuentes: {
       smmlv:   'Decreto 1985 del 23-12-2026 (Mintrabajo)',
       auxilio: 'Decreto 1986 del 23-12-2026 (Mintrabajo)',

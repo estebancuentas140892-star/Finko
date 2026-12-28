@@ -16,7 +16,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 SW v1166. Tarjeta E.2-2027, sigue abierta por la UVT y el IPC.
 
-- Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026.
+- Ninguna cifra cambia: `fuentes` pasa del acuerdo a los decretos 1985 y 1986 del 23-12-2026, cotejados con el texto firmado.
 - `valores-del-anio.test.js` prueba el paso de diciembre a enero en los tres niveles; cuando entre el IPC de 2026, comprueba el tope del arriendo sin tocarla.
 
 ### style(registrar): MANO.8, Registrar cabe sin deslizar · 2026-12-28
