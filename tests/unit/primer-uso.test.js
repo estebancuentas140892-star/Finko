@@ -100,14 +100,17 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('[data-action="onboarding-despues"]').textContent).toBe('Lo hago después');
   });
 
-  it('el abierto pide el monto, el listo se toca para cambiarlo y los dos suman', () => {
+  it('el abierto va solo y suma con el listo, que se cambia al volver a la lista (ADR 363)', () => {
     const b = { lugares: [lugar('nequi', 420_000), lugar('efectivo', 60_000)], abierto: 'efectivo' };
     const d = div(htmlPasoLugares(b));
-    expect(d.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
     expect(d.querySelector('#lugar-monto').value).toBe('60.000');
     expect(d.querySelector('#lugar-nombre')).toBeNull();
-    expect(d.querySelectorAll('.pu-lugar')).toHaveLength(4);
+    expect(d.querySelectorAll('.pu-lugar, .pu-listo')).toHaveLength(0);
+    expect(d.querySelector('[data-action="lugar-agregar"]')).not.toBeNull();
     expect(d.querySelector('#lugares-suma').textContent).toBe('$480.000');
+    const lista = div(htmlPasoLugares({ ...b, abierto: null }));
+    expect(lista.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
+    expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(4);
   });
 
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {
@@ -135,8 +138,8 @@ describe('htmlPasoLugares()', () => {
   it('"Otro lugar" abre más bancos: el que ya se usó no sale y el que falta se escribe', () => {
     expect(div(htmlPasoLugares(VACIO)).querySelector('[data-action="lugar-otros"]').textContent.trim()).toBe('Otro lugar');
     const d = div(htmlOtrosLugares([lugar('nu', 5)]));
-    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual([...OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'), 'otro']);
-    expect(d.querySelector('[data-lugar="otro"]').textContent.trim()).toBe('Otro');
+    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.dataset.lugar)).toEqual([...OTROS_LUGARES.map(l => l.id).filter(id => id !== 'nu'), 'otro-nuevo']);
+    expect(d.querySelector('[data-lugar="otro-nuevo"]').textContent.trim()).toBe('Otro');
     expect(d.querySelector('h2').textContent).toBe('¿Dónde más?');
     expect(div(htmlOtrosLugares(OTROS_LUGARES)).querySelectorAll('.pu-lugar')).toHaveLength(1);
   });

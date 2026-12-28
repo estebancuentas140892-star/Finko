@@ -190,11 +190,9 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
 
   /* Dónde está el dinero: la que ya tiene su valor deja la punta hacia las
      opciones de abajo, aunque sea la única. Con más de una, la última cierra. */
-  .pu-listo, .pu-abierto { --fk-forma-compacta: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); --fk-forma-pieza: var(--fk-forma-compacta); }
-  :is(.pu-listo, .pu-abierto) + .pu-listo,
-  :is(.pu-listo, .pu-abierto) + .pu-abierto { --fk-forma-compacta: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
-  :is(.pu-listo, .pu-abierto) + .pu-listo:has(+ .pu-listo, + .pu-abierto),
-  :is(.pu-listo, .pu-abierto) + .pu-abierto:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
+  .pu-listo { --fk-forma-compacta: var(--fk-redonda) var(--fk-redonda) var(--fk-punta) var(--fk-punta); --fk-forma-pieza: var(--fk-forma-compacta); }
+  .pu-listo + .pu-listo { --fk-forma-compacta: var(--fk-punta) var(--fk-punta) var(--fk-redonda) var(--fk-redonda); }
+  .pu-listo + .pu-listo:has(+ .pu-listo) { --fk-forma-compacta: var(--fk-punta); }
 
   /* Una barra partida: redonda en los extremos y en punta donde se parte. */
   .ini-barra i, .mas-cuentas__barra i { border-radius: 3px; }
@@ -394,7 +392,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .hero-tesoreria,
   body:not(.kid) .cal-banda,
   body:not(.kid) .pu > .pu__saludo,
-  body:not(.kid) .pu > .pu__volver,
   body:not(.kid) .pu > .pu__titulo {
     --fk-text-primary: var(--fk-portada-tinta);
     --fk-text-secondary: var(--fk-portada-tinta);
@@ -877,8 +874,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .pu .portada { --portada-aire: 12px; }
   body:not(.kid) .pu .portada ~ .pu__pie { position: sticky; }
   body:not(.kid) .pu__titulo.portada { padding: 0 8px 4px; font-size: min(1.6875rem, 7.35vw); letter-spacing: -0.035em; }
-  body:not(.kid) .pu-abierto label { color: inherit; }
-  body:not(.kid) .pu-abierto .pu-falta { color: var(--fk-ini-falta-tinta); }
   /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
@@ -915,6 +910,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
   /* Sombra detrás del nombre: el blanco se lee también sobre los rojos y el verde. */
   body:not(.kid) .pu-lugar > .bank-avatar::after { background: linear-gradient(transparent 38%, rgb(0 0 0 / 0.12) 74%); }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon { flex: none; width: var(--logo); height: 178%; max-height: var(--logo); }
@@ -930,13 +926,10 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     a.deu-siTeDeben { padding-top: 6px; }
   }
   body:not(.kid) .pu-listo { box-shadow: var(--fk-pz-sombra); }
-  body:not(.kid) .pu-abierto { padding: 10px 14px 18px 16px; background: linear-gradient(170deg, var(--portada-1), var(--portada-2)); }
-  body:not(.kid) .pu-monto:has(:focus-visible) { outline: none; border-bottom-width: 5px; }
   /* Al abrirla desde Inicio no sube como una hoja: el campo se busca apenas se pinta, y con la
      ventana en camino quedaba por fuera, con el teclado abierto (ADR 359). */
   body:not(.kid) .primer-uso > .modal--onboarding { animation: none; transition: none; }
   body:not(.kid) .pu-monto input { scroll-margin-top: 2.6rem; }
-  body:not(.kid) .pu-campo__texto { border-bottom: 3px solid var(--fk-pz-girasol); }
   body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
   body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
@@ -960,8 +953,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) #sec-mas > .section__header,
   body:not(.kid) .hero-tesoreria,
   body:not(.kid) .cal-banda,
-  body:not(.kid) .perfil-inicio__saludo,
-  body:not(.kid) .pu__volver { background-image: linear-gradient(transparent, transparent); }
+  body:not(.kid) .perfil-inicio__saludo { background-image: linear-gradient(transparent, transparent); }
 
   /* ── 12. MOVIMIENTO ───────────────────────────────────────── */
   @media (prefers-reduced-motion: no-preference) {

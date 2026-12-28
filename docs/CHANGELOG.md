@@ -14,11 +14,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(consejos): CON.3, "Por qué te lo decimos" con su línea · 2026-12-27
 
-SW v1152. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
+SW v1153. [ADR 362](DECISIONS/362-por-que-te-lo-decimos-con-su-linea.md), ficha [consejos](contexto/consejos.md).
 
 - El redondeo de "Guarda para una emergencia" lo absorbe lo que gastaría, para que la resta cuadre.
 - En un servicio de video que no se cobra cada mes, el renglón dice lo que pesa al mes.
 - Lo que ajusta la cabeza y el pie en pantallas bajas está en `botones-y-ventanas.css`: su capa le gana a `consejos.css`.
+
+### feat(primer-uso): TIN.19, un lugar a la vez · 2026-12-27
+
+SW v1152. [ADR 363](DECISIONS/363-un-lugar-a-la-vez.md).
+
+- Con un lugar abierto, `htmlPasoLugares()` pinta solo ese, en piezas; `lugar-agregar` lo cierra y vuelve a mostrar los demás.
+- "¿Dónde más tienes?" ya no lleva "Lo hago después": lo escrito se conserva al salir con la flecha.
+- `.pu__volver` va en plata, con relieve (`botones-y-ventanas.css`).
+- Se puede escribir más de un "Otro": el segundo abría el primero.
+- `ACERO` sale de `infra/cuadros.js`.
 
 ### style(inicio): ASP.21, la parte de arriba en una sola figura · 2026-12-27
 
