@@ -31,8 +31,8 @@ El lienzo es uno solo, ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJm
 
 ## 2. Para quién
 
-- Para cualquier edad, sobre todo quien no sabe de finanzas o entra poco.
-- **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más información. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
+- Para cualquier edad, sobre todo quien no sabe de finanzas o entra poco
+- **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
 - **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
 - **Nada abruma**: a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera. Sin presionar.
 
