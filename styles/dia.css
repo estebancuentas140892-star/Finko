@@ -32,7 +32,6 @@
   .dia-titulo > b { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; }
   .dia-enlace { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: none; cursor: pointer; }
   .dia-enlace .icon { --fk-icon-size: 18px; }
-  .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; }
 
   .gru-para.dia-para { margin: 9px 10px 0; }
   .sr-only + .dia-piezas { margin-top: 12px; }

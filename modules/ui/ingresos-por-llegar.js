@@ -50,7 +50,7 @@ export function ingresosPorConfirmar(state, hoyISO) {
     if (!fecha) return [];
     const que = i.descripcion || 'Tu ingreso';
     return [{
-      clave: `llega:${i.id}:${fecha}`, tono: '', parte: 'tesoreria', que,
+      clave: `llega:${i.id}:${fecha}`, tono: '', deHoy: true, parte: 'tesoreria', que,
       pasa: `${fecha === hoyISO ? 'llega hoy' : `llegaba el ${fechaLarga(fecha, hoyISO)}`}. ¿Ya te llegó?`,
       sub: 'Todavía no suma a tu dinero', monto: Number(i.monto) || 0,
       botones: [

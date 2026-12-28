@@ -1621,7 +1621,8 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     // MCD.1a: en la fila, la línea corta; la larga sigue en la hoja.
     await expect(page.locator('#lista-ingresos .list-item__subtitle')).toHaveText(/Llega el 1$/);
     await expect(page.locator('#ingresos-nudge-proximo')).toBeHidden();
-    await expect(page.locator('#ingresos-altas button:visible')).toHaveText(['Ingreso fijo']);
+    // ADR 376: un ingreso nuevo se anota desde el +.
+    await expect(page.locator('#ingresos-altas')).toBeHidden();
 
     // MCD.1a: "Reparte" se compacta en una fila; los grupos, en escritorio.
     const reparte = page.locator('.distribuir-card');

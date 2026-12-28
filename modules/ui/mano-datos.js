@@ -342,7 +342,7 @@ export function detalle(m, s, d) {
     }
     case 'ingreso': {
       const llega = m.porLlegar ? cuandoLlega(m, d.hoyISO) : null;
-      if (m.porLlegar) return llega ? `${m.frecuencia ? 'El próximo es' : 'Lo esperas'} el ${_b(fechaLarga(llega, d.hoyISO))}. Ese día Finko te pregunta en Inicio si llegó.` : '';
+      if (m.porLlegar) return llega ? `${m.frecuencia ? `El próximo es el ${_b(fechaLarga(llega, d.hoyISO))}. ` : ''}Ese día, Inicio te pregunta si llegó.` : '';
       const { antes, despues } = dinero(1, { monto: m.monto, fecha: m.fecha, ingresoId: m.frecuencia ? m.fijoId : null });
       if (!despues?.conPagos || antes.minimo >= 0) return '';
       return despues.minimo < 0 ? `Va para tus pagos. Todavía te faltarían ${_b(d.plata(-despues.minimo))}.` : `Cubres los ${_b(d.plata(-antes.minimo))} que te faltaban para tus pagos.`;

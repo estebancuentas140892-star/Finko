@@ -47,9 +47,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Lo que falta en el + (cuenta de Astrid)
-- **Rama:** `claude/project-thread-74y8vb`, ADR 376. MANO.2. 2026-12-28, 2:45 p. m.
-- **Qué es:** el cupo de una tarjeta, los datos para pagar una deuda, el ingreso que no ha llegado y los meses del fondo.
-- **Ya funciona:** programado todo, con sus pruebas rápidas. **Siguiente paso:** `pnpm run test:e2e` y mirarlo en los tres niveles.
+- **En pausa,** 2026-12-28, 2:35 p. m.: el usuario quiere una sección a la vez, y va primero Primera impresión. Se sigue cuando lo pida.
+- **Rama:** `claude/project-thread-74y8vb`, PR 243 en borrador, ADR 376. MANO.2.
+- **Ya funciona:** todo, con las 9.267 pruebas rápidas en verde. Mirado en 320, 360, 393 y 430 px, en claro, y en oscuro solo en 393.
+- **Siguiente paso:** en el teléfono "Empezar mi fondo" abre el +: cambiar ese toque por `hacer(page, 'ahorro-activar-fondo')` en `ahorro-fondo-activar` (l. 35), `ahorro-tarjeta-viva` (l. 203 y 442) y revisar `ahorro-inversion`, y la l. 155 de `deudas-telefono`, que espera el formulario viejo. Después, traer `main`, `pnpm run test:e2e` completo y cerrar (faltan fichas, CHANGELOG y tablero).
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

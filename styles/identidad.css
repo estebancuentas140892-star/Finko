@@ -102,16 +102,6 @@
   box-shadow: var(--fk-shadow-hundida);
 }
 
-/* Crear una regla pesa menos que mover dinero (ADR 106 D4, R38): tonal,
-   sin cuerpo ni sombra. */
-@media (max-width: 1023px) {
-  .ingresos-altas__fuente {
-    border: 1px solid var(--fk-accent-border);
-    box-shadow: none;
-  }
-  .ingresos-altas__fuente:hover { box-shadow: none; border-color: var(--fk-accent-border); }
-}
-
 .btn-secondary {
   background: var(--fk-bg-elevated);
   border-color: var(--fk-border-subtle);
