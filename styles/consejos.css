@@ -55,7 +55,26 @@
     .cons-linea { height: 15px; padding: min(2px, var(--cons-orilla)); }
   }
 
+  /* ── GUARDA PARA UNA EMERGENCIA (ADR 374) ─────────────────────
+     El valor es lo más grande y se toca para cambiarlo. Las cuentas son las
+     teclas de plata del tema: la escogida, apretada y con luz dorada. */
+  .cons-monto { display: flex; align-items: center; min-height: 52px; font-size: min(3.25rem, 12.6vw, calc(118vw / var(--n, 8))); line-height: 1.14; font-weight: 800; letter-spacing: -0.045em; cursor: text; }
+  .cons-monto__valor { flex: none; background: var(--fk-luz) !important; background-clip: text !important; -webkit-background-clip: text !important; color: transparent; }
+  .cons-monto > input { box-sizing: content-box; field-sizing: content; flex: 0 1 auto; min-width: 1ch; margin: 0; padding: 0 0.1em 0 0; border: 0; outline: none; box-shadow: none; caret-color: var(--fk-luz-tinta); font: inherit; letter-spacing: inherit; }
+  @supports not (field-sizing: content) { .cons-monto > input { flex: 1; width: 0; } }
+  .cons-monto > input::placeholder { color: var(--fk-luz-tinta); opacity: 0.7; }
+  .cons-monto__lapiz { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-left: 8px; border-radius: 14px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); cursor: pointer; }
+  .cons-monto__lapiz > .icon { --fk-icon-size: 22px; stroke-width: 2.3; }
+  /* Mientras se escribe, el lápiz queda apretado y con luz: ese es el foco, sin contorno sobre el valor. */
+  .con-mini .cons-monto > input:focus-visible { outline: none; }
+  .cons-monto:has(input:focus-visible) > .cons-monto__lapiz { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-barra-aqui-letra); }
+  .cons-de { margin: 0; padding: 0 8px 1px; color: var(--fk-text-primary); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
+  #consejo-resultado:empty { display: none; }
+  #consejo-resultado > .cons-renglon { margin: 0; border-radius: var(--fk-aviso-punta); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  #consejo-resultado > .cons-renglon--texto { flex-direction: row; align-items: center; gap: 12px; }
+  .cons-renglon--texto > span { flex: 1; min-width: 0; }
+  .cons-renglon--texto > .icon { --fk-icon-size: 22px; flex: none; }
+
   .cons-suma { color: inherit; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: var(--fk-font-bold); }
   .cons-queda:empty { display: none; }
-  #consejo-resultado .deu-aviso { margin: 0; font-size: 1rem; line-height: 1.45; }
 }

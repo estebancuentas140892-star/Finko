@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-27. Última tarea cerrada: la app responde al toque. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-27. Última tarea cerrada: "Guarda para una emergencia". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9250/9250 (2026-12-27, SW v1163) |
+| Tests unitarios + integración | 9251/9251 (2026-12-27, SW v1164) |
 | Tests E2E | 1.438/1.438 y tres que dependen del día (SW v1160). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Guarda para una emergencia" - 2026-12-27**
+El valor en grande y la línea de lo que queda ([ADR 374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)). SW v1164.
 
 **La app responde al toque - 2026-12-27**
 Al publicar se reparten las reglas que se probaban a todo ([ADR 373](DECISIONS/373-la-app-responde-al-toque.md)). SW v1163.
@@ -40,9 +43,6 @@ El color dice qué queda del fondo y qué se usa ([ADR 371](DECISIONS/371-la-lin
 
 **La meta de un viaje, con un avión que avanza - 2026-12-27**
 Empieza en 0 y se mueve con cada aporte ([ADR 369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). SW v1160.
-
-**Ver pasar el dinero al transferir y retirar - 2026-12-27**
-Los billetes cruzan de un banco a otro o salen del cajero ([ADR 368](DECISIONS/368-ver-pasar-el-dinero.md)). SW v1159.
 
 ---
 

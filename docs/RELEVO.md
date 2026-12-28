@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: "Por qué te lo decimos" (ADR 362) y la línea de "Te faltan" (371). **Siguiente paso:** muestra de "Para una emergencia".
+- En la app: las siete (la última, ADR 374). **Siguiente paso:** muestra de lo que obliga a deslizar, una pantalla a la vez.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.

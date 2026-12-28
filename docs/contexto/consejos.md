@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: CON.3 (2026-12-27, SW v1156).
+- **Verificado contra**: CON.5 (2026-12-27, SW v1163).
 
 **Dónde vive**
 
@@ -38,6 +38,7 @@
 
 **Cambios realizados**
 
+- 2026-12-27 CON.5 ([ADR 374](../DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)): guardar lleva el valor en grande, las cuentas como teclas y la línea del fondo.
 - 2026-12-27 CON.3 (ADR 362): "Por qué te lo decimos" es una cuenta en renglones con su línea.
 - 2026-12-27 CON.2 ([ADR 358](../DECISIONS/358-guardar-muestra-lo-que-te-queda.md)): guardar para una emergencia lleva el valor grande, una barra (`porcion`) y lo que queda.
 - 2026-12-26: "Al descontar tus pagos hasta el 31" y "En Finko cuentan como tu fondo".

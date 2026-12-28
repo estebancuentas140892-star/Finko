@@ -111,6 +111,19 @@
   .tema-tecla > .icon { --fk-icon-size: 24px; stroke-width: 2.3; }
   .tema-tecla:first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
   .tema-tecla:last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+  /* Las cuentas de donde sale lo que se guarda: de a dos si caben (ADR 374). */
+  .cons-cuentas { container-type: inline-size; }
+  .cons-cuentas > div { display: grid; gap: 5px; }
+  .cons-cuentas .tema-tecla { flex-direction: row; gap: 8px; min-height: 60px; padding: 8px; border-radius: var(--fk-aviso-punta); font-size: 1rem; }
+  .cons-cuentas .tema-tecla > span { min-width: 0; overflow-wrap: anywhere; }
+  .cons-cuentas .bank-avatar { flex: none; width: 28px; height: 28px; }
+  .cons-cuentas .tema-tecla:first-child { border-top-left-radius: var(--fk-aviso-curva); border-top-right-radius: var(--fk-aviso-curva); }
+  @container (min-width: 19.2rem) {
+    .cons-cuentas > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cons-cuentas .tema-tecla:first-child:not(:only-child) { border-top-right-radius: var(--fk-aviso-punta); }
+    .cons-cuentas .tema-tecla:nth-child(2) { border-top-right-radius: var(--fk-aviso-curva); }
+    .cons-cuentas .tema-tecla:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   .tema-tecla:active { box-shadow: var(--fk-metal-hundido); filter: brightness(0.9); }
   .tema-tecla[aria-pressed="true"] { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-portada-tinta); }
   .tema-tecla[aria-pressed="true"] > .icon { color: var(--fk-barra-aqui-letra); }
@@ -153,12 +166,14 @@
   /* "Por qué te lo decimos" en un celular bajo o angosto: más junto, para no deslizar (ADR 362). */
   @media (max-width: 359.98px), (max-height: 700px) {
     .cons-cabeza { padding-top: 18px; padding-bottom: 8px; }
+    .cons-cabeza > .ini-hoja__titulo { line-height: 1.3; }
+    .cons-cuentas .tema-tecla { min-height: 48px; padding: 4px 8px; }
     .cons-cuenta + .ini-hoja__candado { padding: 2px 10px 10px; font-size: 0.875rem; }
   }
 
   /* Lo que queda del fondo y lo que se usa: cada valor con el color de su
      pedazo, y la misma línea de "Por qué te lo decimos" (ADR 371). */
-  .fondo-barra { display: flex; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 9px 14px; box-sizing: border-box; min-width: 0; }
+  .fondo-barra { --sale: var(--cons-gasta); display: flex; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 9px 14px; box-sizing: border-box; min-width: 0; }
   .fondo-barra__parte { position: relative; min-width: 0; padding-left: 26px; font-size: 1rem; line-height: 1.25; white-space: nowrap; }
   .fondo-barra__parte::before { position: absolute; top: calc(50% - 9px); left: 0; width: 18px; height: 18px; border-radius: 6px; content: ''; }
   .cifra-pieza .fondo-barra__parte > *, .fondo-barra__parte > * { display: block; color: inherit; font-size: inherit; line-height: inherit; }
@@ -168,7 +183,8 @@
   .fondo-barra__parte--usa:first-child ~ .fondo-barra__linea::before { display: none; }
   .fondo-barra__linea::after { flex: 1 0 12px; border-radius: 3px 7px 7px 3px; content: ''; }
   .fondo-barra__parte--queda::before, .fondo-barra__linea::before { background: var(--cons-queda); box-shadow: var(--cons-relieve); }
-  .fondo-barra__parte--usa::before, .fondo-barra__linea::after { background: var(--cons-gasta); box-shadow: var(--cons-relieve); }
+  .fondo-barra--guarda { --sale: var(--cons-guarda); }
+  .fondo-barra__parte--usa::before, .fondo-barra__linea::after { background: var(--sale); box-shadow: var(--cons-relieve); }
   .fijo-antes { margin: 0; padding: 0 6px 2px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.35; }
 
   /* ── AL CERRAR EL TECLADO ─────────────────────────────────────
