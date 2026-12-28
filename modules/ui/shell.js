@@ -196,10 +196,9 @@ export function conFundido(swap) {
  * color del tema se quedan. Corre después de arrancar.
  */
 export function apartarDegradados() {
-  const bloque = [...document.querySelectorAll('body > svg')].find((s) => s.querySelector(':scope > defs'));
-  const fijos = [...(bloque?.children ?? [])].filter((d) => d.localName === 'defs' && !d.innerHTML.includes('var('));
+  const fijos = [...document.querySelectorAll('body > svg > defs')].filter((d) => !d.innerHTML.includes('var('));
   if (!fijos.length) return;
-  const aparte = bloque.cloneNode(false);
+  const aparte = fijos[0].parentElement.cloneNode(false);
   aparte.append(...fijos);
   document.documentElement.append(aparte);
 }

@@ -557,3 +557,16 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 | tab Inicio (otra) | 180 | 172 |
 
 **Lo que no mejoró:** la mayoría de los toques queda dentro del ruido (cerca de 5 %). Lo que se lleva ese tiempo es pintar la sección completa.
+
+## PERF.23 (2026-12-28): cambiar de claro a oscuro
+
+CPU 6x, 600 gastos, mediana de 3, sobre lo publicado. El cuadro más largo es lo que la persona espera.
+
+| ms | v1170 | v1171 |
+|---|---|---|
+| Inicio, a claro | 367 | 183 |
+| Inicio, a oscuro | 217 | 133 |
+| Ajustes, a claro | 350 | 183 |
+| Ajustes, a oscuro | 250 | 133 |
+
+**Pasar entre secciones,** revisado de nuevo: el tiempo se va en pintar la sección que se abre. No quedó un arreglo que no quite algo de la pantalla.
