@@ -84,7 +84,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Pocas cajas,** separadas por color. La cifra manda.
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel es solo de la factura.
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
-- **Receta de un ícono** (Carlos Mario, 2026-12-29), como la billetera, las dos tarjetas, el tinto con reloj y Hoy y Ayer: **una sola figura, llena; uno o dos tonos con brillo de metal; los detalles, recortados; sin contorno ni pegatina de colores.** En un botón de color, todo en un solo dorado. Antes de mostrarlo se pone al lado de esos: si no parece hermano, no va.
+- **Receta de un ícono** (Carlos Mario, 2026-12-29), como la billetera, las dos tarjetas, el tinto con reloj y Hoy y Ayer: **una sola figura, llena; uno o dos tonos con brillo de metal; los detalles, recortados; sin contorno ni pegatina de colores.** En un botón de color, todo en un solo dorado y a 40 px, como el tinto. Antes de mostrarlo se pone al lado de esos: si no parece hermano, no va.
 - **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** uno por pantalla, según ella. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md) o a ras del borde, sin luz encima. **[Lo dibuja el usuario](relevo/dibujos-de-tino.md), no Claude.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
