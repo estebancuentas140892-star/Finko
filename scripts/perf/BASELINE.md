@@ -243,7 +243,7 @@ Verificado: `pnpm perf` sin regresión en las demás columnas (Inicio/Análisis/
 | Registrar → form Gasto | 376 | 208 | 326 | 194 | 300 | 167 |
 | cerrar form | 240 | 160 | 194 | 145 | 167 | 117 |
 | abrir Más | 224 | 88 | 176 | 78 | 150 | 100 |
-| Más → Análisis | 216 | 144 | 428 | 295 | 217 | 133 |
+| Más → Análisis | 216 | 144 | 428 | 295 | 250 | 133 |
 | tab Inicio (otra vez) | 72 | 32 | 160 | 95 | 100 | 50 |
 
 **Scroll** (2.400 px ida y vuelta, primera ronda):
@@ -557,3 +557,16 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 | tab Inicio (otra) | 180 | 172 |
 
 **Lo que no mejoró:** la mayoría de los toques queda dentro del ruido (cerca de 5 %). Lo que se lleva ese tiempo es pintar la sección completa.
+
+## PERF.23 (2026-12-28): cambiar de claro a oscuro
+
+CPU 6x, 600 gastos, mediana de 3, sobre lo publicado. El cuadro más largo es lo que la persona espera.
+
+| ms | v1170 | v1171 |
+|---|---|---|
+| Inicio, a claro | 383 | 167 |
+| Inicio, a oscuro | 250 | 133 |
+| Ajustes, a claro | 383 | 183 |
+| Ajustes, a oscuro | 267 | 117 |
+
+**Pasar entre secciones,** revisado de nuevo: el tiempo se va en pintar la sección que se abre. No quedó un arreglo que no quite algo de la pantalla.

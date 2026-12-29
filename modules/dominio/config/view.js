@@ -104,8 +104,8 @@ export function renderPanelConfig() {
 /**
  * Ajustes en el teléfono (ADR 267, el diseño de "Ajustes de Finko"): cuatro
  * grupos (Tú, Valores al día, Tu información y Finko) y "Borrar todo" aparte,
- * al final y en rojo. Arriba, la tarjeta con tu nombre y tu nivel, que se
- * cambia con un toque. Lo que se hace de una vez (guardar o recuperar una
+ * al final y en rojo. Arriba, la tarjeta con tu nombre, que se cambia con el
+ * lápiz. Lo que se hace de una vez (guardar o recuperar una
  * copia, compartir, buscar actualización) es una fila que lo hace; lo que
  * tiene más adentro se despliega en su sitio, como antes (ADR 112).
  *
@@ -230,13 +230,11 @@ function _filaActualizar() {
 
 /**
  * La tarjeta de arriba (ADR 267): tu inicial, tu nombre con el lápiz que
- * abre la mini-hoja para cambiarlo, y los tres niveles en un toque.
+ * abre la mini-hoja para cambiarlo. El nivel se escoge en "Tu perfil", al
+ * tocar la inicial de Inicio (ADR 384).
  */
 function _htmlYo() {
   const nombre = (S.perfil.nombre || '').trim();
-  const actual = nivelActual();
-  const barras = (n) => `<svg class="config-yo__barras" viewBox="0 0 24 24" aria-hidden="true">${[[3, 14, 6], [9.5, 9, 11], [16, 4, 16]]
-    .map(([x, y, h], i) => `<rect x="${x}" y="${y}" width="4.5" height="${h}" rx="1.5"${i < n ? '' : ' class="config-yo__barra-off"'}/>`).join('')}</svg>`;
   return `
       <div class="config-yo">
         <div class="config-yo__cabeza">
@@ -256,14 +254,6 @@ function _htmlYo() {
           ${_botonGuardar('config-perfil-ok', 'Guardar')}
         </form>
         </div>
-        <p class="config-yo__rotulo" id="config-nivel-title">Tu nivel: toca para cambiarlo</p>
-        <div class="config-yo__niveles" role="group" aria-labelledby="config-nivel-title">
-          ${NIVELES.map((n, i) => `
-          <button type="button" class="config-yo__nivel" data-action="config-nivel" value="${n.id}" aria-pressed="${n.id === actual}">
-            ${barras(i + 1)}<span>${_esc(n.nombre)}</span>
-          </button>`).join('')}
-        </div>
-        <p class="config-yo__frase">${_esc(datosNivel().corta)}</p>
       </div>`;
 }
 

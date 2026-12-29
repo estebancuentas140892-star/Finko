@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sinArchivar } from '../../scripts/repartir-selectores.js';
 import { apartarDibujos, sinRelleno } from '../../scripts/html-ligero.js';
+import { apartarDegradados } from '../../modules/ui/shell.js';
 
 /** En paréntesis, lo que pesaba el 2026-12-28. */
 const TOPES = {
@@ -74,6 +75,30 @@ describe('lo que ya se arregló no se devuelve', () => {
     const fuente = readFileSync('styles/aspecto.css', 'utf-8');
     const regla = /body:not\(\.kid\) \.sidebar \.nav-item \{[^}]*\}/.exec(fuente)[0];
     expect(/transition:([^;]+);/.exec(regla)[1].trim()).toBe('transform var(--fk-transition-fast)');
+  });
+});
+
+describe('cambiar de claro a oscuro calcula la página una sola vez (PERF.23)', () => {
+  it('ningún ::selection alcanza a <html>, salvo donde no se hereda', () => {
+    const sinSafari = css.replace(/@supports \(font: ?-apple-system-body\)[^{]*\{::selection\{[^}]*\}\}/, '');
+    expect(sinSafari).not.toBe(css);
+    expect(sinSafari.match(/[^{}]*::selection[^{}]*(?=\{)/g)).toEqual(['body::selection']);
+  });
+
+  it('los degradados que no dependen del tema salen del body, y los demás se quedan', () => {
+    const antes = readFileSync('index.html', 'utf-8');
+    document.body.innerHTML = /<svg width="0" height="0"[^>]*>[\s\S]*?<\/svg>/.exec(antes)[0];
+    const ids = () => [...document.querySelectorAll('[id]')].map((e) => e.id).sort();
+    const todos = ids();
+    apartarDegradados();
+    const aparte = document.querySelector('html > svg');
+    expect(aparte.querySelectorAll('stop').length).toBeGreaterThan(500);
+    expect(aparte.innerHTML).not.toContain('var(');
+    expect(document.querySelector('body > svg > #barra-oro')).not.toBeNull();
+    expect(ids()).toEqual(todos);
+    apartarDegradados();
+    expect(document.querySelectorAll('html > svg').length).toBe(1);
+    aparte.remove();
   });
 });
 

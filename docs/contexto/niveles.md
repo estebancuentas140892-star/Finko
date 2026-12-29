@@ -1,6 +1,6 @@
 # Ficha de contexto: Niveles de experiencia
 
-> Revisado: 2026-12-24 (NIV.3a: el total de cada fin de mes).
+> Revisado: 2026-12-28 (ADR 384: el nivel en Tu perfil).
 
 > Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -11,6 +11,8 @@
 ## Cómo se prueba un cambio en los tres niveles
 
 Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplica a todo cambio que se vea en la app o que mueva una cifra. Uno de solo documentación no la necesita.
+
+**Cuándo:** después de que el usuario aprueba cómo se ve, no antes ([`METODO`](../METODO.md), sección 3). Mientras lo corrige, solo las pruebas rápidas de lo que se tocó.
 
 **Más nivel no es más información** (regla del usuario, 2026-12-27): es información que ayuda a decidir algo más avanzado. En los tres, lo que no lleva a una decisión no se muestra.
 
@@ -34,7 +36,7 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 
 - **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
 - **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"; desde el ADR 266, "Así va tu mes": te entró, salió, te queda y "Fíjate en esto" con `consejosDelMes()`). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14). **NIV.2c (2026-12-21)**: Principiante con "puedes gastar" en Inicio y qué deuda atender primero (D15); Avanzado sin Gastos fantasma, sin "Finko revisó tus deudas" y sin el aviso de suscripciones (D16). **NIV.2e (2026-12-23)**: pagar en otra moneda se ofrece desde Intermedio; en Principiante, solo a quien ya la usa (D17).
-- **Verificado contra** : NIV.3a (2026-12-24, `analisis/cierre-mes.js`) y NIV.2e (2026-12-23, SW v1072, `infra/nivel.js` y lo de otra moneda). Antes: ADR 266 (2026-12-21, SW v1032).
+- **Verificado contra** : ADR 384 (2026-12-28, `ui/hoja-perfil.js`). Antes: NIV.3a (2026-12-24, `analisis/cierre-mes.js`) y NIV.2e (2026-12-23, SW v1072, `infra/nivel.js` y lo de otra moneda). Antes: ADR 266 (2026-12-21, SW v1032).
 
 **Dónde vive**
 
@@ -43,7 +45,8 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 | Los tres niveles, la tabla y el evento (D1, D3, D6) | `modules/infra/nivel.js` | `NIVELES`, `NIVEL_POR_DEFECTO`, `NIVEL_AL_EMPEZAR`, `_PIEZAS`, `ve()`, `nivelActual()`, `datosNivel()`, `elegirNivel()` | única fuente: una sección pregunta con `ve(pieza)` y no lee `S.config.nivel` directo |
 | El dato | `modules/core/state.js` | `config.nivel` en `createInitialState()` | `'intermedio'`; ausente o raro se lee igual (D5). Sin bump de schema |
 | Al empezar no se pregunta: Principiante (ADR 271 D1) | `modules/ui/onboarding.js` | `_enviarNombre()` guarda `NIVEL_AL_EMPEZAR` | la propuesta de ver más detalle es `tocaMasDetalle()` en `ui/primeros-pasos.js`, una vez (`config.masDetalleVisto`) |
-| "Cómo ves Finko" en Ajustes (D4) | `modules/dominio/config/view.js` / `index.js` | `_renderNivel()`, fila `nivel` en "Tú y tu familia" (teléfono), bloque en "Tu cuenta" (escritorio); acción `config-nivel` → `_elegirNivel()` | CSS `.config-nivel*` en `styles/components/config.css` |
+| "Tu nivel" en "Tu perfil", el teléfono ([ADR 384](../DECISIONS/384-el-nivel-en-tu-perfil.md)) | `modules/ui/hoja-perfil.js` | `_htmlNivel()`, `_elegirNivel()`, acción `nivel-elegir` | CSS `.hoja-perfil__nivel` y `.nivel-barras` en `styles/botones-y-ventanas.css`; Buscar lo encuentra con `SOLO_AL_BUSCAR` (`infra/partes.js`) |
+| "Cómo ves Finko" en Ajustes, el computador (D4) | `modules/dominio/config/view.js` / `index.js` | `_renderNivel()`, bloque en "Tu cuenta"; acción `config-nivel` → `_elegirNivel()` | CSS `.config-nivel*` en `styles/components/config.css` |
 | Novedades para quien actualiza (D5) | `modules/core/constants.js` | `NOVEDADES_POR_VERSION[953]` "Finko a tu medida" | quien llega nuevo arranca al día y no la ve |
 | Análisis en Principiante (D7) | `modules/dominio/analisis/logic.js` / `esencial.js` / `view.js` / `index.js` | `tuMesEnTresRespuestas()`; `htmlTuMesEsencial()`, `fraseBalanceEsencial()`, `htmlVolverAEsencial()`, `verAnalisisCompleto()`; rama al inicio de `renderAnalisis()`; acciones `analisis-ver-completo` y `analisis-ver-esencial`, escucha `nivel:cambio` | CSS `.ana-esencial*` al final de `styles/components/analysis.css`, el mismo en teléfono y escritorio |
 | Lo que la navegación ofrece según el nivel (D12) | `modules/infra/nivel.js` / `modules/ui/piezas.js` | `seMuestra()`, `seOfreceLugar()`, `_CON_DATOS`, `_PIEZA_DE_LUGAR`; `sincronizarPiezas()` pone `hidden` en cada `[data-pieza]` | marcados: el enlace del sidebar (`index.html`) y la pestaña de Ahorro (`bloque-ahorro.js`); además filtran la hoja de ayuda de Ahorro (`orientacion.js`) y los accesos del asistente de distribución |
@@ -75,5 +78,6 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 2026-12-21 NIV.2c: Principiante con "puedes gastar" y qué deuda primero; Avanzado con menos avisos.
 2026-12-23 NIV.2e: pagar en otra moneda, desde Intermedio.
 2026-12-24 NIV.3a: Finko guarda el total de cada fin de mes en los tres niveles, sin mostrarlo.
+2026-12-28 ADR 384: el nivel se escoge en "Tu perfil" en el teléfono; solo Avanzado dice que lo trae todo.
 
 **Observaciones**: el ADR 230 acota el ADR 003 en Avanzado (desde NIV.3) y reabre la nota 1 del D3 del ADR 024 (el ingreso como flujo en Análisis; en NIV.1, solo en Principiante). Respeta el ADR 087: el panel de Avanzado irá en Análisis con un enlace desde Inicio.

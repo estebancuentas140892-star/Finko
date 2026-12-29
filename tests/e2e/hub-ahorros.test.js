@@ -246,7 +246,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/#mas');
     await expect(page.locator('#sec-mas.active .mas-renglon[href="#config"] .mas-parte__linea'))
-      .toHaveText(/^Nivel .+, avisos, familia y datos$/, { timeout: 10_000 });
+      .toHaveText('Avisos, familia y datos', { timeout: 10_000 });
 
     const medida = await page.evaluate(() => ({
       cortadas: [...document.querySelectorAll('#sec-mas .mas-parte__linea')].filter(l => l.scrollWidth > l.clientWidth + 1).length,

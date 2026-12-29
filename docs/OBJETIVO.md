@@ -61,7 +61,7 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Análisis** | *¿En qué se va mi dinero y cómo voy?* | Comparaciones, consejos y, en Avanzado, estadísticas | *Lo urgente: va en Inicio* |
 | **Mis cuentas** | *¿Cuánto tengo y dónde está?* | Bancos, billeteras, efectivo, tarjetas e ingresos; transferir y retirar | *Sumar lo propio con lo prestado* |
 | **Me deben** | ¿Quién me debe, cuánto y desde cuándo? | Lo que prestó, y marcar lo que le pagan | Lo que él debe: va en Deudas |
-| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, nivel, valores al día, su información y la app | *Nada del día a día* |
+| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, valores al día, su información y la app | *Nada del día a día* |
 
 - **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
 - En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.
@@ -97,12 +97,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Un solo estilo para todo Finko,** aprobado el 2026-12-24 y en el teléfono ([ADR 301](DECISIONS/301-el-estilo-nuevo.md)). Todo lo usa. Se ve en [`capturas/`](capturas/README.md) y [`estilo/`](relevo/estilo/README.md).
-- **Completos en la app:** Inicio, Primera impresión, Registrar y Día a día ([ADR 324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Aprobado, falta en la app:** Fijos, en espera del visto a los cuatro de arriba, y la factura al final.
-- **Con el estilo nuevo y el orden de antes, esperan su dibujo:** Deudas, Límites, Más y Buscar.
-- **Sin diseño propio:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Lo nuevo va sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
-- **Qué sigue:** [RELEVO](RELEVO.md), sección 3. Rige lo que el usuario aprueba.
+Ventana por ventana, con su imagen, en qué va y qué sigue: [**APROBADO**](APROBADO.md). Una con `sin dibujo` funciona sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
 
 ---
 

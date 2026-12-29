@@ -22,9 +22,8 @@ import { MONEDA_BASE } from './monedas.js';
 /**
  * Los tres niveles, de menos a más. `frase` es la de la pantalla de elegir
  * (las palabras de Esteban en su pedido); `queCambia`, la línea de Ajustes en el computador; `corta`, la de la
- * tarjeta de Ajustes en el teléfono (ADR 267).
- * Avanzado ve por ahora lo mismo que Intermedio: sus análisis llegan con NIV.3
- * y NIV.4, y la línea lo dice en vez de prometer lo que no hay.
+ * ventana del perfil en el teléfono (ADR 384). Los análisis detallados de
+ * Avanzado llegan con NIV.3 y NIV.4: `queCambia` lo dice en vez de prometerlos.
  */
 export const NIVELES = Object.freeze([
   Object.freeze({
@@ -39,16 +38,16 @@ export const NIVELES = Object.freeze([
     id: 'intermedio',
     nombre: 'Intermedio',
     frase: 'Ya organizo mi dinero y quiero mejorar mi control.',
-    queCambia: 'Finko completo: límites, metas, pagos en otra moneda, comparaciones y la salud de tu dinero.',
-    corta: 'Finko completo: límites, comparaciones y pagos en otra moneda.',
+    queCambia: 'Más control: comparaciones, inversión, pagos en otra moneda y la salud de tu dinero.',
+    corta: 'Más control: comparaciones, inversión y pagos en otra moneda.',
     icono: 'i-presupuesto',
   }),
   Object.freeze({
     id: 'avanzado',
     nombre: 'Avanzado',
     frase: 'Quiero herramientas detalladas para analizar mis finanzas.',
-    queCambia: 'Finko completo y con menos avisos: sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
-    corta: 'Finko completo, con menos avisos.',
+    queCambia: 'Todo lo de Intermedio, con más cifras y sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
+    corta: 'Todo lo de Intermedio, con más cifras y menos consejos.',
     icono: 'i-bar-chart',
   }),
 ]);

@@ -50,12 +50,14 @@ export const PARTES = Object.freeze([
     palabras: ['en qué gasto', 'resumen', 'gráfica', 'patrimonio'] },
   { id: 'copia',       nombre: 'Guardar una copia', grupo: 'Más', icono: 'download', para: 'Para no perder lo que has anotado',
     palabras: ['respaldo', 'cambié de celular', 'copia de seguridad', 'exportar', 'nube'] },
-  { id: 'config',      nombre: 'Ajustes',     grupo: 'Más',    icono: 'ajustes',     para: 'Tu nivel, avisos, familia y datos',
-    palabras: ['cambiar mi nivel', 'nivel', 'configuración', 'perfil', 'clave', 'avisos', 'familia', 'mi nombre'] },
+  { id: 'config',      nombre: 'Ajustes',     grupo: 'Más',    icono: 'ajustes',     para: 'Tus avisos, familia y datos',
+    palabras: ['configuración', 'perfil', 'clave', 'avisos', 'familia', 'mi nombre'] },
 ]);
 
 /** Lo que solo sale al buscar: no es una parte, pero se pregunta por ella (ADR 370). */
 export const SOLO_AL_BUSCAR = Object.freeze([
+  { id: 'nivel',       nombre: 'Tu nivel',    grupo: 'Inicio', icono: 'analisis',    para: 'Cuánto te muestra Finko, al tocar tu inicial',
+    palabras: ['nivel', 'cambiar mi nivel', 'cambiar nivel', 'principiante', 'intermedio', 'avanzado', 'ver más detalle'] },
   { id: 'tema',        nombre: 'Tema claro u oscuro', grupo: 'Inicio', icono: 'moon', para: 'Cómo se ve Finko, al tocar tu inicial',
     palabras: ['tema oscuro', 'modo oscuro', 'modo claro', 'fondo negro', 'fondo blanco', 'apariencia', 'colores'] },
 ]);

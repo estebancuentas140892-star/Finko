@@ -239,7 +239,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   });
 
   test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
-    await seedConGastos(page);
+    // El primero, de hoy: así "Ayer" siempre es un cambio, también el día 29.
+    const [primero, ...resto] = gastos();
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: [{ ...primero, fecha: fechaDelMes(31) }, ...resto] }));
     await page.goto('/#gast');
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
@@ -753,7 +755,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
     expect(alto).toBeLessThan(1700);
     // Cada fila que se toca mide al menos 44 px.
-    const bajas = await page.evaluate(() => [...document.querySelectorAll('#sec-config .config-fila__boton, #sec-config .config-yo__nivel, #sec-config .config-yo__editar')]
+    const bajas = await page.evaluate(() => [...document.querySelectorAll('#sec-config .config-fila__boton, #sec-config .config-yo__editar')]
       .filter(el => el.getBoundingClientRect().height < 44).length);
     expect(bajas).toBe(0);
 
@@ -771,7 +773,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#panel-config > .config-peligro:last-child [data-action="resetear-app"]')).toBeVisible();
   });
   for (const ancho of [320, 360, 393]) {
-    test(`Ajustes a ${ancho} px y letra al 130 %: los niveles y los nombres caben enteros (ADR 267)`, async ({ page }) => {
+    test(`Ajustes a ${ancho} px y letra al 130 %: los nombres caben enteros (ADR 267)`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 800 });
       await page.addInitScript(() => {
         document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
@@ -781,16 +783,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       await expect(page.locator('.config-yo')).toBeVisible({ timeout: 10_000 });
       const problemas = await page.evaluate(() => {
         const mal = [];
-        for (const t of document.querySelectorAll('.config-yo__nivel span')) {
-          const a = t.getBoundingClientRect(); const c = t.parentElement.getBoundingClientRect();
-          if (a.left < c.left - 0.5 || a.right > c.right + 0.5) mal.push(`nivel ${t.textContent}`);
-        }
         for (const el of document.querySelectorAll('#panel-config *')) {
           const r = el.getBoundingClientRect();
           if (r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5)) mal.push(`fuera ${el.className}`);
         }
         // Ninguna palabra partida en dos renglones.
-        for (const el of document.querySelectorAll('.config-yo__nombre, .config-fila__nombre, .config-valor__nombre, .config-yo__nivel span')) {
+        for (const el of document.querySelectorAll('.config-yo__nombre, .config-fila__nombre, .config-valor__nombre')) {
           const rango = document.createRange(); rango.selectNodeContents(el);
           const renglones = new Set([...rango.getClientRects()].map(x => Math.round(x.top))).size;
           if (renglones > el.textContent.trim().split(/\s+/).length) mal.push(`partida ${el.textContent.trim()}`);

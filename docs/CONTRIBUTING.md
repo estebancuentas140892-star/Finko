@@ -73,6 +73,7 @@ Son siete compuertas. Aquí está **qué** se exige; el paso a paso está en la 
 | 6 | Probado en los tres niveles (cómo: [`contexto/niveles.md`](contexto/niveles.md)) | igual que la 5 |
 | 7 | Nada suelto: lo que se quitó se fue completo, y el [`MAPA`](MAPA.md) dice lo nuevo. Lo revisa `pnpm test` | se tocó la app |
 
+- Si cambió lo que se ve, la 5 y la 6 van después de que el usuario apruebe el diseño ([`METODO`](METODO.md), sección 3).
 - Ninguna se salta con `--no-verify`.
 - Si una falla, se arregla o se reporta sin commit.
 
