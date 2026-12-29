@@ -915,7 +915,7 @@ DÓNDE TERMINA CADA COSA: el cuerpo termina en un corte recto horizontal, donde 
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: del mismo tamaño y en el mismo lugar del lienzo que el dibujo que te di. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima. Con bigotes y todo, ocupa cerca del 88 % del ancho y va centrado. Tino queda detrás del borde: la línea dorada de abajo de la parte verde pasa por delante de su cuerpo y de la boquilla, completa y del mismo grueso. Solo el carriel pasa por delante de la línea dorada, sin tocar los cuadros azules. No cambies nada de la ventana.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima. Con bigotes y todo, ocupa cerca del 88 % del ancho y va un poco hacia la izquierda, para que la boquilla se apoye toda en la parte recta de la línea dorada y no pise la curva de la esquina derecha. Tino queda detrás del borde: la línea dorada de abajo de la parte verde pasa por delante de su cuerpo y de la boquilla, completa y del mismo grueso. Solo el carriel pasa por delante de la línea dorada, sin tocar los cuadros azules. No cambies nada de la ventana.
 
 ANTES DE ENTREGAR, REVISA:
 1. Si tapas todo menos la cara, ¿se ve haciendo fuerza y da risa? Si parece bravo, sube más la punta de adentro de las cejas.
