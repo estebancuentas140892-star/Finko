@@ -110,7 +110,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   html[data-teclado] body .primer-uso .pu--saludo > .pu-cuadro::before { content: none; }
   html[data-teclado] body .pu--saludo > .pu-cuadro { margin-bottom: 0; padding-top: 0; padding-bottom: 12px; }
   html[data-teclado] .pu--saludo .pu-cuadro > .pu__pie > .pu-boton.pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
-  html[data-teclado] .pu--saludo .pu-nombre:focus-within { box-shadow: var(--fk-metal-plata-borde); }
+  html[data-teclado] .pu--saludo .pu-nombre:focus-within { box-shadow: var(--fk-metal-plata-borde), var(--fk-nombre-halo); }
   html[data-teclado] .pu--saludo .pu-globo.pu-globo > b[data-largo="corto"] { font-size: min(3rem, 12.6vw); line-height: 1.15; }
   html[data-teclado] .pu--saludo .pu-globo.pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: min(1.25rem, 5.2vw); }
   html[data-teclado] .pu--saludo .pu-globo__tino { display: none; }

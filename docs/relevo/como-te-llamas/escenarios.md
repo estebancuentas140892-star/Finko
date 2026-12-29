@@ -16,23 +16,15 @@
 - Una sola letra, o "Laura 300", pasan: Finko no discute un nombre.
 - Cerrar antes de Continuar: empieza de nuevo. Nada se guarda sin aceptar.
 
-## No se entiende
+## Lo que no se entendía, ya corregido (ADR 392 D12)
 
-1. **Escribe el nombre y toca Continuar con el teclado abierto:** el teclado baja y nada dice qué falta. El aviso sale al segundo toque.
-2. **Falta aceptar:** la casilla queda en ámbar, vacía, y el texto casi no cambia ("Acepto" por "Acepta"). No dice que hay que tocarla.
-3. **Volvía, borraba el nombre y tocaba Continuar:** pedía escribirlo con el nombre anterior puesto. Arreglado; prueba en `primer-uso.test.js`.
-4. **Continuar con la tecla del teclado del celular:** sale una línea oscura alrededor del renglón de aceptar. Es la marca de foco. Falta quitarla al tocar y dejarla para quien usa un teclado físico.
+1. Continuar con el teclado abierto: bajaba y nada decía qué faltaba.
+2. La casilla en ámbar, vacía, no decía que había que tocarla.
+3. Al volver y borrar el nombre, el aviso salía con el nombre anterior puesto.
+4. Con la tecla del teclado del celular salía una línea oscura en ese renglón.
 
-## Propuesta para 1 y 2, falta que escoja
+## Falta que escoja
 
-El aviso sale desde el primer toque y dice "Toca aquí para aceptar los términos". A Astrid le gustó una mano dentro de la casilla, pero no plana ([imagen](mano.jpg), [dibujo](mano.mjs.txt), [animación](animacion.mjs.txt)):
+La mano plateada, que ya está puesta, o la de Tino ([imagen](mano.jpg)). La de Tino no hay que dibujarla: es la de `tino-cuenta.svg`, recortada con `viewBox="82.75 73.25 37 35.8"`.
 
-- Opción 1: plateada. Opción 2: dorada.
-- **Opción 3, recomendada:** verde esmeralda, el color de aceptar.
-- Opción 4: la mano de Tino, que dibuja Astrid.
-
-La mano presiona dos veces y se queda quieta; con menos movimiento, no se mueve.
-
-Al marcarla vuelve "Acepto los términos y el tratamiento de mis datos". La de los niños cambia igual.
-
-No se probó en un celular con lector de pantalla: se revisaron los nombres y el orden que recibe.
+Falta oírla en un celular con lector de pantalla.

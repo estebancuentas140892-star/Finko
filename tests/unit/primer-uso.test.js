@@ -47,7 +47,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
   it('dice qué falta, junto a cada campo', () => {
     const d = div(htmlPasoNombre({ falta: ['nombre', 'casilla'] }));
     expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.']);
-    expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Acepta los términos y el tratamiento de tus datos');
+    expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Toca aquí para aceptar los términos');
     expect(d.querySelector('[name="nombre"]').getAttribute('aria-describedby')).toBe('onboarding-falta-nombre');
     expect(d.querySelector('[name="acepto"]').getAttribute('aria-describedby')).toBe('onboarding-falta-casilla');
   });

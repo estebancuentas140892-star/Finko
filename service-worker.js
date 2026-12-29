@@ -492,6 +492,7 @@ const OPTIONAL_ASSETS = [
   // se precachean para que el vacío de una sección se vea sin red.
   './assets/paisaje/dia.webp',
   './assets/paisaje/noche.webp',
+  './assets/svg/mano.svg',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',
   './assets/tino/tino-explica.webp',

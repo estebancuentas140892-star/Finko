@@ -99,6 +99,7 @@ export function initOnboarding() {
   // Se mira antes de que nadie la cierre: un documento legal se cierra solo, sin llevarse la hoja de abajo.
   document.addEventListener('keydown', () => { _arriba = document.querySelector('#modal-legal[data-open]') ?? [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1); }, { capture: true });
   document.addEventListener('keydown', (e) => {
+    document.querySelector('.pu-aceptar[data-con-dedo]')?.removeAttribute('data-con-dedo');
     if (e.key === 'Escape') { _atras(e); return; }
     if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
     e.preventDefault();
@@ -245,10 +246,10 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
   const t = nino
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
-        aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
+        aceptar: 'Toca aquí para decir que lo cuidas y aceptar los términos', datos: 'Sus datos' }
     : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: _fraseDeTino(nombre), falta: 'Escribe tu nombre para seguir.',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
-        aceptar: 'Acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
+        aceptar: 'Toca aquí para aceptar los términos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const otro = noEsNombre(nombre);
   const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
@@ -293,9 +294,9 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <div id="onboarding-hoja"></div>`;
 }
 
-function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
+function _pintarNombre(falta = []) {
   _desdeInicio = false;
-  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : alAbrir;
+  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : '#onboarding-titulo';
   _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
 }
 
@@ -316,9 +317,13 @@ function _cambiarPara(nino) {
 function _enviarNombre() {
   _leerPaso1();
   const falta = [(!_paso1.nombre || noEsNombre(_paso1.nombre)) && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
-  // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
-  const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
-  if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
+  if (falta.length) {
+    const conDedo = 'teclado' in document.documentElement.dataset;
+    _pintarNombre(falta);
+    // Quien viene del teclado del celular no necesita la línea del foco (ADR 392 D12).
+    document.querySelector('.pu-aceptar')?.toggleAttribute('data-con-dedo', conDedo);
+    return;
+  }
   if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};

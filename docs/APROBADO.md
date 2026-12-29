@@ -57,7 +57,7 @@
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), también grande [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
-  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, todo flota con brillo dorado, sin líneas. Aprobada en claro; falta el oscuro y [el aviso de aceptar](relevo/como-te-llamas/escenarios.md). En la app, [antes](aprobado/como-te-llamas.jpg).
+  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, todo flota con brillo dorado, sin líneas. Aprobada en claro; falta el oscuro y [la mano que avisa](relevo/como-te-llamas/escenarios.md). En la app, [antes](aprobado/como-te-llamas.jpg).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota; con las teclas, el saludo.
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.

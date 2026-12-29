@@ -853,20 +853,28 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     expect(await alto()).toBe(antes);
     await continuar.click();
     await expect(page.locator('#onboarding-acepto')).toBeFocused();
-    await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
+    // El aviso sale desde el primer toque, con su mano, y sin la línea del foco (ADR 392 D12).
     await teclado(false);
     await expect(casilla).toHaveCSS('opacity', '1');
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Toca aquí para aceptar los términos');
+    const pieza = onb(page).locator('.pu-aceptar');
+    await expect(pieza).toHaveCSS('outline-style', 'none');
+    const mano = () => onb(page).locator('.pu-casilla__marca').evaluate((m) => getComputedStyle(m, '::before').backgroundImage);
+    expect(await mano()).toContain('mano.svg');
+    // Con un teclado de verdad, la línea vuelve.
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(pieza).toHaveCSS('outline-style', 'solid');
     const cuadro = () => onb(page).locator('.pu-cuadro').evaluate((c) => c.offsetHeight);
-    const sinAviso = await cuadro();
-    await continuar.click();
-    await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
-    expect(await cuadro()).toBe(sinAviso);
+    const conAviso = await cuadro();
 
     // La pieza se toca en cualquier parte, y el aviso se va (D5).
     await onb(page).locator('.pu-aceptar').click({ position: { x: 200, y: 30 } });
     await expect(page.locator('#onboarding-acepto')).toBeChecked();
     await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
     await expect(onb(page).locator('.pu-aceptar')).toContainText('Acepto los términos y el tratamiento de mis datos');
+    expect(await cuadro()).toBe(conAviso);
+    expect(await mano()).toBe('none');
   });
 
   // El gesto de actualizar la página: Finko lo leía como "cerrar la hoja" y

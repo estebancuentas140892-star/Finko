@@ -18,9 +18,10 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D5. "Leer" en vez de tres botones.** Abre "Lo que aceptas", con los tres documentos. Al cerrar uno se vuelve a esa hoja. La pantalla del niño conserva sus tres botones hasta su turno.
 - **D6. El tema de llegada lo da la hora del celular:** claro de 6 a. m. a 6 p. m., y oscuro el resto o si el celular ya está en oscuro. Se decide una sola vez, al abrir, y queda guardado. Después manda lo que la persona escoja en "Tu perfil". A quien ya usa Finko no le cambia nada.
 - **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
-- **D9. El paisaje y lo que se toca flotan,** cada uno con sus puntas curvas: un brillo dorado difuminado en el borde y sombra, sin línea. Entre los dos queda un espacio más oscuro, para que se note la separación en claro y en oscuro. La mano de Tino pasa por delante. Mientras se escribe queda solo la curva de arriba, junto al teclado. Las demás ventanas no cambian. Reemplaza el marco que reunía las casillas en oscuro.
+- **D9. El paisaje y lo que se toca flotan,** cada uno con sus puntas curvas: un brillo dorado difuminado en el borde y sombra, sin línea. Entre los dos queda un espacio más oscuro, para que se note la separación en claro y en oscuro. El nombre lleva sombra por los cuatro lados y su fondo es verde claro, no blanco: si no, su borde de arriba se perdía. La mano de Tino pasa por delante. Mientras se escribe queda solo la curva de arriba, junto al teclado. Las demás ventanas no cambian. Reemplaza el marco que reunía las casillas en oscuro.
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
 - **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y el hueco es más oscuro que la separación de D9 para que el renglón no parezca cortado, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
+- **D12. Si falta aceptar, se dice dónde tocar:** "Toca aquí para aceptar los términos" y una mano plateada (`assets/svg/mano.svg`) que presiona dos veces y se queda quieta; con menos movimiento, no se mueve. Sale desde el primer toque, también si el teclado estaba abierto: antes ese toque no decía nada. Al marcarla vuelve el texto completo. La línea del foco no sale al usar los dedos; con un teclado físico, sí. La de los niños, igual.
 
 ## Alternativas rechazadas
 
@@ -29,6 +30,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **Una sola línea con las puntas hacia abajo, o la misma más abajo:** Astrid quería las dos.
 - **La segunda línea alrededor de las casillas:** queda muy pegada al nombre.
 
+- **La mano plana, dorada o verde esmeralda:** la plana no combinaba, y de las tres con volumen Astrid prefirió la plateada.
 - **Arriba en plata:** mejoró, pero no convenció a Astrid.
 - **Tino asomado mientras se escribe:** Astrid prefirió el paisaje solo.
 - **Cambiar el tema todos los días según la hora:** a las 6 de la tarde parecería un error, y hay quien usa el oscuro porque la luz le molesta.
