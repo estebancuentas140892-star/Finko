@@ -330,8 +330,11 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 /* Los tres pasos, con el dibujo que se ve en la app y sin cuadros: se leen, no se tocan. */
 .pu-ruta { display: flex; justify-content: center; margin-top: 4px; font-size: min(1rem, 4.4vw); }
 .pu-ruta > i { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 6em; font-style: normal; font-weight: var(--fk-font-bold); white-space: nowrap; }
-.pu-ruta > i > .icon { --fk-icon-size: 32px; border-radius: 9px; }
-.pu-ruta > i ~ i::before { position: absolute; top: 16px; left: 0; color: var(--fk-ruta-paso); font-size: 1.5rem; line-height: 1; font-weight: 800; transform: translate(-50%, -55%); content: "\203a" / ""; }
+.pu-ruta > i > .icon { stroke: none; --fk-icon-size: clamp(28px, 4.6dvh, 36px); overflow: visible; filter: drop-shadow(0 1px 0 var(--canto)) drop-shadow(var(--fk-ruta-sombra)); }
+.pu-ruta > i:nth-of-type(1) > .icon { --canto: var(--fk-ruta-ajustes-5); fill: url("#ruta-ajustes-metal") var(--fk-ruta-ajustes-2); }
+.pu-ruta > i:nth-of-type(2) > .icon { --canto: var(--fk-ruta-familia-5); fill: url("#ruta-familia-metal") var(--fk-ruta-familia-2); }
+.pu-ruta > i:nth-of-type(3) > .icon { --canto: var(--fk-ruta-telefono-5); fill: url("#ruta-telefono-metal") var(--fk-ruta-telefono-2); }
+.pu-ruta > i ~ i::before { position: absolute; top: 18px; left: 0; color: var(--fk-ruta-paso); font-size: 1.5rem; line-height: 1; font-weight: 800; transform: translate(-50%, -55%); content: "\203a" / ""; }
 .pu-hoja--codigo > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
 /* "Leer" cierra la pieza de aceptar en su otra punta, y abre los tres documentos (ADR 392 D5). */
 .pu-casilla:has(> .pu-leer-uno) { position: relative; }

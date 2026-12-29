@@ -154,6 +154,12 @@ body.light-theme {
   --fk-parte-agenda-fuerte: #665cd0;
   --fk-parte-analisis: linear-gradient(150deg, #cdd6e2, #afbbcd);
   --fk-parte-analisis-fuerte: #2a364b;
+  --fk-ruta-placa: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
+  --fk-ruta-tinta: #12302a;
+  --fk-ruta-paso: #0f6b45;
+  --fk-ruta-ajustes-1: #c0a566; --fk-ruta-ajustes-2: #8f7534; --fk-ruta-ajustes-3: #5f4a12; --fk-ruta-ajustes-4: #a0864a; --fk-ruta-ajustes-5: #3b2d06;
+  --fk-ruta-familia-1: #ea86b9; --fk-ruta-familia-2: #c93a88; --fk-ruta-familia-3: #8f0f5c; --fk-ruta-familia-4: #d4559b; --fk-ruta-familia-5: #560336;
+  --fk-ruta-telefono-1: #7f9fea; --fk-ruta-telefono-2: #2f62d8; --fk-ruta-telefono-3: #0d3aa6; --fk-ruta-telefono-4: #4a77df; --fk-ruta-telefono-5: #06215f;
   --fk-parte-config: linear-gradient(150deg, #efe7d3, #dfd1af);
   --fk-parte-config-fuerte: #64635e;
   --fk-parte-sobre: #ffffff;

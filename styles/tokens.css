@@ -531,11 +531,16 @@
   --fk-noche-tinta: #f3f7f5;
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
-  --fk-ruta-plata: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
+  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, y el metal de sus tres dibujos. */
+  --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
+  --fk-ruta-ajustes-1: #ffedc1; --fk-ruta-ajustes-2: #e6cf94; --fk-ruta-ajustes-3: #b59c5f; --fk-ruta-ajustes-4: #ecd8a4; --fk-ruta-ajustes-5: #5a4715;
+  --fk-ruta-familia-1: #ffe5f0; --fk-ruta-familia-2: #fe9bcb; --fk-ruta-familia-3: #e0529f; --fk-ruta-familia-4: #ffb0d5; --fk-ruta-familia-5: #7a0a50;
+  --fk-ruta-telefono-1: #bcd4ff; --fk-ruta-telefono-2: #78a5fe; --fk-ruta-telefono-3: #3a75ee; --fk-ruta-telefono-4: #8db3ff; --fk-ruta-telefono-5: #0b2f86;
   --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
   --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
-  --fk-ruta-tinta: #12302a;
-  --fk-ruta-paso: #0f6b45;
+  --fk-ruta-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
+  --fk-ruta-tinta: #ffffff;
+  --fk-ruta-paso: #f7cd6b;
   --fk-esmeralda-hundida: linear-gradient(180deg, #0f5a3a, #177a4d);
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
   --fk-noche-farol: radial-gradient(circle at 50% 45%, #f7cd6b, #dba23a 60%, #a9721d);

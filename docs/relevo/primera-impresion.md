@@ -16,7 +16,7 @@
 
 **El mismo estilo en las demás** (ADR 394): PR 295, rama `claude/project-thread-qj7g1a`. Programado y en el lienzo; **no está en la app**. Las de niños y las de Inicio no cambian.
 
-- **Escogido por Astrid en el chat,** 2026-12-29, para "Entra con tu familia": casillas como huecos, sin línea amarilla; título dorado; "Pídelo a quien ya usa Finko" en placa de plata; textos y botones principales más gruesos; y los pasos Ajustes, Familia y Su teléfono con los íconos nuevos de metal.
+- **Escogido por Astrid en el chat,** 2026-12-29, para "Entra con tu familia": casillas como huecos, sin línea amarilla; título dorado; "Pídelo a quien ya usa Finko" en su placa, de plata en claro y de piedra en oscuro; textos y botones principales más gruesos; y los pasos Ajustes, Familia y Su teléfono con tres íconos propios. **Falta que escoja** el juego 1 (vueltiao, trenzas y forro tejido; recomendado, el que está programado) o el 2 (carriel, flor y mochila), también mezclados. Pidió que los íconos lleven cosas de Colombia: los dos salen de [`iconos.py`](iconos-familia/iconos.py). Con su visto, Familia puede reemplazar también la figura provisional de la categoría y la de "Tu perfil": se le pregunta entonces.
 - **Se espera su visto,** por número de cuadro: del 2 al 9. También cuáles errores se corrigen: 1, 3, 4 y 6.
 - **Falta probar,** cuando apruebe: todas las pruebas del navegador, los tres niveles y el sello. Pasaron las unitarias y las de la familia.
 - **Para publicar:** versión del SW siguiente a la de `main`, CHANGELOG, HANDOFF, y sacar del lienzo lo publicado.

@@ -208,7 +208,7 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
   body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 66px; margin: 0; padding: 4px 0; }
   .pu-hoja--codigo > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: var(--fk-letrero-sombra); }
   .pu-hoja--codigo > .pu-codigo { color: var(--fk-text-primary); }
-  body:not(.kid) .pu-hoja--codigo > .pu-hoja__donde { background: var(--fk-ruta-plata); color: var(--fk-ruta-tinta); }
+  body:not(.kid) .pu-hoja--codigo > .pu-hoja__donde { background: var(--fk-ruta-placa); color: var(--fk-ruta-tinta); }
   /* Mientras busca, "Entrando…" se lee: es el mismo botón, hundido. */
   body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-esmeralda-hundida); color: var(--fk-pz-sobre); box-shadow: var(--fk-esmeralda-honda); }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: inherit; }
