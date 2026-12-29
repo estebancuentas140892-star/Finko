@@ -23,7 +23,7 @@
 - **Falta probar,** cuando apruebe: todas las pruebas del navegador, los tres niveles y el sello. Pasaron las unitarias y las de la familia.
 - **Para publicar:** versión del SW siguiente a la de `main`, CHANGELOG, HANDOFF, y sacar del lienzo lo publicado.
 
-**La mano de Tino** en "¿Cómo te llamas?": en la app va la plateada. Astrid pidió el 2026-12-29 que Claude la haga, solo la mano, apretando con tres dedos, como un botón muy duro. **Falta que escoja** ([imagen](tino/mano-tres-dedos.jpg), [dibujo](tino/mano-tres-dedos.cjs)): 1, un dedo; 2, tres dedos que hunden; 3, tres dedos con esfuerzo, recomendada. Con eso, al lienzo. Ya no se espera su SVG (prompt 43).
+**La mano de Tino** en "¿Cómo te llamas?": en la app va la plateada. Astrid escogió el 2026-12-29 la idea de **tres dedos que aprietan con fuerza, como un botón muy duro**; el dibujo de Claude no le gustó y la hace ella con otra IA. **Se espera su dibujo:** prompt 43 de [`prompts-de-tino.md`](prompts-de-tino.md), con su [boceto](tino/boceto-tres-dedos.webp).
 
 **Quitar el teclado de letras de Finko** (ADR 393): Astrid prefiere el del celular. Programado y sin publicar, en su turno: [`cambios.patch`](teclado-letras/cambios.patch), hecho sobre `49dbe3165`. Se aplica con `git apply --3way`, se corre `node scripts/huellas.js` y se prueba todo.
 
