@@ -134,36 +134,6 @@ async function terminos(p) {
   await p.locator('#modal-legal-body li').first().waitFor();
 }
 
-// ── VOLVER, PARTE DE LO DE ARRIBA (solo muestra) ─────────────────
-
-const V = 'html body:not(.kid) #onboarding .pu__volver.pu__volver.pu__volver.pu__volver';
-const ZONA = 'html #onboarding .pu--lugares > .pu-llegada.pu-llegada.pu-llegada';
-const PUNTA = `
-  ${ZONA} { position: relative !important; padding-top: 66px !important; }
-  ${V} { position: absolute !important; top: 0; left: 0; margin: 0 !important; width: 66px !important; height: 60px !important; border: solid var(--fk-pz-girasol) !important; border-width: 0 2px 2px 0 !important; border-radius: 0 0 32px 0 !important; background: linear-gradient(160deg, #2f7a66, #1b5547) !important; box-shadow: 0 5px 12px rgb(0 0 0 / .35) !important; }
-  ${V}::before { content: none !important; }
-  ${V}::after { inset: 6px 4px 0 0 !important; }`;
-const BARRA = `${PUNTA}
-  ${ZONA} { padding-top: 72px !important; }
-  .muestra-barra { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 60px; border-bottom: 2px solid var(--fk-pz-girasol); background: linear-gradient(90deg, #225f50, #1b4f43); }
-  .muestra-barra .pu-llegada__marca { display: flex !important; margin: 0 !important; }
-  ${V} { z-index: 1; border-radius: 0 30px 30px 0 !important; }`;
-const SOLA = `
-  ${V} { width: auto !important; padding: 0 12px 0 34px !important; background: none !important; box-shadow: none !important; border: 0 !important; color: #fff !important; font-size: 17px !important; font-weight: 600 !important; }
-  ${V}::before { content: none !important; }
-  ${V}::after { inset: 0 auto 0 0 !important; width: 36px !important; }
-  ${V} > .icon { display: none !important; }
-  ${V} > span { position: static !important; display: inline !important; width: auto !important; height: auto !important; clip-path: none !important; clip: auto !important; opacity: 1 !important; font-size: 17px !important; }`;
-/** Hace el recorrido y, en la B, deja a Finko en el centro de la barra. */
-const conVolver = (recorrido, barra) => async (p) => {
-  const marca = await p.locator('.pu-llegada__marca').evaluate((e) => e.outerHTML);
-  await recorrido(p);
-  await p.locator('.pu__volver > span').evaluate((e) => { e.textContent = 'Volver'; });
-  if (barra) await p.locator('#onboarding .pu-llegada').evaluate((e, m) => e.insertAdjacentHTML('afterbegin', `<div class="muestra-barra">${m}</div>`), marca);
-};
-const enBanco = (p) => enNequi(p, '420000');
-const enLugares = (p) => lugares(p);
-
 // ── LAS OTRAS DOS FORMAS CON EL CELULAR ACOSTADO (solo muestra) ──
 
 const DEBAJO = `
@@ -324,7 +294,7 @@ export default {
       hoy: { contraste: true, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
     },
     {
-      titulo: '“Entra con tu familia”, más Finko', estado: 'propuesta', otra: true, columnas: 4,
+      titulo: '“Entra con tu familia”, más Finko', estado: 'lista', otra: true, columnas: 4,
       porque: 'Escogiste la C el 28 de diciembre. Son las mismas piezas de “¿Cómo te llamas?”. Se puede escribir, dictar o pegar el código completo, y el lector de pantalla lo lee como un solo campo.', escogida: true,
       hoy: { antes: hojaCodigo }, diceHoy: 'Una ventana distinta a las demás de la primera vez.',
       opciones: [
@@ -338,23 +308,21 @@ export default {
       ],
     },
     {
-      titulo: 'Los documentos dicen “Borrador v0.2”', estado: 'propuesta', otra: true,
+      titulo: 'Los documentos dicen “Borrador v0.2”', estado: 'lista', otra: true,
       porque: 'Eso no le sirve a la persona. La versión queda anotada solo para nosotros, y el documento dice nada más cuándo se actualizó.',
       hoy: { antes: terminos }, antes: terminos,
     },
     {
-      titulo: 'Volver, parte de lo de arriba', estado: 'propuesta', columnas: 4,
-      porque: 'La A usa la misma forma aprobada para Registrar: la punta de arriba, con su curva dorada. Así Volver se reconoce igual en toda la app, y se toca más fácil porque llega hasta el borde.',
-      hoy: { antes: enLugares }, diceHoy: 'El botón flota suelto sobre el verde.',
+      titulo: 'Volver, parte de lo de arriba', estado: 'lista', otra: true, columnas: 4, escogida: true,
+      porque: 'Escogiste la A el 28 de diciembre. Es la forma aprobada para Registrar: la punta de arriba, con su curva dorada. Se toca más fácil porque llega hasta el borde.',
+      hoy: { antes: (p) => lugares(p) }, diceHoy: 'El botón flota suelto sobre el verde.',
       opciones: [
-        { nombre: 'A. La punta', dice: 'Sale de la esquina, con la curva dorada. Se toca toda la punta.', antes: conVolver(enLugares), estilo: PUNTA },
-        { nombre: 'B. Una barra con Finko', dice: 'La misma punta, dentro de una barra completa.', antes: conVolver(enLugares, true), estilo: BARRA },
-        { nombre: 'C. Sin botón', dice: 'La flecha y la palabra, sobre el verde. Lo más liviano.', antes: conVolver(enLugares), estilo: SOLA },
-        { nombre: 'Hoy, en Nequi', dice: 'Una franja solo para el botón.', antes: enBanco, foco: true },
-        { nombre: 'A, en Nequi', dice: 'La punta llena la franja.', antes: conVolver(enBanco), estilo: PUNTA, foco: true },
-        { nombre: 'B, en Nequi', dice: 'La barra dice Finko.', antes: conVolver(enBanco, true), estilo: BARRA, foco: true },
-        { nombre: 'C, en Nequi', dice: 'Se lee “Volver”.', antes: conVolver(enBanco), estilo: SOLA, foco: true },
-        { nombre: 'A, en oscuro', dice: 'Arriba no cambia: es el mismo verde.', antes: conVolver(enBanco), estilo: PUNTA, foco: true, tema: 'dark' },
+        { nombre: 'Aprobada: la punta', dice: 'Sale de la esquina, con la curva dorada. Se toca toda.', antes: (p) => lugares(p) },
+        { nombre: 'En Nequi', dice: 'Llena la franja de arriba.', antes: (p) => enNequi(p, '420000'), foco: true },
+        { nombre: 'Con tres lugares', dice: 'Igual en la lista.', antes: (p) => varios(p, 3) },
+        { nombre: 'En oscuro', dice: 'Arriba no cambia: es el mismo verde.', antes: (p) => enNequi(p, '420000'), foco: true, tema: 'dark' },
+        { nombre: 'Celular pequeño', dice: '320 de ancho, con la letra al 130 %.', antes: (p) => lugares(p), ancho: 320, alto: 568, letra: 130 },
+        { nombre: 'Alto contraste', dice: 'La flecha y su borde.', antes: (p) => lugares(p), contraste: true },
       ],
     },
   ],

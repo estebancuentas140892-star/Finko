@@ -303,6 +303,29 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
   });
 
+  test('volver es la punta de la pantalla: llega al borde y no tapa nada (ADR 385)', async ({ page }) => {
+    await pasarNombre(page);
+    const mide = () => page.evaluate(() => {
+      const b = document.querySelector('#onboarding .pu__volver');
+      const r = b.getBoundingClientRect();
+      const choca = [...document.querySelectorAll('#onboarding .pu-globo > *, #onboarding .pu-cuadro')].some(e => {
+        const t = document.createRange(); t.selectNodeContents(e);
+        const q = e.matches('.pu-cuadro') ? e.getBoundingClientRect() : t.getBoundingClientRect();
+        return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom - 1 && q.bottom > r.top;
+      });
+      return { x: r.left, arriba: Math.abs(r.top) <= 2, color: getComputedStyle(b).backgroundImage !== 'none', seToca: r.width >= 44 && r.height >= 44 && b.contains(document.elementFromPoint(3, 3)), choca };
+    });
+    const bien = { x: 0, arriba: true, color: true, seToca: true, choca: false };
+    for (const [width, height] of [[393, 787], [430, 932], [360, 640], [780, 360]]) {
+      await page.setViewportSize({ width, height });
+      expect(await mide(), `saludo, ${width}`).toEqual(bien);
+      await lugar(page, 'nequi').click();
+      await expect(page.locator('#lugar-monto')).toBeFocused();
+      expect(await mide(), `Nequi, ${width}`).toEqual(bien);
+      await onb(page).locator('.pu__volver').click();
+    }
+  });
+
   test('el código de la familia se ve en ocho cuadros, y sin las ocho dice cuántas van (ADR 385)', async ({ page }) => {
     await page.goto('/');
     await onb(page).locator('[data-action="nube-codigo-nino"]').click();

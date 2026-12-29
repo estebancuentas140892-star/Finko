@@ -398,6 +398,8 @@
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
      va texto blanco. Registrar lleva el de Inicio (ADR 324). */
   --fk-portada-inicio-1: #16423a;
+  /* Volver, en la punta de la primera vez (ADR 385 D10). */
+  --fk-volver-fondo: linear-gradient(160deg, #2f7a66, #1b5547);
   --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #7c3a15;
   --fk-portada-gast-2: #451c07;
