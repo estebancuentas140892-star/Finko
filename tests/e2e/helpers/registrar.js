@@ -118,8 +118,7 @@ export async function escogerQue(page, tipo = 'gasto') {
 
 /** Atrás hasta cómo contarlo: en un gasto, pregunta por pregunta. */
 export async function aComo(page) {
-  await aLaPregunta(page, 0);
-  await page.click('#mano-atras');
+  while (await page.locator('#modal-mano:is([data-pantalla="preguntas"], [data-pantalla="apunte"])').count()) await page.click('#mano-atras');
 }
 
 /** Desde el formulario, atrás hasta "¿Qué quieres anotar?" y otra cosa. */
@@ -129,43 +128,63 @@ export async function cambiarQue(page, tipo) {
   await llenarAMano(page, tipo);
 }
 
-const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+/** Las preguntas de un gasto y de un ingreso, en orden (ADR 381 D1). */
+export const EN_QUE = 0;
+export const CUANTO = 1;
+export const CON_QUE = 2;
+export const CUANDO = 3;
+export const MAS = 4;
 
-/** A una de las tres preguntas de un gasto (ADR 381): 0 cuánto, 1 en qué, 2 con qué. En los demás formularios no hace nada. */
-export async function aLaPregunta(page, paso) {
-  await expect(page.locator('#modal-mano[data-open] :is(.preg, #mano-monto)').first()).toBeVisible();
-  if (await _enPreguntas(page) && !(await page.locator(`.preg [data-paso="${paso}"][aria-current]`).count())) await page.click(`.preg [data-paso="${paso}"]`);
+const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+const _paso = async page => Number(await page.locator('#modal-mano').getAttribute('data-paso'));
+
+/**
+ * Responde hasta llegar a una, como lo haría la persona: lo que ya está
+ * respondido no se toca. Desde una de más adelante, "Cambiar una respuesta".
+ * @param {{ categoria?: string, valor?: string, cuenta?: string }} [con] Sin decirlo, lo primero de la lista.
+ */
+export async function aLaPregunta(page, paso, { categoria = '', valor = '18000', cuenta = '' } = {}) {
+  await expect(page.locator('#modal-mano[data-open] :is(.preg__q, #mano-monto)').first()).toBeVisible();
+  if (!await _enPreguntas(page)) return;
+  const elegir = (cual, v) => page.locator(`.preg-panel ${cual}${v ? `[data-valor="${v}"]` : ''}`).first().click();
+  for (let i = 0; i < 8 && await _paso(page) !== paso; i += 1) {
+    const va = await _paso(page);
+    if (va > paso && va < MAS) { await page.click('#mano-atras'); continue; }
+    if (va === MAS) {
+      await page.click('#mano-cuerpo [data-hoja="corregir"]');
+      await page.click(`#mano-mini [data-paso="${paso}"]`);
+    } else if (va === EN_QUE) await elegir(':is([data-campo="fuente"], [data-campo="categoria"])', categoria);
+    else if (va === CUANTO) {
+      if (!await page.inputValue('#mano-monto')) await page.fill('#mano-monto', valor);
+      await page.click('#mano-pie [data-action="mano-guardar"]');
+    } else if (va === CON_QUE) await elegir(':is([data-campo="cuentaId"], [data-campo="bancoNuevo"])', cuenta);
+    else await elegir('[data-campo="fecha"]', '');
+  }
+  await expect(page.locator('#modal-mano')).toHaveAttribute('data-paso', String(paso));
 }
 
-/** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
+/** Al final, le pone nombre. En los demás formularios, lo escribe en su campo y sale de él. */
 export async function nombrar(page, texto) {
-  await aLaPregunta(page, 1);
-  await page.fill('#mano-nombre', texto);
-  await page.locator('#mano-nombre').blur();
+  if (!await _enPreguntas(page)) { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); return; }
+  await aLaPregunta(page, MAS);
+  await page.click('#mano-cuerpo [data-hoja="nombre"]');
+  await page.fill('#mano-casilla', texto);
+  await page.click('#mano-mini [data-action="mano-casilla"]');
 }
 
 /** El valor y, si se pide, el nombre que se ven. */
 export async function esperar(page, valor, nombre) {
-  await aLaPregunta(page, 0);
+  await aLaPregunta(page, CUANTO);
   await expect(page.locator('#mano-monto')).toHaveValue(valor);
   if (nombre === undefined) return;
-  await aLaPregunta(page, 1);
-  await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
+  if (await _enPreguntas(page)) await expect(page.locator('#preg-lleva')).toContainText(nombre);
+  else await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
 }
 
-/** El botón de abajo. Un gasto se aprueba en la última pregunta. */
-export async function guardarAMano(page) {
-  if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
-  await escogerCuenta(page);
+/** El botón de abajo. Con preguntas, responde lo que falte y genera la factura. */
+export async function guardarAMano(page, con = {}) {
+  await aLaPregunta(page, MAS, con);
   await page.click('#mano-pie [data-action="mano-guardar"]');
-}
-
-/** En la última pregunta, con varias cuentas no viene ninguna puesta (ADR 381 D2): sin decir cuál, la primera. */
-export async function escogerCuenta(page, id = '') {
-  if (!await _enPreguntas(page)) return;
-  const cuentas = page.locator('.preg-panel [data-campo="cuentaId"]');
-  if (id) await page.click(`.preg-panel [data-campo="cuentaId"][data-valor="${id}"]`);
-  else if (await cuentas.count() && !(await page.locator('.preg-panel [data-campo="cuentaId"][aria-pressed="true"]').count())) await cuentas.first().click();
 }
 
 /** De la factura de un gasto, recién tocado, a su recibo, donde se corrige. */
