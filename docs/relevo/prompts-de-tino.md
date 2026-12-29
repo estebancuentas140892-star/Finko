@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo:** un prompt completo para cada dibujo de [la lista](dibujos-de-tino.md). Cada uno se copia y se pega solo.
 
-1. Abre un chat nuevo en la herramienta de imágenes y adjunta `referencia-tino.png`.
+1. Abre un chat nuevo en la herramienta de imágenes. Del 31 en adelante, adjunta el SVG de Tino y el boceto. En los anteriores, `referencia-tino.png`; al llegarle el turno a uno, Claude le hace su boceto y lo reescribe así.
 2. Pega el prompt de un dibujo. Uno por chat. En los que llevan casco, birrete o pañoleta, el lápiz puede no verse.
 3. Antes de aceptarlo, revisa: el hocico largo, la oreja de corazón, el lápiz, las tres franjas del carriel y que no haya letras.
 4. Si no se parece, escribe: "Corrige solo la cara. Debe ser idéntica a la referencia. Lo demás no lo cambies".

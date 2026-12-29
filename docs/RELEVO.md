@@ -74,14 +74,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (la sigue la cuenta de Carlos Mario)
-- **Se sigue en el PR 255,** rama `claude/project-thread-nemk8s`: le falta el Tino de Gasté del PR 252. ADR 381.
-- **En el lienzo:** página "3 Registrar" ([cómo rehacerla](relevo/factura-al-final/README.md)).
-- **Se espera:** Tino de Me llegó y Carro.
+### Llenar fácil y la factura al final, con sus Tinos (cuenta de Astrid)
+- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 9:40 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
+- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). En la muestra: Gasté.
+- **Se espera de Astrid:** el dibujo de Me llegó, luego el de Presté; el visto de Gasté y de la frase "Cuéntame tu gasto".
+- **Siguiente paso:** los bocetos de Retiré, Transferí y Carro, uno a la vez. Se programa en el turno de Registrar.
 
-### Tino en cada espacio (cuenta de Linay)
+### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 10](relevo/dibujos-de-tino.md).
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los íconos propios (cuenta de Linay)
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
