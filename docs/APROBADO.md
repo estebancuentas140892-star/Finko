@@ -40,7 +40,7 @@
 - **Aprobado, 2026-12-28:**
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
-  - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa. Solo el carriel y la mano que señala pasan por delante de ella, sin tocar las casillas; el carriel no se corta. Primero la información: ninguna casilla se mueve por él.
+  - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa. Solo el carriel y la mano que señala pasan por delante de ella sin tocar las casillas. Primero la información: ninguna casilla se mueve por él.
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
   - 2026-12-29. Primero, entrañable. Actúa según el lugar; las escenas graciosas, solo cuando hagan falta. Ya en la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).

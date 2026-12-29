@@ -1036,7 +1036,7 @@ test.describe.serial('Onboarding', () => {
     await page.goto('/');
 
     // Tino saluda, y su dibujo carga de verdad (un 404 dejaría el sol vacío).
-    const tino = page.locator('#form-onboarding .pu__tino[data-pose="saluda"] img');
+    const tino = page.locator('#form-onboarding .pu__tino[data-pose="balcon"] img').first();
     await expect(tino).toBeVisible();
     await expect.poll(() => tino.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     await page.locator('#onboarding-nombre').fill('María Camila');
