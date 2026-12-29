@@ -27,7 +27,7 @@
   - 2026-12-23. Qué espera de cada nivel. Principiante: guía, consejos y pistas. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-28. Una sola mano: lo que se toca, abajo.
-  - 2026-12-28. Lo aprobado se monta en la app de una vez, por partes, para ver ahí qué falta.
+  - 2026-12-28. Lo aprobado se monta en la app de una vez, por partes.
   - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, la recomendada marcada y una muestra.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
@@ -60,7 +60,7 @@
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, sin carriel y con una mano en la línea, que sube a los lados como en Gasté. Dice que es un guatín. El nombre, sin línea dorada y plateado como "Es para un niño"; "Acepto", en verde claro. En la app.
 - **Descartado:** el total sobre el verde, los lugares de a dos, la flecha junto a la pregunta, el ícono con la forma de su casilla, una casilla estirada y todos los renglones de color.
-- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)); y, propuesto por Astrid el 12-29, "Dime cuánto hay": escribe con el papel sobre la línea.
+- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)); y, idea de Astrid, "Dime cuánto hay": escribe sobre la línea ([boceto](relevo/tino/boceto-dime.webp)).
 - **Para después,** las ventanas de niños: irá el hijo de Tino con su mamá.
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
