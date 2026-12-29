@@ -45,10 +45,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La app rápida (cuenta de Carlos Mario)
-- En la app desde el PR 247 (ADR 379); él la nota mejor en su Redmi. Desde el PR 257, claro y oscuro sin espera.
-- **Se espera:** que lo pruebe en su Redmi.
-
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
