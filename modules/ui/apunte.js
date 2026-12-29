@@ -26,7 +26,7 @@ import { htmlTecladoFinko } from './teclado-finko.js';
  * lo que se pregunta después de tocarlo.
  */
 export const OPCIONES = Object.freeze([
-  { nombre: 'Gasto', tipos: ['gasto'], es: 'gasto', icono: 'gastos', verbo: 'Gasté', frase: 'Comida, compras', cuenta: 'Cuéntame tu gasto', ejemplo: 'Almuerzo 18 mil' },
+  { nombre: 'Gasto', tipos: ['gasto'], es: 'gasto', icono: 'gastos', verbo: 'Gasté', frase: 'Comida, compras', cuenta: '¿En qué te lo gastaste?', ejemplo: 'Almuerzo 18 mil' },
   { nombre: 'Ingreso', tipos: ['ingreso'], es: 'ingreso', icono: 'me-llego', verbo: 'Recibí', frase: 'Sueldo, una venta', cuenta: 'Cuéntame qué recibiste', ejemplo: 'Me llegaron 250 mil' },
   { nombre: 'Préstamo', tipos: ['presto', 'deudas'], es: 'prestamo', icono: 'preste', verbo: 'Presté', frase: 'A alguien', cuenta: 'Cuéntame qué prestaste', ejemplo: 'Le presté 50 mil a Andrés' },
   { nombre: 'Retiro', tipos: ['transferir'], retiro: true, es: 'retiro', icono: 'retire', verbo: 'Retiré', frase: 'Del banco a efectivo', cuenta: 'Cuéntame qué retiraste', ejemplo: 'Saqué 200 mil del cajero' },

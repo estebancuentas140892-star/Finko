@@ -73,7 +73,7 @@ for (const [hash, titulo, formas] of [
 
 test('en Día a día no pregunta qué se va a anotar: es un gasto (ADR 324)', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('Cuéntame tu gasto');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿En qué te lo gastaste?');
   await expect(page.locator('.ent-cuadro > b')).toHaveText(['Hablar', 'Leer documento', 'Mensaje', 'A mano']);
   await expect(page.locator('.ent [data-action="modal-close"]')).toBeVisible(); // no hay a dónde volver
   await page.click('.ent [data-action="apunte-mensaje"]');

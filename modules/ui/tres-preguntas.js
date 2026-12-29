@@ -26,7 +26,7 @@ const _TODAS = [EN_QUE, POR_QUE, CUANTO, CON_QUE, CUANDO];
 
 /** Las palabras de cada tipo, en el orden en que se preguntan. `falta`: lo que se dice si se toca Seguir sin escribir la cifra. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['En qué', 'Necesidad o deseo', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Fue una necesidad o un deseo?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Almuerzo con Laura' },
+  gasto: { cortas: ['En qué', 'Necesidad o deseo', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿De qué fue?', '¿Fue una necesidad o un deseo?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Almuerzo con Laura' },
   ingreso: { cortas: ['De qué', '', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'La torta de Marta' },
 });
 const _ALGO_MAS = '¿Quieres agregar algo más?';

@@ -52,7 +52,7 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await abrir(page);
   const pregunta = page.locator('.preg__q');
   await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
-  await expect(pregunta).toHaveText('¿En qué gastaste?');
+  await expect(pregunta).toHaveText('¿De qué fue?');
   await expect(pregunta).toBeFocused();
   await expect(boton(page)).toHaveCount(0); // lo que se escoge pasa solo a lo siguiente
   await page.click('.preg-rejilla [data-valor="Restaurantes"]');
@@ -83,7 +83,7 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await expect(page.locator('.fk-toast')).toHaveCount(0);
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.caracter])).toEqual([[18000, 'a', 'gusto']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
-  await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame tu gasto');
+  await expect(page.locator('#mano-titulo')).toHaveText('¿En qué te lo gastaste?');
   await llenarAMano(page);
   await expect(page.locator('.preg-yo')).toHaveCount(0);
 });
@@ -401,7 +401,7 @@ test.describe('hablar', () => {
     await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
     await expect(page.getByRole('button', { name: 'Hablar otra vez' })).toBeVisible();
-    await expect(page.locator('.preg__q')).toHaveText('¿En qué gastaste?');
+    await expect(page.locator('.preg__q')).toHaveText('¿De qué fue?');
   });
 });
 
@@ -484,7 +484,7 @@ for (const [ancho, alto, conTino] of [[320, 568, true], [360, 640, true], [360, 
 
 test('cada cuadro lleva a su formulario, con el color de donde queda', async ({ page }) => {
   await abrir(page, {}, false);
-  for (const [tipo, pregunta, nombreDeAqui, parte] of [['gasto', 'Cuéntame tu gasto', 'Gasté', 'gast'], ['ingreso', 'Cuéntame qué recibiste', 'Recibí', 'tesoreria'], ['presto', 'Cuéntame qué prestaste', 'Presté', 'personales'], ['retiro', 'Cuéntame qué retiraste', 'Retiré', 'tesoreria'], ['transferir', 'Cuéntame qué pasaste', 'Transferí', 'tesoreria']]) {
+  for (const [tipo, pregunta, nombreDeAqui, parte] of [['gasto', '¿En qué te lo gastaste?', 'Gasté', 'gast'], ['ingreso', 'Cuéntame qué recibiste', 'Recibí', 'tesoreria'], ['presto', 'Cuéntame qué prestaste', 'Presté', 'personales'], ['retiro', 'Cuéntame qué retiraste', 'Retiré', 'tesoreria'], ['transferir', 'Cuéntame qué pasaste', 'Transferí', 'tesoreria']]) {
     await escogerQue(page, tipo);
     await expect(page.locator('.ent__titulo')).toHaveText(pregunta);
     await expect(page.locator('.ent__titulo')).toBeFocused();

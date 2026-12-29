@@ -80,13 +80,13 @@
 - **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - La respuesta va en grande. Al final sale la factura con el sello "Anotado", la misma que abre después el registro.
-  - 2026-12-29. "¿Qué quieres anotar?", aceptada en el chat: casillas en plata, dibujos con volumen, Gasté abajo en café y brillo sin líneas ([imagen](aprobado/registrar-que.jpg), 381 D25 y D26). "Cuéntame tu gasto": Hablar en coral, Leer documento en mostaza, Mensaje en morado y A mano en gris azulado ([imagen](aprobado/registrar-como.jpg), D27). Falta su número en el lienzo.
+  - 2026-12-29. "¿Qué quieres anotar?", aceptada en el chat: casillas en plata, dibujos con volumen, Gasté abajo en café y brillo sin líneas ([imagen](aprobado/registrar-que.jpg), 381 D25 y D26). "¿En qué te lo gastaste?": Hablar en coral, Leer documento en mostaza, Mensaje en morado y A mano en gris azulado ([imagen](aprobado/registrar-como.jpg), D27). Falta su número en el lienzo.
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Cada cuadro lleva una frase: "Sueldo, una venta".
   - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
   - 2026-12-29. Un chat entre Tino y la persona ([imagen](aprobado/registrar-conversacion.jpg), 381 D1), en los cinco. "¿Qué fue?", al final. Aprobada la barra con logo (D23); falta [todo](relevo/factura-al-final/imagenes/por-aprobar-sello.webp).
 - **Descartado:** casillas arriba para ir escogiendo (2026-12-29), tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas de color, y volver o cerrar abajo.
-- **Falta escoger:** si el micrófono se enciende solo tras tres usos (381 D12), y la frase "Cuéntame tu gasto".
+- **Falta escoger:** si el micrófono se enciende solo tras tres usos (381 D12).
 - **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
