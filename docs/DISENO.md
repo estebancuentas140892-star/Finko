@@ -41,7 +41,7 @@ El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdm
 
 - **Como en la vida real.** Todo funciona como afuera. Lo anotado se refleja donde va.
 - **La persona corrige, no llena.**
-- **Ayuda a decidir, no rellena.** Finko pregunta, deja escoger y muestra qué pasa con sus números. Lo demás no va.
+- **Ayuda a decidir, no rellena.** Finko pregunta, deja escoger y muestra qué pasa con sus números.
 - **No inventa.** Si falta un dato, lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
@@ -77,7 +77,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. En cuadrícula, la misma curva y todo al centro. En una lista, el primer ícono, como el logo; el último, espejo.
-- **Un aviso es otra pieza:** sello ámbar solo en el grande.
+- **Avisos:** sello solo en el grande.
 - **Detalle** completo o sencillo, por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** color de su banco.

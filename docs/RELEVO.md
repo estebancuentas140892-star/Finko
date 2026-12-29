@@ -47,12 +47,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). El lienzo ya lo muestra.
-- **Se espera de Astrid:** que la pruebe y diga si queda lista.
+- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas están en `saludo.css`; el PR 253 **ya trae todo el PR 269** (hasta `7763fc2b`), con los avisos encima: el PR 269 se publica primero; si no, sale con el 253.
+- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (ADR 387, [prompt 35](relevo/prompts-de-tino.md)).
+- **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - En la app desde el PR 253 (ADR 385), con su visto bueno. Cambia el logo de la lista del ADR 383 y quita la flecha de las secciones.
-- **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales. Falta un lector de pantalla real.
+- **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
 - **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Aprobado; se programa en su turno.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)

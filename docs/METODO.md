@@ -48,7 +48,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se le muestra cómo quedó y se espera su visto bueno: sin él no se da por hecho ni se publica. Con él se corren todas las pruebas, se arregla lo que falle y **se publica sin preguntar otra vez**. Si un arreglo cambia lo que vio, se le muestra de nuevo.
 
-**En el lienzo, un apartado a la vez** (regla del usuario, 2026-12-29): lo revisa, escoge, ve cómo quedó y lo aprueba; se prueba, se publica y sale del lienzo ([cómo](relevo/lienzo-al-dia.md)).
+**En el lienzo, un apartado a la vez:** aprobado y publicado, sale ([cómo](relevo/lienzo-al-dia.md)).
 
 **Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
 
@@ -69,7 +69,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno a cómo quedó ya lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
-- **Una duda que no frena:** se sigue con lo recomendado y se dice. Solo se espera respuesta si no se puede deshacer.
+- **Una duda que no frena:** se sigue con lo recomendado y se dice.
 
 **Claude Design dibuja y Claude Code programa** (regla del usuario, 2026-12-24):
 

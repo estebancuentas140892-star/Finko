@@ -18,7 +18,10 @@ from scipy import ndimage as nd
 # lista de (y, x) sobre el contorno. panza: columna con el color del cuerpo que queda detras de la mano.
 POSES = {'gaste': {'arriba': 1841, 'abajo': 1862, 'fila': 1838, 'panza': 1060, 'huecos': [
     [[(1760, 826.5), (1800, 825), (1844, 817), (1860, 811), (1864, 809)], [(1760, 838.5), (1785, 838), (1810, 841), (1830, 847.5), (1844, 855), (1852, 850), (1862, 844)]],
-    [[(1760, 1014), (1785, 1030), (1810, 1040), (1844, 1047), (1859, 1049), (1864, 1049.5)], [(1760, 1400), (1864, 1400)]]]}}
+    [[(1760, 1014), (1785, 1030), (1810, 1040), (1844, 1047), (1859, 1049), (1864, 1049.5)], [(1760, 1400), (1864, 1400)]]]},
+    'balcon': {'arriba': 1939, 'abajo': 1956, 'fila': 1934, 'panza': 650, 'huecos': [
+        [[(1900, 5), (1920, 5), (1934, 5), (1944, 5), (1956, 5)], [(1900, 236), (1918, 237), (1936, 239.5), (1945, 242.5), (1956, 246.5)]],
+        [[(1900, 578), (1920, 591), (1935, 591), (1942, 593), (1956, 593)], [(1900, 2048), (1956, 2048)]]]}}
 
 
 def main():
@@ -69,7 +72,7 @@ def main():
     f[filo, :3] = np.minimum(f[filo, :3], (56, 20, 10))
     f[f[..., 3] == 0] = 0
     Image.fromarray(f).save(f'{carpeta}/{pose}-f.webp', quality=90, method=6)
-    print(pose, w.size, 'linea al', round((caja[3] - 1860) / (caja[3] - caja[1]) * 100, 2), '% de abajo')
+    print(pose, w.size, 'linea al', round((caja[3] - p['arriba']) / (caja[3] - caja[1]) * 100, 2), '% de abajo')
 
 
 main()

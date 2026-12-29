@@ -14,13 +14,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
-Pedido de Carlos Mario. SW v1176, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+Pedido de Carlos Mario. SW v1177, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
 
 - Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
 - El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
 - Los avisos son piezas de la ventana: el grande, con sello ámbar; los cortos, centrados. Los lugares acostados van bajitos.
 - Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
 - `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
+
+### feat(primer-uso): TIN.24, Tino saluda de cerca y todo encaja debajo · 2026-12-29
+
+SW v1176. [ADR 388](DECISIONS/388-tino-saluda-de-cerca.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
+
+- `styles/saludo.css` va en la capa `aspecto`: en `primer-uso.css` le ganaban `botones-y-ventanas.css` y `claro.css`.
+- La clase `pu--saludo` es solo del adulto: la pantalla del niño usa el mismo código y no cambió.
+- `capas.py` ya sirve para dibujos nuevos: cada uno anota dónde termina el cuerpo y dónde empieza la mano.
 
 ### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
 

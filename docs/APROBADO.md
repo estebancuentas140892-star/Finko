@@ -42,10 +42,9 @@
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
   - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa. Solo el carriel y la mano que señala pasan por delante de ella, sin tocar las casillas; el carriel no se corta. Primero la información: ninguna casilla se mueve por él.
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
-  - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; las escenas graciosas, solo cuando hagan falta, sin burlarse de nadie. Ya en la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
+  - 2026-12-29. Primero, entrañable. Actúa según el lugar; las escenas graciosas, solo cuando hagan falta. Ya en la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
-- **En Primera impresión** ya está en la app (ventana 1).
 - **Sigue:** de a uno, sin adelantarse. Ahora, Me llegó; después Presté y Transferí (falta el visto de las dos escenas, ya sin chiste). **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
@@ -54,14 +53,15 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). Los que faltan, en fila ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Un solo lugar lleva el color de su banco.
+  - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). Los que faltan, en fila ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda completa ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "¿Dónde más?" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
-  - 2026-12-28. Cuadros del lienzo aprobados: 1, 2 y 3, menos los niños del 3.
-  - 2026-12-28. "Entra con tu familia": un cuadro por letra, en dos grupos, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
-  - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)). Saluda, y espera con la libreta ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)). El saludo, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
-  - 2026-12-28, Tino, grande también en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)) ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-- **Descartado:** Volver en barra o sin botón, el código en un renglón, el total sobre el verde, los lugares de a dos, la flecha junto a la pregunta.
+  - 2026-12-28. "Entra con tu familia": un cuadro por letra, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
+  - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)). En los lugares, espera con la libreta ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
+  - 2026-12-28, Tino, grande en los pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg), [386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
+  - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea. La pregunta, dentro del nombre.
+- **Descartado:** Volver en barra o sin botón, el código en un renglón, el total sobre el verde, los lugares de a dos.
+- **Falta el dibujo** de "¿Dónde tienes tu dinero?": mira su carriel, pensativo ([boceto](relevo/tino/boceto-donde.webp)). Después, en las de niños, su hijo con la mamá.
 - **Sigue:** que la pruebe en su celular y diga si quedó satisfecho. Lo legal, un abogado.
 
 ## 2. Inicio
@@ -101,7 +101,7 @@
 
 - **Estado:** aprobado
 - **Aprobado:**
-  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos, con las más usadas primero ([imagen](aprobado/fijos.jpg)). El pedido completo: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
+  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos ([imagen](aprobado/fijos.jpg)). El pedido completo: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
   - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, los cuadros "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
   - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos: la nevera de la imagen ya no va.
 - **Descartado:** cuadros sueltos con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
@@ -139,7 +139,7 @@
 
 - **Estado:** sin dibujo
 - **Aprobado:**
-  - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). En la app; falta su visto.
+  - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
   - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago, como en la vida real ([pedido](relevo/tarjeta-de-credito.md)).
 - **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).

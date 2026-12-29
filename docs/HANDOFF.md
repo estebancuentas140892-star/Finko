@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9341/9341 (2026-12-29, SW v1175) |
+| Tests unitarios + integración | 9342/9342 (2026-12-29, SW v1176) |
 | Tests E2E | 1.515/1.515 y tres que dependen del día (SW v1175). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La primera vez, para todos - 2026-12-29**
-Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1176.
+Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1177.
+
+**Tino saluda de cerca - 2026-12-29**
+"¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1176.
 
 **El + empieza por qué y cómo, con Tino - 2026-12-29**
 Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Sigue Gasté completo. SW v1175.
@@ -40,9 +43,6 @@ El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-l
 
 **El total es el primer renglón - 2026-12-28**
 En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
-
-**El nivel se escoge en "Tu perfil" - 2026-12-28**
-Tres teclas al tocar la inicial de Inicio ([ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md)). SW v1172.
 
 ---
 

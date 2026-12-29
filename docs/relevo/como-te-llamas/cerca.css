@@ -1,0 +1,6 @@
+.cerca.pu--nombre .pu__tino{--tino-ancho:min(350px,89vw,100cqh / .845)!important}
+.cerca.pu--nombre .pu__tino>.tino-sol__img{top:calc(100cqh - .845*var(--tino-ancho))!important}
+.cerca.pu--nombre .pu__tino>.tino-sol__img:not(.f){clip-path:inset(0 0 calc(44.26% + 1.5px))!important}
+.cerca .pu__tino>.f{display:none!important}
+.cerca.pu--nombre .pu__tino::after{top:calc(100cqh - .845*var(--tino-ancho) + .338*var(--tino-ancho))!important;left:min(calc(50% + .375*var(--tino-ancho)),calc(100% - .19*var(--tino-ancho)))!important}
+.cerca.pu--nombre>.pu-cuadro{padding-top:14px!important}
