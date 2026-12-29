@@ -1113,49 +1113,48 @@ Si algo falla, corrígelo antes de entregar.
 NO PONGAS: textos nuevos, letras, números, el signo pesos, líneas de movimiento, rayitas junto a la nariz, sombrero, café, monedas, billetes, mesa, silla, otros personajes, marcos ni un segundo Tino. Dos brazos, dos manos y dos orejas, sin dedos de más.
 ```
 
-## 38. "Dime cuánto hay", se muerde la lengua
+## 38. "Dime cuánto hay", concentrado
 
-Corrige el dibujo del prompt 37, que cumple las medidas. Idea de Astrid, 2026-12-29. Se adjuntan cuatro cosas: el [dibujo](tino/dime-para-corregir.webp), el [boceto](tino/boceto-lengua.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-dime.webp).
+Astrid, 2026-12-29: el primer dibujo le gustó, sin la lengua. El segundo no: "tiene cara de loco", no agachaba la cabeza ni se veía concentrado, porque el pedido dejaba la cabeza quieta. Ahora se adjunta la cara ya armada. Se adjuntan tres cosas: la [base](tino/concentrado/tino-base.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-dime.webp). [El boceto, con números](tino/concentrado/boceto.webp).
 
 ```text
-Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 
-1. TU DIBUJO (tu-dibujo-para-corregir): Tino escribiendo en la libreta. Quedó muy bien y es la base: no lo vuelvas a dibujar desde cero.
-2. EL BOCETO (boceto-tino-escribe): ese mismo dibujo, con lo que cambia numerado. Úsalo solo para saber dónde va cada cambio. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni los textos.
-3. EL SVG DE TINO (tino-original): el Tino de siempre. Úsalo solo para comparar que siga siendo el mismo.
-4. LA VENTANA VACÍA (ventana-dime-cuanto-hay): úsala solo para la segunda imagen.
+1. LA BASE (tino-concentrado-base): Tino escribiendo, ya con la posición y la expresión que quiero. Está armada con recortes: tu trabajo es volver a dibujarla limpia, no inventar otra.
+2. EL SVG DE TINO (tino-original): el Tino de siempre. Úsalo para comprobar que sigue siendo el mismo personaje y para copiar el acabado de sus líneas.
+3. LA VENTANA VACÍA (ventana-dime-cuanto-hay): úsala solo para la segunda imagen.
 
-QUÉ PASA: Tino anota cuánto dinero hay y está tan concentrado que se muerde la lengua, como hace la gente cuando escribe con mucho cuidado. Se ve tierno, tranquilo y contento.
+QUÉ PASA: Tino anota cuánto dinero hay. Está metido en lo que escribe: agacha la cabeza hacia la libreta, sigue la punta del lápiz con los ojos y se muerde la lengua sin darse cuenta, como un niño haciendo la tarea con mucho cuidado. Se ve tierno, atento y tranquilo.
 
-CAMBIA SOLO ESTO, siguiendo los números del boceto:
-1. LOS OJOS: las dos pupilas bajan y miran la punta del lápiz, abajo en la hoja. Solo se mueven las pupilas: el tamaño y la forma de los ojos quedan iguales.
-2. LA BOCA: ahora está cerrada, en una sonrisa. Es la misma línea de la sonrisa de hoy, con la mandíbula cerrada debajo, en el mismo color claro del hocico. Ya no se ve el interior oscuro de la boca. No se ven dientes.
-3. LA LENGUA: por el lado de la boca que vemos, cerca de la comisura, asoma solo la puntita, apretada entre los labios. Es rosada, redonda y corta, con el contorno café y una rayita suave en el centro. Mide de ancho cerca de la mitad del ojo grande: pequeña, pero se distingue en un celular. No cuelga, no gotea y no llega al borde de la mandíbula.
-4. LA HEBILLA DE LA CORREA: hoy queda medio escondida entre el lápiz y la mano y no se entiende. Súbela por la correa hasta que se vea completa sobre el pecho, sin que la toquen el lápiz ni la mano. Debajo sigue la correa sola.
-5. LA LIBRETA, ACOSTADA DE IZQUIERDA A DERECHA: Tino está de lado, mirando hacia la derecha, y la libreta va en ese mismo sentido, frente a él. Es suya: él la ve derecha y nosotros la vemos de lado.
-   - El espiral va en el lado angosto de la DERECHA, el más lejano de Tino: cinco argollas grises, una debajo de la otra, que abrazan ese borde inclinado. No hay argollas atrás, ni adelante, ni junto a Tino.
-   - El borde liso de la hoja queda a la IZQUIERDA, junto a su pecho y a la mano que escribe.
-   - Los renglones van en el mismo sentido que el espiral: cruzan la hoja del borde de atrás al de adelante, no de lado a lado. Son cuatro ya escritos, del espiral hacia Tino, y uno más corto que está escribiendo y termina en la punta del lápiz. Son rayitas onduladas, sin letras ni números.
-   - La forma, el tamaño y el lugar de la libreta no cambian: más angosta atrás, más ancha adelante, y apoyada en la línea dorada.
-6. LA OTRA MANO: ya no agarra el lado derecho, porque ahí va el espiral. Ahora sostiene la libreta por el borde de ATRÁS, un poco a la derecha del centro: los dedos se asoman por encima de ese borde y apoyan la punta en la hoja, y el pulgar queda hacia Tino. Es del mismo tamaño que hoy, no toca el espiral ni el lápiz, y su brazo queda escondido detrás de la libreta.
-7. EL CODO: el pelo del codo no pasa por debajo de la línea dorada. Solo la libreta pasa de ahí.
+LA CARA ES LO MÁS IMPORTANTE. Así va en la base, y así debe quedar:
+1. LA CABEZA está inclinada hacia la libreta, con el hocico hacia abajo. Toda la cabeza gira junta desde el cuello, unos 14 grados frente al SVG: orejas, frente, ojos y hocico. No la endereces ni la levantes. La nariz queda cerca de la mano de atrás, sin tocarla.
+2. LOS OJOS miran la punta del lápiz, no a la persona. Los dos párpados de arriba bajan un poco y tapan cerca de la cuarta parte del ojo. Las pupilas, grandes, van en la parte de abajo. No van redondos y muy abiertos, porque parece loco; tampoco a medio cerrar, porque parece dormido.
+3. LAS CEJAS van bajas, cerca de los ojos y casi planas, con dos arruguitas cortas entre ellas. Es esfuerzo, no rabia: no se inclinan en forma de V.
+4. LA BOCA es pequeña y tranquila, casi recta. Sin sonrisa grande, sin la curva en la mejilla y sin dientes.
+5. LA LENGUA: solo la puntita, redonda y rosada, apretada entre los labios. No cuelga ni gotea.
 
-TODO LO DEMÁS QUEDA IDÉNTICO: la cabeza, el largo y el grueso del hocico, la nariz, los bigotes, las orejas, las cejas, el cuello, el pecho, el brazo y la mano que escribe, el lápiz, los colores, el grosor de las líneas, el tamaño y la posición.
+LO DEMÁS, IGUAL A LA BASE:
+6. EL CUELLO une la cabeza y el cuerpo con una sola línea suave. En la base se notan cortes en la nuca y debajo de la oreja: bórralos, con el pelo y la sombra continuos.
+7. LA CORREA oscura baja cruzada por el pecho, sola: sin hebilla.
+8. LA LIBRETA, acostada frente a él, con el espiral en el lado derecho y los renglones en el mismo sentido del espiral. El lápiz toca la hoja donde termina el último renglón.
+9. LAS MANOS: una escribe y la otra sostiene la libreta por el borde de atrás.
+
+ES EL MISMO TINO: el largo y el grueso del hocico, el tamaño de la cabeza, de la nariz, de los ojos y de las orejas, el cuello y los colores son los del SVG. No engordes la cabeza ni el hocico, y no los acortes para que quepan.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, no blanco ni verde. Sin la línea dorada. El cuerpo termina en un corte recto horizontal, a 88 % del alto, sin contorno abajo; solo la libreta baja un poco más, hasta 91 %. Nada toca los bordes del lienzo. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1, en el mismo lugar y del mismo tamaño que en tu dibujo. La línea dorada pasa entera por delante del cuerpo; solo la libreta la tapa. No cambies nada de la ventana.
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, sin puntos ni manchas sueltas. Todo en el mismo lugar y del mismo tamaño que en la base. El cuerpo termina en un corte recto horizontal, sin contorno abajo; solo la libreta baja un poco más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1. El lienzo de la imagen 1 ocupa el 90 % del ancho de la ventana, centrado, y el corte del cuerpo queda justo en la línea dorada. Solo la libreta tapa esa línea. Las orejas no tocan "Dime cuánto hay y yo lo anoto." y la libreta no toca la casilla morada. No cambies nada de la ventana.
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura, sin brillos y sin degradados.
+
 ANTES DE ENTREGAR, REVISA:
-1. Pon la imagen nueva encima de tu dibujo anterior. ¿Coincide todo, menos los ojos, la boca, la hebilla, el codo, la otra mano, y el espiral y los renglones de la libreta?
-2. ¿La boca está cerrada y la puntita de la lengua se ve por un lado, sin colgar?
-3. ¿Se ve concentrado y contento, no cansado, enfermo ni burlón?
-4. ¿Los ojos miran la punta del lápiz?
-5. ¿La hebilla se ve completa y no la toca nada?
-6. ¿El espiral está solo en el lado derecho, lejos de Tino, y los renglones van en su mismo sentido? Si los renglones van de lado a lado de la pantalla, están mal.
-7. ¿La otra mano está en el borde de atrás, sin tocar el espiral?
+1. Mira solo la cara, del tamaño de una estampilla. ¿Lo primero que piensas es "está concentrado"? Si parece loco, pícaro, bravo, triste o dormido, corrígela.
+2. ¿La cabeza está agachada hacia la libreta?
+3. ¿Los dos ojos miran la punta del lápiz?
+4. Pon tu dibujo encima de la base. ¿Coinciden la cabeza, el hocico, el cuerpo, las manos y la libreta?
+5. ¿No quedó ningún corte en el cuello?
 Si algo falla, corrígelo antes de entregar.
 
-NO PONGAS: textos, letras, números, gotas, babas, líneas de movimiento, el carriel ni un segundo Tino.
+NO PONGAS: textos, letras, números, gotas, líneas de movimiento, el carriel, la hebilla ni un segundo Tino. Dos brazos, dos manos y dos orejas.
 ```

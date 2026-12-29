@@ -67,6 +67,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 - **¿Cuándo un tropiezo gracioso?** Solo si el momento es pesado y una sonrisa lo aliviana: gastar o sacar dinero. Al saludar, al recibir, al prestar o al pasar dinero va tranquilo y amable. En duda, sin chiste. Un chiste en cada ventana cansa.
 - **El chiste es de Tino, nunca de la persona.** Ni triste, ni bravo, ni regañando: nadie se debe sentir juzgado por anotar.
 - **Serio y tranquilo** en deudas, lo vencido, emergencias y salud.
+- **Si cambia la expresión, la cara se muestra ya armada,** no solo con flechas: "todo igual, solo mueve las pupilas" dio cara de loco (2026-12-29). Se mira en tamaño de celular antes de entregarla.
 - Nada de esto cambia al personaje (regla 6): la gracia sale de las cejas, los ojos, la boca y los brazos.
 
 **6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
@@ -126,7 +127,7 @@ Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma not
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
 | ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una ramita de café en la cabeza y no se ha dado cuenta. Astrid descartó los granos volando | **boceto entregado, sin su visto:** [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp), prompt 35. Mientras llega, en la app sigue `anota`: su cuerpo es el del original, pero escribe antes de que le digan algo |
-| Dime cuánto hay y yo lo anoto | Escribe con la libreta acostada en la línea, como en una mesa, y se muerde la lengua de concentrado. La libreta va acostada de izquierda a derecha, frente a él: el espiral, al extremo derecho. Ideas de Astrid, 2026-12-29 | **dibujado y le gustó;** cumple las medidas (1 a 2 % de diferencia). Falta una pasada: [boceto](tino/boceto-lengua.webp), prompt 38. Al ponerlo, la ventana toma la línea curva de `saludo.css`. `anota` no se borra: sale en otras |
+| Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **el segundo dibujo no le gustó** (cara de loco, cabeza quieta). [Boceto nuevo](tino/concentrado/boceto.webp), prompt 38, falta su visto. Va al 90 % del ancho. Al ponerlo, la ventana toma la línea curva de `saludo.css`. `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
