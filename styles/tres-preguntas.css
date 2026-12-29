@@ -6,7 +6,7 @@
    ============================================================ */
 
 @media (max-width: 1023px) {
-  .mano[data-pantalla="preguntas"] { --ent-curva: 28px; --ent-barra: 58px; --preg-arriba: clamp(196px, 43dvh, 400px); --preg-tino: clamp(42px, 12.6vw, 52px); --preg-yo: clamp(34px, 10.2vw, 42px); }
+  .mano[data-pantalla="preguntas"] { --ent-curva: 28px; --ent-barra: 58px; --preg-arriba: clamp(196px, 43dvh, 400px); --preg-tino: clamp(42px, 12.6vw, 52px); --preg-yo: var(--preg-tino); }
 
   /* ── LA BARRA ─────────────────────────────────────────────── */
   .mano .anotar__cab[data-es] { position: relative; z-index: 2; align-items: center; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: var(--barra-honda); box-shadow: var(--fk-ent-barra-sombra); color: var(--fk-portada-tinta); }
@@ -21,7 +21,7 @@
   /* Como en un chat: Tino a la izquierda; debajo, a la derecha, la persona. */
   .preg-turno, .preg-ahora { display: grid; grid-template-columns: var(--preg-tino) minmax(0, 1fr) var(--preg-yo); align-items: end; gap: 6px 7px; }
   .preg-cara { grid-column: 1; box-sizing: border-box; width: var(--preg-tino); height: var(--preg-tino); border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-tiquete-blanco) url("../assets/tino/tino-asomado.webp") 74% 6% / 152% no-repeat; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
-  .preg-cara--yo { display: grid; grid-column: 3; place-items: center; width: var(--preg-yo); height: var(--preg-yo); background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: 1.1875rem; line-height: 1; font-weight: var(--fk-font-bold); }
+  .preg-cara--yo { display: grid; grid-column: 3; place-items: center; width: var(--preg-yo); height: var(--preg-yo); background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: calc(var(--preg-tino) * 0.5); line-height: 1; font-weight: var(--fk-font-bold); }
   .preg-cara--yo > .icon { --fk-icon-size: 18px; }
   .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: var(--fk-preg-forma-ella); background: linear-gradient(var(--fk-tiquete-blanco) 30%, var(--fk-preg-ella)); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
   .preg-ella, .preg__q, .preg-ahora > label { grid-column: 2 / -1; justify-self: start; }
