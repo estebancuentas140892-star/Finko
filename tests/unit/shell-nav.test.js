@@ -15,7 +15,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  markActiveNav, toggleTheme, elegirTema, temaElegido, initShell, toggleSidebarCollapse, initSidebarCollapse,
+  markActiveNav, toggleTheme, elegirTema, ponerTemaDeLlegada, temaElegido, initShell, toggleSidebarCollapse, initSidebarCollapse,
 } from '../../modules/ui/shell.js';
 
 describe('markActiveNav()', () => {
@@ -365,6 +365,21 @@ describe('elegirTema(): claro, oscuro o como el celular (ADR 370)', () => {
     expect(temaElegido()).toBe('dark');
     elegirTema('raro');
     expect(localStorage.getItem('fk_theme')).toBe('raro');
+  });
+
+  it('quien llega por primera vez abre claro de 6 a. m. a 6 p. m., y desde ahí no cambia solo (ADR 392 D6)', () => {
+    const llega = (hora, oscuro = false) => {
+      localStorage.removeItem('fk_theme');
+      vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: oscuro });
+      ponerTemaDeLlegada(hora);
+      return localStorage.getItem('fk_theme');
+    };
+    expect([5, 6, 17, 18].map(h => llega(h))).toEqual(['dark', 'light', 'light', 'dark']);
+    expect(llega(10, true)).toBe('dark');
+    localStorage.setItem('fk_theme', 'dark');
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false });
+    ponerTemaDeLlegada(10);
+    expect(localStorage.getItem('fk_theme')).toBe('dark');
   });
 
   it('se guarda lo escogido y solo esa tecla queda apretada', () => {

@@ -1070,7 +1070,7 @@ test.describe.serial('Onboarding', () => {
     await page.locator('#onboarding-nombre').fill('Julián');
     await page.locator('#form-onboarding [type="submit"]').click();
 
-    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Para seguir, acepta los términos y el tratamiento de tus datos');
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Acepta los términos y el tratamiento de tus datos');
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Julián');
     await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding[data-open]')).toBeVisible();

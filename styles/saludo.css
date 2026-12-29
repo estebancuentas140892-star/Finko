@@ -80,6 +80,37 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   .pu--saludo.pu--nombre .pu-globo > b[data-largo="corto"] { font-size: 1.875rem; white-space: nowrap; }
 }
 
+/* ── EN CLARO, DE PLATA (ADR 392) ─────────────────────────────────
+   La parte de arriba lleva el tono de la casilla del nombre, y el saludo va en
+   verde. El oscuro y el computador conservan su verde noche. */
+@media (max-width: 1023px) {
+  body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) { --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
+  body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-llegada { background: var(--fk-metal-plata); }
+  body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-globo > b { filter: none; }
+}
+/* Mientras se escribe (ADR 392 D2): todo lleva el fondo de abajo y el conjunto
+   queda junto al teclado. Sin Tino a la vista, quien habla es Finko. */
+.pu-globo__finko { display: none; }
+@media (max-width: 1023px) and (orientation: portrait) {
+  html[data-teclado] .primer-uso .modal__body:has(.pu--saludo) { padding-bottom: 0; }
+  html[data-teclado] .primer-uso .pu--saludo > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; padding-block: 8px; background: none; }
+  html[data-teclado] .pu--saludo > .pu-llegada::after { content: none; }
+  html[data-teclado] body .pu--saludo > .pu-cuadro { margin-bottom: 0; padding-top: 0; padding-bottom: 12px; }
+  html[data-teclado] .pu--saludo .pu-cuadro > .pu__pie > .pu-boton.pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
+  html[data-teclado] .pu--saludo .pu-nombre:focus-within { box-shadow: var(--fk-metal-plata-borde); }
+  html[data-teclado] .pu--saludo .pu-globo.pu-globo > b[data-largo="corto"] { font-size: min(3rem, 12.6vw); line-height: 1.15; }
+  html[data-teclado] .pu--saludo .pu-globo.pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: min(1.25rem, 5.2vw); }
+  html[data-teclado] .pu--saludo .pu-globo__tino { display: none; }
+  html[data-teclado] .pu--saludo .pu-globo__finko { display: inline; }
+  /* Si no caben el saludo y su frase, queda el saludo; si tampoco, ninguno se corta. */
+  @container (max-height: 100px) { html[data-teclado] .pu--saludo .pu-globo.pu-globo > span { display: none; } }
+  @container (max-height: 52px) { html[data-teclado] .pu--saludo .pu-globo { display: none; } }
+}
+@media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu--saludo .pu-globo__tino { display: none; }
+  .pu--saludo .pu-globo__finko { display: inline; }
+}
+
 /* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
    Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
    La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */

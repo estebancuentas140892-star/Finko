@@ -159,6 +159,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.goto('/');
     await page.locator('#onboarding-nombre').fill('Camila');
     const encima = () => page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)?.closest('.modal-overlay')?.id);
+    await onb(page).getByRole('button', { name: 'Leer lo que aceptas' }).click();
     for (const [id, titulo] of [['terminos-y-condiciones', 'Términos'], ['tratamiento-de-datos-personales', 'Tratamiento'], ['politica-de-privacidad', 'Política']]) {
       await onb(page).locator(`[data-doc="${id}"]`).click();
       await expect(page.locator('#modal-legal-title')).toContainText(titulo);
@@ -168,7 +169,12 @@ test.describe('primer uso (ADR 271)', () => {
       else await page.locator('#modal-legal [data-action="modal-close"]').click();
       await expect(page.locator('#modal-legal[data-open]')).toHaveCount(0);
       await expect.poll(encima).toBe('onboarding');
+      // Con Escape también se cierra solo el documento (ADR 392 D5).
+      await expect(onb(page).locator('.pu-hoja--leer')).toBeVisible();
     }
+    await page.keyboard.press('Escape');
+    await expect(onb(page).locator('.pu-hoja--leer')).toHaveCount(0);
+    await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
   });
 
@@ -658,10 +664,10 @@ for (const [letra, izquierda] of [[100, 'davivienda'], [200, 'efectivo']]) {
 test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 787 });
   await page.goto('/');
-  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-leer', '.pu-boton', '.pu__salidas']
+  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-boton', '.pu__salidas']
     .map((q) => r.querySelector(q).getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
   for (const c of cajas) expect([Math.round(c.left), Math.round(c.right)]).toEqual([Math.round(cajas[0].left), Math.round(cajas[0].right)]);
-  for (const i of [1, 2, 3]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
+  for (const i of [1, 2]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
   // Y todo cabe sin deslizar.
   await expect.poll(() => page.locator('#onboarding').evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
 });
@@ -857,7 +863,7 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     expect(await cuadro()).toBe(sinAviso);
 
     // La pieza se toca en cualquier parte, y el aviso se va (D5).
-    await onb(page).locator('.pu-aceptar').click({ position: { x: 300, y: 30 } });
+    await onb(page).locator('.pu-aceptar').click({ position: { x: 200, y: 30 } });
     await expect(page.locator('#onboarding-acepto')).toBeChecked();
     await expect(page.locator('#onboarding-falta-casilla')).toHaveCount(0);
     await expect(onb(page).locator('.pu-aceptar')).toContainText('Acepto los términos y el tratamiento de mis datos');

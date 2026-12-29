@@ -34,9 +34,9 @@
 import { loadData, initFlushOnHide } from '../core/storage.js';
 import { abrirVueltaDeArranque } from '../infra/misma-vuelta.js';
 import { capturarEnlaceDeAcceso } from '../infra/nube.js';
-import { EventBus } from '../core/state.js';
+import { S, EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
-import { initShell, markActiveNav, initSidebarCollapse, apartarDegradados } from './shell.js';
+import { initShell, ponerTemaDeLlegada, markActiveNav, initSidebarCollapse, apartarDegradados } from './shell.js';
 import { initFranja } from './franja.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
@@ -150,6 +150,7 @@ setTimeout(_indicadoresAlDia, 0);
 window.addEventListener('online', _indicadoresAlDia);
 
 aplicarDetalle();
+if (!S.onboarded) ponerTemaDeLlegada();
 initShell();
 initFranja();
 initSidebarCollapse();

@@ -130,6 +130,19 @@ export function temaElegido() {
   return t === 'light' || t === 'auto' ? t : 'dark';
 }
 
+/**
+ * Con qué abre quien llega por primera vez (ADR 392 D6): claro de 6 a. m. a
+ * 6 p. m., y oscuro el resto o si su celular ya está en oscuro. Queda guardado:
+ * desde ahí manda lo que la persona escoja en "Tu perfil".
+ *
+ * @param {number} [hora] - la del celular, de 0 a 23.
+ */
+export function ponerTemaDeLlegada(hora = new Date().getHours()) {
+  if (localStorage.getItem(THEME_KEY) !== null) return;
+  const enOscuro = Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+  localStorage.setItem(THEME_KEY, hora >= 6 && hora < 18 && !enOscuro ? 'light' : 'dark');
+}
+
 /** ¿Va claro con lo que se escogió? Con `auto` lo dice el sistema. */
 const _vaClaro = (tema) => (tema === 'auto' ? Boolean(window.matchMedia?.(MQ_CLARO).matches) : tema === 'light');
 

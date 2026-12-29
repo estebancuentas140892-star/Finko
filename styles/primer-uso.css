@@ -103,10 +103,11 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 /* Aceptar es una pieza que se toca completa (ADR 348 D5): al hacerlo se pone
    verde y sale su chulo. Los documentos van aparte, para no abrirlos sin
    querer. Si falta, el mismo renglón lo pide y nada cambia de tamaño. */
-.pu-aceptar { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 8px 16px 8px 10px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.7vw); line-height: 1.25; font-weight: var(--fk-font-bold); cursor: pointer; }
-.pu-casilla__marca { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 18px 8px; background: var(--fk-aceptar-hueco); box-shadow: inset 0 0 0 2.5px var(--fk-aceptar-borde); color: transparent; }
-.pu-casilla__marca .icon { --fk-icon-size: 27px; }
-.pu-casilla--falta .pu-casilla__marca { box-shadow: inset 0 0 0 4px var(--fk-aceptar-falta); }
+.pu-aceptar { position: relative; display: flex; align-items: center; box-sizing: border-box; min-height: 60px; padding: 8px 16px 8px 78px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); color: var(--fk-text-primary); font-size: min(1.0625rem, 4.7vw); line-height: 1.25; font-weight: var(--fk-font-bold); cursor: pointer; }
+/* La marca es la punta de la pieza, como la caneca y Volver (ADR 392 D4): hundida, y verde al aceptar. */
+.pu-casilla__marca { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; width: var(--fk-esquina-ancho); border-radius: var(--pu-punta) 26px 26px var(--pu-punta); background: var(--fk-aceptar-hueco); box-shadow: inset 0 2px 5px var(--fk-aceptar-hondo), 0 0 0 2px var(--fk-aceptar-borde); color: transparent; }
+.pu-casilla__marca .icon { --fk-icon-size: 29px; stroke-width: 2.8; }
+.pu-casilla--falta .pu-casilla__marca { box-shadow: inset 0 0 0 3px var(--fk-aceptar-falta); }
 .pu-casilla--falta .pu-aceptar__texto:not(#onboarding-falta-casilla) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pu-aceptar:has(:checked) { background: var(--fk-aceptado); color: var(--fk-aceptado-tinta); }
 .pu-aceptar :checked + .pu-casilla__marca { background: var(--fk-metal-esmeralda); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-metal-tinta); }
@@ -310,6 +311,13 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 .pu-codigo:focus-within :is(span[data-sigue], .pu-codigo__cuadros:not(:has([data-sigue])) > span:last-child) { box-shadow: inset 0 0 0 3px var(--fk-pz-girasol); }
 .pu-hoja__donde { display: flex; flex-direction: column; justify-content: center; gap: 2px; box-sizing: border-box; min-height: 60px; margin: 0; padding: 8px 14px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); font-size: min(1.0625rem, 6vw); line-height: 1.25; text-align: center; text-wrap: balance; }
 .pu-hoja--codigo > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
+/* "Leer" cierra la pieza de aceptar en su otra punta, y abre los tres documentos (ADR 392 D5). */
+.pu-casilla:has(> .pu-leer-uno) { position: relative; }
+.pu-casilla:has(> .pu-leer-uno) > .pu-aceptar { padding-right: 82px; padding-left: 74px; font-size: min(1rem, 4.1vw); }
+.pu-leer-uno { position: absolute; top: 0; right: 0; bottom: 0; width: 72px; padding: 0; border: 0; text-align: center; border-radius: 26px var(--pu-punta) var(--pu-punta) 26px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.0625rem, 4.7vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-leer-doc { min-height: 60px; padding: 8px 14px; border: 0; text-align: center; border-radius: var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.125rem, 6vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+.pu-hoja__cabeza + .pu-leer-doc { border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); }
+.pu-leer-doc:last-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
 /* "¿Dónde más?": más bancos y, al final, el que se escribe. */
 .pu-otros { gap: 6px; padding-inline: 12px; }
 .pu-otros > h2 { margin: 0 0 6px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }

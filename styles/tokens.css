@@ -506,6 +506,7 @@
   --fk-pieza-suave: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
   --fk-aceptar-hueco: rgba(0, 0, 0, 0.16);
   --fk-aceptar-borde: #8fd0b5;
+  --fk-aceptar-hondo: rgba(0, 0, 0, 0.5);
   --fk-aceptar-falta: #e9bd48;
   --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
   --fk-aceptado-tinta: #ffffff;
