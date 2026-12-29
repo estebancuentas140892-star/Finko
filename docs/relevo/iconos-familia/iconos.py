@@ -105,6 +105,60 @@ I['telefono-aca'] = moch | (tl & box(0, 0, 24, 11.2)) | (asa - G(tl, .7) - G(moc
 # ... o con forro tejido: la pinta arriba y abajo
 I['telefono-aca-2'] = R(4.4, .7, 15.2, 22.6, 3.4) - line('M10.200 3.300h3.600', 1.15) - puntos(7.95, 7.5, 2.7, 3.7, 1.02) - line('M4 14.800h16M4 20.600h16', .85, 'flat') - unary_union([rombo(12 + k * 3.8, 17.7, 1.55, 1.7) - rombo(12 + k * 3.8, 17.7, .5, .55) for k in (-1.5, -.5, .5, 1.5)])
 
+# ── SEGUNDA VUELTA (Astrid, 2026-12-29): el carriel se queda por ahora; mandala, atrapasuenos y otras ideas ──
+def gira(g, k, n, desde=0): return affinity.rotate(g, desde + k * 360 / n, origin=(12, 12))
+def corona(g, n, desde=0): return unary_union([gira(g, k, n, desde) for k in range(n)])
+# Mandala: el tejido redondo con que empieza una mochila wayuu
+petalo = affinity.scale(C(12, 6.9, 1), 1.25, 2.3, origin=(12, 6.9))
+I['ajustes-mandala'] = (C(12, 12, 9.4) | corona(C(12, 2.9, 1.95), 16)) - corona(petalo, 8) - corona(rombo(12, 3.900, 1.05, 1.25), 8, 22.5) - ring(12, 12, 2.95, .85) - C(12, 12, 1.0)
+# Atrapasuenos: aro, red y tres plumas
+def pluma(x, y, k=1): return affinity.scale(fill(f'M{x} {y}c1.900 1.500 2.100 4.100 0 6.500-2.100-2.400-1.900-5 0-6.500z') - line(f'M{x} {y+2.4}v5', .6, 'flat'), k, k, origin=(x, y))
+est = [(12 + 6.3 * math.cos(math.radians(a - 90)), 8.4 + 6.3 * math.sin(math.radians(a - 90))) for a in range(0, 360, 45)]
+red = unary_union([LineString([est[k], est[(k + 3) % 8]]).buffer(.42) for k in range(8)])
+I['ajustes-atrapa'] = ring(12, 8.4, 6.8, 1.9) | red | C(12, 8.4, 1.5) | pluma(12, 16.700) | pluma(5.300, 14.900) | pluma(18.700, 14.900)
+# Familia: todos bajo un mismo sombrero vueltiao
+def sombrero(x, y, k):
+    a = fill('M-11.700-.9c-.2-1.400 1-2.100 2.300-1.700 6 1.700 12.800 1.700 18.800 0 1.300-.4 2.500.3 2.300 1.700C11.300 1.500 6.200 3.200 0 3.200S-11.300 1.500-11.700-.9z')
+    c = fill('M-6.300-3C-6.200-7 -4.200-9.300 0-9.300S6.200-7 6.300-3C2.400-2.100-2.400-2.100-6.300-3z')
+    z = LineString([(-7.2 + j * 1.6, -5.1 + (-.85 if j % 2 else .85)) for j in range(10)]).buffer(.45, join_style='mitre')
+    g = a | ((c - z) - G(a, .75))
+    return affinity.translate(affinity.scale(g, k, k, origin=(0, 0)), x, y)
+def tres(ya, yn, ra, rn, pie=23.2, dx=6.6):
+    n_ = busto(12, yn, rn, 7.6, pie)
+    return ((busto(12 - dx, ya, ra, 9.2, pie) | busto(12 + dx, ya, ra, 9.2, pie)) - G(n_.convex_hull, .85)) | n_
+so = sombrero(12, 8.6, .97)
+I['familia-sombrero'] = so | (tres(12.9, 15.4, 2.5, 2.1) - G(so, .75))
+# Familia: en el corredor de una casa de finca
+techo = fill('M10.900 1.200a2 2 0 0 1 2.200 0l9.800 6.500c1 .7.6 2.200-.6 2.200H1.700c-1.200 0-1.600-1.500-.6-2.200z')
+techo -= line('M4.700 7.300h14.600', .85, 'flat') | rombo(12, 4.600, 1.3, 1.3)
+casa = techo | R(1.900, 9.2, 1.9, 13.900, .6) | R(20.200, 9.2, 1.9, 13.900, .6)
+I['familia-finca'] = casa | (tres(13.200, 15.700, 2.1, 1.8, 23.1, 4.3) & box(4.600, 0, 19.400, 24))
+# Familia: en la hamaca
+ham = fill('M1.700 9.300C4 17 7.500 20.300 12 20.300S20 17 22.300 9.300c-3.200 4.600-6.600 6.200-10.300 6.200S4.900 13.900 1.700 9.300z')
+fle = unary_union([line(f'M{x} {y}v2.300', 1.05) for x, y in ((6.2, 18.7), (9, 20.2), (12, 20.8), (15, 20.2), (17.8, 18.7))])
+ham -= unary_union([rombo(x, y, .95, 1.1) for x, y in ((6.7, 15.4), (12, 17.9), (17.3, 15.4), (9.3, 17.2), (14.7, 17.2))])
+postes = R(.3, 4.5, 2.1, 18.600, 1) | R(21.600, 4.5, 2.1, 18.600, 1)
+cab = C(7.6, 8.7, 2.9) | C(16.4, 8.7, 2.9) | C(12, 11.4, 2.15)
+gente = (cab - (G(C(12, 11.4, 2.15), .8) - C(12, 11.4, 2.15))) - G(fill('M1.700 9.300C4 17 7.500 20.300 12 20.300S20 17 22.300 9.300c-3.200 4.600-6.600 6.200-10.300 6.200S4.900 13.900 1.700 9.300z'), .8)
+sh = sombrero(7.6, 6.4, .42)
+I['familia-hamaca'] = postes | ham | fle | (gente - G(sh, .6)) | sh
+# Su telefono: con el mismo sombrero de la familia
+so2 = affinity.rotate(sombrero(12, 7.2, .78), -7, origin=(12, 7.2))
+I['telefono-sombrero'] = so2 | ((R(4.900, 5, 14.2, 18.300, 3) - puntos(8.1, 14.300, 2.6, 3.6, 1.02) - line('M10.300 21.200h3.400', 1)) - G(so2, .8))
+# Su telefono: en la mano, con manilla tejida
+tm = R(6.200, .7, 11.200, 15.800, 2.500)
+dedos = unary_union([line(f'M17.800 {y}h2.700', 2.35) for y in (6.1, 8.95, 11.8, 14.65)])
+mano = fill('M2.500 9.700a1.500 1.500 0 0 1 3 0v5.300c0 1.500 1 2.500 2.500 2.500h12.800c-.3 1.700-1.500 2.700-3.300 3.100v2.700H6.700v-2.700c-2.700-1-4.200-3-4.200-5.900z')
+pul = box(5, 20.1, 19, 23.4)
+mano = (mano - box(5, 19.3, 19, 20.1)) - unary_union([rombo(x, 21.75, .95, 1.0) for x in (8.6, 12.1, 15.6)])
+I['telefono-mano'] = (tm - puntos(8.450, 6.300, 2.230, 3.3, .85) - line('M10.600 3.100h2.400', 1)) | ((mano | dedos) - G(tm, .8))
+# Su telefono: con la orquidea, flor nacional
+pet = lambda a, l, w: affinity.rotate(affinity.scale(C(12, 9 - l / 2, 1), w, l / 2 + .4, origin=(12, 9 - l / 2)), a, origin=(12, 9))
+sep = unary_union([pet(0, 5.9, 1.3), pet(128, 5.3, 1.3), pet(232, 5.3, 1.3)])
+flo = sep | (unary_union([pet(64, 5.900, 2.15), pet(296, 5.900, 2.15)]) - G(sep, .6))
+lab = fill('M12 9.900c1.700 0 2.500 1 2.300 2.300-.2 1.400-1.100 2.200-2.300 2.200s-2.100-.8-2.300-2.200c-.2-1.300.6-2.300 2.300-2.300z')
+I['telefono-orquidea'] = R(4.100, .7, 15.8, 22.6, 3.4) - ((flo - G(lab, .6)) - C(12, 8.900, 1.15)) - (lab - C(12, 12.100, .7)) - puntos(7.950, 18.900, 2.7, 1, 1.05, 4, 1)
+
 def f(v): 
     t=f'{v:.2f}'.rstrip('0').rstrip('.'); t=re.sub(r'^(-?)0\.',r'\1.',t); return '0' if t in('-0','') else t
 def path(g):
