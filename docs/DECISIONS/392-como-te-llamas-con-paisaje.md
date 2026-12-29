@@ -19,6 +19,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D6. El tema de llegada lo da la hora del celular:** claro de 6 a. m. a 6 p. m., y oscuro el resto o si el celular ya está en oscuro. Se decide una sola vez, al abrir, y queda guardado. Después manda lo que la persona escoja en "Tu perfil". A quien ya usa Finko no le cambia nada.
 - **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
 - **D9. Dos líneas doradas,** de lado a lado: la de arriba sube en las puntas y la de abajo baja, abrazando lo que se toca. Son de 1 px y muy suaves: Astrid pidió que casi no se noten (`--fk-saludo-linea`). La mano de Tino pasa por delante de las dos. Mientras se escribe queda solo la de arriba, junto al teclado. La línea de las demás ventanas no cambia. Reemplaza el marco que reunía las casillas en oscuro.
+- **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
 
 ## Alternativas rechazadas
 

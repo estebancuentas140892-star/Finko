@@ -957,6 +957,23 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     expect(m.sobra).toBeLessThanOrEqual(0);
   });
 
+  for (const tema of ['light', 'dark']) {
+    test(`sin aceptar, la casilla lleva el ámbar del nombre vacío; al aceptar, el renglón no cambia (${tema})`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+      await page.goto('/');
+      const fondo = s => onb(page).locator(s).evaluate(e => getComputedStyle(e).backgroundImage);
+      const renglon = await fondo('.pu-aceptar');
+      const vacia = await fondo('.pu-casilla__marca');
+      await onb(page).locator('.pu-boton').first().click();
+      await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+      expect(await fondo('.pu-casilla__marca')).toBe(await fondo('.pu-nombre'));
+      expect(await fondo('.pu-casilla__marca')).not.toBe(vacia);
+      await onb(page).locator('.pu-casilla__marca').click();
+      await expect(page.locator('#onboarding-acepto')).toBeChecked();
+      expect(await fondo('.pu-aceptar')).toBe(renglon);
+    });
+  }
+
   test('mientras se escribe: el logo sigue, Tino no sale y quien habla es Finko', async ({ page }) => {
     await page.goto('/');
     await page.locator('#onboarding-nombre').fill('Laura');

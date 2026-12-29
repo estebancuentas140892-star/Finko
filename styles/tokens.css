@@ -510,9 +510,6 @@
   --fk-paisaje-suelo: #0f2a26;
   --fk-saludo-linea: color-mix(in srgb, var(--fk-pz-girasol) 34%, transparent);
   --fk-saludo-abajo: linear-gradient(180deg, #1a4a40, var(--fk-ventana-fondo));
-  --fk-aceptar-falta: #e9bd48;
-  --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
-  --fk-aceptado-tinta: #ffffff;
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */
   --fk-aviso-cabeza: radial-gradient(70% 90% at 12% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(135deg, #1f5447, #0f342c);

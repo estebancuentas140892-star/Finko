@@ -103,9 +103,6 @@ body.light-theme {
   --fk-saludo-linea: color-mix(in srgb, var(--fk-pz-girasol) 55%, transparent);
   --fk-saludo-abajo: linear-gradient(180deg, #eef4ea, var(--fk-bg-base) 120px);
   --fk-aceptar-hondo: rgba(13, 60, 44, 0.35);
-  --fk-aceptar-falta: #a87408;
-  --fk-aceptado: linear-gradient(150deg, #c6efd7, #93d8b2);
-  --fk-aceptado-tinta: #0d3d2a;
   --fk-tinta-elegida: var(--fk-bg-surface);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-aviso-pieza-debe: var(--fk-parte-deudas);
