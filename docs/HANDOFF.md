@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: Tino anota en "Dime cuánto hay". En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: "¿Cómo te llamas?" con paisaje. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9303/9303 de unidad (2026-12-29, SW v1183) |
+| Tests unitarios + integración | 9304/9304 de unidad (2026-12-29, SW v1184) |
 | Tests E2E | 1.560/1.560 y tres que dependen del día (SW v1183). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"¿Cómo te llamas?" con paisaje - 2026-12-29**
+De día o de noche según la hora, con dos líneas doradas ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). Falta su visto en el lienzo.
 
 **"Entra con tu familia", con 8 números - 2026-12-29**
 Con las teclas de Finko y límite de intentos ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1183.
@@ -40,9 +43,6 @@ Con su logo, y cerrar en la esquina ([ADR 391](DECISIONS/391-el-aviso-del-color-
 
 **La primera vez, para todos - 2026-12-29**
 Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1180.
-
-**Gasté completo, con la factura al final - 2026-12-29**
-Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1179.
 
 ---
 

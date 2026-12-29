@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): "¿Cómo te llamas?" con paisaje de día y de noche · 2026-12-29
+
+SW v1184. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
+
+- Los paisajes son de Astrid, en webp: `publicar.js` los deja como archivos aparte y el SW los guarda para usarlos sin red.
+- Quien llega de día ve Finko claro, y de noche, oscuro. Se decide una vez y queda guardado; a quien ya usa la app no le cambia.
+- Mientras se escribe, el paisaje abarca hasta "Continuar", el logo sigue en su esquina y Tino no sale: ahí habla Finko.
+- Los tres documentos legales pasan a "Leer". Las pruebas del navegador corren en oscuro para no depender de la hora.
+
 ### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
 
 SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).

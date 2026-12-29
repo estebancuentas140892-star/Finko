@@ -92,7 +92,9 @@ const tecladoDelCelular = (p) => p.evaluate(() => {
   document.body.append(t);
 });
 async function abrirDocumento(p) {
-  await p.locator('.pu-leer [data-doc="terminos-y-condiciones"]').click();
+  await p.locator('.pu-leer-uno').click();
+  await p.waitForTimeout(400);
+  await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click();
   await p.waitForTimeout(500);
 }
 async function volverAEntrar(p) {
@@ -167,11 +169,11 @@ export default {
   listo: '#onboarding-nombre',
   grupos: [
     {
-      id: 'nombre', titulo: '1. Tu nombre',
+      id: 'nombre', titulo: '1. Tu nombre', visto: ['claro', 'oscuro'],
       pasos: [
         { id: 'abre', titulo: 'Así abre', dice: 'Finko saluda y pide una sola cosa: el nombre. Nada se marca solo.', toca: { '.pu-nombre': 'nombre', '[data-action="onboarding-nino"]': 'nino', '[data-action="nube-codigo-nino"]': 'codigo', '[type="submit"]': 'faltan', '.pu-casilla': 'falta-nombre' } },
         { id: 'escribiendo', titulo: 'Mientras escribe', dice: 'Con el teclado abierto quedan el nombre y “Continuar”. El saludo cambia con cada letra.', antes: async (p) => { await nombre(p, 'Laura', false); await tecladoDelCelular(p); }, foco: true },
-        { id: 'nombre', titulo: 'Ya escribió su nombre', dice: 'El saludo ya dice “¡Hola, Laura!”. Falta aceptar.', antes: (p) => nombre(p, 'Laura', false), toca: { '.pu-casilla': 'acepta', '.pu-leer': 'documento', '[type="submit"]': 'falta-casilla' } },
+        { id: 'nombre', titulo: 'Ya escribió su nombre', dice: 'El saludo ya dice “¡Hola, Laura!”. Falta aceptar.', antes: (p) => nombre(p, 'Laura', false), toca: { '.pu-casilla': 'acepta', '.pu-leer-uno': 'documento', '[type="submit"]': 'falta-casilla' } },
         { id: 'acepta', titulo: 'Aceptó', dice: 'La casilla se llena de verde. “Continuar” lleva a dónde tiene su dinero.', antes: (p) => nombre(p), toca: { '[type="submit"]': 'lugares', '.pu-casilla': 'nombre' } },
         { id: 'documento', titulo: 'Tocó “Términos”', dice: 'El documento se abre encima. Al cerrarlo, todo sigue como estaba. Igual con “Mis datos” y “Privacidad”.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirDocumento(p); } },
         { id: 'documento-baja', titulo: 'Deslizó el documento', dice: 'Se lee completo. Lo de atrás no se mueve y la X queda a la mano.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirDocumento(p); await deslizar(p, '.modal-overlay[data-open] .modal__body'); } },

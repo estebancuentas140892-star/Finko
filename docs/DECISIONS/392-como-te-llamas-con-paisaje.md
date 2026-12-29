@@ -1,7 +1,7 @@
 # ADR 392: "¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche
 
 - **Fecha:** 2026-12-29
-- **Estado:** En curso. Programado, con los dos fondos de Astrid. Falta su visto en el lienzo.
+- **Estado:** En curso. Aprobado en el chat y montado en el lienzo; falta su visto ahí para publicarlo.
 - **Alcance:** la primera pantalla de la persona adulta, en el teléfono, y el tema de quien llega por primera vez. Cambia el [388](388-tino-saluda-de-cerca.md) y el [348](348-tino-saluda-sin-cuadro.md) D5; completa el [370](370-el-tema-en-tu-perfil.md).
 
 ## Contexto
@@ -12,14 +12,18 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 
 - **D1. Un paisaje detrás,** de las montañas de Colombia: de día en claro, de noche en oscuro. Los dibujó Astrid (prompts 41 y 42), con las mismas formas. Van en webp y no en SVG, que perdía el detalle de las palmas.
 - **D2. Mientras se escribe,** solo el paisaje, el saludo, el nombre y Continuar, junto al teclado. Tino no sale; el logo sigue en su esquina. El paisaje termina en curva, con su línea dorada: así se ve igual que arriba al llegar.
-- **En oscuro,** una bandeja reúne las piezas; en claro van sueltas.
 - **D3. "Soy Tino" solo si él se ve.** Si no, "Finko te ayuda con tu dinero".
 - **D7. El saludo, con la letra sin apretar** y aire entre sus dos renglones, en toda la primera vez.
 - **D4. La marca de aceptar es la punta de la pieza,** como la caneca y Volver.
 - **D5. "Leer" en vez de tres botones.** Abre "Lo que aceptas", con los tres documentos. Al cerrar uno se vuelve a esa hoja. La pantalla del niño conserva sus tres botones hasta su turno.
 - **D6. El tema de llegada lo da la hora del celular:** claro de 6 a. m. a 6 p. m., y oscuro el resto o si el celular ya está en oscuro. Se decide una sola vez, al abrir, y queda guardado. Después manda lo que la persona escoja en "Tu perfil". A quien ya usa Finko no le cambia nada.
+- **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
+- **D9. Dos líneas doradas,** de lado a lado: la de arriba sube en las puntas y la de abajo baja, abrazando lo que se toca. Son de 1 px y muy suaves: Astrid pidió que casi no se noten (`--fk-saludo-linea`). La mano de Tino pasa por delante de las dos. Mientras se escribe queda solo la de arriba, junto al teclado. La línea de las demás ventanas no cambia. Reemplaza el marco que reunía las casillas en oscuro.
 
 ## Alternativas rechazadas
+
+- **Una sola línea con las puntas hacia abajo, o la misma más abajo:** Astrid quería las dos.
+- **La segunda línea alrededor de las casillas:** queda muy pegada al nombre.
 
 - **Arriba en plata:** mejoró, pero no convenció a Astrid.
 - **Tino asomado mientras se escribe:** Astrid prefirió el paisaje solo.
@@ -29,4 +33,4 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 ## Consecuencias
 
 - Hasta hoy, sin nada guardado, Finko abría siempre oscuro. Ahora, de día, quien llega ve la versión clara en toda la app.
-- Las pruebas que abren sin datos dependen de la hora: fijan el tema o el reloj.
+- Las pruebas del navegador corren con el celular en oscuro (`playwright.config.js`), para no depender de la hora. Lo de la hora se prueba con su reloj.

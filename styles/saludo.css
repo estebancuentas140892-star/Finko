@@ -87,9 +87,11 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.webp") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
   body:not(.kid) .primer-uso .pu--saludo .pu-llegada { background: var(--pu-paisaje); }
   body.light-theme:not(.kid) .primer-uso .pu--saludo .pu-globo > b { filter: none; }
-  /* En oscuro, una sola bandeja reúne las piezas; en claro ya se separan solas. */
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: calc(var(--pu-aire) - 6px) 6px 14px; z-index: -1; border-radius: 32px; background: var(--fk-saludo-bandeja); box-shadow: var(--fk-saludo-bandeja-borde); content: ''; }
+  /* Dos líneas doradas (ADR 392 D9): la de arriba sube a los lados y la de abajo baja,
+     abrazando lo que se toca. Finas y suaves: apenas se notan. La mano de Tino pasa por delante de las dos. */
+  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada::after { box-shadow: inset 0 -1px 0 var(--fk-saludo-linea); }
+  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
+  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: 5px 0 0; z-index: -1; border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: inset 0 1px 0 var(--fk-saludo-linea); content: ''; }
 }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva dorada, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
@@ -102,7 +104,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   /* El logo no se va al escribir: queda en la misma esquina. */
   html[data-teclado] .pu--saludo .pu-llegada__marca { display: flex; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo { position: relative; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) 4px; padding: 0 var(--pu-borde); border-radius: 0 0 28px 28px; background: var(--pu-paisaje); background-position: center 35%; }
-  html[data-teclado] .pu--saludo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+  html[data-teclado] .pu--saludo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 0 var(--fk-saludo-linea); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { background: none; }
   html[data-teclado] body .primer-uso .pu--saludo > .pu-cuadro::before { content: none; }
   html[data-teclado] body .pu--saludo > .pu-cuadro { margin-bottom: 0; padding-top: 0; padding-bottom: 12px; }

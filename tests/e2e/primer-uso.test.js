@@ -921,3 +921,53 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     }
   });
 });
+
+test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
+  test.use({ viewport: { width: 393, height: 787 }, colorScheme: 'light', timezoneId: 'America/Bogota' });
+  for (const [hora, claro, paisaje] of [['10', true, 'dia'], ['20', false, 'noche']]) {
+    test(`a las ${hora} abre ${claro ? 'claro' : 'oscuro'}, con el paisaje de ${paisaje}, y queda guardado`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(`2026-12-29T${hora}:00:00-05:00`));
+      await page.goto('/');
+      await expect(page.locator('#onboarding-nombre')).toBeVisible();
+      expect(await page.evaluate(() => document.body.classList.contains('light-theme'))).toBe(claro);
+      expect(await onb(page).locator('.pu-llegada').evaluate(e => getComputedStyle(e).backgroundImage)).toContain(`paisaje/${paisaje}.webp`);
+      expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBe(claro ? 'light' : 'dark');
+    });
+  }
+
+  test('dos líneas doradas, una hacia arriba y otra hacia abajo, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
+    const m = await onb(page).evaluate(o => {
+      const caja = s => o.querySelector(s).getBoundingClientRect();
+      const r = document.createRange();
+      r.selectNodeContents(o.querySelector('.pu-aceptar__texto'));
+      const t = r.getBoundingClientRect();
+      const punta = (s, p) => { const e = getComputedStyle(o.querySelector(s), p); return [e.borderTopLeftRadius, e.borderBottomLeftRadius]; };
+      return {
+        puntas: [punta('.pu-llegada', '::after'), punta('.pu-cuadro', '::before')],
+        izquierda: t.left - caja('.pu-casilla__marca').right,
+        derecha: caja('.pu-leer-uno').left - t.right,
+        sobra: o.scrollHeight - o.clientHeight,
+      };
+    });
+    expect(m.puntas).toEqual([['0px', '28px'], ['34px', '0px']]);
+    expect(Math.abs(m.izquierda - m.derecha)).toBeLessThan(2);
+    expect(m.izquierda).toBeGreaterThan(8);
+    expect(m.sobra).toBeLessThanOrEqual(0);
+  });
+
+  test('mientras se escribe: el logo sigue, Tino no sale y quien habla es Finko', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Laura');
+    await page.evaluate(() => {
+      document.documentElement.dataset.teclado = 'abierto';
+      document.documentElement.style.setProperty('--fk-vv-alto', '475px');
+    });
+    await expect(onb(page).locator('.pu-llegada__marca svg')).toBeVisible();
+    await expect(onb(page).locator('.pu__tino')).toBeHidden();
+    await expect(onb(page).locator('.pu-globo__finko')).toBeVisible();
+    await expect(onb(page).locator('.pu-globo__tino')).toBeHidden();
+    expect((await onb(page).locator('.pu-boton').first().boundingBox()).y).toBeLessThan(475);
+  });
+});
