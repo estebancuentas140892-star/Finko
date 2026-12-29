@@ -321,6 +321,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #abre .cu:nth-child(5):has(small){display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:1px 12px}#abre .cu:nth-child(5):has(small) .dib{grid-row:1/3}#abre .cu:nth-child(5):has(small) .nom{align-self:end;text-align:left}
 .placa .es .ico{background:none;box-shadow:none;width:30px;height:30px}.placa .es .ico svg{width:28px;height:28px}
 
+/* volver y cerrar, parte de la casilla */
+#abre .volver,#voz .volver,#llenar.inicio .volver{top:0!important;left:0;width:64px!important;height:calc(58px + env(safe-area-inset-top,0px))!important;padding-top:env(safe-area-inset-top,0px);border-radius:0 0 0 26px!important;background:linear-gradient(180deg,rgb(255 255 255/.16),rgb(0 0 0/.26))!important;box-shadow:inset -2px 0 0 #e9bd48,inset 0 -2px 0 #e9bd48!important;color:#fff!important}#abre .volver.x,#llenar.inicio .volver.x{left:auto;right:0;border-radius:0 0 26px 0!important;box-shadow:inset 2px 0 0 #e9bd48,inset 0 -2px 0 #e9bd48!important}
 /* Tino solo donde cabe en proporcion: si no, la ventana va sin el y las casillas toman su lugar */
 .sin-tino .leer .tino{display:none!important}.sin-tino .cab{flex:none!important}.sin-tino .leer{position:static!important}.sin-tino .leer .tit{padding-bottom:clamp(8px,1.8dvh,16px)!important}
 .sin-tino .cuerpo{flex:1 1 0!important;min-height:0;max-height:none!important;display:flex!important;flex-direction:column;overflow-y:auto}
@@ -401,7 +403,7 @@ function pinta(conPanel=true){
   return`<button class="preg" data-paso="${i}" ${on} ${fijo}><span class="q">${q}</span><span class="r${i?'':' valor'}${no}" style="--n:${tx(0).length}">${(i?v[i]:+m.monto)?esc(tx(i)):'<span class="pend">Falta</span>'}</span></button>`}).join('');
  const nada=!+m.monto&&!m.nombre&&!E.edita&&p==0;
  const ini=nada&&E.como;$('llenar').classList.toggle('inicio',ini);$('extra').className=ini?'cuadros como':'';
- const tc=ini?`<p class="es">${ico(m.tipo)}${t.v}</p><h1>¿Cómo lo anotas?</h1>`:'';if(ini)$('leer').innerHTML=escena(tc,m.tipo=='gasto'?'gaste':'anota',m.tipo);$('tit-c').innerHTML=ini?enHoja(tc):'';
+ const tc=ini?`<p class="es">${ico(m.tipo)}${t.v}</p><h1>${CUENTA[m.tipo]||'¿Cómo lo anotas?'}</h1>`:'';if(ini)$('leer').innerHTML=escena(tc,m.tipo=='gasto'?'gaste':'anota',m.tipo);$('tit-c').innerHTML=ini?enHoja(tc):'';
  $('extra').innerHTML=ini?cua(m.tipo,'data-x="voz"','mic','Hablar','Dilo como lo contarías')+cua(m.tipo,'data-x="doc"','cam','Leer documento','Una factura, un recibo')+cua('','data-x="msj"','msj','Mensaje','','pl')+cua('','data-x="mano"','lapiz','A mano','','pl'):`${m.tipo=='fijo'?'':`<button data-x="dia">${ic('cal')}${dia(m.dia)}</button>`}<button data-x="foto">${ic(m.foto?'ok':'cam')}${m.foto?'Con foto':'Agregar foto'}</button>`;
  if(conPanel)panel();
  const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');$('b-x').classList.toggle('x',!vuelta);
@@ -499,6 +501,7 @@ const tono=k=>`--a:${T[k].a};--b:${T[k].z}`;
 const cua=(k,d,i,n,x='',c='')=>`<button class="cu ${c}" ${d} style="${k?tono(k):''}"><span class="dib">${ic(i)}</span><span class="nom">${n}</span>${x?`<small>${x}</small>`:''}</button>`;
 let OP='1';
 const T4=t=>{const i=t.indexOf('</p>');return i<0?['',t]:[t.slice(0,i+4),t.slice(i+4)]};
+const CUENTA={gasto:'Cuéntame tu gasto',ingreso:'Cuéntame qué te llegó',prestamo:'Cuéntame qué prestaste',retiro:'Cuéntame qué retiraste',transf:'Cuéntame qué pasaste'};
 const escena=(t,p,m)=>{const[n,q]=T4(t);return`<div class="placa" style="--a:${m?T[m].a:'#1f5447'};--z:${m?T[m].z:'#0f3029'}">${n}</div><div class="tit">${q}</div><img class="tino p-${p}" src="${IMG[p]}" alt="">`};
 const enHoja=t=>OP=='1'?`<div class="tit hoj">${t}</div>`:'';
 const DE={gasto:'Comida, compras',ingreso:'Sueldo, una venta',prestamo:'A alguien',retiro:'Del banco a efectivo',transf:'Entre tus cuentas'};

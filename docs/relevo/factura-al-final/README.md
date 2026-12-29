@@ -57,6 +57,8 @@ Al 2026-12-28, 5:30 p. m. **Nada de esto está en la app todavía.** La muestra 
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario (PR 255) | la muestra |
 | Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
+| Volver y cerrar, unidos a la casilla de arriba | **por escoger** (Astrid, 2026-12-28): del color de la casilla, parte de la casilla (recomendada, puesta en la muestra) o hundida. Cambia el aro del [ADR 367](../../DECISIONS/367-volver-y-cerrar.md) solo donde hay casilla | la muestra |
+| La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | espera el dibujo de Astrid | [prompt 31](../prompts-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
