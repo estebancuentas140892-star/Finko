@@ -852,28 +852,34 @@ NO PONGAS: textos, letras, números, el signo pesos, billetes, la otra persona, 
 
 ## 33. Retiré, "Cuéntame qué retiraste"
 
-**Ya está dibujado.** Sale en: el + de Inicio, al tocar Retiré. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-retire.webp).
+**Ya está dibujado.** Sale en: el + de Inicio, al tocar Retiré. Se adjuntan tres cosas: el SVG de Tino, el [boceto](tino/boceto-retire.webp) y la [ventana vacía](tino/ventana-retire.webp).
 
 ```text
-Te adjunto dos archivos y cada uno sirve para una cosa distinta.
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 
 1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
 2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+3. LA VENTANA VACÍA: es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
 
-QUÉ HACE: Tino retira dinero en efectivo. Está detrás de un borde, como detrás de un mostrador, y hala un billete que va saliendo de ese borde, como sale de la ranura de un cajero automático. El borde ya existe en la pantalla donde va el dibujo: no dibujes el cajero, ni la ranura, ni el mostrador. Dibuja solo a Tino y la parte del billete que ya salió.
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Tino no tapa el título, ni la flecha, ni los cuadros de abajo, ni sus íconos.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+QUÉ HACE: Tino retira dinero en efectivo. Está detrás de un borde, como detrás de un mostrador, y hala un billete que va saliendo de ese borde, como sale de la ranura de un cajero automático. El borde ya existe en la ventana: no dibujes el cajero, ni la ranura, ni el mostrador. Dibuja solo a Tino y la parte del billete que ya salió.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
 1. La cara: contenta y tranquila, con una sonrisa. Los dos ojos miran hacia abajo a la derecha, al billete.
 2. El brazo de la derecha sale del cuerpo y esa mano toma el billete por el borde de arriba, con el pulgar por delante y los demás dedos por detrás, como halándolo hacia arriba. La mano queda debajo del hocico, con aire entre los dos, y no toca los bigotes.
 3. Un solo billete, de pie, liso y derecho, sin doblarse. Es verde claro, con un marco delgado color crema y un círculo crema liso en el centro. Solo se ve la parte de arriba: la de abajo todavía no ha salido, por eso termina en un corte recto. Queda separado del cuerpo.
 4. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
-5. El cuerpo, el carriel y el billete terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
+5. El cuerpo, el carriel y el billete terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
 
-LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, la mano y el billete no tocan los bordes de los lados ni el de arriba.
+LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, la mano y el billete no tocan los bordes de los lados ni el de arriba.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
-NO PONGAS: textos, letras, números, el signo pesos, la cara de una persona en el billete, más billetes, monedas, un cajero, una ranura, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos nuevos, letras, números, el signo pesos, la cara de una persona en el billete, más billetes, monedas, un cajero, una ranura, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
 
 ---
