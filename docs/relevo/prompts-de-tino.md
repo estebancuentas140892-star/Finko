@@ -1260,3 +1260,31 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes ni monedas.
 ```
+
+## 41. La foto de perfil de Tino, con gafas negras
+
+**Solo si Carlos Mario escoge F5** (381 D32). Las gafas del [boceto](tino/boceto-gafas.webp) las puso Claude encima de un dibujo que ya está en la app: el definitivo lo hace Astrid. Se adjuntan el boceto y `assets/tino/tino-asomado.svg`. Las gafas son solo de esta foto: Tino no cambia en el resto de la app.
+
+```text
+Te adjunto dos archivos:
+
+1. MI DIBUJO (tino-asomado, en SVG): es Tino, mi personaje. Es el original y no cambia.
+2. EL BOCETO (boceto-gafas): dónde van las gafas y de qué tamaño. Los círculos azules con números y el paisaje son solo una ayuda: no los dibujes.
+
+QUÉ NECESITO: el mismo dibujo de Tino, con unas gafas negras de sol. Es su foto de perfil en un chat, como la selfie de un paseo. Debe dar risa con cariño: se cree muy importante, sin burlarse de nadie.
+
+LAS GAFAS:
+1. Dos lentes negros, grandes, que tapan los ojos completos. Cada uno con uno o dos reflejos claros en diagonal, sencillos.
+2. La pata va derecha desde el lente hasta detrás de la oreja.
+3. El puente queda apoyado en el hocico. El lente de la derecha es más angosto, porque la cara está de lado, y no se sale mucho de ella.
+El marco es grueso, de esquinas redondeadas, con el mismo contorno oscuro y el mismo acabado de mi dibujo.
+
+LO QUE NO CAMBIA: la cabeza, las orejas, el lápiz, las cejas, el hocico, la sonrisa, el cuello, el cuerpo, la correa, los colores y la textura del pelo. Ni el tamaño ni la posición.
+
+ENTRÉGAME UNA SOLA IMAGEN: Tino con las gafas, en SVG, o en PNG de 2048 px de ancho con fondo transparente de verdad. Sin paisaje, sin círculo, sin números y sin textos.
+
+ANTES DE ENTREGAR, REVISA:
+1. Mírala del tamaño de una uña. ¿Se ven las gafas y la sonrisa de una?
+2. Pon tu dibujo encima del mío. ¿Solo cambian las gafas?
+Si algo falla, corrígelo antes de entregar.
+```
