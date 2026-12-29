@@ -56,12 +56,12 @@
   .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino]) { padding-bottom: 0; }
   .preg-charla[data-tino] > .preg-ahora { z-index: 2; display: block; }
-  .preg-charla[data-tino] .preg__q { position: relative; border-radius: 20px; }
-  .preg-charla[data-tino] .preg__q::after { position: absolute; top: calc(100% - 1px); left: 50%; width: 22px; height: 12px; translate: -50% 0; background: var(--fk-preg-ella); clip-path: polygon(0 0, 100% 0, 50% 100%); content: ''; }
+  /* Se lee como el título de la pantalla anterior, sin globo: el globo es de la conversación (D28). */
+  .preg-charla[data-tino] .preg__q { padding: clamp(0px, 0.8dvh, 6px) 0 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: min(clamp(1.375rem, 3.8dvh, 1.875rem), 7.6vw); text-align: center; }
   .preg-charla[data-tino] > .ent__tino { flex: 1 1 0; }
   /* Donde se vería pequeño, no sale. */
   @media (max-height: 700px), (min-aspect-ratio: 11/20) {
-    .preg-charla[data-tino] > .ent__tino, .preg-charla[data-tino] .preg__q::after { display: none; }
+    .preg-charla[data-tino] > .ent__tino { display: none; }
     .preg-charla[data-tino] { padding-bottom: 12px; }
     .preg-charla[data-tino] > .preg-ahora { margin-block: auto; }
   }
