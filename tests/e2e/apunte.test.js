@@ -52,7 +52,7 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await abrir(page);
   const pregunta = page.locator('.preg__q');
   await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
-  await expect(pregunta).toHaveText('¿De qué fue?');
+  await expect(pregunta).toHaveText('¿Para qué fue?');
   await expect(pregunta).toBeFocused();
   await expect(boton(page)).toHaveCount(0); // lo que se escoge pasa solo a lo siguiente
   await page.click('.preg-rejilla [data-valor="Restaurantes"]');
@@ -401,7 +401,7 @@ test.describe('hablar', () => {
     await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
     await expect(page.getByRole('button', { name: 'Hablar otra vez' })).toBeVisible();
-    await expect(page.locator('.preg__q')).toHaveText('¿De qué fue?');
+    await expect(page.locator('.preg__q')).toHaveText('¿Para qué fue?');
   });
 });
 
