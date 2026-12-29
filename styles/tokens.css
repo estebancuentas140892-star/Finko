@@ -532,9 +532,9 @@
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
   /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, y el metal de sus tres dibujos. */
   --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
-  --fk-ruta-ajustes-1: #ffedc1; --fk-ruta-ajustes-2: #e6cf94; --fk-ruta-ajustes-3: #b59c5f; --fk-ruta-ajustes-4: #ecd8a4; --fk-ruta-ajustes-5: #5a4715;
-  --fk-ruta-familia-1: #ffe5f0; --fk-ruta-familia-2: #fe9bcb; --fk-ruta-familia-3: #e0529f; --fk-ruta-familia-4: #ffb0d5; --fk-ruta-familia-5: #7a0a50;
-  --fk-ruta-telefono-1: #bcd4ff; --fk-ruta-telefono-2: #78a5fe; --fk-ruta-telefono-3: #3a75ee; --fk-ruta-telefono-4: #8db3ff; --fk-ruta-telefono-5: #0b2f86;
+  --fk-ruta-ajustes-1: #e6fff2; --fk-ruta-ajustes-2: #8fe3b8; --fk-ruta-ajustes-3: #3fae7b; --fk-ruta-ajustes-4: #a5edc9; --fk-ruta-ajustes-5: #0a4a30;
+  --fk-ruta-familia-1: #ffe0e8; --fk-ruta-familia-2: #e9a5b8; --fk-ruta-familia-3: #bf607c; --fk-ruta-familia-4: #f1bac8; --fk-ruta-familia-5: #561229;
+  --fk-ruta-telefono-1: #d8f0fa; --fk-ruta-telefono-2: #8fc4dc; --fk-ruta-telefono-3: #4b8fae; --fk-ruta-telefono-4: #a7d3e6; --fk-ruta-telefono-5: #123f54;
   /* El triángulo con sombrero (ADR 394 D8): ámbar avisa, rojo es peligro. */
   --fk-aviso-1: #fff0c2; --fk-aviso-2: #ffd469; --fk-aviso-3: #eba41c; --fk-aviso-4: #ffde8a; --fk-aviso-5: #6b4300;
   --fk-peligro-1: #ffd9d2; --fk-peligro-2: #ff9a8c; --fk-peligro-3: #ee5a4a; --fk-peligro-4: #ffb0a5; --fk-peligro-5: #7a130b;

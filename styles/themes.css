@@ -157,9 +157,9 @@ body.light-theme {
   --fk-ruta-placa: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
   --fk-ruta-tinta: #12302a;
   --fk-ruta-paso: #0f6b45;
-  --fk-ruta-ajustes-1: #c0a566; --fk-ruta-ajustes-2: #8f7534; --fk-ruta-ajustes-3: #5f4a12; --fk-ruta-ajustes-4: #a0864a; --fk-ruta-ajustes-5: #3b2d06;
-  --fk-ruta-familia-1: #ea86b9; --fk-ruta-familia-2: #c93a88; --fk-ruta-familia-3: #8f0f5c; --fk-ruta-familia-4: #d4559b; --fk-ruta-familia-5: #560336;
-  --fk-ruta-telefono-1: #7f9fea; --fk-ruta-telefono-2: #2f62d8; --fk-ruta-telefono-3: #0d3aa6; --fk-ruta-telefono-4: #4a77df; --fk-ruta-telefono-5: #06215f;
+  --fk-ruta-ajustes-1: #4fa27c; --fk-ruta-ajustes-2: #1f7a52; --fk-ruta-ajustes-3: #0b4a30; --fk-ruta-ajustes-4: #35906a; --fk-ruta-ajustes-5: #04261a;
+  --fk-ruta-familia-1: #b9647f; --fk-ruta-familia-2: #8c3352; --fk-ruta-familia-3: #58122b; --fk-ruta-familia-4: #a34b68; --fk-ruta-familia-5: #2e0613;
+  --fk-ruta-telefono-1: #5b93ab; --fk-ruta-telefono-2: #256580; --fk-ruta-telefono-3: #0c3d52; --fk-ruta-telefono-4: #3f7b94; --fk-ruta-telefono-5: #04222f;
   /* El triángulo con sombrero (ADR 394 D8): ámbar avisa, rojo es peligro. */
   --fk-aviso-1: #e0a02e; --fk-aviso-2: #b87408; --fk-aviso-3: #8a5200; --fk-aviso-4: #c98715; --fk-aviso-5: #4d2d00;
   --fk-peligro-1: #ea6a5c; --fk-peligro-2: #cc2f22; --fk-peligro-3: #9a150c; --fk-peligro-4: #d94a3c; --fk-peligro-5: #560803;
