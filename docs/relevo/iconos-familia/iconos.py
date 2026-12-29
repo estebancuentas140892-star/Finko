@@ -193,6 +193,66 @@ I['familia-hamaca-b'] = (copa_p | tronco) - G(gb, .7) | ((tb - pinta(20.300, (-2
 # c) la mas sencilla
 I['familia-hamaca-c'] = te | F | gente(tela, 5.9, 6.6, 3.1, 10.7, 2.5)
 
+# ── CUARTA VUELTA: Familia como un solo objeto, igual que el mandala y el celular con sombrero ──
+# a) una sola ruana para los tres
+rua = fill('M6.400 9.300C8.500 8.300 15.500 8.300 17.600 9.300c1.700.8 2.500 2 3.100 3.800l2.500 7.200c.3.900-.2 1.500-1.100 1.500H1.900c-.9 0-1.400-.6-1.100-1.500l2.500-7.200c.6-1.800 1.400-3 3.100-3.800z')
+cabs = C(6.900, 6.100, 3.0) | C(17.100, 6.100, 3.0)
+crio = C(12, 9.700, 2.55)
+fr = unary_union([line(f'M{x} 21.300v2', 1.2) for x in (2.9, 5.9, 8.95, 12, 15.05, 18.1, 21.1)])
+rua -= line('M0 14.900h24', .85, 'flat') | line('M0 19.900h24', .85, 'flat') | unary_union([rombo(12 + k * 3.7, 17.4, 1.25, 1.35) for k in (-2, -1, 0, 1, 2)])
+sr = affinity.rotate(sombrero(6.700, 3.900, .5), -5, origin=(6.7, 3.9))
+mo = C(17.300, 1.750, 1.6)
+I['familia-ruana'] = ((rua - G(cabs, .75) - G(crio, .75)) | fr) | (cabs - G(crio, .75) - G(sr, .7)) | crio | sr | (mo - G(C(17.1, 6.1, 3.0), .5))
+I['familia-ruana'] = affinity.translate(affinity.scale(I['familia-ruana'], .95, .95, origin=(12, 24)), 0, -.55)
+# b) papa, mama e hijo con sombrero, hechos como el celular
+def munieco(x, y, w, alto, k, giro=0):
+    h = affinity.rotate(sombrero(x, y, k), giro, origin=(x, y))
+    return h, R(x - w / 2, y - 2, w, alto, min(w * .3, 3)) - G(h, .7)
+hp1, cp1 = munieco(6.0, 6.0, 8.2, 19, .52, -6)
+hp2, cp2 = munieco(18.0, 6.9, 8.0, 18.1, .5, 6)
+hp3, cp3 = munieco(12, 14.3, 6.6, 10.7, .40)
+cp1 -= unary_union([rombo(4.5, y, .95, 1.15) for y in (13.2, 16.7, 20.2)])
+cp2 -= unary_union([rombo(19.5, y, .95, 1.15) for y in (13.6, 17.0, 20.4)])
+del_ = hp3 | cp3
+I['familia-sombreros'] = ((hp1 | cp1 | hp2 | cp2) - G(del_.buffer(.6).buffer(-.6), .85)) | hp3 | cp3
+# c) la casa con corazon: techo de teja, balcon y corazon en la puerta
+tj = fill('M4.900 2.100h14.200c.7 0 1.200.3 1.500.9l3 5.700c.5 1-.1 2-1.200 2H1.600c-1.100 0-1.700-1-1.200-2l3-5.700c.3-.6.8-.9 1.500-.9z')
+tj -= unary_union([line(f'M{12+x*.8} 4.300L{12+x*1.05} 8.500', 1.4) for x in (-5.4, 0, 5.4)])
+cz = fill('M12 21.100l-4.500-4.400c-1.300-1.300-1.300-3.200-.1-4.300s2.900-1 4 .1l.6.6.6-.6c1.100-1.100 2.800-1.200 4-.1s1.200 3-.1 4.300z')
+I['familia-casa'] = tj | (R(2.500, 11.500, 19, 11.700, 1.8) - affinity.translate(affinity.scale(cz, .8, .8), 0, .35))
+
+# ── AL TAMANO REAL (28 a 36 px): ningun hueco de menos de 1.3 de ancho ──
+def sombrero_p(x, y, k, giro=0):
+    """El vueltiao para tamanos pequenos: tres picos gruesos, o una sola franja si es diminuto."""
+    a = fill('M-11.700-.9c-.2-1.400 1-2.100 2.300-1.700 6 1.700 12.800 1.700 18.800 0 1.300-.4 2.500.3 2.300 1.700C11.300 1.500 6.200 3.200 0 3.200S-11.300 1.500-11.700-.9z')
+    c = fill('M-6.600-3C-6.500-7.400 -4.400-10.200 0-10.200S6.500-7.400 6.600-3C2.500-2.100-2.500-2.100-6.600-3z')
+    if k >= .7: z = LineString([(-8.4, -6.7), (-6.3, -4.4), (-4.2, -6.9), (-2.1, -4.5), (0, -7.0), (2.1, -4.5), (4.2, -6.9), (6.3, -4.4), (8.4, -6.7)]).buffer(.62, join_style='mitre')
+    else: z = line('M-8-5.300C-3-4.400 3-4.400 8-5.300', 2.0)
+    g = a | ((c - z) - G(a, .9 if k >= .7 else 1.3))
+    return affinity.rotate(affinity.translate(affinity.scale(g, k, k, origin=(0, 0)), x, y), giro, origin=(x, y))
+# Mandala: ocho petalos que ya son la silueta, y ocho huecos grandes
+gota = fill('M12 9.300C10.500 7.900 10 6.500 10.150 5.200 10.300 3.700 11 2.900 12 2.900s1.700.8 1.850 2.300C14 6.500 13.500 7.900 12 9.300z')
+I['ajustes-mandala-p'] = (corona(affinity.scale(C(12, 4.8, 4.05), 1, 1), 8) | C(12, 12, 8)) - corona(gota, 8) - C(12, 12, 1.35)
+I['ajustes-mandala-q'] = (corona(C(12, 4.400, 3.65), 8) | C(12, 12, 8)) - corona(C(12, 4.500, 1.55), 8) - ring(12, 12, 4.0, 1.35) - C(12, 12, 1.2)
+# El celular, con la pinta gruesa y los ocho numeros mas grandes
+s8 = sombrero_p(12, 7.4, .78, -7)
+I['telefono-sombrero-p'] = s8 | ((R(4.700, 5, 14.6, 18.300, 3) - puntos(7.800, 14.200, 2.8, 4.200, 1.17)) - G(s8, .9))
+# La ruana: tres rombos grandes y franjas gruesas
+rua2 = fill('M6.400 9.300C8.500 8.300 15.500 8.300 17.600 9.300c1.700.8 2.500 2 3.100 3.800l2.500 8c.3.900-.2 1.500-1.100 1.500H1.900c-.9 0-1.400-.6-1.100-1.500l2.500-7.200c.6-1.800 1.400-3 3.100-3.800z')
+rua2 -= unary_union([rombo(12 + k * 4.900, 16.500, 1.75, 2.05) for k in (-1, 0, 1)]) | line('M0 20.700h24', 1.25, 'flat')
+fr2 = unary_union([line(f'M{x} 21.900v1.500', 1.7) for x in (3.2, 7.6, 12, 16.4, 20.8)])
+sr2 = sombrero_p(6.700, 4.100, .5, -5)
+g_ = ((rua2 - G(cabs, .95) - G(crio, .95)) | fr2) | (cabs - G(crio, .95) - G(sr2, .8)) | crio | sr2 | (C(17.400, 1.700, 1.75) - G(C(17.1, 6.1, 3.0), .75))
+I['familia-ruana-p'] = affinity.translate(affinity.scale(g_, .95, .95, origin=(12, 24)), 0, -.55)
+
+# Los tres con sombrero, con la misma revision
+def mun_p(x, y, w, alto, k, giro=0):
+    h = sombrero_p(x, y, k, giro)
+    return h, R(x - w / 2, y - 2, w, alto, min(w * .3, 3)) - G(h, .8)
+a1, b1 = mun_p(6.0, 6.2, 8.2, 18.8, .52, -6); a2, b2 = mun_p(18.0, 7.1, 8.0, 17.9, .5, 6); a3, b3 = mun_p(12, 14.4, 6.6, 10.6, .42)
+b1 -= unary_union([rombo(4.500, y, 1.3, 1.65) for y in (14.300, 19.0)]); b2 -= unary_union([rombo(19.500, y, 1.3, 1.65) for y in (14.300, 19.0)])
+I['familia-sombreros-p'] = ((a1 | b1 | a2 | b2) - G((a3 | b3).buffer(.6).buffer(-.6), 1.0)) | a3 | b3
+
 def f(v): 
     t=f'{v:.2f}'.rstrip('0').rstrip('.'); t=re.sub(r'^(-?)0\.',r'\1.',t); return '0' if t in('-0','') else t
 def path(g):
