@@ -18,6 +18,7 @@ SW v1184. Tarjeta LIM.1. Nada cambia en pantalla.
 
 - 336 clases de estilo, `ui/hamaca.js`, `ui/inicio-avanzado.js`, el dibujo de la hamaca y sus pruebas.
 - 50 funciones que solo usaban sus propias pruebas.
+- "Importar gastos desde CSV" y su descarga, que ningún botón abría desde el [ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md). Lo ya importado se conserva. El Excel del mes, en Movimientos, sigue igual.
 - Quedan unas 320 piezas: las que tocan los PR abiertos esperan a que se unan.
 
 ### docs: nada queda desactualizado ni sobrando · 2026-12-29

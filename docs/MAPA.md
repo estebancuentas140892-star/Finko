@@ -43,7 +43,7 @@ El computador usa otras vistas: casi siempre el `view.js` de la misma carpeta ([
 | | Análisis | `#analisis` | `analisis/` |
 | | Ajustes | `#config` | `config/` |
 
-**Sin pantalla propia:** `resumen/` (avisos de Inicio en el computador), `logros/` (se guardan en silencio), `informes/` (el PDF y el Excel), `import/` y `export/` (los gastos en CSV), `aprende/` y `nino/` (la app del niño).
+**Sin pantalla propia:** `resumen/` (avisos de Inicio en el computador), `logros/` (se guardan en silencio), `informes/` (el PDF y el Excel), `aprende/` y `nino/` (la app del niño).
 
 **Cada carpeta por dentro:** `logic.js` hace las cuentas, `view.js` o `telefono.js` dibuja, `index.js` responde a los toques.
 

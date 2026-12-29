@@ -31,11 +31,9 @@
     "totalAvisosHoy"
   ],
   "acciones": [
-    "abrir-import",
     "bloque-mes-next",
     "bloque-mes-prev",
     "eliminar-transferencia",
-    "exportar-gastos-csv",
     "gastos-mas-filtros",
     "limites-sugerencia-descartar",
     "modal-open",

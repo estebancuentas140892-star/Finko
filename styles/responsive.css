@@ -553,9 +553,6 @@
   .proyeccion-grid {
     grid-template-columns: 1fr;
   }
-  .import-resumen {
-    grid-template-columns: repeat(2, 1fr);
-  }
   /* Modal header padding más compacto */
   .modal__header {
     padding: var(--fk-space-4) var(--fk-space-5);

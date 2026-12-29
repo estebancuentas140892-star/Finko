@@ -166,9 +166,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `compromisos/` | Gastos fijos + deudas (Avalancha/Bola de nieve) + pago en lote (sección visible "Por pagar") | `view.js` partido en `views/` (dashboard, estrategia, estrategia-impacto, formularios, lista, lote); `logic.js` partido en `logic/` (modelo, alertas, estrategia, abonos), ambos con barrel |
 | `documentos/` | Lector de recibos (ADR 228) | `imagen.js` y `logic.js` puros; `motor.js` llega con `import()` |
 | `config/` | Ajustes, perfil, exportar/importar backup completo | sin `logic.js` propio; suma `bloqueo.js` (candado con PIN) y `legal.js` (aceptación versionada) |
-| `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
-| `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
 | `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)); PDF tipo extracto (ADR 240) | `extracto.js`, `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
 | `logros/` | Sistema de logros y rachas (gamificación) | se guardan en silencio, sin pantalla (ADR 101) |
@@ -459,7 +457,7 @@ Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles
 | El banco no se detecta o el logo no aparece | `infra/bancos.js`, `infra/marcas.js` |
 | Un formulario no valida o no muestra el error | `infra/form-errors.js` |
 | Falta una notificación de compromiso próximo | `infra/notificaciones.js` |
-| El CSV de gastos no importa/exporta bien | `infra/csv.js`, `dominio/import/`, `dominio/export/` |
+| El archivo del mes para Excel sale mal | `infra/csv.js`, `dominio/movimientos/logic.js` |
 | Algo se ve mal visualmente | usar la tabla de 13.4 para ubicar el archivo CSS, luego buscar la clase por nombre (`grep -n "\.clase-buscada" styles/components/*.css`) |
 | El Service Worker sirve una versión vieja | `service-worker.js`, revisar el número de versión de cache (runbook 3 de [`OPERACION.md`](OPERACION.md)) |
 
