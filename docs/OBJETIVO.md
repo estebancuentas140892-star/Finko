@@ -55,13 +55,13 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Ahorro: Fondo** | *¿Cuántos meses aguanto si pasa algo?* | Dinero para emergencias. Sigue en sus cuentas | *Compras que ya se esperan* |
 | **Ahorro: Reservas** | *¿Qué viene y cuánto tengo listo?* | Compras que se olvidan y pesan: aseo, ropa, regalos, SOAT | *Emergencias* |
 | **Ahorro: Metas** | *¿Cuánto me falta para lo que quiero?* | Lo reunido, el avance y aportar | *Lo que se paga cada mes* |
-| **Ahorro: Inversión** | ¿Qué tengo, cuándo vence y cuánto gana? | Cada inversión. En Principiante, solo si ya tiene una | *Recomendar dónde invertir* |
+| **Ahorro: Guardado** (hoy, Inversión) | ¿Qué guardo sin un plan, y cuánto crece? | Natillera, alcancía y dinero en casa; desde Intermedio, CDT y fondos; en Avanzado, acciones y Bitcoin ([más](relevo/ahorro-sin-meta.md)) | *Recomendar dónde invertir* |
 | **Movimientos** | *¿Qué entró, qué salió y cuándo?* | El historial completo: buscar, filtrar y descargar. Se llena solo | *Anotar* |
 | **Calendario** | *¿Qué sigue y cuándo?* | Pagos, ingresos y recordatorios por fecha | *Crear pagos.* Prometer avisos |
 | **Análisis** | *¿En qué se va mi dinero y cómo voy?* | Comparaciones, consejos y, en Avanzado, estadísticas | *Lo urgente: va en Inicio* |
 | **Mis cuentas** | *¿Cuánto tengo y dónde está?* | Bancos, billeteras, efectivo, tarjetas e ingresos; transferir y retirar | *Sumar lo propio con lo prestado* |
 | **Me deben** | ¿Quién me debe, cuánto y desde cuándo? | Lo que prestó, y marcar lo que le pagan | Lo que él debe: va en Deudas |
-| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, nivel, valores al día, su información y la app | *Nada del día a día* |
+| **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, valores al día, su información y la app | *Nada del día a día* |
 
 - **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
 - En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.

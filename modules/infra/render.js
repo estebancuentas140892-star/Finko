@@ -9,6 +9,7 @@
  */
 
 import { S } from '../core/state.js';
+import { enLaMismaVuelta } from './misma-vuelta.js';
 import { f, esc as _esc, hoy } from './utils.js';
 import { countUp, stopCount } from './animate.js';
 import { ajustarCifrasAlPintar } from './cifra-que-cabe.js';
@@ -131,13 +132,15 @@ export function vaciarRendersProgramados() {
   // entra en la cola del tick siguiente en vez de mutar la que se recorre.
   const pendientes = [..._cola];
   _cola.clear();
-  for (const fn of pendientes) {
-    try {
-      fn();
-    } catch (err) {
-      console.error('[render] programarRender: un render agendado falló:', err);
+  enLaMismaVuelta(() => {
+    for (const fn of pendientes) {
+      try {
+        fn();
+      } catch (err) {
+        console.error('[render] programarRender: un render agendado falló:', err);
+      }
     }
-  }
+  });
 }
 
 // ── ACTUALIZACIONES DE ESTADO GLOBAL ────────────────────────────
@@ -601,7 +604,9 @@ export function inicialesDe(nombre) {
  * Re-renderiza todo: métricas globales + todos los dominios registrados.
  * Se invoca tras cualquier mutación de S que afecte múltiples secciones.
  */
-export function renderAll() {
+export const renderAll = () => enLaMismaVuelta(_renderAll);
+
+function _renderAll() {
   updSaldo();
   updSaludo();
   for (const fn of _renders) {

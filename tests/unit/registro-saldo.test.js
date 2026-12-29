@@ -323,4 +323,80 @@ describe('R-HF2: el saldo es su apertura más sus filas, ruta por ruta', () => {
     expect(S.transferencias).toHaveLength(0);
     cuadra();
   });
+
+  describe('distribuir paga cada fijo desde su cuenta (ADR 380, BUG-063)', () => {
+    const hoyDia = new Date().getDate();
+    const fijo = (id, monto, extra) => ({
+      id, descripcion: `Pago ${id}`, tipo: 'fijo', frecuencia: 'Mensual', diaPago: hoyDia, monto, activo: true, categoria: null, ...extra,
+    });
+    const preparar = (fijos, { origen = 'c1' } = {}) => {
+      S.ingresos = [{
+        id: 'ing1', descripcion: 'Salario de prueba', monto: 2_000_000, frecuencia: 'Mensual', diaPago: hoyDia,
+        activo: true, cuentaId: origen, categoria: 'Salario', fechaCreacion: '2026-01-01T00:00:00.000Z',
+      }];
+      S.compromisos = fijos;
+      S.config = { ...S.config, presetDistribucion: '50-30-20' };
+      abrirAsistenteDistribucion();
+      return document.getElementById('distribuir-ingreso-panel');
+    };
+    const confirmar = async (panel) => {
+      const dejar = panel.querySelector('[data-dist-remanente][value="cuenta"]');
+      if (dejar) { dejar.checked = true; dejar.dispatchEvent(new Event('change', { bubbles: true })); }
+      accion('confirmar-distribucion');
+      await esperar();
+    };
+    const textoDe = (panel, id) => panel.querySelector(`[data-nec-cuenta="${id}"]`).textContent;
+
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      it(`el de otra cuenta sale de ella y el resto, del ingreso (${nivel})`, async () => {
+        S.config = { ...S.config, nivel };
+        const suyo = Math.min(100_000, APERTURA.c2);
+        const panel = preparar([
+          fijo('a', suyo, { cuentaPagoId: 'c2' }),
+          fijo('b', 300_000, {}),
+        ]);
+        expect(textoDe(panel, 'a')).toMatch(/^Sale de /);
+        expect(textoDe(panel, 'b')).toBe('');
+        expect(document.getElementById('distribuir-resumen').textContent).toContain('300.000');
+        await confirmar(panel);
+        expect(saldo('c1')).toBe(APERTURA.c1 + 2_000_000 - 300_000);
+        expect(saldo('c2')).toBe(APERTURA.c2 - suyo);
+        expect(S.gastos.find(g => g.compromisoId === 'a').cuentaId).toBe('c2');
+        expect(S.gastos.find(g => g.compromisoId === 'b').cuentaId).toBe('c1');
+        cuadra();
+        accion('deshacer-distribucion');
+        await esperar();
+        expect(saldo('c1')).toBe(APERTURA.c1);
+        expect(saldo('c2')).toBe(APERTURA.c2);
+        cuadra();
+      });
+    }
+
+    it('si su cuenta no alcanza, sale del ingreso y la fila lo dice', async () => {
+      const panel = preparar([fijo('a', APERTURA.c2 + 1, { debitoAutomatico: true, cuentaDebitoId: 'c2' })]);
+      expect(textoDe(panel, 'a')).toContain('no alcanza: sale de este ingreso');
+      await confirmar(panel);
+      expect(saldo('c2')).toBe(APERTURA.c2);
+      expect(saldo('c1')).toBe(APERTURA.c1 + 2_000_000 - APERTURA.c2 - 1);
+      cuadra();
+    });
+
+    it('con solo pagos de otras cuentas también se puede confirmar', async () => {
+      const panel = preparar([fijo('a', 50_000, { cuentaPagoId: 'c2' })]);
+      await confirmar(panel);
+      expect(saldo('c1')).toBe(APERTURA.c1 + 2_000_000);
+      expect(saldo('c2')).toBe(APERTURA.c2 - 50_000);
+      cuadra();
+    });
+
+    it('con 4x1000, dos pagos vacían la cuenta sin dejarla en negativo', async () => {
+      editar('cuentas', 'c2', { exenta4x1000: false });
+      const mitad = (APERTURA.c2 - 1_000) / 2;
+      const panel = preparar([fijo('a', mitad, { cuentaPagoId: 'c2' }), fijo('b', mitad, { cuentaPagoId: 'c2' })]);
+      await confirmar(panel);
+      expect(S.gastos.reduce((s, g) => s + (g.costoGMF ?? 0), 0)).toBe(1_000);
+      expect(saldo('c2')).toBe(0);
+      cuadra();
+    });
+  });
 });

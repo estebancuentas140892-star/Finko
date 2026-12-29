@@ -40,7 +40,7 @@ const _campo = () => document.getElementById('buscar-campo');
 // ── PINTAR ───────────────────────────────────────────────────────
 
 /** Las partes que abren una hoja, con su acción. */
-const _HOJAS = { copia: 'copia-abrir', tema: 'perfil-abrir' };
+const _HOJAS = { copia: 'copia-abrir', tema: 'perfil-abrir', nivel: 'perfil-abrir' };
 
 /** Lleva a una parte: un enlace, o su hoja. */
 function _ir(p, clase, dentro) {

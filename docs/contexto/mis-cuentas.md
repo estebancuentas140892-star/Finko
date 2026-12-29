@@ -1,6 +1,6 @@
 # Ficha de contexto: Mis cuentas
 
-> Revisado: 2026-12-27 (TC.1).
+> Revisado: 2026-12-28 (BUG-063).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -94,7 +94,6 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 - 2026-12-18 OJO.2 ([ADR 166](../DECISIONS/166-un-ojo-por-seccion.md)): el ojo del encabezado en el teléfono repinta Mis cuentas (`registrarRender` en `tesoreria/index.js`); tapa también "Reparte tus $X", sus grupos y el 4x1000.
 - 2026-12-17 MEJ.2d ([ADR 227](../DECISIONS/227-primera-cuenta-e-ingresos.md) D6): archivar una cuenta desde su ficha o su fila, con Deshacer; "Cuentas archivadas" al pie las reactiva; la cuota de manejo se apaga con ella.
-- 2026-12-17 MEJ.2c ([ADR 227](../DECISIONS/227-primera-cuenta-e-ingresos.md) D4 y D5): 17 tipos de ingreso en fijos, variables y adicionales; el ingreso de una vez que parece un fijo pendiente pregunta "¿Es tu X de mes?" y lo une (`ingresoId`).
 - 2026-12-17 MEJ.2a y 2b ([ADR 227](../DECISIONS/227-primera-cuenta-e-ingresos.md) D1 a D3): "Dinero que entra" en la hoja "Agregar"; `cuenta:crear` con tipo; la cuenta de nómina ofrece anotar el salario.
 - 2026-12-17 MEJ.1 ([ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md) D3): la pregunta pasa a "¿Esta cuenta está exenta del 4x1000 (GMF)?" con "Sí, está exenta" y "No está exenta"; "tu cuenta marcada" pasa a "tu cuenta exenta" en todos los textos. Dato y cálculo sin cambios.
 - 2026-12-17 IND.1 ([ADR 224](../DECISIONS/224-valores-al-dia.md) D3): al abrir, un ingreso "Salario mínimo" con el monto exacto de un año anterior (con o sin auxilio, por frecuencia) pasa al del año vigente y lo avisa; un monto escrito a mano no se toca.
@@ -188,10 +187,12 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 - **MC.13e-2g, el foco de apertura**: ya **no** es `#distribuir-monto`, lo fija `abrirModal`. Ese campo quedó debajo del bloque educativo y enfocarlo con `preventScroll` dejaba el foco fuera de la vista: volver a enfocarlo reintroduce el problema de a11y, no lo arregla.
 - **MC.13e-2f-2, el remanente**: sin fila de ahorro ni de meta el bloque no se renderiza (una pregunta de una sola respuesta es fricción, no decisión), y elegir destino marca `data-editado` en la fila del fondo **aunque no sea la receptora**, o el automático de R3 le descontaría lo que se acaba de sumar a otra fila.
 - **MC.13e-2e, el déficit**: se mide contra el **monto del cobro**, no contra el saldo de la cuenta. El aporte al fondo entra en la cuenta y no la descuenta (ADR 009), así que un déficit que venga solo del fondo igual trae dinero a la cuenta de origen, que es donde el fondo vive.
+- **[ADR 380](../DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md), de qué cuenta sale**: `cuentaDeCadaNecesidad()` lo decide en cada recálculo; con `cuentaId` no entra al plan del ingreso (`_delIngreso()`).
 - **HF.0b, el doble crédito**: lo que el crédito automático ya acreditó de este cobro no se vuelve a sumar. La identidad es `IngresoPuntual.ingresoId` + la fecha exacta del cobro (`ultimoPagoHasta`, la misma que escribe la hoja porque las dos salen de `ocurrenciasEnMes`), nunca monto, descripción ni cuenta. Lo ya acreditado se queda en la cuenta donde entró: con dos ingresos del cobro en cuentas distintas, el asistente sigue descontando todo de la de origen, como antes. Una frecuencia sin día datable no se reconoce. El sentido inverso es la trampa siguiente.
 - **HF.0h, HF.0i y HF.1d-2, ocurrencias identificadas**: el monto propuesto es lo que falta repartir del cobro (`ocurrenciasPorDistribuir`: sin lo ya repartido; sin ninguna marca por ocurrencia, el sello de periodo cubre lo anterior a HF.0h). Lo de la hoja se reparte sin sumarse. Con dos o más ingresos hay lista de "¿qué recibiste?"; un monto distinto de lo marcado exige aclararlo (`'valor'` con un solo ingreso, `'parte'`), nunca se adivina. **Desde HF.1d-2 (ADR 143 D6)** lo repartido es el `IngresoPuntual` de la ocurrencia con `repartido: true`: Distribuir escribe uno por ocurrencia recibida (`origen: 'distribucion'`, en su fecha, `registrosDelCobroDistribuido`) y marca el de la hoja; lo que mueve entre cuentas queda en `transferencias` (`transferenciasDeLaDistribucion`). "Deshacer" quita las filas con el saldo. `config.cobrosDistribuidos` ya no se escribe: se sigue leyendo para lo repartido antes. Sin fecha datable, una sola fila de hoy ligada al ingreso principal (si no, la renta lo contaría dos veces).
 
 **Cambios realizados**:
 
+- 2026-12-28 BUG-063 (ADR 380): cada Necesidad sale de su cuenta.
 - 2026-11-15 (**HF.1d-2**, ADR 143 D6): Distribuir deja el cobro como `IngresoPuntual` y lo movido como `transferencias`; se deja de escribir `cobrosDistribuidos`.
 - 2026-07-12 a 2026-11-04: MC.13a a 13f, MC.13e-1 a 13e-2g (ADR 061), MC.18e, BUG-014, HF.0b, HF.0e, HF.0h, HF.0i (BUG-025, 030, 032 a 034), MV2.19 (ADR 110) y BUG-036, resumidos para el techo de la ficha. Detalle en el CHANGELOG de cada mes ([2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md), [2026-11](../changelog/2026-11.md)).

@@ -50,6 +50,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Para el PR 246 (Astrid):** sus siete arreglos ya están en `main`. Le queda lo que sumó después: el total arriba y "Otro lugar" completo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
+### El nivel en el perfil, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
+
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
@@ -123,4 +126,4 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
-  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva el análisis completo y, desde el 2026-12-28, solo CDT y fondos ([Guardado](relevo/ahorro-sin-meta.md)). La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.

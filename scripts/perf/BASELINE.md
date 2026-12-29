@@ -243,7 +243,7 @@ Verificado: `pnpm perf` sin regresión en las demás columnas (Inicio/Análisis/
 | Registrar → form Gasto | 376 | 208 | 326 | 194 | 300 | 167 |
 | cerrar form | 240 | 160 | 194 | 145 | 167 | 117 |
 | abrir Más | 224 | 88 | 176 | 78 | 150 | 100 |
-| Más → Análisis | 216 | 144 | 428 | 295 | 217 | 133 |
+| Más → Análisis | 216 | 144 | 428 | 295 | 250 | 133 |
 | tab Inicio (otra vez) | 72 | 32 | 160 | 95 | 100 | 50 |
 
 **Scroll** (2.400 px ida y vuelta, primera ronda):
@@ -527,3 +527,46 @@ Pintar corre en otro hilo y no frena el toque. Estilo, en la misma máquina sin 
 | comparar reglas, seis toques (ms, sin freno) | 66 | 82 | 47 |
 
 **Lo que no se recuperó:** el + abre hoy la factura completa, que es más grande que la hoja del 26. Pintar (en otro hilo) sigue en unas tres veces lo de ese día: son los relieves aprobados.
+
+## PERF.22 (2026-12-28): abrir, y un tope para no volver atrás
+
+**Por qué.** Que funcione bien en cualquier celular y no se frene con cada cambio ([ADR 379](../../docs/DECISIONS/379-la-app-rapida-en-cualquier-celular.md)).
+
+**Abrir la app ya instalada.** Navegador recién abierto, con Service Worker, CPU 6x, 600 gastos, mediana de 5.
+
+| ms | v1165 | con PERF.22 |
+|---|---|---|
+| aparece lo primero | 692 | 564 |
+| bloqueo | 889 | 571 |
+| cuadro más largo | 776 | 486 |
+| estilo | 519 | 352 |
+| todo el trabajo | 1.908 | 1.581 |
+
+**Tocar.** Las dos versiones alternadas en la misma corrida, CPU 6x, 600 gastos, promedio de dos corridas de 4.
+
+| Respuesta (ms) | v1165 | con PERF.22 |
+|---|---|---|
+| tab Gastos | 216 | 215 |
+| tab Ahorro | 184 | 178 |
+| tab Inicio | 172 | 159 |
+| tab Gastos (otra) | 152 | 148 |
+| abrir Registrar | 262 | 257 |
+| cerrar Registrar | 89 | 92 |
+| abrir Más | 174 | 166 |
+| Más a Análisis | 236 | 246 |
+| tab Inicio (otra) | 180 | 172 |
+
+**Lo que no mejoró:** la mayoría de los toques queda dentro del ruido (cerca de 5 %). Lo que se lleva ese tiempo es pintar la sección completa.
+
+## PERF.23 (2026-12-28): cambiar de claro a oscuro
+
+CPU 6x, 600 gastos, mediana de 3, sobre lo publicado. El cuadro más largo es lo que la persona espera.
+
+| ms | v1170 | v1171 |
+|---|---|---|
+| Inicio, a claro | 383 | 167 |
+| Inicio, a oscuro | 250 | 133 |
+| Ajustes, a claro | 383 | 183 |
+| Ajustes, a oscuro | 267 | 117 |
+
+**Pasar entre secciones,** revisado de nuevo: el tiempo se va en pintar la sección que se abre. No quedó un arreglo que no quite algo de la pantalla.

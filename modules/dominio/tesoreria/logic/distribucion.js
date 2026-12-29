@@ -191,6 +191,41 @@ export function pagosDeNecesidadPorMes(monto, fechas, hoyISO) {
 }
 
 /**
+ * De qué cuenta sale cada Necesidad marcada (ADR 380, BUG-063). Un pago con
+ * cuenta guardada (`cuentaDebitoId` si el banco lo descuenta solo,
+ * `cuentaPagoId` si no) sale de ella, como al pagarlo desde su ficha, y no
+ * gasta el ingreso que se reparte. Sale del ingreso (`cuentaId: null`) si no
+ * tiene cuenta, si es la misma donde entró el ingreso, si ya no está activa o
+ * si no alcanza: ninguna queda en negativo. En ese último caso,
+ * `noAlcanza` dice cuál era.
+ *
+ * El saldo se va gastando en el orden de la lista: dos pagos de la misma
+ * cuenta no cuentan dos veces el mismo dinero.
+ *
+ * Pura: no lee `S` ni el DOM.
+ *
+ * @template {{id:string|null, monto:number}} T
+ * @param {T[]} necesidades
+ * @param {{compromisos?:import('../../../core/state.js').Compromiso[],
+ *   cuentas?:import('../../../core/state.js').Cuenta[], cuentaOrigenId?:string|null}} contexto
+ * @returns {Array<T & {cuentaId:string|null, noAlcanza:string|null}>}
+ */
+export function cuentaDeCadaNecesidad(necesidades, { compromisos = [], cuentas = [], cuentaOrigenId = null } = {}) {
+  const quedan = new Map((cuentas ?? [])
+    .filter(c => c.activa !== false && c.id !== cuentaOrigenId)
+    .map(c => [c.id, Number(c.saldo) || 0]));
+  return (necesidades ?? []).map(n => {
+    const c = (compromisos ?? []).find(x => x.id === n.id);
+    const suya = (c?.debitoAutomatico ? c.cuentaDebitoId : c?.cuentaPagoId) ?? null;
+    if (!quedan.has(suya)) return { ...n, cuentaId: null, noAlcanza: null };
+    const saldo = quedan.get(suya);
+    if (saldo < n.monto) return { ...n, cuentaId: null, noAlcanza: suya };
+    quedan.set(suya, saldo - n.monto);
+    return { ...n, cuentaId: suya, noAlcanza: null };
+  });
+}
+
+/**
  * Estado de la acción "Distribuir mi ingreso" según la fecha de cobro de los
  * ingresos y el último periodo ya distribuido. Pura (sin S, sin DOM).
  *

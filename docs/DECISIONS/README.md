@@ -356,15 +356,18 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
+| 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
+| 380 | [Distribuir paga cada fijo desde su cuenta](380-distribuir-paga-desde-la-cuenta-de-cada-pago.md) | Vigente (cambia R2 del 018) |
 | 377 | [El pago que no se guardó](377-el-pago-que-no-se-guardo.md) | Vigente (completa el 301) |
 | 382 | [La primera vez, a prueba de todo](382-la-primera-vez-a-prueba-de-todo.md) | Vigente (completa el 378, 271 y 120) |
 | 378 | [La primera vez, sin tropiezos](378-la-primera-vez-sin-tropiezos.md) | Vigente (cambia parte de D5 del 346; completa el 363) |
 | 381 | [Se llena un formulario fácil, y la factura sale al final](381-llenar-facil-y-la-factura-al-final.md) | Aceptada, falta en la app (cambia D2 y D3 del 347; reemplaza el 366 y el recibo del 276) |
 | 375 | [Registrar cabe entero, sin deslizar](375-registrar-cabe-sin-deslizar.md) | Vigente (ajusta el 324) |
 | 374 | [Guardar para una emergencia, con el valor en grande y su línea](374-guardar-para-una-emergencia-con-su-linea.md) | Vigente (ajusta el 286) |
-| 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294) |
+| 373 | [La app responde al toque: reglas repartidas al publicar](373-la-app-responde-al-toque.md) | Vigente (amplía el 294; el 379 lo sigue) |
+| 379 | [La app rápida en cualquier celular, y un tope para que siga así](379-la-app-rapida-en-cualquier-celular.md) | Vigente (sigue el 373; amplía el 294) |
 | 351 | [La pantalla del nombre, en piezas que encajan](351-la-pantalla-del-nombre-en-piezas.md) | Vigente (cambia los colores de D5 del 348) |
 | 353 | [Las categorías con grosor, y dos tonos que se confundían](353-las-categorias-con-grosor.md) | Vigente (completa el 322; cambia dos tonos del 319) |
 | 354 | [La inversión por cumplirse dice cuánto recibes, y los botones de Inicio van en metal](354-la-inversion-dice-cuanto-recibes.md) | Vigente (ajusta el 345) |

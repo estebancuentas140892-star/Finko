@@ -32,10 +32,11 @@
  */
 
 import { loadData, initFlushOnHide } from '../core/storage.js';
+import { abrirVueltaDeArranque } from '../infra/misma-vuelta.js';
 import { capturarEnlaceDeAcceso } from '../infra/nube.js';
 import { EventBus } from '../core/state.js';
 import { aplicarDetalle } from '../infra/equipo.js';
-import { initShell, markActiveNav, initSidebarCollapse } from './shell.js';
+import { initShell, markActiveNav, initSidebarCollapse, apartarDegradados } from './shell.js';
 import { initFranja } from './franja.js';
 import { initRouter } from '../infra/router.js';
 import { initAcciones } from './actions.js';
@@ -110,6 +111,7 @@ import { mostrarNovedadesSiHay } from './novedades.js';
 import { initCelebraciones } from './celebraciones.js';
 
 loadData();
+abrirVueltaDeArranque();
 initFlushOnHide();
 // El enlace del correo de acceso (NUBE.1) trae la sesión en el hash: se
 // guarda y se limpia antes de que el router lo lea como una ruta.
@@ -292,3 +294,4 @@ _idleWarmUp(precalentarMas);
 // PERF.16: los overlays cerrados no se maquetan en el arranque; las hojas más
 // usadas se despiertan después, para que su primera apertura no lo pague.
 _idleWarmUp(() => despertarOverlaysEnIdle(_idleWarmUp));
+_idleWarmUp(apartarDegradados);

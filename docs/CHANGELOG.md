@@ -12,6 +12,39 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(perfil): el nivel se escoge en "Tu perfil" · 2026-12-28
+
+Pedido de Carlos Mario. SW v1172, [ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md). Ficha: [`niveles`](contexto/niveles.md).
+
+- En el teléfono sale de Ajustes: vive solo en la ventana que abre la inicial de Inicio, y Buscar "nivel" la abre.
+- La línea que explica el nivel ocupa siempre dos renglones: así las teclas no se mueven al cambiar.
+- "Finko completo" lo decían Intermedio y Avanzado. Ahora solo Avanzado dice que lo trae todo.
+- La ventana se desliza si no cabe: en celulares bajitos no se alcanzaba el renglón de Ajustes.
+
+### perf(tema): PERF.23, claro y oscuro sin espera · 2026-12-28
+
+Pedido de Carlos Mario, después de probar en su Redmi. SW v1171, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md) D6.
+
+- Cambiar de tema calcula la página una vez, no tres: la espera baja a la mitad en la simulación.
+- Se ve igual, con el mismo fundido.
+
+### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
+
+Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1170, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+
+- Abrir bloquea una tercera parte menos en la simulación. Los toques responden igual o un poco antes.
+- Las ventanas sin abrir y los dibujos que no se usan ya no se preparan, y una cuenta de dinero se hace una vez por pintada.
+- Se nota una sola cosa: el nombre en la barra de abajo cambia de color de una vez.
+- `tests/unit/rendimiento.test.js` falla si un cambio vuelve pesado lo que se publica.
+
+### fix(tesoreria): BUG-063, Distribuir paga cada fijo desde su cuenta · 2026-12-28
+
+[ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md), cambia R2 del 018. Ficha: [`mis-cuentas`](contexto/mis-cuentas.md).
+
+- Lo que sale de su propia cuenta no gasta el ingreso: "Asignado", el ahorro sugerido y lo que falta se calculan sin ese pago.
+- El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
+- La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
+
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 
 SW v1168. [ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md). Trae los arreglos del ADR 378.

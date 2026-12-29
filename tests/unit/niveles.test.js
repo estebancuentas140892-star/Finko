@@ -426,12 +426,16 @@ describe('"Cómo ves Finko" en Ajustes (D4)', () => {
     expect(radios.every(r => r.dataset.action === 'config-nivel')).toBe(true);
   });
 
-  it('en el teléfono, en la tarjeta de arriba: un toque por nivel y su frase corta (ADR 267)', () => {
+  it('en el teléfono no se repite: vive en "Tu perfil" (ADR 384)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    const tarjeta = document.querySelector('.config-yo');
-    expect(tarjeta.querySelector('.config-yo__nivel[aria-pressed="true"]').value).toBe('intermedio');
-    expect(tarjeta.querySelector('.config-yo__frase').textContent).toBe(datosNivel('intermedio').corta);
-    expect(tarjeta.closest('.config-grupo').querySelector('.config-grupo__label').textContent.trim()).toBe('Tú');
+    expect(document.querySelector('.config-yo')).not.toBeNull();
+    expect(document.querySelector('[data-action="config-nivel"]')).toBeNull();
+    expect(document.getElementById('config-nivel-title')).toBeNull();
+  });
+
+  it('solo Avanzado dice que lo trae todo (ADR 384)', () => {
+    for (const id of ['principiante', 'intermedio']) expect(datosNivel(id).corta + datosNivel(id).queCambia).not.toMatch(/complet|todo/i);
+    expect(datosNivel('avanzado').corta).toContain('Todo lo de Intermedio');
   });
 });

@@ -37,6 +37,7 @@ import {
   ocurrenciasPorDistribuir,
   claveOcurrencia,
   cuentaIngresoPrincipal,
+  cuentaDeCadaNecesidad,
   unirNombres,
 } from '../logic/distribucion.js';
 import { frecuenciaPrincipalIngresos, montoCobroPrincipal } from '../../../infra/vencimientos.js';
@@ -166,8 +167,11 @@ function _construirDatosDistribucion() {
   // Presupuestos sobre el remanente real (R3): el punto de partida asume el
   // estado inicial del checklist (todo lo no pagado llega marcado); acciones/distribucion.js
   // los recalcula en vivo cuando cambian las marcas o el monto.
-  const necesidadesIniciales = itemsNecesidades
-    .filter(it => !it.pagado)
+  // ADR 380: lo que sale de su propia cuenta no gasta este cobro.
+  const necesidadesIniciales = cuentaDeCadaNecesidad(itemsNecesidades.filter(it => !it.pagado), {
+    compromisos: S.compromisos ?? [], cuentas: S.cuentas ?? [], cuentaOrigenId: _cuentaOrigenGuardada(),
+  })
+    .filter(it => !it.cuentaId)
     .reduce((s, it) => s + it.monto, 0);
   // Remanente sobre el monto del cobro (BUG-2), consistente con Necesidades:
   // ambos son de ESTE cobro (la checklist ya usa la ventana del cobro), no del
@@ -316,7 +320,7 @@ function _resumirNombres(nombres) {
  * @param {{
  *   distribuido: number, ingreso: number,
  *   pagos: {nombre:string, monto:number}[], aportes: {nombre:string, monto:number}[],
- *   movido: number, diaADia: number,
+ *   deOtras?: {cuenta:string, pagos:{nombre:string, monto:number}[]}[], movido: number, diaADia: number,
  *   cuenta: {nombre:string, antes:number, despues:number}|null,
  * }} r
  * @returns {string}
@@ -337,6 +341,8 @@ export function htmlResultadoDistribucion(r) {
       ? fila(r.aportes.length === 1 ? '1 aporte' : `${r.aportes.length} aportes`,
         _resumirNombres(r.aportes.map(a => a.nombre)), total(r.aportes))
       : '',
+    ...(r.deOtras ?? []).map(o => fila(`${o.pagos.length === 1 ? '1 pago' : `${o.pagos.length} pagos`} desde ${o.cuenta}`,
+      _resumirNombres(o.pagos.map(p => p.nombre)), total(o.pagos))),
     r.movido > 0 ? fila('Movido a otras cuentas', '', r.movido) : '',
     r.diaADia > 0 ? fila('Para tu día a día', r.cuenta ? `Se queda en ${r.cuenta.nombre}` : '', r.diaADia) : '',
   ].join('');
@@ -492,6 +498,7 @@ function _filaNecesidad(it) {
             <span class="distribuir__nec-textos">
               <span class="distribuir__nec-linea"><span class="distribuir__nec-nombre${traeEnlaceLargo(it.nombre) ? ' distribuir__nec-nombre--enlace' : ''}">${_esc(it.nombre)}</span><span class="distribuir__nec-monto">${it.pagado ? 'Ya pagado' : f(it.monto)}</span></span>
               ${sub || notaSub ? `<span class="distribuir__nec-sub">${sub}${notaSub}</span>` : ''}
+              <span class="distribuir__nec-sub" data-nec-cuenta="${_esc(it.id)}" hidden></span>
             </span>
             <input type="checkbox" data-nec-toggle data-nec-tipo="${_esc(it.tipo)}"
                    data-nec-id="${_esc(it.id)}" data-nec-monto="${it.monto}" data-nec-nombre="${_esc(it.nombre)}"

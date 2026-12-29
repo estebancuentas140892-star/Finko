@@ -33,7 +33,7 @@ describe('lineasMas()', () => {
     expect([d.movimientos, d.personales, d.agenda, d.analisis]).toEqual([
       'Todo lo que entró y salió', 'Lo que prestaste y quién falta', 'Qué toca pagar y cuándo', 'En qué se va tu dinero',
     ]);
-    expect(d.config).toBe('Nivel Principiante, avisos, familia y datos');
+    expect(d.config).toBe('Avisos, familia y datos');
   });
 
   it('con una cuenta la nombra; con varias, cuántos bancos y si hay efectivo', () => {

@@ -468,6 +468,9 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     background: none;
     color: var(--fk-barra-tinta);
     font-size: var(--barra-letra);
+    /* Solo se mueve lo que el teléfono mueve sin volver a pintar: con el color,
+       cada cuadro rehacía los íconos y sus sombras (PERF.22). */
+    transition: transform var(--fk-transition-fast);
   }
   body:not(.kid) .sidebar .nav-item[data-section="dash"] { padding-left: calc(2 * var(--barra-corre)); }
   body:not(.kid) .sidebar .nav-item[data-section="mas"] { padding-right: calc(2 * var(--barra-corre)); }

@@ -1,6 +1,6 @@
 # Tablero - Ahorro
 
-> Revisado: 2026-12-05.
+> Revisado: 2026-12-28.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (dominio `ahorro`: fondo de emergencia y la cabecera del bloque). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -12,3 +12,14 @@
 
 > **Iniciativa AHO.4 - Formularios de Ahorro con la tarjeta viva** ([ADR 216](../DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), aceptada 2026-12-05, pedido directo con el lienzo "Finko · Formularios de Ahorro"). Bajo 1024px el papel deja Ahorro: la vista previa es una tarjeta viva con la figura que se llena. AHO.4a a AHO.4h cerradas: AHO.4 aplicada entera (la tarjeta viva, aportar a una meta, nueva meta y editar, la ficha y cambiar solo la fecha, activar y ajustar el fondo, aportar al fondo y tu compromiso, reserva nueva con íconos de Finko, aportar y usar una reserva, registrar una inversión). Falta el Redmi al 115 %.
 
+#### AHO.5 - Un lugar para lo que se ahorra sin meta
+- Prioridad  : media
+- Estado     : requiere ADR; se llama "Guardado" (2026-12-28); Intermedio ve CDT y fondos
+- Área       : ambos
+- Objetivo   : la parte Inversión pasa a guardar también natillera, alcancía y dinero en casa, según el nivel
+- Riesgo     : contar dos veces el mismo dinero (alcancía como cuenta y como ahorro)
+- Secciones  : Ahorro, Mis cuentas, Primera impresión, Registrar, Inicio, Calendario, Movimientos, Análisis
+- Archivos   : `modules/dominio/inversiones/`, `modules/dominio/metas/`, `modules/infra/nivel.js`, `modules/ui/bloque-ahorro.js`, `modules/ui/lugares.js`
+- Depende de : el turno de la ventana 11
+- Aceptación : una natillera y una alcancía se crean, se aportan y se cobran en los tres niveles, y las sumas cuadran
+- Detalle    : [propuesta](../relevo/ahorro-sin-meta.md)
