@@ -48,7 +48,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
 - También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). Toca `primer-uso.css`, como el PR 253, que debe traer `main` antes de unirse. El lienzo ya lo muestra.
-- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (PR 269, ADR 387, [prompt 35](relevo/prompts-de-tino.md)), y si cambia el que saluda ([recorrido](relevo/dibujos-de-tino.md)).
+- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (PR 269, ADR 387, [prompt 35](relevo/prompts-de-tino.md)), y cuál opción escoge para "¿Cómo te llamas?" ([muestra](relevo/como-te-llamas/); sin tocar la de niños, que usa el mismo código).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)

@@ -43,7 +43,7 @@
   - Actúa según el lugar, también con la cara, y en escenas graciosas, sin burlarse de nadie. Gasté ya tiene su dibujo aprobado ([imagen](aprobado/tino-gaste.jpg)). Aprobadas también las escenas de Retiré (el billete no quiere salir), Me llegó (ataja monedas con el carriel) y Presté (le cuesta soltarlas) ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
-- **En Primera impresión** ya está en la app, con dos dibujos (`saluda` y `anota`): qué se aprobó y qué falta, en la ventana 1.
+- **En Primera impresión** ya está en la app, con dos dibujos: ver la ventana 1.
 - **Sigue:** de a uno, sin adelantarse. Ahora, Retiré; después Me llegó, Presté y Transferí (falta el visto de su escena). **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
@@ -57,7 +57,9 @@
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En los comunes y grandes nada cambia. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
 - **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla (su punta chocaba con la esquina del renglón), una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
-- **Falta el dibujo:** un Tino nuevo en "¿Dónde tienes tu dinero?" (Astrid, 2026-12-28: se diseña como los de Registrar, no se reutiliza otro). Idea de Astrid: el carriel abierto, él mirando adentro, pensativo, y café en su cabeza, sin granos volando ([boceto](relevo/tino/boceto-donde.webp)).
+- **Aprobado, falta en la app** (Astrid, 2026-12-29), en "¿Cómo te llamas?": se queda el Tino de hoy, sin que se vea el corte; la línea sube a los lados, como en Gasté; sin línea dorada en el nombre, y dice que es un guatín. **Falta escoger** la parte de abajo ([tres opciones](relevo/como-te-llamas/tres-opciones.webp)).
+- **Falta el dibujo** de "¿Dónde tienes tu dinero?": mira su carriel abierto, pensativo, con café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)).
+- **Para después,** las ventanas de niños: irá el hijo de Tino con su mamá.
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
 ## 2. Inicio
