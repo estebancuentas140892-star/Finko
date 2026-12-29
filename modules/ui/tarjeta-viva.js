@@ -17,7 +17,6 @@
 import { esc as _esc, f } from '../infra/utils.js';
 import { SILUETAS } from '../infra/svg.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { montoEnPalabras } from './teclado-finko.js';
 
 /** Lado de la retícula de las siluetas (`infra/svg.js`). */
 const _LADO = 24;
@@ -169,24 +168,22 @@ export function htmlFichaViva({ texto, pregunta, etiqueta = '', icono = 'i-edit'
 }
 
 /**
- * La cifra grande de la tarjeta con su lectura debajo (D3): en palabras
- * mientras hay cifra; sin ella, "$0" y lo que se puede hacer. La cifra que
- * se escribe no se tapa con el ojo (D13): es la que estás escribiendo.
+ * La cifra grande de la tarjeta (D3); sin ella, "$0" y lo que se puede
+ * hacer. La cifra que se escribe no se tapa con el ojo (D13): es la que estás escribiendo.
  *
  * @param {number} monto
  * @param {{ caret: string, vacio?: string, signo?: string, sub?: string }} d
  *   `caret`: la pregunta que lleva el cursor; `signo`: "-" en la salida;
- *   `sub`: lo que va debajo en vez de la lectura (AHO.4e: "Esta quincena
+ *   `sub`: lo que va debajo (AHO.4e: "Esta quincena
  *   llevas $0").
  * @returns {string}
  */
 export function htmlCifraViva(monto, { caret, vacio = 'Escribe la cifra o toca una ficha', signo = '', sub = '' }) {
   const n = Math.max(0, Number(monto) || 0);
-  const palabras = n > 0 ? montoEnPalabras(n) : '';
   const texto = `${signo}${f(n)}`;
   // El largo decide la letra: la cifra no baja de línea (captura.css).
   return `<span class="papel__monto tviva__big${n > 0 ? '' : ' tviva__big--cero'}" data-papel-caret-de="${_esc(caret)}" style="--tv-largo:${texto.length}">${_esc(texto)}</span>`
-    + `<span class="tviva__sub">${_esc(sub || (n > 0 ? palabras.charAt(0).toLowerCase() + palabras.slice(1) : vacio))}</span>`;
+    + `<span class="tviva__sub">${_esc(sub || (n > 0 ? '' : vacio))}</span>`;
 }
 
 /**

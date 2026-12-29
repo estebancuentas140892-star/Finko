@@ -252,6 +252,7 @@ const CORE_ASSETS = [
   './modules/ui/factura-viva.js',
   './modules/ui/papel.js',
   './modules/ui/tarjeta-viva.js',
+  './modules/ui/calculadora.js',
   './modules/ui/teclado-finko.js',
   './modules/ui/teclado-flotante.js',
   './modules/ui/teclado-letras.js',

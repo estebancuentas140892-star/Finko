@@ -20,12 +20,14 @@ import { miles, desdeMiles, conPalabraAMedias, posicionTrasMiles } from '../infr
 function _alEscribir(e) {
   const campo = e.target;
   if (!campo?.matches?.('input[data-miles]')) return;
-  const antes = campo.value;
+  let antes = campo.value;
   if (e.type === 'input' && conPalabraAMedias(antes)) return;
+  // Pegado, "2,500" es dos mil quinientos: escrito a mano, la coma es el decimal.
+  if (e.inputType === 'insertFromPaste') antes = antes.replace(/^(\D*\d{1,3}),(\d{3}\D*)$/, '$1$2');
   const cursor = campo.selectionStart ?? antes.length;
   const aLaDerecha = antes.slice(cursor).replace(/\D/g, '').length;
   const formateado = miles(antes);
-  if (formateado === antes) return;
+  if (formateado === campo.value) return;
   campo.value = formateado;
   if (e.type !== 'input') return; // mover el cursor le devolvería el foco
   const pos = posicionTrasMiles(formateado, aLaDerecha);

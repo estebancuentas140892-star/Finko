@@ -133,12 +133,6 @@
   #mano-teclas { flex: none; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--fk-bg-base); }
   #mano-teclas[hidden] { display: none; }
   .mano:has(#mano-teclas:not([hidden])) .anotar__pie { padding-bottom: 8px; }
-  .apu-teclas .kp { gap: 4px; }
-  .apu-teclas .kp__k { min-height: 50px; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
-  .apu-teclas .kp__k:nth-child(1) { border-top-left-radius: 22px; }
-  .apu-teclas .kp__k:nth-child(3) { border-top-right-radius: 22px; }
-  .apu-teclas .kp__k:nth-last-child(3) { border-bottom-left-radius: 22px; }
-  .apu-teclas .kp__k:last-child { border-bottom-right-radius: 22px; }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
   #modal-mano[data-open][data-pantalla="apunte"] ~ .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
   /* En una pantalla baja todo se junta, para que nada quede detrás de las formas. */
@@ -155,7 +149,6 @@
     .mano:not([data-escribe]) .apu-mano { display: none; }
     .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__resto { gap: 4px; padding-top: 7px; }
     .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__pie { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-    .apu-teclas .kp__k { min-height: 44px; }
     .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
   }
   html[data-teclado] .mano[data-pantalla="apunte"] .apu-opciones { display: none; }

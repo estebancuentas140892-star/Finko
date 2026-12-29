@@ -11,8 +11,7 @@
  * Qué hace: en el teléfono, todo `input[data-miles]` que no tiene ya su
  * teclado de Finko (lo marca `montarTecladoFinko` con `data-kp-montado`), y
  * todo `input[data-teclado-flotante]` (un decimal: "decimal"), abre al
- * tocarlo una bandeja fija abajo con el mismo teclado, el ícono del teclado
- * del teléfono, "Ocultar" y "Listo". La bandeja hace lo que hace el teclado
+ * tocarlo una bandeja fija abajo con el mismo teclado y "Listo". La bandeja hace lo que hace el teclado
  * del teléfono con `ui/teclado.js` (ADR 115): deja en `<html>` la marca
  * `data-teclado="finko"` y el alto que queda libre, así que la hoja abierta
  * se pega encima de la bandeja y el campo sube a la vista. Nada queda tapado.
@@ -68,27 +67,29 @@ let _abierta = null;
 const _contexto = (campo) => ({ movil: _esMovil(), telefono: S.config?.tecladoTelefono === true, propia: _bandejas.has(campo) });
 
 function _bandejaDe(campo) {
-  let bandeja = _bandejas.get(campo);
-  if (bandeja) return bandeja;
+  const hecha = _bandejas.get(campo);
+  if (hecha) return hecha;
   const modo = campo.dataset.tecladoFlotante === 'decimal' ? 'decimal' : '';
-  bandeja = document.createElement('div');
+  const bandeja = document.createElement('div');
   bandeja.className = 'bandeja bandeja--suelta bandeja--flotante';
   bandeja.dataset.kpFlotante = '';
-  bandeja.innerHTML = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, modo, accion: _LISTO })}</div>`;
+  bandeja.innerHTML = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ modo, accion: _LISTO })}</div>`;
   // Tocar la bandeja no le quita el foco al campo (como el de letras): ni
   // una tecla ni su borde, que además puede quedar bajo el dedo que tocó el
   // campo mientras abre.
   for (const tipo of ['pointerdown', 'mousedown']) bandeja.addEventListener(tipo, (e) => e.preventDefault());
-  montarTecladoFinko(bandeja.querySelector('[data-kp-zona]'), campo, null, { modo, max: Number(campo.dataset.tecladoMax) || 9 });
+  const teclado = montarTecladoFinko(bandeja.querySelector('[data-kp-zona]'), campo, null, { modo, max: Number(campo.dataset.tecladoMax) || 9 });
   bandeja.addEventListener('click', (e) => {
     if (e.target.closest('[data-kp-listo]')) cerrarTecladoFlotante({ soltar: true });
     // Eligió el teclado del teléfono: la bandeja se va y el campo lo abre.
     else if (e.target.closest('[data-kp-sistema]') && S.config?.tecladoTelefono === true) cerrarTecladoFlotante();
   });
-  // "Ocultar" y deslizar hacia abajo recogen la bandeja: aquí, cerrarla.
-  bandeja.addEventListener('bandeja:cambio', (e) => { if (e.detail?.recogida) cerrarTecladoFlotante({ soltar: true }); });
-  _bandejas.set(campo, bandeja);
-  return bandeja;
+  // "Ocultar" y deslizar hacia abajo recogen la bandeja: aquí, cerrarla. Con
+  // Escape el foco se queda en el campo.
+  bandeja.addEventListener('bandeja:cambio', (e) => { if (e.detail?.recogida) cerrarTecladoFlotante({ soltar: e.detail.foco !== false }); });
+  const nueva = { bandeja, cerrarCuenta: teclado.cerrar };
+  _bandejas.set(campo, nueva);
+  return nueva;
 }
 
 /**
@@ -99,10 +100,10 @@ export function abrirTecladoFlotante(campo) {
   if (_abierta?.campo === campo) return;
   if (_abierta) cerrarTecladoFlotante();
   campo.inputMode = 'none';
-  const bandeja = _bandejaDe(campo);
+  const { bandeja, cerrarCuenta } = _bandejaDe(campo);
   delete bandeja.dataset.recogida;
   document.body.append(bandeja);
-  _abierta = { campo, bandeja, valor: campo.value };
+  _abierta = { campo, bandeja, cerrarCuenta, valor: campo.value };
   const raiz = document.documentElement;
   const alto = Math.round(bandeja.getBoundingClientRect().height);
   const libre = Math.max(0, window.innerHeight - alto);
@@ -128,6 +129,7 @@ export function cerrarTecladoFlotante({ soltar = false } = {}) {
   if (!abierta) return;
   _abierta = null;
   abierta.bandeja.remove();
+  abierta.cerrarCuenta();
   const raiz = document.documentElement;
   if (raiz.dataset.teclado === 'finko') {
     delete raiz.dataset.teclado;
@@ -166,7 +168,12 @@ export function initTecladoFlotante() {
   });
   // Tocar fuera cierra (un toque, no un desplazamiento: ese no da `click`).
   document.addEventListener('click', (e) => {
-    if (!_abierta) return;
+    if (!_abierta) {
+      // El campo sigue con el foco (se escondió con Escape): tocarlo la abre otra vez.
+      const campo = e.target.closest?.(CAMPO_FLOTANTE);
+      if (campo && campo === document.activeElement && pideFlotante(campo, _contexto(campo))) abrirTecladoFlotante(campo);
+      return;
+    }
     const dentro = (el) => Boolean(el?.nodeType) && (el === _abierta.campo || _abierta.bandeja.contains(el) || Boolean(el.closest?.(CAMPO_FLOTANTE)));
     if (dentro(e.target) || dentro(inicio)) return;
     cerrarTecladoFlotante({ soltar: true });
