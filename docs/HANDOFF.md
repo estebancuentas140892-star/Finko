@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9354/9354 (2026-12-29, SW v1178) |
-| Tests E2E | 1.536/1.536 y tres que dependen del día (SW v1178). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9354/9354 (2026-12-29, SW v1179) |
+| Tests E2E | 1.536/1.536 y tres que dependen del día (SW v1179). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Gasté completo, con la factura al final - 2026-12-29**
-Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1178.
+Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1179.
 
 **Tino saluda de cerca - 2026-12-29**
 "¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.

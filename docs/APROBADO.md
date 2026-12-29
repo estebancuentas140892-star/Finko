@@ -75,16 +75,16 @@
 ## 3. Registrar (el +)
 
 - **Estado:** en la app
-- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello. Los otros cuatro abren todavía el formulario de antes.
+- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello. Los otros cuatro, todavía como antes.
 - **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca abriendo [`muestra.html`](relevo/factura-al-final/muestra.html) en el navegador.
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
-  - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", y es la que se abre después al tocar el registro.
+  - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
   - Las casillas, en color profundo. Hablar y Leer documento, del color de lo que se anota: el dorado es solo del +.
   - Gasté va en la cuadrícula y Transferí, en el renglón largo.
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - El nombre va en la barra de arriba, y la pregunta, debajo.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
-  - Volver y cerrar son la punta redondeada de la barra, de su mismo color y con una curva dorada ([imagen](aprobado/registrar-volver.jpg), 381 D21).
+  - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la app.
