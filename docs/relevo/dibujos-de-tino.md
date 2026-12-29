@@ -49,7 +49,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
 
-**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que falta o cambia (ejemplos: Retiré y la cara de Gasté).
+**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
 
 **4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
@@ -85,7 +85,7 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 
 Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`, dibujado y puesto, sin publicar; `boceto entregado`, falta que Astrid lo dibuje; `idea`, falta que la apruebe.
 
-**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: hoy solo el de Gasté ya trae su escena.
+**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: ya la traen el de Gasté y el de Retiré.
 
 | Ventana | La escena | Visto |
 |---|---|---|
@@ -100,10 +100,10 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
-| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **falta cambiarle la cara y subir apenas el carriel.** El segundo dibujo ya es el mismo Tino y a Astrid le gustó ([cómo queda](factura-al-final/imagenes/tino-gaste-nuevo.webp)); sonríe, y nadie celebra un gasto. En la muestra sigue el [primero](tino/tino-gaste.svg) | [dibujo por corregir](tino/gaste-para-corregir.webp), [boceto](tino/boceto-gaste.webp), [ventana vacía](tino/ventana-gaste.webp), prompt 30 |
+| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la muestra** ([cómo queda](factura-al-final/imagenes/tino-gaste-nuevo.webp)), falta su visto ahí. Conserva las proporciones | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Saca un billete de una boquilla pequeña, apoyada en el borde, como la de un cajero (Astrid, 2026-12-28). El cajero completo le quitaría espacio | **falta completarle el carriel y ponerle la boquilla.** El segundo dibujo conserva las proporciones ([cómo queda](factura-al-final/imagenes/tino-retire-nuevo.webp)), pero el carriel llegó cortado. En la muestra sigue el [primero](tino/tino-retire.png) | [dibujo por corregir](tino/retire-para-corregir.webp), [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **boceto entregado.** Con la escena cambian los brazos: se dibuja otra vez. En la muestra sigue el [primero](tino/tino-retire.png) | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
@@ -195,7 +195,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3,4 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 0,6 % a la derecha, y así el dedo cae entre las dos casillas, y 9,2 % hacia abajo, para que solo la mano y el carriel pasen del borde. Su carriel llegó bajando 4,5 % y rozaba Hablar: se le subió la base 1,3 % en el SVG, sin tocar a Tino. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3,4 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 

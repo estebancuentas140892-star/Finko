@@ -56,11 +56,11 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
-| Tino de Gasté | el segundo dibujo gustó y es el mismo Tino; **falta cambiarle la cara a pensativo** (2026-12-28). En la muestra, el primero | [cómo queda](imagenes/tino-gaste-nuevo.webp), [prompt 30](../prompts-de-tino.md) |
+| Tino de Gasté | en la muestra, con cara de pensativo (2026-12-28); falta su visto | [cómo queda](imagenes/tino-gaste-nuevo.webp), [dibujo](../tino/tino-gaste.svg) |
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **se vuelve a dibujar** (2026-12-28): cambió el personaje. En la muestra, el primero | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |
-| Tino de Retiré | el segundo dibujo conserva las proporciones; **falta completarle el carriel y la boquilla del billete** (2026-12-28) | [cómo queda](imagenes/tino-retire-nuevo.webp), [prompt 33](../prompts-de-tino.md) |
+| Tino de Retiré | Astrid tiene el boceto con su escena; falta el dibujo (2026-12-28) | [primer dibujo](imagenes/tino-retire.webp), [prompt 33](../prompts-de-tino.md) |
 | Tino de Presté y de Transferí | Astrid tiene los bocetos y sus prompts: faltan los dibujos | [dibujos](../dibujos-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
@@ -77,7 +77,7 @@ Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`r
 - Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
 - Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D22).
-- Faltan los Tinos de Gasté, Retiré, Me llegó, Presté, Transferí y Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
+- Faltan los Tinos de Retiré, Me llegó, Presté, Transferí y Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
 
 ## Lo que la muestra no trae
 

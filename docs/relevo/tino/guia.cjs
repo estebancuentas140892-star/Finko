@@ -11,7 +11,7 @@ const CUERPO='M'+[CARA,FRENTE,ESPALDA,NUCA].join(' ').replace(/ /g,'L')+'Z';
 const RASGOS='M547 173C572 173 599 205 601 245 601 268 594 282 588 284 565 262 540 250 515 246 502 205 520 173 547 173ZM651 182C668 184 684 235 682 268 655 250 640 205 651 182ZM718 350C725 336 750 334 766 337 776 350 766 376 738 386 722 376 716 362 718 350ZM508 298C520 288 535 288 546 297 580 340 620 365 688 385';
 // El brazo de la derecha con la palma abierta; el de la izquierda apoyado en el carriel, y el carriel cerrado
 const PALMA='M556 452C578 520 618 566 668 574 662 552 678 546 690 560 706 574 738 578 758 566 770 548 790 554 785 574 774 606 742 622 706 616 660 624 616 616 583 592',
- CADERA='M186 676C168 660 172 630 190 602L226 544C300 549 380 559 424 569 438 604 440 674 424 724 380 746 330 740 205 714 184 708 176 692 186 676Z',
+ CADERA='M186 676C168 660 172 630 190 602L226 544C300 549 380 559 424 569 438 604 440 674 424 718 380 738 330 733 205 710 184 708 176 692 186 676Z',
  APOYO='M300 492C262 540 258 596 290 618 325 638 372 648 396 632 412 618 408 592 388 580 360 566 340 562 334 545L366 512';
 const RAYAS='M197 590L424 628M188 608L426 648';
 const POSES={gaste:{titulo:'Tino en Gasté',color:'#8a3d12',monedas:[],rayas:RAYAS,
@@ -25,8 +25,8 @@ preste:{titulo:'Tino en Presté',color:'#7a2682',encima:[CADERA,APOYO,PALMA],ray
  monedas:[[704,532],[752,532],[728,488]],
  notas:[[470,120,'La cabeza, igual a la del SVG. Mira a la derecha, a quien le presta'],[708,596,'La mano ofrece tres monedas, sin tocar el hocico'],[340,602,'El carriel, completo: baja un poco de la línea. La mano descansa en él'],[520,670,'El cuerpo termina recto en la línea dorada']]},
 retire:{titulo:'Tino en Retiré',color:'#1f3f8f',monedas:[],rayas:RAYAS,
- encima:[CADERA,APOYO,'M684 560H800V715H684Z','M556 452C578 500 616 522 660 516 700 498 750 500 774 530 782 556 770 580 748 576 744 592 722 590 718 574 700 590 650 610 583 592'],
- notas:[[470,120,'La cabeza, igual a la del SVG. Solo cambia la mirada: ve el billete'],[742,548,'La mano toma el billete por arriba y lo hala, lejos del hocico'],[742,652,'Un solo billete, de pie: sale de la línea dorada'],[340,602,'El carriel, completo: baja un poco de la línea. La mano descansa en él'],[520,670,'El cuerpo y el billete terminan rectos en la línea dorada']]},
+ encima:[CADERA,'M556 452C590 508 640 516 700 484L706 524C654 562 612 566 582 548','M694 690L700 606C704 580 714 556 714 536L708 456H782L776 536C776 556 784 580 788 606L794 690Z','M670 715V696Q670 684 682 684H806Q818 684 818 696V715Z','M338 482C322 540 340 606 392 632 470 658 600 644 706 596L692 540C600 582 480 598 430 576 402 562 396 530 400 500','M700 478C716 464 770 466 780 484 786 504 780 522 762 527H712C698 520 694 496 700 478Z','M690 540C704 526 776 526 784 546 790 568 782 588 760 594 736 600 704 600 694 588Z'],
+ notas:[[470,120,'La cabeza, igual a la del SVG. Solo cambia la cara: hace mucha fuerza'],[822,500,'Las dos manos aprietan el billete y lo halan hacia arriba'],[834,612,'El billete, estirado y tieso: no quiere salir'],[850,700,'La boquilla del cajero, pequeña, apoyada en la línea'],[290,664,'El carriel, completo: cuelga un poco por delante de la línea'],[530,690,'El cuerpo termina recto en la línea dorada']]},
 transf:{titulo:'Tino en Transferí',color:'#1f3f8f',radio:28,monedas:[[640,470]],rayas:RAYAS,
  encima:[CADERA,'M300 492C262 540 262 592 296 610 350 630 420 632 474 622 512 618 540 600 546 578 534 564 516 574 500 584 460 588 410 580 366 545',PALMA],
  notas:[[470,120,'La cabeza, igual a la del SVG. Solo cambia la mirada: ve la moneda'],[470,602,'Una mano, abierta: acaba de lanzar la moneda'],[694,470,'Una sola moneda en el aire, lejos del hocico'],[708,596,'La otra mano, abierta: la va a recibir'],[290,664,'El carriel, completo: cuelga un poco por delante de la línea'],[545,670,'El cuerpo termina recto en la línea dorada']]}};
