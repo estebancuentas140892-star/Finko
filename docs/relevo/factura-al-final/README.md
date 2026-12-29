@@ -72,9 +72,9 @@ Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retir�
 
 ## En el lienzo
 
-Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado. Falta su "Hoy", con lo que ya está en la app.
+Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado. La parte 1 ya son imágenes de la app (2026-12-29); las demás, de la muestra.
 
-- Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
+- **Ojo:** rehacerlo vuelve a poner la muestra en la parte 1 (`que-*`, `como-*` y `t*-que-*`): esas no se suben. Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
 - Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D22).
 - Faltan los Tinos de Me llegó, Presté, Transferí y Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.

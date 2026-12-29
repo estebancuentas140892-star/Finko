@@ -30,7 +30,7 @@
   - 2026-12-28. Lo aprobado se monta en la app de una vez, por partes, para ver ahí qué falta.
   - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, con la recomendada marcada, y una muestra para tocar.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
-  - 2026-12-29. El teclado hace cuentas, en todo nivel ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
+  - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez, en el orden de esta página.
 
