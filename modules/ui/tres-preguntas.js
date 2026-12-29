@@ -7,8 +7,10 @@
  */
 
 import { CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
-import { bancoAvatar, coloresDelLugar } from '../infra/bancos.js';
+import { bancoAvatar } from '../infra/bancos.js';
+import { marcaDePago } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
+import { tejaMarca } from '../infra/marcas.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { boton } from './anotar-vista.js';
 import { FUENTES, ayer, faltaLaTarjeta, fuenteDe } from './anotar-datos.js';
@@ -193,20 +195,22 @@ export const htmlEnQue = (m, categorias) => `
     </div>
   </div>`;
 
-/** Una cuenta, con los colores de su banco (ADR 372); la tarjeta de crédito, con los de lo que se anota. */
-const _cuenta = (campo, valor, elegida, { html, nombre, sub = '', banco = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small style="--cifras:${sub.length}">${esc(sub)}</small>` : ''}</span>`, banco ? ` class="preg-lugar" style="${coloresDelLugar(banco)}"` : ' class="preg-metal"');
-const _otra = (texto, icono) => `<button type="button" class="preg-plata preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${icon(icono)}<span>${texto}</span></button>`;
+/** Una cuenta o tarjeta: casilla clara, y el color de su banco solo en el logo (ADR 381 D33). */
+const _cuenta = (campo, valor, elegida, { html, nombre, sub = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small style="--cifras:${sub.length}">${esc(sub)}</small>` : ''}</span>`, ' class="preg-plata"');
+/** El logo de su banco; si no se conoce, una tarjeta. */
+const _logoDeTarjeta = (t) => { const m = marcaDePago(t); return m ? tejaMarca(m) : _sello(icon('deudas')); };
+const _otra = (texto, icono) => `<button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${icon(icono)}<span>${texto}</span></button>`;
 
 /** Con qué o a dónde: cada cuenta con lo que tiene; la tarjeta, con lo que se debe. Sin ninguna cuenta, dónde está: Finko la agrega. */
 export function htmlConQue(m, d) {
   const id = String(m.cuentaId ?? '');
   const todas = [
-    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, banco: c.banco || 'Otro', html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
-    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _sello(icon('deudas')), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
+    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
+    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _logoDeTarjeta(t), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
   ];
   const botones = todas.length
     ? _aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _cuenta('cuentaId', c.id, c.id === id, c))
-    : _aLaVista(LUGARES, LUGARES.length, m.bancoNuevo).map(b => _cuenta('bancoNuevo', b, b === m.bancoNuevo, { html: bancoAvatar(b), nombre: b, banco: b }));
+    : _aLaVista(LUGARES, LUGARES.length, m.bancoNuevo).map(b => _cuenta('bancoNuevo', b, b === m.bancoNuevo, { html: bancoAvatar(b), nombre: b }));
   return `
   <div class="preg-panel">
     <div class="preg-lista${botones.length > 4 ? ' preg-lista--dos' : ''}">${botones.join('')}</div>

@@ -103,17 +103,15 @@
   :is(.preg-rejilla, .preg-lista) > button { display: flex; align-items: center; min-width: 0; margin: 0; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .preg-rejilla > button, .mano .preg-plata { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
   .mano :is(.preg-metal, .preg-piezas > button) { background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 10%), var(--es-2)); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-portada-tinta); }
-  /* Cada cuenta, en el metal de su banco (ADR 372). */
-  .mano .preg-lugar { background: radial-gradient(60% 120% at 6% -10%, color-mix(in srgb, var(--marca-luz), transparent 45%), transparent 70%), radial-gradient(40% 90% at 96% -20%, color-mix(in srgb, var(--marca-luz), transparent 65%), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--marca-base), black var(--velo)) 35%, color-mix(in srgb, var(--marca-hondo), black var(--velo))); box-shadow: var(--fk-metal-cuadro-borde); color: var(--marca-tinta); }
-  .mano :is(.preg-metal, .preg-plata, .preg-lugar) :is(small, .icon), .preg-piezas small { color: inherit; }
+  .mano :is(.preg-metal, .preg-plata) :is(small, .icon), .preg-piezas small { color: inherit; }
   .mano :is(.preg-metal, .preg-plata) > .preg-sello { background: none; box-shadow: none; color: inherit; }
   .preg-piezas { display: grid; flex: 1 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(62px, 1fr); gap: 6px; }
-  .preg-piezas > button, .preg-panel > .preg-plata { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; margin: 0; padding: 8px; border: 0; border-radius: var(--fk-punta); font: inherit; font-size: min(1.125rem, 4.8vw); line-height: 1.15; font-weight: var(--fk-font-semibold); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+  .preg-piezas > button, .preg-panel > :is(.preg-plata, .preg-otra) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; margin: 0; padding: 8px; border: 0; border-radius: var(--fk-punta); font: inherit; font-size: min(1.125rem, 4.8vw); line-height: 1.15; font-weight: var(--fk-font-semibold); text-align: center; overflow-wrap: anywhere; cursor: pointer; }
   .preg-piezas > button > .icon { --fk-icon-size: clamp(28px, 5.2dvh, 42px); flex: none; }
   .preg-piezas > button[data-puesto] > .icon { color: var(--fk-portada-rotulo); }
   .preg-piezas small { display: block; margin-top: 4px; font-size: min(0.9375rem, 4vw); font-weight: var(--fk-font-regular, 400); }
-  .preg-panel > .preg-plata { flex: none; flex-direction: row; gap: 10px; min-height: 64px; }
-  .preg-panel > .preg-plata > .icon { --fk-icon-size: 26px; }
+  .preg-panel > :is(.preg-plata, .preg-otra) { flex: none; flex-direction: row; gap: 10px; min-height: 64px; }
+  .preg-panel > :is(.preg-plata, .preg-otra) > .icon { --fk-icon-size: 26px; }
   .preg-piezas > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .preg-piezas > button:first-child { border-top-left-radius: 26px; }
   .preg-piezas > button:nth-child(2), .preg-piezas > button:only-child { border-top-right-radius: 26px; }
@@ -162,7 +160,7 @@
   :is(.preg-rejilla, .preg-lista--dos) > button:last-child { border-bottom-right-radius: 26px; }
   .preg-rejilla > button:nth-last-child(3) { border-bottom-left-radius: 26px; }
   /* Buscar otra es parte del conjunto: va pegada a la lista y es la que lo cierra. */
-  .mano .preg-panel > .preg-otra { min-height: 56px; border-radius: var(--fk-punta) var(--fk-punta) 26px 26px; }
+  .mano .preg-panel > .preg-otra { min-height: 56px; border-radius: var(--fk-punta) var(--fk-punta) 26px 26px; background: var(--fk-tecla-signo); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-tecla-signo-tinta); }
   .preg-lista:has(+ .preg-otra) > button:is(:last-child, :nth-last-child(2)) { border-bottom-right-radius: var(--fk-punta); border-bottom-left-radius: var(--fk-punta); }
   .mini-hoja .preg-lista { grid-auto-rows: minmax(64px, auto); }
 
