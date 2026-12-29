@@ -45,6 +45,38 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 | Me deben | cuánto prestaste, a quién, de qué cuenta salió |
 | Mis cuentas | el de Inicio, con la transferencia escogida, como hoy |
 
+## En qué va, para seguir desde otra cuenta
+
+Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra es un solo archivo y se corrige ahí mismo.
+
+| Tema | Estado | Se ve en |
+|---|---|---|
+| La factura, sin íconos y con cada dato en su casilla | corregida como la pidió Astrid | [imagen](imagenes/aprobado-factura-sin-iconos.webp) |
+| Volver a la izquierda, cerrar a la derecha | aprobado | [imagen](imagenes/aprobado-volver-y-cerrar.webp) |
+| Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
+| El color de cada sección (abajo) | aprobado | la muestra |
+| Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
+| Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp) (la flecha y la frase son las de antes), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
+| Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
+| La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
+| Tino de Me llegó y de Presté | Astrid tiene los bocetos y sus prompts: faltan los SVG | [dibujos](../dibujos-de-tino.md) |
+| Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
+
+**Los colores:** Gasté, café de Día a día. Presté, violeta de Me deben. Me llegó, Retiré y Transferí, azul de Mis cuentas. Un pago fijo, el de Fijos. "Apunte rápido", verde.
+
+**Después de eso:** poner en la muestra los Tinos que faltan, a medida que lleguen. **Sin probar:** un celular real.
+
+**Pasar un Tino a la app,** paso a paso: [`dibujos-de-tino.md`](../dibujos-de-tino.md), sección 7.
+
+## En el lienzo
+
+Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado y sin "Hoy", porque no está en la app.
+
+- Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
+- **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
+- Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D21).
+- Faltan Tino de Me llegó y Tino de Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
+
 ## Lo que la muestra no trae
 
 | Qué | Dónde va |

@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo:** un prompt completo para cada dibujo de [la lista](dibujos-de-tino.md). Cada uno se copia y se pega solo.
 
-1. Abre un chat nuevo en la herramienta de imágenes y adjunta `referencia-tino.png`.
+1. Abre un chat nuevo en la herramienta de imágenes. Del 31 en adelante, adjunta el SVG de Tino y el boceto. En los anteriores, `referencia-tino.png`; al llegarle el turno a uno, Claude le hace su boceto y lo reescribe así.
 2. Pega el prompt de un dibujo. Uno por chat. En los que llevan casco, birrete o pañoleta, el lápiz puede no verse.
 3. Antes de aceptarlo, revisa: el hocico largo, la oreja de corazón, el lápiz, las tres franjas del carriel y que no haya letras.
 4. Si no se parece, escribe: "Corrige solo la cara. Debe ser idéntica a la referencia. Lo demás no lo cambies".
@@ -511,26 +511,26 @@ NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes n
 
 ## 20. Carro
 
-Sale en: la categoría Carro.
+Sale en: la categoría Carro, pegado a la derecha. Corrige el dibujo que ya existe: se adjunta [`tino-carro.svg`](tino/tino-carro.svg) o su PNG.
 
 ```text
-Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+Corrige el dibujo adjunto de Tino manejando. Es la mascota de una app: conserva igual su cara, las gafas de sol, la sonrisa, el lápiz, el carriel, los colores y el estilo. Solo cambia lo que te pido.
 
 QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
 
-QUÉ HACE: Tino maneja con las dos manos sobre un timón, con gafas de sol oscuras y un codo afuera, como si fuera de paseo.
+QUÉ CAMBIAR: la cabrilla (el volante del carro) está cortada en diagonal por abajo a la derecha. Dibújala completa: un aro entero y redondo, sin ningún corte, del mismo color y grosor, con sus tres brazos y el centro. De su centro sale la columna de dirección, gruesa y café oscura, que baja en diagonal hacia la derecha y llega hasta la esquina inferior derecha del lienzo.
 
-CARA: relajado y creído, con sonrisa de lado.
+POSTURA: Tino va sentado de lado, mirando a la derecha. La mano del fondo agarra la cabrilla por arriba y el otro brazo descansa sobre el carriel, igual que ahora.
 
-TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+DÓNDE VA: en la esquina inferior derecha de la pantalla de un celular. El borde derecho de la pantalla tapará una parte de la cabrilla, como si el celular fuera el carro, y una ventana tapará lo de más abajo. Por eso todo tiene que estar dibujado completo, aunque después no se vea. No dibujes el celular ni la ventana.
 
-ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Solo se ve el timón, no el carro. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+ENCUADRE: de la cadera hacia arriba. Tino a la izquierda y la cabrilla a la derecha, a la altura de su pecho y su barriga. El cuerpo termina abajo en una línea recta horizontal, a la misma altura del borde de abajo de la cabrilla o un poco más abajo. Las orejas, los bigotes y el aro no tocan los bordes; solo la columna llega a la esquina. La cara ocupa cerca de la mitad del alto.
 
 LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
 
 ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
-NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. Tampoco dibujes puertas, tablero, vidrio ni sillas.
 ```
 
 ---
@@ -765,4 +765,81 @@ LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo bl
 ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 30. Gasté, "¿Cómo lo anotas?"
+
+Sale en: el + de Inicio, al tocar Gasté. Plantilla: [`plantilla-gaste.svg`](tino/plantilla-gaste.svg).
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino acaba de comprar algo y te muestra dónde anotarlo. Está detrás de un borde, como detrás de un mostrador. Con la mano de la derecha muestra un recibo corto de papel blanco, a la altura del pecho y sin tapar el hocico. El otro brazo cuelga por delante del borde, justo en el centro del dibujo, y señala hacia abajo con un dedo.
+
+CARA: sonrisa grande y amable. Los ojos miran hacia abajo, a lo que está señalando.
+
+TONO: cálido, como un amigo que te ayuda.
+
+ENCUADRE: de la cintura hacia arriba, centrado. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. Solo la mano que señala baja de esa línea, y es delgada: ocupa menos de la décima parte del ancho. No dibujes el mostrador ni la línea. Orejas, bigotes y recibo completos, sin tocar los bordes. La cara ocupa cerca de la mitad del alto.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. El recibo lleva solo unas rayas, nada escrito.
+```
+
+## 31. Me llegó, "Cuéntame qué te llegó"
+
+Sale en: el + de Inicio, al tocar Me llegó. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-llego.webp).
+
+```text
+Te adjunto dos archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
+2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+
+QUÉ HACE: a Tino le acaba de llegar dinero y lo guarda en su carriel. Está detrás de un borde, como detrás de un mostrador. Abre el carriel y tres monedas van cayendo adentro.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. La cabeza va un poco levantada, para dejar aire debajo del hocico. La cara: sorpresa alegre, con la boca abierta en una sonrisa y las cejas levantadas. Los dos ojos miran las monedas.
+2. Tres monedas doradas, lisas y del mismo tamaño, caen en fila desde la derecha hacia la boca del carriel. La última está por entrar. Ninguna toca el hocico, los bigotes ni las manos, y no se tocan entre ellas.
+3. El brazo de la izquierda cruza por delante de la barriga y esa mano abre la tapa del carriel. La tapa se abre hacia la barriga de Tino, no hacia las monedas. Tiene tres franjas: amarilla, azul y roja.
+4. El carriel no va al lado: va al frente, a la derecha de la barriga, apoyado en el borde. La boca es ancha y se ve abierta por dentro. La correa sigue cruzada en el pecho y llega hasta él. La otra mano lo sostiene por el lado derecho; de ese brazo casi no se ve nada, porque queda detrás del carriel.
+5. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, las manos y las monedas no tocan los bordes.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, el signo pesos, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+```
+
+## 32. Presté, "Cuéntame qué prestaste"
+
+Sale en: el + de Inicio, al tocar Presté. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-preste.webp).
+
+```text
+Te adjunto dos archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
+2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+
+QUÉ HACE: Tino le presta dinero a alguien que está a la derecha, fuera del dibujo. Está detrás de un borde, como detrás de un mostrador.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. La cara: sonrisa amable y tranquila, cejas relajadas. Los dos ojos miran a la derecha, a la persona, no a las monedas.
+2. El brazo de la derecha sale del cuerpo y se estira hacia esa persona, con la palma abierta hacia arriba. En la palma lleva tres monedas doradas, lisas: dos abajo y una encima. Quedan debajo del hocico, sin tocarlo, y no tocan los bigotes.
+3. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
+4. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, la mano y las monedas no tocan los bordes.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, el signo pesos, billetes, la otra persona, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
