@@ -48,6 +48,8 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se le muestra cómo quedó y se espera su visto bueno: sin él no se da por hecho ni se publica. Con él se corren todas las pruebas, se arregla lo que falle y **se publica sin preguntar otra vez**. Si un arreglo cambia lo que vio, se le muestra de nuevo.
 
+**En el lienzo, un apartado a la vez** (regla del usuario, 2026-12-29): lo revisa, escoge, ve cómo quedó y lo aprueba; se prueba, se publica y sale del lienzo ([cómo](relevo/lienzo-al-dia.md)).
+
 **Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:

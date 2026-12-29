@@ -15,7 +15,7 @@
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
 2. **Al aprobarlo el usuario:** se dibuja o se corrige lo que escogió.
-3. **Al publicarlo:** pasa a "Ya en la app", con imágenes de la app.
+3. **Al publicarlo:** ese apartado sale del lienzo, y "Cómo van" lo dice.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
 - Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
@@ -37,22 +37,26 @@
 
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
 - Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
-- Una sugerencia que se publica pasa a "Hoy" y sale de Sugerencias.
 - También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
+- Una sugerencia aprobada y publicada sale del lienzo.
 
 ## Mostrar, aprobar, publicar, borrar
 
-Regla del usuario (2026-12-28): el lienzo no es un depósito de bocetos.
+Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el lienzo no es un depósito de bocetos. Cada ventana lleva sus apartados numerados, y se trabaja **un apartado a la vez:**
 
-1. Lo que se encuentra se dibuja en Sugerencias, hoy y con el cambio.
-2. El usuario lo mira y lo aprueba, o pide una corrección.
-3. Aprobado: se prueba todo y se publica.
-4. Ya en la app: su dibujo sale de Sugerencias, y "Hoy" muestra el cambio.
+1. El usuario lo revisa y dice qué cambiar, en el chat o en "Escribe aquí".
+2. Claude le muestra los diseños que recomienda, y escoge.
+3. El lienzo se actualiza con el cambio, y él lo vuelve a mirar. Se corrige hasta que quede satisfecho.
+4. Dice que ese apartado está aprobado, con el título que lee en el lienzo.
+5. Se prueba todo: tamaños, claro y oscuro, los tres niveles y los casos extremos.
+6. Si pasa todo, se publica.
+7. Ya en la app, el apartado **se quita del todo,** también su pantalla, y se sigue con el siguiente. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo (2026-12-29).
 
-**Lo aprueba cuadro por cuadro,** con el título que lee en el lienzo. En ese momento:
+**Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.
 
-- Se quita ese cuadro y su título, solo en el tema que dijo. "Tócalo" sigue completo.
-- Los demás suben para que no quede un hueco (2026-12-28). Conservan su número y su título: con ellos se aprueban.
+- Se quita ese cuadro y su título, solo en el tema que dijo.
+- Los demás suben para que no quede un hueco. Conservan su número y su título: con ellos se aprueban.
+- Quita cada cuenta lo suyo, cuando lo publica. Lo que otra tiene en marcha no se toca.
 - Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
 - En el recorrido, su renglón lleva `visto: ['claro']`, para que no se vuelva a dibujar.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).

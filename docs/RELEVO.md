@@ -82,7 +82,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
 - **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: los PR 243 y 266 deben traer `main`.
-- **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `c8c06810`) y la factura con sello. Después, los otros cuatro.
+- **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `833f4256`) y la factura con sello. Después, los otros cuatro.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
@@ -127,6 +127,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte ([cómo](relevo/lienzo-al-dia.md)).
+- **2026-12-29, en el lienzo queda solo lo que falta.** Cada ventana entra como está hoy, con las sugerencias aparte, y lo aprobado y publicado se quita ([cómo](relevo/lienzo-al-dia.md)).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
