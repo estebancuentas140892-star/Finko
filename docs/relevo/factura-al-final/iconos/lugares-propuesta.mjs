@@ -8,7 +8,8 @@ const f=d=>{if(d.OSC&&!document.body.classList.contains('light-theme')){Object.a
 const gr=(i,c)=>`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23">${[0,.3,.55,.75,1].map((o,k)=>`<stop offset="${o}" stop-color="${c[k]}"/>`).join('')}</linearGradient>`;
 const canto=c=>`filter:drop-shadow(0 .5px 0 ${c}) drop-shadow(0 .5px 0 ${c}) drop-shadow(0 2.4px 2px rgb(0 0 0/.3))`;
 const capas=n==='otro'?d.OT[d.AZ]:d.LP[{davivienda:'Davivienda',daviplata:'Daviplata',efectivo:'billetera'}[n]];let c;
-if(capas)c=capas.map(([k,t])=>`<g style="${canto(({o:d.O,c:d.C,b:d.B,c2:d.V2}[k]||g)[5])}"><path fill="url(#${'pv'.includes(k)?id:k+id})" fill-rule="evenodd" d="${t}"/></g>`).join('');
+let fondo='';if(n==="daviplata"&&document.querySelector('[data-osc]')){const sub=capas[0][1].split(/(?=M)/).sort((x,y)=>y.length-x.length)[0];fondo=`<path fill="#f6eef0" d="${sub}"/>`}
+if(capas)c=fondo+capas.map(([k,t])=>`<g style="${canto(({o:d.O,c:d.C,b:d.B,c2:d.V2}[k]||g)[5])}"><path fill="url(#${'pv'.includes(k)?id:k+id})" fill-rule="evenodd" d="${t}"/></g>`).join('');
 else{const sb=document.querySelector(av.querySelector('use').getAttribute('href'));c=`<g style="${canto(g[5])}">`+[...sb.querySelectorAll('path')].map(p=>{const r=p.getAttribute('fill')==='#fe0086'?'#fe0086':`url(#${id})`;return `<path fill="${r}" ${n==='nequi'?`stroke="${r}" stroke-width=".5" stroke-linejoin="round"`:''} d="${p.getAttribute('d')}"/>`}).join('')+'</g>'}
 const bb={bancolombia:'4 3.9 16 16',nequi:'2.7 2.9 18.2 18.2',davivienda:'2.9 2.9 18.2 18.2',daviplata:'2.1 2.4 19.3 19.3',efectivo:'0 0 24 24',otro:d.AZ==='mas'?'-1 -1 26 26':'-.2 -.2 24.4 24.4'}[n];
 av.outerHTML=`<svg class="lg" viewBox="${bb}" aria-hidden="true"><defs>${gr(id,g)}${gr('o'+id,d.O)}${gr('c'+id,d.C)}${gr('b'+id,d.B)}${gr('c2'+id,d.V2)}</defs>${c}</svg>`})};
