@@ -19,14 +19,14 @@ const ANCHO_DE_CELULAR = 430;
 
 /** Los cuatro cuadros de "cómo". Sin voz en el navegador, Leer documento ocupa el renglón. */
 const _FORMAS = [
-  { accion: 'apunte-hablar', icono: 'micro', nombre: 'Hablar', frase: 'Dilo como lo contarías', voz: true },
-  { accion: 'apunte-documento', icono: 'camara', nombre: 'Leer documento', frase: 'Una factura, un recibo' },
-  { accion: 'apunte-mensaje', icono: 'nota', nombre: 'Mensaje' },
-  { accion: 'apunte-escribir', icono: 'edit', nombre: 'A mano' },
+  { accion: 'apunte-hablar', icono: 'anota-hablar', nombre: 'Hablar', frase: 'Dilo como lo contarías', voz: true },
+  { accion: 'apunte-documento', icono: 'anota-documento', nombre: 'Leer documento', frase: 'Una factura, un recibo' },
+  { accion: 'apunte-mensaje', icono: 'anota-mensaje', nombre: 'Mensaje' },
+  { accion: 'apunte-escribir', icono: 'anota-a-mano', nombre: 'A mano' },
 ];
 
 const _cuadro = ({ datos, icono, nombre, frase = '', clase = '' }) => `
-  <button type="button" class="ent-cuadro${clase}" ${datos}>${icon(icono)}<b>${nombre}</b>${frase ? `<small>${frase}</small>` : ''}</button>`;
+  <button type="button" class="ent-cuadro${clase}" ${datos}>${icon(icono, 'anota-dibujo')}<b>${nombre}</b>${frase ? `<small>${frase}</small>` : ''}</button>`;
 
 const _punta = cierra => (cierra
   ? `<button type="button" class="ent-punta ent-punta--cerrar" data-action="modal-close" aria-label="Cerrar">${icon('x')}</button>`
@@ -48,11 +48,14 @@ const _pantalla = ({ es, cierra, nombre, titulo, tino, cuadros }) => `
 
 export const TITULO_QUE = '¿Qué quieres anotar?';
 
-/** Qué se anota: los cinco, cada uno con el color de la sección donde queda. */
+/** Qué se anota. El color dice qué pasa con el dinero; Gasté, lo que más se anota, queda abajo, cerca del dedo (ADR 381 D25). */
+const _DIBUJO = { ingreso: 'anota-recibi', prestamo: 'anota-preste', retiro: 'anota-retire', transferencia: 'anota-transferi', gasto: 'barra-gastos' };
+const _GASTO = OPCIONES.find(o => o.es === 'gasto');
+const _EN_ORDEN = [...OPCIONES.filter(o => o !== _GASTO), _GASTO];
 export const htmlQue = () => _pantalla({
   es: 'apunte', cierra: true, nombre: 'Apunte rápido', titulo: TITULO_QUE, tino: htmlTinoSol('asomado', { clase: 'ent__tino' }),
-  cuadros: `<div class="ent-cuadros" role="group" aria-label="Qué vas a anotar">${OPCIONES.map(o => _cuadro({
-    datos: `data-es="${o.es}" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''}`, icono: o.icono, nombre: o.verbo, frase: o.frase,
+  cuadros: `<div class="ent-cuadros" role="group" aria-label="Qué vas a anotar">${_EN_ORDEN.map(o => _cuadro({
+    datos: `data-es="${o.es}" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''}`, icono: _DIBUJO[o.es], nombre: o.verbo, frase: o.frase, clase: o === _GASTO ? ' ent-cuadro--gasto' : '',
   })).join('')}</div>`,
 });
 
@@ -64,7 +67,7 @@ export const htmlQue = () => _pantalla({
 export const htmlComo = (o, { voz, cierra }) => _pantalla({
   es: o.es, cierra, nombre: o.verbo, titulo: o.cuenta, tino: tinoDe(o.es),
   cuadros: `<div class="ent-cuadros ent-cuadros--como${voz ? '' : ' ent-cuadros--sin-voz'}" role="group" aria-label="Cómo lo anotas">${_FORMAS.filter(x => voz || !x.voz).map(x => _cuadro({
-    datos: `data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--plata',
+    datos: `data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--corto',
   })).join('')}</div>`,
 });
 

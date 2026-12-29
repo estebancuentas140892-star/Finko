@@ -59,9 +59,11 @@
   .apu-es + .ano-enlace { display: block; margin-inline: auto; }
 
   /* ── QUÉ ES: SEIS CUADROS DE METAL (ADR 347) ──────────────── */
-  [data-es="gasto"] { --es-1: var(--fk-portada-gast-1); --es-2: var(--fk-portada-gast-2); }
-  [data-es="prestamo"] { --es-1: var(--fk-portada-personales-1); --es-2: var(--fk-portada-personales-2); }
-  :is([data-es="ingreso"], [data-es="transferencia"], [data-es="retiro"]) { --es-1: var(--fk-portada-tesoreria-1); --es-2: var(--fk-portada-tesoreria-2); }
+  /* El color dice qué pasa con el dinero: entra, sale, se retira o cambia de cuenta (ADR 381 D25). */
+  :is([data-es="gasto"], [data-es="prestamo"]) { --es-1: var(--fk-portada-gast-1); --es-2: var(--fk-portada-gast-2); }
+  [data-es="ingreso"] { --es-1: var(--fk-es-entra-1); --es-2: var(--fk-es-entra-2); }
+  [data-es="transferencia"] { --es-1: var(--fk-es-pasa-1); --es-2: var(--fk-es-pasa-2); }
+  [data-es="retiro"] { --es-1: var(--fk-portada-tesoreria-1); --es-2: var(--fk-portada-tesoreria-2); }
   [data-es="apunte"] { --es-1: var(--fk-portada-registrar-1); --es-2: var(--fk-portada-registrar-2); }
   [data-es="otra"] { --es-1: var(--fk-portada-config-1); --es-2: var(--fk-portada-config-2); }
   .que-es { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-bottom: 6px; }

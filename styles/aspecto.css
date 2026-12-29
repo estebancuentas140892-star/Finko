@@ -879,9 +879,9 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"] { background: var(--fk-bg-base); }
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__cab { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { border-radius: 0; background: none; }
-  /* Una línea cierra lo que se lee y otra abre lo que se toca, como en el teclado (D24). */
-  body:not(.kid) .mano[data-pantalla="preguntas"]:not([data-paso="2"]) .anotar__resto, body:not(.kid) .mano[data-pantalla="preguntas"] #mano-teclas { border-radius: 28px 28px 0 0; background: linear-gradient(var(--fk-preg-hoja-1), var(--fk-preg-hoja-2)); box-shadow: inset 0 2px 0 var(--fk-barra-aqui); }
-  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__pie { background: var(--fk-preg-hoja-2); }
+  /* Lo que se toca flota debajo de lo que se lee, como en "¿Cómo te llamas?" (D26). */
+  body:not(.kid) .mano[data-pantalla="preguntas"]:not([data-paso="2"]) .anotar__resto, body:not(.kid) .mano[data-pantalla="preguntas"] #mano-teclas { border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz); }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__pie { background: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto:not(:has(> #mano-si > *)) { flex: none; padding: 0; }
   /* La hora, sobre el tono hondo de la barra (D23). */
   body:not(.kid) .modal-overlay.mano:is([data-pantalla="preguntas"], [data-pantalla="que"], [data-pantalla="como"]) { --franja: color-mix(in srgb, var(--portada-1), black 40%); }

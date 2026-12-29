@@ -63,6 +63,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 **5. Actúa según el lugar; la gracia, solo cuando haga falta** (Astrid, 2026-12-28 y 29; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. **Primero, entrañable:** la ternura encariña más que el chiste, y no todo debe ser gracia.
 
 - **Primero la emoción, después la pose.** Antes del boceto se escribe en una frase qué está pensando Tino. En Gasté: "¿en qué momento gasté tanto?". Si la frase sirve para otra ventana, no es de esa.
+- **Ninguna luz cae sobre Tino** (Carlos Mario, 2026-12-29; vale para toda ventana). El resplandor dorado del borde es del fondo: pasa por detrás de su cuerpo, su carriel y sus manos. En el código va en `z-index: -1`, dentro de la parte donde está Tino (ADR 381 D26).
 - **Una escena sencilla,** que se entienda en un segundo y sin texto.
 - **¿Cuándo un tropiezo gracioso?** Solo si el momento es pesado y una sonrisa lo aliviana: gastar o sacar dinero. Al saludar, al recibir, al prestar o al pasar dinero va tranquilo y amable. En duda, sin chiste. Un chiste en cada ventana cansa.
 - **El chiste es de Tino, nunca de la persona.** Ni triste, ni bravo, ni regañando: nadie se debe sentir juzgado por anotar.

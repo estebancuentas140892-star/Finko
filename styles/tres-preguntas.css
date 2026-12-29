@@ -6,15 +6,15 @@
    ============================================================ */
 
 @media (max-width: 1023px) {
-  .mano[data-pantalla="preguntas"] { --ent-curva: 26px; --ent-barra: 58px; --preg-arriba: clamp(196px, 43dvh, 400px); }
+  .mano[data-pantalla="preguntas"] { --ent-curva: 28px; --ent-barra: 58px; --preg-arriba: clamp(196px, 43dvh, 400px); }
 
   /* ── LA BARRA ─────────────────────────────────────────────── */
-  .mano .anotar__cab[data-es] { position: relative; z-index: 2; align-items: center; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: var(--barra-honda); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui), var(--fk-ent-barra-sombra); color: var(--fk-portada-tinta); }
+  .mano .anotar__cab[data-es] { position: relative; z-index: 2; align-items: center; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: var(--barra-honda); box-shadow: var(--fk-ent-barra-sombra); color: var(--fk-portada-tinta); }
   .mano .anotar__cab[data-es] > .anotar__titulo { display: flex; flex: none; align-items: center; gap: 9px; color: inherit; }
 
   /* ── LA CONVERSACIÓN ──────────────────────────────────────── */
-  .mano[data-pantalla="preguntas"] .anotar__cuerpo { display: flex; flex-direction: column; margin-top: calc(-1 * var(--ent-curva)); padding: 0; background: var(--fk-preg-hueco); }
-  .mano[data-pantalla="preguntas"] .mano-arriba { position: relative; flex: none; box-sizing: border-box; height: var(--preg-arriba); align-items: stretch; gap: 6px; padding: var(--ent-curva) 0 12px; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(170deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui); color: var(--fk-portada-tinta); text-align: left; }
+  .mano[data-pantalla="preguntas"] .anotar__cuerpo { display: flex; flex-direction: column; margin-top: calc(-1 * var(--ent-curva)); padding: 0; background: var(--fk-saludo-hueco); }
+  .mano[data-pantalla="preguntas"] .mano-arriba { position: relative; z-index: 1; flex: none; box-sizing: border-box; height: var(--preg-arriba); align-items: stretch; gap: 6px; padding: var(--ent-curva) 0 12px; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(170deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: var(--fk-saludo-flota); color: var(--fk-portada-tinta); text-align: left; }
   .preg-charla { display: flex; flex: 1 1 0; flex-direction: column; gap: 9px; box-sizing: border-box; width: 100%; max-width: 560px; min-height: 0; margin-inline: auto; padding: 10px 14px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent 6px, black 34px); mask-image: linear-gradient(transparent 6px, black 34px); }
   #preg-lleva, #preg-lleva:empty + .preg-ahora { margin-top: auto; }
   #preg-lleva { display: grid; gap: 7px; }
@@ -55,14 +55,13 @@
   /* Tino hace la primera pregunta, apoyado en la línea. */
   .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino]) { padding-bottom: 0; }
-  .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino])::before { position: absolute; right: var(--ent-curva); bottom: 0; left: var(--ent-curva); z-index: 1; height: 2px; background: var(--fk-barra-aqui); content: ''; }
   .preg-charla[data-tino] > .preg-ahora { z-index: 2; display: block; }
   .preg-charla[data-tino] .preg__q { position: relative; border-radius: 20px; }
   .preg-charla[data-tino] .preg__q::after { position: absolute; top: calc(100% - 1px); left: 50%; width: 22px; height: 12px; translate: -50% 0; background: var(--fk-preg-ella); clip-path: polygon(0 0, 100% 0, 50% 100%); content: ''; }
   .preg-charla[data-tino] > .ent__tino { flex: 1 1 0; }
   /* Donde se vería pequeño, no sale. */
   @media (max-height: 700px), (min-aspect-ratio: 11/20) {
-    .preg-charla[data-tino] > .ent__tino, .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino])::before, .preg-charla[data-tino] .preg__q::after { display: none; }
+    .preg-charla[data-tino] > .ent__tino, .preg-charla[data-tino] .preg__q::after { display: none; }
     .preg-charla[data-tino] { padding-bottom: 12px; }
     .preg-charla[data-tino] > .preg-ahora { margin-block: auto; }
   }
@@ -84,7 +83,6 @@
 
   /* ── LO QUE SE TOCA ───────────────────────────────────────── */
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { display: flex; flex: 1 0 auto; flex-direction: column; gap: 10px; box-sizing: border-box; width: 100%; max-width: 560px; margin: 9px auto 0; padding: 16px 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
-  /* Una línea cierra lo que se lee y otra abre lo que se toca, como en el teclado (D24). */
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="5"] .anotar__resto { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto { flex: none; margin: 0 auto; padding-block: 0; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto:has(> #mano-si > *) { padding-top: 10px; }

@@ -444,6 +444,44 @@
   --fk-esquina-curva: 32px;
   --fk-esquina-fondo: rgba(0, 0, 0, 0.3);
   --fk-esquina-apretada: rgba(0, 0, 0, 0.5);
+  --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
+  --fk-esquina-honda-izq: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset -7px -7px 12px -6px rgba(0, 0, 0, 0.45);
+  /* Las dos partes flotan sobre un hueco hondo, con un brillo dorado que se desvanece (ADR 381 D26 y 392). */
+  --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
+  --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
+  --fk-saludo-hueco: #040d0b;
+  --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
+  /* Qué pasa con el dinero (ADR 381 D25): entra en verde, pasa de una cuenta a otra en turquesa. */
+  --fk-es-entra-1: #1f8a57;
+  --fk-es-entra-2: #0d5a37;
+  --fk-es-pasa-1: #1a8f9c;
+  --fk-es-pasa-2: #0b5966;
+  /* El metal de sus dibujos, con dos reflejos, y su grueso, en dos pasos. */
+  --fk-anota-verde-1: #6fb394;
+  --fk-anota-verde-2: #248c5c;
+  --fk-anota-verde-3: #025b36;
+  --fk-anota-verde-4: #37966a;
+  --fk-anota-cafe-1: #b0826c;
+  --fk-anota-cafe-2: #884120;
+  --fk-anota-cafe-3: #5c1e00;
+  --fk-anota-cafe-4: #925133;
+  --fk-anota-azul-1: #7a8dc8;
+  --fk-anota-azul-2: #3552ab;
+  --fk-anota-azul-3: #142b7d;
+  --fk-anota-azul-4: #4661b2;
+  --fk-anota-turquesa-1: #65b2b9;
+  --fk-anota-turquesa-2: #158a95;
+  --fk-anota-turquesa-3: #035e68;
+  --fk-anota-turquesa-4: #29949e;
+  --fk-anota-cobre-1: #ffd9bd;
+  --fk-anota-cobre-2: #eba67b;
+  --fk-anota-cobre-3: #c9743f;
+  --fk-anota-cobre-4: #f0b48c;
+  --fk-anota-cobre-5: #b5602c;
+  --fk-anota-sombra: 0 4px 3px rgba(30, 25, 10, 0.35);
+  --fk-anota-canto-cobre: drop-shadow(0 1.5px 0 #7a3414) drop-shadow(0 1.5px 0 #3a1606) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.45));
+  --fk-anota-honda: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 8px 16px -3px rgba(23, 40, 30, 0.42);
   --fk-forma-tinta: #12302a;
   --fk-forma-plata: linear-gradient(140deg, #f9fbfa, #dbe2df 55%, #c0cac6);
   --fk-forma-sombra-plata: inset 0 1px 0 #ffffff, 0 5px 14px rgba(20, 40, 30, 0.18);
@@ -462,10 +500,6 @@
   --fk-preg-forma-ella: 18px 18px 18px 6px;
   --fk-preg-forma-yo:   18px 18px 6px 18px;
   --fk-preg-hondo: #c3d8c8;
-  /* Lo que se toca: una hoja con su línea dorada, y el hueco que la separa de la conversación (ADR 381 D24). */
-  --fk-preg-hoja-1: #143c30;
-  --fk-preg-hoja-2: #0b241c;
-  --fk-preg-hueco: #050d0a;
   --fk-sticker-necesidad-1: #1c7152;  /* el sticker de Tino en la categoría; la letra, blanca */
   --fk-sticker-necesidad-2: #0b4a34;
   --fk-sticker-gusto-1: #b22f73;
