@@ -1164,7 +1164,8 @@ const HOJAS = {
     };
   },
   banco: () => ({ titulo: '¿Dónde está?', cuerpo: hojas.htmlHojaBancos({ accion: _PONER, campo: 'banco', elegido: _m.banco, otro: true }) }),
-  fecha: () => ({ titulo: _m.tipo === 'ingreso' ? '¿Cuándo lo recibiste?' : '¿Cuándo fue?', cuerpo: hojas.htmlHojaFecha({ fecha: _m.fecha, hoyISO: hoy(), ayerISO: sabe.ayer(hoy()), calendario: htmlCalendario(), accion: _PONER }) }),
+  // En las preguntas, Hoy y Ayer ya están en la pantalla: aquí va solo el calendario.
+  fecha: () => (_enPreguntas() ? { titulo: '¿Qué día fue?', cuerpo: htmlCalendario() } : { titulo: _m.tipo === 'ingreso' ? '¿Cuándo lo recibiste?' : '¿Cuándo fue?', cuerpo: hojas.htmlHojaFecha({ fecha: _m.fecha, hoyISO: hoy(), ayerISO: sabe.ayer(hoy()), calendario: htmlCalendario(), accion: _PONER }) }),
   categoria: () => ({ titulo: '¿En qué fue?', sub: _m.tipo === 'gasto' && _m.nombre.trim() ? 'Si la cambias, Finko la recuerda para la próxima.' : null, cuerpo: hojas.htmlHojaCategoria({ categorias: sabe.categoriasParaElegir(S), elegida: _m.categoria, accion: _PONER }) }),
   cuotas: () => ({ titulo: '¿A cuántas cuotas?', cuerpo: hojas.htmlHojaCuotas(Number(_m.cuotas) || 1, _PONER) }),
   repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: hojas.htmlHojaRepite({ elegida: _faltaCadaCuanto() ? null : _m.frecuencia, frecuencia: _m.frecuencia, accion: _PONER }) }),
@@ -1240,7 +1241,7 @@ function _abrirHoja(nombre, origen = null) {
   const mini = _mini();
   mini.dataset.hoja = nombre;
   abrirMiniHoja(mini, { origen });
-  if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _m.fecha, alElegir: iso => _poner('fecha', iso) });
+  if (nombre === 'fecha') montarCalendario(mini.querySelector('[data-calendario-finko]'), { valor: _m.fecha, yaPaso: _enPreguntas(), alElegir: iso => _poner('fecha', iso) });
 }
 
 const _SI_NO = new Set(['automatico', 'yaPago', 'cambia', 'meEntro', 'soloParte']);

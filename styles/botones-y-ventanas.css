@@ -244,10 +244,10 @@
   html[data-teclado] .modal-overlay:is(.anotar, .buscar)[data-open] { --tras: var(--fk-bg-base); }
 }
 
-/* Las ventanas de la conversación de Registrar (ADR 381 D24): verdes, con la línea
-   dorada, y cerrar en la esquina, como "Entra con tu familia" (ADR 390). */
+/* Las ventanas de la conversación de Registrar (ADR 381 D24): verdes, sin línea,
+   y cerrar hundido en la esquina, como "Entra con tu familia" (ADR 390). */
 @media (max-width: 1023px) {
-  body:not(.kid) .mano[data-pantalla="preguntas"] .mini-hoja__panel.mini-hoja__panel { border-radius: 30px 30px 0 0; background: linear-gradient(170deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: inset 0 2px 0 var(--fk-barra-aqui); }
-  body:not(.kid) .mano[data-pantalla="preguntas"] .mini-hoja__cerrar.mini-hoja__cerrar.mini-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 2px -2px 0 var(--fk-barra-aqui), inset 0 2px 0 var(--fk-barra-aqui); color: var(--fk-portada-tinta); }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .mini-hoja__panel.mini-hoja__panel { border-radius: 30px 30px 0 0; background: linear-gradient(170deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: var(--fk-saludo-flota); }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .mini-hoja__cerrar.mini-hoja__cerrar.mini-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: var(--fk-portada-tinta); }
   body:not(.kid) .mano[data-pantalla="preguntas"] .mini-hoja__cerrar.mini-hoja__cerrar.mini-hoja__cerrar::before { content: none; }
 }

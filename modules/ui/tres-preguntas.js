@@ -218,16 +218,17 @@ export function htmlConQue(m, d) {
   </div>`;
 }
 
+/** Una hoja del almanaque con su día; la de ayer, ya arrancada (ADR 381 D34). */
+const _hoja = (iso, arrancada) => `<span class="preg-hoja"${arrancada ? ' data-arrancada' : ''} aria-hidden="true"><b>${Number(iso.slice(8))}</b></span>`;
+
 /** Cuándo: casi siempre es hoy o ayer. */
 export function htmlCuando(m, d) {
-  const dia = iso => formateadorFecha('es-CO', { weekday: 'long', day: 'numeric' }).format(new Date(`${iso}T12:00:00`)).replace(/^./, x => x.toUpperCase()).replace(',', '');
+  const dia = (iso, con = {}) => formateadorFecha('es-CO', { weekday: 'long', day: 'numeric', ...con }).format(new Date(`${iso}T12:00:00`)).replace(/^./, x => x.toUpperCase()).replace(',', '');
   const ayerISO = ayer(d.hoyISO);
   const otro = m.fechaDicha && ![d.hoyISO, ayerISO].includes(m.fecha);
-  const cuerpo = (texto, sub) => `${_sello(icon('agenda'))}<span>${texto}<small>${sub}</small></span>`;
   return `
   <div class="preg-panel">
-    <div class="preg-lista">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, cuerpo(t, dia(iso)), ' class="preg-metal"')).join('')}
-      <button type="button" class="preg-plata" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog" aria-pressed="${Boolean(otro)}">${cuerpo('Otro día', otro ? esc(diaCorto(m.fecha, d.hoyISO)) : 'Escoger en el calendario')}</button>
-    </div>
+    <div class="preg-lista preg-lista--dias">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, `${_hoja(iso, t === 'Ayer')}<span>${t}<small>${dia(iso)}</small></span>`, ' class="preg-plata"')).join('')}</div>
+    <button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog">${icon('agenda')}<span>${otro ? `${esc(dia(m.fecha, { month: 'long' }))}<small>Cambiar el día</small>` : 'Otro día'}</span></button>
   </div>`;
 }

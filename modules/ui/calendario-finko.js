@@ -11,6 +11,8 @@
  * meses, y las flechas cambian de año; elegir un mes vuelve a sus días con el
  * mismo alto. Con `futura`, los días y los meses que ya pasaron se apagan.
  *
+ * Con `yaPaso` (ADR 381 D34), al revés: lo que todavía no llega se apaga.
+ *
  * - Puras: `semanasDelMes` y `mesPasado`.
  * - DOM: `htmlCalendario` y `montarCalendario`.
  */
@@ -65,10 +67,10 @@ const _flecha = (dato, valor, etiqueta, apagada) =>
 /**
  * El mes de `vista` con `valor` elegido.
  *
- * @param {{ vista: { anio: number, mes0: number }, valor: string, futura: boolean }} estado
+ * @param {{ vista: { anio: number, mes0: number }, valor: string, futura: boolean, yaPaso: boolean }} estado
  * @returns {string}
  */
-function _htmlMes({ vista, valor, futura }) {
+function _htmlMes({ vista, valor, futura, yaPaso }) {
   const { anio, mes0 } = vista;
   const hoyIso = hoy();
   const filas = semanasDelMes(anio, mes0).map(semana => `
@@ -77,7 +79,7 @@ function _htmlMes({ vista, valor, futura }) {
     const iso = `${anio}-${_dos(mes0 + 1)}-${_dos(d)}`;
     const clases = ['calf__dia'];
     if (iso === hoyIso) clases.push('calf__dia--hoy');
-    const pasado = futura && iso < hoyIso;
+    const pasado = (futura && iso < hoyIso) || (yaPaso && iso > hoyIso);
     if (pasado) clases.push('calf__dia--pasado');
     const elegido = iso === valor;
     return `<span role="gridcell"><button type="button" class="${clases.join(' ')}" data-calf-dia="${iso}" aria-pressed="${elegido}" aria-label="${_DIAS_LARGOS[i]} ${d} de ${MONTHS[mes0].toLowerCase()}${iso === hoyIso ? ', hoy' : ''}"${pasado ? ' disabled' : ''}>${d}</button></span>`;
@@ -87,7 +89,7 @@ function _htmlMes({ vista, valor, futura }) {
       <div class="calf__cab">
         ${_flecha('data-calf-mover', -1, 'Mes anterior', futura && mesPasado(antes.getFullYear(), antes.getMonth(), hoyIso))}
         <button type="button" class="calf__mes" data-calf-meses aria-live="polite" aria-label="${MONTHS[mes0]} ${anio}. Saltar a otro mes o año">${MONTHS[mes0]} ${anio}<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        ${_flecha('data-calf-mover', 1, 'Mes siguiente', false)}
+        ${_flecha('data-calf-mover', 1, 'Mes siguiente', yaPaso && `${anio}-${_dos(mes0 + 1)}` >= hoyIso.slice(0, 7))}
       </div>
       <div class="calf__rejilla" role="grid" aria-label="${MONTHS[mes0]} ${anio}">
         <div class="calf__semana calf__semana--nombres" role="row">${_DIAS.map((d, i) => `<span class="calf__nombre" role="columnheader" aria-label="${_DIAS_LARGOS[i]}">${d}</span>`).join('')}</div>
@@ -98,15 +100,15 @@ function _htmlMes({ vista, valor, futura }) {
 /**
  * ENT.5: los doce meses del año de `vista`; el de `valor` marcado.
  *
- * @param {{ vista: { anio: number, mes0: number }, valor: string, futura: boolean }} estado
+ * @param {{ vista: { anio: number, mes0: number }, valor: string, futura: boolean, yaPaso: boolean }} estado
  * @returns {string}
  */
-function _htmlMeses({ vista, valor, futura }) {
+function _htmlMeses({ vista, valor, futura, yaPaso }) {
   const { anio } = vista;
   const hoyIso = hoy();
   const elegido = /^\d{4}-\d{2}/.test(valor) ? valor.slice(0, 7) : '';
   const meses = _MESES_CORTOS.map((corto, i) => {
-    const pasado = futura && mesPasado(anio, i, hoyIso);
+    const pasado = (futura && mesPasado(anio, i, hoyIso)) || (yaPaso && `${anio}-${_dos(i + 1)}` > hoyIso.slice(0, 7));
     const clases = ['calf__m'];
     if (`${anio}-${_dos(i + 1)}` === hoyIso.slice(0, 7)) clases.push('calf__m--hoy');
     return `<button type="button" class="${clases.join(' ')}" data-calf-mes="${i}" aria-pressed="${`${anio}-${_dos(i + 1)}` === elegido}" aria-label="${MONTHS[i].toLowerCase()} de ${anio}"${pasado ? ' disabled' : ''}>${corto}</button>`;
@@ -115,7 +117,7 @@ function _htmlMeses({ vista, valor, futura }) {
       <div class="calf__cab">
         ${_flecha('data-calf-anio', -1, 'Año anterior', futura && anio <= Number(hoyIso.slice(0, 4)))}
         <button type="button" class="calf__mes" data-calf-dias aria-live="polite" aria-label="${anio}. Volver a los días">${anio}<svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
-        ${_flecha('data-calf-anio', 1, 'Año siguiente', false)}
+        ${_flecha('data-calf-anio', 1, 'Año siguiente', yaPaso && anio >= Number(hoyIso.slice(0, 4)))}
       </div>
       <div class="calf__meses" role="group" aria-label="Meses de ${anio}">${meses}</div>`;
 }
@@ -140,15 +142,16 @@ export function htmlCalendario({ id = '' } = {}) {
  * de una deuda). Los días y los meses que ya pasaron se apagan.
  *
  * @param {HTMLElement} raiz `[data-calendario-finko]`
- * @param {{ valor?: string, futura?: boolean, alElegir: (iso: string) => void }} opciones
+ * @param {{ valor?: string, futura?: boolean, yaPaso?: boolean, alElegir: (iso: string) => void }} opciones
  * @returns {(iso: string) => void}
  */
-export function montarCalendario(raiz, { valor = '', futura = false, alElegir }) {
+export function montarCalendario(raiz, { valor = '', futura = false, yaPaso = false, alElegir }) {
   if (!raiz) return () => {};
   const base = /^\d{4}-\d{2}-\d{2}$/.test(valor) ? valor : hoy();
   const estado = {
     valor,
     futura,
+    yaPaso,
     meses: false,
     alto: 0,
     vista: { anio: Number(base.slice(0, 4)), mes0: Number(base.slice(5, 7)) - 1 },
