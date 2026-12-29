@@ -60,7 +60,7 @@
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, sin carriel y con una mano en la línea, que sube a los lados como en Gasté. Dice que es un guatín. El nombre, sin línea dorada y plateado como "Es para un niño"; "Acepto", en verde claro. En la app.
 - **Descartado:** el total sobre el verde, los lugares de a dos, la flecha junto a la pregunta, el ícono con la forma de su casilla, una casilla estirada y todos los renglones de color.
-- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)); y, idea de Astrid, "Dime cuánto hay": escribe sobre la línea ([boceto](relevo/tino/boceto-dime.webp)).
+- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)); y "Dime cuánto hay": escribe y se muerde la lengua ([boceto](relevo/tino/boceto-lengua.webp)).
 - **Para después,** las ventanas de niños: irá el hijo de Tino con su mamá.
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
