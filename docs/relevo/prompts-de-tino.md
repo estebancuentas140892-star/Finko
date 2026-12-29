@@ -1263,40 +1263,43 @@ NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes
 
 ## 41. La foto de perfil de Tino, en el Peñol y con gafas negras
 
-**Escogida por Carlos Mario** (2026-12-29, 381 D32), que pidió este prompt. Las gafas y el paisaje del [boceto](tino/boceto-gafas.webp) los puso Claude con un dibujo que ya está en la app; el definitivo es el que llegue. Se adjuntan el boceto y `assets/tino/tino-asomado.svg` (o en PNG). Las gafas son solo de esta foto: Tino no cambia en el resto de la app. Al llegar, se mide la imagen B contra el original ([regla 6](dibujos-de-tino.md)).
+**Escogida por Carlos Mario** (2026-12-29, 381 D32). Las gafas son solo de esta foto.
+
+- **Se adjunta una sola imagen:** `assets/tino/tino-saluda.svg` en PNG, sobre blanco, de cuerpo entero. Es el original de la [regla 6](dibujos-de-tino.md).
+- **El boceto no se adjunta.** Con él, la herramienta copió la misma pose, el mismo encuadre y las mismas gafas. Además, salía del Tino asomado, que tiene el cuello más ancho que el original: 0,92 alturas de cabeza contra 0,81. [La muestra](tino/boceto-gafas.webp) queda solo en la app, mientras llega el definitivo.
+- **Al llegar,** se mide contra el original antes de ponerla.
+
+**1. El prompt:**
 
 ```text
-Te adjunto dos imágenes:
+Dibuja una foto de perfil nueva de este personaje. Se llama Tino. La imagen adjunta es solo para que sepas cómo es él: no copies su pose ni la edites. Haz un dibujo nuevo, desde cero.
 
-1. MI PERSONAJE (tino-original): es Tino. Es el original y debe quedar igual: el mismo personaje, no uno parecido.
-2. EL BOCETO (boceto-tino-en-el-penol): la pose, el encuadre y dónde va cada cosa. Los círculos azules son solo una ayuda: no los dibujes. El paisaje del boceto es muy sencillo: hazlo mejor.
+LA ESCENA: Tino se toma una selfie de paseo en la Piedra del Peñol, en Guatapé, Colombia. Estira un brazo hacia la esquina de abajo, como si sostuviera el celular, que no se ve. Con la otra mano se acomoda unas gafas negras de sol, grandes, que le tapan los ojos. Tiene la cabeza un poco inclinada, el mentón arriba y una sonrisa de lado: se cree muy importante, y da risa con cariño.
 
-QUÉ NECESITO: la foto de perfil de Tino para un chat. Es su selfie de paseo en la Piedra del Peñol, en Guatapé, Colombia, con unas gafas negras de sol. Debe dar risa con cariño: se cree muy importante en su foto, sin burlarse de nadie.
+DETRÁS: la piedra gris, enorme y redondeada arriba, con su escalera en zigzag. Abajo, el embalse azul con islas verdes. Cielo despejado. Pocos detalles y colores más suaves que Tino.
 
-LAS GAFAS:
-1. Dos lentes negros y grandes que tapan los ojos completos, cada uno con uno o dos reflejos claros en diagonal.
-2. La pata va derecha desde el lente hasta la oreja.
-3. El puente se apoya en el hocico. El lente de la derecha es más angosto, porque la cara está de lado, y casi no se sale de ella.
-El marco es grueso, de esquinas redondeadas, con el mismo contorno oscuro de mi personaje.
+SU CUERPO, IGUAL AL ADJUNTO: es delgado. Cuello largo y angosto, más angosto que la cabeza. Hombros caídos y pequeños. Brazos finos. Hocico largo que termina en punta. No lo engordes, no le hagas cachetes ni papada, y no le ensanches el cuello.
 
-EL PAISAJE, DETRÁS DE TINO:
-4. A la derecha, la Piedra del Peñol: una roca gris enorme, alta y redondeada arriba, con su escalera en zigzag clara subiendo por la grieta. Se debe reconocer de una, sin que Tino la tape toda.
-5. Abajo, el agua azul del embalse con islas y lomas verdes. Arriba, cielo azul claro y despejado.
-Formas grandes y pocos detalles, más suaves que Tino, para que él resalte.
+Conserva también sus orejas, el lápiz en la oreja, los bigotes, el pecho claro, la correa del carriel, sus colores y el contorno oscuro.
 
-LO QUE NO CAMBIA DE TINO: la forma de la cabeza, el hocico largo, las orejas, el lápiz en la oreja, las cejas, la sonrisa, los bigotes, el cuello, la correa, los colores, la textura del pelo y el contorno oscuro.
+EL ENCUADRE: cuadrado, de 2048 x 2048. Tino del pecho para arriba, con aire a los dos lados del cuello, para que se vea delgado. La imagen se recorta en círculo: las orejas, las gafas y la nariz deben quedar completas dentro.
 
-EL ENCUADRE: cuadrado. Tino de los hombros para arriba, grande, casi de lado a lado. La app lo recorta en círculo: las orejas, las gafas y la nariz deben caber completas dentro de ese círculo, y en las esquinas no va nada importante.
+No pongas textos, celular, marcas ni otros personajes.
+```
 
-ENTRÉGAME DOS IMÁGENES CUADRADAS, de 2048 x 2048 px:
-A. La foto completa: Tino con las gafas y el paisaje, hasta los cuatro bordes, sin marco ni círculo.
-B. Solo Tino con las gafas, en el mismo tamaño y lugar, con fondo transparente de verdad.
+**2. Si vuelve a salir igual o gordo,** en el mismo chat:
 
-ANTES DE ENTREGAR, REVISA:
-1. Mírala del tamaño de una uña. ¿Se ven de una las gafas y la sonrisa?
-2. Compárala con mi personaje. ¿Es el mismo Tino, solo que con gafas?
-3. Recórtala en círculo. ¿Siguen completas las orejas y la nariz?
-Si algo falla, corrígelo antes de entregar.
+```text
+Todavía no. Hay dos cosas por corregir:
 
-NO PONGAS: textos, letras, números, otras personas o animales, celulares ni marcas en las gafas.
+1. Tino salió más ancho que en la imagen adjunta. Hazlo delgado: el cuello, más angosto que la cabeza; los hombros, pequeños y caídos; los brazos, finos; sin cachetes ni papada. Que se vea el paisaje a los dos lados del cuello.
+2. No repitas la pose de ninguna imagen anterior. Empieza un dibujo nuevo: un brazo estirado hacia la esquina de abajo, como quien se toma una selfie, y la otra mano acomodándose las gafas.
+
+Deja igual todo lo demás.
+```
+
+**3. Cuando guste,** en el mismo chat:
+
+```text
+Esta me gustó. Ahora dame solo a Tino, con sus gafas, exactamente igual, del mismo tamaño y en el mismo lugar, con el fondo transparente de verdad. Cuadrada, de 2048 x 2048.
 ```
