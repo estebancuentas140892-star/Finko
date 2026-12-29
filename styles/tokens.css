@@ -59,6 +59,9 @@
   --fk-tiquete-lapiz:  #0b3d2b;   /* su pregunta y su raya: 7 a 1 o más en los dos */
   --fk-tiquete-mesa:   #e3e8df;   /* el fondo en claro, para que el papel resalte */
   --fk-tiquete: linear-gradient(90deg, rgba(40, 44, 50, 0.13), transparent 7% 93%, rgba(40, 44, 50, 0.13)), repeating-linear-gradient(180deg, rgba(40, 44, 50, 0.022) 0 1px, transparent 1px 3px), linear-gradient(175deg, #ffffff, #f6f6f3 55%, #fdfdfb);
+  --fk-tiquete-sello:  #0a6a45;   /* la tinta del sello (ADR 381) */
+  --fk-ranura: linear-gradient(180deg, #04110d, #16352c);   /* por donde sale la factura */
+  --fk-ranura-sombra: inset 0 2px 5px #000000, 0 1.5px 0 var(--fk-barra-aqui);
   --fk-font-tiquete: 'DM Mono', ui-monospace, monospace;
   --fk-factura-marco:   #123e2c;
   --fk-factura-papel:   #f3ecda;

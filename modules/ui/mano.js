@@ -989,13 +989,14 @@ export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false,
   _pintar({ arriba: true });
   if (borrador) olvidarBorrador();
   if (_enLaEntrada()) overlay.querySelector('.ent__titulo').focus({ preventScroll: true });
-  else if (_p.pantalla === 'form') _el(_p.rapido && _escribe() ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
+  else if (_p.pantalla === 'form') _el(_p.rapido && _escribe() && !_enPreguntas() ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
   if (_enElApunte()) _FORMAS[forma]?.();
 }
 
 const _FORMAS = {
   hablar: _hablar, foto: () => _tomarFoto('camara'), archivo: () => _tomarFoto('archivo'), mensaje: () => _enLaCaja({ pegar: true }),
   escribir: () => _aMano(),
+  seguir: () => { Object.assign(_p, { pantalla: 'form', mano: true, paso: undefined }); _pintar({ arriba: true, foco: '#mano-pie button' }); },
 };
 
 /**
@@ -1304,6 +1305,7 @@ function _terminar(guardar, m = _m) {
   const rapido = _enElApunte();
   const queda = (rapido ? apunte : datos).lineasDeComoQueda(m, S, _d()).map(_enTexto);
   const eraRetiro = _esRetiro(_m);
+  const { lugar } = _p;
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   const elegido = datos.deCuales(m.tipo, S).find(x => x.id === m.id);
   const nombre = elegido?.nombre ?? (rapido && !m.nombre.trim() ? _sinNombre(m) : m.nombre);
@@ -1312,7 +1314,7 @@ function _terminar(guardar, m = _m) {
   if (_volver) { _regresar(_volver, S.cuentas.find(c => !antes.has(c.id))?.id); announce('La cuenta quedó agregada.'); return; }
   _p.listo = true;
   cerrarModal(_overlay());
-  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo, lugar: _p.lugar, ...(eraRetiro ? { con: { retiro: true } } : {}) }) } : {}) });
+  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { volver: () => abrirMano({ rapido: true, tipo: m.tipo, lugar, con: m, forma: 'seguir' }), otro: () => abrirMano({ rapido: true, tipo: _m.tipo, lugar: _p.lugar, ...(eraRetiro ? { con: { retiro: true } } : {}) }) } : {}) });
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */

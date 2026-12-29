@@ -8,7 +8,7 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { TARJETA_PREFIJO } from '../core/constants.js';
 import { filasDelCobro } from '../infra/cobro-textos.js';
-import { icon, isotipo } from '../infra/icons.js';
+import { isotipo } from '../infra/icons.js';
 import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { diaCorto, esc, hoy } from '../infra/utils.js';
@@ -140,7 +140,7 @@ const _apoyo = (texto, accion, icono, metal = '') => boton({ texto, accion, icon
 function _pie({ recien, otro }) {
   if (!recien) return _par(_apoyo('Corregir', 'factura-corregir', 'edit', 'cobre'), _apoyo('Borrar', 'factura-borrar', 'trash', 'rojo'));
   return boton({ texto: 'Ver dónde quedó', accion: 'factura-ver' })
-    + (otro ? _par(_apoyo('Deshacer', 'factura-deshacer', 'repeat'), _apoyo('Anotar otro', 'factura-otro', 'plus')) : _apoyo('Deshacer', 'factura-deshacer', 'repeat'));
+    + (otro ? _par(_apoyo('Deshacer', 'factura-deshacer', 'refresh'), _apoyo('Anotar otro', 'factura-otro', 'plus')) : _apoyo('Deshacer', 'factura-deshacer', 'refresh'));
 }
 
 /**
