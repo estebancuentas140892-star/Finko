@@ -520,6 +520,8 @@ async function _canjear(form) {
   const codigo = String(new FormData(form).get('codigo') ?? '').trim();
   _canje.codigo = codigo;
   if (!codigo) { _canje.error = 'codigo-vacio'; return _pintarCanje(); }
+  // Sin las 8 no se pregunta: sin internet, el aviso hablaba de la conexión (ADR 385 D8).
+  if (codigo.replace(/[^a-z0-9]/gi, '').length !== 8) { _canje.error = 'codigo-incompleto'; return _pintarCanje(); }
   Object.assign(_canje, { ocupado: true, error: '' });
   _pintarCanje();
   try {

@@ -39,6 +39,10 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+/** Lo que recibe el foco de verdad: ni lo escondido ni lo que una hoja encima deja quieto (ADR 385 D7). */
+const _alcanzables = (el) => [...el.querySelectorAll(FOCUSABLE_SELECTOR)]
+  .filter(x => !x.closest('[inert]') && (x.checkVisibility?.({ visibilityProperty: true }) ?? true));
+
 /** Elemento que tenía el foco antes de abrir el modal. */
 let _prevFocus = null;
 
@@ -98,8 +102,7 @@ export function trapFocus(el) {
   _trapEl = el;
   el.addEventListener('keydown', _handleTrap);
 
-  const focusable = el.querySelectorAll(FOCUSABLE_SELECTOR);
-  focusable[0]?.focus();
+  _alcanzables(el)[0]?.focus();
   _observadores.forEach(fn => fn(el));
 }
 
@@ -145,7 +148,7 @@ export function despertarOverlay(overlay) {
 function _handleTrap(e) {
   if (e.key !== 'Tab' || !_trapEl) return;
 
-  const focusable = [..._trapEl.querySelectorAll(FOCUSABLE_SELECTOR)];
+  const focusable = _alcanzables(_trapEl);
   if (focusable.length === 0) {
     e.preventDefault();
     return;

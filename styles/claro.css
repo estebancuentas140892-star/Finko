@@ -40,7 +40,7 @@
   body.light-theme:not(.kid) .como-funciona { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-text-primary); }
 
   /* La pantalla del nombre: sus botones chicos flotan como los demás. */
-  body.light-theme:not(.kid) .pu-aceptar,
+  body.light-theme:not(.kid) .pu-casilla:not(.pu-casilla--falta) > .pu-aceptar,
   body.light-theme:not(.kid) .pu-leer button,
   body.light-theme:not(.kid) .pu--nombre .pu__salidas > .pu-enlace { box-shadow: var(--fk-metal-plata-borde); }
 

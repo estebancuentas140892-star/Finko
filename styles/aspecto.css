@@ -885,7 +885,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
   body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
-  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(5.3rem, 30%), 1fr)); }
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(50% - 3px, max(5.3rem, 30%)), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }

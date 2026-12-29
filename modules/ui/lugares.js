@@ -166,7 +166,7 @@ const _marca = (id) => (_esOtro(id) ? { color: ACERO, texto: '#ffffff' } : BANCO
 const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
 const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
-const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
+export const nombreDelLugar = (l) => l.nombre.trim() || _base(l.id).nombre;
 
 /** Un aviso de lo que falta: ícono y texto, sin rojo. */
 export const htmlFalta = (id, texto) =>
@@ -304,7 +304,7 @@ function _htmlListo(l, i, { length }) {
   const solo = length === 1 ? ` pu-listo--solo" style="--marca-tinta:${texto};--velo:${texto.toLowerCase() === '#ffffff' ? 20 : 0}%` : '';
   return `
       <button type="button" class="pu-listo${solo}" data-action="lugar-abrir" data-lugar="${l.id}">
-        ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(_nombre(l))}</span>
+        ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(nombreDelLugar(l))}</span>
         <span class="pu-listo__monto">${f(l.monto)}</span>
       </button>`;
 }

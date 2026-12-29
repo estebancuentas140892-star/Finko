@@ -19,11 +19,11 @@
  */
 
 import { S, EventBus } from '../core/state.js';
-import { save } from '../core/storage.js';
+import { save, STORAGE_KEY } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
-import { esc, hoy } from '../infra/utils.js';
+import { esc, f, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
@@ -31,12 +31,13 @@ import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './teclado-finko.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
+  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, nombreDelLugar, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -74,8 +75,10 @@ export function initOnboarding() {
   registrarAccion('lugar-otros-cerrar', _cerrarOtros);
   registrarAccion('lugar-agregar', _agregarOtro);
   registrarAccion('lugar-quitar', (el) => {
-    _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
+    const antes = _borrador();
+    _anotarBorrador(quitarLugar(antes, el?.dataset?.lugar));
     _pintarLugares();
+    _ofrecerDeshacer(antes.lugares.find(l => l.id === el?.dataset?.lugar));
   });
   registrarAccion('lugar-son-mil', () => _responder(true));
   registrarAccion('lugar-seguro', () => _responder());
@@ -97,6 +100,8 @@ export function initOnboarding() {
     e.target.form.requestSubmit();
   });
 
+  window.addEventListener('storage', _enOtraVentana);
+
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   if (!S.onboarded) {
     _abrir();
@@ -105,6 +110,17 @@ export function initOnboarding() {
     _abrir();
     _pintarLugares();
   }
+}
+
+/**
+ * Finko abierto dos veces: si en la otra ventana ya se terminó, esta se pone al
+ * día. Antes seguía con su copia vieja y borraba lo que se llenó allá (ADR 385 D6).
+ */
+function _enOtraVentana(e) {
+  if (e.key !== STORAGE_KEY || !e.newValue || !('open' in (_overlay()?.dataset ?? {}))) return;
+  let otra;
+  try { otra = JSON.parse(e.newValue); } catch { return; }
+  if (S.onboarded ? otra.cuentas?.length > (S.cuentas ?? []).length : otra.onboarded) location.reload();
 }
 
 /** El último toque, y si desde entonces cambió la pantalla. */
@@ -363,6 +379,20 @@ function _tocarLugar(id) {
   if (_quedaAMedias(() => _tocarLugar(id))) return;
   _anotarBorrador(abrirLugar(_borrador(), id));
   _pintarLugares();
+}
+
+/** Quitar un lugar con algo escrito se deshace (ADR 385 D3). */
+function _ofrecerDeshacer(l) {
+  if (!l || (l.monto === null && !l.nombre.trim())) return;
+  mostrarToast({
+    titulo: `Quitaste ${nombreDelLugar(l)}`, detalle: l.monto === null ? '' : `Tenía ${f(l.monto)}`,
+    accion: { texto: 'Deshacer', alTocar: () => {
+      const b = _borrador();
+      if (!document.getElementById('form-lugares') || b.lugares.some(x => x.id === l.id)) return;
+      _anotarBorrador({ ...b, lugares: [...b.lugares, l] });
+      _pintarLugares();
+    } },
+  });
 }
 
 /** Termina el lugar abierto y vuelve a mostrar los demás. */

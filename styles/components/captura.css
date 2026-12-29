@@ -3972,6 +3972,13 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   box-shadow: 0 0 0 1px var(--fk-border-subtle), var(--fk-shadow-lg);
 }
 html[data-teclado="finko"] body { padding-bottom: var(--fk-kp-flotante); }
+/* En la primera vez, con el celular acostado, va a un lado de la cifra (ADR 385 D1). */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  html[data-primer-uso] .bandeja.bandeja--flotante { inset: 0 0 0 auto; width: 50%; justify-content: center; margin: 0; border-radius: 0; }
+}
+@media (forced-colors: active) {
+  .kp :is(.kp__k, button) { border: 1px solid ButtonText; }
+}
 
 /* D2: la cabecera de la bandeja, junto a la pregunta: el ícono del teclado
    del teléfono (en números) y "Ocultar". Dos botones de 44 px. */

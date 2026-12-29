@@ -40,6 +40,7 @@ export const MENSAJES_NUBE = {
   'fuera-del-nino':      'La nube no aceptó el cambio. Intenta de nuevo en un momento.',
   'autorizacion-nino':   'Marca las dos casillas para generar el código.',
   'codigo-vacio':        'Escribe el código para entrar.',
+  'codigo-incompleto':   'El código tiene 8 letras o números. Revísalo.',
 };
 
 // "Hace cuánto" vive en infra desde el ADR 121 (también lo usa la hoja del

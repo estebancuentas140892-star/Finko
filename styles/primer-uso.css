@@ -232,3 +232,36 @@ html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); 
   .pu--lugares .pu__tino { --tino-sol: 170px !important; flex: none; height: 170px; overflow: hidden; }
   .pu-hoja { bottom: auto; top: 50%; transform: translateY(-50%); border-radius: var(--fk-forma-pieza); }
 }
+
+/* ── EL AVISO DE LO QUE SE QUITÓ (ADR 385 D3) ─────────────────────
+   Va arriba: abajo taparía los botones que siguen. */
+html[data-primer-uso] body .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+
+/* ── CON EL CELULAR ACOSTADO (ADR 385 D1) ─────────────────────────
+   No hay alto para todo uno debajo de otro: a un lado va lo que se lee; al
+   otro, lo que se toca. El teclado toma el lado que sobra y no tapa la cifra. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .primer-uso .modal--onboarding { max-width: none; }
+  .pu--nombre { flex-direction: row; }
+  .pu--nombre > .pu-llegada,
+  .pu--nombre.pu--lista > .pu-llegada { position: sticky; top: 0; flex: 0 0 40%; align-self: flex-start; height: 100dvh; margin-right: 0; margin-bottom: -20px; padding-bottom: 0; }
+  .pu--nombre.pu--lista > .pu-llegada { flex-basis: 62px; padding-inline: 8px; }
+  .pu--nombre > .pu-cuadro { flex: 1; min-width: 0; margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; border-radius: 0; clip-path: none; }
+  .pu--nombre .pu-cuadro > .pu__pie { position: static; }
+  .pu--nombre.pu--lista .pu__pie { flex-direction: row; }
+  html[data-teclado] .primer-uso.modal-overlay { height: 100dvh; }
+  html[data-teclado="finko"] .pu--nombre > .pu-llegada { flex-basis: 62px; padding-inline: 8px; }
+  html[data-teclado="finko"] .pu--nombre > .pu-cuadro { flex: 0 0 calc(50% - 56px); }
+}
+
+/* ── ALTO CONTRASTE ───────────────────────────────────────────────
+   El sistema quita los fondos: cada pieza se separa con su borde, los logos
+   conservan su color y la casilla solo lleva el chulo si está marcada (ADR 385 D5). */
+@media (forced-colors: active) {
+  :is(.pu, .pu-hoja) :is(button, .pu-aceptar, .pu-nombre, .pu-casilla__marca, .pu-total) { border: 1px solid ButtonText; }
+  .pu-casilla__marca .icon { visibility: hidden; }
+  :checked + .pu-casilla__marca .icon { visibility: visible; }
+  .pu-globo > b { filter: none; }
+  :is(.pu-lugar, .pu-listo > .pu-teja, .pu-abierto__cabeza) { forced-color-adjust: none; }
+  body :is(.pu__volver, .pu-hoja__cerrar)::after { content: none !important; }
+}
