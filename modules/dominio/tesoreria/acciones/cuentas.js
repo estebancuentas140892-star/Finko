@@ -565,6 +565,7 @@ async function _guardarCuenta() {
     const total = calcularTotalCuentas(S.cuentas);
     mostrarToast({
       titulo:  `Guardaste ${nombreCortoCuenta(persistida)}`,
+      lugar:   persistida,
       detalle: montosOcultos('tesoreria') ? 'Ya suma a tu dinero en cuentas' : `Tu dinero en cuentas ${Number(persistida.saldo) > 0 ? 'sube a' : 'queda en'} ${f(total)}`,
       accion:  { texto: 'Ver', alTocar: () => _abrirFichaCuenta(persistida.id) },
     });
@@ -803,6 +804,7 @@ async function _archivarCuenta(el) {
   _cambiarActiva(cuenta.id, false);
   mostrarToast({
     titulo:  `Archivaste ${nombreCortoCuenta(cuenta)}`,
+    lugar:   cuenta,
     detalle: 'Ya no suma a tu dinero en cuentas',
     accion:  { texto: 'Deshacer', alTocar: () => _cambiarActiva(cuenta.id, true) },
   });
@@ -848,7 +850,7 @@ function _reactivarCuenta(el) {
   const hoja = document.getElementById('modal-detalle-fila');
   if (quedan) _abrirArchivadas();
   else if (hoja) cerrarModal(hoja);
-  mostrarToast({ titulo: `Reactivaste ${nombreCortoCuenta(cuenta)}`, detalle: 'Vuelve a sumar a tu dinero en cuentas' });
+  mostrarToast({ titulo: `Reactivaste ${nombreCortoCuenta(cuenta)}`, lugar: cuenta, detalle: 'Vuelve a sumar a tu dinero en cuentas' });
 }
 
 /**

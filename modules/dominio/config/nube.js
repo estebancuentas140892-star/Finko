@@ -80,6 +80,12 @@ let _sincronizando = false;
 let _otraVez = false;
 
 /**
+ * Lo que se trajo ya está guardado y falta recargar: en memoria sigue lo de
+ * antes. Sincronizar ahí subiría como borrado todo lo que acaba de llegar.
+ */
+let _porRecargar = false;
+
+/**
  * Hubo un guardado local desde la última vez que se anotaron los cambios.
  * Anotar recorre y huella el estado entero: es el 80 % de una pasada (~20 ms
  * con 3.000 gastos en un equipo de escritorio, unas cuatro veces eso en un
@@ -216,6 +222,7 @@ function _aplicarEnPantalla(parcial) {
  */
 function _remigrar(version) {
   if (restaurarBlob(JSON.stringify({ ...S, _version: version })) === 'ok') {
+    _porRecargar = true;
     announce('Llegaron datos de una versión anterior de Finko. Actualizando…');
     setTimeout(() => location.reload(), 600);
   }
@@ -245,7 +252,7 @@ function _modo() {
 /** Una pasada completa: marcar, bajar, resolver, subir. Una a la vez. */
 async function _sincronizar() {
   const m = _modo();
-  if (!m) return;
+  if (!m || _porRecargar) return;
   if (_sincronizando) { _otraVez = true; return; }
   _sincronizando = true;
   clearTimeout(_timer);
@@ -306,15 +313,18 @@ function _programar() {
 async function _traerTodo() {
   clearTimeout(_timer);
   _timer = null;
-  const filas = await bajarRegistros(null);
-  const { estado, libro } = estadoDesdeNube(S, filas, SCHEMA_VERSION);
-  guardarLibro(libro);
-  if (restaurarBlob(JSON.stringify(estado)) === 'ok') {
-    announce('Datos traídos de la nube. Recargando…');
-    setTimeout(() => location.reload(), 600);
-    return;
+  _porRecargar = true;
+  try {
+    const filas = await bajarRegistros(null);
+    const { estado, libro } = estadoDesdeNube(S, filas, SCHEMA_VERSION);
+    guardarLibro(libro);
+    if (restaurarBlob(JSON.stringify(estado)) !== 'ok') throw new ErrorNube('servidor');
+  } catch (err) {
+    _porRecargar = false;
+    throw err;
   }
-  _set({ ocupado: false, error: 'servidor' });
+  announce('Datos traídos de la nube. Recargando…');
+  setTimeout(() => location.reload(), 600);
 }
 
 async function _traer() {
@@ -561,6 +571,7 @@ async function _canjear(form) {
     };
     const { estado, libro } = estadoDesdeNube(base, filas, SCHEMA_VERSION);
     if (!estado.perfiles?.some(p => p.id === vinculo.ninoId)) throw new ErrorNube('nino-sin-sincronizar');
+    _porRecargar = true;
     guardarVinculo(vinculo);
     guardarLibro(libro);
     if (restaurarBlob(JSON.stringify(estado)) === 'ok') {
@@ -570,6 +581,7 @@ async function _canjear(form) {
     }
     throw new ErrorNube('servidor');
   } catch (err) {
+    _porRecargar = false;
     if (!sigue()) return;
     Object.assign(_canje, { ocupado: false, error: _codigo(err) });
     _pintarCanje();

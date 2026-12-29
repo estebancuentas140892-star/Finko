@@ -10,7 +10,7 @@
  */
 
 import { BANCOS_CO } from '../core/constants.js';
-import { marcaPorId, tejaMarca } from './marcas.js';
+import { marcaPorId, tejaMarca, tonosDelColor } from './marcas.js';
 
 /** Emoji por clase de entidad, para usar en contextos donde no cabe el avatar
  *  con color (ej. un <option> nativo de un <select>). */
@@ -46,6 +46,17 @@ export function bancoAvatar(bancoId, icono = null) {
   // MK.2: el render de la teja vive en infra/marcas.js (una sola fuente);
   // con banco desconocido, tejaMarca(null) devuelve la teja gris con "?".
   return tejaMarca(marca);
+}
+
+/**
+ * Los colores de un lugar para llenar una pieza con ellos, como su casilla (ADR 383 y 391).
+ * Con letra blanca, `--velo` oscurece el metal hasta que se lee.
+ * @param {string} bancoId
+ * @returns {string} Variables para el `style` de la pieza.
+ */
+export function coloresDelLugar(bancoId) {
+  const { color, texto } = BANCOS_CO.find(b => b.id === bancoId) ?? BANCOS_CO.find(b => b.id === 'Otro');
+  return `--marca-tinta:${texto};--velo:${texto.toLowerCase() === '#ffffff' ? 20 : 0}%;${tonosDelColor(color)}`;
 }
 
 /** El logo del banco o la plataforma donde está algo; '' si no dice dónde o no se conoce. */

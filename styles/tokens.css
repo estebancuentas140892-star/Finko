@@ -510,7 +510,10 @@
   --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
   --fk-aceptado-tinta: #ffffff;
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
-  --fk-aviso: linear-gradient(135deg, #1f5447, #0f342c);
+  /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */
+  --fk-aviso-cabeza: radial-gradient(70% 90% at 12% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(135deg, #1f5447, #0f342c);
+  --fk-aviso-cabeza-luz: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --fk-aviso-junta: #0b2a24;
   --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
   --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);

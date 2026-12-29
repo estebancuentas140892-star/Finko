@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: la primera vez, para todos. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: Tino anota en "Dime cuánto hay". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino anota en "Dime cuánto hay" - 2026-12-29**
+Con la calculadora queda el saludo ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1182.
+
+**El aviso, del color de su lugar - 2026-12-29**
+Con su logo, y cerrar en la esquina ([ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md)). SW v1181.
+
 **La primera vez, para todos - 2026-12-29**
 Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1180.
 
@@ -37,12 +43,6 @@ Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y
 
 **Tino saluda de cerca - 2026-12-29**
 "¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.
-
-**El teclado de los valores hace cuentas - 2026-12-29**
-Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
-
-**El + empieza por qué y cómo, con Tino - 2026-12-29**
-Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). SW v1175.
 
 ---
 

@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { aComo, aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
+import { aComo, aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre, escogerCuenta } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -65,8 +65,10 @@ test('un gasto se llena con tres preguntas y al aprobar sale su factura, con el 
   await expect(page.locator('.preg__q')).toHaveText('¿En qué fue?');
   await page.click('.preg-rejilla [data-valor="Restaurantes"]'); // escoger ya lleva a la siguiente
   await expect(page.locator('.preg__q')).toHaveText('¿Con qué pagaste?');
+  await expect(page.locator('.preg__una b')).toHaveText(['$18.000', 'Restaurantes', 'Falta']); // la cuenta la escoge la persona (D2)
+  await escogerCuenta(page, 'a');
   await expect(page.locator('#mano-queda')).toHaveText('Te quedan $982.000');
-  await expect(page.locator('.preg__una b')).toHaveText(['$18.000', 'Restaurantes', 'Bancolombia']);
+  await expect(page.locator('.preg__una b').last()).toHaveText('Bancolombia');
   await expect(boton(page)).toHaveText('Aprobar');
   await boton(page).click();
   const factura = page.locator('#modal-factura[data-open]');
@@ -124,8 +126,7 @@ test('sin responder dice qué falta, con las palabras de cada opción', async ({
   await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto fue.');
   await teclas(page, '5', '000');
   await boton(page).click();
-  await boton(page).click();
-  await expect(page.locator('.mano-error')).toHaveText('Escoge una abajo.');
+  await expect(page.locator('#mano-pie')).toHaveText('Toca una para seguir');
   await expect(page.locator('.preg__una[aria-current]')).toContainText('En qué');
   await opcion(page, 'presto');
   await teclas(page, '5', '0', '000');

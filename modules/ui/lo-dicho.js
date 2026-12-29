@@ -13,12 +13,16 @@ import * as datos from './anotar-datos.js';
 import { fijosPagables } from './anotar-fijo.js';
 import { destinosAbono } from './registrar.js';
 
-/** @param {string} texto @param {{ tipo?: string, firme?: boolean, enFijos?: boolean }} [como] */
-export function leerFrase(texto, como = {}) {
+/**
+ * @param {string} texto
+ * @param {{ tipo?: string, firme?: boolean, enFijos?: boolean, sinSuponer?: boolean }} [como]
+ *   `sinSuponer`: si no se dijo la cuenta, se pregunta en vez de poner la de siempre.
+ */
+export function leerFrase(texto, { sinSuponer = false, ...como } = {}) {
   const cuentas = datos.activas(S.cuentas);
   return entender({
     texto, ...como, hoy: hoy(), cuentas, tarjetas: tarjetasConCupo(), fijos: fijosPagables(hoy()), deudas: destinosAbono(S.compromisos), personales: S.personales ?? [],
-    cuentaDeSiempre: categoria => datos.cuentaDeSiempre(cuentas, S.gastos, categoria),
+    cuentaDeSiempre: sinSuponer ? undefined : categoria => datos.cuentaDeSiempre(cuentas, S.gastos, categoria),
     categoriaDeSiempre: nombre => datos.categoriaDeSiempre(S.gastos, nombre),
     vehiculo: vehiculoQueUsa(S.gastos),
     categoriaDelLugar: lugar => datos.categoriaDeSiempre(S.gastos, lugar),

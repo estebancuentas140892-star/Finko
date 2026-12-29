@@ -12,7 +12,11 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 ## Decisión
 
 - **D1. Tres preguntas a la vista:** cuánto, en qué y con qué. La que se responde va resaltada, y lo que se toca (teclado, categorías o cuentas) está siempre abajo, en el mismo lugar.
-- **D2. Al responder una se abre la siguiente.** Tocar una ya respondida la corrige. La cuenta de siempre llega puesta.
+- **D2. Al responder una se abre la siguiente.** Tocar una ya respondida la corrige, sin repetir las demás. **Se elige uno a uno** (pedido de Carlos Mario, 2026-12-29, para no equivocarse ni olvidar algo):
+  - "Seguir" solo sale después de escribir: la cifra, o en qué fue si se escribe. Donde se escoge, tocar una ya pasa a la siguiente, y ahí dice "Toca una para seguir".
+  - Con más de una cuenta, ninguna viene puesta, tampoco al hablar si no se dijo cuál. Antes llegaba la de siempre. Con una sola, sí.
+  - El sueldo, la pensión y el arriendo que llegan preguntan cada cuánto, con nada marcado. Antes quedaban en "Solo esta vez" sin preguntar.
+  - "Aprobar" se conserva al final, mientras responde si quiere que tocar la cuenta anote de una vez: ahí se revisa antes de mover el saldo.
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
 - **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
 - **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.

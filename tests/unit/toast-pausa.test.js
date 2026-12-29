@@ -11,6 +11,36 @@ import { mostrarToast } from '../../modules/ui/toast.js';
 const aviso = () => document.querySelector('.fk-toast');
 const puntero = (tipo, pointerType = 'touch') => aviso().dispatchEvent(new window.PointerEvent(tipo, { bubbles: true, pointerType }));
 
+describe('el aviso lleva el color del lugar del que habla (ADR 391)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    document.body.innerHTML = '';
+  });
+  afterEach(() => {
+    vi.runAllTimers();
+    vi.useRealTimers();
+  });
+
+  it('con un lugar, su logo reemplaza el chulo y trae sus tonos', () => {
+    mostrarToast({ titulo: 'Quitaste Nequi', lugar: { banco: 'Nequi' } });
+    expect(aviso().classList.contains('fk-toast--lugar')).toBe(true);
+    expect(aviso().querySelector('.bank-avatar')).not.toBeNull();
+    expect(aviso().querySelector('.fk-toast__icono')).toBeNull();
+    expect(aviso().getAttribute('style')).toMatch(/--marca-tinta:#ffffff;--velo:20%;.*--marca-base:#/);
+  });
+
+  it('con letra oscura no se oscurece', () => {
+    mostrarToast({ titulo: 'Guardaste Bancolombia', lugar: { banco: 'Bancolombia' } });
+    expect(aviso().getAttribute('style')).toContain('--velo:0%');
+  });
+
+  it.each([['sin lugar', null], ['otro lugar sin dibujo', { banco: 'Otro', icono: null }]])('%s, va con su chulo', (_, lugar) => {
+    mostrarToast({ titulo: 'Pagaste la luz', lugar });
+    expect(aviso().classList.contains('fk-toast--lugar')).toBe(false);
+    expect(aviso().querySelector('.fk-toast__icono')).not.toBeNull();
+  });
+});
+
 describe('el aviso con "Deshacer" espera al dedo y al foco', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });

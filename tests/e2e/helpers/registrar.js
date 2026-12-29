@@ -156,7 +156,16 @@ export async function esperar(page, valor, nombre) {
 /** El botón de abajo. Un gasto se aprueba en la última pregunta. */
 export async function guardarAMano(page) {
   if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
+  await escogerCuenta(page);
   await page.click('#mano-pie [data-action="mano-guardar"]');
+}
+
+/** En la última pregunta, con varias cuentas no viene ninguna puesta (ADR 381 D2): sin decir cuál, la primera. */
+export async function escogerCuenta(page, id = '') {
+  if (!await _enPreguntas(page)) return;
+  const cuentas = page.locator('.preg-panel [data-campo="cuentaId"]');
+  if (id) await page.click(`.preg-panel [data-campo="cuentaId"][data-valor="${id}"]`);
+  else if (await cuentas.count() && !(await page.locator('.preg-panel [data-campo="cuentaId"][aria-pressed="true"]').count())) await cuentas.first().click();
 }
 
 /** De la factura de un gasto, recién tocado, a su recibo, donde se corrige. */

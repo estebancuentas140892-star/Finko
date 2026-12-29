@@ -128,26 +128,58 @@ test('la celebración del primer ingreso espera a que se cierre la factura', asy
   await expect(page.locator('.fk-toast')).toContainText('Registraste tu primer ingreso');
 });
 
-test('el sueldo que llega cada mes queda también como ingreso fijo', async ({ page }) => {
+test('el sueldo pregunta cada cuánto llega, y queda también como ingreso fijo', async ({ page }) => {
   await abrir(page);
   await empezar(page);
   await teclas(page, '2', '000', '000');
-  await page.click('.preg [data-paso="1"]');
+  await page.click('#mano-pie [data-action="mano-guardar"]');
   await poner(page, 'Sueldo');
-  await poner(page, 'a');
-  await page.click('.preg-extras [data-hoja="repite"]');
+  await expect(page.locator('#mano-mini')).toContainText('¿Cada cuánto llega?');
+  await expect(page.locator('#mano-mini [aria-pressed="true"]')).toHaveCount(0);
   await page.locator('#mano-mini [data-valor="Mensual"]').click();
+  await expect(page.locator('.preg [data-paso="2"]')).toHaveAttribute('aria-current', 'step');
   await expect(page.locator('.preg-extras')).toContainText('Cada mes');
+  await poner(page, 'a');
   await guardarAMano(page);
   await cerrarFactura(page, 'Llega Cada mes');
   await expect.poll(async () => (await leerEstado(page)).ingresos.map(i => [i.descripcion, i.frecuencia])).toEqual([['Sueldo', 'Mensual']]);
+});
+
+test('se elige uno a uno: Seguir solo sale después de escribir, y ninguna cuenta viene puesta', async ({ page }) => {
+  await abrir(page);
+  await empezar(page);
+  const pie = page.locator('#mano-pie');
+  await expect(pie.getByRole('button')).toHaveText('Seguir');
+  await teclas(page, '7', '000');
+  await expect(page.locator('.preg [data-paso="2"]')).toContainText('Falta');
+  await pie.getByRole('button').click();
+  await expect(pie).toHaveText('Toca una para seguir');
+  await page.fill('#mano-nombre', 'Rifa');
+  await expect(pie.getByRole('button')).toHaveText('Seguir');
+  await pie.getByRole('button').click();
+  await expect(pie).toHaveText('Toca una para seguir');
+  await expect(page.locator('.preg-panel [aria-pressed="true"]')).toHaveCount(0);
+  await poner(page, 'b');
+  await expect(pie.getByRole('button')).toHaveText('Aprobar');
+  // Corregir una no borra las demás, y vuelve al final.
+  await page.click('.preg [data-paso="1"]');
+  await poner(page, 'Una venta');
+  await expect(page.locator('.preg__una').nth(2)).toContainText('Nequi');
+  await expect(pie.getByRole('button')).toHaveText('Aprobar');
+});
+
+test('con una sola cuenta no hay nada que escoger: ya viene puesta', async ({ page }) => {
+  await abrir(page, 'dash', { cuentas: [CUENTAS[0]] });
+  await empezar(page);
+  await expect(page.locator('.preg [data-paso="2"]')).toContainText('Bancolombia');
 });
 
 test('sin responder, dice qué falta y lleva a esa pregunta', async ({ page }) => {
   await abrir(page);
   await empezar(page);
   await page.click('.preg__una:last-child');
-  await page.click('#mano-pie [data-action="mano-guardar"]');
+  await expect(page.locator('#mano-pie')).toHaveText('Toca una para seguir');
+  await poner(page, 'a');
   await expect(page.locator('.preg [data-paso="0"]')).toHaveAttribute('aria-current', /.+/);
   await page.click('#mano-pie [data-action="mano-guardar"]');
   await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto te llegó.');

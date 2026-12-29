@@ -220,6 +220,7 @@ test.describe('NUBE - cuenta y sincronización entre dispositivos', () => {
     await instalar(pc);
     await sembrarSiVacio(pc, estadoBase());
     await entrar(pc);
+    await pc.waitForEvent('load'); // al traer los datos, la app recarga
     await expect.poll(() => nombresDeCuentas(pc)).toEqual(['Bancolombia']);
 
     // El celular agrega Nequi: sube solo y el computador lo trae.
@@ -233,6 +234,27 @@ test.describe('NUBE - cuenta y sincronización entre dispositivos', () => {
     await expect.poll(() => nube.fila('cuentas', 'c-1')?.borrado, { timeout: 12_000 }).toBe(true);
     await cel.locator('[data-action="nube-sincronizar"]').click();
     await expect.poll(() => nombresDeCuentas(cel)).toEqual(['Nequi']);
+  });
+
+  // BUG-070: antes de recargar, en memoria sigue lo de antes; sincronizar ahí subía como borrado lo recién traído.
+  test('sincronizar justo al traer los datos no borra nada en la nube', async ({ page }) => {
+    const { nube, instalar } = supabaseFalso();
+    nube.tabla.set('cuentas/c-1', {
+      coleccion: 'cuentas', id: 'c-1', datos: BANCOLOMBIA, borrado: false, cambiado: 1,
+      version_schema: 48, dispositivo: 'iPhone', actualizado: '2026-10-27T09:00:00.000Z',
+    });
+    await instalar(page);
+    await sembrarSiVacio(page, estadoBase());
+    await entrar(page);
+    await page.waitForFunction(() => {
+      if (!JSON.parse(localStorage.getItem('fk_v1')).cuentas?.length) return false;
+      window.dispatchEvent(new Event('online'));
+      document.querySelector('[data-action="nube-sincronizar"]')?.click();
+      return true;
+    }, null, { polling: 5 });
+    await page.waitForEvent('load');
+    expect(nube.fila('cuentas', 'c-1').borrado).toBe(false);
+    expect(await nombresDeCuentas(page)).toEqual(['Bancolombia']);
   });
 
   test('con datos en los dos lados no sincroniza nada hasta que la persona elige', async ({ browser }) => {

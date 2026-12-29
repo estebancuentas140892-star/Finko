@@ -125,6 +125,9 @@ const _d = () => ({
 /** Si no se dice con cuál, la de siempre. */
 const _CON_CUENTA = new Set(['gasto', 'ingreso', 'transferir', 'fijos', 'pago-fijo', 'abono', 'fondo', 'inversion', 'presto', 'me-pagaron']);
 
+/** En las tres preguntas, con más de una cuenta, la escoge la persona (ADR 381 D2). */
+const _seEscoge = tipo => Boolean(_p?.rapido) && preg.conPreguntas(tipo) && sabe.activas(S.cuentas ?? []).length + (tipo === 'gasto' ? tarjetasConCupo().length : 0) > 1;
+
 /** Completa lo que la persona no tiene que decir. */
 function _completar(m) {
   const { cuentas, hoyISO } = _d();
@@ -141,7 +144,7 @@ function _completar(m) {
     m.destinoId ??= _elEfectivo();
     delete m.retiro;
   }
-  if ((_CON_CUENTA.has(m.tipo) || m.meEntro) && m.cuentaId === undefined) m.cuentaId = sabe.cuentaDeSiempre(cuentas, S.gastos ?? [], m.categoria) ?? cuentas[0]?.id ?? null;
+  if ((_CON_CUENTA.has(m.tipo) || m.meEntro) && m.cuentaId === undefined && !_seEscoge(m.tipo)) m.cuentaId = sabe.cuentaDeSiempre(cuentas, S.gastos ?? [], m.categoria) ?? cuentas[0]?.id ?? null;
   if (m.tipo === 'transferir' && !m.destinoId) {
     const otra = cuentas.find(c => c.id !== m.cuentaId);
     // Con una sola cuenta, "Apunte rápido" pregunta a dónde pasó.
@@ -429,9 +432,9 @@ function _pensar(conValor = true) {
   const texto = _m.nombre.trim();
   if (texto.length < 3) { _ponerValor(); return; }
   let frase = texto;
-  let lista = leerFrase(frase).lista;
+  let lista = leerFrase(frase, { sinSuponer: true }).lista;
   // El valor ya está arriba: la frase se completa con él.
-  if (lista.length === 1 && !(lista[0].monto > 0) && _m.monto > 0) { frase = `${texto}, ${_m.monto}`; lista = leerFrase(frase).lista; }
+  if (lista.length === 1 && !(lista[0].monto > 0) && _m.monto > 0) { frase = `${texto}, ${_m.monto}`; lista = leerFrase(frase, { sinSuponer: true }).lista; }
   const [a] = lista;
   if (!a) return;
   if (!_m.noEs) _p.parece = lista.length > 1 ? _sonVarios(lista, frase) : _otraCosa(a, frase);
@@ -625,7 +628,8 @@ function _subDeLasPreguntas(d, { m, aviso }) {
 const _casillas = (d, { m, aviso }) => preg.htmlCasillas({ ..._m, cuentaId: m.cuentaId, cuotas: m.cuotas }, d, _p.paso, Boolean(aviso?.frena));
 
 const _pieDeLasPreguntas = ({ m, aviso, lista }) => preg.htmlPie(lista && !_p.parece?.seguir,
-  aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Aprobar'));
+  aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Aprobar'),
+  _p.paso === preg.CUANTO || Boolean(_p.parece?.seguir) || (_p.paso === preg.EN_QUE && Boolean(_m.nombre.trim())));
 
 /** Lo que se lee; la línea de abajo (`preg-sub`) se llena aparte. */
 function _arribaDeLasPreguntas(d, e) {
@@ -678,6 +682,10 @@ function _irAPregunta(paso) {
   _pintar({ arriba: true, foco: paso === preg.CUANTO ? '#mano-monto' : '.preg [aria-current]' });
 }
 
+/** Lo que casi siempre vuelve. Se pregunta cada cuánto, para que no quede como de una sola vez sin querer. */
+const _VUELVEN = new Set(['Salario', 'Salario mínimo', 'Pensión', 'Arriendo']);
+const _faltaCadaCuanto = () => _m.tipo === 'ingreso' && !_m.corrige && !_m.repiteDicho && !_m.frecuencia && _VUELVEN.has(_m.categoria);
+
 /** De una respondida a la que falta; si no falta ninguna, a la última. */
 function _seguirPreguntando() {
   const d = _dePreguntas();
@@ -688,6 +696,7 @@ function _seguirPreguntando() {
     announce(_p.error.texto, 'assertive');
     return;
   }
+  if (_p.paso === preg.EN_QUE && _faltaCadaCuanto()) { _pintar(); _abrirHoja('repite'); return; }
   _irAPregunta(falta >= 0 ? falta : preg.ultima(d));
 }
 
@@ -860,7 +869,7 @@ function _empezarAOir() {
 /** De lo que se dijo a la hoja llena: solo falta guardar. */
 function _loOido(texto) {
   Object.assign(_p, { dicho: texto, fallo: null, error: null, paso: undefined });
-  const { lista, pregunta } = leerFrase(texto);
+  const { lista, pregunta } = leerFrase(texto, { sinSuponer: true });
   const [a] = lista;
   if (pregunta || lista.length > 1 || a?.moneda) { _enLaCaja({ texto, deVoz: true }); return; }
   if (!a || noSeEntendio(a)) {
@@ -1128,7 +1137,7 @@ const HOJAS = {
   fecha: () => ({ titulo: _m.tipo === 'ingreso' ? '¿Cuándo te llegó?' : '¿Cuándo fue?', cuerpo: hojas.htmlHojaFecha({ fecha: _m.fecha, hoyISO: hoy(), ayerISO: sabe.ayer(hoy()), calendario: htmlCalendario(), accion: _PONER }) }),
   categoria: () => ({ titulo: '¿En qué fue?', sub: _m.tipo === 'gasto' && _m.nombre.trim() ? 'Si la cambias, Finko la recuerda para la próxima.' : null, cuerpo: hojas.htmlHojaCategoria({ categorias: sabe.categoriasParaElegir(S), elegida: _m.categoria, accion: _PONER }) }),
   cuotas: () => ({ titulo: '¿A cuántas cuotas?', cuerpo: hojas.htmlHojaCuotas(Number(_m.cuotas) || 1, _PONER) }),
-  repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: hojas.htmlHojaRepite({ elegida: _m.frecuencia, frecuencia: _m.frecuencia, accion: _PONER }) }),
+  repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: hojas.htmlHojaRepite({ elegida: _faltaCadaCuanto() ? null : _m.frecuencia, frecuencia: _m.frecuencia, accion: _PONER }) }),
   cuando: () => {
     const primero = _m.primera ?? hoy();
     _cuando = { frecuencia: _m.frecuencia, dia: _m.diaPago, mes: primero.slice(0, 7), semana: new Date(`${primero}T12:00:00`).getDay() };
@@ -1227,6 +1236,8 @@ function _poner(campo, valor) {
   _p.error = null;
   if (_enPreguntas()) {
     if (campo === 'fuente' || (campo === 'categoria' && _m.categoria !== CARRO_O_MOTO)) { _seguirPreguntando(); return; }
+    if (campo === 'frecuencia' && _p.paso === preg.EN_QUE && _m.categoria) { _seguirPreguntando(); return; }
+    if (['cuentaId', 'bancoNuevo'].includes(campo) && preg.sinResponder(_m, _dePreguntas()) >= 0) { _seguirPreguntando(); return; }
     const extra = ['fecha', 'repite', 'cuotas', 'moneda'].includes(hoja);
     _pintar({ foco: extra ? `#mano-form [data-hoja="${hoja}"]` : _p.paso === preg.CUANTO ? '#mano-monto' : '.preg [aria-current]' });
     return;
@@ -1290,6 +1301,7 @@ function _guardar() {
     const { falta, lista } = _estadoDeLasPreguntas(d);
     // Con todo respondido y algo que revisar, primero la última: ahí se dice.
     if (falta >= 0 || (!lista && _p.paso !== preg.ultima(d))) { _seguirPreguntando(); return; }
+    if (_faltaCadaCuanto()) { _abrirHoja('repite'); return; }
   }
   const m = _loQueSeGuarda();
   const falta = _enElApunte() ? apunte.falta(m, S, _esRetiro(m)) : datos.falta(m, S);

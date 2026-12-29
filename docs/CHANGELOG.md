@@ -14,11 +14,37 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(registrar): MANO.12, Me llegó con tres preguntas y su factura · 2026-12-29
 
-SW v1181. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
+SW v1183. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
 
 - ¿Cuánto te llegó?, ¿de qué fue? y ¿a dónde llegó?; al aprobar sale la factura con su sello.
 - Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
+- También en Gasté: se elige uno a uno. "Seguir" solo sale tras escribir, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega.
 - La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
+
+### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29
+
+SW v1182. Ficha: [`nube`](contexto/nube.md).
+
+- Entre guardar lo que llega y recargar pasan 0,6 s con lo de antes en memoria. Una sincronización ahí (volver a la app, recuperar la red o tocar "Sincronizar ahora") subía como borrado todo lo recién traído.
+- Ahora nada sincroniza mientras falta recargar: al traer los datos, al vincular el teléfono de un niño y al completar datos de una versión vieja.
+- Era la causa de la prueba intermitente de los dos dispositivos.
+
+### feat(primera-impresion): Tino anota concentrado en "Dime cuánto hay" · 2026-12-29
+
+SW v1182. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D1 a D3.
+
+- El dibujo es de Astrid y va en dos capas: la libreta pasa por delante de la línea dorada.
+- Con la calculadora, el verde baja hasta las teclas y Tino le deja su lugar al saludo; si el saludo no cabe completo, no sale.
+- La sombra de la calculadora se quita con un hermano (`~`) y no con `:has()` en `html`, que recalculaba la página entera (`estilos-rapidos.test.js`).
+- Escrita y sin aplicar: la base del código de familia con 8 números y límite de intentos (`supabase/005`).
+
+### style(avisos): el aviso, del color del lugar del que habla · 2026-12-29
+
+Pedido de Astrid. [ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md).
+
+- Quitar, guardar, archivar o reactivar una cuenta lo dice con su logo y su color; lo demás, en verde.
+- `mostrarToast({ lugar })` recibe la cuenta. "Otro lugar" sin dibujo no tiene logo y va con su chulo.
+- La X, ahora más grande, tapaba la de cerrar al empezar a anotar: el aviso espera debajo de la barra.
 
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 

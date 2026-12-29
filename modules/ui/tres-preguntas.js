@@ -97,13 +97,18 @@ export function htmlArriba(m, d, paso, logo) {
  */
 export function htmlSub(m, d, paso, queda, error) {
   if (error && error.campo !== 'monto') return htmlError(error.campo, error.texto);
-  const linea = paso === CON_QUE ? queda
-    : paso === EN_QUE ? (m.nombre.trim() && _categoria(m, d) && _categoria(m, d) !== m.nombre.trim() ? esc(_categoria(m, d)) : m.monto > 0 ? `${_DE[d.tipo].uno} de ${f(m.monto)}` : '') : '';
+  const uno = m.monto > 0 ? `${_DE[d.tipo].uno} de ${f(m.monto)}` : '';
+  const linea = paso === CON_QUE ? (_conQue(m, d) ? queda : uno)
+    : paso === EN_QUE ? (m.nombre.trim() && _categoria(m, d) && _categoria(m, d) !== m.nombre.trim() ? esc(_categoria(m, d)) : uno) : '';
   return linea ? `<p class="preg__linea"${paso === CON_QUE ? ' id="mano-queda"' : ''}>${linea}</p>` : '';
 }
 
-/** Mientras falta algo, Seguir es de plata; el verde es de lo que ya se puede aprobar. */
-export const htmlPie = (lista, texto) => boton({ accion: 'mano-guardar', ...(lista ? { texto, icono: 'check' } : { texto: 'Seguir', principal: false }) });
+/**
+ * El verde es de lo que ya se puede aprobar. Seguir, de plata, solo después de
+ * escribir (la cifra o en qué fue): lo que se escoge pasa solo a lo siguiente.
+ */
+export const htmlPie = (lista, texto, escribe) => (lista ? boton({ accion: 'mano-guardar', texto, icono: 'check' })
+  : escribe ? boton({ accion: 'mano-guardar', texto: 'Seguir', principal: false }) : '<p class="preg-pista">Toca una para seguir</p>');
 
 /** Lo que no hace falta para anotarlo: cuándo y, de un gasto, la foto y, si aplica, las cuotas y la otra moneda; de un ingreso, si se repite. */
 export function htmlExtras(m, d, { conCuotas, conMoneda }) {

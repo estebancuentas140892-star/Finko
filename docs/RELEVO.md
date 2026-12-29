@@ -46,13 +46,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383).
-- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas: `saludo.css`.
-- **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
-- **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
+- En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (PR 276, ADR 390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (ADR 389) y las cejas de este ([prompts 35 y 39](relevo/prompts-de-tino.md)).
+- **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **Los PR 276 y 278 ya pueden seguir:** traer `main` primero. Al juntar el 276, falla en 360x640 "volver es la punta de la pantalla" (`primer-uso.test.js`).
+- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3).
 - Su recorrido completo está en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
@@ -86,7 +84,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuentas de Astrid y Carlos Mario)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
 - **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Lo sigue la cuenta de Carlos Mario**: Me llegó, Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). Rama `claude/registrar-me-llego` (PR 281): Me llegó, listo y probado. **Siguiente paso:** el visto de Carlos Mario, unirlo y seguir con Presté.
+- **Lo sigue la cuenta de Carlos Mario**: Me llegó, Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). Rama `claude/registrar-me-llego` (PR 281): Me llegó, listo, y Gasté cambia con él: se elige uno a uno (381 D2). **Siguiente paso:** el visto de Carlos Mario, unirlo y seguir con Presté.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)

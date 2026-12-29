@@ -22,7 +22,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { ACERO, htmlCuadroOtro } from '../infra/cuadros.js';
 import { tejaMarca } from '../infra/marcas.js';
 import { icon } from '../infra/icons.js';
-import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
@@ -61,6 +61,8 @@ const NOMBRE_LUGAR_MAX = 40;
 // "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3. El cuadro pide "otro-nuevo",
 // para no abrir el que ya está escrito.
 const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
+/** El banco de un lugar del borrador (BANCOS_CO). */
+export const bancoDelLugar = (lugar) => _base(lugar.id).banco;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
 // ── EL BORRADOR (puro) ───────────────────────────────────────────
@@ -388,7 +390,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       <div class="pu-llegada">
         ${atras}
         <p class="pu-globo">${pedido?.sale > 0 ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b>`}<span>${pedido?.sale > 0 ? pedido.dice : 'Dime cuánto hay y yo lo anoto.'}</span></p>
-        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+        ${htmlTinoEnCapas('escribe', 'pu__tino')}
       </div>
       <div class="pu-cuadro">
         ${_htmlTotal(suma)}

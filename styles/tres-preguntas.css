@@ -90,6 +90,8 @@
   .mano[data-pantalla="preguntas"] #mano-teclas:not([hidden]) .kp__k { min-height: calc((var(--preg-panel) - 12px) / 4); }
   .mano[data-pantalla="preguntas"] .anotar__pie { order: 2; padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
   .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { box-sizing: border-box; width: 100%; max-width: 532px; margin-inline: auto; }
+  /* Mide lo del botón que llega ahí: al escoger, nada salta. */
+  .preg-pista { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 56px; margin: 0; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.3; }
   .mano[data-pantalla="preguntas"] .anotar__pie > .ano-boton-suave { background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); color: var(--fk-forma-tinta); }
   #modal-mano[data-open][data-pantalla="preguntas"] ~ .fk-toast { top: calc(66px + env(safe-area-inset-top, 0px)); bottom: auto; }
 
@@ -108,7 +110,7 @@
     .con-mini .preg-panel > input { height: 44px; }
     .preg-extras > button { min-height: 44px; }
     .mano[data-pantalla="preguntas"] .anotar__resto { gap: 6px; padding-top: 7px; }
-    .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { min-height: 50px; }
+    .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton, .preg-pista { min-height: 50px; }
     .preg__q, .mano[data-pantalla="preguntas"] .mano-arriba > label { font-size: 1.0625rem; }
   }
   html[data-detalle="sencillo"] :is(.preg__una:not([aria-current]), .preg-extras > button, .preg-rejilla > button:not([aria-pressed="true"])) { box-shadow: none; }
