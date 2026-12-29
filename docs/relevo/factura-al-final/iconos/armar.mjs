@@ -7,7 +7,7 @@ const { tonosDeMarca } = await import(process.env.FK_TONOS ?? resolve(AQUI, '../
 const P = JSON.parse(readFileSync(resolve(AQUI, 'categorias-2.json')));
 // id (no se cambia: guarda lo escogido), nombre, color, los objetos, recomendado y porque
 const LOTES = [{ id: 'gastos-1', categorias: [
-  ['Mercado', 'Mercado', '#ce6404', ['bolsa', 'carrito', 'canasta', 'canasto', 'piña', 'aguacate', 'puesto de plaza', 'canasto con asa', 'bananos'], 8, 'Dice mercado de una y aguanta bien en pequeño'],
+  ['Mercado', 'Mercado', '#ce6404', ['bolsa', 'carrito', 'canasta', 'canasto', 'piña', 'aguacate', 'puesto de plaza', 'canasto con asa', 'bananos', 'carreta con sombrilla', 'carreta con fruta', 'puesto de plaza'], 10, 'Fuera de lo común, muy nuestra y clara en pequeño'],
   ['Restaurantes', 'Restaurantes', '#b8451f', ['pizza', 'cubiertos', 'hamburguesa', 'olla caliente', 'mojarra', 'presa de pollo', 'sancocho en leña', 'bandeja', 'pollo asado'], 7, 'Muy de acá, y se entiende que hay comida lista'],
   ['Café', 'Café', '#603a23', ['taza', 'vaso', 'granos', 'pocillo', 'tinto', 'greca', 'greca', 'greca caliente', 'greca y pocillo'], 7, 'Sin adornos es la que mejor se ve en pequeño'],
   ['Antojos', 'Antojos', '#b07a18', ['torta', 'helado', 'dona', 'empanada', 'paleta', 'cholado', 'empanada', 'empanada mordida', 'empanada y ají', 'empanada', 'empanada mordida', 'empanada y ají', 'con ondas', 'con ondas y mordisco', 'con ondas, caliente'], 14, 'Las ondas dicen empanada, y el mordisco, antojo'],
@@ -21,5 +21,5 @@ const datos = LOTES.flatMap((l) => l.categorias.map(([id, nombre, color, op, rec
   const t = tonosDeMarca(color);
   return { id, nombre, rec, por, op, tonos: [mz(t.base, 38), mz(t.base, 6), t.hondo, mz(t.base, 14), t.hondo], d: [...'ABCDEFGHIJKLMNO'].map((v) => P[v][id]).filter(Boolean) };
 }));
-datos.sort((x, y) => y.op.length - x.op.length);   // primero las que siguen en busca
+datos.sort((x, y) => y.op.length - x.op.length);   // primero las de mas vueltas
 writeFileSync(process.argv[2], readFileSync(resolve(AQUI, 'escoger.html'), 'utf8').replace('/*DATOS*/[]', () => JSON.stringify(datos)));

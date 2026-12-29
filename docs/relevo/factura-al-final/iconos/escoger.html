@@ -66,11 +66,12 @@ const pintar=()=>{DATOS.forEach((c,n)=>{const s=caja.children[n],{v,nota}=de(c);
  $('resumen').value=k?texto():'Aquí se va armando el resumen con lo que escojas';$('copiar').disabled=!k;$('copiar').style.opacity=k?1:.5};
 const guardar=()=>{try{localStorage.setItem(LLAVE,JSON.stringify(e))}catch{}hot?.snapshot?.(()=>e);$('aviso').textContent='';pintar()};
 const suelto=()=>{antes=null;$('borrar').textContent='Empezar de nuevo'};
-caja.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=DATOS[b.closest('section').dataset.n],a=de(c),v=b.dataset.v==='otro'?'otro':+b.dataset.v;suelto();e[c.id]={...a,v:a.v===v?null:v};guardar()});
+caja.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=DATOS[b.closest('section').dataset.n],a=de(c),v=b.dataset.v==='otro'?'otro':+b.dataset.v;suelto();e[c.id]={...a,v:a.v===v?null:v,de:c.op.length};guardar()});
 caja.addEventListener('input',ev=>{const c=DATOS[ev.target.closest('section').dataset.n];e[c.id]={...de(c),nota:ev.target.value};guardar()});
 $('borrar').onclick=()=>{if(antes){e=antes;suelto()}else{antes=e;e={};$('borrar').textContent='Deshacer'}guardar()};
 $('copiar').onclick=async()=>{const t=$('resumen');let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{ok=false}}
  $('aviso').textContent=ok?'Copiado. Pégalo en el chat':'Mantén oprimido el texto y toca Copiar'};
-const abrir=d=>{try{e=JSON.parse(localStorage.getItem(LLAVE))||d||{}}catch{e=d||{}}pintar()};
+// Si pidio seguir buscando y ya hay dibujos nuevos, vuelve a quedar por escoger y sin la nota vieja
+const abrir=d=>{try{e=JSON.parse(localStorage.getItem(LLAVE))||d||{}}catch{e=d||{}}DATOS.forEach(c=>{const x=de(c);if(x.v==='otro'&&x.de!==c.op.length)delete e[c.id]});pintar()};
 abrir(hot?.data);hot?.ready?.(d=>abrir(d));
 }</script></body></html>
