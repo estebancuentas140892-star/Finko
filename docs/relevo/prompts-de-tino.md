@@ -1121,7 +1121,7 @@ Corrige el dibujo del prompt 37, que cumple las medidas. Idea de Astrid, 2026-12
 Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
 
 1. TU DIBUJO (tu-dibujo-para-corregir): Tino escribiendo en la libreta. Quedó muy bien y es la base: no lo vuelvas a dibujar desde cero.
-2. EL BOCETO (boceto-lengua-y-libreta): ese mismo dibujo, con lo que cambia numerado. Úsalo solo para saber dónde va cada cambio. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni los textos.
+2. EL BOCETO (boceto-tino-escribe): ese mismo dibujo, con lo que cambia numerado. Úsalo solo para saber dónde va cada cambio. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni los textos.
 3. EL SVG DE TINO (tino-original): el Tino de siempre. Úsalo solo para comparar que siga siendo el mismo.
 4. LA VENTANA VACÍA (ventana-dime-cuanto-hay): úsala solo para la segunda imagen.
 
@@ -1132,14 +1132,15 @@ CAMBIA SOLO ESTO, siguiendo los números del boceto:
 2. LA BOCA: ahora está cerrada, en una sonrisa. Es la misma línea de la sonrisa de hoy, con la mandíbula cerrada debajo, en el mismo color claro del hocico. Ya no se ve el interior oscuro de la boca. No se ven dientes.
 3. LA LENGUA: por el lado de la boca que vemos, cerca de la comisura, asoma solo la puntita, apretada entre los labios. Es rosada, redonda y corta, con el contorno café y una rayita suave en el centro. Mide de ancho cerca de la mitad del ojo grande: pequeña, pero se distingue en un celular. No cuelga, no gotea y no llega al borde de la mandíbula.
 4. LA HEBILLA DE LA CORREA: hoy queda medio escondida entre el lápiz y la mano y no se entiende. Súbela por la correa hasta que se vea completa sobre el pecho, sin que la toquen el lápiz ni la mano. Debajo sigue la correa sola.
-5. LA LIBRETA, GIRADA HACIA TINO: es suya y él escribe para él, no para quien mira la pantalla. Tino está sentado al otro lado de la mesa, frente a nosotros, así que vemos la libreta AL REVÉS de como la ve él:
-   - El espiral va en el lado de ADELANTE, el más cercano a nosotros, junto a la línea dorada: cinco argollas grises que abrazan ese borde. En el lado de atrás, junto a Tino, NO hay argollas: solo el borde liso de la hoja.
-   - La hoja se abre hacia Tino. La forma, el tamaño y el lugar de la libreta no cambian: más angosta atrás y más ancha adelante.
-   - Tino apenas empieza a escribir: hay un solo renglón, cerca del espiral, que va desde la derecha de la hoja hasta la punta del lápiz. El resto de la hoja está en blanco. Quita los renglones de antes. No dibujes letras ni números.
-   - El lápiz y las manos quedan donde están: el borrador hacia Tino y la punta en el papel.
-6. EL CODO: el pelo del codo no pasa por debajo de la línea dorada. Solo la libreta pasa de ahí.
+5. LA LIBRETA, ACOSTADA DE IZQUIERDA A DERECHA: Tino está de lado, mirando hacia la derecha, y la libreta va en ese mismo sentido, frente a él. Es suya: él la ve derecha y nosotros la vemos de lado.
+   - El espiral va en el lado angosto de la DERECHA, el más lejano de Tino: cinco argollas grises, una debajo de la otra, que abrazan ese borde inclinado. No hay argollas atrás, ni adelante, ni junto a Tino.
+   - El borde liso de la hoja queda a la IZQUIERDA, junto a su pecho y a la mano que escribe.
+   - Los renglones van en el mismo sentido que el espiral: cruzan la hoja del borde de atrás al de adelante, no de lado a lado. Son cuatro ya escritos, del espiral hacia Tino, y uno más corto que está escribiendo y termina en la punta del lápiz. Son rayitas onduladas, sin letras ni números.
+   - La forma, el tamaño y el lugar de la libreta no cambian: más angosta atrás, más ancha adelante, y apoyada en la línea dorada.
+6. LA OTRA MANO: ya no agarra el lado derecho, porque ahí va el espiral. Ahora sostiene la libreta por el borde de ATRÁS, un poco a la derecha del centro: los dedos se asoman por encima de ese borde y apoyan la punta en la hoja, y el pulgar queda hacia Tino. Es del mismo tamaño que hoy, no toca el espiral ni el lápiz, y su brazo queda escondido detrás de la libreta.
+7. EL CODO: el pelo del codo no pasa por debajo de la línea dorada. Solo la libreta pasa de ahí.
 
-TODO LO DEMÁS QUEDA IDÉNTICO: la cabeza, el largo y el grueso del hocico, la nariz, los bigotes, las orejas, las cejas, el cuello, el pecho, los brazos, las dos manos, el lápiz, los colores, el grosor de las líneas, el tamaño y la posición.
+TODO LO DEMÁS QUEDA IDÉNTICO: la cabeza, el largo y el grueso del hocico, la nariz, los bigotes, las orejas, las cejas, el cuello, el pecho, el brazo y la mano que escribe, el lápiz, los colores, el grosor de las líneas, el tamaño y la posición.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, no blanco ni verde. Sin la línea dorada. El cuerpo termina en un corte recto horizontal, a 88 % del alto, sin contorno abajo; solo la libreta baja un poco más, hasta 91 %. Nada toca los bordes del lienzo. Es la que voy a usar.
@@ -1147,12 +1148,13 @@ ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 ANTES DE ENTREGAR, REVISA:
-1. Pon la imagen nueva encima de tu dibujo anterior. ¿Coincide todo, menos los ojos, la boca, la hebilla, el codo, y el espiral y los renglones de la libreta?
+1. Pon la imagen nueva encima de tu dibujo anterior. ¿Coincide todo, menos los ojos, la boca, la hebilla, el codo, la otra mano, y el espiral y los renglones de la libreta?
 2. ¿La boca está cerrada y la puntita de la lengua se ve por un lado, sin colgar?
 3. ¿Se ve concentrado y contento, no cansado, enfermo ni burlón?
 4. ¿Los ojos miran la punta del lápiz?
 5. ¿La hebilla se ve completa y no la toca nada?
-6. ¿Las argollas están adelante, junto a la línea dorada, y no quedó ninguna atrás? Si parece que la libreta espera que escriba quien mira la pantalla, está al revés.
+6. ¿El espiral está solo en el lado derecho, lejos de Tino, y los renglones van en su mismo sentido? Si los renglones van de lado a lado de la pantalla, están mal.
+7. ¿La otra mano está en el borde de atrás, sin tocar el espiral?
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, gotas, babas, líneas de movimiento, el carriel ni un segundo Tino.
