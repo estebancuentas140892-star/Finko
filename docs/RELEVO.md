@@ -73,7 +73,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final (la sigue la cuenta de Carlos Mario)
-- **Se sigue en el PR 255,** rama `claude/project-thread-nemk8s`: le falta del PR 252 el Tino de Gasté, ya listo. ADR 381.
+- **Se sigue en el PR 255,** rama `claude/project-thread-nemk8s`: le falta el Tino de Gasté del PR 252. ADR 381.
 - **En el lienzo:** página "3 Registrar" ([cómo rehacerla](relevo/factura-al-final/README.md)).
 - **Se espera:** Tino de Me llegó y Carro.
 
