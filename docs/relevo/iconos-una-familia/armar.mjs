@@ -1,5 +1,5 @@
 // node armar.mjs <grupo> <carpeta>: hoja del grupo para escoger, en claro y oscuro, grande y en pequeno.
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { GRUPOS } from './dibujos.mjs';
@@ -21,6 +21,11 @@ export const icono = (dibujo, color, L, z) => {
   const m = dibujo.startsWith('<') ? dibujo : `<path transform="scale(2.6667)" d="${dibujo}" fill="#fff" fill-rule="evenodd"/>`;
   return `<svg width="${z}" height="${z}" viewBox="0 0 64 64" style="overflow:visible;filter:drop-shadow(0 ${a}px 0 ${t[5]}) drop-shadow(0 ${a}px 0 ${t[5]}) drop-shadow(0 ${3 * a}px ${2.5 * a}px rgb(20 18 10/.35))"><defs><linearGradient id="g${u}" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="58" y2="60">${[0, .3, .5, .7, 1].map((o, i) => `<stop offset="${o}" stop-color="${t[i]}"/>`).join('')}</linearGradient><mask id="k${u}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="72" height="72">${m}</mask></defs><rect x="-4" y="-4" width="72" height="72" fill="url(#g${u})" mask="url(#k${u})"/></svg>`;
 };
+// La página para escoger: <carpeta>/escoger.html
+const par = (c) => [tonos(c, true), tonos(c, false)], envuelto = (d) => `<path transform="scale(2.6667)" d="${d}" fill="#fff" fill-rule="evenodd"/>`;
+const datos = GRUPOS.filter((g) => g.id === +n).flatMap((g) => Object.entries(g.categorias).map(([k, v]) => ({ id: k, nombre: k, rec: v.rec, por: v.por, tonos: par(v.color), op: v.ideas.map((i) => i[0]), d: v.ideas.map((i) => i[1]) })));
+const hermanosPagina = ['Mercado', 'Café', 'Moto', 'Salud'].map((k) => ({ nombre: k, tonos: par(COLOR[k]), d: [envuelto(APROBADOS[k])] }));
+writeFileSync(join(salida, 'escoger.html'), readFileSync(join(AQUI, 'escoger.html'), 'utf8').replace('/*DATOS*/[]', () => JSON.stringify(datos)).replace('/*HERMANOS*/[]', () => JSON.stringify(hermanosPagina)));
 const G = GRUPOS.find((g) => g.id === +n);
 const casilla = (L, svg, txt, extra = '') => `<div class="c ${L ? 'l' : 'd'}" style="${extra}">${svg}<b>${txt}</b></div>`;
 const hermanos = (L) => ['Mercado', 'Café', 'Moto', 'Salud'].map((k) => casilla(L, icono(APROBADOS[k], COLOR[k], L, 58), k)).join('');
