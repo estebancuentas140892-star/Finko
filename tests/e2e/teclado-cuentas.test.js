@@ -121,6 +121,31 @@ test('con teclado físico y lector: signos, lo que se anuncia, Tab y Escape', as
   await expect(campo).toHaveValue('45.000');
 });
 
+test('en la primera vez, sin Ajustes a la mano: se escribe sin ver las teclas y se pasa al del teléfono', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#onboarding-nombre').fill('Camila');
+  await page.locator('#onboarding .pu-casilla__marca').click();
+  await page.locator('#form-onboarding [type="submit"]').click();
+  await expect(page.locator('#lugares-titulo')).toBeVisible();
+  await page.waitForTimeout(410); // dos toques seguidos cuentan como uno
+  await page.locator('#onboarding [data-lugar="nequi"]').press('Enter');
+  const campo = page.locator('#lugar-monto');
+  await campo.focus();
+  const bandeja = page.locator('.bandeja--flotante');
+  // Las teclas de Finko tienen nombre y dicen el valor.
+  await bandeja.getByRole('button', { name: '5', exact: true }).press('Enter');
+  await bandeja.getByRole('button', { name: 'Tres ceros' }).press('Enter');
+  await expect(bandeja.locator('[data-kp-dice]')).toHaveText('$5.000');
+  // Y desde ahí mismo se llega al teclado del teléfono, en este y en los siguientes valores.
+  await bandeja.getByRole('button', { name: 'Usar el teclado del teléfono' }).press('Enter');
+  await expect(bandeja).toHaveCount(0);
+  await expect(campo).toBeFocused();
+  await expect(campo).toHaveAttribute('inputmode', /numeric|decimal/);
+  await campo.fill('420000');
+  await page.locator('#form-lugares [type="submit"]').press('Enter');
+  await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([420_000]);
+});
+
 test('en Ajustes se cambia al teclado del teléfono, y se vuelve', async ({ page }) => {
   await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
   await page.goto('/#config');
