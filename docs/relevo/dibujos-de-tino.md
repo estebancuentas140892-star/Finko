@@ -49,6 +49,13 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
 
+**Tino se ve detrás de la línea dorada, y el cruce se traza con cuidado** (Astrid, 2026-12-28; vale para todas las ventanas).
+
+- La línea pasa **por delante del cuerpo,** completa, del mismo grueso y sin cortes. Nunca se ve el corte recto del cuerpo ni una raya oscura pegada a ella.
+- Solo el carriel, y la mano si señala, pasan por delante de la línea. Su contorno la tapa limpio, sin huecos ni bordes claros.
+- Se arma en dos capas: `python3 docs/relevo/tino/capas.py <pose> <dibujo.png> <carpeta>` le quita al cuerpo el contorno de abajo, lo alarga y separa lo que va adelante. En la muestra, la línea va entre las dos (`.capas`).
+- Se revisa **con aumento** en cada cruce, en claro y en oscuro, antes de mostrárselo ([así](tino/cruce-gaste.webp)).
+
 **Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
 
 **4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
@@ -188,7 +195,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que el cuerpo termine a ras del borde. Lo que va por delante (una mano, el carriel) se ve completo.
 2. **El tamaño de la imagen:** los de una ventana van en `GRANDES`, dentro de `scripts/tino.mjs` (760 px de ancho); los de una categoría, en `CATEGORIAS` (500 px).
 3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté, a Me llegó y a Retiré les hace falta. Retiré llegó en PNG: es su original.
-4. **El pelo y la luz:** `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
+4. **El pelo y la luz:** los que van detrás de la línea salen de `capas.py`, en dos imágenes. Los demás: `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
 5. **Registrarlo:** su ancho y su alto en `TINO_ORIGINAL`, dentro de `modules/infra/ilustraciones.js`. Una categoría, además, en `TINO_DE_CATEGORIA`.
 6. **Sin internet:** el `.webp` se suma a la lista de `service-worker.js`. Al final, `node scripts/huellas.js`.
 
@@ -203,7 +210,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 1. En 320, 360, 393 y 430 px de ancho, y en celulares bajitos (de 390 x 410 a 390 x 600), donde no debe salir.
 2. Letra al 130 %, claro y oscuro, y los tres [niveles](../contexto/niveles.md).
-3. No tapa ningún texto ni ícono, no mueve casillas y termina exacto en el borde.
+3. No tapa ningún texto ni ícono, no mueve casillas y queda detrás de la línea (sección 2, regla 3).
 4. Que se vea sin internet y no vuelva lenta la app (`rendimiento.test.js`).
 5. En un iPhone y un Android reales. **Todavía no se ha hecho con ninguno de Registrar.**
 

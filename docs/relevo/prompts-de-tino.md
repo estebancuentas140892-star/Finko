@@ -914,11 +914,11 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 3. Un solo billete verde, sin números ni letras, con un óvalo claro. Está de pie, estirado y tieso como un caucho: se angosta donde lo aprietan las manos y se abre un poquito al llegar a la boquilla. La punta de arriba asoma por encima de las manos, arrugada.
 4. La boquilla es la ranura del cajero por donde sale el dinero: una sola barra pequeña de metal gris, acostada, con las dos esquinas de arriba redondeadas y la base recta. Tiene arriba una ranura negra, y el billete sale de ella. Es apenas más ancha que el billete, lo mismo a cada lado, y no toca el cuerpo de Tino. A cada lado del billete, justo encima de la ranura, van dos rayitas cortas que muestran la fuerza. No dibujes nada más del cajero.
 5. El carriel está a la izquierda, cerrado, pegado a la cadera y por detrás del brazo. Se ven sus tres franjas: amarilla, azul y roja. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo.
-6. El cuerpo termina en un corte recto horizontal, a 88 % del alto del lienzo, y baja derecho, sin que la cadera sobresalga. La base de la boquilla termina en esa misma línea. Solo el carriel pasa de ahí, y su parte más baja llega a 90 % del alto del lienzo, no más.
+6. Tino está DETRÁS del borde: el borde le tapa el cuerpo de la cintura para abajo. El cuerpo termina en un corte recto horizontal, a 88 % del alto del lienzo, y baja derecho, sin que la cadera sobresalga. En ese corte no dibujes contorno: los colores del cuerpo llegan lisos hasta el final, como si siguieran hacia abajo. La boquilla termina igual, en esa misma línea y sin contorno abajo. Solo el carriel pasa de ahí, y su parte más baja llega a 90 % del alto del lienzo, no más.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, el billete y la boquilla. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, no blanco, y sin puntos ni manchas sueltas. Las orejas y los bigotes no tocan los bordes. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima, sin volver a dibujarlo. Ocupa cerca del 83 % del ancho y va centrado. El corte recto del cuerpo y la base de la boquilla caen justo sobre la línea dorada de abajo de la parte verde. El carriel cuelga por delante y queda en la franja clara, sin tocar los cuadros azules. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima, sin volver a dibujarlo. Ocupa cerca del 83 % del ancho y va centrado. Tino queda detrás del borde: la línea dorada de abajo de la parte verde pasa por delante de su cuerpo y de la boquilla, completa, del mismo grueso y sin cortes, y por debajo de ella no se ve ni el cuerpo ni una línea oscura. Solo el carriel pasa por delante de la línea dorada: la tapa donde cuelga y queda en la franja clara, sin tocar los cuadros azules. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
@@ -926,7 +926,8 @@ ANTES DE ENTREGAR, REVISA:
 1. Pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. ¿El hocico, la cabeza, el cuello, el cuerpo y los brazos miden lo mismo?
 2. ¿Se entiende en un segundo que el billete está atorado y que Tino hala con fuerza? ¿Da risa?
 3. ¿El billete sale de la ranura, y la boquilla está apoyada en la misma línea donde termina el cuerpo?
-4. ¿El carriel está completo y no toca ningún cuadro?
+4. En la imagen 2, ¿la línea dorada se ve completa por delante del cuerpo, sin una raya oscura pegada a ella?
+5. ¿El carriel está completo, por delante de la línea, y no toca ningún cuadro?
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos nuevos, letras, números, el signo pesos, monedas, más billetes, sudor, lágrimas, venas, un cajero completo, otra boquilla, otros personajes ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
