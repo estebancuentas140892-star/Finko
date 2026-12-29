@@ -84,7 +84,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel es solo de la factura.
 - **Todo flota:** relieve, brillo y sombra, sin contorno (salvo foco o apagado).
 - **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). Si no, iniciales.
-- **Tino:** uno por pantalla, para su espacio. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Tino:** uno por pantalla. Dice de qué trata el lugar ([lista](relevo/dibujos-de-tino.md)). Sin fondo, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Lo dibuja el usuario.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animaciones sin fin, rachas, puntos ni lecciones.
 
 ---
@@ -94,7 +94,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Dólares, igual.
 - Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
-- **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**

@@ -29,16 +29,15 @@ import { ejemploQueToca } from '../infra/ejemplos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 
 /**
- * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO. `forma`: las puntas
- * de su casilla en la cuadrícula, que su ícono conserva en la lista (ADR 383 D4).
+ * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO.
  */
 export const LUGARES = Object.freeze([
-  { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi',       forma: 'logo' },
+  { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi' },
   { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata' },
-  { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia', forma: 'espejo' },
-  { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda',  forma: 'espejo' },
+  { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia' },
+  { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda' },
   { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo' },
-  { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro',        forma: 'logo' },
+  { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
 ]);
 
 /**
@@ -46,13 +45,13 @@ export const LUGARES = Object.freeze([
  * renglón (ADR 355 D7); la cuenta y el lector de pantalla llevan el nombre completo.
  */
 export const OTROS_LUGARES = Object.freeze([
-  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank',               forma: 'logo' },
+  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
   { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank',            cuadro: 'Lulo\u00a0Bank' },
-  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia',        forma: 'espejo' },
+  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
   { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá',      cuadro: 'Bogotá' },
   { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente',   cuadro: 'Occidente' },
   { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular',        cuadro: 'Popular' },
-  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas', forma: 'espejo' },
+  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas' },
   { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', cuadro: 'Colpatria' },
 ]);
 
@@ -163,7 +162,7 @@ export function cuentaDelLugar(lugar) {
 // ── EL HTML (puro) ───────────────────────────────────────────────
 
 const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
-const _teja = (id) => `<span class="pu-teja" data-forma="${_base(id).forma ?? 'suave'}" aria-hidden="true">${_logo(id)}</span>`;
+const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
 const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
 
@@ -202,17 +201,10 @@ const _htmlLugar = ({ id, nombre, banco, cuadro = nombre }) => {
 
 const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id === l.id));
 
-const _DE_SIEMPRE = LUGARES.filter(l => l.id !== 'otro');
-
-/** Los lugares que se pueden tocar, y al final "Otro lugar". */
-export const htmlTejasLugares = () =>
-  `<div class="pu-lugares juntas-en-dos">${_DE_SIEMPRE.map(_htmlLugar).join('')}
+/** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
+export function htmlTejasLugares(usados = []) {
+  return `<div class="pu-lugares juntas-en-dos">${_sinUsar(LUGARES.filter(l => l.id !== 'otro'), usados).map(_htmlLugar).join('')}
       ${htmlCuadroOtro({ texto: 'Otro lugar', datos: 'data-action="lugar-otros"' })}</div>`;
-
-/** Los que faltan por usar, debajo de la lista: ahí "Otro lugar" va en el pie (ADR 383). */
-function _htmlLosQueFaltan(usados) {
-  const faltan = _sinUsar(_DE_SIEMPRE, usados);
-  return faltan.length ? `<div class="pu-lugares juntas-en-dos">${faltan.map(_htmlLugar).join('')}</div>` : '';
 }
 
 /** Cómo saluda Tino: con el primer nombre. */
@@ -345,17 +337,11 @@ function _htmlAbierto(l, falta, b, pedido) {
         </div>`;
 }
 
-/** Cuánto suman, desde dos lugares. Cuenta el que se está llenando, para que el total no aparezca a mitad de lo escrito. */
+/** Cuánto suman, desde dos lugares con monto. '' con menos. */
 export function textoSuma(b) {
   const conMonto = b.lugares.filter(l => l.monto !== null);
-  return b.lugares.length < 2 || !conMonto.length ? '' : f(conMonto.reduce((s, l) => s + l.monto, 0));
+  return conMonto.length < 2 ? '' : f(conMonto.reduce((s, l) => s + l.monto, 0));
 }
-
-/** El total, el primer renglón del cuadro (ADR 383). */
-const _htmlTotal = (suma) => `<p class="pu-total"${suma ? '' : ' hidden'}><span>En total tienes</span> <b id="lugares-suma" data-largo="${largoDelTotal(suma)}">${suma}</b></p>`;
-
-/** Cuánto ocupa el total, para que quepa junto a su rótulo. */
-export const largoDelTotal = (suma) => (suma.length > 13 ? 'largo' : suma.length > 10 ? 'medio' : 'corto');
 
 /**
  * La pantalla completa.
@@ -377,7 +363,10 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  const seguir = `<button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? 'Ver mi dinero'}</button>`;
+  const pie = `<div class="pu__pie">
+        <p class="pu-suma"${suma ? '' : ' hidden'}><span>Suman</span> <b id="lugares-suma">${suma}</b></p>
+        <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? 'Ver mi dinero'}</button>
+      </div>`;
   const abierto = b.lugares.find(l => l.id === b.abierto);
   // Con un lugar abierto solo se ve ese lugar: los demás vuelven con "Agregar otro lugar".
   if (abierto) {
@@ -389,9 +378,8 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
-        ${_htmlTotal(suma)}
         ${_htmlAbierto(abierto, falta, b, pedido)}
-        <div class="pu__pie">${seguir}</div>
+        ${pie}
         <div class="pu__salidas">
           <button type="button" class="pu-enlace pu-despues" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
         </div>
@@ -410,13 +398,9 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
         <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
         ${fallo ? `
         <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
-        ${_htmlTotal(suma)}
         ${b.lugares.map(_htmlListo).join('')}
-        ${_htmlLosQueFaltan(b.lugares)}
-        <div class="pu__pie">
-          <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-otros">${icon('plus')}<span>Otro lugar</span></button>
-          ${seguir}
-        </div>
+        ${htmlTejasLugares(b.lugares)}
+        ${pie}
       </div>
     </form>
     <div id="onboarding-hoja"></div>`;

@@ -12,6 +12,8 @@
  *   sin ella, lleva a su bloque de Ajustes.
  * - El tema se escoge aquí y se ve de una vez, sin cerrar la hoja (ADR 370).
  *   Es su único lugar en el teléfono.
+ * - El nivel también, en el mismo toque: toda la app se repinta detrás de la
+ *   hoja, que sigue abierta (ADR 384). En el computador vive en Ajustes.
  * - "Pasarle el teléfono a {nombre}" usa el cambio de perfil de siempre
  *   (`entrarComo`, ADR 093 D1): de adulto a niño es libre, y volver pide el
  *   PIN en "¿Quién usa Finko?". Nada del adulto entra a la app del niño.
@@ -22,7 +24,9 @@
 import { S } from '../core/state.js';
 import { esc } from '../infra/utils.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
-import { inicialesDe } from '../infra/render.js';
+import { inicialesDe, renderAll } from '../infra/render.js';
+import { announce } from '../infra/a11y.js';
+import { NIVELES, nivelActual, datosNivel, elegirNivel } from '../infra/nivel.js';
 import { navigate } from '../infra/router.js';
 import { ninos, entrarComo } from '../infra/perfiles.js';
 import { leerSesion, leerToken, estadoSync, haceCuanto } from '../infra/nube.js';
@@ -95,6 +99,7 @@ export function datosHojaPerfil(state = S, sesion = leerSesion()) {
     hijos: ninos(state).map(p => ({ id: p.id, nombre: p.nombre, edad: p.edad })),
     correo,
     nube,
+    nivel: nivelActual(state.config),
     tema: temaElegido(),
   };
 }
@@ -110,6 +115,25 @@ function _fila({ icono, dom, titulo, sub, datos }) {
           </span>
           ${icon('chevron-right', 'icon icon--sm hoja-perfil__seguir')}
         </button>`;
+}
+
+/** Una barra más por nivel: 1, 2 o 3 encendidas. */
+const _barras = (n) => `<svg class="nivel-barras" viewBox="0 0 24 24" aria-hidden="true">${[[3, 14, 6], [9.5, 9, 11], [16, 4, 16]]
+  .map(([x, y, h], i) => `<rect x="${x}" y="${y}" width="4.5" height="${h}" rx="1.5"${i < n ? '' : ' class="nivel-barras__off"'}/>`).join('')}</svg>`;
+
+/** Los tres niveles, en las mismas teclas del tema, y qué trae el escogido (ADR 384). */
+function _htmlNivel(nivel) {
+  const teclas = NIVELES.map((n, i) => `
+        <button type="button" class="tema-tecla" data-action="nivel-elegir" data-nivel="${n.id}" aria-pressed="${n.id === nivel}">
+          ${_barras(i + 1)}<span>${n.nombre}</span>
+        </button>`).join('');
+  return `
+    <div class="hoja-perfil__tema hoja-perfil__nivel" role="group" aria-labelledby="perfil-nivel-titulo">
+      <h3 class="hoja-perfil__t" id="perfil-nivel-titulo">Tu nivel</h3>
+      <div class="tema-teclas">${teclas}
+      </div>
+      <p class="hoja-perfil__frase" id="perfil-nivel-frase">${esc(datosNivel(nivel).corta)}</p>
+    </div>`;
 }
 
 /** Tres teclas que encajan; la escogida queda apretada. */
@@ -166,6 +190,7 @@ export function htmlHojaPerfil(d) {
         <p class="hoja-perfil__s">Tu perfil en este teléfono</p>
       </div>
     </div>
+    ${_htmlNivel(d.nivel)}
     ${_htmlTema(d.tema)}
     ${pasar}
     <div class="hoja-perfil__lista">${filas}
@@ -208,9 +233,26 @@ function _irABloque(bloque) {
   });
 }
 
+/**
+ * Cambia el nivel sin cerrar la hoja: se corrige en su sitio, para no perder
+ * el foco ni lo que ya se había deslizado.
+ */
+function _elegirNivel(el) {
+  const nivel = el.dataset.nivel ?? '';
+  if (!elegirNivel(nivel)) return;
+  renderAll();
+  const { nombre, corta } = datosNivel(nivel);
+  document.querySelectorAll('#modal-perfil [data-nivel]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.nivel === nivel)));
+  const frase = document.getElementById('perfil-nivel-frase');
+  if (frase) frase.textContent = corta;
+  announce(`Ahora ves Finko en nivel ${nombre}. ${corta}`);
+}
+
 /** Se llama una vez desde bootstrap.js. */
 export function initHojaPerfil() {
   registrarAccion('perfil-abrir', _abrir);
+
+  registrarAccion('nivel-elegir', _elegirNivel);
 
   registrarAccion('tema-elegir', (el) => elegirTema(el.dataset.tema));
 

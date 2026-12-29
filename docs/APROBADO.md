@@ -50,8 +50,7 @@
 - **Estado:** en la app
 - **Aprobado:**
   - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)), publicados.
-  - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). El ícono conserva la forma de su casilla, los que faltan van en una fila, cuadrados y con las curvas solo en los dos de los lados, y "Ver mi dinero" cierra el conjunto ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Sin publicar: PR 255, espera el visto de la fila.
-- **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, y una casilla estirada de lado a lado.
+  - 2026-12-28. La pantalla de los lugares: qué se aprobó y qué se descartó llega con el [PR 246](https://github.com/estebancuentas140892-star/Finko/pull/246), que la lleva la cuenta de Astrid.
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
 ## 2. Inicio
@@ -154,5 +153,7 @@
 ## 18. Ajustes
 
 - **Estado:** sin dibujo
-- **Aprobado:** el tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
-- **Sigue:** su turno. El pedido: [`ajustes.md`](relevo/ajustes.md).
+- **Aprobado:**
+  - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
+  - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
+- **Sigue:** su turno. El usuario quiere cambiar más adelante el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).

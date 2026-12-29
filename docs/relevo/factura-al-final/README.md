@@ -45,26 +45,6 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 | Me deben | cuánto prestaste, a quién, de qué cuenta salió |
 | Mis cuentas | el de Inicio, con la transferencia escogida, como hoy |
 
-## En qué va, para seguir desde otra cuenta
-
-Al 2026-12-28, 6 p. m. **Nada de esto está en la app todavía.** La muestra es un solo archivo y se corrige ahí mismo.
-
-| Tema | Estado | Se ve en |
-|---|---|---|
-| La factura, sin íconos y con cada dato en su casilla | corregida como la pidió Astrid | [imagen](imagenes/aprobado-factura-sin-iconos.webp) |
-| Volver a la izquierda, cerrar a la derecha | aprobado | [imagen](imagenes/aprobado-volver-y-cerrar.webp) |
-| Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
-| El color de cada sección (abajo) | aprobado | la muestra |
-| Me llegó, Retiré y Transferí: dibujo propio y una frase que dice qué pasa con el dinero | aprobado | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
-| Tino de Gasté | espera el dibujo de Astrid | [guía](../tino/guia-gaste.webp), [plantilla](../tino/plantilla-gaste.svg), [prompt 30](../prompts-de-tino.md) |
-| Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
-
-**Los colores:** Gasté, café de Día a día. Presté, violeta de Me deben. Me llegó, Retiré y Transferí, azul de Mis cuentas. Un pago fijo, el de Fijos. "Apunte rápido", verde.
-
-**Las frases:** Gasté, "Comida, compras". Me llegó, "Sueldo, una venta". Presté, "A alguien". Retiré, "Del banco a efectivo". Transferí, "Entre tus cuentas".
-
-**Sigue:** poner los dos dibujos de Astrid en la muestra, y pedir el de Me llegó. **Sin probar:** un celular real.
-
 ## Lo que la muestra no trae
 
 | Qué | Dónde va |

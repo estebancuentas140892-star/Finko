@@ -619,11 +619,6 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(document.querySelector('.config-yo__editar').dataset.action).toBe('config-nombre');
     // El formulario sigue dentro del panel, con su id: config/index.js lo cablea igual.
     expect(document.querySelector('#panel-config #form-perfil #config-nombre')).not.toBeNull();
-    // Los tres niveles, el actual marcado.
-    const niveles = [...document.querySelectorAll('.config-yo__nivel')];
-    expect(niveles.map(n => n.value)).toEqual(['principiante', 'intermedio', 'avanzado']);
-    expect(niveles.map(n => n.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
-    expect(niveles.every(n => n.dataset.action === 'config-nivel')).toBe(true);
     // Lo que se hace de una vez es una fila que lo hace.
     const acciones = [...document.querySelectorAll('.config-accion[data-action]')].map(b => b.dataset.action);
     expect(acciones).toEqual(['abrir-perfil-fiscal', 'copia-abrir', 'recuperar-abrir', 'compartir-finko', 'buscar-actualizacion']);

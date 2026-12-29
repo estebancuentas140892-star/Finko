@@ -21,7 +21,7 @@ REGLAS (súmalas a "Contexto")
 - Los textos legales no se cambian: la autorización de datos, lo que protege el candado y lo que pasa si se olvida el PIN. Si alguno se ve largo, proponme otro aparte.
 
 NO SE PUEDE PERDER
-- Tú: el nombre, el nivel con lo que cambia en cada uno, mostrar centavos, impuestos y familia.
+- Tú: el nombre, mostrar centavos, impuestos y familia.
 - Valores al día, solo para consultar: el dólar oficial, el salario mínimo y el interés máximo, con de cuándo son y el interruptor para que se pongan al día solos.
 - Tu información: guardar una copia, con cuándo fue la última; recuperar tus datos; copia en la nube, en prueba; y proteger tus datos, con el candado, la contraseña de la copia y pedirle al navegador que no los borre.
 - Finko: recordatorios, instalar la app, compartirla, Centro Legal y buscar actualización, con la versión.
@@ -61,6 +61,7 @@ CÓMO ENTREGARLO
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
 - Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
+- El nivel se escoge en "Tu perfil", al tocar la inicial de Inicio ([ADR 384](../DECISIONS/384-el-nivel-en-tu-perfil.md)): no se repite aquí.
 - El nivel y la última copia deben decir lo mismo en Más.
 
 AL TERMINAR

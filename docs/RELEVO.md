@@ -45,31 +45,28 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La pantalla de los lugares (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 7:25 p. m. Sigue el PR 255 (cuenta de Carlos Mario, sin uso), con todo lo suyo.
-- **Todo aprobado,** 7:35 p. m. En prueba: todo el navegador. **El PR 255 ya no se une:** es una versión anterior.
-- **Siguiente paso:** unir el PR 246 sin preguntar otra vez y poner al día el lienzo.
-
-### La app rápida, publicada (cuenta de Carlos Mario)
-- En la app desde el PR 247 (ADR 379), con tope automático.
-- **Se espera:** que el usuario la pruebe en su Redmi.
+### Las reglas de hoy y APROBADO, sin esperar el diseño (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-nemk8s`. 2026-12-28, 9 p. m. "Primero se aprueba, después se prueba", "lo que aprueba se guarda en ese momento" y [APROBADO](APROBADO.md) van por este PR, sacados del 246.
+- **Para el PR 246:** al traer `main`, conserva su bloque de Primera impresión. **El PR 254** queda reemplazado.
+- **Se espera:** que el usuario diga que se una.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
+- En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
+
+### El nivel en el perfil, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
-### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
-- **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
-- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
+### Los otros dos casos de Inicio (cuenta de Astrid)
+- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
-- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
+- **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -79,13 +76,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (cuenta de Carlos Mario, lo dejó Astrid)
-- [Plan](relevo/factura-al-final/README.md), ADR 381. **Se espera:** Tino de Gasté y Carro.
-- **Siguiente paso:** ponerlos en la muestra. Programar, en el turno de Registrar.
+### Llenar fácil y la factura al final (cuenta de Astrid)
+- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:45 p. m. Todo aprobado (ADR 381).
+- **Siguiente paso:** la parte 1, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 10](relevo/dibujos-de-tino.md).
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
@@ -94,7 +91,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
-- **En pausa:** se ajustan cuando le toque a su ventana.
+- **En pausa:** el 1 ya no se pega. Los demás se ajustan cuando le toque a su ventana.
 - **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
 
 ---

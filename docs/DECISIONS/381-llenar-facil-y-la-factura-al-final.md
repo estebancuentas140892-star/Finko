@@ -16,7 +16,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
 - **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
 - **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.
-- **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko" y, en otra línea, "No es comprobante de pago".
+- **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko. No es comprobante de pago".
 - **D7. La factura se enrolla en su renglón** de la lista y, al tocarlo, se desenrolla ya sellada. Ahí se corrige, se borra, se ve la foto y se pasa a Fijos.
 - **D8. Se usa con una sola mano.** Arriba solo se lee: la pregunta y la respuesta en grande. Abajo se toca todo: respuestas, teclado, cerrar, volver, el tipo y aprobar. Las respuestas van junto al teclado.
 - **D9. Cerrar a medias no pierde nada:** lo dice y deja seguir llenando.
@@ -32,16 +32,11 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D16. Volver y cerrar van arriba, en toda la app** (lo escogió Astrid entre tres): volver a la izquierda y cerrar a la derecha, con la pieza del [367](367-volver-y-cerrar.md). Abajo quedaban junto a lo que más se toca, y era fácil salirse sin querer.
   - Como arriba el pulgar no llega fácil, **deslizar el dedo hacia la derecha también vuelve un paso.** Es nuevo en la app: al programarlo se cuida que no choque con lo que ya se desliza (cerrar una ventana hacia abajo, las listas).
   - Salir con algo escrito no lo pierde: "No se guardó" y "Seguir llenándolo". En las demás ventanas sigue la pregunta "¿Salir sin guardar?" ([142](142-formularios-por-tarea.md) D8).
-- **D17. El papel no lleva íconos ni logos, y cada dato va en su casilla** (pedido de Astrid, 2026-12-28; así lo había acordado también con la cuenta de Linay). Lo que queda en la cuenta tiene su renglón: "Te quedan" o "Ahora tienes". El código de barras va al lado del sello, y las dos frases de abajo, centradas, una por línea. Partir en dos renglones es el último recurso: solo un nombre larguísimo. Con foto, corrección y saldo, la factura se aprieta para caber sin deslizar.
-- **D18. El nombre va en una barra arriba y la pregunta, fuera de ella** (pedido de Astrid, 2026-12-28). La barra es como la de los apartados: curva abajo, con línea dorada y el color de lo que se anota, o verde en "Apunte rápido". Volver y cerrar van dentro. Debajo, la pregunta; al final, Tino apoyado en el borde de los cuadros. Igual en "¿Qué quieres anotar?", "¿Cómo lo anotas?" y Hablar. En las preguntas del formulario no va: ahí se necesita el alto.
-- **D19. Cada ventana lleva un Tino hecho para su espacio:** Claude lo describe y Astrid lo dibuja ([cómo](../relevo/dibujos-de-tino.md)).
-- **D20. Cada formulario lleva el color de la sección donde queda lo anotado** (pedido de Astrid, 2026-12-28; [272](272-un-color-para-cada-parte.md) D2): Gasté, el de Día a día; Presté, el de Me deben; Me llegó, Retiré y Transferí, el azul de Mis cuentas; un pago fijo, el de Fijos. Va en la barra de arriba, en Hablar y en Leer documento. Me llegó deja el verde del Fondo, y Retiré, el turquesa de Inversión. A Astrid le gustó que compartan el azul. Me llegó, Retiré y Transferí estrenan dibujo, del trazo y el relleno de Gasté: una moneda que cae en la billetera, un billete que sale del cajero y dos tarjetas con una flecha. En la barra, el dibujo va sin cuadro. Además, cada cuadro lleva una frase corta que dice qué pasa con el dinero (lo escogió Carlos Mario entre tres, 2026-12-28).
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
 ## Alternativas rechazadas
 
-- **Distinguir los tres cuadros azules con tres tonos, o con el dibujo en una moneda blanca:** obligan a reconocer el dibujo o el color; la frase lo dice.
 - **Volver y cerrar abajo, los dos arriba a la izquierda, o en el borde de la portada:** abajo se tocan por error; las otras dos obligan a moverlos en toda la app.
 - **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
 - **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.
