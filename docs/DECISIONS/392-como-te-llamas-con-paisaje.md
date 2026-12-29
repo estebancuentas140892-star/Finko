@@ -22,6 +22,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
 - **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y el hueco es más oscuro que la separación de D9 para que el renglón no parezca cortado, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
 - **D12. Si falta aceptar, se dice dónde tocar:** "Toca aquí para aceptar los términos" y una mano plateada (`assets/svg/mano.svg`) que presiona dos veces y se queda quieta; con menos movimiento, no se mueve. Sale desde el primer toque, también si el teclado estaba abierto: antes ese toque no decía nada. Al marcarla vuelve el texto completo. La línea del foco no sale al usar los dedos; con un teclado físico, sí. La de los niños, igual.
+- **D13. De noche, cada espacio lleva su color.** El oscuro era el mismo diseño del claro, con casillas plateadas de día. Ahora el cielo y el nombre van en azul, las lomas en verde, lo demás en gris piedra, y solo "Continuar" y el chulo en verde, más vivo. Lo que falta, en ámbar. Las casillas no llevan luz dorada; en los dos bordes de D9 queda a la mitad. "Lo que aceptas" cambia igual. Los colores son `--fk-noche-*`. El claro, el computador y las demás pantallas no cambian: cada una tendrá los suyos en su turno.
 
 ## Alternativas rechazadas
 
@@ -30,6 +31,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **Una sola línea con las puntas hacia abajo, o la misma más abajo:** Astrid quería las dos.
 - **La segunda línea alrededor de las casillas:** queda muy pegada al nombre.
 
+- **El oscuro todo verde, todo azul, todo gris o con las salidas en café;** solo el nombre en claro; y el brillo dorado debajo de cada casilla, que se notaba demasiado. Astrid escogió la mezcla ([las muestras](../relevo/como-te-llamas/noche.md)).
 - **La mano plana, dorada o verde esmeralda:** la plana no combinaba, y de las tres con volumen Astrid prefirió la plateada.
 - **Arriba en plata:** mejoró, pero no convenció a Astrid.
 - **Tino asomado mientras se escribe:** Astrid prefirió el paisaje solo.

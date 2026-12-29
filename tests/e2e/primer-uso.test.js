@@ -972,15 +972,30 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
       const fondo = s => onb(page).locator(s).evaluate(e => getComputedStyle(e).backgroundImage);
       const renglon = await fondo('.pu-aceptar');
       const vacia = await fondo('.pu-casilla__marca');
+      const nombre = await fondo('.pu-nombre');
       await onb(page).locator('.pu-boton').first().click();
       await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
-      expect(await fondo('.pu-casilla__marca')).toBe(await fondo('.pu-nombre'));
+      // De noche el nombre va en ámbar oscuro y la casilla, encendida: la letra del nombre es clara (ADR 392 D13).
+      if (tema === 'light') expect(await fondo('.pu-casilla__marca')).toBe(await fondo('.pu-nombre'));
+      else expect(await fondo('.pu-nombre')).not.toBe(nombre);
       expect(await fondo('.pu-casilla__marca')).not.toBe(vacia);
       await onb(page).locator('.pu-casilla__marca').click();
       await expect(page.locator('#onboarding-acepto')).toBeChecked();
       expect(await fondo('.pu-aceptar')).toBe(renglon);
     });
   }
+
+  test('de noche, cada espacio tiene su color (D13): el nombre, los términos y Continuar son distintos', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fk_theme', 'dark'));
+    await page.goto('/');
+    const fondo = s => onb(page).locator(s).first().evaluate(e => getComputedStyle(e).backgroundImage);
+    const colores = [await fondo('.pu-nombre'), await fondo('.pu-aceptar'), await fondo('.pu__pie > .pu-boton')];
+    expect(new Set(colores).size).toBe(3);
+    expect(await fondo('.pu-leer-uno')).toBe(await fondo('.pu__salidas > .pu-enlace'));
+    // La ventana de los documentos es del mismo lugar.
+    await onb(page).locator('.pu-leer-uno').click();
+    expect(await fondo('.pu-leer-doc')).toBe(await fondo('.pu__salidas > .pu-enlace'));
+  });
 
   test('quien vuelve y borra su nombre ve la casilla vacía con su aviso, no el nombre anterior', async ({ page }) => {
     await pasarNombre(page, 'Laura');

@@ -397,7 +397,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .section > .portada,
   body:not(.kid) .hero-tesoreria,
   body:not(.kid) .cal-banda,
-  body:not(.kid) .pu > .pu__saludo,
   body:not(.kid) .pu > .pu__titulo {
     --fk-text-primary: var(--fk-portada-tinta);
     --fk-text-secondary: var(--fk-portada-tinta);

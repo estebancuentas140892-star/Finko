@@ -50,7 +50,7 @@ body .pu--saludo > .pu-cuadro { --pu-aire: 22px; padding-top: var(--pu-aire); }
 .pu--saludo .pu-nombre > label { font-size: min(1.1875rem, 5.4vw); }
 /* El aviso ocupa lo mismo que la pregunta: el campo no se encoge al salir. */
 .pu--saludo .pu-nombre .pu-falta { align-items: center; min-height: calc(1.35 * min(1.1875rem, 5.4vw)); }
-body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
+body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
 /* Todo es un solo conjunto: el nombre lo abre y lo último lo cierra. */
 .pu--saludo .pu-cuadro > .pu__salidas { margin-top: 0; }
 .pu--saludo .pu__salidas > .pu-enlace { min-height: 54px; }
@@ -93,6 +93,21 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   body:not(.kid) .primer-uso .pu--saludo > .pu-llegada::after { box-shadow: var(--fk-saludo-brillo); }
   body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
   body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: 8px 0 0; z-index: -1; clip-path: inset(-40px 0 0); border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz), 0 0 0 40px var(--fk-saludo-hueco); content: ''; }
+}
+/* De noche, cada espacio tiene su color (ADR 392 D13): el nombre, del cielo; lo demás, gris
+   piedra; en verde, solo lo que acepta. La ventana de "Leer" es del mismo lugar. */
+@media (max-width: 1023px) {
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu-hoja--leer) {
+    --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); --fk-metal-plata-hundida: var(--fk-noche-hundida);
+    --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); --fk-paisaje-suelo: var(--fk-noche-suelo);
+    --fk-saludo-abajo: var(--fk-noche-abajo); --fk-saludo-abajo-luz: var(--fk-noche-abajo-luz); --fk-saludo-hueco: var(--fk-noche-separa); --fk-saludo-brillo: var(--fk-noche-brillo);
+  }
+  body:not(.kid, .light-theme) .primer-uso:has(.pu--saludo) { --fk-bg-base: var(--fk-noche-fondo); }
+  body:not(.kid, .light-theme) .primer-uso .pu-hoja--leer { --fk-portada-inicio-1: var(--fk-noche-abajo-1); --fk-portada-inicio-2: var(--fk-noche-abajo-2); }
+  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre { background: var(--fk-noche-cielo); }
+  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:focus-within { background: var(--fk-noche-cielo-hondo); box-shadow: var(--fk-noche-hundida); }
+  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
+  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-casilla--falta .pu-casilla__marca { background: var(--fk-noche-farol); }
 }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
