@@ -56,7 +56,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Ya funciona:** el aviso, del color de su lugar. **Se espera:** el visto de Astrid. **Sin probar:** E2E.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1179. Las casillas van sin línea dorada (D19 a D21).
+- En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1179. Las casillas van sin línea dorada (D19 a D22).
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)

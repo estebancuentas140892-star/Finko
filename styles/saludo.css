@@ -5,10 +5,28 @@
    en primer-uso.css, igual que antes.
    ============================================================ */
 
+/* ── LA LÍNEA DORADA SUBE A LOS LADOS (ADR 388 y 385 D22) ─────────
+   La parte verde termina en curva y su línea pasa completa por delante de
+   Tino: igual en las pantallas de la primera vez y en la misma pregunta
+   dentro de Inicio. El cuadro de abajo ya no lleva su propio filo. */
+body:not(.kid) :is(.pu--saludo, .pu--lugares, .ini-lugares) .pu-cuadro { border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+:is(.pu--saludo, .pu--lugares) .pu-llegada { position: relative; z-index: 1; border-radius: 0 0 28px 28px; }
+:is(.pu--saludo, .pu--lugares) .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+:is(.pu--saludo, .pu--lugares) > .pu-cuadro { margin: 0 var(--pu-salto) -20px; }
+.pu--lugares .pu__tino { --tino-tapado: 0px; }
+html[data-teclado] :is(.pu--saludo, .pu--lugares) .pu-llegada,
+.pu--lugares .pu-llegada:not(:has(.pu__tino)) { padding-bottom: 14px; }
+/* Acostado, las casillas van al lado y no pisan la parte verde. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  :is(.pu--saludo, .pu--lugares) > .pu-cuadro { margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; }
+}
+/* En Inicio la portada es de otra pieza: la curva va encima del cuadro. */
+body:not(.kid) .ini-lugares .pu-cuadro { background: var(--fk-bg-base); }
+body:not(.kid, .light-theme) :is(.pu--lugares, .ini-lugares) .pu-cuadro { --fk-bg-base: var(--fk-ventana-fondo); }
+.ini-lugares .pu-cuadro::before { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 29px; border-radius: 0 0 28px 28px; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol), 0 0 0 28px var(--fk-bg-base); clip-path: inset(1px 0 0); pointer-events: none; content: ''; }
+
 /* ── TINO Y SU LÍNEA ──────────────────────────────────────────── */
-.pu--saludo .pu-llegada { position: relative; z-index: 1; overflow: visible; border-radius: 0 0 28px 28px; }
-/* La línea pasa por delante de Tino, y sus lados suben con la curva. */
-.pu--saludo .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+.pu--saludo .pu-llegada { overflow: visible; }
 .pu--saludo .pu-globo > span > span { display: block; }
 /* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
    La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
@@ -22,11 +40,7 @@
 }
 
 /* ── LO QUE SE TOCA ───────────────────────────────────────────── */
-body .pu--saludo > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 22px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
-/* Acostado, las casillas van al lado y no pisan la parte verde. */
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
-  body .pu--saludo > .pu-cuadro { margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; }
-}
+body .pu--saludo > .pu-cuadro { padding-top: 22px; }
 /* Sin Tino no hay dedos que esquivar. */
 @media (max-height: 610px) and (max-width: 1023px) { body .pu--saludo > .pu-cuadro { padding-top: 14px; } }
 /* La pregunta es el rótulo del nombre; el título queda para quien escucha la pantalla. */
@@ -42,7 +56,6 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 .pu--saludo .pu-cuadro > .pu__pie:not(:last-child) > .pu-boton { border-radius: var(--pu-punta); }
 .pu--saludo .pu__salidas > :first-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
 .pu--saludo .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-punta); }
-html[data-teclado] .pu--saludo .pu-llegada { padding-bottom: 14px; }
 
 /* ── LOS CELULARES CORTOS ─────────────────────────────────────────
    El saludo sube junto al logo y dice una sola línea: Tino sigue grande. */

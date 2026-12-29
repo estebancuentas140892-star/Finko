@@ -35,6 +35,7 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **D19. Las casillas, sin línea dorada.** Van en la misma plata del nombre. La casilla donde se escribe se hunde y muestra el cursor; la que hay que corregir va en ámbar muy suave, con su triángulo y su frase.
 - **D20. Las respuestas a un valor raro** ("Son $50.000", "Son $50") salen del cuadro: dos piezas del mismo ancho, a la misma distancia que las demás.
 - **D21. En "¿Dónde tienes tu dinero?"** la última fila encaja con "Lo hago después": el cuadro de la izquierda lleva sus dos puntas a la izquierda, y el de la derecha, a la derecha. También cuando van de a dos.
+- **D22. La línea dorada sube en las esquinas.** La parte verde termina en curva en cada pantalla de la primera vez, y en la misma pregunta dentro de Inicio, como en "¿Cómo te llamas?" ([388](388-tino-saluda-de-cerca.md)). El cuadro de abajo ya no lleva su propio filo, y la línea pasa completa por delante de Tino. Las ventanas que suben desde abajo ("¿Dónde más?", el código) y el teclado conservan su borde de arriba.
 - **D15. "Borrador" y el número de versión** de los textos legales son solo para nosotros. La persona ve cuándo se actualizaron.
 
 ## Lo que falta
