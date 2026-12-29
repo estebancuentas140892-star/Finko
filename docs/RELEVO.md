@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 ---
 
@@ -54,7 +54,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. 2026-12-28, 11:25 p. m.
 - **Ya funciona, sin publicar:** ocho arreglos para quien toca al azar y para personas con discapacidad, los documentos sin "Borrador", el código familiar en ocho cuadros, Volver en la punta, la lista de lugares abajo con Tino arriba, "Cerrar" abajo en "¿Dónde más?" y la flecha en las demás ventanas.
 - **También en este PR:** Volver en la punta en todas las ventanas menos Registrar, que es del ADR 381.
-- **Se espera:** que revise los cuadros 4 a 8 y las sugerencias 1 a 6; va de a poco. También, el responsable y el correo de contacto de los textos legales. **Siguiente paso:** ADR 385, pruebas y publicar. Falta un celular real y un lector de pantalla.
+- **Se espera:** su visto a la lista de lugares, "¿Dónde más?" y la flecha en las demás ventanas; que revise los cuadros 4 a 8 y las sugerencias 1 a 6; va de a poco. También, el responsable y el correo de contacto de los textos legales. **Siguiente paso:** ADR 385, pruebas y publicar. Falta un celular real y un lector de pantalla.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

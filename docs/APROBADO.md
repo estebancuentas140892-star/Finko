@@ -3,7 +3,7 @@
 > **Una sola pregunta: qué aprobó el usuario en cada ventana, en qué va y qué sigue.** Es lo que se habló en los chats de las cuatro cuentas: nadie ve los de las demás.
 > Se escribe **en el momento en que lo dice** ([METODO](METODO.md), sección 6). Lo que todavía no está en `main` lo muestra `pnpm run relevo`.
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 **Cómo se lee.** El estado es uno de estos, en orden:
 
@@ -26,10 +26,10 @@
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)). Se ve en [`capturas/`](capturas/README.md).
   - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-29. Volver es la punta de la pantalla en todas las ventanas, del color de su sección ([imagen](aprobado/volver-en-todas.jpg)). Sin publicar: PR 253.
   - 2026-12-28. Una mano: se toca abajo.
   - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, la recomendada marcada y una muestra.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
+- **Falta su visto:** Volver como la punta, en las demás ventanas ([imagen](aprobado/volver-en-todas.jpg)). PR 253.
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez, en el orden de esta página.
 
@@ -59,10 +59,10 @@
   - 2026-12-28. "Borrador" y el número de versión son solo para nosotros: la persona ve cuándo se actualizó el documento. Sin publicar: PR 253.
   - 2026-12-28. Cuadros del lienzo aprobados: 1, 2 y 3. Salen al publicarse, menos los niños del 3.
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, y de a cuatro si la letra es grande ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla, con su curva dorada, como en Registrar ([imagen](aprobado/primera-impresion-volver.jpg)). Sin publicar: PR 253.
-  - 2026-12-29. Con lugares ya puestos, todo baja junto al pulgar y Tino espera arriba con la libreta, si cabe grande ([imagen](aprobado/primera-impresion-tres.jpg)). En "¿Dónde más?", "Cerrar" va abajo o, si sobra espacio, a la derecha, y la última fila va curva hacia el centro ([imagen](aprobado/primera-impresion-cerrar.jpg)). Sin publicar: PR 253.
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
 - **Descartado:** Volver en una barra con Finko o sin botón, el código con Tino o en un renglón, el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla, una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
+- **Falta su visto,** PR 253: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); en "¿Dónde más?", "Cerrar" abajo o a la derecha y la última fila curva hacia el centro ([imagen](aprobado/primera-impresion-cerrar.jpg)).
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los revisa un abogado.
 
 ## 2. Inicio
