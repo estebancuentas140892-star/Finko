@@ -978,11 +978,11 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 4. EL BRAZO DE LA DERECHA: el codo se apoya en el borde del carriel, a la derecha, y la mano sube a sostener la barbilla, como quien piensa. Toca la barbilla por debajo, sin tapar la boca, la nariz ni los bigotes, y sin empujar el hocico hacia arriba.
 5. EL BRAZO DE LA IZQUIERDA: cruza por delante de la barriga y esa mano sostiene la tapa abierta del carriel. La tapa se abre hacia la barriga de Tino y tiene tres franjas: amarilla, azul y roja.
 6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura y vacía por dentro. La correa sigue cruzada en el pecho y llega hasta él. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
-7. EL CUERPO: termina en un corte recto horizontal, a 88 % del alto del lienzo. Solo el carriel pasa de esa línea.
+7. EL CUERPO: Tino está detrás del borde, no parado encima. Termina en un corte recto horizontal, a 88 % del alto del lienzo, y ese corte va sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Los contornos de los lados bajan derecho hasta el corte. Solo el carriel pasa de esa línea, por delante.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel y su ramita de café. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, los codos y las hojas no tocan los bordes. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. El corte recto del cuerpo cae justo sobre la línea dorada, donde termina la parte verde. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. La línea dorada pasa entera y continua por delante del cuerpo y tapa el corte: se ve que Tino está detrás. Solo el carriel tapa un pedazo de esa línea. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
@@ -992,6 +992,7 @@ ANTES DE ENTREGAR, REVISA:
 2. ¿La ramita está quieta entre las orejas, y se distinguen sus dos frutos rojos aunque el dibujo se vea pequeño?
 3. ¿La cabeza, el hocico, el cuello y el cuerpo son iguales a los del SVG, y los brazos, delgados?
 4. ¿Hay un solo carriel, completo y abierto?
+5. ¿Tino se ve detrás del borde, con la línea dorada continua por delante de su cuerpo y sin una raya oscura abajo?
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos sueltos, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola ramita. Dos brazos y dos orejas, sin dedos de más.
