@@ -322,7 +322,7 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
-  test('debajo de la lista, los que faltan miden igual, y uno solo es un renglón (ADR 383 D5)', async ({ page }) => {
+  test('debajo de la lista, los que faltan miden igual, y dos o uno son renglones (ADR 383 D5)', async ({ page }) => {
     for (const [width, height] of [[320, 568], [360, 740], [393, 787]]) {
       await page.setViewportSize({ width, height });
       for (const [usados, porFila] of [[1, width < 360 ? 2 : 4], [2, 3], [3, 2], [4, 1]]) {
@@ -339,7 +339,7 @@ test.describe('primer uso (ADR 271)', () => {
         expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
         expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
         if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
-        if (usados === 4) expect(m[0].alto, caso).toBeLessThanOrEqual(64);
+        if (usados >= 3) expect(m[0].alto, caso).toBeLessThanOrEqual(64);
       }
     }
   });
