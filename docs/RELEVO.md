@@ -54,7 +54,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
 - **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
 - **Ese estilo en las demás** (394): rama `claude/project-thread-qj7g1a`, en el lienzo. **Se espera** su visto. Sigue: 393.
-- **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
+- **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
