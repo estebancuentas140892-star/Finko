@@ -1,6 +1,6 @@
 /**
  * tres-preguntas.js - una conversación con Finko (ADR 381 D1, D2 y D8): de
- * qué fue, cuánto, con qué cuenta y cuándo, una a la vez; al final, si quiere
+ * qué fue, si era necesidad o deseo, cuánto, con qué cuenta y cuándo, una a la vez; al final, si quiere
  * agregar algo más. Arriba se lee lo que Finko pregunta y lo que la persona
  * dijo; abajo se toca, siempre en el mismo lugar. Aquí van sus palabras y su
  * HTML, puros; quien las mueve es `ui/mano.js`.
@@ -16,18 +16,18 @@ import { cadaCuanto } from './anotar-tipos.js';
 import { htmlError } from './mano-vista.js';
 
 export const EN_QUE = 0;
-export const CUANTO = 1;
-export const CON_QUE = 2;
-export const CUANDO = 3;
 /** ¿Necesidad o deseo? Solo si lo que se escogió no lo dice (ADR 162). */
-export const POR_QUE = 4;
+export const POR_QUE = 1;
+export const CUANTO = 2;
+export const CON_QUE = 3;
+export const CUANDO = 4;
 export const MAS = 5;
-const _TODAS = [EN_QUE, CUANTO, CON_QUE, CUANDO, POR_QUE];
+const _TODAS = [EN_QUE, POR_QUE, CUANTO, CON_QUE, CUANDO];
 
 /** Las palabras de cada tipo, en el orden en que se preguntan. `falta`: lo que se dice si se toca Seguir sin escribir la cifra. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['En qué', 'Cuánto', 'Con qué', 'Cuándo', 'Por qué'], largas: ['¿En qué gastaste?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?', '¿Fue una necesidad o un deseo?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
-  ingreso: { cortas: ['De qué', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
+  gasto: { cortas: ['En qué', 'Necesidad o deseo', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Fue una necesidad o un deseo?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
+  ingreso: { cortas: ['De qué', '', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
 });
 const _ALGO_MAS = '¿Quieres agregar algo más?';
 /** ¿Se llena con preguntas? Los demás, todavía sobre la factura. */
@@ -61,20 +61,21 @@ const _categoria = (m, d) => (d.tipo === 'ingreso' ? fuenteDe(m) : m.categoria =
 /** La primera sin responder; con todo, si quiere agregar algo más. */
 export function sinResponder(m, d) {
   if (!m.nombre.trim() && !m.categoria) return EN_QUE;
+  if (d.depende && !m.caracter) return POR_QUE;
   if (!(m.monto > 0)) return CUANTO;
   if (!seSalta(CON_QUE, d) && (faltaLaTarjeta(m) || !_conQue(m, d))) return CON_QUE;
-  if (!m.fechaDicha) return CUANDO;
-  return d.depende && !m.caracter ? POR_QUE : MAS;
+  return m.fechaDicha ? MAS : CUANDO;
 }
 
 /** Lo que se dice si se toca Seguir sin responder. El campo es el de `mano-datos.falta`. */
-export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'monto', 'cuenta', 'fecha', 'caracter'][paso], texto: paso === CUANTO ? _DE[tipo].falta : 'Escoge una abajo.' });
+export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'caracter', 'monto', 'cuenta', 'fecha'][paso], texto: paso === CUANTO ? _DE[tipo].falta : 'Escoge una abajo.' });
 
 /** La respuesta de cada una, HTML ya escapado, o '' si falta. */
 const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) : '')
   : paso === EN_QUE ? esc(m.nombre.trim() || _categoria(m, d) || '')
-    : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : paso === POR_QUE ? _RAZONES.find(x => x.valor === m.caracter)?.nombre ?? '' : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
-const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'check-circle' }, { valor: 'gusto', nombre: 'Deseo', icono: 'star' }];
+    : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : paso === POR_QUE ? _razon(m)?.nombre ?? '' : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
+const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'boton-necesidad' }, { valor: 'gusto', nombre: 'Deseo', icono: 'boton-deseo' }];
+const _razon = m => _RAZONES.find(x => x.valor === m.caracter);
 
 /** La palabra más larga: la letra se achica para no partirla. */
 const _letras = texto => String(Math.max(1, ...texto.replace(/&[^;]+;/g, '.').split(/\s+/).map(x => x.length)));
@@ -91,14 +92,21 @@ function _suDibujo(paso, m, d) {
 const _TINO = '<span class="preg-cara" aria-hidden="true"></span>';
 const _persona = d => `<span class="preg-cara preg-cara--yo" aria-hidden="true">${d.inicial ? esc(d.inicial) : icon('personales')}</span>`;
 
-/** Lo que ya se habló: cada pregunta y, debajo, su respuesta. */
-const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && !seSalta(p, d)).map((p) => {
+/** El sticker que Tino pega en la categoría, según lo que se respondió. Se ve pegarlo solo recién dicho. */
+function _sticker(m, d) {
+  const r = d.depende && _razon(m);
+  return r ? `<span class="sr-only">, </span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'}>${icon(r.icono)}${r.nombre}</span>` : '';
+}
+
+/** Lo que ya se habló: cada pregunta y, debajo, su respuesta. Necesidad o deseo no lleva renglón: queda en el sticker. */
+const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && p !== POR_QUE && !seSalta(p, d)).map((p) => {
   const r = _respuesta(p, m, d);
-  return r && `<div class="preg-turno">${_TINO}<p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span></p>${_persona(d)}</div>`;
+  const sticker = p === EN_QUE && paso !== POR_QUE ? _sticker(m, d) : '';
+  return r && `<div class="preg-turno">${_TINO}<p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span>${sticker}</p>${_persona(d)}</div>`;
 }).join('');
 
 /** Las dos respuestas, en la conversación: ahí mismo se toca una. */
-const _htmlRazones = (m, d) => `<div class="preg-opciones" role="group" aria-label="Escoge una">${_RAZONES.map(x => _poner('caracter', x.valor, x.valor === m.caracter, `${icon(x.icono)}<span>${x.nombre}</span>`)).join('')}</div>${_persona(d)}`;
+const _htmlRazones = (m, d) => `<div class="preg-opciones" role="group" aria-label="Escoge una">${_RAZONES.map(x => _poner('caracter', x.valor, x.valor === m.caracter, `${icon(x.icono)}<span>${x.nombre}</span>`)).join('')}</div>`;
 
 /**
  * La conversación, hasta donde va: sube a medida que se habla. En la primera

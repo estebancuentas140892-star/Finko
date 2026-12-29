@@ -458,8 +458,16 @@
   --fk-portada-tinta: #ffffff;
   --fk-preg-ella: #e6efe6;    /* lo que dice Finko en la conversación, en los dos temas */
   --fk-preg-tinta: #14342d;
-  --fk-preg-sombra-ella: inset 0 1.5px 0 #ffffff, inset 0 -2px 0 rgba(20, 52, 45, 0.12), 0 3px 8px rgba(0, 0, 0, 0.28);
-  --fk-preg-sombra-yo: inset 0 1.5px 0 rgba(255, 255, 255, 0.42), 0 3px 8px rgba(0, 0, 0, 0.32);
+  /* Los globos, como el cuadro de un banco (ADR 311): dos luces arriba y lo hondo abajo. La punta mira a quien habla. */
+  --fk-preg-forma-ella: 18px 18px 18px 6px;
+  --fk-preg-forma-yo:   18px 18px 6px 18px;
+  --fk-preg-hondo: #c3d8c8;
+  --fk-sticker-necesidad-1: #1c7152;  /* el sticker de Tino en la categoría; la letra, blanca */
+  --fk-sticker-necesidad-2: #0b4a34;
+  --fk-sticker-gusto-1: #b22f73;
+  --fk-sticker-gusto-2: #7c164e;
+  --fk-preg-sombra-ella: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(20, 52, 45, 0.16), 0 4px 10px rgba(0, 0, 0, 0.3);
+  --fk-preg-sombra-yo: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.34);
   --fk-portada-rotulo: #fff0c2;   /* de qué es la cifra: el dorado de Inicio, más claro */
   --fk-portada-apoyo: #f0f4f2;    /* lo que acompaña a la cifra */
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */

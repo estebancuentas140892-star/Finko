@@ -24,13 +24,13 @@
   .preg-cara { grid-column: 1; box-sizing: border-box; width: 34px; height: 34px; border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-preg-ella) url("../assets/tino/tino-asomado.webp") 42% 5% / 132% no-repeat; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
   .preg-cara--yo { display: grid; grid-column: 3; place-items: center; background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1; font-weight: var(--fk-font-bold); }
   .preg-cara--yo > .icon { --fk-icon-size: 18px; }
-  .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: 20px 20px 20px 6px; background: linear-gradient(180deg, var(--fk-tiquete-blanco), var(--fk-preg-ella)); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
+  .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: var(--fk-preg-forma-ella); background: radial-gradient(40% 80% at 10% 8%, var(--fk-tiquete-blanco), transparent), radial-gradient(40% 80% at 90% 8%, var(--fk-tiquete-blanco), transparent), radial-gradient(70% 80% at 8% 110%, var(--fk-preg-hondo), transparent), var(--fk-preg-ella); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
   .preg-ella, .preg__q, .preg-ahora > label { grid-column: 2 / -1; justify-self: start; }
   .preg-yo, .preg-ahora > .mano-valor__campo { grid-column: 1 / 3; justify-self: end; }
-  .preg-ella { padding: 8px 14px 9px; font-size: 1rem; line-height: 1.25; }
+  .preg-ella { display: flex; align-items: center; min-height: 44px; padding: 8px 16px 9px; font-size: 1rem; line-height: 1.25; }
   /* Lo que dice la persona: el metal de lo que anota. */
-  .preg-yo, .preg-ahora > .mano-valor__campo { border-radius: 20px 20px 6px 20px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 12%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); }
-  .preg-yo { display: flex; align-items: center; gap: 8px; min-height: 38px; margin: 0; padding: 5px 14px 6px; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
+  .preg-yo, .preg-ahora > .mano-valor__campo { border-radius: var(--fk-preg-forma-yo); background: radial-gradient(38% 70% at 10% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(38% 70% at 90% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(70% 80% at 92% 110%, var(--es-2), transparent), color-mix(in srgb, var(--es-1), white 6%); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); }
+  .preg-yo { display: flex; align-items: center; gap: 8px; position: relative; min-height: 46px; margin: 0; padding: 7px 16px 8px; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
   .preg-yo > :is(.ano-logo, .bank-avatar) { --fk-icon-size: 26px; flex: none; width: 28px; height: 28px; margin-left: -5px; border-radius: 9px; background: none; font-size: 0.75rem; }
   .preg-yo > .ano-logo > .icon { width: 26px; height: 26px; }
   .preg-yo > .preg-sello { box-shadow: none; }
@@ -41,13 +41,20 @@
   .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo { box-sizing: border-box; margin: 0; padding: 5px 20px 8px; font-size: min(3.25rem, 7.4dvh, calc((100vw - 76px) / (var(--n, 0.6) + 0.75))); }
   .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo:has(input:focus) { box-shadow: 0 0 0 2.5px var(--fk-barra-aqui), var(--fk-preg-sombra-yo); }
   /* Lo que se escoge ahí mismo: la conversación ocupa la pantalla. */
-  .mano[data-pantalla="preguntas"][data-paso="4"] .mano-arriba { flex: 1 0 auto; height: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none; }
-  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="4"] .anotar__resto { display: none; }
-  .mano[data-paso="4"] .preg__q { max-width: 13em; }
-  .preg-opciones { display: grid; grid-column: 1 / 3; grid-template-columns: 1fr 1fr; gap: 6px; justify-self: end; width: min(100%, 320px); }
-  .preg-opciones [data-campo] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; border-radius: 26px var(--fk-punta) var(--fk-punta) 26px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 12%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.125rem, 4.7vw); font-weight: var(--fk-font-semibold); cursor: pointer; }
-  .preg-opciones [data-campo]:last-child { border-radius: var(--fk-punta) 26px 6px var(--fk-punta); }
+  .mano[data-pantalla="preguntas"][data-paso="1"] .mano-arriba { flex: 1 0 auto; height: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none; }
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { display: none; }
+  .mano[data-paso="1"] .preg__q { max-width: 13em; }
+  .preg-opciones { display: grid; grid-column: 2 / -1; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preg-opciones [data-campo], .preg-sticker { --es-1: var(--fk-sticker-necesidad-1); --es-2: var(--fk-sticker-necesidad-2); }
+  .preg-opciones [data-valor="gusto"], .preg-sticker[data-razon="gusto"] { --es-1: var(--fk-sticker-gusto-1); --es-2: var(--fk-sticker-gusto-2); }
+  .preg-opciones [data-campo] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: clamp(92px, 21dvh, 176px); margin: 0; padding: 8px; border: 0; border-radius: 26px 10px 10px 26px; background: radial-gradient(38% 70% at 10% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(38% 70% at 90% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(70% 80% at 92% 110%, var(--es-2), transparent), color-mix(in srgb, var(--es-1), white 6%); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.1875rem, 5vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+  .preg-opciones [data-campo]:last-child { border-radius: 10px 26px 26px 10px; }
+  .preg-opciones .icon { --fk-icon-size: clamp(34px, 7.4dvh, 58px); }
   .preg-opciones [data-campo][aria-pressed="true"] { outline: 2.5px solid var(--fk-barra-aqui); outline-offset: -2.5px; }
+  /* El sticker: papel blanco alrededor, un poco torcido, montado en el borde de la categoría. */
+  .preg-turno:has(.preg-sticker) { padding-bottom: 20px; }
+  .preg-sticker { position: absolute; bottom: -21px; left: -20px; display: flex; align-items: center; gap: 5px; padding: 3px 10px 4px 7px; border: 3px solid var(--fk-tiquete-blanco); border-radius: 12px; background: linear-gradient(160deg, var(--es-1), var(--es-2)); box-shadow: 0 3px 7px var(--fk-ini-sombra); color: var(--fk-tiquete-blanco); font-size: 0.9375rem; line-height: 1.2; font-weight: var(--fk-font-bold); white-space: nowrap; rotate: -5deg; }
+  .preg-sticker > .icon { --fk-icon-size: 18px; flex: none; }
   /* Tino hace la primera pregunta, apoyado en la línea. */
   .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino]) { padding-bottom: 0; }
@@ -72,15 +79,17 @@
     /* Sube a medida que se conversa. */
     #preg-lleva { animation: preg-sube 0.32s ease-out; }
     .preg-ahora { animation: preg-dice 0.32s ease-out backwards; }
+    .preg-sticker[data-nuevo] { animation: preg-pega 0.36s 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
   }
   @keyframes preg-sube { from { translate: 0 56px; } }
+  @keyframes preg-pega { from { opacity: 0; scale: 1.9; rotate: 12deg; } }
   @keyframes preg-dice { from { opacity: 0; translate: 0 56px; } }
 
   /* ── LO QUE SE TOCA ───────────────────────────────────────── */
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { display: flex; flex: 1 0 auto; flex-direction: column; gap: 10px; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
-  body:not(.kid) .mano[data-pantalla="preguntas"]:is([data-paso="1"], [data-paso="5"]) .anotar__resto { padding-bottom: 0; }
-  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { flex: none; padding-top: 0; }
-  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto:has(> #mano-si > *) { padding-top: 10px; }
+  body:not(.kid) .mano[data-pantalla="preguntas"]:is([data-paso="2"], [data-paso="5"]) .anotar__resto { padding-bottom: 0; }
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto { flex: none; padding-top: 0; }
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto:has(> #mano-si > *) { padding-top: 10px; }
   .preg-panel { display: flex; flex: 1 0 auto; flex-direction: column; gap: 6px; }
   .preg-seguidos > h3 { margin: 0 0 4px; color: var(--fk-text-secondary); font-family: inherit; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-medium); letter-spacing: 0; text-align: center; }
   .preg-seguidos > div { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 4px; }
@@ -126,7 +135,7 @@
   .mini-hoja .preg-lista { grid-auto-rows: minmax(64px, auto); }
 
   /* ── EL TECLADO Y SEGUIR ──────────────────────────────────── */
-  .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__cuerpo { flex: 0 1 auto; }
+  .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__cuerpo { flex: 0 1 auto; }
   .mano[data-pantalla="preguntas"] #mano-teclas { order: 1; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 14px 14px 0; background: none; }
   .mano[data-pantalla="preguntas"] #mano-teclas:not([hidden]) { display: flex; flex: 1 0 auto; flex-direction: column; }
   .mano[data-pantalla="preguntas"] #mano-teclas > *, .mano[data-pantalla="preguntas"] .kp { flex: 1; }

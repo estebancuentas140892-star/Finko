@@ -130,10 +130,10 @@ export async function cambiarQue(page, tipo) {
 
 /** Las preguntas de un gasto y de un ingreso, en orden (ADR 381 D1). */
 export const EN_QUE = 0;
-export const CUANTO = 1;
-export const CON_QUE = 2;
-export const CUANDO = 3;
-export const POR_QUE = 4;
+export const POR_QUE = 1;
+export const CUANTO = 2;
+export const CON_QUE = 3;
+export const CUANDO = 4;
 export const MAS = 5;
 
 const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();

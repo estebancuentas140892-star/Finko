@@ -18,7 +18,7 @@ SW v1184. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha:
 
 - Es una conversación: Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
 - Se ve como un chat: Tino a un lado y la inicial de la persona al otro. Lo dicho va subiendo.
-- En un gasto pregunta si fue necesidad o deseo, solo cuando la categoría no lo dice.
+- En un gasto pregunta si fue necesidad o deseo apenas se escoge la categoría, si ella no lo dice, y Tino pega ese sticker.
 - "Un servicio", "Pensión" y "Subsidio" en lo que se recibe.
 - Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
 - Al hablar de otra cosa ("ayer saqué del fondo"), la fecha dicha no se pierde.
