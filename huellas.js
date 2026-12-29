@@ -30,7 +30,7 @@ self.HUELLAS = {
   './styles/aspecto.css': '9102d609eee6',
   './styles/por-resolver.css': '01baa608c597',
   './styles/consejos.css': '6c5b574e0dd6',
-  './styles/primer-uso.css': 'ae9d7912ccd3',
+  './styles/primer-uso.css': '36322069a10c',
   './styles/ubicarse.css': '9034857b3686',
   './styles/anotar.css': '31f85d839d0a',
   './styles/mano.css': 'b6c1e8054e56',

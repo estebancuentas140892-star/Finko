@@ -317,7 +317,7 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 .pu-codigo__cuadros { display: grid; grid-template-columns: repeat(4, 1fr) 4px repeat(4, 1fr); gap: 4px; }
 .pu-codigo__cuadros > span:nth-child(5) { grid-column: 6; }
 @container (max-width: 17.5rem) { .pu-codigo__cuadros { grid-template-columns: repeat(4, 1fr); } .pu-codigo__cuadros > span:nth-child(5) { grid-column: 1; } }
-.pu-codigo__cuadros > span { display: grid; place-items: center; min-height: max(56px, 2.4rem); border-radius: 5px; background: var(--fk-aceptar-hueco); box-shadow: var(--fk-aceptar-hondo); color: #fff; font-family: var(--fk-font-display); font-size: 1.5rem; font-weight: var(--fk-font-extrabold); }
+.pu-codigo__cuadros > span { display: grid; place-items: center; min-height: max(56px, 2.4rem); border-radius: 5px; background: var(--fk-aceptar-hueco); box-shadow: var(--fk-aceptar-hondo); color: var(--fk-pz-sobre); font-family: var(--fk-font-display); font-size: 1.5rem; font-weight: var(--fk-font-extrabold); }
 .pu-codigo__cuadros > span:nth-child(4n + 1) { border-radius: 16px 5px 5px 16px; }
 .pu-codigo__cuadros > span:nth-child(4n) { border-radius: 5px 16px 16px 5px; }
 .pu-codigo:focus-within span[data-sigue] { background: linear-gradient(var(--pu-cuidado), var(--pu-cuidado)), var(--fk-metal-plata); box-shadow: var(--fk-aceptar-falta); }
