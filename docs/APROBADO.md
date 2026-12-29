@@ -29,7 +29,7 @@
   - 2026-12-28. Todo se usa con una sola mano: lo que se toca, abajo.
   - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, con la recomendada marcada, y una muestra para tocar.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
-  - 2026-12-28. El teclado de los valores: calculadora con coma y %, igual para todos los niveles, y sin nada encima de las teclas. "Listo" y borrar, teclas del mismo conjunto ([imagen](aprobado/teclado.jpg), [detalle](relevo/teclado/README.md)). Falta en la app, y que escoja la tecla de borrar.
+  - 2026-12-28. El teclado de los valores: calculadora con coma y %, igual para todos los niveles, y sin nada encima de las teclas. "Listo" y borrar, teclas del mismo conjunto; borrar, con la palabra ([imagen](aprobado/teclado.jpg), [detalle](relevo/teclado/README.md)). Falta en la app.
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez, en el orden de esta página.
 

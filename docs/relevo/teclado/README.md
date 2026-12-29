@@ -8,7 +8,7 @@
 
 **Lo que pidió (2026-12-28):** el teclado de hoy no le gusta. Coma para los decimales, cálculos y porcentaje, con lo que más se usa.
 
-**Estado:** escogió la A, con tres correcciones ya hechas. Se ve en [corrección](correccion.jpg) y [porcentaje](porcentaje.jpg), y se toca en [`muestra.html`](muestra.html). **Falta que escoja** cómo va la tecla de borrar: la palabra (recomendada), un borrador o una flecha.
+**Estado:** aprobado el 2026-12-28: la opción A, con tres correcciones y la palabra "Borrar". Se ve en [corrección](correccion.jpg) y [porcentaje](porcentaje.jpg), y se toca en [`muestra.html`](muestra.html).
 
 **Lo que corrigió**
 
