@@ -92,7 +92,7 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 
 Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`, dibujado y puesto, sin publicar; `boceto entregado`, falta que Astrid lo dibuje; `idea`, falta que la apruebe.
 
-**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: ya la traen el de Gasté y el de Retiré.
+**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: ya la traen los de Gasté, Retiré y Me llegó. **Se parte del último dibujo aprobado, no de cero:** así el personaje no cambia.
 
 | Ventana | La escena | Visto |
 |---|---|---|
@@ -108,9 +108,9 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | en la muestra, **aprobado** el 2026-12-28 ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
-| Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
+| Me llegó | Feliz, abraza el carriel bien abierto y ataja tres monedas | **en turno: boceto y prompt nuevos, con Astrid.** Se vuelve a dibujar, a partir del Retiré aprobado, porque en el primero cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **corregido, falta el visto en la muestra.** Hace fuerza, ya no se ve bravo; dientes parejos y broche dorado. El contorno es igual al del dibujo que ya había pasado las medidas ([prueba](factura-al-final/imagenes/tino-retire-nuevo.webp)) | [original](tino/tino-retire-original.webp), con el carriel ya subido; [capa de atrás](tino/tino-retire.webp) y [de adelante](tino/tino-retire-f.webp); prompt 33 |
+| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **aprobado por Astrid, 2026-12-28** ([imagen](../aprobado/tino-retire.jpg)). Hace fuerza, ya no se ve bravo; dientes parejos y broche dorado. El contorno es igual al del dibujo que ya había pasado las medidas ([prueba](factura-al-final/imagenes/tino-retire-nuevo.webp)) | [original](tino/tino-retire-original.webp), con el carriel ya subido; [capa de atrás](tino/tino-retire.webp) y [de adelante](tino/tino-retire-f.webp); prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
