@@ -333,6 +333,9 @@ test.describe('primer uso (ADR 271)', () => {
         const m = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => e.getBoundingClientRect()).map(c => ({ ancho: Math.round(c.width), alto: Math.round(c.height), y: Math.round(c.top) })));
         const caso = `${usados} usados a ${width} px`;
         expect(m, caso).toHaveLength(5 - usados);
+        const puntas = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => getComputedStyle(e).borderRadius.split(' ').length));
+        // Una sola medida es la casilla cuadrada; dos, la que lleva curvas.
+        if (porFila > 2) expect(puntas, caso).toEqual(porFila === 4 ? [2, 1, 1, 2] : [2, 1, 2]);
         expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
         expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
         if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
