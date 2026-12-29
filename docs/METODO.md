@@ -50,7 +50,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 1. **Al abrir una sección,** **todo su recorrido** va al lienzo, como lo haría cualquiera: qué pasa con cada botón, al deslizar, volver, dejar vacío o escribir mal. Lo que falle, en "Errores".
 2. Claude muestra propuestas, hasta llegar al resultado que el usuario quiere. **Escoger o corregir no es aprobar.**
-3. Se monta en el lienzo **en ese momento,** en lugar del dibujo anterior.
+3. Se monta en el lienzo **en ese momento,** en vez del anterior.
 4. El usuario lo revisa ahí y **aprueba por número de cuadro.** Ese es el visto bueno.
 5. Se prueba todo y se publica, sin esperar el resto de la ventana. Lo que se encuentre va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
 6. Lo aprobado y publicado sale del lienzo.

@@ -89,7 +89,9 @@ const caja = ({ fondo, tinta }, w, dentro) =>
 
 function tableroGrupo(grupo, tema, img) {
   const p = PAPEL[tema];
-  const w = grupo.pasos.reduce((s, x) => s + (x.ancho ?? 393), 0) + 56 * (grupo.pasos.length - 1) + 96;
+  // Más de ocho celulares bajan a otro renglón: se lee de corrido, sin irse tan lejos.
+  const renglon = grupo.pasos.slice(0, 8);
+  const w = renglon.reduce((s, x) => s + (x.ancho ?? 393), 0) + 56 * (renglon.length - 1) + 96;
   const columnas = grupo.pasos.map((x, i) => {
     const ancho = x.ancho ?? 393;
     return `
@@ -100,7 +102,7 @@ ${telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x)}
 <div style="align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 20px; line-height: 26px; font-weight: 700">Por mejorar: sugerencia ${x.mejora}</div>` : ''}
 </div>`;
   }).join('');
-  return { w, html: caja(p, w, `<div style="display: flex; align-items: flex-start; gap: 56px">${columnas}
+  return { w, html: caja(p, w, `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 72px 56px">${columnas}
 </div>`) };
 }
 
