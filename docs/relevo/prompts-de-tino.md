@@ -1372,7 +1372,7 @@ ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si l
 
 **Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
 
-- **Los granos los pone Claude,** copiados de [uno ya aprobado](tino/grano.webp) (`tino-cuenta.svg`): cuatro, separados, en la frente, de oreja a oreja. [Cómo quedan](tino/granos-frente.webp). Falta su visto.
+- **Los granos son los de Astrid:** llegó con una torre de siete y así se queda. Claude los había cambiado por cuatro en la frente, y lo devolvió (2026-12-29).
 - **Por qué falló:** la otra IA calcó el boceto, con su carriel de cilindro y sus granos. La referencia es siempre un dibujo de Tino ya aprobado.
 
 ```text

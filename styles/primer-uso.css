@@ -155,7 +155,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--nombre .pu__salidas > :last-child { border-bottom-right-radius: var(--pu-curva); }
 /* "Lo hago después" deja todo como está: en plata, y cierra el conjunto. */
 .pu__salidas > .pu-despues,
-.pu--nombre .pu__salidas > .pu-despues { flex: 1 1 100%; min-height: 52px; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); }
+.pu--nombre .pu__salidas > .pu-despues { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1 1 100%; min-height: 52px; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); }
 /* Aire para la sombra del botón, sin ocupar más alto. */
 .pu--nombre > .pu-cuadro { margin-bottom: -20px; padding-bottom: 20px; }
 /* Con un lugar abierto, el botón va sobre una franja de borde a borde: no se le ven los lados. */
@@ -236,6 +236,20 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 }
 
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
+/* Lo que cada dibujo deja teñir: el plateado del teléfono (ADR 311) o el metal del logo sin cuadro. */
+symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
+symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
+symbol[id^="i-suelto-"] [fill] { fill: var(--fk-logo-plata, currentColor); }
+symbol#b-bancolombia [fill] { fill: var(--fk-logo-tinta, var(--fk-tinta-bancolombia)); }
+symbol#b-lulo-bank [fill] { fill: var(--fk-logo-tinta, var(--fk-tinta-lulo)); }
+/* El logo sin cuadro (ADR 394 D9): cinco tonos de su metal, y el grosor y la sombra por fuera. */
+.logo-suelto { --metal: var(--dia); flex: none; width: 40px; height: 40px; overflow: visible; filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--metal), black 55%)) drop-shadow(0 2.4px 2px color-mix(in srgb, black 30%, transparent)); }
+.logo-suelto linearGradient { --metal: var(--dia); }
+.logo-suelto stop { stop-color: color-mix(in srgb, var(--metal), black 32%); }
+.logo-suelto stop:first-child { stop-color: color-mix(in srgb, var(--metal), white 42%); }
+.logo-suelto stop:nth-child(2) { stop-color: color-mix(in srgb, var(--metal), white 5%); }
+.logo-suelto stop:nth-child(4) { stop-color: color-mix(in srgb, var(--metal), white 12%); }
+.logo-suelto__blanco { --fk-logo-plata: white; }
 .pu-lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10.1rem, 34%)), 1fr)); gap: 8px; }
 .pu-lugar { display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 8px 8px 8px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
 .pu .pu-lugar:last-child:nth-child(odd),
@@ -243,20 +257,19 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-lugar:active { transform: scale(0.98); }
 .pu-lugar > .bank-avatar { flex: none; width: 42px; height: 42px; border-radius: 13px; }
 .pu-teja { display: flex; flex: none; align-items: center; justify-content: center; }
-.pu-teja > .bank-avatar { width: 42px; height: 42px; border-radius: 13px; }
 
 .pu-listo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 68px; padding: 10px 16px 10px 14px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
 .pu-listo__nombre { flex: 1 1 6rem; min-width: min-content; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); }
 .pu-listo__monto { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.25rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
 
-/* El lugar abierto (ADR 363): el metal de su logo arriba y, encajados debajo, los
+/* El lugar abierto (ADR 363 y 394 D9): su logo arriba, sin barra de color, y, encajados debajo, los
    datos que se escriben. Los demás lugares esperan en "Agregar otro lugar". */
 .pu-abierto { display: flex; flex-direction: column; gap: 5px; }
-.pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 72px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: color-mix(in srgb, var(--marca-fondo), black 12%); color: var(--marca-tinta); }
-.pu-abierto__cabeza > .bank-avatar { flex: none; width: 46px; height: 46px; }
+.pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 72px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
+.pu-abierto__cabeza > .logo-suelto { width: 42px; height: 42px; }
 .pu-abierto__cabeza > h2 { position: relative; flex: 1; min-width: 0; margin: 0; color: inherit; font-family: var(--fk-font-display); font-size: min(1.375rem, 6.2vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; outline: none; }
 /* Quitar es la esquina de la pieza, como Volver es la de la pantalla (ADR 385 D17). */
-.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--fk-esquina-ancho); height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 1.5px -1.5px 0 color-mix(in srgb, var(--marca-tinta), transparent 62%); color: var(--marca-tinta); cursor: pointer; }
+.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--fk-esquina-ancho); height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) var(--fk-esquina-curva); background: var(--fk-quitar-hueco); box-shadow: var(--fk-quitar-hondo); color: inherit; cursor: pointer; }
 .pu-abierto__quitar > .icon { --fk-icon-size: 25px; stroke-width: 2.4; }
 .pu-total:not([hidden]) + .pu-abierto .pu-abierto__quitar { border-radius: 0 var(--pu-punta) var(--pu-punta) var(--fk-esquina-curva); }
 .pu-dato { border-radius: var(--pu-punta); }
@@ -282,11 +295,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display: none; }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
 .pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
-/* El ícono de cada lugar sigue la lista: el primero, como el logo; el último, su
-   espejo; los de en medio, las cuatro puntas suaves (ADR 385 D14, supera el 383 D4). */
-.pu .pu-listo > .pu-teja > .bank-avatar { width: 40px; height: 40px; border-radius: var(--ficha, 28%); }
-.pu--lista .pu-listo:nth-child(1 of .pu-listo) { --ficha: 38% 13% 38% 13%; }
-.pu--lista .pu-listo:nth-last-child(1 of .pu-listo) { --ficha: 13% 38% 13% 38%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
 .pu-despues > .icon { --fk-icon-size: 20px; }
 .pu-monto { display: flex; align-items: baseline; justify-content: center; font-family: var(--fk-font-display); font-size: min(3rem, 12.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; }

@@ -477,7 +477,7 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(s).getBoundingClientRect();
         const [hoja, boton, teclas] = ['.pu-hoja', '.pu-hoja [type="submit"]', '.bandeja--flotante'].map(r);
         const libre = teclas.left > 0 ? window.innerHeight : teclas.top;
-        return { arriba: hoja.top >= 0, entrar: boton.bottom <= libre + 1, junto: Math.abs(hoja.bottom - libre) <= 1 };
+        return { arriba: hoja.top >= 0, entrar: boton.bottom <= libre + 1, junto: Math.abs(hoja.bottom + (teclas.left > 0 ? 0 : 8) - libre) <= 1 };
       });
       expect(m, `${width} x ${height} al ${letra} %`).toEqual({ arriba: true, entrar: true, junto: true });
       await page.evaluate(() => navigator.clipboard.writeText('Tu código es 4827-1596. Vence en 10 minutos'));
@@ -503,39 +503,36 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
         const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
         const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map((e, n, todos) => {
-          const forma = n === 0 ? '38% 13%' : n === todos.length - 1 ? '13% 38%' : '28%';
+        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .logo-suelto')].map((e) => {
           const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
-          return getComputedStyle(e).borderRadius === forma && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+          return i.width >= 40 && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
         });
-        return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+        return { iconos: iconos.length > 0 && iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
       expect(m, `${width} x ${height}`).toEqual({ iconos: true, primero: true, abajo: true, enOrden: true, caben: true });
     }
   });
 
-  test('un solo lugar lleva el color de su banco; con dos, renglones claros, y al quitar uno vuelve el color (ADR 383 D7)', async ({ page }) => {
+  test('el color va solo en el logo: con un lugar o con dos, el renglón y su ventana son claros (ADR 394 D9)', async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 787 });
     await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares: [{ id: 'nequi', monto: 250_000, nombre: '' }], abierto: null } } }));
     await page.goto('/');
     const filas = page.locator('.pu--lista .pu-listo');
-    const letra = () => filas.first().evaluate(e => getComputedStyle(e).color);
+    const letra = (q) => page.locator(q).first().evaluate(e => getComputedStyle(e).color);
     await expect(filas).toHaveCount(1);
-    await expect(filas).toHaveClass(/pu-listo--solo/);
-    expect(await letra()).toBe('rgb(255, 255, 255)');
+    await expect(filas.locator('.logo-suelto')).toBeVisible();
+    expect(await letra('.pu--lista .pu-listo')).not.toBe('rgb(255, 255, 255)');
     await page.locator('.pu--lista [data-lugar="bancolombia"]').click();
+    await expect(page.locator('.pu-abierto__cabeza .logo-suelto')).toBeVisible();
+    expect(await letra('.pu-abierto__cabeza')).not.toBe('rgb(255, 255, 255)');
     await page.fill('#lugar-monto', '100000');
     await page.locator('#lugar-monto').blur();
     await page.locator('[data-action="lugar-agregar"]').click();
     await expect(filas).toHaveCount(2);
-    await expect(page.locator('.pu-listo--solo')).toHaveCount(0);
-    expect(await letra()).not.toBe('rgb(255, 255, 255)');
     await filas.first().click();
     await page.locator('[data-action="lugar-quitar"]').click();
     await expect(filas).toHaveCount(1);
-    await expect(filas).toHaveClass(/pu-listo--solo/);
     await expect(filas).toContainText('Bancolombia');
-    expect(await letra(), 'sobre el amarillo, letra oscura').not.toBe('rgb(255, 255, 255)');
   });
 
   test('debajo de la lista, los que faltan miden igual, y dos o uno son renglones (ADR 383 D5)', async ({ page }) => {

@@ -547,6 +547,15 @@
   --fk-ruta-paso: #f7cd6b;
   --fk-esmeralda-hundida: linear-gradient(180deg, #0f5a3a, #177a4d);
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
+  /* El verde de "Lo hago después" en lo que acepta (ADR 394 D10) y su franja, azul de noche; el hueco de quitar. */
+  --fk-tinta-bancolombia: #1d1a14; --fk-tinta-lulo: #e6ff00;
+  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
+  --fk-franja: radial-gradient(70% 120% at 80% 0, #2c4a63, transparent), linear-gradient(180deg, #213a50, #152739);
+  --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
+  --fk-franja-tinta: #ffe28c;
+  --fk-quitar-hueco: rgba(0, 0, 0, 0.26);
+  --fk-quitar-hondo: inset 0 4px 8px rgba(0, 0, 0, 0.4), inset 5px -5px 9px -5px rgba(0, 0, 0, 0.34);
+  --fk-noche-teclas: #0f1215;
   --fk-noche-farol: radial-gradient(circle at 50% 45%, #c6b48b, #a08c62 62%, #766441);
   --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
   --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);

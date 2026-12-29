@@ -19,8 +19,8 @@ import { _flushNow, estadoCuota } from '../core/storage.js';
 import { guardar } from '../infra/crud.js';
 import { BANCOS_CO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { ACERO, htmlCuadroOtro } from '../infra/cuadros.js';
-import { tejaMarca } from '../infra/marcas.js';
+import { logoSuelto } from '../infra/logo-suelto.js';
+import { htmlCuadroOtro } from '../infra/cuadros.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
@@ -163,9 +163,8 @@ export function cuentaDelLugar(lugar) {
 
 // ── EL HTML (puro) ───────────────────────────────────────────────
 
-/** El color y la letra de un lugar; el que se escribe a mano, en acero. */
-const _marca = (id) => (_esOtro(id) ? { color: ACERO, texto: '#ffffff' } : BANCOS_CO.find(b => b.id === _base(id).banco));
-const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
+/** El color va solo en el logo, sin cuadro (ADR 381 D35 y 394 D9). */
+const _logo = (id) => logoSuelto(_esOtro(id) ? 'Otro' : _base(id).banco);
 const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
 export const nombreDelLugar = (l) => l.nombre.trim() || _base(l.id).nombre;
@@ -197,8 +196,13 @@ function _ejemplo(id) {
   return _ejemplos.get(id);
 }
 
-/** Un lugar para tocar: en el teléfono, el metal de su logo llena la casilla (ADR 324). */
-const _htmlLugar = ({ id, nombre, banco, cuadro = nombre }) => {
+/** Un lugar para tocar: casilla clara, y el color solo en su logo (ADR 381 D35). */
+const _htmlLugar = ({ id, nombre, banco, cuadro = nombre }) =>
+  `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}"${cuadro === nombre ? '' : ` aria-label="${nombre}"`}>${logoSuelto(banco)}<span>${cuadro}</span></button>`;
+const _htmlOtro = (texto, datos) => `<button type="button" class="pu-lugar" ${datos}>${logoSuelto('Otro')}<span>${texto}</span></button>`;
+
+/** En Inicio sin cuentas, hasta que le toque a esa ventana, el metal del logo llena la casilla (ADR 324). */
+const _htmlLugarLleno = ({ id, nombre, banco, cuadro = nombre }) => {
   const { color, texto } = BANCOS_CO.find(b => b.id === banco);
   return `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${id}"${cuadro === nombre ? '' : ` aria-label="${nombre}"`} style="--marca-fondo:${color};--marca-tinta:${texto}">${bancoAvatar(banco)}<span>${cuadro}</span></button>`;
 };
@@ -208,9 +212,11 @@ const _sinUsar = (lugares, usados) => lugares.filter(l => !usados.some(u => u.id
 const _DE_SIEMPRE = LUGARES.filter(l => l.id !== 'otro');
 
 /** Los lugares que se pueden tocar, y al final "Otro lugar". */
-export const htmlTejasLugares = () =>
-  `<div class="pu-lugares juntas-en-dos">${_DE_SIEMPRE.map(_htmlLugar).join('')}
-      ${htmlCuadroOtro({ texto: 'Otro lugar', datos: 'data-action="lugar-otros"' })}</div>`;
+export const htmlTejasLugares = (llenas = false) => {
+  const datos = 'data-action="lugar-otros"';
+  return `<div class="pu-lugares juntas-en-dos">${_DE_SIEMPRE.map(llenas ? _htmlLugarLleno : _htmlLugar).join('')}
+      ${llenas ? htmlCuadroOtro({ texto: 'Otro lugar', datos }) : _htmlOtro('Otro lugar', datos)}</div>`;
+};
 
 /** Los que faltan por usar, debajo de la lista: ahí "Otro lugar" va en el pie (ADR 383). */
 function _htmlLosQueFaltan(usados) {
@@ -270,9 +276,9 @@ export const largoDelSaludo = (nombre, palabra = 'Hola') => {
  * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino y, debajo,
  * un cuadro con los lugares. En la primera vez Tino busca en su carriel (ADR 389);
  * en Inicio sigue con la libreta hasta que le toque a esa ventana.
- * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string, tino?: string }} [d]
+ * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string, tino?: string, llenas?: boolean }} [d]
  */
-export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo', tino = htmlTinoEnCapas('donde', 'pu__tino') } = {}) {
+export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo', tino = htmlTinoEnCapas('donde', 'pu__tino'), llenas = false } = {}) {
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
@@ -281,7 +287,7 @@ export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = nu
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>
-        ${htmlTejasLugares()}
+        ${htmlTejasLugares(llenas)}
         ${pie}
       </div>`;
 }
@@ -294,17 +300,15 @@ export function htmlOtrosLugares(usados = []) {
     <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
       <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}
+        ${_htmlOtro('Otro', 'data-action="lugar-abrir" data-lugar="otro-nuevo"')}
         <button type="button" class="pu-despues" data-action="lugar-otros-cerrar">${icon('x')}<span>Cerrar</span></button></div>
     </section>`;
 }
 
-/** Un lugar ya lleno. Solo, lleva el color de su banco, como los cuadros de abajo (ADR 383 D7). */
-function _htmlListo(l, i, { length }) {
-  const { texto } = _marca(l.id);
-  const solo = length === 1 ? ` pu-listo--solo" style="--marca-tinta:${texto};--velo:${texto.toLowerCase() === '#ffffff' ? 20 : 0}%` : '';
+/** Un lugar ya lleno: casilla clara, y el color solo en su logo. */
+function _htmlListo(l) {
   return `
-      <button type="button" class="pu-listo${solo}" data-action="lugar-abrir" data-lugar="${l.id}">
+      <button type="button" class="pu-listo" data-action="lugar-abrir" data-lugar="${l.id}">
         ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(nombreDelLugar(l))}</span>
         <span class="pu-listo__monto">${f(l.monto)}</span>
       </button>`;
@@ -317,20 +321,19 @@ export const largoDelMonto = (monto) => {
 };
 
 /**
- * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, el metal de
- * su logo; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
+ * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, su logo y
+ * su nombre; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
  */
 function _htmlAbierto(l, falta, b, pedido) {
   const nota = notaDelMonto(b, l.id, pedido);
   const base = _base(l.id);
-  const { color, texto } = _marca(l.id);
   const nombre = esc(base.nombre);
   const aviso = (campo) => (falta === campo ? htmlFalta('lugar-falta', _FALTA[campo]) : '');
   const duda = falta === 'poco' || falta === 'mucho' ? falta : null;
   const invalido = (campo) => (falta === campo ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
   return `
         <div class="pu-abierto">
-          <div class="pu-abierto__cabeza" style="--marca-fondo:${color};--marca-tinta:${texto}">
+          <div class="pu-abierto__cabeza">
             ${_logo(l.id)}<h2 id="lugares-titulo" tabindex="-1">${nombre}</h2>
             <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">${icon('trash')}</button>
           </div>
@@ -374,7 +377,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
   const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="${aria}">${icon('arrow-left')}<span>${volver}</span></button>`;
   // Al registrar, sin un lugar no se sigue: solo se vuelve (ADR 364).
   const despues = pedido ? '' : `<div class="pu__salidas">
-        <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
+        <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">${icon('suelto-tinto')}<span>Lo hago después</span></button>
       </div>`;
   if (!b.lugares.length) {
     return `
