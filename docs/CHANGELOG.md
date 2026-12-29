@@ -14,12 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(perfil): el nivel se escoge en "Tu perfil" · 2026-12-28
 
-Pedido de Carlos Mario. SW v1171, [ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md). Ficha: [`niveles`](contexto/niveles.md).
+Pedido de Carlos Mario. SW v1172, [ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md). Ficha: [`niveles`](contexto/niveles.md).
 
 - En el teléfono sale de Ajustes: vive solo en la ventana que abre la inicial de Inicio, y Buscar "nivel" la abre.
 - La línea que explica el nivel ocupa siempre dos renglones: así las teclas no se mueven al cambiar.
 - "Finko completo" lo decían Intermedio y Avanzado. Ahora solo Avanzado dice que lo trae todo.
 - La ventana se desliza si no cabe: en celulares bajitos no se alcanzaba el renglón de Ajustes.
+
+### perf(tema): PERF.23, claro y oscuro sin espera · 2026-12-28
+
+Pedido de Carlos Mario, después de probar en su Redmi. SW v1171, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md) D6.
+
+- Cambiar de tema calcula la página una vez, no tres: la espera baja a la mitad en la simulación.
+- Se ve igual, con el mismo fundido.
 
 ### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
 

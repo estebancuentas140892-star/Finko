@@ -189,6 +189,20 @@ export function conFundido(swap) {
   return Promise.resolve();
 }
 
+/**
+ * PERF.23: los degradados de los dibujos son más de la mitad de la página y no
+ * cambian con el tema. Al lado de `<body>`, y no adentro, el cambio de claro a
+ * oscuro (una clase del `body`) no los vuelve a calcular. Los que sí leen un
+ * color del tema se quedan. Corre después de arrancar.
+ */
+export function apartarDegradados() {
+  const fijos = [...document.querySelectorAll('body > svg > defs')].filter((d) => !d.innerHTML.includes('var('));
+  if (!fijos.length) return;
+  const aparte = fijos[0].parentElement.cloneNode(false);
+  aparte.append(...fijos);
+  document.documentElement.append(aparte);
+}
+
 function _syncThemeButton(light) {
   // Las tres teclas de "Tu perfil", en el teléfono (ADR 370).
   const tema = temaElegido();
