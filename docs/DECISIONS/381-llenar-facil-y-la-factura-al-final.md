@@ -56,6 +56,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Las opciones van en metal del color de lo que se anota; cada cuenta, en el de su banco ([372](372-tarjetas-con-el-aspecto-de-su-banco.md)); lo secundario, en plata.
   - Las ventanas de la conversación son verdes y se cierran en la esquina, como "Entra con tu familia" ([390](390-tino-escribe-y-el-codigo-con-numeros.md)).
   - "¿Qué fue?" ofrece los detalles de su categoría y una casilla para escribirlo. Lo que se ponga ahí no cambia la respuesta a "¿En qué gastaste?".
+- **D25. "¿Qué quieres anotar?": Gasté va abajo, a lo ancho y es la única casilla en su color** (Carlos Mario, 2026-12-29): es lo que más se anota y queda al alcance del pulgar. Las demás van claras, y su color dice qué pasa: café sale, verde entra, y azul (Retiré) o turquesa (Transferí) cambia de lugar. Reemplaza al D20 en esos colores. **Falta escoger** la forma de las casillas claras. Descartadas: todas de color, verdes, blancas y color miel.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
