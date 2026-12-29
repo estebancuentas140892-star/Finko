@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" (así se llama en el código; en pantalla empieza por "¿Qué quieres anotar?" y "Cuéntame tu gasto", [ADR 381](../DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) abre con el + de Inicio, de Día a día y de donde no se anota nada propio ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Verificado contra**: MANO.9 (2026-12-29, SW v1175).
+- **Verificado contra**: MANO.10 (2026-12-29, SW v1177).
 
 **Dónde vive**
 
@@ -21,7 +21,9 @@
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
 | Cómo empieza | `modules/ui/entrada.js`, `styles/entrada.css` | puro, salvo `acomodarTino()`: qué se anota y cómo. `_p.pantalla` es `que` o `como`; la mueven `_entrar()` y `_volverUnPaso()` en `mano.js` |
-| La factura | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md) y [347](../DECISIONS/347-la-factura-de-papel-termico.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
+| Gasté, en tres preguntas | `modules/ui/tres-preguntas.js`, `styles/tres-preguntas.css` | puro: la pregunta, la respuesta en grande y sus opciones. Solo el tipo `gasto`; `_enPreguntas()` en `mano.js` dice si va |
+| La factura con su sello | `modules/ui/factura-sellada.js`, `styles/factura-sellada.css` | `abrirFactura(id)`: recién anotado (la llama `quedo-en.js`) o al tocar un gasto (`gasto-detalle`, en `recibo-gasto.js`) |
+| La factura que se llena, en los otros tipos | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md) y [347](../DECISIONS/347-la-factura-de-papel-termico.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
 | Las formas de contarlo | `modules/ui/formas.js` | puro: `htmlFormas()`, en el + y en Inicio recién llegado (`registrar-forma`) |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
 | "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |
@@ -36,6 +38,8 @@
 - En `que` y `como` el formulario queda vacío y escondido detrás de `#mano-entrada`: lo que se lleva está en `_m`, y volver no lo pierde.
 - Un paso que cambia de color llama a `pedirFranja()`: sin eso, la franja de la hora se queda con el anterior.
 - `_pintarFichas()` no repinta si nada cambió: cortaría el resalte de lo que acaba de entrar.
+- `#modal-factura` va después de `#modal-dia` en `index.html`: se abre encima. En `botones-y-ventanas.css` y `claro.css`, `.fsel` está en los `:not()`: sin eso, la ventana sale clara.
+- Escoger una categoría pasa sola a "¿Con qué pagaste?"; las pruebas usan `helpers/registrar.js`.
 - El HTML de `detalle()` y `comoQueda()` ya sale escapado; el de `aviso()` se escapa en la vista.
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
 - `categoriaDicha`, `bancoDicho` y `repiteDicho` marcan lo que eligió la persona: sin ellas, el nombre lo vuelve a decidir.
@@ -62,4 +66,5 @@
 - 2026-12-27 MANO.6: formas abajo, cinco tipos, la categoría junto al nombre y el mismo + en Día a día.
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.
 - 2026-12-29 MANO.9: el + empieza por qué y cómo, con Tino; deslizar a la derecha vuelve.
+- 2026-12-29 MANO.10: Gasté en tres preguntas, y la factura al final.
 - 2026-12-28 MANO.8: cabe sin deslizar; una medida nueva se mira también en 360 x 740 ([ADR 375](../DECISIONS/375-registrar-cabe-sin-deslizar.md)).

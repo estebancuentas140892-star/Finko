@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: el teclado hace cuentas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: Gasté completo. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,20 +29,20 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Gasté completo, con la factura al final - 2026-12-29**
+Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1177.
+
 **El teclado de los valores hace cuentas - 2026-12-29**
 Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
 
 **El + empieza por qué y cómo, con Tino - 2026-12-29**
-Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Sigue Gasté completo. SW v1175.
+Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). SW v1175.
 
 **Tino, grande o no sale, en los pequeños - 2026-12-28**
 El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
 
 **El total es el primer renglón - 2026-12-28**
 En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
-
-**El nivel se escoge en "Tu perfil" - 2026-12-28**
-Tres teclas al tocar la inicial de Inicio ([ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md)). SW v1172.
 
 ---
 

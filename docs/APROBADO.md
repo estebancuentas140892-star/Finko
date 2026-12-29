@@ -40,7 +40,7 @@
 - **Aprobado, 2026-12-28:**
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
-  - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa. Solo el carriel y la mano que señala pasan por delante de ella, sin tocar las casillas; el carriel no se corta. En "¿Qué quieres anotar?" va hacia atrás, detrás de la línea (2026-12-29). Primero la información: ninguna casilla se mueve por él.
+  - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa; solo la mano y el carriel completo pasan por delante de ella. En "¿Qué quieres anotar?" el carriel va hacia atrás (2026-12-29). La mano puede apoyarse en una casilla sin tapar ícono ni texto. Ninguna casilla se mueve por él.
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
   - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; las escenas graciosas, solo cuando hagan falta, sin burlarse de nadie. Ya en la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
@@ -57,8 +57,8 @@
   - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)), publicados.
   - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). El ícono de cada lugar es el de Mis cuentas, con las cuatro puntas suaves. Los que faltan van en una fila, cuadrados: los del centro, con las cuatro puntas suaves, y los de los lados, con sus curvas, y "Ver mi dinero" cierra el conjunto ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Un solo lugar lleva todo el color de su banco y el logo sin caja; con dos o más, renglones claros. Publicado (PR 246).
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
-  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En los comunes y grandes nada cambia. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-- **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla (su punta chocaba con la esquina del renglón), una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
+  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
+- **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla, una casilla estirada de lado a lado, y todos los renglones de color.
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
 ## 2. Inicio
@@ -72,7 +72,7 @@
 ## 3. Registrar (el +)
 
 - **Estado:** en la app
-- **Va por partes:** ya está cómo empieza, con Tino en Gasté y Retiré. Faltan las tres preguntas y la factura al final: por ahora, "A mano" abre el formulario de antes.
+- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello. Los otros cuatro abren todavía el formulario de antes.
 - **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca abriendo [`muestra.html`](relevo/factura-al-final/muestra.html) en el navegador.
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", y es la que se abre después al tocar el registro.
@@ -85,7 +85,7 @@
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la app.
-- **Sigue:** Gasté completo, de las tres preguntas a la factura con su sello; después, los otros cuatro ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va directo a la app. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va directo a la app. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 
@@ -142,7 +142,7 @@
 ## 14. Movimientos
 
 - **Estado:** sin dibujo
-- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. Llega con Registrar.
+- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. En la app, los gastos del día a día.
 - **Sigue:** su turno. El pedido: [`movimientos.md`](relevo/movimientos.md).
 
 ## 15. Me deben

@@ -1,7 +1,7 @@
 # ADR 381: Se llena un formulario fácil, y la factura sale al final
 
 - **Fecha:** 2026-12-28
-- **Estado:** Aceptada. Astrid la aprobó en una muestra que se toca. Ese mismo día pidió que se use con una sola mano: le gustó, y pidió destacar Hablar y Leer documento. Después pidió que el + pregunte primero qué se anota. Escogió una cosa por pantalla (D13). También escogió el aspecto de los cuadros (D15). **Va llegando a la app por partes.** Desde el SW v1175 está cómo empieza el + (D13 a D16 y D18 a D22). Faltan las tres preguntas, la factura al final y lo de Hablar: mientras tanto, llenar a mano sigue como dicen el 347 y el 366.
+- **Estado:** Aceptada. Astrid la aprobó en una muestra que se toca. Ese mismo día pidió que se use con una sola mano: le gustó, y pidió destacar Hablar y Leer documento. Después pidió que el + pregunte primero qué se anota. Escogió una cosa por pantalla (D13). También escogió el aspecto de los cuadros (D15). **Va llegando a la app por partes.** Desde el SW v1175 está cómo empieza el + (D13 a D16 y D18 a D22). Desde el SW v1177, Gasté completo: las tres preguntas, la factura con su sello y volver a abrirla (D1 a D7, D9, D17 y D20). Faltan los otros cuatro y lo de Hablar: mientras tanto, llenarlos a mano sigue como dicen el 347 y el 366.
 - **Relación:** cambia el [347](347-la-factura-de-papel-termico.md) D2 y D3, y reemplaza el [366](366-se-nota-que-se-puede-llenar.md) y el recibo de un gasto del [276](276-dia-a-dia-por-piezas.md). Conserva el papel del 347, las formas de contarlo del [324](324-registrar-y-la-primera-vez-como-inicio.md) y que quepa sin deslizar del [375](375-registrar-cabe-sin-deslizar.md).
 - **Alcance:** el teléfono, en los tres niveles. El computador no cambia.
 
@@ -56,4 +56,10 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - Al programarla sale el código que solo servía para llenar sobre el papel.
 - **Se publica por partes, no todo junto** (Astrid, 2026-12-28: "lo que yo digo aprobado es mejor montarlo de una vez"). El plan decía lo contrario, para que nadie viera la app a medias; se cuida partiendo donde cada parte sirve sola.
 - **Lo que se apartó de la muestra:** los Tinos de Me llegó, Presté y Transferí son el de la libreta hasta que llegue el suyo; "Leer documento" pregunta si tomar la foto o escoger un archivo; y la franja de la hora toma el color de la barra ([342](342-la-franja-del-celular-es-finko.md)).
+- **En Gasté, además** (2026-12-29):
+  - La factura nueva solo dice cómo quedó la cuenta recién anotada. Al abrirla después ese saldo ya es otro, y no se dice.
+  - Corregir abre la ventana de siempre, con "Pasar a Fijos". La factura trae Corregir, Borrar y, si lo hay, Ver el documento.
+  - En un celular bajito, la fecha y la foto salen después de escribir cuánto: el teclado con cuentas ([387](387-el-teclado-hace-cuentas.md)) ocupa ese espacio.
+  - Desde Movimientos, por ahora, solo los gastos del día a día abren su factura.
+  - "Anotar otra cosa" no sale en el + de Día a día (D13): ahí ya se sabe que es un gasto.
 - La muestra y el orden para programarla: [`relevo/factura-al-final`](../relevo/factura-al-final/README.md).

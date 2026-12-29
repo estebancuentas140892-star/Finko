@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(registrar): MANO.10, Gasté completo: tres preguntas y la factura con su sello · 2026-12-29
+
+SW v1177. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D1 a D7, D9, D17 y D20. Ficha: [`mano`](contexto/mano.md).
+
+- Cuánto, en qué y con qué, una a la vez. La factura sale al aprobar y es la misma que se abre desde Día a día y Movimientos.
+- "Deshacer" en la factura devuelve lo que se había llenado.
+- El sello se pinta de una sola tinta con un filtro: el isotipo trae sus propios colores.
+- La factura va en `index.html` después de `#modal-dia`, para abrirse encima de sus hojas.
+- El documento de un gasto escaneado se abre desde su factura.
 
 ### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-29
 

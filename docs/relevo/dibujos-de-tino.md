@@ -58,7 +58,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
 
-**4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
+**4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede apoyarse sobre el borde de una casilla si no tapa su ícono ni su texto, y la casilla se toca completa, también debajo de la mano (Astrid, 2026-12-29). Lo que estorba es tapar información, como hizo el carriel con "Gasté". Gasté y Retiré, ya aprobados, se quedan igual.
 
 **5. Actúa según el lugar; la gracia, solo cuando haga falta** (Astrid, 2026-12-28 y 29; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. **Primero, entrañable:** la ternura encariña más que el chiste, y no todo debe ser gracia.
 
