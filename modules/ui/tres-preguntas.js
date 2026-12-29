@@ -54,6 +54,10 @@ function _conQue(m, d) {
   return t ? { nombre: t.descripcion || 'Tarjeta', html: _sello(icon('deudas')) } : null;
 }
 const _dibujo = html => `<span class="ano-logo" aria-hidden="true">${html}</span>`;
+/** Los dibujos nuevos de cada categoría (ADR 381 D29). Las que no tienen, con el suyo de siempre. */
+const _CON_METAL = ['mercado', 'restaurantes', 'cafe', 'antojos', 'bus', 'moto', 'carro', 'salud'];
+const _enMetal = cual => `<span class="ano-logo" data-cat="${cual}" aria-hidden="true">${icon(`cat-${cual}`, 'anota-dibujo')}</span>`;
+const _deCategoria = id => (_CON_METAL.includes(id?.slice(2)) ? _enMetal(id.slice(2)) : _dibujo(iconoCategoria(id)));
 /** El mismo, en su sello del color de lo que se anota. */
 const _sello = html => `<span class="ano-logo preg-sello" aria-hidden="true">${html}</span>`;
 const _categoria = (m, d) => (d.tipo === 'ingreso' ? fuenteDe(m) : m.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : m.categoria);
@@ -85,7 +89,7 @@ function _suDibujo(paso, m, d) {
   if (paso === CON_QUE) return _conQue(m, d)?.html ?? '';
   if (paso !== EN_QUE || !m.categoria) return '';
   const deQue = d.tipo === 'ingreso';
-  return (deQue ? _sello : _dibujo)(iconoCategoria(deQue ? FUENTES.find(x => x.nombre === fuenteDe(m))?.icono ?? 'c-otros' : iconoDeCategoriaGasto(m.categoria, d.personalizadas)));
+  return deQue ? _sello(iconoCategoria(FUENTES.find(x => x.nombre === fuenteDe(m))?.icono ?? 'c-otros')) : _deCategoria(iconoDeCategoriaGasto(m.categoria, d.personalizadas));
 }
 
 /** Los dos que conversan: Tino, y la persona con su inicial. */
@@ -184,8 +188,8 @@ export const htmlDeQue = (m) => `
 /** En qué. @param {{ nombre: string, icono: string }[]} categorias */
 export const htmlEnQue = (m, categorias) => `
   <div class="preg-panel">
-    <div class="preg-rejilla">${_aLaVista(categorias, CATEGORIAS, categorias.find(c => c.nombre === m.categoria)).map(c => _poner('categoria', c.nombre, c.nombre === m.categoria, `${_dibujo(iconoCategoria(c.icono))}<span style="--letras:${_letras(esc(c.nombre))}">${esc(c.nombre)}</span>`)).join('')}
-      <button type="button" data-action="mano-hoja" data-hoja="categoria" aria-haspopup="dialog">${_sello(icon('plus'))}<span>Ver más</span></button>
+    <div class="preg-rejilla">${_aLaVista(categorias, CATEGORIAS, categorias.find(c => c.nombre === m.categoria)).map(c => _poner('categoria', c.nombre, c.nombre === m.categoria, `${_deCategoria(c.icono)}<span style="--letras:${_letras(esc(c.nombre))}">${esc(c.nombre)}</span>`)).join('')}
+      <button type="button" data-action="mano-hoja" data-hoja="categoria" aria-haspopup="dialog">${_enMetal('mas')}<span>Ver más</span></button>
     </div>
   </div>`;
 

@@ -127,6 +127,19 @@
   .preg-lista--dos > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :is(.preg-rejilla, .preg-lista) .ano-logo { flex: none; background: none; color: var(--fk-pz-bien-icono); }
   .preg-rejilla .ano-logo, .preg-rejilla .ano-logo > .icon { --fk-icon-size: clamp(32px, 7.2dvh, 60px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
+  /* Cada categoría, en su metal (ADR 381 D29). */
+  [data-cat="mercado"] { --anota-metal: url("#cat-mercado") var(--fk-cat-mercado-2); --anota-3: var(--fk-cat-mercado-3); }
+  [data-cat="restaurantes"] { --anota-metal: url("#cat-restaurantes") var(--fk-cat-restaurantes-2); --anota-3: var(--fk-cat-restaurantes-3); }
+  [data-cat="cafe"] { --anota-metal: url("#cat-cafe") var(--fk-cat-cafe-2); --anota-3: var(--fk-cat-cafe-3); }
+  [data-cat="antojos"] { --anota-metal: url("#cat-antojos") var(--fk-cat-antojos-2); --anota-3: var(--fk-cat-antojos-3); }
+  [data-cat="bus"] { --anota-metal: url("#cat-bus") var(--fk-cat-bus-2); --anota-3: var(--fk-cat-bus-3); }
+  [data-cat="moto"] { --anota-metal: url("#cat-moto") var(--fk-cat-moto-2); --anota-3: var(--fk-cat-moto-3); }
+  [data-cat="carro"] { --anota-metal: url("#cat-carro") var(--fk-cat-carro-2); --anota-3: var(--fk-cat-carro-3); }
+  [data-cat="salud"] { --anota-metal: url("#cat-salud") var(--fk-cat-salud-2); --anota-3: var(--fk-cat-salud-3); }
+  [data-cat="mas"] { --anota-metal: url("#cat-mas") var(--fk-cat-mas-2); --anota-3: var(--fk-cat-mas-3); }
+  .ano-logo > .anota-dibujo { display: block; width: 100%; height: 100%; margin: 0; }
+  /* En el globo café, en cobre claro: su color no se vería. */
+  .preg-yo .anota-dibujo { fill: url("#anota-cobre") var(--fk-anota-cobre-2); filter: none; }
   .preg-lista > button > :is(.bank-avatar, .ano-logo), .preg-lista .ano-logo > .icon { --fk-icon-size: clamp(30px, 5dvh, 40px); flex: none; width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
   .preg-lista .ano-logo { display: grid; place-items: center; }
   .preg-lista .ano-logo > .icon { width: var(--fk-icon-size); height: var(--fk-icon-size); }

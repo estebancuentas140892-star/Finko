@@ -14,12 +14,13 @@ const LOTES = [{ id: 'gastos-1', categorias: [
   ['Bus', 'Bus, taxi y apps', '#1998cb', ['bus de frente', 'taxi', 'bus de lado', 'chiva', 'paradero', 'cable', 'chiva', 'chiva de frente', 'chiva corta', 'carga suelta', 'carga amarrada', 'bulto y plátano'], 10, 'Cada bulto se distingue, y la chiva quedó igual'],
   ['Moto', 'Moto', '#16426b', ['casco', 'moto de lado', 'moto de frente', 'casco y gafas', 'moto clásica', 'casco de frente', 'moto', 'moto con canasto', 'casco', 'scooter de lado', 'scooter de frente', 'scooter con maletero'], 10, 'Se reconoce la silueta: puesto en dos niveles, frente en punta y parabrisas'],
   ['Carro', 'Carro', '#1e59cd', ['carro de frente', 'carro de lado', 'timón', 'clásico', 'redondito', 'campero', 'yipao', 'campero', 'clásico'], 8, 'El yipao es más nuestro, pero en pequeño parece un camión'],
-  ['Salud', 'Salud', '#067974', ['botiquín', 'pastillas', 'corazón', 'curita', 'corazón', 'fonendo', 'curita', 'sábila', 'frasco'], 7, 'La sábila es más nuestra, pero sola parece una mata'],
+  ['Salud', 'Salud', '#067974', ['botiquín', 'pastillas', 'corazón', 'curita', 'corazón', 'fonendo', 'curita', 'sábila', 'frasco', 'carriel botiquín', 'droguería de barrio', 'pomada de la abuela'], 10, 'Es el carriel de Tino con su cruz: muy de acá y fuera de lo común'],
 ] }];
 const mz = (h, p) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - p / 100) + 255 * p / 100).toString(16).padStart(2, '0')).join('');
 const datos = LOTES.flatMap((l) => l.categorias.map(([id, nombre, color, op, rec, por]) => {
   const t = tonosDeMarca(color);
   return { id, nombre, rec, por, op, tonos: [mz(t.base, 38), mz(t.base, 6), t.hondo, mz(t.base, 14), t.hondo], d: [...'ABCDEFGHIJKLMNO'].map((v) => P[v][id]).filter(Boolean) };
 }));
-datos.sort((x, y) => y.op.length - x.op.length);   // primero las de mas vueltas
+const FALTAN = ['Salud'];   // van primero
+datos.sort((x, y) => FALTAN.includes(y.id) - FALTAN.includes(x.id) || y.op.length - x.op.length);
 writeFileSync(process.argv[2], readFileSync(resolve(AQUI, 'escoger.html'), 'utf8').replace('/*DATOS*/[]', () => JSON.stringify(datos)));
