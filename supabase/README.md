@@ -1,6 +1,6 @@
 # Supabase: lo que vive en la nube de Finko
 
-> Revisado: 2026-12-19. Decisión: [ADR 096](../docs/DECISIONS/096-finko-en-la-nube-con-supabase.md). Reglas: [SECURITY.md](../docs/SECURITY.md) sección 8. Ficha: [`docs/contexto/nube.md`](../docs/contexto/nube.md).
+> Revisado: 2026-12-29. Decisión: [ADR 096](../docs/DECISIONS/096-finko-en-la-nube-con-supabase.md). Reglas: [SECURITY.md](../docs/SECURITY.md) sección 8. Ficha: [`docs/contexto/nube.md`](../docs/contexto/nube.md).
 
 El proyecto es `finko-prueba` (São Paulo). Estos archivos son la fuente de verdad de su base: se pegan en el editor SQL del proyecto, en orden, y no se edita la base a mano sin dejar el cambio acá.
 
@@ -11,7 +11,7 @@ El proyecto es `finko-prueba` (São Paulo). Estos archivos son la fuente de verd
 | [`003-borrar-cuenta.sql`](003-borrar-cuenta.sql) | función `borrar_mi_cuenta()`: el usuario y, en cascada, todo lo suyo (NUBE.2b) | 2026-10-28 |
 | [`funciones/leer-recibo.js`](funciones/leer-recibo.js) | Edge Function `leer-recibo` (LEC.8, [ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md)): lee la foto de un recibo con IA. Se pega en Edge Functions > Via Editor; pide el secreto `GROQ_API_KEY` | pendiente |
 | [`004-lector-sin-cuenta.sql`](004-lector-sin-cuenta.sql) | regla que niega `registros` a las sesiones anónimas del lector con IA ([ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md), resolución sin cuenta) | pendiente |
-| [`005-codigo-solo-numeros.sql`](005-codigo-solo-numeros.sql) | el código de la familia, de 8 números y con límite de intentos (ADR 390). Sirve con la app de antes y con la nueva | pendiente |
+| [`005-codigo-solo-numeros.sql`](005-codigo-solo-numeros.sql) | el código de la familia, de 8 números y con límite de intentos (ADR 390). Sirve con la app de antes y con la nueva | 2026-12-29 |
 | [`pruebas-seguridad.sql`](pruebas-seguridad.sql) | pruebas de las reglas de acceso; corre en una transacción que se deshace | cada cambio de reglas |
 | [`pruebas-borrar-cuenta.sql`](pruebas-borrar-cuenta.sql) | prueba de `borrar_mi_cuenta()`; transacción que se deshace | cada cambio de la función |
 

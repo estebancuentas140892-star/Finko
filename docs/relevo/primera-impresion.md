@@ -11,11 +11,10 @@
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
 | Dime cuánto hay | en la app (ADR 390, SW v1182) | solo las cejas: [dibujo](tino/tino-escribe.svg), [boceto](tino/boceto-cejas.webp) y prompt 39 |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
-| Entra con tu familia | aprobada: 8 números, verde hasta "Entrar" y X en la esquina | todo: [`codigo-de-familia/`](codigo-de-familia/README.md) |
+| Entra con tu familia | en la app (ADR 390, SW v1183) | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
 ## Pasos, en orden
 
-1. **El código con números:** pegar [`005`](../../supabase/005-codigo-solo-numeros.sql) en Supabase, con el sí del usuario, y después [`pruebas-seguridad.sql`](../../supabase/pruebas-seguridad.sql). Luego, la ventana, encima de los ocho cuadros del ADR 385.
-2. **Cada dibujo que llegue** se mide y va directo a la app ([cómo](dibujos-de-tino.md)).
-3. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.
+1. **Cada dibujo que llegue** se mide y va directo a la app ([cómo](dibujos-de-tino.md)).
+2. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.

@@ -1,6 +1,6 @@
 # Ficha de contexto: Nube (cuenta, sincronización y familia)
 
-> Revisado: 2026-12-19.
+> Revisado: 2026-12-29.
 
 > La cuenta opcional y el respaldo en Supabase. Decisiones: [ADR 096](../DECISIONS/096-finko-en-la-nube-con-supabase.md). Tarjetas: iniciativa NUBE en [`board/transversal.md`](../board/transversal.md). Reglas de seguridad: [SECURITY.md](../SECURITY.md) sección 8. Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -24,6 +24,7 @@
 | Acciones de Ajustes y ciclo de sincronización | `modules/dominio/config/nube.js` | `initNube()`, `estadoNube()`, `_sincronizar()`, `data-action="nube-*"`, escucha `state:save`, `online` y `visibilitychange`, y cada minuto |
 | Bloque "Guardar en la nube", modal "Su teléfono" y pantalla del código del niño | `modules/dominio/config/nube-view.js` | `htmlNube()`, `htmlVincularNino()`, `htmlCodigoNino()`, `MENSAJES_NUBE` |
 | El teléfono del niño: vínculo y sus funciones | `modules/infra/nube.js` / `config/nube.js` | `crearCodigoNino()`, `canjearCodigoNino()`, `ninoBajar()`, `ninoSubir()`, `leerVinculo()`, `_modo()`, `_canjear()`, `data-action="nube-vincular-nino"`, `nube-codigo-nino` |
+| El código de 8 números: hoja verde, teclas con "Pegar" y lectura de un mensaje (ADR 390) | `config/nube-view.js`, `config/nube.js`, `modules/ui/teclado-finko.js`, `styles/saludo.css` | `htmlCodigoNino()`, `codigoEnTexto()`, `_pegarCodigo()`, modo `codigo`, `kp:pegar`, `data-teclado-hoja`; límite de intentos en `supabase/005-codigo-solo-numeros.sql` |
 | Entrar directo al perfil en el teléfono del niño | `modules/ui/quien-usa.js` / `nino.css` | `initPerfiles()`, `S.config.dispositivoNino`, `.kid-propio` |
 | SQL de la base y pruebas de seguridad | `supabase/` | `001-registros.sql`, `002-familia.sql`, `pruebas-seguridad.sql` |
 | La sesión que trae el enlace del correo | `modules/ui/bootstrap.js` | `capturarEnlaceDeAcceso()` antes del router |

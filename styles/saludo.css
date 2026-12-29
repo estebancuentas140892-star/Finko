@@ -124,6 +124,8 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
   body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 58px; margin: 0; padding: 4px var(--fk-esquina-ancho); }
   .pu-hoja--codigo > .pu-hoja__cabeza > h2 { font-size: min(1.5rem, 6.2vw); color: inherit; }
   .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { color: var(--fk-text-primary); }
+  /* Mientras busca, "Entrando…" se lee: hundido, sobre el verde de la hoja. */
+  body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-portada-inicio-1); color: inherit; box-shadow: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 2px -2px 0 var(--fk-pz-girasol), inset 0 2px 0 var(--fk-pz-girasol); color: inherit; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar:active { background: var(--fk-esquina-apretada); transform: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
