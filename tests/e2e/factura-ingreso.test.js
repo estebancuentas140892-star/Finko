@@ -233,6 +233,8 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
         }, cual);
         expect(mide).toEqual({ seSale: [], chicos: [] });
         await page.waitForFunction(s => getComputedStyle(document.querySelector(s)).opacity === '1', cual);
+        // Lo dicho entra en 0,3 s: los colores se miden ya quieto.
+        await page.waitForFunction(s => document.querySelector(s).getAnimations({ subtree: true }).every(x => x.playState !== 'running' || x.effect.getTiming().iterations === Infinity), cual);
         expect(await page.evaluate(async s => (await window.axe.run(s, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.flatMap(v => v.nodes.map(n => `${v.id}: ${n.html.slice(0, 90)}`)), cual)).toEqual([]);
       };
       await empezar(page);
