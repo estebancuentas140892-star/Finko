@@ -74,7 +74,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Llenar fácil y la factura al final (la sigue la cuenta de Carlos Mario)
 - **Se sigue en el PR 255,** rama `claude/project-thread-nemk8s`: ya trae todo el PR 252, que no se toca más. ADR 381.
-- **Decidido:** cada cuadro, con dibujo y frase. **Se espera:** Tino de Gasté y Carro.
+- **En el lienzo:** página "3 Registrar" ([cómo rehacerla](relevo/factura-al-final/README.md)).
+- **Se espera:** Tino de Gasté y Carro.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
