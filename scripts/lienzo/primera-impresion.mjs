@@ -112,8 +112,8 @@ async function politicaNueva(p) {
 
 /** Lo que en el más pequeño no se ve sin deslizar. */
 const DESLIZA = {
-  nombre: ' “Es para un niño” y el código quedan más abajo.',
-  lugares: ' Se desliza para ver Efectivo, los demás y “Lo hago después”.',
+  nombre: ' Tino no sale: no cabe grande.',
+  lugares: ' Tino no sale, y se desliza un poco para “Lo hago después”.',
   valor: ' La flecha de volver queda cortada arriba.',
 };
 

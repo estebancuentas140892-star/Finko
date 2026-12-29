@@ -98,8 +98,8 @@ Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma not
 
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
-| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños, grande o no sale: aprobado, en curso |
-| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños, grande o no sale: aprobado, en curso |
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños, grande o no sale (ADR 386) |
+| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños, grande o no sale (ADR 386) |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 

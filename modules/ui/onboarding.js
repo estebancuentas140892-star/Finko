@@ -192,6 +192,9 @@ function _pintar(html, foco) {
 
 const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
 
+/** En un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
+const _saludoDeTino = (nombre) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!');
+
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
  * @param {{ nombre?: string, acepto?: boolean, nino?: boolean, falta?: Array<'nombre' | 'casilla'>, conSalidas?: boolean }} [d]
@@ -216,7 +219,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <form class="pu pu--nombre" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
-        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${saludo(_aQuien(nombre))}</b><span>${t.tino}</span></p>
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre)}</b><span>${t.tino}</span></p>
         ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
@@ -423,7 +426,7 @@ function _alEscribir(e) {
   if (campo.id === 'onboarding-nombre') {
     _ajustarNombre(campo);
     const b = document.getElementById('onboarding-saludo');
-    b.innerHTML = saludo(_aQuien(campo.value));
+    b.innerHTML = _saludoDeTino(campo.value);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
     return;
   }
