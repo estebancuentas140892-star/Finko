@@ -71,6 +71,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
+### El manual de marca (cuenta de Carlos Mario)
+- Rama `claude/project-thread-e1z3gw`. Guía visual de lo aprobado, en `docs/marca/`. No crea reglas: manda [DISENO](DISENO.md). **Sigue:** armarlo y mostrárselo.
+
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
