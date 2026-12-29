@@ -85,6 +85,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Tema claro con blanco liso, blanco con luces azuladas o gris oscuro, y ventanas verdes oscuras en claro | Verde muy claro y parejo ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
 | "Ver opciones", el dinero y los grupos de Inicio como figuras aparte | Una sola figura, y el color dice qué es cada cosa ([361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)) |
 | Las cuentas en filas iguales | Cada una con los colores de su banco ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)) |
+| En Registrar, las cuentas en casillas del color de su banco, lleno o suave | Casilla clara y el color solo en el logo: no cansa la vista ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D33) |
 | Papel en toda la app, y contornos en botones y ventanas | El papel, solo en la factura; lo demás flota, con relieve y sombra ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
 | Llenar sobre la factura de papel | Tres preguntas; la factura sale al aprobar, con sello ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) |
 | "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
