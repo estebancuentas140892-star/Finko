@@ -116,8 +116,8 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-aceptar__texto { flex: 1; text-align: center; text-wrap: balance; }
 /* Sin aceptar, el mismo ámbar suave del nombre vacío, sin línea (ADR 392 D10). */
 .pu-casilla--falta .pu-casilla__marca { background: linear-gradient(var(--pu-cuidado), var(--pu-cuidado)), var(--fk-metal-plata); box-shadow: var(--fk-aceptar-falta); }
-/* Una mano señala dónde tocar: presiona dos veces y se queda quieta (ADR 392 D12). */
-.pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { position: absolute; width: 46px; height: 50px; background: url("../assets/svg/mano.svg") center / contain no-repeat; filter: var(--fk-mano-sombra); content: ""; }
+/* La mano de Tino presiona dos veces dónde tocar y se queda quieta (ADR 392 D12). */
+.pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { position: absolute; width: 50px; height: 54px; background: url("../assets/tino/tino-mano.webp") center / contain no-repeat; filter: var(--fk-mano-sombra); content: ""; }
 @media (prefers-reduced-motion: no-preference) {
   .pu-casilla--falta .pu-casilla__marca::before { animation: pu-mano-sale 0.22s ease-out 0.25s backwards, pu-mano-toca 0.62s ease-in-out 0.7s 2; }
 }

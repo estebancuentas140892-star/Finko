@@ -866,7 +866,7 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     const pieza = onb(page).locator('.pu-aceptar');
     await expect(pieza).toHaveCSS('outline-style', 'none');
     const mano = () => onb(page).locator('.pu-casilla__marca').evaluate((m) => getComputedStyle(m, '::before').backgroundImage);
-    expect(await mano()).toContain('mano.svg');
+    expect(await mano()).toContain('tino-mano.webp');
     // Con un teclado de verdad, la línea vuelve.
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');

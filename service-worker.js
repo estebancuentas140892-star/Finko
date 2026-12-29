@@ -492,7 +492,6 @@ const OPTIONAL_ASSETS = [
   // se precachean para que el vacío de una sección se vea sin red.
   './assets/paisaje/dia.webp',
   './assets/paisaje/noche.webp',
-  './assets/svg/mano.svg',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',
   './assets/tino/tino-explica.webp',
@@ -510,6 +509,7 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-tranquilo.webp',
   // ORI.2 (ADR 215 D7): la pose de cada lugar.
   './assets/tino/tino-anota.webp',
+  './assets/tino/tino-mano.webp',
   './assets/tino/tino-asomado.webp',
   './assets/tino/tino-festeja.webp',
   './assets/tino/tino-catalejo.webp',
