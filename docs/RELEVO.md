@@ -58,8 +58,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### El teclado de los valores (cuenta de Carlos Mario)
-- Rama `claude/project-thread-vmou19`, PR 266, ADR 387. 2026-12-28, 10 p. m. El usuario no quiere el de hoy: uno nuevo, con coma, cálculos y porcentaje, igual para todos.
-- **Aprobado** ([cómo es](relevo/teclado/README.md)). **Siguiente paso:** programarlo, probarlo y publicarlo. Se conserva lo del PR 253: cabe en medio ancho y 360 px de alto, y `data-teclado="finko"`.
+- Rama `claude/project-thread-vmou19`, PR 266, **ADR 387**. 2026-12-28, 10:55 p. m. **El 387 es de este PR:** el 269 toma el siguiente libre (hoy, el 388).
+- **Ya funciona:** todo lo aprobado, en cada lugar donde se escribe un valor ([cómo es](relevo/teclado/README.md)).
+- **Siguiente paso:** terminar las pruebas del navegador y publicarlo.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
