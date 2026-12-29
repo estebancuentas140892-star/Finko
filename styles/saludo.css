@@ -28,7 +28,7 @@ body:not(.kid, .light-theme) :is(.pu--lugares, .ini-lugares) .pu-cuadro { --fk-b
 
 /* ── TINO Y SU LÍNEA ──────────────────────────────────────────── */
 .pu--saludo .pu-llegada { overflow: visible; }
-.pu--saludo .pu-globo > span { display: block; text-wrap: balance; }
+.pu--saludo .pu-globo > span { display: block; margin-top: 5px; letter-spacing: 0.01em; text-wrap: balance; }
 /* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
    La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
 .pu--saludo .pu__tino { --tino-ancho: min(322px, 82vw, 100cqh / 0.947); --tino-arriba: calc(100% - 0.947 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 8px; overflow: visible; }
@@ -83,7 +83,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 /* ── EL PAISAJE (ADR 392) ─────────────────────────────────────────
    De día en claro y de noche en oscuro. En claro el saludo va en verde. */
 @media (max-width: 1023px) {
-  body:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/noche.svg") center bottom / cover no-repeat; }
+  body:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/noche.webp") center bottom / cover no-repeat; }
   body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.webp") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
   body:not(.kid) .primer-uso .pu--saludo .pu-llegada { background: var(--pu-paisaje); }
   body.light-theme:not(.kid) .primer-uso .pu--saludo .pu-globo > b { filter: none; }
@@ -99,6 +99,8 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   html[data-teclado] .primer-uso .modal__body:has(.pu--saludo) { padding-bottom: 0; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin-top: 0; padding-block: 8px; background: none; }
   html[data-teclado] .pu--saludo > .pu-llegada::after { content: none; }
+  /* El logo no se va al escribir: queda en la misma esquina. */
+  html[data-teclado] .pu--saludo .pu-llegada__marca { display: flex; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo { position: relative; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) 4px; padding: 0 var(--pu-borde); border-radius: 0 0 28px 28px; background: var(--pu-paisaje); background-position: center 35%; }
   html[data-teclado] .pu--saludo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { background: none; }
@@ -111,6 +113,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   html[data-teclado] .pu--saludo .pu-globo__tino { display: none; }
   html[data-teclado] .pu--saludo .pu-globo__finko { display: inline; }
   /* Si no caben el saludo y su frase, queda el saludo; si tampoco, ninguno se corta. */
+  @container (max-height: 150px) { html[data-teclado] .pu--saludo.pu--nombre .pu-globo > b { padding-inline: 44px; } }
   @container (max-height: 100px) { html[data-teclado] .pu--saludo .pu-globo.pu-globo > span { display: none; } }
   @container (max-height: 52px) { html[data-teclado] .pu--saludo .pu-globo { display: none; } }
 }

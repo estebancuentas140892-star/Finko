@@ -28,7 +28,7 @@
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-29. Las secciones no llevan flecha: la barra, Más y Buscar llegan a todo. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. El aviso de Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
-  - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
+  - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita: queda el del celular.
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez.
 
@@ -77,7 +77,7 @@
 
 - **Estado:** en la app
 - **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello.
-- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca abriendo [`muestra.html`](relevo/factura-al-final/muestra.html) en el navegador.
+- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca en [`muestra.html`](relevo/factura-al-final/muestra.html).
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
   - Las casillas, en color profundo. Hablar y Leer documento, del color de lo que se anota: el dorado es solo del +.
@@ -171,4 +171,4 @@
 - **Aprobado:**
   - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
   - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
-- **Sigue:** su turno. Más adelante cambia el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).
+- **Sigue:** su turno. El apartado del nivel cambiará: él dice qué. El pedido: [`ajustes.md`](relevo/ajustes.md).

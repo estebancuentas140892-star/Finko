@@ -58,7 +58,8 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
    dorado, y unas rayitas junto a la nariz dicen que es él quien lo dice. El
    renglón mide lo mismo con el nombre o sin él, para que nada salte al escribir. */
 .pu-globo { flex: none; max-width: 100%; margin: 0; padding: 0 0 4px; color: inherit; font-size: min(1.125rem, 4.9vw); line-height: 1.35; font-weight: var(--fk-font-semibold); text-align: center; }
-.pu-globo > b { display: block; padding-inline: 0.06em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--fk-font-display); font-size: min(2.6rem, 11.4vw); line-height: min(2.95rem, 12.9vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.04em; overflow-wrap: anywhere; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4)); }
+/* El color va recortado a la letra: el aire de abajo deja entera la y. */
+.pu-globo > b { display: block; margin-bottom: -0.14em; padding: 0 0.06em 0.14em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--fk-font-display); font-size: min(2.6rem, 11.4vw); line-height: min(2.95rem, 12.9vw); font-weight: var(--fk-font-extrabold); letter-spacing: 0; overflow-wrap: anywhere; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4)); }
 .pu-globo > b[data-largo="medio"] { font-size: min(2.05rem, 9vw); }
 .pu-globo > b[data-largo="largo"] { font-size: min(1.625rem, 7.2vw); line-height: 1.2; }
 /* A Tino siempre se le ven la cara y las manos (ADR 343): ocupa el alto que

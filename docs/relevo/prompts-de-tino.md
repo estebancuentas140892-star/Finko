@@ -1281,7 +1281,7 @@ Entrégalo vertical, de 1290 x 1800, en SVG, con el cielo y el sol separados de 
 
 ## 42. El fondo de "¿Cómo te llamas?", de noche
 
-**Se espera de Astrid** (2026-12-29). Se adjunta [su fondo de día](como-te-llamas/fondo-dia.webp). Cuando llegue, reemplaza `assets/paisaje/noche.svg`.
+**Ya lo hizo** (2026-12-29): [de noche](como-te-llamas/fondo-noche.webp), con las mismas formas del [de día](como-te-llamas/fondo-dia.webp). Va en `assets/paisaje/noche.webp`.
 
 ```text
 Te adjunto un paisaje de día. Hazme EXACTAMENTE el mismo paisaje, pero de noche. Es para la misma pantalla de Finko: de día se ve uno y de noche el otro, así que las formas no pueden cambiar.
