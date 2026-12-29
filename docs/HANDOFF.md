@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: el teclado hace cuentas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: Tino saluda de cerca. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino saluda de cerca - 2026-12-29**
+"¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.
+
 **El teclado de los valores hace cuentas - 2026-12-29**
 Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
 
@@ -40,9 +43,6 @@ El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-l
 
 **El total es el primer renglón - 2026-12-28**
 En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
-
-**El nivel se escoge en "Tu perfil" - 2026-12-28**
-Tres teclas al tocar la inicial de Inicio ([ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md)). SW v1172.
 
 ---
 

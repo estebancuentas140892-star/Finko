@@ -969,3 +969,146 @@ ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo c
 
 NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de movimiento, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
+
+## 35. "¿Dónde tienes tu dinero?"
+
+Sale en: la primera vez, después del nombre. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-donde.webp) y la [ventana vacía](tino/ventana-donde.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO (tino-original): es el personaje, y es el que manda. Copia de ahí su cabeza, su cuerpo, sus colores, el grosor de sus líneas, su lápiz y su carriel. Si el boceto y el SVG no coinciden en algo del personaje, vale el SVG.
+2. EL BOCETO (boceto-donde-tienes-tu-dinero): es una guía de posición. Úsalo solo para la pose de los brazos, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+3. LA VENTANA VACÍA (ventana-donde-tienes-tu-dinero): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+NO CAMBIES AL PERSONAJE. Es lo más importante:
+- La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
+- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
+- Solo cambian los brazos, el lugar del carriel y la ramita de café. Las piernas no se ven: quedan detrás del borde.
+Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello, el cuerpo o los brazos más anchos, corrígelo.
+
+QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino trata de acordarse de dónde puso el suyo. Tiene el carriel abierto delante, mira adentro y piensa: "¿dónde lo habré dejado?". Es una escena quieta: nada vuela, nada salta y nada se cae. El chiste es que lleva una ramita de café enredada en la cabeza y ni cuenta se ha dado. Está pensativo y curioso: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. EL CAFÉ: una ramita de cafeto descansa quieta en la coronilla, entre las dos orejas, como si se le hubiera quedado enredada. Lleva dos frutos de café maduros, redondos, lisos y rojo intenso, cada uno un poco más de la mitad del ancho del ojo grande, y dos hojas verdes claras, cortas y en punta, para que se distingan sobre el fondo verde oscuro. No son granos tostados ni cerezas de postre. Va por delante de la punta del lápiz, no tapa la oreja rosada, y las hojas apenas llegan a la altura de la oreja de la derecha. El lápiz sigue detrás de la oreja, como en el SVG.
+2. LOS OJOS: la ceja del ojo grande sube y queda muy arqueada. Los dos ojos miran hacia abajo, a la boca del carriel. Solo se mueven las pupilas: la cabeza no se agacha.
+3. LA BOCA: cerrada, en una sola línea oscura que se tuerce hacia un lado, como quien hace memoria. Sin lengua, sin dientes y sin sonrisa grande, pero tampoco triste. Empieza en la misma esquina del SVG. La barbilla queda pequeña, pegada por debajo del hocico.
+4. EL BRAZO DE LA DERECHA: el codo se apoya en el borde del carriel, a la derecha, y la mano sube a sostener la barbilla, como quien piensa. Toca la barbilla por debajo, sin tapar la boca, la nariz ni los bigotes, y sin empujar el hocico hacia arriba.
+5. EL BRAZO DE LA IZQUIERDA: cruza por delante de la barriga y esa mano sostiene la tapa abierta del carriel. La tapa se abre hacia la barriga de Tino y tiene tres franjas: amarilla, azul y roja.
+6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura y vacía por dentro. La correa sigue cruzada en el pecho y llega hasta él. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
+7. EL CUERPO: Tino está detrás del borde, no parado encima. Termina en un corte recto horizontal, a 88 % del alto del lienzo, y ese corte va sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Los contornos de los lados bajan derecho hasta el corte. Solo el carriel pasa de esa línea, por delante.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel y su ramita de café. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, los codos y las hojas no tocan los bordes. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. La línea dorada pasa entera y continua por delante del cuerpo y tapa el corte: se ve que Tino está detrás. Solo el carriel tapa un pedazo de esa línea. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. ¿Se entiende en un segundo que mira el carriel y trata de acordarse de algo? ¿Se ve pensativo y simpático, y no triste?
+2. ¿La ramita está quieta entre las orejas, y se distinguen sus dos frutos rojos aunque el dibujo se vea pequeño?
+3. ¿La cabeza, el hocico, el cuello y el cuerpo son iguales a los del SVG, y los brazos, delgados?
+4. ¿Hay un solo carriel, completo y abierto?
+5. ¿Tino se ve detrás del borde, con la línea dorada continua por delante de su cuerpo y sin una raya oscura abajo?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos sueltos, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola ramita. Dos brazos y dos orejas, sin dedos de más.
+```
+
+## 36. "¿Cómo te llamas?"
+
+Sale en: lo primero que se ve al abrir la app. Es el saludo de siempre, más de cerca y con una mano en la línea. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-saludo.webp) y la [ventana vacía](tino/ventana-saludo.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO (tino-original): es el dibujo del que partes. Tino ya saluda ahí, y así se queda.
+2. EL BOCETO (boceto-como-te-llamas): te muestra ese mismo Tino más de cerca y, punteado, lo único que cambia. No copies las líneas punteadas, ni los círculos con números, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+3. LA VENTANA VACÍA (ventana-como-te-llamas): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+QUÉ PASA: es la primera vez que la persona abre la app. Tino se asoma por el borde de la ventana, como quien se asoma al balcón, y la saluda con cariño. Está feliz y tranquilo. Es una escena sencilla, sin chistes.
+
+SOLO CAMBIA UNA MANO. TODO LO DEMÁS ES EL SVG, TAL CUAL:
+- La cabeza, el hocico, las orejas, los ojos, la sonrisa abierta con su lengua, los bigotes, el lápiz detrás de la oreja, el cuello y el pecho no se redibujan: se copian del SVG con la misma forma, los mismos colores y el mismo grosor de línea.
+- La mano que saluda, la de la derecha, tampoco cambia.
+- No alargues el hocico y no engordes la cabeza, el cuello, el cuerpo ni los brazos.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. LA CABEZA Y LA CARA: iguales a las del SVG.
+2. LA MANO QUE SALUDA: igual a la del SVG, abierta y levantada debajo del hocico.
+3. LA MANO NUEVA: la otra mano ya no está sobre el carriel. Descansa sobre el borde de la ventana, relajada, con la palma hacia abajo. Tiene un pulgar y tres dedos cortos y redondos, igual que la mano que saluda. Los dedos se doblan sobre el borde y cuelgan un poco por delante. Su parte más baja llega a 91 % del alto del lienzo, no más. No aprieta, no araña y no tiene uñas.
+4. EL BRAZO DE ESA MANO: baja del mismo hombro del SVG hasta la mano, con el mismo grueso del brazo del SVG o más delgado. Se ve por delante del cuerpo, con su contorno.
+5. LA CORREA: sigue cruzada en el pecho, con su hebilla, igual a la del SVG, y se pierde detrás del borde. El carriel no se dibuja: ni la bolsa, ni sus franjas de colores, ni sus flecos.
+6. EL CUERPO: Tino está detrás del borde, no parado encima. Se ve del pecho hacia arriba y termina en un corte recto horizontal, a 88 % del alto del lienzo. Ese corte va sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Solo los dedos de la mano nueva pasan de ahí. Las piernas y la barriga no se ven.
+
+EL TAMAÑO: Tino llena el lienzo. De la punta de la oreja más alta al corte del cuerpo ocupa 81 % del alto, y con los bigotes ocupa cerca del 90 % del ancho.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes y las manos no tocan los bordes del lienzo. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 93 % del ancho de la ventana. La línea dorada pasa entera y continua por delante del cuerpo y tapa el corte: se ve que Tino está detrás. Solo los dedos de la mano nueva tapan un pedazo de esa línea, sin tocar la casilla blanca de "¿Cómo te llamas?". Las orejas quedan debajo de "Soy Tino, el guatín", sin tocarlo. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon tu dibujo encima del SVG, con la cabeza del mismo tamaño. ¿La cabeza, el hocico, la sonrisa, el cuello y la mano que saluda coinciden?
+2. ¿La mano nueva se ve apoyada de verdad en el borde, relajada y con los mismos dedos que la otra?
+3. ¿No quedó ningún pedazo del carriel?
+4. ¿Tino se ve detrás del borde, con la línea dorada continua por delante de su cuerpo y sin una raya oscura abajo?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos nuevos, letras, números, líneas de movimiento, rayitas junto a la nariz (la app ya las pone), sombrero, café, monedas, billetes, otros personajes, marcos ni un segundo Tino. Dos brazos, dos manos y dos orejas, sin dedos de más.
+```
+
+## 37. "Dime cuánto hay y yo lo anoto"
+
+Sale en: la primera vez, con un lugar abierto, al bajar el teclado. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-dime.webp) y la [ventana vacía](tino/ventana-dime.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO (tino-original): es el dibujo del que partes. De ahí salen su cabeza, su cuerpo, sus colores y el grosor de sus líneas. Si algo no coincide, vale el SVG.
+2. EL BOCETO (boceto-dime-cuanto-hay): te muestra ese mismo Tino más de cerca y, punteado, lo que cambia. Úsalo solo para la posición. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+3. LA VENTANA VACÍA (ventana-dime-cuanto-hay): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+QUÉ PASA: la persona le dice cuánto dinero tiene y Tino lo anota. El borde dorado de la ventana es su mesa: ahí apoyó la libreta y ahí escribe, contento y concentrado. Es una escena sencilla y tranquila, sin chistes.
+
+LA CABEZA Y EL CUERPO SON LOS DEL SVG, TAL CUAL:
+- Tino va de lado, como en el SVG, no de frente. No gires, no inclines y no redibujes la cabeza.
+- El hocico, con el mismo largo y el mismo grueso; la nariz, del mismo tamaño; las orejas, la sonrisa abierta con su lengua, los bigotes, el cuello y el pecho: iguales.
+- El ojo del fondo se ve angosto, como en el SVG. No lo agrandes.
+- No engordes la cabeza, el cuello, el cuerpo ni los brazos.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. LA CABEZA Y LA SONRISA: iguales a las del SVG.
+2. LOS OJOS: solo se mueven las pupilas, hacia abajo y a la derecha: miran la punta del lápiz. El tamaño y la forma de los ojos no cambian.
+3. LA OREJA: ya no lleva el lápiz detrás, ni la punta ni el borrador. Es el mismo que ahora tiene en la mano. Completa la oreja y el pelo donde estaba.
+4. EL BRAZO QUE ESCRIBE: baja del hombro de la izquierda, con el codo cerca del borde, y cruza por delante del pecho hasta la libreta. Es delgado, del mismo grueso que el brazo del SVG.
+5. EL LÁPIZ: el mismo del SVG, amarillo y con borrador. Lo sostiene con el pulgar y los dedos, inclinado, y la punta toca el papel. No tapa la boca.
+6. LA OTRA MANO: sostiene la libreta por la esquina de la derecha, con el pulgar encima. Su brazo sale por detrás de la libreta.
+7. LA LIBRETA: acostada sobre el borde, vista un poco desde arriba: más angosta atrás y más ancha adelante. Hojas color crema, espiral en el lado de atrás y dos o tres rayitas de escritura, sin letras ni números. Su lado de adelante cuelga apenas por delante del borde: lo más bajo llega a 91 % del alto del lienzo, no más.
+8. LA CORREA: sigue cruzada en el pecho, con su hebilla, y se pierde detrás del borde. El carriel no se dibuja: ni la bolsa, ni sus franjas de colores, ni sus flecos.
+
+EL CUERPO: Tino está detrás del borde, no parado encima. Se ve del pecho hacia arriba y termina en un corte recto horizontal, a 88 % del alto del lienzo, sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Solo la libreta pasa de ahí.
+
+EL TAMAÑO: Tino llena el lienzo. De la punta de la oreja más alta al corte del cuerpo ocupa 81 % del alto, y con los bigotes ocupa cerca del 90 % del ancho.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, no blanco. Sin puntos ni manchas sueltas. Las orejas, los bigotes, las manos y la libreta no tocan los bordes del lienzo. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 93 % del ancho de la ventana. La línea dorada pasa entera por delante del cuerpo y tapa el corte. Solo la libreta tapa un pedazo de esa línea, sin tocar la casilla morada de "Nequi". Las orejas quedan debajo de "Dime cuánto hay y yo lo anoto.", sin tocarlo. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon tu dibujo encima del SVG, con la cabeza del mismo tamaño. ¿Coinciden la cabeza, el largo y el grueso del hocico, la nariz, el ojo del fondo, la sonrisa y el cuello?
+2. ¿La libreta se ve apoyada de verdad en el borde, como en una mesa, y no en el aire?
+3. ¿La punta del lápiz toca el papel, y los ojos miran ahí?
+4. ¿Hay un solo lápiz, y no quedó nada detrás de la oreja ni del carriel?
+5. ¿Tino se ve detrás del borde, sin una raya oscura abajo?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos nuevos, letras, números, el signo pesos, líneas de movimiento, rayitas junto a la nariz, sombrero, café, monedas, billetes, mesa, silla, otros personajes, marcos ni un segundo Tino. Dos brazos, dos manos y dos orejas, sin dedos de más.
+```
