@@ -243,15 +243,16 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
 symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 symbol[id^="i-suelto-"] [fill] { fill: var(--fk-logo-plata, currentColor); }
-symbol#b-bancolombia [fill] { fill: var(--fk-logo-tinta, var(--fk-tinta-bancolombia)); }
+symbol#b-bancolombia [fill] { fill: var(--fk-tinta-bancolombia); }
 symbol#b-lulo-bank [fill] { fill: var(--fk-logo-tinta, var(--fk-tinta-lulo)); }
-/* El logo sin cuadro (ADR 394 D9): cinco tonos de su metal, y el grosor y la sombra por fuera. */
+/* El logo sin cuadro (ADR 394 D9): cinco tonos de su metal. Entre franjas, menos sombra (D16). */
 .logo-suelto { --metal: var(--dia); flex: none; width: 40px; height: 40px; overflow: visible; filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--metal), black 55%)) drop-shadow(0 2.4px 2px color-mix(in srgb, black 30%, transparent)); }
 .logo-suelto linearGradient { --metal: var(--dia); }
 .logo-suelto stop { stop-color: color-mix(in srgb, var(--metal), black 32%); }
 .logo-suelto stop:first-child { stop-color: color-mix(in srgb, var(--metal), white 42%); }
 .logo-suelto stop:nth-child(2) { stop-color: color-mix(in srgb, var(--metal), white 5%); }
 .logo-suelto stop:nth-child(4) { stop-color: color-mix(in srgb, var(--metal), white 12%); }
+.logo-franjas { filter: drop-shadow(0 1px 1px color-mix(in srgb, black 34%, transparent)); }
 .logo-suelto__blanco { --fk-logo-plata: white; }
 .pu-lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10.1rem, 34%)), 1fr)); gap: 8px; }
 .pu-lugar { display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 8px 8px 8px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }

@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': '646ec301d8a9',
-  './index.html': '646ec301d8a9',
+  './': 'fa12e3d2b76c',
+  './index.html': 'fa12e3d2b76c',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'c8e13c13fc83',
   './styles/tokens.css': 'cb1d4450c16f',
@@ -30,7 +30,7 @@ self.HUELLAS = {
   './styles/aspecto.css': '3765762b7b87',
   './styles/por-resolver.css': '01baa608c597',
   './styles/consejos.css': '6c5b574e0dd6',
-  './styles/primer-uso.css': '92488c15012b',
+  './styles/primer-uso.css': '6be6dafc8914',
   './styles/ubicarse.css': '9034857b3686',
   './styles/anotar.css': '31f85d839d0a',
   './styles/mano.css': 'b6c1e8054e56',
@@ -61,7 +61,7 @@ self.HUELLAS = {
   './modules/infra/crud.js': '3d4fbf5daffb',
   './modules/infra/adjuntos.js': '841bba5097ae',
   './modules/infra/taxonomia.js': 'e7a452584db0',
-  './modules/infra/logo-suelto.js': '8870c6c65818',
+  './modules/infra/logo-suelto.js': '66a51f08121d',
   './modules/infra/tonos.js': 'a453de89b0a5',
   './modules/infra/cuenta-helper.js': '8fca5e164e13',
   './modules/infra/pago-compromiso.js': 'a012d0f3e8b3',
