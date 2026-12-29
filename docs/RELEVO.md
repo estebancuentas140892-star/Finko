@@ -57,10 +57,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
-### El teclado de los valores (cuenta de Carlos Mario)
-- Rama `claude/project-thread-vmou19`, PR 266, **ADR 387**. 2026-12-28, 11:45 p. m. **El 387 es de este PR:** el 269 toma el siguiente libre (hoy, el 388).
-- **Ya funciona:** todo lo aprobado, en cada lugar donde se escribe un valor. Pruebas pasadas.
-- **Se espera:** su visto de cómo quedó. **No se publica sin él.** Después: unir y poner al día el lienzo.
+### El teclado de los valores, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 266 (ADR 387), con su visto bueno. **El 387 ya está tomado:** el PR 269 toma el siguiente libre (hoy, el 388).
+- **Se espera:** que lo pruebe en su celular y diga si quedó satisfecho. Falta oírlo con un lector de pantalla real.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
