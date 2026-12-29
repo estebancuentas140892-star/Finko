@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
 - "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
 - **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
-- **Ese estilo en las demás** (394): PR 295, en el lienzo. **Se espera** su visto. Sigue: 393.
+- **Ese estilo en las demás** (394): PR 295, en el lienzo. **Se espera** su visto, del 2 al 9. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)

@@ -16,7 +16,7 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
 - **D4. Las teclas de Finko son del mismo lugar:** grises, con los signos en azul. Solo en la primera vez.
 - **D5. De día cambia solo lo de arriba y los bordes:** las casillas ya iban a juego.
 - **D6. El código familiar se escribe en huecos** (pedido de Astrid, 2026-12-29): las ocho casillas, hundidas como la de aceptar los términos, con el número en blanco. Donde va el siguiente, el ámbar de las casillas y una rayita, sin línea dorada. El ámbar es solo "aquí sigue": un código equivocado se dice con el aviso, y las casillas quedan igual.
-- **D7. "Entra con tu familia" se lee de un vistazo** (Astrid, 2026-12-29: en oscuro se perdían tres textos). Escogió el 1 de tres: título dorado y más grande; "Pídelo a quien ya usa Finko" en placa de plata con letra oscura, y "Son 8 números" y los botones principales, más grandes. Los tres pasos, con los íconos de Finko y una flecha, sin cuadros: la A de tres; "Entrando…" es el mismo botón verde, hundido.
+- **D7. "Entra con tu familia" se lee de un vistazo** (Astrid, 2026-12-29: en oscuro se perdían tres textos). Escogió el 1 de tres: título dorado y más grande; "Pídelo a quien ya usa Finko" en placa de plata con letra oscura, y "Son 8 números" y los botones principales, más grandes. Los tres pasos, con los íconos nuevos de metal ([353](353-las-categorias-con-grosor.md)) y una flecha, sin cuadros: la A de tres; "Entrando…" es el mismo botón verde, hundido.
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia

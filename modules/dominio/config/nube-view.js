@@ -7,7 +7,7 @@
 
 import { esc } from '../../infra/utils.js';
 import { haceCuanto } from '../../infra/nube.js';
-import { icon } from '../../infra/icons.js';
+import { icon, iconoCategoria } from '../../infra/icons.js';
 
 /**
  * @typedef {Object} EstadoNubeVista
@@ -296,7 +296,7 @@ export function htmlCodigoNino(e) {
           <div class="pu-codigo__cuadros" aria-hidden="true">${htmlCuadrosCodigo(codigo)}</div>
         </div>
       </div>
-      <p class="pu-hoja__donde" id="nube-codigo-donde"><b>Pídelo a quien ya usa Finko</b> <span class="pu-ruta"><span class="sr-only">Está en </span>${[['ajustes', 'Ajustes'], ['users', 'Familia'], ['celular', 'Su teléfono']].map(([i, p]) => `<i>${icon(i)}${p}</i>`).join('<span class="sr-only">, </span>')}</span></p>
+      <p class="pu-hoja__donde" id="nube-codigo-donde"><b>Pídelo a quien ya usa Finko</b> <span class="pu-ruta"><span class="sr-only">Está en </span>${[['p-parte-config', 'Ajustes'], ['p-familia', 'Familia'], ['p-celular', 'Su teléfono']].map(([i, p]) => `<i>${iconoCategoria(i)}${p}</i>`).join('<span class="sr-only">, </span>')}</span></p>
       <button type="submit" class="pu-boton"${e.ocupado ? ' disabled' : ''}>${e.ocupado ? 'Entrando…' : 'Entrar'}</button>
     </form>`;
 }

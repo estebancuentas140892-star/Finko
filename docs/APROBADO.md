@@ -62,8 +62,8 @@
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, su hijo con la mamá.
-- **Falta su visto:** ese estilo en lo demás (394).
-- **Sigue:** que apruebe en el lienzo, del 2 al 9. Lo legal, abogado.
+- **Falta su visto:** ese estilo en lo demás ([394](relevo/primera-impresion.md)).
+- **Sigue:** su visto en el lienzo, 2 a 9.
 
 ## 2. Inicio
 

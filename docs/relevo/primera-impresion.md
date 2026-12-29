@@ -11,10 +11,19 @@
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
 | Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
-| Entra con tu familia | en la app (ADR 390, SW v1183) | que la pruebe con dos teléfonos |
+| Entra con tu familia | en la app (ADR 390, SW v1183). El diseño nuevo, solo en el lienzo (3) | su visto al 3 y que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**El mismo estilo en las demás** (ADR 394): programado en la rama `claude/project-thread-qj7g1a` y dibujado en el lienzo. Falta su visto. Las de niños y las de Inicio no cambian.
+**El mismo estilo en las demás** (ADR 394): PR 295, rama `claude/project-thread-qj7g1a`. Programado y en el lienzo; **no está en la app**. Las de niños y las de Inicio no cambian.
+
+- **Escogido por Astrid en el chat,** 2026-12-29, para "Entra con tu familia": casillas como huecos, sin línea amarilla; título dorado; "Pídelo a quien ya usa Finko" en placa de plata; textos y botones principales más gruesos; y los pasos Ajustes, Familia y Su teléfono con los íconos nuevos de metal.
+- **Se espera su visto,** por número de cuadro: del 2 al 9. También cuáles errores se corrigen: 1, 3, 4 y 6.
+- **Falta probar,** cuando apruebe: todas las pruebas del navegador, los tres niveles y el sello. Pasaron las unitarias y las de la familia.
+- **Para publicar:** versión del SW siguiente a la de `main`, CHANGELOG, HANDOFF, y sacar del lienzo lo publicado.
+
+**La mano de Tino** en "¿Cómo te llamas?": va la del dedo corto. Falta que escoja la inclinación (inclinada o hacia arriba; se recomienda hacia arriba) y que llegue su SVG. Prompt 43 de [`prompts-de-tino.md`](prompts-de-tino.md); boceto, [`mano-casilla.cjs`](tino/mano-casilla.cjs).
+
+**Quitar el teclado de letras de Finko** (ADR 393): Astrid prefiere el del celular. Programado y sin publicar, en su turno: [`cambios.patch`](teclado-letras/cambios.patch), hecho sobre `49dbe3165`. Se aplica con `git apply --3way`, se corre `node scripts/huellas.js` y se prueba todo.
 
 ## Pasos, en orden
 
