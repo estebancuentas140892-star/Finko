@@ -46,8 +46,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La app rápida (cuenta de Carlos Mario)
-- En la app desde el PR 247 (ADR 379); él la nota mejor en su Redmi. En el PR 257, claro y oscuro sin espera.
-- **Se espera:** que lo pruebe en su Redmi. Las E2E `formularios-deuda:381` y `movil-mv2:241` fallan del 29 en adelante por la fecha.
+- En la app desde el PR 247 (ADR 379); él la nota mejor en su Redmi. Desde el PR 257, claro y oscuro sin espera.
+- **Se espera:** que lo pruebe en su Redmi.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
