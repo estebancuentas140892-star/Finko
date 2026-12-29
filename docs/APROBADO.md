@@ -62,7 +62,7 @@
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, en las de niños, su hijo con la mamá.
-- **Falta escoger:** [cuatro propuestas](relevo/primera-impresion.md) de "¿Cómo te llamas?".
+- **Falta su visto:** [el nombre con paisaje](relevo/primera-impresion.md).
 - **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
 
 ## 2. Inicio

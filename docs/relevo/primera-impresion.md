@@ -7,7 +7,7 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | en la app (ADR 388) | Astrid, 2026-12-29, escogió la casilla de aceptar [al borde, como la caneca](como-te-llamas/aceptar.webp). "Soy Tino" solo se dice si él se ve; si no, "Finko te ayuda con tu dinero". Su idea de [arriba en plata](como-te-llamas/claro.webp) mejoró, pero no le convenció. **Escoge entre [cuatro propuestas](como-te-llamas/propuestas.webp)** ([`propuestas.cjs`](como-te-llamas/propuestas.cjs)); se recomienda la 1 |
+| ¿Cómo te llamas? | en la app (ADR 388) | Astrid, 2026-12-29, escogió la casilla de aceptar [al borde, como la caneca](como-te-llamas/aceptar.webp). "Soy Tino" solo se dice si él se ve; si no, "Finko te ayuda con tu dinero". Su idea de [arriba en plata](como-te-llamas/claro.webp) mejoró, pero no le convenció. De [cuatro propuestas](como-te-llamas/propuestas.webp) le encantó la 1: paisaje, una sola tarjeta y un botón "Leer". Pidió las formas de Finko en los cuadros y, mientras se escribe, el paisaje sin Tino, con el saludo y las casillas de antes ([claro](como-te-llamas/final-claro.webp), [oscuro](como-te-llamas/final-oscuro.webp), [`final.cjs`](como-te-llamas/final.cjs)). Falta su visto y el fondo, que dibuja Astrid (prompt 40) |
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
 | Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |

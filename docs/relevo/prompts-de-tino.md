@@ -1227,3 +1227,36 @@ ANTES DE ENTREGAR, REVISA:
 2. Pon tu dibujo encima del mío. ¿Solo cambian las cejas y las arruguitas?
 Si algo falla, corrígelo antes de entregar.
 ```
+
+## 40. El fondo de "¿Cómo te llamas?"
+
+**Se espera de Astrid** (2026-12-29): lo dibuja y Claude lo pone. Se adjuntan la [guía](como-te-llamas/guia-fondo.webp) y [cómo se ve en la app](como-te-llamas/final-claro.webp). Primero el de día; el de noche, después.
+
+```text
+Te adjunto dos imágenes:
+
+1. LA GUÍA (guia-fondo): dice con números qué va en cada parte del fondo. Los recuadros azules, los letreros y el personaje transparente son solo una ayuda: no los dibujes.
+2. CÓMO SE VE EN LA APP (final-claro): dónde va a quedar. A la izquierda, con Tino y el saludo encima; a la derecha, mientras la persona escribe, con el fondo solo.
+
+QUÉ NECESITO: el fondo de la primera pantalla de Finko, una app colombiana que ayuda a las personas con su dinero. Es un paisaje de las montañas de Colombia en una mañana tranquila. Debe dar calma y ganas de empezar.
+
+QUÉ VA EN CADA PARTE:
+1. ARRIBA (casi la mitad del dibujo): cielo despejado, de azul muy claro a crema. Encima va el saludo en letra verde oscura, así que ahí no pongas nubes marcadas, aves ni nada que se cruce con la letra.
+2. EN EL MEDIO: las montañas, en dos o tres capas, más claras las de atrás. El sol, pequeño y suave, a la derecha, asomado detrás de una montaña. Es la parte que más se ve mientras la persona escribe.
+3. A LOS LADOS: palmas de cera, altas y delgadas, completas y sin pegarlas al borde: en algunos celulares se recorta un poco de cada lado.
+4. ABAJO, EN EL CENTRO: lomas verdes sencillas. Encima van Tino y las casillas, así que no pongas detalles importantes.
+
+COLORES: verdes suaves y claros, azul muy claro, crema y un amarillo suave en el sol. Nada café ni naranja fuerte, para que Tino resalte. Nada verde oscuro arriba.
+
+ESTILO: caricatura vectorial plana, de formas grandes y redondeadas. Sin contornos negros, sin textura y con pocos detalles: es un fondo y no debe competir con Tino ni con el texto.
+
+ENTRÉGAME UNA SOLA IMAGEN: vertical, de 1290 x 1800 px, igual a la guía, en SVG o en PNG. El dibujo llega hasta los cuatro bordes, sin marco, sin esquinas redondas y sin transparencia.
+
+ANTES DE ENTREGAR, REVISA:
+1. Imagina letra verde oscura en la parte 1. ¿Se lee toda sin esfuerzo?
+2. Tapa la mitad de abajo. ¿Todavía se reconocen las montañas y el sol?
+3. Recorta un poco a cada lado. ¿El sol y las palmas siguen completos?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes ni monedas.
+```
