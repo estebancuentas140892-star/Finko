@@ -169,8 +169,12 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b[data-largo="largo"] { font-size: min(1.5rem, 6.2vw); }
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu__tino { flex-basis: 36px; min-height: 36px; margin-top: 0; }
   @container (max-height: calc(45vw + 28px)) {
-    .pu--nombre:not(.pu--pide) .pu__tino > img { visibility: hidden; }
-    .pu--nombre:not(.pu--pide) .pu__tino::after { content: none; }
+    .pu--nombre:not(.pu--pide, .pu--lugares) .pu__tino > img { visibility: hidden; }
+    .pu--nombre:not(.pu--pide, .pu--lugares) .pu__tino::after { content: none; }
+  }
+  @container (max-height: 45vw) {
+    .pu--lugares:not(.pu--pide) .pu__tino > img { visibility: hidden; }
+    .pu--lugares:not(.pu--pide) .pu__tino::after { content: none; }
   }
 }
 /* Con lugares ya puestos todo baja, junto al pulgar, y Tino espera en lo que sobra
@@ -182,7 +186,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--lista > .pu-cuadro { flex-grow: var(--llena); }
   .pu--lista > .pu-cuadro > :is(.pu-total, .pu-listo) { flex: var(--llena) 0 auto; max-height: 84px; }
   .pu--lista > .pu-cuadro > .pu__pie { margin-top: auto; }
-  @container (max-height: calc(45vw + 28px)) {
+  @container (max-height: 45vw) {
     .pu--lista .pu__tino > .tino-sol__img { visibility: hidden; }
     .pu--lista .pu__tino::after { content: none; }
   }

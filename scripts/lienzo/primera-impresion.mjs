@@ -142,7 +142,7 @@ export default {
   listo: '#onboarding-nombre',
   grupos: [
     {
-      id: 'nombre', titulo: '1. Tu nombre', visto: ['claro', 'oscuro'],
+      id: 'nombre', titulo: '1. Tu nombre',
       pasos: [
         { id: 'abre', titulo: 'Así abre', dice: 'Finko saluda y pide una sola cosa: el nombre. Nada se marca solo.', toca: { '.pu-nombre': 'nombre', '[data-action="onboarding-nino"]': 'nino', '[data-action="nube-codigo-nino"]': 'codigo', '[type="submit"]': 'faltan', '.pu-casilla': 'falta-nombre' } },
         { id: 'escribiendo', titulo: 'Mientras escribe', dice: 'Con el teclado abierto quedan el nombre y “Continuar”. El saludo cambia con cada letra.', antes: async (p) => { await nombre(p, 'Laura', false); await tecladoDelCelular(p); }, foco: true },
@@ -152,7 +152,7 @@ export default {
       ],
     },
     {
-      id: 'nombre-error', titulo: '2. Si se equivoca con el nombre', visto: ['claro', 'oscuro'],
+      id: 'nombre-error', titulo: '2. Si se equivoca con el nombre',
       pasos: [
         { id: 'faltan', titulo: 'Tocó “Continuar” sin nada', dice: 'Dice qué falta en cada parte, sin rojo. Escribir solo espacios cuenta como vacío.', antes: continuar, toca: { '.pu-nombre': 'nombre' } },
         { id: 'falta-nombre', titulo: 'Aceptó, pero sin nombre', dice: 'Pide solo el nombre. Lo aceptado sigue marcado.', antes: async (p) => { await nombre(p, ''); await continuar(p); }, toca: { '.pu-nombre': 'acepta' } },
@@ -173,7 +173,7 @@ export default {
       ],
     },
     {
-      id: 'familia', titulo: '3. Tiene un código', visto: ['claro', 'oscuro'],
+      id: 'familia', titulo: '3. Tiene un código',
       pasos: [
         { id: 'codigo', titulo: 'Tocó “Tengo un código familiar”', dice: 'Dice cuántas letras son y dónde lo encuentra. Se cierra con la X, tocando afuera o con el atrás.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#nube-codigo-nino').waitFor(); }, toca: { '[type="submit"]': 'codigo-falta', '[data-action="nube-codigo-nino-volver"]': 'abre' } },
         { id: 'codigo-falta', titulo: 'Tocó “Entrar” sin código', dice: 'Pide el código ahí mismo.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); }, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
@@ -216,7 +216,7 @@ export default {
         { id: 'inicio-cero', titulo: 'Con cero', dice: 'Le propone anotar lo que le llegue, no un gasto.', antes: (p) => enInicio(p, '0') },
         { id: 'inicio-despues', titulo: 'Tocó “Lo hago después”', dice: 'Entra igual. Los lugares lo esperan en Inicio.', antes: despues, toca: { '.nav-item--registrar': 'antes-de-anotar' } },
         { id: 'antes-de-anotar', titulo: 'Tocó el + sin tener lugares', dice: 'Primero pregunta de dónde sale el dinero. Después sigue con lo que iba a anotar.', antes: async (p) => { await despues(p); await p.locator('.nav-item--registrar').click(); await p.waitForTimeout(500); } },
-        { id: 'primer-gasto', titulo: 'Tocó “Escribir”', dice: 'La factura, con su cuenta y la fecha de hoy ya puestas.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="escribir"]').click(); await p.waitForTimeout(500); }, foco: true },
+        { id: 'primer-gasto', titulo: 'Tocó “Escribir”', dice: 'Tres preguntas: cuánto, en qué y con qué. Al aprobar sale la factura con su sello.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="escribir"]').click(); await p.waitForTimeout(500); }, foco: true },
         { id: 'hablar', titulo: 'Tocó “Hablar”', dice: 'Muestra qué puede decir antes de encender el micrófono.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="hablar"]').click(); await p.waitForTimeout(700); } },
         { id: 'politica', titulo: 'Cambian las políticas', dice: 'Después, si cambian, dice qué cambió y pide aceptar otra vez.', antes: politicaNueva },
       ],
