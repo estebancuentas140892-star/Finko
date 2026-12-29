@@ -803,15 +803,16 @@ Te adjunto dos archivos y cada uno sirve para una cosa distinta.
 1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
 2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
 
-QUÉ HACE: a Tino le acaba de llegar dinero y lo recibe en la mano. Está detrás de un borde, como detrás de un mostrador.
+QUÉ HACE: a Tino le acaba de llegar dinero y lo guarda en su carriel. Está detrás de un borde, como detrás de un mostrador. Abre el carriel y tres monedas van cayendo adentro.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
-1. La cara: sorpresa alegre, con la boca abierta en una sonrisa y las cejas levantadas. Los dos ojos miran la moneda.
-2. El brazo de la derecha sale del cuerpo y se dobla, con la palma abierta hacia arriba, como un cuenco. Una sola moneda dorada, lisa y grande, viene cayendo justo encima de la palma, sin tocarla todavía. Queda debajo del hocico, sin tocarlo, y no toca los bigotes.
-3. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
-4. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
+1. La cabeza va un poco levantada, para dejar aire debajo del hocico. La cara: sorpresa alegre, con la boca abierta en una sonrisa y las cejas levantadas. Los dos ojos miran las monedas.
+2. Tres monedas doradas, lisas y del mismo tamaño, caen en fila desde la derecha hacia la boca del carriel. La última está por entrar. Ninguna toca el hocico, los bigotes ni las manos, y no se tocan entre ellas.
+3. El brazo de la izquierda cruza por delante de la barriga y esa mano abre la tapa del carriel. La tapa se abre hacia la barriga de Tino, no hacia las monedas. Tiene tres franjas: amarilla, azul y roja.
+4. El carriel no va al lado: va al frente, a la derecha de la barriga, apoyado en el borde. La boca es ancha y se ve abierta por dentro. La correa sigue cruzada en el pecho y llega hasta él. La otra mano lo sostiene por el lado derecho; de ese brazo casi no se ve nada, porque queda detrás del carriel.
+5. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
 
-LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, la mano y la moneda no tocan los bordes.
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, las manos y las monedas no tocan los bordes.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
