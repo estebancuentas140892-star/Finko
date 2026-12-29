@@ -21,7 +21,7 @@
 1. **Quien publica un diseño lo actualiza en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
 3. Si nació en el lienzo, se trae acá antes de programar.
-4. Antes de cada pedido se comparan. Si chocan, decide el usuario.
+4. Se comparan antes de cada pedido. Si chocan, decide él.
 
 El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
@@ -131,5 +131,5 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 
 1. Mirarlo completo, con casos especiales y "Tócalo".
 2. Compararlo con la app y este archivo. Decir antes qué contradice.
-3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
-4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.
+3. Usar las piezas que hay. Lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
+4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.
