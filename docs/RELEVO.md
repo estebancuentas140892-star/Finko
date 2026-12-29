@@ -84,7 +84,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuentas de Astrid y Carlos Mario)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
 - **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Lo sigue la cuenta de Carlos Mario**: Me llegó, Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). Rama `claude/registrar-me-llego` (PR 281): Me llegó, listo, y Gasté cambia con él: se elige uno a uno (381 D2). **Siguiente paso:** el visto de Carlos Mario, unirlo y seguir con Presté.
+- **Lo sigue la cuenta de Carlos Mario**: Me llegó, Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). Rama `claude/registrar-me-llego` (PR 281): Finko pregunta una cosa a la vez, sin casillas arriba. **Siguiente paso:** que escoja A, B o C ([muestra](relevo/uno-a-uno/muestra.html)) y montarlo en Me llegó y Gasté.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)

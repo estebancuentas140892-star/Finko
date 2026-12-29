@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Me llegó, uno a uno</title>
+<meta name="claude:search" content="Muestra para tocar de un formulario de celular que pregunta una cosa a la vez: de qué fue, cuánto, a dónde y cuándo, y al final genera la factura. Trae tres diseños, A, B y C, con datos inventados.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*LETRA*/
+:root{color-scheme:light dark;--fondo:light-dark(#e2e9df,#0d1211);--tinta:light-dark(#0d3327,#eef3f0);--suave:light-dark(#3a5a4c,#aab5b0);--pieza:light-dark(#fff,#1c2422);
+--sombra:0 1px 2px light-dark(rgb(13 60 44/.2),rgb(0 0 0/.35)),0 6px 14px -3px light-dark(rgb(13 60 44/.22),rgb(0 0 0/.35));--oro:#f3c03c;--bien:light-dark(#1a7049,#8fe0b8);
+--tecla2:light-dark(#cbe1d3,#0c2a23);--verde:radial-gradient(60% 90% at 88% 0,rgb(255 255 255/.4),transparent 70%),linear-gradient(165deg,#1a7049,#115c3a 50%,#08432a);
+--plata:linear-gradient(140deg,#f9fbfa,#dbe2df 55%,#c0cac6)}
+:root[data-tema=claro],:root[data-theme=light]{color-scheme:light}:root[data-tema=oscuro],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--fondo);color:var(--tinta);font:400 16px/1.3 Onest,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit;border:0;margin:0}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px) scale(.99)}:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+h1,h2,p{margin:0}svg.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#app{position:relative;display:flex;flex-direction:column;height:100%;max-width:430px;margin:auto;overflow:hidden;background:var(--fondo)}
+/* solo de la muestra: cambiar de diseño */
+body{display:flex;flex-direction:column}.prueba{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;padding:6px;font-size:.9375rem}.prueba button{min-width:52px;min-height:44px;border-radius:22px;background:var(--pieza);font-weight:600;box-shadow:var(--sombra)}.prueba button[aria-pressed=true]{background:var(--verde);color:#fff}
+#app{flex:1;width:100%;min-height:0}
+/* la barra de la app */
+.barra{position:relative;z-index:2;flex:none;display:grid;place-items:center;height:58px;border-radius:0 0 26px 26px;background:linear-gradient(135deg,#2a4da0,#14296a);box-shadow:inset 0 -2px 0 var(--oro),0 6px 14px rgb(0 0 0/.3);color:#fff;overflow:hidden}
+.barra h1{font-size:1.1875rem;font-weight:600}
+.barra h1:last-of-type{max-width:calc(100% - 136px);white-space:nowrap;font-size:min(1.1875rem,5vw)}
+.punta{position:absolute;top:0;bottom:0;display:grid;place-items:center;width:62px;background:rgb(0 0 0/.3);color:#fff;font-size:24px}
+.punta.v{left:0;border-radius:0 0 32px 26px;box-shadow:inset -2px -2px 0 var(--oro)}.punta.v svg{transform:scaleX(-1)}
+.punta.x{right:0;border-radius:0 0 26px 32px;box-shadow:inset 2px -2px 0 var(--oro)}
+/* lo que se pregunta */
+.arriba{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:27dvh;margin-top:-26px;padding:42px 20px 18px;border-radius:0 0 26px 26px;background:linear-gradient(170deg,#16423a,#0f3029);box-shadow:inset 0 -2px 0 var(--oro);color:#fff;text-align:center}
+.arriba h2{font-size:min(1.875rem,8vw);line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.arriba .cifra{font-size:min(3.75rem,calc(92vw / var(--n,6) * 1.5));line-height:1;font-weight:700;letter-spacing:-.03em}
+.arriba .cifra+*{color:#fff0c2}
+.lleva{color:#fff0c2;font-size:1.0625rem}
+.pasos{display:flex;gap:6px;width:min(220px,60vw);margin-bottom:6px}.pasos i{flex:1;height:5px;border-radius:9px;background:rgb(255 255 255/.22)}.pasos i.ya{background:var(--oro)}
+.cuerpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+/* respuestas */
+.dos{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(64px,1fr);gap:6px}
+.uno{flex:none;display:grid;gap:6px;margin-block:auto}
+.op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;border-radius:10px;background:var(--pieza);box-shadow:var(--sombra);font-size:1.0625rem;font-weight:600;text-align:center}
+.op>svg{font-size:34px;color:var(--bien);stroke-width:1.9}
+.dos .op:nth-child(1){border-top-left-radius:26px}.dos .op:nth-child(2){border-top-right-radius:26px}.dos .op:nth-last-child(2){border-bottom-left-radius:26px}.dos .op:last-child{border-bottom-right-radius:26px}
+.uno .op{flex-direction:row;justify-content:flex-start;gap:14px;min-height:clamp(64px,11dvh,88px);padding:8px 18px;text-align:left}
+.uno .op:first-child{border-radius:26px 26px 10px 10px}.uno .op:last-child{border-radius:10px 10px 26px 26px}.uno .op:only-child{border-radius:26px}
+.uno .op>.fin{margin-left:auto;color:var(--suave);font-size:20px}.op small{display:block;margin-top:2px;color:var(--suave);font-size:.9375rem;font-weight:400}
+.op.puesto{box-shadow:inset 0 0 0 2.5px var(--bien),var(--sombra)}
+.logo{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:12px;box-shadow:0 3px 7px rgb(0 0 0/.27);font-size:26px}
+.teclas{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.teclas button{border-radius:10px;background:var(--pieza);box-shadow:var(--sombra);font-size:1.625rem;font-weight:500}
+.teclas button:first-child{border-top-left-radius:26px}.teclas button:nth-child(3){border-top-right-radius:26px}.teclas button:nth-child(10){border-bottom-left-radius:26px}.teclas button:last-child{border-bottom-right-radius:26px;background:var(--tecla2);font-size:1.0625rem}
+.boton{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:30px;background:var(--verde);box-shadow:0 5px 14px rgb(23 60 40/.35);color:#fff;font-size:1.125rem;font-weight:600}
+.boton[disabled]{background:var(--plata);color:#47564f;box-shadow:var(--sombra);cursor:default}.boton svg{font-size:22px}
+.campo{width:100%;height:56px;padding:0 18px;border-radius:18px;background:var(--pieza);box-shadow:inset 0 0 0 1.5px var(--suave);font-size:1.0625rem}
+.entra{animation:entra .26s cubic-bezier(.2,.8,.3,1) both}@keyframes entra{from{opacity:0;transform:translateX(26px)}}
+/* A: las respuestas siempre ocupan el mismo lugar */
+.a .uno{flex:1;margin:0;grid-auto-rows:minmax(58px,1fr)}.a .uno .op{gap:18px;padding:8px 24px;font-size:1.25rem}.a .uno .op>svg{font-size:38px}.a .uno .op>.fin svg{font-size:20px}.a .uno .op small{font-size:1rem}
+.a .uno .logo{width:58px;height:58px;font-size:32px}.a .dos .op>svg{font-size:40px}
+.a .arriba{height:224px;min-height:0}
+@media (max-height:700px){.a .arriba .cifra{font-size:min(2.75rem,calc(92vw / var(--n,6) * 1.4))}.a .arriba{gap:5px}.a .arriba{height:178px;padding-top:36px;padding-bottom:12px}.a .uno .logo{width:46px;height:46px;font-size:26px}}
+/* B: conversación */
+.charla{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:-26px;padding:42px 14px 12px;overflow-y:auto;background:linear-gradient(170deg,#16423a,#0f3029);border-radius:0 0 26px 26px;box-shadow:inset 0 -2px 0 var(--oro)}
+.charla>:first-child{margin-top:auto}
+.dice{align-self:flex-start;max-width:84%;padding:11px 16px;border-radius:20px 20px 20px 5px;background:#fff;color:#0d3327;font-size:1.0625rem;font-weight:500}.dice.ahora{font-size:1.25rem;font-weight:700}
+.digo{align-self:flex-end;display:flex;align-items:center;gap:8px;max-width:84%;padding:9px 16px;border-radius:20px 20px 5px 20px;background:var(--oro);color:#2b1e00;font-size:1.0625rem;font-weight:600}
+.bandeja{flex:none;display:flex;flex-direction:column;gap:8px;height:46dvh;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.bandeja .uno{margin-block:auto 0}.bandeja .dos{grid-template-columns:repeat(3,1fr)}.bandeja .dos .op{border-radius:10px;font-size:.9375rem;gap:7px}.bandeja .dos .op:nth-child(1){border-top-left-radius:26px}.bandeja .dos .op:nth-child(3){border-top-right-radius:26px}.bandeja .dos .op:nth-child(4){border-bottom-left-radius:26px}.bandeja .dos .op:nth-child(6){border-bottom-right-radius:26px}
+.bandeja .uno .op{min-height:clamp(58px,9dvh,74px)}
+/* C: la lista que se llena */
+.lista{flex:none;display:grid;gap:3px;margin:12px 14px 0}.hecho{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px;border-radius:8px;background:var(--pieza);box-shadow:var(--sombra)}
+.hecho:first-child{border-radius:20px 20px 8px 8px}.hecho:last-child{border-radius:8px 8px 20px 20px}.hecho:only-child{border-radius:20px}.hecho span{color:var(--suave)}.hecho b{margin-left:auto;font-weight:600;text-align:right}.hecho svg{color:var(--bien);font-size:20px;stroke-width:2.6}
+.pide{flex:none;padding:16px 18px 2px;text-align:center}.pide h2{font-size:min(1.625rem,7vw);line-height:1.15;font-weight:700;letter-spacing:-.02em}.pide .cifra{margin-top:4px;font-size:min(3rem,calc(92vw / var(--n,6) * 1.4));line-height:1.1;font-weight:700;letter-spacing:-.03em}
+/* la factura */
+.fin-f{flex:1;display:flex;flex-direction:column;gap:14px;margin-top:-26px;padding:44px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(170deg,#16423a,#0f3029);color:#fff}
+.papel{margin:auto 0;padding:20px 18px 24px;background:#f7f8f6;color:#25282d;font:400 1rem/1.3 ui-monospace,"DM Mono",Menlo,monospace;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),97% 100%,94% calc(100% - 8px),91% 100%,88% calc(100% - 8px),85% 100%,82% calc(100% - 8px),79% 100%,76% calc(100% - 8px),73% 100%,70% calc(100% - 8px),67% 100%,64% calc(100% - 8px),61% 100%,58% calc(100% - 8px),55% 100%,52% calc(100% - 8px),49% 100%,46% calc(100% - 8px),43% 100%,40% calc(100% - 8px),37% 100%,34% calc(100% - 8px),31% 100%,28% calc(100% - 8px),25% 100%,22% calc(100% - 8px),19% 100%,16% calc(100% - 8px),13% 100%,10% calc(100% - 8px),7% 100%,4% calc(100% - 8px),0 100%);animation:sale .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sale{from{transform:translateY(-40px);opacity:0}}
+.papel div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #9aa09c}.papel div:first-child{border:0}.papel div b{text-align:right}.papel .total b{font-size:1.625rem}
+.sello{display:grid!important;justify-content:center!important;place-items:center;width:104px;height:104px;margin:12px 0 0 auto;padding:0!important;border:3px double #1a7049!important;border-radius:50%;color:#1a7049;font-weight:700;transform:rotate(-14deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<!--SIMBOLOS-->
+<nav class="prueba" id="prueba" aria-label="Diseño que se prueba"></nav>
+<div id="app"></div>
+<script>
+const P = new URLSearchParams(location.hash.slice(1) || location.search);
+let forma = P.get('forma') || 'a';
+if (P.get('tema')) document.documentElement.dataset.tema = P.get('tema');
+const i = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const pesos = n => '$' + Number(n || 0).toLocaleString('es-CO').replace(/,/g, '.');
+const FUENTES = [['Sueldo', 'c-maletin'], ['Una venta', 'c-bolsa'], ['Trabajo extra', 'c-computador'], ['Arriendo', 'i-home'], ['Un regalo', 'c-regalo'], ['Otro', 'c-otros']];
+const CUENTAS = [['Bancolombia', 1000000, '#ffe23d,#ffd400', '#1d1a14', 'b-bancolombia'], ['Nequi', 200000, '#3a1040,#1f0020', '#fff', 'b-nequi'], ['Efectivo', 80000, '#1ba852,#159447', '#fff', 'i-saldo']];
+const PASOS = ['que', 'cuanto', 'donde', 'cuando', 'mas'];
+const Q = { que: '¿De qué fue?', cuanto: '¿Cuánto te llegó?', donde: '¿A dónde llegó?', cuando: '¿Cuándo te llegó?', cada: '¿Cada cuánto llega?', nota: '¿Qué quieres recordar?', mas: '¿Quieres agregar algo más?' };
+const CORTA = { que: 'De qué', cuanto: 'Cuánto', donde: 'A dónde', cuando: 'Cuándo' };
+let m = {}; let paso = 'que'; let detras = [];
+const logo = c => `<span class="logo" style="background:linear-gradient(150deg,${c[2]});color:${c[3]}"><svg class="i"${c[4][0] === 'b' ? ' style="stroke:none;fill:currentColor"' : ''} aria-hidden="true"><use href="#${c[4]}"/></svg></span>`;
+const fila = (campo, valor, dentro, cl = '') => `<button class="op ${cl}" data-pon="${campo}" data-valor="${valor}">${dentro}</button>`;
+const respuestas = {
+  que: () => `<div class="dos">${FUENTES.map(([n, ic]) => fila('que', n, i(ic) + `<span>${n}</span>`)).join('')}</div>`,
+  cuanto: () => `<div class="teclas">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'Borrar'].map(t => `<button data-tecla="${t}">${t}</button>`).join('')}</div><button class="boton" data-seguir ${m.cuanto ? '' : 'disabled'}>Seguir</button>`,
+  donde: () => `<div class="uno">${CUENTAS.map(c => fila('donde', c[0], `${logo(c)}<span>${c[0]}<small>${pesos(c[1])}</small></span>`)).join('')}</div>`,
+  cuando: () => `<div class="uno">${[['Hoy', 'Martes 29'], ['Ayer', 'Lunes 28'], ['Otro día', 'Escoger en el calendario']].map(([n, s]) => fila('cuando', n === 'Otro día' ? 'Sábado 26' : n, `${i('i-agenda')}<span>${n}<small>${s}</small></span>`)).join('')}</div>`,
+  cada: () => `<div class="uno">${['Solo esta vez', 'Cada quincena', 'Cada mes'].map(n => fila('cada', n, `${i('i-recurring')}<span>${n}</span>`)).join('')}</div>`,
+  nota: () => `<input class="campo" id="nota" aria-label="Nota" placeholder="Ejemplo: la torta de Marta" value="${(m.nota || '').replace(/"/g, '&quot;')}"><button class="boton" data-nota>Listo</button>`,
+  mas: () => `<div class="uno">${`<button class="op ${m.nota ? 'puesto' : ''}" data-ir="nota">${i(m.nota ? 'i-check' : 'i-edit')}<span>Una nota<small></small></span><span class="fin">${i('i-chevron-right')}</span></button><button class="op ${m.cada ? 'puesto' : ''}" data-ir="cada">${i(m.cada ? 'i-check' : 'i-recurring')}<span>Cada cuánto llega<small>${m.cada || 'Solo esta vez'}</small></span><span class="fin">${i('i-chevron-right')}</span></button>`}</div><button class="boton" data-factura>${i('i-check')}${m.nota || m.cada ? 'Generar la factura' : 'No, generar la factura'}</button>`,
+};
+const lleva = () => [m.que, m.cuanto && paso !== 'cuanto' && pesos(m.cuanto), m.donde && `a ${m.donde}`, m.cuando && paso !== 'cuando' && m.cuando.toLowerCase()].filter(Boolean).join(', ');
+const barra = () => `<header class="barra">${paso === 'factura' ? '' : `<button class="punta v" data-atras aria-label="Volver">${i('i-chevron-right')}</button>`}<h1>${paso === 'factura' ? 'Quedó en Movimientos' : 'Me llegó'}</h1><button class="punta x" data-nuevo aria-label="Cerrar">${i('i-x')}</button></header>`;
+const cifra = () => `<p class="cifra" style="--n:${pesos(m.cuanto).length}">${pesos(m.cuanto)}</p>`;
+const VISTA = {
+  a: () => `<section class="arriba"><div class="pasos" role="img" aria-label="Pregunta ${PASOS.indexOf(paso) + 1} de 5">${PASOS.map((_, n) => `<i class="${n <= (paso === 'nota' ? 4 : Math.max(PASOS.indexOf(paso), 0)) ? 'ya' : ''}"></i>`).join('')}</div>
+    <h2 class="entra">${Q[paso]}</h2>${paso === 'cuanto' ? cifra() : ''}${lleva() ? `<p class="lleva">${lleva()}</p>` : ''}</section><div class="cuerpo entra">${respuestas[paso]()}</div>`,
+  b: () => `<section class="charla">${['que', 'cuanto', 'donde', 'cuando'].filter(p => m[p] && p !== paso).map(p => `<p class="dice">${Q[p]}</p><p class="digo">${p === 'cuanto' ? pesos(m.cuanto) : m[p]}</p>`).join('')}<p class="dice ahora entra">${Q[paso]}</p>${paso === 'cuanto' ? `<p class="digo" style="font-size:1.75rem">${pesos(m.cuanto)}</p>` : ''}</section><div class="bandeja entra">${respuestas[paso]()}</div>`,
+  c: () => { const h = ['que', 'cuanto', 'donde', 'cuando'].filter(p => m[p] && p !== paso); return `${h.length ? `<div class="lista">${h.map(p => `<div class="hecho">${i('i-check')}<span>${CORTA[p]}</span><b>${p === 'cuanto' ? pesos(m.cuanto) : m[p]}</b></div>`).join('')}</div>` : ''}<div class="pide entra"><h2>${Q[paso]}</h2>${paso === 'cuanto' ? cifra() : ''}</div><div class="cuerpo entra">${respuestas[paso]()}</div>`; },
+};
+const factura = () => { const c = CUENTAS.find(x => x[0] === m.donde); return `<div class="fin-f"><div class="papel"><div><b>FINKO</b><span>INGRESO</span></div><div class="total"><span>TOTAL</span><b>${pesos(m.cuanto)}</b></div>${[['Fue de', m.que], ['Llegó a', m.donde], ['Ahora tienes', pesos(c[1] + Number(m.cuanto))], ['Fecha', { Hoy: 'Hoy, 29 dic', Ayer: 'Ayer, 28 dic' }[m.cuando] ?? 'Sáb, 26 dic'], ...(m.cada && m.cada !== 'Solo esta vez' ? [['Llega', m.cada]] : []), ...(m.nota ? [['Nota', m.nota.replace(/</g, '&lt;')]] : [])].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}<div class="sello">ANOTADO</div></div><button class="boton" data-nuevo>${i('i-plus')}Anotar otro</button></div>`; };
+function pinta() { const app = document.getElementById('app'); app.className = forma; app.innerHTML = barra() + (paso === 'factura' ? factura() : VISTA[forma]()); const c = app.querySelector('.charla'); if (c) c.scrollTop = 1e6; app.querySelector('#nota')?.focus(); }
+function ir(p) { detras.push(paso); paso = p; pinta(); }
+const siguiente = () => ir(PASOS.find(p => p !== 'mas' && !m[p]) ?? 'mas');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.pon) { m[d.pon] = d.valor; if (d.pon === 'que' && d.valor === 'Sueldo' && !m.cada) ir('cada'); else siguiente(); }
+  else if (d.tecla) { m.cuanto = d.tecla === 'Borrar' ? (m.cuanto || '').slice(0, -1) : ((m.cuanto || '') + d.tecla).replace(/^0+/, '').slice(0, 9); const f = document.querySelector('.cifra, .digo:last-child'); f.textContent = pesos(m.cuanto); f.style.setProperty('--n', pesos(m.cuanto).length); document.querySelector('[data-seguir]').disabled = !m.cuanto; }
+  else if ('seguir' in d) siguiente();
+  else if (d.ir) ir(d.ir);
+  else if ('nota' in d) { m.nota = document.getElementById('nota').value.trim(); siguiente(); }
+  else if ('factura' in d) { paso = 'factura'; pinta(); }
+  else if ('atras' in d) { if (!detras.length) return; paso = detras.pop(); if (CORTA[paso] && paso !== 'cuanto') delete m[paso]; if (paso === 'que') delete m.cada; pinta(); }
+  else if ('nuevo' in d) { m = {}; paso = 'que'; detras = []; pinta(); }
+});
+const prueba = document.getElementById('prueba');
+if (P.get('forma')) prueba.remove();
+else {
+  const elige = () => { prueba.innerHTML = 'Diseño ' + ['a', 'b', 'c'].map(f => `<button data-forma="${f}" aria-pressed="${f === forma}">${f.toUpperCase()}</button>`).join(''); };
+  prueba.addEventListener('click', (e) => { const f = e.target.dataset.forma; if (!f) return; forma = f; m = {}; paso = 'que'; detras = []; elige(); pinta(); });
+  elige();
+}
+pinta();
+</script></body></html>
