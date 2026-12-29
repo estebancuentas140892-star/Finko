@@ -48,7 +48,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó; antes, nada se da por hecho. **Con su visto bueno** se prueba todo, se arregla lo que falle y se publica sin preguntar. Si un arreglo cambia lo que vio, se le muestra de nuevo.
 
-**En el lienzo, un apartado a la vez:** aprobado y publicado, sale ([cómo](relevo/lienzo-al-dia.md)).
+**En el lienzo, un apartado a la vez** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Al aprobarlo, su dibujo reemplaza ese día al anterior y salen las opciones que no escogió. Al publicarlo, sale todo.
 
 **Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
 

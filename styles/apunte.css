@@ -14,7 +14,7 @@
   .formas .icon { flex: none; stroke-width: 2.2; }
   .formas__hablar,
   .formas__documento { min-height: 126px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, var(--portada-1), var(--portada-2)); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-portada-tinta); }
-  .formas .formas__hablar { flex-direction: column; gap: 8px; border-radius: var(--fk-redonda) var(--fk-punta) var(--fk-punta) var(--fk-punta); font-size: min(1.25rem, 5.6vw); }
+  .formas .formas__hablar { flex-direction: column; color: var(--fk-portada-tinta); gap: 8px; border-radius: var(--fk-redonda) var(--fk-punta) var(--fk-punta) var(--fk-punta); font-size: min(1.25rem, 5.6vw); }
   .formas__hablar .icon { --fk-icon-size: 42px; }
   .formas__documento { display: grid; grid-template: 1fr auto / repeat(2, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: var(--fk-punta) var(--fk-redonda) var(--fk-punta) var(--fk-punta); }
   .formas--sin-voz .formas__documento { grid-column: 1 / -1; border-top-left-radius: var(--fk-redonda); }

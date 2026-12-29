@@ -14,7 +14,7 @@
 **Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en tres momentos:
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
-2. **Al aprobarlo el usuario:** se dibuja o se corrige lo que escogió.
+2. **Al aprobarlo el usuario:** ese mismo día, sin esperar a publicar, la versión aprobada reemplaza a la anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. La página separa **"Te falta revisar"** de **"Aprobado"**.
 3. **Al publicarlo:** ese apartado sale del lienzo, y "Cómo van" lo dice.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
