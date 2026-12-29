@@ -62,7 +62,7 @@ for (const i of ['mercado', 'cafe', 'bus', 'moto', 'salud', 'mascotas']) copiar(
 copiar(join(AQUI, 'imagenes'), 'Pantallas');
 
 // En la página, los enlaces a los documentos van a GitHub.
-const web = t => t.replace(/\]\(\.\.\/([^)]+)\)/g, '](https://github.com/estebancuentas140892-star/Finko/blob/main/docs/$1)');
+const web = t => t.replace(/\]\((?:\.\.\/)+([^)]+)\)/g, '](https://github.com/estebancuentas140892-star/Finko/blob/main/docs/$1)');
 const piezas = readdirSync(join(AQUI, 'piezas')).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
 for (const n of piezas) {
   poner(`components/${n}/preview.html`, readFileSync(join(AQUI, `piezas/${n}.html`), 'utf8'));

@@ -37,7 +37,7 @@
 
 ## Lo que hoy se cruza
 
-- **Dos familias de íconos:** la de la app (en cuadro, con líneas negras) y la de Registrar (sueltos, sin líneas). Falta decidir si queda una.
+- **Los íconos:** queda una sola familia, la nueva (Carlos Mario, 2026-12-29, [ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)). La app muestra los anteriores hasta que estén todos.
 - **Los colores de Registrar:** Astrid pidió que cada formulario llevara el color de su sección; después, Carlos Mario pidió que el color dijera qué pasa con el dinero. Vale lo último cuando lo apruebe por número.
 - **El dorado:** en la app es del + y de dónde estás. En Registrar también está en letras y títulos.
 
@@ -69,10 +69,6 @@
 
 ![Cómo encajan las piezas](laminas/Conjuntos.jpg)
 
-**Los íconos.** Los de hoy en la app: metal vivo, líneas negras y grosor ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)). Hay una familia nueva, sin cuadro ni líneas negras, en "En proceso". Antes de mostrar un ícono se pone al lado de estos: si no parece hermano, no va. Los logos de bancos van en su metal, nunca planos.
-
-![Los íconos](laminas/Iconos.jpg)
-
 **Tino.** Claude nunca dibuja a Tino: lo describe y lo dibuja el usuario. La cabeza, el hocico, el cuello y el cuerpo no cambian. Todo lo demás: [dibujos-de-tino.md](../relevo/dibujos-de-tino.md).
 
 ![Tino](laminas/Tino.jpg)
@@ -87,9 +83,13 @@
 
 ### En proceso
 
-**La familia nueva de íconos.** Escogidos por Carlos Mario el 2026-12-29 en Registrar (ADR 381 D29, PR 281). No están en la app. Hoy y Ayer también los escogió; falta su visto de la billetera y las tarjetas.
+**La familia nueva de íconos.** Va en toda la app ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): todo ícono nuevo sigue esta receta. Los dibujos todavía no están en la app. Hoy y Ayer también los escogió; falta su visto de la billetera y las tarjetas.
 
 ![La familia nueva de íconos](laminas/IconosNuevos.jpg)
+
+**Los íconos de hoy.** Los de hoy en la app: metal vivo, líneas negras y grosor ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)). Los reemplaza la familia nueva: no se dibujan más así. Antes de mostrar un ícono se pone al lado de los nuevos: si no parece hermano, no va. Los logos de bancos van en su metal, nunca planos.
+
+![Los íconos](laminas/Iconos.jpg)
 
 **Anotar, como una conversación.** Aceptado por Carlos Mario en el chat; falta que lo apruebe por número en el lienzo (ADR 381 D25 a D35, PR 281). Falta saber si el aspecto de la conversación pasa a todas las pantallas de Gasté. Falta su visto de la billetera y las tarjetas de la última imagen.
 

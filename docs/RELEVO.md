@@ -72,7 +72,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca (cuenta de Carlos Mario)
-- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md), sin crear reglas. **Se espera:** que lo revise, y si los íconos nuevos van en toda la app.
+- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md), sin crear reglas. **Se espera:** que lo revise.
+- **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja el grupo 1.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
@@ -106,7 +107,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los íconos propios (cuenta de Linay)
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
-- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
+- **Cambió el 2026-12-29:** los reemplaza el ADR 396. Ya no se dibujan más así.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban, no el repositorio.

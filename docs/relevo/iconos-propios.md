@@ -1,5 +1,7 @@
 # Los íconos propios de Finko
 
+> **2026-12-29: los reemplaza una sola familia nueva** ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md), [en qué va](iconos-una-familia/README.md)). Siguen en la app hasta que estén todos los nuevos. Los colores de abajo siguen valiendo.
+
 > Revisado: 2026-12-27. **Estado: en la app, la barra ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) y las categorías ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)), con el metal de los bancos y líneas negras ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)). Faltan dibujos.** Los dibuja el usuario en Illustrator; los originales están en su computador, no en el repositorio.
 > **Para qué:** que Finko tenga una identidad propia. El cuadro completo es el objeto: la camisa, el bus, la taza.
 

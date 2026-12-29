@@ -15,7 +15,7 @@
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
-**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. La imagen de lo que escogió se copia en [`aprobado/`](aprobado/), con datos inventados: los enlaces y archivos de un chat no abren desde otra cuenta. Al quedar `lista`, el bloque baja a dos líneas y se borra su imagen.
+**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. La imagen de lo que escogió se copia en [`aprobado/`](aprobado/), con datos inventados: los enlaces y archivos de un chat no abren desde otra cuenta. Al quedar `lista`, baja a dos líneas y se borra su imagen.
 
 ---
 
@@ -23,12 +23,13 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)). Se ve en [`capturas/`](capturas/README.md).
-  - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda. Avanzado: estadísticas, análisis e inversión.
+  - 2026-12-29. Una sola familia de íconos ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). [En qué va](relevo/iconos-una-familia/README.md).
+  - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)): [`capturas/`](capturas/README.md).
+  - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-29. Las secciones no llevan flecha: la barra, Más y Buscar llegan a todo. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
-  - 2026-12-29. El aviso de Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
-  - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita: queda el del celular.
+  - 2026-12-29. Las secciones no llevan flecha; ventanas y formularios, sí ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
+  - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
+  - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras es el del celular.
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez.
 
