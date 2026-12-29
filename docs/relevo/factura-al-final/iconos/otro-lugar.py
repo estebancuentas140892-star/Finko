@@ -85,3 +85,10 @@ z=zz.intersection(cuerpo.buffer(-.05))
 mons=U([Point(8.9,4.4).buffer(2.3),Point(15.1,4.4).buffer(2.3),Point(12,2.9).buffer(2.4)]).difference(rb(6.4,6.4,17.6,8.6,1).buffer(.5))
 O['guaca']=[['p',path(lim(v.difference(zz.buffer(.35))))],['y',path(U([z,mons]))]]
 json.dump(O,open('/tmp/t/otro.json','w'))
+O=json.load(open('/tmp/t/otro.json'))
+cu=rb(.2,3.6,23.8,20.4,2.7); chip=rb(3.4,8.2,9.2,12.9,1.15)
+lin=U([LineString([(3,10.55),(5.1,10.55)]),LineString([(7.5,10.55),(9.6,10.55)]),rb(5,9.3,7.6,11.8,.6).boundary]).buffer(.2)
+mm=cruz(19,16.2,2.5,.78)
+for n,k in (('black','k'),('platino','t')):
+    O[n]=[[k,path(G(cu.difference(chip.buffer(.35)).difference(mm.buffer(.02))))],['y' if k=='k' else 'o',path(G(chip.difference(lin)))],['y' if k=='k' else 'n',path(G(mm))]]
+json.dump(O,open('/tmp/t/otro.json','w'))
