@@ -56,7 +56,7 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
-| Tino de Gasté | **se vuelve a dibujar** (2026-12-28): se ve muy gordo. En la muestra, el primero | [cómo queda](imagenes/tino-gaste.webp), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
+| Tino de Gasté | el segundo dibujo gustó y es el mismo Tino; **falta cambiarle la cara a pensativo** (2026-12-28). En la muestra, el primero | [cómo queda](imagenes/tino-gaste-nuevo.webp), [prompt 30](../prompts-de-tino.md) |
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **se vuelve a dibujar** (2026-12-28): cambió el personaje. En la muestra, el primero | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |

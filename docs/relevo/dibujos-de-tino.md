@@ -17,7 +17,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Paso | Quién | Qué hace |
 |---|---|---|
 | 1. Mirar | Claude | El espacio que queda libre, y las secciones 3 a 5, para no pedir dos veces el mismo dibujo |
-| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/boceto-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
+| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/boceto-preste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
 | 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
 | 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
 | 5. Poner | Claude | **Mide el dibujo limpio contra el original** (regla 6). Si no cumple, vuelve al paso 3. Si cumple, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
@@ -49,11 +49,17 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
 
-**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que falta (ejemplo: Retiré).
+**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que falta o cambia (ejemplos: Retiré y la cara de Gasté).
 
 **4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
-**5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
+**5. Actúa según el lugar, y con gracia** (Astrid, 2026-12-28; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. La gente se encariña con quien le saca una sonrisa.
+
+- **Primero la emoción, después la pose.** Antes del boceto se escribe en una frase qué está pensando Tino. En Gasté: "¿en qué momento gasté tanto?". Si la frase sirve para otra ventana, no es de esa.
+- **Una escena pequeña con un tropiezo gracioso,** que se entienda en un segundo y sin texto: algo no sale, pesa, se le escapa o le cuesta soltarlo.
+- **El chiste es de Tino, nunca de la persona.** Ni triste, ni bravo, ni regañando: nadie se debe sentir juzgado por anotar.
+- **Serio y tranquilo** en deudas, lo vencido, emergencias y salud.
+- Nada de esto cambia al personaje (regla 6): la gracia sale de las cejas, los ojos, la boca y los brazos.
 
 **6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
 
@@ -71,7 +77,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Brazo, en su grueso | 0,28 | **0,35** | sin medir | sin medir |
 | Cintura al frente: de la esquina de la boca hacia adelante, en la línea | 0,41 | **0,58** | lo tapa el carriel | sin medir |
 
-Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El segundo Retiré, dibujado con el boceto calcado, sí:** 1,22 de hocico, 0,73 de nuca, 0,85 de cuello, 0,31 de brazo y 0,43 de cintura. A Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
+Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El segundo Retiré, dibujado con el boceto calcado, sí:** 1,22 de hocico, 0,73 de nuca, 0,85 de cuello, 0,31 de brazo y 0,43 de cintura. **El segundo Gasté, también:** la cabeza, el cuello y el cuerpo caen casi encima del original, con 0,33 de brazo y 0,43 de cintura. Al primer Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
 
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
@@ -79,12 +85,22 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 
 Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`, dibujado y puesto, sin publicar; `boceto entregado`, falta que Astrid lo dibuje; `idea`, falta que la apruebe.
 
+**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: hoy solo el de Gasté ya trae su escena.
+
+| Ventana | La escena | Visto |
+|---|---|---|
+| Gasté | Ceja levantada, boca torcida y los ojos en el recibo | aprobada |
+| Retiré | Hala con fuerza un billete que no quiere salir de la boquilla | aprobada |
+| Me llegó | Feliz, con los ojos muy abiertos, ataja las monedas con el carriel | aprobada |
+| Presté | Entrega las monedas, pero le cuesta soltarlas | aprobada |
+| Transferí | Pasa una moneda de una mano a la otra, casi se le escapa y la sigue haciendo bizco | propuesta, falta su visto |
+
 **Registrar (el +).** Todas se programan en el turno de Registrar. La muestra: [`muestra.html`](factura-al-final/muestra.html).
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
-| Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | **se vuelve a dibujar:** Astrid lo vio muy gordo. En la muestra sigue el [primero](tino/tino-gaste.svg), mientras llega | [boceto](tino/boceto-gaste.webp), [ventana vacía](tino/ventana-gaste.webp), prompt 30 |
+| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **falta cambiarle la cara y subir apenas el carriel.** El segundo dibujo ya es el mismo Tino y a Astrid le gustó ([cómo queda](factura-al-final/imagenes/tino-gaste-nuevo.webp)); sonríe, y nadie celebra un gasto. En la muestra sigue el [primero](tino/tino-gaste.svg) | [dibujo por corregir](tino/gaste-para-corregir.webp), [boceto](tino/boceto-gaste.webp), [ventana vacía](tino/ventana-gaste.webp), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
 | Retiré | Saca un billete de una boquilla pequeña, apoyada en el borde, como la de un cajero (Astrid, 2026-12-28). El cajero completo le quitaría espacio | **falta completarle el carriel y ponerle la boquilla.** El segundo dibujo conserva las proporciones ([cómo queda](factura-al-final/imagenes/tino-retire-nuevo.webp)), pero el carriel llegó cortado. En la muestra sigue el [primero](tino/tino-retire.png) | [dibujo por corregir](tino/retire-para-corregir.webp), [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
