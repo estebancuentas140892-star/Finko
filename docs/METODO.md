@@ -46,7 +46,7 @@
 
 Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 7. Ningún otro se salta.
 
-**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le vuelve a mostrar si un arreglo cambia lo que aprobó.
+**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren y se arregla lo que falle. **Antes de publicar ve cómo quedó en la app,** con lo que cambió frente a lo aprobado, y **sin su visto bueno no se publica ni se da por hecho** (Carlos Mario, 2026-12-28).
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas trabajan en la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina, pero no se abre nada nuevo; solo se salta el turno un error que daña datos o un valor legal con fecha. Está lista cuando:
 
@@ -63,7 +63,7 @@ Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco 
 
 ## 4. Quién hace qué
 
-- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (aprobar el diseño ya lo incluye).
+- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (lo incluye su visto a cómo quedó).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 - **Una duda que no frena:** se sigue con lo recomendado y se dice. Solo se espera respuesta si no se puede deshacer.
 

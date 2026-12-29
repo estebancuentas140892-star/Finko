@@ -7,7 +7,7 @@ description: Ejecuta el cierre de una tarea de Finko: las compuertas de verifica
 
 **Punto único de ejecución del cierre.** `CONTRIBUTING.md` es dueño de qué se exige; este archivo, de cómo se ejecuta.
 
-**Si cambió lo que se ve, empieza cuando el usuario aprobó el diseño** (`METODO.md` sección 3). En verde, se publica sin preguntar otra vez.
+**Si cambió lo que se ve, empieza cuando el usuario aprobó el diseño** (`METODO.md` sección 3). En verde, ve cómo quedó y, con su visto bueno, se publica.
 
 Orden: compuertas, commit, capturas, documentos, techos, reporte. No se salta.
 

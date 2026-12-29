@@ -285,9 +285,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
-    // Monto con el teclado de Finko: "Continuar" y el teclado a la vista.
+    // Monto con el teclado de Finko: "Listo" y las teclas a la vista.
     const form = page.locator('#form-gasto');
-    const continuar = form.locator('[data-etapa="monto"] .modal__footer--principal .btn-primary');
+    const continuar = form.locator('[data-gasto-seguir="monto"]');
     await expect(continuar).toBeInViewport();
     await expect(form.locator('.kp__k[data-tecla="0"]')).toBeInViewport();
     for (const t of ['2', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();

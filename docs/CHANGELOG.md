@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-28
+
+Pedido de Carlos Mario. SW v1175. [ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md).
+
+- Las cuentas viven en `modules/ui/calculadora.js`, sin DOM. El campo recibe el resultado mientras se escribe, y se vacía si la cuenta no da.
+- Sale el código de los valores en palabras. El teclado del teléfono pasa a un interruptor en Ajustes.
+- Las opciones para lector de pantalla salen encima de las teclas al llegar con Tab: si las empujaban, el toque siguiente se perdía.
+- Sin centavos, escribir "1,500" es mil quinientos: así lo pegan muchas personas.
+
 ### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
 
 SW v1174. [ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md).

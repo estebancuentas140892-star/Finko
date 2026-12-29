@@ -292,6 +292,7 @@
 
 /* La operación, debajo de la cifra: lo que se escribió y lo que falta. */
 .kp-cuenta { display: block; scroll-margin-bottom: 84px; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-regular); letter-spacing: 0; color: var(--fk-text-primary); overflow-wrap: anywhere; }
+.fac .kp-cuenta { flex: 1 0 100%; } /* en la factura, siempre en su renglón */
 .kp-cuenta__t, .kp-cuenta__nota { display: block; }
 .kp-cuenta__t { font-weight: var(--fk-font-semibold); }
 .kp-cuenta__nota { font-size: 0.9375rem; color: var(--fk-text-secondary); }
