@@ -267,16 +267,17 @@ export const largoDelSaludo = (nombre, palabra = 'Hola') => {
 };
 
 /**
- * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino, con la
- * libreta, y debajo un cuadro con los lugares.
- * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string }} [d]
+ * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino y, debajo,
+ * un cuadro con los lugares. En la primera vez Tino busca en su carriel (ADR 389);
+ * en Inicio sigue con la libreta hasta que le toque a esa ventana.
+ * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string, tino?: string }} [d]
  */
-export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo' } = {}) {
+export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo', tino = htmlTinoEnCapas('donde', 'pu__tino') } = {}) {
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
         <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
-        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+        ${tino}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>

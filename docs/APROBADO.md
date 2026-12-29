@@ -62,7 +62,7 @@
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). Escogidos [sus íconos](aprobado/primera-impresion-iconos.jpg): mandala, ruana, celular y triángulo con sombrero para avisar.
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y el hijo con su mamá.
+- **Falta su visto:** el Tino de "¿Dónde tienes tu dinero?" (389). **Falta dibujo:** el hijo con su mamá.
 - **Falta su visto:** ese estilo en lo otro ([394](relevo/primera-impresion.md)).
 - **Sigue:** su visto, 2 a 9.
 

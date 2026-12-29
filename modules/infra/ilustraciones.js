@@ -190,6 +190,7 @@ export const TINO_EN_CAPAS = Object.freeze({
   retire: { ancho: 760, alto: 833 },
   balcon: { ancho: 760, alto: 753 }, // "¿Cómo te llamas?" (ADR 388)
   escribe: { ancho: 760, alto: 823 }, // "Dime cuánto hay" (ADR 390)
+  donde: { ancho: 760, alto: 976 }, // "¿Dónde tienes tu dinero?" (ADR 389)
 });
 
 /** @param {string} pose clave de TINO_EN_CAPAS */

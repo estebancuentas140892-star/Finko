@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 44).
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). El Tino de "¿Dónde tienes tu dinero?" (389), en el lienzo: **falta su visto**.
 - "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
 - **"¿Cómo te llamas?" con paisaje** (392): en la app. Su mano (43), en el lienzo: **falta su visto**.
 - **Ese estilo** (394) y los colores (395): PR 295. **Se espera** su visto, del 2 al 9. Sigue: 393.

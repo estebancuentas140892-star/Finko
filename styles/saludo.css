@@ -162,6 +162,22 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante { --fk-
   .pu--saludo .pu-globo__finko { display: inline; }
 }
 
+/* ── "¿DÓNDE TIENES TU DINERO?" (ADR 389) ─────────────────────────
+   Tino busca en su carriel, que cuelga por delante de la línea: queda al
+   121 % del ancho y el carriel baja un 7,4 % más. */
+.pu--lugares .pu-llegada:has([data-pose="donde"]) { overflow: visible; }
+.pu__tino[data-pose="donde"] { --tino-ancho: min(322px, 82vw, 100cqh / 1.21); --tino-arriba: calc(100% - 1.21 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 4px; overflow: visible; }
+.pu__tino[data-pose="donde"] > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
+.pu__tino[data-pose="donde"] > img:first-child { clip-path: inset(0 0 calc(5.75% + 1.5px)); }
+.pu__tino[data-pose="donde"]::after { content: none; }
+/* Donde Tino sale más grande, la pregunta baja un poco: el carriel no la toca. */
+@media (min-height: 760px) and (max-width: 1023px) {
+  body .pu--lugares:has([data-pose="donde"]) > .pu-cuadro { padding-top: 24px; }
+}
+@media (min-width: 1024px) {
+  .pu--lugares .pu__tino[data-pose="donde"] { --tino-ancho: 140px; width: 100%; }
+}
+
 /* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
    Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
    La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */

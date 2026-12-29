@@ -534,6 +534,8 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-balcon-f.webp',
   './assets/tino/tino-escribe.webp',
   './assets/tino/tino-escribe-f.webp',
+  './assets/tino/tino-donde.webp',
+  './assets/tino/tino-donde-f.webp',
   './assets/tino/tino-retire.webp',
   './assets/tino/tino-retire-f.webp',
   './assets/tino/tino-ataja.webp',
