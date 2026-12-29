@@ -6,7 +6,7 @@
 | Grupo | Íconos | En qué va |
 |---|---|---|
 | Ya escogidos | Mercado, Restaurantes, Café, Antojos, Transporte, Moto, Carro, Salud | Carlos Mario, 2026-12-29 (PR 281) |
-| 1. Casa y familia | Hogar, Familia, Mascotas, Cuidado personal | [seis ideas de cada uno](grupo-1.jpg). No quedó la 1 en todos: **falta que escoja en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR)** |
+| 1. Casa y familia | **Escogidos** (Carlos Mario, 2026-12-29): Cuidado personal, la crema de dispensador (4); Familia, los tres bajo una sola ruana, el que ya escogió Astrid ([cómo se hace](https://github.com/estebancuentas140892-star/Finko/blob/claude/project-thread-qj7g1a/docs/relevo/iconos-familia/iconos.py), ADR 394 D7). **Por escoger:** Hogar, pidió una finca colonial; Mascotas, le gusta la lora, pero que se entienda | [las ideas](grupo-1.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR). Sugeridas: Hogar 7 y Mascotas 8 |
 | 2. Estudio y gustos | Educación, Entretenimiento, Ropa, Tecnología, Otros | por dibujar |
 | 3 en adelante | Los de Fijos y las partes de Más | por dibujar, de a cuatro o cinco |
 

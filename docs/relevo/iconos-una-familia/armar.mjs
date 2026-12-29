@@ -23,8 +23,10 @@ export const icono = (dibujo, color, L, z) => {
 };
 // La página para escoger: <carpeta>/escoger.html
 const par = (c) => [tonos(c, true), tonos(c, false)], envuelto = (d) => `<path transform="scale(2.6667)" d="${d}" fill="#fff" fill-rule="evenodd"/>`;
-const datos = GRUPOS.filter((g) => g.id === +n).flatMap((g) => Object.entries(g.categorias).map(([k, v]) => ({ id: k, nombre: k, rec: v.rec, por: v.por, tonos: par(v.color), op: v.ideas.map((i) => i[0]), d: v.ideas.map((i) => i[1]) })));
-const hermanosPagina = ['Mercado', 'Café', 'Moto', 'Salud'].map((k) => ({ nombre: k, tonos: par(COLOR[k]), d: [envuelto(APROBADOS[k])] }));
+const datos = GRUPOS.filter((g) => g.id === +n).flatMap((g) => Object.entries(g.categorias).filter(([, v]) => !v.lista).map(([k, v]) => ({ id: k, nombre: k, rec: v.rec, nuevas: v.nuevas ?? 0, por: v.por, tonos: par(v.color), op: v.ideas.map((i) => i[0]), d: v.ideas.map((i) => i[1]) })));
+// Las ya escogidas van arriba: `lista` es el número de la idea, o un texto si el dibujo está en aprobados.json
+const escogidas = GRUPOS.flatMap((g) => Object.entries(g.categorias).filter(([, v]) => v.lista).map(([k, v]) => ({ nombre: k, tonos: par(v.color), d: [typeof v.lista === 'number' ? v.ideas[v.lista - 1][1] : envuelto(APROBADOS[k])] })));
+const hermanosPagina = [...['Mercado', 'Café', 'Moto', 'Salud'].map((k) => ({ nombre: k, tonos: par(COLOR[k]), d: [envuelto(APROBADOS[k])] })), ...escogidas];
 writeFileSync(join(salida, 'escoger.html'), readFileSync(join(AQUI, 'escoger.html'), 'utf8').replace('/*DATOS*/[]', () => JSON.stringify(datos)).replace('/*HERMANOS*/[]', () => JSON.stringify(hermanosPagina)));
 const G = GRUPOS.find((g) => g.id === +n);
 const casilla = (L, svg, txt, extra = '') => `<div class="c ${L ? 'l' : 'd'}" style="${extra}">${svg}<b>${txt}</b></div>`;
