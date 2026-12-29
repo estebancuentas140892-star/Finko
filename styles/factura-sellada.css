@@ -26,7 +26,7 @@
   .fsel__papel :is(.fsel__que, .fsel__total) { color: var(--fk-tiquete-tinta); }
   .fsel__que { padding-top: 9px; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
   .fsel__total > b { font-size: min(2.25rem, calc((min(100vw, 452px) - 140px) / var(--n, 1) * 1.6)); line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; -webkit-text-stroke: 0.9px currentColor; }
-  .fsel__papel .fac__fila { flex-wrap: nowrap; min-height: clamp(30px, 5dvh, 42px); }
+  .fsel__papel .fac__fila { flex-wrap: nowrap; font-size: min(1rem, 5vw); min-height: clamp(30px, 5dvh, 42px); }
   .fsel__papel .fac__fila > span { flex: none; }
   .fsel__papel .fac__fila > b { flex: 0 1 auto; display: block; }
   .fsel__pie { display: flex; align-items: center; gap: 4px; padding-top: 8px; }

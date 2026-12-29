@@ -122,3 +122,42 @@ export async function cambiarQue(page, tipo) {
   await page.click('.ent [data-action="mano-atras"]');
   await llenarAMano(page, tipo);
 }
+
+const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+
+/** A una de las tres preguntas de un gasto (ADR 381): 0 cuánto, 1 en qué, 2 con qué. En los demás formularios no hace nada. */
+export async function aLaPregunta(page, paso) {
+  await expect(page.locator('#modal-mano[data-open] :is(.preg, #mano-monto)').first()).toBeVisible();
+  if (await _enPreguntas(page) && !(await page.locator(`.preg [data-paso="${paso}"][aria-current]`).count())) await page.click(`.preg [data-paso="${paso}"]`);
+}
+
+/** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
+export async function nombrar(page, texto) {
+  await aLaPregunta(page, 1);
+  await page.fill('#mano-nombre', texto);
+  await page.locator('#mano-nombre').blur();
+}
+
+/** El valor y, si se pide, el nombre que se ven. */
+export async function esperar(page, valor, nombre) {
+  await aLaPregunta(page, 0);
+  await expect(page.locator('#mano-monto')).toHaveValue(valor);
+  if (nombre === undefined) return;
+  await aLaPregunta(page, 1);
+  await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
+}
+
+/** El botón de abajo. Un gasto se aprueba en la última pregunta. */
+export async function guardarAMano(page) {
+  if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
+  await page.click('#mano-pie [data-action="mano-guardar"]');
+}
+
+/** Lo que dice la factura que sale al guardar un gasto; después se cierra. */
+export async function cerrarFactura(page, ...textos) {
+  const factura = page.locator('#modal-factura[data-open]');
+  await expect(factura).toHaveCount(1);
+  for (const t of textos) await expect(factura).toContainText(t);
+  await factura.locator('[data-action="modal-close"]').click();
+  await expect(factura).toHaveCount(0);
+}
