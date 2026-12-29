@@ -71,6 +71,27 @@ export function adrRepetidos(prs) {
 /** La sección en la que trabajan las cuatro cuentas (`docs/METODO.md`, sección 3). */
 export const vamosEn = relevo => relevo.match(/^\*\*Vamos en:\*\*\s*([^.\n]+)/m)?.[1].trim() ?? null;
 
+/** Las viñetas de `docs/APROBADO.md`, con la ventana a la que pertenecen. */
+export function aprobadas(texto) {
+  let ventana = null;
+  return texto.split('\n').flatMap(linea => {
+    if (linea.startsWith('## ')) ventana = linea.slice(3).trim();
+    return ventana && /^\s*- /.test(linea) ? [{ ventana, texto: linea.replace(/^\s*- /, '').trim() }] : [];
+  });
+}
+
+/** Lo que una rama escribió ahí y main todavía no tiene. */
+export function aprobadoSinUnir(rama, salida, main) {
+  const vistas = new Set([salida, main].flatMap(aprobadas).map(v => `${v.ventana}|${v.texto}`));
+  return aprobadas(rama).filter(v => !vistas.has(`${v.ventana}|${v.texto}`));
+}
+
+/** El bloque de una ventana, buscada por su nombre. */
+export function ventanaDe(texto, nombre) {
+  const bloque = texto.split(/^(?=## )/m).find(t => t.startsWith('## ') && nombre && t.split('\n')[0].includes(nombre));
+  return bloque?.replace(/\n-{3,}\s*$/, '').trim() ?? null;
+}
+
 export function haceCuanto(horas) {
   if (horas < 1) return `hace ${Math.max(1, Math.round(horas * 60))} min`;
   if (horas < 48) return `hace ${Math.round(horas)} h`;
@@ -91,6 +112,8 @@ async function prsAbiertos() {
   return r.json();
 }
 
+const verEn = ref => intentar(() => git('show', `${ref}:docs/APROBADO.md`), '');
+
 /** Todo lo que se sabe de un PR sin preguntarle a nadie. */
 function frente(pr) {
   const rama = pr.head.ref;
@@ -104,6 +127,7 @@ function frente(pr) {
     sigue: siguientePaso(registro, bloque),
     espera: campo(bloque?.texto, '(?:Se|Lo que se) espera'),
     archivos: git('diff', '--name-only', `origin/main...${ref}`).split('\n').filter(Boolean),
+    aprobado: aprobadoSinUnir(verEn(ref), verEn(git('merge-base', 'origin/main', ref)), verEn('origin/main')),
     atras: Number(git('rev-list', '--count', `${ref}..origin/main`)),
   };
 }
@@ -118,6 +142,7 @@ function resumen(f) {
 
 function detalle(f) {
   resumen(f);
+  if (f.aprobado.length) console.log(`\nLo aprobado que todavía no está en main:\n${f.aprobado.map(v => `  - ${v.ventana}: ${v.texto}`).join('\n')}`);
   if (f.bloque) console.log(`\nSu bloque en el relevo:\n${f.bloque.texto}`);
   console.log(`\nSus avances, del último al primero:\n${f.registro.map(m => `  - ${m.split('\n')[0]}`).join('\n') || '  ninguno'}`);
   console.log(`\nArchivos que lleva cambiados (${f.archivos.length}):\n${f.archivos.map(a => `  ${a}`).join('\n')}`);
@@ -145,6 +170,12 @@ async function principal() {
   console.log(`VAMOS EN: ${seccion ?? 'no lo dice'}. ${frentes.length} frentes abiertos.`);
   frentes.forEach(resumen);
 
+  const nuevas = frentes.flatMap(f => f.aprobado.map(v => ({ ...v, pr: f.pr.number })));
+  if (nuevas.length) {
+    console.log('\nAPROBADO EN OTRO CHAT Y TODAVÍA NO EN MAIN. Vale igual:');
+    for (const v of nuevas) console.log(`  - ${v.ventana} (#${v.pr}): ${v.texto}`);
+  }
+
   const avisos = adrRepetidos(prs).map(([n, quienes]) => `El ADR ${n} lo tomaron dos PR: ${quienes.map(q => `#${q}`).join(' y ')}. El que se una de segundo toma otro número.`);
   for (const [i, a] of frentes.entries()) {
     for (const b of frentes.slice(i + 1)) {
@@ -163,6 +194,8 @@ async function principal() {
 
   // "Llegue el que llegue, siempre sabe qué tiene que hacer" (el usuario, 2026-12-28).
   const libres = frentes.filter(f => situacion(f.horas, f.espera).startsWith('LIBRE'));
+  const ventana = ventanaDe(verEn('origin/main'), seccion);
+  if (ventana) console.log(`\nLO APROBADO EN LA VENTANA EN LA QUE VAMOS (las demás, en docs/APROBADO.md):\n${ventana}`);
   console.log('\nQUÉ HACER AHORA, si el usuario no pidió otra cosa:');
   console.log(`  1. Seguir con ${seccion ?? 'la sección que diga docs/RELEVO.md'}, hasta que él diga que quedó satisfecho. No se abre otra.`);
   if (libres.length) console.log(`  2. Si algo quedó a medias, terminarlo: ${libres.map(f => `#${f.pr.number}`).join(', ')}. Primero lo de esa sección. Cómo: pnpm run relevo ${libres[0].pr.number}`);

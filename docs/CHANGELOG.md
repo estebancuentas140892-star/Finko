@@ -28,6 +28,13 @@ Pedido de Carlos Mario, después de probar en su Redmi. SW v1171, [ADR 379](DECI
 - Cambiar de tema calcula la página una vez, no tres: la espera baja a la mitad en la simulación.
 - Se ve igual, con el mismo fundido.
 
+### feat(primer-uso): TIN.22, el total es el primer renglón · 2026-12-28
+
+SW v1171. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
+
+- `_htmlTotal()` va antes de los lugares; "Otro lugar" pasa al pie, encima de "Ver mi dinero".
+- Un solo lugar lleva el color de su banco; con dos o más, renglones claros con el ícono de Mis cuentas. Los que faltan miden igual y "Ver mi dinero" cierra el conjunto.
+
 ### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
 
 Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1170, [ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md); cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
@@ -44,6 +51,18 @@ Pedido de Carlos Mario. Sin cambios en funciones ni diseño. SW v1170, [ADR 379]
 - Lo que sale de su propia cuenta no gasta el ingreso: "Asignado", el ahorro sugerido y lo que falta se calculan sin ese pago.
 - El dinero de otra cuenta que ya va para un pago suyo no se ofrece para completar lo que falta.
 - La cuenta del ingreso se pregunta antes de leer el plan, porque de ella depende de dónde sale cada pago.
+
+### docs(repo): primero se aprueba el diseño, después se prueba y se publica · 2026-12-28
+
+- Regla del usuario, en [`METODO`](METODO.md) sección 3: las pruebas completas corren una vez, sobre el diseño aprobado, y se publica sin preguntar otra vez.
+
+### docs(repo): ORD.5, lo aprobado en cada chat lo ven las cuatro cuentas · 2026-12-28
+
+Pedido del usuario. Sin cambios en la app. Regla en [METODO](METODO.md), sección 6.
+
+- [`APROBADO.md`](APROBADO.md) reemplaza la sección 5 de OBJETIVO y lo que RELEVO guardaba por ventana en la 4. Se carga solo.
+- `pnpm run relevo` muestra lo aprobado que todavía está en la rama de un PR.
+- Fijos tenía su dibujo aprobado solo en la rama del PR 136, y dos casos de Inicio, solo en un commit: ya tienen imagen en `docs/aprobado/`.
 
 ### feat(primer-uso): TIN.21, la primera vez a prueba de todo · 2026-12-28
 

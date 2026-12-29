@@ -31,6 +31,8 @@
 
 **El nivel se escoge en "Tu perfil" - 2026-12-28**
 Tres teclas al tocar la inicial de Inicio ([ADR 384](DECISIONS/384-el-nivel-en-tu-perfil.md)). SW v1172.
+**El total es el primer renglón - 2026-12-28**
+En "¿Dónde tienes tu dinero?", y "Otro lugar" siempre se lee completo ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1171.
 
 **La app rápida en cualquier celular - 2026-12-28**
 Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). También al cambiar de tema. SW v1171.

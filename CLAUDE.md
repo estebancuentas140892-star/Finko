@@ -16,9 +16,10 @@ Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: manten
 
 ## 1. Mapa de documentos
 
-**Estos cuatro se cargan solos al abrir el proyecto.** Traen qué se busca, qué está aprobado, cómo se trabaja y en qué va cada cuenta. Si su texto no aparece en la sesión, se leen **antes de responder**. El usuario no tiene que repetir nada de lo que dicen:
+**Estos cinco se cargan solos.** Traen qué se busca, qué está aprobado, cómo se trabaja y en qué va cada cuenta. Si su texto no aparece en la sesión, se leen **antes de responder**. El usuario no tiene que repetir nada de lo que dicen:
 
 @docs/OBJETIVO.md
+@docs/APROBADO.md
 @docs/METODO.md
 @docs/RELEVO.md
 @docs/DISENO.md
@@ -28,7 +29,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | al arrancar: métricas y lo último | historia, comandos, runbooks |
-| [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | la forma de las secciones sin diseño propio (OBJETIVO, sección 5) |
+| [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | la forma de las secciones `sin dibujo` (APROBADO) |
 | [`docs/MAPA.md`](docs/MAPA.md) | **antes de tocar una sección:** qué tiene, dónde está cada pieza y qué más cambia | riesgos |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
@@ -48,7 +49,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 Reglas del usuario. Aplican siempre, sin pedirlas.
 
-**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos** (sección 6).
+**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos, y se sube en ese momento** (sección 6).
 
 **Una sección a la vez, hasta que el usuario quede satisfecho,** probada hasta lo más mínimo. **Al quitar algo, se va también su código** (`METODO.md`, sección 3).
 
@@ -62,7 +63,7 @@ Reglas del usuario. Aplican siempre, sin pedirlas.
 
 **Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
 
-**Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+**Primero se aprueba el diseño, después se prueba todo y se publica,** sin preguntar otra vez (`METODO.md`, sección 3). Se prueba varias veces en los tres niveles, como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
 
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. No se improvisa la secuencia.
 

@@ -511,26 +511,26 @@ NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes n
 
 ## 20. Carro
 
-Sale en: la categoría Carro.
+Sale en: la categoría Carro, pegado a la derecha. Corrige el dibujo que ya existe: se adjunta [`tino-carro.svg`](tino/tino-carro.svg) o su PNG.
 
 ```text
-Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+Corrige el dibujo adjunto de Tino manejando. Es la mascota de una app: conserva igual su cara, las gafas de sol, la sonrisa, el lápiz, el carriel, los colores y el estilo. Solo cambia lo que te pido.
 
 QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
 
-QUÉ HACE: Tino maneja con las dos manos sobre un timón, con gafas de sol oscuras y un codo afuera, como si fuera de paseo.
+QUÉ CAMBIAR: la cabrilla (el volante del carro) está cortada en diagonal por abajo a la derecha. Dibújala completa: un aro entero y redondo, sin ningún corte, del mismo color y grosor, con sus tres brazos y el centro. De su centro sale la columna de dirección, gruesa y café oscura, que baja en diagonal hacia la derecha y llega hasta la esquina inferior derecha del lienzo.
 
-CARA: relajado y creído, con sonrisa de lado.
+POSTURA: Tino va sentado de lado, mirando a la derecha. La mano del fondo agarra la cabrilla por arriba y el otro brazo descansa sobre el carriel, igual que ahora.
 
-TONO: gracioso y tierno. El chiste es de Tino, nunca de quien lo ve.
+DÓNDE VA: en la esquina inferior derecha de la pantalla de un celular. El borde derecho de la pantalla tapará una parte de la cabrilla, como si el celular fuera el carro, y una ventana tapará lo de más abajo. Por eso todo tiene que estar dibujado completo, aunque después no se vea. No dibujes el celular ni la ventana.
 
-ENCUADRE: de la cintura hacia arriba, centrado. No se ven las patas: el cuerpo llega hasta el borde de abajo del lienzo. Solo se ve el timón, no el carro. La cara ocupa cerca de la mitad del alto. Nada importante queda pegado a los bordes.
+ENCUADRE: de la cadera hacia arriba. Tino a la izquierda y la cabrilla a la derecha, a la altura de su pecho y su barriga. El cuerpo termina abajo en una línea recta horizontal, a la misma altura del borde de abajo de la cabrilla o un poco más abajo. Las orejas, los bigotes y el aro no tocan los bordes; solo la columna llega a la esquina. La cara ocupa cerca de la mitad del alto.
 
 LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
 
 ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
-NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. Tampoco dibujes puertas, tablero, vidrio ni sillas.
 ```
 
 ---
@@ -765,4 +765,30 @@ LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo bl
 ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 30. Gasté, "¿Cómo lo anotas?"
+
+Sale en: el + de Inicio, al tocar Gasté. Plantilla: [`plantilla-gaste.svg`](tino/plantilla-gaste.svg).
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: Tino acaba de comprar algo y te muestra dónde anotarlo. Está detrás de un borde, como detrás de un mostrador. Con la mano de la derecha muestra un recibo corto de papel blanco, a la altura del pecho y sin tapar el hocico. El otro brazo cuelga por delante del borde, justo en el centro del dibujo, y señala hacia abajo con un dedo.
+
+CARA: sonrisa grande y amable. Los ojos miran hacia abajo, a lo que está señalando.
+
+TONO: cálido, como un amigo que te ayuda.
+
+ENCUADRE: de la cintura hacia arriba, centrado. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. Solo la mano que señala baja de esa línea, y es delgada: ocupa menos de la décima parte del ancho. No dibujes el mostrador ni la línea. Orejas, bigotes y recibo completos, sin tocar los bordes. La cara ocupa cerca de la mitad del alto.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. El recibo lleva solo unas rayas, nada escrito.
 ```

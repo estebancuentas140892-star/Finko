@@ -7,6 +7,8 @@ description: Ejecuta el cierre de una tarea de Finko: las compuertas de verifica
 
 **Punto único de ejecución del cierre.** `CONTRIBUTING.md` es dueño de qué se exige; este archivo, de cómo se ejecuta.
 
+**Si cambió lo que se ve, empieza cuando el usuario aprobó el diseño** (`METODO.md` sección 3). En verde, se publica sin preguntar otra vez.
+
 Orden: compuertas, commit, capturas, documentos, techos, reporte. No se salta.
 
 ---
@@ -83,7 +85,8 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
 | `docs/OBJETIVO.md` | 9 |
-| `docs/METODO.md` | 11 |
+| `docs/METODO.md` | 12 |
+| `docs/APROBADO.md` | 14 |
 | `docs/MAPA.md` | 26 |
 | `docs/RELEVO.md`, `docs/DISENO.md` | 10 |
 | `docs/BOARD.md` | 40 |
@@ -100,7 +103,7 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | mes cerrado de `docs/changelog/` | 200 |
 
 ```bash
-for f in CLAUDE.md docs/OBJETIVO.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/MAPA.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
+for f in CLAUDE.md docs/OBJETIVO.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/APROBADO.md docs/MAPA.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
 ```
 
 **Vigencia:** todo documento que se toque actualiza su sello `Revisado: YYYY-MM-DD`. Los que pasen de 90 días sin cambios se verifican contra el código antes de citarlos como fuente de verdad:

@@ -33,7 +33,7 @@
 
 - **Terminado:** si cambió lo que se ve, su ventana queda al día en el lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
 - **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
-- **Lo que el usuario decidió en el chat** se anota en la sección 4, con fecha, el mismo día.
+- **Lo que el usuario aprobó** ya está en [APROBADO](APROBADO.md): se escribe en el momento, no al final.
 
 ### Qué no va acá
 
@@ -48,6 +48,17 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382), y en "Hoy" del lienzo: las diez sugerencias.
 - **Para el PR 246 (Astrid):** sus siete arreglos ya están en `main`. Le queda lo que sumó después: el total arriba y "Otro lugar" completo.
+### La pantalla de los lugares (cuenta de Astrid)
+- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 7:25 p. m. Sigue el PR 255 (cuenta de Carlos Mario, sin uso), con todo lo suyo.
+- **Todo aprobado,** 7:35 p. m. En prueba: todo el navegador. **El PR 255 ya no se une:** es una versión anterior.
+- **Siguiente paso:** unir el PR 246 sin preguntar otra vez y poner al día el lienzo.
+
+### La app rápida, publicada (cuenta de Carlos Mario)
+- En la app desde el PR 247 (ADR 379), con tope automático.
+- **Se espera:** que el usuario la pruebe en su Redmi.
+
+### Primera impresión, publicada (cuenta de Carlos Mario)
+- En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
@@ -57,12 +68,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; cerca del 8 de enero, el IPC. Va en un PR nuevo.
 
-### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) ya están programados: se traen del commit `feda4f04` cuando toque Inicio.
+### En pausa, para quien siga
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
+- **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
-- **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
+- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -72,13 +85,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final (cuenta de Astrid)
-- PR 250, [plan](relevo/factura-al-final/README.md). 2026-12-28, 4:45 p. m. Todo aprobado (ADR 381).
-- **Siguiente paso:** la parte 1, en el turno de Registrar.
+### Llenar fácil y la factura al final (cuenta de Carlos Mario, lo dejó Astrid)
+- [Plan](relevo/factura-al-final/README.md), ADR 381. **Se espera:** Tino de Gasté y Carro.
+- **Siguiente paso:** ponerlos en la muestra. Programar, en el turno de Registrar.
 
 ### Tino en cada espacio (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
+- **Se espera:** [los otros 10](relevo/dibujos-de-tino.md).
 
 ### Los íconos propios (cuenta de Linay)
 - En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
@@ -87,7 +100,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
-- **En pausa:** el 1 ya no se pega. Los demás se ajustan cuando le toque a su ventana.
+- **En pausa:** se ajustan cuando le toque a su ventana.
 - **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
 
 ---
@@ -114,16 +127,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ---
 
-## 4. Decidido en el chat hace poco
+## 4. Decidido en el chat
 
-- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte, con hoy y el cambio. Quien implementa un diseño lo actualiza ahí ([cómo](relevo/lienzo-al-dia.md)). Se prueba como quien menos sabe usar un celular.
-- **2026-12-28, seis reglas para las cuatro cuentas** ([METODO](METODO.md), secciones 3, 5, 6 y 8): una sección a la vez, lo que se quita se va completo, lo que alguien decide vale para todos, cualquiera sigue lo de otra, Claude decide los detalles y todo texto se entiende en su nivel, y el [mapa](MAPA.md) en vez de recorrer el código. Nada se pega en los proyectos: Claude las lee de acá.
-- **2026-12-27, cada cuenta y tarjeta, con los colores de su banco** ([ADR 372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
-- **2026-12-27, una compra a cuotas va en Deudas,** nunca en Fijos. **Los cuadros van al borde de la portada; barra, de metal.** [Lo demás que escogió](relevo/fijos-correcciones.md).
+Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
+
+- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte ([cómo](relevo/lienzo-al-dia.md)).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
-- **2026-12-25, lo que se diseña y lo que se programa van a la par.** Lo aprobado en un dibujo se prueba y se publica, una ventana a la vez. Si la app queda distinta al dibujo, Claude Design se entera antes de seguir.
-- **2026-12-24, solo se programa lo que Claude Design ya terminó.** Lo aprobado en un boceto (las casillas de marcar, los logos en cuadrícula, el teclado con cuentas) espera a que su ventana quede dibujada.
-- **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
-  1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
-  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva el análisis completo y, desde el 2026-12-28, solo CDT y fondos ([Guardado](relevo/ahorro-sin-meta.md)). La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
+- **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
