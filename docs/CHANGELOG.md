@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29
+
+SW v1180. Ficha: [`nube`](contexto/nube.md).
+
+- Entre guardar lo que llega y recargar pasan 0,6 s con lo de antes en memoria. Una sincronización ahí (volver a la app, recuperar la red o tocar "Sincronizar ahora") subía como borrado todo lo recién traído.
+- Ahora nada sincroniza mientras falta recargar: al traer los datos, al vincular el teléfono de un niño y al completar datos de una versión vieja.
+- Era la causa de la prueba intermitente de los dos dispositivos.
+
 ### feat(primera-impresion): Tino anota concentrado en "Dime cuánto hay" · 2026-12-29
 
 SW v1180. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D1 a D3.

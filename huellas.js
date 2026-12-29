@@ -364,7 +364,7 @@ self.HUELLAS = {
   './modules/dominio/config/familia-view.js': 'd7ccf70cb9f1',
   './modules/dominio/config/categorias.js': '2f4732aefc22',
   './modules/dominio/config/categorias-view.js': 'b09de30d03e9',
-  './modules/dominio/config/nube.js': '8d5a526dbfc0',
+  './modules/dominio/config/nube.js': '6053c68f10d6',
   './modules/dominio/config/nube-view.js': '90eb66fd136c',
   './docs/legal/terminos-y-condiciones.md': 'e2b6c097a9a5',
   './docs/legal/politica-de-privacidad.md': 'b3b9b98d34d1',
