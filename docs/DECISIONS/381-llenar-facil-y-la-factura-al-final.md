@@ -58,6 +58,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **Lo que se apartó de la muestra:** los Tinos de Me llegó, Presté y Transferí son el de la libreta hasta que llegue el suyo; "Leer documento" pregunta si tomar la foto o escoger un archivo; y la franja de la hora toma el color de la barra ([342](342-la-franja-del-celular-es-finko.md)).
 - **En Gasté, además** (2026-12-29):
   - La factura nueva solo dice cómo quedó la cuenta recién anotada. Al abrirla después ese saldo ya es otro, y no se dice.
+  - "Ver dónde quedó" enrolla el papel en su renglón, y tocar el renglón lo desenrolla.
   - Corregir abre la ventana de siempre, con "Pasar a Fijos". La factura trae Corregir, Borrar y, si lo hay, Ver el documento.
   - En un celular bajito, la fecha y la foto salen después de escribir cuánto: el teclado con cuentas ([387](387-el-teclado-hace-cuentas.md)) ocupa ese espacio.
   - Desde Movimientos, por ahora, solo los gastos del día a día abren su factura.
