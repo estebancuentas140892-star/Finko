@@ -60,8 +60,10 @@
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)).
   - 2026-12-28, Tino, grande en los pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg), [386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea; dice "¡Hola! Soy Tino". La pregunta, dentro del nombre.
+  - 2026-12-29, "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)): Tino anota; con las teclas, el saludo.
+  - 2026-12-29. "Entra con tu familia": [solo números](relevo/codigo-de-familia/README.md), con límite de intentos, verde hasta "Entrar" y X en la esquina. Falta en la app.
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y "Dime cuánto hay" ([boceto](relevo/tino/boceto-dime.webp)). Después, en las de niños, su hijo con la mamá.
+- **Faltan dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)), y las cejas de "Dime cuánto hay".
 - **Sigue:** que la pruebe y diga si quedó satisfecho. Lo legal, un abogado.
 
 ## 2. Inicio

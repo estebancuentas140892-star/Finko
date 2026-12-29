@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): Tino anota concentrado en "Dime cuánto hay" · 2026-12-29
+
+SW v1180. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D1 a D3.
+
+- El dibujo es de Astrid y va en dos capas: la libreta pasa por delante de la línea dorada.
+- Con la calculadora, el verde baja hasta las teclas y Tino le deja su lugar al saludo; si el saludo no cabe completo, no sale.
+- La sombra de la calculadora se quita con un hermano (`~`) y no con `:has()` en `html`, que recalculaba la página entera (`estilos-rapidos.test.js`).
+- Escrita y sin aplicar: la base del código de familia con 8 números y límite de intentos (`supabase/005`).
 ### style(avisos): el aviso, del color del lugar del que habla · 2026-12-29
 
 Pedido de Astrid. [ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md).

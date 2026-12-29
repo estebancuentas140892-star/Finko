@@ -45,16 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383).
-- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas: `saludo.css`.
-- **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
-- **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
-
-### El aviso de Deshacer (cuenta de Astrid)
-- PR 278, rama `claude/project-thread-aecpmr`, ADR 391. Con el visto de Astrid: no se rediseña. **Si Astrid se queda sin uso, sigue Carlos Mario.**
-- **Ya funciona:** el aviso en toda la app, con su prueba en los tres niveles (`aviso-del-lugar.test.js`) y sus documentos.
-- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, subir el SW, E2E completo, unir y poner el lienzo al día.
+### Entra con tu familia, "Dime cuánto hay" y el aviso de Deshacer (cuenta de Carlos Mario)
+- Rama `claude/project-thread-u1u5ye`. **Continúa los PR 276 y 278 de Astrid** por pedido de Carlos Mario (2026-12-29): salen juntos, con ADR 390 y 391. Ya trae el PR 253.
+- **Siguiente paso:** programar la ventana del código ([cómo](relevo/codigo-de-familia/README.md)). Se une después del 253, con todas las pruebas.
+- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (ADR 389) y las cejas de "Dime cuánto hay" ([prompts 35 y 39](relevo/prompts-de-tino.md)).
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **Por salir hoy (PR 253, SW v1180): antes de unir algo a `main`, avisar a esa cuenta.** ADR 385, con su visto bueno; trae el saludo de Tino (388 D3).

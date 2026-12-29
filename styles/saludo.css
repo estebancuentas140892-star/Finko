@@ -3,6 +3,7 @@
    Tino saluda de cerca, detrás de la línea dorada, y todo lo que se
    toca encaja debajo. Solo la pantalla del adulto: la del niño sigue
    en primer-uso.css, igual que antes.
+   "Dime cuánto hay" (ADR 390) usa la misma línea: ahí Tino anota.
    ============================================================ */
 
 /* ── LA LÍNEA DORADA SUBE A LOS LADOS (ADR 388 y 385 D22) ─────────
@@ -26,7 +27,7 @@ body:not(.kid, .light-theme) :is(.pu--lugares, .ini-lugares) .pu-cuadro { --fk-b
 .ini-lugares .pu-cuadro::before { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 29px; border-radius: 0 0 28px 28px; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol), 0 0 0 28px var(--fk-bg-base); clip-path: inset(1px 0 0); pointer-events: none; content: ''; }
 
 /* ── TINO Y SU LÍNEA ──────────────────────────────────────────── */
-.pu--saludo .pu-llegada { overflow: visible; }
+:is(.pu--saludo, .pu--abierto) .pu-llegada { overflow: visible; }
 .pu--saludo .pu-globo > span { display: block; text-wrap: balance; }
 /* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
    La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
@@ -77,4 +78,40 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   .pu--saludo.pu--nombre .pu-globo > b[data-largo="corto"] { font-size: 1.875rem; white-space: nowrap; }
+}
+
+/* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
+   Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
+   La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */
+.pu--abierto .pu__tino { --tino-ancho: min(380px, 90vw, 100cqh / 1.037); --tino-arriba: calc(100% - 1.037 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 4px; overflow: visible; }
+.pu--abierto .pu__tino > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
+.pu--abierto .pu__tino > img:first-child { clip-path: inset(0 0 calc(4.24% + 1.5px)); }
+.pu--abierto .pu__tino::after { content: none; }
+body .pu--abierto > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 24px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+/* En el computador, hasta donde deje ver todo el cuadro. */
+@media (min-width: 1024px) {
+  .pu--abierto .pu__tino { --tino-ancho: clamp(130px, 100vh - 590px, 190px); width: 100%; height: calc(1.037 * var(--tino-ancho)); }
+}
+/* Cuando no cabe Tino, el saludo toma su lugar: arriba no queda un hueco. */
+@media (max-height: 700px) and (max-width: 1023px) {
+  html:not([data-teclado]) .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu-globo { display: block; }
+}
+/* Con el teclado (ADR 390): el verde baja hasta la calculadora y abarca todo; Tino
+   le deja su lugar al saludo. Una sola línea dorada, entre el botón y las teclas. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  html[data-teclado] .primer-uso .modal__body:has(.pu--abierto) { padding-bottom: 0; }
+  html[data-teclado] .pu--abierto { position: relative; gap: 0; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) -8px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); }
+  html[data-teclado] .pu--abierto::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+  html[data-teclado] .pu--abierto > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin: 0; padding: 52px 14px 6px; background: none; }
+  html[data-teclado] .pu--abierto > .pu-llegada::after { content: none; }
+  html[data-teclado] .pu--abierto > .pu-llegada > .pu__volver { position: absolute; top: 0; left: 0; margin: 0; }
+  html[data-teclado] .pu--abierto .pu-globo { display: block; }
+  /* Si no cabe completo, no sale. */
+  @container (max-height: 80px) { html[data-teclado] .pu--abierto .pu-globo { visibility: hidden; } }
+  html[data-teclado] body:not(.kid) .pu--abierto > .pu-cuadro { margin: 0; padding: 0 12px 14px; background: none; }
+  #onboarding[data-open] ~ .bandeja--flotante { box-shadow: none; }
+}
+/* En los más bajitos, "Ver mi dinero" espera a que bajen las teclas. */
+@media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
+  html[data-teclado] .pu--abierto .pu__pie { display: none; }
 }
