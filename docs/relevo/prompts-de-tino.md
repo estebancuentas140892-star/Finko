@@ -1365,3 +1365,39 @@ ERRORES QUE NO QUIERO:
 
 ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si los dedos son más largos o el dorso más pequeño que en la imagen 1, corrígelo.
 ```
+
+## 44. "¿Dónde tienes tu dinero?", la corrección
+
+**Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
+
+- **Los granos los pone Claude,** copiados de [uno ya aprobado](tino/grano.webp) (`tino-cuenta.svg`): cuatro, separados, en la frente, de oreja a oreja. [Cómo quedan](tino/granos-frente.webp). Falta su visto.
+- **Por qué falló:** la otra IA calcó el boceto, con su carriel de cilindro y sus granos. La referencia es siempre un dibujo de Tino ya aprobado.
+
+```text
+Me encanta la expresión de Tino. Corrige este mismo dibujo, sin hacer uno nuevo.
+
+NO TOQUES NADA DE ESTO, déjalo exactamente igual: la cabeza, las orejas, el lápiz, los ojos, la mirada, las cejas, la boca, el hocico, los bigotes, la mano en la barbilla y ese brazo, la pose, el tamaño y el lugar de Tino en el lienzo, los colores y el grosor de las líneas.
+
+CAMBIA SOLO ESTAS TRES COSAS:
+
+1. EL CARRIEL. El que hiciste parece una olla: es liso, redondo y de un solo color. Bórralo completo y dibuja el carriel de Tino. Te adjunto dos imágenes de carrieles suyos, ya aprobados. Fíjate solo en el carriel, no en los brazos ni en lo demás:
+- 1-carriel-de-tino.png: así es el frente. Un bolso de cuero, más ancho que alto, con las esquinas de abajo redondeadas. El frente es de piel de vaca: crema con manchas café rojizo grandes e irregulares. Lo rodea un ribete de cuero café muy oscuro. En el centro lleva una correa corta con hebilla dorada. A un lado se ven sus pliegues, como un acordeón amarillo mostaza, y arriba, una argolla dorada de donde sale la correa.
+- 2-carriel-abierto-de-lado.png: así se abre. La tapa es una sola pieza de cuero y nace del borde de atrás del bolso: está unida a él de lado a lado, no flota ni está suelta.
+En este dibujo, el carriel va en el mismo lugar que la olla, del mismo ancho y con la base a la misma altura, visto de frente y apenas girado, para que se vean los pliegues amarillos por el lado derecho. La tapa está levantada hacia la barriga de Tino, y la mano de la izquierda la sostiene por la punta. Como se ve por dentro, es de cuero oscuro y lisa: las franjas de colores quedan por fuera y no se ven. Adentro del carriel está oscuro y vacío, sin granos: Tino no encuentra lo que busca. El codo de la derecha se apoya en el borde.
+
+2. LA ESPALDA. Abajo a la izquierda se ve doble: detrás del brazo sale otra forma con su propio contorno, como una segunda espalda. Tino tiene una sola espalda: un único contorno continuo que baja desde la nuca hasta el corte de abajo. El brazo sale del hombro y va por delante, con su propia línea. Entre el brazo y la espalda no hay ninguna otra línea ni otra forma.
+Quita también la correa que cruza por debajo del brazo. La correa es una sola: baja del cuello por el pecho, con su hebilla, y llega a la argolla del carriel.
+
+3. LOS GRANOS DE CAFÉ. Quítalos todos. Donde estaban, completa la frente, las orejas, la punta del lápiz y el contorno de la cabeza, como en el SVG de Tino que te di al principio. No dibujes otros granos en ninguna parte: esos los pongo yo después.
+
+ENTRÉGAME UNA SOLA IMAGEN: Tino solo, completo, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, o en SVG. El fondo va limpio: en el anterior quedaron muchos puntitos sueltos, sobre todo debajo del carriel. No dejes ninguno. El cuerpo termina abajo en un corte recto, sin línea oscura; el carriel va completo y baja un poco más que el cuerpo.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon la cabeza encima de la del dibujo anterior: ¿es idéntica, menos los granos?
+2. ¿Se nota de una vez que es un carriel de cuero con piel de vaca, y no una olla ni un balde?
+3. ¿La tapa está unida al borde de atrás, sin flotar?
+4. Sigue con el dedo el contorno de la espalda: ¿es una sola línea, de la nuca hasta abajo?
+5. ¿Hay dos brazos, dos manos, un carriel, una correa y ningún grano de café?
+6. ¿El fondo es transparente y no tiene puntos?
+Si algo falla, corrígelo antes de entregar.
+```
