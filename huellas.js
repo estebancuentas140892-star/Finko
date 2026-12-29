@@ -44,7 +44,7 @@ self.HUELLAS = {
   './styles/dinero-pasa.css': 'b02b741932ce',
   './styles/botones-y-ventanas.css': 'aa28da08be40',
   './styles/claro.css': '37a9c1409587',
-  './styles/saludo.css': 'a004c3f3f603',
+  './styles/saludo.css': '289231e91e1b',
   './styles/fijos.css': '7d5dc87c678d',
   './styles/deudas.css': '0c01104ec42a',
   './styles/limites.css': 'c7dd4c2fa6c4',
