@@ -86,13 +86,13 @@ test.describe('primer uso (ADR 271)', () => {
     // Con el teclado abierto ese botón espera: "Listo" lo baja.
     await page.locator('#lugar-monto').blur();
     await page.locator('[data-action="lugar-agregar"]').click();
-    await expect(cuadros).toHaveCount(6);
+    await expect(cuadros).toHaveCount(5);
     await expect(onb(page).locator('.pu-listo')).toContainText('Cooperativa');
     expect(await sobra()).toBeLessThanOrEqual(1);
 
     await otro();
     await onb(page).locator('[data-action="lugar-quitar"]').click();
-    await expect(cuadros).toHaveCount(6);
+    await expect(cuadros).toHaveCount(5);
     await expect(onb(page).locator('.pu-listo')).toContainText('$250.000');
   });
 
@@ -301,6 +301,74 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('.pu-velo').click({ position: { x: 190, y: 30 } });
     await expect(hoja).toHaveCount(0);
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
+  });
+
+  test('con todos los lugares llenos, el total va arriba y los dos botones quedan completos abajo (ADR 383)', async ({ page }) => {
+    for (const [width, height, letra] of [[320, 568, 100], [360, 640, 130], [393, 700, 100]]) {
+      await page.setViewportSize({ width, height });
+      const lugares = ['nequi', 'daviplata', 'bancolombia', 'davivienda', 'efectivo', 'nu', 'lulo'].map(id => ({ id, monto: 99_000_000, nombre: '' }));
+      await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await expect(page.locator('#lugares-suma')).toHaveText('$693.000.000');
+      const m = await page.evaluate(() => {
+        const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
+        const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
+        const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
+        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map(e => {
+          const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
+          return getComputedStyle(e).borderRadius === '30%' && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+        });
+        return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+      });
+      expect(m, `${width} x ${height}`).toEqual({ iconos: true, primero: true, abajo: true, enOrden: true, caben: true });
+    }
+  });
+
+  test('un solo lugar lleva el color de su banco; con dos, renglones claros, y al quitar uno vuelve el color (ADR 383 D7)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares: [{ id: 'nequi', monto: 250_000, nombre: '' }], abierto: null } } }));
+    await page.goto('/');
+    const filas = page.locator('.pu--lista .pu-listo');
+    const letra = () => filas.first().evaluate(e => getComputedStyle(e).color);
+    await expect(filas).toHaveCount(1);
+    await expect(filas).toHaveClass(/pu-listo--solo/);
+    expect(await letra()).toBe('rgb(255, 255, 255)');
+    await page.locator('.pu--lista [data-lugar="bancolombia"]').click();
+    await page.fill('#lugar-monto', '100000');
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await expect(filas).toHaveCount(2);
+    await expect(page.locator('.pu-listo--solo')).toHaveCount(0);
+    expect(await letra()).not.toBe('rgb(255, 255, 255)');
+    await filas.first().click();
+    await page.locator('[data-action="lugar-quitar"]').click();
+    await expect(filas).toHaveCount(1);
+    await expect(filas).toHaveClass(/pu-listo--solo/);
+    await expect(filas).toContainText('Bancolombia');
+    expect(await letra(), 'sobre el amarillo, letra oscura').not.toBe('rgb(255, 255, 255)');
+  });
+
+  test('debajo de la lista, los que faltan miden igual, y dos o uno son renglones (ADR 383 D5)', async ({ page }) => {
+    for (const [width, height] of [[320, 568], [360, 740], [393, 787]]) {
+      await page.setViewportSize({ width, height });
+      for (const [usados, porFila] of [[1, width < 360 ? 2 : 4], [2, 3], [3, 2], [4, 1]]) {
+        const lugares = ['nequi', 'bancolombia', 'daviplata', 'davivienda'].slice(0, usados).map(id => ({ id, monto: 250_000, nombre: '' }));
+        await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
+        await page.goto('/');
+        await expect(page.locator('.pu-listo')).toHaveCount(usados);
+        const m = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => e.getBoundingClientRect()).map(c => ({ ancho: Math.round(c.width), alto: Math.round(c.height), y: Math.round(c.top) })));
+        const caso = `${usados} usados a ${width} px`;
+        expect(m, caso).toHaveLength(5 - usados);
+        const puntas = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => getComputedStyle(e).borderRadius.split(' ').length));
+        // Una sola medida es la casilla cuadrada; dos, la que lleva curvas.
+        if (porFila > 2) expect(puntas, caso).toEqual(porFila === 4 ? [2, 1, 1, 2] : [2, 1, 2]);
+        expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
+        expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
+        if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
+        if (usados >= 3) expect(m[0].alto, caso).toBeLessThanOrEqual(64);
+      }
+    }
   });
 
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {

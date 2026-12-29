@@ -1,7 +1,7 @@
 # ADR 378: La primera vez, sin tropiezos
 
 - **Fecha:** 2026-12-28
-- **Estado:** Vigente. Cambia la última parte del D5 del [ADR 346](346-la-pantalla-del-nombre-queda-fija.md) (a dónde lleva el atrás) y completa el [ADR 363](363-un-lugar-a-la-vez.md).
+- **Estado:** Vigente, salvo el D4: lo reemplaza el [ADR 383](383-el-total-es-el-primer-renglon.md). Cambia la última parte del D5 del [ADR 346](346-la-pantalla-del-nombre-queda-fija.md) (a dónde lleva el atrás) y completa el [ADR 363](363-un-lugar-a-la-vez.md).
 - **Alcance:** la Primera impresión, los documentos legales y todo campo de dinero.
 
 ## Contexto

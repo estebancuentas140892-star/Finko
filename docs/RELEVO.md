@@ -45,11 +45,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### Para el PR 246 (cuenta de Astrid), al traer `main`
-- [APROBADO](APROBADO.md) y las reglas de hoy ya están en `main` (PR 261). **Se conserva su bloque de Primera impresión,** y se borra este.
+### La pantalla de los lugares (cuenta de Astrid)
+- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. Lienzo: ventana 1 por poner al día.
+- **Se espera de Astrid:** Tino en los celulares pequeños ([APROBADO](APROBADO.md), ventana 1), y que la pruebe y diga si queda lista.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
+- En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
@@ -59,12 +60,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; hacia el 8 de enero, el IPC.
 
-### Los otros dos casos de Inicio (cuenta de Astrid)
-- "¿Todavía tienes eso?" y "¿Gastaste algo hoy?" (ASP.3) en el commit `feda4f04`, para Inicio.
+### En pausa, para quien siga
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
+- **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
-- **Siguiente paso:** lo que obliga a deslizar, una ventana a la vez y con muestra: los filtros de Movimientos.
+- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
@@ -91,7 +94,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`. Lo que siga va en un PR nuevo.
 - **Ya está:** los diez, las imágenes de la app en los tres niveles y el estilo aprobado.
-- **En pausa:** el 1 ya no se pega. Los demás se ajustan cuando le toque a su ventana.
+- **En pausa:** se ajustan cuando le toque a su ventana.
 - **Las imágenes** las tiene Esteban, no el repositorio. Una por ventana; al publicarla, se rehace la suya.
 
 ---

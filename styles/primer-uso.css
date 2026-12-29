@@ -141,8 +141,9 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
   .pu--nombre .pu-cuadro > .pu__salidas { margin-top: 7px; }
   .pu--abierto .pu-globo,
-  .pu--lista .pu__tino { display: none; }
-  .pu--lista .pu-llegada { padding-bottom: 40px; }
+  .pu--lista .pu__tino,
+  .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
+  .pu--lista .pu-llegada { flex: none; padding-bottom: 40px; }
 }
 
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
@@ -178,7 +179,20 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-duda > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
 .pu--lista > .pu-cuadro { gap: 8px; }
-.pu--lista .pu-listo { min-height: 60px; padding-block: 6px; }
+/* El total es el primer renglón del cuadro, y "Otro lugar" va fijo con el botón,
+   para que siempre se lea completo (ADR 383). */
+.pu-total:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 0; padding: 8px 18px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-esmeralda); box-shadow: var(--fk-pz-sombra); color: var(--fk-metal-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-semibold); }
+.pu .pu-total > b { margin-left: auto; color: inherit; font-family: var(--fk-font-display); font-size: min(1.75rem, 7.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
+.pu .pu-total > b[data-largo="largo"] { font-size: min(1.5rem, 6.4vw); }
+.pu-total:not([hidden]) ~ .pu-listo { border-radius: var(--pu-punta); }
+.pu-total:not([hidden]) + .pu-abierto > .pu-abierto__cabeza { border-radius: var(--pu-punta); }
+.pu--lista .pu__pie { display: flex; flex-direction: column; gap: 8px; }
+.pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
+.pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
+.pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
+/* El ícono de cada lugar es el mismo de Mis cuentas y de Inicio: las cuatro puntas
+   suaves, en cualquier renglón, sin acercarse a sus esquinas (ADR 383 D4). */
+.pu .pu-listo > .pu-teja > .bank-avatar { width: 40px; height: 40px; border-radius: 30%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
 .pu-despues > .icon { --fk-icon-size: 20px; }
 .pu--abierto .pu-despues { display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -189,8 +203,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 @supports not (field-sizing: content) { .pu-monto { padding-left: 30%; } .pu-monto input { flex: 1; width: 0; min-width: 0; } }
 :is(.pu-monto input, .pu-dato__texto)::placeholder { color: var(--fk-text-secondary); opacity: 0.8; }
 
-.pu-suma:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; padding: 0 8px 6px; font-size: 1.0625rem; color: var(--fk-text-secondary); }
-.pu-suma > b { font-family: var(--fk-font-display); font-size: 1.375rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; color: var(--fk-text-primary); }
 .pu-fallo { display: flex; gap: 12px; padding: 16px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-aviso); color: var(--fk-text-primary); }
 .pu-fallo .icon { --fk-icon-size: 24px; flex: none; }
 .pu-fallo p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
