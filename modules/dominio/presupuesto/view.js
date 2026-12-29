@@ -1212,10 +1212,10 @@ export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', s
           <input id="presupuesto-monto" name="${_esc(campoMonto)}" class="limite-monto__campo" type="text" required aria-required="true"
                  value="${n > 0 ? miles(n) : ''}" placeholder="0" autocomplete="off" inputmode="numeric" data-miles />
         </div>${ficha}
-        <div class="limite-monto__teclado">${htmlTecladoFinko({ etiqueta: 'Teclado para escribir el máximo', icono: true })}</div>
-        <div class="modal__footer modal__footer--principal">
-          <button type="button" class="btn btn-primary" data-action="limite-paso" data-paso="listo">${icon('check-circle')}Listo</button>
-        </div>
+        <div class="limite-monto__teclado">${htmlTecladoFinko({
+    etiqueta: 'Teclado para escribir el máximo',
+    accion: `<button type="button" class="btn btn-primary kp__accion" data-action="limite-paso" data-paso="listo">${icon('check')}Listo</button>`,
+  })}</div>
       </div>`;
   } else if (etapa === 'alcance') {
     const partes = !parte ? '' : `

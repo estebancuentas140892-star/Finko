@@ -105,7 +105,12 @@
   --fk-taco-anilla-sombra: 0 2px 3px rgba(0, 0, 0, 0.25);
   --fk-papel-punteado:     rgba(18, 62, 44, 0.32);
   --fk-papel-ranura:       #070b0a;
-  --fk-tecla-bg:           #29312f;
+  --fk-tecla-bg:           #24564b;
+  --fk-tecla-signo:        #0b2a24;
+  --fk-tecla-signo-tinta:  #f7dc94;
+  --fk-tecla-activa:       #0b2a24;
+  --fk-tecla-activa-tinta: #ffffff;
+  --fk-tecla-sombra:       inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.45), 0 5px 10px -3px rgb(0 0 0 / 0.4);
 
   /* Los roles de color de las piezas del comprobante (assets/svg/comprobante/,
      prefijo cmp-): cada fill del dibujo de Illustrator es uno de estos, como

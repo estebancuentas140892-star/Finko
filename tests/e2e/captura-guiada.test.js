@@ -69,7 +69,7 @@ function zonasChicasBandeja() {
     return true;
   };
   const out = [];
-  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(visible).filter(enVista)) {
+  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(e => visible(e) && !e.closest('.kp__aparte')).filter(enVista)) {
     const r = c.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
@@ -220,21 +220,21 @@ for (const tema of ['light', 'dark']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
     });
 
-    test('la deuda: cuarta columna a todo el alto, gris sin escribir, ancho con el teclado del teléfono', async ({ page }) => {
+    test('la deuda: una tecla más, gris sin escribir, ancho con el teclado del teléfono', async ({ page }) => {
       const form = await deudaEnElMonto(page);
       const kp = form.locator('[data-pregunta-on] .kp');
       const accion = kp.locator('> [data-preguntas-seguir]');
       await expect(accion).toBeVisible();
       await expect(accion).toHaveText('Siguiente');
       await expect(form.locator('[data-preguntas-pie]')).toBeHidden();
-      // La columna va de la primera fila a la última, a la derecha de las teclas.
+      // Es una tecla más: abajo a la derecha, del alto de las demás y de dos de ancho.
       const k1 = await caja(kp.locator('[data-tecla="1"]'));
-      const k3 = await caja(kp.locator('[data-tecla="3"]'));
+      const mas = await caja(kp.locator('[data-tecla="+"]'));
       const borrar = await caja(kp.locator('[data-tecla="borrar"]'));
       const a = await caja(accion);
-      expect(a.x).toBeGreaterThan(k3.x + k3.w);
-      expect(Math.abs(a.y - k1.y)).toBeLessThanOrEqual(1);
-      expect(Math.abs((a.y + a.h) - (borrar.y + borrar.h))).toBeLessThanOrEqual(1);
+      expect(Math.abs((a.x + a.w) - (mas.x + mas.w))).toBeLessThanOrEqual(1);
+      expect(Math.abs(a.y - borrar.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(a.h - borrar.h)).toBeLessThanOrEqual(1);
       expect(k1.h).toBe(52);
       expect(k1.w).toBeGreaterThanOrEqual(70);
       expect(k1.w).toBeLessThanOrEqual(90);
@@ -252,13 +252,13 @@ for (const tema of ['light', 'dark']) {
       await foto(page, `gui2-2-cifra-${tema}`);
       await revisar(page);
       // Con el teclado del teléfono, las teclas se van y la acción queda ancha.
-      await form.locator('[data-pregunta-on] .kp__sistema--icono').click();
+      await form.locator('[data-pregunta-on] [data-kp-sistema]').press('Enter');
       await expect(kp.locator('[data-tecla="5"]')).toBeHidden();
       await expect(accion).toBeVisible();
       expect((await caja(accion)).w).toBeGreaterThan(300);
       expect((await caja(accion)).h).toBeGreaterThanOrEqual(44);
       await foto(page, `gui2-3-telefono-${tema}`);
-      await form.locator('[data-pregunta-on] .kp__sistema--icono').click();
+      await form.locator('[data-pregunta-on] [data-kp-sistema]').press('Enter');
       await expect(kp.locator('[data-tecla="5"]')).toBeVisible();
       // Tocarla sigue.
       await accion.click();

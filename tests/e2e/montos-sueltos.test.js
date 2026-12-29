@@ -43,7 +43,7 @@ function zonasChicasMini() {
   const mini = [...document.querySelectorAll('.mini-hoja')].find(m => !m.hidden);
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const out = [];
-  for (const c of [...mini.querySelectorAll('.bandeja button')].filter(visible)) {
+  for (const c of [...mini.querySelectorAll('.bandeja button')].filter(e => visible(e) && !e.closest('.kp__aparte'))) {
     const r = c.getBoundingClientRect();
     if (r.width < 44 || r.height < 44) out.push(`${Math.round(r.width)}x${Math.round(r.height)}: ${(c.getAttribute('aria-label') || c.textContent).trim()}`);
   }
@@ -81,12 +81,10 @@ test.describe('ENT.4 - los montos sueltos en una mini-hoja', () => {
     const mini = form.locator('.mini-hoja:not([hidden])');
     await expect(mini.locator('.mini-hoja__t')).toHaveText('¿Te cobraron por el retiro?');
     await expect(mini.locator('#transferencia-comision')).toBeFocused();
-    await expect(mini.locator('.kp__cab .kp__sistema--icono')).toBeVisible();
     await expect(mini.locator('[data-kp-ocultar]')).toHaveCount(0);
     expect(await mini.locator('[data-tecla="5"]').evaluate(el => Math.round(el.getBoundingClientRect().height))).toBe(52);
     for (const t of ['7', '2', '0', '0']) await mini.locator(`[data-tecla="${t}"]`).click();
     await expect(mini.locator('#transferencia-comision')).toHaveValue('7.200');
-    await expect(mini.locator('.kp-cifra__lee')).toHaveText('Siete mil doscientos pesos');
     expect(await violaciones(page)).toEqual([]);
     expect(await page.evaluate(zonasChicasMini)).toEqual([]);
     await mini.getByRole('button', { name: 'Listo' }).click();
@@ -128,7 +126,6 @@ test.describe('ENT.4 - los montos sueltos en una mini-hoja', () => {
     expect(await violaciones(page)).toEqual([]);
     await mini.locator('[data-tasa-baja="usar"]').click();
     await expect(mini.locator('#avance-tasa')).toHaveValue('25');
-    await expect(mini.locator('#avance-tasa-lee')).toHaveText('Veinticinco por ciento efectivo anual');
     await mini.getByRole('button', { name: 'Listo' }).click();
     await expect(filas.nth(0).locator('.recibo__v')).toHaveText('25 % E.A.');
 

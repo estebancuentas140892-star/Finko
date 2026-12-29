@@ -311,7 +311,7 @@ Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
 | arrancar la app, responder a un toque, ir a otra sección | `ui/bootstrap.js`, `ui/actions.js`, `ui/shell.js`, `infra/router.js`, `ui/volver.js`, `ui/accion-arranque.js` |
 | abrir y cerrar una ventana | `ui/modales.js`, `ui/hojas.js`, `ui/mini-hoja.js`, `ui/detalle-fila.js`, `ui/barra-en-hoja.js` |
 | confirmar o avisar | `ui/confirm.js`, `ui/toast.js`, `ui/celebraciones.js` |
-| escribir dinero, letras y fechas | `ui/teclado-finko.js`, `ui/teclado-flotante.js`, `ui/teclado-letras.js`, `ui/teclado.js`, `ui/texto-telefono.js`, `ui/miles.js`, `ui/calendario-finko.js` |
+| escribir dinero, letras y fechas | `ui/teclado-finko.js`, `ui/calculadora.js` (sus cuentas), `ui/teclado-flotante.js`, `ui/teclado-letras.js`, `ui/teclado.js`, `ui/texto-telefono.js`, `ui/miles.js`, `ui/calendario-finko.js` |
 | armar un formulario | `ui/preguntas.js`, `ui/papel.js`, `ui/captura-telefono.js`, `ui/formulario-sabido.js` |
 | decir cómo quedó un pago | `ui/cifras-del-pago.js`, `ui/barra-del-fondo.js`, `ui/cobro-moneda.js` |
 | comparar varias bolsas | `ui/comparador.js` |

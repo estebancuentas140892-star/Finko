@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-29
+
+Pedido de Carlos Mario. SW v1176. [ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md).
+
+- Las cuentas viven en `modules/ui/calculadora.js`, sin DOM. El campo recibe el resultado mientras se escribe, y se vacía si la cuenta no da.
+- Sale el código de los valores en palabras. El teclado del teléfono pasa a un interruptor en Ajustes.
+- Las opciones para lector de pantalla salen encima de las teclas al llegar con Tab: si las empujaban, el toque siguiente se perdía.
+- Aportar a una meta va más junto: con la fila nueva del teclado, el botón de abajo quedaba cortado en un celular mediano.
+- Sin centavos, escribir "1,500" es mil quinientos: así lo pegan muchas personas.
+
 ### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
 
 SW v1175. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D13 a D16 y D18 a D22. Ficha: [`mano`](contexto/mano.md).

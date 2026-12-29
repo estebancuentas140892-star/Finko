@@ -39,6 +39,8 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await expect(enTira).toBeVisible();
     await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
     expect(await avance(enTira)).toBe(100);
+    // Todo cabe: si la bandeja se desliza, el botón queda cortado abajo.
+    await expect.poll(() => form.locator('.papel-teclado').evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
     await expect(form.locator('[data-preguntas-seguir]')).toBeInViewport({ ratio: 1 });
     await form.locator('[data-preguntas-seguir]').click();
 

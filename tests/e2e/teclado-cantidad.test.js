@@ -3,8 +3,7 @@
  * el teléfono.
  *
  *  - Las cuotas que faltan de una deuda abren el teclado de Finko sin coma
- *    ni "000", con la unidad junto a la cifra ("24 cuotas", "1 cuota") y la
- *    lectura ("Veinticuatro cuotas").
+ *    ni "000", con la unidad junto a la cifra ("24 cuotas", "1 cuota").
  *  - Lo que pasa del máximo no sigue al tocar "Listo": el renglón va en
  *    ámbar, dice "600 cuotas es lo máximo." y no borra lo escrito; escribir
  *    otra vez quita el aviso.
@@ -63,18 +62,16 @@ async function deudaEnLasCuotas(page) {
 }
 
 test.describe('ENT.3 - el teclado de cantidad', () => {
-  test('las cuotas con su unidad y su lectura, sin coma ni "000"', async ({ page }) => {
+  test('las cuotas con su unidad, sin coma ni "000"', async ({ page }) => {
     const hoja = await deudaEnLasCuotas(page);
     const on = hoja.locator('[data-pregunta-on]');
     await expect(on.locator('[data-tecla=","]')).toHaveCount(0);
     await expect(on.locator('[data-tecla="000"]')).toHaveCount(0);
     await marcar(hoja, ['1']);
     await expect(on.locator('.kp-cifra__u')).toHaveText('cuota');
-    await expect(on.locator('#comp-cuotas-restantes-lee')).toHaveText('Una cuota');
     await marcar(hoja, ['2']);
     await expect(on.locator('#comp-cuotas-restantes')).toHaveValue('12');
     await expect(on.locator('.kp-cifra__u')).toHaveText('cuotas');
-    await expect(on.locator('#comp-cuotas-restantes-lee')).toHaveText('Doce cuotas');
     expect(await violaciones(page)).toEqual([]);
     await hoja.locator('[data-preguntas-seguir]').click();
     await expect(hoja.locator('#comp-cuotas-restantes')).toBeHidden();

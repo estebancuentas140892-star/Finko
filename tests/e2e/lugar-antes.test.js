@@ -90,6 +90,7 @@ test('volver, o el atrás, deja todo como estaba', async ({ page }) => {
   await page.click('.pu__volver');
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
   await registrar(page);
+  await expect(onb(page).locator('#form-lugares')).toBeVisible(); // antes de abrir no hay de dónde volver
   await page.keyboard.press('Escape');
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
   expect(await guardado(page)).toEqual({ cuentas: [], gastos: [] });

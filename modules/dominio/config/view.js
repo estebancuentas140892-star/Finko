@@ -119,6 +119,7 @@ function _renderTelefono(nube, recordatorios, instalada) {
   const atrasado = _respaldoPideAtencion(ultimo);
   const propias = (S.categoriasPersonalizadas ?? []).length > 0;
   const tu = [
+    _filaTeclado(),
     ve('centavos') ? _filaCentavos() : '',
     ve('impuestos') ? _accion('abrir-perfil-fiscal', 'percent', 'Impuestos', 'Para saber si declaras renta') : '',
     propias ? _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }) : '',
@@ -186,6 +187,27 @@ function _accion(accion, icono, nombre, linea, { aviso = false, estadoId = '' } 
           </span>
           ${icon('chevron-right', 'icon icon--sm config-fila__flecha')}
         </button>`;
+}
+
+/**
+ * El teclado de los valores (ADR 387 D3): su salida al del teléfono vive acá,
+ * no encima de las teclas. Solo en el teléfono: en el computador se escribe con
+ * el teclado físico.
+ */
+function _filaTeclado() {
+  const activo = S.config?.tecladoTelefono === true;
+  return `
+        <label class="config-fila__boton config-accion" for="toggle-teclado">
+          <span class="config-fila__teja" aria-hidden="true">${icon('teclado')}</span>
+          <span class="config-fila__textos">
+            <span class="config-fila__nombre">Usar el teclado del teléfono</span>
+            <span class="config-fila__estado">${activo ? 'Escribes con el de tu celular' : 'Escribes con el de Finko, que hace cuentas'}</span>
+          </span>
+          <span class="toggle">
+            <input id="toggle-teclado" type="checkbox" role="switch" data-action="toggle-teclado"${activo ? ' checked' : ''} />
+            <span class="toggle__track" aria-hidden="true"></span>
+          </span>
+        </label>`;
 }
 
 /** "Mostrar centavos" como interruptor en la fila (ADR 267). */
@@ -498,7 +520,7 @@ function _renderNivel() {
 /**
  * CEN.1 (ADR 221): "Mostrar centavos". Apagado (lo de siempre), el dinero va
  * redondeado ("$5.001"); encendido, lo que trae centavos los dice
- * ("$5.000,60") y el teclado de Finko cambia "000" por la coma.
+ * ("$5.000,60").
  */
 function _renderCentavos() {
   const activo = S.config?.centavos === true;
@@ -520,7 +542,7 @@ function _renderCentavos() {
       </label>
       <p class="form-hint">
         ${activo
-          ? 'Ves y escribes valores como $5.000,60. En el teclado de Finko, la coma va donde estaba el 000.'
+          ? 'Ves y escribes valores como $5.000,60.'
           : 'Los valores van redondeados, como $5.001. Enciéndelo si pagas o recibes valores con centavos.'}
       </p>
     </section>`;

@@ -112,4 +112,6 @@
     .preg__q, .mano[data-pantalla="preguntas"] .mano-arriba > label { font-size: 1.0625rem; }
   }
   html[data-detalle="sencillo"] :is(.preg__una:not([aria-current]), .preg-extras > button, .preg-rejilla > button:not([aria-pressed="true"])) { box-shadow: none; }
+  /* Con el teclado de cuentas (ADR 387) no cabe todo: la fecha y la foto esperan a la siguiente pregunta. */
+  @media (max-height: 700px) { .mano[data-pantalla="preguntas"]:has(#mano-monto) .preg-extras { display: none; } }
 }
