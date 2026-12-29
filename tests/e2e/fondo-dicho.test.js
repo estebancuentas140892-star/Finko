@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, llenarAMano } from './helpers/registrar.js';
+import { abrirLaCaja, llenarAMano, nombrar } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const CUENTAS = [cuenta('b', 'Bancolombia', 1_000_000), cuenta('e', 'Efectivo', 50_000)];
@@ -51,7 +51,7 @@ for (const [nivel, lugar] of [['principiante', 'gast'], ['intermedio', 'tesoreri
 test('en el Apunte rápido de Inicio lleva al fondo, con el valor y la fecha', async ({ page }) => {
   await abrir(page, { lugar: 'dash' });
   await llenarAMano(page);
-  await page.fill('#mano-nombre', FRASE);
+  await nombrar(page, FRASE);
   await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece dinero que sacas de tu fondo');
   await page.locator('#modal-mano').getByRole('button', { name: 'Seguir' }).click();
   await guardar(page);

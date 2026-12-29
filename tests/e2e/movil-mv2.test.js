@@ -42,7 +42,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirFichaDeLaDeuda, hacer } from './helpers/registrar.js';
+import { abrirFichaDeLaDeuda, aCorregir, hacer } from './helpers/registrar.js';
 
 /**
  * GAS.5c (ADR 162 D1): tras la categoría va "¿En qué fue?". Elige "Otra
@@ -238,7 +238,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('.section__volver--contexto')).toHaveCount(0);
   });
 
-  test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
+  test('la fila abre la factura, el recibo se corrige y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
     // El primero, de hoy: así "Ayer" siempre es un cambio, también el día 29.
     const [primero, ...resto] = gastos();
     await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: [{ ...primero, fecha: fechaDelMes(31) }, ...resto] }));
@@ -250,6 +250,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(caja.height).toBeLessThan(90);
 
     await fila.click();
+    await aCorregir(page);
     await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     // FORM.2d (ADR 142 D6): la ficha es el formulario; editar ya no reabre el de crear.
     const hoja = page.locator('#modal-gasto[data-open]');
@@ -985,10 +986,10 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.click();
-    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-factura[data-open]')).toHaveCount(1);
 
     await page.evaluate(() => window.__vigias.at(-1).close());
-    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-factura[data-open]')).toHaveCount(0);
     await expect(page).toHaveURL(/#gast$/);
   });
 
@@ -1036,6 +1037,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const fila = page.locator('#lista-gastos .dia-gasto[data-id="g0"]');
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.click();
+    await aCorregir(page);
     await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja.locator('#gasto-papel-categoria')).toHaveText('Mercado');
@@ -1079,10 +1081,11 @@ test.describe('MV2 - hojas con el dedo (ADR 118)', () => {
   test('deslizar la hoja hacia abajo la cierra; un tirón corto la deja en su sitio', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    // DIA.1 (ADR 276): el gasto se toca y sube su recibo.
+    // ADR 381 D7: el gasto abre su factura, y Corregir sube la hoja.
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.tap();
+    await aCorregir(page);
     const hoja = page.locator('#modal-dia[data-open] > .modal');
     await expect(hoja).toBeVisible();
     // La hoja entra y vuelve con una transición: se mide quieta, cuando dos

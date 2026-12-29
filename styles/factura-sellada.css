@@ -1,0 +1,69 @@
+/* ============================================================
+   FINKO - LA FACTURA CON SU SELLO (ADR 381 D1, D3 y D5)
+   Sale por la ranura al aprobar y es la que se abre después al
+   tocar un gasto. El papel es el de factura-viva.css. Solo el teléfono.
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  .modal-overlay.fsel { --portada-1: var(--fk-portada-registrar-1); --portada-2: var(--fk-portada-registrar-2); --ent-curva: 26px; --ent-barra: 58px; display: block; padding: 0; overflow: hidden; background: linear-gradient(170deg, var(--portada-1), var(--portada-2) 70%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .fsel > .modal.fsel__hoja { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); }
+  .fsel > .modal.fsel__hoja::before { display: none; }
+  .fsel__cab { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 70px 0; }
+  .fsel__cab > h2 { margin: 0; color: inherit; font-family: inherit; font-size: min(1.25rem, 5.6vw); line-height: 1.2; font-weight: var(--fk-font-semibold); letter-spacing: 0; text-align: center; }
+  .fsel__cab > h2:focus { outline: none; }
+
+  /* La ranura por donde sale. */
+  .fsel__ranura { flex: none; box-sizing: border-box; width: calc(100% - 28px); max-width: 452px; height: 14px; margin: clamp(2px, calc((100dvh - 640px) * 0.3), 60px) auto 0; border-radius: 9px; background: var(--fk-ranura); box-shadow: var(--fk-ranura-sombra); }
+  .fsel:not([data-recien]) .fsel__ranura { visibility: hidden; }
+  .fsel__boca { position: relative; z-index: 1; flex: 1 1 0; box-sizing: border-box; width: 100%; max-width: 452px; min-height: 0; margin: -7px auto 0; padding: 0 20px; overflow: hidden auto; overscroll-behavior: contain; }
+  .fsel[data-sale] .fsel__boca { overflow: hidden; }
+  .fsel[data-sale]:not([data-recien]) .fsel__boca { overflow: visible; }
+  .fsel__papel.fac { margin: 0 0 18px; color: var(--fk-tiquete-tinta); }
+  .fsel[data-sale] .fsel__papel { filter: none; }
+
+  /* Al ver dónde quedó: suelto sobre la página mientras se enrolla. */
+  .fsel__papel.fsel__rollo { position: fixed; z-index: var(--fk-z-toast); margin: 0; pointer-events: none; }
+
+  /* ── EL PAPEL ─────────────────────────────────────────────── */
+  .fsel__papel :is(.fsel__que, .fsel__total, .fsel__legal) { margin: 0; }
+  .fsel__papel :is(.fsel__que, .fsel__total) { color: var(--fk-tiquete-tinta); }
+  .fsel__que { padding-top: 9px; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .fsel__total > b { font-size: min(2.25rem, calc((min(100vw, 452px) - 140px) / var(--n, 1) * 1.6)); line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; -webkit-text-stroke: 0.9px currentColor; }
+  .fsel__papel .fac__fila { flex-wrap: nowrap; font-size: min(1rem, 5vw); min-height: clamp(30px, 5dvh, 42px); }
+  .fsel__papel .fac__fila > span { flex: none; }
+  .fsel__papel .fac__fila > b { flex: 0 1 auto; display: block; }
+  .fsel__pie { display: flex; align-items: center; gap: 4px; padding-top: 8px; }
+  .fsel__pie > span { flex: 1; min-width: 0; height: 52px; }
+  .fsel__pie .factura__barras { display: block; width: 100%; height: 100%; margin: 0; fill: currentColor; opacity: 1; }
+  .fsel__sello { flex: none; width: 112px; height: 112px; margin: -4px -4px -4px 4px; color: var(--fk-tiquete-sello); transform: rotate(-13deg); }
+  .fsel__sello text { font-family: var(--fk-font-display); font-weight: 700; }
+  .fsel__sello .fsel__franja { fill: var(--fk-tiquete-blanco); }
+  .fsel__sello .marca-isotipo { width: 100%; height: 100%; }
+  .fsel__sello .fsel__tinta { flood-color: var(--fk-tiquete-sello); }
+  .fsel__legal { padding-top: 4px; color: var(--fk-tiquete-tenue); font-size: 0.875rem; line-height: 1.35; text-align: center; }
+  .fsel__legal > span { display: block; }
+
+  /* ── LO QUE SE PUEDE HACER ────────────────────────────────── */
+  .fsel__botones { display: grid; flex: none; gap: 8px; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .fsel__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .fsel__botones .ano-boton-suave { background: var(--metal, var(--fk-metal-plata)); box-shadow: var(--metal-borde, var(--fk-metal-plata-borde)); color: var(--metal-tinta, var(--fk-metal-plata-tinta)); }
+  .fsel__par > .ini-boton { padding-inline: 8px; border-radius: var(--fk-aviso-punta); }
+  .fsel__par > .ini-boton:first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
+  .fsel__par > .ini-boton:last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+
+  @media (max-height: 700px) {
+    .fsel__papel .fac__hoja { padding-block: 13px 12px; }
+    .fsel__papel .fac__cab { padding-bottom: 5px; }
+    .fsel__que { padding-top: 5px; font-size: 1.125rem; }
+    .fsel__papel .fac__cuanto { padding-bottom: 3px; }
+    .fsel__papel .fac__fila { min-height: 29px; padding-block: 2px; }
+    .fsel__pie { padding-top: 5px; }
+    .fsel__pie > span { height: 36px; }
+    .fsel__sello { width: 84px; height: 84px; }
+    .fsel__botones { gap: 6px; }
+    .fsel__botones > .ini-boton, .fsel__par > .ini-boton { min-height: 48px; }
+    .fsel__papel.fac { margin-bottom: 4px; }
+  }
+  .fsel__papel[data-larga] .fac__fila { min-height: 27px; padding-block: 1px; }
+  .fsel__papel[data-larga] .fsel__sello { width: 84px; height: 84px; }
+}

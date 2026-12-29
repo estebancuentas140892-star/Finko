@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, abrirHojaDelComputador, llenarAMano } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador, llenarAMano, nombrar } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const BANCOLOMBIA = cuenta('b', 'Bancolombia', 1_000_000);
@@ -87,7 +87,7 @@ test.describe('teléfono', () => {
     await abrir(page, { lugar: 'dash', gastos: ALMUERZOS });
     await page.click('.nav-item--registrar');
     await llenarAMano(page);
-    await page.fill('#mano-nombre', 'ayer saqué 100 mil del cajero');
+    await nombrar(page, 'ayer saqué 100 mil del cajero');
     await expect(page.locator('#mano-cuerpo')).toContainText('De Bancolombia a Efectivo. No cuenta como gasto.');
     await guardar(page);
     await expect.poll(() => saldos(page)).toEqual({ Bancolombia: 900_000, Nequi: 200_000, Efectivo: 150_000 });
@@ -98,8 +98,7 @@ test.describe('teléfono', () => {
     await abrir(page, { lugar: 'dash', cuentas: [EFECTIVO] });
     await page.click('.nav-item--registrar');
     await llenarAMano(page);
-    await page.fill('#mano-nombre', 'saqué 100 mil del cajero');
-    await page.locator('#mano-nombre').blur();
+    await nombrar(page, 'saqué 100 mil del cajero');
     await page.locator('#mano-pie').getByRole('button', { name: 'Seguir' }).click();
     await expect(page.locator('#mano-titulo')).toHaveText('Entre cuentas');
     await expect(page.locator('#mano-form')).toContainText('Elige una cuenta');

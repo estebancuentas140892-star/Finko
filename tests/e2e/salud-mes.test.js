@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrarSiVacio, estadoBase } from './helpers/estado.js';
-import { llenarAMano } from './helpers/registrar.js';
+import { cerrarFactura, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_600_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 /** Un mes anotado de principio a fin, que suma `total`. */
@@ -47,8 +47,9 @@ test.describe('teléfono', () => {
       await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
       await llenarAMano(page);
       for (const t of ['1', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
-      await page.click('#mano-pie [data-action="mano-guardar"]');
-      await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
+      await nombrar(page, 'Pan');
+      await guardarAMano(page);
+      await cerrarFactura(page, '$1.000');
       await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')).gastos.length)).toBe(HISTORIA.length + 1);
 
       expect(await (await salud(page, nivel)).innerText()).toBe(antes);

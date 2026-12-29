@@ -116,9 +116,57 @@ export async function escogerQue(page, tipo = 'gasto') {
   if (await page.locator('#modal-mano[data-pantalla="que"]').count()) await page.click(tipo === 'retiro' ? '.ent [data-retiro]' : `.ent [data-tipo="${tipo}"]:not([data-retiro])`);
 }
 
+/** Atrás hasta cómo contarlo: en un gasto, pregunta por pregunta. */
+export async function aComo(page) {
+  await aLaPregunta(page, 0);
+  await page.click('#mano-atras');
+}
+
 /** Desde el formulario, atrás hasta "¿Qué quieres anotar?" y otra cosa. */
 export async function cambiarQue(page, tipo) {
-  await page.click('#mano-atras');
+  await aComo(page);
   await page.click('.ent [data-action="mano-atras"]');
   await llenarAMano(page, tipo);
+}
+
+const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+
+/** A una de las tres preguntas de un gasto (ADR 381): 0 cuánto, 1 en qué, 2 con qué. En los demás formularios no hace nada. */
+export async function aLaPregunta(page, paso) {
+  await expect(page.locator('#modal-mano[data-open] :is(.preg, #mano-monto)').first()).toBeVisible();
+  if (await _enPreguntas(page) && !(await page.locator(`.preg [data-paso="${paso}"][aria-current]`).count())) await page.click(`.preg [data-paso="${paso}"]`);
+}
+
+/** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
+export async function nombrar(page, texto) {
+  await aLaPregunta(page, 1);
+  await page.fill('#mano-nombre', texto);
+  await page.locator('#mano-nombre').blur();
+}
+
+/** El valor y, si se pide, el nombre que se ven. */
+export async function esperar(page, valor, nombre) {
+  await aLaPregunta(page, 0);
+  await expect(page.locator('#mano-monto')).toHaveValue(valor);
+  if (nombre === undefined) return;
+  await aLaPregunta(page, 1);
+  await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
+}
+
+/** El botón de abajo. Un gasto se aprueba en la última pregunta. */
+export async function guardarAMano(page) {
+  if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
+  await page.click('#mano-pie [data-action="mano-guardar"]');
+}
+
+/** De la factura de un gasto, recién tocado, a su recibo, donde se corrige. */
+export const aCorregir = page => page.click('#modal-factura[data-open] [data-action="factura-corregir"]');
+
+/** Lo que dice la factura que sale al guardar un gasto; después se cierra. */
+export async function cerrarFactura(page, ...textos) {
+  const factura = page.locator('#modal-factura[data-open]');
+  await expect(factura).toHaveCount(1);
+  for (const t of textos) await expect(factura).toContainText(t);
+  await factura.locator('[data-action="modal-close"]').click();
+  await expect(factura).toHaveCount(0);
 }

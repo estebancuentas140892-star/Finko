@@ -1224,7 +1224,7 @@ function _guardarGasto(a) {
   const { ids: [id], deshacer, sugerir } = anotarGastos([{ datos: _datosDelGasto(a), adjuntoId, partes: a.partes }]);
   if (_e.cadaMes === 'no') noPreguntarMas(a.nombre);
   if (cambio) _irA('abrir-transferencia', cambio); else cerrarModal(_overlay());
-  decirDondeQuedo({ parte: 'gast', deshacer, despues: sugerir, ver: { accion: 'gasto-detalle', id }, detalle: _loAnotado(a, queda) });
+  decirDondeQuedo({ parte: 'gast', deshacer, despues: sugerir, enAviso: Boolean(cambio), ver: { accion: 'gasto-detalle', id }, detalle: _loAnotado(a, queda) });
 }
 
 const _guardarFactura = () => (_e.adjunto ? guardarConElGasto(_e.adjunto) : null);

@@ -1111,6 +1111,46 @@ ANTES DE ENTREGAR, REVISA:
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos nuevos, letras, números, el signo pesos, líneas de movimiento, rayitas junto a la nariz, sombrero, café, monedas, billetes, mesa, silla, otros personajes, marcos ni un segundo Tino. Dos brazos, dos manos y dos orejas, sin dedos de más.
+
+## 38. "¿Qué quieres anotar?"
+
+Sale en: el + de Inicio, al abrirlo. **Solo falta el carriel.** Astrid aprobó la cara y el cuerpo del [dibujo que llegó](tino/que-para-corregir.webp) el 2026-12-29, y pidió el carriel hacia atrás, como en el de hoy: por delante tapaba "Gasté". Se adjuntan cinco cosas: ese dibujo, el [boceto](tino/boceto-que.webp), [el de hoy](../../assets/tino/tino-asomado.webp) por el carriel, la cabeza del [SVG de Tino](../../assets/tino/tino-saluda.svg) de cerca y la [ventana vacía](tino/ventana-que.webp).
+
+```text
+Te adjunto cinco archivos.
+
+1. TU DIBUJO (tu-dibujo): es el último que hiciste y ya está casi listo. PARTE DE ESTE DIBUJO. No hagas uno nuevo.
+2. EL BOCETO (boceto): así debe quedar, con el carriel ya en su lugar. No copies los números, los textos ni las uniones que se notan entre las partes.
+3. EL CARRIEL (carriel-de-hoy): el carriel se copia de aquí: su forma, su inclinación y su lugar contra la espalda. De este dibujo NO uses nada más.
+4. LA CABEZA (cabeza-original): es la del personaje original. Úsala solo para el ojo del fondo y la nariz.
+5. LA VENTANA VACÍA (ventana-vacia): es la pantalla real de la app. Úsala solo para la segunda imagen.
+
+LO QUE NO CAMBIA, porque ya me gusta:
+- La cara, la sonrisa, las orejas, el lápiz, el cuello, los hombros, los brazos cruzados, las dos manos y la correa con su hebilla.
+- La forma de apoyarse, los colores y el grueso de las líneas.
+
+LO QUE CAMBIA:
+1. El carriel va hacia atrás. Hoy cuelga por delante y tapa un cuadro de la ventana. Pásalo detrás de la espalda, inclinado, como en el carriel de hoy: se ven la tapa con la franja amarilla, azul y roja, la parte de arriba del broche y un poco de la piel de manchas. Lo demás queda escondido detrás del borde.
+2. Donde estaba el carriel se ve la espalda de Tino completa, con su contorno.
+3. El ojo del fondo, un poco más angosto, como en la cabeza original: hoy es una cuarta parte más ancho. Conserva la misma mirada.
+4. La nariz, un poco más pequeña, como en la cabeza original.
+
+DÓNDE TERMINA: el cuerpo y el carriel terminan en el mismo corte recto y horizontal, justo debajo de los brazos, sin contorno en ese corte. SOLO LAS DOS MANOS bajan de ahí. El carriel no baja. Las piernas no se ven.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Los brazos se apoyan en la línea dorada de abajo de la parte verde. La línea pasa por delante del cuerpo y del carriel, y solo las manos pasan por delante de la línea. No cambies nada de la ventana.
+
+ESTILO: caricatura vectorial plana, igual a tu dibujo. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. Al poner tu dibujo encima del anterior, ¿la cabeza, los brazos y las manos caen en el mismo lugar?
+2. ¿El carriel quedó detrás de la espalda y no baja del corte recto?
+3. ¿Solo las manos bajan de ese corte?
+4. ¿Hay un solo carriel, dos brazos y dos manos?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, monedas, billetes, otros personajes, marcos ni un segundo Tino.
 ```
 
 ## 38. "Dime cuánto hay", concentrado

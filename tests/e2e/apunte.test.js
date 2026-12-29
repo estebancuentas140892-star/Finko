@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { cambiarQue, escogerQue, llenarAMano } from './helpers/registrar.js';
+import { aComo, aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -34,18 +34,16 @@ async function registrar(page, escribe = true) {
   if (escribe) await llenarAMano(page);
 }
 /** De escribir a las otras formas: hablar, un documento o un mensaje. */
-const lasFormas = async (page) => { if (await page.locator('#modal-mano[data-pantalla="apunte"]').count()) await page.click('#mano-atras'); else await escogerQue(page); };
+const lasFormas = async (page) => { if (await page.locator('#modal-mano:is([data-pantalla="apunte"], [data-pantalla="preguntas"])').count()) await aComo(page); else await escogerQue(page); };
 const teclas = async (page, ...cuales) => { for (const t of cuales) await page.click(`#mano-teclas [data-tecla="${t}"]`); };
 const opcion = cambiarQue;
 const boton = page => page.locator('#mano-pie [data-action="mano-guardar"]');
-/** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
-const nombre = async (page, texto) => { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); };
 /** Pega como el celular: con el evento, no tecla por tecla. */
-const pegar = (page, texto) => page.evaluate((t) => {
+const pegar = async (page, texto) => { await aLaPregunta(page, 1); await page.evaluate((t) => {
   const datosPegados = new window.DataTransfer();
   datosPegados.setData('text', t);
   document.getElementById('mano-nombre').dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: datosPegados, bubbles: true, cancelable: true }));
-}, texto);
+}, texto); };
 const decir = async (page, texto) => {
   await lasFormas(page);
   await page.click('[data-action="apunte-hablar"]');
@@ -55,18 +53,28 @@ const decir = async (page, texto) => {
   await page.click('[data-action="apunte-listo"]');
 };
 
-test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre', async ({ page }) => {
+test('un gasto se llena con tres preguntas y al aprobar sale su factura, con el sello (ADR 381)', async ({ page }) => {
   await abrir(page);
   await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
   await expect(page.locator('#mano-monto')).toBeFocused();
   await expect(page.locator('#mano-monto')).toHaveAttribute('inputmode', 'none');
+  await expect(boton(page)).toHaveText('Seguir');
   await teclas(page, '1', '8', '000');
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
-  await expect(page.locator('#mano-queda')).toHaveText('En Bancolombia te quedan $982.000.');
   await boton(page).click();
-  await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
-  await expect(page.locator('.fk-toast')).toContainText('Quedó en Día a día');
-  await expect(page.locator('.fk-toast')).toContainText('Sin nombre, $18.000');
+  await expect(page.locator('.preg__q')).toHaveText('¿En qué fue?');
+  await page.click('.preg-rejilla [data-valor="Restaurantes"]'); // escoger ya lleva a la siguiente
+  await expect(page.locator('.preg__q')).toHaveText('¿Con qué pagaste?');
+  await expect(page.locator('#mano-queda')).toHaveText('Te quedan $982.000');
+  await expect(page.locator('.preg__una b')).toHaveText(['$18.000', 'Restaurantes', 'Bancolombia']);
+  await expect(boton(page)).toHaveText('Aprobar');
+  await boton(page).click();
+  const factura = page.locator('#modal-factura[data-open]');
+  await expect(factura.locator('h2')).toHaveText('Quedó en Día a día');
+  await expect(factura.locator('.fsel__total b')).toHaveText('$18.000');
+  await expect(factura.locator('.fac__fila')).toHaveText(['Categoría Restaurantes', 'Pagaste con Bancolombia', 'Te quedan $982.000', 'Fecha Hoy']);
+  await expect(factura.getByRole('img', { name: 'Sello de Finko: anotado' })).toBeVisible();
+  await expect(page.locator('.fk-toast')).toHaveCount(0);
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
   await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame tu gasto');
@@ -74,13 +82,28 @@ test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guar
   await expect(page.locator('#mano-monto')).toHaveValue('');
 });
 
+test('Deshacer en la factura devuelve el dinero y deja lo que se había llenado (ADR 381 D1)', async ({ page }) => {
+  await abrir(page);
+  await teclas(page, '1', '8', '000');
+  await nombre(page, 'Almuerzo');
+  await guardarAMano(page);
+  await expect.poll(async () => (await datos(page)).cuentas[0].saldo).toBe(982000);
+  await page.click('#modal-factura [data-action="factura-deshacer"]');
+  await expect(page.locator('.fk-toast')).toContainText('Tus datos siguen aquí');
+  await expect.poll(async () => { const s = await datos(page); return [s.gastos.length, s.cuentas[0].saldo]; }).toEqual([0, 1000000]);
+  await esperar(page, '18.000', 'Almuerzo');
+  await guardarAMano(page);
+  await expect.poll(async () => (await datos(page)).gastos.length).toBe(1);
+  await page.click('#modal-factura [data-action="factura-ver"]');
+  await expect(page.locator('#sec-gast.active')).toBeVisible();
+});
+
 test('escrito todo en una frase, pone el valor y la cuenta en su lugar', async ({ page }) => {
   await abrir(page);
   await nombre(page, 'Almuerzo 18 mil con Nequi');
-  await expect(page.locator('#mano-monto')).toHaveValue('18.000');
-  await expect(page.locator('#mano-nombre')).toHaveValue('Almuerzo');
-  await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toContainText('Nequi');
-  await boton(page).click();
+  await esperar(page, '18.000', 'Almuerzo');
+  await expect(page.locator('.preg__una').last()).toContainText('Nequi');
+  await guardarAMano(page);
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.nota, g.cuentaId, g.categoria])).toEqual([[18000, 'Almuerzo', 'b', 'Restaurantes']]);
 });
 
@@ -92,17 +115,21 @@ test('cambiar de opción conserva el valor, la cuenta y, al volver, el nombre', 
   await expect(page.locator('#mano-monto')).toHaveValue('50.000');
   await expect(page.locator('#mano-nombre')).toHaveValue('');
   await opcion(page, 'gasto');
-  await expect(page.locator('#mano-monto')).toHaveValue('50.000');
-  await expect(page.locator('#mano-nombre')).toHaveValue('Cena');
+  await esperar(page, '50.000', 'Cena');
 });
 
-test('sin valor dice qué falta, con las palabras de cada opción', async ({ page }) => {
+test('sin responder dice qué falta, con las palabras de cada opción', async ({ page }) => {
   await abrir(page);
   await boton(page).click();
   await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto fue.');
+  await teclas(page, '5', '000');
+  await boton(page).click();
+  await boton(page).click();
+  await expect(page.locator('.mano-error')).toHaveText('Escoge una abajo.');
+  await expect(page.locator('.preg__una[aria-current]')).toContainText('En qué');
   await opcion(page, 'presto');
   await teclas(page, '5', '0', '000');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect(page.locator('.mano-error')).toHaveText('Escribe a quién le prestaste.');
 });
 
@@ -112,7 +139,7 @@ test('una transferencia mueve el dinero y no cuenta como gasto', async ({ page }
   await opcion(page, 'transferir');
   await expect(page.locator('#mano-si')).toContainText('Solo cambia de lugar. No cuenta como gasto ni como ingreso.');
   await expect(page.locator('#mano-queda')).toHaveText('Bancolombia queda en $800.000. Nequi queda en $400.000.');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect(page.locator('.fk-toast__titulo')).toHaveText('Pasaste $200.000 a Nequi');
   await expect(page.locator('.fk-toast .escena__nombres > span')).toHaveText(['Bancolombia', 'Nequi']);
   await expect(page.locator('.fk-toast__cifra b')).toHaveText(['$800.000', '$400.000']);
@@ -125,7 +152,7 @@ test('sacar efectivo crea la cuenta Efectivo, y Deshacer la quita', async ({ pag
   await opcion(page, 'retiro');
   await expect(page.locator('label[for="mano-monto"]')).toHaveText('¿Cuánto sacaste?');
   await expect(page.locator('#mano-queda')).toContainText('Efectivo queda en $100.000');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.saldo])).toEqual([['Bancolombia', 900000], ['Nequi', 200000], ['Efectivo', 100000]]);
   await page.getByRole('button', { name: 'Deshacer' }).click();
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.saldo])).toEqual([['Bancolombia', 1000000], ['Nequi', 200000]]);
@@ -136,13 +163,13 @@ test('con una sola cuenta pregunta a dónde pasó, y la otra se agrega ahí mism
   await teclas(page, '5', '0', '000');
   await opcion(page, 'transferir');
   await expect(page.locator('#mano-cuerpo')).toContainText('Solo tienes Nequi en Finko. ¿A dónde pasó ese dinero?');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect(page.locator('.mano-error')).toHaveText('Elige a dónde llegó.');
   await page.click('[data-hoja="otraCuenta"]');
   await expect(page.locator('#mano-mini')).toContainText('¿Cuál es la otra cuenta?');
   await page.locator('#mano-mini').getByRole('button', { name: 'Daviplata' }).click();
   await expect(page.locator('#mano-queda')).toHaveText('Nequi queda en $150.000. Daviplata queda en $50.000.');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect.poll(async () => (await datos(page)).cuentas.map(c => [c.nombre, c.banco, c.saldo])).toEqual([['Nequi', 'Nequi', 150000], ['Daviplata', 'Daviplata', 50000]]);
 });
 
@@ -154,8 +181,9 @@ test('"No" a "¿Lo pagas cada mes?" se recuerda la próxima vez', async ({ page 
     const pregunta = page.locator('#modal-mano [data-action="mano-no-es-fijo"]');
     await expect(pregunta).toHaveCount(veces ? 0 : 1);
     if (!veces) await pregunta.click();
-    await boton(page).click();
+    await guardarAMano(page);
     await expect.poll(async () => (await datos(page)).gastos.length).toBe(veces + 1);
+    await cerrarFactura(page, 'Gimnasio', '$62.000');
     if (!veces) await registrar(page);
   }
 });
@@ -169,7 +197,7 @@ test('una transferencia que fue para alguien más pasa a préstamo', async ({ pa
   await expect(page.locator('#mano-titulo')).toHaveText('Presté');
   await nombre(page, 'Andrés');
   await expect(page.locator('#mano-si')).toContainText('Andrés te debe $50.000. No cuenta como gasto.');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect(page.locator('.fk-toast')).toContainText('Quedó en Me deben');
   await expect.poll(async () => { const s = await datos(page); return [s.personales.map(p => [p.persona, p.monto]), s.cuentas[0].saldo, s.gastos.length]; }).toEqual([[['Andrés', 50000]], 950000, 0]);
 });
@@ -183,7 +211,7 @@ test('"Me prestaron" sube la cuenta y queda en Deudas', async ({ page }) => {
   await teclas(page, '3', '0', '000');
   await nombre(page, 'Ana');
   await expect(page.locator('#mano-queda')).toHaveText('Bancolombia sube a $1.030.000.');
-  await boton(page).click();
+  await guardarAMano(page);
   await expect(page.locator('.fk-toast')).toContainText('Quedó en Deudas');
   await expect.poll(async () => { const s = await datos(page); return [s.compromisos.filter(c => c.tipo === 'deuda-personal').map(c => [c.descripcion, c.saldoTotal]), s.cuentas[0].saldo]; }).toEqual([[['Ana', 30000]], 1030000]);
 });
@@ -195,11 +223,12 @@ test.describe('lo que parece otra cosa', () => {
     await nombre(page, 'Pagué la luz');
     await expect(page.locator('.ano-parece')).toContainText('Esto parece un pago fijo');
     await expect(page.locator('.ano-parece')).toContainText('Luz de diciembre. Se guarda en Fijos, no en Día a día.');
-    await expect(boton(page)).toHaveText('Guardar pago');
     // El valor que manda es el que se ve, también si cambia después del nombre.
-    await page.click('#mano-monto');
+    await aLaPregunta(page, 0);
     await teclas(page, 'borrar', '9');
-    await boton(page).click();
+    await aLaPregunta(page, 2);
+    await expect(boton(page)).toHaveText('Guardar pago');
+    await guardarAMano(page);
     await expect(page.locator('.fk-toast')).toContainText('Quedó en Fijos');
     await expect.poll(async () => (await datos(page)).gastos.map(g => [g.compromisoId, g.monto])).toEqual([['f', 95009]]);
   });
@@ -209,9 +238,8 @@ test.describe('lo que parece otra cosa', () => {
     await nombre(page, 'Pagué la luz 95 mil');
     await page.click('[data-action="apunte-no-es"]');
     await expect(page.locator('.ano-parece')).toHaveCount(0);
-    await expect(boton(page)).toHaveText('Guardar');
-    await boton(page).click();
-    await expect(page.locator('.fk-toast')).toContainText('Quedó en Día a día');
+    await guardarAMano(page);
+    await expect(page.locator('#modal-factura[data-open] h2')).toHaveText('Quedó en Día a día');
     await expect.poll(async () => (await datos(page)).gastos.map(g => [g.compromisoId ?? null, g.monto])).toEqual([[null, 95000]]);
   });
 
@@ -219,8 +247,8 @@ test.describe('lo que parece otra cosa', () => {
     await abrir(page);
     await nombre(page, 'Le presté 50 mil a Andrés');
     await expect(page.locator('.ano-parece')).toContainText('Se guarda en Me deben. No cuenta como gasto.');
-    await expect(page.locator('#mano-monto')).toHaveValue('50.000');
-    await boton(page).click();
+    await esperar(page, '50.000');
+    await guardarAMano(page);
     await expect.poll(async () => { const s = await datos(page); return [s.personales.map(p => [p.persona, p.monto]), s.gastos.length]; }).toEqual([[['Andrés', 50000]], 0]);
   });
 
@@ -279,7 +307,7 @@ test.describe('hablar', () => {
       });
       await expect(page.locator('.ano-oido')).toHaveText('almuerzo con Nequi 18 mil');
       await page.click('[data-action="apunte-listo"]');
-      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      await esperar(page, '18.000');
     });
   }
 
@@ -287,14 +315,14 @@ test.describe('hablar', () => {
     test(`en ${nivel}, lo que oyó mal se corrige y la factura se llena otra vez (ADR 338 D8)`, async ({ page }) => {
       await abrir(page, { config: { ...estadoBase().config, nivel } });
       await decir(page, 'almuerzo 80 mil con Nequi');
-      await expect(page.locator('#mano-monto')).toHaveValue('80.000');
+      await esperar(page, '80.000');
       await page.click('.apu-dicho');
       await expect(page.locator('#mano-casilla')).toHaveValue('almuerzo 80 mil con Nequi');
       await page.fill('#mano-casilla', 'almuerzo 18 mil con Bancolombia');
       await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
-      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      await esperar(page, '18.000');
       await expect(page.locator('.apu-dicho')).toContainText('almuerzo 18 mil con Bancolombia');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
     });
   }
@@ -303,14 +331,12 @@ test.describe('hablar', () => {
     await abrir(page);
     await decir(page, 'almuerzo 18 mil con Nequi');
     const queEs = async () => { await page.click('.apu-dicho'); await page.click('#mano-mini [data-hoja="queEs"]'); };
-    // La factura solo dice qué es: no lo vuelve a preguntar.
-    await expect(page.locator('.fac__cab button')).toHaveCount(0);
     await queEs();
     await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Retiro', 'Transferencia', 'Otra cosa']);
     await page.click('.que-es [data-es="ingreso"]');
     await expect(page.locator('.fac__cab > b')).toHaveText('Ingreso');
     await expect(page.locator('.apu-dicho')).toBeFocused();
-    await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+    await esperar(page, '18.000');
     await queEs();
     await page.click('.que-es [data-es="otra"]');
     await expect(page.locator('#mano-mini')).toBeHidden();
@@ -322,7 +348,7 @@ test.describe('hablar', () => {
       await page.setViewportSize({ width: ancho, height: alto });
       await abrir(page);
       await decir(page, 'almuerzo 18 mil con Nequi');
-      await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+      await expect(page.locator('.preg__una b')).toHaveText(['$18.000', 'Almuerzo', 'Nequi']);
       expect(await page.locator('#mano-form').evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
     });
   }
@@ -333,7 +359,7 @@ test.describe('hablar', () => {
     await page.click('.apu-dicho');
     await page.fill('#mano-casilla', 'taxi 12 mil');
     await page.locator('#mano-mini').getByRole('button', { name: 'Listo' }).click();
-    await expect(page.locator('#mano-monto')).toHaveValue('12.000');
+    await esperar(page, '12.000');
     await expect(page.locator('#mano-cuerpo')).not.toContainText('Finko no entendió');
   });
 
@@ -353,8 +379,8 @@ test.describe('hablar', () => {
     await expect(page.locator('#mano-cuerpo')).toContainText('Finko no entendió');
     await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
-    await expect(page.locator('.formas__hablar')).toBeVisible();
-    await expect(page.locator('#mano-monto')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Hablar otra vez' })).toBeVisible();
+    await expect(page.locator('.preg__una')).toHaveCount(3);
   });
 });
 
@@ -365,51 +391,28 @@ test('la primera foto avisa a dónde va; con el valor puesto, queda como factura
   await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
   const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
   await elegir.setFiles({ name: 'recibo.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
-  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Foto Guardada');
-  await expect(page.locator('#mano-monto')).toHaveValue('18.000');
+  await expect(page.locator('#mano-form [data-hoja="factura"]')).toHaveText('Con foto');
+  await esperar(page, '18.000');
 });
 
-test('lo que falta va resaltado, y lo que sigue más fuerte, hasta que queda impreso (ADR 366)', async ({ page }) => {
+test('la categoría nombra el gasto que no lleva nombre, y las demás están en "Ver más" (ADR 324)', async ({ page }) => {
   await abrir(page);
-  const resalta = sel => page.locator(`#mano-form ${sel}`).evaluate(el => getComputedStyle(el).getPropertyValue('--resalta').trim());
-  const huecos = async () => [await resalta('.mano-nombre'), await resalta('.mano-valor__campo'), await resalta('[data-hoja="categoria"] > b')];
-  const [SIGUE, FALTA] = await page.evaluate(() => ['sigue', 'hueco'].map(x => getComputedStyle(document.documentElement).getPropertyValue(`--fk-tiquete-${x}`).trim()));
-  expect(await huecos()).toEqual([SIGUE, FALTA, FALTA]);
-  await page.fill('#mano-nombre', 'Cosas del trasteo');
-  await page.locator('#mano-nombre').blur();
-  expect(await huecos()).toEqual(['', SIGUE, FALTA]);
-  await page.click('#mano-monto');
   await teclas(page, '1', '8', '000');
-  expect(await huecos()).toEqual(['', '', SIGUE]);
-  await page.locator('#mano-form [data-hoja="categoria"]').click();
-  await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
-  expect(await huecos()).toEqual(['', '', '']);
-  await expect(page.locator('#mano-form .fac__total .fac__lapiz')).toBeVisible();
-});
-
-test('la categoría se escoge sin escribir, y nombra el gasto que no lleva nombre (ADR 324)', async ({ page }) => {
-  await abrir(page);
-  const categoria = page.locator('#mano-form [data-hoja="categoria"]');
-  // Lo que falta espera en su renglón de la factura y se llena ahí mismo (ADR 347).
-  await expect(categoria).toHaveText('Categoría ¿Cuál?');
-  await categoria.click();
-  await page.locator('#mano-mini').getByRole('button', { name: 'Restaurantes' }).click();
-  await expect(categoria).toHaveText('Categoría Restaurantes');
-  await expect(categoria).toBeFocused();
-  await expect(page.locator('#mano-form .fac__fila--falta')).toHaveText(['Foto Opcional']);
-  await page.click('#mano-monto');
-  await teclas(page, '1', '8', '000');
-  await boton(page).click();
-  await expect(page.locator('.fk-toast')).toContainText('Restaurantes, $18.000');
-  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.categoria])).toEqual([[18000, 'Restaurantes']]);
+  await aLaPregunta(page, 1);
+  await page.click('.preg-rejilla [data-hoja="categoria"]');
+  await page.locator('#mano-mini').getByRole('button', { name: 'Mascotas' }).click();
+  await expect(page.locator('.preg__una').nth(1)).toHaveText('En qué Mascotas');
+  await guardarAMano(page);
+  await cerrarFactura(page, 'Mascotas', '$18.000');
+  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.categoria])).toEqual([[18000, 'Mascotas']]);
 });
 
 test('al escribir, la categoría se llena sola en los tres niveles', async ({ page }) => {
   await abrir(page, { config: { ...estadoBase().config, nivel: 'principiante' } });
   await nombre(page, 'Almuerzo');
-  await expect(page.locator('#mano-form [data-hoja="categoria"]')).toHaveText('Categoría Restaurantes');
+  await expect(page.locator('.preg-rejilla [data-valor="Restaurantes"]')).toHaveAttribute('aria-pressed', 'true');
   await opcion(page, 'ingreso');
-  await expect(page.locator('#modal-mano [data-hoja="categoria"]')).toHaveCount(0);
+  await expect(page.locator('#modal-mano :is([data-hoja="categoria"], .preg)')).toHaveCount(0);
 });
 
 test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
@@ -421,27 +424,7 @@ test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
   await expect(page.locator('.mano-borrador')).toContainText('Taxi, $25.000');
   await page.click('[data-action="apunte-seguir"]');
   await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
-  await expect(page.locator('#mano-monto')).toHaveValue('25.000');
-  await expect(page.locator('#mano-nombre')).toHaveValue('Taxi');
-});
-
-test('en Día a día, "Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', async ({ page }) => {
-  await abrir(page);
-  await page.click('#modal-mano [data-action="modal-close"]');
-  await page.goto('/#gast');
-  await page.click('.nav-item--registrar');
-  await llenarAMano(page);
-  await teclas(page, '4', '0', '000');
-  await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
-  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué es?');
-  await expect(page.locator('#mano-arriba')).toHaveText('Conservas lo que ya llenaste.');
-  await page.click('#mano-atras');
-  await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
-  await expect(page.locator('#mano-monto')).toHaveValue('40.000');
-  await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
-  await page.click('[data-action="mano-tipo"][data-tipo="metas"]');
-  await expect(page.locator('#mano-titulo')).toHaveText('Meta');
-  await expect(page.locator('#mano-monto')).toHaveValue('40.000');
+  await esperar(page, '25.000', 'Taxi');
 });
 
 // ADR 381: una cosa por pantalla, con todo a la vista. Tino sale grande o no sale.
@@ -492,7 +475,7 @@ test('deslizar a la derecha vuelve un paso; hacia abajo o poquito, no', async ({
   const pantalla = page.locator('#modal-mano');
   await deslizar(40, 0);
   await deslizar(120, 200);
-  await expect(pantalla).toHaveAttribute('data-pantalla', 'apunte');
+  await expect(pantalla).toHaveAttribute('data-pantalla', 'preguntas');
   await deslizar(140, 10);
   await expect(pantalla).toHaveAttribute('data-pantalla', 'como');
   await deslizar(140, 10);
@@ -581,7 +564,7 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
       await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
       await nombre(page, 'Pagué la tarjeta de crédito 150 mil con Nequi');
       await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un abono');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
       expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 50000]);
     });
@@ -590,8 +573,8 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
       await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
       await nombre(page, 'Pagué el almuerzo con la Nubank 30 mil');
       await expect(page.locator('#mano-nombre')).toHaveValue('Almuerzo');
-      await expect(page.locator('#mano-cuerpo')).toContainText('Una cuota');
-      await boton(page).click();
+      await expect(page.locator('.preg-extras')).toContainText('Una cuota');
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
       const st = await datos(page);
       expect(st.cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
@@ -605,7 +588,7 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
       await page.getByRole('button', { name: 'Revisar y guardar' }).click();
       await expect(page.locator('#mano-monto')).toHaveValue('150.000');
       await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toContainText('Bancolombia');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
       expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
     });
@@ -629,12 +612,13 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     test(`en ${nivel}, "con Bancolombia" es la cuenta y "con la Bancolombia", la tarjeta (BUG-053)`, async ({ page }) => {
       await abrir(page, { compromisos: [{ ...TARJETA, descripcion: 'Visa Bancolombia' }], config: { ...estadoBase().config, nivel } });
       await nombre(page, 'Almuerzo 30 mil con Bancolombia');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).cuentas[0].saldo).toBe(970000);
       expect((await datos(page)).compromisos[0].saldoTotal).toBe(900000);
+      await cerrarFactura(page);
       await registrar(page);
       await nombre(page, 'Almuerzo 30 mil con la Bancolombia');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
       expect((await datos(page)).cuentas[0].saldo).toBe(970000);
     });
@@ -644,12 +628,12 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
       await nombre(page, 'Debo 2 millones de la tarjeta Nu');
       await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece una deuda');
       await nombre(page, 'Pagué la tarjeta Nu, 150 mil con Bancolombia');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
       expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
       await registrar(page);
       await nombre(page, 'Almuerzo 30 mil con la Nu');
-      await boton(page).click();
+      await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(780000);
       expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
     });
@@ -678,19 +662,20 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await abrir(page, { compromisos: [SEGURO], config: { ...estadoBase().config, nivel } });
     await nombre(page, 'Mercado 50 mil con Bancolombia');
     await expect(page.locator('#mano-nombre')).toHaveValue('Mercado');
-    await boton(page).click();
+    await guardarAMano(page);
     await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.compromisoId ?? null])).toEqual([[50000, 'a', null]]);
+    await cerrarFactura(page);
     await registrar(page);
     await nombre(page, 'Pagué el seguro 50 mil con Nequi');
     await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un pago fijo');
-    await boton(page).click();
+    await guardarAMano(page);
     await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 150000]);
     expect((await datos(page)).gastos).toHaveLength(2);
     // Ya pagado, el que sigue también se guarda.
     await registrar(page);
     await nombre(page, 'Pagué el seguro 50 mil con Nequi');
     await expect(page.locator('#mano-cuerpo')).toContainText('ya está pagado. Si guardas, queda como el de');
-    await boton(page).click();
+    await guardarAMano(page);
     await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([950000, 100000]);
     expect((await datos(page)).gastos).toHaveLength(3);
   });

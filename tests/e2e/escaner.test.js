@@ -506,18 +506,17 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     // La hoja del gasto (desde Movimientos) abre su documento.
     await page.evaluate(() => { location.hash = '#movimientos'; });
     await page.locator(`#lista-movimientos .list-item[data-id="${gasto.id}"] .list-item__detalle`).click();
-    const detalle = page.locator('#modal-detalle-fila');
-    await detalle.getByRole('button', { name: /Ver el documento/ }).click();
+    const factura = page.locator('#modal-factura[data-open]');
+    await factura.getByRole('button', { name: 'Ver el documento' }).click();
     const documento = hoja.locator('[data-escaner-estado="documento"]');
     await expect(documento).toBeVisible();
     await expect(documento.locator('.escaner__lead')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
     await expect(campo(documento, 'Registrado')).toHaveText('Mercado, $33.100');
     await hoja.locator('[data-action="modal-close"]').click();
 
-    // Deshacer el gasto: el documento se va la próxima vez que se abre la lista.
+    // Borrar el gasto: el documento se va la próxima vez que se abre la lista.
     await page.locator(`#lista-movimientos .list-item[data-id="${gasto.id}"] .list-item__detalle`).click();
-    await detalle.locator('[data-target-action="deshacer-movimiento"]').click();
-    await page.locator('.modal--confirm [data-role="confirmar"]').click();
+    await factura.getByRole('button', { name: 'Borrar' }).click();
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(0);
     await abrirHojaDelComputador(page, 'escanear');
     await expect(hoja.locator('[data-escaner-estado="inicio"]')).toBeVisible();
