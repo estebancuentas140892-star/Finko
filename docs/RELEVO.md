@@ -47,8 +47,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). Toca `primer-uso.css`, como el PR 253, que debe traer `main` antes de unirse. El lienzo ya lo muestra.
-- **Se espera de Astrid:** que la pruebe y diga si queda lista.
+- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas están en `saludo.css`; el PR 253 debe traer `main` antes de unirse.
+- **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
+- **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
@@ -58,7 +59,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### El teclado de los valores, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 266 (ADR 387). **El 387 ya está tomado:** el PR 269 toma el 388.
+- En la app desde el PR 266 (ADR 387).
 - **Se espera:** que lo pruebe en su celular y diga si quedó satisfecho. Falta oírlo con un lector de pantalla real.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
@@ -84,7 +85,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
-- **En la app** (SW v1177): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo: las tres preguntas y la factura con su sello. Cambió `apunte.js`, `mano.js` y `apunte.css`: el PR 243 debe traer `main`.
+- **En la app** (SW v1178): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo: las tres preguntas y la factura con su sello. Cambió `apunte.js`, `mano.js` y `apunte.css`: el PR 243 debe traer `main`.
 - **En proceso, no empezar en otra cuenta:** Me llegó, Presté, Retiré y Transferí, con las mismas tres preguntas y su factura, de a uno.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 

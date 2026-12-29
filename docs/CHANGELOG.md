@@ -14,13 +14,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(registrar): MANO.10, Gasté completo: tres preguntas y la factura con su sello · 2026-12-29
 
-SW v1177. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D1 a D7, D9, D17 y D20. Ficha: [`mano`](contexto/mano.md).
+SW v1178. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D1 a D7, D9, D17 y D20. Ficha: [`mano`](contexto/mano.md).
 
 - Cuánto, en qué y con qué, una a la vez. La factura sale al aprobar y es la misma que se abre desde Día a día y Movimientos.
 - "Deshacer" en la factura devuelve lo que se había llenado.
 - El sello se pinta de una sola tinta con un filtro: el isotipo trae sus propios colores.
 - La factura va en `index.html` después de `#modal-dia`, para abrirse encima de sus hojas.
 - El documento de un gasto escaneado se abre desde su factura.
+
+### feat(primer-uso): TIN.24, Tino saluda de cerca y todo encaja debajo · 2026-12-29
+
+SW v1177. [ADR 388](DECISIONS/388-tino-saluda-de-cerca.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
+
+- `styles/saludo.css` va en la capa `aspecto`: en `primer-uso.css` le ganaban `botones-y-ventanas.css` y `claro.css`.
+- La clase `pu--saludo` es solo del adulto: la pantalla del niño usa el mismo código y no cambió.
+- `capas.py` ya sirve para dibujos nuevos: cada uno anota dónde termina el cuerpo y dónde empieza la mano.
 
 ### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-29
 

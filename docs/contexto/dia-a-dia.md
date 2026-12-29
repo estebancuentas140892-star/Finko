@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: MANO.10 (2026-12-29, SW v1177).
+- **Verificado contra**: MANO.10 (2026-12-29, SW v1178).
 
 **Dónde vive**
 

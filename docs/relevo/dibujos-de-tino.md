@@ -117,7 +117,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
-| ¿Qué quieres anotar? | Inclinado hacia adelante, codos abiertos, brazos cruzados y las manos colgando por delante del borde. El carriel, hacia atrás: la línea dorada pasa por delante de él, y solo las manos la cruzan | **boceto entregado.** Llegó el dibujo y Astrid aprobó la cara y el cuerpo. Falta el carriel hacia atrás y, de paso, el ojo del fondo (0,26 cabezas; el original, 0,20) y la nariz (0,31; el original, 0,27). Descartadas: la mano en la barbilla, los brazos sobre la línea y el carriel completo por delante | [boceto](tino/boceto-que.webp), [ventana vacía](tino/ventana-que.webp), prompt 35 |
+| ¿Qué quieres anotar? | Inclinado hacia adelante, codos abiertos, brazos cruzados y las manos colgando por delante del borde. El carriel, hacia atrás: la línea dorada pasa por delante de él, y solo las manos la cruzan | **boceto entregado.** Llegó el dibujo y Astrid aprobó la cara y el cuerpo. Falta el carriel hacia atrás y, de paso, el ojo del fondo (0,26 cabezas; el original, 0,20) y la nariz (0,31; el original, 0,27). Descartadas: la mano en la barbilla, los brazos sobre la línea y el carriel completo por delante | [boceto](tino/boceto-que.webp), [ventana vacía](tino/ventana-que.webp), prompt 38 |
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la app** ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Feliz, abraza el carriel bien abierto y ataja tres monedas | **en turno: boceto y prompt nuevos, con Astrid.** Se vuelve a dibujar, a partir del Retiré aprobado, porque en el primero cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
@@ -130,12 +130,15 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 
 **`asomado` también sale** en las secciones vacías, en Novedades y en la hoja que confirma algo. Al llegar el nuevo, se revisa si sirve en las tres, y el viejo se quita de todas.
 
-**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
+**El recorrido, ventana por ventana** (2026-12-29, recomendación de Claude, sin su visto): [al entrar](tino/recorrido-1.webp), [su dinero](tino/recorrido-2.webp). Sobra en "Anota tu primer gasto", porque sale pequeño. Las de niños, para después: irá el hijo de Tino con su mamá.
+
+**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. Las poses van en `tino/poses-primera.cjs`.
 
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
-| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños, grande o no sale (ADR 386) |
-| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños, grande o no sale (ADR 386) |
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
+| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una ramita de café en la cabeza y no se ha dado cuenta. Astrid descartó los granos volando | **boceto entregado, sin su visto:** [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp), prompt 35. Mientras llega, en la app sigue `anota`: su cuerpo es el del original, pero escribe antes de que le digan algo |
+| Dime cuánto hay y yo lo anoto | Escribe con la libreta acostada en la línea, como en una mesa. Idea de Astrid, 2026-12-29 | **boceto entregado, sin su visto:** [boceto](tino/boceto-dime.webp), [ventana](tino/ventana-dime.webp), prompt 37. Al ponerlo, la ventana toma la línea curva de `saludo.css`. `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 

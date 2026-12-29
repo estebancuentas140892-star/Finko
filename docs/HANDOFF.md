@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9353/9353 (2026-12-29, SW v1177) |
-| Tests E2E | 1.536/1.536 y tres que dependen del día (SW v1177). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9353/9353 (2026-12-29, SW v1178) |
+| Tests E2E | 1.536/1.536 y tres que dependen del día (SW v1178). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Gasté completo, con la factura al final - 2026-12-29**
-Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1177.
+Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1178.
+
+**Tino saluda de cerca - 2026-12-29**
+"¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.
 
 **El teclado de los valores hace cuentas - 2026-12-29**
 Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
@@ -40,9 +43,6 @@ Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al
 
 **Tino, grande o no sale, en los pequeños - 2026-12-28**
 El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
-
-**El total es el primer renglón - 2026-12-28**
-En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
 
 ---
 

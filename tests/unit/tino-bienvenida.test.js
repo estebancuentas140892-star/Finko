@@ -19,10 +19,10 @@ const div = (html) => { const d = document.createElement('div'); d.innerHTML = h
 describe('la primera pantalla (ADR 130 D1, ADR 271 D1)', () => {
   it('Tino saluda junto a la pregunta', () => {
     const d = div(htmlPasoNombre());
-    const tino = d.querySelector('.tino-sol.pu__tino');
-    expect(tino?.dataset.pose).toBe('saluda');
+    const tino = d.querySelector('.pu__tino');
+    expect(tino?.dataset.pose).toBe('balcon');
     expect(tino.getAttribute('aria-hidden')).toBe('true');
-    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-saluda.webp');
+    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-balcon.webp');
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
   });
 });

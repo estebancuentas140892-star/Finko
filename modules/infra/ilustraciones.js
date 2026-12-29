@@ -181,13 +181,14 @@ export const POSE_TINO_INTERINA = Object.freeze({
 });
 
 /**
- * Los de Registrar (ADR 381 D19): dos imágenes del mismo tamaño, el cuerpo y
+ * Los que se apoyan en la línea dorada (ADR 381 D19): dos imágenes del mismo tamaño, el cuerpo y
  * lo que pasa por delante de la línea dorada (la mano, el carriel). Salen de
  * `docs/relevo/tino/capas.py`; en CSS, `.ent__tino[data-pose]` dice cuánto bajan.
  */
 export const TINO_EN_CAPAS = Object.freeze({
   gaste:  { ancho: 760, alto: 880 },
   retire: { ancho: 760, alto: 833 },
+  balcon: { ancho: 760, alto: 753 }, // "¿Cómo te llamas?" (ADR 388)
 });
 
 /** @param {string} pose clave de TINO_EN_CAPAS */

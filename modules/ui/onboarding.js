@@ -25,7 +25,7 @@ import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
 import { esc, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
-import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
@@ -192,8 +192,8 @@ function _pintar(html, foco) {
 
 const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
 
-/** En un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
-const _saludoDeTino = (nombre) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!');
+/** En la del niño, en un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
+const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : `¡Hola${nino ? '<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>' : ''}!`);
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -208,7 +208,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
         aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
-    : { titulo: '¿Cómo te llamas?', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre', tino: 'Soy Tino y te ayudo con tu dinero.', falta: 'Escribe tu nombre para seguir.',
+    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: '<span>Soy Tino, el guatín</span> <span>Te ayudo con tu dinero</span>', falta: 'Escribe tu nombre para seguir.',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
         aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
@@ -216,11 +216,11 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
   const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
   const faltaCasilla = falta.includes('casilla');
   return `
-    <form class="pu pu--nombre" id="form-onboarding" novalidate>
+    <form class="pu pu--nombre${nino ? '' : ' pu--saludo'}" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
-        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre)}</b><span>${t.tino}</span></p>
-        ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre, nino)}</b><span>${t.tino}</span></p>
+        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : htmlTinoEnCapas('balcon', 'pu__tino')}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
@@ -426,7 +426,7 @@ function _alEscribir(e) {
   if (campo.id === 'onboarding-nombre') {
     _ajustarNombre(campo);
     const b = document.getElementById('onboarding-saludo');
-    b.innerHTML = _saludoDeTino(campo.value);
+    b.innerHTML = _saludoDeTino(campo.value, _paso1.nino);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
     return;
   }
