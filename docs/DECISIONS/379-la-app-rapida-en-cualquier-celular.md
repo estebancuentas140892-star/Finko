@@ -35,7 +35,16 @@ El color del nombre cambia de una vez en lugar de fundirse en 0,12 segundos: cad
 
 `tests/unit/rendimiento.test.js` arma lo que se publica y falla si pasa de su tope: peso del código, los estilos y la página, piezas que se preparan al abrir y reglas que se prueban a todos los elementos. **Primero se quita lo que sobra;** un tope solo se sube midiendo con `pnpm perf:fluidez`, y se dice en el PR.
 
+### D6. Cambiar de tema calcula la página una vez (PERF.23)
+
+El 2026-12-28 el usuario probó en su Redmi: solo notaba lento pasar de claro a oscuro. Se calculaba todo tres veces.
+
+- **`::selection` empieza en `body`:** si alcanza a `<html>`, el navegador recalcula la página al empezar y al terminar el fundido. Los demás elementos lo heredan; en Safari y Firefox, que no lo heredan, va suelto dentro de `@supports`. `body ::selection` no sirve: hace más pesado abrir el +.
+- **Los degradados que no leen un color del tema van al lado de `<body>`:** `apartarDegradados()` los mueve después de arrancar. Eran más de la mitad de las piezas.
+
 ## Alternativas rechazadas
+
+- **Quitar el fundido del cambio de tema:** es lo aprobado, y ya no es lo que frena.
 
 - **Pasar las ventanas a `hidden` después de arrancar:** la revisión de los formularios se corría para el primer +, unos 90 ms más lento.
 - **Un tope en milisegundos:** el mismo código da distinto en cada computador; fallaría sin razón.

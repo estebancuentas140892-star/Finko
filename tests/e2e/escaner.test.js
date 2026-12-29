@@ -634,7 +634,7 @@ test.describe('Escanear con la CSP de producción', () => {
     const cabeceras = cabecerasDeProduccion();
     expect(cabeceras['content-security-policy']).toContain("'wasm-unsafe-eval'");
     await page.route(`${baseURL}/**`, async (route) => {
-      const respuesta = await route.fetch();
+      const respuesta = await route.fetch({ maxRetries: 5 });
       await route.fulfill({ response: respuesta, headers: { ...respuesta.headers(), ...cabeceras } });
     });
     const erroresCsp = [];
