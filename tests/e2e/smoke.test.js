@@ -1898,8 +1898,8 @@ test.describe('Centro Legal', () => {
     await page.locator('[data-action="abrir-legal"][data-doc="politica-de-privacidad"]').click();
     await expect(page.locator('#modal-legal')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-legal-title')).toContainText('Política de privacidad');
-    // La marca de borrador viaja con el documento, no se queda en la lista.
-    await expect(page.locator('#modal-legal-title .chip')).toHaveText('Borrador v0.2');
+    // La versión es solo para nosotros: ni en el título ni en el texto.
+    await expect(page.locator('#modal-legal')).not.toContainText(/borrador|v0\.\d/i);
     await expect(page.locator('#modal-legal-body')).toContainText('localStorage');
   });
 

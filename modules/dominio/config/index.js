@@ -17,7 +17,7 @@ import { borrarBaseAdjuntos } from '../../infra/adjuntos.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
-import { hoy, esc } from '../../infra/utils.js';
+import { hoy } from '../../infra/utils.js';
 import { APP_VERSION } from '../../core/constants.js';
 import { mdToHtml } from '../../infra/markdown.js';
 import { confirmar } from '../../ui/confirm.js';
@@ -32,7 +32,7 @@ import {
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
 import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, lineaCopia, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
-import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
+import { documentoLegalPorId, cargarDocumentoLegal } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
@@ -580,9 +580,7 @@ async function _mostrarDocumentoLegal(id) {
   const titulo  = document.getElementById('modal-legal-title');
   if (!doc || !overlay || !body) return;
 
-  // B9: la marca de borrador viaja con el documento. Los `.md` traen
-  // marcadores `[PENDIENTE: ...]` visibles y sin esto se leen como descuido.
-  titulo.innerHTML = `${esc(doc.titulo)} <span class="chip">${esc(VERSION_LEGAL)}</span>`;
+  titulo.textContent = doc.titulo;
   body.innerHTML = '<p class="form-hint form-hint--muted">Cargando…</p>';
   abrirModal(overlay);
 

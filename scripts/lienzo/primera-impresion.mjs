@@ -126,6 +126,11 @@ async function codigoCorto(p) {
   await p.locator('#onboarding-hoja [role="alert"]').waitFor();
 }
 
+async function terminos(p) {
+  await accion(p, 'abrir-legal');
+  await p.locator('#modal-legal-body li').first().waitFor();
+}
+
 // ── LAS OTRAS DOS FORMAS CON EL CELULAR ACOSTADO (solo muestra) ──
 
 const DEBAJO = `
@@ -289,6 +294,11 @@ export default {
       titulo: 'Escribió mal el código familiar', estado: 'propuesta', otra: true,
       porque: 'Sin internet, hoy un código de tres letras responde “Sin conexión”. Con el cambio dice lo que de verdad falta: son 8.',
       hoy: { antes: codigoCorto }, antes: codigoCorto,
+    },
+    {
+      titulo: 'Los documentos dicen “Borrador v0.2”', estado: 'propuesta', otra: true,
+      porque: 'Eso no le sirve a la persona. La versión queda anotada solo para nosotros, y el documento dice nada más cuándo se actualizó.',
+      hoy: { antes: terminos }, antes: terminos,
     },
   ],
 };
