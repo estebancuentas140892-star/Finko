@@ -46,8 +46,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. Lienzo: ventana 1 por poner al día.
-- **Se espera de Astrid:** Tino en los celulares pequeños ([APROBADO](APROBADO.md), ventana 1), y que la pruebe y diga si queda lista.
+- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
+- **En curso:** Tino grande en los celulares pequeños ([APROBADO](APROBADO.md), ventana 1). Rama `claude/project-thread-qj7g1a`, ADR 386. 2026-12-28, 9:30 p. m. Toca `primer-uso.css`, como el PR 253: el que se una de segundo trae `main`.
+- **Se espera de Astrid:** que la pruebe y diga si queda lista.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
