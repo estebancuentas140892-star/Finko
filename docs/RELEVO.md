@@ -45,20 +45,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### Para el PR 246 (cuenta de Astrid), al traer `main`
-- [APROBADO](APROBADO.md) y las reglas de hoy ya están en `main` (PR 261). **Se conserva su bloque de Primera impresión,** y se borra este.
-
-### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app desde el PR 251 (ADR 378 y 382), y en "Hoy" del lienzo: las diez sugerencias.
-- **Para el PR 246 (Astrid):** sus siete arreglos ya están en `main`. Le queda lo que sumó después: el total arriba y "Otro lugar" completo.
 ### La pantalla de los lugares (cuenta de Astrid)
-- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 7:25 p. m. Sigue el PR 255 (cuenta de Carlos Mario, sin uso), con todo lo suyo.
-- **Todo aprobado,** 7:35 p. m. En prueba: todo el navegador. **El PR 255 ya no se une:** es una versión anterior.
-- **Siguiente paso:** unir el PR 246 sin preguntar otra vez y poner al día el lienzo.
-
-### La app rápida, publicada (cuenta de Carlos Mario)
-- En la app desde el PR 247 (ADR 379), con tope automático.
-- **Se espera:** que el usuario la pruebe en su Redmi.
+- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. Lienzo: ventana 1 por poner al día.
+- **Se espera:** que Astrid la pruebe en su celular y diga si Primera impresión queda lista.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. Va encima del PR 246: se une después. 2026-12-28, 9:00 p. m.
