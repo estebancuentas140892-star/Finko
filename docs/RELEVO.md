@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1180. Las casillas van sin línea dorada (D19 a D22).
+- **Por salir hoy (PR 253, SW v1180): antes de unir algo a `main`, avisar a esa cuenta.** ADR 385, con su visto bueno; trae el saludo de Tino (388 D3).
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
