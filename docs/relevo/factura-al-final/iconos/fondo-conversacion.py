@@ -34,10 +34,11 @@ for n,b in CAJ.items():
     r=np.where(L.any(1))[0];c=np.where(L.any(0))[0]
     print(n,L.mean().round(2),end='; ')
     if len(r):FIG[n]=(d[y0:y1,x0:x1]*al[...,None])[r[0]:r[-1]+1,c[0]:c[-1]+1],L[r[0]:r[-1]+1,c[0]:c[-1]+1]
-w,h=1290,1200;base=np.asarray(Image.fromarray(np.clip(f,0,255).astype('uint8')).resize((w,h),Image.LANCZOS)).astype(np.float32)
+w,h=1290,(int(sys.argv[5]) if len(sys.argv)>5 else 1200);base=np.asarray(Image.fromarray(np.clip(f,0,255).astype('uint8')).resize((w,h),Image.LANCZOS)).astype(np.float32)
 lum=np.zeros((h,w,3),np.float32);oc=np.zeros((h,w),bool);R=random.Random(SEM);pos=[]
 G=(-14,14);T=[('platano',1.45,(-16,8)),('palma',1.45,(-7,7)),('sombrero',1.2,(-12,10)),('cafe',1.35,(-16,16)),('montana',1.4,(-3,3)),('orquidea',1.3,G),('tinto',1.15,(-10,8)),('hojas',1.2,G),('palma',1.05,(-9,9)),('platano',1,G),('cafe',.95,G),('sombrero',.85,G),('orquidea',.9,G),('tinto',.85,G),('montana',.95,(-3,3)),('hojas',.9,G)]+[('grano',.95,G),('hojas',.75,G),('orquidea',.65,G),('grano',.75,G),('cafe',.75,G),('semilla',1,G)]*3+[('hojas',.65,G),('semilla',.9,G),('orquidea',.55,G),('grano',.6,G),('cafe',.62,G)]*6+[('semilla',.8,G),('grano',.5,G)]*8
 pos4=[]
+if h>1200:T=sorted(T+T,key=lambda t:-t[1])  # alto: la pregunta que ocupa toda la pantalla
 for i,(n,e,gi) in enumerate(T):
     D,L=FIG[n];e*=1.13*R.uniform(.93,1.07)*w/W;an=R.uniform(*gi);sz=(max(1,int(D.shape[1]*e)),max(1,int(D.shape[0]*e)))
     ch=[Image.fromarray(D[...,c]).resize(sz,Image.LANCZOS).rotate(an,Image.BICUBIC,expand=True) for c in range(3)]

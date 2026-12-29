@@ -85,7 +85,7 @@
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Cada cuadro lleva una frase: "Sueldo, una venta".
   - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
-  - 2026-12-29. Un chat entre Tino y la persona ([imagen](aprobado/registrar-conversacion.jpg), 381 D1), en los cinco. "¿Qué fue?", al final. "¿Cuándo fue?", aceptada en el chat: fondo en relieve con dibujos de acá, de noche con luna, y sus íconos ([imagen](aprobado/registrar-cuando.jpg), D34); falta su número. Aprobada la barra con logo (D23); falta [todo](relevo/factura-al-final/imagenes/por-aprobar-sello.webp).
+  - 2026-12-29. Un chat entre Tino y la persona ([imagen](aprobado/registrar-conversacion.jpg), 381 D1), en los cinco. "¿Qué fue?", al final. "¿Cuándo fue?", aceptada en el chat: fondo en relieve con dibujos de acá, de noche con luna, y sus íconos ([imagen](aprobado/registrar-cuando.jpg), D34). Todo Gasté toma ese aspecto ([imagen](aprobado/registrar-gaste-aspecto.jpg), D36); falta su número. Aprobada la barra con logo (D23); falta [todo](relevo/factura-al-final/imagenes/por-aprobar-sello.webp).
 - **Descartado:** casillas arriba para ir escogiendo (2026-12-29), tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas de color, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo tras tres usos (381 D12).
 - **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
