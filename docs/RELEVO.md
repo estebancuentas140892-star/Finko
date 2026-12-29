@@ -131,6 +131,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-29, en el lienzo queda solo lo que falta.** Cada ventana entra como está hoy, con las sugerencias aparte, y lo aprobado y publicado se quita ([cómo](relevo/lienzo-al-dia.md)).
+- **2026-12-29, el lienzo es igual a la app,** lo propuesto va con letrero y lo aprobado se publica de una vez; lo hallado al probar, a Sugerencias ([METODO](METODO.md), 3).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.

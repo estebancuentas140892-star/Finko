@@ -39,6 +39,7 @@
 - Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
 - También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
 - Una sugerencia aprobada y publicada sale del lienzo.
+- **Todo se ve tal cual la app** (regla del usuario, 2026-12-29). Lo que no esté en ella va abajo, bajo el título "TODAVÍA NO ESTÁ EN LA APP". Nunca se mezclan.
 
 ## Mostrar, aprobar, publicar, borrar
 
@@ -49,7 +50,7 @@ Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el l
 3. El lienzo se actualiza con el cambio, y él lo vuelve a mirar. Se corrige hasta que quede satisfecho.
 4. Dice que ese apartado está aprobado, con el título que lee en el lienzo.
 5. Se prueba todo: tamaños, claro y oscuro, los tres niveles y los casos extremos.
-6. Si pasa todo, se publica.
+6. Lo que está bien se publica de una vez. Un detalle de diseño que aparezca va a Sugerencias, con su imagen, dónde pasa y la propuesta, y se organiza con el usuario. Antes de publicar solo se arregla lo que dañe datos o dinero, o no deje seguir.
 7. Ya en la app, el apartado **se quita del todo,** también su pantalla, y se sigue con el siguiente. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo (2026-12-29).
 
 **Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.

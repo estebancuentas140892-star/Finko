@@ -46,11 +46,11 @@
 
 Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
-**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó; antes, nada se da por hecho. **Con su visto bueno** se prueba todo, se arregla lo que falle y se publica sin preguntar. Si un arreglo cambia lo que vio, se le muestra de nuevo.
+**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó. **Con su visto bueno** se prueba en distintos escenarios y se publica de una vez lo que está bien. Un detalle de diseño que aparezca (un texto tapado en un celular pequeño) no se arregla por cuenta propia ni frena: va a Sugerencias, con su imagen y una propuesta. **Antes de publicar solo se arregla** lo que dañe datos o dinero, o no deje seguir.
 
-**En el lienzo, un apartado a la vez** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Al aprobarlo, su dibujo reemplaza ese día al anterior y salen las opciones que no escogió. Al publicarlo, sale todo.
+**El lienzo, igual a la app** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Lo demás va aparte, con el letrero "Todavía no está en la app". Al aprobar, el dibujo nuevo reemplaza al anterior; al publicar, sale.
 
-**Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
+**Lo aprobado se monta en la app de una vez** (2026-12-28), sin esperar el resto de la ventana ni su turno. Cada parte sirve sola y no quita nada.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
