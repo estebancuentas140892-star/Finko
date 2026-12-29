@@ -84,7 +84,7 @@
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
-  - 2026-12-29. Una conversación, como un chat entre Tino y la persona ([imagen](aprobado/registrar-conversacion.jpg), 381 D1), en los cinco. Aceptó el diseño, con el sticker redondo; va a Rediseño y falta su visto. Por escoger: "¿Qué fue?" tras la categoría.
+  - 2026-12-29. Un chat entre Tino y la persona ([imagen](aprobado/registrar-conversacion.jpg), 381 D1), en los cinco. Aceptado, con sticker redondo: en Rediseño, falta su visto. Por escoger: "¿Qué fue?" tras la categoría.
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** casillas arriba para ir escogiendo (2026-12-29), tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo tras tres usos (381 D12), y la frase "Cuéntame tu gasto".
