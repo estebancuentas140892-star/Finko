@@ -107,7 +107,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
-| ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | **en la app** | no hace falta: el dibujo ya existe |
+| ¿Qué quieres anotar? | Descansa la barbilla en una mano y espera: "cuéntame, te escucho" | **boceto entregado.** Reemplaza a `asomado`, que sigue en la app mientras llega: Astrid lo vio distinto, y al medirlo no pasa. El cuello es cerca de 20 % más ancho (0,96), y el cuerpo, 30 %; la cabeza sí es igual. Además, el carriel se ve cortado y las manos caen sobre dos cuadros ([comparación](tino/comparacion-que.webp)) | [boceto](tino/boceto-que.webp), [ventana vacía](tino/ventana-que.webp), prompt 35 |
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la app** ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Feliz, abraza el carriel bien abierto y ataja tres monedas | **en turno: boceto y prompt nuevos, con Astrid.** Se vuelve a dibujar, a partir del Retiré aprobado, porque en el primero cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
@@ -116,7 +116,9 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
 
-Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
+Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, que toma nota de lo que le vas a contar. Medido el 2026-12-29: es igual al original.
+
+**`asomado` también sale** en las secciones vacías, en Novedades y en la hoja que confirma algo. Al llegar el nuevo, se revisa si sirve en las tres, y el viejo se quita de todas.
 
 **Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
 

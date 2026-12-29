@@ -969,3 +969,46 @@ ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo c
 
 NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de movimiento, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
+
+## 35. "¿Qué quieres anotar?"
+
+Sale en: el + de Inicio, al abrirlo. Reemplaza a `asomado`, que salió más ancho que el original. Parte del Retiré aprobado. Se adjuntan cuatro cosas: [ese dibujo](tino/tino-retire-original.webp), el [boceto](tino/boceto-que.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-que.webp).
+
+```text
+Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
+
+1. EL DIBUJO APROBADO (tino-aprobado): es Tino ya bien dibujado, en otra escena. Es tu punto de partida: copia de ahí la cabeza, el cuello, el cuerpo delgado, el lápiz, el carriel, el grosor de las líneas y los colores, en el mismo lugar y del mismo tamaño. No copies el billete, la boquilla gris, las rayitas de fuerza, las cejas de esfuerzo ni la pose de los brazos.
+2. EL BOCETO (boceto-que): dice dónde va cada cosa en la escena nueva. Es una guía de posición, no trazos para calcar. No copies las líneas punteadas, los números, la línea dorada, los cuadros, el fondo verde ni los textos.
+3. EL SVG DE TINO (tino-original): es el personaje original. Úsalo para la sonrisa y para comprobar que la cabeza y el cuello son los mismos.
+4. LA VENTANA VACÍA (ventana-que): es la pantalla real de la app. Úsala solo para la segunda imagen.
+
+NO CAMBIES AL PERSONAJE. Es lo más importante:
+- La cabeza es la del dibujo aprobado: el mismo hocico, inclinado hacia abajo, las mismas orejas, el lápiz y la misma nuca. No la gires, no la levantes y no la agrandes.
+- El cuello es delgado y el cuerpo también, iguales a los del dibujo aprobado. No abras los hombros ni lo pongas de frente: sigue de lado, como en el original. Los brazos, del mismo grueso que en ese dibujo.
+- Cambian solo la cara y los brazos.
+
+QUÉ HACE: Tino está apoyado en el borde de la ventana, como quien se sienta a oír a un amigo. Descansa la barbilla en una mano y espera, con cariño y curiosidad: "cuéntame, te escucho". Es una escena tranquila y tierna, sin chiste.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. La cara: los dos ojos completos, redondos y abiertos, mirando a la persona. Las cejas levantadas apenas, con interés. Sonrisa cerrada y suave.
+2. El brazo de adelante a la derecha sube desde el codo, y el puño, suelto, sostiene la barbilla por debajo. No tapa la boca, el hocico ni la nariz.
+3. Ese codo se apoya en la línea dorada.
+4. El otro brazo descansa acostado sobre la línea, delante de la barriga, con la mano relajada. Las dos manos quedan por encima de la línea: ninguna cuelga.
+5. El carriel, en la cadera, completo, con sus tres franjas (amarilla, azul y roja), sus manchas y su broche dorado. Ningún lado se ve cortado.
+6. El cuerpo termina en un corte recto horizontal, a 88 % del alto del lienzo, y sin contorno en ese corte. Las piernas no se ven. Solo el carriel pasa de esa línea: su parte más baja llega a 91 % del alto del lienzo, no más.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Nada toca los bordes del lienzo. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Ocupa cerca del 80 % del ancho y va centrado. Tino queda detrás del borde: la línea dorada de abajo de la parte verde pasa por delante de su cuerpo, completa y del mismo grueso. Solo el carriel pasa por delante de la línea dorada, sin tocar los cuadros de colores. No tapa el título ni la X. No cambies nada de la ventana.
+
+ESTILO: caricatura vectorial plana, igual al dibujo aprobado: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. Al poner tu dibujo encima del aprobado, ¿coinciden la cabeza, el cuello y la espalda? Si el cuello o el cuerpo quedaron más anchos, corrígelo.
+2. ¿Se le ve toda la boca, con el puño por debajo?
+3. ¿El carriel está completo y no toca los cuadros?
+4. ¿Hay exactamente dos brazos, y ninguna mano cuelga de la línea?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, signos de pregunta, monedas, billetes, otros personajes, marcos ni un segundo Tino.
+```
