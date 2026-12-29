@@ -81,10 +81,10 @@ function _lleva(m, d, paso) {
   return partes.length ? `<p class="preg__lleva">${partes.join(', ')}</p>` : '';
 }
 
-/** Por cuál va. @param {string} [campo] En la del valor, su pregunta con el campo, ya en HTML. */
-export const htmlArriba = (m, d, paso, campo = '') => `
+/** Por cuál va. @param {{ campo?: string, parece?: boolean }} [con] `campo`: en la del valor, su pregunta con el campo, ya en HTML. `parece`: Finko cree que es otra cosa. */
+export const htmlArriba = (m, d, paso, { campo = '', parece = false } = {}) => `
   <div class="preg__pasos" role="img" aria-label="Pregunta ${paso + 1} de ${MAS + 1}">${[EN_QUE, CUANTO, CON_QUE, CUANDO, MAS].map(p => `<i${p <= paso ? ' data-ya' : ''}></i>`).join('')}</div>
-  ${campo || `<h3 class="preg__q" tabindex="-1">${paso === MAS ? _ALGO_MAS : _DE[d.tipo].largas[paso]}</h3>`}
+  ${campo || `<h3 class="preg__q" tabindex="-1">${paso === MAS ? (parece ? '¿Es esto?' : _ALGO_MAS) : _DE[d.tipo].largas[paso]}</h3>`}
   <div id="preg-lleva">${_lleva(m, d, paso)}</div>`;
 
 /**
@@ -104,10 +104,11 @@ export const htmlPie = (paso, { texto, seguir, escrito }) => (seguir ? boton({ a
 
 const _fila = ({ hoja, icono, texto, sub = '', puesto = false, accion = 'mano-hoja' }) => `<button type="button" data-action="${accion}" data-hoja="${hoja}" aria-haspopup="dialog">${_dibujo(icon(puesto ? 'check-circle' : icono))}<span>${texto}${sub ? `<small>${sub}</small>` : ''}</span>${icon('chevron-right')}</button>`;
 
-/** Lo que no hace falta para anotarlo, y cambiar algo de lo dicho. */
-export function htmlAlgoMas(m, d, { conCuotas, conMoneda }) {
+const _CAMBIAR = { hoja: 'corregir', icono: 'edit', texto: 'Cambiar una respuesta' };
+/** Lo que no hace falta para anotarlo, y cambiar algo de lo dicho. `parece`: Finko cree que es otra cosa, y eso va primero. */
+export function htmlAlgoMas(m, d, { conCuotas, conMoneda, parece }) {
   const nombre = m.nombre.trim();
-  const filas = [
+  const filas = parece ? [_CAMBIAR] : [
     { hoja: 'nombre', icono: 'nota', texto: nombre ? esc(nombre) : 'Ponerle un nombre', sub: nombre ? 'Su nombre' : '', puesto: Boolean(nombre) },
     ...(d.tipo === 'ingreso'
       ? (m.corrige ? [] : [{ hoja: 'repite', icono: 'recurring', texto: 'Cada cuánto llega', sub: m.frecuencia ? cadaCuanto(m.frecuencia) : 'Solo esta vez', puesto: Boolean(m.frecuencia) }])
@@ -116,7 +117,7 @@ export function htmlAlgoMas(m, d, { conCuotas, conMoneda }) {
         ...(conCuotas ? [{ hoja: 'cuotas', icono: 'deudas', texto: m.cuotas > 1 ? `${m.cuotas} cuotas` : 'Una cuota', puesto: true }] : []),
         ...(conMoneda ? [{ hoja: 'moneda', icono: 'saldo', texto: m.moneda ? 'En otra moneda' : 'Fue en otra moneda', puesto: Boolean(m.moneda) }] : []),
       ]),
-    { hoja: 'corregir', icono: 'edit', texto: 'Cambiar una respuesta' },
+    _CAMBIAR,
   ];
   return `<div class="preg-panel"><div class="preg-lista">${filas.map(_fila).join('')}</div></div>`;
 }

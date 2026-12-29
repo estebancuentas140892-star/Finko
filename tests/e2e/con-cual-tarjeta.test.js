@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { aLaPregunta, abrirLaCaja, abrirHojaDelComputador, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
+import { MAS, aLaPregunta, abrirLaCaja, abrirHojaDelComputador, escogerQue, guardarAMano, llenarAMano } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 360, height: 780 } });
 
@@ -24,20 +24,28 @@ async function abrir(page, { nivel = 'intermedio', seccion = 'dash', dos = 'Mast
   await page.goto(`/#${seccion}`);
   await page.waitForSelector(`#sec-${seccion}.active`);
 }
+/** El + de Inicio, hablando. */
+async function decir(page, texto) {
+  await page.evaluate(() => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() { this.onend?.(); } abort() {} }; });
+  await page.click('.nav-item--registrar');
+  await escogerQue(page);
+  await page.click('[data-action="apunte-hablar"]');
+  await page.click('[data-action="apunte-empezar"]');
+  await page.waitForFunction(() => window.__escucha);
+  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
+  await page.click('[data-action="apunte-listo"]');
+}
 const como = async (page) => { const s = await leerEstado(page); return { cuentas: s.cuentas.map(c => c.saldo), deben: s.compromisos.map(c => c.saldoTotal), gastos: s.gastos.length }; };
 const opcion = (page, texto) => page.locator('.ano-opcion', { hasText: texto });
 
 for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
   test(`en ${nivel}, Apunte rápido no la descuenta de una cuenta: pregunta con cuál`, async ({ page }) => {
     await abrir(page, { nivel });
-    await page.click('.nav-item--registrar');
-    await llenarAMano(page);
-    await nombrar(page, 'Almuerzo 30 mil con tarjeta de crédito');
-    await expect(page.locator('.preg__una').last()).toHaveText('Con qué Falta');
-    await guardarAMano(page);
-    await expect(page.locator('#mano-arriba')).toContainText(CON_CUAL);
+    await decir(page, 'Almuerzo 30 mil con tarjeta de crédito');
+    await expect(page.locator('.preg__q')).toHaveText('¿Con qué pagaste?');
     expect((await como(page)).gastos).toBe(0);
-    await page.locator('.preg-rejilla--cuentas button', { hasText: 'Mastercard' }).click();
+    await page.locator('.preg-panel button', { hasText: 'Mastercard' }).click();
+    await page.click('#mano-mini [data-campo="cuotas"][data-valor="1"]');
     await guardarAMano(page);
     await expect.poll(() => como(page)).toEqual({ cuentas: [1000000, 200000], deben: [500000, 230000], gastos: 1 });
   });
@@ -89,12 +97,13 @@ test('el mensaje del banco con dos tarjetas suyas: también pregunta', async ({ 
   await page.click('.nav-item--registrar');
   await llenarAMano(page);
   // La hoja se pinta un momento después del toque; con el equipo cargado, el pegado llegaba antes.
-  await aLaPregunta(page, 1);
-  await page.locator('#mano-nombre').waitFor();
+  await aLaPregunta(page, MAS);
+  await page.click('#mano-cuerpo [data-hoja="nombre"]');
+  await page.locator('#mano-casilla').waitFor();
   await page.evaluate((t) => {
     const pegado = new window.DataTransfer();
     pegado.setData('text', t);
-    document.getElementById('mano-nombre').dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: pegado, bubbles: true, cancelable: true }));
+    document.getElementById('mano-casilla').dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: pegado, bubbles: true, cancelable: true }));
   }, 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.');
   await expect(page.locator('#anotar-cuerpo')).toContainText(CON_CUAL);
   await page.getByRole('button', { name: 'Guardar gasto' }).click();

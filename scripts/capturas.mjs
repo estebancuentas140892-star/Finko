@@ -63,12 +63,13 @@ const conNivel = (nivel) => (e) => ({ ...e, config: { ...e.config, nivel } });
 const llenarGasto = async (page, hasta) => {
   await abrirMas(page);
   await page.locator('.ent [data-action="apunte-escribir"]').click();
-  for (const t of ['2', '2', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
-  if (hasta > 1) await page.click('#mano-pie button');
-  if (hasta > 2) await page.click('.preg-rejilla [data-valor="Restaurantes"]');
+  if (hasta > 1) await page.click('.preg-rejilla [data-valor="Restaurantes"]');
+  if (hasta > 1) for (const t of ['2', '2', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
+  if (hasta > 2) await page.click('#mano-pie button');
   if (hasta < 4) return;
-  await page.waitForTimeout(300);
-  await page.click('#mano-pie button');
+  await page.locator('.preg-panel [data-campo="cuentaId"]').first().click();
+  await page.locator('.preg-panel [data-campo="fecha"]').first().click();
+  await page.click('#mano-pie [data-action="mano-guardar"]');
 };
 const abrirMas = (page) => page.locator('.nav-item--registrar').click();
 
@@ -90,8 +91,8 @@ const APROBADAS = [
   },
   { nombre: 'mas-en-inicio', titulo: 'El + en Inicio', ruta: '#dash', antes: abrirMas, listo: '#modal-mano[data-open] .ent' },
   { nombre: 'mas-en-dia-a-dia', titulo: 'El + en Día a día', ruta: '#gast', antes: abrirMas, listo: ':is(#modal-anotar, #modal-mano)[data-open]' },
-  { nombre: 'gaste-cuanto', titulo: 'Gasté: cuánto fue', ruta: '#gast', antes: (page) => llenarGasto(page, 1), listo: '#modal-mano[data-pantalla="preguntas"] #mano-monto' },
-  { nombre: 'gaste-en-que', titulo: 'Gasté: en qué fue', ruta: '#gast', antes: (page) => llenarGasto(page, 2), listo: '#modal-mano .preg-rejilla' },
+  { nombre: 'gaste-en-que', titulo: 'Gasté: en qué fue', ruta: '#gast', antes: (page) => llenarGasto(page, 1), listo: '#modal-mano .preg-rejilla' },
+  { nombre: 'gaste-cuanto', titulo: 'Gasté: cuánto fue', ruta: '#gast', antes: (page) => llenarGasto(page, 2), listo: '#modal-mano[data-pantalla="preguntas"] #mano-monto' },
   { nombre: 'gaste-con-que', titulo: 'Gasté: con qué pagaste', ruta: '#gast', antes: (page) => llenarGasto(page, 3), listo: '#modal-mano[data-pantalla="preguntas"]' },
   { nombre: 'gaste-factura', titulo: 'Gasté: la factura', ruta: '#gast', antes: (page) => llenarGasto(page, 4), listo: '#modal-factura[data-open]:not([data-sale])' },
   { nombre: 'mas', titulo: 'Más', ruta: '#mas', listo: '#sec-mas.active' },

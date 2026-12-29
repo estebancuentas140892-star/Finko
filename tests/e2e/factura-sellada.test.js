@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { cerrarFactura, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
+import { aLaPregunta, CUANTO, MAS, cerrarFactura, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
 
 const cta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: 'Ahorros', saldo, activa: true });
 const VISA = { id: 't', tipo: 'deuda-entidad', descripcion: 'Visa', categoria: 'Tarjeta de crédito', saldoTotal: 100_000, cuotaMensual: 50_000, cupoTotal: 3_000_000, tasaEA: 0, diaPago: 20, activo: true, fechaCreacion: '2026-11-01' };
@@ -21,6 +21,7 @@ async function abrir(page, lugar, extra = {}) {
 async function anotar(page, monto, nombre) {
   await page.click('.nav-item--registrar');
   await llenarAMano(page);
+  await aLaPregunta(page, CUANTO);
   for (const t of monto) await page.click(`#mano-teclas [data-tecla="${t}"]`);
   await nombrar(page, nombre);
 }
@@ -47,7 +48,9 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
 
 test('con tarjeta dice cuánto se debe, no cuánto queda', async ({ page }) => {
   await abrir(page, 'dash', { compromisos: [VISA] });
-  await anotar(page, ['5', '0', '000'], 'Zapatos con la Visa');
+  await page.click('.nav-item--registrar');
+  await llenarAMano(page);
+  await aLaPregunta(page, MAS, { valor: '50000', cuenta: 'tc:t' });
   await guardarAMano(page);
   await cerrarFactura(page, 'Pagaste con Visa', 'Debes $150.000');
 });

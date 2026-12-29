@@ -490,12 +490,12 @@ function _otraCosa(a, texto) {
 
 /** "Almuerzo 18 mil con Nequi", al salir del campo: el valor y la cuenta ya están en su lugar, queda "Almuerzo". */
 function _soloElNombre() {
-  if (_m.tipo !== 'gasto' || _p.parece || !_m.montoDicho || _m.nombre !== _el('mano-nombre')?.value) { _m.montoDicho = _p.parece ? _m.montoDicho : null; return; }
+  if (_m.tipo !== 'gasto' || _p.parece || !_m.montoDicho || _m.nombre !== (_el('mano-nombre')?.value ?? _m.nombre)) { _m.montoDicho = _p.parece ? _m.montoDicho : null; return; }
   const { nombre } = leerFrase(_m.nombre, { tipo: 'gasto', firme: true }).lista[0] ?? {};
   _m.montoDicho = null;
   if (!nombre || nombre === _m.nombre) return;
   _m.nombre = nombre;
-  _el('mano-nombre').value = nombre;
+  if (_el('mano-nombre')) _el('mano-nombre').value = nombre;
   _crecer();
 }
 
@@ -626,7 +626,7 @@ function _subDeLasPreguntas(d, { m, aviso }) {
 
 const _pieDeLasPreguntas = ({ m, aviso }) => preg.htmlPie(_p.paso, {
   seguir: _p.paso === preg.MAS && Boolean(_p.parece?.seguir), escrito: _m.monto > 0,
-  texto: aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : _agrego() ? 'Generar la factura' : 'No, generar la factura'),
+  texto: aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : _agrego() || _p.parece ? 'Generar la factura' : 'No, generar la factura'),
 });
 /** ¿Ya agregó algo de lo que no hace falta? */
 const _agrego = () => Boolean(_m.corrige || _m.nombre.trim() || _m.adjunto || _m.frecuencia);
@@ -635,7 +635,7 @@ const _agrego = () => Boolean(_m.corrige || _m.nombre.trim() || _m.adjunto || _m
 function _arribaDeLasPreguntas(d, e) {
   const error = _p.error?.campo === 'monto' ? _p.error.texto : '';
   const campo = _p.paso === preg.CUANTO ? vista.htmlValor(_m, error, apunte.palabras(_m.tipo)) : '';
-  return `${preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, campo)}<div id="preg-sub"></div>${_p.dicho ? apunte.htmlDicho(_p.dicho) : ''}`;
+  return `${preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, { campo, parece: Boolean(_p.parece) })}<div id="preg-sub"></div>${_p.dicho ? apunte.htmlDicho(_p.dicho) : ''}`;
 }
 
 /** Sin nada todavía: lo que quedó a medias o lo que más anota. */
@@ -652,7 +652,7 @@ const _PANELES = {
   [preg.EN_QUE]: () => (_m.tipo === 'ingreso' ? preg.htmlDeQue(_m) : preg.htmlEnQue(_m, primeroLosVehiculos(sabe.categoriasParaElegir(S), _m.categoria))),
   [preg.CON_QUE]: d => preg.htmlConQue(_loQueSeGuarda(), d),
   [preg.CUANDO]: d => preg.htmlCuando(_m, d),
-  [preg.MAS]: d => preg.htmlAlgoMas(_m, d, { conCuotas: sabe.esTarjeta(_m.cuentaId), conMoneda: Boolean(_m.moneda) || seMuestra('otra-moneda') }),
+  [preg.MAS]: d => preg.htmlAlgoMas(_m, d, { conCuotas: sabe.esTarjeta(_m.cuentaId), conMoneda: Boolean(_m.moneda) || seMuestra('otra-moneda'), parece: Boolean(_p.parece) }),
 };
 
 /** Lo último que se puso en cada lugar. Mientras se escribe solo se toca lo que cambió: un toque que empezó no se pierde. */
@@ -662,7 +662,8 @@ const _lasPartes = (d, e) => ({ 'preg-sub': _subDeLasPreguntas(d, e), 'mano-si':
 
 function _pintarPreguntas() {
   const d = _dePreguntas();
-  _p.paso ??= preg.sinResponder(_m, d);
+  // Si parece otra cosa, primero se dice: no se pregunta lo de un gasto.
+  _p.paso ??= _p.parece ? preg.MAS : preg.sinResponder(_m, d);
   const e = _estadoDeLasPreguntas(d);
   _el('mano-titulo').innerHTML = `${icon(_laOpcion().icono)}${_m.corrige ? 'Corrige tu ingreso' : _laOpcion().verbo}`;
   _el('mano-arriba').innerHTML = _arribaDeLasPreguntas(d, e);
@@ -888,7 +889,8 @@ function _loOido(texto) {
   }
   const cabe = apunte.cabeEnElApunte(a.tipo) && !a.personaId && (a.tipo !== 'deudas' || _mePrestaron(a));
   const con = cabe ? _con(a) : { nombre: texto };
-  _m = _nuevo(cabe ? a.tipo : 'gasto', { ...con, monto: con.monto ?? _m.monto ?? null, ...(_m.adjunto ? { adjunto: _m.adjunto } : {}), fechaDicha: true }); // sin decir cuándo, es hoy: se lee al final
+  _m = _nuevo(cabe ? a.tipo : 'gasto', { ...con, monto: con.monto ?? (_m.montoDicho ? null : _m.monto) ?? null, // el valor de otra frase no se queda en esta
+    ...(_m.adjunto ? { adjunto: _m.adjunto } : {}), fechaDicha: true }); // sin decir cuándo, es hoy: se lee al final
   _pintar({ arriba: true, foco: '#mano-pie .ini-boton' });
   announce([_p.parece?.titulo ?? datos.resumen(_m), _el('mano-queda')?.textContent].filter(Boolean).join('. '));
 }
@@ -1108,6 +1110,7 @@ function _regresar({ m, p, campo }, cuentaId) {
   _p = p;
   if (cuentaId) _m[campo] = cuentaId;
   if (!_overlay().hasAttribute('data-open')) abrirModal(_overlay());
+  if (_enPreguntas() && cuentaId) { _pintar(); _seguirPreguntando(); return; } // ya se dijo con cuál
   _pintar({ foco: `[data-hoja="${campo === 'destinoId' ? 'destino' : 'cuenta'}"]` });
 }
 
@@ -1436,7 +1439,7 @@ export function registrarMano() {
     'apunte-aviso-visto': () => { const { fuente } = _mini().dataset; S.config.avisoFoto = hoy(); save(); _cerrarHoja(); _tomarFoto(fuente); },
     'apunte-sin-foto': () => { _cerrarHoja(); if (_p.pantalla === 'como') _aMano(); },
     'apunte-otra-cuenta': ({ dataset: { valor } }) => { if (valor === 'Otro') _abrirHoja('nombreDeOtra'); else _ponerOtraCuenta(valor); },
-    'apunte-no-es': () => { _m.noEs = true; _pintar({ foco: '#mano-pie .ini-boton' }); },
+    'apunte-no-es': () => { _m.noEs = true; _p.paso = undefined; _pintar({ foco: '#mano-pie .ini-boton' }); },
     'apunte-mensaje': _FORMAS.mensaje,
     'apunte-seguido': ({ dataset: { id } }) => {
       const g = (S.gastos ?? []).find(x => x.id === id);

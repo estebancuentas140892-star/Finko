@@ -153,12 +153,15 @@ export async function aLaPregunta(page, paso, { categoria = '', valor = '18000',
     if (va === MAS) {
       await page.click('#mano-cuerpo [data-hoja="corregir"]');
       await page.click(`#mano-mini [data-paso="${paso}"]`);
-    } else if (va === EN_QUE) await elegir(':is([data-campo="fuente"], [data-campo="categoria"])', categoria);
+    } else if (va === EN_QUE) await elegir(':is([data-campo="fuente"], [data-campo="categoria"])', categoria || (await page.locator('.preg-panel [data-valor="Una venta"]').count() ? 'Una venta' : ''));
     else if (va === CUANTO) {
       if (!await page.inputValue('#mano-monto')) await page.fill('#mano-monto', valor);
       await page.click('#mano-pie [data-action="mano-guardar"]');
-    } else if (va === CON_QUE) await elegir(':is([data-campo="cuentaId"], [data-campo="bancoNuevo"])', cuenta);
-    else await elegir('[data-campo="fecha"]', '');
+    } else if (va === CON_QUE) {
+      await elegir(':is([data-campo="cuentaId"], [data-campo="bancoNuevo"])', cuenta);
+      // Con una tarjeta de crédito, a cuántas cuotas.
+      if (cuenta.startsWith('tc:')) await page.click('#mano-mini [data-campo="cuotas"]');
+    } else await elegir('[data-campo="fecha"]', '');
   }
   await expect(page.locator('#modal-mano')).toHaveAttribute('data-paso', String(paso));
 }
