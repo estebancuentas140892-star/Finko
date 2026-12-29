@@ -111,7 +111,7 @@ async function politicaNueva(p) {
   await p.locator('#aceptacion-legal[data-open]').waitFor();
 }
 
-/** Lo escrito en Nequi, y un toque en "Quitar". */
+/** Lo escrito en Nequi, y un toque en la caneca. */
 async function quitarSinQuerer(p) {
   await enNequi(p, '1850000');
   await guardarTeclado(p);
@@ -119,36 +119,10 @@ async function quitarSinQuerer(p) {
   await accion(p, 'lugar-quitar');
   await p.waitForTimeout(600);
 }
-async function hojaCodigo(p) {
-  await accion(p, 'nube-codigo-nino');
-  await p.locator('#nube-codigo-nino').blur();
-}
-
-async function escribirCodigo(p, codigo, entrar) {
+async function escribirCodigo(p, codigo) {
   await accion(p, 'nube-codigo-nino');
   await p.locator('#nube-codigo-nino').pressSequentially(codigo);
-  if (entrar) await p.locator('#form-nube-codigo-nino [type="submit"]').click();
 }
-
-async function terminos(p) {
-  await accion(p, 'abrir-legal');
-  await p.locator('#modal-legal-body li').first().waitFor();
-}
-
-// ── LAS OTRAS DOS FORMAS CON EL CELULAR ACOSTADO (solo muestra) ──
-
-const DEBAJO = `
-  html .pu--nombre.pu--abierto { flex-direction: column !important; }
-  html .pu--abierto > .pu-llegada, html .pu--abierto .pu-abierto__cabeza { display: none !important; }
-  html .pu--nombre.pu--abierto > .pu-cuadro { flex: none !important; margin: -16px auto 0 !important; width: 100%; max-width: 560px; }
-  html[data-primer-uso] .bandeja.bandeja--flotante { inset: auto 0 0 !important; width: 560px !important; margin-inline: auto !important; padding-block: 2px 6px !important; }
-  html .bandeja .kp__k { min-height: 38px !important; }`;
-const pedirGiro = (p) => p.evaluate(() => {
-  const d = document.createElement('div');
-  d.innerHTML = '<b style="font-size:30px">Endereza tu celular</b><span style="font-size:19px">Así ves la cifra y el teclado</span>';
-  d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:grid;place-content:center;gap:8px;text-align:center;background:#184E40;color:#fff;font-family:Onest';
-  document.body.append(d);
-});
 
 /** Lo que en el más pequeño no se ve sin deslizar. */
 const DESLIZA = {
@@ -167,7 +141,7 @@ export default {
   listo: '#onboarding-nombre',
   grupos: [
     {
-      id: 'nombre', titulo: '1. Tu nombre',
+      id: 'nombre', titulo: '1. Tu nombre', visto: ['claro', 'oscuro'],
       pasos: [
         { id: 'abre', titulo: 'Así abre', dice: 'Finko saluda y pide una sola cosa: el nombre. Nada se marca solo.', toca: { '.pu-nombre': 'nombre', '[data-action="onboarding-nino"]': 'nino', '[data-action="nube-codigo-nino"]': 'codigo', '[type="submit"]': 'faltan', '.pu-casilla': 'falta-nombre' } },
         { id: 'escribiendo', titulo: 'Mientras escribe', dice: 'Con el teclado abierto quedan el nombre y “Continuar”. El saludo cambia con cada letra.', antes: async (p) => { await nombre(p, 'Laura', false); await tecladoDelCelular(p); }, foco: true },
@@ -189,22 +163,29 @@ export default {
       ],
     },
     {
-      id: 'otros', titulo: '3. Es para un niño, o tiene un código',
+      id: 'otros', titulo: '3. Es para un niño',
       pasos: [
         { id: 'nino', titulo: 'Tocó “Es para un niño”', dice: 'La misma pantalla pregunta por el niño, y quien acepta es el adulto.', antes: async (p) => { await accion(p, 'onboarding-nino'); await p.locator('#onboarding-nombre').fill('Sofía'); }, toca: { '[data-action="onboarding-adulto"]': 'abre', '.pu-casilla': 'nino-edad', '[type="submit"]': 'nino-edad' } },
         { id: 'nino-edad', titulo: 'La edad y el dibujo', dice: 'De 7 a 12 años. El dibujo ya viene escogido y se cambia con un toque.', antes: nino, toca: { '.kprimera__volver': 'nino', '[type="submit"]': 'nino-falta', '.onboarding-edad': 'nino-listo' } },
         { id: 'nino-falta', titulo: 'No escogió la edad', dice: 'Pide la edad ahí mismo.', antes: async (p) => { await nino(p); await p.locator('#form-onboarding-nino [type="submit"]').click(); }, toca: { '.onboarding-edad': 'nino-listo' } },
         { id: 'nino-listo', titulo: 'Llega a su Finko', dice: 'Una app aparte, con lecciones cortas y una alcancía.', antes: async (p) => { await nino(p); await p.locator('.onboarding-edad').nth(2).click(); await p.locator('#form-onboarding-nino [type="submit"]').click(); await p.locator('#nino-app').waitFor(); await p.waitForTimeout(600); } },
+      ],
+    },
+    {
+      id: 'familia', titulo: '3. Tiene un código', visto: ['claro', 'oscuro'],
+      pasos: [
         { id: 'codigo', titulo: 'Tocó “Tengo un código familiar”', dice: 'Dice cuántas letras son y dónde lo encuentra. Se cierra con la X, tocando afuera o con el atrás.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#nube-codigo-nino').waitFor(); }, toca: { '[type="submit"]': 'codigo-falta', '[data-action="nube-codigo-nino-volver"]': 'abre' } },
         { id: 'codigo-falta', titulo: 'Tocó “Entrar” sin código', dice: 'Pide el código ahí mismo.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); }, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
+        { id: 'codigo-va', titulo: 'Va escribiendo el código', dice: 'Una letra por cuadro. Se puede escribir, dictar o pegar completo.', antes: (p) => escribirCodigo(p, 'abc'), foco: true, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
       ],
     },
     {
       id: 'dinero', titulo: '4. Dónde está tu dinero',
       pasos: [
         { id: 'lugares', titulo: 'Los lugares', dice: 'Los más usados, con su color. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
-        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. “Quitar” devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
+        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. La caneca de la esquina lo quita y devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
         { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'quito', titulo: 'Tocó la caneca sin querer', dice: 'Finko dice qué quitó, y “Deshacer” lo devuelve con su valor.', antes: quitarSinQuerer, toca: { '[data-lugar="nequi"]': 'nequi' } },
         { id: 'listo', titulo: 'Bajó el teclado', dice: 'Con un solo lugar, su casilla lleva el color del banco. Ahora puede ver su dinero o agregar otro.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio', '[data-action="lugar-otros"]': 'otros' } },
         { id: 'otros', titulo: 'Tocó “Otro lugar”', dice: 'Los demás bancos. “Otro” es para lo que no está.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); }, toca: { '[data-lugar="otro-nuevo"]': 'otro-nuevo', '[data-action="lugar-otros-cerrar"]': 'lugares' } },
@@ -256,75 +237,15 @@ export default {
         id: `t${id}-${que}`, titulo: `${titulo}: ${cual}`, dice: `${ancho} de ancho, letra al ${letra} %.${ancho === 320 ? DESLIZA[que] : ''}`, ancho, alto, letra, antes, foco: que === 'valor',
       }))),
     },
-  ],
-  sugerencias: [
     {
-      titulo: 'Con el celular acostado, el teclado tapa la cifra', estado: 'propuesta', otra: true, ancho: 780, alto: 360, foco: true,
-      porque: 'Quien tiene el celular en un soporte, o lo usa acostado, hoy escribe sin ver qué escribe. Pasa igual con el nombre.',
-      hoy: { ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') }, diceHoy: 'El botón y el teclado tapan la cifra.',
-      antes: (p) => enNequi(p, '420000'),
-      opciones: [
-        { nombre: 'A. Lado a lado', dice: 'La cifra a un lado y el teclado al otro. Todo a la vista, sin deslizar.' },
-        { nombre: 'B. Una debajo de otra', dice: 'La cifra queda sola arriba. Para ver el botón hay que bajar el teclado.', estilo: DEBAJO },
-        { nombre: 'C. Pedir que lo enderece', dice: 'No sirve a quien no puede girar su celular.', antes: async (p) => { await enNequi(p, '420000'); await pedirGiro(p); } },
-      ],
-    },
-    {
-      titulo: 'Tocó “Quitar” sin querer', estado: 'propuesta', otra: true,
-      porque: 'Hoy lo escrito se pierde con un solo toque, sin aviso. Con el cambio, Finko dice qué quitó y “Deshacer” lo devuelve. También se lo dice a quien no ve la pantalla.',
-      hoy: { antes: quitarSinQuerer }, antes: quitarSinQuerer,
-    },
-    {
-      titulo: 'No aceptó, y en claro no se nota qué falta', estado: 'propuesta', otra: true,
-      porque: 'El borde dorado que señala la casilla solo salía en oscuro. En claro cambiaban las palabras y nada más.',
-      hoy: { antes: async (p) => { await nombre(p, 'Laura', false); await continuar(p); } }, antes: async (p) => { await nombre(p, 'Laura', false); await continuar(p); },
-    },
-    {
-      titulo: 'Con la letra al doble, los bancos ocupan toda la pantalla', estado: 'propuesta', otra: true, letra: 200, ancho: 360, alto: 780,
-      porque: 'Quien ve poco sube la letra. Hoy, en un celular de 360 de ancho, cada banco llena la pantalla y hay que deslizar tres veces para llegar a “Efectivo”. Con el cambio van de a dos.',
-      hoy: { letra: 200, ancho: 360, alto: 780, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
-    },
-    {
-      titulo: 'Con alto contraste, la casilla parece marcada', estado: 'propuesta', otra: true, contraste: true,
-      porque: 'Es una ayuda del sistema para quien ve poco: quita los colores. Hoy el chulo sale sin haber aceptado, y los botones no tienen borde.',
-      hoy: { contraste: true, antes: (p) => nombre(p, 'Laura', false) }, antes: (p) => nombre(p, 'Laura', false),
-    },
-    {
-      titulo: 'Con alto contraste no se ven los logos', estado: 'propuesta', otra: true, contraste: true,
-      porque: 'Daviplata, Davivienda y otros quedaban en blanco sobre blanco. Con el cambio, cada banco conserva su color.',
-      hoy: { contraste: true, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
-    },
-    {
-      titulo: '“Entra con tu familia”, más Finko', estado: 'lista', otra: true, columnas: 4,
-      porque: 'Escogiste la C el 28 de diciembre. Son las mismas piezas de “¿Cómo te llamas?”. Se puede escribir, dictar o pegar el código completo, y el lector de pantalla lo lee como un solo campo.', escogida: true,
-      hoy: { antes: hojaCodigo }, diceHoy: 'Una ventana distinta a las demás de la primera vez.',
-      opciones: [
-        { nombre: 'Aprobada: ocho cuadros', dice: 'El borde dorado dice cuál sigue.', antes: (p) => escribirCodigo(p, 'abc'), foco: true },
-        { nombre: 'Si le faltan letras', dice: 'Dice cuántas van. Hoy, sin internet, decía “Sin conexión”.', antes: (p) => escribirCodigo(p, 'abc', true), foco: true },
-        { nombre: 'En oscuro', dice: 'Completo. Las mismas piezas en verde noche.', antes: (p) => escribirCodigo(p, 'abcd2345'), foco: true, tema: 'dark' },
-        { nombre: 'Con el teclado abierto', dice: 'La ventana sube y todo queda a la vista.', antes: async (p) => { await escribirCodigo(p, 'abcd'); await tecladoDelCelular(p); }, foco: true },
-        { nombre: 'Celular pequeño', dice: 'De a cuatro, con la letra al 130 %.', antes: (p) => escribirCodigo(p, 'abcde'), foco: true, ancho: 320, alto: 568, letra: 130 },
-        { nombre: 'Letra al doble', dice: 'Para quien ve poco: los cuadros crecen con la letra.', antes: (p) => escribirCodigo(p, 'abcde'), foco: true, ancho: 360, alto: 780, letra: 200 },
-        { nombre: 'Alto contraste', dice: 'Cada cuadro con su borde.', antes: (p) => escribirCodigo(p, 'abc'), foco: true, contraste: true },
-      ],
-    },
-    {
-      titulo: 'Los documentos dicen “Borrador v0.2”', estado: 'lista', otra: true,
-      porque: 'Eso no le sirve a la persona. La versión queda anotada solo para nosotros, y el documento dice nada más cuándo se actualizó.',
-      hoy: { antes: terminos }, antes: terminos,
-    },
-    {
-      titulo: 'Volver, parte de lo de arriba', estado: 'lista', otra: true, columnas: 4, escogida: true,
-      porque: 'Escogiste la A el 28 de diciembre. Es la forma aprobada para Registrar: la punta de arriba, con su curva dorada. Se toca más fácil porque llega hasta el borde.',
-      hoy: { antes: (p) => lugares(p) }, diceHoy: 'El botón flota suelto sobre el verde.',
-      opciones: [
-        { nombre: 'Aprobada: la punta', dice: 'Sale de la esquina, con la curva dorada. Se toca toda.', antes: (p) => lugares(p) },
-        { nombre: 'En Nequi', dice: 'Llena la franja de arriba.', antes: (p) => enNequi(p, '420000'), foco: true },
-        { nombre: 'Con tres lugares', dice: 'Igual en la lista.', antes: (p) => varios(p, 3) },
-        { nombre: 'En oscuro', dice: 'Arriba no cambia: es el mismo verde.', antes: (p) => enNequi(p, '420000'), foco: true, tema: 'dark' },
-        { nombre: 'Celular pequeño', dice: '320 de ancho, con la letra al 130 %.', antes: (p) => lugares(p), ancho: 320, alto: 568, letra: 130 },
-        { nombre: 'Alto contraste', dice: 'La flecha y su borde.', antes: (p) => lugares(p), contraste: true },
+      id: 'ayudas', titulo: '9. Con ayudas del celular', soloClaro: true,
+      pasos: [
+        { id: 'acostado', titulo: 'Con el celular acostado', dice: 'La cifra a un lado y el teclado al otro, todo a la vista.', ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') },
+        { id: 'doble-letra', titulo: 'Con la letra al doble', dice: 'Los lugares van de a dos, para no deslizar tanto.', ancho: 360, alto: 780, letra: 200, antes: (p) => lugares(p) },
+        { id: 'contraste-nombre', titulo: 'Con alto contraste: el nombre', dice: 'La casilla vacía se ve vacía, y cada botón tiene su borde.', contraste: true, antes: (p) => nombre(p, 'Laura', false) },
+        { id: 'contraste-lugares', titulo: 'Con alto contraste: los lugares', dice: 'Cada banco conserva su color.', contraste: true, antes: (p) => lugares(p) },
       ],
     },
   ],
+  sugerencias: [],
 };

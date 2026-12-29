@@ -51,10 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera de Astrid:** que la pruebe y diga si queda lista.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. 2026-12-29, 12:30 a. m. Cambia el logo de la lista del ADR 383 y quita la flecha de las secciones.
-- **Siguiente paso:** su visto bueno a las piezas que cierran el conjunto y a la caneca de "Quitar" (385, D16 y D17); después, todas las pruebas y publicar.
-- **Se espera:** que la pruebe en su celular; que revise los cuadros 4 a 8 del lienzo; y el responsable y el correo de contacto de los textos legales. Falta un lector de pantalla real.
-- **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Muestra en curso; se programa en su turno.
+- En la app desde el PR 253 (ADR 385), con su visto bueno. Cambia el logo de la lista del ADR 383 y quita la flecha de las secciones.
+- **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 9 del lienzo; el responsable y el correo de los textos legales. Falta un lector de pantalla real.
+- **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Muestra hecha, falta que escoja; se programa en su turno.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
