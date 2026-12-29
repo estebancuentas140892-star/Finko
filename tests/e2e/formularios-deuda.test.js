@@ -379,7 +379,8 @@ test.describe('ADR 209 (GAS.20a): el papel crece y, si no cabe, se recoge', () =
 
 test.describe('ADR 283: abonar a una deuda', () => {
   test('la cuota ya viene puesta; si la cuenta no alcanza se dice antes de guardar, y con un toque se cambia', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
+    // Creada el 1: del 29 en adelante, una de hoy que vence el 28 todavía no tiene cuota.
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS.map(d => ({ ...d, fechaCreacion: `${iso(hoy).slice(0, 8)}01` })) }));
     await page.goto('/#deudas');
     await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'abrir-abono'; b.dataset.id = 'd1'; document.body.appendChild(b); b.click(); b.remove(); });

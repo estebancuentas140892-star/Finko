@@ -74,16 +74,16 @@ function fechaDelMes(dia) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(n).padStart(2, '0')}`;
 }
 
-/** 24 gastos del mes en seis categorías: una lista que obliga a desplazarse. */
+/** 24 gastos del mes en seis categorías: una lista que obliga a desplazarse. El primero es de hoy, cualquier día del mes. */
 function gastos() {
   return Array.from({ length: 24 }, (_, i) => ({
     id: `g${i}`,
     monto: 10_000 + i * 1_000,
     categoria: CATEGORIAS[i % CATEGORIAS.length],
     descripcion: `Compra ${i}`,
-    fecha: fechaDelMes(28 - i),
+    fecha: fechaDelMes(31 - i),
     cuentaId: 'c1',
-    creado: fechaDelMes(28 - i),
+    creado: fechaDelMes(31 - i),
   }));
 }
 
