@@ -74,3 +74,22 @@ body .pu--abierto > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 2
 @media (max-height: 700px) and (max-width: 1023px) {
   html:not([data-teclado]) .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu-globo { display: block; }
 }
+/* Con el teclado (ADR 390): el verde baja hasta la calculadora y abarca todo; Tino
+   le deja su lugar al saludo. Una sola línea dorada, entre el botón y las teclas. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  html[data-teclado] .primer-uso .modal__body:has(.pu--abierto) { padding-bottom: 0; }
+  html[data-teclado] .pu--abierto { position: relative; gap: 0; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) -8px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); }
+  html[data-teclado] .pu--abierto::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+  html[data-teclado] .pu--abierto > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin: 0; padding: 52px 14px 6px; background: none; }
+  html[data-teclado] .pu--abierto > .pu-llegada::after { content: none; }
+  html[data-teclado] .pu--abierto > .pu-llegada > .pu__volver { position: absolute; top: calc(var(--pu-arriba) - 3px); left: 14px; margin: 0; }
+  html[data-teclado] .pu--abierto .pu-globo { display: block; }
+  /* Si no cabe completo, no sale. */
+  @container (max-height: 80px) { html[data-teclado] .pu--abierto .pu-globo { visibility: hidden; } }
+  html[data-teclado] body:not(.kid) .pu--abierto > .pu-cuadro { margin: 0; padding: 0 12px 14px; background: none; }
+  html[data-teclado="finko"]:has(.pu--abierto) .bandeja--flotante { box-shadow: none; }
+}
+/* En los más bajitos, "Ver mi dinero" espera a que bajen las teclas. */
+@media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
+  html[data-teclado] .pu--abierto .pu__pie { display: none; }
+}

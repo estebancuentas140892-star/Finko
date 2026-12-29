@@ -49,7 +49,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 246 (ADR 383), con lo del PR 255, que ya no se une.
 - También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388).
 - **Se espera de Astrid:** el visto de "Dime cuánto hay" (PR 276, ADR 390) y el Tino de "¿Dónde tienes tu dinero?" (ADR 389, [prompt 35](relevo/prompts-de-tino.md)).
-- **Falta que escoja:** [con el teclado](relevo/dime-cuanto-hay/README.md) y [código solo con números](relevo/codigo-de-familia/README.md). Van después del PR 253.
+- Montado: [con el teclado, sin Tino](relevo/dime-cuanto-hay/README.md). **Falta que escoja:** [código solo con números](relevo/codigo-de-familia/README.md), después del PR 253.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
