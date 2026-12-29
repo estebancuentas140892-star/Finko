@@ -43,6 +43,7 @@
 - Vive en `ui/teclado-finko.js` (`htmlTecladoFinko`, `montarTecladoFinko`) y `styles/components/captura.css`.
 - El teclado del teléfono se sigue pudiendo usar, para quien usa lector de pantalla: su interruptor pasa a Ajustes (`S.config.tecladoTelefono`).
 - Para ver la pantalla completa: tocar fuera o deslizar el teclado hacia abajo, como hoy.
+- **Lector de pantalla y teclado físico:** en la Primera impresión todavía no se llega a Ajustes. "Usar el teclado del teléfono" y "Ocultar el teclado" siguen dentro del teclado, sin verse: el lector los lee y aparecen al llegar con Tab. Escape también lo oculta y deja el foco en el campo. Se prueba así antes de publicar.
 - Hoy la coma del dinero depende de "Mostrar centavos" y del nivel ([221](../../DECISIONS/221-mostrar-centavos.md) D4 y 265). Pasa a salir siempre; Principiante sigue viendo los totales redondeados.
 - Las tasas y las cuotas cambian de aspecto, sin cálculos. El Finko del niño no cambia.
 - Se conserva `data-teclado="finko"`, y que quepa en medio ancho y 360 px de alto (PR 253).
