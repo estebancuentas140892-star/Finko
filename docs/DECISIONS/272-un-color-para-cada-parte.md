@@ -3,7 +3,7 @@
 **Estado:** Aceptada y aplicada (2026-12-22, SW v1042).
 **Fecha:** 2026-12-22
 **Autores:** la persona dueña del proyecto notó que varias partes compartían color y aprobó la paleta en el lienzo de Claude Design. Claude Opus 5.6 (implementación).
-**Relación:** **amplía** el [ADR 270](270-inicio-por-niveles-en-el-telefono.md) D7 (los colores de las piezas) y cambia en Inicio los tonos de pagos, fondo, cuentas, inversión y deudas. **Convive** con los colores por dominio del [031](031-identidad-de-color-por-seccion.md) mientras cada sección no se rediseñe.
+**Relación:** los tonos de la portada y del sello los ajusta el [ADR 395](395-los-colores-no-se-confunden.md); **amplía** el [ADR 270](270-inicio-por-niveles-en-el-telefono.md) D7 (los colores de las piezas) y cambia en Inicio los tonos de pagos, fondo, cuentas, inversión y deudas. **Convive** con los colores por dominio del [031](031-identidad-de-color-por-seccion.md) mientras cada sección no se rediseñe.
 
 ---
 
