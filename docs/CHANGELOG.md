@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(avisos): el aviso, del color del lugar del que habla · 2026-12-29
+
+Pedido de Astrid. [ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md).
+
+- Quitar, guardar, archivar o reactivar una cuenta lo dice con su logo y su color; lo demás, en verde.
+- `mostrarToast({ lugar })` recibe la cuenta. "Otro lugar" sin dibujo no tiene logo y va con su chulo.
+- La X, ahora más grande, tapaba la de cerrar al empezar a anotar: el aviso espera debajo de la barra.
+
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
 Pedido de Carlos Mario. SW v1179, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).

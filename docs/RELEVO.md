@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### El aviso de Deshacer (cuenta de Astrid)
 - Rama `claude/project-thread-aecpmr`, ADR 391. Se une después de los PR 253 y 277, que trae.
-- **Ya funciona:** el aviso, del color de su lugar. **Se espera:** el visto de Astrid. **Sin probar:** E2E.
+- **Ya funciona:** el aviso, con el visto de Astrid. **Siguiente paso:** publicarlo cuando salgan esos dos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1179. Las casillas van sin línea dorada (D19 a D22).
