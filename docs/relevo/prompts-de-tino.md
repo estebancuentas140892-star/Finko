@@ -891,7 +891,7 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, billetes, la otra pe
 
 ## 33. Retiré, "Cuéntame qué retiraste"
 
-Sale en: el + de Inicio, al tocar Retiré. **El dibujo del 2026-12-28 ya sirve:** conserva las proporciones y la escena se entiende. Solo cambia la cara, que se ve brava, y el broche del carriel. Se adjuntan cuatro cosas: [ese dibujo](tino/retire-para-corregir.webp), con el carriel ya subido para que no pise las casillas, el [boceto](tino/boceto-retire.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-retire.webp).
+Sale en: el + de Inicio, al tocar Retiré. **Ya llegó corregido:** este prompt queda de ejemplo. El dibujo anterior conservaba las proporciones y la escena se entendía. Solo cambiaba la cara, que se veía brava, y el broche del carriel. Se adjuntan cuatro cosas: [ese dibujo](tino/retire-para-corregir.webp), con el carriel ya subido para que no pise las casillas, el [boceto](tino/boceto-retire.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-retire.webp).
 
 ```text
 Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
