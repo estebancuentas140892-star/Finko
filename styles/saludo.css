@@ -3,12 +3,13 @@
    Tino saluda de cerca, detrás de la línea dorada, y todo lo que se
    toca encaja debajo. Solo la pantalla del adulto: la del niño sigue
    en primer-uso.css, igual que antes.
+   "Dime cuánto hay" (ADR 390) usa la misma línea: ahí Tino anota.
    ============================================================ */
 
 /* ── TINO Y SU LÍNEA ──────────────────────────────────────────── */
-.pu--saludo .pu-llegada { position: relative; z-index: 1; overflow: visible; border-radius: 0 0 28px 28px; }
+:is(.pu--saludo, .pu--abierto) .pu-llegada { position: relative; z-index: 1; overflow: visible; border-radius: 0 0 28px 28px; }
 /* La línea pasa por delante de Tino, y sus lados suben con la curva. */
-.pu--saludo .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+:is(.pu--saludo, .pu--abierto) .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
 .pu--saludo .pu-globo > span > span { display: block; }
 /* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
    La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
@@ -42,7 +43,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 .pu--saludo .pu-cuadro > .pu__pie:not(:last-child) > .pu-boton { border-radius: var(--pu-punta); }
 .pu--saludo .pu__salidas > :first-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
 .pu--saludo .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-punta); }
-html[data-teclado] .pu--saludo .pu-llegada { padding-bottom: 14px; }
+html[data-teclado] :is(.pu--saludo, .pu--abierto) .pu-llegada { padding-bottom: 14px; }
 
 /* ── LOS CELULARES CORTOS ─────────────────────────────────────────
    El saludo sube junto al logo y dice una sola línea: Tino sigue grande. */
@@ -55,4 +56,21 @@ html[data-teclado] .pu--saludo .pu-llegada { padding-bottom: 14px; }
   .pu--saludo .pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .pu--saludo .pu__tino { margin-top: 6px; }
   .pu--saludo .pu__salidas > .pu-enlace { min-height: 46px; }
+}
+
+/* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
+   Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
+   La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */
+.pu--abierto .pu__tino { --tino-ancho: min(380px, 90vw, 100cqh / 1.037); --tino-arriba: calc(100% - 1.037 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 4px; overflow: visible; }
+.pu--abierto .pu__tino > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
+.pu--abierto .pu__tino > img:first-child { clip-path: inset(0 0 calc(4.24% + 1.5px)); }
+.pu--abierto .pu__tino::after { content: none; }
+body .pu--abierto > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 24px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+/* En el computador, hasta donde deje ver todo el cuadro. */
+@media (min-width: 1024px) {
+  .pu--abierto .pu__tino { --tino-ancho: clamp(130px, 100vh - 590px, 190px); width: 100%; height: calc(1.037 * var(--tino-ancho)); }
+}
+/* Cuando no cabe Tino, el saludo toma su lugar: arriba no queda un hueco. */
+@media (max-height: 700px) and (max-width: 1023px) {
+  html:not([data-teclado]) .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu-globo { display: block; }
 }
