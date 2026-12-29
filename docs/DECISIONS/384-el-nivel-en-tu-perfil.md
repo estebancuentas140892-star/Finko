@@ -12,9 +12,10 @@ En el teléfono el nivel solo se cambiaba en Ajustes. El usuario pidió tenerlo 
 
 - **D1. Tres teclas arriba de "Cómo se ve Finko":** Principiante, Intermedio y Avanzado, con las mismas teclas del tema. Cambia al tocarlo, sin cerrar la ventana, y la app de atrás se actualiza de una vez.
 - **D2. Debajo, una línea** dice qué trae el nivel escogido. Siempre ocupa dos renglones: así las teclas no se mueven al cambiar.
-- **D3. Un solo lugar en el teléfono.** Sale de Ajustes, como salió el tema de Más. Buscar "nivel" abre esta ventana.
+- **D3. Un solo lugar en el teléfono.** Sale de Ajustes, como salió el tema de Más. Buscar "nivel" abre esta ventana, y el renglón de Ajustes en Más ya no lo nombra.
 - **D4. Solo Avanzado dice que lo trae todo.** Antes los dos decían "Finko completo", y a Intermedio le faltan cifras que solo salen en Avanzado. Los límites salen del texto de Intermedio porque también están en Principiante.
 - **D5. Si los tres nombres no caben en fila** (celular angosto o letra grande), la letra baja a 13 px y, si no alcanza, van uno debajo del otro.
+- **D6. La ventana se desliza si no cabe,** y en un celular bajito va con menos aire. Antes su último renglón, Ajustes, quedaba cortado y no se alcanzaba con el dedo.
 
 ## Alternativas rechazadas
 

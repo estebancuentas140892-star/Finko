@@ -239,7 +239,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   });
 
   test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
-    await seedConGastos(page);
+    // El primero, de hoy: así "Ayer" siempre es un cambio, también el día 29.
+    const [primero, ...resto] = gastos();
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: [{ ...primero, fecha: fechaDelMes(31) }, ...resto] }));
     await page.goto('/#gast');
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });

@@ -143,6 +143,12 @@
     .hoja-perfil__nivel .tema-tecla:first-child { border-radius: var(--fk-aviso-curva) var(--fk-aviso-curva) var(--fk-aviso-punta) var(--fk-aviso-punta); }
     .hoja-perfil__nivel .tema-tecla:last-child { border-radius: var(--fk-aviso-punta) var(--fk-aviso-punta) var(--fk-aviso-curva) var(--fk-aviso-curva); }
   }
+  /* Celular bajito: menos aire, para que Ajustes quede a la vista. */
+  @media (max-height: 800px) {
+    .hoja-perfil__cabeza { min-height: 56px; }
+    .hoja-perfil .tema-tecla { min-height: 62px; padding-block: 6px; gap: 3px; }
+    .hoja-perfil .hoja-perfil__fila { min-height: 52px; padding-block: 5px; }
+  }
   .tema-tecla:active { box-shadow: var(--fk-metal-hundido); filter: brightness(0.9); }
   .tema-tecla[aria-pressed="true"] { background: var(--fk-metal-abierta-sola); box-shadow: var(--fk-metal-abierta-borde); color: var(--fk-portada-tinta); }
   .tema-tecla[aria-pressed="true"] > :is(.icon, .nivel-barras) { color: var(--fk-barra-aqui-letra); }

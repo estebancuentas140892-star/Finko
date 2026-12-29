@@ -160,6 +160,26 @@ test.describe('teléfono', () => {
     await expect(escogido).toHaveText('Principiante');
   });
 
+  test('Tu perfil en un celular bajito: Ajustes se alcanza con el dedo (ADR 384)', async ({ page }) => {
+    await sembrar(page, conDatos({ nivel: 'avanzado' }));
+    for (const [width, height, cabe] of [[320, 568, false], [360, 740, true], [393, 740, true]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/#dash');
+      await page.reload();
+      await page.locator('#perfil-boton').click();
+      const cuerpo = page.locator('#perfil-hoja-body');
+      await expect(cuerpo).toBeVisible();
+      const sobra = await cuerpo.evaluate(el => el.scrollHeight - el.clientHeight);
+      if (cabe) expect(sobra, `${width} x ${height}`).toBeLessThanOrEqual(0);
+      else {
+        expect(await cuerpo.evaluate(el => getComputedStyle(el).overflowY)).toBe('auto');
+        await cuerpo.hover();
+        await page.mouse.wheel(0, 900);
+      }
+      await expect(cuerpo.locator('.hoja-perfil__fila').last()).toBeInViewport({ ratio: 1 });
+    }
+  });
+
   for (const tema of ['light', 'dark']) for (const [ancho, letra] of [[320, 100], [360, 100], [393, 100], [430, 100], [320, 130], [393, 130]]) {
     test(`Tu perfil a ${ancho} px, letra al ${letra} %, ${tema}: los niveles caben enteros (ADR 384)`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 800 });

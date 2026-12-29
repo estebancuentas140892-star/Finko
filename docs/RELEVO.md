@@ -53,9 +53,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
-### Cambiar de nivel desde el perfil (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-3oq1rx`, ADR 384. 2026-12-28, 6:40 p. m. Lo pidió el usuario: escoger el nivel en la ventana que abre la inicial de Inicio.
-- **Siguiente paso:** que escoja entre las tres opciones; ahí se programa en `ui/hoja-perfil.js`.
+### El nivel en el perfil, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 258 (ADR 384). **Se espera:** que el usuario lo pruebe en su celular.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
