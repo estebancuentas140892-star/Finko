@@ -30,8 +30,8 @@
   /* Lo que dice la persona: el metal de lo que anota. */
   .preg-yo, .preg-ahora > .mano-valor__campo { border-radius: var(--fk-preg-forma-yo); background: radial-gradient(38% 70% at 10% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(38% 70% at 90% 6%, color-mix(in srgb, var(--es-1), white 34%), transparent), radial-gradient(70% 80% at 92% 110%, var(--es-2), transparent), color-mix(in srgb, var(--es-1), white 6%); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); }
   .preg-yo { display: flex; align-items: center; gap: 8px; position: relative; min-height: 46px; margin: 0; padding: 7px 16px 8px; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
-  .preg-yo > :is(.ano-logo, .bank-avatar) { --fk-icon-size: 26px; flex: none; width: 28px; height: 28px; margin-left: -5px; border-radius: 9px; background: none; font-size: 0.75rem; }
-  .preg-yo > .ano-logo > .icon { width: 26px; height: 26px; }
+  .preg-yo > :is(.ano-logo, .bank-avatar) { --fk-icon-size: 28px; flex: none; width: 30px; height: 30px; margin-left: -5px; border-radius: 9px; background: none; font-size: 0.75rem; }
+  .preg-yo > .ano-logo > .icon { width: 30px; height: 30px; }
   .preg-yo > .preg-sello { box-shadow: none; }
   .preg-yo > .preg-sello > .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
   .preg-ahora { flex: none; }
@@ -139,7 +139,7 @@
   [data-cat="mas"] { --anota-metal: url("#cat-mas") var(--fk-cat-mas-2); --anota-3: var(--fk-cat-mas-3); }
   .ano-logo > .anota-dibujo { display: block; width: 100%; height: 100%; margin: 0; }
   /* En el globo café, en cobre claro: su color no se vería. */
-  .preg-yo .anota-dibujo { fill: url("#anota-cobre") var(--fk-anota-cobre-2); filter: none; }
+  .preg-yo .anota-dibujo { fill: var(--fk-portada-tinta); filter: none; }
   .preg-lista > button > :is(.bank-avatar, .ano-logo), .preg-lista .ano-logo > .icon { --fk-icon-size: clamp(30px, 5dvh, 40px); flex: none; width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
   .preg-lista .ano-logo { display: grid; place-items: center; }
   .preg-lista .ano-logo > .icon { width: var(--fk-icon-size); height: var(--fk-icon-size); }
