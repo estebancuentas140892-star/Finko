@@ -19,13 +19,13 @@
 **Para que sigan iguales:**
 
 1. **Quien publica un diseño lo actualiza en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
-2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
+2. Regla nueva: acá y en "Contexto" el mismo día.
 3. Si nació en el lienzo, se trae acá antes de programar.
-4. Antes de cada pedido se comparan. Si chocan, decide el usuario.
+4. Si chocan, decide el usuario.
 
 El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
-[`capturas/`](capturas/README.md): la app hoy.
+**Antes de diseñar y de mostrar:** el [manual de marca](marca/README.md), en imágenes. La app hoy: [`capturas/`](capturas/README.md).
 
 ---
 
@@ -122,7 +122,7 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 **El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
-- **Se crea una a la vez.** Por ahora, solo la 1.
+- **Una a la vez.** Hoy, la 1.
 - **Adentro:** el **recorrido** en la app de hoy, por apartados con número y nombre: qué pasa con cada botón, al deslizar, volver o equivocarse, en claro y oscuro; "Tócalo"; y **Errores, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
 - **Un cambio** se dibuja en la página de su ventana.
 
@@ -130,7 +130,7 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirarlo completo, con sus casos especiales y el "Tócalo".
-2. Compararlo con la app y este archivo. Decir qué contradice antes de programar.
+1. Mirarlo completo, con casos especiales y "Tócalo".
+2. Compararlo con la app y este archivo. Decir qué contradice.
 3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.

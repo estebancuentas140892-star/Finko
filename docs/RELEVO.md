@@ -72,7 +72,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca (cuenta de Carlos Mario)
-- Rama `claude/project-thread-e1z3gw`. Guía visual de lo aprobado, en `docs/marca/`. No crea reglas: manda [DISENO](DISENO.md). **Sigue:** armarlo y mostrárselo.
+- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md), sin crear reglas. **Se espera:** que lo revise, y si los íconos nuevos van en toda la app.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.

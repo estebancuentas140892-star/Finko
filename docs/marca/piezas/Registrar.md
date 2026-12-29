@@ -1,0 +1,1 @@
+Aceptado por Carlos Mario en el chat; falta que lo apruebe por número en el lienzo (ADR 381 D25 a D35, PR 281). Falta saber si el aspecto de la conversación pasa a todas las pantallas de Gasté. Falta su visto de la billetera y las tarjetas de la última imagen.

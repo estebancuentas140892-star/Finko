@@ -1,0 +1,1 @@
+Los de hoy en la app: metal vivo, líneas negras y grosor ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)). Hay una familia nueva, sin cuadro ni líneas negras, en "En proceso". Antes de mostrar un ícono se pone al lado de estos: si no parece hermano, no va. Los logos de bancos van en su metal, nunca planos.
