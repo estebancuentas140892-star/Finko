@@ -449,7 +449,8 @@
   /* Las dos partes flotan sobre un hueco hondo, con un brillo dorado que se desvanece (ADR 381 D26 y 392). */
   --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
   --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
-  --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
+  --fk-saludo-abajo-filo: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45);
+  --fk-saludo-abajo-luz: var(--fk-saludo-abajo-filo), 0 -6px 16px rgba(0, 0, 0, 0.42);
   --fk-saludo-hueco: #040d0b;
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   --fk-saludo-abajo-fin: var(--fk-ventana-fondo); /* donde termina: sigue detrás de Seguir */

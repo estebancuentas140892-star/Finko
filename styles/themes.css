@@ -8,7 +8,8 @@ body.light-theme {
   /* Aquí la plata es blanca y se separa del fondo por su relieve y su sombra, sin contorno (ADR 360). */
   --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
-  --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
+  --fk-saludo-abajo-filo: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8);
+  --fk-saludo-abajo-luz: var(--fk-saludo-abajo-filo), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
   --fk-saludo-abajo-fin: var(--fk-bg-base);
