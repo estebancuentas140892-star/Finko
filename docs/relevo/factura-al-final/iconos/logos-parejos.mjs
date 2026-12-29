@@ -9,16 +9,16 @@ const M={Bancolombia:'#ffd400',Davivienda:'#d30f1a',Daviplata:'#f5001a',Nequi:'#
 const mz=(h,p)=>'#'+[1,3,5].map(i=>Math.round(p>=0?parseInt(h.slice(i,i+2),16)*(1-p)+255*p:parseInt(h.slice(i,i+2),16)*(1+p)).toString(16).padStart(2,'0')).join('');
 const tono=h=>[mz(h,.42),mz(h,.05),mz(h,-.32),mz(h,.12),mz(h,-.32),mz(h,-.6)];
 const data={CA:JSON.parse(readFileSync('/tmp/t/casas.json')),EF,G:Object.fromEntries(Object.entries(M).map(([k,h])=>[k,tono(k==='Bancolombia'?'#ffcc00':h)])),N:tono('#2a261d')};
-const LP=JSON.parse(readFileSync('/tmp/t/lp.json'));data.LP=LP;data.O=tono('#c08a1e');
+const LP=JSON.parse(readFileSync('/tmp/t/lp.json'));data.LP=LP;data.O=tono('#c08a1e');data.C=tono('#8f4e24');data.B=tono('#bd5f35');
 const poner=([d,ef,fondo])=>{document.querySelectorAll('.preg-lista>button').forEach((b,ix)=>{const n=b.querySelector('span:last-child').firstChild.textContent;if(fondo)b.dataset.n=n;const av=b.querySelector('.bank-avatar,.marca-teja,.ano-logo');if(!av)return;
  const g=n==='Bancolombia'?d.N:d.G[n],id='z'+ix;
  const gr=(i,c)=>`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23">${[0,.3,.55,.75,1].map((o,k)=>`<stop offset="${o}" stop-color="${c[k]}"/>`).join('')}</linearGradient>`;
  const canto=c=>`filter:drop-shadow(0 .65px 0 ${c}) drop-shadow(0 .65px 0 ${c}) drop-shadow(0 3.2px 2.4px rgb(0 0 0/.34))`;
  const capas=d.LP[n==='Efectivo'?ef:n];let c;
- if(capas)c=capas.map(([k,t])=>`<g style="${canto((k==='o'?d.O:g)[5])}"><path fill="url(#${k==='o'?'o'+id:id})" fill-rule="evenodd" d="${t}"/></g>`).join('');
+ if(capas)c=capas.map(([k,t])=>`<g style="${canto(({o:d.O,c:d.C,b:d.B}[k]||g)[5])}"><path fill="url(#${k==='p'?id:k+id})" fill-rule="evenodd" d="${t}"/></g>`).join('');
  else{const sb=document.querySelector(av.querySelector('use').getAttribute('href'));c=`<g style="${canto(g[5])}">`+[...sb.querySelectorAll('path')].map(p=>`<path fill="${p.getAttribute('fill')==='#fe0086'?'#fe0086':`url(#${id})`}" ${n==='Nubank'?`stroke="url(#${id})" stroke-width=".55" stroke-linejoin="round"`:n==='Nequi'?`stroke="${p.getAttribute('fill')==='#fe0086'?'#fe0086':`url(#${id})`}" stroke-width=".5" stroke-linejoin="round"`:''} d="${p.getAttribute('d')}"/>`).join('')+'</g>';}
  const bb={Bancolombia:'4 3.9 16 16',Nequi:'2.700 2.900 18.200 18.200',Davivienda:'2.900 2.900 18.2 18.2',Daviplata:'2.100 2.400 19.300 19.300',Nubank:'1.6 1.6 20.8 20.8',Efectivo:'0 0 24 24'}[n];
- av.outerHTML=`<svg class="lg" viewBox="${bb}"><defs>${gr(id,g)}${gr('o'+id,d.O)}</defs>${c}</svg>`;})};
+ av.outerHTML=`<svg class="lg" viewBox="${bb}"><defs>${gr(id,g)}${gr('o'+id,d.O)}${gr('c'+id,d.C)}${gr('b'+id,d.B)}</defs>${c}</svg>`;})};
 const tarjeta={id:'t',tipo:'deuda-entidad',descripcion:'Nubank',categoria:'Tarjeta de crédito',saldoTotal:900000,cuotaMensual:100000,cupoTotal:3000000,tasaEA:0,diaPago:20,activo:true,fechaCreacion:'2026-11-01'};
 const cta=(nombre,saldo,i)=>({id:'c'+i,nombre,banco:nombre,tipo:'Ahorros',saldo,activa:true});
 const C={seis:[['Bancolombia',1e6],['Nequi',2e5],['Davivienda',3e5],['Daviplata',45e4],['Efectivo',8e4]],tres:[['Davivienda',1e6],['Nequi',2e5],['Efectivo',8e4]]};
@@ -28,4 +28,4 @@ await sembrar(q,estadoBase({perfil:{nombre:'Laura'},config:{nivel:'principiante'
 try{await q.click('.nav-item--registrar');await q.click('.ent [data-tipo="gasto"]');await q.waitForTimeout(500);await q.click('.ent [data-action="apunte-escribir"]');await q.waitForTimeout(500);await q.click('.preg-panel [data-valor="Restaurantes"]');await q.waitForTimeout(500);await q.click('.preg-opciones [data-valor="gusto"]');await q.waitForTimeout(500);
 for(const t of ['5','0','000'])await q.click(`#mano-teclas [data-tecla="${t}"]`);await q.click('#mano-pie button');await q.waitForTimeout(900);
 const html=await q.evaluate(()=>document.querySelector('.preg-lista').innerHTML);
-for(const ef of ['frailejon','mochila','montones'])for(const fo of [0,1]){await q.evaluate(h=>{document.querySelector('.preg-lista').innerHTML=h},html);await q.evaluate(poner,[data,ef,fo]);await q.waitForTimeout(120);await q.screenshot({path:`/tmp/t/n-${ef}-${fo}-${tema}-${c}-${W}.png`})}}catch(e){console.log(j,e.message.slice(0,300))}await x.close()}}));await b.close();
+for(const ef of (process.env.EF??'billetera,canguro,tarro,marrano').split(','))for(const fo of [0]){await q.evaluate(h=>{document.querySelector('.preg-lista').innerHTML=h},html);await q.evaluate(poner,[data,ef,fo]);await q.waitForTimeout(120);await q.screenshot({path:`/tmp/t/n-${ef}-${fo}-${tema}-${c}-${W}.png`})}}catch(e){console.log(j,e.message.slice(0,300))}await x.close()}}));await b.close();

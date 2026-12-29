@@ -53,4 +53,42 @@ def montones():
     der=pila(13.2,9.6,6); 
     return [['o',path(der-f.buffer(.8))],['p',path(cara)]] , [['o',path((der-f.buffer(.8))|cara)]]
 a,b=montones(); S['montones']=b
+# --- Efectivo, tercera vuelta: donde se guarda la plata. 'c' cuero, 'b' barro
+E=lambda x,y,a,b: affinity.scale(Point(x,y).buffer(1,quad_segs=24),a,b,origin=(x,y))
+def billetera():
+    # doblada, con su costura y la lengueta del broche; apenas se asoma un billete
+    cu=R(.7,4.900,21.600,17.600,3.200)
+    len_=soft(P((14.400,10.200),(23.700,10.200),(23.700,17.200),(14.400,17.200),(12.600,15.500),(12.600,11.900)),.9)
+    cost=line('M3.500 8.100h16M3.500 19.300h16',.95)-unary_union([box(x,0,x+.95,24) for x in (5.600,8.700,11.800,14.900,18)])
+    bi=R(3.600,1.700,15.600,6,1.100)
+    return [['p',path(bi-cu.buffer(.65))],['c',path((cu-len_.buffer(.75)-cost)|(len_-C(16.500,13.700,1.900)))],['o',path(C(16.500,13.700,1.500))]]
+S['billetera']=billetera()
+def canguro():
+    # la rinonera de los vendedores: correa a los lados, cierre y bolsillo
+    cu=fill('M5.600 7.200h12.8c2.200 0 3.400 1.500 3.200 3.500-.5 5-3.500 8.900-9.600 8.900s-9.100-3.900-9.600-8.900c-.2-2 1-3.500 3.200-3.500z')
+    correa=fill('M.2 6.300l4.300.9-1.700 4.700-2.600-1.300zM23.800 6.300l-4.300.9 1.700 4.700 2.600-1.300z')
+    cu=cu|(correa-cu.buffer(.6))
+    cie=line('M6 10.600h12',2.500)
+    bol=line('M6.300 15.100c1.500.8 3.400 1.100 5.700 1.100s4.200-.3 5.700-1.100',1)
+    return [['p',path(cu-cie-bol)],['o',path(line('M6 10.600h12',1.150)|R(14.600,9.900,2.100,4,.8))]]
+S['canguro']=canguro()
+def tarro():
+    # la lata redonda de galletas, con su tapa
+    cu=fill('M2.200 9.500h19.6v9c0 2.500-4.400 4.300-9.800 4.300s-9.800-1.800-9.800-4.300z')
+    tapa=E(12,5.600,11.100,4.300)|fill('M.9 5.600h22.200v2.600c0 .8-.6 1.300-1.300 1.300 0 0-3.600 2.100-9.800 2.100S2.200 9.500 2.200 9.500C1.500 9.500.9 9 .9 8.200z')
+    aro=E(12,5.300,8.300,2.700)-E(12,5.300,7.400,1.950)
+    ga=C(12,17.100,3.900)-C(10.600,15.900,.72)-C(13.300,15.800,.72)-C(12,17.700,.72)-C(14.200,18.200,.6)-C(9.900,18.500,.6)
+    return [['p',path(cu-tapa.buffer(.65)-C(12,17.100,4.550))],['o',path((tapa-aro)|ga)]]
+E=lambda x,y,a,b: affinity.scale(Point(x,y).buffer(1,quad_segs=24),a,b,origin=(x,y))
+S['tarro']=tarro()
+def marrano():
+    cu=E(11.100,14,8.900,6.700)|E(18.200,13.100,4.200,4.100)|R(20.200,11.600,3.500,4.400,1.300)
+    pa=R(4.700,17.500,3.700,5.700,1.100)|R(13.200,17.500,3.700,5.700,1.100)
+    ore=soft(P((14.400,10.300),(15.300,5.700),(19.300,9.500)),.45)
+    cola=line('M2.900 12.300C.9 12.500.3 10.500 1.600 9.900c1.200-.5 1.900 1 .9 1.600',1.150)
+    cu=(cu|pa|cola)-ore.buffer(.55)|ore
+    cu=cu-C(18.700,12.200,.85)-R(7.300,8.150,6,1.050,.5)-line('M22 13.100v1.300',.8)
+    m=C(10.300,4.200,3.700)-box(0,6.800,24,24)
+    return [['b',path(cu)],['o',path(m-peso(10.300,4,.72,1.200))]]
+S['marrano']=marrano()
 json.dump(S,open(sys.argv[1],'w')); print({k:sum(len(x[1]) for x in w) for k,w in S.items()})
