@@ -435,11 +435,15 @@
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   /* Las formas de contarlo (ADR 324): el oro de la moneda y la plata de la
      barra. Iguales en los dos temas, con la misma tinta oscura encima. */
-  /* Los cuadros y la barra con que empieza el + (ADR 381): luz, y volver y cerrar en la punta. */
+  /* Los cuadros y la barra con que empieza el + (ADR 381): su luz y su sombra. */
   --fk-ent-luz: radial-gradient(58% 80% at 95% 0, rgba(255, 255, 255, 0.3), transparent);
   --fk-ent-barra-sombra: 0 6px 14px rgba(0, 0, 0, 0.3);
-  --fk-ent-punta: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.26));
-  --fk-ent-punta-apretada: rgba(0, 0, 0, 0.3);
+  /* El botón que ocupa la esquina de una barra (ADR 381 D21): volver, cerrar y
+     la caneca de un lugar. Llega a los bordes, más oscuro, y su curva se une a una línea. */
+  --fk-esquina-ancho: 62px;
+  --fk-esquina-curva: 32px;
+  --fk-esquina-fondo: rgba(0, 0, 0, 0.3);
+  --fk-esquina-apretada: rgba(0, 0, 0, 0.5);
   --fk-forma-tinta: #12302a;
   --fk-forma-plata: linear-gradient(140deg, #f9fbfa, #dbe2df 55%, #c0cac6);
   --fk-forma-sombra-plata: inset 0 1px 0 #ffffff, 0 5px 14px rgba(20, 40, 30, 0.18);
