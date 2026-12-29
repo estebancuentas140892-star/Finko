@@ -49,13 +49,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. Lienzo: ventana 1 por poner al día.
 - **Se espera:** que Astrid la pruebe en su celular y diga si Primera impresión queda lista.
 
-### La app rápida (cuenta de Carlos Mario)
-- En la app desde el PR 247 (ADR 379); él la nota mejor en su Redmi. En el PR 257, claro y oscuro sin espera.
-- **Se espera:** que lo pruebe en su Redmi.
-
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
+
+### El nivel en el perfil, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.

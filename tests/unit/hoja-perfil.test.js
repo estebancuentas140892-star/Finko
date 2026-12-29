@@ -12,6 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { textoFamilia, datosHojaPerfil, htmlHojaPerfil, textoNube } from '../../modules/ui/hoja-perfil.js';
+import { datosNivel } from '../../modules/infra/nivel.js';
 
 const SOFIA = { id: 'n-sofi', nombre: 'Sofía', edad: 8, dibujo: 'cometa', teNombra: 'Mamá', creado: '2026-10-25' };
 const TOMAS = { id: 'n-tomi', nombre: 'Tomás', edad: 6, dibujo: 'balon', teNombra: 'Mamá', creado: '2026-10-25' };
@@ -67,6 +68,19 @@ describe('htmlHojaPerfil()', () => {
     expect(teclas.map(b => b.textContent.trim())).toEqual(['Claro', 'Oscuro', 'Como el celular']);
     expect(teclas.map(b => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
     expect(d.innerHTML.indexOf('tema-elegir')).toBeLessThan(d.innerHTML.indexOf('perfil-pasar'));
+  });
+
+  it('el nivel va antes del tema, con el suyo apretado y lo que trae (ADR 384)', () => {
+    const d = div(htmlHojaPerfil({ ...base, nivel: 'avanzado', tema: 'auto' }));
+    const teclas = [...d.querySelectorAll('[data-action="nivel-elegir"]')];
+    expect(teclas.map(b => b.textContent.trim())).toEqual(['Principiante', 'Intermedio', 'Avanzado']);
+    expect(teclas.map(b => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    expect(d.querySelector('#perfil-nivel-frase').textContent).toBe(datosNivel('avanzado').corta);
+    expect(d.innerHTML.indexOf('nivel-elegir')).toBeLessThan(d.innerHTML.indexOf('tema-elegir'));
+  });
+
+  it('sin nivel guardado se lee como Intermedio', () => {
+    expect(datosHojaPerfil({ perfil: {}, perfiles: [], config: {} }, null).nivel).toBe('intermedio');
   });
 
   it('pasarle el teléfono a un niño va primero, uno por niño, con el cambio de perfil de siempre', () => {

@@ -21,7 +21,7 @@ describe('partesDe()', () => {
     ['saldo', 'tesoreria'], ['banco', 'tesoreria'], ['efectivo', 'tesoreria'],
     ['emergencia', 'fondo'], ['imprevisto', 'fondo'], ['SOAT', 'apartados'], ['matricula', 'apartados'], ['regalos', 'apartados'],
     ['viaje', 'metas'], ['moto', 'metas'], ['computador', 'metas'], ['respaldo', 'copia'], ['cambié de celular', 'copia'],
-    ['cambiar mi nivel', 'config'], ['reser', 'apartados'],
+    ['reser', 'apartados'],
   ])('"%s" abre %s', (texto, id) => {
     expect(ids(texto)).toContain(id);
   });
@@ -33,6 +33,10 @@ describe('partesDe()', () => {
 
   it('el tema se encuentra con las palabras de la gente (ADR 370)', () => {
     for (const q of ['tema', 'tema oscuro', 'modo oscuro', 'apariencia']) expect(ids(q), q).toEqual(['tema']);
+  });
+
+  it('el nivel lleva a Tu perfil, no a Ajustes (ADR 384)', () => {
+    for (const q of ['nivel', 'cambiar mi nivel', 'principiante', 'avanzado']) expect(ids(q), q).toEqual(['nivel']);
   });
 
   it('no ofrece lo que el nivel no muestra', () => {

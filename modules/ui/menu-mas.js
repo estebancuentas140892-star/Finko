@@ -16,7 +16,7 @@ import { f, esc, hoy, formateadorFecha, juntasSegun } from '../infra/utils.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { nivelActual, datosNivel } from '../infra/nivel.js';
+import { nivelActual } from '../infra/nivel.js';
 import { pagosDeInicio } from '../infra/inicio.js';
 import { esConsumo, saleDelIngreso } from '../infra/naturaleza.js';
 import { parte } from '../infra/partes.js';
@@ -161,7 +161,7 @@ export function lineasMas(state = S, hoyISO = hoy()) {
   return {
     tesoreria, movimientos, personales, agenda, vencidos, analisis,
     copia: lineaCopia(state.config?.ultimoRespaldoISO, hoyISO),
-    config: `Nivel ${datosNivel(nivel).nombre}, avisos, familia y datos`,
+    config: 'Avisos, familia y datos',
   };
 }
 
