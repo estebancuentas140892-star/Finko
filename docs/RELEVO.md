@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **El PR 278 ya puede seguir:** traer `main` primero.
-- **Siguiente paso:** su recorrido completo en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe los cuadros 2 a 9 por su número; el responsable y el correo de los textos legales.
+- Su recorrido completo está en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

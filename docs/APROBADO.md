@@ -30,7 +30,6 @@
   - 2026-12-28. La barra de arriba de un formulario, del color de su sección.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
-- **Sigue:** una ventana a la vez, en el orden de esta página.
 
 ## Tino
 
@@ -55,14 +54,14 @@
   - 2026-12-29. La segunda ronda completa ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "¿Dónde más?" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; "Son $50.000" y "Son $50", iguales; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
-  - 2026-12-28. "Entra con tu familia": un cuadro por letra ([imagen](aprobado/primera-impresion-codigo.jpg)). Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
+  - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), también grande [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea; dice "¡Hola! Soy Tino". La pregunta, dentro del nombre.
-  - 2026-12-29, "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)): Tino anota; con las teclas, el saludo.
-  - 2026-12-29. Su código, [solo números](relevo/codigo-de-familia/README.md) y con límite; verde hasta "Entrar" y X en la esquina. Falta en la app.
+  - 2026-12-29, "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota; con las teclas, el saludo.
+  - 2026-12-29. "Entra con tu familia", [en cuadros](aprobado/primera-impresion-codigo.jpg): [solo números](relevo/codigo-de-familia/README.md) y con límite; verde hasta "Entrar" y X en la esquina. Falta en la app.
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)), las cejas de "Dime cuánto hay" y, después, en las de niños, su hijo con la mamá.
-- **Sigue:** que la pruebe y diga si quedó satisfecho. Lo legal, un abogado.
+- **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
 
 ## 2. Inicio
 
@@ -75,7 +74,7 @@
 ## 3. Registrar (el +)
 
 - **Estado:** en la app
-- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello. Los otros cuatro, todavía como antes.
+- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello.
 - **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca abriendo [`muestra.html`](relevo/factura-al-final/muestra.html) en el navegador.
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
