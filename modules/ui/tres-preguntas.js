@@ -194,8 +194,8 @@ export const htmlEnQue = (m, categorias) => `
   </div>`;
 
 /** Una cuenta, con los colores de su banco (ADR 372); la tarjeta de crédito, con los de lo que se anota. */
-const _cuenta = (campo, valor, elegida, { html, nombre, sub = '', banco = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`, banco ? ` class="preg-lugar" style="${coloresDelLugar(banco)}"` : ' class="preg-metal"');
-const _otra = texto => `<button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${texto}</button>`;
+const _cuenta = (campo, valor, elegida, { html, nombre, sub = '', banco = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small style="--cifras:${sub.length}">${esc(sub)}</small>` : ''}</span>`, banco ? ` class="preg-lugar" style="${coloresDelLugar(banco)}"` : ' class="preg-metal"');
+const _otra = (texto, icono) => `<button type="button" class="preg-plata preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${icon(icono)}<span>${texto}</span></button>`;
 
 /** Con qué o a dónde: cada cuenta con lo que tiene; la tarjeta, con lo que se debe. Sin ninguna cuenta, dónde está: Finko la agrega. */
 export function htmlConQue(m, d) {
@@ -210,7 +210,7 @@ export function htmlConQue(m, d) {
   return `
   <div class="preg-panel">
     <div class="preg-lista${botones.length > 4 ? ' preg-lista--dos' : ''}">${botones.join('')}</div>
-    ${_otra(!todas.length ? 'Ver todos' : todas.length > CUENTAS ? 'Ver todas' : _DE[d.tipo].otra)}
+    ${!todas.length ? _otra('Ver todos', 'cuentas') : todas.length > CUENTAS ? _otra('Ver todas', 'cuentas') : _otra(_DE[d.tipo].otra, 'plus')}
   </div>`;
 }
 
