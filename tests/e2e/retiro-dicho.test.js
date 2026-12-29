@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, abrirHojaDelComputador, llenarAMano, nombrar } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador, conMicrofono, decir, escogerQue, llenarAMano, nombrar } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const BANCOLOMBIA = cuenta('b', 'Bancolombia', 1_000_000);
@@ -17,6 +17,7 @@ const ALMUERZOS = ['10', '11', '12', '13'].map(d => ({ id: `g${d}`, nota: 'Almue
 const MENSAJE = 'Bancolombia: Retiraste $200.000 en el cajero ALKOSTO de tu T.Deb *1234 el 21/12/2026';
 
 async function abrir(page, { nivel = 'principiante', lugar = 'tesoreria', ...extra } = {}) {
+  await conMicrofono(page);
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, estadoBase({ cuentas: [BANCOLOMBIA, NEQUI, EFECTIVO], ...extra, config: { ultimaVersionVista: 9999, semanaVista: '2099-01-01', nivel } }));
   await page.goto(`/#${lugar}`);
@@ -86,9 +87,9 @@ test.describe('teléfono', () => {
   test('Apunte rápido: sale de un banco aunque siempre pague en efectivo', async ({ page }) => {
     await abrir(page, { lugar: 'dash', gastos: ALMUERZOS });
     await page.click('.nav-item--registrar');
-    await llenarAMano(page);
-    await nombrar(page, 'ayer saqué 100 mil del cajero');
-    await expect(page.locator('#mano-cuerpo')).toContainText('De Bancolombia a Efectivo. No cuenta como gasto.');
+    await escogerQue(page);
+    await decir(page, 'ayer saqué 100 mil del cajero');
+    await expect(page.locator('#mano-cuerpo')).toContainText('Retiro');
     await guardar(page);
     await expect.poll(() => saldos(page)).toEqual({ Bancolombia: 900_000, Nequi: 200_000, Efectivo: 150_000 });
     expect((await leerEstado(page)).transferencias[0].fecha).toBe('2026-12-21');

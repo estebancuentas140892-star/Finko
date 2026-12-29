@@ -10,7 +10,7 @@ import { OPCIONES } from './apunte.js';
 
 /** Las que ya tienen el Tino hecho para su ventana; las demás esperan el suyo con el de la libreta. */
 const _TINO = { gasto: 'gaste', retiro: 'retire' };
-const _tinoDe = es => (_TINO[es] ? htmlTinoEnCapas(_TINO[es], 'ent__tino') : htmlTinoSol('anota', { clase: 'ent__tino' }));
+export const tinoDe = es => (_TINO[es] ? htmlTinoEnCapas(_TINO[es], 'ent__tino') : htmlTinoSol('anota', { clase: 'ent__tino' }));
 
 /** Menos alto libre que esta parte del ancho, y Tino se vería pequeño: mejor no sale. */
 const TINO_GRANDE = 0.55;
@@ -59,7 +59,7 @@ export const htmlQue = () => _pantalla({
  * @param {{ voz: boolean, cierra: boolean }} d `voz`: ¿este navegador puede oír? `cierra`: es la primera pantalla, no hay a dónde volver.
  */
 export const htmlComo = (o, { voz, cierra }) => _pantalla({
-  es: o.es, cierra, nombre: `${icon(o.icono)}${o.verbo}`, titulo: o.cuenta, tino: _tinoDe(o.es),
+  es: o.es, cierra, nombre: `${icon(o.icono)}${o.verbo}`, titulo: o.cuenta, tino: tinoDe(o.es),
   cuadros: `<div class="ent-cuadros ent-cuadros--como${voz ? '' : ' ent-cuadros--sin-voz'}" role="group" aria-label="Cómo lo anotas">${_FORMAS.filter(x => voz || !x.voz).map(x => _cuadro({
     datos: `data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--plata',
   })).join('')}</div>`,

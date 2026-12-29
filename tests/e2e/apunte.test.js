@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { CUANTO, EN_QUE, MAS, aComo, aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
+import { CUANTO, EN_QUE, MAS, aComo, aLaPregunta, cambiarQue, cerrarFactura, conMicrofono, decir as hablar, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -17,9 +17,7 @@ const BASE = {
 const datos = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 
 async function abrir(page, extra = {}, escribe = true) {
-  await page.addInitScript(() => {
-    window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() { this.onend?.(); } abort() {} };
-  });
+  await conMicrofono(page);
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, estadoBase({ ...BASE, ...extra }));
   await page.goto('/#dash');
@@ -47,11 +45,7 @@ const pegar = async (page, texto) => { await aLaPregunta(page, MAS); await page.
 }, texto); };
 const decir = async (page, texto) => {
   await lasFormas(page);
-  await page.click('[data-action="apunte-hablar"]');
-  await page.click('[data-action="apunte-empezar"]');
-  await page.waitForFunction(() => window.__escucha);
-  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
-  await page.click('[data-action="apunte-listo"]');
+  await hablar(page, texto);
 };
 
 test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello (ADR 381)', async ({ page }) => {
@@ -69,13 +63,13 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
   await boton(page).click();
   await expect(pregunta).toHaveText('¿Con qué pagaste?');
-  await expect(page.locator('#preg-lleva')).toHaveText('Restaurantes, $18.000');
+  await expect(page.locator('.preg-yo')).toHaveText(['Restaurantes', '$18.000']);
   await expect(page.locator('.preg-panel [aria-pressed="true"]')).toHaveCount(0); // la cuenta la escoge la persona (D2)
   await page.click('.preg-panel [data-valor="a"]');
   await expect(pregunta).toHaveText('¿Cuándo fue?');
   await page.getByRole('button', { name: 'Hoy' }).click();
   await expect(pregunta).toHaveText('¿Quieres agregar algo más?');
-  await expect(page.locator('#preg-lleva')).toHaveText('Restaurantes, $18.000, con Bancolombia, hoy');
+  await expect(page.locator('.preg-yo')).toHaveText(['Restaurantes', '$18.000', 'Bancolombia', 'Hoy']);
   await expect(page.locator('#mano-queda')).toHaveText('Te quedan $982.000');
   await expect(boton(page)).toHaveText('No, generar la factura');
   await boton(page).click();
@@ -89,7 +83,7 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await page.getByRole('button', { name: 'Anotar otro' }).click();
   await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame tu gasto');
   await llenarAMano(page);
-  await expect(page.locator('#preg-lleva')).toHaveText('');
+  await expect(page.locator('.preg-yo')).toHaveCount(0);
 });
 
 test('Deshacer en la factura devuelve el dinero y deja lo que se había llenado (ADR 381 D1)', async ({ page }) => {
@@ -111,7 +105,7 @@ test('Deshacer en la factura devuelve el dinero y deja lo que se había llenado 
 test('escrito todo en una frase, pone el valor y la cuenta en su lugar', async ({ page }) => {
   await abrir(page);
   await decir(page, 'Almuerzo 18 mil con Nequi');
-  await expect(page.locator('#preg-lleva')).toHaveText('Almuerzo, $18.000, con Nequi, hoy');
+  await expect(page.locator('.preg-yo')).toHaveText(['Almuerzo', '$18.000', 'Nequi', 'Hoy']);
   await guardarAMano(page);
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.nota, g.cuentaId, g.categoria])).toEqual([[18000, 'Almuerzo', 'b', 'Restaurantes']]);
 });
@@ -356,7 +350,7 @@ test.describe('hablar', () => {
       await page.setViewportSize({ width: ancho, height: alto });
       await abrir(page);
       await decir(page, 'almuerzo 18 mil con Nequi');
-      await expect(page.locator('#preg-lleva')).toHaveText('Almuerzo, $18.000, con Nequi, hoy');
+      await expect(page.locator('.preg-yo')).toHaveText(['Almuerzo', '$18.000', 'Nequi', 'Hoy']);
       expect(await page.locator('#mano-form').evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
     });
   }
@@ -409,7 +403,7 @@ test('la categoría nombra el gasto que no lleva nombre, y las demás están en 
   await page.click('.preg-rejilla [data-hoja="categoria"]');
   await page.locator('#mano-mini').getByRole('button', { name: 'Mascotas' }).click();
   await teclas(page, '1', '8', '000');
-  await expect(page.locator('#preg-lleva')).toHaveText('Mascotas');
+  await expect(page.locator('.preg-yo')).toHaveText(['Mascotas']);
   await guardarAMano(page);
   await cerrarFactura(page, 'Mascotas', '$18.000');
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.categoria])).toEqual([[18000, 'Mascotas']]);
@@ -424,10 +418,10 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await page.click(`#mano-mini [data-paso="${EN_QUE}"]`);
     await expect(page.locator('.preg-rejilla [data-valor="Restaurantes"]')).toHaveAttribute('aria-pressed', 'true');
     await page.click('.preg-rejilla [data-valor="Mercado"]');
-    await expect(page.locator('#preg-lleva')).toHaveText('Mercado, $18.000, con Nequi, hoy');
+    await expect(page.locator('.preg-yo')).toHaveText(['Mercado', '$18.000', 'Nequi', 'Hoy']);
     await page.click('#mano-atras');
     await page.getByRole('button', { name: 'Ayer' }).click();
-    await expect(page.locator('#preg-lleva')).toHaveText('Mercado, $18.000, con Nequi, ayer');
+    await expect(page.locator('.preg-yo')).toHaveText(['Mercado', '$18.000', 'Nequi', 'Ayer']);
     await nombre(page, 'Frutas');
     await expect(boton(page)).toHaveText('Generar la factura');
     await guardarAMano(page);
@@ -596,7 +590,7 @@ test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () =>
     test(`en ${nivel}, comprar con ella sube la deuda y no toca las cuentas`, async ({ page }) => {
       await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
       await decir(page, 'Pagué el almuerzo con la Nubank 30 mil');
-      await expect(page.locator('#preg-lleva')).toHaveText('Almuerzo, $30.000, con Nubank, hoy');
+      await expect(page.locator('.preg-yo')).toHaveText(['Almuerzo', '$30.000', 'Nubank', 'Hoy']);
       await expect(page.locator('.preg-lista')).toContainText('Una cuota');
       await guardarAMano(page);
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
@@ -685,7 +679,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     const SEGURO = { ...BASE.compromisos[0], id: 's', descripcion: 'Seguro Bancolombia', categoria: 'Seguros', monto: 50000 };
     await abrir(page, { compromisos: [SEGURO], config: { ...estadoBase().config, nivel } });
     await decir(page, 'Mercado 50 mil con Bancolombia');
-    await expect(page.locator('#preg-lleva')).toContainText('Mercado, $50.000, con Bancolombia');
+    await expect(page.locator('.preg-yo')).toContainText(['Mercado', '$50.000', 'Bancolombia']);
     await guardarAMano(page);
     await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.compromisoId ?? null])).toEqual([[50000, 'a', null]]);
     await cerrarFactura(page);

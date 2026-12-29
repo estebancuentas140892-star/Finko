@@ -36,10 +36,10 @@
   /* Tino, apoyado en la línea dorada. El que viene en dos capas pasa el cuerpo
      por detrás de ella y la mano o el carriel por delante; `--baja`: cuánto. */
   .ent__tino { flex: 0 1 min(48dvh, 400px); min-height: 0; max-width: 96%; }
-  .ent .tino-sol.ent__tino { width: auto; height: auto; margin: 0; }
+  :is(.ent, .preg-charla) .tino-sol.ent__tino { width: auto; height: auto; margin: 0; }
   .ent .ent__tino[data-pose="asomado"] { aspect-ratio: 1429 / 1418; translate: 0 9.5%; }
-  .ent .ent__tino[data-pose="anota"] { aspect-ratio: 627 / 930; }
-  .ent .tino-sol.ent__tino .tino-sol__img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+  :is(.ent, .preg-charla) .ent__tino[data-pose="anota"] { aspect-ratio: 627 / 930; }
+  :is(.ent, .preg-charla) .tino-sol.ent__tino .tino-sol__img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
   .ent__tino:not(.tino-sol) { position: relative; }
   .ent__tino > img { position: absolute; inset: 0; width: 100%; height: 100%; translate: var(--al-lado) var(--baja); }
   .ent__tino > img:first-child { clip-path: inset(0 0 calc(var(--baja) + 1px)); }

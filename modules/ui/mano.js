@@ -47,7 +47,7 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
-import { TITULO_QUE, acomodarTino, htmlComo, htmlDocumento, htmlQue } from './entrada.js';
+import { TITULO_QUE, acomodarTino, htmlComo, htmlDocumento, htmlQue, tinoDe } from './entrada.js';
 import { pedirFranja } from './franja.js';
 import { htmlPapel, htmlRenglones, htmlTotal, LAPIZ, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
@@ -635,7 +635,7 @@ const _agrego = () => Boolean(_m.corrige || _m.nombre.trim() || _m.adjunto || _m
 function _arribaDeLasPreguntas(d, e) {
   const error = _p.error?.campo === 'monto' ? _p.error.texto : '';
   const campo = _p.paso === preg.CUANTO ? vista.htmlValor(_m, error, apunte.palabras(_m.tipo)) : '';
-  return `${preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, { campo, parece: Boolean(_p.parece) })}<div id="preg-sub"></div>${_p.dicho ? apunte.htmlDicho(_p.dicho) : ''}`;
+  return `${preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, { campo, parece: Boolean(_p.parece), tino: tinoDe(_laOpcion().es) })}<div id="preg-sub"></div>${_p.dicho ? apunte.htmlDicho(_p.dicho) : ''}`;
 }
 
 /** Sin nada todavía: lo que quedó a medias o lo que más anota. */
@@ -671,7 +671,17 @@ function _pintarPreguntas() {
   _puesto = {};
   for (const [id, html] of Object.entries(_lasPartes(d, e))) _cambiar(id, html);
   _p.teclas = _p.paso === preg.CUANTO;
-  _overlay().dataset.paso = String(_p.paso);
+  Object.assign(_overlay().dataset, { paso: String(_p.paso), es: _laOpcion().es });
+  _alFinalDeLaCharla();
+}
+
+/** Lo último que se dijo siempre se ve; lo de antes, deslizando. */
+function _alFinalDeLaCharla() {
+  const charla = _el('mano-arriba').firstElementChild;
+  requestAnimationFrame(() => {
+    charla.scrollTop = charla.scrollHeight;
+    if (charla.scrollHeight > charla.clientHeight + 1) charla.tabIndex = 0; // con teclado también se llega a lo de antes
+  });
 }
 
 /** Mientras se escribe la cifra: todo, menos el campo. */
@@ -888,7 +898,7 @@ function _loOido(texto) {
     return;
   }
   const cabe = apunte.cabeEnElApunte(a.tipo) && !a.personaId && (a.tipo !== 'deudas' || _mePrestaron(a));
-  const con = cabe ? _con(a) : { nombre: texto };
+  const con = cabe ? _con(a) : { nombre: texto, ...(_con(a).fecha ? { fecha: _con(a).fecha } : {}) };
   _m = _nuevo(cabe ? a.tipo : 'gasto', { ...con, monto: con.monto ?? (_m.montoDicho ? null : _m.monto) ?? null, // el valor de otra frase no se queda en esta
     ...(_m.adjunto ? { adjunto: _m.adjunto } : {}), fechaDicha: true }); // sin decir cuándo, es hoy: se lee al final
   _pintar({ arriba: true, foco: '#mano-pie .ini-boton' });
@@ -908,6 +918,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   if (form) _enPesos();
   if (rapido) _pensar();
   const preguntas = _enPreguntas();
+  if (!preguntas) delete overlay.dataset.es;
   overlay.dataset.pantalla = preguntas ? 'preguntas' : rapido ? 'apunte' : _p.pantalla;
   overlay.toggleAttribute('data-escribe', rapido && !_p.oyendo && _escribe());
   overlay.dataset.parte = ['que', 'todas'].includes(_p.pantalla) ? 'registrar' : FORMULARIOS[tipo].parte;

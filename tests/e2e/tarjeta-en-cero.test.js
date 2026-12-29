@@ -77,7 +77,7 @@ test('desde "¿De dónde salió?": se crea y el gasto sigue como estaba, ya con 
   await page.locator('#mano-mini [data-campo="cuotas"][data-valor="1"]').tap();
   await esperar(page, '80.000', 'Zapatos');
   await aLaPregunta(page, MAS);
-  await expect(page.locator('#preg-lleva')).toContainText('con Tarjeta');
+  await expect(page.locator('#preg-lleva')).toContainText('Tarjeta');
   await expect(page.locator('.fk-toast')).toHaveCount(0);
   await page.locator('#mano-pie [data-action="mano-guardar"]').tap();
   await expect.poll(async () => (await tarjeta(page))?.saldoTotal).toBe(80_000);
@@ -98,7 +98,7 @@ test('si se cierra sin crearla, vuelve al gasto', async ({ page }) => {
   await page.getByRole('button', { name: 'Agregar tarjeta de crédito' }).tap();
   await page.locator('#modal-agregar-cuenta [data-action="modal-close"]:visible').first().tap();
   await esperar(page, '80.000', 'Zapatos');
-  await expect(page.locator('#preg-lleva')).toContainText('con Nequi');
+  await expect(page.locator('#preg-lleva')).toContainText('Nequi');
   await expect(page.locator('.fk-toast')).toHaveCount(0);
 });
 

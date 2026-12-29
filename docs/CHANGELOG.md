@@ -16,8 +16,9 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 SW v1183. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
 
-- Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
+- Es una conversación: Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
 - Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
+- Al hablar de otra cosa ("ayer saqué del fondo"), la fecha dicha no se pierde.
 - También en Gasté, sin casillas arriba. "Seguir" solo va con la cifra, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega, y la tarjeta de crédito, a cuántas cuotas.
 - La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
 

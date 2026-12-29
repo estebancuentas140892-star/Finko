@@ -67,5 +67,5 @@
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.
 - 2026-12-29 MANO.9: el + empieza por qué y cómo, con Tino; deslizar a la derecha vuelve.
 - 2026-12-29 MANO.10: Gasté en tres preguntas, y la factura al final.
-- 2026-12-29 MANO.12: Me llegó, y en los dos Finko pregunta una cosa a la vez, sin casillas arriba.
+- 2026-12-29 MANO.12: Me llegó, y los dos como una conversación, sin casillas arriba.
 - 2026-12-28 MANO.8: cabe sin deslizar; una medida nueva se mira también en 360 x 740 ([ADR 375](../DECISIONS/375-registrar-cabe-sin-deslizar.md)).

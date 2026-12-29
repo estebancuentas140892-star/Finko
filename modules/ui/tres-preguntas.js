@@ -1,12 +1,12 @@
 /**
- * tres-preguntas.js - Finko pregunta y la persona elige (ADR 381 D1, D2 y D8):
- * de qué fue, cuánto, con qué cuenta y cuándo, una por pantalla y siempre en
- * el mismo lugar; al final, si quiere agregar algo más. Arriba se lee la
- * pregunta y lo que ya se dijo; abajo se toca. Aquí van sus palabras y su
+ * tres-preguntas.js - una conversación con Finko (ADR 381 D1, D2 y D8): de
+ * qué fue, cuánto, con qué cuenta y cuándo, una a la vez; al final, si quiere
+ * agregar algo más. Arriba se lee lo que Finko pregunta y lo que la persona
+ * dijo; abajo se toca, siempre en el mismo lugar. Aquí van sus palabras y su
  * HTML, puros; quien las mueve es `ui/mano.js`.
  */
 
-import { CARRO_O_MOTO, TARJETA_PREFIJO } from '../core/constants.js';
+import { CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
@@ -23,8 +23,8 @@ export const MAS = 4;
 
 /** Las palabras de cada tipo, en el orden en que se preguntan. `falta`: lo que se dice si se toca Seguir sin escribir la cifra. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['En qué', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], con: 'con', falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
-  ingreso: { cortas: ['De qué', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '¿Cuánto te llegó?', '¿A dónde llegó?', '¿Cuándo te llegó?'], con: 'a', falta: 'Escribe cuánto te llegó.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
+  gasto: { cortas: ['En qué', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
+  ingreso: { cortas: ['De qué', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '¿Cuánto te llegó?', '¿A dónde llegó?', '¿Cuándo te llegó?'], falta: 'Escribe cuánto te llegó.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
 });
 const _ALGO_MAS = '¿Quieres agregar algo más?';
 /** ¿Se llena con preguntas? Los demás, todavía sobre la factura. */
@@ -48,9 +48,11 @@ function _conQue(m, d) {
   if (c) return { nombre: c.nombre, html: bancoAvatar(c.banco, c.icono) };
   if (m.bancoNuevo) return { nombre: m.bancoNuevo, html: bancoAvatar(m.bancoNuevo) };
   const t = d.tarjetas.find(x => TARJETA_PREFIJO + x.id === id);
-  return t ? { nombre: t.descripcion || 'Tarjeta', html: _dibujo(icon('deudas')) } : null;
+  return t ? { nombre: t.descripcion || 'Tarjeta', html: _sello(icon('deudas')) } : null;
 }
 const _dibujo = html => `<span class="ano-logo" aria-hidden="true">${html}</span>`;
+/** El mismo, en su sello del color de lo que se anota. */
+const _sello = html => `<span class="ano-logo preg-sello" aria-hidden="true">${html}</span>`;
 const _categoria = (m, d) => (d.tipo === 'ingreso' ? fuenteDe(m) : m.categoria === CARRO_O_MOTO ? '¿Moto o carro?' : m.categoria);
 
 /** La primera sin responder; con todo, si quiere agregar algo más. */
@@ -72,20 +74,32 @@ const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) 
 /** La palabra más larga: la letra se achica para no partirla. */
 const _letras = texto => String(Math.max(1, ...texto.replace(/&[^;]+;/g, '.').split(/\s+/).map(x => x.length)));
 
-/** "Una venta, $50.000, a Nequi": lo que ya se dijo, para leer. */
-function _lleva(m, d, paso) {
-  const partes = [EN_QUE, CUANTO, CON_QUE, CUANDO].filter(p => p !== paso).map((p) => {
-    const r = _respuesta(p, m, d);
-    return !r ? '' : `<span>${p === CON_QUE ? `${_DE[d.tipo].con} ` : ''}${p === CUANDO ? r.toLowerCase() : r}</span>`;
-  }).filter(Boolean);
-  return partes.length ? `<p class="preg__lleva">${partes.join(', ')}</p>` : '';
+/** El dibujo de lo que escogió: el de su categoría o el logo de su cuenta. */
+function _suDibujo(paso, m, d) {
+  if (paso === CON_QUE) return _conQue(m, d)?.html ?? '';
+  if (paso !== EN_QUE || !m.categoria) return '';
+  const deQue = d.tipo === 'ingreso';
+  return (deQue ? _sello : _dibujo)(iconoCategoria(deQue ? FUENTES.find(x => x.nombre === fuenteDe(m))?.icono ?? 'c-otros' : iconoDeCategoriaGasto(m.categoria, d.personalizadas)));
 }
 
-/** Por cuál va. @param {{ campo?: string, parece?: boolean }} [con] `campo`: en la del valor, su pregunta con el campo, ya en HTML. `parece`: Finko cree que es otra cosa. */
-export const htmlArriba = (m, d, paso, { campo = '', parece = false } = {}) => `
-  <div class="preg__pasos" role="img" aria-label="Pregunta ${paso + 1} de ${MAS + 1}">${[EN_QUE, CUANTO, CON_QUE, CUANDO, MAS].map(p => `<i${p <= paso ? ' data-ya' : ''}></i>`).join('')}</div>
-  ${campo || `<h3 class="preg__q" tabindex="-1">${paso === MAS ? (parece ? '¿Es esto?' : _ALGO_MAS) : _DE[d.tipo].largas[paso]}</h3>`}
-  <div id="preg-lleva">${_lleva(m, d, paso)}</div>`;
+/** Lo que ya se habló: cada pregunta con su respuesta. */
+const _hablado = (m, d, paso) => [EN_QUE, CUANTO, CON_QUE, CUANDO].filter(p => p !== paso).map((p) => {
+  const r = _respuesta(p, m, d);
+  return r && `<div class="preg-turno"><p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span></p></div>`;
+}).join('');
+
+/**
+ * La conversación, hasta donde va. En la primera pregunta está Tino, que es
+ * quien la hace; después el espacio es de lo que se dice.
+ * @param {{ campo?: string, parece?: boolean, tino?: string }} [con] `campo`: en la del valor, su pregunta con el campo, ya en HTML. `parece`: Finko cree que es otra cosa. `tino`: su dibujo, ya en HTML.
+ */
+export function htmlArriba(m, d, paso, { campo = '', parece = false, tino = '' } = {}) {
+  const hablado = _hablado(m, d, paso);
+  const conTino = !hablado && paso === EN_QUE;
+  return `
+  <div class="preg-charla" role="group" aria-label="Lo que llevas"${conTino ? ' data-tino' : ''}><div id="preg-lleva">${hablado}</div>
+    <div class="preg-ahora">${campo || `<h3 class="preg__q" tabindex="-1">${paso === MAS ? (parece ? '¿Es esto?' : _ALGO_MAS) : _DE[d.tipo].largas[paso]}</h3>`}</div>${conTino ? tino : ''}</div>`;
+}
 
 /**
  * La línea de abajo: lo que falta o, al final, cómo queda la cuenta.
@@ -102,7 +116,7 @@ export const htmlPie = (paso, { texto, seguir, escrito }) => (seguir ? boton({ a
   : paso === CUANTO ? boton({ accion: 'mano-guardar', texto: 'Seguir', principal: escrito })
     : paso === MAS ? boton({ accion: 'mano-guardar', texto, icono: 'check' }) : '');
 
-const _fila = ({ hoja, icono, texto, sub = '', puesto = false, accion = 'mano-hoja' }) => `<button type="button" data-action="${accion}" data-hoja="${hoja}" aria-haspopup="dialog">${_dibujo(icon(puesto ? 'check-circle' : icono))}<span>${texto}${sub ? `<small>${sub}</small>` : ''}</span>${icon('chevron-right')}</button>`;
+const _fila = ({ hoja, icono, texto, sub = '', puesto = false, accion = 'mano-hoja' }) => `<button type="button" data-action="${accion}" data-hoja="${hoja}" aria-haspopup="dialog">${_sello(icon(puesto ? 'check' : icono))}<span>${texto}${sub ? `<small>${sub}</small>` : ''}</span>${icon('chevron-right')}</button>`;
 
 const _CAMBIAR = { hoja: 'corregir', icono: 'edit', texto: 'Cambiar una respuesta' };
 /** Lo que no hace falta para anotarlo, y cambiar algo de lo dicho. `parece`: Finko cree que es otra cosa, y eso va primero. */
@@ -140,14 +154,14 @@ const _aLaVista = (lista, cuantas, elegida) => (elegida && lista.indexOf(elegida
 /** De qué, entre lo que más llega. */
 export const htmlDeQue = (m) => `
   <div class="preg-panel">
-    <div class="preg-rejilla preg-rejilla--dos">${FUENTES.map(x => _poner('fuente', x.nombre, x.nombre === fuenteDe(m), `${_dibujo(iconoCategoria(x.icono))}<span>${x.nombre}</span>`)).join('')}</div>
+    <div class="preg-rejilla preg-rejilla--dos">${FUENTES.map(x => _poner('fuente', x.nombre, x.nombre === fuenteDe(m), `${_sello(iconoCategoria(x.icono))}<span>${x.nombre}</span>`)).join('')}</div>
   </div>`;
 
 /** En qué. @param {{ nombre: string, icono: string }[]} categorias */
 export const htmlEnQue = (m, categorias) => `
   <div class="preg-panel">
     <div class="preg-rejilla">${_aLaVista(categorias, CATEGORIAS, categorias.find(c => c.nombre === m.categoria)).map(c => _poner('categoria', c.nombre, c.nombre === m.categoria, `${_dibujo(iconoCategoria(c.icono))}<span style="--letras:${_letras(esc(c.nombre))}">${esc(c.nombre)}</span>`)).join('')}
-      <button type="button" data-action="mano-hoja" data-hoja="categoria" aria-haspopup="dialog">${_dibujo(icon('plus'))}<span>Ver más</span></button>
+      <button type="button" data-action="mano-hoja" data-hoja="categoria" aria-haspopup="dialog">${_sello(icon('plus'))}<span>Ver más</span></button>
     </div>
   </div>`;
 
@@ -159,7 +173,7 @@ export function htmlConQue(m, d) {
   const id = String(m.cuentaId ?? '');
   const todas = [
     ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
-    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _dibujo(icon('deudas')), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
+    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _sello(icon('deudas')), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
   ];
   const botones = todas.length
     ? _aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _cuenta('cuentaId', c.id, c.id === id, c.html, c.nombre, c.sub))
@@ -176,7 +190,7 @@ export function htmlCuando(m, d) {
   const dia = iso => formateadorFecha('es-CO', { weekday: 'long', day: 'numeric' }).format(new Date(`${iso}T12:00:00`)).replace(/^./, x => x.toUpperCase()).replace(',', '');
   const ayerISO = ayer(d.hoyISO);
   const otro = m.fechaDicha && ![d.hoyISO, ayerISO].includes(m.fecha);
-  const cuerpo = (texto, sub) => `${_dibujo(icon('agenda'))}<span>${texto}<small>${sub}</small></span>`;
+  const cuerpo = (texto, sub) => `${_sello(icon('agenda'))}<span>${texto}<small>${sub}</small></span>`;
   return `
   <div class="preg-panel">
     <div class="preg-lista">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, cuerpo(t, dia(iso)))).join('')}

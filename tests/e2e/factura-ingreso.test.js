@@ -16,7 +16,7 @@ const teclas = async (page, ...ts) => { await aLaPregunta(page, CUANTO); for (co
 const poner = (page, valor) => page.click(`.preg-panel [data-valor="${valor}"]`);
 const seguir = page => page.click('#mano-pie [data-action="mano-guardar"]');
 const hoy = page => page.getByRole('button', { name: 'Hoy' }).click();
-const lleva = page => page.locator('#preg-lleva');
+const lleva = page => page.locator('.preg-yo');
 const plata = async (page) => { const s = await leerEstado(page); return [s.ingresosPuntuales.map(i => [i.descripcion, i.monto, i.categoria, i.cuentaId]), s.cuentas.map(c => c.saldo)]; };
 
 async function abrir(page, lugar = 'dash', extra = {}) {
@@ -48,12 +48,12 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await teclas(page, '5', '0', '000');
     await seguir(page);
     await expect(pregunta).toHaveText('¿A dónde llegó?');
-    await expect(lleva(page)).toHaveText('Una venta, $50.000');
+    await expect(lleva(page)).toHaveText(['Una venta', '$50.000']);
     await poner(page, 'b');
     await expect(pregunta).toHaveText('¿Cuándo te llegó?');
     await hoy(page);
     await expect(pregunta).toHaveText('¿Quieres agregar algo más?');
-    await expect(lleva(page)).toHaveText('Una venta, $50.000, a Nequi, hoy');
+    await expect(lleva(page)).toHaveText(['Una venta', '$50.000', 'Nequi', 'Hoy']);
     await expect(page.locator('#modal-mano')).toContainText('Ahora tienes $250.000');
     await guardarAMano(page);
     await expect(factura(page)).toContainText('Quedó en Movimientos');
@@ -171,7 +171,7 @@ test('se elige uno a uno: solo la cifra y el final llevan botón, y ninguna cuen
   await page.fill('#mano-casilla', 'Rifa');
   await page.click('#mano-mini [data-action="mano-casilla"]');
   await expect(boton).toHaveText('Generar la factura');
-  await expect(lleva(page)).toHaveText('Rifa, $7.000, a Nequi, ayer');
+  await expect(lleva(page)).toHaveText(['Rifa', '$7.000', 'Nequi', 'Ayer']);
 });
 
 test('con una sola cuenta no hay nada que escoger: pasa a cuándo', async ({ page }) => {
@@ -180,7 +180,7 @@ test('con una sola cuenta no hay nada que escoger: pasa a cuándo', async ({ pag
   await teclas(page, '7', '000');
   await seguir(page);
   await expect(page.locator('.preg__q')).toHaveText('¿Cuándo te llegó?');
-  await expect(lleva(page)).toHaveText('Una venta, $7.000, a Bancolombia');
+  await expect(lleva(page)).toHaveText(['Una venta', '$7.000', 'Bancolombia']);
 });
 
 test('otro día se escoge en el calendario y sigue', async ({ page }) => {
@@ -190,7 +190,7 @@ test('otro día se escoge en el calendario y sigue', async ({ page }) => {
   await page.click('.preg-panel [data-hoja="fecha"]');
   await page.locator('#mano-mini').getByRole('button', { name: /^(viernes,? )?18/i }).first().click();
   await expect(page.locator('.preg__q')).toHaveText('¿Quieres agregar algo más?');
-  await expect(lleva(page)).toContainText('viernes 18');
+  await expect(lleva(page).last()).toContainText('iernes 18');
 });
 
 test('"Ver dónde quedó" lleva a su renglón en Movimientos', async ({ page }) => {

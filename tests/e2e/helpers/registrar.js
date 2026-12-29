@@ -201,3 +201,17 @@ export async function cerrarFactura(page, ...textos) {
   await factura.locator('[data-action="modal-close"]').click();
   await expect(factura).toHaveCount(0);
 }
+
+/** Un micrófono de mentira: va antes de abrir la app. */
+export const conMicrofono = page => page.addInitScript(() => {
+  window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() { this.onend?.(); } abort() {} };
+});
+
+/** Con "¿Cómo lo anotas?" a la vista: lo dice hablando. */
+export async function decir(page, texto) {
+  await page.click('[data-action="apunte-hablar"]');
+  await page.click('[data-action="apunte-empezar"]');
+  await page.waitForFunction(() => window.__escucha);
+  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
+  await page.click('[data-action="apunte-listo"]');
+}
