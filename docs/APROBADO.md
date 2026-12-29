@@ -11,7 +11,7 @@
 |---|---|---|
 | `sin dibujo` | Funciona, pero con un diseño anterior | No se copia su forma. Espera su turno |
 | `en diseño` | Hay muestra y falta que escoja algo | Seguir desde "Falta escoger" |
-| `aprobado` | Ya escogió, y no está en la app | Montarlo de una vez, como quedó ([METODO](METODO.md), 3) |
+| `aprobado` | Escogió, y no está en la app | Montarlo de una vez, como quedó ([METODO](METODO.md), 3) |
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
@@ -83,7 +83,7 @@
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
-  - 2026-12-29. Finko pregunta y la persona elige: categoría, valor, cuenta y fecha, una a la vez; al final, "¿Quieres agregar algo más?" y la factura. En los cinco.
+  - 2026-12-29. Finko pregunta, una cosa a la vez: categoría, valor, cuenta y fecha; al final, si agrega algo más, y la factura. En los cinco.
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** casillas arriba para ir escogiendo (2026-12-29), tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** cómo pregunta: A, B o C ([muestra](relevo/uno-a-uno/muestra.html), A recomendada); si el micrófono se enciende solo tras tres usos (381 D12), y la frase "Cuéntame tu gasto".

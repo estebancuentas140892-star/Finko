@@ -12,13 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### feat(registrar): MANO.12, Me llegó con tres preguntas y su factura · 2026-12-29
+### feat(registrar): MANO.12, Me llegó, pregunta por pregunta y con su factura · 2026-12-29
 
 SW v1183. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
 
-- ¿Cuánto te llegó?, ¿de qué fue? y ¿a dónde llegó?; al aprobar sale la factura con su sello.
+- Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
 - Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
-- También en Gasté: se elige uno a uno. "Seguir" solo sale tras escribir, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega.
+- También en Gasté, sin casillas arriba. "Seguir" solo va con la cifra, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega, y la tarjeta de crédito, a cuántas cuotas.
 - La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
 
 ### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29

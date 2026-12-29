@@ -39,7 +39,7 @@ Con su logo, y cerrar en la esquina ([ADR 391](DECISIONS/391-el-aviso-del-color-
 Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1180.
 
 **Gasté completo, con la factura al final - 2026-12-29**
-Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1179.
+Una pregunta a la vez y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1179.
 
 **Tino saluda de cerca - 2026-12-29**
 "¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.

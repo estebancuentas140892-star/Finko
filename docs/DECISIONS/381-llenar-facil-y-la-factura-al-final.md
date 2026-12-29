@@ -11,14 +11,15 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 
 ## Decisión
 
-- **D1. Tres preguntas a la vista:** cuánto, en qué y con qué. La que se responde va resaltada, y lo que se toca (teclado, categorías o cuentas) está siempre abajo, en el mismo lugar.
-- **D2. Al responder una se abre la siguiente.** Tocar una ya respondida la corrige, sin repetir las demás. **Se elige uno a uno** (pedido de Carlos Mario, 2026-12-29, para no equivocarse ni olvidar algo):
-  - "Seguir" solo sale después de escribir: la cifra, o en qué fue si se escribe. Donde se escoge, tocar una ya pasa a la siguiente, y ahí dice "Toca una para seguir".
-  - Con más de una cuenta, ninguna viene puesta, tampoco al hablar si no se dijo cuál. Antes llegaba la de siempre. Con una sola, sí.
-  - El sueldo, la pensión y el arriendo que llegan preguntan cada cuánto, con nada marcado. Antes quedaban en "Solo esta vez" sin preguntar.
-  - "Aprobar" se conserva al final, mientras responde si quiere que tocar la cuenta anote de una vez: ahí se revisa antes de mover el saldo.
+- **D1. Finko pregunta y la persona elige** (pedido de Carlos Mario, 2026-12-29): en qué o de qué fue, cuánto, con qué o a dónde y cuándo. Una pregunta por pantalla, siempre arriba, con lo ya dicho en una línea; lo que se toca, siempre abajo, para que cada quien aprenda dónde está cada cosa. **Falta que escoja la forma** entre tres ([muestra](../relevo/uno-a-uno/muestra.html)): se montó la recomendada, sin publicarla. Reemplaza las tres casillas a la vista que había aprobado Astrid: obligaban a escoger arriba.
+- **D2. Al responder una sale la siguiente.** "Seguir" solo va con la cifra. Nada dudoso viene puesto:
+  - Con más de una cuenta, ninguna está marcada, tampoco al hablar si no se dijo cuál. Con una sola, no se pregunta.
+  - Con tarjeta de crédito pregunta a cuántas cuotas. El sueldo, la pensión y el arriendo que llegan, cada cuánto.
+  - Lo dicho, leído o pegado salta lo que ya trae: se pregunta solo lo que falta. Sin fecha dicha, es hoy.
+  - Al final, "¿Quieres agregar algo más?": un nombre, la foto o cada cuánto llega, y "Cambiar una respuesta", que no borra las demás. El botón dice "No, generar la factura": nada mueve el saldo antes de tocarlo.
+  - Si parece otra cosa (un pago fijo, un préstamo), se dice de una vez, sin preguntar lo de un gasto.
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
-- **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
+- **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las preguntas ya respondidas, no a la factura.
 - **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.
 - **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko" y, en otra línea, "No es comprobante de pago".
 - **D7. La factura se enrolla en su renglón** de la lista y, al tocarlo, se desenrolla ya sellada. Ahí se corrige, se borra, se ve la foto y se pasa a Fijos.
@@ -47,6 +48,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 
 ## Alternativas rechazadas
 
+- **Tres casillas arriba para ir escogiendo** (D1, hasta el 2026-12-29): había que decidir cuál tocar. Finko lo pregunta.
 - **Volver y cerrar abajo, los dos arriba a la izquierda, o en el borde de la portada:** abajo se tocan por error; las otras dos obligan a moverlos en toda la app.
 - **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
 - **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.

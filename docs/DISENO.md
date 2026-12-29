@@ -39,10 +39,10 @@ El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdm
 
 ## 3. Cómo se comporta
 
-- **Como en la vida real.** Todo funciona como afuera. Lo anotado se refleja donde va.
-- **La persona corrige, no llena. Elige uno a uno:** nada dudoso viene puesto, y "Seguir" va solo tras escribir ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D2).
+- **Como en la vida real.** Lo anotado se refleja donde va.
+- **La persona corrige, no llena. Elige uno a uno:** nada dudoso viene puesto; "Seguir", solo con la cifra ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D2).
 - **Ayuda a decidir, no rellena.** Finko pregunta, deja escoger y muestra qué pasa.
-- **No inventa.** Si falta un dato, lo pide. Un cálculo, lo aclara.
+- **No inventa.** Si falta un dato, lo pide. Un cálculo, lo dice.
 - **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
 - **Una sola cuenta del dinero** ([270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo lejos de la mano va aparte. Lo de reservas, metas e inversiones ya salió.
