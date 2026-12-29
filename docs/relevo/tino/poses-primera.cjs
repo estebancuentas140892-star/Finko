@@ -1,8 +1,12 @@
 // Las poses de la Primera impresion para `guia.cjs`: solo brazos, lo que lleva y notas. La silueta la pone la guia.
 // Aca no van casillas debajo de la linea: sigue el titulo de la ventana.
-const CARRIEL='M186 676C168 660 172 630 190 602L226 544C300 549 380 559 424 569 438 604 440 674 424 724 380 746 330 740 205 714 184 708 176 692 186 676Z';
-module.exports={donde:{titulo:'Tino en "¿Dónde tienes tu dinero?"',color:'none',radio:38,monedas:[[468,50]],rayas:'M197 590L424 628M188 608L426 648',
- encima:[CARRIEL,
-  'M362 566C306 566 232 546 192 508 172 488 174 462 198 446L306 372C302 344 322 324 350 324 384 324 402 346 396 372 390 396 366 406 346 406L268 458C308 476 350 486 370 506',
-  'M556 452C578 520 618 566 668 574 662 552 678 546 690 560 706 574 738 578 758 566 770 548 790 554 785 574 774 606 742 622 706 616 660 624 616 616 583 592'],
- notas:[[404,-14,'Su moneda, parada entre las dos orejas: él no se ha dado cuenta'],[480,150,'La cabeza, igual a la del SVG. Sube una ceja y mira hacia arriba'],[668,402,'La boca, cerrada y de lado: "¿dónde lo dejé?"'],[214,474,'Una mano se rasca la nuca, con el brazo delgado'],[706,596,'La otra, abierta hacia arriba y vacía, lejos del hocico'],[290,664,'El carriel, completo: cuelga un poco por delante de la línea'],[510,670,'Cuerpo delgado, como en el SVG. Termina en la línea dorada']]}};
+const grano=(x,y,g)=>{const a=g*Math.PI/180,c=Math.cos(a),s=Math.sin(a),p=(u,v)=>`${Math.round(x+u*c-v*s)} ${Math.round(y+u*s+v*c)}`;
+ return `M${p(-35,0)}C${p(-35,-30)} ${p(35,-30)} ${p(35,0)}C${p(35,30)} ${p(-35,30)} ${p(-35,0)}ZM${p(-24,0)}C${p(-8,-9)} ${p(8,9)} ${p(24,0)}`};
+module.exports={donde:{titulo:'Tino en "¿Dónde tienes tu dinero?"',color:'none',monedas:[],
+ encima:['M634 652A44 44 0 1 1 722 652A44 44 0 1 1 634 652Z',
+  'M416 548L380 470C414 448 474 446 502 458L548 536Z',
+  'M412 552C412 524 672 524 672 552V698C672 724 646 732 614 732H470C438 732 412 724 412 698Z','M412 552C412 578 672 578 672 552',
+  'M300 492C268 540 262 590 294 614 322 634 362 630 392 612 430 592 462 578 490 566L470 520C440 532 408 546 380 560 362 568 346 562 344 548L366 512',
+  'M664 520C688 512 712 520 712 536 716 552 708 562 698 564 702 580 686 588 668 582',
+  grano(632,476,-40),grano(722,462,15),grano(806,506,-60)],
+ notas:[[480,150,'La cabeza, igual a la del SVG. Sube una ceja y mira adentro del carriel'],[568,372,'La boca, cerrada, con la puntita de la lengua afuera'],[300,580,'Una mano se mete en el carriel hasta la muñeca, con el brazo delgado'],[764,424,'Tres granos de café, grandes, saltan debajo del hocico'],[766,652,'Una sola moneda asoma por este lado, y él no la ve'],[540,650,'El carriel, abierto y completo. La otra mano lo sostiene por el borde'],[330,684,'Cuerpo delgado, como en el SVG. Termina en la línea dorada']]}};
