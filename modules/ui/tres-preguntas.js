@@ -74,7 +74,7 @@ export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'caracter', 'monto',
 const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) : '')
   : paso === EN_QUE ? esc(m.nombre.trim() || _categoria(m, d) || '')
     : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : paso === POR_QUE ? _razon(m)?.nombre ?? '' : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
-const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'boton-necesidad' }, { valor: 'gusto', nombre: 'Deseo', icono: 'boton-deseo' }];
+const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'check-circle', pegado: 'check' }, { valor: 'gusto', nombre: 'Deseo', icono: 'star', pegado: 'star' }];
 const _razon = m => _RAZONES.find(x => x.valor === m.caracter);
 
 /** La palabra más larga: la letra se achica para no partirla. */
@@ -95,7 +95,7 @@ const _persona = d => `<span class="preg-cara preg-cara--yo" aria-hidden="true">
 /** El sticker que Tino pega en la categoría, según lo que se respondió. Se ve pegarlo solo recién dicho. */
 function _sticker(m, d) {
   const r = d.depende && _razon(m);
-  return r ? `<span class="sr-only">, ${r.nombre}</span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'} aria-hidden="true">${icon(r.icono)}</span>` : '';
+  return r ? `<span class="sr-only">, ${r.nombre}</span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'} aria-hidden="true">${icon(r.pegado)}</span>` : '';
 }
 
 /** Lo que ya se habló: cada pregunta y, debajo, su respuesta. Necesidad o deseo no lleva renglón: queda en el sticker. */
