@@ -452,6 +452,8 @@
   --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
   --fk-saludo-hueco: #040d0b;
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
+  --fk-saludo-abajo-fin: var(--fk-ventana-fondo); /* donde termina: sigue detrás de Seguir */
+  --fk-preg-sombra-cara: inset 0 1.5px 1px rgba(255, 255, 255, 0.4), inset 0 -2.5px 2px rgba(0, 0, 0, 0.32), 0 3px 7px rgba(0, 0, 0, 0.45);
   /* Qué pasa con el dinero (ADR 381 D25): entra en verde, pasa de una cuenta a otra en turquesa. */
   --fk-es-entra-1: #1f8a57;
   --fk-es-entra-2: #0d5a37;
@@ -561,8 +563,8 @@
   --fk-razon-necesidad-2: #114a80;
   --fk-razon-gusto-1: #b93d2a;      /* se fue volando: teja, distinto del vino de lo vencido */
   --fk-razon-gusto-2: #8a2417;
-  --fk-preg-sombra-ella: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(20, 52, 45, 0.16), 0 4px 10px rgba(0, 0, 0, 0.3);
-  --fk-preg-sombra-yo: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.34);
+  --fk-preg-sombra-ella: inset 0 -2px 3px rgba(20, 52, 45, 0.16), 0 4px 10px rgba(0, 0, 0, 0.3);
+  --fk-preg-sombra-yo: inset 0 2px 2px -1px rgba(255, 255, 255, 0.4), inset 0 -2.5px 2px -1px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.34);
   --fk-portada-rotulo: #fff0c2;   /* de qué es la cifra: el dorado de Inicio, más claro */
   --fk-portada-apoyo: #f0f4f2;    /* lo que acompaña a la cifra */
   --fk-portada-cifra-2: #dfe3e1;  /* donde termina el blanco de la cifra */

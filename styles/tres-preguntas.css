@@ -20,8 +20,8 @@
   #preg-lleva { display: grid; gap: 7px; }
   /* Como en un chat: Tino a la izquierda; debajo, a la derecha, la persona. */
   .preg-turno, .preg-ahora { display: grid; grid-template-columns: var(--preg-tino) minmax(0, 1fr) var(--preg-yo); align-items: end; gap: 6px 7px; }
-  .preg-cara { grid-column: 1; box-sizing: border-box; width: var(--preg-tino); height: var(--preg-tino); border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-tiquete-blanco) url("../assets/tino/tino-perfil.webp") center / cover; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
-  .preg-cara--yo { display: grid; grid-column: 3; place-items: center; width: var(--preg-yo); height: var(--preg-yo); background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: calc(var(--preg-tino) * 0.5); line-height: 1; font-weight: var(--fk-font-bold); }
+  .preg-cara { grid-column: 1; box-sizing: border-box; width: var(--preg-tino); height: var(--preg-tino); border-radius: 50%; background: var(--fk-tiquete-blanco) url("../assets/tino/tino-perfil.webp") center / cover; box-shadow: var(--fk-preg-sombra-cara); }
+  .preg-cara--yo { display: grid; grid-column: 3; place-items: center; width: var(--preg-yo); height: var(--preg-yo); background: radial-gradient(circle at 35% 28%, var(--fk-barra-moneda-1), var(--fk-barra-moneda-2) 55%, var(--fk-barra-moneda-3)); color: var(--fk-barra-mas); font-size: calc(var(--preg-tino) * 0.5); line-height: 1; font-weight: var(--fk-font-bold); }
   .preg-cara--yo > .icon { --fk-icon-size: 18px; }
   .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: var(--fk-preg-forma-ella); background: linear-gradient(var(--fk-tiquete-blanco) 30%, var(--fk-preg-ella)); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
   .preg-ella, .preg__q, .preg-ahora > label { grid-column: 2 / -1; justify-self: start; }
@@ -38,7 +38,7 @@
   .preg-ahora > .mano-error { grid-column: 1 / -1; }
   .preg__q, .preg-ahora > label { padding: 11px 18px 12px; outline: none; font-family: var(--fk-font-display); font-size: clamp(1.125rem, 5.9vw, 1.5rem); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; text-wrap: balance; }
   .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo { box-sizing: border-box; margin: 0; padding: 5px 20px 8px; font-size: min(3.25rem, 7.4dvh, calc((100vw - 42px - var(--preg-yo)) / (var(--n, 0.6) + 0.75))); }
-  .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo:has(input:focus) { box-shadow: 0 0 0 2.5px var(--fk-barra-aqui), var(--fk-preg-sombra-yo); }
+  .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo:has(input:focus) { box-shadow: var(--fk-metal-hundido); }
   /* Lo que se escoge ahí mismo: la conversación ocupa la pantalla. */
   .mano[data-pantalla="preguntas"][data-paso="1"] .mano-arriba { flex: 1 0 auto; height: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { display: none; }
@@ -52,7 +52,7 @@
   .preg-opciones [data-campo][aria-pressed="true"] { outline: 2.5px solid var(--fk-barra-aqui); outline-offset: -2.5px; }
   /* El sticker: redondo, con su borde de papel, en la esquina de la categoría. La palabra es para el lector de pantalla. */
   .preg-yo:has(> .preg-sticker) { padding-right: 24px; }
-  .preg-sticker { position: absolute; top: -11px; right: -9px; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--fk-tiquete-blanco); border-radius: 50%; background: linear-gradient(160deg, var(--es-1), var(--es-2)); box-shadow: 0 2px 5px var(--fk-ini-sombra); color: var(--fk-tiquete-blanco); rotate: 8deg; }
+  .preg-sticker { position: absolute; top: -11px; right: -9px; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 10%), var(--es-1) 45%, var(--es-2)); box-shadow: var(--fk-preg-sombra-cara); color: var(--fk-tiquete-blanco); rotate: 8deg; }
   .preg-sticker > .anota-dibujo { width: 21px; height: 21px; }
   /* Tino hace la primera pregunta, apoyado en la línea. */
   .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
@@ -187,6 +187,10 @@
   .mano[data-pantalla="preguntas"] #mano-teclas > *, .mano[data-pantalla="preguntas"] .kp { flex: 1; }
   .mano[data-pantalla="preguntas"] .anotar__pie { order: 2; padding: 6px 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
   .mano[data-pantalla="preguntas"] .anotar__pie:empty { display: none; }
+  /* Las teclas y Seguir son un solo conjunto: a la misma distancia, con la misma curva afuera, y lo cierra Seguir. */
+  .mano[data-pantalla="preguntas"] .kp { --kp-esquina: 28px; }
+  .mano[data-pantalla="preguntas"] .kp :is(.kp__k--ii, .kp__k--id) { border-bottom-left-radius: var(--kp-punta); border-bottom-right-radius: var(--kp-punta); }
+  .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__pie { position: relative; padding-top: 5px; }
   .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { box-sizing: border-box; width: 100%; max-width: 536px; margin-inline: auto; border-radius: var(--fk-punta) var(--fk-punta) 28px 28px; }
   .mano[data-pantalla="preguntas"] .anotar__pie > .ano-boton-suave { background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); color: var(--fk-forma-tinta); }
   #modal-mano[data-open][data-pantalla="preguntas"] ~ .fk-toast { top: calc(66px + env(safe-area-inset-top, 0px)); bottom: auto; }
