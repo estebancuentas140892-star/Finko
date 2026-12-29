@@ -37,7 +37,7 @@ import { DIGITOS_MAX } from './calculadora.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, nombreDelLugar, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
+  abrirLugar, bancoDelLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, nombreDelLugar, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -391,7 +391,7 @@ function _tocarLugar(id) {
 function _ofrecerDeshacer(l) {
   if (!l || (l.monto === null && !l.nombre.trim())) return;
   mostrarToast({
-    titulo: `Quitaste ${nombreDelLugar(l)}`, detalle: l.monto === null ? '' : `Tenía ${f(l.monto)}`,
+    titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, detalle: l.monto === null ? '' : `Tenía ${f(l.monto)}`,
     accion: { texto: 'Deshacer', alTocar: () => {
       const b = _borrador();
       if (!document.getElementById('form-lugares') || b.lugares.some(x => x.id === l.id)) return;

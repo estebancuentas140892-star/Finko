@@ -51,6 +51,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
+### El aviso de Deshacer (cuenta de Astrid)
+- PR 278, rama `claude/project-thread-aecpmr`, ADR 391. Con el visto de Astrid: no se rediseña. **Si Astrid se queda sin uso, sigue Carlos Mario.**
+- **Ya funciona:** el aviso en toda la app, con su prueba en los tres niveles (`aviso-del-lugar.test.js`) y sus documentos.
+- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, subir el SW, E2E completo, unir y poner el lienzo al día.
+
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **Por salir hoy (PR 253, SW v1180): antes de unir algo a `main`, avisar a esa cuenta.** ADR 385, con su visto bueno; trae el saludo de Tino (388 D3).
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
@@ -132,5 +137,5 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
 - **2026-12-29, el lienzo es igual a la app,** lo propuesto va con letrero y lo aprobado se publica de una vez; lo hallado al probar, a Sugerencias ([METODO](METODO.md), 3).
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
-- **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
+- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y se mira en la app.
+- **2026-12-25, diseñar y programar van a la par.** El lienzo se corrige según la app.
