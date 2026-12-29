@@ -21,7 +21,21 @@ html[data-teclado] .tarjeta{display:contents}html[data-teclado] .pu--saludo .pu-
 html[data-teclado] .pu--saludo .pu-nombre{margin-bottom:5px}`;
 const EXT=`html[data-teclado] .primer-uso .pu--saludo.pu--nombre{margin-bottom:-22px!important}html[data-teclado] .pu--saludo>.pu-cuadro{padding-bottom:26px!important}`;
 const MEN=`.pu-leer{display:none!important}.pu-aceptar{padding:8px 78px 8px 74px!important;font-size:.97rem!important}.leer{position:absolute;top:0;right:0;bottom:0;width:62px;display:grid;place-items:center;border-radius:26px var(--pu-punta) var(--pu-punta) 26px;background:var(--fk-metal-plata);color:var(--fk-metal-plata-tinta);box-shadow:var(--fk-metal-plata-borde);font-weight:700;font-size:1rem}`;
-const X=PA+PT+TAR+EXT+MEN;const ops={fin:{css:X,una:1,leer:1},finosc:{css:X,una:1,leer:1,osc:1}};
+const X=PA+PT+TAR+EXT+MEN;
+const SUEL=`body.light-theme .tarjeta{background:none!important;box-shadow:none!important;padding:0!important}
+.pu-casilla__marca{box-shadow:inset 0 3px 7px var(--fk-aceptar-hondo), 2px 0 0 0 var(--fk-aceptar-borde)!important}
+.leer{width:72px!important;border-radius:26px var(--pu-punta) var(--pu-punta) 26px!important}.pu-aceptar{padding-right:84px!important}`;
+const K='html[data-teclado] .pu--saludo ';
+// A: las piezas del logo. El nombre baja en una cola curva y Continuar encaja debajo, con la punta arriba a la derecha.
+const FA=K+`.pu-nombre{position:relative;border-radius:46px 14px 14px 0!important;box-shadow:none!important;filter:drop-shadow(0 3px 3px rgba(9,46,33,.28))}
+`+K+`.pu-nombre::after{content:'';position:absolute;left:0;top:calc(100% - 1px);width:52px;height:50px;background:#d9e3de;-webkit-mask:radial-gradient(circle 0 at 0 0,#000,#000);clip-path:path('M0 0 H52 C28 1 11 17 1 49 Q0 51 0 47 Z')}
+body:not(.light-theme) .pu--saludo .pu-nombre::after{background:#c6cfcb}
+`+K+`.pu-boton{border-radius:46px 5px 46px 5px!important}`;
+// B: el paisaje termina como en 1.1, con las puntas hacia arriba y la linea dorada.
+const FB=`html[data-teclado] .primer-uso .pu--saludo.pu--nombre{border-radius:0 0 28px 28px!important;box-shadow:0 2.5px 0 #f3c13c;margin-bottom:4px!important;padding-bottom:0!important}`;
+// C: Continuar con la curva arriba.
+const FC=K+`.pu-nombre{border-radius:var(--pu-curva)!important}`+K+`.pu-boton{border-radius:var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta)!important}`;
+const ops={logo:{css:X+SUEL+FA,una:1,leer:1},logoosc:{css:X+SUEL+FA,una:1,leer:1,osc:1},borde:{css:X+SUEL+FB,una:1,leer:1},arriba:{css:X+SUEL+FC,una:1,leer:1}};
 (async()=>{const b=await chromium.launch();for(const [k,o] of Object.entries(ops)){if(process.argv[2]&&!process.argv[2].split(',').includes(k))continue;for(const e of 'ab'){
 const c=await b.newContext({viewport:{width:393,height:787},hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'});const p=await c.newPage();
 await p.goto('http://localhost:8081/');await p.waitForSelector('#onboarding[data-open] #onboarding-nombre');
