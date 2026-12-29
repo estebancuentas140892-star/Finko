@@ -339,6 +339,9 @@ test.describe('primer uso (ADR 271)', () => {
     const hoja = page.locator('#form-nube-codigo-nino');
     await abrir.click();
     await expect(page.locator('#nube-codigo-nino')).toBeFocused();
+    // Como en cada valor: el primer Escape baja las teclas y el segundo cierra (ADR 390).
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.bandeja--flotante')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(hoja).toHaveCount(0);
     await expect(abrir).toBeFocused();
@@ -356,7 +359,7 @@ test.describe('primer uso (ADR 271)', () => {
     await onb(page).locator('[data-action="nube-codigo-nino"]').click();
     const pidio = page.waitForRequest('**/rest/v1/rpc/canjear_codigo_nino');
     const fallo = page.waitForEvent('requestfailed', (r) => r.url().includes('canjear_codigo_nino'));
-    await page.locator('#nube-codigo-nino').fill('abcd2345');
+    await page.locator('#nube-codigo-nino').fill('48271596');
     await page.locator('#form-nube-codigo-nino [type="submit"]').click();
     await pidio;
     await page.locator('.pu-hoja__cerrar').click();
@@ -391,25 +394,25 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
-  test('el código de la familia se ve en ocho cuadros, y sin las ocho dice cuántas van (ADR 385)', async ({ page }) => {
+  test('el código de la familia se ve en ocho cuadros, y sin los ocho dice cuántos van (ADR 385)', async ({ page }) => {
     await page.goto('/');
     await onb(page).locator('[data-action="nube-codigo-nino"]').click();
-    const campo = page.getByLabel('Son 8 letras o números');
+    const campo = page.getByLabel('Son 8 números');
     const cuadros = page.locator('.pu-codigo__cuadros > span');
     await expect(campo).toBeFocused();
-    await page.keyboard.type('abc');
-    await expect(cuadros).toHaveText(['A', 'B', 'C', '', '', '', '', '']);
+    await page.keyboard.type('4a82');
+    await expect(cuadros).toHaveText(['4', '8', '2', '', '', '', '', '']);
     await page.locator('#form-nube-codigo-nino [type="submit"]').click();
     await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
-    await page.keyboard.type('d');
+    await page.keyboard.type('7');
     await expect(page.locator('#nube-codigo-error')).toHaveCount(0);
     await page.keyboard.press('Backspace');
     await page.keyboard.press('Backspace');
-    await expect(cuadros).toHaveText(['A', 'B', '', '', '', '', '', '']);
-    await campo.fill('abcd 2345');
-    await expect(cuadros).toHaveText([...'ABCD2345']);
+    await expect(cuadros).toHaveText(['4', '8', '', '', '', '', '', '']);
+    await campo.fill('4827 1596');
+    await expect(cuadros).toHaveText([...'48271596']);
     await page.keyboard.type('9');
-    await expect(cuadros).toHaveText([...'ABCD2345']);
+    await expect(cuadros).toHaveText([...'48271596']);
     for (const [width, height, letra, columnas] of [[393, 787, 100, 8], [360, 640, 130, 4], [320, 568, 130, 4], [360, 740, 200, 4]]) {
       await page.setViewportSize({ width, height });
       await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
@@ -419,6 +422,43 @@ test.describe('primer uso (ADR 271)', () => {
         return { columnas: [...caja.children].filter(e => e.offsetTop === caja.children[0].offsetTop).length, ancho: hoja.scrollWidth <= hoja.clientWidth, caben: [...caja.children].every(e => e.scrollWidth <= e.clientWidth) };
       });
       expect(m, `${width} al ${letra} %`).toEqual({ columnas, ancho: true, caben: true });
+    }
+  });
+
+  test('el código se llena con las teclas de Finko, y "Entrar" se ve siempre (ADR 390)', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    for (const [width, height, letra] of [[393, 787, 100], [360, 640, 100], [320, 568, 130], [360, 740, 200], [740, 360, 100]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
+      await onb(page).locator('[data-action="nube-codigo-nino"]').click();
+      const tecla = (t) => page.locator(`.bandeja--flotante [data-tecla="${t}"]`);
+      const campo = page.locator('#nube-codigo-nino');
+      await expect(page.locator('.bandeja--flotante .kp__k')).toHaveCount(12);
+      // El cero de adelante cuenta, y el noveno número no entra.
+      for (const t of '082715969') await tecla(t).click();
+      await expect(campo).toHaveValue('08271596');
+      await tecla('borrar').click();
+      await expect(campo).toHaveValue('0827159');
+      await page.evaluate(() => navigator.clipboard.writeText('Nos vemos a las 10'));
+      await tecla('pegar').click();
+      await expect(page.locator('#nube-codigo-error')).toContainText('No encontré el código');
+      await expect(campo).toHaveValue('0827159');
+      const m = await page.evaluate(() => {
+        const r = (s) => document.querySelector(s).getBoundingClientRect();
+        const [hoja, boton, teclas] = ['.pu-hoja', '.pu-hoja [type="submit"]', '.bandeja--flotante'].map(r);
+        const libre = teclas.left > 0 ? window.innerHeight : teclas.top;
+        return { arriba: hoja.top >= 0, entrar: boton.bottom <= libre + 1, junto: Math.abs(hoja.bottom - libre) <= 1 };
+      });
+      expect(m, `${width} x ${height} al ${letra} %`).toEqual({ arriba: true, entrar: true, junto: true });
+      await page.evaluate(() => navigator.clipboard.writeText('Tu código es 4827-1596. Vence en 10 minutos'));
+      await tecla('pegar').click();
+      await expect(campo).toHaveValue('48271596');
+      await expect(page.locator('#nube-codigo-error')).toHaveCount(0);
+      // Al cerrar, se van también las teclas.
+      await page.locator('.pu-hoja__cerrar').click();
+      await expect(page.locator('.bandeja--flotante, #form-nube-codigo-nino')).toHaveCount(0);
+      await expect(page.locator('html[data-teclado-hoja]')).toHaveCount(0);
     }
   });
 

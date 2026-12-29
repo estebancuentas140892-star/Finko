@@ -17,7 +17,7 @@ import {
   vinculosNino, desvincularNino, leerReciboEnLaNube, sesionParaLeer, LECTOR_KEY,
 } from '../../modules/infra/nube.js';
 import {
-  htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, limpiarCodigo, codigoLegible,
+  htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, limpiarCodigo, codigoEnTexto, codigoLegible,
 } from '../../modules/dominio/config/nube-view.js';
 
 /** base64url de un JSON en UTF-8, como viene un JWT real. */
@@ -397,36 +397,41 @@ describe('el teléfono del niño (NUBE.3)', () => {
     expect(autorizar).toContain('id="nube-escuchado"');
     expect(autorizar).toContain(MENSAJES_NUBE['autorizacion-nino']);
     const codigo = htmlVincularNino({
-      nino, sesion: true, paso: 'codigo', codigo: 'ABCD2345',
+      nino, sesion: true, paso: 'codigo', codigo: '48271596',
       vinculos: [{ dispositivo: 'Celular Android', ultimo_uso: new Date().toISOString() }],
     });
-    expect(codigo).toContain('ABCD-2345');
+    expect(codigo).toContain('4827-1596');
     expect(codigo).toContain('Celular Android: sincronizó hace un momento');
     expect(codigo).toContain('data-action="nube-desvincular-nino" data-id="n-sofi"');
     expect(codigoLegible('ABC')).toBe('ABC');
   });
 
   it('la hoja de la familia pide el código, dice dónde está y conserva lo escrito', () => {
-    const html = htmlCodigoNino({ error: 'codigo-invalido', codigo: 'ABCD2' });
+    const html = htmlCodigoNino({ error: 'codigo-invalido', codigo: '48271' });
     expect(html).toContain('id="form-nube-codigo-nino"');
     expect(html).toContain('Entra con tu familia');
     expect(html).toContain('Ajustes, Familia, Su teléfono');
-    expect(html).toContain('value="ABCD2"');
+    expect(html).toContain('value="48271"');
     expect(html).toContain(MENSAJES_NUBE['codigo-invalido']);
     expect(html).toContain('data-action="nube-codigo-nino-volver"');
-    expect(html).toContain('<span>2</span><span data-sigue></span>');
+    expect(html).toContain('<span>1</span><span data-sigue></span>');
   });
 
-  it('el código acepta lo pegado con espacios o guion, y dice cuántas letras faltan (ADR 385)', () => {
-    expect(limpiarCodigo(' abcd-2345 ')).toBe('ABCD2345');
-    expect(limpiarCodigo('ABCD 2345 99')).toBe('ABCD2345');
+  it('el código acepta lo pegado con espacios o guion, y dice cuántos números faltan (ADR 385 y 390)', () => {
+    expect(limpiarCodigo(' 4827-1596 ')).toBe('48271596');
+    expect(limpiarCodigo('0027 1596 99')).toBe('00271596');
+    expect(limpiarCodigo('482715969')).toBe('48271596');
+    expect(limpiarCodigo('48a2')).toBe('482');
     expect(limpiarCodigo(null)).toBe('');
     // El mensaje completo, como lo manda el adulto.
-    expect(limpiarCodigo('Tu código es ABCD-WXYZ. Vence en 10 minutos')).toBe('ABCDWXYZ');
-    expect(limpiarCodigo('Hola, el código: abcd2345')).toBe('ABCD2345');
+    expect(limpiarCodigo('Tu código es 4827-1596. Vence en 10 minutos')).toBe('48271596');
+    expect(limpiarCodigo('Hola, son 2: el código es 48271596')).toBe('48271596');
+    // "Pegar" no acepta un mensaje sin código, ni un teléfono.
+    expect(codigoEnTexto('Nos vemos a las 10')).toBe('');
+    expect(codigoEnTexto('Llámame al 3001234567')).toBe('');
     expect(limpiarCodigo('😀ñ')).toBe('');
-    expect(htmlCodigoNino({ error: 'codigo-incompleto', codigo: 'ABC' })).toContain('Son 8, y escribiste 3');
-    expect(htmlCodigoNino({ codigo: 'ABCD2345' })).not.toContain('data-sigue');
+    expect(htmlCodigoNino({ error: 'codigo-incompleto', codigo: '482' })).toContain('Son 8, y escribiste 3');
+    expect(htmlCodigoNino({ codigo: '48271596' })).not.toContain('data-sigue');
   });
 });
 

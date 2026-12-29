@@ -138,8 +138,9 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   html[data-teclado-hoja] .pu-hoja.pu-hoja--codigo { right: 50%; bottom: 0; max-height: 100dvh; }
 }
-/* En un celular bajito con la letra grande, "dónde está" espera a que bajen las teclas: "Entrar" se ve siempre. */
+/* Con la letra grande, en un celular bajito o con un aviso, "dónde está" espera a que bajen las teclas: "Entrar" se ve siempre. */
 .pu-hoja--codigo { container-type: inline-size; }
+@container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-codigo:has(> .pu-falta) ~ .pu-hoja__donde { display: none; } }
 @media (max-height: 610px) and (orientation: portrait) {
   @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; } }
 }
