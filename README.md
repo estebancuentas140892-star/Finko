@@ -1,12 +1,12 @@
 # Finko - Tu dinero, tu control
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-29.
 
 Finko es una app (PWA) para organizar el dinero personal en Colombia.
 
 - **Funciona sin internet** después de la primera carga.
-- **Tus datos viven en tu teléfono.** No hace falta crear una cuenta, y no hay rastreo.
-- **Nube opcional:** con una cuenta, una copia se respalda en Supabase ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Hoy está en prueba cerrada.
+- **Tus datos viven en tu teléfono.** No hace falta crear una cuenta, y no hay rastreo. Con internet, la foto de un recibo se lee con IA ([ADR 241](docs/DECISIONS/241-leer-recibos-con-ia-abierta.md)).
+- **Nube opcional:** con una cuenta, lo tuyo se guarda también en Supabase y se ve en tus otros dispositivos ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Cualquiera puede crearla; la app la marca "Prueba".
 - **Versión:** `v1.0.0`, publicada en https://finko-brown.vercel.app
 
 ---
@@ -22,7 +22,7 @@ Finko es una app (PWA) para organizar el dinero personal en Colombia.
 - Simula renegociar o consolidar.
 
 **Ahorro**
-- Metas, apartados para gastos que se ven venir, fondo de emergencia e inversiones.
+- Metas, reservas para gastos que se ven venir, fondo de emergencia e inversiones.
 - Calculadoras de CDT, crédito, interés compuesto y regla del 72.
 
 **Análisis**
@@ -69,6 +69,7 @@ pnpm run relevo       # en qué sección vamos, qué hace cada cuenta y qué que
 
 | Comando | Qué hace |
 |---|---|
+| `pnpm run al-dia` | Dice qué documentos nombran lo que cambiaste y se quedaron atrás, qué enlaces están rotos y qué archivo pasó su techo |
 | `pnpm run sin-uso` | Dice qué quedó en el código sin que la app lo use. Con `--todo`, también lo que ya sobraba |
 | `pnpm run lint` | Revisa el código con ESLint |
 | `pnpm run format` | Da formato a los archivos con Prettier |

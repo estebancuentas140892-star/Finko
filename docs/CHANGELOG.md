@@ -23,6 +23,15 @@ SW v1184. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md). Ficha: [`aspec
 - Sin aceptar, una mano señala dónde tocar (D12). Es plateada mientras llega la de Tino.
 - Los tres documentos legales pasan a "Leer". Las pruebas del navegador corren en oscuro para no depender de la hora.
 
+### docs: nada queda desactualizado ni sobrando · 2026-12-29
+
+Pedido de Astrid, para las cuatro cuentas. [METODO](METODO.md), sección 3.
+
+- `pnpm run al-dia`: qué documentos nombran algo que cambió y se quedaron atrás, enlaces rotos y techos pasados. Entra en la compuerta 7, y una prueba vigila los enlaces.
+- 1.396 enlaces rotos corregidos en el historial y las decisiones.
+- README, SECURITY, `supabase/`, la ficha de la nube, HANDOFF y CLAUDE dicen lo que hoy hace la cuenta.
+- Fuera: dos paquetes de Python y un `package-lock.json` que entraron por error, dos tableros sin tarjetas y dos documentos que ya no guiaban nada.
+
 ### docs(metodo): el orden de todo diseño, para las cuatro cuentas · 2026-12-29
 
 Pedido de Astrid. [METODO](METODO.md), sección 3.
