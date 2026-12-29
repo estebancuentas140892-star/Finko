@@ -4,7 +4,7 @@ self.HUELLAS = {
   './index.html': '1aa2581cfa0d',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'c8e13c13fc83',
-  './styles/tokens.css': '1f38e8235aa6',
+  './styles/tokens.css': '399489f3b12b',
   './styles/reset.css': '4f302bc26547',
   './styles/base.css': '9ea1f5b87869',
   './styles/layout.css': '7ed004352a04',
