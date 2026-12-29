@@ -44,9 +44,6 @@ Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al
 **Tino, grande o no sale, en los pequeños - 2026-12-28**
 El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
 
-**El total es el primer renglón - 2026-12-28**
-En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
-
 ---
 
 ## 3. Qué sigue

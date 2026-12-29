@@ -126,6 +126,7 @@ Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma not
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
 | ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una ramita de café en la cabeza y no se ha dado cuenta. Astrid descartó los granos volando | **boceto entregado, sin su visto:** [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp), prompt 35. Mientras llega, en la app sigue `anota`: su cuerpo es el del original, pero escribe antes de que le digan algo |
+| Dime cuánto hay y yo lo anoto | Escribe con la libreta acostada en la línea, como en una mesa. Idea de Astrid, 2026-12-29 | **boceto entregado, sin su visto:** [boceto](tino/boceto-dime.webp), [ventana](tino/ventana-dime.webp), prompt 37. Al ponerlo, la ventana toma la línea curva de `saludo.css`. `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 

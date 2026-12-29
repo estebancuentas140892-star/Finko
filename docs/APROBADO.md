@@ -24,11 +24,9 @@
 - **Estado:** en la app
 - **Aprobado:**
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)). Se ve en [`capturas/`](capturas/README.md).
-  - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
+  - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda. Avanzado: estadísticas, análisis e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-29. Las secciones no llevan flecha: la barra, Más y Buscar llegan a todo. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
-  - 2026-12-28. Una mano: se toca abajo.
-  - 2026-12-28. Lo aprobado se monta en la app de una vez, por partes.
   - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, la recomendada marcada y una muestra.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
@@ -54,7 +52,7 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). Los que faltan, en fila ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
+  - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda completa ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "¿Dónde más?" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
@@ -62,7 +60,7 @@
   - 2026-12-28, Tino, grande en los pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg), [386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea. La pregunta, dentro del nombre.
 - **Descartado:** Volver en barra o sin botón, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Falta el dibujo** de "¿Dónde tienes tu dinero?": mira su carriel, pensativo ([boceto](relevo/tino/boceto-donde.webp)). Después, en las de niños, su hijo con la mamá.
+- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y "Dime cuánto hay" ([boceto](relevo/tino/boceto-dime.webp)). Después, en las de niños, su hijo con la mamá.
 - **Sigue:** que la pruebe en su celular y diga si quedó satisfecho. Lo legal, un abogado.
 
 ## 2. Inicio
@@ -102,7 +100,7 @@
 
 - **Estado:** aprobado
 - **Aprobado:**
-  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos ([imagen](aprobado/fijos.jpg)). El pedido completo: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
+  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos ([imagen](aprobado/fijos.jpg)). El pedido: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
   - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, los cuadros "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
   - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos: la nevera de la imagen ya no va.
 - **Descartado:** cuadros sueltos con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
