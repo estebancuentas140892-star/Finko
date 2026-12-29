@@ -325,6 +325,11 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 /* Con los ocho puestos, en un computador, la última dice que ahí está el cursor. */
 @media (hover: hover) { .pu-codigo:focus-within .pu-codigo__cuadros:not(:has([data-sigue])) > span:last-child { text-decoration: underline 3px; text-underline-offset: 5px; } }
 .pu-hoja__donde { display: flex; flex-direction: column; justify-content: center; gap: 2px; box-sizing: border-box; min-height: 60px; margin: 0; padding: 8px 14px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); font-size: min(1.0625rem, 6vw); line-height: 1.25; text-align: center; text-wrap: balance; }
+.pu-hoja__donde > b { font-size: min(1.1875rem, 6vw); font-weight: var(--fk-font-extrabold); }
+/* El camino se lee, no se toca: huecos planos con su flecha. */
+.pu-ruta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 17px; margin-top: 3px; font-size: min(1.0625rem, 4.6vw); }
+.pu-ruta > i { position: relative; padding: 4px min(9px, 2vw); border-radius: 9px; background: var(--fk-ruta-hueco); box-shadow: var(--fk-ruta-hondo); font-style: normal; font-weight: var(--fk-font-bold); white-space: nowrap; }
+.pu-ruta > i ~ i::before { position: absolute; top: 3px; left: -12px; content: "\203a" / ""; }
 .pu-hoja--codigo > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
 /* "Leer" cierra la pieza de aceptar en su otra punta, y abre los tres documentos (ADR 392 D5). */
 .pu-casilla:has(> .pu-leer-uno) { position: relative; }

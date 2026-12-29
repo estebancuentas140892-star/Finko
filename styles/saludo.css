@@ -205,11 +205,12 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
    junto a las teclas. La X es la esquina de la ventana, hundida y sin línea (ADR 392 D11). */
 @media (max-width: 1023px) {
   body:not(.kid) .pu-hoja.pu-hoja--codigo { padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); box-shadow: var(--fk-hoja-luz); color: var(--fk-portada-tinta); }
-  body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 58px; margin: 0; padding: 4px var(--fk-esquina-ancho); }
-  .pu-hoja--codigo > .pu-hoja__cabeza > h2 { font-size: min(1.5rem, 6.2vw); color: inherit; }
-  .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { color: var(--fk-text-primary); }
-  /* Mientras busca, "Entrando…" se lee: hundido, sobre el verde de la hoja. */
-  body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-portada-inicio-1); color: inherit; box-shadow: none; }
+  body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 66px; margin: 0; padding: 4px 0; }
+  .pu-hoja--codigo > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.45)); }
+  .pu-hoja--codigo > .pu-codigo { color: var(--fk-text-primary); }
+  body:not(.kid) .pu-hoja--codigo > .pu-hoja__donde { background: var(--fk-ruta-plata); color: var(--fk-ruta-tinta); }
+  /* Mientras busca, "Entrando…" se lee: es el mismo botón, hundido. */
+  body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-esmeralda-hundida); color: var(--fk-pz-sobre); box-shadow: var(--fk-esmeralda-honda); }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: inherit; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar:active { background: var(--fk-esquina-apretada); transform: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
@@ -228,5 +229,5 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
 .pu-hoja--codigo { container-type: inline-size; }
 @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-codigo:has(> .pu-falta) ~ .pu-hoja__donde { display: none; } }
 @media (max-height: 610px) and (orientation: portrait) {
-  @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; } }
+  html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; }
 }
