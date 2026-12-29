@@ -166,7 +166,7 @@ self.HUELLAS = {
   './modules/ui/anotar-vista.js': '37bd9fb84c58',
   './modules/ui/barra-en-hoja.js': '80ea0b3d30f2',
   './modules/ui/quedo-en.js': 'ec5578abc775',
-  './modules/ui/mano.js': '12e8f6108039',
+  './modules/ui/mano.js': '1b35124ac499',
   './modules/ui/apunte.js': '88b5f32f0f02',
   './modules/ui/entrada.js': 'cf431d3b8138',
   './modules/ui/formas.js': 'c14a268a6d8f',

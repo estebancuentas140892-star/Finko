@@ -768,6 +768,8 @@ function _otraOpcion(tipo, retiro = false) {
   if (tipo !== _m.tipo || retiro !== _esRetiro(_m)) {
     if (_m.nombre.trim()) _p.nombres[_DE_QUE(_m.tipo)] = _m.nombre;
     const queda = datos.loQueQueda(_m, tipo);
+    // La cuenta que Finko puso sola en otro no responde por la persona: se pregunta.
+    if (_seEscoge(tipo) && !_m.cuentaDicha) delete queda.cuentaId;
     _m = _nuevo(tipo, { ...queda, nombre: queda.nombre || _p.nombres[_DE_QUE(tipo)] || '', ...(tipo === 'deudas' ? { aQuien: 'persona', meEntro: true } : {}), ...(tipo === 'transferir' ? { retiro, destinoId: null } : {}) });
     if (!retiro) _noEsUnRetiro();
     Object.assign(_p, { error: null, fallo: null, paso: undefined, teclas: _escribe() && !(_m.monto > 0) });
