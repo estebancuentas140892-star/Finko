@@ -3,8 +3,7 @@
  * porcentaje en el teléfono.
  *
  *  - D5: la tasa de una deuda abre el teclado de Finko con la coma en lugar
- *    de "000"; la cifra lleva el "%" y su unidad ("% E.A.", "% al mes") y la
- *    lectura dice la unidad completa. Se ve con coma y se guarda con punto.
+ *    de "000"; la cifra lleva el "%" y su unidad ("% E.A.", "% al mes"). Se ve con coma y se guarda con punto.
  *  - D6: 0,28 % E.A. en una entidad pone el renglón en ámbar y ofrece
  *    "Usar 28 %" o "Dejar 0,28 %"; nunca lo cambia solo.
  *  - Me deben: el interés al mes, con un decimal.
@@ -79,7 +78,6 @@ test.describe('ENT.2 - el teclado de porcentaje', () => {
     await expect(on.locator('#comp-tasa')).toHaveValue('28,5');
     await expect(on.locator('.kp-cifra__u')).toHaveText('% E.A.');
     await expect(on.locator('.kp-cifra__u')).toBeVisible();
-    await expect(on.locator('#comp-tasa-lee')).toHaveText('Veintiocho coma cinco por ciento efectivo anual');
     await expect(on.locator('[data-tecla=","]')).toHaveAttribute('aria-disabled', 'true');
     // Dos decimales y nada más: los números se apagan y no escriben.
     await marcar(hoja, ['5']);
@@ -113,7 +111,6 @@ test.describe('ENT.2 - el teclado de porcentaje', () => {
     await aviso.locator('[data-tasa-baja="usar"]').click();
     await expect(on.locator('#comp-tasa')).toHaveValue('28');
     await expect(aviso).toBeHidden();
-    await expect(on.locator('#comp-tasa-lee')).toHaveText('Veintiocho por ciento efectivo anual');
     // Otra vez bajo: "Dejar" lo deja y el aviso se va.
     for (let i = 0; i < 3; i++) await on.locator('[data-tecla="borrar"]').click();
     await marcar(hoja, ['0', ',', '5']);
@@ -140,7 +137,6 @@ test.describe('ENT.2 - el teclado de porcentaje', () => {
     // Un decimal: el segundo no cabe.
     await expect(on.locator('[data-tecla="5"]')).toHaveAttribute('aria-disabled', 'true');
     await expect(on.locator('.kp-cifra__u')).toHaveText('% al mes');
-    await expect(on.locator('#pers-tasa-lee')).toHaveText('Cero coma cinco por ciento al mes');
     expect(await violaciones(page)).toEqual([]);
   });
 });

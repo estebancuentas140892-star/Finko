@@ -1,234 +1,79 @@
 /**
- * teclado-finko.js - el teclado de Finko para todo lo que es dinero (ADR 142 D3).
+ * teclado-finko.js - el teclado de Finko para todo lo que es dinero (ADR 142
+ * D3 y ADR 387).
  *
  * En el teléfono, el teclado del sistema tapaba media hoja cada vez que se
- * pedía un monto. El de Finko es parte de la pantalla, no una capa: 12
- * botones reales ("000" para los ceros y borrar con su ícono) que escriben en
- * el mismo `<input data-miles>` de siempre, con `inputmode="none"`. El campo
- * sigue aceptando foco, pegar y un teclado físico; `ui/miles.js` lo formatea
- * y el contrato `FormData` no cambia.
+ * pedía un monto. El de Finko es parte de la pantalla: botones reales que
+ * escriben en el mismo `<input data-miles>` de siempre, con `inputmode="none"`.
+ * El campo sigue aceptando foco, pegar y un teclado físico; `ui/miles.js` lo
+ * formatea y el contrato `FormData` no cambia.
  *
- * La cifra va grande y debajo su lectura en palabras ("un millón quinientos
- * mil pesos"), anunciada con `aria-live`. "Usar el teclado del teléfono" deja
- * el campo con `inputmode="numeric"` para quien usa lector de pantalla o lo
- * prefiere; la elección se recuerda en `S.config.tecladoTelefono` y el mismo
- * botón la deshace ("Usar el teclado de Finko"). Registrar gasto no ofrece
- * esa salida (GAS.3, ADR 156 D4: `sistema: false`): ahí el teclado de Finko es
- * la única entrada en el teléfono, también para quien antes eligió el otro.
+ * ADR 387: es una calculadora, igual en los tres niveles. Las cuentas las hace
+ * `ui/calculadora.js`; el campo lleva siempre el resultado y la operación se
+ * lee debajo de la cifra (`.kp-cuenta`). Arriba de las teclas no va nada: "Usar
+ * el teclado del teléfono" (la elección se recuerda en
+ * `S.config.tecladoTelefono` y también vive en Ajustes) y "Ocultar el teclado"
+ * quedan para el lector de pantalla y para quien llega con Tab.
  *
  * Solo bajo 1024 px: en escritorio el campo es el de siempre.
  *
  * ENT.2 (ADR 218 D5): el modo `porcentaje` es el decimal con el "%" y la
  * unidad a la vista ("28,5 % E.A."). El campo se ve con coma y el formulario
  * entrega punto ("28.5", evento `formdata`), como el que dejaba
- * `mejorarNumero`; la lectura dice la unidad completa.
- *
- * - Puras: `aplicarTecla` (qué produce cada tecla), `montoEnPalabras` y
- *   `porcentajeEnPalabras`.
- * - DOM: `htmlTecladoFinko` y `montarTecladoFinko`.
+ * `mejorarNumero`. Una tasa o unas cuotas no llevan cuentas.
  */
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { miles, desdeMiles } from '../infra/miles.js';
 import { f } from '../infra/utils.js';
-import { centavosActivos } from '../infra/nivel.js';
+import { ve } from '../infra/nivel.js';
 import { marcarCambios } from './hojas.js';
+import {
+  aplicarTecla, enCuenta, escogerPorcentaje, leerCuenta, MENU_PORCENTAJE, nuevaCuenta, problema, SIGNOS, teclear, total, valorDe,
+} from './calculadora.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
 
-/** Lo más largo que se deja escribir: $999.999.999.999. */
-export const DIGITOS_MAX = 12;
-
-// ── PURAS ────────────────────────────────────────────────────────
-
-/**
- * Lo que queda escrito al tocar una tecla. Pura.
- *
- * - Un dígito se agrega al final; "000" agrega tres ceros. Un monto no
- *   empieza en cero: "0" y "000" sobre un campo vacío no escriben nada, salvo
- *   con `cero` (`data-con-cero` en el campo: cuánto hay en una cuenta).
- * - "borrar" quita el último carácter.
- * - Con `decimales` (las tasas), "," agrega la coma una sola vez y después de
- *   ella caben hasta `decimales` dígitos; "0,5" sí empieza en cero.
- * - Nunca pasa de `max` dígitos enteros.
- *
- * @param {string} actual Lo escrito: solo dígitos (y una coma, con decimales).
- * @param {string} tecla '0'-'9', '000', ',' o 'borrar'.
- * @param {{ max?: number, decimales?: number, cero?: boolean }} [opciones]
- * @returns {string}
- */
-export function aplicarTecla(actual, tecla, { max = DIGITOS_MAX, decimales = 0, cero = false } = {}) {
-  const valor = String(actual ?? '');
-  if (tecla === 'borrar') return valor.slice(0, -1);
-
-  const [entero, fraccion] = valor.split(',');
-  const conComa = valor.includes(',');
-
-  if (tecla === ',') {
-    if (!decimales || conComa) return valor;
-    return (entero === '' ? '0' : entero) + ',';
-  }
-  if (!/^(\d|000)$/.test(tecla)) return valor;
-
-  if (conComa) {
-    const cabe = decimales - fraccion.length;
-    return cabe > 0 ? valor + tecla.slice(0, cabe) : valor;
-  }
-  if (entero === '' && /^0+$/.test(tecla)) return cero ? '0' : valor;
-  const nuevo = entero + tecla;
-  return nuevo.length > max ? valor : nuevo;
-}
-
-const _UNIDADES = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve',
-  'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve',
-  'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete',
-  'veintiocho', 'veintinueve'];
-const _DECENAS = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
-const _CENTENAS = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos',
-  'setecientos', 'ochocientos', 'novecientos'];
-
-/** De 1 a 999, con "un" apocopado (se usa delante de "mil", "millones" y "pesos"). */
-function _hasta999(n) {
-  if (n === 100) return 'cien';
-  const c = Math.floor(n / 100);
-  const resto = n % 100;
-  let texto = _CENTENAS[c];
-  if (resto > 0) {
-    let dos;
-    if (resto < 30) dos = _UNIDADES[resto];
-    else {
-      const d = Math.floor(resto / 10);
-      const u = resto % 10;
-      dos = _DECENAS[d] + (u ? ` y ${_UNIDADES[u]}` : '');
-    }
-    texto = texto ? `${texto} ${dos}` : dos;
-  }
-  return texto;
-}
-
-/** De 1 a 999.999. */
-function _hasta999999(n) {
-  const miles_ = Math.floor(n / 1000);
-  const resto = n % 1000;
-  const partes = [];
-  if (miles_ === 1) partes.push('mil');
-  else if (miles_ > 1) partes.push(`${_hasta999(miles_)} mil`);
-  if (resto > 0) partes.push(_hasta999(resto));
-  return partes.join(' ');
-}
-
-/**
- * Un monto en palabras, como se dice en Colombia: "un millón quinientos mil
- * pesos", "veintiún mil pesos", "un millón de pesos". Pura. Cero o un valor
- * que no es un entero positivo devuelve ''.
- *
- * @param {number} monto Pesos enteros.
- * @returns {string}
- */
-export function montoEnPalabras(monto) {
-  const n = Math.floor(Number(monto));
-  // CEN.1 (ADR 221): "cinco mil pesos con sesenta centavos".
-  const cent = Number.isFinite(n) && n >= 0 ? Math.round((Number(monto) - n) * 100) % 100 : 0;
-  if (cent > 0) {
-    const centavos = `${_hasta999(cent)} ${cent === 1 ? 'centavo' : 'centavos'}`;
-    const texto = n > 0 ? `${montoEnPalabras(n)} con ${centavos}` : centavos;
-    return texto.charAt(0).toUpperCase() + texto.slice(1);
-  }
-  if (!Number.isFinite(n) || n <= 0) return '';
-  if (n === 1) return 'Un peso';
-  const millones = Math.floor(n / 1_000_000);
-  const resto = n % 1_000_000;
-  const partes = [];
-  if (millones === 1) partes.push('un millón');
-  else if (millones > 1) partes.push(`${_hasta999999(millones)} millones`);
-  if (resto > 0) partes.push(_hasta999999(resto));
-  // "un millón de pesos": con millones exactos va "de".
-  const texto = partes.join(' ') + (resto === 0 ? ' de pesos' : ' pesos');
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
-}
-
 /**
  * ENT.2 (ADR 218 D5): la unidad de una tasa la pone el formulario
- * (`data-teclado-unidad`), no el teclado: lo corto va junto a la cifra y lo
- * largo en la lectura.
+ * (`data-teclado-unidad`), no el teclado. Va junto a la cifra.
  */
 export const UNIDADES_TASA = Object.freeze({
-  EA:      { corta: '% E.A.',   palabras: 'por ciento efectivo anual' },
-  mensual: { corta: '% al mes', palabras: 'por ciento al mes' },
-  anual:   { corta: '% al año', palabras: 'por ciento al año' },
+  EA:      '% E.A.',
+  mensual: '% al mes',
+  anual:   '% al año',
 });
 
-/** De 0 a 999 sin apocopar: "uno", "veintiuno", "ciento uno". */
-function _enteroEnPalabras(n) {
-  if (n === 0) return 'cero';
-  return _hasta999(n).replace(/veintiún$/, 'veintiuno').replace(/(^|\s)un$/, '$1uno');
-}
-
 /**
- * Una tasa en palabras: "Veintiocho coma cinco por ciento efectivo anual",
- * "Diez por ciento al mes", "Cero coma cero cinco por ciento al año". Pura.
- * Acepta coma o punto; lo que no es una tasa de hasta 999 devuelve ''.
- *
- * @param {string|number} valor
- * @param {'EA'|'mensual'|'anual'|string} [unidad]
- * @returns {string}
- */
-export function porcentajeEnPalabras(valor, unidad = 'EA') {
-  const s = String(valor ?? '').trim().replace('.', ',');
-  if (!/^\d{1,3}(,\d*)?$/.test(s)) return '';
-  const [e, d = ''] = s.split(',');
-  let texto = _enteroEnPalabras(Number(e));
-  if (d) {
-    const ceros = d.match(/^0*/)[0].length;
-    const partes = Array(ceros).fill('cero');
-    if (d.length > ceros) partes.push(_enteroEnPalabras(Number(d.slice(ceros))));
-    texto += ` coma ${partes.join(' ')}`;
-  }
-  texto += ` ${UNIDADES_TASA[unidad]?.palabras ?? 'por ciento'}`;
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
-}
-
-/**
- * ENT.3 (ADR 218 D7): la unidad de una cantidad, en singular y en plural, y
- * si la palabra es femenina ("veintiuna cuotas", "veintiún meses").
+ * ENT.3 (ADR 218 D7): la unidad de una cantidad, en singular y en plural.
  */
 export const UNIDADES_CANTIDAD = Object.freeze({
-  cuotas: { una: 'cuota', varias: 'cuotas', femenina: true },
-  meses:  { una: 'mes',   varias: 'meses',  femenina: false },
+  cuotas: { una: 'cuota', varias: 'cuotas' },
+  meses:  { una: 'mes',   varias: 'meses' },
 });
-
-/**
- * Una cantidad en palabras con su unidad: "Veinticuatro cuotas", "Una
- * cuota", "Seiscientas cuotas", "Doce meses". Pura. Lo que no es un entero de
- * 1 a 999 devuelve ''.
- *
- * @param {string|number} valor
- * @param {'cuotas'|'meses'|string} unidad
- * @returns {string}
- */
-export function cantidadEnPalabras(valor, unidad) {
-  const s = String(valor ?? '').trim();
-  if (!/^\d{1,3}$/.test(s) || Number(s) === 0) return '';
-  const n = Number(s);
-  const u = UNIDADES_CANTIDAD[unidad];
-  let texto = _hasta999(n);
-  if (u?.femenina) texto = texto.replace(/ientos/g, 'ientas').replace(/veintiún$/, 'veintiuna').replace(/(^|\s)un$/, '$1una');
-  if (u) texto += ` ${n === 1 ? u.una : u.varias}`;
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
-}
 
 /** ¿El modo escribe una coma? */
 const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
-
-/** CEN.1 (ADR 221): el dinero lleva coma si se eligió "Mostrar centavos". */
-const _dineroConCentavos = (modo) => !modo && centavosActivos();
 
 // ── DOM ──────────────────────────────────────────────────────────
 
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
 
-const _TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'borrar'];
+/** Las teclas, en su orden. El dinero lleva los signos en una columna, al lado de los números. */
+const _TECLAS = {
+  dinero: ['1', '2', '3', '÷', '4', '5', '6', '×', '7', '8', '9', '−', ',', '0', '000', '+', 'borrar', '%'],
+  decimal: ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'borrar'],
+  entero: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'borrar'],
+};
+/** Las cuatro puntas de afuera del teclado: superior e inferior, izquierda y derecha. */
+const _ESQUINA = {
+  dinero: { 1: ' kp__k--si', '÷': ' kp__k--sd', borrar: ' kp__k--ii', '%': ' kp__k--id' },
+  numero: { 1: ' kp__k--si', 3: ' kp__k--sd', ',': ' kp__k--ii', borrar: ' kp__k--id' },
+};
+const _ICONO_SIGNO = { '÷': 'i-dividir', '×': 'i-x', '−': 'i-menos', '+': 'i-plus' };
+/** Las teclas de un teclado físico que hacen cuentas. */
+const _DEL_FISICO = { Backspace: 'borrar', ',': ',', '.': ',', '/': '÷', '*': '×', '-': '−', '+': '+', '%': '%' };
 
 /** ENT.1 (ADR 218 D4): lo que hay que mantener "borrar" para vaciar la cifra. */
 export const BORRAR_TODO_MS = 550;
@@ -248,50 +93,48 @@ function _preguntaDe(bandeja) {
 }
 
 /**
- * El teclado de 12 botones. `data-sin-arrastre`: tocarlo no arrastra la hoja.
+ * El teclado. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero', ocultar?: boolean, accion?: string }} [opciones]
- *   `sistema`: ofrece "Usar el teclado del teléfono" (por defecto, sí).
- *   `icono` (DEU.2, ADR 208): esa salida es el ícono del teclado, junto a la
- *   pregunta, y su nombre lo dice. ENT.1 (ADR 218 D2): con la bandeja, los
- *   dos botones de su cabecera (`.kp__cab`): ese ícono y "Ocultar el
- *   teclado" (`ocultar`, que por defecto va con `icono`).
- *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` (una
- *   tasa) cambia "000" por la coma; `'entero'` (meses) lo deja vacío.
- *   ENT.2: `'porcentaje'` tiene las teclas del decimal.
+ * @param {{ etiqueta?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje', ocultar?: boolean, accion?: string }} [opciones]
+ *   `sistema`: se puede cambiar por el teclado del teléfono (por defecto, sí).
+ *   `ocultar`: se puede esconder para ver la pantalla completa. Ninguno de los
+ *   dos se ve (ADR 387 D3): salen al llegar con Tab.
+ *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` y
+ *   `'porcentaje'` llevan la coma; `'entero'` (meses, cuotas), no.
  *   `accion` (GUI.2, ADR 219 D3): el HTML del botón que avanza ("Siguiente",
- *   "Listo"), que va como cuarta columna a todo el alto. Guardar no es una
- *   tecla: va en su botón ancho, fuera del teclado.
+ *   "Listo"), una tecla más del conjunto. Guardar no es una tecla: va en su
+ *   botón ancho, fuera del teclado.
  * @returns {string}
  */
-export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '', ocultar = icono, accion = '' } = {}) {
-  const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
+export function htmlTecladoFinko({ etiqueta = '', sistema = true, modo = '', ocultar = sistema, accion = '' } = {}) {
+  const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el valor');
+  const icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
   const tecla = (t) => {
-    if (t === 'borrar') {
-      return `<button type="button" class="kp__k kp__k--suave" data-tecla="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>`;
-    }
-    if (t === '000' && (_conComa(modo) || _dineroConCentavos(modo))) return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
-    if (t === '000' && modo === 'entero') return '<span class="kp__k kp__k--nada" aria-hidden="true"></span>';
-    if (t === '000') return '<button type="button" class="kp__k kp__k--suave" data-tecla="000" aria-label="000, tres ceros">000</button>';
-    return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
+    const clase = `kp__k${_ESQUINA[modo ? 'numero' : 'dinero'][t] ?? ''}`;
+    if (t === 'borrar') return `<button type="button" class="${clase} kp__k--signo kp__k--palabra kp__k--ancha" data-tecla="borrar">Borrar</button>`;
+    if (t === '%') return `<button type="button" class="${clase} kp__k--signo kp__k--ancha" data-tecla="%" aria-label="Porcentaje" aria-pressed="false">%</button>`;
+    if (t in SIGNOS) return `<button type="button" class="${clase} kp__k--signo" data-tecla="${t}" aria-label="${SIGNOS[t]}" aria-pressed="false">${icono(_ICONO_SIGNO[t])}</button>`;
+    if (t === ',') return `<button type="button" class="${clase} kp__k--coma" data-tecla="," aria-label="Coma">,</button>`;
+    if (t === '000') return `<button type="button" class="${clase} kp__k--ceros" data-tecla="000" aria-label="Tres ceros">000</button>`;
+    return `<button type="button" class="${clase}${modo === 'entero' && t === '0' ? ' kp__k--ii' : ''}" data-tecla="${t}">${t}</button>`;
   };
-  const salida = !sistema ? '' : icono
-    ? '<button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>'
-    : '<button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>';
-  const boton = ocultar
-    ? '<button type="button" class="kp__ocultar" data-kp-ocultar aria-label="Ocultar el teclado"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>'
-    : '';
-  const cab = icono || ocultar ? `
-    <div class="kp__cab">${icono ? salida : ''}${boton}</div>${icono ? '' : salida}` : salida;
+  const teclas = _TECLAS[!modo ? 'dinero' : modo === 'entero' ? 'entero' : 'decimal'];
+  const menu = modo ? '' : `
+    <div class="kp-menu" role="group" aria-label="Porcentaje" data-sin-arrastre hidden>
+      ${MENU_PORCENTAJE.map((m, i) => `<button type="button" class="kp-menu__op${[' kp__k--si', ' kp__k--sd'][i] ?? ''}" data-kp-porcentaje="${m.clave}">${icono(m.icono)}<span class="kp-menu__t">${m.titulo}</span><span class="kp-menu__e">${m.ejemplo}</span></button>`).join('')}
+      <button type="button" class="kp__k kp__k--signo kp__k--palabra kp-menu__volver" data-kp-porcentaje="">Volver a los números</button>
+    </div>`;
+  const aparte = !sistema && !ocultar ? '' : `
+    <div class="kp__aparte">${sistema ? '<button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>' : ''}${ocultar ? '<button type="button" class="kp__sistema kp__ocultar-aparte" data-kp-ocultar>Ocultar el teclado</button>' : ''}</div>`;
   return `
-    <div class="kp${accion ? ' kp--accion' : ''}" role="group" aria-label="${nombre}" data-sin-arrastre>
-      ${_TECLAS.map(tecla).join('')}${accion}
-    </div>${cab ? `
-    ${cab.trim()}` : ''}`;
+    <div class="kp kp--${!modo ? 'dinero' : modo === 'entero' ? 'entero' : 'decimal'}${accion ? ' kp--accion' : ''}" role="group" aria-label="${nombre}" data-sin-arrastre>
+      ${teclas.map(tecla).join('')}${accion}
+    </div>${menu}${aparte}
+    <p class="sr-only" aria-live="polite" data-kp-dice></p>`;
 }
 
 /**
- * GUI.2 (ADR 219 D3): pone el botón que avanza como cuarta columna del
+ * GUI.2 (ADR 219 D3): pone el botón que avanza como una tecla más del
  * teclado `kp` (`.kp--accion`, `.kp__accion`) o, con `kp` null, lo devuelve
  * al final de `pie`. Mueve el mismo botón: su rótulo, su estado y quien lo
  * escucha no cambian. GUI.3: también al final de la cuarta fila del teclado
@@ -326,7 +169,7 @@ export function escritoEnBarra(valor, modo = '', unidad = '') {
   }
   if (!v) return 'Sin escribir';
   const cantidad = UNIDADES_CANTIDAD[unidad];
-  const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad]?.corta ?? '%'}`
+  const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad] ?? '%'}`
     : cantidad ? ` ${v === '1' ? cantidad.una : cantidad.varias}` : '';
   return `${v.replace('.', ',')}${u}`;
 }
@@ -400,9 +243,11 @@ export function recogerBandeja(bandeja, recoger, { pregunta = '', valor = '', fo
     if (foco) barra.focus({ preventScroll: true });
   } else {
     delete bandeja.dataset.recogida;
-    if (foco && antes) bandeja.querySelector('[data-pregunta-on] [data-kp-ocultar], .kp-zona:not([hidden]) [data-kp-ocultar]')?.focus({ preventScroll: true });
+    // A la primera tecla; el de letras, a su "Ocultar".
+    if (foco && antes) (bandeja.querySelector('[data-pregunta-on] .kp__k, .kp-zona:not([hidden]) .kp__k')
+      ?? bandeja.querySelector('[data-kp-ocultar]'))?.focus({ preventScroll: true });
   }
-  if (antes !== recoger) bandeja.dispatchEvent(new CustomEvent('bandeja:cambio', { bubbles: true, detail: { recogida: recoger } }));
+  if (antes !== recoger) bandeja.dispatchEvent(new CustomEvent('bandeja:cambio', { bubbles: true, detail: { recogida: recoger, foco } }));
 }
 
 /** Las bandejas que ya escuchan la barra y el gesto de recoger. */
@@ -450,7 +295,47 @@ function _vigilarBandeja(bandeja) {
 export function tecladoALaVista(bandeja) {
   if (!bandeja || 'recogida' in bandeja.dataset) return false;
   // GUI.3: el teclado de letras también.
-  return [...bandeja.querySelectorAll('.kp, .kl')].some(k => k.getClientRects().length > 0);
+  return [...bandeja.querySelectorAll('.kp, .kp-menu, .kl')].some(k => k.getClientRects().length > 0);
+}
+
+/** Lo que rodea a un campo de dinero: la operación va debajo de eso. */
+const _CAJA = '.input-group, .kp-cifra, .pu-monto, .mano-valor__campo, .limite-monto';
+
+/** La línea de la operación de cada campo. */
+const _lineas = new WeakMap();
+
+/**
+ * Pone la operación debajo de la cifra que se está mirando. En el papel y en
+ * la tarjeta viva la cifra es la del dibujo, que el dominio repinta con cada
+ * tecla: por eso se busca cada vez.
+ * @param {HTMLInputElement} campo
+ * @param {HTMLElement|null} lectura La línea propia de la cifra grande.
+ * @param {ReturnType<typeof leerCuenta>} l
+ */
+function _pintarCuenta(campo, lectura, l) {
+  const parte = (clase, t) => (t ? `<span class="kp-cuenta__${clase}">${t}</span>` : '');
+  const html = parte('t kp-cuenta__mal', l.mal) + parte('t', l.pide) + parte('t', l.cuenta) + parte('t kp-cuenta__dato', l.dato) + l.notas.map(n => parte('nota', n)).join('');
+  const zona = campo.closest('form') ?? campo.parentElement;
+  const dibujada = zona?.querySelector('.papel__caret') ?? zona?.querySelector('.papel__l--on .papel__monto--vacio, .papel__cifra .papel__monto--vacio');
+  let linea = _lineas.get(campo);
+  // La tarjeta recogida en su tira (ADR 209 D3) también dice la operación.
+  const tira = zona?.querySelector('[data-tira-s]');
+  if (tira) { if (html) tira.dataset.cuenta = l.mal || l.pide || l.dato || l.cuenta; else delete tira.dataset.cuenta; }
+  if (!html) { linea?.remove(); return; }
+  if (!linea?.isConnected) {
+    linea = document.createElement('span');
+    linea.className = 'kp-cuenta';
+    _lineas.set(campo, linea);
+    linea.setAttribute('aria-hidden', 'true');
+    if (dibujada?.matches('.papel__monto')) (dibujada.closest('.papel__monto-fila') ?? dibujada).after(linea);
+    else if (dibujada) (dibujada.closest('.papel__l') ?? dibujada.parentElement).append(linea);
+    else if (lectura) lectura.replaceChildren(linea);
+    else (campo.closest(_CAJA) ?? campo).after(linea);
+  }
+  if (linea.innerHTML === html) return;
+  linea.innerHTML = html;
+  // En una hoja larga, la operación no queda debajo de un botón fijo.
+  if (!('kpMontado' in campo.dataset)) linea.scrollIntoView?.({ block: 'nearest' });
 }
 
 /**
@@ -458,39 +343,45 @@ export function tecladoALaVista(bandeja) {
  * con `inputmode="none"` (salvo que la persona haya elegido el del sistema) y
  * cada tecla escribe en él y despacha `input`, como si se hubiera tecleado:
  * `miles.js`, los avisos del formulario y la limpieza de errores lo oyen.
- * La lectura en palabras se rehace con cada cambio, venga de donde venga.
  *
- * @param {HTMLElement} raiz Contiene `.kp` y `[data-kp-sistema]`.
- * @param {HTMLInputElement} campo El `<input data-miles>` del monto.
- * @param {HTMLElement | null} [lectura] Donde va el monto en palabras.
- * ENT.1 (ADR 218): "Ocultar el teclado" recoge la bandeja (con el del
- * teléfono, además lo baja) y mantener "borrar" vacía la cifra.
- *
- * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero', max?: number }} [opciones] `vacio`: lo que
- *   dice la lectura mientras no hay monto ("Márcalo con el teclado de abajo").
+ * @param {HTMLElement} raiz Contiene `.kp`.
+ * @param {HTMLInputElement} campo El `<input data-miles>` del valor.
+ * @param {HTMLElement | null} [lectura] La línea debajo de la cifra grande. Sin
+ *   ella, la operación sale debajo del campo o de la cifra dibujada.
+ * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje', max?: number }} [opciones] `vacio`: lo que
+ *   dice la lectura mientras no hay valor ("Márcalo con el teclado de abajo").
  *   `sistema: false`: el teclado de Finko siempre, sin mirar la preferencia
  *   guardada (va con `htmlTecladoFinko({ sistema: false })`).
  *   `modo` (AHO.4h, ADR 216 D15): el campo no es dinero y lo escrito queda
  *   tal cual ("10,2", "12"), con hasta `max` cifras enteras (3).
+ * @returns {{ cerrar: () => void }|undefined} `cerrar`: la cuenta se queda en
+ *   su resultado y la operación deja de verse.
  */
 export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', sistema = true, modo = '', max = 3 } = {}) {
-  if (!raiz || !campo) return;
+  if (!raiz || !campo) return undefined;
   // ADR 251: este campo ya tiene su teclado; la bandeja flotante no lo toma.
   if (!raiz.closest('[data-kp-flotante]')) campo.dataset.kpMontado = '';
   const usarSistema = () => !_esMovil() || (sistema && S.config?.tecladoTelefono === true);
   const boton = raiz.querySelector('[data-kp-sistema]');
-  // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
+  const kp = raiz.querySelector('.kp');
+  const menu = raiz.querySelector('.kp-menu');
+  const dice = raiz.querySelector('[data-kp-dice]');
   const unidad = campo.dataset.tecladoUnidad ?? '';
   const cero = 'conCero' in campo.dataset;
-  // CEN.1: con centavos, el dinero escribe la coma y hasta dos decimales.
-  const centavos = _dineroConCentavos(modo);
-  const coma = _conComa(modo) || centavos;
-  const decimales = modo === 'porcentaje' || modo === 'decimal' ? decimalesDe(campo) : centavos ? 2 : 0;
-  const escrito = () => (modo === 'porcentaje' ? campo.value.replace('.', ',') : campo.value).replace(/[^\d,]/g, '');
+  const decimales = _conComa(modo) ? decimalesDe(campo) : modo ? 0 : 2;
+  // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
+  const escrito = () => (modo ? campo.value.replace('.', ',').replace(/[^\d,]/g, '') : campo.value.replace(/[^\d,-]/g, ''));
   if (modo === 'porcentaje') entregarConPunto(campo);
+
+  // La cuenta vive mientras el campo diga lo que ella dejó. Si llega otro valor
+  // (una ficha, pegar, un teclado físico), empieza de nuevo desde ese.
+  let cuenta = nuevaCuenta(escrito());
+  let dejado = campo.value;
+  const alDia = () => { if (campo.value !== dejado) { cuenta = nuevaCuenta(escrito()); dejado = campo.value; } };
+
   // La coma va una sola vez; con los decimales llenos, los números se apagan.
   const apagar = () => {
-    if (!coma) return;
+    if (!modo) return;
     const v = escrito();
     const llenos = v.includes(',') && v.split(',')[1].length >= decimales;
     for (const k of raiz.querySelectorAll('.kp [data-tecla]')) {
@@ -501,32 +392,73 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     }
   };
   const aplicarModo = () => {
-    const sistema = usarSistema();
-    campo.inputMode = sistema ? (coma ? 'decimal' : 'numeric') : 'none';
-    raiz.classList.toggle('kp-oculto', sistema);
-    const dice = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
-    if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
-    else if (boton) boton.textContent = dice;
+    const delTelefono = usarSistema();
+    campo.inputMode = delTelefono ? (modo === 'entero' ? 'numeric' : 'decimal') : 'none';
+    raiz.classList.toggle('kp-oculto', delTelefono);
+    if (boton) boton.textContent = delTelefono ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
   };
-  // GUI.2 (ADR 219 D3): sin escribir, la acción del teclado se ve gris (y
-  // responde: tocarla dice qué falta).
-  const kp = raiz.querySelector('.kp');
-  const leer = () => {
+  const pintar = () => {
     apagar();
-    kp?.classList.toggle('kp--vacio', modo ? !campo.value.trim() : !((desdeMiles(campo.value) ?? 0) > 0));
-    if (!lectura) return;
-    const palabras = modo === 'porcentaje' ? porcentajeEnPalabras(campo.value, unidad)
-      : modo === 'entero' ? cantidadEnPalabras(campo.value, unidad)
-        : montoEnPalabras(desdeMiles(campo.value) ?? 0);
-    lectura.textContent = palabras || vacio;
-    lectura.classList.toggle('pmonto__lee--vacia', !palabras);
+    const vacia = modo ? !campo.value.trim() : !((desdeMiles(campo.value) ?? 0) > 0);
+    // GUI.2 (ADR 219 D3): sin escribir, la acción del teclado se ve gris (y
+    // responde: tocarla dice qué falta).
+    kp?.classList.toggle('kp--vacio', vacia);
+    if (modo) return;
+    const mal = Boolean(problema(cuenta));
+    kp?.classList.toggle('kp--mal', mal);
+    kp?.toggleAttribute('hidden', cuenta.menu);
+    menu?.toggleAttribute('hidden', !cuenta.menu);
+    const ultimo = cuenta.t[cuenta.t.length - 1];
+    for (const k of raiz.querySelectorAll('.kp [aria-pressed]')) {
+      k.setAttribute('aria-pressed', String(k.dataset.tecla === '%' ? cuenta.pct : k.dataset.tecla === ultimo));
+    }
+    const l = leerCuenta(cuenta);
+    if (lectura) {
+      lectura.classList.toggle('pmonto__lee--vacia', vacia);
+      if (!l.mal && !l.pide && !l.cuenta) lectura.textContent = vacia ? vacio : '';
+    }
+    _pintarCuenta(campo, lectura, l);
   };
+  const alLeer = () => { alDia(); pintar(); };
 
+  /** Lo que oye quien no ve la pantalla: el valor y, si hay, la operación. */
+  const decir = () => {
+    if (!dice) return;
+    const l = leerCuenta(cuenta);
+    const porque = l.mal || l.pide || [l.cuenta, l.dato, ...l.notas].filter(Boolean).join('. ');
+    dice.textContent = [l.mal ? '' : escritoEnBarra(campo.value, modo, unidad), porque].filter(Boolean).join('. ');
+  };
   const escribir = (valor, e) => {
     campo.value = valor;
+    dejado = campo.value;
     campo.dispatchEvent(new Event('input', { bubbles: true }));
+    // Otro lector pudo recortarlo (la primera vez): se sigue desde lo que quedó.
+    alLeer();
+    decir();
     if (e?.isTrusted) marcarCambios(campo);
   };
+  const ponerCuenta = (nueva, e) => {
+    cuenta = nueva;
+    const r = total(cuenta);
+    // Quien escribe centavos los ve en toda la app, salvo que haya elegido que no.
+    if (!Number.isNaN(r) && !Number.isInteger(r) && ve('centavos') && !S.config.centavos && !S.config.centavosElegido) {
+      S.config.centavos = true;
+      save();
+    }
+    escribir(miles(valorDe(cuenta, { cero })), e);
+  };
+  const tocar = (tecla, e) => {
+    if (modo) { escribir(aplicarTecla(escrito(), tecla, { decimales, max }), e); return; }
+    alDia();
+    ponerCuenta(teclear(cuenta, tecla, { cero }), e);
+  };
+  const cerrar = () => {
+    if (modo || !enCuenta(cuenta)) return;
+    dejado = campo.value;
+    cuenta = nuevaCuenta(escrito());
+    pintar();
+  };
+
   // Mantener "borrar" vacía la cifra; el toque que sigue no borra de nuevo.
   let reloj = 0;
   let vaciado = false;
@@ -537,8 +469,9 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     soltar();
     reloj = setTimeout(() => {
       reloj = 0;
-      if (!campo.value) return;
+      if (!campo.value && !enCuenta(cuenta)) return;
       vaciado = true;
+      cuenta = nuevaCuenta();
       escribir('', e);
       navigator.vibrate?.(12);
     }, BORRAR_TODO_MS);
@@ -546,41 +479,69 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   for (const tipo of ['pointerup', 'pointercancel', 'pointerleave']) raiz.addEventListener(tipo, soltar);
   raiz.addEventListener('contextmenu', (e) => { if (e.target.closest('.kp')) e.preventDefault(); });
 
+  // Con una cuenta que no da, la acción no avanza: la cifra ya dice por qué.
   raiz.addEventListener('click', (e) => {
-    const boton = e.target.closest('[data-tecla]');
-    if (boton) {
-      if (vaciado && boton.dataset.tecla === 'borrar') { vaciado = false; return; }
+    if (!e.target.closest('.kp__accion')) return;
+    if (problema(cuenta)) { e.stopPropagation(); e.preventDefault(); decir(); } else cerrar();
+  }, true);
+
+  const ocultar = (foco = true) => {
+    const bandeja = _bandejaDe(raiz);
+    recogerBandeja(bandeja, true, { pregunta: _preguntaDe(bandeja ?? raiz), valor: escritoEnBarra(campo.value, modo, unidad), foco });
+  };
+  raiz.addEventListener('click', (e) => {
+    const deMenu = e.target.closest('[data-kp-porcentaje]');
+    if (deMenu) {
+      ponerCuenta(escogerPorcentaje(cuenta, deMenu.dataset.kpPorcentaje), e);
+      // El menú se fue con el foco: vuelve a las teclas, no al principio de la página.
+      if (document.activeElement !== campo) kp.querySelector('[data-tecla="%"]')?.focus({ preventScroll: true });
+      return;
+    }
+    const tecla = e.target.closest('[data-tecla]');
+    if (tecla) {
+      if (vaciado && tecla.dataset.tecla === 'borrar') { vaciado = false; return; }
       vaciado = false;
-      if (modo) {
-        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, max });
-        campo.value = nuevo;
-      } else if (centavos) {
-        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, cero });
-        campo.value = nuevo ? miles(nuevo) : '';
-      } else {
-        const digitos = String(desdeMiles(campo.value) ?? '');
-        const nuevo = aplicarTecla(digitos, boton.dataset.tecla, { cero });
-        campo.value = nuevo ? miles(Number(nuevo)) : '';
-      }
-      campo.dispatchEvent(new Event('input', { bubbles: true }));
-      if (e.isTrusted) marcarCambios(campo);
+      tocar(tecla.dataset.tecla, e);
+      if (cuenta.menu && document.activeElement !== campo) menu?.querySelector('button')?.focus({ preventScroll: true });
       return;
     }
     if (e.target.closest('[data-kp-ocultar]')) {
       if (document.activeElement === campo) campo.blur();
-      recogerBandeja(_bandejaDe(raiz), true, { pregunta: _preguntaDe(_bandejaDe(raiz) ?? raiz), valor: escritoEnBarra(campo.value, modo, unidad) });
+      ocultar();
       return;
     }
     if (e.target.closest('[data-kp-sistema]')) {
       S.config.tecladoTelefono = S.config.tecladoTelefono !== true;
       save();
+      cerrar();
       aplicarModo();
       if (usarSistema()) campo.focus();
     }
   });
-  campo.addEventListener('input', leer);
+
+  // Un teclado físico conectado al teléfono: los signos hacen cuentas y, con una
+  // empezada, los números también son de ella. Escape esconde las teclas.
+  campo.addEventListener('keydown', (e) => {
+    if (usarSistema() || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    // Solo el de la persona: el que despacha `cerrarComoEscape` cierra la hoja.
+    if (e.key === 'Escape' && e.isTrusted && raiz.querySelector('[data-kp-ocultar]') && tecladoALaVista(_bandejaDe(raiz))) {
+      e.stopPropagation();
+      e.preventDefault();
+      ocultar(false);
+      return;
+    }
+    if (modo) return;
+    alDia();
+    const tecla = /^\d$/.test(e.key) ? e.key : _DEL_FISICO[e.key];
+    if (!tecla || !(enCuenta(cuenta) || (campo.value && tecla in SIGNOS) || tecla === '%')) return;
+    e.preventDefault();
+    tocar(tecla, e);
+  });
+
+  campo.addEventListener('input', alLeer);
   const bandeja = _bandejaDe(raiz);
   if (bandeja) _vigilarBandeja(bandeja);
   aplicarModo();
-  leer();
+  pintar();
+  return { cerrar };
 }

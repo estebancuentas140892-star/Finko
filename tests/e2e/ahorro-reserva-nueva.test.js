@@ -80,7 +80,6 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
     await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta para cuándo');
     await teclear(form, ['5', '2', '0', '000']);
     await expect(form.locator('#reserva-viva-objetivo .tviva__big')).toHaveText('$520.000');
-    await expect(form.locator('#reserva-viva-objetivo .tviva__sub')).toHaveText('quinientos veinte mil pesos');
     await form.locator('[data-preguntas-seguir]').click();
 
     // "¿Para cuándo lo necesitas?": "Cada mes" ya está en la tarjeta.

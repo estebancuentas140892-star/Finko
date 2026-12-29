@@ -33,7 +33,7 @@ import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
 import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
-import { DIGITOS_MAX } from './teclado-finko.js';
+import { DIGITOS_MAX } from './calculadora.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
@@ -464,7 +464,7 @@ function _alEscribir(e) {
   // Un lugar no arranca debiendo: el menos que trae un valor pegado se quita.
   if (campo.id === 'lugar-monto' && campo.value.includes('-')) campo.value = campo.value.replace(/-/g, '');
   // Un número larguísimo no pasa de lo que cabe (ADR 382 D5).
-  const digitos = campo.id === 'lugar-monto' ? miles(campo.value).replace(/\D/g, '') : '';
+  const digitos = campo.id === 'lugar-monto' ? miles(campo.value).split(',')[0].replace(/\D/g, '') : '';
   if (digitos.length > DIGITOS_MAX) campo.value = miles(digitos.slice(0, DIGITOS_MAX));
   if (campo.id === 'lugar-monto' && document.getElementById('lugar-duda')) {
     document.getElementById('lugar-duda').remove();

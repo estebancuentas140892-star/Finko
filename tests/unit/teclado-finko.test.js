@@ -1,99 +1,23 @@
 /**
  * teclado-finko.test.js - el teclado de Finko (ADR 142 D3, FORM.2b).
  *
- * - `aplicarTecla`: qué produce cada tecla, con y sin coma.
- * - `montoEnPalabras`: la lectura del monto como se dice en Colombia.
  * - `montarTecladoFinko`: escribe en el mismo campo `data-miles`, despacha
- *   `input`, rehace la lectura y deja elegir el teclado del teléfono.
+ *   `input`, pinta la operación y deja elegir el teclado del teléfono. Las
+ *   cuentas se prueban en `calculadora.test.js`.
  * - ENT.1 (ADR 218): la cabecera de la bandeja, la barra recogida y mantener
  *   "borrar".
- * - ENT.2 (ADR 218 D5): el teclado de porcentaje, su lectura y sus teclas
- *   apagadas.
- * - ENT.3 (ADR 218 D7): el teclado de cantidad y su lectura con la unidad.
- * - GUI.2 (ADR 219 D3): la acción como cuarta columna, que se mueve entre el
+ * - ENT.2 (ADR 218 D5): el teclado de porcentaje, y sus teclas apagadas.
+ * - ENT.3 (ADR 218 D7): el teclado de cantidad.
+ * - GUI.2 (ADR 219 D3): la acción como una tecla más, que se mueve entre el
  *   teclado y el pie, y se ve gris sin escribir.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  aplicarTecla, montoEnPalabras, htmlTecladoFinko, montarTecladoFinko, DIGITOS_MAX,
-  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, porcentajeEnPalabras, decimalesDe, cantidadEnPalabras,
+  htmlTecladoFinko, montarTecladoFinko, escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, decimalesDe,
   ubicarAccion,
 } from '../../modules/ui/teclado-finko.js';
 import { S } from '../../modules/core/state.js';
-
-describe('aplicarTecla()', () => {
-  it('un dígito se agrega al final y "000" agrega tres ceros', () => {
-    expect(aplicarTecla('', '4')).toBe('4');
-    expect(aplicarTecla('4', '5')).toBe('45');
-    expect(aplicarTecla('45', '000')).toBe('45000');
-  });
-
-  it('cuánto hay en una cuenta sí puede ser cero (ADR 382 D6)', () => {
-    expect(aplicarTecla('', '0', { cero: true })).toBe('0');
-    expect(aplicarTecla('', '000', { cero: true })).toBe('0');
-  });
-
-  it('un monto no empieza en cero', () => {
-    expect(aplicarTecla('', '0')).toBe('');
-    expect(aplicarTecla('', '000')).toBe('');
-    expect(aplicarTecla('1', '0')).toBe('10');
-  });
-
-  it('borrar quita el último carácter; sobre vacío no pasa nada', () => {
-    expect(aplicarTecla('45000', 'borrar')).toBe('4500');
-    expect(aplicarTecla('', 'borrar')).toBe('');
-  });
-
-  it('no pasa del máximo de dígitos, tampoco con "000"', () => {
-    const lleno = '9'.repeat(DIGITOS_MAX);
-    expect(aplicarTecla(lleno, '1')).toBe(lleno);
-    expect(aplicarTecla('9'.repeat(DIGITOS_MAX - 2), '000')).toBe('9'.repeat(DIGITOS_MAX - 2));
-  });
-
-  it('sin decimales la coma no escribe; una tecla desconocida tampoco', () => {
-    expect(aplicarTecla('28', ',')).toBe('28');
-    expect(aplicarTecla('28', 'x')).toBe('28');
-  });
-
-  it('con decimales (tasas): una sola coma, "0," al empezar y hasta los decimales pedidos', () => {
-    const op = { decimales: 2 };
-    expect(aplicarTecla('28', ',', op)).toBe('28,');
-    expect(aplicarTecla('28,', ',', op)).toBe('28,');
-    expect(aplicarTecla('', ',', op)).toBe('0,');
-    expect(aplicarTecla('28,', '5', op)).toBe('28,5');
-    expect(aplicarTecla('28,5', '0', op)).toBe('28,50');
-    expect(aplicarTecla('28,50', '1', op)).toBe('28,50');
-    expect(aplicarTecla('28,5', '000', op)).toBe('28,50');
-  });
-});
-
-describe('montoEnPalabras()', () => {
-  it.each([
-    [1, 'Un peso'],
-    [21, 'Veintiún pesos'],
-    [100, 'Cien pesos'],
-    [45_000, 'Cuarenta y cinco mil pesos'],
-    [21_000, 'Veintiún mil pesos'],
-    [101_000, 'Ciento un mil pesos'],
-    [350_000, 'Trescientos cincuenta mil pesos'],
-    [1_000_000, 'Un millón de pesos'],
-    [1_500_000, 'Un millón quinientos mil pesos'],
-    [2_000_000, 'Dos millones de pesos'],
-    [3_200_000, 'Tres millones doscientos mil pesos'],
-    [21_000_000, 'Veintiún millones de pesos'],
-    [1_000_000_000, 'Mil millones de pesos'],
-    [999_999, 'Novecientos noventa y nueve mil novecientos noventa y nueve pesos'],
-  ])('%i: %s', (n, texto) => {
-    expect(montoEnPalabras(n)).toBe(texto);
-  });
-
-  it('cero, negativo o algo que no es número: nada', () => {
-    expect(montoEnPalabras(0)).toBe('');
-    expect(montoEnPalabras(-5)).toBe('');
-    expect(montoEnPalabras('abc')).toBe('');
-  });
-});
 
 describe('montarTecladoFinko()', () => {
   const matchMediaReal = window.matchMedia;
@@ -120,9 +44,10 @@ describe('montarTecladoFinko()', () => {
 
   const tocar = (t) => raiz.querySelector(`[data-tecla="${t}"]`).click();
 
-  it('tiene 12 teclas y cada una tiene nombre', () => {
-    const teclas = [...raiz.querySelectorAll('.kp__k')];
-    expect(teclas).toHaveLength(12);
+  it('tiene 18 teclas, los mismos signos para todos, y cada una tiene nombre', () => {
+    const teclas = [...raiz.querySelectorAll('.kp .kp__k')];
+    expect(teclas.map(t => t.dataset.tecla)).toEqual(['1', '2', '3', '÷', '4', '5', '6', '×', '7', '8', '9', '−', ',', '0', '000', '+', 'borrar', '%']);
+    expect(raiz.querySelector('[data-tecla="borrar"]').textContent).toBe('Borrar');
     for (const t of teclas) expect(t.textContent.trim() || t.getAttribute('aria-label')).toBeTruthy();
   });
 
@@ -138,7 +63,7 @@ describe('montarTecladoFinko()', () => {
     tocar('4'); tocar('5'); tocar('000');
     expect(campo.value).toBe('45.000');
     expect(eventos).toBe(3);
-    expect(lectura.textContent).toBe('Cuarenta y cinco mil pesos');
+    expect(lectura.textContent).toBe('');
     tocar('borrar');
     expect(campo.value).toBe('4.500');
     tocar('borrar'); tocar('borrar'); tocar('borrar'); tocar('borrar');
@@ -146,25 +71,76 @@ describe('montarTecladoFinko()', () => {
     expect(lectura.textContent).toBe('');
   });
 
-  it('lo que llega por otro lado (pegar, un teclado físico) también se lee', () => {
+  it('una cuenta: el resultado va en el campo y la operación, debajo', () => {
     montarTecladoFinko(raiz, campo, lectura);
+    for (const t of ['1', '2', '0', '000', '÷', '3']) tocar(t);
+    expect(campo.value).toBe('40.000');
+    expect(lectura.textContent).toBe('120.000 ÷ 3');
+    expect(raiz.querySelector('[data-kp-dice]').textContent).toBe('$40.000. 120.000 ÷ 3');
+  });
+
+  it('lo que llega por otro lado (pegar, un teclado físico) empieza una cuenta nueva', () => {
+    montarTecladoFinko(raiz, campo, lectura);
+    for (const t of ['5', '×', '2']) tocar(t);
     campo.value = '1.500.000';
     campo.dispatchEvent(new Event('input', { bubbles: true }));
-    expect(lectura.textContent).toBe('Un millón quinientos mil pesos');
+    expect(lectura.textContent).toBe('');
+    tocar('÷'); tocar('2');
+    expect(campo.value).toBe('750.000');
+  });
+
+  it('una cuenta que no da deja el campo vacío y dice por qué', () => {
+    montarTecladoFinko(raiz, campo, lectura);
+    for (const t of ['8', '÷', '0']) tocar(t);
+    expect(campo.value).toBe('');
+    expect(lectura.textContent).toBe('No se puede dividir entre cero');
+    expect(raiz.querySelector('.kp').classList.contains('kp--mal')).toBe(true);
+  });
+
+  it('el % sin operación abre cuatro preguntas en el lugar de las teclas, y se puede volver', () => {
+    montarTecladoFinko(raiz, campo, lectura);
+    for (const t of ['5', '0', '0', '000', '%']) tocar(t);
+    const menu = raiz.querySelector('.kp-menu');
+    expect(menu.hidden).toBe(false);
+    expect([...menu.querySelectorAll('button')].map(b => b.dataset.kpPorcentaje)).toHaveLength(5);
+    menu.querySelector('button:last-child').click();
+    expect(menu.hidden).toBe(true);
+    expect(campo.value).toBe('500.000');
+    tocar('%');
+    menu.querySelector('[data-kp-porcentaje="×"]').click();
+    tocar('3');
+    expect(campo.value).toBe('15.000');
+    expect(lectura.textContent).toContain('3 % de 500.000');
+  });
+
+  it('escribir centavos los muestra en Intermedio, salvo que haya escogido que no', () => {
+    const antes = { ...S.config };
+    montarTecladoFinko(raiz, campo, lectura);
+    const escribe = () => { for (const t of ['borrar', 'borrar', 'borrar', 'borrar', '5', ',', '5']) tocar(t); };
+    Object.assign(S.config, { nivel: 'principiante', centavos: false });
+    escribe();
+    expect(S.config.centavos).toBe(false);
+    Object.assign(S.config, { nivel: 'intermedio', centavosElegido: true });
+    escribe();
+    expect(S.config.centavos).toBe(false);
+    S.config.centavosElegido = false;
+    escribe();
+    expect(S.config.centavos).toBe(true);
+    S.config = antes;
   });
 
   it('"Usar el teclado del teléfono" lo recuerda y deja el campo numérico', () => {
     montarTecladoFinko(raiz, campo, lectura);
     raiz.querySelector('[data-kp-sistema]').click();
     expect(S.config.tecladoTelefono).toBe(true);
-    expect(campo.inputMode).toBe('numeric');
+    expect(campo.inputMode).toBe('decimal');
     expect(raiz.classList.contains('kp-oculto')).toBe(true);
   });
 
   it('en escritorio el campo es el de siempre', () => {
     window.matchMedia = () => ({ matches: false, addEventListener() {} });
     montarTecladoFinko(raiz, campo, lectura);
-    expect(campo.inputMode).toBe('numeric');
+    expect(campo.inputMode).toBe('decimal');
     expect(raiz.classList.contains('kp-oculto')).toBe(true);
   });
 });
@@ -196,15 +172,14 @@ describe('AHO.4h - los teclados de número (tasa y meses)', () => {
     const { raiz, campo, tocar } = montar('entero', 3);
     expect(raiz.querySelector('[data-tecla="000"]')).toBeNull();
     expect(raiz.querySelector('[data-tecla=","]')).toBeNull();
-    expect(raiz.querySelector('.kp__k--nada').getAttribute('aria-hidden')).toBe('true');
     for (const t of ['1', '2', '0', '5']) tocar(t);
     expect(campo.value).toBe('120');
   });
 
-  it('sin modo sigue siendo el de pesos, con "000" y el nombre del monto', () => {
+  it('sin modo es el de pesos, con "000" y su nombre', () => {
     document.body.innerHTML = htmlTecladoFinko();
     expect(document.querySelector('[data-tecla="000"]')).not.toBeNull();
-    expect(document.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir el monto');
+    expect(document.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir el valor');
   });
 });
 
@@ -222,7 +197,7 @@ describe('ENT.1 (ADR 218) - una sola bandeja', () => {
       <div class="papel-teclado">
         <h3 data-preguntas-t>¿Cuánto pagas cada mes?</h3>
         <input name="monto" data-miles />
-        <div id="raiz" class="kp-zona">${htmlTecladoFinko({ icono: true })}</div>
+        <div id="raiz" class="kp-zona">${htmlTecladoFinko()}</div>
       </div>
     </form>`;
     bandeja = document.querySelector('.papel-teclado');
@@ -237,16 +212,15 @@ describe('ENT.1 (ADR 218) - una sola bandeja', () => {
   });
   const tocar = (t) => raiz.querySelector(`[data-tecla="${t}"]`).click();
 
-  it('D2: con el ícono, la cabecera trae el teclado del teléfono y "Ocultar", de 44 px', () => {
-    const cab = raiz.querySelector('.kp__cab');
-    expect(cab.querySelector('.kp__sistema--icono').getAttribute('aria-label')).toBe('Usar el teclado del teléfono');
-    expect(cab.querySelector('[data-kp-ocultar]').getAttribute('aria-label')).toBe('Ocultar el teclado');
-    expect(cab.querySelector('[data-kp-ocultar] use').getAttribute('href')).toBe('#i-chevron-down');
+  it('ADR 387 D3: nada encima de las teclas; el del teléfono y "Ocultar" siguen para quien usa Tab o un lector', () => {
+    expect(raiz.querySelector('.kp__cab')).toBeNull();
+    const aparte = raiz.querySelector('.kp__aparte');
+    expect(aparte.querySelector('[data-kp-sistema]').textContent).toBe('Usar el teclado del teléfono');
+    expect(aparte.querySelector('[data-kp-ocultar]').textContent.trim()).toBe('Ocultar el teclado');
   });
 
-  it('D2: sin salida al teléfono (Nuevo gasto) no hay cabecera ni "Ocultar"', () => {
+  it('D2: sin salida al teléfono (Nuevo gasto) no hay "Ocultar"', () => {
     document.body.innerHTML = htmlTecladoFinko({ sistema: false });
-    expect(document.querySelector('.kp__cab')).toBeNull();
     expect(document.querySelector('[data-kp-ocultar]')).toBeNull();
     expect(document.querySelector('[data-kp-sistema]')).toBeNull();
   });
@@ -281,7 +255,7 @@ describe('ENT.1 (ADR 218) - una sola bandeja', () => {
     bandeja.querySelector('.bandeja-barra__v').click();
     expect('recogida' in bandeja.dataset).toBe(false);
     expect(campo.value).toBe('5');
-    expect(document.activeElement).toBe(raiz.querySelector('[data-kp-ocultar]'));
+    expect(document.activeElement).toBe(raiz.querySelector('[data-tecla="1"]'));
     tocar('0');
     expect(campo.value).toBe('50');
   });
@@ -336,19 +310,6 @@ describe('ENT.2 (ADR 218 D5) - el teclado de porcentaje', () => {
     return { raiz, campo, lectura, tocar: (t) => raiz.querySelector(`[data-tecla="${t}"]`).click() };
   };
 
-  it('porcentajeEnPalabras dice la unidad completa y acepta coma o punto', () => {
-    expect(porcentajeEnPalabras('28,5', 'EA')).toBe('Veintiocho coma cinco por ciento efectivo anual');
-    expect(porcentajeEnPalabras('10', 'mensual')).toBe('Diez por ciento al mes');
-    expect(porcentajeEnPalabras('12.4', 'anual')).toBe('Doce coma cuatro por ciento al año');
-    expect(porcentajeEnPalabras('0,05', 'EA')).toBe('Cero coma cero cinco por ciento efectivo anual');
-    expect(porcentajeEnPalabras('21', 'EA')).toBe('Veintiuno por ciento efectivo anual');
-    expect(porcentajeEnPalabras('1', 'mensual')).toBe('Uno por ciento al mes');
-    expect(porcentajeEnPalabras('101,25', 'EA')).toBe('Ciento uno coma veinticinco por ciento efectivo anual');
-    expect(porcentajeEnPalabras('28,', 'EA')).toBe('Veintiocho por ciento efectivo anual');
-    expect(porcentajeEnPalabras('', 'EA')).toBe('');
-    expect(porcentajeEnPalabras('1234', 'EA')).toBe('');
-  });
-
   it('decimalesDe lee data-teclado-decimales o el step del campo', () => {
     const campo = document.createElement('input');
     expect(decimalesDe(campo)).toBe(2);
@@ -358,13 +319,13 @@ describe('ENT.2 (ADR 218 D5) - el teclado de porcentaje', () => {
     expect(decimalesDe(campo)).toBe(2);
   });
 
-  it('escribe con coma, el formulario entrega punto y lee la tasa en palabras', () => {
+  it('escribe con coma, sin decirlo en palabras', () => {
     const { raiz, campo, lectura, tocar } = montar();
     expect(raiz.querySelector('[data-tecla=","]')).not.toBeNull();
     expect(raiz.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir la tasa');
     for (const t of ['2', '8', ',', '5']) tocar(t);
     expect(campo.value).toBe('28,5');
-    expect(lectura.textContent).toBe('Veintiocho coma cinco por ciento efectivo anual');
+    expect(lectura.textContent).toBe('');
     expect(campo.inputMode).toBe('none');
   });
 
@@ -406,7 +367,7 @@ describe('ENT.2 (ADR 218 D5) - el teclado de porcentaje', () => {
     document.body.innerHTML = `<input id="c" type="text" value="12.4" data-teclado-unidad="EA" /><p id="lee"></p><div id="raiz">${htmlTecladoFinko({ modo: 'porcentaje' })}</div>`;
     const campo = document.getElementById('c');
     montarTecladoFinko(document.getElementById('raiz'), campo, document.getElementById('lee'), { modo: 'porcentaje' });
-    expect(document.getElementById('lee').textContent).toBe('Doce coma cuatro por ciento efectivo anual');
+    expect(document.getElementById('lee').textContent).toBe('');
     expect(campo.value).toBe('12,4');
     document.querySelector('[data-tecla="5"]').click();
     expect(campo.value).toBe('12,45');
@@ -419,23 +380,6 @@ describe('ENT.3 (ADR 218 D7) - el teclado de cantidad', () => {
   const matchMediaReal = window.matchMedia;
   afterEach(() => { window.matchMedia = matchMediaReal; });
 
-  it('cantidadEnPalabras dice la unidad y concuerda con ella', () => {
-    expect(cantidadEnPalabras('24', 'cuotas')).toBe('Veinticuatro cuotas');
-    expect(cantidadEnPalabras('1', 'cuotas')).toBe('Una cuota');
-    expect(cantidadEnPalabras('21', 'cuotas')).toBe('Veintiuna cuotas');
-    expect(cantidadEnPalabras('31', 'cuotas')).toBe('Treinta y una cuotas');
-    expect(cantidadEnPalabras('101', 'cuotas')).toBe('Ciento una cuotas');
-    expect(cantidadEnPalabras('100', 'cuotas')).toBe('Cien cuotas');
-    expect(cantidadEnPalabras('200', 'cuotas')).toBe('Doscientas cuotas');
-    expect(cantidadEnPalabras('600', 'cuotas')).toBe('Seiscientas cuotas');
-    expect(cantidadEnPalabras('1', 'meses')).toBe('Un mes');
-    expect(cantidadEnPalabras('21', 'meses')).toBe('Veintiún meses');
-    expect(cantidadEnPalabras('12', 'meses')).toBe('Doce meses');
-    expect(cantidadEnPalabras('', 'cuotas')).toBe('');
-    expect(cantidadEnPalabras('0', 'cuotas')).toBe('');
-    expect(cantidadEnPalabras('1000', 'cuotas')).toBe('');
-  });
-
   it('la barra recogida dice la cantidad con su unidad, en singular o plural', () => {
     expect(escritoEnBarra('24', 'entero', 'cuotas')).toBe('24 cuotas');
     expect(escritoEnBarra('1', 'entero', 'cuotas')).toBe('1 cuota');
@@ -444,7 +388,7 @@ describe('ENT.3 (ADR 218 D7) - el teclado de cantidad', () => {
     expect(escritoEnBarra('', 'entero', 'cuotas')).toBe('Sin escribir');
   });
 
-  it('el teclado de una cantidad lee las cuotas en palabras, sin coma ni "000"', () => {
+  it('el teclado de una cantidad va sin coma ni "000"', () => {
     window.matchMedia = () => ({ matches: true, addEventListener() {} });
     document.body.innerHTML = `<input id="c" type="text" data-teclado-unidad="cuotas" /><p id="lee"></p><div id="raiz">${htmlTecladoFinko({ modo: 'entero' })}</div>`;
     const raiz = document.getElementById('raiz');
@@ -453,7 +397,7 @@ describe('ENT.3 (ADR 218 D7) - el teclado de cantidad', () => {
     expect(raiz.querySelector('[data-tecla=","]')).toBeNull();
     for (const t of ['2', '4']) raiz.querySelector(`[data-tecla="${t}"]`).click();
     expect(campo.value).toBe('24');
-    expect(document.getElementById('lee').textContent).toBe('Veinticuatro cuotas');
+    expect(document.getElementById('lee').textContent).toBe('');
   });
 });
 
@@ -470,14 +414,14 @@ describe('GUI.2 (ADR 219 D3) - "Siguiente" dentro del teclado', () => {
     delete S.config.tecladoTelefono;
   });
 
-  it('`accion` va como última pieza de la rejilla, que pasa a cuatro columnas', () => {
-    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko({ icono: true, accion: ACCION })}</div>`;
+  it('`accion` va como última pieza de la rejilla', () => {
+    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko({ accion: ACCION })}</div>`;
     const kp = document.querySelector('.kp');
     expect(kp.classList.contains('kp--accion')).toBe(true);
     expect(kp.lastElementChild.matches('[data-accion]')).toBe(true);
-    expect(kp.querySelectorAll('.kp__k')).toHaveLength(12);
+    expect(kp.querySelectorAll('.kp__k')).toHaveLength(18);
     // Sin acción, la rejilla de siempre.
-    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko({ icono: true })}</div>`;
+    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko()}</div>`;
     expect(document.querySelector('.kp').classList.contains('kp--accion')).toBe(false);
   });
 
@@ -493,7 +437,7 @@ describe('GUI.2 (ADR 219 D3) - "Siguiente" dentro del teclado', () => {
     expect(boton.parentElement).toBe(kpA);
     expect(boton.classList.contains('kp__accion')).toBe(true);
     expect(kpA.classList.contains('kp--accion')).toBe(true);
-    // De un teclado a otro: el primero vuelve a tres columnas.
+    // De un teclado a otro: el primero queda sin acción.
     ubicarAccion(boton, kpB, pie);
     expect(boton.parentElement).toBe(kpB);
     expect(kpA.classList.contains('kp--accion')).toBe(false);

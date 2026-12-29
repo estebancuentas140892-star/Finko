@@ -219,7 +219,7 @@ function _bandejaConTeclado(el) {
   const bandeja = el.closest?.('.papel-teclado, .bandeja');
   if (!bandeja || 'recogida' in bandeja.dataset) return false;
   // GUI.3: el teclado de letras también (`.kl`).
-  return [...bandeja.querySelectorAll('.kp, .kl')].some(k => k.getClientRects().length > 0);
+  return [...bandeja.querySelectorAll('.kp, .kp-menu, .kl')].some(k => k.getClientRects().length > 0);
 }
 
 function _alTocar(e) {

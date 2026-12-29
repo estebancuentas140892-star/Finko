@@ -59,6 +59,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
+### El teclado de los valores, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 266 (ADR 387). **El 387 ya está tomado:** el PR 269 toma el siguiente libre (hoy, el 388).
+- **Se espera:** que lo pruebe en su celular y diga si quedó satisfecho. Falta oírlo con un lector de pantalla real.
+
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; hacia el 8 de enero, el IPC.
@@ -82,7 +86,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
-- **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: los PR 243 y 266 deben traer `main`.
+- **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: el PR 243 debe traer `main`.
 - **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `833f4256`) y la factura con sello. Después, los otros cuatro.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 

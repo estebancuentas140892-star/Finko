@@ -134,7 +134,7 @@ export function problemasAlLimite(selector) {
   const palabras = [];
   for (const el of raiz.querySelectorAll('*')) {
     // El nombre de Mis cuentas queda para el lector de pantalla (ADR 335).
-    if (el.closest('legend, option, svg, [hidden], .sr-only, .visually-hidden, #sec-tesoreria:has(.hero-tesoreria__ojo) > .section__header') || !seVe(el) || enRiel(el)) continue;
+    if (el.closest('legend, option, svg, [hidden], .sr-only, .visually-hidden, .kp__aparte, #sec-tesoreria:has(.hero-tesoreria__ojo) > .section__header') || !seVe(el) || enRiel(el)) continue;
     for (const n of el.childNodes) {
       if (n.nodeType !== 3) continue;
       for (const m of n.nodeValue.matchAll(/\S+/g)) {
@@ -175,7 +175,7 @@ export function problemasAlLimite(selector) {
     if (ancho > 3 && alto > Math.min(a.x.height, b.x.height) * 0.45) mal(`se monta en "${b.texto.slice(0, 20)}"`, a.el, a.texto);
   }));
   for (const boton of raiz.querySelectorAll('button, a[href], input:not([type="hidden"], [type="checkbox"], [type="radio"])')) {
-    if (!seVe(boton) || boton.closest('.sr-only') || flota(boton) || enRiel(boton)) continue;
+    if (!seVe(boton) || boton.closest('.sr-only, .kp__aparte') || flota(boton) || enRiel(boton)) continue;
     const r = boton.getBoundingClientRect();
     const nombre = boton.getAttribute('aria-label') || boton.textContent.trim();
     if (r.right > pantalla + 1 || r.left < -1) mal('botón fuera de la pantalla', boton, nombre);

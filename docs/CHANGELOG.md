@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
-Pedido de Carlos Mario. SW v1177, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+Pedido de Carlos Mario. SW v1178, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
 
 - Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
 - El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
@@ -24,11 +24,21 @@ Pedido de Carlos Mario. SW v1177, [ADR 385](DECISIONS/385-la-primera-vez-para-to
 
 ### feat(primer-uso): TIN.24, Tino saluda de cerca y todo encaja debajo · 2026-12-29
 
-SW v1176. [ADR 388](DECISIONS/388-tino-saluda-de-cerca.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
+SW v1177. [ADR 388](DECISIONS/388-tino-saluda-de-cerca.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
 
 - `styles/saludo.css` va en la capa `aspecto`: en `primer-uso.css` le ganaban `botones-y-ventanas.css` y `claro.css`.
 - La clase `pu--saludo` es solo del adulto: la pantalla del niño usa el mismo código y no cambió.
 - `capas.py` ya sirve para dibujos nuevos: cada uno anota dónde termina el cuerpo y dónde empieza la mano.
+
+### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-29
+
+Pedido de Carlos Mario. SW v1176. [ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md).
+
+- Las cuentas viven en `modules/ui/calculadora.js`, sin DOM. El campo recibe el resultado mientras se escribe, y se vacía si la cuenta no da.
+- Sale el código de los valores en palabras. El teclado del teléfono pasa a un interruptor en Ajustes.
+- Las opciones para lector de pantalla salen encima de las teclas al llegar con Tab: si las empujaban, el toque siguiente se perdía.
+- Aportar a una meta va más junto: con la fila nueva del teclado, el botón de abajo quedaba cortado en un celular mediano.
+- Sin centavos, escribir "1,500" es mil quinientos: así lo pegan muchas personas.
 
 ### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
 

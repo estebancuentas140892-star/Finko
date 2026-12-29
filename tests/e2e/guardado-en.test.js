@@ -244,7 +244,7 @@ function zonasChicas() {
   const pie = document.querySelector('#modal-meta[data-open] [data-preguntas-pie]');
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
   const sel = 'button:not(:disabled), input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), label:has(> input[type="radio"])';
-  const controles = [...raiz.querySelectorAll(sel), ...(pie ? pie.querySelectorAll(sel) : [])].filter(visible);
+  const controles = [...raiz.querySelectorAll(sel), ...(pie ? pie.querySelectorAll(sel) : [])].filter(e => visible(e) && !e.closest('.kp__aparte'));
   const out = [];
   for (const c of controles) {
     c.scrollIntoView({ block: 'center', inline: 'nearest' });

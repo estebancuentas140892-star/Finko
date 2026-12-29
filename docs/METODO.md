@@ -39,14 +39,14 @@
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Programar | Una parte pequeña a la vez, con las pruebas rápidas de lo que se tocó | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
-| 6. Mostrar | Una imagen de cómo quedó, qué cambió y qué falta. Se corrige hasta que le guste | vio cómo quedó y dio su visto bueno | sección 5 |
-| 7. Probar | **Todo, una vez aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** toques al azar, errores absurdos y discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 6. Mostrar | Una imagen de cómo quedó, qué cambió y qué falta. Se corrige hasta que le guste | dio su visto bueno | sección 5 |
+| 7. Probar | **Todo, una vez aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** al azar, con errores absurdos y con discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **El lienzo se actualiza al empezar, al aprobar y al publicar** ([cómo](relevo/lienzo-al-dia.md)) | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
-**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se le muestra cómo quedó y se espera su visto bueno: sin él no se da por hecho ni se publica. Con él se corren todas las pruebas, se arregla lo que falle y **se publica sin preguntar otra vez**. Si un arreglo cambia lo que vio, se le muestra de nuevo.
+**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó; antes, nada se da por hecho. **Con su visto bueno** se prueba todo, se arregla lo que falle y se publica sin preguntar. Si un arreglo cambia lo que vio, se le muestra de nuevo.
 
 **En el lienzo, un apartado a la vez:** aprobado y publicado, sale ([cómo](relevo/lienzo-al-dia.md)).
 
@@ -59,7 +59,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario dijo que quedó satisfecho.** Ahí se cambia la sección en el relevo.
 
-**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa se cambia, no se borra.
+**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa no se borra.
 
 **Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
@@ -67,7 +67,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 ## 4. Quién hace qué
 
-- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno a cómo quedó ya lo incluye).
+- **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 - **Una duda que no frena:** se sigue con lo recomendado y se dice.
 
@@ -110,11 +110,11 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 **Cuando aprueba, escoge o descarta algo, se guarda en ese momento** (2026-12-28).
 
-1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Lo que solo escogió o corrigió va en "Falta su visto".
+1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Sin visto bueno: "Falta su visto".
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
 3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
-4. **Con su visto bueno, se monta en la app de una vez** (sección 3), y se prueba en cada espacio donde sale.
-5. Con él, un PR de solo documentos se une sin preguntar otra vez.
+4. **Se monta en la app de una vez** (sección 3), y se prueba en cada espacio donde sale.
+5. Con su visto bueno, un PR de solo documentos se une sin preguntar.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.
 

@@ -66,7 +66,6 @@ test.describe('AHO.4a (ADR 216): aportar a una meta con la tarjeta viva', () => 
     // Con el teclado: la consecuencia en una línea y el botón con la cifra.
     await teclear(form, ['2', '4', '5', '000']);
     await expect(form.locator('.tviva__big')).toHaveText('$245.000');
-    await expect(form.locator('.tviva__sub')).toHaveText('doscientos cuarenta y cinco mil pesos');
     await expect(form.locator('.tviva__pill')).toHaveText('80 % → 90 %');
     await expect(form.locator('.tviva__consec-t')).toHaveText('Después te faltan $245.000');
     await expect(form.locator('#aporte-meta-sale .tviva-sale__s')).toHaveText('Te quedan $97.500 · es donde la guardas');

@@ -236,8 +236,9 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#form-lugares [type="submit"]').click();
     await expect(onb(page).locator('.pu-falta')).toBeVisible();
     await page.locator('#lugar-monto').fill('-$ 420.000,00');
-    await expect(page.locator('#lugar-monto')).toHaveValue('420.000');
+    await expect(page.locator('#lugar-monto')).toHaveValue('420.000,00');
     await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
+    await page.keyboard.press('Escape'); // baja el teclado (ADR 387 D3)
     await page.keyboard.press('Escape');
     await expect(onb(page).locator('.pu-listo')).toContainText('$420.000');
     await page.keyboard.press('Escape');

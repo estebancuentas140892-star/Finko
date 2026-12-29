@@ -257,7 +257,7 @@ async function violaciones(page) {
 function zonasChicas() {
   const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('#sec-movimientos');
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
-  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(visible);
+  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(e => visible(e) && !e.closest('.kp__aparte'));
   const out = [];
   for (const c of controles) {
     c.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });

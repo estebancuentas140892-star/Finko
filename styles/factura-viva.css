@@ -112,7 +112,7 @@
   .fac .mano-nombre:has(:placeholder-shown) { margin-block: 3px; padding-block: 0; }
   .con-mini .fac--mano .mano-nombre textarea:placeholder-shown::placeholder { color: inherit; }
   .fac .apu-valor:has(:placeholder-shown) { flex-wrap: nowrap; }
-  .fac .apu-valor:has([data-error], .mano-error) { flex-wrap: wrap; }
+  .fac .apu-valor:has([data-error], .mano-error, .kp-cuenta) { flex-wrap: wrap; }
   .fac .mano-valor__campo:has(:placeholder-shown) { box-sizing: border-box; flex: 0 1 9.4rem; min-width: 0; align-items: center; min-height: 44px; font-size: 1.25rem; -webkit-text-stroke: 0; }
   .fac .mano-valor__campo:has(:placeholder-shown) > span { display: none; }
   .fac .mano-valor__campo input:placeholder-shown { width: 100%; min-width: 0; text-align: left; }

@@ -90,12 +90,12 @@ describe('las líneas de la tarjeta', () => {
 });
 
 describe('htmlCifraViva()', () => {
-  it('la cifra con su largo y su lectura; sin cifra, "$0" y lo que se puede hacer', () => {
+  it('la cifra con su largo; sin cifra, "$0" y lo que se puede hacer', () => {
     const d = div(htmlCifraViva(1_000_000_000, { caret: 'monto' }));
     expect(d.querySelector('.tviva__big').textContent).toBe('$1.000.000.000');
     expect(d.querySelector('.tviva__big').getAttribute('style')).toBe('--tv-largo:14');
     expect(d.querySelector('.tviva__big').dataset.papelCaretDe).toBe('monto');
-    expect(d.querySelector('.tviva__sub').textContent).toBe('mil millones de pesos');
+    expect(d.querySelector('.tviva__sub').textContent).toBe('');
     const cero = div(htmlCifraViva(0, { caret: 'monto', vacio: '¿Cuánto?' }));
     expect(cero.querySelector('.tviva__big--cero').textContent).toBe('$0');
     expect(cero.querySelector('.tviva__sub').textContent).toBe('¿Cuánto?');

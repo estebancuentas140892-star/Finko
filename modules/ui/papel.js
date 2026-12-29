@@ -6,7 +6,6 @@
  */
 
 import { esc as _esc, f } from '../infra/utils.js';
-import { montoEnPalabras } from './teclado-finko.js';
 import { htmlFacturaSello } from './factura.js';
 
 const _PUNTOS = '<span class="papel__puntos" aria-hidden="true"></span>';
@@ -123,8 +122,7 @@ export function htmlRenglonPapel(rotulo, valor = '') {
 }
 
 /**
- * La cifra del papel ("DEBES HOY", "LE DEBES"): el monto grande y su lectura
- * en palabras, o el "$" sobre la línea punteada.
+ * La cifra del papel ("DEBES HOY", "LE DEBES"): el valor grande o el "$" sobre la línea punteada.
  * GAS.20b (ADR 209 D7): `caret`, la pregunta que lleva el cursor (en el fijo,
  * "monto"), y `sufijo`, lo que va junto a la cifra ("cada mes").
  *
@@ -135,13 +133,11 @@ export function htmlRenglonPapel(rotulo, valor = '') {
  */
 export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '', cero = false } = {}) {
   const n = Number(monto) || 0;
-  const palabras = montoEnPalabras(n);
   const cifra = n > 0 || cero
     ? `<span class="papel__monto" data-papel-caret-de="${_esc(caret)}">${_esc(f(n))}</span>`
     : `<span class="papel__monto papel__monto--vacio" data-papel-caret-de="${_esc(caret)}"><span class="papel__signo">$</span>${_PUNTOS}</span>`;
   const fila = sufijo ? `<span class="papel__monto-fila">${cifra}<span class="papel__sufijo">${_esc(sufijo)}</span></span>` : cifra;
-  return `<span class="papel__k-cifra">${_esc(rotulo)}</span>${fila}`
-    + (n > 0 ? `<span class="papel__lee">${_esc(palabras.charAt(0).toLowerCase() + palabras.slice(1))}</span>` : '');
+  return `<span class="papel__k-cifra">${_esc(rotulo)}</span>${fila}`;
 }
 
 /**
