@@ -966,33 +966,33 @@ NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
 - El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
-- Solo cambian los brazos, el lugar del carriel, los granos y la moneda. Las piernas no se ven: quedan detrás del borde.
+- Solo cambian los brazos, el lugar del carriel y la ramita de café. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello, el cuerpo o los brazos más anchos, corrígelo.
 
-QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino busca el suyo en su carriel. Mete la mano hasta el fondo, revuelve, y lo único que saltan son granos de café, porque a Tino le encanta el café. El chiste es que su moneda se está asomando por el otro lado del carriel y él no la ve. Quien lo mira la ve de una vez. Está concentrado y curioso: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
+QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino trata de acordarse de dónde puso el suyo. Tiene el carriel abierto delante, mira adentro y piensa: "¿dónde lo habré dejado?". Es una escena quieta: nada vuela, nada salta y nada se cae. El chiste es que lleva una ramita de café enredada en la cabeza y ni cuenta se ha dado. Está pensativo y curioso: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
-1. LOS OJOS: la ceja del ojo grande sube y queda muy arqueada, con curiosidad. Los dos ojos miran hacia abajo, a la boca del carriel. No miran la moneda.
-2. LA BOCA: cerrada, en una sola línea oscura, con la puntita de la lengua rosada afuera, como quien hace algo con mucho cuidado. Sin dientes y sin la boca abierta. Empieza en la misma esquina del SVG. La barbilla queda pequeña, pegada por debajo del hocico.
-3. EL BRAZO DE LA IZQUIERDA: baja del hombro, dobla el codo y cruza por delante de la barriga. La mano se mete en el carriel hasta la muñeca, así que los dedos no se ven.
-4. LOS GRANOS DE CAFÉ: tres, tostados, café oscuro, con su raya al centro. Son grandes, casi del ancho de un ojo, y cada uno va girado distinto. Saltan de la boca del carriel hacia la derecha, por debajo del hocico. No tocan el hocico, los bigotes ni las manos, y no se tocan entre ellos. Cada uno lleva un borde delgado café claro, para que se distinga sobre el verde oscuro.
-5. LA MONEDA: una sola, dorada y lisa, más grande que los granos. Asoma por el lado derecho del carriel, abajo, como si se estuviera saliendo por detrás: se ve la mitad y la otra mitad la tapa el carriel. Queda por encima de la línea donde termina el cuerpo.
-6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura por dentro. La tapa se abre hacia la barriga de Tino y tiene tres franjas: amarilla, azul y roja. La correa sigue cruzada en el pecho y llega hasta él. La otra mano lo sostiene por el borde de arriba, a la derecha; de ese brazo casi no se ve nada, porque queda detrás. El carriel va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
+1. EL CAFÉ: una ramita de cafeto descansa quieta en la coronilla, entre las dos orejas, como si se le hubiera quedado enredada. Lleva dos frutos de café maduros, redondos, lisos y rojo intenso, cada uno casi la mitad del ancho de un ojo, y dos hojas verdes claras, cortas y en punta, para que se distingan sobre el fondo verde oscuro. No son granos tostados ni cerezas de postre. Va por delante de la punta del lápiz, no tapa la oreja rosada, y las hojas apenas llegan a la altura de la oreja de la derecha. El lápiz sigue detrás de la oreja, como en el SVG.
+2. LOS OJOS: la ceja del ojo grande sube y queda muy arqueada. Los dos ojos miran hacia abajo, a la boca del carriel. Solo se mueven las pupilas: la cabeza no se agacha.
+3. LA BOCA: cerrada, en una sola línea oscura que se tuerce hacia un lado, como quien hace memoria. Sin lengua, sin dientes y sin sonrisa grande, pero tampoco triste. Empieza en la misma esquina del SVG. La barbilla queda pequeña, pegada por debajo del hocico.
+4. EL BRAZO DE LA DERECHA: el codo se apoya en el borde del carriel, a la derecha, y la mano sube a sostener la barbilla, como quien piensa. Toca la barbilla por debajo, sin tapar la boca, la nariz ni los bigotes, y sin empujar el hocico hacia arriba.
+5. EL BRAZO DE LA IZQUIERDA: cruza por delante de la barriga y esa mano sostiene la tapa abierta del carriel. La tapa se abre hacia la barriga de Tino y tiene tres franjas: amarilla, azul y roja.
+6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura y vacía por dentro. La correa sigue cruzada en el pecho y llega hasta él. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
 7. EL CUERPO: termina en un corte recto horizontal, a 88 % del alto del lienzo. Solo el carriel pasa de esa línea.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel, los tres granos y la moneda. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, el codo y los granos no tocan los bordes. Es la que voy a usar.
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel y su ramita de café. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, los codos y las hojas no tocan los bordes. Es la que voy a usar.
 - IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. El corte recto del cuerpo cae justo sobre la línea dorada, donde termina la parte verde. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
-1. ¿Se entiende en un segundo que busca algo en el carriel y que la moneda está ahí al lado? ¿Da risa y no tristeza?
-2. ¿Hay tres granos y una sola moneda, y se distinguen aunque el dibujo se vea pequeño?
+1. ¿Se entiende en un segundo que mira el carriel y trata de acordarse de algo? ¿Se ve pensativo y simpático, y no triste?
+2. ¿La ramita está quieta entre las orejas, y se distinguen sus dos frutos rojos aunque el dibujo se vea pequeño?
 3. ¿La cabeza, el hocico, el cuello y el cuerpo son iguales a los del SVG, y los brazos, delgados?
 4. ¿Hay un solo carriel, completo y abierto?
 Si algo falla, corrígelo antes de entregar.
 
-NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, billetes, otros personajes, marcos ni un segundo Tino. Un solo carriel, tres granos y una moneda. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos sueltos, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola ramita. Dos brazos y dos orejas, sin dedos de más.
 ```
