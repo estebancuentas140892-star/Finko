@@ -41,6 +41,7 @@ Regla del usuario (2026-12-28): el lienzo no es un depósito de bocetos.
 **Lo aprueba cuadro por cuadro,** con el título que lee en el lienzo. En ese momento:
 
 - Se quita ese cuadro y su título, solo en el tema que dijo. "Tócalo" sigue completo.
+- Los demás suben para que no quede un hueco (2026-12-28). Conservan su número y su título: con ellos se aprueban.
 - Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
 - En el recorrido, su renglón lleva `visto: ['claro']`, para que no se vuelva a dibujar.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).

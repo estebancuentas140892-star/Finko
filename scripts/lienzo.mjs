@@ -256,16 +256,17 @@ function acomodar(ventana, tableros, version) {
   const notas = {};
   const titulo = _titulo(notas, pagina);
   const deGrupos = tableros.filter((t) => t.grupo);
-  const xOscuro = Math.max(0, ...deGrupos.filter((t) => t.tema === 'claro').map((t) => t.w)) + 240;
   titulo('hoy', 0, -620, `${numero} ${nombre}, como está hoy en la app`, 3400, 150);
   const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'America/Bogota' }).format(new Date());
-  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -640, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Lo que se puede mejorar está abajo, en Sugerencias.` };
+  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -860, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Lo que se puede mejorar está abajo, en Sugerencias.` };
   let y = 0;
   for (const g of ventana.grupos) {
     const fila = deGrupos.filter((t) => t.grupo === g.id);
     if (!fila.length) continue;
+    // El oscuro va pegado a su claro, con campo para el título. Si ya se aprobó uno, el otro toma su lugar.
+    const xOscuro = Math.max(fila[0].w, `${g.titulo}, en claro`.length * 54) + 240;
     for (const t of fila) {
-      t.x = t.tema === 'claro' ? 0 : xOscuro;
+      t.x = t.tema === 'claro' || fila.length === 1 ? 0 : xOscuro;
       t.y = y;
       titulo(`${g.id}-${t.tema}`, t.x, y - 170, g.soloClaro ? g.titulo : `${g.titulo}, en ${t.tema}`, Math.max(t.w, 1400), 96);
     }
