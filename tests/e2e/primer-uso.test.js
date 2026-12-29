@@ -303,6 +303,26 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
   });
 
+  test('si cierra el código mientras entra, la ventana no vuelve a abrirse sola (ADR 385)', async ({ page }) => {
+    let soltar;
+    const espera = new Promise((r) => { soltar = r; });
+    await page.route('**/rest/v1/rpc/canjear_codigo_nino', async (ruta) => { await espera; await ruta.abort(); });
+    await page.goto('/');
+    await onb(page).locator('[data-action="nube-codigo-nino"]').click();
+    const pidio = page.waitForRequest('**/rest/v1/rpc/canjear_codigo_nino');
+    const fallo = page.waitForEvent('requestfailed', (r) => r.url().includes('canjear_codigo_nino'));
+    await page.locator('#nube-codigo-nino').fill('abcd2345');
+    await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+    await pidio;
+    await page.locator('.pu-hoja__cerrar').click();
+    await page.locator('#onboarding-nombre').fill('Laura');
+    soltar();
+    await fallo;
+    await page.waitForTimeout(200);
+    await expect(page.locator('#form-nube-codigo-nino')).toHaveCount(0);
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Laura');
+  });
+
   test('volver es la punta de la pantalla: llega al borde y no tapa nada (ADR 385)', async ({ page }) => {
     await pasarNombre(page);
     const mide = () => page.evaluate(() => {
@@ -337,6 +357,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#form-nube-codigo-nino [type="submit"]').click();
     await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
     await page.keyboard.type('d');
+    await expect(page.locator('#nube-codigo-error')).toHaveCount(0);
     await page.keyboard.press('Backspace');
     await page.keyboard.press('Backspace');
     await expect(cuadros).toHaveText(['A', 'B', '', '', '', '', '', '']);

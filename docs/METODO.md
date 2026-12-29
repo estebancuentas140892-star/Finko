@@ -16,7 +16,7 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. Si alguna no aparece, se abre. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
 
 ---
 
@@ -40,13 +40,13 @@
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Programar | Una parte pequeña a la vez, con las pruebas rápidas de lo que se tocó | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
 | 6. Mostrar | Una imagen de cómo quedó, qué cambió y qué falta. Se corrige hasta que le guste | lo aprobó | sección 5 |
-| 7. Probar | **Todo, una vez aprobado:** en Principiante, Intermedio y Avanzado, y con los casos extremos ([DISENO](DISENO.md), sección 6) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 7. Probar | **Todo, una vez aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como lo usaría cualquier persona:** toques al azar, errores absurdos y discapacidad (2026-12-28) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **Si cambió lo que se ve, la misma cuenta lo actualiza en "Finko · Rediseño"** | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) y [el lienzo al día](relevo/lienzo-al-dia.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 7. Ningún otro se salta.
+Un arreglo pequeño no necesita el paso 3, y uno de solo documentos, tampoco el 7.
 
-**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le vuelve a mostrar si un arreglo cambia lo que aprobó.
+**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**, salvo que un arreglo cambie lo que aprobó.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas trabajan en la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina, pero no se abre nada nuevo; solo se salta el turno un error que daña datos o un valor legal con fecha. Está lista cuando:
 
@@ -144,7 +144,7 @@ ADR, CHANGELOG y fichas de contexto conservan su plantilla.
 
 ## 8. Que otra cuenta pueda seguir
 
-Una sesión se queda sin uso **sin avisar**, a mitad de una frase. Nadie alcanza a despedirse: lo último que subió es todo lo que dejó.
+Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo que dejó.
 
 **Mientras se trabaja**
 

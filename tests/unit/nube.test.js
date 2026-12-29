@@ -421,6 +421,10 @@ describe('el teléfono del niño (NUBE.3)', () => {
     expect(limpiarCodigo(' abcd-2345 ')).toBe('ABCD2345');
     expect(limpiarCodigo('ABCD 2345 99')).toBe('ABCD2345');
     expect(limpiarCodigo(null)).toBe('');
+    // El mensaje completo, como lo manda el adulto.
+    expect(limpiarCodigo('Tu código es ABCD-WXYZ. Vence en 10 minutos')).toBe('ABCDWXYZ');
+    expect(limpiarCodigo('Hola, el código: abcd2345')).toBe('ABCD2345');
+    expect(limpiarCodigo('😀ñ')).toBe('');
     expect(htmlCodigoNino({ error: 'codigo-incompleto', codigo: 'ABC' })).toContain('Son 8, y escribiste 3');
     expect(htmlCodigoNino({ codigo: 'ABCD2345' })).not.toContain('data-sigue');
   });

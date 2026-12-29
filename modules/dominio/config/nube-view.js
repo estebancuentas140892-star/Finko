@@ -254,8 +254,15 @@ export function htmlVincularNino(e) {
 /** Cuántas letras tiene el código de la familia (supabase/002-familia.sql). */
 export const LARGO_CODIGO = 8;
 
-/** Lo escrito o pegado, sin espacios ni guiones, en mayúscula y sin pasar de ocho. */
-export const limpiarCodigo = (texto) => String(texto ?? '').replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, LARGO_CODIGO);
+/**
+ * Lo escrito o pegado, sin espacios ni guiones, en mayúscula y sin pasar de ocho.
+ * Si pegó el mensaje completo ("Tu código es ABCD-2345"), toma solo el código.
+ */
+export function limpiarCodigo(texto) {
+  const t = String(texto ?? '').toUpperCase();
+  const enElMensaje = t.match(/(?<![\p{L}\d])(?:[A-Z\d]{4}-[A-Z\d]{4}|(?=[A-Z]*\d)[A-Z\d]{8})(?![\p{L}\d])/gu)?.at(-1);
+  return (enElMensaje ?? t).replace(/[^A-Z\d]/g, '').slice(0, LARGO_CODIGO);
+}
 
 /** Los ocho cuadros. El que sigue lleva el borde dorado. */
 export const htmlCuadrosCodigo = (codigo) => Array.from({ length: LARGO_CODIGO }, (_, i) =>
@@ -283,7 +290,7 @@ export function htmlCodigoNino(e) {
         ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(aviso)}</span></p>` : ''}
         <div class="pu-codigo__campo">
           <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"
-                 autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"
+                 autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false"
                  aria-required="true" aria-describedby="nube-codigo-donde${e.error ? ' nube-codigo-error' : ''}"${e.error ? ' aria-invalid="true"' : ''} />
           <div class="pu-codigo__cuadros" aria-hidden="true">${htmlCuadrosCodigo(codigo)}</div>
         </div>

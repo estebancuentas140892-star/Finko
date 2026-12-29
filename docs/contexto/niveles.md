@@ -30,6 +30,20 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 6. **Dejar una prueba automática** por cada nivel que se comporte distinto. El nivel se siembra con `config: { nivel: 'principiante' }`, como en `tests/e2e/niveles.test.js`.
 7. **En el reporte,** qué se probó en cada nivel, qué falló y qué no se alcanzó a probar.
 
+## Y como lo usaría cualquier persona
+
+Regla del usuario (2026-12-28), para **todo** diseño que apruebe, en cualquier ventana. Va después de aprobarlo y antes de publicarlo, en claro y en oscuro. Se piensa en quien nunca ha usado una app, en quien va con afán y en quien no ve, no oye o no puede usar bien las manos.
+
+| Se prueba | Cómo |
+|---|---|
+| **Toques al azar** | Por toda la pantalla y en los bordes; dos y tres veces en lo mismo; abrir y cerrar diez veces |
+| **Escribir lo que no es** | Vacío, solo espacios, letras donde van números, emojis, algo larguísimo, y pegar un mensaje completo |
+| **Dejarlo a medias** | Cerrar, volver, girar el celular, quedarse sin internet o abrir otra ventana mientras algo carga |
+| **Ver poco o nada** | Letra al doble, alto contraste y lector de pantalla: qué dice, en qué orden y si el error se escucha |
+| **Mover poco las manos** | Una sola mano, celular acostado y solo teclado. Lo que se toca, de 44 px o más |
+
+Pasa si nunca se pierde lo escrito, nada queda trabado y cada error dice qué hacer. Lo que falle se arregla y deja su prueba automática. Lo que no se pudo probar (un celular o un lector reales) se dice.
+
 ---
 
 ## Niveles de experiencia (NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md))
