@@ -49,7 +49,7 @@ import {
   libroVacio, marcarCambios, aplicarRemotas, filasPendientes, confirmarSubidas, estadoDesdeNube,
   libroParaReemplazarNube, cursorConMargen, proyeccionNino, soloLecturaNino,
 } from '../../infra/nube-sync.js';
-import { MENSAJES_NUBE, haceCuanto, htmlVincularNino, htmlCodigoNino, htmlCuadrosCodigo, limpiarCodigo, LARGO_CODIGO } from './nube-view.js';
+import { MENSAJES_NUBE, haceCuanto, htmlVincularNino, htmlCodigoNino, htmlCuadrosCodigo, limpiarCodigo, codigoEnTexto, LARGO_CODIGO } from './nube-view.js';
 import { VERSION_LEGAL } from './legal.js';
 
 /** Espera tras un guardado antes de sincronizar: agrupa una ráfaga de cambios. */
@@ -524,6 +524,7 @@ function _pintarCanje() {
   permitirAtras();
   const campo = hoja.querySelector('#nube-codigo-nino');
   campo?.addEventListener('input', () => _escribirCodigo(campo));
+  campo?.addEventListener('kp:pegar', () => _pegarCodigo(campo));
   // El campo no se ve: se escribe siempre al final, donde está el borde dorado.
   campo?.addEventListener('click', () => _alFinal(campo));
   campo?.focus();
@@ -532,11 +533,21 @@ function _pintarCanje() {
 
 const _alFinal = (campo) => campo?.setSelectionRange(campo.value.length, campo.value.length);
 
-/** Cada letra va a su cuadro, también al pegar "ABCD 2345" completo. */
+/** "Pegar", en las teclas: toma el código de lo copiado, aunque venga el mensaje completo. */
+async function _pegarCodigo(campo) {
+  let texto = '';
+  try { texto = (await navigator.clipboard?.readText?.()) ?? ''; } catch { /* el celular no dejó leer lo copiado */ }
+  if (!campo.isConnected || _canje.ocupado) return;
+  const codigo = codigoEnTexto(texto);
+  if (!codigo) { Object.assign(_canje, { error: 'codigo-pegar', codigo: limpiarCodigo(campo.value) }); return _pintarCanje(); }
+  campo.value = codigo;
+  campo.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/** Cada número va a su cuadro, también al pegar "4827 1596" completo. */
 function _escribirCodigo(campo) {
   const codigo = limpiarCodigo(campo.value);
-  // Solo se reescribe al completar o si trae algo que no va: hacerlo en cada letra confunde a algunos teclados de Android.
-  if (campo.value !== codigo && (codigo.length === LARGO_CODIGO || /[^a-z0-9]/i.test(campo.value))) campo.value = codigo;
+  if (campo.value !== codigo) campo.value = codigo;
   campo.nextElementSibling.innerHTML = htmlCuadrosCodigo(codigo);
   // Al corregir, el aviso se va.
   document.getElementById('nube-codigo-error')?.remove();

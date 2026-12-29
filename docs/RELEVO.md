@@ -47,6 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (PR 276, ADR 390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (ADR 389) y las cejas de este ([prompts 35 y 39](relevo/prompts-de-tino.md)).
+- **En proceso:** "Entra con tu familia", solo números. Supabase ya lo da; la ventana está programada, falta probarla y publicarla.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)

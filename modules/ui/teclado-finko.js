@@ -17,6 +17,9 @@
  *
  * Solo bajo 1024 px: en escritorio el campo es el de siempre.
  *
+ * El modo `codigo` (ADR 390) no es una cantidad: conserva los ceros de
+ * adelante, y en vez de la coma lleva "Pegar", que avisa con `kp:pegar`.
+ *
  * ENT.2 (ADR 218 D5): el modo `porcentaje` es el decimal con el "%" y la
  * unidad a la vista ("28,5 % E.A."). El campo se ve con coma y el formulario
  * entrega punto ("28.5", evento `formdata`), como el que dejaba
@@ -65,11 +68,12 @@ const _TECLAS = {
   dinero: ['1', '2', '3', '÷', '4', '5', '6', '×', '7', '8', '9', '−', ',', '0', '000', '+', 'borrar', '%'],
   decimal: ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'borrar'],
   entero: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'borrar'],
+  codigo: ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'pegar', '0', 'borrar'],
 };
 /** Las cuatro puntas de afuera del teclado: superior e inferior, izquierda y derecha. */
 const _ESQUINA = {
   dinero: { 1: ' kp__k--si', '÷': ' kp__k--sd', borrar: ' kp__k--ii', '%': ' kp__k--id' },
-  numero: { 1: ' kp__k--si', 3: ' kp__k--sd', ',': ' kp__k--ii', borrar: ' kp__k--id' },
+  numero: { 1: ' kp__k--si', 3: ' kp__k--sd', ',': ' kp__k--ii', pegar: ' kp__k--ii', borrar: ' kp__k--id' },
 };
 const _ICONO_SIGNO = { '÷': 'i-dividir', '×': 'i-x', '−': 'i-menos', '+': 'i-plus' };
 /** Las teclas de un teclado físico que hacen cuentas. */
@@ -95,7 +99,7 @@ function _preguntaDe(bandeja) {
 /**
  * El teclado. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje', ocultar?: boolean, accion?: string }} [opciones]
+ * @param {{ etiqueta?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje'|'codigo', ocultar?: boolean, accion?: string }} [opciones]
  *   `sistema`: se puede cambiar por el teclado del teléfono (por defecto, sí).
  *   `ocultar`: se puede esconder para ver la pantalla completa. Ninguno de los
  *   dos se ve (ADR 387 D3): salen al llegar con Tab.
@@ -107,18 +111,19 @@ function _preguntaDe(bandeja) {
  * @returns {string}
  */
 export function htmlTecladoFinko({ etiqueta = '', sistema = true, modo = '', ocultar = sistema, accion = '' } = {}) {
-  const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el valor');
+  const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo === 'codigo' ? 'Teclado para escribir el código' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el valor');
   const icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
   const tecla = (t) => {
     const clase = `kp__k${_ESQUINA[modo ? 'numero' : 'dinero'][t] ?? ''}`;
     if (t === 'borrar') return `<button type="button" class="${clase} kp__k--signo kp__k--palabra kp__k--ancha" data-tecla="borrar">Borrar</button>`;
+    if (t === 'pegar') return `<button type="button" class="${clase} kp__k--signo kp__k--palabra" data-tecla="pegar">Pegar</button>`;
     if (t === '%') return `<button type="button" class="${clase} kp__k--signo kp__k--ancha" data-tecla="%" aria-label="Porcentaje" aria-pressed="false">%</button>`;
     if (t in SIGNOS) return `<button type="button" class="${clase} kp__k--signo" data-tecla="${t}" aria-label="${SIGNOS[t]}" aria-pressed="false">${icono(_ICONO_SIGNO[t])}</button>`;
     if (t === ',') return `<button type="button" class="${clase} kp__k--coma" data-tecla="," aria-label="Coma">,</button>`;
     if (t === '000') return `<button type="button" class="${clase} kp__k--ceros" data-tecla="000" aria-label="Tres ceros">000</button>`;
     return `<button type="button" class="${clase}${modo === 'entero' && t === '0' ? ' kp__k--ii' : ''}" data-tecla="${t}">${t}</button>`;
   };
-  const teclas = _TECLAS[!modo ? 'dinero' : modo === 'entero' ? 'entero' : 'decimal'];
+  const teclas = _TECLAS[!modo ? 'dinero' : modo in _TECLAS ? modo : 'decimal'];
   const menu = modo ? '' : `
     <div class="kp-menu" role="group" aria-label="Porcentaje" data-sin-arrastre hidden>
       ${MENU_PORCENTAJE.map((m, i) => `<button type="button" class="kp-menu__op${[' kp__k--si', ' kp__k--sd'][i] ?? ''}" data-kp-porcentaje="${m.clave}">${icono(m.icono)}<span class="kp-menu__t">${m.titulo}</span><span class="kp-menu__e">${m.ejemplo}</span></button>`).join('')}
@@ -168,6 +173,8 @@ export function escritoEnBarra(valor, modo = '', unidad = '') {
     return n > 0 ? f(n) : 'Sin escribir';
   }
   if (!v) return 'Sin escribir';
+  // Un código se dice número por número.
+  if (modo === 'codigo') return [...v].join(' ');
   const cantidad = UNIDADES_CANTIDAD[unidad];
   const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad] ?? '%'}`
     : cantidad ? ` ${v === '1' ? cantidad.una : cantidad.varias}` : '';
@@ -348,7 +355,7 @@ function _pintarCuenta(campo, lectura, l) {
  * @param {HTMLInputElement} campo El `<input data-miles>` del valor.
  * @param {HTMLElement | null} [lectura] La línea debajo de la cifra grande. Sin
  *   ella, la operación sale debajo del campo o de la cifra dibujada.
- * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje', max?: number }} [opciones] `vacio`: lo que
+ * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero'|'porcentaje'|'codigo', max?: number }} [opciones] `vacio`: lo que
  *   dice la lectura mientras no hay valor ("Márcalo con el teclado de abajo").
  *   `sistema: false`: el teclado de Finko siempre, sin mirar la preferencia
  *   guardada (va con `htmlTecladoFinko({ sistema: false })`).
@@ -393,7 +400,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   };
   const aplicarModo = () => {
     const delTelefono = usarSistema();
-    campo.inputMode = delTelefono ? (modo === 'entero' ? 'numeric' : 'decimal') : 'none';
+    campo.inputMode = delTelefono ? (modo === 'entero' || modo === 'codigo' ? 'numeric' : 'decimal') : 'none';
     raiz.classList.toggle('kp-oculto', delTelefono);
     if (boton) boton.textContent = delTelefono ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
   };
@@ -448,6 +455,8 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     escribir(miles(valorDe(cuenta, { cero })), e);
   };
   const tocar = (tecla, e) => {
+    if (tecla === 'pegar') { campo.dispatchEvent(new Event('kp:pegar')); return; }
+    if (modo === 'codigo' && tecla !== 'borrar') { if (escrito().length < max) escribir(escrito() + tecla, e); return; }
     if (modo) { escribir(aplicarTecla(escrito(), tecla, { decimales, max }), e); return; }
     alDia();
     ponerCuenta(teclear(cuenta, tecla, { cero }), e);
