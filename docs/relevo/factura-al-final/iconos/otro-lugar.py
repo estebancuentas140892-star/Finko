@@ -63,3 +63,25 @@ O['pin']=[['p',path(U([punta.buffer(1.2).buffer(-1.2)]).difference(pesos(12,9.9,
 t=rb(.8,4.2,23.2,20.2,2.8).difference(box(0,7.6,24,10.3)).difference(cruz(17.8,15.3,2.9,.85)).difference(rb(3.6,14.4,9.6,16.2,.8))
 O['tarjeta']=[['p',path(rotate(t,-8,origin=(12,12)))]]
 json.dump(O,open('/tmp/t/otro.json','w'))
+from shapely.affinity import translate, scale
+O=json.load(open('/tmp/t/otro.json'))
+G=lambda g,a=-8:rotate(g,a,origin=(12,12))
+# D. la tarjeta con el tricolor: el azul de en medio es el de la tarjeta
+cu=rb(.6,3.8,23.4,20.6,2.9); ama=box(0,6.7,24,9.9); roj=box(0,11.6,24,13.2); m=cruz(18.5,16.9,2.45,.8)
+O['tricolor']=[['p',path(G(cu.difference(ama).difference(roj).difference(m)))],['y',path(G(cu.intersection(ama)))],['r',path(G(cu.intersection(roj)))]]
+# E. la tarjeta con sombrero vueltiao
+tj=rb(1.2,10.2,22.8,23.4,2.6).difference(cruz(18.2,18.6,2.5,.85)).difference(rb(4,17.8,10.4,19.5,.8))
+ala=scale(Point(0,0).buffer(1,32),10.6,2.7); ala=translate(ala.difference(translate(scale(Point(0,0).buffer(1,32),9.4,2.3),0,-2.1)),12,9.3)
+copa=Polygon([(7.1,9.6),(7.7,3.4),(9.2,1.5),(11,2.2),(12,2.5),(13,2.2),(14.8,1.5),(16.3,3.4),(16.9,9.6)]).buffer(.35)
+som=U([ala,copa]); cinta=U([box(0,7,24,8.9),box(0,4.3,24,5.4)]).intersection(copa)
+borde=ala.difference(translate(ala,0,-.95)).difference(copa)
+som=rotate(som,-7,origin=(12,9)); neg=rotate(U([cinta,borde]),-7,origin=(12,9))
+O['vueltiao']=[['p',path(lim(tj.difference(som.buffer(.75))))],['h',path(som)],['n',path(lim(neg,.3))]]
+# F. la guaca: la vasija donde se escondia el tesoro
+cuerpo=U([scale(Point(0,0).buffer(1,40),10.4,7.6)]); cuerpo=translate(cuerpo,12,15.2).intersection(box(0,0,24,22.2))
+v=U([cuerpo,rb(6.4,6.4,17.6,8.6,1),Polygon([(7.8,8),(16.2,8),(17.6,10.4),(6.4,10.4)])])
+zz=LineString([(0,15.2),(2.4,12.6),(4.8,15.2),(7.2,12.6),(9.6,15.2),(12,12.6),(14.4,15.2),(16.8,12.6),(19.2,15.2),(21.6,12.6),(24,15.2)]).buffer(.85,join_style=2)
+z=zz.intersection(cuerpo.buffer(-.05))
+mons=U([Point(8.9,4.4).buffer(2.3),Point(15.1,4.4).buffer(2.3),Point(12,2.9).buffer(2.4)]).difference(rb(6.4,6.4,17.6,8.6,1).buffer(.5))
+O['guaca']=[['p',path(lim(v.difference(zz.buffer(.35))))],['y',path(U([z,mons]))]]
+json.dump(O,open('/tmp/t/otro.json','w'))

@@ -1,5 +1,5 @@
 // "¿Dónde tienes tu dinero?" con casillas claras. Sirve la app en el 8082. Antes: logos-parejos.py y otro-lugar.py.
-// NUEVO=banco ICONO=simple|pin|tarjeta BOT=a|b|c OSC=O (casillas oscuras de noche); sin NUEVO, la de hoy.
+// NUEVO=banco ICONO=tricolor|vueltiao|guaca BOT=a|b|c OSC=O (casillas oscuras de noche); sin NUEVO, la de hoy.
 import { createRequire } from 'module';import {readFileSync} from 'fs';
 const {chromium}=createRequire('/home/user/Finko/')('playwright');
 const src=readFileSync('/home/user/Finko/docs/relevo/factura-al-final/iconos/logos-parejos.mjs','utf8');
