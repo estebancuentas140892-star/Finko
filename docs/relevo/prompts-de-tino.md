@@ -769,28 +769,43 @@ NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes n
 
 ---
 
-## 30. Gasté, "¿Cómo lo anotas?"
+## 30. Gasté, "Cuéntame tu gasto"
 
-Sale en: el + de Inicio, al tocar Gasté. Plantilla: [`plantilla-gaste.svg`](tino/plantilla-gaste.svg).
+Sale en: el + de Inicio, al tocar Gasté. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-gaste.webp) y la [ventana vacía](tino/ventana-gaste.webp).
 
 ```text
-Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 
-QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+1. EL SVG DE TINO: es el personaje, y es el que manda. Copia de ahí su cabeza, su cuerpo, sus colores, el grosor de sus líneas, su lápiz y su carriel. Si el boceto y el SVG no coinciden en algo del personaje, vale el SVG.
+2. EL BOCETO: es una guía de posición. Úsalo solo para la pose de los brazos, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+3. LA VENTANA VACÍA: es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
 
-QUÉ HACE: Tino acaba de comprar algo y te muestra dónde anotarlo. Está detrás de un borde, como detrás de un mostrador. Con la mano de la derecha muestra un recibo corto de papel blanco, a la altura del pecho y sin tapar el hocico. El otro brazo cuelga por delante del borde, justo en el centro del dibujo, y señala hacia abajo con un dedo.
+NO CAMBIES AL PERSONAJE. Es lo más importante:
+- La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
+- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
+- Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
+Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
 
-CARA: sonrisa grande y amable. Los ojos miran hacia abajo, a lo que está señalando.
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Solo la mano que señala baja de esa línea, y cae en el espacio entre los dos cuadros de arriba. Tino no tapa el título, ni la flecha, ni los textos, ni los íconos.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
-TONO: cálido, como un amigo que te ayuda.
+QUÉ HACE: Tino acaba de comprar algo y te muestra dónde anotarlo. Está detrás de un borde, como detrás de un mostrador. Con una mano muestra el recibo y con la otra señala hacia abajo. El borde ya existe en la ventana: en la imagen 1 no lo dibujes.
 
-ENCUADRE: de la cintura hacia arriba, centrado. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. Solo la mano que señala baja de esa línea, y es delgada: ocupa menos de la décima parte del ancho. No dibujes el mostrador ni la línea. Orejas, bigotes y recibo completos, sin tocar los bordes. La cara ocupa cerca de la mitad del alto.
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. La cara: sonrisa amable y cejas relajadas, sin fruncirlas. Los dos ojos miran hacia abajo, a lo que está señalando.
+2. El brazo de la derecha sale del cuerpo y esa mano sostiene un recibo corto de papel blanco, con unas rayas grises. Queda debajo del hocico, con aire entre los dos, y no toca los bigotes.
+3. El brazo de la izquierda cuelga por delante de la barriga hasta el centro del dibujo y señala hacia abajo con un solo dedo. Es delgado, del mismo grueso que el brazo del SVG, y deja ver la barriga a los dos lados. La mano es pequeña.
+4. El carriel está a la izquierda, cerrado, pegado a la cadera y por detrás del brazo. Se ven sus tres franjas: amarilla, azul y roja.
+5. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. El cuerpo baja derecho, sin que la cadera ni la pierna sobresalgan. Solo la mano que señala pasa de esa línea.
 
-LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, el recibo y la mano no tocan los bordes.
 
-ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
-NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. El recibo lleva solo unas rayas, nada escrito.
+NO PONGAS: textos nuevos, letras, números, el signo pesos, monedas, billetes, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
 
 ## 31. Me llegó, "Cuéntame qué te llegó"
@@ -807,7 +822,7 @@ Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes ni le pongas brazos gruesos.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
 - Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
 
@@ -846,7 +861,7 @@ Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes ni le pongas brazos gruesos.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
 - Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
 
@@ -884,7 +899,7 @@ Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes ni le pongas brazos gruesos.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
 - Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
 
@@ -925,7 +940,7 @@ Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes ni le pongas brazos gruesos.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
 - Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
 

@@ -14,7 +14,10 @@ const PALMA='M556 452C578 520 618 566 668 574 662 552 678 546 690 560 706 574 73
  CADERA='M186 652C168 636 172 606 190 578L226 520C300 525 380 535 424 545 438 580 440 650 424 700 380 722 330 716 205 690 184 684 176 668 186 652Z',
  APOYO='M300 492C262 540 258 596 290 618 325 638 372 648 396 632 412 618 408 592 388 580 360 566 340 562 334 545L366 512';
 const RAYAS='M197 566L424 604M188 584L426 624';
-const POSES={llego:{titulo:'Tino en Me llegó',color:'#1f3f8f',radio:27,
+const POSES={gaste:{titulo:'Tino en Gasté',color:'#8a3d12',monedas:[],rayas:RAYAS,
+ encima:[CADERA,'M556 452C580 512 624 540 676 536 700 532 716 540 716 554 716 568 700 572 684 572 660 600 616 606 583 592','M702 446L806 460 786 616 682 602Z','M338 482C320 540 332 600 370 634 408 662 450 676 470 700L476 732C479 750 490 748 490 738L494 782C496 796 512 796 512 782L512 712C506 680 472 650 440 624 408 598 392 562 400 512'],
+ notas:[[470,120,'La cabeza, igual a la del SVG. Solo cambia la mirada: hacia abajo'],[752,494,'El recibo de lo que compró, lejos del hocico'],[366,590,'Un brazo delgado cuelga al centro y señala con un dedo'],[290,664,'El carriel, cerrado y debajo del brazo'],[556,672,'Cuerpo delgado, como en el SVG. Solo la mano baja de la línea']]},
+llego:{titulo:'Tino en Me llegó',color:'#1f3f8f',radio:27,
  encima:['M470 548C470 520 740 520 740 548V680C740 708 712 715 680 715H530C498 715 470 708 470 680Z','M470 548C470 574 740 574 740 548','M474 540L436 462C470 442 530 440 556 452L600 530Z','M300 492C262 545 272 600 326 606 372 606 402 580 432 548 456 530 452 498 424 492 400 488 382 500 366 512','M728 612C728 584 780 582 786 612 790 648 770 658 740 654'],
  monedas:[[812,452],[762,500],[690,470]],
  notas:[[470,120,'La cabeza, igual a la del SVG. Solo cambia la mirada: ve las monedas'],[852,452,'Tres monedas caen hacia el carriel, lejos del hocico'],[505,488,'Una mano abre la tapa hacia su barriga'],[606,640,'El carriel, abierto y completo. La otra mano lo sostiene'],[400,670,'Cuerpo delgado, como en el SVG. Termina en la línea dorada']]},

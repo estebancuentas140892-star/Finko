@@ -17,7 +17,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Paso | Quién | Qué hace |
 |---|---|---|
 | 1. Mirar | Claude | El espacio que queda libre, y las secciones 3 a 5, para no pedir dos veces el mismo dibujo |
-| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
+| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/boceto-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
 | 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
 | 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
 | 5. Poner | Claude | **Mide el dibujo limpio contra el original** (regla 6). Si no cumple, vuelve al paso 3. Si cumple, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
@@ -64,8 +64,10 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Nuca: de la esquina de la boca hacia atrás | 0,68 | 0,61 | **0,80** | **0,86** |
 | Cuello, en lo más angosto | 0,81 | 0,76 | 0,87 | **0,96** |
 | Cuerpo, 0,7 alturas debajo del cuello | 1,62 | 1,54 | lo tapa el carriel | 1,54 |
+| Brazo, en su grueso | 0,28 | **0,35** | sin medir | sin medir |
+| Cintura al frente: de la esquina de la boca hacia adelante, en la línea | 0,41 | **0,58** | lo tapa el carriel | sin medir |
 
-Medido a mano sobre una cuadrícula: puede variar 3 %. Gasté pasa. Me llegó y Retiré se vuelven a dibujar.
+Medido a mano sobre una cuadrícula: puede variar 3 %. Los tres se vuelven a dibujar. A Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
 
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
@@ -78,7 +80,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
-| Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
+| Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | **se vuelve a dibujar:** Astrid lo vio muy gordo. En la muestra sigue el [primero](tino/tino-gaste.svg), mientras llega | [boceto](tino/boceto-gaste.webp), [ventana vacía](tino/ventana-gaste.webp), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
 | Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-retire.png), mientras llega | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
