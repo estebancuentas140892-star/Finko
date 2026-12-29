@@ -8,7 +8,7 @@
 | Pantalla | Hoy | Falta |
 |---|---|---|
 | ¿Cómo te llamas? | en la app, con paisaje de día y de noche (ADR 392, SW v1184) | su visto a la mano de Tino, en el lienzo |
-| ¿Dónde tienes tu dinero? | en la app, con el Tino que anota. El suyo, en la rama y en el lienzo (4) | su visto en el lienzo: el [dibujo de Astrid](tino/tino-donde.svg) sin cambios y las casillas claras (394 D9 a D12). En Inicio sin cuentas sigue el que anota, hasta su turno |
+| ¿Dónde tienes tu dinero? | en la app, con el Tino que anota. El suyo, en la rama y en el lienzo (4) | **el diseño de la 4.1 ya tiene su visto y es [el ejemplo](../aprobado/la-referencia.jpg) para la app** (394 D14). Falta su visto al texto nuevo (D13), a "Otro lugar" en azul noche (D15) y a los otros cuadros del 4. En Inicio sin cuentas sigue el que anota, hasta su turno |
 | Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
 | Entra con tu familia | en la app (ADR 390, SW v1183). El diseño nuevo, solo en el lienzo (3) | su visto al 3 y que la pruebe con dos teléfonos |

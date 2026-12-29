@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). El Tino de "¿Dónde tienes tu dinero?" (389), en el lienzo: **falta su visto**.
 - "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
 - **"¿Cómo te llamas?" con paisaje** (392): en la app. Su mano (43), en el lienzo: **falta su visto**.
-- **Ese estilo** (394, un solo verde en los botones, con la D35 del PR 281) y los colores (395): PR 295. **Se espera** su visto, del 2 al 9. Sigue: 393.
+- **Ese estilo** (394, con la D35 del PR 281) y los colores (395): PR 295. La 4.1, [ejemplo](DISENO.md). **Se espera** su visto, 2 al 9. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)

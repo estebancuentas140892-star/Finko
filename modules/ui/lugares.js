@@ -272,6 +272,10 @@ export const largoDelSaludo = (nombre, palabra = 'Hola') => {
   return n > 21 ? 'largo' : n > 9 ? 'medio' : 'corto';
 };
 
+/** En la primera vez Tino pregunta y el cuadro dice qué hacer; en un celular corto su frase no cabe, y el cuadro pregunta (ADR 394 D13). */
+const _PREGUNTA = 'Dime dónde está tu dinero';
+const _TOCA = `<span class="pu__donde">${_PREGUNTA}<span class="sr-only">. </span></span><span class="pu__toca">Toca un lugar</span>`;
+
 /**
  * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino y, debajo,
  * un cuadro con los lugares. En la primera vez Tino busca en su carriel (ADR 389);
@@ -282,11 +286,11 @@ export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = nu
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
-        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
+        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? (llenas ? 'Toca un lugar y dime cuánto hay.' : _PREGUNTA)}</span></p>
         ${tino}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>
+        <h2 class="pu__titulo" id="${id}" tabindex="-1">${pedido || llenas ? '¿Dónde tienes tu dinero?' : _TOCA}</h2>
         ${htmlTejasLugares(llenas)}
         ${pie}
       </div>`;

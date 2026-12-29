@@ -114,7 +114,7 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-casilla--falta .pu-casilla__marca { background: var(--fk-noche-farol); }
   /* El dinero va en el azul del nombre; los lugares ya puestos y las salidas, en gris. */
-  body:not(.kid, .light-theme) .primer-uso .pu--lugares { --fk-metal-acero: var(--fk-noche-piedra); --fk-pieza-escribir: var(--fk-noche-renglon); }
+  body:not(.kid, .light-theme) .primer-uso .pu--lugares { --fk-pieza-escribir: var(--fk-noche-renglon); }
   body:not(.kid, .light-theme) .primer-uso .pu--lugares .pu-total { background: var(--fk-noche-cielo); }
   body:not(.kid, .light-theme) .primer-uso .pu--lista > .pu-cuadro > .pu__pie { background: var(--fk-noche-fondo); }
   body:not(.kid, .light-theme) .primer-uso .pu--lista .pu-listo { background: var(--fk-noche-renglon); }
@@ -133,6 +133,7 @@ body:not(.kid) .primer-uso .pu-lugar > .logo-suelto { width: min(0.74 * var(--lo
 @media (max-width: 1023px) {
   body:not(.kid, .light-theme) :is(.logo-suelto, .logo-suelto linearGradient) { --metal: var(--noche); }
   body:not(.kid) :is(.primer-uso, .pu-hoja--codigo) .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); }
+  body:not(.kid) .primer-uso .pu--lugares .pu-boton--otro { background: var(--fk-azul-noche); box-shadow: var(--fk-franja-borde); }
   body.light-theme:not(.kid) .primer-uso .pu--lugares .pu-total { background: var(--fk-selva); }
   body:not(.kid) .primer-uso .pu--lugares .pu__salidas > .pu-despues { min-height: min(62px, 9vh); background: var(--fk-franja); box-shadow: var(--fk-franja-borde); color: var(--fk-franja-tinta); font-size: min(1.25rem, 5.4vw); }
   body:not(.kid) .primer-uso .pu--lugares .pu-despues > .icon { --fk-icon-size: 34px; filter: drop-shadow(0 1.5px 1px color-mix(in srgb, black 40%, transparent)); }

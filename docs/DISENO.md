@@ -23,10 +23,6 @@
 3. Lo que nace en el lienzo se trae acá.
 4. Si chocan, decide el usuario.
 
-El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
-
-[`capturas/`](capturas/README.md): la app hoy.
-
 ---
 
 ## 2. Para quién
@@ -70,7 +66,9 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 ## 5. Cómo se ve
 
-**Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; la [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
+**El ejemplo para las cuatro cuentas**: ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande y con gracia; paisaje de día y noche; casillas neutras, color en el logo; pocas palabras.
+
+**Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([395](DECISIONS/395-los-colores-no-se-confunden.md)), con su nombre.
@@ -86,7 +84,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Oscuro:** [cada espacio, su color](DECISIONS/392-como-te-llamas-con-paisaje.md); nunca todo de uno.
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
 - **Íconos,** en su sello, con [cosas de Colombia](DECISIONS/394-la-primera-vez-con-paisaje.md) y pocos huecos. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** uno por pantalla, según ella. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Tino:** uno por pantalla. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
@@ -112,7 +110,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Lleva:
 
-1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
+1. El enlace del lienzo ([RELEVO](RELEVO.md), 3) y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.
 3. Las reglas nuevas, para "Contexto".
 4. Los casos extremos, el error, el pago vencido y deshacer.
@@ -124,7 +122,6 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
 - **Una a la vez.** Hoy, la 1.
 - **Adentro:** el **recorrido** en la app de hoy, por apartados con número y nombre: qué pasa con cada botón, al deslizar, volver o equivocarse, en claro y oscuro; "Tócalo"; y **Errores, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
-- **Un cambio** va en la página de su ventana.
 
 ---
 

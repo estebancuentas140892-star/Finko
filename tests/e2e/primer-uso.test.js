@@ -184,7 +184,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#onboarding-nombre').fill('Camila');
     await onb(page).locator('.pu-casilla__marca').click();
     await page.locator('#form-onboarding [type="submit"]').dblclick();
-    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await expect(page.locator('#lugares-titulo')).toContainText('Toca un lugar');
     await onb(page).locator('[data-action="lugar-otros"]').dblclick();
     await expect(onb(page).locator('.pu-otros')).toBeVisible();
     await expect(page.locator('#lugar-monto')).toHaveCount(0);
@@ -235,7 +235,7 @@ test.describe('primer uso (ADR 271)', () => {
     await lugar(page, 'nequi').click();
     await expect(volver).toHaveAttribute('aria-label', 'Volver a los lugares');
     await volver.click();
-    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await expect(page.locator('#lugares-titulo')).toContainText('Toca un lugar');
     await expect(volver).toHaveAttribute('aria-label', 'Volver a tu nombre');
 
     await lugar(page, 'nequi').click();

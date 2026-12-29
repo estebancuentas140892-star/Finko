@@ -206,7 +206,7 @@ export default {
     {
       id: 'dinero', titulo: '4. Dónde está tu dinero',
       pasos: [
-        { id: 'lugares', titulo: 'Los lugares', dice: 'Los más usados. El color va solo en el logo. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
+        { id: 'lugares', titulo: '¿Dónde tienes tu dinero?', dice: 'NUEVO, por aprobar: “Dime dónde está tu dinero” y “Toca un lugar”. En un celular corto queda solo la pregunta. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
         { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. La caneca de la esquina lo quita y devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
         { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'borrar', titulo: 'Tocó “Borrar” en el teclado', dice: 'Quita el último número. Dejarlo apretado borra todo.', antes: async (p) => { await enNequi(p, '420000'); await tecla(p, 'borrar'); }, foco: true },

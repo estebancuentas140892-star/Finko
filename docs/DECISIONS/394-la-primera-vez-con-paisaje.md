@@ -22,11 +22,14 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
 - **D10. Lo que acepta lleva el verde de "Lo hago después"** (pedido de Astrid, 2026-12-29): "Ver mi dinero", "Listo" y el total. "Lo hago después" se distingue por su letra dorada y su tinto. De noche esa franja es azul, y lo que acepta sigue en verde. "Continuar", "Entrar" y todo botón principal de Primera impresión, también: Astrid escogió un solo verde viendo los dos ([imagen](../relevo/colores/verde-principal.webp)). El resto de la app sigue en esmeralda hasta su turno.
 - **D11. La calculadora es otra pieza** (pedido de Astrid, 2026-12-29: no se veía la división). Entre ella y lo de arriba va el hueco oscuro que separa el paisaje, sin línea dorada. El fondo de las teclas es un tono más hondo que ellas, y todas tienen borde y sombra: las de la primera fila se perdían. Igual en "Entra con tu familia".
 - **D12. Tino va como Astrid lo dibujó:** la torre de siete granos y su color exacto. Claude le había puesto cuatro granos y otra oreja, y Astrid lo devolvió. **Un dibujo de Astrid no se cambia:** solo se le pone el pelo, y cada color vuelve a su tono ([cómo](../relevo/tino/donde/pelo.py)).
+- **D13. "Dime dónde está tu dinero"** (idea de Astrid, 2026-12-29; el reparto lo propone Claude y falta su visto). Arriba, debajo de "¡Mucho gusto, Laura!", Tino lo pide; en el cuadro, "Toca un lugar". Así no se repiten el nombre ni la pregunta. En un celular corto, donde la frase de Tino no cabe, el cuadro lleva "Dime dónde está tu dinero" en un renglón. Un lector de pantalla oye las dos.
+- **D14. La 4.1 es el ejemplo para toda la app** (Astrid, 2026-12-29). Su visto es a ese diseño, en claro y oscuro; no al resto del cuadro 4.
+- **D15. "Otro lugar", en el azul noche de "Lo hago después"** (pedido de Astrid, 2026-12-29), en claro y en oscuro. En claro se distingue del verde de "Ver mi dinero"; en oscuro deja de ser gris (cambia la D3).
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia
 
-- La misma pregunta dentro de Inicio: su portada es verde noche ([304](304-la-portada-de-inicio-verde-noche.md)) y se revisa con Inicio.
+- La misma pregunta dentro de Inicio, también su texto: su portada es verde noche ([304](304-la-portada-de-inicio-verde-noche.md)) y se revisa con Inicio.
 - Las pantallas de los niños y el computador.
 
 ## Consecuencias
