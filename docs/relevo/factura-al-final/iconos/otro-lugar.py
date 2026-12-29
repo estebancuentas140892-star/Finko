@@ -115,3 +115,28 @@ for s,k,ac,mas_ in (('K','k','y','y'),('T','t','o','n')):
     c,ch=chipo(3.4,5.8); on=ondas(9.2,8.15,(1.6,3,4.4),.4,38); c,ch,on=(R(g,-6) for g in (c,ch,on))
     O['moneda'+s]=[[k,path(lim(fr.difference(mo.buffer(.75)).difference(c.buffer(.35)).difference(on)))],[ac,path(U([ch,on]))],['y',path(mo.difference(cr))],['n',path(cr)]]
 json.dump(O,open('/tmp/t/otro.json','w'))
+# iconos de "Lo hago despues", de una sola figura
+D={}
+def arco(x0,x1,y,h,n=40,p=2): return [(x0+(x1-x0)*i/n,y+h*(1-abs(2*i/n-1)**p)) for i in range(n+1)]
+postes=U([rb(.6,3,3.4,22.4,1.3),rb(20.6,3,23.4,22.4,1.3)])
+tela=Polygon(arco(4.8,19.2,8.2,2.6)+arco(4.8,19.2,8.2,8.6,p=2.6)[::-1]).buffer(.5)
+cu=U([LineString([(2,6.2),(5.2,8.4)]).buffer(.62),LineString([(22,6.2),(18.8,8.4)]).buffer(.62)])
+fl=U([LineString([(x,14),(x,y)]).buffer(.5) for x,y in ((7.6,17.6),(9.8,19.2),(12,19.7),(14.2,19.2),(16.4,17.6))])
+franja=LineString(arco(3.5,20.5,8.5,5.6,p=2.4)).buffer(.5)
+D['hamaca']=path(U([postes,cu,U([tela,fl]).difference(franja)]))
+taza=U([Polygon([(3.4,9.6),(16.6,9.6),(16,15.5),(13.6,19),(6.4,19),(4,15.5)]).buffer(.9).buffer(-.3)])
+asa=Point(17.2,13).buffer(3.6).difference(Point(17.2,13).buffer(1.75)).difference(taza.buffer(-.2))
+hu=U([LineString([(cx+.95*math.sin(t/10*math.pi*2),1.2+t*.58) for t in range(0,11)]).buffer(.72) for cx in (7.4,12.6)])
+D['tinto']=path(U([taza,asa,hu,rb(1.6,20.6,18.6,22.8,1)]))
+vid=U([Polygon([(5.2,4),(18.8,4),(18.4,7.4),(13.3,12),(18.4,16.6),(18.8,20),(5.2,20),(5.6,16.6),(10.7,12),(5.6,7.4)]).buffer(.3)])
+vacio=U([Polygon([(7.6,4.6),(16.4,4.6),(16.2,6.9),(7.8,6.9)]),Polygon([(12,13.6),(16.3,17.2),(16.4,18),(14.4,18),(12,15.9),(9.6,18),(7.6,18),(7.7,17.2)])])
+D['arena']=path(U([vid.difference(vacio),rb(3.2,.8,20.8,3.9,1.2),rb(3.2,20.1,20.8,23.2,1.2)]))
+json.dump(D,open('/tmp/t/desp.json','w'))
+# la hamaca, mas grande y sin huecos finos (caja de 34 x 24)
+P=U([rb(-4.8,1,-1.8,23,1.4),rb(25.8,1,28.8,23,1.4)])
+tl=Polygon(arco(1.5,22.5,7.2,2.2)+arco(1.5,22.5,7.2,12.4,p=2.7)[::-1]).buffer(.7)
+cu=U([LineString([(-3,3.4),(2,7.6)]).buffer(.8),LineString([(27,3.4),(22,7.6)]).buffer(.8)])
+fr1=LineString(arco(0,24,7,8.3,p=2.6)).buffer(.6).intersection(Polygon(arco(3.2,20.8,0,24,p=8)+[(12,-1)]).buffer(0))
+fl=U([LineString([(x,12),(x,y)]).buffer(.75) for x,y in ((5.6,19.4),(8.8,21.8),(12,22.4),(15.2,21.8),(18.4,19.4))])
+D['hamaca']=path(U([P,cu,tl.difference(fr1),fl.difference(tl)]))
+json.dump(D,open('/tmp/t/desp.json','w'))
