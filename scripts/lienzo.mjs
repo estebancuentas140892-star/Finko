@@ -107,15 +107,16 @@ ${telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x)}
 function tableroSugerencia(s, n, img) {
   const p = PAPEL.claro;
   const ancho = s.ancho ?? 393;
-  const w = 2 * ancho + 152;
-  const lado = (titulo, color, src, dice = '') => `
+  const n1 = s.columnas ?? 2;
+  const w = n1 * ancho + 56 * (n1 - 1) + 96;
+  const lado = (titulo, color, src, dice = '', medida = s) => `
 <div style="width: ${ancho}px; display: flex; flex-direction: column; gap: 18px">
 <div style="align-self: flex-start; padding: 6px 18px; border-radius: 20px; background: ${color}; color: #FFFFFF; font-size: 24px; line-height: 32px; font-weight: 700">${titulo}</div>
-${telefono(src, `${s.titulo}: ${titulo}`, s)}${dice && `
+${telefono(src, `${s.titulo}: ${titulo}`, medida)}${dice && `
 <div style="font-size: 22px; line-height: 31px; color: ${p.apoyo}">${esc(dice)}</div>`}
 </div>`;
   const hoy = typeof s.hoy === 'string' ? img(s.hoy, 'claro') : img(`s${n}-hoy`, 'claro');
-  const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i ? '' : ' (recomendada)'}`, i ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice)).join('')
+  const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i ? '' : ' (recomendada)'}`, i && !o.nombre.startsWith('A') ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice, { ...s, ...o })).join('')
     ?? lado('Con el cambio', '#184E40', img(`s${n}-cambio`, 'claro'));
   return { w, html: caja(p, w, `<div style="min-height: 84px; font-size: 34px; line-height: 42px; font-weight: 800">${n}. ${esc(s.titulo)}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 20px">${lado('Hoy', '#55615B', hoy, s.diceHoy)}${cambios}
@@ -315,7 +316,7 @@ async function main() {
     (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).map(([tema, sub]) => ({ paso, tema, sub }))));
   ventana.sugerencias.forEach((s, i) => {
     if (typeof s.hoy === 'object') trabajos.push({ paso: { ...s.hoy, id: `s${i + 1}-hoy` }, tema: 'light', sub: 'claro' });
-    if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: 'light', sub: 'claro', otra: s.otra }));
+    if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: o.tema ?? 'light', sub: 'claro', otra: s.otra }));
     else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: 'light', sub: 'claro', otra: s.otra });
   });
   if (trabajos.some((t) => t.otra) && !process.env.FK_OTRA) throw new Error('Hay cambios sin publicar: di en FK_OTRA dónde está su copia');

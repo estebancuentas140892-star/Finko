@@ -118,12 +118,45 @@ async function quitarSinQuerer(p) {
   await accion(p, 'lugar-quitar');
   await p.waitForTimeout(600);
 }
-async function codigoCorto(p) {
-  await p.route('**/rest/**', (r) => r.abort());
+async function hojaCodigo(p) {
   await accion(p, 'nube-codigo-nino');
-  await p.locator('#nube-codigo-nino').fill('ABC');
-  await p.locator('#form-nube-codigo-nino [type="submit"]').click();
-  await p.locator('#onboarding-hoja [role="alert"]').waitFor();
+  await p.locator('#nube-codigo-nino').blur();
+}
+
+/** Muestra de "Entra con tu familia" con las piezas de la primera vez. Al aprobarla pasa a config/nube-view.js. */
+async function codigoFinko(p, cual, codigo = '', falta = '') {
+  if (cual === 'A') {
+    await p.evaluate(({ codigo, falta }) => {
+      const f = document.querySelector('#form-onboarding');
+      f.querySelector('.pu-llegada__marca').outerHTML = '<button type="button" class="pu__volver" aria-label="Volver"><span>Volver</span></button>';
+      f.classList.add('pu--lugares');
+      f.querySelector('.pu-globo > span').textContent = 'Entra con el código de tu familia.';
+      f.querySelector('.pu__titulo').textContent = '¿Cuál es tu código?';
+      const campo = f.querySelector('#onboarding-nombre');
+      campo.placeholder = 'Escríbelo aquí';
+      campo.value = codigo;
+      campo.style.letterSpacing = codigo ? '.08em' : '';
+      f.querySelector('.pu-nombre > label').outerHTML = falta
+        ? `<p class="pu-falta"><svg class="icon"><use href="#i-alert"/></svg><span>${falta}</span></p>`
+        : '<label for="onboarding-nombre">Son 8 letras o números</label>';
+      f.querySelector('.pu-casilla').innerHTML = '<div class="pu-aceptar" style="flex-direction:column;justify-content:center;gap:2px;padding-inline:14px;text-align:center;cursor:default;box-shadow:none"><span>Pídelo a quien ya usa Finko</span><span style="font-weight:500">Está en Ajustes, Familia, Su teléfono</span></div>';
+      f.querySelector('.pu-boton').textContent = 'Entrar';
+      f.querySelector('.pu__salidas').remove();
+    }, { codigo, falta });
+    return;
+  }
+  await hojaCodigo(p);
+  await p.evaluate(({ cual, codigo }) => {
+    const h = document.querySelector('.pu-hoja');
+    h.style.cssText += ';--pu-curva:var(--fk-aviso-curva);--pu-punta:var(--fk-aviso-punta);gap:5px;padding-inline:12px';
+    const cab = h.querySelector('.pu-hoja__cabeza');
+    cab.style.cssText = 'position:relative;justify-content:center;min-height:48px;padding:0 52px;margin-bottom:9px;text-align:center';
+    cab.querySelector('button').style.cssText = 'position:absolute;right:4px;top:2px';
+    const cuadros = [...'        '].map((_, i) => `<span style="flex:1;display:grid;place-items:center;height:56px;border-radius:${i % 4 === 0 ? '16px 6px 6px 16px' : i % 4 === 3 ? '6px 16px 16px 6px' : '6px'};${i === 3 ? 'margin-right:10px;' : ''}background:var(--fk-pieza-nombre);box-shadow:inset 0 0 0 2px ${i === codigo.length ? 'var(--fk-pz-girasol)' : 'transparent'};font:800 1.5rem var(--fk-font-display)">${codigo[i] ?? ''}</span>`).join('');
+    h.querySelector('.pu-codigo').outerHTML = `<section class="pu-nombre" style="padding:10px 12px 12px"><label>Son 8 letras o números</label>${cual === 'C' ? `<div style="display:flex;gap:4px;margin-top:8px">${cuadros}</div>` : '<textarea rows="1" placeholder="Escribe el código"></textarea>'}</section>`;
+    h.querySelector('.pu-hoja__ayuda').outerHTML = '<div class="pu-aceptar" style="flex-direction:column;justify-content:center;gap:2px;text-align:center;cursor:default;box-shadow:none"><span>Pídelo a quien ya usa Finko</span><span style="font-weight:500">Está en Ajustes, Familia, Su teléfono</span></div>';
+    h.querySelector('.pu-boton').style.borderRadius = 'var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva)';
+  }, { cual, codigo });
 }
 
 async function terminos(p) {
@@ -291,9 +324,18 @@ export default {
       hoy: { contraste: true, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
     },
     {
-      titulo: 'Escribió mal el código familiar', estado: 'propuesta', otra: true,
-      porque: 'Sin internet, hoy un código de tres letras responde “Sin conexión”. Con el cambio dice lo que de verdad falta: son 8.',
-      hoy: { antes: codigoCorto }, antes: codigoCorto,
+      titulo: '“Entra con tu familia”, más Finko', estado: 'propuesta', otra: true, columnas: 4,
+      porque: 'Se siente como otra pantalla: título a un lado, renglón de formulario y piezas sueltas. Además, si faltan letras y no hay internet, hoy dice “Sin conexión”. En las tres opciones dice lo que de verdad falta.',
+      hoy: { antes: hojaCodigo }, diceHoy: 'Una ventana distinta a las demás de la primera vez.',
+      opciones: [
+        { nombre: 'A. Con Tino', dice: 'La misma pantalla del nombre: Tino, la pregunta al centro, piezas que encajan y volver arriba a la izquierda.', antes: (p) => codigoFinko(p, 'A') },
+        { nombre: 'B. Ventana que encaja', dice: 'Sigue siendo una ventana, con las piezas juntas y todo al centro.', antes: (p) => codigoFinko(p, 'B') },
+        { nombre: 'C. Ocho cuadros', dice: 'Se ve cuántas letras faltan. Con letra grande, los cuadros quedan muy pequeños.', antes: (p) => codigoFinko(p, 'C', 'ABC') },
+        { nombre: 'A, mientras escribe', dice: 'Tino se va y quedan el código y “Entrar”, igual que con el nombre.', antes: async (p) => { await codigoFinko(p, 'A', 'ABC'); await tecladoDelCelular(p); } },
+        { nombre: 'A, si le faltan letras', dice: 'El aviso toma el lugar del rótulo y nada se mueve.', antes: (p) => codigoFinko(p, 'A', 'ABC', 'Son 8, y escribiste 3') },
+        { nombre: 'A, en oscuro', dice: 'Las mismas piezas en verde noche.', antes: (p) => codigoFinko(p, 'A', 'ABCD2345'), tema: 'dark' },
+        { nombre: 'A, en un celular pequeño', dice: 'Todo cabe sin deslizar, con la letra al 130 %.', antes: (p) => codigoFinko(p, 'A', ''), ancho: 320, alto: 568, letra: 130 },
+      ],
     },
     {
       titulo: 'Los documentos dicen “Borrador v0.2”', estado: 'propuesta', otra: true,
