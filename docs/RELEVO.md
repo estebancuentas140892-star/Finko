@@ -48,7 +48,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
 - "Entra con tu familia" (ADR 390): en la app. **Se espera** que Astrid la pruebe con dos teléfonos.
-- **"¿Cómo te llamas?" con paisaje** (ADR 392, PR 287): sin líneas que delineen. **Se espera** que escoja entre [3 formas](relevo/como-te-llamas/sin-lineas-claro.jpg); luego, el lienzo. Después, quitar el teclado de letras (ADR 393).
+- **"¿Cómo te llamas?" con paisaje** (ADR 392, PR 287): **Se espera** que escoja entre [3 formas](relevo/como-te-llamas/sin-lineas-claro.jpg); luego, el lienzo. Sigue quitar el teclado de letras (ADR 393).
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
