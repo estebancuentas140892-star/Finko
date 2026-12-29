@@ -1019,3 +1019,48 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos sueltos, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola ramita. Dos brazos y dos orejas, sin dedos de más.
 ```
+
+## 36. "¿Cómo te llamas?"
+
+Sale en: lo primero que se ve al abrir la app. Es el saludo de siempre, más de cerca y con una mano en la línea. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-saludo.webp) y la [ventana vacía](tino/ventana-saludo.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO (tino-original): es el dibujo del que partes. Tino ya saluda ahí, y así se queda.
+2. EL BOCETO (boceto-como-te-llamas): te muestra ese mismo Tino más de cerca y, punteado, lo único que cambia. No copies las líneas punteadas, ni los círculos con números, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+3. LA VENTANA VACÍA (ventana-como-te-llamas): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+QUÉ PASA: es la primera vez que la persona abre la app. Tino se asoma por el borde de la ventana, como quien se asoma al balcón, y la saluda con cariño. Está feliz y tranquilo. Es una escena sencilla, sin chistes.
+
+SOLO CAMBIA UNA MANO. TODO LO DEMÁS ES EL SVG, TAL CUAL:
+- La cabeza, el hocico, las orejas, los ojos, la sonrisa abierta con su lengua, los bigotes, el lápiz detrás de la oreja, el cuello y el pecho no se redibujan: se copian del SVG con la misma forma, los mismos colores y el mismo grosor de línea.
+- La mano que saluda, la de la derecha, tampoco cambia.
+- No alargues el hocico y no engordes la cabeza, el cuello, el cuerpo ni los brazos.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. LA CABEZA Y LA CARA: iguales a las del SVG.
+2. LA MANO QUE SALUDA: igual a la del SVG, abierta y levantada debajo del hocico.
+3. LA MANO NUEVA: la otra mano ya no está sobre el carriel. Descansa sobre el borde de la ventana, relajada, con la palma hacia abajo. Tiene un pulgar y tres dedos cortos y redondos, igual que la mano que saluda. Los dedos se doblan sobre el borde y cuelgan un poco por delante. Su parte más baja llega a 91 % del alto del lienzo, no más. No aprieta, no araña y no tiene uñas.
+4. EL BRAZO DE ESA MANO: baja del mismo hombro del SVG hasta la mano, con el mismo grueso del brazo del SVG o más delgado. Se ve por delante del cuerpo, con su contorno.
+5. LA CORREA: sigue cruzada en el pecho, con su hebilla, igual a la del SVG, y se pierde detrás del borde. El carriel no se dibuja: ni la bolsa, ni sus franjas de colores, ni sus flecos.
+6. EL CUERPO: Tino está detrás del borde, no parado encima. Se ve del pecho hacia arriba y termina en un corte recto horizontal, a 88 % del alto del lienzo. Ese corte va sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Solo los dedos de la mano nueva pasan de ahí. Las piernas y la barriga no se ven.
+
+EL TAMAÑO: Tino llena el lienzo. De la punta de la oreja más alta al corte del cuerpo ocupa 81 % del alto, y con los bigotes ocupa cerca del 90 % del ancho.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes y las manos no tocan los bordes del lienzo. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 93 % del ancho de la ventana. La línea dorada pasa entera y continua por delante del cuerpo y tapa el corte: se ve que Tino está detrás. Solo los dedos de la mano nueva tapan un pedazo de esa línea, sin tocar la casilla blanca de "¿Cómo te llamas?". Las orejas quedan debajo de "Soy Tino, el guatín", sin tocarlo. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon tu dibujo encima del SVG, con la cabeza del mismo tamaño. ¿La cabeza, el hocico, la sonrisa, el cuello y la mano que saluda coinciden?
+2. ¿La mano nueva se ve apoyada de verdad en el borde, relajada y con los mismos dedos que la otra?
+3. ¿No quedó ningún pedazo del carriel?
+4. ¿Tino se ve detrás del borde, con la línea dorada continua por delante de su cuerpo y sin una raya oscura abajo?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos nuevos, letras, números, líneas de movimiento, rayitas junto a la nariz (la app ya las pone), sombrero, café, monedas, billetes, otros personajes, marcos ni un segundo Tino. Dos brazos, dos manos y dos orejas, sin dedos de más.
+```
