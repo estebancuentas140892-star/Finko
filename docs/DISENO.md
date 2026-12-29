@@ -20,8 +20,8 @@
 
 1. **Quien publica un diseño lo actualiza en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
-3. Si nació en el lienzo, se trae acá antes de programar.
-4. Antes de cada pedido se comparan. Si chocan, decide el usuario.
+3. Lo que nace en el lienzo se trae acá.
+4. Si chocan, decide el usuario.
 
 El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
 
@@ -85,8 +85,8 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [cada espacio, su color](DECISIONS/392-como-te-llamas-con-paisaje.md); nunca todo de uno.
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
-- **Íconos,** en su sello. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** uno por pantalla; actúa según ella. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Íconos,** en su sello, con [cosas de Colombia](DECISIONS/394-la-primera-vez-con-paisaje.md) y pocos huecos. **Logos** en su metal, nunca planos ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
+- **Tino:** uno por pantalla, según ella. Grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras de su línea. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
@@ -122,9 +122,9 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 **El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
-- **Se crea una a la vez.** Por ahora, solo la 1.
+- **Una a la vez.** Hoy, la 1.
 - **Adentro:** el **recorrido** en la app de hoy, por apartados con número y nombre: qué pasa con cada botón, al deslizar, volver o equivocarse, en claro y oscuro; "Tócalo"; y **Errores, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
-- **Un cambio** se dibuja en la página de su ventana.
+- **Un cambio** va en la página de su ventana.
 
 ---
 
