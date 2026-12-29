@@ -4485,8 +4485,9 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 }
 .papel-teclado .papel-fichas .atajo-monto__k { font-size: 0.8125rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
 .papel-teclado .papel-fichas .atajo-monto__v { font-size: 0.875rem; font-weight: var(--fk-font-extrabold); color: var(--fk-text-secondary); }
-/* Con el teclado que hace cuentas (ADR 387), más junto: el botón de abajo se ve entero. */
-.form-papel--tira .papel-teclado:has([data-pregunta-on] > .kp-zona) { gap: 10px; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+/* Con el teclado que hace cuentas (ADR 387), más junto: el botón de abajo se ve
+   entero. Arriba no se recorta: ahí va la zona de toque de volver. */
+.form-papel--tira .papel-teclado:has([data-pregunta-on] > .kp-zona) { gap: 10px; padding-block-end: calc(8px + env(safe-area-inset-bottom, 0px)); }
 .form-papel--tira .papel-teclado > [data-pregunta-on]:has(> .kp-zona) { margin-block: 0; }
 .form-papel--tira .papel-teclado > [data-pregunta-on] > .papel-fichas { margin-block-end: 0; }
 
