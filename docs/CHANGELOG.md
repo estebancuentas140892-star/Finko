@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
+
+SW v1174. [ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md).
+
+- El saludo comparte renglón con el logo o la flecha, y la frase queda solo para el lector de pantalla.
+- La flecha se acomoda en `botones-y-ventanas.css`: esa hoja va en una capa que le gana a `primer-uso.css`.
+- Inicio sin cuentas usa las mismas piezas y no cambió: espera su turno.
+
 ### feat(primer-uso): TIN.22, el total es el primer renglón · 2026-12-28
 
 SW v1173. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).

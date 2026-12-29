@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: el total es el primer renglón. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-28. Última tarea cerrada: Tino grande o no sale en los pequeños. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino, grande o no sale, en los pequeños - 2026-12-28**
+El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
+
 **El total es el primer renglón - 2026-12-28**
 En "¿Dónde tienes tu dinero?". Un solo lugar lleva el color de su banco ([ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md)). SW v1173.
 
@@ -40,9 +43,6 @@ Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-ap
 
 **Distribuir paga cada fijo desde su cuenta - 2026-12-28**
 Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1169.
-
-**La primera vez a prueba de todo - 2026-12-28**
-Entiende "50 mil", duda de $50 y nota cuando no es un nombre ([ADR 382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)). SW v1168.
 
 ---
 
