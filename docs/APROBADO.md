@@ -139,7 +139,7 @@
 - **Estado:** sin dibujo
 - **Aprobado:**
   - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). En la app; falta su visto.
-  - 2026-12-29. Efectivo, un billete clásico y colombiano: cerrado asoma como las demás; abierto, completo. Falta escoger el dibujo ([generador](relevo/billete/colombiano.mjs)).
+  - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago, como en la vida real ([pedido](relevo/tarjeta-de-credito.md)).
 - **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).
 
@@ -171,4 +171,4 @@
 - **Aprobado:**
   - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
   - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
-- **Sigue:** su turno. El usuario quiere cambiar más adelante el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).
+- **Sigue:** su turno. Más adelante cambia el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).
