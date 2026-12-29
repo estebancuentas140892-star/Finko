@@ -250,7 +250,7 @@ test.describe('primer uso (ADR 271)', () => {
     const nombre = page.locator('#onboarding-nombre');
     const seguir = page.locator('#form-onboarding [type="submit"]');
     await nombre.fill('3001234567');
-    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola!', { useInnerText: true });
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola! Soy Tino', { useInnerText: true });
     await onb(page).locator('.pu-casilla__marca').click();
     await seguir.click();
     await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre.');
@@ -684,7 +684,7 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
     };
     if (enElNombre) {
       await grande();
-      await expect(onb(page).getByText('Soy Tino, el guatín')).toBeVisible();
+      await expect(onb(page).getByText('El guatín que te ayuda con tu dinero')).toBeVisible();
     } else {
       await expect(onb(page).locator('.pu__tino')).toBeHidden();
       expect((await medir()).sobra).toBe(0);

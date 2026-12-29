@@ -59,10 +59,10 @@
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)).
   - 2026-12-28, Tino, grande en los pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg), [386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-  - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea. La pregunta, dentro del nombre.
+  - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea; dice "¡Hola! Soy Tino". La pregunta, dentro del nombre.
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dos dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y "Dime cuánto hay" ([boceto](relevo/tino/boceto-dime.webp)). Después, en las de niños, su hijo con la mamá.
-- **Sigue:** que la pruebe en su celular y diga si quedó satisfecho. Lo legal, un abogado.
+- **Sigue:** que la pruebe y diga si quedó satisfecho. Lo legal, un abogado.
 
 ## 2. Inicio
 

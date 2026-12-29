@@ -14,9 +14,9 @@
 **Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en cuatro momentos:
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
-2. **Al aprobarlo el usuario:** **en ese momento, antes de las pruebas y de publicar,** la versión aprobada reemplaza a la anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. La página separa **"Lo que aprobaste, ya aplicado"** de **"Te falta revisar"**.
-3. **Al publicarlo:** "Cómo van" dice que ya está en la app. El apartado sigue ahí.
-4. **Cuando el usuario lo ve ahí y dice que quedó como le gusta:** sale del lienzo.
+2. **Al llegar al resultado que el usuario quiere:** en ese momento, antes de las pruebas y de publicar, reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
+3. **Al aprobarlo él por su número:** "Cómo van" lo dice, y se prueba y se publica.
+4. **Aprobado y publicado:** sale del lienzo.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
 - Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
@@ -39,20 +39,17 @@
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
 - Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
 - También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
-- Una sugerencia aprobada pasa a "Hoy", ya aplicada.
+- Una sugerencia escogida pasa a su cuadro, ya aplicada.
 - **Todo se ve tal cual la app** (regla del usuario, 2026-12-29). Lo que no esté en ella va abajo, bajo el título "TODAVÍA NO ESTÁ EN LA APP". Nunca se mezclan.
 
 ## Mostrar, aprobar, publicar, borrar
 
 Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el lienzo no es un depósito de bocetos. Cada ventana lleva sus apartados numerados, y se trabaja **un apartado a la vez:**
 
-1. El usuario lo revisa y dice qué cambiar, en el chat o en "Escribe aquí".
-2. Claude le muestra los diseños que recomienda, y escoge.
-3. El lienzo se actualiza con el cambio, y él lo vuelve a mirar. Se corrige hasta que quede satisfecho.
-4. Dice que ese apartado está aprobado, con el título que lee en el lienzo.
-5. Se prueba todo: tamaños, claro y oscuro, los tres niveles y los casos extremos.
-6. Lo que está bien se publica de una vez. Un detalle de diseño que aparezca va a Sugerencias, con su imagen, dónde pasa y la propuesta, y se organiza con el usuario. Antes de publicar solo se arregla lo que dañe datos o dinero, o no deje seguir.
-7. Cuando el usuario lo vea en el lienzo y diga que quedó como le gusta, el apartado **se quita del todo,** también su pantalla, y se sigue con el siguiente. Publicarlo no basta. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo (2026-12-29).
+1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: ensayo, propuestas, lienzo, aprobación por número, pruebas y publicación.
+2. Pide los cambios en el chat o en "Escribe aquí".
+3. Lo que aparezca al probar va a Sugerencias, con su imagen, dónde pasa y la propuesta.
+4. Aprobado y publicado, el apartado **se quita del todo,** también su pantalla. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo.
 
 **Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.
 
@@ -63,7 +60,7 @@ Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el l
 - En el recorrido, su renglón lleva `visto: ['claro']`, para que no se vuelva a dibujar.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).
 
-**Solo se borra lo que cumple las tres:** el usuario lo vio aplicado ahí, dijo que quedó como le gusta y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
+**Solo se borra lo que cumple las tres:** el usuario lo vio aplicado ahí, lo aprobó por su número y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
 
 ## Pasos
 

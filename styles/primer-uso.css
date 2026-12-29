@@ -230,9 +230,9 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-abierto__cabeza > .bank-avatar { flex: none; width: 46px; height: 46px; }
 .pu-abierto__cabeza > h2 { position: relative; flex: 1; min-width: 0; margin: 0; color: inherit; font-family: var(--fk-font-display); font-size: min(1.375rem, 6.2vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; outline: none; }
 /* Quitar es la esquina de la pieza, como Volver es la de la pantalla (ADR 385 D17). */
-.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 62px; height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) 32px; background: color-mix(in srgb, black 30%, transparent); box-shadow: inset 1.5px -1.5px 0 color-mix(in srgb, var(--marca-tinta), transparent 62%); color: var(--marca-tinta); cursor: pointer; }
+.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--fk-esquina-ancho); height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 1.5px -1.5px 0 color-mix(in srgb, var(--marca-tinta), transparent 62%); color: var(--marca-tinta); cursor: pointer; }
 .pu-abierto__quitar > .icon { --fk-icon-size: 25px; stroke-width: 2.4; }
-.pu-total:not([hidden]) + .pu-abierto .pu-abierto__quitar { border-radius: 0 var(--pu-punta) var(--pu-punta) 32px; }
+.pu-total:not([hidden]) + .pu-abierto .pu-abierto__quitar { border-radius: 0 var(--pu-punta) var(--pu-punta) var(--fk-esquina-curva); }
 .pu-dato { border-radius: var(--pu-punta); }
 .pu-dato__texto { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0; border: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(1.625rem, 6.6vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
 .pu-dato__nota { margin: 0; font-size: 1rem; line-height: 1.35; }
