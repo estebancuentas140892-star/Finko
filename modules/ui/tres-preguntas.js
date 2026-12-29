@@ -95,7 +95,7 @@ const _persona = d => `<span class="preg-cara preg-cara--yo" aria-hidden="true">
 /** El sticker que Tino pega en la categoría, según lo que se respondió. Se ve pegarlo solo recién dicho. */
 function _sticker(m, d) {
   const r = d.depende && _razon(m);
-  return r ? `<span class="sr-only">, </span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'}>${icon(r.icono)}${r.nombre}</span>` : '';
+  return r ? `<span class="sr-only">, ${r.nombre}</span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'} aria-hidden="true">${icon(r.icono)}</span>` : '';
 }
 
 /** Lo que ya se habló: cada pregunta y, debajo, su respuesta. Necesidad o deseo no lleva renglón: queda en el sticker. */
@@ -106,7 +106,7 @@ const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && p !== POR_QUE 
 }).join('');
 
 /** Las dos respuestas, en la conversación: ahí mismo se toca una. */
-const _htmlRazones = (m, d) => `<div class="preg-opciones" role="group" aria-label="Escoge una">${_RAZONES.map(x => _poner('caracter', x.valor, x.valor === m.caracter, `${icon(x.icono)}<span>${x.nombre}</span>`)).join('')}</div>`;
+const _htmlRazones = (m, d) => `<div class="preg-opciones" role="group" aria-label="Escoge una">${_RAZONES.map(x => _poner('caracter', x.valor, x.valor === m.caracter, `${icon(x.icono)}<span>${x.nombre}</span>`)).join('')}</div>${_persona(d)}`;
 
 /**
  * La conversación, hasta donde va: sube a medida que se habla. En la primera
