@@ -7,7 +7,7 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | en la app (ADR 388) | mientras se escribe: el botón, el verde unido, la ventana junto al teclado y un color para el tema claro. Se le muestran opciones |
+| ¿Cómo te llamas? | en la app (ADR 388) | mientras se escribe: el botón, el verde unido, la ventana junto al teclado y un color para el tema claro. [Opciones](como-te-llamas/opciones.webp), hechas con [`muestra.cjs`](como-te-llamas/muestra.cjs) sobre la app. **Astrid escoge el color** (se recomienda menta); lo demás ya va igual en las tres |
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
 | Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
