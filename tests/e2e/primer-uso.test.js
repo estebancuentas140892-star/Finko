@@ -208,7 +208,8 @@ test.describe('primer uso (ADR 271)', () => {
   test('con un banco ya usado, "Cerrar" va al lado de "Otro", que no se estira (ADR 385 D12)', async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 873 });
     await pasarNombre(page);
-    const abrir = () => onb(page).locator('[data-action="lugar-otros"]').click();
+    // Sale donde estaba "Agregar otro lugar": el segundo de dos toques seguidos no cuenta.
+    const abrir = async () => { await page.waitForTimeout(410); await onb(page).locator('[data-action="lugar-otros"]').click(); };
     await abrir();
     await onb(page).locator('.pu-otros [data-lugar]').nth(3).click();
     await page.locator('#lugar-monto').fill('5000');
