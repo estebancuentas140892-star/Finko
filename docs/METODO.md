@@ -49,10 +49,10 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 **La forma de trabajar, con el lienzo** (regla del usuario, 2026-12-29, igual para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)):
 
 1. **Al abrir una sección,** **todo su recorrido** va al lienzo, como lo haría cualquiera: qué pasa con cada botón, al deslizar, volver, dejar vacío o escribir mal. Lo que falle, en "Errores".
-2. Claude muestra propuestas, hasta llegar al resultado que el usuario quiere. **Escoger o corregir no es aprobar.**
-3. Se monta en el lienzo **en ese momento,** en vez del anterior.
+2. Claude muestra propuestas hasta que el usuario acepte una, **solo cómo se ve: sin pruebas ni publicar.** Aceptar no es aprobar.
+3. La aceptada va al lienzo **en ese momento,** en vez de la anterior.
 4. El usuario lo revisa ahí y **aprueba por número de cuadro.** Ese es el visto bueno.
-5. Se prueba todo y se publica, sin esperar el resto de la ventana. Lo que se encuentre va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
+5. **Ahí sí** se prueba todo y se publica, sin esperar el resto de la ventana. Lo que se encuentre va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
 6. Lo aprobado y publicado sale del lienzo.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
@@ -116,7 +116,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Sin visto bueno: "Falta su visto".
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
 3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
-4. **Se monta en la app de una vez** (sección 3), y se prueba en cada espacio donde sale.
+4. **Se monta en la app de una vez** (sección 3).
 5. Con su visto bueno, un PR de solo documentos se une sin preguntar.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.

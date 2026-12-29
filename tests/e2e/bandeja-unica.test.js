@@ -186,7 +186,7 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
     await abrir(page, 'nuevo-ingreso-puntual');
     const hoja = page.locator('.modal-overlay[data-open]').last();
     const bandeja = hoja.locator('.bandeja--etapa');
-    await expect(bandeja.locator('.bandeja__q')).toHaveText('¿Cuánto te llegó?');
+    await expect(bandeja.locator('.bandeja__q')).toHaveText('¿Cuánto recibiste?');
     await expect(bandeja.locator('[data-kp-sistema]')).toHaveText('Usar el teclado del teléfono');
     // GUI.2 (ADR 219 D3): "Siguiente" es una tecla más.
     await expect(bandeja.locator('.kp > [data-etapa-seguir]')).toBeVisible();

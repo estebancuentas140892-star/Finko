@@ -19,7 +19,7 @@ import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { normalizarPersonal } from '../dominio/personales/logic.js';
 import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
-import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
+import { anotarIngreso, corregirIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { calcularTransferencia, normalizarTransferencia } from '../dominio/tesoreria/logic/transferencias.js';
 import { bancoClase } from '../infra/bancos.js';
@@ -100,22 +100,24 @@ const _GUARDAR = {
   gasto(m, d) {
     const categoria = m.categoria ?? 'Otros';
     const { ids: [id], deshacer, sugerir } = anotarGastos([{
-      datos: { monto: m.monto, categoria, ...detalleDe(m.nombre, categoria), fecha: m.fecha, cuentaId: m.cuentaId ?? '', cuotas: m.cuotas ?? '', nota: m.nombre.trim(), enMoneda: m.enMoneda },
+      datos: { monto: m.monto, categoria, ...detalleDe(m.nombre, categoria), ...(m.caracter ? { caracter: m.caracter } : {}), fecha: m.fecha, cuentaId: m.cuentaId ?? '', cuotas: m.cuotas ?? '', nota: m.nombre.trim(), enMoneda: m.enMoneda },
       adjuntoId: d.factura(),
     }]);
     return { parte: 'gast', deshacer, despues: sugerir, ver: { accion: 'gasto-detalle', id } };
   },
 
   ingreso(m) {
-    const { deshacer } = anotarIngreso(
-      { monto: m.monto, descripcion: m.nombre.trim() || 'Ingreso', categoria: m.categoria ?? '', fecha: m.fecha, cuentaId: m.cuentaId ?? '' },
+    const datos = { monto: m.monto, descripcion: m.nombre.trim() || m.fuente || 'Ingreso', categoria: m.categoria ?? '', fecha: m.fecha, cuentaId: m.cuentaId ?? '' };
+    if (m.corrige) return { parte: 'movimientos', titulo: 'Quedó corregido', deshacer: corregirIngreso(m.corrige, datos), ver: { accion: 'ingreso-detalle', id: m.corrige } };
+    const { id, deshacer } = anotarIngreso(
+      datos,
       {
         fijoId: m.frecuencia ? m.fijoId ?? null : null,
         repite: m.frecuencia && !m.fijoId ? { frecuencia: m.frecuencia, diaPago: m.frecuencia === 'Quincenal' ? 15 : Number(m.fecha.slice(8)) } : null,
         cuentaNueva: m.bancoNuevo ? _cuentaEn(m.bancoNuevo, m.bancoNuevo, 0) : null,
       },
     );
-    return { parte: 'movimientos', deshacer };
+    return { parte: 'movimientos', deshacer, ver: { accion: 'ingreso-detalle', id } };
   },
 
   transferir(m) {

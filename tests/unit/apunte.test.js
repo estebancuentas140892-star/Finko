@@ -70,7 +70,7 @@ describe('un retiro es una transferencia al efectivo (ADR 324)', () => {
 describe('cómo empieza el + (ADR 381 D13 a D22)', () => {
   const nombres = html => [...html.matchAll(/<b>(.*?)<\/b>/g)].map(x => x[1]);
   it('los cinco, y solo cerrar', () => {
-    expect(nombres(htmlQue())).toEqual(['Gasté', 'Me llegó', 'Presté', 'Retiré', 'Transferí']);
+    expect(nombres(htmlQue())).toEqual(['Gasté', 'Recibí', 'Presté', 'Retiré', 'Transferí']);
     expect(htmlQue()).toContain('modal-close');
     expect(htmlQue()).not.toContain('mano-atras');
   });

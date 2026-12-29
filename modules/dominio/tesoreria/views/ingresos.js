@@ -610,7 +610,7 @@ function _renderIngresoPuntualItem(ing, oculto, extra = false) {
   // fila (`.list-item__solo-hoja`): solo lo copia la hoja.
   return `
     <article class="list-item list-item--detalle${extra ? ' list-item--extra' : ''}" data-id="${_esc(ing.id)}">
-      <button class="list-item__detalle" type="button" data-action="fila-detalle"
+      <button class="list-item__detalle" type="button" data-action="ingreso-detalle"
               aria-label="Ver detalle: ${desc}, +${montoTxt}"></button>
       <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body">
@@ -653,7 +653,7 @@ export function renderFormIngresoPuntual() {
   const catOpts = _opcionesCategoria();
 
   return `
-    <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto te llegó?">
+    <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto recibiste?">
       <div class="form-group">
         <label for="ingreso-p-monto" class="label">¿Cuánto recibiste?</label>
         <input id="ingreso-p-monto" name="monto" class="input input--big-amount"

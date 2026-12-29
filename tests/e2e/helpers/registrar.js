@@ -118,8 +118,7 @@ export async function escogerQue(page, tipo = 'gasto') {
 
 /** Atrás hasta cómo contarlo: en un gasto, pregunta por pregunta. */
 export async function aComo(page) {
-  await aLaPregunta(page, 0);
-  await page.click('#mano-atras');
+  while (await page.locator('#modal-mano:is([data-pantalla="preguntas"], [data-pantalla="apunte"])').count()) await page.click('#mano-atras');
 }
 
 /** Desde el formulario, atrás hasta "¿Qué quieres anotar?" y otra cosa. */
@@ -129,33 +128,67 @@ export async function cambiarQue(page, tipo) {
   await llenarAMano(page, tipo);
 }
 
-const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+/** Las preguntas de un gasto y de un ingreso, en orden (ADR 381 D1). */
+export const EN_QUE = 0;
+export const POR_QUE = 1;
+export const CUANTO = 2;
+export const CON_QUE = 3;
+export const CUANDO = 4;
+export const MAS = 5;
 
-/** A una de las tres preguntas de un gasto (ADR 381): 0 cuánto, 1 en qué, 2 con qué. En los demás formularios no hace nada. */
-export async function aLaPregunta(page, paso) {
-  await expect(page.locator('#modal-mano[data-open] :is(.preg, #mano-monto)').first()).toBeVisible();
-  if (await _enPreguntas(page) && !(await page.locator(`.preg [data-paso="${paso}"][aria-current]`).count())) await page.click(`.preg [data-paso="${paso}"]`);
+const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
+const _paso = async page => Number(await page.locator('#modal-mano').getAttribute('data-paso'));
+
+/**
+ * Responde hasta llegar a una, como lo haría la persona: lo que ya está
+ * respondido no se toca. Desde una de más adelante, "Cambiar una respuesta".
+ * @param {{ categoria?: string, valor?: string, cuenta?: string }} [con] Sin decirlo, lo primero de la lista.
+ */
+export async function aLaPregunta(page, paso, { categoria = '', valor = '18000', cuenta = '' } = {}) {
+  await expect(page.locator('#modal-mano[data-open] :is(.preg__q, #mano-monto)').first()).toBeVisible();
+  if (!await _enPreguntas(page)) return;
+  const elegir = (cual, v) => page.locator(`.preg-panel ${cual}${v ? `[data-valor="${v}"]` : ''}`).first().click();
+  for (let i = 0; i < 8 && await _paso(page) !== paso; i += 1) {
+    const va = await _paso(page);
+    if (va > paso && va < MAS) { await page.click('#mano-atras'); continue; }
+    if (va === MAS) {
+      await page.click('#mano-cuerpo [data-hoja="corregir"]');
+      await page.click(`#mano-mini [data-paso="${paso}"]`);
+    } else if (va === EN_QUE) await elegir(':is([data-campo="fuente"], [data-campo="categoria"])', categoria || (await page.locator('.preg-panel [data-valor="Una venta"]').count() ? 'Una venta' : ''));
+    else if (va === CUANTO) {
+      if (!await page.inputValue('#mano-monto')) await page.fill('#mano-monto', valor);
+      await page.click('#mano-pie [data-action="mano-guardar"]');
+    } else if (va === CON_QUE) {
+      await elegir(':is([data-campo="cuentaId"], [data-campo="bancoNuevo"])', cuenta);
+      // Con una tarjeta de crédito, a cuántas cuotas.
+      if (cuenta.startsWith('tc:')) await page.click('#mano-mini [data-campo="cuotas"]');
+    } else if (va === POR_QUE) await page.click('.preg-opciones [data-valor="necesidad"]');
+    else await elegir('[data-campo="fecha"]', '');
+  }
+  await expect(page.locator('#modal-mano')).toHaveAttribute('data-paso', String(paso));
 }
 
-/** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
+/** Al final, le pone nombre. En los demás formularios, lo escribe en su campo y sale de él. */
 export async function nombrar(page, texto) {
-  await aLaPregunta(page, 1);
-  await page.fill('#mano-nombre', texto);
-  await page.locator('#mano-nombre').blur();
+  if (!await _enPreguntas(page)) { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); return; }
+  await aLaPregunta(page, MAS);
+  await page.click('#mano-cuerpo [data-hoja="nombre"]');
+  await page.fill('#mano-casilla', texto);
+  await page.click('#mano-mini [data-action="mano-casilla"]');
 }
 
 /** El valor y, si se pide, el nombre que se ven. */
 export async function esperar(page, valor, nombre) {
-  await aLaPregunta(page, 0);
+  await aLaPregunta(page, CUANTO);
   await expect(page.locator('#mano-monto')).toHaveValue(valor);
   if (nombre === undefined) return;
-  await aLaPregunta(page, 1);
-  await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
+  if (await _enPreguntas(page)) await expect(page.locator('#preg-lleva')).toContainText(nombre);
+  else await expect(page.locator('#mano-nombre')).toHaveValue(nombre);
 }
 
-/** El botón de abajo. Un gasto se aprueba en la última pregunta. */
-export async function guardarAMano(page) {
-  if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
+/** El botón de abajo. Con preguntas, responde lo que falte y genera la factura. */
+export async function guardarAMano(page, con = {}) {
+  await aLaPregunta(page, MAS, con);
   await page.click('#mano-pie [data-action="mano-guardar"]');
 }
 
@@ -169,4 +202,18 @@ export async function cerrarFactura(page, ...textos) {
   for (const t of textos) await expect(factura).toContainText(t);
   await factura.locator('[data-action="modal-close"]').click();
   await expect(factura).toHaveCount(0);
+}
+
+/** Un micrófono de mentira: va antes de abrir la app. */
+export const conMicrofono = page => page.addInitScript(() => {
+  window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() { this.onend?.(); } abort() {} };
+});
+
+/** Con "¿Cómo lo anotas?" a la vista: lo dice hablando. */
+export async function decir(page, texto) {
+  await page.click('[data-action="apunte-hablar"]');
+  await page.click('[data-action="apunte-empezar"]');
+  await page.waitForFunction(() => window.__escucha);
+  await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), texto);
+  await page.click('[data-action="apunte-listo"]');
 }

@@ -340,7 +340,7 @@ function _acreditarIngreso(ingreso) {
  *   cuentaNueva?: object|null }} [opciones] `repite`: además lo deja como
  *   ingreso fijo. `fijoId`: es el de este mes de un fijo que ya existe (ADR
  *   227 D5). `cuentaNueva`: la cuenta que hay que crear, con saldo 0.
- * @returns {{ cuenta: string, deshacer: () => void }}
+ * @returns {{ id: string, cuenta: string, deshacer: () => void }}
  */
 export function anotarIngreso(datos, { repite = null, fijoId = null, cuentaNueva = null } = {}) {
   const creada = cuentaNueva ? guardar('cuentas', cuentaNueva) : null;
@@ -353,6 +353,7 @@ export function anotarIngreso(datos, { repite = null, fijoId = null, cuentaNueva
   const pintar = () => { updSaldo(); renderListaIngresos(); renderListaIngresosPuntuales(); };
   pintar();
   return {
+    id,
     cuenta: (S.cuentas ?? []).find(c => c.id === ingreso.cuentaId)?.nombre ?? '',
     deshacer: () => {
       const plan = planDeshacer(S, id);
@@ -363,6 +364,54 @@ export function anotarIngreso(datos, { repite = null, fijoId = null, cuentaNueva
       if (creada && !(S.cuentas.find(c => c.id === creada.id)?.saldo)) eliminar('cuentas', creada.id);
       pintar();
       announce('Listo: el ingreso no quedó anotado.');
+    },
+  };
+}
+
+const _pintarPuntuales = () => { updSaldo(); renderListaIngresosPuntuales(); };
+
+/**
+ * Corrige un ingreso ya anotado: las cuentas quedan como si se hubiera
+ * anotado así desde el principio. Quien llama ya vio que no está repartido.
+ * @param {string} id
+ * @param {Record<string, any>} datos Lo de `normalizarIngresoPuntual`.
+ * @returns {() => void} Vuelve a como estaba.
+ */
+export function corregirIngreso(id, datos) {
+  const actual = () => S.ingresosPuntuales.find(i => i.id === id);
+  const pasar = (nuevo) => {
+    const i = actual();
+    if (!i) return;
+    if (!i.sinEfectoSaldo) { _ajustarSaldoCuenta(i.cuentaId, -i.monto); _ajustarSaldoCuenta(nuevo.cuentaId, +nuevo.monto); }
+    editar('ingresosPuntuales', id, nuevo);
+    _pintarPuntuales();
+  };
+  const { descripcion, monto, categoria = null, cuentaId, fecha } = actual();
+  pasar(normalizarIngresoPuntual(datos));
+  return () => pasar({ descripcion, monto, categoria, cuentaId, fecha });
+}
+
+/**
+ * Quita un ingreso sin preguntar, porque se puede deshacer. null si no es
+ * seguro (ya se repartió): "Deshacer movimiento" dice por qué.
+ * @param {string} id
+ * @returns {{ ingreso: object, cuentaId: string|undefined, deshacer: () => void }|null}
+ */
+export function borrarIngreso(id) {
+  const plan = planDeshacer(S, id);
+  if (!plan.ok) return null;
+  const ingreso = { ...S.ingresosPuntuales.find(i => i.id === id) };
+  if (!aplicarDeshacer(plan)) return null;
+  _pintarPuntuales();
+  return {
+    ingreso,
+    cuentaId: Object.keys(plan.cuentas)[0],
+    deshacer: () => {
+      if (S.ingresosPuntuales.some(i => i.id === id)) return;
+      guardar('ingresosPuntuales', ingreso);
+      for (const [c, d] of Object.entries(plan.cuentas)) _ajustarSaldoCuenta(c, -d);
+      _pintarPuntuales();
+      announce('Listo: el ingreso volvió.');
     },
   };
 }

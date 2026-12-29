@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.12, Recibí (antes Me llegó), pregunta por pregunta y con su factura · 2026-12-29
+
+SW v1184. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
+
+- Es una conversación: Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
+- Se ve como un chat: Tino a un lado y la inicial de la persona al otro. Lo dicho va subiendo.
+- En un gasto pregunta si fue necesidad o deseo apenas se escoge la categoría, si ella no lo dice, y Tino pega ese sticker.
+- "Un servicio", "Pensión" y "Subsidio" en lo que se recibe.
+- Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
+- Al hablar de otra cosa ("ayer saqué del fondo"), la fecha dicha no se pierde.
+- También en Gasté, sin casillas arriba. "Seguir" solo va con la cifra, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega, y la tarjeta de crédito, a cuántas cuotas.
+- La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
+
 ### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
 
 SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).

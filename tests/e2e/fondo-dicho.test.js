@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, llenarAMano, nombrar } from './helpers/registrar.js';
+import { abrirLaCaja, conMicrofono, decir, escogerQue } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const CUENTAS = [cuenta('b', 'Bancolombia', 1_000_000), cuenta('e', 'Efectivo', 50_000)];
@@ -14,6 +14,7 @@ const fondo = montoActual => ({ fondoEmergencia: { activo: montoActual > 0, meta
 const FRASE = 'Ayer saqué 100 mil del fondo';
 
 async function abrir(page, { nivel = 'principiante', lugar = 'gast', hay = 500_000 } = {}) {
+  await conMicrofono(page);
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, estadoBase({ cuentas: CUENTAS, ahorro: fondo(hay), config: { ultimaVersionVista: 9999, semanaVista: '2099-01-01', nivel } }));
   await page.goto(`/#${lugar}`);
@@ -50,8 +51,8 @@ for (const [nivel, lugar] of [['principiante', 'gast'], ['intermedio', 'tesoreri
 
 test('en el Apunte rápido de Inicio lleva al fondo, con el valor y la fecha', async ({ page }) => {
   await abrir(page, { lugar: 'dash' });
-  await llenarAMano(page);
-  await nombrar(page, FRASE);
+  await escogerQue(page);
+  await decir(page, FRASE);
   await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece dinero que sacas de tu fondo');
   await page.locator('#modal-mano').getByRole('button', { name: 'Seguir' }).click();
   await guardar(page);

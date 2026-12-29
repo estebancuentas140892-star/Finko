@@ -198,10 +198,11 @@ function _hacer(datos, e) {
   dispatch(boton, e);
 }
 
-/** Un gasto abre su hoja; lo demás, Movimientos con su nombre puesto. */
+/** Un gasto abre su hoja y un ingreso, en el teléfono, su factura; lo demás, Movimientos con su nombre puesto. */
 function _ver(el, e) {
   const { id, tipo } = el.dataset;
   if (tipo === 'gasto') { _hacer({ action: 'gasto-detalle', id, desde: 'movimientos' }, e); return; }
+  if (tipo === 'ingreso' && window.matchMedia?.('(max-width: 1023.98px)').matches) { _hacer({ action: 'ingreso-detalle', id }, e); return; }
   cerrarModal(_modal());
   const m = movimientosPreparados().find(x => x.id === id && x.tipo === tipo);
   EventBus.emit('movimientos:ver', { texto: m ? tituloMovimiento(m) : '' });

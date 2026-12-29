@@ -1,6 +1,6 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya están cómo empieza el + y Gasté completo; siguen los otros cuatro.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya están cómo empieza el +, Gasté y Me llegó completos; siguen los otros tres.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
@@ -21,10 +21,10 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cada una ap
 |---|---|---|
 | 1. La factura sellada **(en la app)** | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-sellada.js`, `styles/factura-sellada.css` |
 | 1b. Cómo empieza el + **(en la app)** | En Inicio, qué se anota. En Día a día, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío. Falta en las otras secciones: va con la parte 5 | `ui/entrada.js`, `styles/entrada.css`, `_pintarEntrada()` en `ui/mano.js` |
-| 2. Las tres preguntas **(Gasté, en la app)** | Faltan Me llegó, Presté, Retiré y Transferí | `ui/tres-preguntas.js`, `styles/tres-preguntas.css`, `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
+| 2. Las preguntas, una a la vez **(Gasté y Me llegó, en la app)** | Faltan Presté, Retiré y Transferí | `ui/tres-preguntas.js`, `styles/tres-preguntas.css`, `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
 | 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
-| 3. Aprobar **(Gasté, en la app)** | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
-| 4. Volver a abrirla **(gastos del día a día, en la app)** | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
+| 3. Aprobar **(Gasté y Me llegó, en la app)** | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
+| 4. Volver a abrirla **(gastos del día a día e ingresos, en la app)** | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
 | 5. Las demás puertas | El + de las otras secciones, y lo que llega por voz, foto o mensaje | `ui/anotar.js`, `ui/anotar-vista.js`, `ui/mano.js` |
 | 6. Quitar lo que sobra | El resaltador y los campos dentro del papel, con sus pruebas | `pnpm run sin-uso` |
 
@@ -47,7 +47,7 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cada una ap
 
 ## En qué va, para seguir desde otra cuenta
 
-Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retiré, y Gasté completo.** Sigue Me llegó. La muestra es un solo archivo y se corrige ahí mismo.
+Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retiré, y Gasté y Me llegó completos.** Sigue Presté. La muestra es un solo archivo y se corrige ahí mismo.
 
 | Tema | Estado | Se ve en |
 |---|---|---|
@@ -72,28 +72,30 @@ Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retir�
 
 ## Si otra cuenta continúa
 
-Astrid pidió el 2026-12-29 dejar esto listo para que siga la cuenta de Carlos Mario. **No hay nada a medias:** todo está en `main`, y de Me llegó no se ha programado nada.
+Astrid pidió el 2026-12-29 dejar esto listo para que siga la cuenta de Carlos Mario. **Me llegó ya está,** desde esa cuenta. No hay nada a medias.
 
 **Lo que falta**
 
 1. **El visto de Astrid a Gasté,** anotando un gasto en su celular. No frena lo demás: si corrige algo, se corrige también en los otros.
-2. **Los cuatro que siguen,** uno a la vez y publicado antes del siguiente: Me llegó, Presté, Retiré y Transferí. Mientras tanto usan el formulario anterior.
+2. **Los tres que siguen,** uno a la vez y publicado antes del siguiente: Presté, Retiré y Transferí. Mientras tanto usan el formulario anterior.
 3. **Los Tinos,** abajo.
 
 **Cada formulario, paso a paso**
 
 1. Mirar cómo queda en [`muestra.html`](muestra.html), que ya trae los cinco con sus preguntas.
-2. **Las preguntas:** `_enPreguntas()`, en `ui/mano.js`, hoy solo deja pasar `gasto`. `ui/tres-preguntas.js` tiene los textos y las listas de Gasté escritos fijos: se reciben según el tipo.
-3. **La factura:** `abrirFactura()`, en `ui/factura-sellada.js`, solo lee `S.gastos`. Tiene que leer también lo que guarda ese tipo.
+2. **Las preguntas:** `_enPreguntas()`, en `ui/mano.js`, deja pasar los tipos que están en `_DE`, en `ui/tres-preguntas.js`: ahí van las palabras de cada uno.
+3. **La factura:** `abrirFactura()`, en `ui/factura-sellada.js`, lee gastos e ingresos. Lo de cada tipo va en su `_DE`: sus renglones, dónde queda y cómo se borra.
 4. **Al aprobar:** `_terminar()`, en `ui/mano.js`, abre la factura en vez del aviso "Quedó en ...".
-5. **Volver a abrirla** desde Movimientos y desde su sección. Hoy `ui/recibo-gasto.js` solo la abre para los gastos del día a día.
+5. **Volver a abrirla** desde Movimientos y desde su sección. La abren `gasto-detalle` e `ingreso-detalle`; Corregir vuelve a las preguntas, con `corrige`.
 6. **Probar** con las ayudas de `tests/e2e/helpers/registrar.js`, en los tres niveles, y que Deshacer deje las cuentas como estaban.
 7. Al terminar los cuatro, quitar el formulario anterior (parte 6).
 
-| Formulario | Sus tres preguntas |
+Las preguntas van una por pantalla, y en los cinco siguen igual: ¿cuándo? y ¿quieres agregar algo más? (381 D1 y D2).
+
+| Formulario | Sus propias preguntas, en orden |
 |---|---|
-| Me llegó | ¿Cuánto te llegó? ¿De qué fue? ¿A dónde llegó? |
-| Presté | ¿Cuánto prestaste? ¿A quién? ¿De dónde salió? |
+| Recibí (antes Me llegó) | ¿De qué fue? ¿Cuánto recibiste? ¿A dónde llegó? |
+| Presté | ¿A quién? ¿Cuánto prestaste? ¿De dónde salió? |
 | Retiré | ¿Cuánto sacaste? ¿De dónde lo sacaste? La tercera ya viene puesta: "Ahora está en" Efectivo |
 | Transferí | ¿Cuánto pasaste? ¿De dónde salió? ¿A dónde llegó? |
 
@@ -113,9 +115,9 @@ Astrid pidió el 2026-12-29 dejar esto listo para que siga la cuenta de Carlos M
 ```text
 Continúa con Registrar, lo que venía haciendo la cuenta de Astrid. Corre pnpm run relevo y lee docs/relevo/factura-al-final/README.md, la parte "Si otra cuenta continúa": ahí está qué quedó listo, qué falta y cómo se hace. No rediseñes nada: el diseño ya está aprobado (ADR 381) y se ve en muestra.html.
 
-Ya está en la app: cómo empieza el +, y Gasté completo, con sus tres preguntas y la factura con el sello.
+Ya está en la app: cómo empieza el +, y Gasté y Me llegó completos, pregunta por pregunta y con la factura con el sello.
 
-Sigue Me llegó, con el mismo recorrido de Gasté: ¿cuánto te llegó?, ¿de qué fue?, ¿a dónde llegó?, y al aprobar sale su factura con el sello. Pruébalo en los tres niveles, publícalo y muéstrame cómo quedó. Después, uno a la vez: Presté, Retiré y Transferí.
+Sigue Presté, con el mismo recorrido: ¿a quién?, ¿cuánto prestaste?, ¿de dónde salió?, y al aprobar sale su factura con el sello. Pruébalo en los tres niveles, publícalo y muéstrame cómo quedó. Después, uno a la vez: Retiré y Transferí.
 
 Antes de programar, abre el PR en borrador y anota en el relevo que lo tiene esta cuenta. Los dibujos de Tino los hace Astrid: no los esperes ni los dibujes.
 ```

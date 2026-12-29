@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, leerEstado, sembrarSiVacio } from './helpers/estado.js';
-import { aLaPregunta, esperar, llenarAMano, nombrar } from './helpers/registrar.js';
+import { CON_QUE, CUANTO, MAS, aLaPregunta, esperar, llenarAMano, nombrar } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -66,16 +66,18 @@ test('desde "¿De dónde salió?": se crea y el gasto sigue como estaba, ya con 
   await abrir(page, 'dash');
   await page.locator('.nav-item--registrar').tap();
   await llenarAMano(page);
+  await aLaPregunta(page, CUANTO);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await nombrar(page, 'Zapatos');
-  await aLaPregunta(page, 2);
+  await aLaPregunta(page, CON_QUE);
   await page.locator('#mano-form [data-hoja="cuenta"]').tap();
   await page.getByRole('button', { name: 'Agregar tarjeta de crédito' }).tap();
   await crearla(page);
   await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
-  await expect(page.locator('.preg__una').last()).toContainText('Tarjeta');
+  await page.locator('#mano-mini [data-campo="cuotas"][data-valor="1"]').tap();
   await esperar(page, '80.000', 'Zapatos');
-  await aLaPregunta(page, 2);
+  await aLaPregunta(page, MAS);
+  await expect(page.locator('#preg-lleva')).toContainText('Tarjeta');
   await expect(page.locator('.fk-toast')).toHaveCount(0);
   await page.locator('#mano-pie [data-action="mano-guardar"]').tap();
   await expect.poll(async () => (await tarjeta(page))?.saldoTotal).toBe(80_000);
@@ -88,14 +90,15 @@ test('si se cierra sin crearla, vuelve al gasto', async ({ page }) => {
   await abrir(page, 'dash');
   await page.locator('.nav-item--registrar').tap();
   await llenarAMano(page);
+  await aLaPregunta(page, CUANTO);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await nombrar(page, 'Zapatos');
-  await aLaPregunta(page, 2);
+  await aLaPregunta(page, CON_QUE);
   await page.locator('#mano-form [data-hoja="cuenta"]').tap();
   await page.getByRole('button', { name: 'Agregar tarjeta de crédito' }).tap();
   await page.locator('#modal-agregar-cuenta [data-action="modal-close"]:visible').first().tap();
-  await expect(page.locator('.preg__una').last()).toContainText('Nequi');
   await esperar(page, '80.000', 'Zapatos');
+  await expect(page.locator('#preg-lleva')).toContainText('Nequi');
   await expect(page.locator('.fk-toast')).toHaveCount(0);
 });
 
@@ -103,10 +106,12 @@ test('la primera compra no la deja vencida, aunque lleve meses en Finko', async 
   await abrir(page, 'dash', { compromisos: [VISA] });
   await page.locator('.nav-item--registrar').tap();
   await llenarAMano(page);
+  await aLaPregunta(page, CUANTO);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await nombrar(page, 'Zapatos');
-  await aLaPregunta(page, 2);
-  await page.locator('.preg-rejilla [data-valor="tc:tc"]').tap();
+  await aLaPregunta(page, CON_QUE);
+  await page.locator('.preg-panel [data-valor="tc:tc"]').tap();
+  await page.locator('#mano-mini [data-campo="cuotas"][data-valor="1"]').tap();
   await page.locator('#mano-pie [data-action="mano-guardar"]').tap();
   await expect.poll(async () => (await tarjeta(page)).fechaInicio).toBe('2027-01-01');
   await page.goto('/#deudas');

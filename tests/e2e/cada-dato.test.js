@@ -329,18 +329,17 @@ test.describe('Movimientos con la fila de Día a día (MOV.5, ADR 204)', () => {
     await expect(lista).not.toContainText(' · ');
   });
 
-  test('la hoja de un ingreso sigue diciendo qué es y la cuenta', async ({ page }) => {
+  test('la factura de un ingreso dice qué es y la cuenta (ADR 381)', async ({ page }) => {
     await sembrar(page, estadoMovimientos());
     await page.goto('/#movimientos');
     const quincena = page.locator('#lista-movimientos .mov-fila[data-id="i1"] .list-item__detalle');
     await expect(quincena).toBeVisible({ timeout: 15_000 });
     await quincena.click();
-    const hoja = page.locator('#modal-detalle-fila');
-    await expect(hoja).toHaveAttribute('data-open', '');
-    await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Quincena');
-    await expect(hoja.locator('.detalle-fila__sub')).toHaveText('Ingreso');
-    await expect(hoja.locator('.detalle-fila__monto')).toHaveText('+$2.150.000');
-    await expect(hoja.locator('.detalle-fila__notas li')).toHaveText(['Bancolombia Ahorros']);
+    const factura = page.locator('#modal-factura[data-open]');
+    await expect(factura.locator('.fac__cab > b')).toHaveText('Ingreso');
+    await expect(factura.locator('.fsel__que')).toHaveText('Quincena');
+    await expect(factura.locator('.fsel__total')).toContainText('$2.150.000');
+    await expect(factura.locator('.fac__fila').filter({ hasText: 'Llegó a' })).toContainText('Bancolombia');
   });
 
   test('en escritorio la fila v2 de MOV.4 no cambia', async ({ page }) => {

@@ -1313,7 +1313,7 @@ function _guardarIngreso(a) {
   if (!a.bancoNuevo && !a.cuentaId) { _abrirHoja(_cuentas().length ? 'cuenta' : 'bancos'); return; }
   const { frecuencia, fijo } = _repite(a);
   const queda = lineasDeComoQueda({ tipo: 'ingreso', monto: a.monto, cuentaId: a.bancoNuevo ? null : a.cuentaId, bancoNuevo: a.bancoNuevo }, S, _dichos());
-  const { deshacer } = anotarIngreso(
+  const { id, deshacer } = anotarIngreso(
     { monto: a.monto, descripcion: a.nombre || 'Ingreso', categoria: a.categoria ?? '', fecha: a.fecha, cuentaId: a.cuentaId ?? '' },
     {
       fijoId: frecuencia ? fijo?.id ?? null : null,
@@ -1322,7 +1322,7 @@ function _guardarIngreso(a) {
     },
   );
   cerrarModal(_overlay());
-  decirDondeQuedo({ parte: 'movimientos', deshacer, detalle: _loAnotado(a, queda) });
+  decirDondeQuedo({ parte: 'movimientos', deshacer, ver: { accion: 'ingreso-detalle', id }, detalle: _loAnotado(a, queda) });
 }
 
 function _guardarExtracto() {

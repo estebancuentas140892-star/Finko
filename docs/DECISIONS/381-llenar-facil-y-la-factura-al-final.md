@@ -11,10 +11,23 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 
 ## Decisión
 
-- **D1. Tres preguntas a la vista:** cuánto, en qué y con qué. La que se responde va resaltada, y lo que se toca (teclado, categorías o cuentas) está siempre abajo, en el mismo lugar.
-- **D2. Al responder una se abre la siguiente.** Tocar una ya respondida la corrige. La cuenta de siempre llega puesta.
+- **D1. Una conversación: Finko pregunta y la persona elige** (Carlos Mario, 2026-12-29; la escogió entre [tres formas](../relevo/uno-a-uno/muestra.html), [imagen](../aprobado/registrar-conversacion.jpg)). En qué o de qué fue, cuánto, con qué o a dónde y cuándo. Reemplaza las tres casillas a la vista que había aprobado Astrid: obligaban a escoger arriba.
+  - Arriba se lee lo hablado; abajo se toca, siempre en el mismo lugar. Lo de Finko va en claro, a la izquierda; lo que dice la persona, a la derecha, en el metal de lo que anota y con su ícono o el logo de su banco.
+  - Se ve como un chat (Carlos Mario, 2026-12-29; falta su visto): cada quien con su círculo. En uno, la cara de Tino, de un dibujo que ya está en la app; en el otro, la inicial de la persona, o el ícono de una persona si no hay nombre. El círculo es una firma, no una escena: no cuenta para "Tino, grande o no sale" ([386](386-tino-grande-o-no-sale-en-los-pequenos.md)).
+  - La respuesta va debajo de la pregunta. Lo dicho sube y se desvanece arriba: las opciones de abajo no pierden espacio, y deslizando se vuelve a leer.
+  - Los globos llevan la forma y el metal del cuadro de un banco ([311](311-los-logos-parejos-y-con-brillo.md)); los de la persona, volteados.
+  - "¿Fue una necesidad o un deseo?" va apenas se escoge la categoría, con sus dos respuestas dentro del chat: pequeñas y en cobre, con chulo y estrella (grandes y de color, no gustaron). Tino pega ese mismo dibujo en la esquina de la categoría, redondo y pequeño (lo escogió frente a una etiqueta con la palabra y a uno sobre el dibujo), y no queda otro renglón. Cambiar la categoría lo quita. En la factura no va: imita una de papel. En Movimientos, solo un dibujo, por decidir. Solo sale si la categoría no lo dice (Restaurantes, Café, Ropa); en Mercado o Salud ya se sabe ([162](162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)).
+  - Tino hace la primera pregunta, apoyado en la línea; después el espacio es de lo que se dice. Donde se vería pequeño no sale. Cambia el D18, que no lo ponía en el formulario.
+  - Las opciones sin dibujo propio llevan su ícono en un sello del color de lo que se anota.
+- **D2. Al responder una sale la siguiente.** "Seguir" solo va con la cifra. Nada dudoso viene puesto:
+  - Con más de una cuenta, ninguna está marcada, tampoco al hablar si no se dijo cuál. Con una sola, no se pregunta.
+  - Con tarjeta de crédito pregunta a cuántas cuotas. El sueldo, la pensión y el arriendo que llegan, cada cuánto.
+  - Lo dicho, leído o pegado salta lo que ya trae: se pregunta solo lo que falta. Sin fecha dicha, es hoy.
+  - Al final, "¿Quieres agregar algo más?": un nombre, la foto o cada cuánto llega, y "Cambiar una respuesta", que no borra las demás. El botón dice "No, generar la factura": nada mueve el saldo antes de tocarlo.
+  - **"¿Qué fue?" va ahí, al final y sin obligar** (2026-12-29): los detalles de la categoría para tocar, o escribirlo. Tras la categoría solo se pregunta necesidad o deseo.
+  - Si parece otra cosa (un pago fijo, un préstamo), se dice de una vez, sin preguntar lo de un gasto.
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
-- **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las tres preguntas ya respondidas, no a la factura.
+- **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las preguntas ya respondidas, no a la factura.
 - **D5. La animación completa sale una vez al día.** Después dura menos de medio segundo. Un toque la salta, y con "reducir movimiento" no hay animación.
 - **D6. El sello dice "Anotado", no "Aprobado",** y el papel aclara "Tu registro en Finko" y, en otra línea, "No es comprobante de pago".
 - **D7. La factura se enrolla en su renglón** de la lista y, al tocarlo, se desenrolla ya sellada. Ahí se corrige, se borra, se ve la foto y se pasa a Fijos.
@@ -33,7 +46,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Como arriba el pulgar no llega fácil, **deslizar el dedo hacia la derecha también vuelve un paso.** Es nuevo en la app: al programarlo se cuida que no choque con lo que ya se desliza (cerrar una ventana hacia abajo, las listas).
   - Salir con algo escrito no lo pierde: "No se guardó" y "Seguir llenándolo". En las demás ventanas sigue la pregunta "¿Salir sin guardar?" ([142](142-formularios-por-tarea.md) D8).
 - **D17. El papel no lleva íconos ni logos, y cada dato va en su casilla** (pedido de Astrid, 2026-12-28; así lo había acordado también con la cuenta de Linay). Lo que queda en la cuenta tiene su renglón: "Te quedan" o "Ahora tienes". El código de barras va al lado del sello, y las dos frases de abajo, centradas, una por línea. Partir en dos renglones es el último recurso: solo un nombre larguísimo. Con foto, corrección y saldo, la factura se aprieta para caber sin deslizar.
-- **D18. El nombre va en una barra arriba y la pregunta, fuera de ella** (pedido de Astrid, 2026-12-28). La barra es como la de los apartados: curva abajo, con línea dorada y el color de lo que se anota, o verde en "Apunte rápido". Volver y cerrar van dentro. Debajo, la pregunta; al final, Tino apoyado en el borde de los cuadros. Igual en "¿Qué quieres anotar?", "¿Cómo lo anotas?" y Hablar. En las preguntas del formulario no va: ahí se necesita el alto.
+- **D18. El nombre va en una barra arriba y la pregunta, fuera de ella** (pedido de Astrid, 2026-12-28). La barra es como la de los apartados: curva abajo, con línea dorada y el color de lo que se anota, o verde en "Apunte rápido". Volver y cerrar van dentro. Debajo, la pregunta; al final, Tino apoyado en el borde de los cuadros. Igual en "¿Qué quieres anotar?", "¿Cómo lo anotas?" y Hablar. En el formulario, solo en la primera pregunta (D1).
 - **D19. Cada ventana lleva un Tino hecho para su espacio:** Claude lo describe y Astrid lo dibuja ([cómo](../relevo/dibujos-de-tino.md)).
 - **D20. Cada formulario lleva el color de la sección donde queda lo anotado** (pedido de Astrid, 2026-12-28; [272](272-un-color-para-cada-parte.md) D2): Gasté, el de Día a día; Presté, el de Me deben; Me llegó, Retiré y Transferí, el azul de Mis cuentas; un pago fijo, el de Fijos. Va en la barra de arriba, en Hablar y en Leer documento. Me llegó deja el verde del Fondo, y Retiré, el turquesa de Inversión. A Astrid le gustó que compartan el azul. Me llegó, Retiré y Transferí estrenan dibujo, del trazo y el relleno de Gasté: una moneda que cae en la billetera, un billete que sale del cajero y dos tarjetas con una flecha. En la barra, el dibujo va sin cuadro. Falta que escoja si se distinguen además con una frase, con tres tonos o con una moneda blanca.
 - **D21. Volver y cerrar ocupan la esquina de la barra, con la forma de la caneca de un lugar** (Astrid, 2026-12-29; [imagen](../aprobado/registrar-volver.jpg)). Llegan hasta los bordes, en un tono más oscuro, y se toca toda la esquina. La curva dorada nunca queda suelta: con barra, se une a su línea; sin barra, como en la factura, baja de la línea de arriba y termina en el borde del celular. Volver, a la izquierda; cerrar, a la derecha. La medida es una sola, `--fk-esquina-*` en `tokens.css`, y la usa también la caneca. Reemplaza la punta redondeada del 2026-12-28 ([seis ideas](../relevo/factura-al-final/imagenes/por-escoger-volver.webp)): en la factura, su curva quedaba sola. Donde no hay casilla ni línea sigue el redondo del [ADR 367](367-volver-y-cerrar.md).
@@ -43,6 +56,8 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 
 ## Alternativas rechazadas
 
+- **Una pregunta grande por pantalla, o una lista que se va llenando** (D1): claras, pero la conversación le pareció fuera de lo común.
+- **Tres casillas arriba para ir escogiendo** (D1, hasta el 2026-12-29): había que decidir cuál tocar. Finko lo pregunta.
 - **Volver y cerrar abajo, los dos arriba a la izquierda, o en el borde de la portada:** abajo se tocan por error; las otras dos obligan a moverlos en toda la app.
 - **Cuadros en color vivo con dibujo negro, o en color suave con sello:** Astrid los vio al lado y escogió el profundo.
 - **Qué y cómo en la misma pantalla, o cómo junto a los números:** ahorra un toque, pero todo en un solo sitio abruma y confunde.
@@ -61,6 +76,12 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - "Ver dónde quedó" enrolla el papel en su renglón, y tocar el renglón lo desenrolla.
   - Corregir abre la ventana de siempre, con "Pasar a Fijos". La factura trae Corregir, Borrar y, si lo hay, Ver el documento.
   - En un celular bajito, la fecha y la foto salen después de escribir cuánto: el teclado con cuentas ([387](387-el-teclado-hace-cuentas.md)) ocupa ese espacio.
-  - Desde Movimientos, por ahora, solo los gastos del día a día abren su factura.
+  - Desde Movimientos, por ahora, solo los gastos del día a día y los ingresos abren su factura.
   - "Anotar otra cosa" no sale en el + de Día a día (D13): ahí ya se sabe que es un gasto.
+- **"Me llegó" pasa a llamarse "Recibí"** (Carlos Mario, 2026-12-29, pidió mejorarlo; falta su visto): una palabra, como Gasté, Presté y Retiré, y sirve para un sueldo, una venta o un regalo. Donde arriba dice Me llegó, es Recibí.
+- **En Recibí, además** (2026-12-29):
+  - En lugar de la foto lleva "Solo esta vez" o "Cada mes": Finko no guarda fotos de los ingresos.
+  - "¿De qué fue?" ofrece nueve: Sueldo, Una venta, Un servicio (lo que cobra una manicurista o quien trabaja por su cuenta), Trabajo extra, Arriendo, Pensión, Subsidio, Un regalo y Otro. Lo que se escribe solo lleva "Fue de" si se sabe qué es.
+  - Corregir abre las mismas tres preguntas, ya respondidas. El que ya se repartió no se corrige, y se dice por qué.
+  - La celebración del primer ingreso espera a que se cierre la factura, para no taparla.
 - La muestra y el orden para programarla: [`relevo/factura-al-final`](../relevo/factura-al-final/README.md).

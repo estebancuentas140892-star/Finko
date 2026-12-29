@@ -577,7 +577,7 @@ const _OTRA_ELEGIDA = { presto: 1, fondo: 1, presupuesto: 1, metas: 1, apartados
 const _INGRESOS = [
   [/\b(?<!\bmi )prima\b/, 'Prima de servicios', 'Prima'], [/\b(?:sueldo|salario|nomina|quincena)\b/, 'Salario', 'Sueldo'],
   [/\bpension\b/, 'Pensión', 'Pensión'], [/\bcesantias\b/, 'Cesantías', 'Cesantías'], [/\bsubsidio\b/, 'Subsidio', 'Subsidio'],
-  [/\b(?:venta|vendi|ventas)\b/, 'Venta', 'Venta'], [/\bhonorarios\b/, 'Honorarios', 'Honorarios'],
+  [/\b(?:venta|vendi|ventas)\b/, 'Venta', 'Venta'], [/\bhonorarios\b/, 'Honorarios', 'Honorarios'], [/\bservicios?\b(?! public)/, 'Servicios prestados', 'Servicio'],
   [/\bregal\w+\b/, null, 'Regalo'], [/\bpremio\b/, null, 'Premio'],
 ];
 

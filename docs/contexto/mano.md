@@ -21,8 +21,8 @@
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
 | Cómo empieza | `modules/ui/entrada.js`, `styles/entrada.css` | puro, salvo `acomodarTino()`: qué se anota y cómo. `_p.pantalla` es `que` o `como`; la mueven `_entrar()` y `_volverUnPaso()` en `mano.js` |
-| Gasté, en tres preguntas | `modules/ui/tres-preguntas.js`, `styles/tres-preguntas.css` | puro: la pregunta, la respuesta en grande y sus opciones. Solo el tipo `gasto`; `_enPreguntas()` en `mano.js` dice si va |
-| La factura con su sello | `modules/ui/factura-sellada.js`, `styles/factura-sellada.css` | `abrirFactura(id)`: recién anotado (la llama `quedo-en.js`) o al tocar un gasto (`gasto-detalle`, en `recibo-gasto.js`) |
+| Gasté y Recibí, como un chat | `modules/ui/tres-preguntas.js`, `styles/tres-preguntas.css` | puro: la pregunta, lo ya dicho y sus opciones. Los pasos: `EN_QUE`, `CUANTO`, `CON_QUE`, `CUANDO`, `POR_QUE` y `MAS`; `seSalta()` quita las que no van; `sinResponder()` dice cuál sigue. Las palabras de cada tipo, en `_DE`; `conPreguntas()` dice cuáles van |
+| La factura con su sello | `modules/ui/factura-sellada.js`, `styles/factura-sellada.css` | `abrirFactura(id)`: recién anotado (la llama `quedo-en.js`) o al tocar un gasto (`gasto-detalle`, en `recibo-gasto.js`) o un ingreso (`ingreso-detalle`). Lo que cambia entre los dos, en `_DE` |
 | La factura que se llena, en los otros tipos | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md) y [347](../DECISIONS/347-la-factura-de-papel-termico.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
 | Las formas de contarlo | `modules/ui/formas.js` | puro: `htmlFormas()`, en el + y en Inicio recién llegado (`registrar-forma`) |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
@@ -67,4 +67,5 @@
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.
 - 2026-12-29 MANO.9: el + empieza por qué y cómo, con Tino; deslizar a la derecha vuelve.
 - 2026-12-29 MANO.10: Gasté en tres preguntas, y la factura al final.
+- 2026-12-29 MANO.12: Recibí (antes Me llegó), y los dos como un chat, con necesidad o deseo.
 - 2026-12-28 MANO.8: cabe sin deslizar; una medida nueva se mira también en 360 x 740 ([ADR 375](../DECISIONS/375-registrar-cabe-sin-deslizar.md)).
