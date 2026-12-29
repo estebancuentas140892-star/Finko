@@ -24,10 +24,11 @@
 - **Estado:** en la app
 - **Aprobado:**
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)). Se ve en [`capturas/`](capturas/README.md).
-  - 2026-12-23. Qué espera de cada nivel. Principiante: guía, consejos y pistas. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
+  - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-28. Todo se usa con una sola mano: lo que se toca, abajo.
-  - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, con la recomendada marcada, y una muestra para tocar.
+  - 2026-12-29. Volver es la punta de la pantalla en todas las ventanas, del color de su sección ([imagen](aprobado/volver-en-todas.jpg)). Sin publicar: PR 253.
+  - 2026-12-28. Una sola mano: se toca abajo.
+  - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, con la recomendada marcada y una muestra.
   - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez, en el orden de esta página.
@@ -53,15 +54,16 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)), publicados.
+  - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)).
   - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). El ícono es el de Mis cuentas. Los que faltan van en una fila, cuadrados, y "Ver mi dinero" cierra el conjunto ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Un solo lugar lleva todo el color de su banco y el logo sin caja; con dos o más, renglones claros. Publicado (PR 246).
-  - 2026-12-28. "Borrador" y el número de versión no se le muestran a la persona: son solo para nosotros. El documento dice cuándo se actualizó (sugerencia 8 del lienzo). Sin publicar: PR 253.
-  - 2026-12-28. Cuadros del lienzo ya revisados y aprobados, uno por uno: "2. Si se equivoca con el nombre", en claro y oscuro; "1. Tu nombre", en claro y oscuro, que sale del lienzo cuando se publique sin "Borrador". También "3. Es para un niño, o tiene un código", en claro y oscuro: sale al publicar el código nuevo, y la parte de niños (edad, dibujo y su Finko) se queda, porque se trabajará más adelante.
+  - 2026-12-28. "Borrador" y el número de versión son solo para nosotros: la persona ve cuándo se actualizó el documento. Sin publicar: PR 253.
+  - 2026-12-28. Cuadros del lienzo aprobados, en claro y oscuro: 1, 2 y 3. Salen del lienzo al publicarse; del 3 queda la parte de niños.
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, y de a cuatro si la letra es grande ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla, con su curva dorada, como en Registrar ([imagen](aprobado/primera-impresion-volver.jpg)). Sin publicar: PR 253.
+  - 2026-12-29. Con lugares ya puestos, todo baja junto al pulgar y Tino espera arriba con la libreta, si cabe grande ([imagen](aprobado/primera-impresion-tres.jpg)). En "¿Dónde más?", "Cerrar" va abajo; escoge entre tres ideas para la última fila. Sin publicar: PR 253.
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
-  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En los comunes y grandes nada cambia. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-- **Descartado:** Volver en una barra con Finko o sin botón, el código familiar con Tino o en un solo renglón, el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla, una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
-- **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
+  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
+- **Descartado:** Volver en una barra con Finko o sin botón, el código con Tino o en un renglón, el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla, una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
+- **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales, por revisar con un abogado.
 
 ## 2. Inicio
 

@@ -27,23 +27,42 @@
   /* ── VOLVER Y CERRAR (ADR 367) ───────────────────────────────
      Un par en toda la app: aro de plata, centro abombado con brillo y la figura
      en metal. El nombre del destino queda para el lector de pantalla. El centro
-     toma el color de la parte donde se está. En la primera vez, Volver es la
-     punta de la pantalla: ADR 385 D10, en primer-uso.css. */
-  body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not(.mas-sheet__close, .ini-hoja__cerrar) { position: relative; }
-  body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not([hidden]) { isolation: isolate; flex: none; box-sizing: border-box; width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fk-aro); box-shadow: var(--fk-aro-borde); font-size: 0; gap: 0; }
-  body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::before { position: absolute; inset: 3.5px; z-index: -1; border-radius: 50%; background: var(--fk-aro-brillo), var(--aro-centro, var(--fk-aro-centro)); box-shadow: var(--fk-aro-hondo); content: ''; }
+     toma el color de la parte donde se está. Volver, fuera de Registrar, es la
+     punta de la pantalla (ADR 385 D13), aquí debajo. */
+  body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not(.mas-sheet__close, .ini-hoja__cerrar) { position: relative; }
+  body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):not([hidden]) { isolation: isolate; flex: none; box-sizing: border-box; width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fk-aro); box-shadow: var(--fk-aro-borde); font-size: 0; gap: 0; }
+  body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::before { position: absolute; inset: 3.5px; z-index: -1; border-radius: 50%; background: var(--fk-aro-brillo), var(--aro-centro, var(--fk-aro-centro)); box-shadow: var(--fk-aro-hondo); content: ''; }
   body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar)::after { position: absolute; inset: 0; background: var(--fk-glifo-cerrar) center / 22px no-repeat; content: ''; }
   body:not(.kid) :is(.pu__volver, #anotar-atras, #mano-atras, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, [aria-label="Volver"])::after { background-image: var(--fk-glifo-volver); }
   body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 0; }
-  body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
+  body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
   body:not(.kid) :is(.anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab, .section) { --aro-centro: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 9%); }
   /* En un celular pequeño la punta y el saludo comparten renglón (ADR 386). */
   @media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
     body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu__volver { margin-bottom: -44px; }
     body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { padding-left: 56px; }
   }
-  body:not(.kid) .modal__header:has(> .modal__atras:not([hidden])) { padding-left: 14px; }
-  body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+  /* ── VOLVER ES LA PUNTA DE LA PANTALLA (ADR 385 D13) ─────────
+     Llega hasta los dos bordes, con su curva dorada y el color de donde se está.
+     `--orilla` es el aire del lugar que la contiene. La de la primera vez, que mide
+     distinto, está en primer-uso.css. */
+  body:not(.kid) :is(.section__volver, .mov-barra__volver, .modal__atras, .buscar__barra > .boton-cab):not([hidden]) { --orilla: var(--aire, var(--fk-space-4)); --punta-alto: 62px; position: relative; flex: none; vertical-align: top; box-sizing: border-box; width: 66px; height: var(--punta-alto); min-width: 0; min-height: 0; margin: calc(-1 * var(--orilla)) 0 0 calc(-1 * var(--orilla)); padding: 0; border: solid var(--fk-pz-girasol); border-width: 0 2px 2px 0; border-radius: 0 0 32px; background: var(--punta-fondo, var(--fk-volver-fondo)); box-shadow: none; font-size: 0; gap: 0; }
+  body:not(.kid) .section { --aire: var(--fk-space-4); --punta-fondo: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 16%); }
+  body:not(.kid) :is(.section__volver, .mov-barra__volver, .modal__atras, .buscar__barra > .boton-cab):active { filter: brightness(1.2); }
+  body:not(.kid) :is(.section__volver, .mov-barra__volver, .modal__atras, .buscar__barra > .boton-cab):focus-visible { outline: 3px solid var(--fk-pz-girasol); outline-offset: -7px; }
+  @media (max-width: 359px) { body:not(.kid) .section { --aire: var(--fk-space-3); } }
+  /* Con pestañas arriba (Gastos y Ahorro) es más baja, para no pisar la primera, y va
+     encima de ellas: antes la tapaban y no se veía. */
+  body:not(.kid) .section:has(.bloque-tabs) > .section__volver:not([hidden]) { --punta-alto: 46px; z-index: calc(var(--fk-z-dropdown) + 3); margin-bottom: var(--orilla); border-bottom-right-radius: 26px; }
+  /* Buscar, en su ventana y dentro de Movimientos: la punta y el campo van en la misma franja de color. */
+  body:not(.kid) .buscar__barra > .boton-cab:not([hidden]) { --orilla: 10px; align-self: flex-start; margin-top: calc(-12px - env(safe-area-inset-top, 0px)); height: calc(var(--punta-alto) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  body:not(.kid) #sec-movimientos.mov-buscando #movimientos-filtros { margin-top: calc(-1 * var(--aire) - var(--reloj)); padding-top: 0; }
+  body:not(.kid) #sec-movimientos.mov-buscando .mov-barra { margin-inline: calc(-1 * var(--aire)); padding: calc(12px + var(--reloj)) 14px 14px var(--aire); border-radius: 0 0 26px 26px; background: linear-gradient(90deg, var(--portada-1), color-mix(in srgb, var(--portada-1) 45%, var(--portada-2))); }
+  body:not(.kid) .mov-barra > .mov-barra__volver:not([hidden]) { align-self: flex-start; margin-top: calc(-12px - var(--reloj)); height: calc(var(--punta-alto) + var(--reloj)); padding-top: var(--reloj); }
+  /* En una hoja, la punta es la de la hoja y sigue su curva. */
+  body:not(.kid) .modal__header:has(> .modal__atras:not([hidden])) { position: static; padding-left: 78px; }
+  body:not(.kid) .modal__header > .modal__atras:not([hidden]) { position: absolute; top: 0; left: 0; margin: 0; --punta-alto: 66px; }
+  body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
   @media (forced-colors: active) {
     body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 1; }
   }

@@ -70,6 +70,8 @@ test.describe('primer uso (ADR 271)', () => {
     const cuadros = onb(page).locator('.pu-lugar');
     const otro = async () => {
       await onb(page).locator('[data-action="lugar-otros"]').click();
+      // "Otro" sale debajo del dedo: el segundo de dos toques seguidos no cuenta.
+      await page.waitForTimeout(410);
       await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').click();
     };
     await otro();
@@ -178,11 +180,28 @@ test.describe('primer uso (ADR 271)', () => {
     await onb(page).locator('[data-action="lugar-otros"]').dblclick();
     await expect(onb(page).locator('.pu-otros')).toBeVisible();
     await expect(page.locator('#lugar-monto')).toHaveCount(0);
-    await onb(page).locator('.pu-hoja__cerrar').click();
+    await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).click();
     await lugar(page, 'efectivo').dblclick();
     await expect(page.locator('#lugar-monto')).toBeFocused();
     await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
   });
+
+  for (const [ancho, alto, letra] of [[393, 873, 100], [360, 640, 130], [844, 390, 100]]) {
+    test(`"Cerrar" va abajo y siempre a la vista, ${ancho} x ${alto} al ${letra} % (ADR 385 D12)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await pasarNombre(page);
+      await onb(page).locator('[data-action="lugar-otros"]').click();
+      const cerrar = onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' });
+      await expect(cerrar).toBeInViewport({ ratio: 0.95 });
+      const caja = await cerrar.boundingBox();
+      expect(caja.y).toBeGreaterThan(alto * 0.7);
+      expect(caja.height).toBeGreaterThanOrEqual(44);
+      await cerrar.click();
+      await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
+    });
+  }
 
   test('con un lugar abierto, volver y el atrás llevan a los lugares; el aviso se va al escribir (ADR 378 D3)', async ({ page }) => {
     await pasarNombre(page);
@@ -582,6 +601,34 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
     });
   }
 });
+
+// Con tres lugares o más todo queda abajo y Tino espera arriba, si cabe grande.
+// Si no, los renglones toman su lugar: nunca queda un hueco (ADR 385 D11).
+for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5, true], [393, 787, 3, true], [393, 787, 5, false], [360, 640, 3, false]]) {
+  test(`con ${lugares} lugares no sobra espacio, ${ancho} x ${alto}`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    await pasarNombre(page);
+    for (const id of ['nequi', 'bancolombia', 'efectivo', 'daviplata', 'davivienda'].slice(0, lugares)) {
+      await onb(page).locator(`[data-action="lugar-abrir"][data-lugar="${id}"]`).first().click();
+      await page.locator('#lugar-monto').fill('50000');
+      await page.locator('#lugar-monto').blur();
+      await page.locator('#form-lugares [data-action="lugar-agregar"]').click();
+    }
+    await expect(onb(page).locator('.pu-listo')).toHaveCount(lugares);
+    const medir = () => onb(page).evaluate((r) => {
+      const caja = (q) => r.querySelector(q).getBoundingClientRect();
+      const img = r.querySelector('.pu__tino img');
+      return {
+        tino: getComputedStyle(img).visibility === 'visible' && caja('.pu__tino img').width >= 0.45 * window.innerWidth,
+        abajo: window.innerHeight - caja('[type="submit"]').bottom <= 40,
+        verdeVacio: caja('.pu-cuadro').top - caja('.pu__volver').bottom,
+      };
+    });
+    await expect.poll(medir).toMatchObject({ tino: conTino, abajo: true });
+    if (!conTino) expect((await medir()).verdeVacio).toBeLessThan(100);
+  });
+}
 
 // En un celular pequeño Tino va grande o no sale, y nada se desliza (ADR 386).
 for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [320, 568, false]]) {

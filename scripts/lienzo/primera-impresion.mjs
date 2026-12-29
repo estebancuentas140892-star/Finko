@@ -41,6 +41,7 @@ async function varios(p, cuantos) {
 async function otroConNombre(p) {
   await lugares(p);
   await accion(p, 'lugar-otros');
+  await p.waitForTimeout(410);
   await p.locator('#onboarding .pu-otros [data-lugar="otro-nuevo"]').click();
   await p.locator('#lugar-nombre').waitFor();
 }

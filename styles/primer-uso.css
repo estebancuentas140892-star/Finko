@@ -144,9 +144,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
   .pu--nombre .pu-cuadro > .pu__salidas { margin-top: 7px; }
   .pu--abierto .pu-globo,
-  .pu--lista .pu__tino,
   .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
-  .pu--lista .pu-llegada { flex: none; padding-bottom: 40px; }
 }
 
 /* Tino, grande o no sale (ADR 386). En un celular pequeño el saludo sube junto al
@@ -173,6 +171,24 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
     .pu--nombre:not(.pu--pide) .pu__tino::after { content: none; }
   }
 }
+/* Con lugares ya puestos todo baja, junto al pulgar, y Tino espera en lo que sobra
+   arriba (ADR 385 D11). Cada lugar ocupa 60 px: cuando ya no queda campo para verlo
+   grande no sale (`--llena`), y los renglones crecen y toman su lugar. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .pu--lista { --llena: 0; }
+  .pu--lista .pu__tino { flex: calc(1 - var(--llena)) 1 30px; min-height: 30px; margin-top: 0; }
+  .pu--lista > .pu-cuadro { flex-grow: var(--llena); }
+  .pu--lista > .pu-cuadro > :is(.pu-total, .pu-listo) { flex: var(--llena) 0 auto; max-height: 84px; }
+  .pu--lista > .pu-cuadro > .pu__pie { margin-top: auto; }
+  @container (max-height: calc(45vw + 28px)) {
+    .pu--lista .pu__tino > .tino-sol__img { visibility: hidden; }
+    .pu--lista .pu__tino::after { content: none; }
+  }
+}
+@media (max-width: 1023px) and (max-height: 765px) { .pu--lista:has(.pu-listo:nth-of-type(n + 2)) { --llena: 1; } }
+@media (max-width: 1023px) and (max-height: 825px) { .pu--lista:has(.pu-listo:nth-of-type(n + 4)) { --llena: 1; } }
+@media (max-width: 1023px) and (max-height: 885px) { .pu--lista:has(.pu-listo:nth-of-type(n + 6)) { --llena: 1; } }
+.pu--lista:has(.pu-listo:nth-of-type(n + 7)) { --llena: 1; }
 /* Aquí ni así cabe: saluda Finko, y las casillas crecen y toman su lugar. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
   .pu--nombre:not(.pu--lugares).pu .pu__tino,
@@ -278,7 +294,10 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-hoja__donde { display: flex; flex-direction: column; justify-content: center; gap: 2px; box-sizing: border-box; min-height: 60px; margin: 0; padding: 8px 14px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); font-size: min(1.0625rem, 6vw); line-height: 1.25; text-align: center; text-wrap: balance; }
 .pu-hoja--codigo > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
 /* "¿Dónde más?": más bancos y, al final, el que se escribe. */
+.pu-otros { gap: 6px; padding-inline: 12px; }
+.pu-otros > h2 { margin: 0 0 6px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
 .pu-otros h2:focus { outline: none; }
+.pu-otros > .pu__salidas { position: sticky; bottom: 0; z-index: 1; flex: none; }
 .pu-otros > .pu-lugares { flex: none; }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
@@ -287,6 +306,8 @@ html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); 
   .pu__tino::after { display: none; }
   .pu--lugares .pu-llegada { flex: none; }
   .pu--lugares .pu__tino { --tino-sol: 170px !important; flex: none; height: 170px; overflow: hidden; }
+  .pu--lista:has(.pu-listo:nth-of-type(3)) .pu__tino { display: none; }
+  .pu--lista:has(.pu-listo:nth-of-type(3)) .pu-llegada { padding-bottom: 40px; }
   .pu-hoja { bottom: auto; top: 50%; transform: translateY(-50%); border-radius: var(--fk-forma-pieza); }
 }
 
@@ -306,6 +327,7 @@ html[data-primer-uso] body .fk-toast { top: calc(10px + env(safe-area-inset-top,
   .pu--nombre > .pu-cuadro { flex: 1; min-width: 0; margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; border-radius: 0; clip-path: none; }
   .pu--nombre .pu-cuadro > .pu__pie { position: static; }
   .pu--nombre.pu--lista .pu__pie { flex-direction: row; }
+  .pu--lista .pu__tino { display: none; }
   html[data-teclado] .primer-uso.modal-overlay { height: 100dvh; }
   html[data-teclado="finko"] .pu--nombre > .pu-llegada { flex-basis: 62px; --pu-orilla: 8px; padding-inline: 8px; }
   html[data-teclado="finko"] .pu--nombre > .pu-cuadro { flex: 0 0 calc(50% - 56px); }

@@ -137,3 +137,30 @@ test('la línea del fondo dice con el color qué queda y qué se usa', async ({ 
   const toda = await ver(0, 1_200_000);
   expect(toda.pedazos).toEqual([larga.marcas[1]]);
 });
+
+// ADR 385 D13: Volver es la punta de la pantalla. En Gastos y Ahorro las pestañas la tapaban.
+for (const [ancho, alto] of [[320, 568], [393, 873], [430, 932]]) {
+  test(`Volver llega a la esquina y se puede tocar, ${ancho} de ancho`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await inicio(page, [{ ...FIJO, id: 'a', descripcion: 'Arriendo', monto: 1_200_000, diaPago: 18, categoria: 'Arriendo' }]);
+    const enLaEsquina = async (volver) => {
+      await expect(volver).toBeVisible();
+      await expect.poll(() => volver.evaluate(e => {
+        const r = e.getBoundingClientRect();
+        return [Math.round(r.left), Math.round(r.top), r.height >= 44, e.contains(document.elementFromPoint(r.left + 30, r.top + 22))];
+      })).toEqual([0, 0, true, true]);
+    };
+    for (const seccion of ['gast', 'fondo', 'tesoreria']) {
+      await page.evaluate(() => { location.hash = 'agenda'; });
+      await expect(page.locator('#sec-agenda')).toBeVisible();
+      // Con un enlace adentro de la sección, como quien toca un pago del Calendario.
+      await page.evaluate(s => {
+        const a = Object.assign(document.createElement('a'), { href: `#${s}` });
+        document.getElementById('sec-agenda').append(a);
+        a.click();
+        a.remove();
+      }, seccion);
+      await enLaEsquina(page.locator(`#sec-${seccion} > .section__volver:visible`));
+    }
+  });
+}

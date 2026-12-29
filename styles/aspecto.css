@@ -911,6 +911,17 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 2) { grid-column: span 2; aspect-ratio: auto; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: auto; }
   }
+  /* En "¿Dónde más?" debajo va "Cerrar": la última fila se voltea y sus puntas de
+     abajo encajan con él, que es el que cierra el conjunto (ADR 385 D12). */
+  body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:nth-child(odd):nth-last-child(2) { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:last-child { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:last-child:nth-child(odd) { --cuadro: var(--en-punta); }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:nth-child(odd):nth-last-child(2):not(:first-child, :nth-child(3)) { --cuadro: 28px; }
+    body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:nth-child(3n + 1):nth-last-child(-n + 3) { --cuadro: var(--curva) var(--en-punta); }
+    body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:last-child:nth-child(n + 2) { --cuadro: var(--en-punta) var(--curva); }
+    body:not(.kid) .pu-otros > .pu-lugares > .pu-lugar:last-child:nth-child(3n + 1) { --cuadro: var(--en-punta); }
+  }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
   /* Debajo de la lista, los que faltan miden igual entre sí. Cuatro van en una fila,

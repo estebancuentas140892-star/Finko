@@ -289,12 +289,10 @@ export function htmlOtrosLugares(usados = []) {
   return `
     <div class="pu-velo" data-action="lugar-otros-cerrar"></div>
     <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
-      <div class="pu-hoja__cabeza">
-        <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
-        <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
-      </div>
+      <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
         ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}</div>
+      <div class="pu__salidas"><button type="button" class="pu-enlace pu-despues" data-action="lugar-otros-cerrar">Cerrar</button></div>
     </section>`;
 }
 
@@ -403,12 +401,13 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  // Con la lista larga no hay campo para Tino: primero, lo que se toca.
+  // La lista queda abajo, junto al pulgar, y Tino espera en lo que sobra. Si no
+  // cabe grande, el estilo lo esconde (ADR 385 D11).
   return `
     <form class="pu pu--nombre pu--lugares pu--lista" id="form-lugares" novalidate>
       <div class="pu-llegada">
         ${atras}
-        ${b.lugares.length > 2 ? '' : htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
