@@ -14,13 +14,22 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(registrar): MANO.12, Me llegó, pregunta por pregunta y con su factura · 2026-12-29
 
-SW v1183. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
+SW v1184. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
 
 - Es una conversación: Finko pregunta una cosa a la vez (de qué fue, cuánto, a dónde y cuándo), y al final si se quiere agregar algo más; después sale la factura con su sello.
 - Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
 - Al hablar de otra cosa ("ayer saqué del fondo"), la fecha dicha no se pierde.
 - También en Gasté, sin casillas arriba. "Seguir" solo va con la cifra, y con varias cuentas ninguna viene puesta. El sueldo pregunta cada cuánto llega, y la tarjeta de crédito, a cuántas cuotas.
 - La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
+
+### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
+
+SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).
+
+- El código se escribe con las teclas de Finko (modo `codigo`), con "Pegar", y tiene límite de intentos en la base.
+- Los estilos de la hoja van en `saludo.css`, que se carga de último: antes los pisaban los temas.
+- "Dime cuánto hay": Tino con las cejas nuevas de Astrid, atento y sin preocupación. Su libreta vuelve a pasar completa sobre la línea dorada: al unir dos ramas se había perdido ese estilo.
+- En el teléfono, el primer Escape baja las teclas y el segundo cierra la hoja, como en los valores.
 
 ### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29
 

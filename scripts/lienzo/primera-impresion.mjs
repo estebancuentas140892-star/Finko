@@ -130,7 +130,7 @@ const deslizar = (p, donde, cuanto = 500) => p.locator(donde).last().evaluate((e
 const pregunta = async (p, v) => { await enNequi(p, v); await guardarTeclado(p); await verMiDinero(p); };
 async function codigoCompleto(p, respuesta) {
   await p.route('**/rest/v1/rpc/canjear_codigo_nino', respuesta);
-  await escribirCodigo(p, 'abcd2345');
+  await escribirCodigo(p, '48271596');
   await p.locator('#form-nube-codigo-nino [type="submit"]').click();
   await p.waitForTimeout(600);
 }
@@ -193,11 +193,11 @@ export default {
     {
       id: 'familia', titulo: '3. Tiene un código',
       pasos: [
-        { id: 'codigo', titulo: 'Tocó “Tengo un código familiar”', dice: 'Dice cuántas letras son y dónde lo encuentra. Se cierra con la X, tocando afuera o con el atrás.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#nube-codigo-nino').waitFor(); }, toca: { '[type="submit"]': 'codigo-falta', '[data-action="nube-codigo-nino-volver"]': 'abre' } },
+        { id: 'codigo', titulo: 'Tocó “Tengo un código familiar”', dice: 'Dice que son 8 números y dónde lo encuentra. Se cierra con la X, tocando afuera o con el atrás.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#nube-codigo-nino').waitFor(); }, toca: { '[type="submit"]': 'codigo-falta', '[data-action="nube-codigo-nino-volver"]': 'abre' } },
         { id: 'codigo-falta', titulo: 'Tocó “Entrar” sin código', dice: 'Pide el código ahí mismo.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); }, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
-        { id: 'codigo-va', titulo: 'Va escribiendo el código', dice: 'Una letra por cuadro. Se puede escribir, dictar o pegar completo.', antes: (p) => escribirCodigo(p, 'abc'), foco: true, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
-        { id: 'codigo-incompleto', titulo: 'Tocó “Entrar” con tres letras', dice: 'Dice cuántas faltan. Lo escrito no se borra.', antes: async (p) => { await escribirCodigo(p, 'abc'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); } },
-        { id: 'codigo-busca', titulo: 'Escribió las ocho y tocó “Entrar”', dice: 'Mientras busca, lo dice. Si cierra, no pasa nada.', antes: (p) => codigoCompleto(p, () => {}) },
+        { id: 'codigo-va', titulo: 'Va escribiendo el código', dice: 'Con las teclas de Finko. “Pegar” toma el código de un mensaje copiado.', antes: (p) => escribirCodigo(p, '482'), foco: true, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
+        { id: 'codigo-incompleto', titulo: 'Tocó “Entrar” con tres números', dice: 'Dice cuántos lleva. Lo escrito no se borra.', antes: async (p) => { await escribirCodigo(p, '482'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); } },
+        { id: 'codigo-busca', titulo: 'Escribió los ocho y tocó “Entrar”', dice: 'Mientras busca, lo dice. Si cierra, no pasa nada.', antes: (p) => codigoCompleto(p, () => {}) },
         { id: 'codigo-sin-red', titulo: 'No hay internet', dice: 'Lo dice y deja intentar otra vez, con el código escrito.', antes: (p) => codigoCompleto(p, (r) => r.abort()) },
       ],
     },

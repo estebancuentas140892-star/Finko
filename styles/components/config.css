@@ -2177,7 +2177,6 @@
   color: var(--fk-text-primary);
   font-variant-numeric: tabular-nums;
 }
-.nube-codigo-input { letter-spacing: 0.12em; text-transform: uppercase; }
 .nube-vinculos { margin: 0 0 var(--fk-space-3); padding-left: var(--fk-space-5); color: var(--fk-text-secondary); }
 
 
