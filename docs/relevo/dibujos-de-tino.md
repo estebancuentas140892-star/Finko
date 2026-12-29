@@ -71,7 +71,14 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 Mientras llegan los suyos, Me llegó, Presté, Retiré y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
 
-**Primera impresión.** La lleva la cuenta de Astrid en otro chat. Qué se aprobó: [APROBADO](../APROBADO.md), ventana 1.
+**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
+
+| Ventana | Para qué está Tino | Estado |
+|---|---|---|
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños se encoge: falta decidir |
+| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños se encoge: falta decidir |
+| Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
+| Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
 

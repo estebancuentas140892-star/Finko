@@ -913,10 +913,46 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
+  /* Debajo de la lista, los que faltan miden igual entre sí. Cuatro van en una fila,
+     cuadrados; si el nombre no cabe, de a dos. Dos o uno son renglones (ADR 383 D5). */
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3):last-child)) { grid-template-columns: 1fr 1fr; }
+  body:not(.kid) .pu--lista .pu-lugares:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(22%, min(40%, (max(328px, 17.8rem) - 100%) * 999)), 1fr)); }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3):last-child)) > .pu-lugar:nth-child(n) { grid-column: auto; aspect-ratio: auto; }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:is(:first-child, :nth-child(4)) { --cuadro: var(--en-punta) var(--curva); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:is(:nth-child(2):nth-last-child(3), :nth-child(3):nth-last-child(2)) { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu--lista .pu-lugares:has(> :only-child) { display: block; }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) { --logo: 56px; }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar:nth-child(n) { --cuadro: var(--en-punta); flex-direction: row; width: 100%; min-height: 56px; padding-block: 4px; }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
+  /* En una fila, las curvas van en las de los lados, que arriba empiezan en punta, como el renglón
+     de encima; las del centro, cuadradas y con las
+     cuatro puntas suaves (ADR 383 D5). */
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(2):nth-last-child(2) { --cuadro: 28px; }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):last-child { --cuadro: var(--curva) var(--en-punta); }
+  @container (min-width: 328px) and (min-width: 17.8rem) {
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):is(:nth-last-child(4):first-child, :nth-last-child(4):first-child ~ *) { --curva: 34px; --en-punta: 11px; aspect-ratio: 1; min-height: 0; gap: 5px; padding: 6px 2px; font-size: 13px; letter-spacing: -0.04em; }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:is(:nth-child(2):nth-last-child(3), :nth-child(3):nth-last-child(2)) { --cuadro: 22px; }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta); }
+  }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
   body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  /* Un solo lugar lleno: el renglón es su cuadro alargado, con el logo sin caja. El velo
+     oscurece el metal hasta que la letra blanca se lee (ADR 383 D7). */
+  body:not(.kid) .pu-listo--solo { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--marca-tinta); }
+  body:not(.kid) .pu-listo--solo > .pu-teja { border-radius: inherit; }
+  body:not(.kid) .pu .pu-listo--solo > .pu-teja > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::before {
+    background:
+      radial-gradient(60% 120% at 6% -10%, color-mix(in srgb, var(--marca-luz), transparent 45%), transparent 70%),
+      radial-gradient(40% 90% at 96% -20%, color-mix(in srgb, var(--marca-luz), transparent 65%), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--marca-base), black var(--velo)) 35%, color-mix(in srgb, var(--marca-hondo), black var(--velo)));
+    box-shadow: var(--fk-metal-cuadro-borde);
+  }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::after { content: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon { flex: none; width: 50px; height: 50px; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { width: 30px; height: 30px; }
   /* Sombra detrás del nombre: el blanco se lee también sobre los rojos y el verde. */
   body:not(.kid) .pu-lugar > .bank-avatar::after { background: linear-gradient(transparent 38%, rgb(0 0 0 / 0.12) 74%); }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon { flex: none; width: var(--logo); height: 178%; max-height: var(--logo); }
@@ -936,8 +972,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      ventana en camino quedaba por fuera, con el teclado abierto (ADR 359). */
   body:not(.kid) .primer-uso > .modal--onboarding { animation: none; transition: none; }
   body:not(.kid) .pu-monto input { scroll-margin-top: 2.6rem; }
-  body:not(.kid) .pu-suma { color: var(--fk-text-primary); font-size: 1.125rem; font-weight: var(--fk-font-semibold); }
-  body:not(.kid) .pu-suma > b { font-size: 1.625rem; line-height: 1.2; }
   body:not(.kid) .pu-hoja { border-radius: 40px 40px 0 0; }
   body:not(.kid) .pu-hoja__cerrar { border-radius: 999px; }
 
