@@ -16,5 +16,5 @@
 
 ## Pasos, en orden
 
-1. **Cada dibujo que llegue** se mide y va directo a la app ([cómo](dibujos-de-tino.md)).
+1. **Cada dibujo que llegue** se mide y va al lienzo; con el visto ahí, a la app ([cómo](dibujos-de-tino.md)).
 2. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.

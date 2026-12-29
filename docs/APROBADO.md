@@ -11,7 +11,7 @@
 |---|---|---|
 | `sin dibujo` | Funciona, pero con un diseño anterior | No se copia su forma. Espera su turno |
 | `en diseño` | Hay muestra y falta que escoja algo | Seguir desde "Falta escoger" |
-| `aprobado` | Ya escogió, y no está en la app | Montarlo de una vez, como quedó ([METODO](METODO.md), 3) |
+| `aprobado` | Ya escogió, y no está en la app | Lienzo, su visto, pruebas y app ([METODO](METODO.md), 3) |
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
@@ -57,7 +57,7 @@
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), también grande [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
-  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, Tino de cerca y dos líneas doradas casi imperceptibles. Falta su visto en el lienzo.
+  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, Tino de cerca y dos líneas doradas casi imperceptibles. Falta su visto en el lienzo; en la app, [la anterior](aprobado/como-te-llamas.jpg).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota; con las teclas, el saludo.
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
@@ -86,7 +86,7 @@
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la app.
-- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va directo a la app. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 

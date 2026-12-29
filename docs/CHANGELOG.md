@@ -21,6 +21,13 @@ SW v1184. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md). Ficha: [`aspec
 - Mientras se escribe, el paisaje abarca hasta "Continuar", el logo sigue en su esquina y Tino no sale: ahí habla Finko.
 - Los tres documentos legales pasan a "Leer". Las pruebas del navegador corren en oscuro para no depender de la hora.
 
+### docs(metodo): el orden de todo diseño, para las cuatro cuentas · 2026-12-29
+
+Pedido de Astrid. [METODO](METODO.md), sección 3.
+
+- Diseño aprobado en el chat, lienzo actualizado, el usuario lo revisa ahí, lo aprueba por número, pruebas y publicar. Un "me encanta" en el chat no reemplaza su visto en el lienzo.
+- Se quitó lo que decía montar en la app de una vez lo aprobado en el chat.
+
 ### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
 
 SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).

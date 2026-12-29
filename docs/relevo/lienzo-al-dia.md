@@ -14,8 +14,8 @@
 **Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en cuatro momentos:
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
-2. **Al llegar al resultado que el usuario quiere:** en ese momento, antes de las pruebas y de publicar, reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
-3. **Al aprobarlo él por su número:** "Cómo van" lo dice, y se prueba y se publica.
+2. **Al aprobar él el diseño en el chat:** en ese momento, antes de las pruebas y de publicar, se le avisa y reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
+3. **Al aprobarlo él aquí, por su número:** "Cómo van" lo dice. Solo entonces se hacen todas las pruebas y se publica.
 4. **Aprobado y publicado:** sale del lienzo. **La sección termina cuando su página queda vacía** (regla del usuario, 2026-12-29). Antes no se prepara la siguiente.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
@@ -46,7 +46,7 @@
 
 Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el lienzo no es un depósito de bocetos. Cada ventana lleva sus apartados numerados, y se trabaja **un apartado a la vez:**
 
-1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: ensayo, propuestas, lienzo, aprobación por número, pruebas y publicación.
+1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: diseño aprobado en el chat, lienzo, revisión, aprobación por número, pruebas y publicación.
 2. Pide los cambios en el chat o en "Escribe aquí".
 3. Lo que aparezca al probar va a Errores, con su imagen, dónde pasa y la propuesta.
 4. Aprobado y publicado, el apartado **se quita del todo,** también su pantalla. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo.
