@@ -1355,7 +1355,7 @@ NO PONGAS: textos, letras, números, flechas, círculos, ondas, líneas de movim
 
 ### Corrección: el dedo, más corto
 
-Astrid mandó la primera el 2026-12-29 y le pareció bien, pero grande en la casilla y con el dedo muy largo. Se pega en el mismo chat donde hizo la mano, con el [boceto](tino/boceto-mano.webp). En la casilla mide 45 px de alto, como la plateada. **Falta que escoja la inclinación,** con el dibujo nuevo: 19 u 8 grados, girando su mismo dibujo.
+Astrid mandó la primera el 2026-12-29 y le pareció bien, pero grande en la casilla y con el dedo muy largo. Se pega en el mismo chat donde hizo la mano, con el [boceto](tino/boceto-mano.webp). La prueba con el dedo corto le gustó, más pequeña: 35 px de alto en la casilla (con menos de 30 los dedos se pegan). **Falta que escoja la inclinación:** 19 o 4 grados, girando su mismo dibujo.
 
 ```text
 Corrige la mano que acabas de hacer. Quedó muy bien: cambia una sola cosa, el largo del dedo que señala.
