@@ -1,7 +1,7 @@
 // Generado por scripts/huellas.js. No editar a mano.
 self.HUELLAS = {
-  './': '09663e9ab9d4',
-  './index.html': '09663e9ab9d4',
+  './': '646ec301d8a9',
+  './index.html': '646ec301d8a9',
   './manifest.json': 'fbe81ea11604',
   './styles/main.css': 'c8e13c13fc83',
   './styles/tokens.css': 'ad07bdb137d1',
@@ -61,7 +61,7 @@ self.HUELLAS = {
   './modules/infra/crud.js': '3d4fbf5daffb',
   './modules/infra/adjuntos.js': '841bba5097ae',
   './modules/infra/taxonomia.js': 'e7a452584db0',
-  './modules/infra/logo-suelto.js': 'e124514faf51',
+  './modules/infra/logo-suelto.js': '8870c6c65818',
   './modules/infra/tonos.js': 'a453de89b0a5',
   './modules/infra/cuenta-helper.js': '8fca5e164e13',
   './modules/infra/pago-compromiso.js': 'a012d0f3e8b3',

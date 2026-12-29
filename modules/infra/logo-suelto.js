@@ -9,14 +9,13 @@ import { BANCOS_CO } from '../core/constants.js';
 import { colorDeNoche } from './tonos.js';
 
 /** Cada metal, de día y de noche. */
-const _ORO = ['#f5b700', '#c08a1e'];
 const _DE = {
   Nequi: { caja: '2.7 2.9 18.2 18.2', capas: [['b-nequi', '#4a1457', '#f1e9f7']] },
   Bancolombia: { caja: '4 3.9 16 16', capas: [['b-bancolombia', '#2a261d', '#ffcc00']] },
   Davivienda: { caja: '2.9 2.9 18.2 18.2', capas: [['i-suelto-davivienda', '#d30f1a', '#ee2230']] },
   Daviplata: { caja: '2.1 2.4 19.3 19.3', capas: [['i-suelto-daviplata-fondo'], ['i-suelto-daviplata', '#f5001a', '#ff2b3d']] },
-  Efectivo: { caja: '0 0 24 24', capas: [['i-suelto-billete', '#159447', '#159447'], ['i-suelto-cuero', '#8f4e24', '#b9703f'], ['i-suelto-broche', '#c08a1e', '#c08a1e']] },
-  Otro: { caja: '-.2 -.2 24.4 24.4', capas: [['i-suelto-tarjeta-atras', ..._ORO], ['i-suelto-tarjeta', '#30353b', '#dfe5ea'], ['i-suelto-chip', ..._ORO], ['i-suelto-mas', '#f5b700', '#2a231c']] },
+  Efectivo: { caja: '0 0 24 24', capas: [['i-suelto-billetera', '#8a4a22', '#cf8d5c']] },
+  Otro: { caja: '0 0 24 24', capas: [['i-suelto-tarjetas', '#343a40', '#d5dee2']] },
 };
 
 /** De los demás bancos se toma su dibujo, en su color. */
