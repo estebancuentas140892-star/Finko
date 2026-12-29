@@ -32,8 +32,8 @@ export const FORMULARIOS = Object.freeze({
     faltaValor: 'Escribe cuánto fue.',
   },
   ingreso: {
-    nombre: 'Ingreso', parte: 'tesoreria', icono: 'entra', para: 'Dinero que te llegó', cuanto: '¿Cuánto te llegó?', que: '¿De qué fue?', guardar: 'Guardar ingreso',
-    faltaValor: 'Escribe cuánto te llegó.',
+    nombre: 'Ingreso', parte: 'tesoreria', icono: 'entra', para: 'Dinero que te llegó', cuanto: '¿Cuánto recibiste?', que: '¿De qué fue?', guardar: 'Guardar ingreso',
+    faltaValor: 'Escribe cuánto recibiste.',
   },
   transferir: {
     nombre: 'Entre cuentas', parte: 'tesoreria', icono: 'transferencia', para: 'De una cuenta tuya a otra', cuanto: '¿Cuánto pasaste?', guardar: 'Guardar',

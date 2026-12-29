@@ -86,7 +86,7 @@ for (const hash of ['tesoreria', 'movimientos', 'agenda', 'analisis']) {
     // En Mis cuentas ya viene la transferencia, y se puede volver a escoger otra cosa.
     if (hash === 'tesoreria') { await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame qué pasaste'); await page.click('.ent [data-action="mano-atras"]'); }
     await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué quieres anotar?');
-    await expect(page.locator('.ent-cuadro > b')).toHaveText(['Gasté', 'Me llegó', 'Presté', 'Retiré', 'Transferí']);
+    await expect(page.locator('.ent-cuadro > b')).toHaveText(['Gasté', 'Recibí', 'Presté', 'Retiré', 'Transferí']);
   });
 }
 

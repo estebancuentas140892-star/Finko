@@ -4,6 +4,7 @@
  * datos y no toca el DOM ni el estado.
  */
 
+import { caracterDeGasto } from '../infra/hormiga.js';
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { dineroDeInicio } from '../infra/inicio.js';
 import { cuentaHabitual, ordenarCategoriasPorUso, planSiNoAlcanza } from '../dominio/gastos/logic.js';
@@ -185,8 +186,9 @@ export function dineroConEsto(monto, { cuentas, ahorro, compromisos, gastos, ing
 
 /** De qué llega casi siempre el dinero (ADR 381 D1), con el tipo de ingreso que le toca. */
 export const FUENTES = Object.freeze([
-  { nombre: 'Sueldo', categoria: 'Salario', icono: 'c-maletin' }, { nombre: 'Una venta', categoria: 'Venta', icono: 'c-bolsa' }, { nombre: 'Trabajo extra', categoria: 'Trabajo independiente', icono: 'c-computador' },
-  { nombre: 'Arriendo', categoria: 'Arriendo', icono: 'i-home' }, { nombre: 'Un regalo', categoria: 'Otro', icono: 'c-regalo' }, { nombre: 'Otro', categoria: 'Otro', icono: 'c-otros' },
+  { nombre: 'Sueldo', categoria: 'Salario', icono: 'c-maletin' }, { nombre: 'Una venta', categoria: 'Venta', icono: 'c-bolsa' }, { nombre: 'Un servicio', categoria: 'Servicios prestados', icono: 'i-handshake' },
+  { nombre: 'Trabajo extra', categoria: 'Trabajo independiente', icono: 'c-computador' }, { nombre: 'Arriendo', categoria: 'Arriendo', icono: 'i-home' }, { nombre: 'Pensión', categoria: 'Pensión', icono: 'c-paraguas' },
+  { nombre: 'Subsidio', categoria: 'Subsidio', icono: 'c-subsidio' }, { nombre: 'Un regalo', categoria: 'Otro', icono: 'c-regalo' }, { nombre: 'Otro', categoria: 'Otro', icono: 'c-otros' },
 ]);
 
 /** De qué fue: lo que se escogió o, de lo guardado, por su nombre y su tipo. '' si no se sabe. */
@@ -209,6 +211,8 @@ export function repeticionDelIngreso(a, { ingresos = [], ingresosPuntuales = [] 
 export const ayer = (iso) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() - 1); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
 
 /** Lo que Finko sabe de un gasto por su nombre y su categoría: el detalle y si es necesidad o deseo. */
+/** ¿Pudo ser una necesidad o un deseo? Mercado o Salud no se preguntan (ADR 162 D2). */
+export const puedeSerDeseo = (nombre, categoria, personalizadas) => Boolean(categoria) && caracterDeGasto({ categoria, subcategoriaId: detalleDe(nombre, categoria).subcategoriaId }, personalizadas) === 'depende';
 export const detalleDe = (nombre, categoria) => (categoria ? detalleDelDictado(String(nombre ?? '').toLowerCase(), categoria) : { subcategoriaId: null, caracter: null });
 
 /** Las categorías de un gasto, primero las que más se usan, con su dibujo. */

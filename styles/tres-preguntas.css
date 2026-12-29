@@ -16,32 +16,43 @@
   /* ── LA CONVERSACIÓN ──────────────────────────────────────── */
   .mano[data-pantalla="preguntas"] .anotar__cuerpo { display: flex; flex-direction: column; margin-top: calc(-1 * var(--ent-curva)); padding: 0; }
   .mano[data-pantalla="preguntas"] .mano-arriba { position: relative; flex: none; box-sizing: border-box; height: var(--preg-arriba); align-items: stretch; gap: 6px; padding: var(--ent-curva) 0 12px; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(170deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui); color: var(--fk-portada-tinta); text-align: left; }
-  .preg-charla { display: flex; flex: 1 1 0; flex-direction: column; gap: 9px; box-sizing: border-box; width: 100%; max-width: 560px; min-height: 0; margin-inline: auto; padding: 10px 14px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .preg-charla { display: flex; flex: 1 1 0; flex-direction: column; gap: 9px; box-sizing: border-box; width: 100%; max-width: 560px; min-height: 0; margin-inline: auto; padding: 10px 14px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent 6px, black 34px); mask-image: linear-gradient(transparent 6px, black 34px); }
   #preg-lleva, #preg-lleva:empty + .preg-ahora { margin-top: auto; }
   #preg-lleva { display: grid; gap: 7px; }
-  .preg-turno { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 8px; }
+  /* Como en un chat: Tino a la izquierda; debajo, a la derecha, la persona. */
+  .preg-turno, .preg-ahora { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: end; gap: 6px 7px; }
+  .preg-cara { grid-column: 1; box-sizing: border-box; width: 34px; height: 34px; border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-preg-ella) url("../assets/tino/tino-asomado.webp") 42% 5% / 132% no-repeat; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
+  .preg-cara--yo { display: grid; grid-column: 3; place-items: center; background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: 1rem; line-height: 1; font-weight: var(--fk-font-bold); }
+  .preg-cara--yo > .icon { --fk-icon-size: 18px; }
   .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: 20px 20px 20px 6px; background: linear-gradient(180deg, var(--fk-tiquete-blanco), var(--fk-preg-ella)); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
+  .preg-ella, .preg__q, .preg-ahora > label { grid-column: 2 / -1; justify-self: start; }
+  .preg-yo, .preg-ahora > .mano-valor__campo { grid-column: 1 / 3; justify-self: end; }
   .preg-ella { padding: 8px 14px 9px; font-size: 1rem; line-height: 1.25; }
   /* Lo que dice la persona: el metal de lo que anota. */
   .preg-yo, .preg-ahora > .mano-valor__campo { border-radius: 20px 20px 6px 20px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 12%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); }
-  .preg-yo { display: flex; align-items: center; gap: 8px; min-height: 38px; margin: 12px 0 0 auto; padding: 5px 14px 6px; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
+  .preg-yo { display: flex; align-items: center; gap: 8px; min-height: 38px; margin: 0; padding: 5px 14px 6px; font-size: 1.0625rem; line-height: 1.2; font-weight: var(--fk-font-semibold); }
   .preg-yo > :is(.ano-logo, .bank-avatar) { --fk-icon-size: 26px; flex: none; width: 28px; height: 28px; margin-left: -5px; border-radius: 9px; background: none; font-size: 0.75rem; }
   .preg-yo > .ano-logo > .icon { width: 26px; height: 26px; }
   .preg-yo > .preg-sello { box-shadow: none; }
   .preg-yo > .preg-sello > .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
-  .preg-ahora { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 9px; }
-  .preg__q, .preg-ahora > label { padding: 11px 18px 12px; outline: none; font-family: var(--fk-font-display); font-size: clamp(1.25rem, 5.9vw, 1.5rem); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; text-wrap: balance; }
-  .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo { box-sizing: border-box; align-self: flex-end; margin-right: 0; padding: 5px 20px 8px; font-size: min(3.25rem, 7.4dvh, calc((100vw - 76px) / (var(--n, 0.6) + 0.75))); }
+  .preg-ahora { flex: none; }
+  .preg-ahora > .mano-error { grid-column: 1 / -1; }
+  .preg__q, .preg-ahora > label { padding: 11px 18px 12px; outline: none; font-family: var(--fk-font-display); font-size: clamp(1.0625rem, 5.05vw, 1.375rem); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; text-wrap: balance; }
+  .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo { box-sizing: border-box; margin: 0; padding: 5px 20px 8px; font-size: min(3.25rem, 7.4dvh, calc((100vw - 76px) / (var(--n, 0.6) + 0.75))); }
   .mano[data-pantalla="preguntas"] .preg-ahora > .mano-valor__campo:has(input:focus) { box-shadow: 0 0 0 2.5px var(--fk-barra-aqui), var(--fk-preg-sombra-yo); }
-  /* Al final caben las cuatro respuestas, para revisarlas. */
-  .mano[data-paso="4"] #preg-lleva { gap: 5px; }
-  .mano[data-paso="4"] .preg-yo { margin-top: 5px; }
-  .mano[data-paso="4"] .preg-charla { padding-top: 8px; gap: 7px; }
+  /* Lo que se escoge ahí mismo: la conversación ocupa la pantalla. */
+  .mano[data-pantalla="preguntas"][data-paso="4"] .mano-arriba { flex: 1 0 auto; height: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none; }
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="4"] .anotar__resto { display: none; }
+  .mano[data-paso="4"] .preg__q { max-width: 13em; }
+  .preg-opciones { display: grid; grid-column: 1 / 3; grid-template-columns: 1fr 1fr; gap: 6px; justify-self: end; width: min(100%, 320px); }
+  .preg-opciones [data-campo] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; border-radius: 26px var(--fk-punta) var(--fk-punta) 26px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 12%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.125rem, 4.7vw); font-weight: var(--fk-font-semibold); cursor: pointer; }
+  .preg-opciones [data-campo]:last-child { border-radius: var(--fk-punta) 26px 6px var(--fk-punta); }
+  .preg-opciones [data-campo][aria-pressed="true"] { outline: 2.5px solid var(--fk-barra-aqui); outline-offset: -2.5px; }
   /* Tino hace la primera pregunta, apoyado en la línea. */
-  .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; }
+  .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino]) { padding-bottom: 0; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino])::before { position: absolute; right: var(--ent-curva); bottom: 0; left: var(--ent-curva); z-index: 1; height: 2px; background: var(--fk-barra-aqui); content: ''; }
-  .preg-charla[data-tino] > .preg-ahora { z-index: 2; align-items: center; }
+  .preg-charla[data-tino] > .preg-ahora { z-index: 2; display: block; }
   .preg-charla[data-tino] .preg__q { position: relative; border-radius: 20px; }
   .preg-charla[data-tino] .preg__q::after { position: absolute; top: calc(100% - 1px); left: 50%; width: 22px; height: 12px; translate: -50% 0; background: var(--fk-preg-ella); clip-path: polygon(0 0, 100% 0, 50% 100%); content: ''; }
   .preg-charla[data-tino] > .ent__tino { flex: 1 1 0; }
@@ -58,14 +69,16 @@
   .mano[data-pantalla="preguntas"] .apu-dicho { display: flex; flex-wrap: wrap; order: -1; align-self: center; justify-content: center; gap: 0 20px; width: auto; max-width: calc(100% - 28px); min-height: 44px; padding: 6px 16px; border-radius: 22px; text-align: center; }
   .mano[data-pantalla="preguntas"] .apu-dicho__que { display: -webkit-box; order: 1; flex: 1 1 100%; overflow: hidden; font-size: 1rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   @media (prefers-reduced-motion: no-preference) {
-    .preg-turno:last-child > .preg-yo { animation: preg-dice 0.26s ease-out backwards; }
-    .preg-ahora { animation: preg-dice 0.28s 0.12s ease-out backwards; }
+    /* Sube a medida que se conversa. */
+    #preg-lleva { animation: preg-sube 0.32s ease-out; }
+    .preg-ahora { animation: preg-dice 0.32s ease-out backwards; }
   }
-  @keyframes preg-dice { from { opacity: 0; translate: 0 10px; } }
+  @keyframes preg-sube { from { translate: 0 56px; } }
+  @keyframes preg-dice { from { opacity: 0; translate: 0 56px; } }
 
   /* ── LO QUE SE TOCA ───────────────────────────────────────── */
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { display: flex; flex: 1 0 auto; flex-direction: column; gap: 10px; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
-  body:not(.kid) .mano[data-pantalla="preguntas"]:is([data-paso="1"], [data-paso="4"]) .anotar__resto { padding-bottom: 0; }
+  body:not(.kid) .mano[data-pantalla="preguntas"]:is([data-paso="1"], [data-paso="5"]) .anotar__resto { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { flex: none; padding-top: 0; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto:has(> #mano-si > *) { padding-top: 10px; }
   .preg-panel { display: flex; flex: 1 0 auto; flex-direction: column; gap: 6px; }
@@ -78,14 +91,11 @@
   .preg-seguidos b { display: block; font-weight: var(--fk-font-bold); }
 
   .preg-rejilla { display: grid; flex: 1 0 auto; grid-auto-rows: minmax(74px, 1fr); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .preg-rejilla--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preg-lista { display: grid; flex: 1 0 auto; grid-auto-rows: minmax(58px, 1fr); gap: 6px; }
   .preg-lista--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :is(.preg-rejilla, .preg-lista) > button { display: flex; align-items: center; min-width: 0; margin: 0; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }
   .preg-rejilla > button { flex-direction: column; justify-content: center; gap: 8px; padding: 6px 4px; font-size: min(1rem, 4.2vw); line-height: 1.12; text-align: center; }
   .preg-rejilla > button > span:last-child { max-width: 100%; font-size: clamp(13px, calc((33vw - 26px) / var(--letras, 1) * 1.7), 1rem); }
-  .preg-rejilla--dos > button { font-size: 1.0625rem; }
-  .preg-rejilla--dos > button > span:last-child { font-size: 1.0625rem; }
   .preg-lista > button { gap: 16px; padding: 8px 20px; font-size: clamp(1.0625rem, 2.7dvh, 1.25rem); line-height: 1.2; text-align: left; overflow-wrap: anywhere; }
   .preg-lista > button > span:not(.ano-logo, .bank-avatar) { flex: 1; min-width: 0; }
   .preg-lista small { display: block; margin-top: 2px; color: var(--fk-text-secondary); font-size: 1rem; font-weight: var(--fk-font-regular, 400); }
@@ -103,17 +113,15 @@
   :is(.preg-rejilla, .preg-lista) > button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono), var(--fk-pz-sombra); }
   /* El sello: el dibujo, blanco, en el metal de lo que se anota. */
   .mano .preg-sello { display: grid; place-items: center; border-radius: 15px 6px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 10%), var(--es-2)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-tiquete-blanco); }
-  .mano .preg-rejilla .preg-sello { width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
-  .mano .preg-rejilla:not(.preg-rejilla--dos) .preg-sello { width: clamp(30px, 5.2dvh, 44px); height: clamp(30px, 5.2dvh, 44px); }
+  .mano .preg-rejilla .preg-sello { width: clamp(30px, 5.2dvh, 44px); height: clamp(30px, 5.2dvh, 44px); }
   .mano .preg-rejilla .preg-sello > .icon { --fk-icon-size: clamp(24px, 4dvh, 32px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
   .mano .preg-lista .preg-sello > .icon { --fk-icon-size: clamp(24px, 3.6dvh, 28px); }
   /* Las esquinas de afuera cierran el conjunto. */
   .preg-lista:not(.preg-lista--dos) > button:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
   .preg-lista:not(.preg-lista--dos) > button:last-child { border-bottom-right-radius: 26px; border-bottom-left-radius: 26px; }
   :is(.preg-rejilla, .preg-lista--dos) > button:first-child { border-top-left-radius: 26px; }
-  :is(.preg-rejilla--dos, .preg-lista--dos) > button:nth-child(2), .preg-rejilla:not(.preg-rejilla--dos) > button:nth-child(3) { border-top-right-radius: 26px; }
+  .preg-lista--dos > button:nth-child(2), .preg-rejilla > button:nth-child(3) { border-top-right-radius: 26px; }
   :is(.preg-rejilla, .preg-lista--dos) > button:last-child { border-bottom-right-radius: 26px; }
-  .preg-rejilla--dos > button:nth-last-child(2), .preg-lista--dos > button:nth-last-child(2):nth-child(odd), .preg-lista--dos > button:last-child:nth-child(odd), .preg-rejilla:not(.preg-rejilla--dos) > button:nth-last-child(3) { border-bottom-left-radius: 26px; }
   .preg-otra { flex: none; min-height: 44px; margin: 0; padding: 4px 16px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .mini-hoja .preg-lista { grid-auto-rows: minmax(64px, auto); }
 
@@ -132,10 +140,6 @@
     .mano[data-pantalla="preguntas"] { --preg-arriba: clamp(180px, 36dvh, 252px); }
     .mano[data-pantalla="preguntas"] .mano-arriba { gap: 3px; padding-bottom: 8px; }
     .preg-charla { gap: 6px; }
-    /* Sin alto para todo, quedan las respuestas, juntas. */
-    #preg-lleva { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
-    .preg-turno > .preg-ella { display: none; }
-    .preg-turno > .preg-yo, .mano[data-paso="4"] .preg-yo { min-height: 34px; margin: 0; padding-block: 3px 4px; font-size: 1rem; }
     body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { gap: 6px; padding-top: 10px; }
     .mano[data-pantalla="preguntas"] #mano-teclas { padding-top: 10px; }
     .preg__linea { font-size: 1rem; }

@@ -336,7 +336,7 @@ test.describe('hablar', () => {
     await queEs();
     await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Retiro', 'Transferencia', 'Otra cosa']);
     await page.click('.que-es [data-es="ingreso"]');
-    await expect(page.locator('#mano-titulo')).toHaveText('Me llegó');
+    await expect(page.locator('#mano-titulo')).toHaveText('Recibí');
     await expect(page.locator('.apu-dicho')).toBeFocused();
     await esperar(page, '18.000');
     await queEs();
@@ -465,7 +465,7 @@ for (const [ancho, alto, conTino] of [[320, 568, true], [360, 640, true], [360, 
 
 test('cada cuadro lleva a su formulario, con el color de donde queda', async ({ page }) => {
   await abrir(page, {}, false);
-  for (const [tipo, pregunta, nombreDeAqui, parte] of [['gasto', 'Cuéntame tu gasto', 'Gasté', 'gast'], ['ingreso', 'Cuéntame qué te llegó', 'Me llegó', 'tesoreria'], ['presto', 'Cuéntame qué prestaste', 'Presté', 'personales'], ['retiro', 'Cuéntame qué retiraste', 'Retiré', 'tesoreria'], ['transferir', 'Cuéntame qué pasaste', 'Transferí', 'tesoreria']]) {
+  for (const [tipo, pregunta, nombreDeAqui, parte] of [['gasto', 'Cuéntame tu gasto', 'Gasté', 'gast'], ['ingreso', 'Cuéntame qué recibiste', 'Recibí', 'tesoreria'], ['presto', 'Cuéntame qué prestaste', 'Presté', 'personales'], ['retiro', 'Cuéntame qué retiraste', 'Retiré', 'tesoreria'], ['transferir', 'Cuéntame qué pasaste', 'Transferí', 'tesoreria']]) {
     await escogerQue(page, tipo);
     await expect(page.locator('.ent__titulo')).toHaveText(pregunta);
     await expect(page.locator('.ent__titulo')).toBeFocused();

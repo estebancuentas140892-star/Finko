@@ -100,7 +100,7 @@ const _GUARDAR = {
   gasto(m, d) {
     const categoria = m.categoria ?? 'Otros';
     const { ids: [id], deshacer, sugerir } = anotarGastos([{
-      datos: { monto: m.monto, categoria, ...detalleDe(m.nombre, categoria), fecha: m.fecha, cuentaId: m.cuentaId ?? '', cuotas: m.cuotas ?? '', nota: m.nombre.trim(), enMoneda: m.enMoneda },
+      datos: { monto: m.monto, categoria, ...detalleDe(m.nombre, categoria), ...(m.caracter ? { caracter: m.caracter } : {}), fecha: m.fecha, cuentaId: m.cuentaId ?? '', cuotas: m.cuotas ?? '', nota: m.nombre.trim(), enMoneda: m.enMoneda },
       adjuntoId: d.factura(),
     }]);
     return { parte: 'gast', deshacer, despues: sugerir, ver: { accion: 'gasto-detalle', id } };

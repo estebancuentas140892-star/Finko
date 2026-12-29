@@ -133,7 +133,8 @@ export const EN_QUE = 0;
 export const CUANTO = 1;
 export const CON_QUE = 2;
 export const CUANDO = 3;
-export const MAS = 4;
+export const POR_QUE = 4;
+export const MAS = 5;
 
 const _enPreguntas = page => page.locator('#modal-mano[data-pantalla="preguntas"]').count();
 const _paso = async page => Number(await page.locator('#modal-mano').getAttribute('data-paso'));
@@ -161,7 +162,8 @@ export async function aLaPregunta(page, paso, { categoria = '', valor = '18000',
       await elegir(':is([data-campo="cuentaId"], [data-campo="bancoNuevo"])', cuenta);
       // Con una tarjeta de crédito, a cuántas cuotas.
       if (cuenta.startsWith('tc:')) await page.click('#mano-mini [data-campo="cuotas"]');
-    } else await elegir('[data-campo="fecha"]', '');
+    } else if (va === POR_QUE) await page.click('.preg-opciones [data-valor="necesidad"]');
+    else await elegir('[data-campo="fecha"]', '');
   }
   await expect(page.locator('#modal-mano')).toHaveAttribute('data-paso', String(paso));
 }

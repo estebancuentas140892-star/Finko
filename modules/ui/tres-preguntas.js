@@ -19,12 +19,15 @@ export const EN_QUE = 0;
 export const CUANTO = 1;
 export const CON_QUE = 2;
 export const CUANDO = 3;
-export const MAS = 4;
+/** ¿Necesidad o deseo? Solo si lo que se escogió no lo dice (ADR 162). */
+export const POR_QUE = 4;
+export const MAS = 5;
+const _TODAS = [EN_QUE, CUANTO, CON_QUE, CUANDO, POR_QUE];
 
 /** Las palabras de cada tipo, en el orden en que se preguntan. `falta`: lo que se dice si se toca Seguir sin escribir la cifra. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['En qué', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
-  ingreso: { cortas: ['De qué', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '¿Cuánto te llegó?', '¿A dónde llegó?', '¿Cuándo te llegó?'], falta: 'Escribe cuánto te llegó.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
+  gasto: { cortas: ['En qué', 'Cuánto', 'Con qué', 'Cuándo', 'Por qué'], largas: ['¿En qué gastaste?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?', '¿Fue una necesidad o un deseo?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
+  ingreso: { cortas: ['De qué', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
 });
 const _ALGO_MAS = '¿Quieres agregar algo más?';
 /** ¿Se llena con preguntas? Los demás, todavía sobre la factura. */
@@ -39,7 +42,7 @@ const LUGARES = ['Bancolombia', 'Nequi', 'Daviplata', 'Efectivo'];
 /** @typedef {{ tipo: string, cuentas: object[], tarjetas: object[], personalizadas: object[], hoyISO: string, plata: (n: number) => string }} Como */
 
 /** Sin ninguna cuenta en Finko, de dónde salió un gasto se dice al final (ADR 364). */
-export const seSalta = (paso, d) => paso === CON_QUE && d.tipo === 'gasto' && !d.cuentas.length && !d.tarjetas.length;
+export const seSalta = (paso, d) => (paso === POR_QUE && !d.depende) || (paso === CON_QUE && d.tipo === 'gasto' && !d.cuentas.length && !d.tarjetas.length);
 
 /** Con qué pagó o a dónde llegó: la cuenta o la tarjeta, o null. */
 function _conQue(m, d) {
@@ -60,16 +63,18 @@ export function sinResponder(m, d) {
   if (!m.nombre.trim() && !m.categoria) return EN_QUE;
   if (!(m.monto > 0)) return CUANTO;
   if (!seSalta(CON_QUE, d) && (faltaLaTarjeta(m) || !_conQue(m, d))) return CON_QUE;
-  return m.fechaDicha ? MAS : CUANDO;
+  if (!m.fechaDicha) return CUANDO;
+  return d.depende && !m.caracter ? POR_QUE : MAS;
 }
 
 /** Lo que se dice si se toca Seguir sin responder. El campo es el de `mano-datos.falta`. */
-export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'monto', 'cuenta', 'fecha'][paso], texto: paso === CUANTO ? _DE[tipo].falta : 'Escoge una abajo.' });
+export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'monto', 'cuenta', 'fecha', 'caracter'][paso], texto: paso === CUANTO ? _DE[tipo].falta : 'Escoge una abajo.' });
 
 /** La respuesta de cada una, HTML ya escapado, o '' si falta. */
 const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) : '')
   : paso === EN_QUE ? esc(m.nombre.trim() || _categoria(m, d) || '')
-    : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
+    : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : paso === POR_QUE ? _RAZONES.find(x => x.valor === m.caracter)?.nombre ?? '' : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
+const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'check-circle' }, { valor: 'gusto', nombre: 'Deseo', icono: 'star' }];
 
 /** La palabra más larga: la letra se achica para no partirla. */
 const _letras = texto => String(Math.max(1, ...texto.replace(/&[^;]+;/g, '.').split(/\s+/).map(x => x.length)));
@@ -82,23 +87,31 @@ function _suDibujo(paso, m, d) {
   return (deQue ? _sello : _dibujo)(iconoCategoria(deQue ? FUENTES.find(x => x.nombre === fuenteDe(m))?.icono ?? 'c-otros' : iconoDeCategoriaGasto(m.categoria, d.personalizadas)));
 }
 
-/** Lo que ya se habló: cada pregunta con su respuesta. */
-const _hablado = (m, d, paso) => [EN_QUE, CUANTO, CON_QUE, CUANDO].filter(p => p !== paso).map((p) => {
+/** Los dos que conversan: Tino, y la persona con su inicial. */
+const _TINO = '<span class="preg-cara" aria-hidden="true"></span>';
+const _persona = d => `<span class="preg-cara preg-cara--yo" aria-hidden="true">${d.inicial ? esc(d.inicial) : icon('personales')}</span>`;
+
+/** Lo que ya se habló: cada pregunta y, debajo, su respuesta. */
+const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && !seSalta(p, d)).map((p) => {
   const r = _respuesta(p, m, d);
-  return r && `<div class="preg-turno"><p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span></p></div>`;
+  return r && `<div class="preg-turno">${_TINO}<p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span></p>${_persona(d)}</div>`;
 }).join('');
 
+/** Las dos respuestas, en la conversación: ahí mismo se toca una. */
+const _htmlRazones = (m, d) => `<div class="preg-opciones" role="group" aria-label="Escoge una">${_RAZONES.map(x => _poner('caracter', x.valor, x.valor === m.caracter, `${icon(x.icono)}<span>${x.nombre}</span>`)).join('')}</div>${_persona(d)}`;
+
 /**
- * La conversación, hasta donde va. En la primera pregunta está Tino, que es
- * quien la hace; después el espacio es de lo que se dice.
+ * La conversación, hasta donde va: sube a medida que se habla. En la primera
+ * pregunta está Tino completo, que es quien la hace.
  * @param {{ campo?: string, parece?: boolean, tino?: string }} [con] `campo`: en la del valor, su pregunta con el campo, ya en HTML. `parece`: Finko cree que es otra cosa. `tino`: su dibujo, ya en HTML.
  */
 export function htmlArriba(m, d, paso, { campo = '', parece = false, tino = '' } = {}) {
   const hablado = _hablado(m, d, paso);
   const conTino = !hablado && paso === EN_QUE;
+  const pregunta = `<h3 class="preg__q" tabindex="-1">${paso === MAS ? (parece ? '¿Es esto?' : _ALGO_MAS) : _DE[d.tipo].largas[paso]}</h3>`;
   return `
   <div class="preg-charla" role="group" aria-label="Lo que llevas"${conTino ? ' data-tino' : ''}><div id="preg-lleva">${hablado}</div>
-    <div class="preg-ahora">${campo || `<h3 class="preg__q" tabindex="-1">${paso === MAS ? (parece ? '¿Es esto?' : _ALGO_MAS) : _DE[d.tipo].largas[paso]}</h3>`}</div>${conTino ? tino : ''}</div>`;
+    <div class="preg-ahora">${conTino ? '' : _TINO}${campo ? campo + _persona(d) : pregunta}${paso === POR_QUE ? _htmlRazones(m, d) : ''}</div>${conTino ? tino : ''}</div>`;
 }
 
 /**
@@ -137,7 +150,7 @@ export function htmlAlgoMas(m, d, { conCuotas, conMoneda, parece }) {
 }
 
 /** Cada respuesta, para cambiar solo esa. */
-export const htmlHojaCorregir = (m, d) => `<div class="preg-lista">${[EN_QUE, CUANTO, CON_QUE, CUANDO].filter(p => !seSalta(p, d)).map(p => `<button type="button" data-action="preg-ir" data-paso="${p}"><span>${_DE[d.tipo].cortas[p]}<small>${_respuesta(p, m, d) || 'Falta'}</small></span>${icon('chevron-right')}</button>`).join('')}</div>`;
+export const htmlHojaCorregir = (m, d) => `<div class="preg-lista">${_TODAS.filter(p => !seSalta(p, d)).map(p => `<button type="button" data-action="preg-ir" data-paso="${p}"><span>${_DE[d.tipo].cortas[p]}<small>${_respuesta(p, m, d) || 'Falta'}</small></span>${icon('chevron-right')}</button>`).join('')}</div>`;
 
 export const ejemploDeNombre = tipo => _DE[tipo]?.nombre ?? '';
 
@@ -154,7 +167,7 @@ const _aLaVista = (lista, cuantas, elegida) => (elegida && lista.indexOf(elegida
 /** De qué, entre lo que más llega. */
 export const htmlDeQue = (m) => `
   <div class="preg-panel">
-    <div class="preg-rejilla preg-rejilla--dos">${FUENTES.map(x => _poner('fuente', x.nombre, x.nombre === fuenteDe(m), `${_sello(iconoCategoria(x.icono))}<span>${x.nombre}</span>`)).join('')}</div>
+    <div class="preg-rejilla">${FUENTES.map(x => _poner('fuente', x.nombre, x.nombre === fuenteDe(m), `${_sello(iconoCategoria(x.icono))}<span style="--letras:${_letras(x.nombre)}">${x.nombre}</span>`)).join('')}</div>
   </div>`;
 
 /** En qué. @param {{ nombre: string, icono: string }[]} categorias */

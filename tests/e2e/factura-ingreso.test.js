@@ -1,5 +1,5 @@
 /**
- * factura-ingreso.test.js - "Me llegó", una pregunta a la vez, y su factura (ADR 381
+ * factura-ingreso.test.js - "Recibí", una pregunta a la vez, y su factura (ADR 381
  * D1, D3 y D5): de qué, cuánto, a dónde y cuándo. Después se abre, se corrige y se
  * borra, y el saldo de la cuenta siempre cuadra.
  */
@@ -50,7 +50,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await expect(pregunta).toHaveText('¿A dónde llegó?');
     await expect(lleva(page)).toHaveText(['Una venta', '$50.000']);
     await poner(page, 'b');
-    await expect(pregunta).toHaveText('¿Cuándo te llegó?');
+    await expect(pregunta).toHaveText('¿Cuándo lo recibiste?');
     await hoy(page);
     await expect(pregunta).toHaveText('¿Quieres agregar algo más?');
     await expect(lleva(page)).toHaveText(['Una venta', '$50.000', 'Nequi', 'Hoy']);
@@ -158,7 +158,7 @@ test('se elige uno a uno: solo la cifra y el final llevan botón, y ninguna cuen
   await poner(page, 'Un regalo');
   await expect(boton).toHaveText('Seguir');
   await seguir(page);
-  await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto te llegó.');
+  await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto recibiste.');
   await teclas(page, '7', '000');
   await seguir(page);
   await expect(boton).toHaveCount(0);
@@ -179,7 +179,7 @@ test('con una sola cuenta no hay nada que escoger: pasa a cuándo', async ({ pag
   await empezar(page);
   await teclas(page, '7', '000');
   await seguir(page);
-  await expect(page.locator('.preg__q')).toHaveText('¿Cuándo te llegó?');
+  await expect(page.locator('.preg__q')).toHaveText('¿Cuándo lo recibiste?');
   await expect(lleva(page)).toHaveText(['Una venta', '$7.000', 'Bancolombia']);
 });
 

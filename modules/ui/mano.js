@@ -585,7 +585,8 @@ function _cuerpoDelApunte(d) {
 
 const _dePreguntas = () => {
   const d = _d();
-  return { ...d, tipo: _m.tipo, cuentas: _sinLoQueSeCorrige().filter(c => d.cuentas.some(x => x.id === c.id)), tarjetas: _m.tipo === 'gasto' ? d.tarjetas : [], personalizadas: S.categoriasPersonalizadas ?? [] };
+  return { ...d, tipo: _m.tipo, cuentas: _sinLoQueSeCorrige().filter(c => d.cuentas.some(x => x.id === c.id)), tarjetas: _m.tipo === 'gasto' ? d.tarjetas : [], personalizadas: S.categoriasPersonalizadas ?? [],
+    depende: _m.tipo === 'gasto' && sabe.puedeSerDeseo(_m.nombre, _m.categoria, S.categoriasPersonalizadas ?? []), inicial: [...String(S.perfil?.nombre ?? '').trim()][0]?.toUpperCase() ?? '' };
 };
 
 /** Las cuentas como estarían sin el ingreso que se corrige: a eso se le suma lo nuevo. */
@@ -802,7 +803,12 @@ function _volverUnPaso() {
     _p.oyendo = false;
     if (!_p.deComo) { _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
   }
-  if (_enPreguntas() && _p.paso > preg.EN_QUE) _irAPregunta(_p.paso - (preg.seSalta(_p.paso - 1, _dePreguntas()) ? 2 : 1));
+  if (_enPreguntas() && _p.paso > preg.EN_QUE) {
+    const d = _dePreguntas();
+    let paso = _p.paso - 1;
+    while (preg.seSalta(paso, d)) paso -= 1;
+    _irAPregunta(paso);
+  }
   else if (_m.corrige) cerrarModal(_overlay()); // ya se sabe qué es: no hay a dónde más volver
   else if (_p.pantalla === 'como') _entrar('que');
   else if (_enElApunte()) _entrar('como');
@@ -1156,7 +1162,7 @@ const HOJAS = {
     };
   },
   banco: () => ({ titulo: '¿Dónde está?', cuerpo: hojas.htmlHojaBancos({ accion: _PONER, campo: 'banco', elegido: _m.banco, otro: true }) }),
-  fecha: () => ({ titulo: _m.tipo === 'ingreso' ? '¿Cuándo te llegó?' : '¿Cuándo fue?', cuerpo: hojas.htmlHojaFecha({ fecha: _m.fecha, hoyISO: hoy(), ayerISO: sabe.ayer(hoy()), calendario: htmlCalendario(), accion: _PONER }) }),
+  fecha: () => ({ titulo: _m.tipo === 'ingreso' ? '¿Cuándo lo recibiste?' : '¿Cuándo fue?', cuerpo: hojas.htmlHojaFecha({ fecha: _m.fecha, hoyISO: hoy(), ayerISO: sabe.ayer(hoy()), calendario: htmlCalendario(), accion: _PONER }) }),
   categoria: () => ({ titulo: '¿En qué fue?', sub: _m.tipo === 'gasto' && _m.nombre.trim() ? 'Si la cambias, Finko la recuerda para la próxima.' : null, cuerpo: hojas.htmlHojaCategoria({ categorias: sabe.categoriasParaElegir(S), elegida: _m.categoria, accion: _PONER }) }),
   cuotas: () => ({ titulo: '¿A cuántas cuotas?', cuerpo: hojas.htmlHojaCuotas(Number(_m.cuotas) || 1, _PONER) }),
   repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: hojas.htmlHojaRepite({ elegida: _faltaCadaCuanto() ? null : _m.frecuencia, frecuencia: _m.frecuencia, accion: _PONER }) }),
@@ -1241,7 +1247,7 @@ function _poner(campo, valor) {
   _m[campo] = _SI_NO.has(campo) ? valor === '1' : _NUMEROS.has(campo) ? Number(valor) || null : valor;
   if (campo === 'id') _porElElegido(_m);
   if (campo === 'cada') _ponerCuando({ frecuencia: valor, dia: _m.diaPago, mes: (_m.primera ?? hoy()).slice(0, 7) });
-  if (campo === 'categoria' || campo === 'soloParte') _m.subcategoriaId = null;
+  if (campo === 'categoria' || campo === 'soloParte') Object.assign(_m, { subcategoriaId: null, caracter: null });
   if (campo === 'categoria' && !_partesDe(valor).length) _m.soloParte = false;
   if (campo === 'fecha') _m.fechaDicha = true;
   if (campo === 'cuentaId') {
@@ -1458,7 +1464,7 @@ export function registrarMano() {
       const cuentaId = g.consumoTC ? TARJETA_PREFIJO + g.compromisoId : g.cuentaId;
       const { cuentas, tarjetas } = _d();
       const sigue = cuentas.some(c => c.id === cuentaId) || tarjetas.some(t => TARJETA_PREFIJO + t.id === cuentaId);
-      _m = _nuevo('gasto', { monto: Number(g.monto), nombre: sabe.nombreDelGasto(g), categoria: g.categoria, categoriaDicha: true, subcategoriaId: g.subcategoriaId, cuotas: g.cuotas, ...(sigue ? { cuentaId, cuentaDicha: true } : {}), fechaDicha: true });
+      _m = _nuevo('gasto', { monto: Number(g.monto), nombre: sabe.nombreDelGasto(g), categoria: g.categoria, categoriaDicha: true, subcategoriaId: g.subcategoriaId, caracter: g.caracter, cuotas: g.cuotas, ...(sigue ? { cuentaId, cuentaDicha: true } : {}), fechaDicha: true });
       _p.paso = undefined;
       _pintar({ arriba: true, foco: '#mano-pie .ini-boton' });
     },
