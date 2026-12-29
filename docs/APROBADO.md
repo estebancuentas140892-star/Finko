@@ -62,7 +62,7 @@
   - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea; dice "¡Hola! Soy Tino". La pregunta, dentro del nombre.
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dos dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y "Dime cuánto hay" ([boceto](relevo/tino/boceto-dime.webp)). Después, en las de niños, su hijo con la mamá.
-- **Sigue:** que la pruebe y diga si quedó satisfecho. Lo legal, un abogado.
+- **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
 
 ## 2. Inicio
 

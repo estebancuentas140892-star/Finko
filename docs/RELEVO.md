@@ -51,14 +51,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
-### El aviso de Deshacer (cuenta de Astrid)
-- PR 278, rama `claude/project-thread-aecpmr`, ADR 391. Con el visto de Astrid: no se rediseña. **Si Astrid se queda sin uso, sigue Carlos Mario.**
-- **Ya funciona:** el aviso en toda la app, con su prueba en los tres niveles (`aviso-del-lugar.test.js`) y sus documentos.
-- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, unir y el lienzo. E2E completo en verde con SW v1181: solo se repite si cambia la app.
+### El aviso de Deshacer, publicado (cuenta de Astrid)
+- En la app desde el PR 278 (SW v1181, ADR 391). **Falta en el lienzo:** el aviso de "Quitaste Nequi" en Primera impresión.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **Los PR 276 y 278 ya pueden seguir:** traer `main` primero. Al juntar el 276, falla en 360x640 "volver es la punta de la pantalla" (`primer-uso.test.js`).
-- **Siguiente paso:** su recorrido completo en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe los cuadros 2 a 9 por su número; el responsable y el correo de los textos legales.
+- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **El PR 276 ya puede seguir:** traer `main` primero (SW v1182). Al juntarlo, falla en 360x640 "volver es la punta de la pantalla" (`primer-uso.test.js`).
+- Su recorrido completo está en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

@@ -16,9 +16,9 @@
  * - antes  : lo que toca la persona, desde un Finko recién instalado.
  * - foco   : deja el teclado abierto.
  * - toca   : { selector: id del paso al que lleva } en "Tócalo".
- * - mejora : número de la sugerencia que lo corrige.
+ * - mejora : número de la error que lo explica.
  * - ancho, alto, letra : otro tamaño de celular.
- * Una sugerencia: `hoy` (id de un paso, o uno propio), `antes` (el cambio),
+ * Un error va en `sugerencias`: `hoy` (id de un paso, o uno propio), `antes` (el cambio),
  * `porque`, `estado` ('lista' o 'propuesta') y `otra: true` si el cambio ya
  * está programado en la copia que dice FK_OTRA. Con `opciones` (nombre, dice,
  * `antes` o `estilo`), se ven hoy y todas, y la primera es la recomendada.
@@ -92,14 +92,17 @@ function tableroGrupo(grupo, tema, img) {
   // Más de ocho celulares bajan a otro renglón: se lee de corrido, sin irse tan lejos.
   const renglon = grupo.pasos.slice(0, 8);
   const w = renglon.reduce((s, x) => s + (x.ancho ?? 393), 0) + 56 * (renglon.length - 1) + 96;
+  // Cada celular lleva su número (4.7), para nombrarlo al corregir.
+  const apartado = /^\d+/.exec(grupo.titulo)?.[0];
+  const numero = (i) => (apartado ? `${apartado}.${i + 1} ` : '');
   const columnas = grupo.pasos.map((x, i) => {
     const ancho = x.ancho ?? 393;
     return `
 <div style="width: ${ancho}px; display: flex; flex-direction: column; gap: 18px">
-<div style="min-height: 72px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${esc(x.titulo)}</div>
+<div style="min-height: 72px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${numero(i)}${esc(x.titulo)}</div>
 ${telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x)}
 <div style="font-size: 22px; line-height: 31px; color: ${p.apoyo}">${esc(x.dice)}</div>${x.mejora ? `
-<div style="align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 20px; line-height: 26px; font-weight: 700">Por mejorar: sugerencia ${x.mejora}</div>` : ''}
+<div style="align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 20px; line-height: 26px; font-weight: 700">Por corregir: error ${x.mejora}</div>` : ''}
 </div>`;
   }).join('');
   return { w, html: caja(p, w, `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 72px 56px">${columnas}
@@ -239,7 +242,7 @@ function acomodarSugerencias(ventana, tableros, y) {
   const { pagina } = ventana;
   const notas = {};
   const titulo = _titulo(notas, pagina);
-  titulo('sugerencias', 0, y - 420, 'Sugerencias: hoy y con el cambio', 3400, 150);
+  titulo('sugerencias', 0, y - 420, 'Errores: hoy y con el cambio', 3400, 150);
   notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: ventana.sugerencias.length ? 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' : 'Todas las que escogiste ya están en la app.\n\n¿Quieres cambiar algo? Dilo en el chat o en la nota ESCRIBE AQUÍ.' };
   const filas = { lista: 'Ya programadas, falta publicarlas', propuesta: 'Propuestas para que decidas' };
   for (const [estado, texto] of Object.entries(filas)) {
@@ -259,9 +262,9 @@ function acomodar(ventana, tableros, version) {
   const notas = {};
   const titulo = _titulo(notas, pagina);
   const deGrupos = tableros.filter((t) => t.grupo);
-  titulo('hoy', 0, -620, `${numero} ${nombre}, como está hoy en la app`, 3400, 150);
+  titulo('hoy', 0, -620, `${numero} ${nombre}, todo lo que puede hacer una persona`, 3400, 150);
   const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'America/Bogota' }).format(new Date());
-  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -860, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Lo que se puede mejorar está abajo, en Sugerencias.` };
+  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -860, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Es igual en los tres niveles: todos empiezan en Principiante. Lo que falló está abajo, en Errores.` };
   let y = 0;
   for (const g of ventana.grupos) {
     const fila = deGrupos.filter((t) => t.grupo === g.id);
@@ -317,9 +320,9 @@ async function main() {
   const trabajos = ventana.grupos.flatMap((g) => g.pasos.flatMap((paso) =>
     (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).map(([tema, sub]) => ({ paso, tema, sub }))));
   ventana.sugerencias.forEach((s, i) => {
-    if (typeof s.hoy === 'object') trabajos.push({ paso: { ...s.hoy, id: `s${i + 1}-hoy` }, tema: 'light', sub: 'claro' });
-    if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: o.tema ?? 'light', sub: 'claro', otra: s.otra }));
-    else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: 'light', sub: 'claro', otra: s.otra });
+    if (typeof s.hoy === 'object') trabajos.push({ paso: { ...s.hoy, id: `s${i + 1}-hoy` }, tema: s.tema ?? 'light', sub: 'claro' });
+    if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: o.tema ?? s.tema ?? 'light', sub: 'claro', otra: s.otra }));
+    else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: s.tema ?? 'light', sub: 'claro', otra: s.otra });
   });
   if (trabajos.some((t) => t.otra) && !process.env.FK_OTRA) throw new Error('Hay cambios sin publicar: di en FK_OTRA dónde está su copia');
 
@@ -365,7 +368,7 @@ async function main() {
     if (!soloSugerencias) await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
       tableroTocar(ventana.grupos.filter((g) => !g.soloClaro).flatMap((g) => g.pasos), zonas, img));
     for (const [i, s] of ventana.sugerencias.entries()) {
-      await agregar({ archivo: `${ventana.prefijo}-sugerencia-${i + 1}.dc.html`, titulo: `${de} · Sugerencia ${i + 1}: ${s.titulo}`, estado: s.estado }, tableroSugerencia(s, i + 1, img));
+      await agregar({ archivo: `${ventana.prefijo}-sugerencia-${i + 1}.dc.html`, titulo: `${de} · Error ${i + 1}: ${s.titulo}`, estado: s.estado }, tableroSugerencia(s, i + 1, img));
     }
   } finally {
     await navegador.close();
