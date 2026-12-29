@@ -72,7 +72,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 **Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; la [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y la [barra de abajo](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
 
-- **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
+- **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
@@ -123,8 +123,7 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
 - **Se crea una a la vez.** Por ahora, solo la 1.
 - **Adentro:** la app de hoy, con todo lo que pasa al usarla (llenar, preguntas, errores, casos extremos, tamaños), en claro y oscuro; "Tócalo"; y **Sugerencias, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
-- **"Hoy"** es la app: manda sobre los dibujos.
-- **Un cambio se dibuja en Sugerencias,** en la página de su ventana. Publicado, pasa a "Hoy".
+- **Un cambio se dibuja en Sugerencias,** en la página de su ventana. Aprobado, pasa a "Hoy".
 
 ---
 

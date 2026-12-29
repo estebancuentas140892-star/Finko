@@ -53,7 +53,7 @@
 - **Aprobado:**
   - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda completa ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "¿Dónde más?" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
-  - 2026-12-29. Casillas sin línea dorada: se hunden al escribir, y en ámbar suave si hay que corregir; "Son $50.000" y "Son $50", iguales; los seis cuadros encajan con "Lo hago después" ([imagen](aprobado/primera-impresion-casillas.jpg)).
+  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; "Son $50.000" y "Son $50", iguales; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)).

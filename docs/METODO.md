@@ -41,16 +41,16 @@
 | 5. Programar | Una parte pequeña a la vez, con las pruebas rápidas de lo que se tocó | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
 | 6. Mostrar | Una imagen de cómo quedó, qué cambió y qué falta. Se corrige hasta que le guste | dio su visto bueno | sección 5 |
 | 7. Probar | **Todo, una vez aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** al azar, con errores absurdos y con discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
-| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **El lienzo se actualiza al empezar, al aprobar y al publicar** ([cómo](relevo/lienzo-al-dia.md)) | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) |
+| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. El lienzo ya muestra lo aprobado ([cómo](relevo/lienzo-al-dia.md)) | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó. **Con su visto bueno** se prueba en distintos escenarios y se publica de una vez lo que está bien. Un detalle de diseño (un texto tapado) no se arregla por cuenta propia ni frena: va a Sugerencias, con imagen y propuesta. **Antes de publicar solo se arregla** lo que dañe datos o dinero, o no deje seguir.
 
-**El lienzo, igual a la app** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Lo demás va aparte, con el letrero "Todavía no está en la app". Al aprobar, el dibujo nuevo reemplaza al anterior; al publicar, sale.
+**El lienzo, igual a la app** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Lo demás va aparte, con el letrero "Todavía no está en la app". Lo aprobado reemplaza al dibujo anterior en ese momento, antes de probar. Sale cuando el usuario lo vea ahí y diga que quedó como le gusta.
 
-**Lo aprobado se monta en la app de una vez** (2026-12-28), sin esperar el resto de la ventana ni su turno. Cada parte sirve sola y no quita nada.
+**Lo aprobado se monta en la app de una vez** (2026-12-28), sin esperar el resto de la ventana ni su turno.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 

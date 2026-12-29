@@ -19,6 +19,7 @@ Pedido de Carlos Mario. SW v1179, [ADR 385](DECISIONS/385-la-primera-vez-para-to
 - Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
 - El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
 - Los avisos son piezas de la ventana: el grande, con sello ámbar; los cortos, centrados. Los lugares acostados van bajitos.
+- La línea dorada sube en las esquinas de todas las pantallas.
 - Casillas en plata y sin línea dorada, respuestas del mismo ancho y los seis cuadros encajados con "Lo hago después".
 - "Hablar", en el +, se lee: iba oscuro sobre oscuro.
 - Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
