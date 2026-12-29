@@ -45,10 +45,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### Las reglas de hoy y APROBADO, sin esperar el diseño (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-nemk8s`. 2026-12-28, 9 p. m. "Primero se aprueba, después se prueba", "lo que aprueba se guarda en ese momento" y [APROBADO](APROBADO.md) van por este PR, sacados del 246.
-- **Para el PR 246:** al traer `main`, conserva su bloque de Primera impresión. **El PR 254** queda reemplazado.
-- **Se espera:** que el usuario diga que se una.
+### Para el PR 246 (cuenta de Astrid), al traer `main`
+- [APROBADO](APROBADO.md) y las reglas de hoy ya están en `main` (PR 261). **Se conserva su bloque de Primera impresión,** y se borra este.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382): las diez sugerencias del lienzo.
