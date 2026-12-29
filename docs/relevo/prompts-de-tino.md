@@ -1265,7 +1265,7 @@ NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes
 
 ## 41. El fondo de "¿Cómo te llamas?", corregido
 
-**Se espera de Astrid** (2026-12-29): el definitivo. Su primer dibujo [ya se probó puesto](como-te-llamas/fondo-de-prueba.webp) en 320, 360, 393 y 430 px: el saludo se lee, y el sol y las palmas salen completos. Por eso las palmas **se quedan donde están**: más adentro quedarían detrás de Tino. Se adjunta su primer dibujo.
+**Ya lo hizo** (2026-12-29): su [segunda versión](como-te-llamas/fondo-dia.webp) trae las montañas y el sol corregidos. [Se probó puesta](como-te-llamas/fondo-de-prueba.webp) en siete tamaños, de 320 a 430 px: nada se corta. Las palmas **se quedan donde están**: más adentro quedarían detrás de Tino, y su contorno fino no molesta. **Se espera** el archivo en SVG, por capas. Este fue el prompt de la corrección:
 
 ```text
 Conserva este fondo igual: el cielo, los colores, las lomas, el tamaño y el lugar de cada cosa. Cambia solo tres cosas:
