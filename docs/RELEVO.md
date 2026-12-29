@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 258 (ADR 384). **Se espera:** que el usuario lo pruebe en su celular.
+- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio, cotejados con su decreto firmado (PR 242). Tarjeta E.2-2027.
