@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### chore(derechos): aviso de derechos · 2026-12-29
+
+SW v1185. `LICENSE`, README y lo publicado.
+
 ### feat(primera-impresion): "¿Cómo te llamas?" con paisaje de día y de noche · 2026-12-29
 
 SW v1184. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
