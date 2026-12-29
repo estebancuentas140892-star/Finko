@@ -45,10 +45,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
-### La pantalla de los lugares (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-nemk8s`, PR 255, ADR 383. 2026-12-28, 7 p. m. Trae los PR 246, 252 y 254: ya no se siguen por aparte.
-- **Se espera:** el visto de la fila de casillas ([imagen](aprobado/primera-impresion-total.jpg)); lo demás ya está aprobado.
-- **Siguiente paso:** todas las pruebas, unirlo sin preguntar otra vez y poner al día el lienzo.
+### La pantalla de los lugares (cuenta de Astrid)
+- **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 7:25 p. m. Sigue el PR 255 (cuenta de Carlos Mario, sin uso), con todo lo suyo.
+- **Se espera:** que escoja la forma de los cuadros del centro; lo demás ya está aprobado.
+- **Siguiente paso:** ponerla, todas las pruebas, unirlo sin preguntar otra vez y poner al día el lienzo.
 
 ### La app rápida, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 247 (ADR 379), con tope automático.
