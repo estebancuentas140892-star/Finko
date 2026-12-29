@@ -1,7 +1,7 @@
 # ADR 392: "¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptado. Astrid lo aprobó en el lienzo, en claro y en oscuro, el 2026-12-29. SW v1184. Falta la mano de Tino (D12).
+- **Estado:** Aceptado. Astrid lo aprobó en el lienzo, en claro y en oscuro, el 2026-12-29. SW v1184. La mano de Tino (D12) espera su visto.
 - **Alcance:** la primera pantalla de la persona adulta, en el teléfono, y el tema de quien llega por primera vez. Cambia el [388](388-tino-saluda-de-cerca.md) y el [348](348-tino-saluda-sin-cuadro.md) D5; completa el [370](370-el-tema-en-tu-perfil.md).
 
 ## Contexto
@@ -21,7 +21,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D9. El paisaje y lo que se toca flotan,** cada uno con sus puntas curvas: un brillo dorado difuminado en el borde y sombra, sin línea. Entre los dos queda un espacio más oscuro, para que se note la separación en claro y en oscuro. El nombre lleva sombra por los cuatro lados y su fondo es verde claro, no blanco: si no, su borde de arriba se perdía. La mano de Tino pasa por delante. Mientras se escribe queda solo la curva de arriba, junto al teclado. Las demás ventanas no cambian. Reemplaza el marco que reunía las casillas en oscuro.
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
 - **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y el hueco es más oscuro que la separación de D9 para que el renglón no parezca cortado, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
-- **D12. Si falta aceptar, se dice dónde tocar:** "Toca aquí para aceptar los términos" y una mano plateada (`assets/svg/mano.svg`) que presiona dos veces y se queda quieta; con menos movimiento, no se mueve. Sale desde el primer toque, también si el teclado estaba abierto: antes ese toque no decía nada. Al marcarla vuelve el texto completo. La línea del foco no sale al usar los dedos; con un teclado físico, sí. La de los niños, igual.
+- **D12. Si falta aceptar, se dice dónde tocar:** "Toca aquí para aceptar los términos" y la mano de Tino, dibujada por Astrid (`assets/tino/tino-mano.webp`), que presiona dos veces y se queda quieta; con menos movimiento, no se mueve. Sale desde el primer toque, también si el teclado estaba abierto: antes ese toque no decía nada. Al marcarla vuelve el texto completo. La línea del foco no sale al usar los dedos; con un teclado físico, sí. La de los niños, igual.
 - **D13. De noche, cada espacio lleva su color.** El oscuro era el mismo diseño del claro, con casillas plateadas de día. Ahora el cielo y el nombre van en azul, las lomas en verde, lo demás en gris piedra, y solo "Continuar" y el chulo en verde, más vivo. Lo que falta, en ámbar. Las casillas no llevan luz dorada; en los dos bordes de D9 queda a la mitad. "Lo que aceptas" cambia igual. Los colores son `--fk-noche-*`. El claro, el computador y las demás pantallas no cambian: cada una tendrá los suyos en su turno.
 
 ## Alternativas rechazadas
