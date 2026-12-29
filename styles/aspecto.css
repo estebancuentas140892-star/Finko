@@ -855,11 +855,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
   body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="apunte"] .anotar__resto { padding: 14px 12px 8px; border-radius: 0; background: none; }
-  /* Las tres preguntas (ADR 381): lo de abajo mide lo suyo y la portada toma el resto. */
-  body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"] { background: var(--fk-bg-base); }
-  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__cab { padding-bottom: 0; }
-  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { flex: none; padding: 10px 14px 0; border-radius: 0; background: none; }
-  @media (max-height: 700px) { body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { padding: 7px 10px 0; } }
 
   /* La portada es del color de lo que se anota (ADR 288) o de la sección donde
      se tocó el + (ADR 293). */
