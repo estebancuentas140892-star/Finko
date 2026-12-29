@@ -25,6 +25,13 @@ Pedido de Carlos Mario. SW v1179, [ADR 385](DECISIONS/385-la-primera-vez-para-to
 - Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
 - `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
 
+### style(registrar): MANO.11, volver y cerrar con la forma de la caneca · 2026-12-29
+
+SW v1179. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D21.
+
+- En la factura, la curva dorada de la X quedaba suelta: ahora baja de la línea de arriba. Con barra, se une a la de la barra.
+- La medida vive en `--fk-esquina-*`, para que la caneca del PR 253 sea la misma pieza.
+
 ### feat(registrar): MANO.10, Gasté completo: tres preguntas y la factura con su sello · 2026-12-29
 
 SW v1178. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D1 a D7, D9, D17 y D20. Ficha: [`mano`](contexto/mano.md).

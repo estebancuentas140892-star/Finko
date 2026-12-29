@@ -57,7 +57,7 @@ Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retir�
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
 | Tino de Gasté | aprobado (2026-12-28), en la app | [cómo queda](../../aprobado/tino-gaste.jpg), [dibujo](../tino/tino-gaste.svg) |
-| Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
+| Volver y cerrar, con la forma de la caneca | aprobado por Astrid el 2026-12-29 (ADR 381 D21), en la app | [imagen](../../aprobado/registrar-volver.jpg) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **se vuelve a dibujar** (2026-12-28): cambió el personaje. En la muestra, el primero | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |
 | Tino de Retiré | aprobado (2026-12-28), en la app | [prueba en su ventana](imagenes/tino-retire-nuevo.webp) |

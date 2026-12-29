@@ -20,8 +20,9 @@
   .ent__titulo:focus-visible { outline: none; }
 
   /* Volver y cerrar ocupan la esquina de la barra, hasta los bordes (D21). La
-     curva dorada se une a la línea de la barra; sin barra, sale de la de arriba. */
-  .ent-punta { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; box-sizing: border-box; width: var(--fk-esquina-ancho); height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0; border: 0; border-radius: 0 0 var(--fk-esquina-curva) var(--ent-curva); background: var(--fk-esquina-fondo); box-shadow: inset -2px -2px 0 var(--fk-barra-aqui); color: inherit; cursor: pointer; pointer-events: auto; }
+     curva dorada se une a la línea de la barra; sin barra, sale de la de arriba. Arriba
+     empieza en el color de la franja de la hora (ADR 342). */
+  .ent-punta { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; box-sizing: border-box; width: var(--fk-esquina-ancho); height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0; border: 0; border-radius: 0 0 var(--fk-esquina-curva) var(--ent-curva); background: linear-gradient(var(--franja), transparent 45%), var(--fk-esquina-fondo); box-shadow: inset -2px -2px 0 var(--fk-barra-aqui); color: inherit; cursor: pointer; pointer-events: auto; }
   .ent-punta--cerrar { right: 0; left: auto; border-radius: 0 0 var(--ent-curva) var(--fk-esquina-curva); box-shadow: inset 2px -2px 0 var(--fk-barra-aqui); }
   .fsel__cab > .ent-punta--cerrar { border-bottom-right-radius: 0; box-shadow: inset 2px -2px 0 var(--fk-barra-aqui), inset 0 1.5px 0 var(--fk-barra-aqui); }
   .ent-punta .icon { --fk-icon-size: 24px; stroke-width: 3.2; }
