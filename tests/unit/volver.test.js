@@ -1,89 +1,18 @@
 /**
- * volver.test.js - el volver de móvil (ADR 098 D1 y D2).
+ * volver.test.js - la altura al volver y el regreso del segundo plano.
  *
  * Cubre:
- * - clasificarLlegada(): una entrada sellada es un regreso; una nueva toma el
- *   origen solo si el toque es reciente, de otra sección y con nombre.
- * - htmlVolverContexto(): el nombre de la sección de origen, como lo dice la
- *   barra o el menú Más.
- * - initVolver() en el DOM: un toque en el contenido deja "‹ {origen}" en la
- *   sección de llegada y aparta el volver fijo; un toque en la navegación
- *   principal no deja nada; un volver fijo al mismo origen se reusa.
+ * - initVolver() en el DOM: una sección nueva arranca arriba y queda sellada,
+ *   y ninguna pinta una flecha de volver (ADR 385 D13).
  * - debeVolverAInicio() y el regreso del segundo plano (ADR 226 D2): tras 30
  *   minutos fuera abre Inicio; antes, o con una hoja abierta o un campo en
  *   edición, sigue donde estaba.
  */
 
 import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
-import {
-  NOMBRE_SECCION,
-  RAIZ_NAVEGACION,
-  UMBRAL_INICIO_MS,
-  clasificarLlegada,
-  debeVolverAInicio,
-  htmlVolverContexto,
-  initVolver,
-} from '../../modules/ui/volver.js';
-
-describe('clasificarLlegada()', () => {
-  it('una entrada ya sellada es un regreso, venga de donde venga', () => {
-    expect(clasificarLlegada({ fkEntrada: 'e1' }, { desde: 'gast', t: 0 }, 'movimientos', 10))
-      .toEqual({ tipo: 'regreso' });
-  });
-
-  it('una entrada nueva tras un toque reciente en otra sección guarda el origen', () => {
-    expect(clasificarLlegada(null, { desde: 'gast', t: 1000 }, 'movimientos', 1400))
-      .toEqual({ tipo: 'nueva', origen: 'gast' });
-  });
-
-  it('un toque viejo no es la causa de la navegación', () => {
-    expect(clasificarLlegada(null, { desde: 'gast', t: 0 }, 'movimientos', 5000))
-      .toEqual({ tipo: 'nueva', origen: null });
-  });
-
-  it('sin toque, o con un toque en la misma sección, no hay origen', () => {
-    expect(clasificarLlegada(null, null, 'gast', 10)).toEqual({ tipo: 'nueva', origen: null });
-    expect(clasificarLlegada(null, { desde: 'gast', t: 0 }, 'gast', 10))
-      .toEqual({ tipo: 'nueva', origen: null });
-  });
-
-  it('un origen sin nombre conocido no se ofrece', () => {
-    expect(clasificarLlegada(null, { desde: 'inventado', t: 0 }, 'gast', 10))
-      .toEqual({ tipo: 'nueva', origen: null });
-  });
-});
-
-describe('htmlVolverContexto()', () => {
-  it('nombra el origen y vuelve por acción, no por hash', () => {
-    document.body.innerHTML = htmlVolverContexto('tesoreria');
-    const a = document.querySelector('.section__volver--contexto');
-    expect(a.textContent.trim()).toBe('Mis cuentas');
-    expect(a.getAttribute('aria-label')).toBe('Volver a Mis cuentas');
-    expect(a.dataset.action).toBe('volver-contexto');
-    expect(a.getAttribute('href')).toBe('#tesoreria');
-  });
-
-  it('cada sección del router tiene nombre', () => {
-    for (const hash of ['dash', 'gast', 'compromisos', 'presupuesto', 'movimientos', 'tesoreria',
-      'ahorro', 'fondo', 'metas', 'apartados', 'inversion', 'agenda', 'analisis', 'personales',
-      'config', 'aprende', 'progreso']) {
-      expect(NOMBRE_SECCION[hash], hash).toBeTruthy();
-    }
-  });
-
-  it('la navegación principal incluye la barra, el menú Más y las franjas de los bloques', () => {
-    for (const sel of ['#sidebar', '#sec-mas', '.bloque-tabs']) {
-      expect(RAIZ_NAVEGACION).toContain(sel);
-    }
-  });
-});
+import { UMBRAL_INICIO_MS, debeVolverAInicio, initVolver } from '../../modules/ui/volver.js';
 
 describe('initVolver() en el DOM', () => {
-  const llegarA = (hash) => {
-    location.hash = `#${hash}`;
-    window.dispatchEvent(new Event('hashchange'));
-  };
-
   beforeAll(() => {
     // Móvil: matchMedia de happy-dom no evalúa anchos; se fuerza el caso.
     vi.stubGlobal('matchMedia', (q) => ({
@@ -95,51 +24,19 @@ describe('initVolver() en el DOM', () => {
     initVolver();
   });
 
-  beforeEach(() => {
+  it('una sección nueva arranca arriba, queda sellada y no trae flecha', () => {
     document.body.innerHTML = `
-      <nav id="sidebar"><a class="nav-item" href="#tesoreria">Mis cuentas</a></nav>
       <section class="section" id="sec-gast"><a class="ver" href="#movimientos">Ver todo</a></section>
-      <section class="section" id="sec-movimientos">
-        <a class="section__volver" href="#dash">Inicio</a>
-      </section>
-      <section class="section" id="sec-dash"><a class="ver-mov" href="#movimientos">Ver todo</a></section>
-      <section class="section" id="sec-tesoreria"></section>`;
+      <section class="section" id="sec-movimientos"></section>`;
     history.replaceState(null, '', '#gast');
-  });
-
-  it('desde el contenido, la llegada dice de dónde vino y aparta el volver fijo', () => {
-    document.querySelector('#sec-gast .ver').dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
-    llegarA('movimientos');
-
-    const ctx = document.querySelector('#sec-movimientos .section__volver--contexto');
-    expect(ctx).not.toBeNull();
-    expect(ctx.textContent.trim()).toBe('Gastos');
-    expect(document.getElementById('sec-movimientos').classList.contains('tiene-volver-contexto')).toBe(true);
-    expect(history.state.fkOrigen).toBe('gast');
-  });
-
-  it('desde la navegación principal no hay volver contextual', () => {
-    document.querySelector('#sidebar a').dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
-    llegarA('tesoreria');
-    expect(document.querySelector('.section__volver--contexto')).toBeNull();
-    expect(history.state.fkOrigen).toBeNull();
-  });
-
-  it('si la sección ya trae un volver al mismo origen, se reusa y vuelve atrás', () => {
-    history.replaceState(null, '', '#dash');
-    document.querySelector('#sec-dash .ver-mov').dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
-    llegarA('movimientos');
-
-    expect(document.querySelector('#sec-movimientos .section__volver--contexto')).toBeNull();
-    const propio = document.querySelector('#sec-movimientos .section__volver');
-    expect(propio.hasAttribute('data-volver-atras')).toBe(true);
-
-    const atras = vi.spyOn(history, 'back').mockImplementation(() => {});
-    const ev = new Event('click', { bubbles: true, cancelable: true });
-    propio.dispatchEvent(ev);
-    expect(atras).toHaveBeenCalledTimes(1);
-    expect(ev.defaultPrevented).toBe(true);
-    atras.mockRestore();
+    const salto = vi.spyOn(window, 'scrollTo');
+    document.querySelector('.ver').dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
+    history.replaceState(null, '', '#movimientos');
+    window.dispatchEvent(new Event('hashchange'));
+    expect(salto).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+    expect(history.state.fkEntrada).toBeTruthy();
+    expect(document.getElementById('sec-movimientos').innerHTML).toBe('');
+    salto.mockRestore();
   });
 });
 

@@ -1,7 +1,6 @@
 # Aviso de marcas de terceros
 
-**Versión:** 0.1 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-07-09
+**Actualizado:** 9 de julio de 2026
 
 ---
 

@@ -42,6 +42,7 @@ async function varios(p, cuantos) {
 async function otroConNombre(p) {
   await lugares(p);
   await accion(p, 'lugar-otros');
+  await p.waitForTimeout(410);
   await p.locator('#onboarding .pu-otros [data-lugar="otro-nuevo"]').click();
   await p.locator('#lugar-nombre').waitFor();
 }
@@ -111,6 +112,35 @@ async function politicaNueva(p) {
   await p.locator('#aceptacion-legal[data-open]').waitFor();
 }
 
+/** Lo escrito en Nequi, y un toque en la caneca. */
+async function quitarSinQuerer(p) {
+  await enNequi(p, '1850000');
+  await guardarTeclado(p);
+  await p.waitForTimeout(200);
+  await accion(p, 'lugar-quitar');
+  await p.waitForTimeout(600);
+}
+async function escribirCodigo(p, codigo) {
+  await accion(p, 'nube-codigo-nino');
+  await p.locator('#nube-codigo-nino').pressSequentially(codigo);
+}
+
+/** Desliza una hoja o la pantalla con el dedo. */
+const deslizar = (p, donde, cuanto = 500) => p.locator(donde).first().evaluate((e, y) => { e.scrollTop = y; }, cuanto);
+const pregunta = async (p, v) => { await enNequi(p, v); await guardarTeclado(p); await verMiDinero(p); };
+const elAtras = async (p) => { await p.keyboard.press('Escape'); await p.waitForTimeout(400); };
+async function codigoCompleto(p, respuesta) {
+  await p.route('**/rest/v1/rpc/canjear_codigo_nino', respuesta);
+  await escribirCodigo(p, 'abcd2345');
+  await p.locator('#form-nube-codigo-nino [type="submit"]').click();
+  await p.waitForTimeout(600);
+}
+async function formaDeInicio(p, forma) {
+  await enInicio(p);
+  await p.locator(`#panel-primeros-pasos [data-forma="${forma}"]`).click();
+  await p.waitForTimeout(700);
+}
+
 /** Lo que en el más pequeño no se ve sin deslizar. */
 const DESLIZA = {
   nombre: ' Tino no sale: no cabe grande.',
@@ -135,6 +165,8 @@ export default {
         { id: 'nombre', titulo: 'Ya escribió su nombre', dice: 'El saludo ya dice “¡Hola, Laura!”. Falta aceptar.', antes: (p) => nombre(p, 'Laura', false), toca: { '.pu-casilla': 'acepta', '.pu-leer': 'documento', '[type="submit"]': 'falta-casilla' } },
         { id: 'acepta', titulo: 'Aceptó', dice: 'La casilla se llena de verde. “Continuar” lleva a dónde tiene su dinero.', antes: (p) => nombre(p), toca: { '[type="submit"]': 'lugares', '.pu-casilla': 'nombre' } },
         { id: 'documento', titulo: 'Tocó “Términos”', dice: 'El documento se abre encima. Al cerrarlo, todo sigue como estaba. Igual con “Mis datos” y “Privacidad”.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirDocumento(p); } },
+        { id: 'documento-baja', titulo: 'Deslizó el documento', dice: 'Se lee completo. Lo de atrás no se mueve y la X queda a la mano.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirDocumento(p); await deslizar(p, '.modal-overlay[data-open] .modal__body'); } },
+        { id: 'documento-cierra', titulo: 'Cerró el documento', dice: 'Vuelve a la misma pantalla, con su nombre puesto. Igual con el atrás del celular.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirDocumento(p); await p.locator('.modal-overlay[data-open] [data-action="modal-close"]').last().click(); await p.waitForTimeout(500); } },
       ],
     },
     {
@@ -150,27 +182,46 @@ export default {
       ],
     },
     {
-      id: 'otros', titulo: '3. Es para un niño, o tiene un código',
+      id: 'otros', titulo: '3. Es para un niño',
       pasos: [
         { id: 'nino', titulo: 'Tocó “Es para un niño”', dice: 'La misma pantalla pregunta por el niño, y quien acepta es el adulto.', antes: async (p) => { await accion(p, 'onboarding-nino'); await p.locator('#onboarding-nombre').fill('Sofía'); }, toca: { '[data-action="onboarding-adulto"]': 'abre', '.pu-casilla': 'nino-edad', '[type="submit"]': 'nino-edad' } },
         { id: 'nino-edad', titulo: 'La edad y el dibujo', dice: 'De 7 a 12 años. El dibujo ya viene escogido y se cambia con un toque.', antes: nino, toca: { '.kprimera__volver': 'nino', '[type="submit"]': 'nino-falta', '.onboarding-edad': 'nino-listo' } },
         { id: 'nino-falta', titulo: 'No escogió la edad', dice: 'Pide la edad ahí mismo.', antes: async (p) => { await nino(p); await p.locator('#form-onboarding-nino [type="submit"]').click(); }, toca: { '.onboarding-edad': 'nino-listo' } },
         { id: 'nino-listo', titulo: 'Llega a su Finko', dice: 'Una app aparte, con lecciones cortas y una alcancía.', antes: async (p) => { await nino(p); await p.locator('.onboarding-edad').nth(2).click(); await p.locator('#form-onboarding-nino [type="submit"]').click(); await p.locator('#nino-app').waitFor(); await p.waitForTimeout(600); } },
+      ],
+    },
+    {
+      id: 'familia', titulo: '3. Tiene un código',
+      pasos: [
         { id: 'codigo', titulo: 'Tocó “Tengo un código familiar”', dice: 'Dice cuántas letras son y dónde lo encuentra. Se cierra con la X, tocando afuera o con el atrás.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#nube-codigo-nino').waitFor(); }, toca: { '[type="submit"]': 'codigo-falta', '[data-action="nube-codigo-nino-volver"]': 'abre' } },
         { id: 'codigo-falta', titulo: 'Tocó “Entrar” sin código', dice: 'Pide el código ahí mismo.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); }, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
+        { id: 'codigo-va', titulo: 'Va escribiendo el código', dice: 'Una letra por cuadro. Se puede escribir, dictar o pegar completo.', antes: (p) => escribirCodigo(p, 'abc'), foco: true, toca: { '[data-action="nube-codigo-nino-volver"]': 'abre' } },
+        { id: 'codigo-incompleto', titulo: 'Tocó “Entrar” con tres letras', dice: 'Dice cuántas faltan. Lo escrito no se borra.', antes: async (p) => { await escribirCodigo(p, 'abc'); await p.locator('#form-nube-codigo-nino [type="submit"]').click(); } },
+        { id: 'codigo-busca', titulo: 'Escribió las ocho y tocó “Entrar”', dice: 'Mientras busca, lo dice. Si cierra, no pasa nada.', antes: (p) => codigoCompleto(p, () => {}) },
+        { id: 'codigo-sin-red', titulo: 'No hay internet', dice: 'Lo dice y deja intentar otra vez, con el código escrito.', antes: (p) => codigoCompleto(p, (r) => r.abort()) },
       ],
     },
     {
       id: 'dinero', titulo: '4. Dónde está tu dinero',
       pasos: [
         { id: 'lugares', titulo: 'Los lugares', dice: 'Los más usados, con su color. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
-        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. “Quitar” devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
+        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. La caneca de la esquina lo quita y devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
         { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'borrar', titulo: 'Tocó “Borrar” en el teclado', dice: 'Quita el último número. Dejarlo apretado borra todo.', antes: async (p) => { await enNequi(p, '420000'); await tecla(p, 'borrar'); }, foco: true },
+        { id: 'volver-lugares', titulo: 'Tocó Volver con el valor escrito', dice: 'Vuelve a los lugares y Nequi conserva su valor. Si no había escrito, no queda.', antes: async (p) => { await enNequi(p, '420000'); await accion(p, 'onboarding-volver'); } },
+        { id: 'quito', titulo: 'Tocó la caneca sin querer', dice: 'Finko dice qué quitó, y “Deshacer” lo devuelve con su valor.', antes: quitarSinQuerer, toca: { '[data-lugar="nequi"]': 'nequi' } },
+        { id: 'deshizo', titulo: 'Tocó “Deshacer”', dice: 'Nequi vuelve con sus $1.850.000.', antes: async (p) => { await quitarSinQuerer(p); await p.getByRole('button', { name: 'Deshacer' }).click(); await p.waitForTimeout(500); } },
         { id: 'cuenta', titulo: 'Hizo una cuenta', dice: 'El resultado sale en grande y la operación, debajo. “Listo” deja solo el resultado.', antes: async (p) => { await enNequi(p); for (const t of ['1', '2', '0', '000', '÷', '3']) await tecla(p, t); }, foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'listo', titulo: 'Bajó el teclado', dice: 'Con un solo lugar, su casilla lleva el color del banco. Ahora puede ver su dinero o agregar otro.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'agrego', titulo: 'Tocó “Agregar otro lugar”', dice: 'Nequi queda arriba con su valor. Debajo, los que faltan.', antes: (p) => varios(p, 1) },
+        { id: 'efectivo', titulo: 'Tocó Efectivo', dice: 'Pregunta lo mismo. Bancolombia, Davivienda y Daviplata también, cada uno con su color.', antes: async (p) => { await lugares(p); await banco(p, 'efectivo'); }, foco: true },
         { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio', '[data-action="lugar-otros"]': 'otros' } },
+        { id: 'corrige', titulo: 'Tocó un lugar que ya puso', dice: 'Se abre con su valor para corregirlo.', antes: async (p) => { await varios(p, 3); await banco(p, 'bancolombia'); }, foco: true },
         { id: 'otros', titulo: 'Tocó “Otro lugar”', dice: 'Los demás bancos. “Otro” es para lo que no está.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); }, toca: { '[data-lugar="otro-nuevo"]': 'otro-nuevo', '[data-action="lugar-otros-cerrar"]': 'lugares' } },
+        { id: 'otros-nu', titulo: 'Escogió Nu', dice: 'La lista se cierra y pregunta cuánto hay.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); await p.waitForTimeout(410); await banco(p, 'nu'); }, foco: true },
+        { id: 'otros-cierra', titulo: 'Cerró la lista', dice: 'Vuelve a los lugares. También tocando afuera o con el atrás del celular.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); await p.waitForTimeout(410); await elAtras(p); } },
         { id: 'otro-nuevo', titulo: 'Un lugar con su propio nombre', dice: 'Escribe cómo lo llama y cuánto hay. El ejemplo cambia cada vez.', antes: async (p) => { await otroConNombre(p); await p.locator('#lugar-nombre').fill('Cooperativa'); await valor(p, '250000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'volver-nombre', titulo: 'Volvió al nombre', dice: 'Todo sigue como lo dejó: el nombre y lo aceptado.', antes: async (p) => { await lugares(p); await accion(p, 'onboarding-volver'); } },
       ],
     },
     {
@@ -181,9 +232,12 @@ export default {
         { id: 'otro-sin-nombre', titulo: 'Un lugar sin nombre', dice: 'Pide el nombre ahí mismo, y el valor después.', antes: async (p) => { await otroConNombre(p); await p.locator('#lugar-nombre').blur(); await verMiDinero(p); await p.locator('#lugar-nombre').blur(); } },
         { id: 'corrigio', titulo: 'Escribió lo que faltaba', dice: 'El aviso se va solo.', antes: async (p) => { await enNequi(p); await verMiDinero(p); await valor(p, '420000'); }, foco: true },
         { id: 'poco', titulo: 'Escribió 50', dice: 'Casi siempre son 50 mil. Pregunta, y cualquiera de las dos respuestas sigue a Inicio. “Agregar otro lugar” pregunta lo mismo.', antes: async (p) => { await enNequi(p, '50'); await guardarTeclado(p); await verMiDinero(p); }, toca: { '[data-action="lugar-son-mil"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'son-mil', titulo: 'Tocó “Son $50.000”', dice: 'Pone $50.000 y sigue a Inicio.', antes: async (p) => { await pregunta(p, '50'); await accion(p, 'lugar-son-mil'); await p.locator('#panel-primeros-pasos').waitFor(); } },
+        { id: 'son-50', titulo: 'Tocó “Son $50”', dice: 'Le cree y sigue a Inicio con $50.', antes: async (p) => { await pregunta(p, '50'); await accion(p, 'lugar-seguro'); await p.locator('#panel-primeros-pasos').waitFor(); } },
         { id: 'cincuenta', titulo: 'Escribió “50 mil”', dice: 'Lo entiende: al salir quedan $50.000. También “2 millones”.', antes: async (p) => { await enNequi(p); await p.locator('#lugar-monto').pressSequentially('50 mil'); await guardarTeclado(p); } },
         { id: 'pegado', titulo: 'Pegó “$ 50.000,00”', dice: 'Lo entiende: al salir quedan $50.000.', antes: async (p) => { await enNequi(p); await valor(p, '$ 50.000,00'); }, foco: true },
         { id: 'enorme', titulo: 'Un número enorme', dice: 'Se ve completo, hasta $999.999.999.999, y pide revisarlo. “Sí, es ese” lo recibe.', antes: async (p) => { await enNequi(p); await valor(p, '9999999999999999'); await guardarTeclado(p); await verMiDinero(p); }, toca: { '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'corregir', titulo: 'Tocó “Corregir”', dice: 'Vuelve al valor para escribirlo bien.', antes: async (p) => { await pregunta(p, '9999999999999999'); await accion(p, 'lugar-corregir'); await p.waitForTimeout(400); }, foco: true },
         { id: 'cinco', titulo: 'Con cinco lugares', dice: 'El total es el primer renglón. “Otro lugar” y “Ver mi dinero” quedan siempre completos, abajo.', ancho: 360, alto: 640, antes: (p) => varios(p, 5) },
         { id: 'lleno', titulo: 'El celular no tiene espacio', dice: 'Dice que no se guardó y por qué. Lo escrito sigue ahí para intentar otra vez.', antes: async (p) => { await enNequi(p, '420000'); await llenarCelular(p); await verMiDinero(p); await p.locator('.pu-fallo').waitFor(); } },
       ],
@@ -195,9 +249,11 @@ export default {
         { id: 'inicio-cero', titulo: 'Con cero', dice: 'Le propone anotar lo que le llegue, no un gasto.', antes: (p) => enInicio(p, '0') },
         { id: 'inicio-despues', titulo: 'Tocó “Lo hago después”', dice: 'Entra igual. Los lugares lo esperan en Inicio.', antes: despues, toca: { '.nav-item--registrar': 'antes-de-anotar' } },
         { id: 'antes-de-anotar', titulo: 'Tocó el + sin tener lugares', dice: 'Primero pregunta de dónde sale el dinero. Después sigue con lo que iba a anotar.', antes: async (p) => { await despues(p); await p.locator('.nav-item--registrar').click(); await p.waitForTimeout(500); } },
-        { id: 'primer-gasto', titulo: 'Tocó “Escribir”', dice: 'La factura, con su cuenta y la fecha de hoy ya puestas.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="escribir"]').click(); await p.waitForTimeout(500); }, foco: true },
+        { id: 'primer-gasto', titulo: 'Tocó “Escribir”', dice: 'Tres preguntas: cuánto, en qué y con qué. Al aprobar sale la factura con su sello.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="escribir"]').click(); await p.waitForTimeout(500); }, foco: true },
         { id: 'hablar', titulo: 'Tocó “Hablar”', dice: 'Muestra qué puede decir antes de encender el micrófono.', antes: async (p) => { await enInicio(p); await p.locator('#panel-primeros-pasos [data-forma="hablar"]').click(); await p.waitForTimeout(700); } },
+        { id: 'mensaje', titulo: 'Tocó “Mensaje”', dice: 'Pega el mensaje del banco y Finko llena el gasto.', antes: (p) => formaDeInicio(p, 'mensaje') },
         { id: 'politica', titulo: 'Cambian las políticas', dice: 'Después, si cambian, dice qué cambió y pide aceptar otra vez.', antes: politicaNueva },
+        { id: 'politica-sin', titulo: 'Siguió sin aceptarlas', dice: 'Pide aceptarlas. Sus datos siguen guardados.', antes: async (p) => { await politicaNueva(p); await p.locator('#aceptacion-legal [type="submit"]').click(); await p.waitForTimeout(300); } },
       ],
     },
     {
@@ -218,6 +274,35 @@ export default {
         id: `t${id}-${que}`, titulo: `${titulo}: ${cual}`, dice: `${ancho} de ancho, letra al ${letra} %.${ancho === 320 ? DESLIZA[que] : ''}`, ancho, alto, letra, antes, foco: que === 'valor',
       }))),
     },
+    {
+      id: 'ayudas', titulo: '9. Con ayudas del celular', soloClaro: true,
+      pasos: [
+        { id: 'acostado', titulo: 'Con el celular acostado', dice: 'La cifra a un lado y el teclado al otro, todo a la vista.', ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') },
+        { id: 'doble-letra', titulo: 'Con la letra al doble', dice: 'Los lugares van de a dos, para no deslizar tanto.', ancho: 360, alto: 780, letra: 200, antes: (p) => lugares(p) },
+        { id: 'contraste-nombre', titulo: 'Con alto contraste: el nombre', dice: 'La casilla vacía se ve vacía, y cada botón tiene su borde.', contraste: true, antes: (p) => nombre(p, 'Laura', false) },
+        { id: 'contraste-lugares', titulo: 'Con alto contraste: los lugares', dice: 'Cada banco conserva su color.', contraste: true, antes: (p) => lugares(p) },
+      ],
+    },
   ],
-  sugerencias: [],
+  // Lo que apareció al probar lo aprobado (METODO, sección 3): lo decide el usuario.
+  sugerencias: [
+    {
+      titulo: 'Acostado, “000” toca los bordes de su tecla', estado: 'propuesta', ancho: 780, alto: 360, foco: true, columnas: 1,
+      hoy: { ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') },
+      porque: 'Pasa con el celular acostado. Propuesta: el “000” un poco más pequeño, solo ahí.',
+      estilo: '.kp .kp__k--ceros { font-size: 16px !important; }', antes: (p) => enNequi(p, '420000'),
+    },
+    {
+      titulo: 'Letra grande en un celular pequeño: Volver queda cortado', estado: 'propuesta', ancho: 320, alto: 568, letra: 130, foco: true,
+      hoy: { ancho: 320, alto: 568, letra: 130, foco: true, antes: (p) => enNequi(p, '420000') },
+      porque: 'Pasa en 320 de ancho, con la letra al 130 % y el teclado abierto. Propuesta: con el teclado abierto, los tres renglones van más bajitos y Volver se ve completo.',
+      estilo: '#form-lugares { zoom: 0.76; }', antes: (p) => enNequi(p, '420000'),
+    },
+    {
+      titulo: 'Letra grande en un celular pequeño: no se ve “Lo hago después”', estado: 'propuesta', ancho: 320, alto: 568, letra: 130,
+      hoy: { ancho: 320, alto: 568, letra: 130, antes: (p) => lugares(p) },
+      porque: 'Pasa en 320 de ancho, con la letra al 130 %: hay que deslizar para verlo. Propuesta: los cuadros más bajitos, para que quepa todo.',
+      estilo: '#onboarding .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto !important; min-height: 0 !important; height: 122px !important; }', antes: (p) => lugares(p),
+    },
+  ],
 };

@@ -1,7 +1,7 @@
 # Política de tratamiento de datos personales (Ley 1581 de 2012)
 
-**Versión:** 0.1 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-07-09
+**Actualizado:** 15 de agosto de 2026
+
 **Marco:** artículo 15 de la Constitución Política (habeas data), Ley Estatutaria 1581 de 2012, Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).
 
 ---

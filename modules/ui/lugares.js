@@ -166,7 +166,7 @@ const _marca = (id) => (_esOtro(id) ? { color: ACERO, texto: '#ffffff' } : BANCO
 const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
 const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
-const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
+export const nombreDelLugar = (l) => l.nombre.trim() || _base(l.id).nombre;
 
 /** Un aviso de lo que falta: ícono y texto, sin rojo. */
 export const htmlFalta = (id, texto) =>
@@ -289,12 +289,10 @@ export function htmlOtrosLugares(usados = []) {
   return `
     <div class="pu-velo" data-action="lugar-otros-cerrar"></div>
     <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
-      <div class="pu-hoja__cabeza">
-        <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
-        <button type="button" class="pu-hoja__cerrar" data-action="lugar-otros-cerrar" aria-label="Cerrar">${icon('x')}</button>
-      </div>
+      <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
-        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}</div>
+        ${htmlCuadroOtro({ texto: 'Otro', datos: 'data-action="lugar-abrir" data-lugar="otro-nuevo"' })}
+        <button type="button" class="pu-despues" data-action="lugar-otros-cerrar">${icon('x')}<span>Cerrar</span></button></div>
     </section>`;
 }
 
@@ -304,7 +302,7 @@ function _htmlListo(l, i, { length }) {
   const solo = length === 1 ? ` pu-listo--solo" style="--marca-tinta:${texto};--velo:${texto.toLowerCase() === '#ffffff' ? 20 : 0}%` : '';
   return `
       <button type="button" class="pu-listo${solo}" data-action="lugar-abrir" data-lugar="${l.id}">
-        ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(_nombre(l))}</span>
+        ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(nombreDelLugar(l))}</span>
         <span class="pu-listo__monto">${f(l.monto)}</span>
       </button>`;
 }
@@ -331,7 +329,7 @@ function _htmlAbierto(l, falta, b, pedido) {
         <div class="pu-abierto">
           <div class="pu-abierto__cabeza" style="--marca-fondo:${color};--marca-tinta:${texto}">
             ${_logo(l.id)}<h2 id="lugares-titulo" tabindex="-1">${nombre}</h2>
-            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">Quitar</button>
+            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">${icon('trash')}</button>
           </div>
           ${_esOtro(l.id) ? `
           <div class="pu-nombre pu-dato">
@@ -344,8 +342,8 @@ function _htmlAbierto(l, falta, b, pedido) {
             ${duda ? htmlFalta('lugar-falta', duda === 'poco' ? `¿Son ${f(l.monto)} o ${f(l.monto * 1_000)}?` : _FALTA.mucho) : aviso('monto')}
             <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles data-con-cero value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
             <p class="pu-dato__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
-            ${duda ? _htmlDuda(duda, l.monto) : ''}
           </div>
+          ${duda ? _htmlDuda(duda, l.monto) : ''}
         </div>`;
 }
 
@@ -395,25 +393,26 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       <div class="pu-cuadro">
         ${_htmlTotal(suma)}
         ${_htmlAbierto(abierto, falta, b, pedido)}
-        <div class="pu__pie">${seguir}</div>
-        <div class="pu__salidas">
-          <button type="button" class="pu-enlace pu-despues" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
+        <div class="pu__pie">
+          <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
+          ${seguir}
         </div>
       </div>
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  // Con la lista larga no hay campo para Tino: primero, lo que se toca.
+  // La lista queda abajo, junto al pulgar, y Tino espera en lo que sobra. Si no
+  // cabe grande, el estilo lo esconde (ADR 385 D11).
   return `
     <form class="pu pu--nombre pu--lugares pu--lista" id="form-lugares" novalidate>
       <div class="pu-llegada">
         ${atras}
-        ${b.lugares.length > 2 ? '' : htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
         ${fallo ? `
-        <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
+        <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez</p></div>` : ''}
         ${_htmlTotal(suma)}
         ${b.lugares.map(_htmlListo).join('')}
         ${_htmlLosQueFaltan(b.lugares)}

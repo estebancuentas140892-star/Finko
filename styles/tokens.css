@@ -406,6 +406,8 @@
      Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
      va texto blanco. Registrar lleva el de Inicio (ADR 324). */
   --fk-portada-inicio-1: #16423a;
+  /* Volver, en la punta de la primera vez (ADR 385 D10). */
+  --fk-volver-fondo: linear-gradient(160deg, #2f7a66, #1b5547);
   --fk-portada-inicio-2: #0f3029;
   --fk-portada-gast-1: #7c3a15;
   --fk-portada-gast-2: #451c07;
@@ -480,6 +482,7 @@
   --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
   --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
+  --fk-metal-ambar: linear-gradient(160deg, #ffd873, #eba92c 55%, #c98512);  /* el sello de un aviso (ADR 385 D18) */
   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
   --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
   --fk-metal-abierta-sola: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), #0b3a2b;   /* sin placa debajo */
@@ -558,6 +561,7 @@
   --fk-metal-plata-en-cuadro: var(--fk-metal-plata);   /* "Ahora no", sobre una tarjeta */
   --fk-metal-plata-tinta: #1c2a26;
   --fk-metal-plata-borde: var(--fk-metal-cuadro-borde);
+  --fk-metal-plata-hundida: inset 0 3px 7px rgb(0 40 30 / 0.28), inset 0 0 0 1px rgb(0 40 30 / 0.14);   /* la casilla donde se escribe */
   --fk-metal-cobre: radial-gradient(48% 60% at 92% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #a04f26, #87401b 50%, #642c10);
   --fk-metal-acero: radial-gradient(48% 60% at 92% 0, rgba(214, 236, 255, 0.5), transparent), linear-gradient(165deg, #2a5f87, #1d4c73 50%, #123450);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */

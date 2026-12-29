@@ -5,11 +5,29 @@
    en primer-uso.css, igual que antes.
    ============================================================ */
 
+/* ── LA LÍNEA DORADA SUBE A LOS LADOS (ADR 388 y 385 D22) ─────────
+   La parte verde termina en curva y su línea pasa completa por delante de
+   Tino: igual en las pantallas de la primera vez y en la misma pregunta
+   dentro de Inicio. El cuadro de abajo ya no lleva su propio filo. */
+body:not(.kid) :is(.pu--saludo, .pu--lugares, .ini-lugares) .pu-cuadro { border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+:is(.pu--saludo, .pu--lugares) .pu-llegada { position: relative; z-index: 1; border-radius: 0 0 28px 28px; }
+:is(.pu--saludo, .pu--lugares) .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+:is(.pu--saludo, .pu--lugares) > .pu-cuadro { margin: 0 var(--pu-salto) -20px; }
+.pu--lugares .pu__tino { --tino-tapado: 0px; }
+html[data-teclado] :is(.pu--saludo, .pu--lugares) .pu-llegada,
+.pu--lugares .pu-llegada:not(:has(.pu__tino)) { padding-bottom: 14px; }
+/* Acostado, las casillas van al lado y no pisan la parte verde. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  :is(.pu--saludo, .pu--lugares) > .pu-cuadro { margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; }
+}
+/* En Inicio la portada es de otra pieza: la curva va encima del cuadro. */
+body:not(.kid) .ini-lugares .pu-cuadro { background: var(--fk-bg-base); }
+body:not(.kid, .light-theme) :is(.pu--lugares, .ini-lugares) .pu-cuadro { --fk-bg-base: var(--fk-ventana-fondo); }
+.ini-lugares .pu-cuadro::before { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 29px; border-radius: 0 0 28px 28px; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol), 0 0 0 28px var(--fk-bg-base); clip-path: inset(1px 0 0); pointer-events: none; content: ''; }
+
 /* ── TINO Y SU LÍNEA ──────────────────────────────────────────── */
-.pu--saludo .pu-llegada { position: relative; z-index: 1; overflow: visible; border-radius: 0 0 28px 28px; }
-/* La línea pasa por delante de Tino, y sus lados suben con la curva. */
-.pu--saludo .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
-.pu--saludo .pu-globo > span > span { display: block; }
+.pu--saludo .pu-llegada { overflow: visible; }
+.pu--saludo .pu-globo > span { display: block; text-wrap: balance; }
 /* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
    La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
 .pu--saludo .pu__tino { --tino-ancho: min(322px, 82vw, 100cqh / 0.947); --tino-arriba: calc(100% - 0.947 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 8px; overflow: visible; }
@@ -22,19 +40,15 @@
 }
 
 /* ── LO QUE SE TOCA ───────────────────────────────────────────── */
-body .pu--saludo > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 22px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+body .pu--saludo > .pu-cuadro { padding-top: 22px; }
 /* Sin Tino no hay dedos que esquivar. */
 @media (max-height: 610px) and (max-width: 1023px) { body .pu--saludo > .pu-cuadro { padding-top: 14px; } }
 /* La pregunta es el rótulo del nombre; el título queda para quien escucha la pantalla. */
 .pu--saludo .pu-cuadro > .pu__titulo { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* El nombre abre el conjunto con la misma plata de las salidas, que lo cierran. */
-.pu--saludo .pu-nombre,
-.pu--saludo .pu-nombre:focus-within { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
-.pu--saludo .pu-nombre > label { color: inherit; font-size: min(1.1875rem, 5.4vw); font-weight: var(--fk-font-bold); }
+.pu--saludo .pu-nombre > label { font-size: min(1.1875rem, 5.4vw); }
 /* El aviso ocupa lo mismo que la pregunta: el campo no se encoge al salir. */
 .pu--saludo .pu-nombre .pu-falta { align-items: center; min-height: calc(1.35 * min(1.1875rem, 5.4vw)); }
-.pu--saludo .pu-nombre textarea::placeholder { color: color-mix(in srgb, var(--fk-metal-plata-tinta) 80%, transparent); opacity: 1; }
-body:not(.kid) .pu--saludo .pu-casilla--falta .pu-aceptar { box-shadow: inset 0 0 0 3px var(--fk-aceptar-falta); }
 body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
 /* Todo es un solo conjunto: el nombre lo abre y lo último lo cierra. */
 .pu--saludo .pu-cuadro > .pu__salidas { margin-top: 0; }
@@ -42,17 +56,25 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 .pu--saludo .pu-cuadro > .pu__pie:not(:last-child) > .pu-boton { border-radius: var(--pu-punta); }
 .pu--saludo .pu__salidas > :first-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
 .pu--saludo .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-punta); }
-html[data-teclado] .pu--saludo .pu-llegada { padding-bottom: 14px; }
 
-/* ── LOS CELULARES CORTOS ─────────────────────────────────────────
-   El saludo sube junto al logo y dice una sola línea: Tino sigue grande. */
-@media (min-height: 611px) and (max-height: 800px) and (max-width: 1023px) and (orientation: portrait) {
+/* ── QUIÉN HABLA ──────────────────────────────────────────────────
+   Tino se presenta: el saludo en grande, una sola frase y el logo en la esquina. */
+@media (max-width: 1023px) and (orientation: portrait) {
   .pu--saludo .pu-llegada__marca { position: absolute; top: calc(var(--pu-arriba) - 2px); left: 18px; margin: 0; }
-  .pu--saludo .pu-llegada__marca > b,
-  .pu--saludo .pu-globo > span > span + span { display: none; }
-  .pu--saludo.pu--nombre .pu-globo { display: block; min-height: 0; padding: 0 44px; }
+  .pu--saludo .pu-llegada__marca > b { display: none; }
+  .pu--saludo.pu--nombre .pu-globo { display: block; min-height: 0; padding: 40px 0 0; }
+  html[data-teclado] .pu--saludo.pu--nombre .pu-globo { padding: 0; }
+  .pu--saludo .pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: min(1.1875rem, 5vw); line-height: 1.3; }
+}
+/* En un celular corto, el saludo sube junto al logo: Tino sigue grande. */
+@media (min-height: 611px) and (max-height: 800px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu--saludo.pu--nombre .pu-globo { padding: 0 0 0 40px; }
   .pu--saludo .pu-globo > b { line-height: 36px; }
-  .pu--saludo .pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .pu--saludo .pu-globo > b[data-largo="corto"] { font-size: min(2.1rem, 9.6vw); }
+  .pu--saludo .pu-globo > span { font-size: min(1rem, 4.5vw); }
   .pu--saludo .pu__tino { margin-top: 6px; }
   .pu--saludo .pu__salidas > .pu-enlace { min-height: 46px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .pu--saludo.pu--nombre .pu-globo > b[data-largo="corto"] { font-size: 1.875rem; white-space: nowrap; }
 }

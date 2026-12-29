@@ -1,7 +1,6 @@
 # Licencias de terceros
 
-**Versión:** 0.1 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-07-09
+**Actualizado:** 24 de diciembre de 2026
 
 ---
 

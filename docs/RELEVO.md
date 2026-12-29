@@ -46,14 +46,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas están en `saludo.css`; el PR 253 debe traer `main` antes de unirse.
+- En la app desde el PR 246 (ADR 383).
+- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas: `saludo.css`.
 - **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
-### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
-- **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
+### Primera impresión, segunda ronda (cuenta de Carlos Mario)
+- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **Los PR 276 y 278 ya pueden seguir:** traer `main` primero. Al juntar el 276, falla en 360x640 "volver es la punta de la pantalla" (`primer-uso.test.js`).
+- **Siguiente paso:** su recorrido completo en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe los cuadros 2 a 9 por su número; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
@@ -85,7 +85,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
-- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`. **El PR 253, también:** su caneca usa `--fk-esquina-*`, como volver y cerrar.
+- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
 - **Libre para la cuenta de Carlos Mario:** Me llegó, Presté, Retiré y Transferí, de a uno. Nada a medias. **Siguiente paso:** Me llegó ([cómo seguir](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)).
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
@@ -131,6 +131,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-29, en el lienzo queda solo lo que falta.** Cada ventana entra como está hoy, con las sugerencias aparte, y lo aprobado y publicado se quita ([cómo](relevo/lienzo-al-dia.md)).
+- **2026-12-29, la forma de trabajar con el lienzo:** se monta ahí, él aprueba por número de cuadro, se prueba y se publica ([METODO](METODO.md), 3).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
