@@ -70,6 +70,56 @@ Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retir�
 
 **Pasar un Tino a la app,** paso a paso: [`dibujos-de-tino.md`](../dibujos-de-tino.md), sección 7.
 
+## Si otra cuenta continúa
+
+Astrid pidió el 2026-12-29 dejar esto listo para que siga la cuenta de Carlos Mario. **No hay nada a medias:** todo está en `main`, y de Me llegó no se ha programado nada.
+
+**Lo que falta**
+
+1. **El visto de Astrid a Gasté,** anotando un gasto en su celular. No frena lo demás: si corrige algo, se corrige también en los otros.
+2. **Los cuatro que siguen,** uno a la vez y publicado antes del siguiente: Me llegó, Presté, Retiré y Transferí. Mientras tanto usan el formulario anterior.
+3. **Los Tinos,** abajo.
+
+**Cada formulario, paso a paso**
+
+1. Mirar cómo queda en [`muestra.html`](muestra.html), que ya trae los cinco con sus preguntas.
+2. **Las preguntas:** `_enPreguntas()`, en `ui/mano.js`, hoy solo deja pasar `gasto`. `ui/tres-preguntas.js` tiene los textos y las listas de Gasté escritos fijos: se reciben según el tipo.
+3. **La factura:** `abrirFactura()`, en `ui/factura-sellada.js`, solo lee `S.gastos`. Tiene que leer también lo que guarda ese tipo.
+4. **Al aprobar:** `_terminar()`, en `ui/mano.js`, abre la factura en vez del aviso "Quedó en ...".
+5. **Volver a abrirla** desde Movimientos y desde su sección. Hoy `ui/recibo-gasto.js` solo la abre para los gastos del día a día.
+6. **Probar** con las ayudas de `tests/e2e/helpers/registrar.js`, en los tres niveles, y que Deshacer deje las cuentas como estaban.
+7. Al terminar los cuatro, quitar el formulario anterior (parte 6).
+
+| Formulario | Sus tres preguntas |
+|---|---|
+| Me llegó | ¿Cuánto te llegó? ¿De qué fue? ¿A dónde llegó? |
+| Presté | ¿Cuánto prestaste? ¿A quién? ¿De dónde salió? |
+| Retiré | ¿Cuánto sacaste? ¿De dónde lo sacaste? La tercera ya viene puesta: "Ahora está en" Efectivo |
+| Transferí | ¿Cuánto pasaste? ¿De dónde salió? ¿A dónde llegó? |
+
+**Los Tinos que faltan.** Los dibuja Astrid, uno a la vez. El texto para pedirlos está en [`prompts-de-tino.md`](../prompts-de-tino.md), y cómo se miden y se ponen, en [`dibujos-de-tino.md`](../dibujos-de-tino.md).
+
+| Ventana | Qué falta | Boceto | Prompt |
+|---|---|---|---|
+| ¿Qué quieres anotar? | el carriel hacia atrás. El mismo dibujo sale en Novedades, en las secciones vacías y en la hoja que confirma: se cambia en todas | [boceto](../tino/boceto-que.webp) | 38 |
+| Me llegó | el dibujo nuevo | [boceto](../tino/boceto-llego.webp) | 31 |
+| Presté | el visto de la escena y el dibujo | [boceto](../tino/boceto-preste.webp) | 32 |
+| Transferí | el visto de la escena y el dibujo | [boceto](../tino/boceto-transferi.webp) | 34 |
+
+**Un formulario no espera a su Tino:** mientras llega, sale el de la libreta.
+
+**Para pegar en la otra cuenta**
+
+```text
+Continúa con Registrar, lo que venía haciendo la cuenta de Astrid. Corre pnpm run relevo y lee docs/relevo/factura-al-final/README.md, la parte "Si otra cuenta continúa": ahí está qué quedó listo, qué falta y cómo se hace. No rediseñes nada: el diseño ya está aprobado (ADR 381) y se ve en muestra.html.
+
+Ya está en la app: cómo empieza el +, y Gasté completo, con sus tres preguntas y la factura con el sello.
+
+Sigue Me llegó, con el mismo recorrido de Gasté: ¿cuánto te llegó?, ¿de qué fue?, ¿a dónde llegó?, y al aprobar sale su factura con el sello. Pruébalo en los tres niveles, publícalo y muéstrame cómo quedó. Después, uno a la vez: Presté, Retiré y Transferí.
+
+Antes de programar, abre el PR en borrador y anota en el relevo que lo tiene esta cuenta. Los dibujos de Tino los hace Astrid: no los esperes ni los dibujes.
+```
+
 ## En el lienzo
 
 Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado. La parte 1 ya son imágenes de la app (2026-12-29); las demás, de la muestra.
