@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- **En curso:** Tino grande en los celulares pequeños ([APROBADO](APROBADO.md), ventana 1). Rama `claude/project-thread-qj7g1a`, ADR 386. 2026-12-28, 9:30 p. m. Toca `primer-uso.css`, como el PR 253: el que se una de segundo trae `main`.
+- También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). Toca `primer-uso.css`, como el PR 253, que debe traer `main` antes de unirse. El lienzo ya lo muestra.
 - **Se espera de Astrid:** que la pruebe y diga si queda lista.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)

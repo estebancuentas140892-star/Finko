@@ -37,6 +37,11 @@
   body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 0; }
   body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
   body:not(.kid) :is(.anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab, .section) { --aro-centro: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 9%); }
+  /* En un celular pequeño la punta y el saludo comparten renglón (ADR 386). */
+  @media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
+    body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu__volver { margin-bottom: -44px; }
+    body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { padding-left: 56px; }
+  }
   body:not(.kid) .modal__header:has(> .modal__atras:not([hidden])) { padding-left: 14px; }
   body:not(.kid) :is(:is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .section__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
   @media (forced-colors: active) {

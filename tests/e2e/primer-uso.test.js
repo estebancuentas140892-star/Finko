@@ -210,7 +210,7 @@ test.describe('primer uso (ADR 271)', () => {
     const nombre = page.locator('#onboarding-nombre');
     const seguir = page.locator('#form-onboarding [type="submit"]');
     await nombre.fill('3001234567');
-    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola!');
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola!', { useInnerText: true });
     await onb(page).locator('.pu-casilla__marca').click();
     await seguir.click();
     await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre.');
@@ -582,6 +582,33 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
     });
   }
 });
+
+// En un celular pequeño Tino va grande o no sale, y nada se desliza (ADR 386).
+for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [320, 568, false]]) {
+  test(`Tino sale grande o no sale, ${ancho} x ${alto}`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    const medir = () => onb(page).evaluate((r) => {
+      const [b, tino] = ['.pu-globo > b', '.pu__tino img'].map((q) => r.querySelector(q).getBoundingClientRect());
+      const atras = r.querySelector('.pu__volver')?.getBoundingClientRect();
+      return { tino: Math.round((100 * tino.width) / window.innerWidth), libre: !atras || b.left >= atras.right, sobra: r.scrollHeight - r.clientHeight };
+    });
+    const grande = async () => {
+      await expect.poll(async () => (await medir()).tino).toBeGreaterThanOrEqual(50);
+      expect(await medir()).toMatchObject({ libre: true, sobra: 0 });
+    };
+    if (enElNombre) {
+      await grande();
+      await expect(onb(page).locator('.pu-globo__soy')).toBeVisible();
+    } else {
+      await expect(onb(page).locator('.pu__tino')).toBeHidden();
+      await expect(onb(page).locator('.pu-globo__soy')).toBeHidden();
+      expect((await medir()).sobra).toBe(0);
+    }
+    await pasarNombre(page);
+    await grande();
+  });
+}
 
 // Inicio sin cuentas y lo primero que se anota (ADR 359): todo cabe sobre la barra, nada
 // se desliza y al recargar mide igual.

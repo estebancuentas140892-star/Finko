@@ -377,7 +377,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       </div>`;
   if (!b.lugares.length) {
     return `
-    <form class="pu pu--nombre pu--lugares" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', pedido, arriba: atras, pie: despues })}
+    <form class="pu pu--nombre pu--lugares${pedido ? ' pu--pide' : ''}" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', pedido, arriba: atras, pie: despues })}
     </form>
     <div id="onboarding-hoja"></div>`;
   }
