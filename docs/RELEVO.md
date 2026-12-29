@@ -84,10 +84,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final, con sus Tinos (cuenta de Astrid)
-- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 9:50 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
-- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). Me llegó y Retiré se dibujan otra vez: había cambiado el personaje.
-- **Se espera de Astrid:** los dibujos de Retiré, Me llegó, Presté y Transferí; el visto de Gasté y de la frase "Cuéntame tu gasto".
-- **Siguiente paso:** el boceto de Carro. Se programa en el turno de Registrar.
+- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 11:20 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
+- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). Regla nueva: actúa según el lugar, con escenas graciosas (guía, regla 5). Gasté quedó aprobado, detrás de la línea dorada (regla 3).
+- **Se espera de Astrid:** el dibujo de Retiré; el visto de la escena de Transferí y de la frase "Cuéntame tu gasto".
+- **Siguiente paso:** medir ese Retiré; después, el boceto y el prompt de Me llegó con su escena, y así de a uno. Se programa en el turno de Registrar.
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
