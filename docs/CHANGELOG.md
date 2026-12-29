@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29
 
-SW v1180. Ficha: [`nube`](contexto/nube.md).
+SW v1181. Ficha: [`nube`](contexto/nube.md).
 
 - Entre guardar lo que llega y recargar pasan 0,6 s con lo de antes en memoria. Una sincronización ahí (volver a la app, recuperar la red o tocar "Sincronizar ahora") subía como borrado todo lo recién traído.
 - Ahora nada sincroniza mientras falta recargar: al traer los datos, al vincular el teléfono de un niño y al completar datos de una versión vieja.
@@ -22,12 +22,26 @@ SW v1180. Ficha: [`nube`](contexto/nube.md).
 
 ### feat(primera-impresion): Tino anota concentrado en "Dime cuánto hay" · 2026-12-29
 
-SW v1180. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D1 a D3.
+SW v1181. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D1 a D3.
 
 - El dibujo es de Astrid y va en dos capas: la libreta pasa por delante de la línea dorada.
 - Con la calculadora, el verde baja hasta las teclas y Tino le deja su lugar al saludo; si el saludo no cabe completo, no sale.
 - La sombra de la calculadora se quita con un hermano (`~`) y no con `:has()` en `html`, que recalculaba la página entera (`estilos-rapidos.test.js`).
 - Escrita y sin aplicar: la base del código de familia con 8 números y límite de intentos (`supabase/005`).
+
+### feat(primer-uso): la primera vez, para todos · 2026-12-29
+
+Pedido de Carlos Mario. SW v1180, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+
+- Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
+- El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
+- Los avisos son piezas de la ventana: el grande, con sello ámbar; los cortos, centrados. Los lugares acostados van bajitos.
+- La línea dorada sube en las esquinas de todas las pantallas.
+- Tino se presenta: "¡Hola! Soy Tino", una sola frase y el logo en la esquina.
+- Casillas en plata y sin línea dorada, respuestas del mismo ancho y los seis cuadros encajados con "Lo hago después".
+- "Hablar", en el +, se lee: iba oscuro sobre oscuro.
+- Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
+- `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
 
 ### style(registrar): MANO.11, volver y cerrar con la forma de la caneca · 2026-12-29
 

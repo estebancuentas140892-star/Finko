@@ -10,7 +10,7 @@
 | Documento | Archivo | Versión |
 |---|---|---|
 | Términos y condiciones | [terminos-y-condiciones.md](terminos-y-condiciones.md) | 0.1 borrador |
-| Política de privacidad | [politica-de-privacidad.md](politica-de-privacidad.md) | 0.1 borrador |
+| Política de privacidad | [politica-de-privacidad.md](politica-de-privacidad.md) | 0.2 borrador |
 | Tratamiento de datos personales (Ley 1581 de 2012) | [tratamiento-de-datos-personales.md](tratamiento-de-datos-personales.md) | 0.1 borrador |
 | Aviso de cookies y almacenamiento local | [aviso-de-cookies.md](aviso-de-cookies.md) | 0.1 borrador |
 | Descargo de responsabilidad | [descargo-de-responsabilidad.md](descargo-de-responsabilidad.md) | 0.1 borrador |
@@ -19,6 +19,8 @@
 | Licencias de terceros | [licencias-de-terceros.md](licencias-de-terceros.md) | 0.1 borrador |
 | Aviso legal e identificación | [aviso-legal.md](aviso-legal.md) | 0.1 borrador |
 | Historial de cambios de las políticas | [historial-de-cambios.md](historial-de-cambios.md) | vivo |
+
+**La versión y la palabra "borrador" van solo en esta tabla** (regla del usuario, 2026-12-28): el documento que abre la persona dice cuándo se actualizó y nada más.
 
 ## Reglas de redacción y versionado
 

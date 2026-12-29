@@ -49,7 +49,7 @@ import {
   libroVacio, marcarCambios, aplicarRemotas, filasPendientes, confirmarSubidas, estadoDesdeNube,
   libroParaReemplazarNube, cursorConMargen, proyeccionNino, soloLecturaNino,
 } from '../../infra/nube-sync.js';
-import { MENSAJES_NUBE, haceCuanto, htmlVincularNino, htmlCodigoNino } from './nube-view.js';
+import { MENSAJES_NUBE, haceCuanto, htmlVincularNino, htmlCodigoNino, htmlCuadrosCodigo, limpiarCodigo, LARGO_CODIGO } from './nube-view.js';
 import { VERSION_LEGAL } from './legal.js';
 
 /** Espera tras un guardado antes de sincronizar: agrupa una ráfaga de cambios. */
@@ -514,7 +514,7 @@ async function _desvincular(el) {
 
 // El teléfono del niño, desde el onboarding.
 
-const _canje = { error: '', ocupado: false, codigo: '' };
+const _canje = { error: '', ocupado: false, codigo: '', vez: 0 };
 
 function _pintarCanje() {
   const hoja = document.getElementById('onboarding-hoja');
@@ -522,19 +522,44 @@ function _pintarCanje() {
   hoja.innerHTML = htmlCodigoNino(_canje);
   document.getElementById('form-onboarding')?.setAttribute('inert', '');
   permitirAtras();
-  hoja.querySelector('#nube-codigo-nino')?.focus();
+  const campo = hoja.querySelector('#nube-codigo-nino');
+  campo?.addEventListener('input', () => _escribirCodigo(campo));
+  // El campo no se ve: se escribe siempre al final, donde está el borde dorado.
+  campo?.addEventListener('click', () => _alFinal(campo));
+  campo?.focus();
+  _alFinal(campo);
+}
+
+const _alFinal = (campo) => campo?.setSelectionRange(campo.value.length, campo.value.length);
+
+/** Cada letra va a su cuadro, también al pegar "ABCD 2345" completo. */
+function _escribirCodigo(campo) {
+  const codigo = limpiarCodigo(campo.value);
+  // Solo se reescribe al completar o si trae algo que no va: hacerlo en cada letra confunde a algunos teclados de Android.
+  if (campo.value !== codigo && (codigo.length === LARGO_CODIGO || /[^a-z0-9]/i.test(campo.value))) campo.value = codigo;
+  campo.nextElementSibling.innerHTML = htmlCuadrosCodigo(codigo);
+  // Al corregir, el aviso se va.
+  document.getElementById('nube-codigo-error')?.remove();
+  campo.removeAttribute('aria-invalid');
 }
 
 /** @param {HTMLFormElement} form */
 async function _canjear(form) {
-  const codigo = String(new FormData(form).get('codigo') ?? '').trim();
+  const codigo = limpiarCodigo(new FormData(form).get('codigo'));
   _canje.codigo = codigo;
   if (!codigo) { _canje.error = 'codigo-vacio'; return _pintarCanje(); }
+  // Sin las 8 no se pregunta: sin internet, el aviso hablaba de la conexión (ADR 385 D8).
+  if (codigo.length !== LARGO_CODIGO) { _canje.error = 'codigo-incompleto'; return _pintarCanje(); }
   Object.assign(_canje, { ocupado: true, error: '' });
   _pintarCanje();
+  // Si cierra la ventana mientras se espera, la respuesta ya no cuenta: ni la
+  // vuelve a abrir ni reemplaza lo que la persona siguió llenando (ADR 385 D9).
+  const vez = _canje.vez;
+  const sigue = () => _canje.vez === vez && !!document.getElementById('form-nube-codigo-nino');
   try {
     const vinculo = await canjearCodigoNino(codigo, nombreDispositivo());
     const filas = await ninoBajar(vinculo.token, null);
+    if (!sigue()) return;
     // Un teléfono sin adulto: onboarding hecho, la aceptación la dio el padre
     // al autorizar, y el niño como dueño del dispositivo.
     const base = JSON.parse(JSON.stringify(S));
@@ -557,6 +582,7 @@ async function _canjear(form) {
     throw new ErrorNube('servidor');
   } catch (err) {
     _porRecargar = false;
+    if (!sigue()) return;
     Object.assign(_canje, { ocupado: false, error: _codigo(err) });
     _pintarCanje();
   }
@@ -592,7 +618,7 @@ export function initNube({ repintar }) {
   registrarAccion('nube-vincular-nino', _abrirVinculo);
   registrarAccion('nube-desvincular-nino', _desvincular);
   registrarAccion('nube-cerrar-modal', () => { const m = _modalFamilia(); if (m && 'open' in m.dataset) cerrarModal(m); });
-  registrarAccion('nube-codigo-nino', () => { Object.assign(_canje, { error: '', ocupado: false, codigo: '' }); _pintarCanje(); });
+  registrarAccion('nube-codigo-nino', () => { Object.assign(_canje, { error: '', ocupado: false, codigo: '', vez: _canje.vez + 1 }); _pintarCanje(); });
   registrarAccion('nube-codigo-nino-volver', cerrarHojaCodigo);
 
   // Los dos formularios se repintan con el panel: delegación en el documento.

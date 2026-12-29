@@ -14,9 +14,8 @@
 /**
  * Marca de versión del paquete legal. Los diez documentos siguen en borrador
  * mientras el checklist de `docs/legal/README.md` siga abierto (responsable,
- * contacto, licencia, revisión de abogado): el visor la muestra junto al
- * título para que la advertencia viaje con el documento y no se quede en la
- * lista que el usuario ya dejó atrás. La aceptación obligatoria (LEG.2,
+ * contacto, licencia, revisión de abogado). Es solo para nosotros: ninguna
+ * pantalla la muestra, y sirve para saber si hay que aceptar de nuevo. La aceptación obligatoria (LEG.2,
  * ui/aceptacion-legal.js y ui/onboarding.js) ya corre sobre esta versión: no
  * espera a que el paquete llegue a v1.0, solo hace explícito que se acepta
  * la vigente en cada momento.

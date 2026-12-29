@@ -1,7 +1,7 @@
 # Política de privacidad de Finko
 
-**Versión:** 0.2 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-12-23
+**Actualizado:** 23 de diciembre de 2026
+
 **Aplica a:** Finko en su modelo local-only (`https://finko-brown.vercel.app`).
 
 ---

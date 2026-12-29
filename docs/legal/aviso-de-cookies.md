@@ -1,7 +1,6 @@
 # Aviso de cookies y almacenamiento local
 
-**Versión:** 0.1 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-07-09
+**Actualizado:** 15 de agosto de 2026
 
 ---
 

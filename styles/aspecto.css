@@ -740,8 +740,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
   #sec-presupuesto { --raya: var(--fk-raya-presupuesto); }
-  /* "‹ Calendario": va sobre la portada, por encima del color de la cabecera. */
-  body:not(.kid) .section > .section__volver { position: relative; z-index: calc(var(--fk-z-dropdown) + 1); color: var(--fk-portada-tinta); }
 
   /* Como en Inicio: a la izquierda, de qué es la cifra, la cifra y lo demás. */
   body:not(.kid) .dia-cabeza { padding: 8px 10px 20px; }
@@ -891,11 +889,11 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   /* Los lugares son los cuadros de los logos, en grande: el metal de cada marca
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
-     los de en medio, las cuatro suaves; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
+     los de en medio, redondos los cuatro; toda punta redonda lleva la misma curva; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
   body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
-  body:not(.kid) .para-empezar { --logo: 84px; --curva: 44px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(max(5.3rem, 30%), 1fr)); }
+  body:not(.kid) .para-empezar { --logo: 84px; --curva: 28px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(50% - 3px, max(5.3rem, 30%)), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
-  body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 32px; }
+  body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: var(--curva); }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-last-child(2):nth-child(odd)) { --cuadro: var(--en-punta) var(--curva); }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child) { --cuadro: var(--curva) var(--en-punta); }
   body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child:nth-child(odd)) { --cuadro: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
@@ -909,7 +907,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(odd) { aspect-ratio: auto; }
   }
   @container (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: 28px; }
+    body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: var(--curva); }
     body:not(.kid) .pu-lugares > .pu-lugar:nth-child(n) { grid-column: auto; font-size: min(0.9375rem, max(3.7vw, 13px)); }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:nth-child(3n + 1):nth-last-child(-n + 3)) { --cuadro: var(--en-punta) var(--curva); }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:last-child) { --cuadro: var(--curva) var(--en-punta); }
@@ -918,6 +916,47 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     body:not(.kid) .pu-lugares > .pu-lugar:where(:only-child) { --cuadro: var(--curva); }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 2) { grid-column: span 2; aspect-ratio: auto; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: auto; }
+  }
+  /* "¿Dónde más?" (ADR 385 D12). Con la última fila llena, "Cerrar" va debajo, a lo ancho,
+     y en esa fila solo va en punta la esquina de afuera que lo toca. Si falta uno, "Cerrar" es el cuadro que cierra, con
+     la forma de siempre. Si faltan dos, "Otro" y "Cerrar" son dos botones que encajan,
+     redondos solo en las esquinas de abajo, que cierran el conjunto. */
+  body:not(.kid) .pu-otros .pu-lugares { --izquierda: var(--curva) var(--curva) var(--curva) var(--en-punta); --derecha: var(--curva) var(--curva) var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-otros .pu-despues { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; margin: 0; padding: 10px 6px; border-radius: var(--curva) var(--en-punta); font-size: min(0.9375rem, max(3.7vw, 13px)); }
+  body:not(.kid) .pu-otros .pu-despues > .icon { --fk-icon-size: 34px; display: block; }
+  @container not (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu-otros .pu-lugares > .pu-lugar { aspect-ratio: auto; }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(odd):nth-last-child(3):nth-child(n + 3) { --cuadro: var(--izquierda); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(even):nth-last-child(2):nth-child(n + 3) { --cuadro: var(--derecha); }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(odd) { grid-column: 1 / -1; border-radius: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(odd) > .icon { display: none; }
+  }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(4):nth-child(n + 4) { --cuadro: var(--izquierda); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n):nth-last-child(2):nth-child(n + 4) { --cuadro: var(--derecha); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(3) { --cuadro: var(--en-punta) var(--curva); }
+    body:not(.kid) .pu-otros .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) > .pu-lugar:nth-child(n) { grid-column: span 2; }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(2) { --cuadro: var(--en-punta) var(--en-punta) var(--en-punta) var(--curva); --logo: 56px; grid-column: span 3; flex-direction: row; aspect-ratio: auto; min-height: 64px; padding-block: 4px; }
+    body:not(.kid) .pu-otros .pu-lugares > .pu-lugar:nth-child(3n + 1):nth-last-child(2) > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 2) { grid-column: span 3; flex-direction: row; border-radius: var(--en-punta) var(--en-punta) var(--curva); }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 2) > .icon { --fk-icon-size: 24px; }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 1) { grid-column: 1 / -1; border-radius: var(--en-punta) var(--en-punta) var(--curva) var(--curva); font-size: min(1.0625rem, 4.6vw); }
+    body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 1) > .icon { display: none; }
+  }
+  /* La cuadrícula mide a sus hijos; a ella la mide su ventana, que tiene 12 px más por lado. */
+  body:not(.kid) .pu-otros { container-type: inline-size; }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu-otros > .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media (max-height: 520px) { body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar { aspect-ratio: auto; min-height: 72px; max-height: 84px; padding-block: 4px; } body:not(.kid) .pu-otros .pu-despues { min-height: 44px; padding-block: 4px; } }
+  /* Sobre "Lo hago después", la última fila cierra en punta por fuera (ADR 385). */
+  @container not (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(2n + 3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(2n + 4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
+  }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(3):nth-child(3n + 4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 6) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
   }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
@@ -932,16 +971,19 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) { --logo: 56px; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar:nth-child(n) { --cuadro: var(--en-punta); flex-direction: row; width: 100%; min-height: 56px; padding-block: 4px; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
-  /* En una fila, las curvas van en las de los lados, que arriba empiezan en punta, como el renglón
-     de encima; las del centro, cuadradas y con las
-     cuatro puntas suaves (ADR 383 D5). */
+  /* En una fila, las de los lados van en punta por fuera, arriba y abajo, como los renglones que
+     tocan, y curvas por dentro; las del centro, con las cuatro suaves (ADR 383 D5 y 385 D18). */
   body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(2):nth-last-child(2) { --cuadro: 28px; }
-  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):last-child { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):last-child { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:first-child:nth-last-child(3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
   @container (min-width: 328px) and (min-width: 17.8rem) {
-    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):is(:nth-last-child(4):first-child, :nth-last-child(4):first-child ~ *) { --curva: 34px; --en-punta: 11px; aspect-ratio: 1; min-height: 0; gap: 5px; padding: 6px 2px; font-size: 13px; letter-spacing: -0.04em; }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):is(:nth-last-child(4):first-child, :nth-last-child(4):first-child ~ *) { --en-punta: 11px; aspect-ratio: 1; min-height: 0; gap: 5px; padding: 6px 2px; font-size: 13px; letter-spacing: -0.04em; }
     body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:is(:nth-child(2):nth-last-child(3), :nth-child(3):nth-last-child(2)) { --cuadro: 22px; }
-    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta); }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:first-child:nth-last-child(4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
   }
+  /* Acostado no hay alto para cuadros: van bajitos y los botones quedan a la vista. */
+  @media (max-height: 520px) { body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto; min-height: 66px; max-height: 78px; gap: 2px; padding-block: 4px; } }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }

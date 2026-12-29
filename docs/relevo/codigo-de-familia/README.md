@@ -22,4 +22,4 @@
 
 **Cómo se ve** (Astrid, 2026-12-29): el verde abarca hasta "Entrar" y termina en su curva dorada, junto a las teclas. La X es la esquina de la ventana, como volver ([381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D21). [Los estilos ya probados](hoja.css).
 
-**Se programa sobre el PR 253,** que ya rehízo esta ventana (ADR 385 D9).
+**Se programa sobre lo que dejó el PR 253,** ya en la app (ADR 385 D9).

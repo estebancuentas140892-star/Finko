@@ -251,29 +251,51 @@ export function htmlVincularNino(e) {
       ${vinculados}`;
 }
 
+/** Cuántas letras tiene el código de la familia (supabase/002-familia.sql). */
+export const LARGO_CODIGO = 8;
+
 /**
- * La hoja "Entra con tu familia": el código que saca el adulto en Ajustes,
- * Familia. Sube sobre la primera pantalla de Finko (ui/onboarding.js).
+ * Lo escrito o pegado, sin espacios ni guiones, en mayúscula y sin pasar de ocho.
+ * Si pegó el mensaje completo ("Tu código es ABCD-2345"), toma solo el código.
+ */
+export function limpiarCodigo(texto) {
+  const t = String(texto ?? '').toUpperCase();
+  const enElMensaje = t.match(/(?<![\p{L}\d])(?:[A-Z\d]{4}-[A-Z\d]{4}|(?=[A-Z]*\d)[A-Z\d]{8})(?![\p{L}\d])/gu)?.at(-1);
+  return (enElMensaje ?? t).replace(/[^A-Z\d]/g, '').slice(0, LARGO_CODIGO);
+}
+
+/** Los ocho cuadros. El que sigue lleva el borde dorado. */
+export const htmlCuadrosCodigo = (codigo) => Array.from({ length: LARGO_CODIGO }, (_, i) =>
+  `<span${i === codigo.length ? ' data-sigue' : ''}>${codigo[i] ?? ''}</span>`).join('');
+
+/**
+ * La hoja "Entra con tu familia" (ADR 385 D9): el código que saca el adulto en
+ * Ajustes, Familia. Sube sobre la primera pantalla de Finko (ui/onboarding.js).
+ * Es un solo campo: los cuadros solo muestran lo escrito.
  * @param {{ error?: string, ocupado?: boolean, codigo?: string }} e
  * @returns {string}
  */
 export function htmlCodigoNino(e) {
+  const codigo = limpiarCodigo(e.codigo);
+  const aviso = e.error === 'codigo-incompleto' ? `Son ${LARGO_CODIGO}, y escribiste ${codigo.length}` : MENSAJES_NUBE[e.error] ?? MENSAJES_NUBE.servidor;
   return `
     <div class="pu-velo" data-action="nube-codigo-nino-volver"></div>
-    <form class="pu-hoja" id="form-nube-codigo-nino" aria-labelledby="nube-codigo-titulo" novalidate>
+    <form class="pu-hoja pu-hoja--codigo" id="form-nube-codigo-nino" aria-labelledby="nube-codigo-titulo" novalidate>
       <div class="pu-hoja__cabeza">
         <h2 id="nube-codigo-titulo">Entra con tu familia</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="nube-codigo-nino-volver" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-codigo">
-        <label for="nube-codigo-nino">Código</label>
-        <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(e.codigo ?? '')}"
-               autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12"
-               aria-required="true"${e.error ? ' aria-invalid="true" aria-describedby="nube-codigo-error"' : ''} />
-        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(MENSAJES_NUBE[e.error] ?? MENSAJES_NUBE.servidor)}</span></p>` : ''}
+        <label for="nube-codigo-nino">Son ${LARGO_CODIGO} letras o números</label>
+        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(aviso)}</span></p>` : ''}
+        <div class="pu-codigo__campo">
+          <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"
+                 autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 aria-required="true" aria-describedby="nube-codigo-donde${e.error ? ' nube-codigo-error' : ''}"${e.error ? ' aria-invalid="true"' : ''} />
+          <div class="pu-codigo__cuadros" aria-hidden="true">${htmlCuadrosCodigo(codigo)}</div>
+        </div>
       </div>
-      <p class="pu-hoja__ayuda">Son 8 letras o números. Pídelo a quien ya usa Finko en tu familia: está en Ajustes, Familia, Su teléfono.</p>
+      <p class="pu-hoja__donde" id="nube-codigo-donde"><b>Pídelo a quien ya usa Finko</b> <span>Está en Ajustes, Familia, Su teléfono</span></p>
       <button type="submit" class="pu-boton"${e.ocupado ? ' disabled' : ''}>${e.ocupado ? 'Entrando…' : 'Entrar'}</button>
     </form>`;
 }
-

@@ -1,7 +1,7 @@
 # Términos y condiciones de uso de Finko
 
-**Versión:** 0.1 (borrador, pendiente de revisión jurídica)
-**Fecha:** 2026-07-09
+**Actualizado:** 15 de agosto de 2026
+
 **Aplica a:** Finko, aplicación web progresiva (PWA) disponible en `https://finko-brown.vercel.app`, en su modelo local-only (sin servidor, sin cuentas, sin sincronización).
 
 ---

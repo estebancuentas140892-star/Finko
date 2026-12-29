@@ -18,7 +18,6 @@
 
 1. **Publicar el PR 276,** si sigue abierto: pasar las pruebas del navegador (las demás ya pasaron), `node scripts/e2e-sello.js`, quitarle el borrador y unirlo.
 2. **Lienzo:** sacar "Dime cuánto hay" de lo pendiente en "1 Primera impresión" ([cómo](lienzo-al-dia.md)).
-3. **PR 253:** traer `main`. Choca en `saludo.css` ([cómo se resuelve](dime-cuanto-hay/README.md)), y su caneca usa `--fk-esquina-*`.
-4. **El código con números:** pegar [`005`](../../supabase/005-codigo-solo-numeros.sql) en Supabase, con el sí del usuario, y después [`pruebas-seguridad.sql`](../../supabase/pruebas-seguridad.sql). Luego, la ventana, encima del PR 253.
-5. **Cada dibujo que llegue** se mide y va directo a la app ([cómo](dibujos-de-tino.md)).
-6. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.
+3. **El código con números:** pegar [`005`](../../supabase/005-codigo-solo-numeros.sql) en Supabase, con el sí del usuario, y después [`pruebas-seguridad.sql`](../../supabase/pruebas-seguridad.sql). Luego, la ventana, encima de los ocho cuadros del ADR 385.
+4. **Cada dibujo que llegue** se mide y va directo a la app ([cómo](dibujos-de-tino.md)).
+5. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.

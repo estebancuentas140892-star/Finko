@@ -356,6 +356,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
+| 385 | [La primera vez, para todos](385-la-primera-vez-para-todos.md) | Vigente (cambia D4 del 383, D1 del 098, D6 del 106 y dónde va Volver del 367) |
 | 387 | [El teclado de los valores hace cuentas](387-el-teclado-hace-cuentas.md) | Vigente (cambia D3 del 142, D2, D5 y D7 del 218, D3 del 219 y D4 del 221) |
 | 386 | [Tino, grande o no sale, en los celulares pequeños](386-tino-grande-o-no-sale-en-los-pequenos.md) | Vigente (cambia D7 y D10 del 324, y el 348, en los celulares bajitos) |
 | 390 | [Tino anota lo que hay, y el código de la familia son números](390-tino-escribe-y-el-codigo-con-numeros.md) | En curso (cambia el código de 8 letras del 096) |

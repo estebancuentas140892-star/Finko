@@ -37,7 +37,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
 
   it('de cerca saluda solo a la persona adulta: la pantalla del niño no cambia (ADR 388)', () => {
     const [adulto, nino] = [div(htmlPasoNombre()), div(htmlPasoNombre({ nino: true }))];
-    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola!Soy Tino, el guatín Te ayudo con tu dinero');
+    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola! Soy TinoEl guatín que te ayuda con tu dinero');
     expect(adulto.querySelector('label[for="onboarding-nombre"]').textContent).toBe('¿Cómo te llamas?');
     expect(nino.querySelector('.pu--saludo')).toBeNull();
     expect(nino.querySelector('label[for="onboarding-nombre"]').textContent).toBe('Escribe solo su nombre');
