@@ -83,7 +83,7 @@ test.describe('Ubicarse en el teléfono (ADR 273)', () => {
     let cuerpo = await buscar(page, 'más de 100 mil');
     await expect(cuerpo.locator('.buscar-fila', { hasText: 'Mercado' })).toHaveCount(0);
     await cuerpo.locator('.buscar-fila', { hasText: 'Tenis para correr' }).click();
-    await expect(page.locator('#modal-detalle-fila[data-open], #modal-detalle-gasto[data-open]')).toContainText('Tenis para correr');
+    await expect(page.locator('#modal-factura[data-open]')).toContainText('Tenis para correr');
     await page.keyboard.press('Escape');
 
     await lupa.click();

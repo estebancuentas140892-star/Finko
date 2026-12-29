@@ -142,7 +142,7 @@ self.HUELLAS = {
   './modules/ui/anotar-datos.js': '90988f13029b',
   './modules/ui/anotar-puerta.js': 'd3f83252d1ab',
   './modules/ui/recibo-gasto.js': '39389c6389f4',
-  './modules/ui/factura-sellada.js': 'f73d11f6d369',
+  './modules/ui/factura-sellada.js': 'c3def43a92e5',
   './modules/ui/tres-preguntas.js': 'c8ffe115b0d8',
   './modules/ui/pasar-a-fijos.js': 'f0a7ac437e86',
   './modules/ui/pedir-lugar.js': 'bfb29f2f2b65',

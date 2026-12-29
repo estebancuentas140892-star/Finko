@@ -1037,6 +1037,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const fila = page.locator('#lista-gastos .dia-gasto[data-id="g0"]');
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.click();
+    await aCorregir(page);
     await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja.locator('#gasto-papel-categoria')).toHaveText('Mercado');
@@ -1080,10 +1081,11 @@ test.describe('MV2 - hojas con el dedo (ADR 118)', () => {
   test('deslizar la hoja hacia abajo la cierra; un tirón corto la deja en su sitio', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    // DIA.1 (ADR 276): el gasto se toca y sube su recibo.
+    // ADR 381 D7: el gasto abre su factura, y Corregir sube la hoja.
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.tap();
+    await aCorregir(page);
     const hoja = page.locator('#modal-dia[data-open] > .modal');
     await expect(hoja).toBeVisible();
     // La hoja entra y vuelve con una transición: se mide quieta, cuando dos

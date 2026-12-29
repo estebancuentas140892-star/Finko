@@ -140,8 +140,8 @@ function _desenrollar(papel, fila) {
 const _par = (a, b) => `<div class="fsel__par">${a}${b}</div>`;
 const _apoyo = (texto, accion, icono, metal = '') => boton({ texto, accion, icono, principal: false, datos: metal ? { metal } : {} });
 
-function _pie({ recien, otro }) {
-  if (!recien) return _par(_apoyo('Corregir', 'factura-corregir', 'edit', 'cobre'), _apoyo('Borrar', 'factura-borrar', 'trash', 'rojo'));
+function _pie(g, { recien, otro }) {
+  if (!recien) return (g.adjuntoId ? _apoyo('Ver el documento', 'factura-documento', 'doc') : '') + _par(_apoyo('Corregir', 'factura-corregir', 'edit', 'cobre'), _apoyo('Borrar', 'factura-borrar', 'trash', 'rojo'));
   return boton({ texto: 'Ver dónde quedó', accion: 'factura-ver' })
     + (otro ? _par(_apoyo('Deshacer', 'factura-deshacer', 'refresh'), _apoyo('Anotar otro', 'factura-otro', 'plus')) : _apoyo('Deshacer', 'factura-deshacer', 'refresh'));
 }
@@ -160,7 +160,7 @@ export function abrirFactura(id, d = {}) {
   overlay.toggleAttribute('data-recien', Boolean(d.recien));
   _el('factura-titulo').textContent = d.titulo ?? (d.recien ? 'Quedó en Día a día' : 'Tu gasto');
   _el('factura-papel').innerHTML = htmlFacturaSellada(g, d);
-  _el('factura-pie').innerHTML = _pie(d);
+  _el('factura-pie').innerHTML = _pie(g, d);
   abrirModal(overlay);
   _el('factura-titulo').focus({ preventScroll: true });
   const papel = _el('factura-papel').firstElementChild;
@@ -219,6 +219,7 @@ export function initFacturaSellada() {
     'factura-deshacer': _deshacer,
     'factura-otro': () => _cerrar(_f.otro),
     'factura-corregir': () => { const { id } = _f; _cerrar(() => _hacer('recibo-abrir', { id })); },
+    'factura-documento': () => { const id = S.gastos.find(g => g.id === _f.id)?.adjuntoId; _cerrar(() => _hacer('registrar-abrir', { targetAction: 'escanear-ver-documento', id })); },
     'factura-borrar': _borrar,
   };
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
