@@ -41,6 +41,10 @@ describe('publicar.js - la app sale en un archivo de código y uno de estilos', 
     expect(codigo).not.toContain('import.meta');
   });
 
+  it('los dos archivos empiezan con el aviso de derechos', () => {
+    for (const archivo of [js, css]) expect(leer(archivo)).toMatch(/^\/\* © Finko\. Todos los derechos reservados\./);
+  });
+
   it('todo lo que estaba en modules/ y styles/ y la app usa quedó adentro', () => {
     const fuentes = (ruta) => JSON.parse(leer(`${ruta}.map`)).sources.map((s) => s.replace(/^.*?((?:modules|styles)\/)/, '$1'));
     expect(fuentes(js)).toContain('modules/ui/bootstrap.js');

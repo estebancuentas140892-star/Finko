@@ -108,3 +108,9 @@ Las cifras al día (pruebas y cobertura) están en [`docs/HANDOFF.md`](docs/HAND
 | `window.X` en los módulos | 0 |
 | `style=""` en `index.html` | 1 (el contenedor oculto de los íconos, a propósito) |
 | Cobertura de la lógica (`core/` y `dominio/*/logic.js`) | 90 % o más |
+
+---
+
+## 6. Derechos
+
+Todos los derechos reservados. Ver el código no da permiso para copiarlo ni usarlo: [`LICENSE`](LICENSE). Lo que es de terceros conserva su licencia: [`docs/legal/licencias-de-terceros.md`](docs/legal/licencias-de-terceros.md).

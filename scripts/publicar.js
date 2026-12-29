@@ -31,6 +31,10 @@ const PUBLICO = ['index.html', 'manifest.json', 'service-worker.js', 'assets', '
 /** Los dos archivos de `modules/` que la app pide sueltos: no son módulos. */
 const SUELTOS = ['./modules/infra/sw-register.js', './modules/dominio/documentos/qr-worker.js'];
 
+/** Primera línea de lo publicado: quien copia el archivo se lleva el aviso (LICENSE). */
+const DERECHOS_CSS = '/* © Finko. Todos los derechos reservados. */';
+const DERECHOS_JS = '/* © Finko. Todos los derechos reservados. Sin permiso escrito no se puede copiar, modificar ni usar este código ni su diseño. */';
+
 const ENTRADA_JS  = 'modules/ui/bootstrap.js';
 const ENTRADA_CSS = 'styles/main.css';
 
@@ -86,6 +90,7 @@ async function juntar(raiz, dist, entrada) {
     // producción se lee igual que en el código.
     minifyWhitespace: true,
     legalComments: 'none',
+    banner: { js: DERECHOS_JS, css: DERECHOS_CSS },
     sourcemap: true,
     sourcesContent: false,
     external: ['*.woff2', '*.webp', '*.svg'],
