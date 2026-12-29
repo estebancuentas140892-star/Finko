@@ -40,11 +40,11 @@
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
   - Se apoya en algo real: el borde de la ventana o el del celular. Primero la información: ninguna casilla se mueve por él.
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt que dice para qué es cada archivo. Lo dibuja el usuario, uno a la vez.
-  - En Me llegó abre el carriel y le caen monedas adentro. Es la idea; el [boceto](relevo/tino/boceto-llego.webp) espera su visto.
+  - En Me llegó abre el carriel y le caen monedas adentro. Ya está dibujado y en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-llego.webp)).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
-- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)), y los bocetos de Me llegó, Presté y Retiré.
+- **Falta escoger:** si Gasté ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)) y Me llegó quedan como están en la muestra, y los bocetos de Presté y Retiré.
 - **En Primera impresión** ya está en la app, con dos dibujos (`saluda` y `anota`): qué se aprobó y qué falta, en la ventana 1.
-- **Sigue:** el usuario dibuja Me llegó. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
+- **Sigue:** el usuario dibuja Presté. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
 
