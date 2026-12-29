@@ -357,6 +357,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
 | 386 | [Tino, grande o no sale, en los celulares pequeños](386-tino-grande-o-no-sale-en-los-pequenos.md) | Vigente (cambia D7 y D10 del 324, y el 348, en los celulares bajitos) |
+| 388 | [Tino saluda de cerca, y todo encaja debajo](388-tino-saluda-de-cerca.md) | Vigente (cambia D7 del 324, el 351 y D2 del 386, solo en el nombre) |
 | 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |

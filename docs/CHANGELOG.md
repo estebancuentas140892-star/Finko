@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primer-uso): TIN.24, Tino saluda de cerca y todo encaja debajo · 2026-12-29
+
+SW v1176. [ADR 388](DECISIONS/388-tino-saluda-de-cerca.md). Ficha: [`aspecto-telefono`](contexto/aspecto-telefono.md).
+
+- `styles/saludo.css` va en la capa `aspecto`: en `primer-uso.css` le ganaban `botones-y-ventanas.css` y `claro.css`.
+- La clase `pu--saludo` es solo del adulto: la pantalla del niño usa el mismo código y no cambió.
+- `capas.py` ya sirve para dibujos nuevos: cada uno anota dónde termina el cuerpo y dónde empieza la mano.
+
 ### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
 
 SW v1175. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D13 a D16 y D18 a D22. Ficha: [`mano`](contexto/mano.md).

@@ -25,7 +25,7 @@ import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
 import { esc, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
-import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
@@ -220,7 +220,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre, nino)}</b><span>${t.tino}</span></p>
-        ${htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' })}
+        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : htmlTinoEnCapas('balcon', 'pu__tino')}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>

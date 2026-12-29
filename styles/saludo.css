@@ -10,24 +10,29 @@
 /* La línea pasa por delante de Tino, y sus lados suben con la curva. */
 .pu--saludo .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
 .pu--saludo .pu-globo > span > span { display: block; }
-/* Se ve hasta el pecho: 0,845 de su ancho. Lo demás, con su carriel, queda detrás de la línea. */
-.pu--saludo .pu__tino { --tino-ancho: min(350px, 89vw, 100cqh / 0.845); --tino-arriba: calc(100cqh - 0.845 * var(--tino-ancho)); position: relative; margin-top: 8px; overflow: visible; }
-.pu--saludo .pu__tino > .tino-sol__img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); height: auto; clip-path: inset(0 0 calc(44.26% + 1.5px)); }
-.pu--saludo .pu__tino::after { top: calc(var(--tino-arriba) + 0.338 * var(--tino-ancho)); left: min(50% + 0.375 * var(--tino-ancho), 100% - 0.19 * var(--tino-ancho)); }
-
+/* Dos imágenes iguales: el cuerpo termina en la línea y la mano pasa por delante.
+   La línea queda al 94,7 % del ancho; los dedos bajan un 4 % más. */
+.pu--saludo .pu__tino { --tino-ancho: min(322px, 82vw, 100cqh / 0.947); --tino-arriba: calc(100% - 0.947 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 8px; overflow: visible; }
+.pu--saludo .pu__tino > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
+.pu--saludo .pu__tino > img:first-child { clip-path: inset(0 0 calc(4.44% + 1.5px)); }
+.pu--saludo .pu__tino::after { top: calc(var(--tino-arriba) + 0.38 * var(--tino-ancho)); left: min(50% + 0.37 * var(--tino-ancho), 100% - 0.21 * var(--tino-ancho)); width: calc(0.19 * var(--tino-ancho)); }
 /* En el computador mide siempre lo mismo. */
 @media (min-width: 1024px) {
-  .pu--saludo .pu__tino { --tino-ancho: 230px; --tino-arriba: 0px; flex: none; height: 194px; }
+  .pu--saludo .pu__tino { --tino-ancho: 230px; flex: none; height: 218px; }
 }
 
 /* ── LO QUE SE TOCA ───────────────────────────────────────────── */
-body .pu--saludo > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 14px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+body .pu--saludo > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 22px; border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+/* Sin Tino no hay dedos que esquivar. */
+@media (max-height: 610px) and (max-width: 1023px) { body .pu--saludo > .pu-cuadro { padding-top: 14px; } }
 /* La pregunta es el rótulo del nombre; el título queda para quien escucha la pantalla. */
 .pu--saludo .pu-cuadro > .pu__titulo { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* El nombre abre el conjunto con la misma plata de las salidas, que lo cierran. */
 .pu--saludo .pu-nombre,
 .pu--saludo .pu-nombre:focus-within { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
 .pu--saludo .pu-nombre > label { color: inherit; font-size: min(1.1875rem, 5.4vw); font-weight: var(--fk-font-bold); }
+/* El aviso ocupa lo mismo que la pregunta: el campo no se encoge al salir. */
+.pu--saludo .pu-nombre .pu-falta { align-items: center; min-height: calc(1.35 * min(1.1875rem, 5.4vw)); }
 .pu--saludo .pu-nombre textarea::placeholder { color: color-mix(in srgb, var(--fk-metal-plata-tinta) 80%, transparent); opacity: 1; }
 body:not(.kid) .pu--saludo .pu-casilla--falta .pu-aceptar { box-shadow: inset 0 0 0 3px var(--fk-aceptar-falta); }
 body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }

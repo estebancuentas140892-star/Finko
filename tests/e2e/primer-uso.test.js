@@ -485,18 +485,18 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
     test(`${ancho} x ${alto}, con la letra al ${letra} %`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       const seVe = async (donde, parte = 0.64) => {
-        await expect.poll(() => page.locator(`${donde} .pu__tino img`).evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+        await expect.poll(() => page.locator(`${donde} .pu__tino img`).first().evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
         // Las manos llegan al 64 % del dibujo; el globo no le pisa las orejas.
         await expect.poll(() => page.locator(donde).evaluate((raiz, parte) => {
           const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
           const tino = caja('.pu__tino img');
-          return caja('.pu-cuadro').top - tino.top >= parte * tino.height
+          return caja(raiz.querySelector('.pu-nombre') ? '.pu-nombre' : '.pu-cuadro').top - tino.top >= parte * tino.height
             && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
         }, parte), donde).toBe(true);
       };
       await page.goto('/');
       await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
-      await seVe('#onboarding', 0.55); // de cerca: hasta el pecho (ADR 388)
+      await seVe('#onboarding', 1); // de cerca, y los dedos no tocan el nombre (ADR 388)
       await page.locator('#onboarding-nombre').fill('Camila');
       await onb(page).locator('.pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();

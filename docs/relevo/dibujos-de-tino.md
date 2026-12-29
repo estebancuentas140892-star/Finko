@@ -124,7 +124,7 @@ Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma not
 
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
-| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. **Se queda ese dibujo** (Astrid, 2026-12-29: es más entrañable). Escogió verlo más de cerca, con la otra mano en la línea y sin carriel, para no repetirlo tanto. **Boceto entregado:** [boceto](tino/boceto-saludo.webp), [ventana vacía](tino/ventana-saludo.webp), prompt 36 |
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
 | ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una ramita de café en la cabeza y no se ha dado cuenta. Astrid descartó los granos volando | **boceto entregado, sin su visto:** [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp), prompt 35. Mientras llega, en la app sigue `anota`: su cuerpo es el del original, pero escribe antes de que le digan algo |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
