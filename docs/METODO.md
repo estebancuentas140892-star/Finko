@@ -62,6 +62,8 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
+**Cada apartado tiene lo suyo** (regla del usuario, 2026-12-29). Antes de llevar un color, un ícono o un botón de un lugar a otro, se mira en [OBJETIVO](OBJETIVO.md) para qué sirve ese lugar y si ahí significa lo mismo.
+
 **Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa no se borra.
 
 **Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
