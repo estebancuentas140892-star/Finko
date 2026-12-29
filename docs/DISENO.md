@@ -75,7 +75,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor. Todo ícono: **fuera de lo común, claro de una y visible a 24 px.**
-- **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
+- **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo; teja, Deseo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. En cuadrícula, la misma curva y todo al centro. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.
 - **Detalle** completo o sencillo, por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
@@ -94,16 +94,16 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico, en una línea.
 - Pesos así: $1.350.000. Dólares, igual.
-- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
+- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, a 8 de distancia.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Lo demás, en su ventana. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado.**
 - **Con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve.
 - **Los ejemplos cambian,** propios de su sección.
-- Ninguna palabra se parte ni cifra se corta. Antes baja de renglón que achicarse ([ficha](contexto/telefonos.md)).
+- Ninguna palabra ni cifra se corta. Baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
-- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
+- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
 
 ---
 
