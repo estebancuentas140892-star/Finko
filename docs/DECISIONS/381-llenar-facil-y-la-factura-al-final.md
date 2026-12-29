@@ -13,9 +13,11 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 
 - **D1. Una conversación: Finko pregunta y la persona elige** (Carlos Mario, 2026-12-29; la escogió entre [tres formas](../relevo/uno-a-uno/muestra.html), [imagen](../aprobado/registrar-conversacion.jpg)). En qué o de qué fue, cuánto, con qué o a dónde y cuándo. Reemplaza las tres casillas a la vista que había aprobado Astrid: obligaban a escoger arriba.
   - Arriba se lee lo hablado; abajo se toca, siempre en el mismo lugar. Lo de Finko va en claro, a la izquierda; lo que dice la persona, a la derecha, en el metal de lo que anota y con su ícono o el logo de su banco.
+  - Se ve como un chat (Carlos Mario, 2026-12-29; falta su visto): cada quien con su círculo. En uno, la cara de Tino, de un dibujo que ya está en la app; en el otro, la inicial de la persona, o el ícono de una persona si no hay nombre. El círculo es una firma, no una escena: no cuenta para "Tino, grande o no sale" ([386](386-tino-grande-o-no-sale-en-los-pequenos.md)).
+  - La respuesta va debajo de la pregunta. Lo dicho sube y se desvanece arriba: las opciones de abajo no pierden espacio, y deslizando se vuelve a leer.
+  - "¿Fue una necesidad o un deseo?" va después de la fecha, con sus dos respuestas dentro del chat. Solo sale si la categoría no lo dice (Restaurantes, Café, Ropa); en Mercado o Salud ya se sabe ([162](162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)).
   - Tino hace la primera pregunta, apoyado en la línea; después el espacio es de lo que se dice. Donde se vería pequeño no sale. Cambia el D18, que no lo ponía en el formulario.
   - Las opciones sin dibujo propio llevan su ícono en un sello del color de lo que se anota.
-  - En un celular bajito quedan solo las respuestas, juntas: antes de generar la factura se ven las cuatro.
 - **D2. Al responder una sale la siguiente.** "Seguir" solo va con la cifra. Nada dudoso viene puesto:
   - Con más de una cuenta, ninguna está marcada, tampoco al hablar si no se dijo cuál. Con una sola, no se pregunta.
   - Con tarjeta de crédito pregunta a cuántas cuotas. El sueldo, la pensión y el arriendo que llegan, cada cuánto.
@@ -74,9 +76,10 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - En un celular bajito, la fecha y la foto salen después de escribir cuánto: el teclado con cuentas ([387](387-el-teclado-hace-cuentas.md)) ocupa ese espacio.
   - Desde Movimientos, por ahora, solo los gastos del día a día y los ingresos abren su factura.
   - "Anotar otra cosa" no sale en el + de Día a día (D13): ahí ya se sabe que es un gasto.
-- **En Me llegó, además** (2026-12-29):
+- **"Me llegó" pasa a llamarse "Recibí"** (Carlos Mario, 2026-12-29, pidió mejorarlo; falta su visto): una palabra, como Gasté, Presté y Retiré, y sirve para un sueldo, una venta o un regalo. Donde arriba dice Me llegó, es Recibí.
+- **En Recibí, además** (2026-12-29):
   - En lugar de la foto lleva "Solo esta vez" o "Cada mes": Finko no guarda fotos de los ingresos.
-  - "¿De qué fue?" ofrece seis respuestas y ninguna más. Lo que se escribe solo lleva "Fue de" si se sabe qué es.
+  - "¿De qué fue?" ofrece nueve: Sueldo, Una venta, Un servicio (lo que cobra una manicurista o quien trabaja por su cuenta), Trabajo extra, Arriendo, Pensión, Subsidio, Un regalo y Otro. Lo que se escribe solo lleva "Fue de" si se sabe qué es.
   - Corregir abre las mismas tres preguntas, ya respondidas. El que ya se repartió no se corrige, y se dice por qué.
   - La celebración del primer ingreso espera a que se cierre la factura, para no taparla.
 - La muestra y el orden para programarla: [`relevo/factura-al-final`](../relevo/factura-al-final/README.md).

@@ -653,7 +653,7 @@ export function renderFormIngresoPuntual() {
   const catOpts = _opcionesCategoria();
 
   return `
-    <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto te llegó?">
+    <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto recibiste?">
       <div class="form-group">
         <label for="ingreso-p-monto" class="label">¿Cuánto recibiste?</label>
         <input id="ingreso-p-monto" name="monto" class="input input--big-amount"

@@ -183,6 +183,16 @@ test('con una sola cuenta no hay nada que escoger: pasa a cuándo', async ({ pag
   await expect(lleva(page)).toHaveText(['Una venta', '$7.000', 'Bancolombia']);
 });
 
+test('lo que cobra quien trabaja por su cuenta es un servicio', async ({ page }) => {
+  await abrir(page);
+  await empezar(page);
+  await poner(page, 'Un servicio');
+  await teclas(page, '6', '0', '000');
+  await guardarAMano(page);
+  await expect(factura(page)).toContainText('$60.000');
+  await expect.poll(async () => (await plata(page))[0]).toEqual([['Un servicio', 60_000, 'Servicios prestados', 'a']]);
+});
+
 test('otro día se escoge en el calendario y sigue', async ({ page }) => {
   await abrir(page);
   await empezar(page);

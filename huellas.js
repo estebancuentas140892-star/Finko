@@ -331,7 +331,7 @@ self.HUELLAS = {
   './modules/dominio/tesoreria/logic/transferencias.js': '5cda1dfd5a39',
   './modules/dominio/tesoreria/view.js': '0de6d7487197',
   './modules/dominio/tesoreria/views/cuentas.js': '63b6bd873a04',
-  './modules/dominio/tesoreria/views/ingresos.js': '9f8d910969ef',
+  './modules/dominio/tesoreria/views/ingresos.js': '4a0aeee69b01',
   './modules/dominio/tesoreria/views/distribucion.js': '81032f7e101c',
   './modules/dominio/tesoreria/views/transferencias.js': 'd19231d65373',
   './modules/dominio/tesoreria/acciones/cuentas.js': 'cdacf8fd3d42',

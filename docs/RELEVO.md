@@ -83,9 +83,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Registrar, por partes (cuentas de Astrid y Carlos Mario)
-- Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
-- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Lo sigue la cuenta de Carlos Mario**: Me llegó, Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). Rama `claude/registrar-me-llego` (PR 281): una conversación, sin casillas arriba, montada en Me llegó y Gasté ([imagen](aprobado/registrar-conversacion.jpg)). **Siguiente paso:** su visto, la suite completa y publicar.
+- ADR 381, [plan](relevo/factura-al-final/README.md). **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
+- **Lo sigue la cuenta de Carlos Mario**: Recibí (era Me llegó), Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). PR 281: un chat, en Recibí y Gasté ([imagen](aprobado/registrar-conversacion.jpg)). **Siguiente paso:** su visto, la suite completa y publicar.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)

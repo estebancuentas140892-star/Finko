@@ -92,7 +92,7 @@ Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`
 | Leer una foto o un PDF | Texto, total, fecha y lugar | `dominio/documentos/motor.js`, `dominio/documentos/logic.js` |
 | Leer el mensaje del banco | Valor, comercio y cuenta | `dominio/documentos/mensajes.js` |
 | Llenar a mano | Un solo formulario para todo | `ui/mano.js`; qué pide cada tipo, `ui/mano-tipos.js`; su dibujo, `ui/mano-vista.js` |
-| Llenar un gasto o un ingreso | En qué, cuánto, con qué, cuándo y si agrega algo más, de a una pregunta | `ui/tres-preguntas.js` |
+| Llenar un gasto o un ingreso | En qué, cuánto, con qué, cuándo, si fue necesidad o deseo y si agrega algo más, como un chat | `ui/tres-preguntas.js` |
 | La factura con su sello | Sale al aprobar un gasto o un ingreso, y al tocarlo | `ui/factura-sellada.js` |
 | Guardar | Usa las funciones de cada sección | `ui/mano-guardar.js` |
 | Al terminar | "Quedó en...", con Ver y Deshacer | `ui/quedo-en.js` |

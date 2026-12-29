@@ -69,6 +69,7 @@ const llenarGasto = async (page, hasta) => {
   if (hasta < 4) return;
   await page.locator('.preg-panel [data-campo="cuentaId"]').first().click();
   await page.locator('.preg-panel [data-campo="fecha"]').first().click();
+  await page.click('.preg-opciones [data-valor="necesidad"]');
   await page.click('#mano-pie [data-action="mano-guardar"]');
 };
 const abrirMas = (page) => page.locator('.nav-item--registrar').click();

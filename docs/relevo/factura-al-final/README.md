@@ -94,7 +94,7 @@ Las preguntas van una por pantalla, y en los cinco siguen igual: ¿cuándo? y ¿
 
 | Formulario | Sus propias preguntas, en orden |
 |---|---|
-| Me llegó | ¿De qué fue? ¿Cuánto te llegó? ¿A dónde llegó? |
+| Recibí (antes Me llegó) | ¿De qué fue? ¿Cuánto recibiste? ¿A dónde llegó? |
 | Presté | ¿A quién? ¿Cuánto prestaste? ¿De dónde salió? |
 | Retiré | ¿Cuánto sacaste? ¿De dónde lo sacaste? La tercera ya viene puesta: "Ahora está en" Efectivo |
 | Transferí | ¿Cuánto pasaste? ¿De dónde salió? ¿A dónde llegó? |

@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { CUANTO, EN_QUE, MAS, aComo, aLaPregunta, cambiarQue, cerrarFactura, conMicrofono, decir as hablar, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
+import { CUANTO, EN_QUE, MAS, POR_QUE, aComo, aLaPregunta, cambiarQue, cerrarFactura, conMicrofono, decir as hablar, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -68,8 +68,10 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await page.click('.preg-panel [data-valor="a"]');
   await expect(pregunta).toHaveText('¿Cuándo fue?');
   await page.getByRole('button', { name: 'Hoy' }).click();
+  await expect(pregunta).toHaveText('¿Fue una necesidad o un deseo?');
+  await page.locator('.preg-charla').getByRole('button', { name: 'Deseo' }).click();
   await expect(pregunta).toHaveText('¿Quieres agregar algo más?');
-  await expect(page.locator('.preg-yo')).toHaveText(['Restaurantes', '$18.000', 'Bancolombia', 'Hoy']);
+  await expect(page.locator('.preg-yo')).toHaveText(['Restaurantes', '$18.000', 'Bancolombia', 'Hoy', 'Deseo']);
   await expect(page.locator('#mano-queda')).toHaveText('Te quedan $982.000');
   await expect(boton(page)).toHaveText('No, generar la factura');
   await boton(page).click();
@@ -79,11 +81,28 @@ test('Finko pregunta una cosa a la vez y al final sale la factura, con el sello 
   await expect(factura.locator('.fac__fila')).toHaveText(['Categoría Restaurantes', 'Pagaste con Bancolombia', 'Te quedan $982.000', 'Fecha Hoy']);
   await expect(factura.getByRole('img', { name: 'Sello de Finko: anotado' })).toBeVisible();
   await expect(page.locator('.fk-toast')).toHaveCount(0);
-  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
+  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId, g.caracter])).toEqual([[18000, 'a', 'gusto']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
   await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame tu gasto');
   await llenarAMano(page);
   await expect(page.locator('.preg-yo')).toHaveCount(0);
+});
+
+test('solo pregunta si fue necesidad o deseo cuando no se sabe, y la conversación lleva la inicial', async ({ page }) => {
+  await abrir(page, { perfil: { ...estadoBase().perfil, nombre: 'laura' } });
+  await aLaPregunta(page, MAS, { categoria: 'Mercado' });
+  await expect(page.locator('.preg-yo')).toHaveText(['Mercado', '$18.000', 'Bancolombia', 'Hoy']);
+  await expect(page.locator('.preg-cara--yo').first()).toHaveText('L');
+  await guardarAMano(page);
+  await expect.poll(async () => (await datos(page)).gastos.length).toBe(1);
+  expect((await datos(page)).gastos[0].caracter ?? null).toBeNull();
+});
+
+test('sin nombre, el círculo de la persona lleva su ícono', async ({ page }) => {
+  await abrir(page, { perfil: { ...estadoBase().perfil, nombre: '' } });
+  await aLaPregunta(page, CUANTO);
+  await expect(page.locator('.preg-cara--yo').first()).toHaveText('');
+  await expect(page.locator('.preg-cara--yo .icon').first()).toBeVisible();
 });
 
 test('Deshacer en la factura devuelve el dinero y deja lo que se había llenado (ADR 381 D1)', async ({ page }) => {
@@ -414,7 +433,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await abrir(page, { config: { ...estadoBase().config, nivel } });
     await aLaPregunta(page, MAS, { categoria: 'Restaurantes', cuenta: 'b' });
     await page.click('#mano-cuerpo [data-hoja="corregir"]');
-    await expect(page.locator('#mano-mini .preg-lista button')).toHaveText(['En quéRestaurantes', 'Cuánto$18.000', 'Con quéNequi', 'CuándoHoy']);
+    await expect(page.locator('#mano-mini .preg-lista button')).toHaveText(['En quéRestaurantes', 'Cuánto$18.000', 'Con quéNequi', 'CuándoHoy', 'Por quéNecesidad']);
     await page.click(`#mano-mini [data-paso="${EN_QUE}"]`);
     await expect(page.locator('.preg-rejilla [data-valor="Restaurantes"]')).toHaveAttribute('aria-pressed', 'true');
     await page.click('.preg-rejilla [data-valor="Mercado"]');
@@ -710,3 +729,24 @@ test('al hablar en un teléfono bajito, lo último que se dijo queda a la vista'
   await page.evaluate(t => window.__escucha.onresult({ results: [[{ transcript: t }]] }), `${'pagué el mercado de la semana y '.repeat(5)}el taxi`);
   await expect(page.locator('.ano-oido__ultima')).toBeInViewport({ ratio: 1 });
 });
+
+for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
+  for (const tema of ['light', 'dark']) {
+    test(`a ${ancho} por ${alto}, en ${tema}, "necesidad o deseo" se responde dentro del chat`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+      await page.setViewportSize({ width: ancho, height: alto });
+      await abrir(page);
+      await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+      await aLaPregunta(page, POR_QUE, { categoria: 'Restaurantes', valor: '123456789' });
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(async () => (await window.axe.run('#modal-mano', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.flatMap(v => v.nodes.map(n => `${v.id}: ${n.html.slice(0, 90)}`)))).toEqual([]);
+      for (const cual of ['Necesidad', 'Deseo']) {
+        const b = page.locator('.preg-charla').getByRole('button', { name: cual });
+        await expect(b).toBeInViewport({ ratio: 0.99 });
+        expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      }
+      await page.locator('.preg-charla').getByRole('button', { name: 'Deseo' }).click();
+      await expect(page.locator('.preg__q')).toHaveText('¿Quieres agregar algo más?');
+    });
+  }
+}
