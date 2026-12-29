@@ -25,7 +25,7 @@ Las siete son obligatorias (un avance `wip`: `METODO.md` sección 8). Si alguna 
 | 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js` y correr `node scripts/huellas.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
 | 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no quien cierra |
 | 6 | Probado varias veces en los tres niveles | los pasos de `docs/contexto/niveles.md` | igual que la 5 |
-| 7 | Nada suelto | `pnpm run sin-uso`; al borrar, buscar antes el nombre en todo el repo. Corregir su renglón en `docs/MAPA.md` | siempre que se tocó la app |
+| 7 | Nada suelto ni viejo | `pnpm run sin-uso`; al borrar, buscar antes el nombre en todo el repo. `pnpm run al-dia`: leer lo que señale y corregirlo, también su renglón en `docs/MAPA.md` | siempre |
 
 Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
 

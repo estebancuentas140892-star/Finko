@@ -1,6 +1,6 @@
 # Tablero de trabajo pendiente
 
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 **Para qué sirve este archivo**
 
@@ -107,8 +107,6 @@ Tres tarjetas: **GAS.8**, el tablero "Gastos de Finko · Rediseño móvil" ([ADR
 MANO.2: [`board/deudas.md`](board/deudas.md)
 
 ### Configuración (dominio `config`)
-
-Sin tarjetas abiertas: [`board/configuracion.md`](board/configuracion.md)
 
 _(CFG.1 a CFG.6 cerraron completas. CFG.6, la auditoría móvil de Ajustes, cerró el 2026-11-03 con el [ADR 112](DECISIONS/112-ajustes-como-indice-en-el-telefono.md) sin esperar las fichas 17 a 19 de MOV.1: el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md) ya había sacado Logros del adulto.)_
 

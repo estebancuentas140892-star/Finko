@@ -1,6 +1,6 @@
 # Guía de contribución
 
-> Revisado: 2026-12-24.
+> Revisado: 2026-12-29.
 
 **Este archivo cubre solo dos cosas**
 
@@ -38,7 +38,7 @@ Formato: `tipo(área): descripción corta en español`.
 | `test` | Agregar o arreglar tests |
 | `docs` | Solo documentación |
 | `style` | Formato, sin cambio lógico |
-| `chore` | Mantenimiento (deps, config) |
+| `chore` | Mantenimiento |
 | `perf` | Mejora de rendimiento |
 | `a11y` | Accesibilidad |
 | `wip` | Avance a medias, solo en la rama ([`METODO.md`](METODO.md), sección 8) |
@@ -51,7 +51,7 @@ a11y(modales): implementar focus trap en todos los modales
 
 **Reglas:**
 
-- Imperativo presente: "agregar", "corregir". No "agregué" ni "agregando".
+- Imperativo presente: "agregar", "corregir".
 - Máximo 72 caracteres en la primera línea.
 - **Cuerpo en ASCII sin acentos** (convención vigente del repo).
 - Si toca varias áreas, usar la más importante o `app`.
@@ -71,10 +71,10 @@ Son siete compuertas. Aquí está **qué** se exige; el paso a paso está en la 
 | 4 | Bump de `CACHE_NAME` | cambió un archivo que el SW precachea |
 | 5 | E2E en verde | el cambio toca runtime. Lo responde `pnpm run e2e:check` |
 | 6 | Probado en los tres niveles (cómo: [`contexto/niveles.md`](contexto/niveles.md)) | igual que la 5 |
-| 7 | Nada suelto: lo que se quitó se fue completo, y el [`MAPA`](MAPA.md) dice lo nuevo. Lo revisa `pnpm test` | se tocó la app |
+| 7 | Nada suelto ni viejo: `pnpm run sin-uso` y `pnpm run al-dia` | siempre |
 
 - Si cambió lo que se ve, la 5 y la 6 van después de que el usuario apruebe el diseño ([`METODO`](METODO.md), sección 3).
-- Ninguna se salta con `--no-verify`.
+- Nunca `--no-verify`.
 - Si una falla, se arregla o se reporta sin commit.
 
 ### Compuerta 5, en detalle
@@ -99,7 +99,7 @@ Son siete compuertas. Aquí está **qué** se exige; el paso a paso está en la 
    - Bien: `#sec-metas [data-action="nueva-meta"]`. Mal: el selector suelto.
    - Por qué: todas las secciones están siempre en el DOM (solo se ocultan) y una misma acción puede repetirse en varias. Un selector suelto agarra el botón de una sección oculta.
 2. **Un test que mide una distancia en días fija el reloj** con `vi.setSystemTime` y usa el día explícito.
-   - Por qué: `% 28` mantiene el día válido, pero cambia la distancia los días 29 a 31, que es justo lo que el test medía.
+   - `% 28` mantiene el día válido, pero cambia la distancia los días 29 a 31, que es justo lo que el test medía.
    - Ejemplo: `tests/unit/agenda.test.js`.
 
 **Comandos:** [`README.md`](../README.md), que es la única lista.

@@ -3,7 +3,7 @@
 **Estado:** Aceptada. Ficha 14 de la auditoría móvil (MOV.1), implementada el 2026-08-21.
 **Fecha:** 2026-08-21
 **Autores:** Esteban (producto), Claude Design (auditoría), Claude Opus 5 (análisis e implementación)
-**Relación:** cierra la ficha 14 de MOV.1 sobre el dominio `personales`. **Usa sin tocar** el [ADR 047](047-me-deben-v2-estados-y-rendimiento.md) (los cinco estados y su copy) y el [ADR 074](074-me-deben-adopta-la-anatomia-de-deudas.md) (anatomía de la tarjeta y corte "Ya te pagaron"). **Toca la fila compartida** de la tarjeta fusionada del [ADR 070](070-inicio-centro-de-atencion-en-escritorio.md) D8/D9. **No reabre** la reserva de color del [ADR 031](031-identidad-de-color-por-seccion.md) (rosa para Me deben, frambuesa para Deudas) ni la ubicación en "Más" decidida por la ficha 03.
+**Relación:** cierra la ficha 14 de MOV.1 sobre el dominio `personales`. **Usa sin tocar** el [ADR 047](047-me-deben-v2-intereses-e-historial.md) (los cinco estados y su copy) y el [ADR 074](074-me-deben-adopta-la-anatomia-de-deudas.md) (anatomía de la tarjeta y corte "Ya te pagaron"). **Toca la fila compartida** de la tarjeta fusionada del [ADR 070](070-inicio-centro-de-atencion-en-escritorio.md) D8/D9. **No reabre** la reserva de color del [ADR 031](031-identidad-de-color-por-seccion.md) (rosa para Me deben, frambuesa para Deudas) ni la ubicación en "Más" decidida por la ficha 03.
 
 ---
 

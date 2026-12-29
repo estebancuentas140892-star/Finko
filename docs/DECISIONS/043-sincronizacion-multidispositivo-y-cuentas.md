@@ -201,6 +201,6 @@ Ningún ADR existente decide sobre cuentas de usuario ni sincronización. Verifi
 
 ## Qué queda por hacer
 
-El ADR está cerrado: lo que queda es ejecución, no decisión. Las cuatro rebanadas viven en D5 y su tarjeta es **CFG.4** en [`board/configuracion.md`](../board/configuracion.md).
+El ADR está cerrado: lo que queda es ejecución, no decisión. Las cuatro rebanadas viven en D5 y su tarjeta es **CFG.4** en `board/configuracion.md`, ya cerrado.
 
 **Condición de reapertura.** Esta pregunta no se reabre por que alguien vuelva a mencionarla. Se reabre solo si cambia uno de los hechos que la decidieron: que Finko pase a tener un modelo de negocio que sostenga costos recurrentes, o que aparezca una vía de ubicuidad sin custodia, sin costo permanente y sin conflicto de edición que resolver a mano. Cualquiera de las dos entra por un ADR nuevo que cite a este.
