@@ -1260,3 +1260,19 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes ni monedas.
 ```
+
+---
+
+## 41. El fondo de "¿Cómo te llamas?", corregido
+
+**Se espera de Astrid** (2026-12-29): el definitivo. Su primer dibujo [ya se probó puesto](como-te-llamas/fondo-de-prueba.webp) en 320, 360, 393 y 430 px: el saludo se lee, y el sol y las palmas salen completos. Por eso las palmas **se quedan donde están**: más adentro quedarían detrás de Tino. Se adjunta su primer dibujo.
+
+```text
+Conserva este fondo igual: el cielo, los colores, las lomas, el tamaño y el lugar de cada cosa. Cambia solo tres cosas:
+
+1. LAS MONTAÑAS: que parezcan la cordillera de los Andes, anchas, con cimas redondeadas y laderas onduladas e irregulares, unas detrás de otras. Nada de triángulos ni pirámides. Que ninguna suba más que ahora.
+2. EL SOL: asomado detrás de una ladera redondeada, sin la punta en V debajo. En el mismo lugar.
+3. LAS PALMAS: sin contorno oscuro, en colores planos como el resto. Déjalas en el mismo lugar y del mismo tamaño.
+
+Entrégalo vertical, de 1290 x 1800, en SVG, con el cielo y el sol separados de las montañas. Si no puedes en SVG, en PNG.
+```
