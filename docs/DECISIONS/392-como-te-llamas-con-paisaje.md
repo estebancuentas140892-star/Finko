@@ -11,19 +11,20 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 ## Decisión
 
 - **D1. Un paisaje detrás,** de las montañas de Colombia: de día en claro, de noche en oscuro. Los dibujó Astrid (prompts 41 y 42), con las mismas formas. Van en webp y no en SVG, que perdía el detalle de las palmas.
-- **D2. Mientras se escribe,** solo el paisaje, el saludo, el nombre y Continuar, junto al teclado. Tino no sale; el logo sigue en su esquina. El paisaje termina en curva, con su línea dorada: así se ve igual que arriba al llegar.
+- **D2. Mientras se escribe,** solo el paisaje, el saludo, el nombre y Continuar, junto al teclado. Tino no sale; el logo sigue en su esquina. El paisaje termina en curva, con su brillo dorado (D9): así se ve igual que arriba al llegar.
 - **D3. "Soy Tino" solo si él se ve.** Si no, "Finko te ayuda con tu dinero".
 - **D7. El saludo, con la letra sin apretar** y aire entre sus dos renglones, en toda la primera vez.
 - **D4. La marca de aceptar es la punta de la pieza,** como la caneca y Volver.
 - **D5. "Leer" en vez de tres botones.** Abre "Lo que aceptas", con los tres documentos. Al cerrar uno se vuelve a esa hoja. La pantalla del niño conserva sus tres botones hasta su turno.
 - **D6. El tema de llegada lo da la hora del celular:** claro de 6 a. m. a 6 p. m., y oscuro el resto o si el celular ya está en oscuro. Se decide una sola vez, al abrir, y queda guardado. Después manda lo que la persona escoja en "Tu perfil". A quien ya usa Finko no le cambia nada.
 - **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
-- **D9. Dos líneas doradas,** de lado a lado: la de arriba sube en las puntas y la de abajo baja, abrazando lo que se toca. Son de 1 px y muy suaves: Astrid pidió que casi no se noten (`--fk-saludo-linea`). La mano de Tino pasa por delante de las dos. Mientras se escribe queda solo la de arriba, junto al teclado. La línea de las demás ventanas no cambia. Reemplaza el marco que reunía las casillas en oscuro.
+- **D9. El paisaje y lo que se toca flotan,** cada uno con sus puntas curvas: un brillo dorado difuminado en el borde y sombra, sin línea. Entre los dos queda un espacio más oscuro, para que se note la separación en claro y en oscuro. La mano de Tino pasa por delante. Mientras se escribe queda solo la curva de arriba, junto al teclado. Las demás ventanas no cambian. Reemplaza el marco que reunía las casillas en oscuro.
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
-- **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar conserva su línea dorada hasta que decida.
+- **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
 
 ## Alternativas rechazadas
 
+- **Dos líneas doradas de 1 px,** muy suaves: Astrid las aprobó y, al verlas junto a la ventana de los documentos, prefirió que todo parezca flotar.
 - **La casilla en relieve, como "Leer", con un hueco adentro,** con la X hundida o también en relieve: Astrid prefirió todo hundido.
 - **Una sola línea con las puntas hacia abajo, o la misma más abajo:** Astrid quería las dos.
 - **La segunda línea alrededor de las casillas:** queda muy pegada al nombre.

@@ -935,7 +935,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
   }
 
-  test('dos líneas doradas, una hacia arriba y otra hacia abajo, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
+  test('el paisaje y lo de abajo flotan, cada uno con su curva, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
     const m = await onb(page).evaluate(o => {

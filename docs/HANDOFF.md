@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **"¿Cómo te llamas?" con paisaje - 2026-12-29**
-De día o de noche según la hora, con dos líneas doradas ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). Falta su visto en el lienzo.
+De día o de noche según la hora, sin líneas: todo flota ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). Falta su visto en el lienzo.
 
 **"Entra con tu familia", con 8 números - 2026-12-29**
 Con las teclas de Finko y límite de intentos ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1183.

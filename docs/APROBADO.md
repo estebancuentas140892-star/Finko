@@ -57,10 +57,10 @@
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), también grande [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
-  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, Tino de cerca y dos líneas doradas casi imperceptibles. Falta su visto en el lienzo; en la app, [la anterior](aprobado/como-te-llamas.jpg).
+  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, Tino de cerca, todo flota con un brillo dorado y la casilla y la X, hundidas, sin líneas. Falta su visto en el lienzo. En la app, [antes](aprobado/como-te-llamas.jpg).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota; con las teclas, el saludo.
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
-- **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
+- **Descartado:** Volver en barra, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, en las de niños, su hijo con la mamá.
 - **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
 
@@ -76,17 +76,17 @@
 
 - **Estado:** en la app
 - **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello.
-- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Todo el detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca en [`muestra.html`](relevo/factura-al-final/muestra.html).
+- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca en [`muestra.html`](relevo/factura-al-final/muestra.html).
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
   - Las casillas, en color profundo. Hablar y Leer documento, del color de lo que se anota: el dorado es solo del +.
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
-  - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
+  - 2026-12-29. Volver y cerrar, como la caneca de Nequi, hundidos y sin línea dorada en la barra ([imagen](aprobado/registrar-volver.jpg), [cómo](relevo/factura-al-final/barra-sin-linea.md)).
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
-- **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la app.
-- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Falta escoger:** si el micrófono se enciende solo tras tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno.
+- **Sigue:** que pruebe Gasté; después, los otros cuatro ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 

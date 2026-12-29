@@ -99,8 +99,11 @@ body.light-theme {
   --fk-pieza-suave: #ffffff;
   --fk-aceptar-hueco: #7fab96;
   --fk-paisaje-suelo: #a4d998;
-  --fk-saludo-linea: color-mix(in srgb, var(--fk-pz-girasol) 55%, transparent);
-  --fk-saludo-abajo: linear-gradient(180deg, #eef4ea, var(--fk-bg-base) 120px);
+  --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
+  --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
+  --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 205, 84, 0.45), 0 -4px 14px rgba(13, 60, 44, 0.3);
+  --fk-saludo-hueco: #7fa793;
+  --fk-saludo-abajo: linear-gradient(180deg, #ffffff, #f3f8f0 60px, var(--fk-bg-base) 260px);
   --fk-aceptar-hondo: inset 0 5px 9px rgba(8, 50, 35, 0.6), inset 0 -2px 3px rgba(255, 255, 255, 0.6);
   --fk-tinta-elegida: var(--fk-bg-surface);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);

@@ -511,8 +511,12 @@
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
-  --fk-saludo-linea: color-mix(in srgb, var(--fk-pz-girasol) 34%, transparent);
-  --fk-saludo-abajo: linear-gradient(180deg, #1a4a40, var(--fk-ventana-fondo));
+  /* El paisaje y lo de abajo flotan: brillo dorado difuminado en el borde y sombra, sin línea (ADR 392 D9). */
+  --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
+  --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
+  --fk-saludo-hueco: #040d0b;
+  --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */
   --fk-aviso-cabeza: radial-gradient(70% 90% at 12% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(135deg, #1f5447, #0f342c);

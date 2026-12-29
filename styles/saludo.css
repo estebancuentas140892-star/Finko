@@ -87,24 +87,25 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
   body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.webp") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
   body:not(.kid) .primer-uso .pu--saludo .pu-llegada { background: var(--pu-paisaje); }
   body.light-theme:not(.kid) .primer-uso .pu--saludo .pu-globo > b { filter: none; }
-  /* Dos líneas doradas (ADR 392 D9): la de arriba sube a los lados y la de abajo baja,
-     abrazando lo que se toca. Finas y suaves: apenas se notan. La mano de Tino pasa por delante de las dos. */
-  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada::after { box-shadow: inset 0 -1px 0 var(--fk-saludo-linea); }
+  /* El paisaje y lo de abajo flotan (ADR 392 D9): brillo dorado difuminado en el borde y
+     sombra, sin línea. La mano de Tino pasa por delante. */
+  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada { box-shadow: var(--fk-saludo-flota); }
+  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada::after { box-shadow: var(--fk-saludo-brillo); }
   body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
-  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: 5px 0 0; z-index: -1; border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: inset 0 1px 0 var(--fk-saludo-linea); content: ''; }
+  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: 8px 0 0; z-index: -1; clip-path: inset(-40px 0 0); border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz), 0 0 0 40px var(--fk-saludo-hueco); content: ''; }
 }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
-   en su curva dorada, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
+   en su curva, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
    vista, quien habla es Finko. */
 .pu-globo__finko { display: none; }
 @media (max-width: 1023px) and (orientation: portrait) {
   html[data-teclado] .primer-uso .modal__body:has(.pu--saludo) { padding-bottom: 0; }
-  html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin-top: 0; padding-block: 8px; background: none; }
+  html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin-top: 0; padding-block: 8px; background: none; box-shadow: none; }
   html[data-teclado] .pu--saludo > .pu-llegada::after { content: none; }
   /* El logo no se va al escribir: queda en la misma esquina. */
   html[data-teclado] .pu--saludo .pu-llegada__marca { display: flex; }
-  html[data-teclado] body:not(.kid) .primer-uso .pu--saludo { position: relative; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) 4px; padding: 0 var(--pu-borde); border-radius: 0 0 28px 28px; background: var(--pu-paisaje); background-position: center 35%; }
-  html[data-teclado] .pu--saludo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 0 var(--fk-saludo-linea); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+  html[data-teclado] body:not(.kid) .primer-uso .pu--saludo { position: relative; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) 4px; padding: 0 var(--pu-borde); border-radius: 0 0 28px 28px; background: var(--pu-paisaje); background-position: center 35%; box-shadow: var(--fk-saludo-flota); }
+  html[data-teclado] .pu--saludo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--fk-saludo-brillo); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
   html[data-teclado] body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { background: none; }
   html[data-teclado] body .primer-uso .pu--saludo > .pu-cuadro::before { content: none; }
   html[data-teclado] body .pu--saludo > .pu-cuadro { margin-bottom: 0; padding-top: 0; padding-bottom: 12px; }
