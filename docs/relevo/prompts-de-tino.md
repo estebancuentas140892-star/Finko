@@ -789,7 +789,7 @@ Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamañ
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Solo la mano que señala baja de esa línea, y cae en el espacio entre los dos cuadros de arriba. Tino no tapa el título, ni la flecha, ni los textos, ni los íconos.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. La mano que señala baja de esa línea y cae en el espacio entre los dos cuadros de arriba. El carriel cuelga un poco por delante, sin tocar los cuadros. Tino no tapa el título, ni la flecha, ni los textos, ni los íconos.
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 QUÉ HACE: Tino acaba de comprar algo y te muestra dónde anotarlo. Está detrás de un borde, como detrás de un mostrador. Con una mano muestra el recibo y con la otra señala hacia abajo. El borde ya existe en la ventana: en la imagen 1 no lo dibujes.
@@ -799,7 +799,7 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 2. El brazo de la derecha sale del cuerpo y esa mano sostiene un recibo corto de papel blanco, con unas rayas grises. Queda debajo del hocico, con aire entre los dos, y no toca los bigotes.
 3. El brazo de la izquierda cuelga por delante de la barriga hasta el centro del dibujo y señala hacia abajo con un solo dedo. Es delgado, del mismo grueso que el brazo del SVG, y deja ver la barriga a los dos lados. La mano es pequeña.
 4. El carriel está a la izquierda, cerrado, pegado a la cadera y por detrás del brazo. Se ven sus tres franjas: amarilla, azul y roja.
-5. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. El cuerpo baja derecho, sin que la cadera ni la pierna sobresalgan. Solo la mano que señala pasa de esa línea.
+5. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo, y baja derecho, sin que la cadera sobresalga. El carriel va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de esa línea, y su parte más baja llega a 90,5 % del alto del lienzo, no más. Solo el carriel y la mano que señala pasan de esa línea.
 
 LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, el recibo y la mano no tocan los bordes.
 
@@ -838,7 +838,7 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 2. Tres monedas doradas, lisas y del mismo tamaño, caen desde la derecha, por debajo del hocico, hacia la boca del carriel. La última está por entrar. Ninguna toca el hocico, los bigotes ni las manos, y no se tocan entre ellas.
 3. El brazo de la izquierda cruza por delante de la barriga y esa mano abre la tapa del carriel. La tapa se abre hacia la barriga de Tino, no hacia las monedas. Tiene tres franjas: amarilla, azul y roja.
 4. El carriel no va al lado: va al frente, a la derecha de la barriga, apoyado en el borde. La boca es ancha y se ve abierta por dentro. La correa sigue cruzada en el pecho y llega hasta él. La otra mano lo sostiene por el lado derecho; de ese brazo casi no se ve nada, porque queda detrás del carriel.
-5. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
+5. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. El carriel va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de esa línea, y su parte más baja llega a 90,5 % del alto del lienzo, no más. Nada más pasa de esa línea.
 
 LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, las manos y las monedas no tocan los bordes.
 
@@ -876,7 +876,7 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 1. La cara: sonrisa amable y tranquila, cejas relajadas. Los dos ojos miran a la derecha, a la persona, no a las monedas.
 2. El brazo de la derecha sale del cuerpo y se estira hacia esa persona, con la palma abierta hacia arriba. En la palma lleva tres monedas doradas, lisas: dos abajo y una encima. Quedan debajo del hocico, sin tocarlo, y no tocan los bigotes.
 3. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
-4. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
+4. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. El carriel va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de esa línea, y su parte más baja llega a 90,5 % del alto del lienzo, no más. Nada más pasa de esa línea.
 
 LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, la mano y las monedas no tocan los bordes.
 
@@ -887,44 +887,43 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, billetes, la otra pe
 
 ## 33. Retiré, "Cuéntame qué retiraste"
 
-Sale en: el + de Inicio, al tocar Retiré. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-retire.webp) y la [ventana vacía](tino/ventana-retire.webp).
+Sale en: el + de Inicio, al tocar Retiré. **El dibujo del 2026-12-28 ya conserva las proporciones:** solo falta completarle el carriel, así que no se dibuja de nuevo. Se adjuntan cuatro cosas: [ese dibujo](tino/retire-para-corregir.webp), el [boceto](tino/boceto-retire.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-retire.webp).
 
 ```text
-Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
 
-1. EL SVG DE TINO: es el personaje, y es el que manda. Copia de ahí su cabeza, su cuerpo, sus colores, el grosor de sus líneas, su lápiz y su carriel. Si el boceto y el SVG no coinciden en algo del personaje, vale el SVG.
-2. EL BOCETO: es una guía de posición. Úsalo solo para la pose de los brazos, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
-3. LA VENTANA VACÍA: es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+1. EL DIBUJO (retire-para-corregir): es el dibujo que vas a corregir. Ya está bien. Parte de él, no hagas uno nuevo.
+2. EL BOCETO (boceto-retire): muestra lo único que falta. Lo punteado en rojo es la parte de abajo del carriel. No copies los puntos rojos, los números, la línea dorada, los cuadros azules, el fondo verde ni los textos.
+3. EL SVG DE TINO (tino-original): mira ahí cómo es el carriel completo, con su base redondeada.
+4. LA VENTANA VACÍA (ventana-retire): es la pantalla real de la app. Úsala solo para la segunda imagen.
 
-NO CAMBIES AL PERSONAJE. Es lo más importante:
-- La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
-- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
-- Solo cambian los brazos y lo que lleva en las manos. Las piernas no se ven: quedan detrás del borde.
-Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello o el cuerpo más anchos, corrígelo.
+QUÉ PASA HOY: el carriel quedó cortado en línea recta por abajo, como con tijeras. Tiene que verse completo, porque cuelga por delante del borde.
+
+HAZ UN SOLO CAMBIO: completa el carriel.
+- Agrega la parte de abajo que le falta, siguiendo lo punteado del boceto: el cuero blanco con manchas cafés, la punta de la correa con la hebilla y los pliegues amarillos del fuelle. Todo sigue hacia abajo y se cierra en una base redondeada.
+- El contorno del carriel es café muy oscuro, grueso y continuo: rodea toda la base, sin cortes rectos.
+- La parte más baja del carriel llega a 89 % del alto del lienzo, no más. Ahí termina todo.
+- El carriel no cambia de lugar, ni de tamaño, ni de inclinación. La mano sigue apoyada en él.
+
+LO DEMÁS SE QUEDA EXACTAMENTE IGUAL: la cabeza, el hocico, los ojos, la boca, las orejas, el lápiz, el cuello, el cuerpo, los dos brazos, la correa del pecho y el billete. No los muevas, no los agrandes y no los vuelvas a dibujar.
+
+DÓNDE TERMINA CADA COSA:
+- El cuerpo y el billete terminan en un corte recto horizontal, donde están hoy, a 86,5 % del alto del lienzo. Ese corte está bien: queda escondido detrás del borde de la ventana. No los alargues.
+- Solo el carriel pasa de esa línea, porque va por delante. Ninguna otra cosa baja de ahí.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Tino no tapa el título, ni la flecha, ni los cuadros de abajo, ni sus íconos.
-Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+- IMAGEN 1, EL DIBUJO LIMPIO: Tino con el carriel completo, del mismo tamaño y en el mismo lugar del lienzo que el dibujo que te di. Cuadrado, 2048 x 2048 px, PNG con fondo transparente, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima. Con bigotes y todo, ocupa el 88 % del ancho y va centrado. El corte recto del cuerpo y del billete cae justo sobre la línea dorada de abajo de la parte verde. La base del carriel pasa por delante de esa línea y queda en la franja clara, sin tocar los cuadros azules. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 
-QUÉ HACE: Tino retira dinero en efectivo. Está detrás de un borde, como detrás de un mostrador, y hala un billete que va saliendo de ese borde, como sale de la ranura de un cajero automático. El borde ya existe en la ventana: no dibujes el cajero, ni la ranura, ni el mostrador. Dibuja solo a Tino y la parte del billete que ya salió.
+ANTES DE ENTREGAR, REVISA:
+1. ¿El carriel se ve completo, con la base redondeada y su contorno cerrado?
+2. ¿El cuerpo y el billete siguen terminando rectos, en el mismo lugar?
+3. ¿La cara y el cuerpo son idénticos a los del dibujo que te di?
+4. ¿El carriel tapa algún cuadro azul, texto o ícono? No debe.
+Si algo falla, corrígelo antes de entregar.
 
-SIGUE LOS NÚMEROS DEL BOCETO:
-1. La cara: contenta y tranquila, con una sonrisa. Los dos ojos miran hacia abajo a la derecha, al billete.
-2. El brazo de la derecha sale del cuerpo y esa mano toma el billete por el borde de arriba, con el pulgar por delante y los demás dedos por detrás, como halándolo hacia arriba. La mano queda debajo del hocico, con aire entre los dos, y no toca los bigotes.
-3. Un solo billete, de pie, liso y derecho, sin doblarse. Es verde claro, con un marco delgado color crema y un círculo crema liso en el centro. Solo se ve la parte de arriba: la de abajo todavía no ha salido, por eso termina en un corte recto. Queda separado del cuerpo.
-4. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
-5. El cuerpo, el carriel y el billete terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
-
-LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, la mano y el billete no tocan los bordes de los lados ni el de arriba.
-
-ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
-
-NO PONGAS: textos nuevos, letras, números, el signo pesos, la cara de una persona en el billete, más billetes, monedas, un cajero, una ranura, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos nuevos, números, puntos rojos, líneas doradas en la imagen 1, sombra en el piso, un segundo carriel, más billetes ni monedas.
 ```
-
----
 
 ## 34. Transferí, "Cuéntame qué pasaste"
 
@@ -957,7 +956,7 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 3. Una sola moneda dorada, lisa y redonda, en el aire entre las dos manos. Queda debajo del hocico, con aire alrededor: no toca el hocico, los bigotes, el cuerpo ni las manos.
 4. El otro brazo sale del cuerpo hacia la derecha y termina en una mano abierta, con la palma hacia arriba, lista para recibir la moneda. También está vacía.
 5. El carriel está a la izquierda, cerrado, pegado a la cadera y debajo del brazo. Se ven sus tres franjas: amarilla, azul y roja.
-6. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
+6. El cuerpo termina en una línea recta horizontal, a 88 % del alto del lienzo. El carriel va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de esa línea, y su parte más baja llega a 90,5 % del alto del lienzo, no más. Nada más pasa de esa línea.
 
 LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, la mano y la moneda no tocan los bordes de los lados ni el de arriba.
 

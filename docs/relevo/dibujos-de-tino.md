@@ -47,6 +47,10 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 - Entero: de pie en la línea.
 - Con un objeto a un lado: en la esquina. La cabrilla del carro se une a la derecha de la pantalla, como si el celular fuera el carro.
 
+**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
+
+**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que falta (ejemplo: Retiré).
+
 **4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
 **5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
@@ -67,7 +71,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Brazo, en su grueso | 0,28 | **0,35** | sin medir | sin medir |
 | Cintura al frente: de la esquina de la boca hacia adelante, en la línea | 0,41 | **0,58** | lo tapa el carriel | sin medir |
 
-Medido a mano sobre una cuadrícula: puede variar 3 %. Los tres se vuelven a dibujar. A Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
+Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El segundo Retiré, dibujado con el boceto calcado, sí:** 1,22 de hocico, 0,73 de nuca, 0,85 de cuello, 0,31 de brazo y 0,43 de cintura. A Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
 
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
@@ -83,7 +87,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | **se vuelve a dibujar:** Astrid lo vio muy gordo. En la muestra sigue el [primero](tino/tino-gaste.svg), mientras llega | [boceto](tino/boceto-gaste.webp), [ventana vacía](tino/ventana-gaste.webp), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-retire.png), mientras llega | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **falta completarle el carriel.** El segundo dibujo conserva las proporciones ([cómo queda](factura-al-final/imagenes/tino-retire-nuevo.webp)), pero el carriel llegó cortado. En la muestra sigue el [primero](tino/tino-retire.png) | [dibujo por corregir](tino/retire-para-corregir.webp), [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
@@ -175,7 +179,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3,4 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 
