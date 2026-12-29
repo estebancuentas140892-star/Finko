@@ -322,7 +322,7 @@ Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
 | avisar versión nueva o instalar | `ui/sw-aviso.js`, `ui/novedades.js`, `ui/install-prompt.js` |
 | que todo quepa y responda bien al dedo | `ui/franja.js`, `ui/sin-zoom.js`, `ui/toque.js`, `ui/tejas.js`, `ui/placeholder.js`, `ui/letra.js` |
 
-**Sin uso, por borrar** (tarjeta LIM.1): `ui/hamaca.js` y `ui/inicio-avanzado.js`. La lista completa: `pnpm run sin-uso --todo`.
+**Sin uso, por borrar** (tarjeta LIM.1): la lista la da `pnpm run sin-uso --todo`.
 
 ---
 

@@ -56,9 +56,6 @@
   .deu-dato > span:first-child { color: var(--fk-text-secondary); }
   .deu-dato > span:last-child:not(:first-child) { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; margin-left: auto; text-align: right; }
   .deu-dato > b { margin-left: auto; }
-  .deu-falta { display: flex; gap: 10px; padding: 12px 16px 6px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); }
-  .deu-falta > .icon { --fk-icon-size: 22px; flex: none; }
-  .deu-falta p { margin: 0; font-size: 1rem; line-height: 1.4; }
 
   /* ── TUS DEUDAS ───────────────────────────────────────────── */
   .deu-lista { padding-inline: 10px !important; }

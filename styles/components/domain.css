@@ -15,173 +15,6 @@
   gap: var(--fk-space-4);
 }
 
-.calc-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-xl);
-  padding: var(--fk-space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-  transition:
-    border-color var(--fk-transition-base),
-    box-shadow var(--fk-transition-base);
-}
-
-.calc-card:focus-within {
-  border-color: var(--fk-border-default);
-  box-shadow: var(--fk-shadow-sm);
-}
-
-.calc-card__title {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  font-size: var(--fk-text-lg);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-  line-height: var(--fk-leading-snug);
-  margin: 0;
-}
-
-/* Form */
-.calc-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-}
-
-.calc-form__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--fk-space-3);
-}
-
-.calc-form > .btn {
-  align-self: flex-start;
-  min-width: 140px;
-}
-
-/* Result area: aparece tras calcular */
-.calc-result {
-  background: var(--fk-bg-elevated);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  padding: var(--fk-space-4) var(--fk-space-5);
-  animation: fadeInUp 0.25s ease-out;
-}
-
-.calc-result:empty {
-  display: none;
-}
-
-/* Subtítulo de bloque cuando un resultado agrupa varias secciones */
-.calc-result__subtitle {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  margin: 0 0 var(--fk-space-3);
-}
-
-.calc-result__grid + .calc-result__subtitle {
-  margin-top: var(--fk-space-5);
-  padding-top: var(--fk-space-4);
-  border-top: 1px solid var(--fk-border-subtle);
-}
-
-/* Grid de resultados dl/dt/dd */
-.calc-result__grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--fk-space-2) var(--fk-space-4);
-  margin: 0;
-  align-items: baseline;
-}
-
-.calc-result__grid dt {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-  font-weight: var(--fk-font-regular);
-  line-height: var(--fk-leading-snug);
-}
-
-.calc-result__grid dd {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  text-align: right;
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Variantes de valor */
-.calc-result__grid dd.calc-result__highlight {
-  color: var(--fk-text-accent);
-}
-.calc-result__grid dd.calc-result__deduct {
-  color: var(--fk-danger-text);
-}
-.calc-result__grid dd.calc-result__total {
-  color: var(--fk-text-primary);
-  font-size: var(--fk-text-lg);
-  font-weight: var(--fk-font-bold);
-  padding-top: var(--fk-space-2);
-  border-top: 1px solid var(--fk-border-subtle);
-  grid-column: 2;
-}
-
-.calc-result__grid dt:has(+ dd.calc-result__total) {
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  padding-top: var(--fk-space-2);
-  border-top: 1px solid var(--fk-border-subtle);
-}
-
-/* Badge de clasificación de tasa */
-.calc-result__badge {
-  margin: var(--fk-space-3) 0 0;
-  padding: var(--fk-space-2) var(--fk-space-3);
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-md);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-medium);
-  color: var(--fk-text-secondary);
-}
-
-.calc-result__badge.calc-result__highlight {
-  background: var(--fk-success-bg);
-  border-color: color-mix(in srgb, var(--fk-success) 30%, transparent);
-  color: var(--fk-success-text);
-}
-
-.calc-result__badge.calc-result__deduct {
-  background: var(--fk-danger-bg);
-  border-color: color-mix(in srgb, var(--fk-danger) 30%, transparent);
-  color: var(--fk-danger-text);
-}
-
-/* Lista de errores de validacion */
-.calc-result__errors {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-1);
-  color: var(--fk-danger-text);
-  font-size: var(--fk-text-sm);
-}
-
-.calc-result__errors li {
-  padding: var(--fk-space-2) var(--fk-space-3);
-  background: var(--fk-danger-bg);
-  border-radius: var(--fk-radius-sm);
-}
-
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -192,116 +25,12 @@
    cualquier sección de dominio. Reutiliza .calc-form y .calc-result.
    ════════════════════════════════════════════════════════════ */
 
-.herramienta-inline {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-xl);
-  overflow: hidden;
-  margin-top: var(--fk-space-4);
-}
-
-.herramienta-inline__titulo {
-  padding: var(--fk-space-4) var(--fk-space-6);
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  user-select: none;
-  transition: background var(--fk-transition-base);
-}
-
-.herramienta-inline__titulo::-webkit-details-marker { display: none; }
-
-.herramienta-inline__titulo::after {
-  content: '▸';
-  margin-left: auto;
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  transition: transform 0.2s ease;
-}
-
-details[open] > .herramienta-inline__titulo::after {
-  transform: rotate(90deg);
-}
-
-.herramienta-inline__titulo:hover {
-  background: var(--fk-bg-hover);
-}
-
-.herramienta-inline__cuerpo {
-  padding: var(--fk-space-4) var(--fk-space-6) var(--fk-space-6);
-  border-top: 1px solid var(--fk-border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-}
-
-.herramienta-inline__desc {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  margin: 0;
-}
-
 
 /* ════════════════════════════════════════════════════════════
    INGRESOS-CARD - card compacta de ingresos dentro de Tesorería.
    Aparece sobre #lista-tesoreria, proporcional al uso real del
    usuario (1-2 ingresos para la mayoría).
    ════════════════════════════════════════════════════════════ */
-
-.ingresos-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  margin-bottom: 1rem;
-  overflow: hidden;
-}
-
-.ingresos-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--fk-border-subtle);
-  gap: 0.5rem;
-}
-
-.ingresos-card__title {
-  font-size: var(--fk-text-sm);
-  font-weight: 600;
-  color: var(--fk-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0;
-}
-
-.ingresos-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.ingresos-card__total {
-  font-size: var(--fk-text-sm);
-  font-weight: 700;
-  color: var(--fk-text-accent);
-}
-
-.ingresos-card__list {
-  padding: 0.25rem 0;
-}
-
-.ingresos-card__empty {
-  padding: 0.75rem 1rem;
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  text-align: center;
-}
 
 /* La navegación de mes de Gastos (antes .mes-nav) vive dentro del hero
    del mes desde GAS.1a (ADR 039 D1): ver .hero-gastos__mes* al final de
@@ -554,19 +283,6 @@ button.chip:focus-visible {
   align-items: flex-start;
   gap: var(--fk-space-3);
 }
-
-.distribuir-card__icon {
-  width: 2.125rem;   /* 34px, mockup aprobado */
-  height: 2.125rem;
-  flex-shrink: 0;
-  border-radius: var(--fk-radius-md);
-  background: color-mix(in srgb, var(--fk-dom-tesoreria) 15%, transparent);
-  color: var(--fk-dom-tesoreria-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.distribuir-card__icon .icon { --fk-icon-size: var(--fk-icon-sm); }
 
 .distribuir-card__body { min-width: 0; }
 
@@ -1832,11 +1548,6 @@ div.meta-fila__btn { cursor: default; }
    HERO SOLO - card de saldo visible fuera de un bento grid.
    ════════════════════════════════════════════════════════════ */
 
-.bento__cell--solo {
-  display: block;
-  margin-bottom: 1rem;
-}
-
 /* ════════════════════════════════════════════════════════════
    PERFIL-INICIO (IN.8d, ADR 034 D8) - header de perfil del dashboard:
    avatar de iniciales + saludo en dos líneas + acceso a Ajustes.
@@ -1997,7 +1708,6 @@ div.meta-fila__btn { cursor: default; }
   font-size: var(--fk-text-xs);
   color: var(--fk-text-secondary);
 }
-.hero-inicio__libre--falta .hero-inicio__libre-t { color: var(--fk-warning-text); font-weight: var(--fk-font-bold); }
 
 /* Ojo de privacidad (IN.2 + ADR 034 D3): anclado a la esquina, fuera del
    flujo del monto: su posición nunca cambia al alternar visible/oculto.
@@ -2050,52 +1760,6 @@ div.meta-fila__btn { cursor: default; }
 .hero-agenda__ojo .icon,
 .hero-gastos__ojo .icon,
 .patri-card__ojo .icon { --fk-icon-size: var(--fk-icon-md); }
-
-/* ── Detalle por cuenta (IN.8c, ADR 034 D4) ─────────────────────
-   Pill que expande in situ una fila por cuenta. El text-align:center del
-   hero centra el pill (inline-flex); las filas vuelven a alinear izquierda. */
-.hero-inicio__pill {
-  display: inline-flex;
-  align-items: center;
-  /* La celda es flex column con stretch: sin esto el pill ocupa todo el ancho. */
-  align-self: center;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-2) var(--fk-space-4);
-  border-radius: var(--fk-radius-full);
-  border: 1px solid var(--fk-border-default);
-  background: var(--fk-bg-hover);
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background var(--fk-transition-fast),
-    color var(--fk-transition-fast);
-}
-.hero-inicio__pill:hover {
-  background: var(--fk-bg-active);
-  color: var(--fk-text-primary);
-}
-.hero-inicio__pill[hidden] { display: none; }
-
-/* Miniatura de Mis cuentas dentro del pill: teja tesorería de 16px con
-   glifo de 12px. Deliberadamente bajo el piso de 16px de la escala de
-   iconos (ADR 023): es decoración dentro de un control de 12px de texto,
-   no un icono informativo suelto; el trazo se compensa en el sprite. */
-.hero-inicio__pill-icon {
-  width: 1rem;
-  height: 1rem;
-  border-radius: var(--fk-radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--fk-dom-tesoreria-bg);
-  color: var(--fk-dom-tesoreria-text);
-  flex-shrink: 0;
-}
-.hero-inicio__pill-icon .icon { --fk-icon-size: 0.75rem; }
 
 /* Entrada suave al expandir (ADR 033 D4: solo opacity + transform, nunca
    height animado). prefers-reduced-motion la apaga. */
@@ -2738,69 +2402,6 @@ div.meta-fila__btn { cursor: default; }
   --fk-icon-size: var(--fk-icon-sm);
 }
 
-.transferir-par {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-}
-
-.transferir-par__cuenta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-2) var(--fk-space-3);
-  border-radius: var(--fk-radius-md);
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-}
-
-.transferir-par__info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.transferir-par__nombre {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  overflow-wrap: anywhere;
-}
-
-.transferir-par__saldo {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.transferir-par__swap {
-  flex-shrink: 0;
-  /* MC-DIS.9 C7 (regla R4): eran 36px "consistentes con .btn-icon", pero
-     .btn-icon tampoco llegaba a los 44 que fija DESIGN_SYSTEM.md, y este
-     botón vive en un modal donde equivocarse manda el dinero al revés. */
-  width: 2.75rem;   /* 44px */
-  height: 2.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--fk-radius-full);
-  border: 1px solid var(--fk-border-subtle);
-  background: var(--fk-bg-surface);
-  color: var(--fk-text-secondary);
-  cursor: pointer;
-}
-/* MC-DIS.9 C6: el glifo ⇄ pasó al símbolo i-transferencia del sprite, que ya
-   existe (MC.17c). El font-size que dimensionaba el carácter ya no aplica. */
-.transferir-par__swap .icon {
-  --fk-icon-size: var(--fk-icon-sm);
-}
-.transferir-par__swap:hover {
-  background: var(--fk-bg-hover);
-  color: var(--fk-text-primary);
-}
-
 /* ════════════════════════════════════════════════════════════
    GMF-INSIGHT (MC.18c, ADR 035 D4) - costo estimado del 4x1000,
    antes nudge suelto (.nudge nudge-info), ahora tarjeta con tinte
@@ -2973,8 +2574,7 @@ div.meta-fila__btn { cursor: default; }
    y lo volvía invisible; con background/color separados el icono se ve.
    "Próximas prioridades" comparte el chip (mismo defecto, misma cura): un
    solo bloque para los dos paneles, no dos copias que se desincronizan. */
-.vencidos-card__icon,
-.prioridades-card__icon {
+.vencidos-card__icon {
   width: 2rem;
   height: 2rem;
   display: flex;
@@ -2989,8 +2589,7 @@ div.meta-fila__btn { cursor: default; }
    columna propia: la fila ya reparte icono, cuerpo y monto, y a 390px no hay
    ancho para un cuarto elemento. Hereda el color de la teja (no lo declara),
    así que en gris o en alto contraste sigue leyéndose por su trazo. */
-.vencidos-card__icon .obligacion-dir,
-.prioridades-card__icon .obligacion-dir {
+.vencidos-card__icon .obligacion-dir {
   position: absolute;
   right: -0.125rem;
   bottom: -0.25rem;
@@ -2999,8 +2598,7 @@ div.meta-fila__btn { cursor: default; }
   font-weight: 700;
 }
 /* 20px en chip de 32px: mismo ratio ~62% que las tejas de categoría. */
-.vencidos-card__icon .icon,
-.prioridades-card__icon .icon {
+.vencidos-card__icon .icon {
   --fk-icon-size: var(--fk-icon-md);
 }
 /* IV.2c (ADR 031): "fijo" usa el índigo de Calendario (--fk-dom-agenda),
@@ -3010,26 +2608,17 @@ div.meta-fila__btn { cursor: default; }
    resolvió en el calendario). Color en `-text`, no crudo: es un icono
    real con fondo propio, sujeto al umbral no textual (3:1) de todas
    formas. */
-.vencidos-card__icon--fijo,
-.prioridades-card__icon--fijo {
+.vencidos-card__icon--fijo {
   background: color-mix(in srgb, var(--fk-dom-agenda) 14%, transparent);
   color: var(--fk-dom-agenda-text);
 }
-.vencidos-card__icon--deuda-entidad,
-.prioridades-card__icon--deuda-entidad {
+.vencidos-card__icon--deuda-entidad {
   background: color-mix(in srgb, var(--fk-dom-compromisos) 14%, transparent);
   color: var(--fk-dom-compromisos-text);
 }
-.vencidos-card__icon--deuda-personal,
-.prioridades-card__icon--deuda-personal {
+.vencidos-card__icon--deuda-personal {
   background: color-mix(in srgb, var(--fk-dom-personales) 14%, transparent);
   color: var(--fk-dom-personales-text);
-}
-/* Solo en prioridades: los apartados no vencen, tienen fecha objetivo, así
-   que nunca llegan al panel de pendientes. Familia menta de Ahorro (ADR 031). */
-.prioridades-card__icon--apartado {
-  background: color-mix(in srgb, var(--fk-dom-ahorro) 14%, transparent);
-  color: var(--fk-dom-ahorro-text);
 }
 
 .vencidos-card__body {
@@ -3122,33 +2711,6 @@ div.meta-fila__btn { cursor: default; }
    Reemplaza Card Hoy: fusiona HOY + próximos en una sola vista.
    ════════════════════════════════════════════════════════════ */
 
-.prioridades-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  margin-bottom: 1rem;
-  overflow: hidden;
-}
-
-.prioridades-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--fk-border-subtle);
-  gap: 0.5rem;
-}
-
-/* Un solo patrón de encabezado de card en Inicio: el de .vencidos-card__title
-   (sentence case, primary, sin ícono inline en el h2). Antes convivían tres
-   en la misma pantalla. */
-.prioridades-card__title {
-  font-size: var(--fk-text-sm);
-  font-weight: 600;
-  color: var(--fk-text-primary);
-  margin: 0;
-}
-
 .prioridades-card__link {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-accent);
@@ -3160,10 +2722,6 @@ div.meta-fila__btn { cursor: default; }
 .prioridades-card__link:hover,
 .prioridades-card__link:focus-visible {
   text-decoration: underline;
-}
-
-.prioridades-card__body {
-  padding: 0.25rem 0 0.5rem;
 }
 
 .prioridades-card__group {
@@ -3201,11 +2759,6 @@ div.meta-fila__btn { cursor: default; }
   padding: 0.5rem 1rem;
 }
 
-.prioridades-card__body {
-  flex: 1;
-  min-width: 0;
-}
-
 .prioridades-card__name {
   font-size: var(--fk-text-sm);
   font-weight: 600;
@@ -3214,13 +2767,6 @@ div.meta-fila__btn { cursor: default; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.prioridades-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.1rem;
 }
 
 .prioridades-card__amount {
@@ -3239,24 +2785,6 @@ div.meta-fila__btn { cursor: default; }
   margin: 0;
 }
 
-.prioridades-card__total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.6rem 1rem;
-  border-top: 1px solid var(--fk-border-subtle);
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-}
-
-.prioridades-card__total-amount {
-  font-size: var(--fk-text-sm);
-  font-weight: 700;
-  color: var(--fk-text-primary);
-}
-
 /* ════════════════════════════════════════════════════════════
    ACCESOS-ACTIVIDAD (IN.8g, ADR 034 D7) - fusión de "Accesos rápidos" +
    "Actividad reciente" en un solo bento__cell, último bloque de Inicio.
@@ -3266,40 +2794,6 @@ div.meta-fila__btn { cursor: default; }
    en .actividad-reciente como su propia card) vive ahora acá.
    ════════════════════════════════════════════════════════════ */
 
-.accesos-actividad {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  overflow: hidden;
-}
-
-.accesos-actividad__seccion {
-  padding: var(--fk-space-5);
-}
-/* Separador entre accesos y actividad; desaparece solo si el panel de
-   actividad está [hidden] (sin movimientos), sin lógica extra. */
-.accesos-actividad__seccion--actividad {
-  border-top: 1px solid var(--fk-border-subtle);
-}
-
-.accesos-actividad__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--fk-space-3);
-  margin-bottom: var(--fk-space-3);
-}
-
-/* muted falla AA sobre bg-surface (mismo criterio documentado en
-   .bento__group-label, que sí vive sobre bg-base): secondary en su lugar. */
-.accesos-actividad__label {
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--fk-text-secondary);
-}
-
 /* ════════════════════════════════════════════════════════════
    ACTIVIDAD-RECIENTE - historial derivado de movimientos (TX.8a,
    ADR 028 D5). Últimos gastos, ingresos puntuales y aportes al fondo,
@@ -3308,57 +2802,9 @@ div.meta-fila__btn { cursor: default; }
    propia card ni tiene encabezado con ícono propio).
    ════════════════════════════════════════════════════════════ */
 
-.actividad-reciente__list {
-  list-style: none;
-  margin: 0;
-  padding: 0.25rem 0;
-}
-
-.actividad-reciente__item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1rem;
-}
-
 /* El chip gris propio murió con el bug del ícono roto: la fila usa ahora
    `tejaCategoria(m.icono, m.dominio)`, el mismo componente que ya pintaban
    Movimientos y Gastos, así que el color del dominio llega gratis. */
-
-.actividad-reciente__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.actividad-reciente__desc {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-primary);
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.actividad-reciente__cuando {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  margin: 0.1rem 0 0;
-}
-
-.actividad-reciente__monto {
-  font-size: var(--fk-text-sm);
-  font-weight: 600;
-  flex-shrink: 0;
-  color: var(--fk-text-primary);
-}
-
-.actividad-reciente__monto--ingreso {
-  color: var(--fk-success-text);
-}
-
-.actividad-reciente__monto--egreso {
-  color: var(--fk-text-primary);
-}
 
 /* IN.8g: pasa de pie de página a link inline junto al label del header
    (mismo patrón que .vencidos-card__link/.prioridades-card__link). */
@@ -3502,27 +2948,6 @@ div.meta-fila__btn { cursor: default; }
    top + días activos del mes. Tono de reflexión, sin castigo.
    ════════════════════════════════════════════════════════════ */
 
-.resumen-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  overflow: hidden;
-}
-
-.resumen-card__header {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--fk-border-subtle);
-}
-
-.resumen-card__title {
-  font-size: var(--fk-text-sm);
-  font-weight: 600;
-  color: var(--fk-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0;
-}
-
 .resumen-card__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -3564,12 +2989,6 @@ div.meta-fila__btn { cursor: default; }
   font-size: var(--fk-text-lg);
 }
 
-.resumen-card__sub {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-  margin: 0;
-}
-
 /* ════════════════════════════════════════════════════════════
    RESUMEN-SEMANA (IN.8f, ADR 034 D6) - bloque visual dentro de
    .resumen-card: monto + chip comparativo + barras de 7 días + categoría
@@ -3578,180 +2997,11 @@ div.meta-fila__btn { cursor: default; }
    por eso este bloque usa su propio namespace en vez de repurpose-arlos.
    ════════════════════════════════════════════════════════════ */
 
-.resumen-semana {
-  display: flex;
-  flex-direction: column;
-  padding: var(--fk-space-5);
-}
-
-/* IN.9d: título propio, reusa .accesos-actividad__label (ya validado sobre
-   bg-surface) en vez de duplicar la regla; la card ya no depende del label
-   de un grupo externo que ahora también tendría que describir Actividad
-   reciente. */
-.resumen-semana > .accesos-actividad__label {
-  display: block;
-  margin-bottom: var(--fk-space-3);
-}
-
-/* El chip lleva `white-space: nowrap` y `flex-shrink: 0` a proposito (su texto
-   comparativo no se parte), pero sin `flex-wrap` eso convertia el ancho del
-   header en un piso infranqueable: el texto (142px de min-content) mas el gap
-   mas el chip mas largo ("Sin semana previa para comparar", 220px) suman 374, y
-   con el relleno de la tarjeta el panel pedia 415px de min-content.
-
-   Ese panel es un item del bento, y el bento en movil es `grid-template-columns:
-   1fr`: un track `1fr` nunca baja del min-content de su item mas ancho, asi que
-   el track entero se iba a 415 en un viewport de 391 y **todas** las tarjetas de
-   Inicio quedaban cortadas por la derecha, no solo esta.
-
-   Con `flex-wrap: wrap` el chip baja a su propia linea cuando no cabe y el
-   min-content del header pasa de 374 a 220. El `min-width: 0` del primer hijo
-   es lo que le permite encogerse: sin el, un bloque de texto en un flex no baja
-   de su palabra mas larga. */
-.resumen-semana__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--fk-space-3);
-}
-
-.resumen-semana__header > :first-child {
-  min-width: 0;
-}
-
-.resumen-semana__label {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-  margin: 0;
-}
-
-/* 28px del ADR sin token exacto: se toma --fk-text-3xl (30px), más cerca
-   que --fk-text-2xl (24px), mismo criterio de IN.8b/IN.8e. */
-.resumen-semana__monto {
-  font-size: var(--fk-text-3xl);
-  font-weight: var(--fk-font-extrabold);
-  color: var(--fk-text-primary);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  margin: 0.1rem 0 0;
-  line-height: 1.1;
-}
-
-/* Alcance de la cifra (ficha 02, ADR 069): dice qué suma, para que no se
-   confunda con "Gastaste en agosto" del hero de Gastos, que excluye fijos y
-   cuotas. Va debajo del monto y en el peso más tenue de la card: aclara, no
-   compite con la cifra. */
-.resumen-semana__alcance {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  margin: 0.15rem 0 0;
-}
-
-.resumen-semana__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--fk-space-1);
-  padding: var(--fk-space-1) var(--fk-space-3);
-  border-radius: var(--fk-radius-full);
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-bold);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-/* Solo bajar el gasto se refuerza en verde (ADR 019: gastar no es
-   incumplir); subir/igual/sin-previa comparten el mismo tono neutro. */
-.resumen-semana__chip--positivo { background: var(--fk-success-bg); color: var(--fk-success-text); }
-.resumen-semana__chip--neutro   { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
-
-.resumen-semana__chip-icon { --fk-icon-size: var(--fk-icon-sm); }
-.resumen-semana__chip-icon--invertido { transform: scaleY(-1); }
-
-/* Contenedor del gráfico: 80px (--fk-space-20), 2px más que los 78px del
-   diseño, imperceptible; evita un valor mágico fuera de la escala. Barras
-   al 72% de alto máximo (deja aire arriba, mismo criterio que el mockup). */
-.resumen-semana__barras {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--fk-space-2);
-  height: var(--fk-space-20);
-  margin: var(--fk-space-4) 0 var(--fk-space-1);
-}
-
-.resumen-semana__barra {
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-}
-
-/* Familia Gastos, no el acento de marca (ADR 054, revisa el ADR 034 D6): el
-   esmeralda queda reservado a dinero disponible, progreso y logro, y una
-   magnitud de gasto no es ninguno de los tres. El chip "12% menos" sí sigue
-   verde: bajar el gasto es logro (ADR 019). */
-.resumen-semana__barra-fill {
-  width: 100%;
-  min-height: 2px;
-  border-radius: var(--fk-radius-sm) var(--fk-radius-sm) 2px 2px;
-  background: color-mix(in srgb, var(--fk-dom-gastos) 28%, transparent);
-}
-.resumen-semana__barra-fill--pico { background: var(--fk-dom-gastos); }
-
-.resumen-semana__dias {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--fk-space-2);
-}
-
-.resumen-semana__dia {
-  flex: 1;
-  text-align: center;
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-muted);
-}
-.resumen-semana__dia--pico { color: var(--fk-dom-gastos-text); }
-
-.resumen-semana__top {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-3);
-  margin-top: var(--fk-space-4);
-  padding-top: var(--fk-space-4);
-  border-top: 1px solid var(--fk-border-subtle);
-}
-/* 36px del ADR: --fk-teja-lg, misma medida que las filas de lista
-   (reconocimiento primario); .cat-teja por defecto es --fk-teja-md (32px). */
-.resumen-semana__top .cat-teja {
-  width: var(--fk-teja-lg);
-  height: var(--fk-teja-lg);
-}
-
-.resumen-semana__top-body {
-  flex: 1;
-  min-width: 0;
-}
-
 .resumen-semana__top-titulo {
   font-size: var(--fk-text-sm);
   font-weight: var(--fk-font-semibold);
   color: var(--fk-text-primary);
   margin: 0;
-}
-
-.resumen-semana__top-sub {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-secondary);
-  margin: 0.05rem 0 0;
-}
-
-.resumen-semana__top-monto {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -3770,25 +3020,6 @@ div.meta-fila__btn { cursor: default; }
   margin-bottom: 1rem;
   font-size: var(--fk-text-sm);
 }
-
-.balance-tira__icon {
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.balance-tira__label {
-  color: var(--fk-text-secondary);
-  flex: 1;
-}
-
-.balance-tira__value {
-  font-weight: 700;
-  color: var(--fk-text-primary);
-}
-
-/* Reusa las clases que updSaldo() ya aplica al elemento #balance-mes. */
-.balance-tira__value.bento__value--accent { color: var(--fk-text-accent); }
-.balance-tira__value.bento__value--danger { color: var(--fk-danger); }
 
 /* ════════════════════════════════════════════════════════════
    PERSONALES-RESUMEN - card de resumen en "Me deben".
@@ -4166,13 +3397,6 @@ div.meta-fila__btn { cursor: default; }
   gap: var(--fk-space-2);
 }
 
-.apartado-nombre-row__emoji {
-  text-align: center;
-  font-size: var(--fk-text-lg);
-  padding-left: 0;
-  padding-right: 0;
-}
-
 /* CAT.2c: el selector de ícono ocupa la misma columna angosta (3.5rem) que
    antes el input de emoji. El recuadro (44px) cabe sin cambios; el panel de
    la grilla, en cambio, necesita más ancho del que da esa columna, así que
@@ -4192,35 +3416,6 @@ div.meta-fila__btn { cursor: default; }
   border-radius: var(--fk-radius-md);
   padding: var(--fk-space-2);
   box-shadow: var(--fk-shadow-md);
-}
-
-.form-details {
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-md);
-  margin-bottom: var(--fk-space-3);
-}
-
-.form-details__summary {
-  padding: var(--fk-space-3);
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-  cursor: pointer;
-  list-style: none;
-}
-
-.form-details__summary::-webkit-details-marker { display: none; }
-
-.form-details__summary::before {
-  content: '▸ ';
-  font-size: var(--fk-text-xs);
-}
-
-.form-details[open] > .form-details__summary::before {
-  content: '▾ ';
-}
-
-.form-details__body {
-  padding: 0 var(--fk-space-3) var(--fk-space-3);
 }
 
 /* La casa de Ahorro (`.hub`, `.lane`, `.silrow`, `.silbtn`, `.grow`, DIS.19) se
@@ -4267,50 +3462,6 @@ div.meta-fila__btn { cursor: default; }
   line-height: var(--fk-leading-relaxed);
   margin: 0 0 var(--fk-space-2) 0;
 }
-
-.banner-proposito__toggle {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.banner-proposito__toggle:hover {
-  color: var(--fk-text-secondary);
-}
-
-.banner-proposito__toggle:focus-visible {
-  outline: 2px solid var(--fk-accent);
-  outline-offset: 2px;
-  border-radius: var(--fk-radius-sm);
-}
-
-/* Estado colapsado: solo una línea re-abrible. */
-.banner-proposito--colapsado {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0 var(--fk-space-3);
-  margin-bottom: var(--fk-space-3);
-}
-
-.banner-proposito--colapsado[data-seccion="apartados"]   { border-left-color: var(--fk-dom-ahorro); }
-.banner-proposito--colapsado[data-seccion="gast"]        { border-left-color: var(--fk-dom-gastos); }
-.banner-proposito--colapsado[data-seccion="compromisos"] { border-left-color: var(--fk-dom-compromisos); }
-.banner-proposito--colapsado[data-seccion="presupuesto"] { border-left-color: var(--fk-dom-presupuesto); }
-.banner-proposito--colapsado[data-seccion="metas"]       { border-left-color: var(--fk-dom-metas); }
-.banner-proposito--colapsado[data-seccion="ahorro"]      { border-left-color: var(--fk-dom-ahorro); }
-.banner-proposito--colapsado[data-seccion="inversion"]   { border-left-color: var(--fk-dom-inversion); }
-.banner-proposito--colapsado[data-seccion="tesoreria"]   { border-left-color: var(--fk-dom-tesoreria); }
-.banner-proposito--colapsado[data-seccion="analisis"]    { border-left-color: var(--fk-dom-analisis); }
-.banner-proposito--colapsado[data-seccion="personales"]  { border-left-color: var(--fk-dom-personales); }
 
 
 /* ════════════════════════════════════════════════════════════
