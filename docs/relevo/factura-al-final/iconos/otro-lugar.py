@@ -45,3 +45,21 @@ rueda=U([cruz(12,11.2,5.1,.95),Point(12,11.2).buffer(2.3),*[Point(12+dx,11.2+dy)
 bis=U([rb(2.3,6.6,3.6,9,.4),rb(2.3,13.4,3.6,15.8,.4)])
 O['caja']=[['p',path(U([caja,patas]).difference(aro).difference(rueda.buffer(.6)).difference(bis))],['o',path(rueda)]]
 json.dump(O,open('/tmp/t/otro.json','w'))
+import math
+from shapely.geometry import LineString
+from shapely.affinity import rotate
+O=json.load(open('/tmp/t/otro.json'))
+def pesos(cx,cy,r,w):
+    # la S del signo, con dos arcos, y su barra
+    a=[(cx+r*math.cos(math.radians(t)),cy-r+r*math.sin(math.radians(t))) for t in range(-25,-271,-8)]
+    b=[(cx+r*math.cos(math.radians(t)),cy+r+r*math.sin(math.radians(t))) for t in range(-90,156,8)]
+    return U([LineString(a+b).buffer(w),LineString([(cx,cy-2*r-w*1.5),(cx,cy+2*r+w*1.5)]).buffer(w*.8)])
+# A. el banco, simple
+O['simple']=[['p',path(U([Polygon([(12,2.2),(21.6,7.4),(2.4,7.4)]).buffer(1.3),*[rb(c-1.95,10.1,c+1.95,17.5,.6) for c in (5.1,12,18.9)],rb(1.1,18.9,22.9,22.6,1.3)]))]]
+# B. el pin con el signo pesos
+c=Point(12,9.9).buffer(9.9,32); punta=U([c,Polygon([(4.2,16),(19.8,16),(13,23.9),(11,23.9)])]).buffer(.4).buffer(-.4)
+O['pin']=[['p',path(U([punta.buffer(1.2).buffer(-1.2)]).difference(pesos(12,9.9,2.45,.92)))]]
+# C. la tarjeta con +
+t=rb(.8,4.2,23.2,20.2,2.8).difference(box(0,7.6,24,10.3)).difference(cruz(17.8,15.3,2.9,.85)).difference(rb(3.6,14.4,9.6,16.2,.8))
+O['tarjeta']=[['p',path(rotate(t,-8,origin=(12,12)))]]
+json.dump(O,open('/tmp/t/otro.json','w'))
