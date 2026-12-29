@@ -13,7 +13,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
-import { htmlPasoNombre } from '../../modules/ui/onboarding.js';
+import { htmlPasoNombre, htmlLeer } from '../../modules/ui/onboarding.js';
 import {
   LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, largoDelTotal, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
@@ -27,9 +27,10 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
     const d = div(htmlPasoNombre());
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
     expect(d.querySelector('[name="acepto"]').checked).toBe(false);
-    expect([...d.querySelectorAll('[data-action="abrir-legal"]')].map(b => b.dataset.doc))
+    // Los tres documentos salen de "Leer", fuera de lo que se toca para aceptar (ADR 348 D5 y 392 D5).
+    expect(d.querySelector('[data-action="onboarding-leer"]').textContent).toBe('Leer');
+    expect([...div(htmlLeer()).querySelectorAll('[data-action="abrir-legal"]')].map(b => b.dataset.doc))
       .toEqual(['terminos-y-condiciones', 'tratamiento-de-datos-personales', 'politica-de-privacidad']);
-    // Los documentos van fuera de lo que se toca para aceptar (ADR 348 D5).
     expect(d.querySelector('.pu-aceptar [data-action]')).toBeNull();
     expect(d.querySelector('[data-action="nube-codigo-nino"]')).not.toBeNull();
     expect(d.querySelector('.pu-falta')).toBeNull();
@@ -37,7 +38,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
 
   it('de cerca saluda solo a la persona adulta: la pantalla del niño no cambia (ADR 388)', () => {
     const [adulto, nino] = [div(htmlPasoNombre()), div(htmlPasoNombre({ nino: true }))];
-    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola! Soy TinoEl guatín que te ayuda con tu dinero');
+    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola! Soy TinoEl guatín que te ayuda con tu dineroFinko te ayuda con tu dinero');
     expect(adulto.querySelector('label[for="onboarding-nombre"]').textContent).toBe('¿Cómo te llamas?');
     expect(nino.querySelector('.pu--saludo')).toBeNull();
     expect(nino.querySelector('label[for="onboarding-nombre"]').textContent).toBe('Escribe solo su nombre');
@@ -46,7 +47,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
   it('dice qué falta, junto a cada campo', () => {
     const d = div(htmlPasoNombre({ falta: ['nombre', 'casilla'] }));
     expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.']);
-    expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Para seguir, acepta los términos y el tratamiento de tus datos');
+    expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Toca aquí para aceptar los términos');
     expect(d.querySelector('[name="nombre"]').getAttribute('aria-describedby')).toBe('onboarding-falta-nombre');
     expect(d.querySelector('[name="acepto"]').getAttribute('aria-describedby')).toBe('onboarding-falta-casilla');
   });

@@ -63,6 +63,8 @@ export function initOnboarding() {
   registrarAccion('onboarding-nino', () => _cambiarPara(true));
   registrarAccion('onboarding-adulto', () => _cambiarPara(false));
   registrarAccion('onboarding-volver', _volver);
+  registrarAccion('onboarding-leer', _abrirLeer);
+  registrarAccion('onboarding-leer-cerrar', _cerrarLeer);
   registrarAccion('onboarding-despues', _dejarParaDespues);
   registrarAccion('lugar-abrir', (el) => {
     const id = el?.dataset?.lugar ?? '';
@@ -94,7 +96,10 @@ export function initOnboarding() {
     if (e.target?.closest?.('#form-lugares button')) e.preventDefault();
   });
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
+  // Se mira antes de que nadie la cierre: un documento legal se cierra solo, sin llevarse la hoja de abajo.
+  document.addEventListener('keydown', () => { _arriba = document.querySelector('#modal-legal[data-open]') ?? [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1); }, { capture: true });
   document.addEventListener('keydown', (e) => {
+    document.querySelector('.pu-aceptar[data-con-dedo]')?.removeAttribute('data-con-dedo');
     if (e.key === 'Escape') { _atras(e); return; }
     if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
     e.preventDefault();
@@ -123,6 +128,9 @@ function _enOtraVentana(e) {
   try { otra = JSON.parse(e.newValue); } catch { return; }
   if (S.onboarded ? otra.cuentas?.length > (S.cuentas ?? []).length : otra.onboarded) location.reload();
 }
+
+/** La ventana que estaba encima al apretar la tecla. */
+let _arriba = null;
 
 /** El último toque, y si desde entonces cambió la pantalla. */
 let _toque = null;
@@ -158,10 +166,16 @@ function _abrir() {
  */
 function _atras(e) {
   const overlay = _overlay();
-  if (!overlay || [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) !== overlay) return;
+  if (!overlay) return;
+  if (_arriba !== overlay) {
+    // Ya se cerró la de encima: que la misma tecla no llegue al vigía de esta.
+    if (e.isTrusted && 'open' in overlay.dataset) e.preventDefault();
+    return;
+  }
   // Una sola vez: sin esto, la tecla también dispara el vigía del atrás.
   e.preventDefault();
   if (overlay.querySelector('#form-nube-codigo-nino')) cerrarHojaCodigo();
+  else if (overlay.querySelector('.pu-hoja--leer')) _cerrarLeer();
   else if (overlay.querySelector('.pu-otros')) _cerrarOtros();
   else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _volver();
   else return;
@@ -175,7 +189,11 @@ function _volver() {
     _anotarBorrador(faltaEnBorrador(b) ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
     _pintarLugares();
   } else if (_desdeInicio) _dejarParaDespues();
-  else _pintarNombre();
+  else {
+    // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
+    if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
+    _pintarNombre();
+  }
 }
 
 /** Quien tocó un solo lugar en Inicio, o lo abrió para registrar algo, vuelve allá. */
@@ -184,7 +202,7 @@ const _vuelveALosLugares = (b) => b.abierto !== null && (!_desdeInicio || b.luga
 /** Un vigía del atrás sirve una sola vez: se arma en cada paso que tenga uno anterior. */
 export function permitirAtras() {
   const overlay = _overlay();
-  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino, #form-nube-codigo-nino') != null);
+  overlay.toggleAttribute('data-atras', overlay.querySelector('#form-lugares, #form-onboarding-nino, #form-nube-codigo-nino, .pu-hoja--leer') != null);
   vigilarHoja(overlay.querySelector('.modal'));
 }
 
@@ -210,10 +228,11 @@ function _pintar(html, foco) {
 const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
 
 /** En la del niño, en un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
-const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola! Soy Tino');
+const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola!<span class="pu-globo__tino"> Soy Tino</span>');
 
-/** Tino se presenta en el saludo; con el nombre ya escrito, lo hace en la frase de abajo (ADR 388 D3). */
-const _fraseDeTino = (nombre) => (_aQuien(nombre) ? 'Soy Tino y te ayudo con tu dinero' : 'El guatín que te ayuda con tu dinero');
+/** Tino se presenta en el saludo; con el nombre ya escrito, lo hace en la frase de abajo (ADR 388 D3).
+ *  Donde él no se ve, el estilo muestra la de Finko (ADR 392 D3). */
+const _fraseDeTino = (nombre) => `<span class="pu-globo__tino">${_aQuien(nombre) ? 'Soy Tino y te ayudo con tu dinero' : 'El guatín que te ayuda con tu dinero'}</span><span class="pu-globo__finko">Finko te ayuda con tu dinero</span>`;
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -227,10 +246,10 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
   const t = nino
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
-        aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
+        aceptar: 'Toca aquí para decir que lo cuidas y aceptar los términos', datos: 'Sus datos' }
     : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: _fraseDeTino(nombre), falta: 'Escribe tu nombre para seguir.',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
-        aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
+        aceptar: 'Toca aquí para aceptar los términos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const otro = noEsNombre(nombre);
   const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
@@ -258,7 +277,9 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
             <span class="pu-aceptar__texto">${t.acepto}</span>
             ${faltaCasilla ? `<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">${t.aceptar}</span>` : ''}
           </label>
-          <div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>
+          ${nino
+    ? `<div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>`
+    : '<button type="button" class="pu-leer-uno" data-action="onboarding-leer" aria-label="Leer lo que aceptas" aria-haspopup="dialog">Leer</button>'}
         </section>
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
@@ -273,11 +294,9 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     <div id="onboarding-hoja"></div>`;
 }
 
-function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
+function _pintarNombre(falta = []) {
   _desdeInicio = false;
-  // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
-  if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
-  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : alAbrir;
+  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : '#onboarding-titulo';
   _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
 }
 
@@ -298,9 +317,13 @@ function _cambiarPara(nino) {
 function _enviarNombre() {
   _leerPaso1();
   const falta = [(!_paso1.nombre || noEsNombre(_paso1.nombre)) && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
-  // Con el teclado abierto la casilla no se veía: se muestra, sin aviso.
-  const sinVer = falta[0] === 'casilla' && 'teclado' in document.documentElement.dataset;
-  if (falta.length) { _pintarNombre(sinVer ? [] : falta, sinVer ? '#onboarding-acepto' : undefined); return; }
+  if (falta.length) {
+    const conDedo = 'teclado' in document.documentElement.dataset;
+    _pintarNombre(falta);
+    // Quien viene del teclado del celular no necesita la línea del foco (ADR 392 D12).
+    document.querySelector('.pu-aceptar')?.toggleAttribute('data-con-dedo', conDedo);
+    return;
+  }
   if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); permitirAtras(); return; }
 
   if (!S.config || typeof S.config !== 'object') S.config = {};
@@ -336,6 +359,40 @@ export function cerrarHojaCodigo() {
   permitirAtras();
   document.getElementById('form-onboarding')?.removeAttribute('inert');
   document.querySelector('#onboarding [data-action="nube-codigo-nino"]')?.focus();
+}
+
+/**
+ * Los tres documentos que se aceptan (ADR 392 D5). Al cerrar uno se vuelve a
+ * esta hoja: `abrir-legal` abre su ventana encima.
+ */
+export function htmlLeer() {
+  const doc = (id, texto) => `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
+  return `
+    <div class="pu-velo" data-action="onboarding-leer-cerrar"></div>
+    <section class="pu-hoja pu-hoja--codigo pu-hoja--leer" role="dialog" aria-labelledby="onboarding-leer-titulo">
+      <div class="pu-hoja__cabeza">
+        <h2 id="onboarding-leer-titulo" tabindex="-1">Lo que aceptas</h2>
+        <button type="button" class="pu-hoja__cerrar" data-action="onboarding-leer-cerrar" aria-label="Cerrar">${icon('x')}</button>
+      </div>
+      ${doc('terminos-y-condiciones', 'Términos y condiciones')}
+      ${doc('tratamiento-de-datos-personales', 'Tratamiento de mis datos')}
+      ${doc('politica-de-privacidad', 'Política de privacidad')}
+    </section>`;
+}
+
+function _abrirLeer() {
+  document.getElementById('onboarding-hoja').innerHTML = htmlLeer();
+  document.getElementById('form-onboarding').inert = true;
+  document.getElementById('onboarding-leer-titulo').focus();
+  _cambioLaPantalla();
+  permitirAtras();
+}
+
+function _cerrarLeer() {
+  document.getElementById('onboarding-hoja').innerHTML = '';
+  document.getElementById('form-onboarding').inert = false;
+  permitirAtras();
+  document.querySelector('#onboarding [data-action="onboarding-leer"]')?.focus();
 }
 
 // ── 2. DÓNDE TIENES TU DINERO ────────────────────────────────────
@@ -463,7 +520,7 @@ function _alEscribir(e) {
     const b = document.getElementById('onboarding-saludo');
     b.innerHTML = _saludoDeTino(campo.value, _paso1.nino);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
-    if (!_paso1.nino) b.nextElementSibling.textContent = _fraseDeTino(campo.value);
+    if (!_paso1.nino) b.nextElementSibling.innerHTML = _fraseDeTino(campo.value);
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;

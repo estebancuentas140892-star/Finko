@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1183';
+const CACHE_NAME = 'finko-v1184';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -490,6 +490,9 @@ const OPTIONAL_ASSETS = [
 
   // Tino, los dibujos originales (ADR 127 D6): con luz y pelo (ADR 325);
   // se precachean para que el vacío de una sección se vea sin red.
+  './assets/paisaje/dia.webp',
+  './assets/paisaje/noche.webp',
+  './assets/svg/mano.svg',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',
   './assets/tino/tino-explica.webp',

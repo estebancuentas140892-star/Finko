@@ -1260,3 +1260,119 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes ni monedas.
 ```
+
+---
+
+## 41. El fondo de "¿Cómo te llamas?", corregido
+
+**Ya lo hizo** (2026-12-29): su [segunda versión](como-te-llamas/fondo-dia.webp) trae las montañas y el sol corregidos. [Se probó puesta](como-te-llamas/fondo-de-prueba.webp) en siete tamaños, de 320 a 430 px: nada se corta. Las palmas **se quedan donde están**: más adentro quedarían detrás de Tino, y su contorno fino no molesta. En SVG perdía el detalle de las palmas: se usa su PNG, liviano, en `assets/paisaje/dia.webp`. Este fue el prompt de la corrección:
+
+```text
+Conserva este fondo igual: el cielo, los colores, las lomas, el tamaño y el lugar de cada cosa. Cambia solo tres cosas:
+
+1. LAS MONTAÑAS: que parezcan la cordillera de los Andes, anchas, con cimas redondeadas y laderas onduladas e irregulares, unas detrás de otras. Nada de triángulos ni pirámides. Que ninguna suba más que ahora.
+2. EL SOL: asomado detrás de una ladera redondeada, sin la punta en V debajo. En el mismo lugar.
+3. LAS PALMAS: sin contorno oscuro, en colores planos como el resto. Déjalas en el mismo lugar y del mismo tamaño.
+
+Entrégalo vertical, de 1290 x 1800, en SVG, con el cielo y el sol separados de las montañas. Si no puedes en SVG, en PNG.
+```
+
+---
+
+## 42. El fondo de "¿Cómo te llamas?", de noche
+
+**Ya lo hizo** (2026-12-29): [de noche](como-te-llamas/fondo-noche.webp), con las mismas formas del [de día](como-te-llamas/fondo-dia.webp). Va en `assets/paisaje/noche.webp`.
+
+```text
+Te adjunto un paisaje de día. Hazme EXACTAMENTE el mismo paisaje, pero de noche. Es para la misma pantalla de Finko: de día se ve uno y de noche el otro, así que las formas no pueden cambiar.
+
+NO CAMBIES: las montañas, las lomas, las palmas, su tamaño, su lugar ni el encuadre. Si pongo un dibujo encima del otro, deben coincidir.
+
+CAMBIA SOLO ESTO:
+1. EL CIELO: verde azulado muy oscuro arriba (#0E2A33), un poco más claro hacia las montañas (#1F4F4C). Encima va el saludo en letra dorada y blanca, así que ahí no pongas estrellas grandes, nubes ni nada que se cruce con la letra. Unas pocas estrellas muy pequeñas y suaves, sí.
+2. EL SOL SE VUELVE LUNA: en el mismo lugar y del mismo tamaño, asomada detrás de la misma montaña, de color crema suave (#F3E9C4), con un resplandor muy leve.
+3. LAS MONTAÑAS Y LAS LOMAS: verdes noche profundos. Las de atrás, un poco más claras; las de adelante, más oscuras. Se deben distinguir unas de otras.
+4. LAS PALMAS: verdes oscuras, un poco más claras que las lomas, para que se reconozcan. Los troncos, en verde grisáceo.
+
+ESTILO: el mismo del dibujo de día. Una noche tranquila, que dé calma, no miedo. Nada negro, morado ni azul fuerte.
+
+ENTRÉGAME UNA SOLA IMAGEN: PNG, vertical, de 1290 x 1800 px o lo más grande que puedas, con la misma proporción del dibujo de día. Llega hasta los cuatro bordes, sin marco, sin esquinas redondas y sin transparencia.
+
+ANTES DE ENTREGAR, REVISA:
+1. ¿Las palmas, las montañas y la luna están en el mismo lugar que en el de día?
+2. Imagina letra dorada y blanca arriba. ¿Se lee toda sin esfuerzo?
+3. ¿Se distinguen las palmas y las montañas, o todo se ve como una mancha oscura?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
+```
+
+## 43. La mano de Tino que presiona la casilla
+
+**Se espera de Astrid** (2026-12-29). Sale en "¿Cómo te llamas?" cuando falta aceptar los términos (ADR 392 D12); mientras llega, va la plateada. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-mano.webp) y la [casilla vacía](tino/casilla-vacia.webp). La recortada de `tino-cuenta.svg` no le gustó: plana, con el dedo recto y el brazo cortado. Al llegar, el pelo y la luz los pone `scripts/tino.mjs`.
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. TINO (tino-original.svg): es el personaje, y es el que manda. Copia de su mano los colores, el grosor de las líneas y la forma de los dedos.
+2. EL BOCETO (boceto-mano.png): es una guía de la postura. Úsalo solo para el gesto, la inclinación y el tamaño. No copies las líneas punteadas, ni los círculos con números, ni el fondo verde, ni los textos.
+3. LA CASILLA (casilla-vacia.png): es el lugar de la app donde va a vivir la mano, visto de cerca. Úsala solo para la segunda imagen.
+
+QUÉ NECESITO: solo la mano de Tino, presionando con un dedo, como quien toca un botón en el celular. Le muestra a la persona dónde tocar. No dibujes a Tino completo: ni cabeza, ni cuerpo, ni brazo.
+
+ES LA MANO DE TINO, NO LA DE UNA PERSONA:
+- Tiene cuatro dedos, como en el SVG: el que señala, dos recogidos y el pulgar.
+- Dedos gorditos, cortos y de punta redonda. Sin uñas, sin garras y sin arrugas.
+- El color es el café de su mano en el SVG, el mismo por encima. Tiene una sola sombra suave, de un café más oscuro, por el lado de abajo.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. EL DEDO QUE SEÑALA: derecho, corto y gordito, inclinado hacia arriba y a la izquierda, como a las once en un reloj. Sobresale de los nudillos solo un poco más de lo que mide de ancho. Aun así es el más largo de la mano y lo primero que se ve. No lo pongas recto hacia arriba: así parece decir "uno" o "espera".
+2. LOS OTROS DOS DEDOS: recogidos hacia la mano, uno al lado del otro. Se ven sus nudillos redondos, separados por una sola línea corta. Sin huecos entre ellos.
+3. EL PULGAR: corto, abierto hacia la izquierda y separado del dedo que señala, con un espacio claro entre los dos.
+4. LA MANO: se ve por encima, no la palma.
+5. LA MUÑECA: corta y completa. Termina redondeada y cerrada con el mismo contorno. El brazo no sigue y nada queda cortado.
+6. EL AIRE: la mano queda centrada y ocupa cerca del 80 % del lienzo. Nada toca los bordes.
+
+SE VA A VER MUY PEQUEÑA: en el celular mide lo que mide la yema de un dedo. Por eso va simple: pocas líneas, formas grandes y contorno grueso, más o menos 4 % del ancho del lienzo.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo la mano. Lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la casilla vacía, igual a como te la adjunté y del mismo tamaño, con la misma mano de la imagen 1 centrada en el cuadro crema de la izquierda, sin salirse de él. No cambies nada más: ni textos, ni colores, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos y sin degradados: el pelo, la luz y el volumen se los pongo después.
+
+ANTES DE ENTREGAR, REVISA:
+1. Achica el dibujo a 50 px de ancho. ¿Se entiende en un segundo que la mano está tocando algo?
+2. ¿El dedo está inclinado, y no recto hacia arriba?
+3. ¿Parece la mano de Tino, con cuatro dedos en total y el que señala corto y gordito?
+4. ¿La muñeca está completa y nada toca los bordes?
+5. ¿El fondo es transparente de verdad?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, flechas, círculos, ondas, líneas de movimiento, destellos, mangas, relojes, pulseras, un botón, sombra en el piso ni otra mano.
+```
+
+### Corrección: el dedo, más corto
+
+Astrid mandó la primera el 2026-12-29 y le pareció bien, pero grande en la casilla y con el dedo muy largo. Se pega en el mismo chat donde hizo la mano, con el [boceto](tino/boceto-mano.webp). La prueba con el dedo corto le gustó, más pequeña: 35 px de alto en la casilla (con menos de 30 los dedos se pegan). **Falta que escoja la inclinación:** 19 o 4 grados, girando su mismo dibujo.
+
+```text
+Corrige la mano que acabas de hacer. Quedó muy bien: cambia una sola cosa, el largo del dedo que señala.
+
+QUÉ CAMBIA:
+- Ese dedo quedó muy largo. Hazlo un tercio más corto, mirando solo la parte que sobresale de los nudillos.
+- La medida: debe sobresalir solo un poco más de lo que mide de ancho. Corto y gordito, como los dedos de Tino.
+- Sigue siendo el dedo más largo de la mano, un poco por encima de los otros dos.
+- Conserva su mismo ancho y su punta redonda. No lo adelgaces ni achiques la mano entera.
+
+Te adjunto boceto-mano-corta.png como guía de esa proporción. No copies sus líneas punteadas, sus números, sus textos ni su fondo verde.
+
+QUÉ NO CAMBIA: los otros dos dedos, el pulgar, la palma, la muñeca, la inclinación, los colores, la sombra y el grosor del contorno. Todo queda igual al dibujo que ya hiciste.
+
+Con el dedo más corto, vuelve a centrar la mano y agrándala para que ocupe cerca del 80 % del lienzo, sin tocar los bordes.
+
+ENTRÉGAME UNA SOLA IMAGEN: la mano sola, en un lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Dibujada con trazos de vector, no una foto metida dentro del SVG. Sin textos, sin números y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA: ¿el dedo sobresale solo un poco más de lo que mide de ancho? ¿Lo demás quedó igual? ¿Achicada a 45 px todavía se entiende que está tocando algo? Si algo falla, corrígelo.
+```

@@ -10,7 +10,7 @@
 - **Sale la línea dorada de la barra y la de las esquinas.** La barra se separa con su sombra.
 - **Volver y cerrar van hundidos,** más oscuros que la barra. Reemplaza el tono claro del D23 y la curva dorada del D21.
 - **Se queda la línea de abajo,** donde se apoya Tino (D22).
-- Es la misma receta de hundido del PR 287, en Primera impresión. Si allá queda como una pieza, se usa esa.
+- Es la misma receta de hundido del PR 287, en Primera impresión. Allá ya es una pieza: `--fk-esquina-honda`, en `tokens.css`. Se usa esa; para volver, falta la que lleva la sombra al otro lado.
 
 ## Dónde
 

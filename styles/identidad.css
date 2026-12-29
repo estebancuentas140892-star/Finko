@@ -59,7 +59,6 @@
 .hero-inicio__valor,
 .hero-gastos__valor,
 .hero-compromisos__valor,
-.hero-limites__valor,
 .hero-agenda__valor,
 .hero-tesoreria__valor,
 .hero-metas__valor,
@@ -240,7 +239,6 @@
 
 .hero-gastos,
 .hero-compromisos,
-.hero-limites,
 .hero-agenda,
 .hero-tesoreria,
 .hero-metas,
@@ -275,7 +273,6 @@
 }
 .hero-gastos       { --hero-c: var(--fk-dom-gastos); }
 .hero-compromisos  { --hero-c: var(--fk-dom-compromisos); }
-.hero-limites      { --hero-c: var(--fk-dom-presupuesto); }
 /* ADR 179 D4: la pestaña Fijos lleva el índigo de lo que se paga cada mes
    (el de su teja en la lista); Deudas conserva la frambuesa. */
 #sec-compromisos[data-lente="fijo"] .hero-compromisos { --hero-c: var(--fk-dom-agenda); }
@@ -3996,59 +3993,9 @@ label.config-accion { cursor: pointer; }
   }
   /* El rótulo no pasa por debajo del ojo. */
   #sec-gast .hero-gastos__label,
-  #compromisos-hero .hero-compromisos__label,
-  .hero-limites__label { padding-inline-end: 44px; }
-
-  /* D6: la tarjeta de Límites, dorada, con la misma anatomía que las otras
-     tres: rótulo con el mes, cifra con el "$" chico, barra y una línea. */
-  .hero-limites {
-    margin-block-end: var(--fk-space-5);
-    padding: var(--fk-space-5);
-  }
-  .hero-limites__label {
-    margin: 0 0 var(--fk-space-2);
-    font-size: var(--fk-text-sm);
-    color: var(--fk-text-secondary);
-  }
-  .hero-limites__valor {
-    margin: 0;
-    font-family: var(--fk-font-mono);
-    font-size: clamp(var(--fk-text-3xl), 10vw + 0.2rem, calc(var(--fk-text-4xl) + 0.375rem));
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .hero-limites__signo {
-    position: relative;
-    top: 0.1em;
-    margin-right: 0.05em;
-    font-size: 0.52em;
-    vertical-align: top;
-    color: var(--fk-text-secondary);
-  }
-  .hero-limites__barra {
-    height: 6px;
-    margin-block-start: var(--fk-space-4);
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-hero-capa);
-    overflow: hidden;
-  }
-  .hero-limites__barra-fill {
-    display: block;
-    width: var(--limites-pct, 0%);
-    height: 100%;
-    border-radius: inherit;
-    background: var(--fk-hero-texto);
-  }
-  .hero-limites__linea {
-    margin: var(--fk-space-2) 0 0;
-    font-size: calc(var(--fk-text-xs) + 0.0625rem);
-    color: var(--fk-text-secondary);
-  }
-  .hero-limites--vacio .hero-limites__linea { margin-block-start: 0; }
+  #compromisos-hero .hero-compromisos__label { padding-inline-end: 44px; }
 }
 @media (min-width: 1024px) {
-  .hero-limites { display: none; }
 }
 
 /* D2: la hoja "Elige el mes": sin filete bajo el título, como el tablero. */
@@ -4748,8 +4695,7 @@ label.config-accion { cursor: pointer; }
      con los dos anillos del isotipo arriba a la derecha (centro a 45 px
      del borde y 25 px del techo; radios del tablero: 47-65 y 89-115). */
   #sec-gast .hero-gastos,
-  #compromisos-hero .hero-compromisos,
-  .hero-limites {
+  #compromisos-hero .hero-compromisos {
     --fk-hero-texto-2: var(--fk-resumen-texto-2);
     border-radius: 24px; /* sin token: el radio de la tarjeta del tablero */
     background:
@@ -4761,9 +4707,8 @@ label.config-accion { cursor: pointer; }
       var(--fk-resumen);
     box-shadow: var(--fk-resumen-sombra);
   }
-  .hero-limites__valor { color: var(--fk-hero-texto); }
   /* D10: el "$" del mismo tamaño que la cifra (cambia el ADR 157 D4). */
-  :is(.hero-gastos, .hero-limites, .hero-compromisos) :is(.hero-gastos__signo, .hero-limites__signo, .hero-compromisos__signo) {
+  :is(.hero-gastos, .hero-compromisos) :is(.hero-gastos__signo, .hero-compromisos__signo) {
     position: static;
     margin: 0;
     font-size: inherit;
@@ -5466,37 +5411,6 @@ label.config-accion { cursor: pointer; }
 @media (max-width: 1023px) {
   /* El primer uso ya explica qué es un límite: sin el banner de propósito. */
   #sec-presupuesto #proposito-presupuesto { display: none; }
-
-  /* La tarjeta: "Te queda para gastar en {mes}", la cifra, lo usado, la
-     barra y su pie con el porcentaje y los días que faltan. */
-  .hero-limites {
-    margin-block-end: var(--fk-space-3);
-    padding: var(--fk-space-4) 18px; /* sin token: el relleno del tablero */
-  }
-  .hero-limites__label { margin: 0; font-size: 0.8125rem; color: var(--fk-resumen-texto-2); }
-  .hero-limites__valor {
-    margin-block-start: 6px;
-    font-family: var(--fk-font-display);
-    font-size: clamp(var(--fk-text-2xl), 9.75vw, 2.375rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .hero-limites__linea {
-    margin: 3px 0 0;
-    font-size: 0.78125rem;
-    line-height: 1.35;
-    color: var(--fk-resumen-texto-2);
-  }
-  .hero-limites__barra { height: 8px; margin-block-start: 14px; border-radius: 4px; }
-  .hero-limites__pie {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--fk-space-2);
-    margin: var(--fk-space-2) 0 0;
-    font-size: 0.71875rem;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-resumen-texto-2);
-  }
 
   /* La lente apila sus piezas con el aire del tablero. */
   .estilo-limites--lista,
@@ -6300,24 +6214,21 @@ label.config-accion { cursor: pointer; }
   /* El ojo de cada tarjeta, a la derecha de su rótulo: un círculo de 44
      sobre el bosque (el tablero: 14 del techo y 18 del borde). */
   #sec-gast .hero-gastos__top,
-  #compromisos-hero .hero-compromisos__ojo,
-  .hero-limites .tarjeta-ojo {
+  #compromisos-hero .hero-compromisos__ojo {
     top: 14px; /* sin token: el relleno de la tarjeta del tablero */
     right: 18px;
   }
   #sec-gast .hero-gastos__ojo,
-  #compromisos-hero .hero-compromisos__ojo,
-  .hero-limites .tarjeta-ojo {
+  #compromisos-hero .hero-compromisos__ojo {
     background: var(--fk-hero-capa);
     color: var(--fk-hero-texto);
   }
-  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo, .hero-limites .tarjeta-ojo) .icon {
+  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo) .icon {
     --fk-icon-size: 20px;
   }
   /* El rótulo en la fila del ojo: 44 de alto, centrado con él. */
   #sec-gast .hero-gastos__label,
-  #compromisos-hero .hero-compromisos__label,
-  .hero-limites__label {
+  #compromisos-hero .hero-compromisos__label {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -6651,8 +6562,7 @@ label.config-accion { cursor: pointer; }
   /* La tarjeta: radio 24 y relleno 14 y 16; el mes en pastilla de 28 al
      14 % de blanco; la cifra de 38 con el ojo de 36 pegado a ella. */
   #sec-gast .hero-gastos,
-  #compromisos-hero .hero-compromisos,
-  .hero-limites {
+  #compromisos-hero .hero-compromisos {
     border-radius: 24px; /* sin token: el radio de la tarjeta del tablero */
     padding: 14px 16px 16px;
   }
@@ -6661,14 +6571,12 @@ label.config-accion { cursor: pointer; }
     background: color-mix(in srgb, #fff 14%, transparent); /* sin token: el tablero */
   }
   #sec-gast .hero-gastos__label,
-  #compromisos-hero .hero-compromisos__label,
-  .hero-limites__label {
+  #compromisos-hero .hero-compromisos__label {
     min-height: 28px;
     padding-inline-end: 0;
   }
   #sec-gast .hero-gastos__valor,
-  #compromisos-hero .hero-compromisos__valor,
-  .hero-limites__valor {
+  #compromisos-hero .hero-compromisos__valor {
     display: inline-block;
     vertical-align: middle;
     font-size: 2.375rem;
@@ -6676,8 +6584,7 @@ label.config-accion { cursor: pointer; }
     font-variant-numeric: tabular-nums;
   }
   #sec-gast .hero-gastos__ojo,
-  #compromisos-hero .hero-compromisos__ojo,
-  .hero-limites .tarjeta-ojo {
+  #compromisos-hero .hero-compromisos__ojo {
     /* relative y no static: su zona táctil (::before) no cubre la tarjeta. */
     position: relative;
     inset: auto;
@@ -6690,13 +6597,13 @@ label.config-accion { cursor: pointer; }
     background: var(--fk-hero-capa);
     color: var(--fk-hero-texto);
   }
-  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo, .hero-limites .tarjeta-ojo) .icon {
+  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo) .icon {
     --fk-icon-size: 18px;
   }
   /* Las zonas táctiles siguen en 44 (R4): la pestaña de 38 y el ojo de 36
      crecen con un ::before que no se ve. */
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab::before,
-  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo, .hero-limites .tarjeta-ojo)::before {
+  :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo)::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -6717,8 +6624,7 @@ label.config-accion { cursor: pointer; }
 }
 @media (max-width: 374px) {
   #sec-gast .hero-gastos,
-  #compromisos-hero .hero-compromisos,
-  .hero-limites { border-radius: 20px; }
+  #compromisos-hero .hero-compromisos { border-radius: 20px; }
   /* TEL.1b (ADR 199 D9): bajo 375 la cifra ya no salta a 32; si no cabe con
      su ojo, cifra-que-cabe.js la achica de a 1 px. */
 }
@@ -7271,9 +7177,6 @@ label.config-accion { cursor: pointer; }
    primera vez: Tino con su paraguas de hoja en una tarjeta, "La que más usas"
    y las otras en chips. */
 @media (max-width: 1023px) {
-  .hero-limites__linea { margin: 2px 0 0; font-size: 0.8125rem; color: var(--fk-resumen-texto-2); }
-  .hero-limites__linea strong { color: var(--fk-resumen-texto, #fff); font-weight: var(--fk-font-bold); }
-  .hero-limites__barra { height: 6px; margin-block-start: 8px; border-radius: 3px; }
 
   .limites-cabeza__titulo { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
   .limites-cabeza__cuantos { color: var(--fk-text-muted); font-weight: var(--fk-font-medium); }
@@ -7522,15 +7425,13 @@ label.config-accion { cursor: pointer; }
    pantallas bajas parte de 32. */
 @media (max-width: 1023px) {
   #sec-gast .hero-gastos__valor,
-  #compromisos-hero .hero-compromisos__valor,
-  .hero-limites__valor {
+  #compromisos-hero .hero-compromisos__valor {
     font-size: var(--fk-cifra-tarjeta);
     white-space: nowrap;
   }
   @media (max-height: 699.98px) {
     #sec-gast .hero-gastos__valor,
-    #compromisos-hero .hero-compromisos__valor,
-    .hero-limites__valor { font-size: min(2rem, 36.8px); }
+    #compromisos-hero .hero-compromisos__valor { font-size: min(2rem, 36.8px); }
   }
 }
 
@@ -8678,8 +8579,7 @@ label.config-accion { cursor: pointer; }
 @media (max-width: 1023px) {
   /* D2: el ojo de cada pestaña está en la cabecera, junto a la lupa; la
      tarjeta se queda con la cifra sola (Día a día ya no lo pinta). */
-  #compromisos-hero .hero-compromisos__ojo,
-  .hero-limites .tarjeta-ojo { display: none; }
+  #compromisos-hero .hero-compromisos__ojo { display: none; }
 }
 
 /* ════════════════════════════════════════════════════════════

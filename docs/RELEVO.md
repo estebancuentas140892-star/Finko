@@ -12,7 +12,7 @@
 
 ### Al empezar
 
-1. Correr `pnpm run relevo`: lee este archivo en `main` y en la rama de cada PR abierto. Con el número de un PR, dice cómo seguirlo.
+1. Correr `pnpm run relevo`: lee este archivo en `main` y en la rama de cada PR abierto. Con el número de un PR, cómo seguirlo.
 2. **Si otra cuenta ya tiene ese frente, no se hace:** se le dice al usuario en qué va.
 3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso. El bloque dice:
    - **Rama,** PR, cuenta y última subida, con hora. **Qué es,** en una línea.
@@ -50,24 +50,26 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (PR 276, ADR 390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (ADR 389; [prompt 35](relevo/prompts-de-tino.md)).
-- "Entra con tu familia", con 8 números (PR 285, ADR 390): en la app. **Se espera** que Astrid la pruebe con dos teléfonos.
-- **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
+- "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
+- **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
+- **Ese estilo en las demás** (394): rama `claude/project-thread-qj7g1a`, en el lienzo. **Se espera** su visto. Sigue: 393.
+- **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3).
-- Su recorrido completo está en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
+- **En la app** (PR 253, ADR 385), con el saludo de Tino.
+- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 2 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### El teclado de los valores, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 266 (ADR 387).
-- **Se espera:** que lo pruebe en su celular y diga si quedó satisfecho. Falta oírlo con un lector de pantalla real.
+- **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; hacia el 8 de enero, el IPC.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.

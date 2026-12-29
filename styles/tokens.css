@@ -504,11 +504,41 @@
   --fk-pieza-nombre: var(--fk-aviso-pieza);
   --fk-pieza-escribir: var(--fk-aviso-pieza);
   --fk-pieza-suave: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
-  --fk-aceptar-hueco: rgba(0, 0, 0, 0.16);
-  --fk-aceptar-borde: #8fd0b5;
-  --fk-aceptar-falta: #e9bd48;
-  --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);
-  --fk-aceptado-tinta: #ffffff;
+  /* Hundido, sin línea: la casilla vacía, la que falta y la X (ADR 392 D11). */
+  --fk-aceptar-hueco: #0d2e27;
+  --fk-aceptar-hondo: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(255, 255, 255, 0.12);
+  --fk-mano-sombra: drop-shadow(0 3px 3px rgba(40, 28, 0, 0.42));
+  --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
+  --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
+  --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
+  --fk-paisaje-suelo: #0f2a26;
+  /* El paisaje y lo de abajo flotan: brillo dorado difuminado en el borde y sombra, sin línea (ADR 392 D9). */
+  --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
+  --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
+  --fk-saludo-hueco: #040d0b;
+  --fk-nombre-halo: 0 0 9px rgba(0, 0, 0, 0.5);   /* el borde de arriba del nombre también se ve */
+  --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
+  /* La noche de "¿Cómo te llamas?" (ADR 392 D13): cada espacio, su color. Cielo y nombre azules, lomas verdes, lo demás gris piedra. */
+  --fk-noche-piedra: linear-gradient(165deg, #4d565f, #3a424a 50%, #2b3239);
+  --fk-noche-renglon: linear-gradient(165deg, #363e46, #2b3239);
+  --fk-noche-cielo: linear-gradient(165deg, #3a5676, #2a415e 50%, #1e3049);
+  --fk-noche-cielo-hondo: linear-gradient(165deg, #101c2d, #18293f);
+  --fk-noche-tinta: #f3f7f5;
+  --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
+  --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
+  --fk-noche-farol: radial-gradient(circle at 50% 45%, #f7cd6b, #dba23a 60%, #a9721d);
+  --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
+  --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);
+  --fk-noche-abajo: linear-gradient(180deg, #343c44, #15181c);
+  --fk-noche-fondo: #15181c;
+  --fk-noche-abajo-1: #2b3239;
+  --fk-noche-abajo-2: #1f2429;
+  --fk-noche-hueco: #14181b;
+  --fk-noche-separa: #050607;
+  --fk-noche-suelo: #12291f;
+  --fk-noche-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.28);
+  --fk-noche-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.22), 0 -6px 16px rgba(0, 0, 0, 0.42);
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */
   --fk-aviso-cabeza: radial-gradient(70% 90% at 12% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(135deg, #1f5447, #0f342c);

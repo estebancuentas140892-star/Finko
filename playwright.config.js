@@ -22,6 +22,10 @@ export default defineConfig({
     baseURL: 'http://localhost:8081',
     // Iniciar cada test con localStorage limpio.
     storageState: undefined,
+    // ADR 392 D6: quien llega ve claro u oscuro según la hora. Con el celular en
+    // oscuro abre siempre igual, corra a la hora que corra; lo de la hora lo
+    // prueba `primer-uso.test.js` con su reloj.
+    colorScheme: 'dark',
     // IND.1 e IND.2b (ADR 224 y 225): Finko pide el dólar del día y la usura
     // al abrir. Ningún test sale a Frankfurter ni a datos.gov.co de verdad: el
     // que lo necesita lo simula con page.route; el resto falla rápido y la app

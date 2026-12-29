@@ -362,6 +362,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 390 | [Tino anota lo que hay, y el código de la familia son números](390-tino-escribe-y-el-codigo-con-numeros.md) | Aceptada (cambia el código de 8 letras del 096) |
 | 388 | [Tino saluda de cerca, y todo encaja debajo](388-tino-saluda-de-cerca.md) | Vigente (cambia D7 del 324, el 351 y D2 del 386, solo en el nombre) |
 | 391 | [El aviso es la pieza del lugar del que habla](391-el-aviso-del-color-del-lugar.md) | Vigente (cambia la caja de 301 D7 y 349) |
+| 392 | ["¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche](392-como-te-llamas-con-paisaje.md) | Aceptado (cambia 388 y 348 D5) |
 | 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
