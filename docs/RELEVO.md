@@ -21,6 +21,10 @@
 4. **Número de ADR:** el siguiente libre entre `main`, este archivo y los títulos de los PR abiertos. Se anota en el bloque y en el título del PR.
 5. **Versión del SW:** se toma al unir: la siguiente a la de `main`.
 
+### Cuando una cuenta necesita algo de otra
+
+Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mensaje.** Se deja en su bloque de acá, en `main`; en un comentario de su PR; y en "Cómo van", en el lienzo. **Cada cuenta mira los tres lugares al empezar y antes de publicar.**
+
 ### Al pedirle algo a Claude Design
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
@@ -84,8 +88,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
-- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Lo sigue la cuenta de Carlos Mario** (PR 281): los otros cuatro, de a uno. **Falta en ese PR** la barra hundida, sin línea, que escogió Astrid ([cómo](relevo/factura-al-final/barra-sin-linea.md)).
+- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura.
+- **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281, rama `claude/registrar-me-llego`). **Siguiente paso:** la barra hundida y sin línea, que escogió Astrid, y la X de la factura igual ([cómo](relevo/factura-al-final/barra-sin-linea.md)); después, el lienzo.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
@@ -130,6 +134,5 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-29, el orden de todo diseño, para las cuatro cuentas:** aprobado en el chat, lienzo actualizado, el usuario lo revisa ahí, lo aprueba por número, pruebas y publicar ([METODO](METODO.md), 3).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
 - **2026-12-25, diseñar y programar van a la par.** Si la app queda distinta, el lienzo se corrige.
