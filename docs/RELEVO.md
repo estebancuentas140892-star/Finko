@@ -54,7 +54,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### El aviso de Deshacer (cuenta de Astrid)
 - PR 278, rama `claude/project-thread-aecpmr`, ADR 391. Con el visto de Astrid: no se rediseña. **Si Astrid se queda sin uso, sigue Carlos Mario.**
 - **Ya funciona:** el aviso en toda la app, con su prueba en los tres niveles (`aviso-del-lugar.test.js`) y sus documentos.
-- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, SW v1181, E2E, unir y el lienzo.
+- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, unir y el lienzo. E2E completo en verde con SW v1181: solo se repite si cambia la app.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **Los PR 276 y 278 ya pueden seguir:** traer `main` primero. Al juntar el 276, falla en 360x640 "volver es la punta de la pantalla" (`primer-uso.test.js`).
