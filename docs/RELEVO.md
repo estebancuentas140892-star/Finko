@@ -54,7 +54,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### El aviso de Deshacer (cuenta de Astrid)
 - PR 278, rama `claude/project-thread-aecpmr`, ADR 391. Con el visto de Astrid: no se rediseña. **Si Astrid se queda sin uso, sigue Carlos Mario.**
 - **Ya funciona:** el aviso en toda la app, con su prueba en los tres niveles (`aviso-del-lugar.test.js`) y sus documentos.
-- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, subir el SW, E2E completo, unir y poner el lienzo al día.
+- **Siguiente paso:** publicar el PR 253, cuya rama ya trae; después `main`, SW v1181, E2E, unir y el lienzo.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **Por salir hoy (PR 253, SW v1180): antes de unir algo a `main`, avisar a esa cuenta.** ADR 385, con su visto bueno; trae el saludo de Tino (388 D3).
