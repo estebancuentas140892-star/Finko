@@ -6,6 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, leerEstado, sembrarSiVacio } from './helpers/estado.js';
+import { llenarAMano } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -64,7 +65,7 @@ test('se crea en Mis cuentas sin deber nada, y no sale en Deudas', async ({ page
 test('desde "¿De dónde salió?": se crea y el gasto sigue como estaba, ya con ella', async ({ page }) => {
   await abrir(page, 'dash');
   await page.locator('.nav-item--registrar').tap();
-  await page.locator('#mano-pie [data-action="apunte-escribir"]').tap();
+  await llenarAMano(page);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await page.locator('#mano-form [data-hoja="cuenta"]').tap();
   await page.getByRole('button', { name: 'Agregar tarjeta de crédito' }).tap();
@@ -83,7 +84,7 @@ test('desde "¿De dónde salió?": se crea y el gasto sigue como estaba, ya con 
 test('si se cierra sin crearla, vuelve al gasto', async ({ page }) => {
   await abrir(page, 'dash');
   await page.locator('.nav-item--registrar').tap();
-  await page.locator('#mano-pie [data-action="apunte-escribir"]').tap();
+  await llenarAMano(page);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await page.locator('#mano-form [data-hoja="cuenta"]').tap();
   await page.getByRole('button', { name: 'Agregar tarjeta de crédito' }).tap();
@@ -96,7 +97,7 @@ test('si se cierra sin crearla, vuelve al gasto', async ({ page }) => {
 test('la primera compra no la deja vencida, aunque lleve meses en Finko', async ({ page }) => {
   await abrir(page, 'dash', { compromisos: [VISA] });
   await page.locator('.nav-item--registrar').tap();
-  await page.locator('#mano-pie [data-action="apunte-escribir"]').tap();
+  await llenarAMano(page);
   await teclas(page, '#mano-teclas', '8', '0', '000');
   await page.locator('#mano-form [data-hoja="cuenta"]').tap();
   await page.locator('#modal-mano [data-valor="tc:tc"]').tap();

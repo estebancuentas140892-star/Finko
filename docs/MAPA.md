@@ -84,7 +84,8 @@ Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`
 | Pieza | Qué hace | Dónde |
 |---|---|---|
 | Qué abre el + | Decide según la sección | `ui/anotar-puerta.js`, `ui/anotar-seccion.js` |
-| En Inicio y Día a día | "Apunte rápido" | `ui/apunte.js` |
+| Cómo empieza | "¿Qué quieres anotar?" y cómo contarlo, con Tino | `ui/entrada.js` |
+| En Inicio y Día a día | "Apunte rápido", el formulario | `ui/apunte.js` |
 | En las demás | "¿Qué anotamos?" | `ui/anotar.js`; su dibujo, `ui/anotar-vista.js` |
 | Las formas de contarlo | Hablar, foto, mensaje o escribir | `ui/formas.js`, `ui/voz.js` |
 | Entender lo dicho | De la frase a los datos | `dominio/documentos/entender.js`, `ui/lo-dicho.js` |

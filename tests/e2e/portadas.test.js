@@ -1,6 +1,7 @@
 /** El aspecto del teléfono (ADR 285): la portada de cada sección y la barra del sistema. */
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
+import { escogerQue } from './helpers/registrar.js';
 
 test.use({ hasTouch: true, isMobile: true });
 
@@ -93,6 +94,12 @@ test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de l
   await page.locator('.nav-item--registrar, [data-action="registrar"]').locator('visible=true').first().click();
   await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
   await expect.poll(() => salto(page)).toBeLessThanOrEqual(24);
+  // Cada cosa que se anota trae el color de su sección (ADR 381 D17).
+  for (const tipo of ['gasto', 'presto']) {
+    await escogerQue(page, tipo);
+    await expect.poll(() => salto(page), { message: tipo }).toBeLessThanOrEqual(24);
+    await page.click('.ent [data-action="mano-atras"]');
+  }
   await page.locator('#modal-mano [data-action="modal-close"]').first().click();
   await expect(barra(page)).toHaveAttribute('content', inicio);
 });

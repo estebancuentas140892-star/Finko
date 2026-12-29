@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, abrirHojaDelComputador } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador, llenarAMano } from './helpers/registrar.js';
 
 const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: nombre === 'Bancolombia' ? 'Ahorros' : nombre, saldo, activa: true, fechaCreacion: '2026-01-01' });
 const BANCOLOMBIA = cuenta('b', 'Bancolombia', 1_000_000);
@@ -86,6 +86,7 @@ test.describe('teléfono', () => {
   test('Apunte rápido: sale de un banco aunque siempre pague en efectivo', async ({ page }) => {
     await abrir(page, { lugar: 'dash', gastos: ALMUERZOS });
     await page.click('.nav-item--registrar');
+    await llenarAMano(page);
     await page.fill('#mano-nombre', 'ayer saqué 100 mil del cajero');
     await expect(page.locator('#mano-cuerpo')).toContainText('De Bancolombia a Efectivo. No cuenta como gasto.');
     await guardar(page);
@@ -96,6 +97,7 @@ test.describe('teléfono', () => {
   test('Apunte rápido con solo Efectivo: "Seguir" lleva a decir de dónde salió', async ({ page }) => {
     await abrir(page, { lugar: 'dash', cuentas: [EFECTIVO] });
     await page.click('.nav-item--registrar');
+    await llenarAMano(page);
     await page.fill('#mano-nombre', 'saqué 100 mil del cajero');
     await page.locator('#mano-nombre').blur();
     await page.locator('#mano-pie').getByRole('button', { name: 'Seguir' }).click();

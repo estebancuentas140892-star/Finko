@@ -1,11 +1,11 @@
 /**
  * apunte.test.js - "Apunte rápido", el + de Inicio en el teléfono (ADR 293):
- * un gasto, un ingreso, una transferencia o un préstamo, con el valor
- * primero y todo en una pantalla.
+ * qué se anota, cómo se cuenta y el formulario, una cosa por pantalla (ADR 381).
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { cambiarQue, escogerQue, llenarAMano } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -26,17 +26,17 @@ async function abrir(page, extra = {}, escribe = true) {
   await page.waitForSelector('#sec-dash.active');
   await registrar(page, escribe);
 }
-/** Toca el + y, si se pide, "Escribir". */
+/** Toca el + y, si se pide, llena un gasto a mano. */
 async function registrar(page, escribe = true) {
   await page.click('.nav-item--registrar');
-  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué anotamos?');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué quieres anotar?');
   await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
-  if (escribe) await page.click('#mano-pie [data-action="apunte-escribir"]');
+  if (escribe) await llenarAMano(page);
 }
 /** De escribir a las otras formas: hablar, un documento o un mensaje. */
-const lasFormas = async (page) => { const enlace = page.locator('[data-action="apunte-formas"]'); if (await enlace.isVisible()) await enlace.click(); };
+const lasFormas = async (page) => { if (await page.locator('#modal-mano[data-pantalla="apunte"]').count()) await page.click('#mano-atras'); else await escogerQue(page); };
 const teclas = async (page, ...cuales) => { for (const t of cuales) await page.click(`#mano-teclas [data-tecla="${t}"]`); };
-const opcion = (page, tipo) => page.click(`.apu-opcion[data-tipo="${tipo}"]:not([data-retiro])`);
+const opcion = cambiarQue;
 const boton = page => page.locator('#mano-pie [data-action="mano-guardar"]');
 /** Escribe en qué fue y sale del campo, como al cerrar el teclado del celular. */
 const nombre = async (page, texto) => { await page.fill('#mano-nombre', texto); await page.locator('#mano-nombre').blur(); };
@@ -57,8 +57,7 @@ const decir = async (page, texto) => {
 
 test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guarda sin nombre', async ({ page }) => {
   await abrir(page);
-  await expect(page.locator('.apu-opcion')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro', 'Otra cosa']);
-  await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Gasto');
+  await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
   await expect(page.locator('#mano-monto')).toBeFocused();
   await expect(page.locator('#mano-monto')).toHaveAttribute('inputmode', 'none');
   await teclas(page, '1', '8', '000');
@@ -70,7 +69,8 @@ test('al escribir, abre en el valor de un gasto, con el teclado de Finko, y guar
   await expect(page.locator('.fk-toast')).toContainText('Sin nombre, $18.000');
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.cuentaId])).toEqual([[18000, 'a']]);
   await page.getByRole('button', { name: 'Anotar otro' }).click();
-  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
+  await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame tu gasto');
+  await llenarAMano(page);
   await expect(page.locator('#mano-monto')).toHaveValue('');
 });
 
@@ -122,7 +122,7 @@ test('una transferencia mueve el dinero y no cuenta como gasto', async ({ page }
 test('sacar efectivo crea la cuenta Efectivo, y Deshacer la quita', async ({ page }) => {
   await abrir(page);
   await teclas(page, '1', '0', '0', '000');
-  await page.click('.apu-opcion[data-retiro]');
+  await opcion(page, 'retiro');
   await expect(page.locator('label[for="mano-monto"]')).toHaveText('¿Cuánto sacaste?');
   await expect(page.locator('#mano-queda')).toContainText('Efectivo queda en $100.000');
   await boton(page).click();
@@ -166,7 +166,7 @@ test('una transferencia que fue para alguien más pasa a préstamo', async ({ pa
   await opcion(page, 'transferir');
   await page.click('[data-hoja="paraQuien"]');
   await page.locator('#mano-mini').getByRole('button', { name: /Un préstamo/ }).click();
-  await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText('Préstamo');
+  await expect(page.locator('#mano-titulo')).toHaveText('Presté');
   await nombre(page, 'Andrés');
   await expect(page.locator('#mano-si')).toContainText('Andrés te debe $50.000. No cuenta como gasto.');
   await boton(page).click();
@@ -254,7 +254,7 @@ test.describe('hablar', () => {
     await expect(page.locator('#mano-monto')).toHaveCount(0);
     await expect(page.locator('#mano-pie button')).toHaveText(['Empezar a hablar']);
     await page.getByRole('button', { name: 'Volver' }).click();
-    await expect(page.locator('[data-action="apunte-hablar"]')).toBeFocused();
+    await expect(page.locator('.ent__titulo')).toBeFocused();
     await decir(page, 'le presté 50 mil a Andrés');
     await expect(page.locator('.fac__cab > b')).toHaveText('Préstamo');
     await expect(page.locator('#mano-monto')).toHaveValue('50.000');
@@ -304,9 +304,9 @@ test.describe('hablar', () => {
     await decir(page, 'almuerzo 18 mil con Nequi');
     const queEs = async () => { await page.click('.apu-dicho'); await page.click('#mano-mini [data-hoja="queEs"]'); };
     // La factura solo dice qué es: no lo vuelve a preguntar.
-    await expect(page.locator('.fac__cab button, #mano-cuerpo .apu-opcion')).toHaveCount(0);
+    await expect(page.locator('.fac__cab button')).toHaveCount(0);
     await queEs();
-    await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Transferencia', 'Retiro', 'Otra cosa']);
+    await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Retiro', 'Transferencia', 'Otra cosa']);
     await page.click('.que-es [data-es="ingreso"]');
     await expect(page.locator('.fac__cab > b')).toHaveText('Ingreso');
     await expect(page.locator('.apu-dicho')).toBeFocused();
@@ -420,20 +420,23 @@ test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {
   await registrar(page);
   await expect(page.locator('.mano-borrador')).toContainText('Taxi, $25.000');
   await page.click('[data-action="apunte-seguir"]');
-  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
+  await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
   await expect(page.locator('#mano-monto')).toHaveValue('25.000');
   await expect(page.locator('#mano-nombre')).toHaveValue('Taxi');
 });
 
-test('"Otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', async ({ page }) => {
+test('en Día a día, "Anotar otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', async ({ page }) => {
   await abrir(page);
+  await page.click('#modal-mano [data-action="modal-close"]');
+  await page.goto('/#gast');
+  await page.click('.nav-item--registrar');
+  await llenarAMano(page);
   await teclas(page, '4', '0', '000');
   await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
   await expect(page.locator('#mano-titulo')).toHaveText('¿Qué es?');
   await expect(page.locator('#mano-arriba')).toHaveText('Conservas lo que ya llenaste.');
-  await expect(page.locator('#mano-cuerpo')).toContainText('Con más datos');
   await page.click('#mano-atras');
-  await expect(page.locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
+  await expect(page.locator('#mano-titulo')).toHaveText('Gasté');
   await expect(page.locator('#mano-monto')).toHaveValue('40.000');
   await page.click('#mano-cuerpo [data-action="mano-cambiar"]');
   await page.click('[data-action="mano-tipo"][data-tipo="metas"]');
@@ -441,22 +444,76 @@ test('"Otra cosa" lleva a lo demás con lo ya escrito, y la flecha devuelve', as
   await expect(page.locator('#mano-monto')).toHaveValue('40.000');
 });
 
-// ADR 375: la factura entera sobre las formas, sin deslizar.
-for (const [ancho, alto] of [[360, 740], [393, 787], [430, 932]]) {
-  test(`a ${ancho} por ${alto} cabe todo sin deslizar, y hablar pesa como el documento`, async ({ page }) => {
+// ADR 381: una cosa por pantalla, con todo a la vista. Tino sale grande o no sale.
+for (const [ancho, alto, conTino] of [[320, 568, true], [360, 640, true], [360, 780, true], [430, 932, true], [390, 410, false]]) {
+  test(`a ${ancho} por ${alto}, qué y cómo se ven completos${conTino ? '' : ', sin Tino'}`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
-    await abrir(page, { cuentas: [cta('a', 'Bancolombia', 'Bancolombia', 1000000), cta('b', 'Nequi', 'Nequi', 200000)] }, false);
-    for (const cual of ['[data-tipo="gasto"]', '[data-tipo="ingreso"]', '[data-tipo="presto"]', '[data-tipo="transferir"]:not([data-retiro])', '[data-retiro]']) {
-      await page.click(`.apu-opcion${cual}`);
-      const [sobra, ...altos] = await page.evaluate(() => {
-        const cuerpo = document.getElementById('mano-form');
-        return [cuerpo.scrollHeight - cuerpo.clientHeight, ...['.formas__hablar', '.formas__documento'].map(x => Math.round(document.querySelector(`#mano-pie ${x}`).getBoundingClientRect().height))];
-      });
-      expect(sobra, cual).toBeLessThanOrEqual(1);
-      expect(altos[0], cual).toBe(altos[1]);
+    await abrir(page, {}, false);
+    const mirar = donde => page.evaluate((x) => {
+      const ent = document.querySelector('.ent');
+      const titulo = ent.querySelector('.ent__titulo').getBoundingClientRect();
+      const cuadros = [...ent.querySelectorAll('.ent-cuadro')].map(e => e.getBoundingClientRect());
+      const tino = ent.querySelector('.ent__tino').getBoundingClientRect();
+      return { x, tapados: cuadros.filter(c => c.bottom > window.innerHeight || c.right > window.innerWidth).length, cortados: [...ent.querySelectorAll('.ent-cuadro, .ent__barra')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length, tino: tino.height > 0, sobreElTitulo: tino.height > 0 && tino.top < titulo.bottom - 1 };
+    }, donde);
+    const bien = x => ({ x, tapados: 0, cortados: 0, tino: conTino, sobreElTitulo: false });
+    await expect.poll(() => mirar('que')).toEqual(bien('que')); // espera a que la ventana termine de subir
+    for (const tipo of ['gasto', 'ingreso', 'presto', 'retiro', 'transferir']) {
+      await escogerQue(page, tipo);
+      await expect.poll(() => mirar(tipo)).toEqual(bien(tipo));
+      await page.click('.ent [data-action="mano-atras"]');
     }
   });
 }
+
+test('cada cuadro lleva a su formulario, con el color de donde queda', async ({ page }) => {
+  await abrir(page, {}, false);
+  for (const [tipo, pregunta, nombreDeAqui, parte] of [['gasto', 'Cuéntame tu gasto', 'Gasté', 'gast'], ['ingreso', 'Cuéntame qué te llegó', 'Me llegó', 'tesoreria'], ['presto', 'Cuéntame qué prestaste', 'Presté', 'personales'], ['retiro', 'Cuéntame qué retiraste', 'Retiré', 'tesoreria'], ['transferir', 'Cuéntame qué pasaste', 'Transferí', 'tesoreria']]) {
+    await escogerQue(page, tipo);
+    await expect(page.locator('.ent__titulo')).toHaveText(pregunta);
+    await expect(page.locator('.ent__titulo')).toBeFocused();
+    await page.click('.ent [data-action="apunte-escribir"]');
+    await expect(page.locator('#mano-titulo')).toHaveText(nombreDeAqui);
+    await expect(page.locator('#modal-mano')).toHaveAttribute('data-parte', parte);
+    await page.click('#mano-atras');
+    await page.click('.ent [data-action="mano-atras"]');
+  }
+});
+
+test('deslizar a la derecha vuelve un paso; hacia abajo o poquito, no', async ({ page }) => {
+  await abrir(page);
+  await teclas(page, '5', '000');
+  const deslizar = (dx, dy) => page.evaluate(([x, y]) => {
+    const lugar = document.querySelector('.ent') ?? document.getElementById('mano-titulo');
+    const toque = (cx, cy) => new window.Touch({ identifier: 1, target: lugar, clientX: cx, clientY: cy });
+    lugar.dispatchEvent(new window.TouchEvent('touchstart', { bubbles: true, touches: [toque(100, 300)], changedTouches: [toque(100, 300)] }));
+    lugar.dispatchEvent(new window.TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [toque(100 + x, 300 + y)] }));
+  }, [dx, dy]);
+  const pantalla = page.locator('#modal-mano');
+  await deslizar(40, 0);
+  await deslizar(120, 200);
+  await expect(pantalla).toHaveAttribute('data-pantalla', 'apunte');
+  await deslizar(140, 10);
+  await expect(pantalla).toHaveAttribute('data-pantalla', 'como');
+  await deslizar(140, 10);
+  await expect(pantalla).toHaveAttribute('data-pantalla', 'que');
+  await deslizar(140, 10);
+  await expect(pantalla).toHaveAttribute('data-pantalla', 'que');
+  // Lo que se llevaba sigue ahí.
+  await llenarAMano(page, 'ingreso');
+  await expect(page.locator('#mano-monto')).toHaveValue('5.000');
+});
+
+test('Leer documento deja escoger entre la cámara y un archivo', async ({ page }) => {
+  await abrir(page, { config: { ...estadoBase().config, avisoFoto: '2026-12-01' } }, false);
+  await escogerQue(page);
+  for (const cual of ['foto', 'archivo']) {
+    await page.click('[data-action="apunte-documento"]');
+    const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click(`#mano-mini [data-action="apunte-${cual}"]`)]);
+    expect(elegir).toBeTruthy();
+    await expect(page.locator('#mano-mini [role="dialog"]')).toBeHidden();
+  }
+});
 
 for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
   test(`a ${ancho}px caben las cinco, con el teclado puesto`, async ({ page }) => {
@@ -465,9 +522,6 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
     await teclas(page, '1', '0', '0', '000', '000');
     for (const tipo of ['ingreso', 'transferir', 'presto', 'gasto']) {
       await opcion(page, tipo);
-      // Con el valor puesto, el teclado le deja el espacio a lo demás; vuelve al tocar el valor.
-      await expect(page.locator('#mano-teclas')).toBeHidden();
-      await page.click('#mano-monto');
       // Una pregunta de 1 px es solo para el lector de pantalla: a la vista va dentro del campo.
       const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, p, b, span, label)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
       expect(seSale, tipo).toEqual([]);
@@ -497,7 +551,12 @@ for (const tema of ['light', 'dark']) {
     for (const tipo of ['ingreso', 'transferir', 'presto']) { await opcion(page, tipo); await revisar(tipo); }
     await page.click('#modal-mano [data-action="modal-close"]');
     await registrar(page, false);
-    await revisar('las formas');
+    await revisar('qué se anota');
+    await escogerQue(page);
+    await revisar('cómo se anota');
+    await page.click('[data-action="apunte-documento"]');
+    await revisar('de dónde sale el documento');
+    await page.click('#mano-mini .mini-hoja__cerrar');
     await page.click('[data-action="apunte-hablar"]');
     await revisar('antes de hablar');
     await page.click('[data-action="apunte-empezar"]');
@@ -640,6 +699,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
 test('al hablar en un teléfono bajito, lo último que se dijo queda a la vista', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await abrir(page, {}, false);
+  await escogerQue(page);
   await page.click('[data-action="apunte-hablar"]');
   await expect(page.locator('.apu-oye [data-pose="oreja"]')).toBeVisible();
   await page.click('[data-action="apunte-empezar"]');
