@@ -79,6 +79,7 @@
   - El nombre va en la barra de arriba, y la pregunta, debajo.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - Volver y cerrar son la punta redondeada de la barra, de su mismo color y con una curva dorada ([imagen](aprobado/registrar-volver.jpg), 381 D21).
+  - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la muestra.
 - **Sigue:** poner en la muestra los Tinos que falten, a medida que lleguen. Se programa en su turno, por partes: [el plan](relevo/factura-al-final/README.md). Antes se une [lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376), aprobado y programado: le faltan pruebas.

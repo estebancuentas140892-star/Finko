@@ -308,7 +308,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #tit-c:empty,#tit-v:empty,.inicio #preguntas,.inicio #panel{display:none!important}
 /* la barra con el nombre, la pregunta y Tino apoyado en los cuadros */
 #abre .leer,#voz .leer,#llenar.inicio .leer{inset:0!important;padding:0!important;justify-content:flex-start!important;overflow:visible!important}
-#abre .cab,#voz .cab,#llenar.inicio .cab{border-radius:0!important;box-shadow:none!important;z-index:2;pointer-events:none}.cab .volver{pointer-events:auto}
+#abre .cab,#voz .cab,#llenar.inicio .cab{border-radius:0 0 26px 26px!important;box-shadow:inset 0 -2px 0 #e9bd48!important;z-index:2;pointer-events:none}.cab .volver{pointer-events:auto}
 #abre .volver,#voz .volver,#llenar.inicio .volver{z-index:3;top:calc(6px + env(safe-area-inset-top,0px))!important}
 .placa{align-self:stretch;flex:none;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 66px 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--z));border-radius:0 0 26px 26px;box-shadow:inset 0 -2px 0 #e9bd48,0 6px 14px rgb(0 0 0/.3)}
 .placa p{margin:0!important;display:flex;gap:9px;align-items:center;font-size:1.1875rem!important;font-weight:600!important;color:#fff!important;white-space:nowrap}
@@ -316,7 +316,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #abre .leer .tino,#voz .leer .tino,#llenar.inicio .leer .tino{max-height:none!important;max-width:96%!important;flex:0 1 min(48dvh,400px)!important;min-height:0;order:2}
 #abre .leer .tino{translate:0 9.5%}#abre .cuerpo{padding-top:clamp(9px,1.7dvh,14px)!important}
 #llenar.inicio .leer .p-gaste{width:auto;translate:-7.7% 10.2%}#llenar.inicio .leer .p-llego{width:auto;translate:0 3.32%}#llenar.inicio .cuerpo:has(.como){padding-top:clamp(9px,1.7dvh,14px)!important}
-#abre .cuerpo,#voz .cuerpo,#llenar.inicio .cuerpo{box-shadow:inset 0 2px 0 #e9bd48;position:relative}
+/* la curva pasa por delante de Tino: nada se sale por la esquina */#abre .cab::after,#voz .cab::after,#llenar.inicio .cab::after{content:'';position:absolute;z-index:2;left:0;bottom:0;width:26px;height:26px;pointer-events:none;background:radial-gradient(circle at 100% 0,transparent 25.7px,var(--bg) 26.3px),radial-gradient(circle at 100% -2px,transparent 25.7px,#e9bd48 26.3px)}
+#abre .cuerpo,#voz .cuerpo,#llenar.inicio .cuerpo{box-shadow:none!important;border-radius:0!important;position:relative}
 #abre .cu:not(.pl){font-size:min(1.1875rem,5.3vw)}#abre .cu small{display:block!important;font-size:max(13px,min(.9375rem,4vw));opacity:.95}#abre .cu:nth-child(5) small{text-align:left}
 #abre .cu:nth-child(5):has(small){display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:1px 12px}#abre .cu:nth-child(5):has(small) .dib{grid-row:1/3}#abre .cu:nth-child(5):has(small) .nom{align-self:end;text-align:left}
 .placa .es .ico{background:none;box-shadow:none;width:30px;height:30px}.placa .es .ico svg{width:28px;height:28px}

@@ -56,7 +56,7 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
-| Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp) (la flecha y la frase son las de antes), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
+| Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |
@@ -75,7 +75,7 @@ Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`r
 
 - Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
-- Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D21).
+- Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D22).
 - Faltan los Tinos de Presté, Retiré, Transferí y Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
 
 ## Lo que la muestra no trae
