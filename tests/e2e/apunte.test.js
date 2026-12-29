@@ -354,6 +354,8 @@ test.describe('hablar', () => {
     await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
     await expect(page.locator('.formas__hablar')).toBeVisible();
+    // Letra clara sobre el verde: el color de los demás botones no la puede pisar.
+    await expect(page.locator('.formas__hablar')).toHaveCSS('color', await page.locator('.formas__documento').evaluate(e => getComputedStyle(e).color));
     await expect(page.locator('#mano-monto')).toBeVisible();
   });
 });
