@@ -972,26 +972,30 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de 
 
 ## 35. "¿Qué quieres anotar?"
 
-Sale en: el + de Inicio, al abrirlo. **Se corrige `asomado`, no se dibuja otro:** Astrid probó dos poses nuevas (la mano en la barbilla y los brazos sobre la línea) y prefiere cómo se apoya el de hoy (2026-12-29). Se adjuntan cuatro cosas: [el dibujo de hoy](../../assets/tino/tino-asomado.webp), el [boceto](tino/boceto-que.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-que.webp).
+Sale en: el + de Inicio, al abrirlo. **El cuerpo y la pose de `asomado`, con la cabeza del original.** Astrid probó dos poses nuevas y prefiere cómo se apoya el de hoy, pero le ve la cara más grande que a Tino, y es verdad (2026-12-29). Se adjuntan cinco cosas: [el dibujo de hoy](../../assets/tino/tino-asomado.webp), el [boceto](tino/boceto-que.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg), la [ventana vacía](tino/ventana-que.webp) y la cabeza de ese SVG, de cerca.
 
 ```text
-Te adjunto cuatro archivos.
+Te adjunto cinco archivos.
 
-1. EL DIBUJO DE HOY (dibujo-de-hoy): es el que vas a corregir. PARTE DE ESTE DIBUJO. No hagas uno nuevo.
-2. EL BOCETO (boceto): es ese mismo dibujo con lo que cambia marcado. Lo rojo es lo que sobra y lo punteado es lo que falta. No copies las marcas, los números ni los textos.
-3. EL SVG DE TINO (tino-original): es el personaje original. Úsalo solo para ver qué tan delgado es su cuello y cómo es el carriel completo.
+1. EL DIBUJO DE HOY (dibujo-de-hoy): de aquí salen el cuerpo, los brazos, las manos y la forma de apoyarse. NO uses su cabeza.
+2. EL BOCETO (boceto): así debe quedar. Ya tiene la cabeza correcta puesta sobre el cuerpo de hoy, en su lugar y su tamaño. Lo rojo es lo que sobra y lo punteado es lo que falta unir o completar. No copies las marcas, los números, los textos ni el corte que se ve en el cuello.
+3. EL SVG DE TINO (tino-original): es el personaje original. LA CABEZA Y EL CUELLO SE COPIAN DE AQUÍ, sin cambiarles nada. También muestra cómo es el carriel completo.
 4. LA VENTANA VACÍA (ventana-que): es la pantalla real de la app. Úsala solo para la segunda imagen.
+5. LA CABEZA DE CERCA (cabeza-original): es la misma cabeza del original, en grande, para que la copies bien.
 
 LO QUE NO CAMBIA, porque es lo que me gusta:
 - Cómo se apoya: inclinado hacia adelante, con los codos abiertos, los brazos cruzados y las dos manos colgando por delante del borde.
-- La cabeza, las orejas, el lápiz, los ojos, las cejas, el hocico, los bigotes y la sonrisa abierta con su lengua.
 - El tamaño, el lugar, los colores y el grueso de las líneas.
 
-LO ÚNICO QUE CAMBIA:
-1. El cuello, un poco más delgado: 10 % menos que hoy. Quita lo rojo de la nuca y de la espalda.
-2. El cuerpo, un poco más angosto: 12 % menos que hoy, repartido entre la espalda y el lado de afuera del brazo derecho. No lo adelgaces más: se pierde la postura.
-3. Los brazos: del mismo grueso o apenas más delgados, nunca más gruesos.
-4. El carriel, completo. Hoy sale cortado por debajo: termina la bolsa, con sus manchas y su broche dorado enteros, como en el SVG. No baja más que las manos.
+LO QUE CAMBIA:
+1. La cabeza: es la del Tino original, con las mismas orejas, lápiz, cejas, ojos y sonrisa abierta con su lengua. En el dibujo de hoy la cara se ve más ancha. Fíjate en tres cosas:
+   - El hocico, delgado: baja en una curva suave y termina en punta.
+   - La nariz, pequeña.
+   - El ojo del fondo, angosto y pegado al borde de la cara. No lo dibujes completo ni de frente.
+2. El cuello: delgado, como el del original. Únelo con los hombros sin ensancharlo.
+3. El cuerpo, un poco más angosto por el lado de afuera del brazo derecho. Quita solo lo rojo: si lo adelgazas más, se pierde la postura.
+4. Los brazos: del mismo grueso o apenas más delgados, nunca más gruesos.
+5. El carriel, completo. Hoy sale cortado por debajo: termina la bolsa, con sus manchas y su broche dorado enteros, como en el SVG. No baja más que las manos.
 
 DÓNDE TERMINA: el cuerpo termina en un corte recto y horizontal, donde se apoyan los brazos, sin contorno en ese corte. Solo las manos y el carriel bajan de ahí. Las piernas no se ven.
 
@@ -1002,8 +1006,8 @@ ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 ESTILO: caricatura vectorial plana, igual al dibujo de hoy. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
-1. Al poner tu dibujo encima del de hoy, ¿la cabeza, los brazos y las manos caen en el mismo lugar? Si la pose cambió, vuelve a empezar desde el dibujo de hoy.
-2. ¿El cuello y el cuerpo quedaron un poco más delgados, sin perder la inclinación?
+1. Al poner tu dibujo encima del boceto, ¿la cabeza cae sobre la cabeza y los brazos y las manos sobre los de hoy? Si no, vuelve a empezar desde el boceto.
+2. ¿El hocico, la nariz y el ojo del fondo son iguales a los del original, sin verse más grandes?
 3. ¿El carriel está completo, sin ningún lado cortado?
 4. ¿Hay exactamente dos brazos y dos manos?
 Si algo falla, corrígelo antes de entregar.
