@@ -30,6 +30,9 @@
   .ent-punta:active { background: var(--fk-esquina-apretada); }
   .con-mini .ent-punta:focus-visible { outline: 3px solid var(--fk-portada-tinta); outline-offset: -7px; }
 
+  /* El aviso va debajo de la barra: no tapa volver ni cerrar (ADR 391). */
+  #modal-mano[data-open]:is([data-pantalla="que"], [data-pantalla="como"]) ~ .fk-toast { top: calc(66px + env(safe-area-inset-top, 0px)); bottom: auto; }
+
   /* Tino, apoyado en la línea dorada. El que viene en dos capas pasa el cuerpo
      por detrás de ella y la mano o el carriel por delante; `--baja`: cuánto. */
   .ent__tino { flex: 0 1 min(48dvh, 400px); min-height: 0; max-width: 96%; }

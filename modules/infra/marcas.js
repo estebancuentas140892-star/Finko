@@ -184,7 +184,7 @@ export function coloresDeTarjeta(marca) {
 
 /** Los tonos de cada color, para CSS. Se calculan una vez: en una lista se repiten. */
 const _TONOS = new Map();
-function _tonos(color) {
+export function tonosDelColor(color) {
   if (!_TONOS.has(color)) {
     const t = tonosDeMarca(color);
     _TONOS.set(color, `--marca-color:${t.color};--marca-luz:${t.luz};--marca-base:${t.base};--marca-hondo:${t.hondo}${blancoSeLee(t.base) ? ';--marca-letra:#ffffff' : ''}`);
@@ -248,6 +248,6 @@ export function tejaMarca(marca) {
 
   // Un cuadro blanco lleva un borde fino: si no, se pierde en el tema claro.
   return `<span class="bank-avatar${color.toLowerCase() === '#ffffff' ? ' bank-avatar--claro' : ''}"
-               style="background:${fondoDeMarca(marca)};color:var(--fk-logo-letra,${texto});${_tonos(color)}"
+               style="background:${fondoDeMarca(marca)};color:var(--fk-logo-letra,${texto});${tonosDelColor(color)}"
                aria-hidden="true">${contenido}</span>`;
 }

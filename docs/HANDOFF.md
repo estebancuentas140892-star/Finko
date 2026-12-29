@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9345/9345 (2026-12-29, SW v1180) |
-| Tests E2E | 1.551/1.551 y tres que dependen del día (SW v1180). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9349/9349 (2026-12-29, SW v1181) |
+| Tests E2E | 1.557/1.557 y tres que dependen del día (SW v1181). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El aviso, del color de su lugar - 2026-12-29**
+Con su logo, y cerrar en la esquina ([ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md)). SW v1181.
 
 **La primera vez, para todos - 2026-12-29**
 Quien toca al azar y personas con discapacidad; las secciones, sin flecha de volver ([ADR 385](DECISIONS/385-la-primera-vez-para-todos.md)). SW v1180.
@@ -40,9 +43,6 @@ Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y
 
 **El teclado de los valores hace cuentas - 2026-12-29**
 Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
-
-**El + empieza por qué y cómo, con Tino - 2026-12-29**
-Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). SW v1175.
 
 ---
 
