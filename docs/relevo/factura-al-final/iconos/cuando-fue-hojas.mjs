@@ -1,0 +1,9 @@
+import { createRequire } from 'module';import {readFileSync} from 'fs';
+const {chromium}=createRequire('/home/user/Finko/')('playwright');const im=n=>'data:image/png;base64,'+readFileSync('/tmp/t/cf-'+n+'.png').toString('base64');
+const b=await chromium.launch();const q=await b.newPage({viewport:{width:1251,height:300},deviceScaleFactor:1.6});
+const css='<style>body{margin:0;padding:20px;background:#fff;font:600 24px Arial;color:#12352b}.r{display:flex;gap:16px}.r>div{width:393px}.p{margin-top:12px;border-radius:20px;height:787px;background-size:393px 787px;box-shadow:0 0 0 1px #0001}.i{margin-top:12px;height:158px;border-radius:20px;background-size:393px 787px}</style>';
+const d=(c,n,pos='0 0')=>`<div class="${c}" style="background-image:url(${im(n)});background-position:${pos}"></div>`;
+const f=async(o,h)=>{await q.setContent(css+h);await q.screenshot({path:'/mnt/project-files/registrar/lienzo-7/'+o,type:'jpeg',quality:92,fullPage:true})};
+await f('7.7-conversacion-clara.jpg',`<div class=r><div>a) Tino en blanco${d('p','a1-light')}</div><div>b) Tino en verde Finko${d('p','b2-light')}</div><div>De noche, igual para las dos${d('p','a1-dark')}</div></div>`);
+await f('7.7-iconos.jpg',`<div class=r>${[['a1','1. Taco de pared'],['b2','2. Almanaque con el mes'],['a3','3. Colgado de una puntilla']].map(([n,t])=>`<div>${t}${d('i',n+'-light','0 -383px')}${d('i',n+'-dark','0 -383px')}</div>`).join('')}</div><div class=r style="margin-top:28px">${[['a1','A. El día encerrado'],['b2','B. Devolverse en los días'],['a3','C. Buscar el día']].map(([n,t])=>`<div>${t}${d('i',n+'-light','0 -694px').replace('class="i"','class="i" data-x').replace('background-position','height:82px;background-position')}${d('i',n+'-dark','0 -694px').replace('background-position','height:82px;background-position')}</div>`).join('')}</div>`);
+await b.close();
