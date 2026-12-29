@@ -479,6 +479,23 @@
   --fk-anota-cobre-3: #c9743f;
   --fk-anota-cobre-4: #f0b48c;
   --fk-anota-cobre-5: #b5602c;
+  /* Cómo se cuenta: un color para cada una, distintos de los de arriba (D27). */
+  --fk-anota-frambuesa-1: #cd77a1;
+  --fk-anota-frambuesa-2: #b33170;
+  --fk-anota-frambuesa-3: #7e0045;
+  --fk-anota-frambuesa-4: #b9437c;
+  --fk-anota-ocre-1: #eec768;
+  --fk-anota-ocre-2: #a87205;
+  --fk-anota-ocre-3: #754e02;
+  --fk-anota-ocre-4: #c58d22;
+  --fk-anota-morado-1: #a285cb;
+  --fk-anota-morado-2: #7246b0;
+  --fk-anota-morado-3: #491d80;
+  --fk-anota-morado-4: #7e56b7;
+  --fk-anota-pizarra-1: #8c9ba9;
+  --fk-anota-pizarra-2: #51677c;
+  --fk-anota-pizarra-3: #2b3e52;
+  --fk-anota-pizarra-4: #607487;
   --fk-anota-sombra: 0 4px 3px rgba(30, 25, 10, 0.35);
   --fk-anota-canto-cobre: drop-shadow(0 1.5px 0 #7a3414) drop-shadow(0 1.5px 0 #3a1606) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.45));
   --fk-anota-honda: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 8px 16px -3px rgba(23, 40, 30, 0.42);

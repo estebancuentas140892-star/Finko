@@ -67,7 +67,7 @@ export const htmlQue = () => _pantalla({
 export const htmlComo = (o, { voz, cierra }) => _pantalla({
   es: o.es, cierra, nombre: o.verbo, titulo: o.cuenta, tino: tinoDe(o.es),
   cuadros: `<div class="ent-cuadros ent-cuadros--como${voz ? '' : ' ent-cuadros--sin-voz'}" role="group" aria-label="Cómo lo anotas">${_FORMAS.filter(x => voz || !x.voz).map(x => _cuadro({
-    datos: `data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--corto',
+    datos: `data-modo="${x.accion.slice(7)}" data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--corto',
   })).join('')}</div>`,
 });
 

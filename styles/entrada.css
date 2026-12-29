@@ -64,6 +64,10 @@
   [data-es="ingreso"] { --anota-metal: url("#anota-verde") var(--fk-anota-verde-2); --anota-3: var(--fk-anota-verde-3); }
   [data-es="retiro"] { --anota-metal: url("#anota-azul") var(--fk-anota-azul-2); --anota-3: var(--fk-anota-azul-3); }
   [data-es="transferencia"] { --anota-metal: url("#anota-turquesa") var(--fk-anota-turquesa-2); --anota-3: var(--fk-anota-turquesa-3); }
+  [data-modo="hablar"] { --anota-metal: url("#anota-frambuesa") var(--fk-anota-frambuesa-2); --anota-3: var(--fk-anota-frambuesa-3); }
+  [data-modo="documento"] { --anota-metal: url("#anota-ocre") var(--fk-anota-ocre-2); --anota-3: var(--fk-anota-ocre-3); }
+  [data-modo="mensaje"] { --anota-metal: url("#anota-morado") var(--fk-anota-morado-2); --anota-3: var(--fk-anota-morado-3); }
+  [data-modo="escribir"] { --anota-metal: url("#anota-pizarra") var(--fk-anota-pizarra-2); --anota-3: var(--fk-anota-pizarra-3); }
   .ent-cuadro:active { transform: translateY(1px) scale(0.98); }
   .ent-cuadro:nth-child(1) { border-top-left-radius: 28px; }
   .ent-cuadro:nth-child(2) { border-top-right-radius: 28px; }
