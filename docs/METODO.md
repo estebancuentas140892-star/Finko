@@ -48,6 +48,8 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le muestra otra vez si un arreglo cambia lo aprobado.
 
+**En el lienzo, un apartado a la vez** (regla del usuario, 2026-12-29): lo revisa, escoge, ve cómo quedó y lo aprueba; se prueba, se publica y sale del lienzo ([cómo](relevo/lienzo-al-dia.md)).
+
 **Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
@@ -89,12 +91,11 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 - Español sencillo, de tú, sin palabras técnicas. Primero el resultado y después el detalle.
 - Listas, números y tablas cortas en vez de párrafos largos. También en los documentos.
-- Una decisión a la vez, con opciones claras y una recomendada.
 - Si algo falló, no se probó o quedó por fuera, se dice.
 
 **Cómo se le entrega algo** (regla del usuario, 2026-12-24: explicar todo otra vez es lo que quiere evitar):
 
-1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte. Él no tiene que decir "agrégale esto".
+1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
@@ -146,7 +147,7 @@ ADR, CHANGELOG y fichas de contexto conservan su plantilla.
 
 ## 8. Que otra cuenta pueda seguir
 
-Una sesión se queda sin uso **sin avisar**, a mitad de una frase. Nadie alcanza a despedirse: lo último que subió es todo lo que dejó.
+Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo que dejó.
 
 **Mientras se trabaja**
 
