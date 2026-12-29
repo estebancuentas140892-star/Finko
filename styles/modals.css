@@ -185,38 +185,6 @@
   .menu-mas__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-.menu-mas__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-4) var(--fk-space-2);
-  background: var(--fk-bg-elevated);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  color: var(--fk-text-primary);
-  text-decoration: none;
-  cursor: pointer;
-  font: inherit;
-  text-align: center;
-  min-height: 96px;
-  transition:
-    background-color var(--fk-transition-fast),
-    border-color var(--fk-transition-fast),
-    transform var(--fk-transition-fast);
-}
-
-.menu-mas__item:hover {
-  background: var(--fk-bg-hover);
-  border-color: var(--fk-border-default);
-  transform: translateY(-2px);
-}
-
-.menu-mas__item:active {
-  transform: translateY(0);
-}
-
 .menu-mas__icon {
   font-size: 1.75rem;
   line-height: 1;
@@ -228,16 +196,6 @@
 .menu-mas__icon.icon {
   --fk-icon-size: var(--fk-icon-xl);
 }
-/* IV.2a: `-text`, no el token crudo (mismo hueco de contraste en tema
-   claro documentado por IV.1 para IV.2/ADR 031; ver nota extensa en
-   layout.css sobre --fk-nav-text). */
-.menu-mas__item[data-section="compromisos"] .icon { color: var(--fk-dom-compromisos-text); }
-.menu-mas__item[data-section="tesoreria"]   .icon { color: var(--fk-dom-tesoreria-text); }
-.menu-mas__item[data-section="personales"]  .icon { color: var(--fk-dom-personales-text); }
-.menu-mas__item[data-section="presupuesto"] .icon { color: var(--fk-dom-presupuesto-text); }
-.menu-mas__item[data-section="metas"]       .icon { color: var(--fk-dom-metas-text); }
-.menu-mas__item[data-section="ahorro"]      .icon { color: var(--fk-dom-ahorro-text); }
-.menu-mas__item[data-section="analisis"]    .icon { color: var(--fk-dom-analisis-text); }
 /* Ajustes (config) no es un dominio financiero: queda monocromo. */
 
 .menu-mas__label {

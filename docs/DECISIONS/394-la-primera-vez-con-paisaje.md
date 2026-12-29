@@ -1,0 +1,28 @@
+# ADR 394: El paisaje y sus colores, en toda la primera vez
+
+- **Fecha:** 2026-12-29
+- **Estado:** En curso. Programado y montado en el lienzo; falta el visto de Astrid.
+- **Alcance:** en el teléfono, "¿Dónde tienes tu dinero?", "Dime cuánto hay", "¿Dónde más tienes?", "¿Dónde más?" y "Entra con tu familia". Extiende el [392](392-como-te-llamas-con-paisaje.md) y cambia el [385](385-la-primera-vez-para-todos.md) D10 y D22 y el [390](390-tino-escribe-y-el-codigo-con-numeros.md) en esas pantallas.
+
+## Contexto
+
+Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió actualizar los demás apartados. Al tocar "Continuar" se pasaba del paisaje a un verde liso con línea dorada: parecían dos aplicaciones.
+
+## Decisión
+
+- **D1. El mismo paisaje arriba,** de día y de noche. Baja un poco: las palmas no cruzan la frase y en la lista se ve el sol o la luna. En un celular bajito queda solo el cielo, detrás del saludo.
+- **D2. Todo flota, sin línea dorada:** el mismo brillo difuminado de los dos bordes grandes. Volver sigue en su esquina, hundida y sin línea.
+- **D3. De noche, cada espacio con su color:** lo que se escribe y el total, en azul; los lugares puestos, "Otro lugar" y las salidas, en gris; solo lo que acepta, en verde. Cada banco conserva el suyo. Lo que falta, en ámbar.
+- **D4. Las teclas de Finko son del mismo lugar:** grises, con los signos en azul. Solo en la primera vez.
+- **D5. De día cambia solo lo de arriba y los bordes:** las casillas ya iban a juego.
+- **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
+
+## Lo que no cambia
+
+- La misma pregunta dentro de Inicio: su portada es verde noche ([304](304-la-portada-de-inicio-verde-noche.md)) y se revisa con Inicio.
+- Las pantallas de los niños y el computador.
+
+## Consecuencias
+
+- Las reglas del paisaje valen para `.pu--saludo` y `.pu--lugares` a la vez, en `styles/saludo.css`.
+- Se quitó el estilo que nadie usaba de cuatro piezas viejas, para que la app no pesara más.

@@ -22,6 +22,7 @@
  * `porque`, `estado` ('lista' o 'propuesta') y `otra: true` si el cambio ya
  * está programado en la copia que dice FK_OTRA. Con `opciones` (nombre, dice,
  * `antes` o `estilo`), se ven hoy y todas, y la primera es la recomendada.
+ * `resuelta: true` la saca del lienzo sin cambiar el número de las demás.
  * `contraste` y `estilo` (CSS de una muestra) sirven en pasos y sugerencias.
  *
  * Con `--sugerencias` al final arma solo las sugerencias y deja "Hoy" como está.
@@ -59,6 +60,7 @@ async function sacar(navegador, url, ventana, paso, tema, archivo) {
   await contexto.addInitScript((t) => { try { localStorage.setItem('fk_theme', t); } catch { /* about:blank */ } }, tema);
   const page = await contexto.newPage();
   page.setDefaultTimeout(8_000);
+  page.setDefaultNavigationTimeout(30_000);
   try {
     await page.clock.setFixedTime(HOY);
     await page.goto('/');
@@ -320,6 +322,7 @@ async function main() {
   const trabajos = ventana.grupos.flatMap((g) => g.pasos.flatMap((paso) =>
     (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).map(([tema, sub]) => ({ paso, tema, sub }))));
   ventana.sugerencias.forEach((s, i) => {
+    if (s.resuelta) return;
     if (typeof s.hoy === 'object') trabajos.push({ paso: { ...s.hoy, id: `s${i + 1}-hoy` }, tema: s.tema ?? 'light', sub: 'claro' });
     if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: o.tema ?? s.tema ?? 'light', sub: 'claro', otra: s.otra }));
     else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: s.tema ?? 'light', sub: 'claro', otra: s.otra });
@@ -340,6 +343,8 @@ async function main() {
           const z = await sacar(navegador, (t.otra ? otra : servidor).url, ventana, t.paso, t.tema, path.join(fotos, `${t.paso.id}-${t.sub}.jpg`));
           if (t.sub === 'claro') zonas[t.paso.id] = z;
         } catch (err) {
+          // Con el equipo ocupado una pantalla puede tardar: se intenta otra vez.
+          if (!t.repetida) { pendientes.push({ ...t, repetida: true }); continue; }
           fallas.push(`${t.paso.id}, ${t.sub}: ${String(err.message).split('\n')[0]}`);
         }
       }
@@ -368,6 +373,7 @@ async function main() {
     if (!soloSugerencias) await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
       tableroTocar(ventana.grupos.filter((g) => !g.soloClaro).flatMap((g) => g.pasos), zonas, img));
     for (const [i, s] of ventana.sugerencias.entries()) {
+      if (s.resuelta) continue;
       await agregar({ archivo: `${ventana.prefijo}-sugerencia-${i + 1}.dc.html`, titulo: `${de} · Error ${i + 1}: ${s.titulo}`, estado: s.estado }, tableroSugerencia(s, i + 1, img));
     }
   } finally {

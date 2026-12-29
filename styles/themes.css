@@ -98,6 +98,7 @@ body.light-theme {
   --fk-pieza-escribir: #ffffff;
   --fk-pieza-suave: #ffffff;
   --fk-aceptar-hueco: #3f6757;
+  --fk-volver-cielo: #2f6b59;
   --fk-paisaje-suelo: #a4d998;
   --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
@@ -447,7 +448,6 @@ body.light-theme.kid {
   .theme-transitioning .topbar,
   .theme-transitioning .bottom-nav,
   .theme-transitioning .menu-mas,
-  .theme-transitioning .menu-mas__item,
   .theme-transitioning .card,
   .theme-transitioning .bento-card,
   .theme-transitioning .list-item,

@@ -5483,22 +5483,6 @@ label.config-accion { cursor: pointer; }
   /* La fila: teja, "Usaste $X de $Y", lo que queda y la barra con su
      pastilla en el color de su estado. */
   .limites-lista { border-radius: 18px; }
-  .limite-fila--estado {
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0 var(--fk-space-3);
-    padding: var(--fk-space-3) 14px;
-  }
-  .limite-fila--estado .limite-fila__teja { display: flex; }
-  .limite-fila--estado .limite-fila__teja .cat-teja { width: 42px; height: 42px; border-radius: 13px; }
-  .limite-fila--estado .limite-fila__info { gap: 0; }
-  .limite-fila--estado .limite-fila__nombre {
-    margin: 0;
-    font-size: 0.90625rem;
-    font-weight: var(--fk-font-semibold);
-    line-height: 1.3;
-  }
   .limite-fila__uso {
     margin: 2px 0 0;
     font-size: var(--fk-text-xs);
@@ -5525,9 +5509,7 @@ label.config-accion { cursor: pointer; }
     font-size: 0.71875rem;
     color: var(--fk-text-muted);
   }
-  .limite-fila__estado-fila,
-  .limite-fila--estado .limite-subs-lista,
-  .limite-fila--estado .limite-subs-lista__resto {
+  .limite-fila__estado-fila {
     grid-column: 2 / -1;
   }
   .limite-fila__estado-fila {
@@ -5550,8 +5532,6 @@ label.config-accion { cursor: pointer; }
     border-radius: inherit;
     background: var(--fk-bien-solido);
   }
-  .limite-fila--estado[data-estado="alerta"] .limite-fila__barra-fill { background: var(--fk-cerca-solido); }
-  .limite-fila--estado[data-estado="excedido"] .limite-fila__barra-fill { background: var(--fk-alerta-solido); }
   .limite-fila__pastilla {
     height: 22px;
     padding: 0 var(--fk-space-2);
@@ -5563,8 +5543,6 @@ label.config-accion { cursor: pointer; }
     line-height: 22px;
     white-space: nowrap;
   }
-  .limite-fila--estado[data-estado="alerta"] .limite-fila__pastilla { background: var(--fk-cerca-fondo); color: var(--fk-cerca); }
-  .limite-fila--estado[data-estado="excedido"] .limite-fila__pastilla { background: var(--fk-alerta-fondo); color: var(--fk-alerta); }
 
   /* La sugerencia: sus dos botones bajo el texto. */
   .limites-sugerencia { align-items: flex-start; }
@@ -7182,43 +7160,6 @@ label.config-accion { cursor: pointer; }
   .limites-cabeza__cuantos { color: var(--fk-text-muted); font-weight: var(--fk-font-medium); }
   .limites-cabeza__nuevo { color: var(--fk-accent-text, var(--fk-accent)); font-weight: var(--fk-font-bold); }
 
-  /* TEL.1a (ADR 199 D2): ni el nombre ni "$X de $Y" bajan de su palabra
-     más larga; "Te pasaste $X" baja de línea si no cabe. */
-  .limite-fila--estado {
-    grid-template-columns: 36px minmax(min-content, 1fr) minmax(min-content, auto);
-    gap: 0 12px;
-    padding: 12px 14px;
-  }
-  .limite-fila--estado .limite-fila__teja .cat-teja { width: 36px; height: 36px; border-radius: 11px; }
-  .limite-fila--estado .limite-fila__nombre { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
-  .limite-fila--estado .limite-fila__uso {
-    font-family: var(--fk-font-display);
-    font-size: 0.78125rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-text-secondary);
-  }
-  .limite-fila--estado .limite-fila__queda {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: baseline;
-    column-gap: 4px;
-    text-align: end;
-    gap: 4px;
-    font-family: var(--fk-font-display);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .limite-fila--estado .limite-fila__queda-txt { margin: 0; font-size: inherit; color: var(--fk-text-secondary); }
-  .limite-fila--estado .limite-fila__queda-monto { font-size: inherit; }
-  .limite-fila--estado .limite-fila__queda--excedido :is(.limite-fila__queda-txt, .limite-fila__queda-monto) { color: var(--fk-alerta); font-weight: var(--fk-font-bold); }
-  .limite-fila--estado .limite-fila__queda--alerta .limite-fila__queda-monto { color: var(--fk-cerca); }
-  .limite-fila--estado .limite-fila__estado-fila { margin-block-start: 9px; }
-  .limite-fila--estado .limite-fila__barra { height: 6px; border-radius: 3px; background: var(--fk-bg-hover); }
-  .limite-fila--estado .limite-fila__barra-fill { background: var(--fk-bien-solido); }
-  .limite-fila--estado[data-estado="alerta"] .limite-fila__barra-fill { background: var(--fk-cerca-solido); }
-  .limite-fila--estado[data-estado="excedido"] .limite-fila__barra-fill { background: var(--fk-alerta-solido); }
-
   .envelope-huerfanas__title { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
   .envelope-huerfanas__btn,
   .envelope-huerfanas__fija { min-height: 56px; }
@@ -7303,10 +7244,6 @@ label.config-accion { cursor: pointer; }
    tiene límite" apagadas; el monto grande al centro, lo que llevas, tres
    montos para tocar y el teclado de Finko. */
 @media (max-width: 1023px) {
-  #modal-presupuesto .modal:has(.limite-pasos--lienzo) .modal__teja { display: none; }
-  #modal-presupuesto .modal:has(.limite-pasos--lienzo) .modal__header { border-bottom: 0; }
-  .limite-pasos--lienzo { --lim: var(--fk-dom-presupuesto); display: flex; flex-direction: column; gap: 12px; }
-  .limite-pasos--lienzo > * { flex: none; }
   .limite-pasos__etapas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
   .limite-pasos__etapa { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .limite-pasos__etapa::before { content: ''; height: 4px; border-radius: 2px; background: var(--fk-border-subtle); }
@@ -7351,29 +7288,6 @@ label.config-accion { cursor: pointer; }
   .limite-cat__s { font-size: 0.78125rem; color: var(--fk-text-secondary); }
   .limite-cat--tiene { border-style: dashed; background: transparent; cursor: default; }
   .limite-cat--tiene :is(.limite-cat__teja, .limite-cat__txt) { opacity: 0.5; }
-
-  /* Paso 2: el monto. */
-  .limite-pasos--lienzo .limite-pasos__modos { background: var(--fk-riel); }
-  .limite-pasos--lienzo .limite-pasos__modo { min-height: 36px; font-size: 0.875rem; text-align: center; }
-  .limite-pasos--lienzo .limite-pasos__partes { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-  .limite-pasos--lienzo .limite-pasos__parte {
-    gap: 6px;
-    width: auto;
-    min-height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--fk-border-default, var(--fk-border-subtle));
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-bg-elevated);
-    font-size: 0.84375rem;
-    font-weight: var(--fk-font-semibold);
-  }
-  .limite-pasos--lienzo .limite-pasos__parte--on {
-    padding: 0 11px;
-    border: 2px solid var(--lim);
-    background: color-mix(in srgb, var(--lim) 14%, transparent);
-    font-weight: var(--fk-font-bold);
-  }
-  .limite-pasos--lienzo .limite-pasos__parte-monto { font-family: var(--fk-font-display); font-weight: var(--fk-font-medium); color: var(--fk-text-muted); }
   .limite-monto { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; text-align: center; }
   .limite-monto__k { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
   .limite-monto__cifra { display: flex; align-items: baseline; justify-content: center; gap: 6px; max-width: 100%; }
@@ -7415,8 +7329,6 @@ label.config-accion { cursor: pointer; }
     cursor: pointer;
   }
   .limite-monto__sugerido[aria-pressed="true"] { border-color: var(--fk-text-primary); background: var(--fk-text-primary); color: var(--fk-bg-base, var(--fk-bg-surface)); font-weight: var(--fk-font-bold); }
-  .limite-pasos--lienzo .limite-pasos__pie { margin-top: 4px; }
-  .limite-pasos--lienzo .limite-pasos__principal { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); }
 }
 
 /* TEL.1b (ADR 199 D9): la cifra de la tarjeta del mes, en las cuatro
@@ -8411,39 +8323,6 @@ label.config-accion { cursor: pointer; }
 }
 
 @media (max-width: 1023px) {
-  /* D8: la fila de un límite. El nombre solo en su renglón; debajo, "$96.000
-     de $60.000" y el veredicto, dos unidades que bajan enteras; la barra al
-     pie. Sin columna a la derecha. */
-  .limite-fila.limite-fila--estado {
-    grid-template-columns: 40px minmax(0, 1fr);
-    align-items: start;
-    gap: 0 12px;
-  }
-  .limite-fila--estado .limite-fila__teja .cat-teja { width: 40px; height: 40px; border-radius: 12px; }
-  .limite-fila--estado .limite-fila__nombre.fila__nombre { font-size: 0.9375rem; line-height: 1.25rem; font-weight: var(--fk-font-semibold); }
-  .limite-fila--estado .lim-par {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1px 12px;
-    margin: 3px 0 0;
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    color: var(--fk-text-secondary);
-  }
-  .limite-fila--estado .lim-par .limite-fila__uso { margin: 0; font-family: inherit; font-size: inherit; color: inherit; }
-  .limite-fila--estado .lim-par strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-  .limite-fila--estado .lim-par .limite-fila__queda {
-    display: inline;
-    margin: 0;
-    font-family: inherit;
-    font-size: inherit;
-    color: var(--fk-text-secondary);
-  }
-  .limite-fila--estado .lim-par .limite-fila__queda--excedido,
-  .limite-fila--estado .lim-par .limite-fila__queda--excedido strong { color: var(--fk-alerta); font-weight: var(--fk-font-semibold); }
-  .limite-fila--estado .lim-par .limite-fila__queda--alerta strong { color: var(--fk-cerca); }
-  .limite-fila--estado .limite-fila__estado-fila { grid-column: 2; }
 
   /* D8: la ficha del gasto. La cuenta: entidad, tipo y lo que queda, cada
      uno en su renglón; "Toca un dato para cambiarlo." al pie, centrado. */

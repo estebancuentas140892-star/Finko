@@ -520,6 +520,10 @@
   --fk-nombre-halo: 0 0 9px rgba(0, 0, 0, 0.5);   /* el borde de arriba del nombre también se ve */
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   /* La noche de "¿Cómo te llamas?" (ADR 392 D13): cada espacio, su color. Cielo y nombre azules, lomas verdes, lo demás gris piedra. */
+  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
+  --fk-esquina-honda-izq: inset 0 6px 12px rgba(0, 0, 0, 0.42), inset -7px -7px 12px -6px rgba(0, 0, 0, 0.36), 0 1.5px 1px rgba(255, 255, 255, 0.12);
+  --fk-noche-tecla: #424a53;
+  --fk-noche-signo: #2a3e59;
   --fk-noche-piedra: linear-gradient(165deg, #4d565f, #3a424a 50%, #2b3239);
   --fk-noche-renglon: linear-gradient(165deg, #363e46, #2b3239);
   --fk-noche-cielo: linear-gradient(165deg, #3a5676, #2a415e 50%, #1e3049);

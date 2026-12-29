@@ -290,7 +290,7 @@ test.describe('primer uso (ADR 271)', () => {
     const anchos = await page.locator('#lugar-duda button').evaluateAll(bs => bs.map(b => Math.round(b.getBoundingClientRect().width)));
     expect(anchos[0]).toBe(anchos[1]);
     await expect(page.locator('.pu-dato #lugar-duda')).toHaveCount(0);
-    await expect(page.locator('.pu-dato:has(#lugar-monto)')).toHaveCSS('background-image', /^linear-gradient.*linear-gradient/);
+    await expect(page.locator('.pu-dato:has(#lugar-monto)')).toHaveCSS('background-image', /rgb\(122, 92, 30\)/);
     await page.locator('[data-action="lugar-son-mil"]').click();
     await expect(onb(page).locator('.pu-listo__monto')).toHaveText('$50.000');
 
@@ -387,7 +387,7 @@ test.describe('primer uso (ADR 271)', () => {
         const q = e.matches('.pu-cuadro') ? e.getBoundingClientRect() : t.getBoundingClientRect();
         return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom - 1 && q.bottom > r.top;
       });
-      return { x: r.left, arriba: Math.abs(r.top) <= 2, color: getComputedStyle(b).backgroundImage !== 'none', seToca: r.width >= 44 && r.height >= 44 && b.contains(document.elementFromPoint(3, 3)), choca };
+      return { x: r.left, arriba: Math.abs(r.top) <= 2, color: getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)', seToca: r.width >= 44 && r.height >= 44 && b.contains(document.elementFromPoint(3, 3)), choca };
     });
     const bien = { x: 0, arriba: true, color: true, seToca: true, choca: false };
     for (const [width, height] of [[393, 787], [430, 932], [360, 640], [780, 360]]) {
@@ -996,6 +996,19 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     await onb(page).locator('.pu-leer-uno').click();
     expect(await fondo('.pu-leer-doc')).toBe(await fondo('.pu__salidas > .pu-enlace'));
   });
+
+  // ADR 394: al tocar Continuar no se cambia de mundo.
+  for (const tema of ['light', 'dark']) {
+    test(`los lugares siguen en el mismo paisaje y sin línea dorada (${tema})`, async ({ page }) => {
+      await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+      await page.goto('/');
+      const paisaje = () => onb(page).locator('.pu-llegada').first().evaluate(e => [getComputedStyle(e).backgroundImage, getComputedStyle(e, '::after').boxShadow].join());
+      const antes = await paisaje();
+      await pasarNombre(page, 'Laura');
+      expect(antes).toContain('url(');
+      expect(await paisaje()).toBe(antes);
+    });
+  }
 
   test('quien vuelve y borra su nombre ve la casilla vacía con su aviso, no el nombre anterior', async ({ page }) => {
     await pasarNombre(page, 'Laura');
