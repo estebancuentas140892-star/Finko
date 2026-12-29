@@ -20,6 +20,25 @@
 - Depende de : nada
 - Modelo     : ver la skill `elegir-modelo`
 
+### LIM.1a - Publicar la limpieza ya hecha
+
+- Prioridad  : alta
+- Estado     : aprobada por Astrid el 2026-12-29, programada en el PR 294
+- Área       : code
+- Objetivo   : que la app deje de cargar estilos y funciones que nadie usa, y el CSV de gastos
+- Pasos      : (1) esperar el PR 287; (2) traer `main` a la rama y subir la versión del SW con `node scripts/huellas.js`; (3) `pnpm run sin-uso`, unidad y E2E completo; (4) comparar las pantallas con `main` en los tres niveles; (5) unir y borrar esta tarjeta
+- Depende de : PR 287
+
+### LEG.2 - Privacidad y términos al día
+
+- Prioridad  : alta
+- Estado     : escritos; falta el visto de Astrid
+- Área       : ambos
+- Objetivo   : que los textos digan lo que la app hace hoy
+- Archivos   : `docs/legal/`, `modules/ui/aceptacion-legal.js`. El cambio completo y su resumen están en los archivos del proyecto, en `textos-legales/`
+- Pasos      : (1) su visto; (2) aplicar el cambio, poner la fecha y subir el SW; (3) E2E completo; (4) unir. El responsable, la ciudad y el correo de contacto los da el usuario; un abogado los revisa
+- Depende de : LIM.1a
+
 ### LIM.1 - Borrar lo que ya no usa ninguna pantalla
 - Prioridad  : baja
 - Estado     : en curso, por partes. Salieron la hamaca, el Inicio de Avanzado y los estilos y funciones que ningún PR abierto toca

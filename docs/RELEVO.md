@@ -74,10 +74,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
-### Poner al día lo viejo (cuenta de Astrid)
+### Poner al día lo viejo (cuenta de Astrid), libre para seguir
 - Rama `claude/project-thread-vyxl18`. En la app: los documentos al día y la regla (PR 293).
-- **Aprobado por Astrid, por publicar:** la limpieza (LIM.1): estilos, archivos y funciones sin uso, e "Importar gastos desde CSV". **Siguiente paso:** entra después del PR 287, se repiten las pruebas y se une.
-- **Se espera de Astrid:** su visto a privacidad y términos.
+- **La limpieza** (PR 294, LIM.1): aprobada por Astrid, sin publicar. **Siguiente paso:** cuando entre el PR 287, los pasos que dice el PR 294.
+- **Privacidad y términos** (LEG.2): escritos, sin su visto. **Siguiente paso:** pedírselo.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
