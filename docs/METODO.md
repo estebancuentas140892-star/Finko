@@ -105,12 +105,13 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 **Lo que cualquiera de las cuatro personas decide en su chat vale para todas las cuentas** (regla del usuario, 2026-12-28: "ser todos en 1"). Si contradice otra regla, vale la última y se le dice.
 
-**Cuando aprueba, escoge o descarta algo, se guarda en ese momento,** antes de seguir (2026-12-28): si la sesión se queda sin uso, nadie más lo sabe.
+**Cuando aprueba, escoge o descarta algo, se guarda en ese momento** (2026-12-28).
 
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día.
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
-3. Commit y `git push`. `pnpm run relevo` ya lo muestra a las demás cuentas, aunque el PR siga abierto.
-4. La opción que escoge dice "Queda aprobada y la ven las cuatro cuentas": con eso, un PR de solo documentos se une sin preguntar otra vez.
+3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
+4. **Lo aprobado va a la app** en su turno, y se prueba en cada espacio donde sale.
+5. La opción que escoge dice "Queda aprobada y la ven las cuatro cuentas": con eso, un PR de solo documentos se une sin preguntar otra vez.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.
 
