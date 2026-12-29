@@ -45,6 +45,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
+### Para el PR 246 (cuenta de Astrid), al traer `main`
+- [APROBADO](APROBADO.md) y las reglas de hoy ya están en `main` (PR 261). **Se conserva su bloque de Primera impresión,** y se borra este.
+
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app desde el PR 251 (ADR 378 y 382), y en "Hoy" del lienzo: las diez sugerencias.
 - **Para el PR 246 (Astrid):** sus siete arreglos ya están en `main`. Le queda lo que sumó después: el total arriba y "Otro lugar" completo.

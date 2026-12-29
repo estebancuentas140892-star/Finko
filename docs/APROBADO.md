@@ -154,5 +154,7 @@
 ## 18. Ajustes
 
 - **Estado:** sin dibujo
-- **Aprobado:** el tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
-- **Sigue:** su turno. El pedido: [`ajustes.md`](relevo/ajustes.md).
+- **Aprobado:**
+  - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
+  - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
+- **Sigue:** su turno. El usuario quiere cambiar más adelante el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).
