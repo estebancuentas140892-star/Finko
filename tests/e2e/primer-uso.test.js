@@ -203,6 +203,23 @@ test.describe('primer uso (ADR 271)', () => {
     });
   }
 
+  test('con un banco ya usado, "Cerrar" va al lado de "Otro", que no se estira (ADR 385 D12)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 873 });
+    await pasarNombre(page);
+    const abrir = () => onb(page).locator('[data-action="lugar-otros"]').click();
+    await abrir();
+    await onb(page).locator('.pu-otros [data-lugar]').nth(3).click();
+    await page.locator('#lugar-monto').fill('5000');
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await abrir();
+    const otro = await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').boundingBox();
+    const cerrar = await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).boundingBox();
+    expect(Math.abs(otro.width - otro.height)).toBeLessThanOrEqual(1);
+    expect([cerrar.y, cerrar.width, cerrar.height].map(Math.round)).toEqual([otro.y, otro.width, otro.height].map(Math.round));
+    expect(cerrar.x).toBeGreaterThan(otro.x);
+  });
+
   test('con un lugar abierto, volver y el atrás llevan a los lugares; el aviso se va al escribir (ADR 378 D3)', async ({ page }) => {
     await pasarNombre(page);
     const volver = onb(page).locator('.pu__volver');

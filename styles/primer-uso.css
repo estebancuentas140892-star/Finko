@@ -297,8 +297,9 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-otros { gap: 6px; padding-inline: 12px; }
 .pu-otros > h2 { margin: 0 0 6px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
 .pu-otros h2:focus { outline: none; }
-.pu-otros > .pu__salidas { position: sticky; bottom: 0; z-index: 1; flex: none; }
 .pu-otros > .pu-lugares { flex: none; }
+.pu-otros .pu-despues { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-weight: var(--fk-font-bold); cursor: pointer; text-align: center; justify-content: center; }
+.pu-otros .pu-despues > .pu-hoja__cerrar { display: none; }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
   .pu__tino { --tino-sol: 230px !important; container-type: normal; flex: 1 1 120px; width: var(--tino-sol); min-height: 170px; }
