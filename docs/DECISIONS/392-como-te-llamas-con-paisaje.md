@@ -1,7 +1,7 @@
 # ADR 392: "¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche
 
 - **Fecha:** 2026-12-29
-- **Estado:** En curso. Falta que Astrid escoja las puntas, dibuje el fondo y dé su visto en el lienzo.
+- **Estado:** En curso. Programado. Falta el fondo de Astrid, en vez del provisional, y su visto en el lienzo.
 - **Alcance:** la primera pantalla de la persona adulta, en el teléfono, y el tema de quien llega por primera vez. Cambia el [388](388-tino-saluda-de-cerca.md) y el [348](348-tino-saluda-sin-cuadro.md) D5; completa el [370](370-el-tema-en-tu-perfil.md).
 
 ## Contexto
@@ -11,7 +11,8 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 ## Decisión
 
 - **D1. Un paisaje detrás,** de las montañas de Colombia: de día en claro, de noche en oscuro. Lo dibuja Astrid (prompt 40).
-- **D2. Mientras se escribe,** solo el paisaje, el saludo, el nombre y Continuar, junto al teclado. Tino no sale.
+- **D2. Mientras se escribe,** solo el paisaje, el saludo, el nombre y Continuar, junto al teclado. Tino no sale. El paisaje termina en curva, con su línea dorada: así se ve igual que arriba al llegar.
+- **En oscuro,** una bandeja reúne las piezas; en claro van sueltas.
 - **D3. "Soy Tino" solo si él se ve.** Si no, "Finko te ayuda con tu dinero".
 - **D4. La marca de aceptar es la punta de la pieza,** como la caneca y Volver.
 - **D5. "Leer" en vez de tres botones.** Abre "Lo que aceptas", con los tres documentos. Al cerrar uno se vuelve a esa hoja. La pantalla del niño conserva sus tres botones hasta su turno.
@@ -22,6 +23,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **Arriba en plata:** mejoró, pero no convenció a Astrid.
 - **Tino asomado mientras se escribe:** Astrid prefirió el paisaje solo.
 - **Cambiar el tema todos los días según la hora:** a las 6 de la tarde parecería un error, y hay quien usa el oscuro porque la luz le molesta.
+- **Continuar y el nombre con la forma de la F del logo,** y **Continuar curvo arriba:** Astrid escogió la curva en el paisaje.
 
 ## Consecuencias
 

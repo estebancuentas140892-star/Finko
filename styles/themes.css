@@ -8,7 +8,7 @@ body.light-theme {
   /* Aquí la plata es blanca y se separa del fondo por su relieve y su sombra, sin contorno (ADR 360). */
   --fk-metal-plata: linear-gradient(180deg, #ffffff, #f7faf8 50%, #d6e1db);
   --fk-metal-plata-tinta: #0d3327;
-  --fk-saludo-verde: linear-gradient(180deg, #127a52, #0a4a33);   /* el saludo sobre plata (ADR 392) */
+  --fk-saludo-verde: linear-gradient(180deg, #127a52, #0a4a33);   /* el saludo sobre el cielo de día (ADR 392) */
   --fk-metal-plata-borde: inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.2), 0 0 6px rgba(13, 60, 44, 0.2), 0 2px 3px rgba(13, 60, 44, 0.2), 0 10px 18px -3px rgba(13, 60, 44, 0.42);
   --fk-metal-cuadro-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px rgba(13, 60, 44, 0.3), 0 12px 20px -4px rgba(13, 60, 44, 0.5);
   --fk-metal-plata-en-cuadro: linear-gradient(180deg, #dbe7e0, #d3e0d9 50%, #b7c9bf);
