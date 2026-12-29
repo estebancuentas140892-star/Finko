@@ -17,7 +17,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Paso | Quién | Qué hace |
 |---|---|---|
 | 1. Mirar | Claude | El espacio que queda libre, y las secciones 3 a 5, para no pedir dos veces el mismo dibujo |
-| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
+| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/boceto-preste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
 | 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
 | 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
 | 5. Poner | Claude | **Mide el dibujo limpio contra el original** (regla 6). Si no cumple, vuelve al paso 3. Si cumple, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
@@ -47,9 +47,26 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 - Entero: de pie en la línea.
 - Con un objeto a un lado: en la esquina. La cabrilla del carro se une a la derecha de la pantalla, como si el celular fuera el carro.
 
+**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
+
+**Tino se ve detrás de la línea dorada, y el cruce se traza con cuidado** (Astrid, 2026-12-28; vale para todas las ventanas).
+
+- La línea pasa **por delante del cuerpo,** completa, del mismo grueso y sin cortes. Nunca se ve el corte recto del cuerpo ni una raya oscura pegada a ella.
+- Solo el carriel, y la mano si señala, pasan por delante de la línea. Su contorno la tapa limpio, sin huecos ni bordes claros.
+- Se arma en dos capas: `python3 docs/relevo/tino/capas.py <pose> <dibujo.png> <carpeta>` le quita al cuerpo el contorno de abajo, lo alarga y separa lo que va adelante. En la muestra, la línea va entre las dos (`.capas`).
+- Se revisa **con aumento** en cada cruce, en claro y en oscuro, antes de mostrárselo ([así](tino/cruce-gaste.webp)).
+
+**Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
+
 **4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
 
-**5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
+**5. Actúa según el lugar, y con gracia** (Astrid, 2026-12-28; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. La gente se encariña con quien le saca una sonrisa.
+
+- **Primero la emoción, después la pose.** Antes del boceto se escribe en una frase qué está pensando Tino. En Gasté: "¿en qué momento gasté tanto?". Si la frase sirve para otra ventana, no es de esa.
+- **Una escena pequeña con un tropiezo gracioso,** que se entienda en un segundo y sin texto: algo no sale, pesa, se le escapa o le cuesta soltarlo.
+- **El chiste es de Tino, nunca de la persona.** Ni triste, ni bravo, ni regañando: nadie se debe sentir juzgado por anotar.
+- **Serio y tranquilo** en deudas, lo vencido, emergencias y salud.
+- Nada de esto cambia al personaje (regla 6): la gracia sale de las cejas, los ojos, la boca y los brazos.
 
 **6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
 
@@ -64,8 +81,10 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | Nuca: de la esquina de la boca hacia atrás | 0,68 | 0,61 | **0,80** | **0,86** |
 | Cuello, en lo más angosto | 0,81 | 0,76 | 0,87 | **0,96** |
 | Cuerpo, 0,7 alturas debajo del cuello | 1,62 | 1,54 | lo tapa el carriel | 1,54 |
+| Brazo, en su grueso | 0,28 | **0,35** | sin medir | sin medir |
+| Cintura al frente: de la esquina de la boca hacia adelante, en la línea | 0,41 | **0,58** | lo tapa el carriel | sin medir |
 
-Medido a mano sobre una cuadrícula: puede variar 3 %. Gasté pasa. Me llegó y Retiré se vuelven a dibujar.
+Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El segundo Retiré, dibujado con el boceto calcado, sí:** 1,22 de hocico, 0,73 de nuca, 0,85 de cuello, 0,31 de brazo y 0,43 de cintura. **El segundo Gasté, también:** la cabeza, el cuello y el cuerpo caen casi encima del original, con 0,33 de brazo y 0,43 de cintura. Al primer Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
 
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
@@ -73,15 +92,25 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Gasté pasa. Me llegó y 
 
 Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`, dibujado y puesto, sin publicar; `boceto entregado`, falta que Astrid lo dibuje; `idea`, falta que la apruebe.
 
+**Las escenas de Registrar** (Astrid, 2026-12-28). Se dibujan **de a una, en este orden.** El boceto y el prompt de cada una se rehacen cuando llegue su turno: ya la traen el de Gasté y el de Retiré.
+
+| Ventana | La escena | Visto |
+|---|---|---|
+| Gasté | Ceja levantada, boca torcida y los ojos en el recibo | aprobada |
+| Retiré | Hala con fuerza un billete que no quiere salir de la boquilla | aprobada |
+| Me llegó | Feliz, con los ojos muy abiertos, ataja las monedas con el carriel | aprobada |
+| Presté | Entrega las monedas, pero le cuesta soltarlas | aprobada |
+| Transferí | Pasa una moneda de una mano a la otra, casi se le escapa y la sigue haciendo bizco | propuesta, falta su visto |
+
 **Registrar (el +).** Todas se programan en el turno de Registrar. La muestra: [`muestra.html`](factura-al-final/muestra.html).
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
-| Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
+| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | en la muestra, **aprobado** el 2026-12-28 ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-retire.png), mientras llega | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **boceto entregado.** Con la escena cambian los brazos: se dibuja otra vez. En la muestra sigue el [primero](tino/tino-retire.png) | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
@@ -166,14 +195,14 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que el cuerpo termine a ras del borde. Lo que va por delante (una mano, el carriel) se ve completo.
 2. **El tamaño de la imagen:** los de una ventana van en `GRANDES`, dentro de `scripts/tino.mjs` (760 px de ancho); los de una categoría, en `CATEGORIAS` (500 px).
 3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté, a Me llegó y a Retiré les hace falta. Retiré llegó en PNG: es su original.
-4. **El pelo y la luz:** `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
+4. **El pelo y la luz:** los que van detrás de la línea salen de `capas.py`, en dos imágenes. Los demás: `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
 5. **Registrarlo:** su ancho y su alto en `TINO_ORIGINAL`, dentro de `modules/infra/ilustraciones.js`. Una categoría, además, en `TINO_DE_CATEGORIA`.
 6. **Sin internet:** el `.webp` se suma a la lista de `service-worker.js`. Al final, `node scripts/huellas.js`.
 
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 0,6 % a la derecha, y así el dedo cae entre las dos casillas, y 9,2 % hacia abajo, para que solo la mano y el carriel pasen del borde. Su carriel llegó bajando 4,5 % y rozaba Hablar: se le subió la base 1,3 % en el SVG, sin tocar a Tino. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3,4 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 
@@ -181,7 +210,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 1. En 320, 360, 393 y 430 px de ancho, y en celulares bajitos (de 390 x 410 a 390 x 600), donde no debe salir.
 2. Letra al 130 %, claro y oscuro, y los tres [niveles](../contexto/niveles.md).
-3. No tapa ningún texto ni ícono, no mueve casillas y termina exacto en el borde.
+3. No tapa ningún texto ni ícono, no mueve casillas y queda detrás de la línea (sección 2, regla 3).
 4. Que se vea sin internet y no vuelva lenta la app (`rendimiento.test.js`).
 5. En un iPhone y un Android reales. **Todavía no se ha hecho con ninguno de Registrar.**
 
