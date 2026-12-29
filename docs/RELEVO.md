@@ -79,10 +79,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
 ### Llenar fácil y la factura al final, con sus Tinos (cuenta de Astrid)
-- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 9:40 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
-- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). En la muestra: Gasté y Me llegó.
-- **Se espera de Astrid:** los dibujos de Presté y Retiré; el visto de Gasté, de Me llegó y de la frase "Cuéntame tu gasto".
-- **Siguiente paso:** los bocetos de Transferí y Carro, uno a la vez. Se programa en el turno de Registrar.
+- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 9:50 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
+- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). En la muestra: Gasté, Me llegó y Retiré.
+- **Se espera de Astrid:** los dibujos de Presté y Transferí; el visto de Gasté, de Me llegó, de Retiré y de la frase "Cuéntame tu gasto".
+- **Siguiente paso:** el boceto de Carro. Se programa en el turno de Registrar.
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

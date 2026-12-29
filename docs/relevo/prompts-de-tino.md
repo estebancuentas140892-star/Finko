@@ -2,12 +2,12 @@
 
 > **Para qué sirve este archivo:** un prompt completo para cada dibujo de [la lista](dibujos-de-tino.md). Cada uno se copia y se pega solo.
 
-1. Abre un chat nuevo en la herramienta de imágenes. Del 31 en adelante, adjunta el SVG de Tino y el boceto. En los anteriores, `referencia-tino.png`; al llegarle el turno a uno, Claude le hace su boceto y lo reescribe así.
+1. Abre un chat nuevo en la herramienta de imágenes. Adjunta el SVG de Tino, el boceto y la ventana vacía, y pide **dos imágenes**: el dibujo limpio y cómo se ve en la app. En los que no tienen boceto, `referencia-tino.png`; al llegarle el turno a uno, Claude le hace su boceto y lo reescribe así.
 2. Pega el prompt de un dibujo. Uno por chat. En los que llevan casco, birrete o pañoleta, el lápiz puede no verse.
 3. Antes de aceptarlo, revisa: el hocico largo, la oreja de corazón, el lápiz, las tres franjas del carriel y que no haya letras.
 4. Si no se parece, escribe: "Corrige solo la cara. Debe ser idéntica a la referencia. Lo demás no lo cambies".
 
-Sirve un SVG o un PNG grande. El pelo y la luz se ponen después.
+Sirve un SVG o un PNG grande. La segunda imagen es solo para mirar: la que se usa es la limpia. El pelo y la luz se ponen después.
 
 ---
 
@@ -821,13 +821,19 @@ NO PONGAS: textos, letras, números, el signo pesos, billetes, más monedas, otr
 
 ## 32. Presté, "Cuéntame qué prestaste"
 
-Sale en: el + de Inicio, al tocar Presté. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-preste.webp).
+Sale en: el + de Inicio, al tocar Presté. Se adjuntan tres cosas: el SVG de Tino, el [boceto](tino/boceto-preste.webp) y la [ventana vacía](tino/ventana-preste.webp).
 
 ```text
-Te adjunto dos archivos y cada uno sirve para una cosa distinta.
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 
 1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
 2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+3. LA VENTANA VACÍA: es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Tino no tapa el título, ni la flecha, ni los cuadros de abajo, ni sus íconos.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 QUÉ HACE: Tino le presta dinero a alguien que está a la derecha, fuera del dibujo. Está detrás de un borde, como detrás de un mostrador.
 
@@ -837,7 +843,7 @@ SIGUE LOS NÚMEROS DEL BOCETO:
 3. La otra mano descansa sobre la tapa del carriel, que está a la izquierda, cerrado, con sus tres franjas: amarilla, azul y roja.
 4. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Nada baja de esa línea. Debajo queda vacío.
 
-LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, la mano y las monedas no tocan los bordes.
+LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso. Las orejas, los bigotes, la mano y las monedas no tocan los bordes.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
@@ -846,7 +852,7 @@ NO PONGAS: textos, letras, números, el signo pesos, billetes, la otra persona, 
 
 ## 33. Retiré, "Cuéntame qué retiraste"
 
-Sale en: el + de Inicio, al tocar Retiré. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-retire.webp).
+**Ya está dibujado.** Sale en: el + de Inicio, al tocar Retiré. Se adjuntan dos cosas: el SVG de Tino y el [boceto](tino/boceto-retire.webp).
 
 ```text
 Te adjunto dos archivos y cada uno sirve para una cosa distinta.
@@ -868,4 +874,39 @@ LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo bl
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 NO PONGAS: textos, letras, números, el signo pesos, la cara de una persona en el billete, más billetes, monedas, un cajero, una ranura, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+```
+
+---
+
+## 34. Transferí, "Cuéntame qué pasaste"
+
+Sale en: el + de Inicio, al tocar Transferí. Se adjuntan tres cosas: el SVG de Tino, el [boceto](tino/boceto-transferi.webp) y la [ventana vacía](tino/ventana-transferi.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO: es el personaje. Copia de ahí su cara, sus proporciones, sus colores, el grosor de sus líneas, su lápiz y su carriel. Tiene que ser el mismo Tino.
+2. EL BOCETO: es una guía de posición. Úsalo solo para la pose, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni los cuadros de abajo, ni los textos.
+3. LA VENTANA VACÍA: es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, con fondo transparente y sin nada más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 puesto encima. Ocupa cerca del 85 % del ancho y va centrado. Su cuerpo termina justo en la línea dorada de abajo de la parte verde. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños. Tino no tapa el título, ni la flecha, ni los cuadros de abajo, ni sus íconos.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+QUÉ HACE: Tino pasa dinero de un lado a otro, como quien lo mueve entre dos cuentas suyas. Está detrás de un borde, como detrás de un mostrador, y pasa una moneda de una mano a la otra. Una mano ya la soltó y la otra la espera. El borde ya existe en la ventana: en la imagen 1 no lo dibujes.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. La cara: atenta y contenta, con una sonrisa. Los dos ojos miran hacia abajo a la derecha, a la moneda.
+2. El brazo de la izquierda pasa por delante de la barriga y termina en una mano abierta, con la palma hacia arriba. Está vacía: acaba de lanzar la moneda.
+3. Una sola moneda dorada, lisa y redonda, en el aire entre las dos manos. Queda debajo del hocico, con aire alrededor: no toca el hocico, los bigotes, el cuerpo ni las manos.
+4. El otro brazo sale del cuerpo hacia la derecha y termina en una mano abierta, con la palma hacia arriba, lista para recibir la moneda. También está vacía.
+5. El carriel está a la izquierda, cerrado, pegado a la cadera y debajo del brazo. Se ven sus tres franjas: amarilla, azul y roja.
+6. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo. Revisa sobre todo el carriel: su parte más baja llega a esa línea y no baja más. Debajo queda vacío.
+
+LIENZO DE LA IMAGEN 1: cuadrado, 1200 x 1200 px o más, con fondo transparente, en SVG o PNG. Las orejas, los bigotes, la mano y la moneda no tocan los bordes de los lados ni el de arriba.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de movimiento, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
