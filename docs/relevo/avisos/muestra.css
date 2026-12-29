@@ -1,15 +1,14 @@
-/* Muestra de los avisos como piezas de la ventana (Primera impresion). A: recomendada. Falta que el usuario escoja. No se carga en la app. */
+/* Muestra de los avisos (Primera impresion). El sello va solo en el aviso grande. No se carga en la app. */
 body:not(.kid) .pu--lista .pu-lugares.pu-lugares > .pu-lugar:nth-child(1):nth-last-child(4){--cuadro:var(--en-punta) var(--curva) var(--curva) var(--en-punta)!important}
 body:not(.kid) .pu--lista .pu-lugares.pu-lugares > .pu-lugar:nth-child(4):last-child{--cuadro:var(--curva) var(--en-punta) var(--en-punta) var(--curva)!important}
 .pu--lista .pu-fallo{align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta)!important;box-shadow:var(--fk-pz-sombra)}
 .pu--lista .pu-fallo ~ .pu-listo{border-radius:var(--pu-punta)!important}
 .pu-fallo p{font-size:1rem;line-height:1.35}.pu-fallo b{margin:0}
-.pu-fallo > .icon,.pu-falta > .icon{box-sizing:border-box;flex:none;border-radius:38% 13%;background:linear-gradient(160deg,#ffd873,#eba92c 55%,#c98512);color:#3a2703;box-shadow:inset 0 1px 0 #fff3c9,0 2px 5px rgb(0 0 0/.3);margin:0}
+.pu-fallo > .icon{box-sizing:border-box;flex:none;border-radius:38% 13%;background:linear-gradient(160deg,#ffd873,#eba92c 55%,#c98512);color:#3a2703;box-shadow:inset 0 1px 0 #fff3c9,0 2px 5px rgb(0 0 0/.3);margin:0}
 .pu-fallo > .icon{width:46px!important;height:46px!important;padding:10px;stroke-width:2.4}
-.pu-falta{align-items:center;text-wrap:balance}
-.pu-falta > .icon{width:28px!important;height:28px!important;padding:5px;stroke-width:2.5}
 .pu-casilla--falta .pu-aceptar{box-shadow:none!important}
 .pu-casilla--falta .pu-casilla__marca{box-shadow:inset 0 0 0 4px #e3a127!important}
 html[data-primer-uso] body .fk-toast{border-radius:26px!important}
 .pu--lista .pu-fallo{background:var(--fk-pieza-nombre)!important}.light-theme .pu--lista .pu-fallo{background:#fff!important}
-.pu-falta{justify-content:center}.pu-falta>span{flex:0 1 auto;max-width:15.5rem}
+
+.pu-falta{display:block!important;text-align:center;text-wrap:balance}.pu-falta > .icon{display:inline-block;width:21px;height:21px;margin:0 7px 0 0;vertical-align:-4px;stroke-width:2.4}.pu-falta > span{display:inline}

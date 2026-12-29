@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - En la app desde el PR 253 (ADR 385), con su visto bueno. Cambia el logo de la lista del ADR 383 y quita la flecha de las secciones.
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 9 del lienzo; el responsable y el correo de los textos legales. Falta un lector de pantalla real.
-- **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Aprobado; se programa en su turno. Y los avisos como piezas de la ventana: muestra hecha, falta que escoja.
+- **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Aprobado; se programa en su turno. Los avisos: el grande, una pieza con sello ámbar; los cortos, sin sello ([muestra](relevo/avisos/muestra.css)). Falta su visto y programarlos.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
