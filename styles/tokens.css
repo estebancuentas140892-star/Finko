@@ -507,6 +507,8 @@
   --fk-aceptar-hueco: rgba(0, 0, 0, 0.16);
   --fk-aceptar-borde: #8fd0b5;
   --fk-aceptar-hondo: rgba(0, 0, 0, 0.5);
+  --fk-paisaje-suelo: #0c2f2a;
+  --fk-saludo-bandeja-borde: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 12px 24px rgba(0, 0, 0, 0.45);
   --fk-saludo-bandeja: linear-gradient(180deg, #22564b, #123a32);
   --fk-aceptar-falta: #e9bd48;
   --fk-aceptado: linear-gradient(150deg, #26805b, #1a6848);

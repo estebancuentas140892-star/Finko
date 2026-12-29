@@ -83,13 +83,13 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 /* ── EL PAISAJE (ADR 392) ─────────────────────────────────────────
    De día en claro y de noche en oscuro. En claro el saludo va en verde. */
 @media (max-width: 1023px) {
-  body:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: #0c2f2a url("../assets/paisaje/noche.svg") center bottom / cover no-repeat; }
-  body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: #63aa87 url("../assets/paisaje/dia.svg") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
+  body:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/noche.svg") center bottom / cover no-repeat; }
+  body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.svg") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
   body:not(.kid) .primer-uso .pu--saludo .pu-llegada { background: var(--pu-paisaje); }
   body.light-theme:not(.kid) .primer-uso .pu--saludo .pu-globo > b { filter: none; }
   /* En oscuro, una sola bandeja reúne las piezas; en claro ya se separan solas. */
   body:not(.kid, .light-theme) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: calc(var(--pu-aire) - 6px) 6px 14px; z-index: -1; border-radius: 32px; background: var(--fk-saludo-bandeja); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), 0 12px 24px rgb(0 0 0 / 0.45); content: ''; }
+  body:not(.kid, .light-theme) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: calc(var(--pu-aire) - 6px) 6px 14px; z-index: -1; border-radius: 32px; background: var(--fk-saludo-bandeja); box-shadow: var(--fk-saludo-bandeja-borde); content: ''; }
 }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva dorada, junto al teclado. Sin Tino a la vista, quien habla es Finko. */
