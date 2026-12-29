@@ -99,7 +99,7 @@ nota('cambios-registrar',-3120,0,1000,60,'pink','ESCRIBE AQUÍ lo que quieres ca
 nota('cambios-registrar-van',-2080,0,1000,60,'blue','CÓMO VAN (esto lo escribe Claude)\n\nTodavía no hay cambios.');
 ti('aprobado',0,-620,'3 Registrar, aprobado: todavía no está en la app',3400,150);
 nota('registrar-aprobado-n',3560,-640,900,40,'orange','Aprobado el 28 de diciembre de 2026. Son imágenes de la muestra, no de la app.\n\nCómo es hoy en la app se agrega en su turno. A la izquierda, en claro; a la derecha, en oscuro.');
-nota('registrar-pendiente',4540,-640,900,40,'pink','DIBUJOS DE TINO\n\nGasté ya tiene el suyo.\n\nFaltan, uno a la vez: Me llegó, Presté, Retiré, Transferí y Carro, con la cabrilla completa. Carro sale en Día a día, no en estas pantallas.');
+nota('registrar-pendiente',4540,-640,900,40,'pink','DIBUJOS DE TINO\n\nGasté y Me llegó ya tienen el suyo.\n\nFaltan, uno a la vez: Presté, Retiré, Transferí y Carro, con la cabrilla completa. Carro sale en Día a día, no en estas pantallas.');
 const xo=Math.max(...T.filter(t=>t.t=='claro').map(t=>t.w))+240;let y=0;
 for(const g of grupos){const F=T.filter(t=>t.g==g.id);for(const t of F){t.x=t.t=='claro'?0:xo;t.y=y;ti(`${g.id}-${t.t}`,t.x,y-170,g.soloClaro?g.titulo:`${g.titulo}, en ${t.t}`,Math.max(t.w,1400),96)}y+=Math.max(...F.map(t=>t.h))+360}
 const to=T.find(t=>t.tocar);to.x=0;to.y=y;ti('tocar',0,y-170,'Tócalo: recorre todo como en el celular',2400,96);
