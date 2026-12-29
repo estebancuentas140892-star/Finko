@@ -1326,7 +1326,7 @@ ES LA MANO DE TINO, NO LA DE UNA PERSONA:
 - El color es el café de su mano en el SVG, el mismo por encima. Tiene una sola sombra suave, de un café más oscuro, por el lado de abajo.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
-1. EL DEDO QUE SEÑALA: derecho y grueso, inclinado hacia arriba y a la izquierda, como a las once en un reloj. Es lo más largo de la mano y lo primero que se ve. No lo pongas recto hacia arriba: así parece decir "uno" o "espera".
+1. EL DEDO QUE SEÑALA: derecho, corto y gordito, inclinado hacia arriba y a la izquierda, como a las once en un reloj. Sobresale de los nudillos solo un poco más de lo que mide de ancho. Aun así es el más largo de la mano y lo primero que se ve. No lo pongas recto hacia arriba: así parece decir "uno" o "espera".
 2. LOS OTROS DOS DEDOS: recogidos hacia la mano, uno al lado del otro. Se ven sus nudillos redondos, separados por una sola línea corta. Sin huecos entre ellos.
 3. EL PULGAR: corto, abierto hacia la izquierda y separado del dedo que señala, con un espacio claro entre los dos.
 4. LA MANO: se ve por encima, no la palma.
@@ -1345,10 +1345,34 @@ ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo c
 ANTES DE ENTREGAR, REVISA:
 1. Achica el dibujo a 50 px de ancho. ¿Se entiende en un segundo que la mano está tocando algo?
 2. ¿El dedo está inclinado, y no recto hacia arriba?
-3. ¿Parece la mano de Tino y tiene cuatro dedos en total?
+3. ¿Parece la mano de Tino, con cuatro dedos en total y el que señala corto y gordito?
 4. ¿La muñeca está completa y nada toca los bordes?
 5. ¿El fondo es transparente de verdad?
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, flechas, círculos, ondas, líneas de movimiento, destellos, mangas, relojes, pulseras, un botón, sombra en el piso ni otra mano.
+```
+
+### Corrección: el dedo, más corto
+
+Astrid mandó la primera el 2026-12-29 y le pareció bien, pero grande en la casilla y con el dedo muy largo. Se pega en el mismo chat donde hizo la mano, con el [boceto](tino/boceto-mano.webp). En la casilla mide 45 px de alto, como la plateada. **Falta que escoja la inclinación,** con el dibujo nuevo: 19 u 8 grados, girando su mismo dibujo.
+
+```text
+Corrige la mano que acabas de hacer. Quedó muy bien: cambia una sola cosa, el largo del dedo que señala.
+
+QUÉ CAMBIA:
+- Ese dedo quedó muy largo. Hazlo un tercio más corto, mirando solo la parte que sobresale de los nudillos.
+- La medida: debe sobresalir solo un poco más de lo que mide de ancho. Corto y gordito, como los dedos de Tino.
+- Sigue siendo el dedo más largo de la mano, un poco por encima de los otros dos.
+- Conserva su mismo ancho y su punta redonda. No lo adelgaces ni achiques la mano entera.
+
+Te adjunto boceto-mano-corta.png como guía de esa proporción. No copies sus líneas punteadas, sus números, sus textos ni su fondo verde.
+
+QUÉ NO CAMBIA: los otros dos dedos, el pulgar, la palma, la muñeca, la inclinación, los colores, la sombra y el grosor del contorno. Todo queda igual al dibujo que ya hiciste.
+
+Con el dedo más corto, vuelve a centrar la mano y agrándala para que ocupe cerca del 80 % del lienzo, sin tocar los bordes.
+
+ENTRÉGAME UNA SOLA IMAGEN: la mano sola, en un lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Dibujada con trazos de vector, no una foto metida dentro del SVG. Sin textos, sin números y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA: ¿el dedo sobresale solo un poco más de lo que mide de ancho? ¿Lo demás quedó igual? ¿Achicada a 45 px todavía se entiende que está tocando algo? Si algo falla, corrígelo.
 ```
