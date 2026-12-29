@@ -107,7 +107,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
-| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la muestra** ([cómo queda](factura-al-final/imagenes/tino-gaste-nuevo.webp)), falta su visto ahí. Conserva las proporciones | [dibujo](tino/tino-gaste.svg), prompt 30 |
+| Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | en la muestra, **aprobado** el 2026-12-28 ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
 | Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **boceto entregado.** Con la escena cambian los brazos: se dibuja otra vez. En la muestra sigue el [primero](tino/tino-retire.png) | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
