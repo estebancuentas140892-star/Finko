@@ -159,6 +159,40 @@ flo = sep | (unary_union([pet(64, 5.900, 2.15), pet(296, 5.900, 2.15)]) - G(sep,
 lab = fill('M12 9.900c1.700 0 2.500 1 2.300 2.300-.2 1.400-1.100 2.200-2.300 2.200s-2.100-.8-2.300-2.200c-.2-1.300.6-2.300 2.300-2.300z')
 I['telefono-orquidea'] = R(4.100, .7, 15.8, 22.6, 3.4) - ((flo - G(lab, .6)) - C(12, 8.900, 1.15)) - (lab - C(12, 12.100, .7)) - puntos(7.950, 18.900, 2.7, 1, 1.05, 4, 1)
 
+# ── TERCERA VUELTA: la hamaca, con cuerpos y sin palos ──
+def cuna(yo, yb, yt, x0=.9, x1=23.1):
+    """La tela: sube a los lados, con borde de arriba (yt) y fondo (yb)."""
+    return fill(f'M{x0} {yo}C{x0+2.300} {yb-1.200} {x0+6.200} {yb} 12 {yb}S{x1-2.300} {yb-1.200} {x1} {yo}C{x1-3.600} {yt-.6} {x1-6.600} {yt} 12 {yt}S{x0+3.600} {yt-.6} {x0} {yo}z')
+def persona(x, y, r, ancho): return C(x, y, r) | R(x - ancho / 2, y + r + .75, ancho, 12, ancho * .42)
+def gente(tela, xa=6.0, ya=8.1, ra=2.75, yn=11.6, rn=2.2):
+    ni = persona(12, yn, rn, 6.2)
+    ad = persona(12 - xa * .87, ya, ra, 8.0) | persona(12 + xa * .87, ya, ra, 8.0)
+    arriba = fill('M0-2h24V12C20 16 16 18 12 18S4 16 0 12z')
+    todo = (ad - G(C(12, yn, rn) | R(12 - 3.1, yn + rn + .75, 6.2, 12, 2.6), .8)) | ni
+    return (todo - G(tela, .8)) & arriba.buffer(.01)
+def pinta(y, xs, a=1.0, b=1.2): return unary_union([rombo(12 + x, y - abs(x) ** 2 * .055, a, b) for x in xs])
+def flecos(yb, xs): return unary_union([line(f'M{12+x} {yb-.5-abs(x)**2*.052}v2.500', 1.15) for x in xs])
+tela = cuna(7.2, 20.6, 16.3)
+nudo = lambda x, y: ring(x, y, 1.25, 1.1)
+te = tela - pinta(18.450, (-6.2, -3.1, 0, 3.1, 6.2))
+puntas = nudo(1.350, 8.300) | nudo(22.650, 8.300)
+te = (tela - pinta(18.450, (-6.2, -3.1, 0, 3.1, 6.2)) - C(1.350, 8.300, .7) - C(22.650, 8.300, .7)) | puntas
+sh1 = affinity.rotate(sombrero(7.0, 5.7, .43), -6, origin=(7.0, 5.7))
+mono = C(17.4, 3.5, 1.65)
+g1 = gente(tela)
+F = flecos(20.6, (-6, -3, 0, 3, 6))
+# a) la mama con mono y el papa con sombrero
+I['familia-hamaca-a'] = te | F | (g1 - G(sh1, .7)) | sh1 | (mono - G(C(17.2, 8.1, 2.75), .5))
+# b) a la sombra de una palma
+def hoja(a, l, w=1.5): return affinity.rotate(fill(f'M0 0C{l*.3} {-w*1.5} {l*.75} {-w*1.3} {l} {w*.9}C{l*.7} {w*.1} {l*.35} {w*.3} 0 {w*.45}z'), a, origin=(0, 0))
+copa_p = affinity.translate(unary_union([hoja(12, 11.5, 1.9), hoja(-24, 10, 1.8), hoja(-68, 5.2, 1.5), affinity.scale(hoja(10, 4.6, 1.5), -1, 1, origin=(0, 0))]), 4.0, 5.2)
+tronco = line('M3.600 5C2.500 11 2.500 17 3.200 23', 1.9)
+tb = cuna(12.6, 22.0, 18.2, 3.0, 23.2)
+gb = affinity.translate(affinity.scale(gente(tela), .74, .74, origin=(12, 20.6)), 1.3, 1.300) - G(tb, .7)
+I['familia-hamaca-b'] = (copa_p | tronco) - G(gb, .7) | ((tb - pinta(20.300, (-2, 1.1, 4.2), .8, .95)) - G(tronco, .0)) | gb | nudo(22.700, 13.0)
+# c) la mas sencilla
+I['familia-hamaca-c'] = te | F | gente(tela, 5.9, 6.6, 3.1, 10.7, 2.5)
+
 def f(v): 
     t=f'{v:.2f}'.rstrip('0').rstrip('.'); t=re.sub(r'^(-?)0\.',r'\1.',t); return '0' if t in('-0','') else t
 def path(g):
