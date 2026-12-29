@@ -276,7 +276,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 [data-t="2"] .leer{overflow-x:clip}/* Tino y la ventana */
 #abre .cab,#voz .cab,#llenar.inicio .cab{padding:0!important;overflow:visible!important;display:block}
 #abre .leer,#voz .leer,#llenar.inicio .leer{position:absolute;inset:calc(12px + env(safe-area-inset-top,0px)) 0 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 14px}
-.tit{text-align:center;position:relative;z-index:1}.tit .es{justify-content:center}.tit h1{font-size:clamp(1.375rem,3.8dvh,1.875rem)!important;font-weight:700!important;line-height:1.15}.leer .tit p{color:#f7dc94;font-weight:500}.leer .tit h1{color:#fff!important}
+.tit{text-align:center;position:relative;z-index:1}.tit .es{justify-content:center}.tit h1{font-size:min(clamp(1.375rem,3.8dvh,1.875rem),7.6vw)!important;font-weight:700!important;line-height:1.15}.leer .tit p{color:#f7dc94;font-weight:500}.leer .tit h1{color:#fff!important}
 #abre .tino,#voz .tino,#llenar.inicio .tino{flex:0 1 auto;min-height:0;height:auto;max-height:300px;width:auto;max-width:78%;margin:0;object-fit:contain;object-position:50% 100%}
 /* 1: la ventana sube, el titulo va en ella y Tino se apoya */
 [data-t="1"] #abre .cab,[data-t="1"] #voz .cab,[data-t="1"] #llenar.inicio .cab{border-radius:0;box-shadow:none;z-index:0}

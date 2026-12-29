@@ -47,7 +47,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 - Entero: de pie en la línea.
 - Con un objeto a un lado: en la esquina. La cabrilla del carro se une a la derecha de la pantalla, como si el celular fuera el carro.
 
-**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños.
+**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños. Las herramientas lo suelen bajar más: si es lo único que falla, Claude lo sube y se lo dice a Astrid.
 
 **Tino se ve detrás de la línea dorada, y el cruce se traza con cuidado** (Astrid, 2026-12-28; vale para todas las ventanas).
 
@@ -110,7 +110,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | en la muestra, **aprobado** el 2026-12-28 ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **boceto entregado.** Con la escena cambian los brazos: se dibuja otra vez. En la muestra sigue el [primero](tino/tino-retire.png) | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Retiré | Hala con las dos manos un billete que no quiere salir de una boquilla pequeña, como la de un cajero. El cajero completo le quitaría espacio | **falta corregirle la cara,** que se ve brava, y el broche dorado. El dibujo del 2026-12-28 conserva las proporciones y cabe en los ocho tamaños ([prueba](factura-al-final/imagenes/tino-retire-nuevo.webp)). En la muestra sigue el [primero](tino/tino-retire.png) | [dibujo por corregir](tino/retire-para-corregir.webp), [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
