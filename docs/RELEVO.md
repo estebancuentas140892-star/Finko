@@ -85,7 +85,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md).
 - **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Libre para la cuenta de Carlos Mario:** Me llegó, Presté, Retiré y Transferí, de a uno. Nada a medias. **Siguiente paso:** Me llegó ([cómo seguir](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)).
+- **Lo sigue la cuenta de Carlos Mario** (PR 281): los otros cuatro, de a uno. **Falta en ese PR** la barra hundida, sin línea, que escogió Astrid ([cómo](relevo/factura-al-final/barra-sin-linea.md)).
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
