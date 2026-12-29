@@ -19,10 +19,12 @@
   body:not(.kid) .btn-primary:disabled,
   body:not(.kid) .btn-primary[aria-disabled="true"],
   body:not(.kid) .btn-primary.preguntas__seguir--apagado,
-  body:not(.kid) .kp--vacio > .btn-primary.kp__accion:not([data-vacio-sigue]),
   body:not(.kid) .modal .btn-danger:disabled,
   body:not(.kid) .pu-boton:disabled,
   body:not(.kid) .ini-boton--dinero:disabled { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fk-text-primary) 38%, transparent); color: var(--fk-text-secondary); opacity: 1; }
+  /* La tecla que avanza sin nada escrito, o con una cuenta que no da: apagada, y responde (ADR 387 D7). */
+  body:not(.kid) .kp--vacio > .btn-primary.kp__accion:not([data-vacio-sigue]),
+  body:not(.kid) .kp--mal > .btn-primary.kp__accion { background: color-mix(in srgb, var(--fk-text-secondary) 16%, var(--fk-tecla-bg)); box-shadow: var(--fk-tecla-sombra); color: var(--fk-text-primary); }
 
   /* ── VOLVER Y CERRAR (ADR 367) ───────────────────────────────
      Un par en toda la app: aro de plata, centro abombado con brillo y la figura

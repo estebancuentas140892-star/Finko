@@ -336,7 +336,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.dataset.etapaActual).toBe('monto');
     expect(form.querySelector('[data-etapa="categoria"]').hidden).toBe(true);
     expect(form.querySelector('#gasto-monto').inputMode).toBe('none');
-    expect(form.querySelectorAll('.kp__k')).toHaveLength(12);
+    expect(form.querySelectorAll('.kp .kp__k')).toHaveLength(18);
     expect(form.querySelector('[data-kp-sistema]')).toBeNull();
     expect(form.textContent).not.toContain('Usar el teclado del teléfono');
     // Nunca un selector del sistema (ADR 142 D2).
@@ -376,7 +376,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     // Sin barra de pasos: el papel dice lo respondido.
     expect(form.querySelector('.etapas')).toBeNull();
     tocar(form, '4'); tocar(form, '5'); tocar(form, '000');
-    expect(form.querySelector('#gasto-monto-lee').textContent).toBe('Cuarenta y cinco mil pesos');
+    expect(form.querySelector('#gasto-monto').value).toBe('45.000');
     const cifra = form.querySelector('#gasto-papel-monto');
     expect(cifra.querySelector('.papel__k-cifra').textContent).toBe('Gastaste');
     expect(cifra.querySelector('.papel__monto').textContent).toBe('$45.000');
@@ -958,7 +958,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     accion('nuevo-gasto', { monto: '50000', categoria: 'Carro o moto', revisarMonto: '' });
     let form = document.getElementById('form-gasto');
     expect(form.dataset.etapaActual).toBe('monto');
-    expect(form.querySelector('#gasto-monto-lee').textContent).toBe('Cincuenta mil pesos');
+    expect(form.querySelector('#gasto-monto').value).toBe('50.000');
     expect(form.querySelector('input[name="categoria"]:checked').value).toBe('Carro o moto');
 
     accion('nuevo-gasto', { monto: '250000', nota: 'Arriendo diciembre' });

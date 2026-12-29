@@ -2039,11 +2039,11 @@ describe('vivaNuevaMeta() (AHO.4b, ADR 216 D1 a D4)', () => {
     expect(vivaNuevaMeta({ ...base, elegida: true }, '2026-12-03').que).toBe('Sin categoría');
   });
 
-  it('la cifra con su lectura; sin cifra, "$0" y "Escribe la cifra"', () => {
+  it('la cifra; sin cifra, "$0" y "Escribe la cifra"', () => {
     const d = div(vivaNuevaMeta({ ...base, objetivo: 3_200_000 }, '2026-12-03').cifra);
     expect(d.querySelector('.tviva__big').textContent).toBe('$3.200.000');
     expect(d.querySelector('.tviva__big').dataset.papelCaretDe).toBe('objetivo');
-    expect(d.querySelector('.tviva__sub').textContent).toBe('tres millones doscientos mil pesos');
+    expect(d.querySelector('.tviva__sub').textContent).toBe('');
     expect(div(vivaNuevaMeta(base, '2026-12-03').cifra).querySelector('.tviva__sub').textContent).toBe('Escribe la cifra');
   });
 
@@ -2182,12 +2182,12 @@ describe('vivaAporteMeta() (AHO.4a, ADR 216 D3 y D4)', () => {
     expect(v.logra).toBe(false);
   });
 
-  it('con cifra: su lectura y una sola línea de consecuencia', () => {
+  it('con cifra: una sola línea de consecuencia', () => {
     const v = vivaAporteMeta(meta, 245_000);
     const c = div(v.cifra);
     expect(c.querySelector('.tviva__big').textContent).toBe('$245.000');
     expect(c.querySelector('.tviva__big').getAttribute('style')).toBe('--tv-largo:8');
-    expect(c.querySelector('.tviva__sub').textContent).toBe('doscientos cuarenta y cinco mil pesos');
+    expect(c.querySelector('.tviva__sub').textContent).toBe('');
     const d = div(v.consec);
     expect(d.querySelector('.tviva__pill').textContent).toBe('80 % → 90 %');
     expect(d.querySelector('.tviva__consec-t').textContent).toBe('Después te faltan $245.000');

@@ -48,7 +48,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
 - También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas están en `saludo.css`; el PR 253 debe traer `main` antes de unirse.
-- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (ADR 387, [prompt 35](relevo/prompts-de-tino.md)).
+- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (ADR 389, [prompt 35](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
@@ -57,6 +57,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
+
+### El teclado de los valores, publicado (cuenta de Carlos Mario)
+- En la app desde el PR 266 (ADR 387).
+- **Se espera:** que lo pruebe en su celular y diga si quedó satisfecho. Falta oírlo con un lector de pantalla real.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
@@ -81,8 +85,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
-- **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: los PR 243 y 266 deben traer `main`.
-- **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `c8c06810`) y la factura con sello. Después, los otros cuatro.
+- **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: el PR 243 debe traer `main`.
+- **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `833f4256`) y la factura con sello. Después, los otros cuatro.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
@@ -127,6 +131,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-28, el lienzo muestra la app como está hoy,** una ventana a la vez, y las sugerencias van aparte ([cómo](relevo/lienzo-al-dia.md)).
+- **2026-12-29, en el lienzo queda solo lo que falta.** Cada ventana entra como está hoy, con las sugerencias aparte, y lo aprobado y publicado se quita ([cómo](relevo/lienzo-al-dia.md)).
 - **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
 - **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.

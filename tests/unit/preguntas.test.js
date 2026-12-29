@@ -185,7 +185,7 @@ describe('el armazón de preguntas', () => {
     for (const t of ['3', '000', '000']) bloque.querySelector(`[data-tecla="${t}"]`).click();
     expect(bloque.querySelector('.pmonto').classList.contains('pmonto--error')).toBe(false);
     expect(bloque.querySelector('.pmonto__caja').dataset.valor).toBe('3.000.000');
-    expect(bloque.querySelector('.pmonto__lee').textContent).toBe('Tres millones de pesos');
+    expect(bloque.querySelector('.pmonto__lee').textContent).toBe('');
     seguir(form);
     expect(titulo(form)).toBe('¿Qué día pagas la cuota?');
     expect(form.querySelector('.preguntas__cab').classList.contains('preguntas__cab--cifra')).toBe(false);
@@ -783,9 +783,9 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     tocar(amigo);
     vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
     expect(titulo(form)).toBe('¿Cuánto le debes?');
-    // El dinero lleva el teclado de Finko con su ícono y "Siguiente" (GUI.1,
+    // El dinero lleva el teclado de Finko y "Siguiente" (GUI.1,
     // ADR 219 D2); el cursor va arriba.
-    expect(form.querySelector('[data-pregunta-on] .kp__sistema--icono')).not.toBeNull();
+    expect(form.querySelector('[data-pregunta-on] .kp')).not.toBeNull();
     expect(form.querySelector('[data-preguntas-seguir]').textContent.trim()).toBe('Siguiente');
     expect(form.querySelector('[data-papel-caret-de="saldo"]').classList.contains('papel__caret')).toBe(true);
     for (const t of ['5', '0', '0', '000']) form.querySelector(`[data-pregunta-on] [data-tecla="${t}"]`).click();

@@ -22,7 +22,7 @@
  *   "Último día del mes" que escriben el campo de siempre.
  * - `data-cifra` en el bloque del dinero (GF.1, ADR 167 D1): se ve como el
  *   monto de Registrar gasto (`gastos/telefono.js`). La pregunta va al
- *   centro sobre la cifra grande, debajo su lectura en palabras y abajo el
+ *   centro sobre la cifra grande, debajo su operación y abajo el
  *   teclado de Finko, sin la salida al del teléfono (ADR 156 D4). Lo que
  *   falta se dice en la lectura, en rojo.
  *
@@ -176,7 +176,7 @@
  * "Siguiente"; "Listo" queda para lo que vuelve al papel completo.
  * `data-sin-paso` en un bloque (la puerta "¿Con quién es?"): no cuenta.
  * GUI.2 (ADR 219 D3): con el teclado de números a la vista, el mismo botón
- * de seguir pasa a ser su cuarta columna y el pie se va (`data-pie-vacio`);
+ * de seguir pasa a ser una tecla más y el pie se va (`data-pie-vacio`);
  * sin escribir se ve gris, salvo en lo opcional (`data-vacio-sigue`).
  * Guardar (`data-seguir-guarda`) sigue siendo el botón ancho del pie.
  * GUI.7 (ADR 219 D9): `data-ayuda-tino="id"` en un bloque pone, en el papel,
@@ -480,17 +480,17 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         // ENT.1 (ADR 218 D1 y D2): la salida al teclado del teléfono es
         // siempre el ícono, con "Ocultar" al lado; sin papel, el teclado va
         // en su propia bandeja.
-        const kp = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, modo })}</div>`;
-        // ENT.2 (ADR 218 D5): la tasa lleva su "%", su unidad y su lectura, y
+        const kp = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ modo })}</div>`;
+        // ENT.2 (ADR 218 D5): la tasa lleva su "%" y su unidad, y
         // su teclado va con su grupo (el interés de una persona se esconde
         // con su interruptor). En la tarjeta viva la cifra ya se ve arriba.
         // ENT.3 (ADR 218 D7): una cantidad con su unidad ("24 cuotas") también.
         const tasa = modo === 'porcentaje' || (modo === 'entero' && dinero.dataset.tecladoUnidad in UNIDADES_CANTIDAD);
-        const lee = tasa && !('papelEnTarjeta' in bloque.dataset) ? vestirCifra(dinero) : null;
+        if (tasa && !('papelEnTarjeta' in bloque.dataset)) vestirCifra(dinero);
         const grupo = tasa ? dinero.closest('.form-group') : null;
         const destino = grupo && grupo !== bloque && bloque.contains(grupo) ? grupo : bloque;
         destino.insertAdjacentHTML('beforeend', papel ? `${fichas}${kp}` : `<div class="bandeja bandeja--suelta">${kp}</div>`);
-        montarTecladoFinko(destino.querySelector('[data-kp-zona]'), dinero, lee, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
+        montarTecladoFinko(destino.querySelector('[data-kp-zona]'), dinero, null, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
       }
     }
     // El día puede ser el bloque o ir dentro de él (GF.2: con la frecuencia).
@@ -888,7 +888,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     btnSeguir.dataset.seguirDice = guarda ? 'guarda' : listo ? 'listo' : 'siguiente';
     btnSeguir.classList.toggle('preguntas__seguir--apagado', Boolean(guarda) && 'seguirApagado' in bloque.dataset);
     // GUI.2 (ADR 219 D3): con el teclado de números de la pregunta, la acción
-    // es su cuarta columna y el pie se va. Guardar no es una tecla: vuelve al
+    // es una tecla más y el pie se va. Guardar no es una tecla: vuelve al
     // pie, ancho. El teclado de una tasa anidada (en su grupo) no la lleva.
     const zona = guarda || !bloque ? null : [...bloque.children].find(el => el.matches('[data-kp-zona]'));
     // GUI.3: en un nombre, al final de la cuarta fila del teclado de letras.
@@ -959,7 +959,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     const sobra = () => zona.scrollHeight > zona.clientHeight + 2;
     if (actual !== 'resumen' && !escribeAhora && !form.classList.contains('form-papel--abierta') && sobra()) {
       // AHO.4a (ADR 216 D3): la tarjeta viva primero se compacta (la figura
-      // más chica, sin la lectura en palabras) y solo después se recoge.
+      // más chica) y solo después se recoge.
       if (viva) form.classList.add('form-papel--compacta');
       if (!viva || sobra()) form.classList.add('form-papel--tira');
     }
@@ -1575,10 +1575,9 @@ function _pintarAtajos(bloque) {
 
 /**
  * ENT.2 (ADR 218 D5): la tasa con su "%" y su unidad pegados a la cifra
- * ("28,5 % E.A.", que aparecen con la primera tecla) y su lectura debajo. El
+ * ("28,5 % E.A.", que aparecen con la primera tecla). El
  * campo es el mismo: lo que se ve y lo que se guarda quedan separados.
  * @param {HTMLInputElement} input
- * @returns {HTMLElement} donde va la lectura.
  */
 export function vestirCifra(input) {
   const caja = document.createElement('span');
@@ -1587,12 +1586,9 @@ export function vestirCifra(input) {
   caja.append(input);
   // ENT.3: una cantidad dice su unidad en singular o plural ("1 cuota", "24 cuotas").
   const cantidad = input.dataset.teclado === 'entero' ? UNIDADES_CANTIDAD[input.dataset.tecladoUnidad] : null;
-  const unidad = () => (cantidad ? (input.value.trim() === '1' ? cantidad.una : cantidad.varias) : UNIDADES_TASA[input.dataset.tecladoUnidad]?.corta ?? '%');
+  const unidad = () => (cantidad ? (input.value.trim() === '1' ? cantidad.una : cantidad.varias) : UNIDADES_TASA[input.dataset.tecladoUnidad]?? '%');
   caja.insertAdjacentHTML('beforeend', `<span class="kp-cifra__u" aria-hidden="true">${_esc(unidad())}</span>`);
   if (cantidad) input.addEventListener('input', () => { caja.querySelector('.kp-cifra__u').textContent = unidad(); });
-  caja.insertAdjacentHTML('afterend', `<p class="kp-cifra__lee" id="${_esc(input.id || 'tasa')}-lee" aria-live="polite"></p>`);
-  input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), `${input.id || 'tasa'}-lee`].filter(Boolean).join(' '));
-  return caja.nextElementSibling;
 }
 
 /**

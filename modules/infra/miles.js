@@ -6,20 +6,18 @@
  * a infra (regla 3 del ADR 060). Los dos dominios lo reexportan con el mismo
  * nombre de siempre.
  *
- * CEN.1 (ADR 221): con "Mostrar centavos" (`centavosActivos()`, ADR 265), la coma es
- * el decimal: "5.000,60" se lee 5000.6 y un número con centavos se escribe
- * con ellos. Sin la opción, todo es entero como siempre.
+ * La coma es siempre el decimal (ADR 387): "5.000,60" se ve así mientras se
+ * escribe, porque el teclado hace cuentas. Lo que se lee depende de "Mostrar
+ * centavos" (`centavosActivos()`, ADR 221 y 265): con la opción, 5000.6; sin
+ * ella, 5001, que es lo mismo que la app muestra en todas partes.
  */
 
 import { centavosActivos } from './nivel.js';
 
 const _conCentavos = () => centavosActivos();
 
-/**
- * Un valor copiado del banco trae sus centavos ("$2.500.000,00"). Sin centavos
- * se quitan: leídos como dígitos, multiplicaban el valor por cien (ADR 378 D5).
- */
-const _sinCentavosPegados = (texto) => (_conCentavos() ? texto : texto.replace(/,\d{2}\s*$/, ''));
+/** "$2,500,000", "2,500.00" o, sin centavos, "2,500": la coma separa miles. Se pasa a como se escribe acá. */
+const _comoAca = (texto) => ((!_conCentavos() && /^[^\d]*\d{1,3},\d{3}$/.test(texto)) || /^[^\d]*\d{1,3}(,\d{3})+(\.\d{1,2}|,\d{3})\D*$/.test(texto) ? texto.replace(/,/g, '').replace('.', ',') : texto);
 
 const _NUM = '\\d[\\d.,]*';
 const _CON_PALABRA = new RegExp(`^\\s*\\$?\\s*(${_NUM})\\s*(mil|mill[oó]n|millones)(?:\\s*(${_NUM})\\s*mil)?(?:\\s+(?:de\\s+)?pesos)?\\s*$`, 'i');
@@ -41,7 +39,7 @@ function _sinPalabras(texto) {
 /** ¿Se está escribiendo "50 mil" o "2 millones"? Mientras tanto las letras se dejan ver. */
 export const conPalabraAMedias = (texto) => _A_MEDIAS.test(String(texto ?? ''));
 
-const _sinCentavos = (texto) => _sinCentavosPegados(_sinPalabras(texto));
+const _limpio = (texto) => _comoAca(_sinPalabras(texto));
 
 /**
  * Agrupa miles con punto para mostrar dentro de un campo de texto.
@@ -53,15 +51,15 @@ const _sinCentavos = (texto) => _sinCentavosPegados(_sinPalabras(texto));
  * @returns {string} - ej. `980.000`, `-120.000`
  */
 export function miles(valor) {
-  // Un número se escribe entero o, con centavos, con su coma.
+  // Un número calculado se escribe entero o, con centavos, con su coma.
   if (typeof valor === 'number' && Number.isFinite(valor) && !Number.isInteger(valor)) {
     const c = _conCentavos() ? Math.round(Math.abs(valor) * 100) % 100 : 0;
     if (!c) return miles(Math.round(valor));
     return miles(`${valor < 0 ? '-' : ''}${Math.trunc(Math.abs(valor))},${String(c).padStart(2, '0')}`);
   }
-  const texto = _sinCentavos(String(valor ?? ''));
+  const texto = _limpio(String(valor ?? ''));
   const signo = /^\s*-/.test(texto) ? '-' : '';
-  const coma = _conCentavos() ? texto.indexOf(',') : -1;
+  const coma = texto.indexOf(',');
   const entero = coma >= 0 ? texto.slice(0, coma) : texto;
   const digitos = entero.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
   const fraccion = coma >= 0 ? `,${texto.slice(coma + 1).replace(/\D/g, '').slice(0, 2)}` : '';
@@ -77,17 +75,15 @@ export function miles(valor) {
  * @returns {number | null}
  */
 export function desdeMiles(texto) {
-  const crudo = _sinCentavos(String(texto ?? ''));
+  const crudo = _limpio(String(texto ?? ''));
   const signo = /^\s*-/.test(crudo) ? -1 : 1;
-  if (_conCentavos()) {
-    // "5.000,60" (el campo) o "5000.6" (lo que entrega el formulario).
-    const m = /^([^,]*),(\d*)\D*$/.exec(crudo) ?? /^(\D*\d+)\.(\d{1,2})\D*$/.exec(crudo);
-    if (m) {
-      const entero = Number(m[1].replace(/\D/g, '') || 0);
-      const cent = Number((m[2] + '00').slice(0, 2));
-      if (m[1].replace(/\D/g, '') === '' && m[2] === '') return null;
-      return signo * (entero + cent / 100);
-    }
+  // "5.000,60" (el campo) o "5000.6" (lo que entrega el formulario).
+  const m = /^([^,]*),(\d*)\D*$/.exec(crudo) ?? /^(\D*\d+)\.(\d{1,2})\D*$/.exec(crudo);
+  if (m) {
+    const entero = Number(m[1].replace(/\D/g, '') || 0);
+    const cent = Number((m[2] + '00').slice(0, 2));
+    if (m[1].replace(/\D/g, '') === '' && m[2] === '') return null;
+    return signo * (_conCentavos() ? entero + cent / 100 : Math.round(entero + cent / 100));
   }
   const digitos = crudo.replace(/\D/g, '');
   if (digitos === '') return null;

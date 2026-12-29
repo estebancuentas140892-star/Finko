@@ -6890,17 +6890,15 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     expect(htmlTejaPapelDeuda({ tipo: 'deuda-entidad', entidad: 'Cooperativa Confiar' })).toBe('<span class="papel__teja papel__teja--otra">CC</span>');
     expect(htmlTejaPapelDeuda({ tipo: 'deuda-entidad' })).toBe('<span class="papel__teja papel__teja--otra papel__teja--vacia"></span>');
     expect(htmlTejaPapelDeuda({ tipo: 'deuda-personal', nombre: 'Juan Diego' })).toBe('<span class="papel__teja papel__teja--persona">JD</span>');
-    // La cifra con su lectura, o el "$" punteado.
+    // La cifra, o el "$" punteado.
     const cifra = htmlCifraPapel('Debes hoy', 6_000_000);
     expect(cifra).toContain('>$6.000.000<');
-    expect(cifra).toContain('>seis millones de pesos<');
     expect(htmlCifraPapel('Le debes', 0)).toContain('papel__monto--vacio');
   });
 
   it('GAS.20b (ADR 209 D7): la cifra del fijo con "cada mes" y su cursor', () => {
     const cifra = htmlCifraPapel('Pagas', 85_000, { caret: 'monto', sufijo: 'cada mes' });
     expect(cifra).toContain('<span class="papel__monto-fila"><span class="papel__monto" data-papel-caret-de="monto">$85.000</span><span class="papel__sufijo">cada mes</span></span>');
-    expect(cifra).toContain('>ochenta y cinco mil pesos<');
     // Sin sufijo, como la de la deuda.
     expect(htmlCifraPapel('Debes hoy', 1_000)).not.toContain('papel__monto-fila');
   });

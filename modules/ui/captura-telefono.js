@@ -6,7 +6,7 @@
  *
  * - `data-etapas-monto="¿Cuánto abonas?"`: **mover dinero en dos etapas**
  *   (Monto · Revisar). El primer campo `data-miles` del formulario pasa a la
- *   etapa del monto, con el teclado de Finko y su lectura en palabras; lo
+ *   etapa del monto, con el teclado de Finko; lo
  *   demás queda tal cual en "Revisar", bajo el monto, que se toca para
  *   cambiarlo. `data-atajos='[{"t":"La cuota","v":350000}]'` pone atajos
  *   sobre el teclado que llevan directo a revisar.
@@ -26,7 +26,7 @@ import { esc as _esc, f, hoy } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { registrarAlAbrir } from './modales.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras, recogerBandeja, escritoEnBarra } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, escritoEnBarra } from './teclado-finko.js';
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from './mini-hoja.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { montarPreguntas, valorDeBloque, vestirCifra } from './preguntas.js';
@@ -313,7 +313,7 @@ export function mejorarNumero(input) {
 const _etapas = new WeakMap();
 
 /**
- * GUI.2 (ADR 219 D3): la acción de la bandeja es la cuarta columna del
+ * GUI.2 (ADR 219 D3): la acción de la bandeja es una tecla más del
  * teclado. "Siguiente" pasa a "Revisar" (antes "Continuar", GUI.1 D2: un
  * solo verbo); "Listo" cierra la mini-hoja de un monto suelto, que puede
  * quedar vacío (`data-vacio-sigue`).
@@ -368,14 +368,13 @@ export function montarEtapasMonto(form) {
           <div class="riel-chips" role="group" aria-label="Atajos">
             ${atajos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v) || 0}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${f(Number(a.v) || 0)}</span></button>`).join('')}
           </div>`}
-          <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, accion: _ACCION_SIGUIENTE })}</div>
+          <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ accion: _ACCION_SIGUIENTE })}</div>
         </div>
       </section>`);
   form.querySelector('[data-etapa="monto"]').insertAdjacentElement('afterend', revisar);
   revisar.insertAdjacentHTML('afterbegin', `
       <button type="button" class="recibo__cab recibo__cab--suelta" data-etapa-ir="monto">
         <span class="recibo__monto" data-recibo-monto></span>
-        <span class="recibo__lee" data-recibo-lee></span>
         <span class="sr-only">. Cambiar el monto</span>
       </button>`);
 
@@ -398,7 +397,6 @@ export function montarEtapasMonto(form) {
     pmonto.classList.toggle('pmonto--largo', campo.value.length > 9);
     const m = desdeMiles(campo.value) ?? 0;
     form.querySelector('[data-recibo-monto]').textContent = f(m);
-    form.querySelector('[data-recibo-lee]').textContent = montoEnPalabras(m);
   };
   montarTecladoFinko(form.querySelector('[data-kp-zona]'), campo, form.querySelector(`#${CSS.escape(id)}-lee`), {
     vacio: 'Márcalo con el teclado de abajo',
@@ -522,27 +520,21 @@ function _montarSuelto(form, campo) {
   cuerpo.appendChild(grupo);
   grupo.classList.add('suelto');
   label?.classList.add('sr-only');
-  let lectura;
   if (modo === 'porcentaje') {
-    lectura = vestirCifra(campo);
-  } else {
-    if (!campo.closest('.input-group')) {
-      const caja = document.createElement('div');
-      caja.className = 'input-group';
-      campo.before(caja);
-      caja.innerHTML = '<span class="input-prefix" aria-hidden="true">$</span>';
-      caja.append(campo);
-      campo.classList.add('input--has-prefix');
-    }
-    campo.closest('.input-group').insertAdjacentHTML('afterend', `<p class="kp-cifra__lee" id="${_esc(id)}-lee" aria-live="polite"></p>`);
-    lectura = grupo.querySelector(`#${CSS.escape(id)}-lee`);
-    campo.setAttribute('aria-describedby', [campo.getAttribute('aria-describedby'), `${id}-lee`].filter(Boolean).join(' '));
+    vestirCifra(campo);
+  } else if (!campo.closest('.input-group')) {
+    const caja = document.createElement('div');
+    caja.className = 'input-group';
+    campo.before(caja);
+    caja.innerHTML = '<span class="input-prefix" aria-hidden="true">$</span>';
+    caja.append(campo);
+    campo.classList.add('input--has-prefix');
   }
   cuerpo.insertAdjacentHTML('beforeend', `
       <div class="bandeja bandeja--mini">
-        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, ocultar: false, modo, accion: _ACCION_LISTO })}</div>
+        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ ocultar: false, modo, accion: _ACCION_LISTO })}</div>
       </div>`);
-  montarTecladoFinko(cuerpo.querySelector('[data-kp-zona]'), campo, lectura, { modo, max: Number(campo.dataset.tecladoMax) || 3 });
+  montarTecladoFinko(cuerpo.querySelector('[data-kp-zona]'), campo, null, { modo, max: Number(campo.dataset.tecladoMax) || 3 });
 
   const pintar = () => {
     const v = escritoEnBarra(campo.value, modo, unidad);

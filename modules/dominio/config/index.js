@@ -481,16 +481,29 @@ function _toggleRespaldoCifrado(el) {
 
 /**
  * CEN.1 (ADR 221): "Mostrar centavos". Todo el dinero de la app se repinta
- * con o sin ellos; los formularios que se abran ya escriben la coma.
+ * con o sin ellos.
  * @param {HTMLElement} el - el <input type="checkbox">
  */
 function _toggleCentavos(el) {
   if (!S.config) S.config = {};
   S.config.centavos = el.checked;
+  // Lo escogió: el teclado ya no lo enciende solo (ADR 387 D5).
+  S.config.centavosElegido = true;
   save();
   renderAll();
   _repintarPanel();
   announce(el.checked ? 'Ahora ves y escribes centavos.' : 'Ahora los valores van redondeados.');
+}
+
+/**
+ * ADR 387 D3: escribir los valores y los nombres con el teclado del teléfono.
+ * @param {HTMLElement} el - el <input type="checkbox">
+ */
+function _toggleTeclado(el) {
+  S.config.tecladoTelefono = el.checked;
+  save();
+  _repintarPanel();
+  announce(el.checked ? 'Ahora escribes con el teclado de tu celular.' : 'Ahora escribes con el teclado de Finko.');
 }
 
 /**
@@ -965,6 +978,7 @@ export function initConfig() {
   registrarAccion('activar-notificaciones', _activarNotificaciones);
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
   registrarAccion('toggle-centavos',        _toggleCentavos);
+  registrarAccion('toggle-teclado',         _toggleTeclado);
   registrarAccion('config-nivel',           _elegirNivel);
   registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
   registrarAccion('toggle-aviso-seccion',   _toggleAvisoSeccion);
