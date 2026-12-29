@@ -303,6 +303,36 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
   });
 
+  test('el código de la familia se ve en ocho cuadros, y sin las ocho dice cuántas van (ADR 385)', async ({ page }) => {
+    await page.goto('/');
+    await onb(page).locator('[data-action="nube-codigo-nino"]').click();
+    const campo = page.getByLabel('Son 8 letras o números');
+    const cuadros = page.locator('.pu-codigo__cuadros > span');
+    await expect(campo).toBeFocused();
+    await page.keyboard.type('abc');
+    await expect(cuadros).toHaveText(['A', 'B', 'C', '', '', '', '', '']);
+    await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+    await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
+    await page.keyboard.type('d');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Backspace');
+    await expect(cuadros).toHaveText(['A', 'B', '', '', '', '', '', '']);
+    await campo.fill('abcd 2345');
+    await expect(cuadros).toHaveText([...'ABCD2345']);
+    await page.keyboard.type('9');
+    await expect(cuadros).toHaveText([...'ABCD2345']);
+    for (const [width, height, letra, columnas] of [[393, 787, 100, 8], [360, 640, 130, 4], [320, 568, 130, 4], [360, 740, 200, 4]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
+      const m = await page.evaluate(() => {
+        const caja = document.querySelector('.pu-codigo__cuadros');
+        const hoja = document.querySelector('.pu-hoja');
+        return { columnas: getComputedStyle(caja).gridTemplateColumns.split(' ').length, ancho: hoja.scrollWidth <= hoja.clientWidth, caben: [...caja.children].every(e => e.scrollWidth <= e.clientWidth) };
+      });
+      expect(m, `${width} al ${letra} %`).toEqual({ columnas, ancho: true, caben: true });
+    }
+  });
+
   test('con todos los lugares llenos, el total va arriba y los dos botones quedan completos abajo (ADR 383)', async ({ page }) => {
     for (const [width, height, letra] of [[320, 568, 100], [360, 640, 130], [393, 700, 100]]) {
       await page.setViewportSize({ width, height });

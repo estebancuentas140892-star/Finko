@@ -17,7 +17,7 @@ import {
   vinculosNino, desvincularNino, leerReciboEnLaNube, sesionParaLeer, LECTOR_KEY,
 } from '../../modules/infra/nube.js';
 import {
-  htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, codigoLegible,
+  htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, limpiarCodigo, codigoLegible,
 } from '../../modules/dominio/config/nube-view.js';
 
 /** base64url de un JSON en UTF-8, como viene un JWT real. */
@@ -414,6 +414,15 @@ describe('el teléfono del niño (NUBE.3)', () => {
     expect(html).toContain('value="ABCD2"');
     expect(html).toContain(MENSAJES_NUBE['codigo-invalido']);
     expect(html).toContain('data-action="nube-codigo-nino-volver"');
+    expect(html).toContain('<span>2</span><span data-sigue></span>');
+  });
+
+  it('el código acepta lo pegado con espacios o guion, y dice cuántas letras faltan (ADR 385)', () => {
+    expect(limpiarCodigo(' abcd-2345 ')).toBe('ABCD2345');
+    expect(limpiarCodigo('ABCD 2345 99')).toBe('ABCD2345');
+    expect(limpiarCodigo(null)).toBe('');
+    expect(htmlCodigoNino({ error: 'codigo-incompleto', codigo: 'ABC' })).toContain('Son 8, y escribiste 3');
+    expect(htmlCodigoNino({ codigo: 'ABCD2345' })).not.toContain('data-sigue');
   });
 });
 

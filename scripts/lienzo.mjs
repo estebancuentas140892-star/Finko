@@ -116,7 +116,7 @@ ${telefono(src, `${s.titulo}: ${titulo}`, medida)}${dice && `
 <div style="font-size: 22px; line-height: 31px; color: ${p.apoyo}">${esc(dice)}</div>`}
 </div>`;
   const hoy = typeof s.hoy === 'string' ? img(s.hoy, 'claro') : img(`s${n}-hoy`, 'claro');
-  const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i ? '' : ' (recomendada)'}`, i && !o.nombre.startsWith('A') ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice, { ...s, ...o })).join('')
+  const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i || s.escogida ? '' : ' (recomendada)'}`, i && !s.escogida ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice, { ...s, ...o })).join('')
     ?? lado('Con el cambio', '#184E40', img(`s${n}-cambio`, 'claro'));
   return { w, html: caja(p, w, `<div style="min-height: 84px; font-size: 34px; line-height: 42px; font-weight: 800">${n}. ${esc(s.titulo)}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 20px">${lado('Hoy', '#55615B', hoy, s.diceHoy)}${cambios}
