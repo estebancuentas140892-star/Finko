@@ -9,7 +9,7 @@
   .mano[data-pantalla="preguntas"] { --ent-curva: 26px; --ent-barra: 58px; --preg-panel: clamp(196px, 36dvh, 340px); }
 
   /* ── LA BARRA ─────────────────────────────────────────────── */
-  .mano .anotar__cab[data-es] { position: relative; z-index: 2; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(var(--franja), transparent), linear-gradient(135deg, var(--es-1), var(--es-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui), var(--fk-ent-barra-sombra); color: var(--fk-portada-tinta); }
+  .mano .anotar__cab[data-es] { position: relative; z-index: 2; align-items: center; justify-content: center; box-sizing: border-box; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(var(--franja), transparent), linear-gradient(135deg, var(--es-1), var(--es-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui), var(--fk-ent-barra-sombra); color: var(--fk-portada-tinta); }
   .mano .anotar__cab[data-es] > .anotar__titulo { display: flex; flex: none; align-items: center; gap: 9px; color: inherit; font-family: inherit; font-size: min(1.1875rem, 5.6vw); font-weight: var(--fk-font-semibold); letter-spacing: 0; }
   .anotar__cab[data-es] > .anotar__titulo > .icon { --fk-icon-size: 28px; flex: none; }
 
@@ -35,13 +35,13 @@
   /* ── LAS CASILLAS ─────────────────────────────────────────── */
   .mano[data-pantalla="preguntas"] .anotar__resto { flex: none; gap: 8px; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 10px 14px 0; }
   .preg { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 4px; }
-  .preg__una { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 60px; margin: 0; padding: 5px 5px 6px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: center; cursor: pointer; }
+  .preg__una { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 60px; margin: 0; padding: 5px 3px 6px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: center; cursor: pointer; }
   .preg__una > * { max-width: 100%; pointer-events: none; }
   .preg__una > span { color: var(--fk-text-secondary); font-size: 0.875rem; line-height: 1.2; }
-  .preg__una > b { display: -webkit-box; overflow: hidden; font-size: 0.9375rem; line-height: 1.15; font-weight: var(--fk-font-semibold); letter-spacing: -0.015em; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .preg__una > b { display: -webkit-box; overflow: hidden; font-size: min(0.9375rem, calc((100vw - 54px) / 3 / var(--letras, 1) * 1.7)); line-height: 1.15; font-weight: var(--fk-font-semibold); letter-spacing: -0.015em; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .preg__una:first-child { border-top-left-radius: 20px; border-bottom-left-radius: 20px; }
   .preg__una:last-child { border-top-right-radius: 20px; border-bottom-right-radius: 20px; }
-  .preg__una:first-child > b { display: block; font-size: min(0.9375rem, calc((100vw - 66px) / 3 / var(--letras, 1) * 1.7)); white-space: nowrap; }
+  .preg__una:first-child > b { display: block; white-space: nowrap; }
   .preg__una > b[data-falta] { color: var(--fk-text-secondary); font-weight: var(--fk-font-regular, 400); }
   .preg__una[aria-current] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono), inset 0 -5px 0 var(--fk-barra-aqui), var(--fk-pz-sombra); }
   .preg__una--mal > b { color: var(--fk-pz-limite); }
@@ -67,37 +67,44 @@
   .preg-seguidos b { display: block; font-weight: var(--fk-font-bold); }
 
   /* ── LO QUE SE ESCOGE ─────────────────────────────────────── */
-  .preg-panel { display: flex; flex-direction: column; gap: 5px; min-height: var(--preg-panel); }
+  .preg-panel { display: flex; flex-direction: column; gap: 5px; box-sizing: border-box; min-height: var(--preg-panel); }
   .con-mini .preg-panel > input { flex: none; box-sizing: border-box; width: 100%; height: 46px; margin: 0; padding: 0 16px; border: 0; border-radius: 16px; outline: none; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-text-secondary); color: var(--fk-text-primary); font: inherit; font-size: 1rem; }
   .con-mini .preg-panel > input:focus-visible { box-shadow: inset 0 0 0 3px var(--fk-pz-bien-icono); }
   .preg-panel > input::placeholder { color: var(--fk-text-secondary); opacity: 1; }
   .preg-rejilla { display: grid; flex: 1; grid-auto-rows: minmax(50px, 1fr); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .preg-rejilla > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; margin: 0; padding: 3px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.875rem, 3.7vw); line-height: 1.1; font-weight: var(--fk-font-medium); text-align: center; cursor: pointer; }
+  .preg-rejilla > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; margin: 0; padding: 3px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.875rem, 3.7vw); line-height: 1.1; font-weight: var(--fk-font-medium); text-align: center; cursor: pointer; }
   .preg-rejilla > button > * { max-width: 100%; }
   .preg-rejilla .ano-logo { width: clamp(24px, 4.2dvh, 34px); height: clamp(24px, 4.2dvh, 34px); background: none; }
   .preg-rejilla .ano-logo > .icon { --fk-icon-size: clamp(24px, 4.2dvh, 34px); }
   .preg-rejilla > [aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono), var(--fk-pz-sombra); }
   .preg-rejilla--cuentas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .preg-rejilla--cuentas > button { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 5px 10px; font-size: min(1rem, 4.2vw); font-weight: var(--fk-font-semibold); text-align: left; overflow-wrap: anywhere; }
+  .preg-rejilla--cuentas > button { flex-direction: row; justify-content: flex-start; gap: 9px; padding: 5px 8px; font-weight: var(--fk-font-semibold); text-align: left; overflow-wrap: anywhere; }
   .preg-rejilla--cuentas > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center; }
-  .preg-rejilla--cuentas > button > span:last-child { min-width: 0; }
+  .preg-rejilla--cuentas > button > span:last-child { min-width: 0; font-size: clamp(13px, calc((50vw - 74px) / var(--letras, 1) * 1.7), 1rem); }
   .preg-rejilla--cuentas small { display: block; margin-top: 2px; color: var(--fk-text-secondary); font-size: 0.875rem; font-weight: var(--fk-font-regular, 400); }
   .preg-rejilla--cuentas > button > :is(.bank-avatar, .ano-logo) { flex: none; width: 36px; height: 36px; }
-  .preg-otra { flex: none; min-height: 44px; margin: 0; padding: 4px 16px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .preg-otra { flex: none; min-height: 44px; margin: 0; padding: 4px 16px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   /* ── EL TECLADO Y SEGUIR ──────────────────────────────────── */
   .mano[data-pantalla="preguntas"] #mano-teclas { order: 1; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 8px 14px 0; }
   .mano[data-pantalla="preguntas"] #mano-teclas:not([hidden]) .kp__k { min-height: calc((var(--preg-panel) - 12px) / 4); }
   .mano[data-pantalla="preguntas"] .anotar__pie { order: 2; padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { max-width: 532px; margin-inline: auto; }
+  .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { box-sizing: border-box; width: 100%; max-width: 532px; margin-inline: auto; }
+  .mano[data-pantalla="preguntas"] .anotar__pie > .ano-boton-suave { background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); color: var(--fk-forma-tinta); }
   #modal-mano[data-open][data-pantalla="preguntas"] ~ .fk-toast { top: calc(66px + env(safe-area-inset-top, 0px)); bottom: auto; }
 
   /* Con algo que revisar, o con el teclado del celular, lo que no hace falta deja su lugar. */
-  @media (max-height: 760px) { .mano[data-pantalla="preguntas"] #mano-si:not(:empty) ~ #preg-medio { display: none; } }
+  @media (max-height: 860px) { .mano[data-pantalla="preguntas"] #mano-si:not(:empty) ~ #preg-medio { display: none; } }
+  .mano[data-pantalla="preguntas"]:has(#mano-si > *) { --preg-panel: 0px; }
   html[data-teclado] .mano[data-pantalla="preguntas"] :is(#preg-medio, .preg__linea) { display: none; }
   @media (max-height: 700px) {
     .mano[data-pantalla="preguntas"] { --preg-panel: clamp(188px, 34dvh, 240px); }
-    .preg__una { min-height: 54px; }
+    .mano[data-pantalla="preguntas"] .mano-arriba { padding: calc(var(--ent-curva) + 4px) 14px 9px; }
+    .preg__una { min-height: 50px; padding-block: 3px 4px; }
+    .preg-rejilla { grid-auto-rows: minmax(46px, 1fr); }
+    .preg-rejilla:not(.preg-rejilla--cuentas) > button { gap: 4px; padding: 2px; }
+    .preg-rejilla:not(.preg-rejilla--cuentas) .ano-logo, .preg-rejilla:not(.preg-rejilla--cuentas) .ano-logo > .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+    .con-mini .preg-panel > input { height: 44px; }
     .preg-extras > button { min-height: 44px; }
     .mano[data-pantalla="preguntas"] .anotar__resto { gap: 6px; padding-top: 7px; }
     .mano[data-pantalla="preguntas"] .anotar__pie > .ini-boton { min-height: 50px; }

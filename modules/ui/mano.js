@@ -602,17 +602,16 @@ function _siDeLasPreguntas(d, { aviso }) {
 
 /** "Te quedan $978.000" y, si pasa un límite o usa el fondo, también. */
 function _subDeLasPreguntas(d, { m, aviso }) {
-  const detalle = [datos.usaElFondo(m, S, d), apunte.detalle(m, S, d)].filter(Boolean).join(' ');
-  const queda = aviso?.frena ? '' : [apunte.comoQueda(m, S, d), detalle].filter(Boolean).map(x => `<span>${x}</span>`).join(' ');
+  // La cuenta ya se lee encima: "Te quedan $978.000".
+  const lineas = apunte.lineasDeComoQueda(m, S, d).map(x => x.replace(/^En .+ te quedan/, 'Te quedan'));
+  const queda = aviso?.frena ? '' : [...lineas, datos.usaElFondo(m, S, d), apunte.detalle(m, S, d)].filter(Boolean).map(x => `<span>${x}</span>`).join(' ');
   return preg.htmlSub(_m, _p.paso, queda, _p.error);
 }
 
 const _casillas = (d, { m, aviso }) => preg.htmlCasillas({ ..._m, cuentaId: m.cuentaId, cuotas: m.cuotas }, d, _p.paso, Boolean(aviso?.frena));
 
-function _pieDeLasPreguntas({ m, aviso, lista }) {
-  if (!lista) return vista.htmlPie('', 'Seguir');
-  return vista.htmlPie('', _p.parece?.seguir ? 'Seguir' : aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Aprobar'));
-}
+const _pieDeLasPreguntas = ({ m, aviso, lista }) => preg.htmlPie(lista && !_p.parece?.seguir,
+  aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Aprobar'));
 
 /** Lo que se lee; la línea de abajo (`preg-sub`) se llena aparte. */
 function _arribaDeLasPreguntas(d, e) {

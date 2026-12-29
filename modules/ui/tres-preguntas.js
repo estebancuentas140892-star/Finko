@@ -9,6 +9,7 @@ import { CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/co
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { diaCorto, esc, f } from '../infra/utils.js';
+import { boton } from './anotar-vista.js';
 import { faltaLaTarjeta } from './anotar-datos.js';
 import { htmlError } from './mano-vista.js';
 
@@ -56,7 +57,8 @@ export const FALTA = Object.freeze([
 const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) : '')
   : paso === EN_QUE ? esc(m.nombre.trim() || _categoria(m) || '') : esc(_conQue(m, d)?.nombre ?? ''));
 
-const _letras = texto => String(texto.replace(/&[^;]+;/g, '.').length || 1);
+/** La palabra más larga: la letra se achica para no partirla. */
+const _letras = texto => String(Math.max(1, ...texto.replace(/&[^;]+;/g, '.').split(/\s+/).map(x => x.length)));
 
 /** Las preguntas, siempre a la vista. @param {boolean} mal Con esa cuenta no alcanza. */
 export const htmlCasillas = (m, d, paso, mal) => `
@@ -90,6 +92,9 @@ export function htmlSub(m, paso, queda, error) {
     : paso === EN_QUE ? (m.nombre.trim() && m.categoria ? esc(_categoria(m)) : m.monto > 0 ? `Un gasto de ${f(m.monto)}` : '') : '';
   return linea ? `<p class="preg__linea"${paso === CON_QUE ? ' id="mano-queda"' : ''}>${linea}</p>` : '';
 }
+
+/** Mientras falta algo, Seguir es de plata; el verde es de lo que ya se puede aprobar. */
+export const htmlPie = (lista, texto) => boton({ accion: 'mano-guardar', ...(lista ? { texto, icono: 'check' } : { texto: 'Seguir', principal: false }) });
 
 /** Lo que no hace falta para anotarlo: cuándo, la foto y, si aplica, las cuotas y la otra moneda. */
 export function htmlExtras(m, d, { conCuotas, conMoneda }) {
@@ -130,7 +135,7 @@ export function htmlConQue(m, d) {
   ];
   return `
   <div class="preg-panel preg-panel--con">
-    <div class="preg-rejilla preg-rejilla--cuentas">${_aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _poner('cuentaId', c.id, c.id === id, `${c.html}<span>${esc(c.nombre)}<small>${esc(c.sub)}</small></span>`)).join('')}</div>
+    <div class="preg-rejilla preg-rejilla--cuentas">${_aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _poner('cuentaId', c.id, c.id === id, `${c.html}<span style="--letras:${_letras(esc(c.nombre))}">${esc(c.nombre)}<small>${esc(c.sub)}</small></span>`)).join('')}</div>
     <button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${todas.length > CUENTAS ? 'Ver todas' : 'Otra cuenta o tarjeta'}</button>
   </div>`;
 }
