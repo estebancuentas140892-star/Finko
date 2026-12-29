@@ -610,7 +610,7 @@ function _renderIngresoPuntualItem(ing, oculto, extra = false) {
   // fila (`.list-item__solo-hoja`): solo lo copia la hoja.
   return `
     <article class="list-item list-item--detalle${extra ? ' list-item--extra' : ''}" data-id="${_esc(ing.id)}">
-      <button class="list-item__detalle" type="button" data-action="fila-detalle"
+      <button class="list-item__detalle" type="button" data-action="ingreso-detalle"
               aria-label="Ver detalle: ${desc}, +${montoTxt}"></button>
       <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body">

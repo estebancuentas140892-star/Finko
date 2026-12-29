@@ -467,6 +467,6 @@ export const llevaAlgo = m => m.monto > 0 || Boolean(m.nombre.trim());
 
 /** "Gasto: Droguería, $100.000". */
 export const resumen = (m) => {
-  const que = [m.nombre.trim() || m.categoria || '', m.monto > 0 ? f(m.monto) : ''].filter(Boolean).join(', ');
+  const que = [m.nombre.trim() || m.fuente || m.categoria || '', m.monto > 0 ? f(m.monto) : ''].filter(Boolean).join(', ');
   return `${FORMULARIOS[m.tipo].nombre}: ${que}`;
 };

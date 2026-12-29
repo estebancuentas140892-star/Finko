@@ -183,6 +183,17 @@ export function dineroConEsto(monto, { cuentas, ahorro, compromisos, gastos, ing
 
 // ── EL INGRESO ───────────────────────────────────────────────────
 
+/** De qué llega casi siempre el dinero (ADR 381 D1), con el tipo de ingreso que le toca. */
+export const FUENTES = Object.freeze([
+  { nombre: 'Sueldo', categoria: 'Salario', icono: 'c-maletin' }, { nombre: 'Una venta', categoria: 'Venta', icono: 'c-bolsa' }, { nombre: 'Trabajo extra', categoria: 'Trabajo independiente', icono: 'c-computador' },
+  { nombre: 'Arriendo', categoria: 'Arriendo', icono: 'i-home' }, { nombre: 'Un regalo', categoria: 'Otro', icono: 'c-regalo' }, { nombre: 'Otro', categoria: 'Otro', icono: 'c-otros' },
+]);
+
+/** De qué fue: lo que se escogió o, de lo guardado, por su nombre y su tipo. '' si no se sabe. */
+export const fuenteDe = ({ fuente, nombre = '', categoria }) => fuente
+  ?? FUENTES.find(x => x.categoria === categoria && x.nombre === nombre.trim())?.nombre
+  ?? (categoria === 'Otro' ? 'Otro' : FUENTES.find(x => x.categoria === categoria)?.nombre ?? categoria ?? '');
+
 /**
  * Cada cuánto llega y a qué ingreso fijo pertenece. Si se parece a uno que
  * falta este mes, es ese (ADR 227 D5) hasta que la persona diga otra cosa.

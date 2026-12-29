@@ -470,8 +470,8 @@ function _renderMovimientoItem(m) {
   const teja  = marca ? tejaMarca(marca) : tejaCategoria(_iconoDelFijo(m) ?? m.icono, dom === 'neutro' ? '' : dom);
 
   const conAcciones = Boolean(_ACCIONES_POR_TIPO[m.tipo]);
-  // ADR 134 D6: un gasto abre la hoja del gasto; el resto, la de la fila.
-  const accionHoja  = m.tipo === 'gasto' ? 'gasto-detalle' : 'fila-detalle';
+  // ADR 134 D6: un gasto abre la hoja del gasto; un ingreso, su factura (ADR 381); el resto, la de la fila.
+  const accionHoja  = { gasto: 'gasto-detalle', ingreso: 'ingreso-detalle' }[m.tipo] ?? 'fila-detalle';
   const desde       = m.tipo === 'gasto' ? ' data-desde="movimientos"' : '';
   const detalle     = conAcciones
     ? `<button class="list-item__detalle" type="button" data-action="${accionHoja}" data-id="${_esc(m.id)}"${desde}

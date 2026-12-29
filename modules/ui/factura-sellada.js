@@ -1,7 +1,8 @@
 /**
- * factura-sellada.js - la factura de un gasto, con el sello de Finko (ADR 381
+ * factura-sellada.js - la factura de un gasto o de un ingreso, con el sello de Finko (ADR 381
  * D1, D3 y D5). Sale al aprobar, como la que imprimen en la caja, y es la que
- * se abre después al tocar ese gasto. Se lee; se corrige en `recibo-gasto.js`.
+ * se abre después al tocar ese registro. Se lee; un gasto se corrige en
+ * `recibo-gasto.js` y un ingreso, en sus tres preguntas.
  */
 
 import { S } from '../core/state.js';
@@ -15,7 +16,11 @@ import { SALDO_MASCARA } from '../infra/render.js';
 import { diaCorto, esc, f, hoy } from '../infra/utils.js';
 import { nombreDelGasto, origenDelGasto } from '../dominio/gastos/dia.js';
 import { borrarGasto } from '../dominio/gastos/index.js';
-import { dispatch, registrarAccion } from './actions.js';
+import { borrarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
+import { planDeshacer } from '../infra/deshacer.js';
+import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
+import { fuenteDe } from './anotar-datos.js';
+import { cadaCuanto } from './anotar-tipos.js';
 import { boton } from './anotar-vista.js';
 import { htmlFacturaBarras } from './factura.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -27,7 +32,7 @@ const _overlay = () => _el('modal-factura');
 const plata = n => (montosOcultos() ? SALDO_MASCARA : f(n));
 const _quieto = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
-/** Lo que está abierto: el gasto y, si acaba de salir, lo que se puede hacer con él. */
+/** Lo que está abierto: el registro y, si acaba de salir, lo que se puede hacer con él. */
 let _f = {};
 let _anima = [];
 
@@ -63,25 +68,52 @@ function _filasDeLaCuenta(g, recien) {
   return [['Pagaste con', cuenta?.nombre ?? 'Otra cuenta'], ...(recien && cuenta && !g.sinEfectoSaldo ? [['Te quedan', plata(Number(cuenta.saldo) || 0)]] : [])];
 }
 
-/**
- * La factura de un gasto, en su papel. Cada dato va en su casilla.
- * @param {object} g
- * @param {{ recien?: boolean }} [d] `recien`: dice también cómo quedó la cuenta. Después ya cambió, y no se dice.
- */
-export function htmlFacturaSellada(g, { recien = false } = {}) {
-  const valor = plata(g.monto);
-  const filas = [
-    ['Categoría', g.categoria ?? 'Otros'],
-    ..._filasDeLaCuenta(g, recien),
-    ['Fecha', diaCorto(g.fecha, hoy())],
-    ...(g.moneda && !montosOcultos() ? filasDelCobro(g, nivelActual()) : []),
-    ...(g.adjuntoId ? [['Foto', 'Guardada']] : []),
+/** El registro de esa factura y qué es. */
+const _registro = (id) => {
+  const g = (S.gastos ?? []).find(x => x.id === id);
+  return g ? { tipo: 'gasto', x: g } : { tipo: 'ingreso', x: (S.ingresosPuntuales ?? []).find(i => i.id === id) };
+};
+
+/** De qué fue, a dónde llegó y, recién anotado, cuánto quedó ahí. @returns {[string, string][]} */
+function _filasDelIngreso(i, recien) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === i.cuentaId);
+  const deQue = fuenteDe({ nombre: i.descripcion, categoria: i.categoria });
+  const fijo = (S.ingresos ?? []).find(x => x.id === i.ingresoId);
+  return [
+    ...(deQue ? [['Fue de', deQue]] : []), ['Llegó a', cuenta?.nombre ?? 'Otra cuenta'],
+    ...(recien && cuenta && !i.sinEfectoSaldo ? [['Ahora tienes', plata(Number(cuenta.saldo) || 0)]] : []),
+    ['Fecha', diaCorto(i.fecha, hoy())], ...(fijo ? [['Llega', cadaCuanto(fijo.frecuencia)]] : []),
   ];
+}
+
+const _filasDelGasto = (g, recien) => [
+  ['Categoría', g.categoria ?? 'Otros'],
+  ..._filasDeLaCuenta(g, recien),
+  ['Fecha', diaCorto(g.fecha, hoy())],
+  ...(g.moneda && !montosOcultos() ? filasDelCobro(g, nivelActual()) : []),
+  ...(g.adjuntoId ? [['Foto', 'Guardada']] : []),
+];
+
+/** Lo que cambia de una factura a otra. `fila`: su renglón donde quedó. */
+const _DE = {
+  gasto: { nombre: 'Gasto', suyo: 'Tu gasto', filas: _filasDelGasto, que: nombreDelGasto, donde: 'gast', fila: id => `#sec-gast.active .dia-gasto[data-id="${id}"]`, borrar: borrarGasto, confirmar: 'eliminar-gasto', deshecho: 'Ese gasto ya no cuenta' },
+  ingreso: { nombre: 'Ingreso', suyo: 'Tu ingreso', filas: _filasDelIngreso, que: i => i.descripcion || 'Ingreso', donde: 'movimientos', fila: id => `#sec-movimientos.active .mov-fila[data-id="${id}"]`, borrar: borrarIngreso, confirmar: 'deshacer-movimiento', deshecho: 'Ese ingreso ya no cuenta' },
+};
+
+/**
+ * La factura de un registro, en su papel. Cada dato va en su casilla.
+ * @param {object} g
+ * @param {{ recien?: boolean, tipo?: 'gasto'|'ingreso' }} [d] `recien`: dice también cómo quedó la cuenta. Después ya cambió, y no se dice.
+ */
+export function htmlFacturaSellada(g, { recien = false, tipo = 'gasto' } = {}) {
+  const valor = plata(g.monto);
+  const de = _DE[tipo];
+  const filas = de.filas(g, recien);
   return `
-    <article class="fac fsel__papel"${filas.length > 5 ? ' data-larga' : ''} aria-label="Factura de tu gasto">
+    <article class="fac fsel__papel"${filas.length > 5 ? ' data-larga' : ''} aria-label="Factura de ${de.suyo.toLowerCase()}">
       <div class="fac__hoja">
-        <div class="fac__cab"><span>${isotipo()}Finko</span><b>Gasto</b></div>
-        <p class="fsel__que">${esc(nombreDelGasto(g))}</p>
+        <div class="fac__cab"><span>${isotipo()}Finko</span><b>${de.nombre}</b></div>
+        <p class="fsel__que">${esc(de.que(g))}</p>
         <p class="fac__cuanto fsel__total"><span class="fac__total">Total</span><b style="--n:${valor.length}">${esc(valor)}</b></p>
         ${filas.map(([rotulo, dato]) => `<p class="fac__fila"><span>${esc(rotulo)}</span> <b>${esc(dato)}</b></p>`).join('')}
         <div class="fsel__pie"><span aria-hidden="true">${htmlFacturaBarras(g.id)}</span>${htmlSello(g.fecha)}</div>
@@ -135,10 +167,10 @@ function _desenrollar(papel, fila) {
   _corre(papel, [{ transform: `translateY(${r.top - q.top}px)`, clipPath: corte, opacity: 0.25 }, { transform: 'none', clipPath: corte, opacity: 1, offset: 0.4 }, { transform: 'none', clipPath: 'inset(0)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' }).onfinish = _terminarYa;
 }
 
-/** "Ver dónde quedó": el papel se enrolla en su renglón de Día a día, que tarda unos cuadros en pintarse. */
-function _enrollar(papel, caja, id, espera = 30) {
-  const fila = document.querySelector(`#sec-gast.active .dia-gasto[data-id="${CSS.escape(id)}"]`);
-  if (!fila) { if (espera) requestAnimationFrame(() => _enrollar(papel, caja, id, espera - 1)); else papel.remove(); return; }
+/** "Ver dónde quedó": el papel se enrolla en su renglón, que tarda unos cuadros en pintarse. */
+function _enrollar(papel, caja, donde, espera = 30) {
+  const fila = document.querySelector(donde);
+  if (!fila) { if (espera) requestAnimationFrame(() => _enrollar(papel, caja, donde, espera - 1)); else papel.remove(); return; }
   // La barra de abajo tapa lo último: si el renglón cae ahí, sube.
   if (fila.getBoundingClientRect().bottom > window.innerHeight - 110) fila.scrollIntoView({ block: 'center', behavior: 'instant' });
   const r = fila.getBoundingClientRect();
@@ -150,18 +182,18 @@ function _enrollar(papel, caja, id, espera = 30) {
 }
 
 function _verDonde() {
-  const { id } = _f;
+  const { id, tipo } = _f;
   if (_anima.length) _terminarYa();
   const papel = _el('factura-papel').firstElementChild;
   const caja = papel.getBoundingClientRect();
   _cerrar(() => {
-    _hacer('ir-a-seccion', { target: 'gast' });
+    _hacer('ir-a-seccion', { target: _DE[tipo].donde });
     if (_quieto() || typeof papel.animate !== 'function') return;
     papel.classList.add('fsel__rollo');
     papel.setAttribute('aria-hidden', 'true');
     Object.assign(papel.style, { left: `${caja.left}px`, top: `${caja.top}px`, width: `${caja.width}px` });
     document.body.append(papel);
-    _enrollar(papel, caja, id);
+    _enrollar(papel, caja, _DE[tipo].fila(CSS.escape(id)));
   });
 }
 
@@ -177,19 +209,19 @@ function _pie(g, { recien, otro }) {
 }
 
 /**
- * @param {string} id El gasto.
+ * @param {string} id El gasto o el ingreso.
  * @param {{ recien?: boolean, titulo?: string, deshacer?: () => void, otro?: () => void, volver?: () => void, despues?: () => void, fila?: HTMLElement|null }} [d]
  *   `recien`: acaba de anotarse. `volver`: a lo que se había llenado, al deshacer. `despues`: lo que se ofrece al cerrar. `fila`: la que se tocó.
- * @returns {boolean} false si ese gasto ya no está.
+ * @returns {boolean} false si ese registro ya no está.
  */
 export function abrirFactura(id, d = {}) {
-  const g = (S.gastos ?? []).find(x => x.id === id);
+  const { tipo, x: g } = _registro(id);
   if (!g) return false;
-  _f = { ...d, id };
+  _f = { ...d, id, tipo };
   const overlay = _overlay();
   overlay.toggleAttribute('data-recien', Boolean(d.recien));
-  _el('factura-titulo').textContent = d.titulo ?? (d.recien ? 'Quedó en Día a día' : 'Tu gasto');
-  _el('factura-papel').innerHTML = htmlFacturaSellada(g, d);
+  _el('factura-titulo').textContent = d.titulo ?? _DE[tipo].suyo;
+  _el('factura-papel').innerHTML = htmlFacturaSellada(g, { ...d, tipo });
   _el('factura-pie').innerHTML = _pie(g, d);
   abrirModal(overlay);
   _el('factura-titulo').focus({ preventScroll: true });
@@ -217,28 +249,43 @@ function _hacer(accion, datos = {}) {
 }
 
 function _deshacer() {
-  const { deshacer, volver } = _f;
+  const { deshacer, volver, tipo } = _f;
   _cerrar(() => {
     deshacer();
     volver?.();
-    mostrarToast({ titulo: 'Deshecho', detalle: volver ? 'Tus datos siguen aquí' : 'Ese gasto ya no cuenta' });
+    mostrarToast({ titulo: 'Deshecho', detalle: volver ? 'Tus datos siguen aquí' : _DE[tipo].deshecho });
   });
 }
 
 function _borrar() {
-  const { id } = _f;
-  const r = borrarGasto(id);
+  const { id, tipo } = _f;
+  const de = _DE[tipo];
+  const r = de.borrar(id);
   _cerrar(() => {
-    // Un pago repartido o de algo más: se confirma, con lo que se devuelve.
-    if (!r) { _hacer('eliminar-gasto', { id }); return; }
+    // Un pago repartido o de algo más: se confirma, con lo que se devuelve o por qué no se puede.
+    if (!r) { _hacer(de.confirmar, { id }); return; }
     const cuenta = (S.cuentas ?? []).find(c => c.id === r.cuentaId);
     mostrarToast({
-      titulo: `Borraste ${nombreDelGasto(r.gasto)}`,
-      detalle: cuenta ? `${cuenta.nombre} vuelve a ${plata(cuenta.saldo)}` : 'Ya no cuenta en este mes',
+      titulo: `Borraste ${de.que(r[tipo])}`,
+      detalle: cuenta ? `${cuenta.nombre} ${tipo === 'gasto' ? 'vuelve a' : 'queda en'} ${plata(cuenta.saldo)}` : 'Ya no cuenta en este mes',
       accion: { texto: 'Deshacer', alTocar: r.deshacer },
     });
   });
 }
+
+/** Un gasto, en su recibo; un ingreso, en sus tres preguntas, ya respondidas. */
+function _corregir() {
+  const { id, tipo } = _f;
+  if (tipo === 'gasto') { _cerrar(() => _hacer('recibo-abrir', { id })); return; }
+  const { x: i } = _registro(id);
+  if (!planDeshacer(S, id).ok) { _cerrar(() => mostrarToast({ titulo: 'Este ingreso no se puede corregir', detalle: 'Ya lo repartiste con "Distribuir mi ingreso"' })); return; }
+  _cerrar(async () => {
+    const { abrirMano } = await import('./mano.js');
+    abrirMano({ rapido: true, tipo: 'ingreso', forma: 'seguir', con: { corrige: id, sinEfectoSaldo: i.sinEfectoSaldo, monto: Number(i.monto), nombre: i.descripcion ?? '', categoria: i.categoria ?? null, categoriaDicha: true, cuentaId: i.cuentaId, fecha: i.fecha, frecuencia: '', repiteDicho: true } });
+  });
+}
+
+const _enTelefono = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
 
 /** Se llama una vez desde bootstrap.js. */
 export function initFacturaSellada() {
@@ -248,7 +295,8 @@ export function initFacturaSellada() {
     'factura-ver': _verDonde,
     'factura-deshacer': _deshacer,
     'factura-otro': () => _cerrar(_f.otro),
-    'factura-corregir': () => { const { id } = _f; _cerrar(() => _hacer('recibo-abrir', { id })); },
+    'factura-corregir': _corregir,
+    'ingreso-detalle': (el, e) => { if (!_enTelefono() || !abrirFactura(el.dataset.id, { fila: el })) accionRegistrada('fila-detalle')?.(el, e); },
     'factura-documento': () => { const id = S.gastos.find(g => g.id === _f.id)?.adjuntoId; _cerrar(() => _hacer('registrar-abrir', { targetAction: 'escanear-ver-documento', id })); },
     'factura-borrar': _borrar,
   };

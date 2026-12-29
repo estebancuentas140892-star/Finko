@@ -105,8 +105,8 @@ const _estado = (con = {}) => ({ pantalla: 'form', cambiar: false, mas: false, e
 const _apunteNuevo = (lugar = '') => _estado({ rapido: true, lugar, mano: false, escribe: false, teclas: false, oyendo: false, oido: '', dicho: '', fallo: null, parece: null, nombres: {} });
 /** ¿Se está viendo "Apunte rápido"? */
 const _enElApunte = () => Boolean(_p?.rapido) && _p.pantalla === 'form';
-/** Un gasto se llena con tres preguntas (ADR 381 D1); los demás, todavía sobre la factura. */
-const _enPreguntas = () => _enElApunte() && !_p.oyendo && _m?.tipo === 'gasto';
+/** Un gasto y un ingreso se llenan con tres preguntas (ADR 381 D1); los demás, todavía sobre la factura. */
+const _enPreguntas = () => _enElApunte() && !_p.oyendo && preg.conPreguntas(_m?.tipo);
 /** ¿Se está escogiendo qué se anota o cómo? */
 const _enLaEntrada = () => ['que', 'como'].includes(_p?.pantalla);
 /** ¿Ya se está llenando a mano? Mientras no, abajo están las formas de contarlo. */
@@ -189,11 +189,14 @@ function _porElNombre(m) {
   if (m.tipo === 'fijos' && !m.categoriaDicha) {
     m.categoria = m.nombre.trim() ? entender({ texto: `${m.nombre} 1000`, tipo: 'fijos', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null : null;
   }
+  if (m.tipo === 'ingreso' && _p.rapido && !m.categoriaDicha) m.categoria = m.nombre.trim() ? _ingresoPorElNombre(m.nombre) : null;
   if (m.tipo === 'ingreso' && !m.repiteDicho) {
     const { frecuencia, fijo } = sabe.repeticionDelIngreso({ ...m, categoria: m.categoria ?? null }, S);
     Object.assign(m, { frecuencia, fijoId: fijo?.id ?? null });
   }
 }
+
+const _ingresoPorElNombre = nombre => entender({ texto: `${nombre} 1000`, tipo: 'ingreso', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null;
 
 /**
  * "Prime" queda como "Prime Video" al salir del campo, a la vista (ADR 291).
@@ -577,7 +580,17 @@ function _cuerpoDelApunte(d) {
 
 // ── LAS TRES PREGUNTAS (ADR 381) ─────────────────────────────────
 
-const _dePreguntas = () => ({ ..._d(), personalizadas: S.categoriasPersonalizadas ?? [] });
+const _dePreguntas = () => {
+  const d = _d();
+  return { ...d, tipo: _m.tipo, cuentas: _sinLoQueSeCorrige().filter(c => d.cuentas.some(x => x.id === c.id)), tarjetas: _m.tipo === 'gasto' ? d.tarjetas : [], personalizadas: S.categoriasPersonalizadas ?? [] };
+};
+
+/** Las cuentas como estarían sin el ingreso que se corrige: a eso se le suma lo nuevo. */
+function _sinLoQueSeCorrige() {
+  const cuentas = S.cuentas ?? [];
+  const antes = _m.corrige && (S.ingresosPuntuales ?? []).find(i => i.id === _m.corrige);
+  return !antes || antes.sinEfectoSaldo ? cuentas : cuentas.map(c => (c.id === antes.cuentaId ? { ...c, saldo: Number(c.saldo) - Number(antes.monto) } : c));
+}
 
 /** Lo que lleva cada pregunta: lo que cambia mientras se escribe. */
 function _estadoDeLasPreguntas(d) {
@@ -603,9 +616,10 @@ function _siDeLasPreguntas(d, { aviso }) {
 /** "Te quedan $978.000" y, si pasa un límite o usa el fondo, también. */
 function _subDeLasPreguntas(d, { m, aviso }) {
   // La cuenta ya se lee encima: "Te quedan $978.000".
-  const lineas = apunte.lineasDeComoQueda(m, S, d).map(x => x.replace(/^En .+ te quedan/, 'Te quedan'));
-  const queda = aviso?.frena ? '' : [...lineas, datos.usaElFondo(m, S, d), apunte.detalle(m, S, d)].filter(Boolean).map(x => `<span>${x}</span>`).join(' ');
-  return preg.htmlSub(_m, _p.paso, queda, _p.error);
+  const s = { ...S, cuentas: _sinLoQueSeCorrige() };
+  const lineas = apunte.lineasDeComoQueda(m, s, d).map(x => x.replace(/^En .+ te quedan/, 'Te quedan')).map(x => (m.tipo === 'ingreso' && m.cuentaId ? x.replace(/^.+ sube a /, 'Ahora tienes ') : x));
+  const queda = aviso?.frena || m.sinEfectoSaldo ? '' : [...lineas, datos.usaElFondo(m, s, d), apunte.detalle(m, s, d)].filter(Boolean).map(x => `<span>${x}</span>`).join(' ');
+  return preg.htmlSub(_m, d, _p.paso, queda, _p.error);
 }
 
 const _casillas = (d, { m, aviso }) => preg.htmlCasillas({ ..._m, cuentaId: m.cuentaId, cuotas: m.cuotas }, d, _p.paso, Boolean(aviso?.frena));
@@ -616,7 +630,7 @@ const _pieDeLasPreguntas = ({ m, aviso, lista }) => preg.htmlPie(lista && !_p.pa
 /** Lo que se lee; la línea de abajo (`preg-sub`) se llena aparte. */
 function _arribaDeLasPreguntas(d, e) {
   const error = _p.error?.campo === 'monto' ? _p.error.texto : '';
-  const pregunta = _p.paso === preg.CUANTO ? vista.htmlValor(_m, error, apunte.palabras('gasto')) : preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, _logoDelNombre());
+  const pregunta = _p.paso === preg.CUANTO ? vista.htmlValor(_m, error, apunte.palabras(_m.tipo)) : preg.htmlArriba({ ..._m, cuentaId: e.m.cuentaId }, d, _p.paso, _logoDelNombre());
   return `${pregunta}<div id="preg-sub"></div>${_p.dicho ? apunte.htmlDicho(_p.dicho) : ''}`;
 }
 
@@ -628,7 +642,7 @@ function _enMedioDeLasPreguntas(d) {
   return seguidos.length ? preg.htmlSeguidos(seguidos) : preg.htmlExtras(_m, d, { conCuotas: sabe.esTarjeta(_m.cuentaId), conMoneda: Boolean(_m.moneda) || seMuestra('otra-moneda') });
 }
 
-const _panelDeLasPreguntas = d => (_p.paso === preg.EN_QUE ? preg.htmlEnQue(_m, primeroLosVehiculos(sabe.categoriasParaElegir(S), _m.categoria))
+const _panelDeLasPreguntas = d => (_p.paso === preg.EN_QUE ? _m.tipo === 'ingreso' ? preg.htmlDeQue(_m, d) : preg.htmlEnQue(_m, d, primeroLosVehiculos(sabe.categoriasParaElegir(S), _m.categoria))
   : _p.paso === preg.CON_QUE ? preg.htmlConQue(_loQueSeGuarda(), d) : '');
 
 /** Lo último que se puso en cada lugar. Mientras se escribe solo se toca lo que cambió: un toque que empezó no se pierde. */
@@ -654,7 +668,8 @@ function _refrescarPreguntas() {
   const e = _estadoDeLasPreguntas(d);
   if (_p.paso !== preg.CUANTO) { _el('mano-arriba').innerHTML = _arribaDeLasPreguntas(d, e); delete _puesto['preg-sub']; }
   for (const [id, html] of Object.entries(_lasPartes(d, e))) _cambiar(id, html);
-  for (const b of _el('mano-cuerpo').querySelectorAll('.preg-panel [data-campo="categoria"]')) b.setAttribute('aria-pressed', String(b.dataset.valor === _m.categoria));
+  const [campo, elegida] = _m.tipo === 'ingreso' ? ['fuente', sabe.fuenteDe(_m)] : ['categoria', _m.categoria];
+  for (const b of _el('mano-cuerpo').querySelectorAll(`.preg-panel [data-campo="${campo}"]`)) b.setAttribute('aria-pressed', String(b.dataset.valor === elegida));
 }
 
 /** A una pregunta. El foco queda en su casilla o, en el valor, en su campo. */
@@ -668,7 +683,7 @@ function _seguirPreguntando() {
   const d = _dePreguntas();
   const falta = preg.sinResponder(_m, d);
   if (falta >= 0 && falta === _p.paso) {
-    _p.error = falta === preg.CON_QUE && sabe.faltaLaTarjeta(_m) ? datos.falta(_m) : preg.FALTA[falta];
+    _p.error = falta === preg.CON_QUE && sabe.faltaLaTarjeta(_m) ? datos.falta(_m) : preg.faltaEn(_m.tipo, falta);
     _pintar({ foco: falta === preg.CUANTO ? '#mano-monto' : '.preg [aria-current]' });
     announce(_p.error.texto, 'assertive');
     return;
@@ -760,6 +775,7 @@ function _volverUnPaso() {
     if (!_p.deComo) { _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
   }
   if (_enPreguntas() && _p.paso > preg.CUANTO) _irAPregunta(_p.paso - 1);
+  else if (_m.corrige) cerrarModal(_overlay()); // ya se sabe qué es: no hay a dónde más volver
   else if (_p.pantalla === 'como') _entrar('que');
   else if (_enElApunte()) _entrar('como');
   else { Object.assign(_p, { pantalla: _p.desde, cambiar: false }); _pintar({ arriba: true, foco: _p.rapido ? '#mano-titulo' : '#mano-cambiar' }); }
@@ -1031,7 +1047,7 @@ function _alCerrar() {
   _escucha?.soltar();
   _escucha = null;
   if (_volver) { const estado = _volver; setTimeout(() => _regresar(estado, null), 0); return; }
-  if (_p.listo || !_m || !datos.llevaAlgo(_m) || _comoSeAbrio()) return;
+  if (_p.listo || !_m || _m.corrige || !datos.llevaAlgo(_m) || _comoSeAbrio()) return;
   // El archivo y la tasa no se guardan con el borrador: se leen otra vez.
   const { adjunto: _a, enMoneda: _e, ...borrador } = _m;
   S.config.borrador = { ...borrador, ...(_p.rapido ? { rapido: true, lugar: _p.lugar } : {}) };
@@ -1203,14 +1219,15 @@ function _poner(campo, valor) {
   }
   if (campo === 'bancoNuevo') _m.cuentaId = null;
   if (campo === 'categoria') _m.categoriaDicha = true;
+  if (campo === 'fuente') _completar(Object.assign(_m, { categoria: sabe.FUENTES.find(x => x.nombre === valor).categoria, categoriaDicha: true }));
   if (campo === 'banco') _m.bancoDicho = true;
   if (campo === 'frecuencia') Object.assign(_m, { repiteDicho: true, fijoId: null });
   if (campo === 'meEntro' && _m.meEntro) _m.cuentaId = sabe.cuentaDeSiempre(sabe.activas(S.cuentas), S.gastos ?? []) ?? sabe.activas(S.cuentas)[0]?.id;
   if (campo === 'monto') _m.pesosDichos = true;
   _p.error = null;
   if (_enPreguntas()) {
-    if (campo === 'categoria' && _m.categoria !== CARRO_O_MOTO) { _seguirPreguntando(); return; }
-    const extra = ['fecha', 'cuotas', 'moneda'].includes(hoja);
+    if (campo === 'fuente' || (campo === 'categoria' && _m.categoria !== CARRO_O_MOTO)) { _seguirPreguntando(); return; }
+    const extra = ['fecha', 'repite', 'cuotas', 'moneda'].includes(hoja);
     _pintar({ foco: extra ? `#mano-form [data-hoja="${hoja}"]` : _p.paso === preg.CUANTO ? '#mano-monto' : '.preg [aria-current]' });
     return;
   }
@@ -1318,7 +1335,7 @@ function _terminar(guardar, m = _m) {
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */
-const _sinNombre = m => (m.tipo === 'transferir' ? `De ${datos.cuentaDe(m, S).nombre} a ${datos.destinoDe(m, S).nombre}` : m.categoria || 'Sin nombre');
+const _sinNombre = m => (m.tipo === 'transferir' ? `De ${datos.cuentaDe(m, S).nombre} a ${datos.destinoDe(m, S).nombre}` : (m.tipo === 'ingreso' && sabe.fuenteDe(m)) || m.categoria || 'Sin nombre');
 
 const _enTexto = (html) => { const x = document.createElement('template'); x.innerHTML = html; return x.content.textContent; };
 
