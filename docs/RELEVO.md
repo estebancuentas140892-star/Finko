@@ -81,7 +81,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
 - **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: los PR 243 y 266 deben traer `main`.
-- **Siguiente paso:** Gasté completo: las tres preguntas y la factura con su sello. Después, los otros cuatro.
+- **En proceso, no empezar en otra cuenta:** Gasté completo, con las tres preguntas (código en `c8c06810`) y la factura con sello. Después, los otros cuatro.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
