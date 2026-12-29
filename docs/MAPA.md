@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: qué tiene cada pantalla y dónde vive en el código.** Se lee antes de tocar una sección, en vez de recorrer el código.
 > Lo cuida `tests/unit/mapa.test.js`: si una pieza cambia de archivo o llega una nueva sin anotar, las pruebas fallan.
 > NO contiene: para qué sirve cada sección ([OBJETIVO](OBJETIVO.md), sección 3), cómo se ve ([DISENO](DISENO.md)), riesgos e historia ([`contexto/`](contexto/README.md)) ni cómo está construida la app ([ARCHITECTURE](ARCHITECTURE.md)). Techo: 26 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 **Contenido:** 1. Cómo se usa. 2. La app de un vistazo. 3. Inicio. 4. Registrar (el +). 5. Gastos. 6. Ahorro. 7. Más. 8. Primer uso y niño. 9. Lo que comparten todas. 10. Si toco un dato, qué más cambia.
 
@@ -79,12 +79,13 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 
 ## 4. Registrar (el +)
 
-Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`](contexto/documentos.md), [`captura`](contexto/captura.md). Estilos: `anotar.css`, `mano.css`, `apunte.css`, `factura-viva.css`.
+Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`](contexto/documentos.md), [`captura`](contexto/captura.md). Estilos: `entrada.css`, `anotar.css`, `mano.css`, `apunte.css`, `factura-viva.css`.
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
 | Qué abre el + | Decide según la sección | `ui/anotar-puerta.js`, `ui/anotar-seccion.js` |
-| En Inicio y Día a día | "Apunte rápido" | `ui/apunte.js` |
+| Cómo empieza | "¿Qué quieres anotar?" y cómo contarlo, con Tino | `ui/entrada.js` |
+| En Inicio y Día a día | "Apunte rápido", el formulario | `ui/apunte.js` |
 | En las demás | "¿Qué anotamos?" | `ui/anotar.js`; su dibujo, `ui/anotar-vista.js` |
 | Las formas de contarlo | Hablar, foto, mensaje o escribir | `ui/formas.js`, `ui/voz.js` |
 | Entender lo dicho | De la frase a los datos | `dominio/documentos/entender.js`, `ui/lo-dicho.js` |

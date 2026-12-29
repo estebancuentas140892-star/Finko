@@ -8,18 +8,18 @@
 @media (max-width: 1023px) {
   /* ── LAS FORMAS DE CONTARLO ───────────────────────────────────
      Una sola figura. Hablar y leer un documento, del mismo tamaño y del
-     mismo dorado; mensaje y escribir, en plata. También en Inicio. */
+     mismo color; mensaje y escribir, en plata. El dorado es solo del + (ADR 381 D15). También en Inicio. */
   .formas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; }
   .formas button { display: flex; align-items: center; justify-content: center; min-width: 0; margin: 0; border: 0; color: var(--fk-forma-tinta); font: inherit; font-weight: var(--fk-font-bold); line-height: 1.2; text-align: center; cursor: pointer; }
   .formas .icon { flex: none; stroke-width: 2.2; }
   .formas__hablar,
-  .formas__documento { min-height: 126px; background: var(--fk-forma-oro); box-shadow: var(--fk-forma-sombra-oro); color: var(--fk-forma-tinta); }
+  .formas__documento { min-height: 126px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, var(--portada-1), var(--portada-2)); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-portada-tinta); }
   .formas .formas__hablar { flex-direction: column; gap: 8px; border-radius: var(--fk-redonda) var(--fk-punta) var(--fk-punta) var(--fk-punta); font-size: min(1.25rem, 5.6vw); }
   .formas__hablar .icon { --fk-icon-size: 42px; }
   .formas__documento { display: grid; grid-template: 1fr auto / repeat(2, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: var(--fk-punta) var(--fk-redonda) var(--fk-punta) var(--fk-punta); }
   .formas--sin-voz .formas__documento { grid-column: 1 / -1; border-top-left-radius: var(--fk-redonda); }
   .formas__documento > p { display: grid; grid-column: 1 / -1; place-items: center; margin: 0; padding: 2px; color: inherit; font-size: min(1.125rem, 4.75vw); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; text-align: center; }
-  .formas .formas__de { flex-direction: column; gap: 3px; min-height: 66px; padding: 6px 2px; border-radius: var(--fk-punta); background: var(--fk-forma-luz); font-size: min(1rem, 4.2vw); }
+  .formas .formas__de { flex-direction: column; gap: 3px; min-height: 66px; padding: 6px 2px; border-radius: var(--fk-punta); background: var(--fk-forma-plata); font-size: min(1rem, 4.2vw); }
   .formas__de .icon { --fk-icon-size: 26px; }
   .formas__otras { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .formas .formas__otra { gap: 9px; min-height: 52px; padding: 6px; border-radius: var(--fk-punta) var(--fk-punta) var(--fk-punta) var(--fk-redonda); background: var(--fk-forma-plata); box-shadow: var(--fk-forma-sombra-plata); font-size: min(1.0625rem, 4.6vw); }
@@ -60,10 +60,9 @@
 
   /* ── QUÉ ES: SEIS CUADROS DE METAL (ADR 347) ──────────────── */
   [data-es="gasto"] { --es-1: var(--fk-portada-gast-1); --es-2: var(--fk-portada-gast-2); }
-  [data-es="ingreso"] { --es-1: var(--fk-portada-fondo-1); --es-2: var(--fk-portada-fondo-2); }
   [data-es="prestamo"] { --es-1: var(--fk-portada-personales-1); --es-2: var(--fk-portada-personales-2); }
-  [data-es="transferencia"] { --es-1: var(--fk-portada-tesoreria-1); --es-2: var(--fk-portada-tesoreria-2); }
-  [data-es="retiro"] { --es-1: var(--fk-portada-inversion-1); --es-2: var(--fk-portada-inversion-2); }
+  :is([data-es="ingreso"], [data-es="transferencia"], [data-es="retiro"]) { --es-1: var(--fk-portada-tesoreria-1); --es-2: var(--fk-portada-tesoreria-2); }
+  [data-es="apunte"] { --es-1: var(--fk-portada-registrar-1); --es-2: var(--fk-portada-registrar-2); }
   [data-es="otra"] { --es-1: var(--fk-portada-config-1); --es-2: var(--fk-portada-config-2); }
   .que-es { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-bottom: 6px; }
   .que-es > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 98px; margin: 0; padding: 10px 3px; border: 0; border-radius: var(--fk-punta); background: var(--fk-metal-luz-arriba), radial-gradient(50% 60% at 100% 0, rgb(255 255 255 / 0.22), transparent), var(--fk-metal-sombra-abajo), linear-gradient(160deg, var(--es-1), var(--es-2)); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-tiquete-blanco); font: inherit; font-size: min(1rem, 4.1vw); line-height: 1.2; font-weight: var(--fk-font-bold); cursor: pointer; }
@@ -79,15 +78,6 @@
   .apu-mano .icon { --fk-icon-size: 20px; }
   .mano[data-escribe] .apu-mano,
   .mano[data-escribe] .anotar__resto > [data-parte="gast"]:has(.ano-lista) { display: none; }
-  .apu-opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
-  .apu-opcion { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px; border: 0; border-radius: var(--fk-punta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
-  .apu-opcion:nth-child(1) { border-top-left-radius: 23px; }
-  .apu-opcion:nth-child(3) { border-top-right-radius: 23px; }
-  .apu-opcion:nth-child(4) { border-bottom-left-radius: 23px; }
-  .apu-opcion:nth-child(6) { border-bottom-right-radius: 23px; }
-  .apu-opcion > b { font-weight: var(--fk-font-semibold); }
-  .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); }
-  .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
 
   /* Mientras se ven las formas, la factura va más junta: todo cabe sin deslizar (ADR 375). */
   .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__pie { padding-top: 8px; }
@@ -151,9 +141,8 @@
     .mano[data-pantalla="apunte"]:not([data-escribe]) .anotar__pie { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
   }
-  html[data-teclado] .mano[data-pantalla="apunte"] .apu-opciones { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    :is(.apu-opcion, .apu-lado) { transition: background-color 150ms ease, box-shadow 150ms ease; }
+    .apu-lado { transition: background-color 150ms ease, box-shadow 150ms ease; }
   }
 }

@@ -12,15 +12,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-28
+### feat(teclado): TEC.1, el teclado de los valores hace cuentas · 2026-12-29
 
-Pedido de Carlos Mario. SW v1175. [ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md).
+Pedido de Carlos Mario. SW v1176. [ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md).
 
 - Las cuentas viven en `modules/ui/calculadora.js`, sin DOM. El campo recibe el resultado mientras se escribe, y se vacía si la cuenta no da.
 - Sale el código de los valores en palabras. El teclado del teléfono pasa a un interruptor en Ajustes.
 - Las opciones para lector de pantalla salen encima de las teclas al llegar con Tab: si las empujaban, el toque siguiente se perdía.
 - Aportar a una meta va más junto: con la fila nueva del teclado, el botón de abajo quedaba cortado en un celular mediano.
 - Sin centavos, escribir "1,500" es mil quinientos: así lo pegan muchas personas.
+
+### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
+
+SW v1175. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D13 a D16 y D18 a D22. Ficha: [`mano`](contexto/mano.md).
+
+- Una cosa por pantalla: "¿Qué quieres anotar?", "Cuéntame tu gasto" y el formulario de antes, que cambia en la parte que sigue. En Día a día se salta la primera.
+- El tipo ya no se cambia con fichas dentro del formulario: se vuelve, y lo escrito se conserva.
+- Tino va en dos imágenes, para que la mano pase por delante de la línea dorada y el cuerpo, por detrás.
+- La franja de la hora no seguía el color al pasar de un paso a otro: solo se pedía al abrir una ventana.
+- Regla del usuario, en [`METODO`](METODO.md) sección 3: lo aprobado se monta en la app de una vez, por partes.
 
 ### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
 

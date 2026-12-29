@@ -47,6 +47,8 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
+import { TITULO_QUE, acomodarTino, htmlComo, htmlDocumento, htmlQue } from './entrada.js';
+import { pedirFranja } from './franja.js';
 import { htmlPapel, htmlRenglones, htmlTotal, LAPIZ, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
@@ -66,6 +68,8 @@ import { escuchar, hayVoz } from './voz.js';
 /** Cuántas categorías se ofrecen de una vez en un límite, y cuántas de sus partes. */
 const CATEGORIAS_A_LA_VISTA = 5;
 const PARTES_A_LA_VISTA = 4;
+/** Cuánto hay que deslizar a la derecha para volver un paso. */
+const DESLIZA_PX = 80;
 
 const _el = id => document.getElementById(id);
 const _overlay = () => _el('modal-mano');
@@ -78,13 +82,15 @@ let _m;
  * llenado. `mas`: los datos de más están a la vista. `error`: lo que faltó al
  * tocar Guardar. `listo`: ya se guardó, no hay borrador que dejar. `desde`: a
  * dónde vuelve la flecha de "¿Qué es?".
- * En "Apunte rápido" (`rapido`): `lugar`, 'gast' si el + se tocó en Día a
- * día; `escribe`, si ya se empezó a escribir a mano, y entonces las formas y
+ * En "Apunte rápido" (`rapido`), antes del formulario van 'que' (qué se
+ * anota) y 'como' (cómo se cuenta), una cosa por pantalla (ADR 381 D13).
+ * `lugar`, 'gast' si el + se tocó en Día a día; `mano`, si en 'como' se tocó
+ * "A mano"; `deComo`, si Hablar se tocó en 'como'; `escribe`, si ya se empezó a escribir a mano, y entonces las formas y
  * los ejemplos le dejan su lugar a Guardar y al teclado; `teclas`, si el teclado está a la vista;
  * `oyendo` y `oido`, la ventana de hablar (el micrófono está encendido solo si hay `_escucha`); `dicho`, lo último que se oyó, que se puede corregir; `fallo`, por qué no se oyó; `parece`, la otra
  * cosa que Finko cree que es; `nombres`, lo escrito de una cosa y de una
  * persona, para que ir y volver no lo borre.
- * @type {{ pantalla: 'form'|'todas'|'camino', desde?: 'form'|'camino', cambiar: boolean, mas: boolean, error: { campo: string, texto: string }|null, listo: boolean, rapido?: boolean, lugar?: string, escribe?: boolean, teclas?: boolean, oyendo?: boolean, oido?: string, dicho?: string, fallo?: [string, string]|null, parece?: object|null, nombres?: Record<string, string> }}
+ * @type {{ pantalla: 'que'|'como'|'form'|'todas'|'camino', desde?: 'form'|'camino', cambiar: boolean, mas: boolean, error: { campo: string, texto: string }|null, listo: boolean, rapido?: boolean, lugar?: string, mano?: boolean, deComo?: boolean, escribe?: boolean, teclas?: boolean, oyendo?: boolean, oido?: string, dicho?: string, fallo?: [string, string]|null, parece?: object|null, nombres?: Record<string, string> }}
  */
 let _p;
 /** Lo que se estaba llenando antes de ir a agregar una cuenta. */
@@ -95,9 +101,11 @@ let _anio = 0;
 let _escucha = null;
 
 const _estado = (con = {}) => ({ pantalla: 'form', cambiar: false, mas: false, error: null, listo: false, ...con });
-const _apunteNuevo = (lugar = '') => _estado({ rapido: true, lugar, escribe: false, teclas: false, oyendo: false, oido: '', dicho: '', fallo: null, parece: null, nombres: {} });
+const _apunteNuevo = (lugar = '') => _estado({ rapido: true, lugar, mano: false, escribe: false, teclas: false, oyendo: false, oido: '', dicho: '', fallo: null, parece: null, nombres: {} });
 /** ¿Se está viendo "Apunte rápido"? */
 const _enElApunte = () => Boolean(_p?.rapido) && _p.pantalla === 'form';
+/** ¿Se está escogiendo qué se anota o cómo? */
+const _enLaEntrada = () => ['que', 'como'].includes(_p?.pantalla);
 /** ¿Ya se está llenando a mano? Mientras no, abajo están las formas de contarlo. */
 const _escribe = () => _p.escribe || datos.llevaAlgo(_m);
 
@@ -543,10 +551,9 @@ function _cuerpoDelApunte(d) {
   const borrador = datos.llevaAlgo(_m) ? null : borradorDeMano();
   if (_p.fallo) partes.push(vista.htmlAviso({ titulo: _p.fallo[0], texto: _p.fallo[1], botones: [] }));
   if (borrador) partes.push(vista.htmlBorrador(borrador, datos.resumen(borrador).replace(/^[^:]+: /, ''), { seguir: 'apunte-seguir', quitar: 'apunte-descartar' }));
-  if (!_escribe()) partes.push(apunte.htmlAMano());
+  if (!_escribe() && !_p.mano) partes.push(apunte.htmlAMano());
   const yaSabeQueEs = _yaSabeQueEs();
   const enGastos = _p.lugar === 'gast';
-  if (!enGastos && !yaSabeQueEs) partes.push(apunte.htmlOpciones(_m.tipo, _esRetiro(_m)));
   if (['presto', 'deudas'].includes(_m.tipo)) partes.push(apunte.htmlQuienPresto(_m.tipo));
   if (_m.tipo === 'transferir' && d.cuentas.length === 1 && !_m.destinoId) partes.push(`<p class="apu-pregunta">Solo tienes ${esc(d.cuentas[0].nombre)} en Finko. ¿A dónde pasó ese dinero?</p>`);
   const retiro = _esRetiro(_m);
@@ -574,11 +581,11 @@ function _loQueMasAnotas(d) {
 
 function _pieDelApunte(d) {
   if (_p.oyendo) return apunte.htmlPieOyendo(Boolean(_escucha));
-  if (!_escribe()) return apunte.htmlFormas(hayVoz());
+  if (!_escribe() && !_p.mano) return apunte.htmlFormas(hayVoz());
   if (_p.parece?.seguir) return vista.htmlPie('', 'Seguir');
   const m = _loQueSeGuarda();
   const aviso = datos.aviso(m, S, d);
-  return vista.htmlPie('', aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar')) + (datos.llevaAlgo(_m) ? '' : apunte.enlaceALasFormas());
+  return vista.htmlPie('', aviso?.guardar ?? (['pago-fijo', 'abono'].includes(m.tipo) ? FORMULARIOS[m.tipo].guardar : 'Guardar'));
 }
 
 /** Al tocar un campo, las formas y los ejemplos se van, sin repintar el campo que se tocó. */
@@ -611,12 +618,57 @@ function _otraOpcion(tipo, retiro = false) {
     if (_m.nombre.trim()) _p.nombres[_DE_QUE(_m.tipo)] = _m.nombre;
     const queda = datos.loQueQueda(_m, tipo);
     _m = _nuevo(tipo, { ...queda, nombre: queda.nombre || _p.nombres[_DE_QUE(tipo)] || '', ...(tipo === 'deudas' ? { aQuien: 'persona', meEntro: true } : {}), ...(tipo === 'transferir' ? { retiro, destinoId: null } : {}) });
-    if (!retiro && _esRetiro(_m)) _m.destinoId = _d().cuentas.find(c => ![_m.cuentaId, _m.destinoId].includes(c.id))?.id ?? null;
+    if (!retiro) _noEsUnRetiro();
     Object.assign(_p, { error: null, fallo: null, teclas: _escribe() && !(_m.monto > 0) });
   }
-  const lado = ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"], ` : '';
-  _pintar({ foco: _yaSabeQueEs() ? '.apu-dicho' : `${lado}.apu-opcion[data-tipo="${tipo}"]${retiro ? '[data-retiro]' : ''}` });
+  if (_p.pantalla === 'que') { _entrar('como'); return; }
+  _pintar({ foco: _yaSabeQueEs() ? '.apu-dicho' : ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"]` : '#mano-titulo' });
 }
+
+/** Una transferencia que no va al efectivo: si la otra cuenta es esa, se escoge otra. */
+function _noEsUnRetiro() {
+  if (_esRetiro(_m)) _m.destinoId = _d().cuentas.find(c => ![_m.cuentaId, _m.destinoId].includes(c.id))?.id ?? null;
+}
+
+/** A "¿Qué quieres anotar?" o a cómo se cuenta. Lo que ya se llenó queda. @param {'que'|'como'} pantalla */
+function _entrar(pantalla) {
+  Object.assign(_p, { pantalla, mano: false, escribe: false, teclas: false, dicho: '', error: null, fallo: null });
+  _pintar({ arriba: true, foco: '.ent__titulo' });
+}
+
+/** "A mano": al valor, con su teclado. En Día a día, primero lo que más anota, que se llena con un toque. */
+function _aMano() {
+  Object.assign(_p, { pantalla: 'form', mano: true });
+  const conLista = Boolean(_loQueMasAnotas(_d()));
+  _pintar({ arriba: true, foco: conLista ? '#mano-titulo' : '#mano-monto' });
+}
+
+/** Un paso atrás: del formulario a cómo se cuenta, y de ahí a qué se anota. */
+function _volverUnPaso() {
+  if (_p.oyendo) {
+    _escucha?.soltar();
+    _escucha = null;
+    _p.oyendo = false;
+    if (!_p.deComo) { _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
+  }
+  if (_p.pantalla === 'como') _entrar('que');
+  else if (_enElApunte()) _entrar('como');
+  else { Object.assign(_p, { pantalla: _p.desde, cambiar: false }); _pintar({ arriba: true, foco: _p.rapido ? '#mano-titulo' : '#mano-cambiar' }); }
+}
+
+/** Deslizar el dedo a la derecha también vuelve un paso: arriba el pulgar no llega fácil (ADR 381 D16). */
+function _volverDeslizando(overlay) {
+  let desde = null;
+  overlay.addEventListener('touchstart', ({ touches, target }) => {
+    desde = touches.length === 1 && _puedeVolver() && !target.closest('input, textarea, #mano-teclas, #mano-mini') ? touches[0] : null;
+  }, { passive: true });
+  overlay.addEventListener('touchend', ({ changedTouches: [fin] }) => {
+    const [dx, dy] = desde ? [fin.clientX - desde.clientX, Math.abs(fin.clientY - desde.clientY)] : [0, 0];
+    desde = null;
+    if (dx > DESLIZA_PX && dx > dy * 2) _volverUnPaso();
+  }, { passive: true });
+}
+const _puedeVolver = () => (_p.pantalla === 'como' ? _p.lugar !== 'gast' : _enElApunte());
 
 function _ponerOtraCuenta(nombre) { _poner('destinoId', datos.cuentaNueva(nombre)); }
 
@@ -630,6 +682,7 @@ async function _enLaCaja(con) {
 
 /** @param {'camara'|'archivo'} [fuente] */
 function _tomarFoto(fuente = 'camara') {
+  _cerrarHoja();
   if (!S.config.avisoFoto) { _abrirHoja('aviso'); _mini().dataset.fuente = fuente; return; }
   const campo = _el(`mano-${fuente}`);
   campo.value = '';
@@ -641,6 +694,7 @@ function _llegaLaFoto(archivo) {
   if (!archivo) return;
   if (_m.tipo !== 'gasto' || !(_m.monto > 0)) { _enLaCaja({ archivo }); return; }
   _m.adjunto = { archivo };
+  _p.pantalla = 'form';
   _pintar({ foco: '#mano-form [data-hoja="factura"]' });
   announce('La factura se guarda con este gasto.');
 }
@@ -652,7 +706,9 @@ const _focoSinVoz = () => (_escribe() ? '#mano-monto' : '[data-action="apunte-ha
 function _hablar() {
   _escucha?.soltar();
   _escucha = null;
-  Object.assign(_p, { oyendo: true, oido: '', fallo: null, error: null });
+  // Al volver, a donde se tocó Hablar.
+  if (!_p.oyendo) _p.deComo = _p.pantalla === 'como';
+  Object.assign(_p, { pantalla: 'form', oyendo: true, oido: '', fallo: null, error: null });
   _pintar({ arriba: true, foco: '#mano-pie button' });
 }
 
@@ -704,14 +760,25 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   const form = _p.pantalla === 'form';
   const rapido = _enElApunte();
   const tipo = _m?.tipo ?? '';
+  const entrada = _enLaEntrada();
   if (form) _enPesos();
   if (rapido) _pensar();
   overlay.dataset.pantalla = rapido ? 'apunte' : _p.pantalla;
   overlay.toggleAttribute('data-escribe', rapido && !_p.oyendo && _escribe());
-  overlay.dataset.parte = rapido && _p.lugar === 'gast' ? 'gast' : rapido || _p.pantalla === 'todas' ? 'registrar' : FORMULARIOS[tipo].parte;
-  _el('mano-titulo').textContent = rapido ? apunte.tituloDe(_p.lugar) : _p.pantalla === 'todas' ? '¿Qué es?' : FORMULARIOS[tipo].titulo ?? FORMULARIOS[tipo].nombre;
-  _el('mano-atras').hidden = !_p.oyendo && (_p.pantalla !== 'todas' || !_m);
-  _el('mano-cambiar').hidden = rapido || _p.pantalla === 'todas' || Boolean(_volver);
+  overlay.dataset.parte = ['que', 'todas'].includes(_p.pantalla) ? 'registrar' : FORMULARIOS[tipo].parte;
+  pedirFranja(); // cada paso trae su color
+  _pintarEntrada(entrada);
+  _el('mano-titulo').textContent = entrada ? _tituloDeLaEntrada() : rapido ? apunte.tituloDe(tipo, _esRetiro(_m)) : _p.pantalla === 'todas' ? '¿Qué es?' : FORMULARIOS[tipo].titulo ?? FORMULARIOS[tipo].nombre;
+  _el('mano-atras').hidden = !rapido && (_p.pantalla !== 'todas' || !_m);
+  _el('mano-cambiar').hidden = rapido || entrada || _p.pantalla === 'todas' || Boolean(_volver);
+  if (!entrada) _pintarFormulario({ d, form, rapido, tipo });
+  _pintarTeclas();
+  _crecer();
+  if (arriba) _el('mano-form').scrollTop = 0;
+  if (foco) overlay.querySelector(foco)?.focus({ preventScroll: true });
+}
+
+function _pintarFormulario({ d, form, rapido, tipo }) {
   const arribaDe = {
     form: () => (rapido ? _arribaDelApunte() : vista.htmlValor(_m, _p.error?.campo === 'monto' ? _p.error.texto : '')),
     todas: () => (_p.cambiar && datos.llevaAlgo(_m) ? '<p class="mano-sub">Conservas lo que ya llenaste.</p>' : ''),
@@ -720,10 +787,19 @@ function _pintar({ arriba = false, foco = '' } = {}) {
   _el('mano-arriba').innerHTML = arribaDe[_p.pantalla]();
   _el('mano-cuerpo').innerHTML = rapido ? _cuerpoDelApunte(d) : form ? _cuerpo(d) : _p.pantalla === 'camino' ? (FORMULARIOS[tipo].clases ? `<section class="mano-elegir">${vista.htmlClases(tipo)}</section>` : vista.htmlCaminos(tipo)) : vista.htmlTodas({ elegido: _m ? grandeDe(tipo) : '', ofrece: _ofrece, delApunte: _p.rapido && _p.lugar !== 'gast', otraMoneda: seMuestra('otra-moneda') });
   _el('mano-pie').innerHTML = rapido ? _pieDelApunte(d) : form ? _htmlPie(d) : '';
-  _pintarTeclas();
-  _crecer();
-  if (arriba) _el('mano-form').scrollTop = 0;
-  if (foco) overlay.querySelector(foco)?.focus({ preventScroll: true });
+}
+
+const _laOpcion = () => apunte.opcionDe(_m.tipo, _esRetiro(_m));
+const _tituloDeLaEntrada = () => (_p.pantalla === 'que' ? TITULO_QUE : _laOpcion().cuenta);
+
+/** Qué se anota y cómo: ocupan toda la ventana, y el formulario espera vacío. */
+function _pintarEntrada(entrada) {
+  const lugar = _el('mano-entrada');
+  lugar.hidden = !entrada;
+  lugar.innerHTML = !entrada ? '' : _p.pantalla === 'que' ? htmlQue() : htmlComo(_laOpcion(), { voz: hayVoz(), cierra: _p.lugar === 'gast' });
+  if (!entrada) return;
+  for (const id of ['mano-arriba', 'mano-cuerpo', 'mano-pie']) _el(id).innerHTML = '';
+  acomodarTino(lugar);
 }
 
 const _QUE_ES = { fondo: '¿Qué vas a hacer?', fijos: '¿Qué pago fijo es?', deudas: '¿Qué deuda es?' };
@@ -763,7 +839,7 @@ const _pintarFichas = () => {
  *   Sin `tipo`, abre "¿Qué es?". `con`: lo que ya se sabe (`deLaAnotacion`).
  *   `eraDe`: de qué tipo era lo de `con`, si Finko había entendido otra cosa.
  *   `borrador`: sigue con lo que se dejó a medias. `rapido`: "Apunte rápido";
- *   sin `tipo`, un gasto. `lugar`: 'gast' desde Día a día. `forma`: empieza ya
+ *   sin `tipo`, pregunta qué se anota. `lugar`: 'gast' desde Día a día. `forma`: empieza ya
  *   por ahí: 'hablar', 'foto', 'archivo', 'mensaje' o 'escribir'.
  */
 export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false, rapido = false, lugar = '', forma = '' } = {}) {
@@ -773,7 +849,11 @@ export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false,
   const { rapido: delApunte, lugar: deLugar = lugar, ...dejado } = (borrador && S.config.borrador) || {};
   _p = rapido || delApunte ? _apunteNuevo(deLugar) : _estado();
   if (dejado.tipo) _m = _completar(dejado);
-  else if (rapido) _m = _nuevo(tipo || 'gasto', con ?? {});
+  else if (rapido) {
+    _m = _nuevo(tipo || 'gasto', con ?? {});
+    if (!con?.retiro) _noEsUnRetiro();
+    if (!forma) _p.pantalla = tipo || lugar === 'gast' ? 'como' : 'que';
+  }
   else if (tipo) {
     if (eraDe) { _m = _nuevo(eraDe, con); _pasarA(tipo); } else _m = _nuevo(tipo, con ?? {});
     if ((!con || eraDe) && _preguntaCual(tipo)) _p.pantalla = 'camino';
@@ -782,13 +862,14 @@ export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false,
   if (!overlay.hasAttribute('data-open')) abrirModal(overlay);
   _pintar({ arriba: true });
   if (borrador) olvidarBorrador();
-  if (_p.pantalla === 'form') _el(_p.rapido && _escribe() ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
+  if (_enLaEntrada()) overlay.querySelector('.ent__titulo').focus({ preventScroll: true });
+  else if (_p.pantalla === 'form') _el(_p.rapido && _escribe() ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
   if (_enElApunte()) _FORMAS[forma]?.();
 }
 
 const _FORMAS = {
   hablar: _hablar, foto: () => _tomarFoto('camara'), archivo: () => _tomarFoto('archivo'), mensaje: () => _enLaCaja({ pegar: true }),
-  escribir: () => _el('mano-monto').focus({ preventScroll: true }),
+  escribir: () => _aMano(),
 };
 
 /**
@@ -934,6 +1015,7 @@ const HOJAS = {
     cuerpo: hojas.htmlHojaBancos({ accion: 'apunte-otra-cuenta', campo: 'banco', elegido: datos.destinoDe(_m, S)?.banco, otro: true }),
   }),
   dicho: () => ({ titulo: '¿Qué dijiste?', cuerpo: vista.htmlHojaDicho(_p.dicho) + (_yaSabeQueEs() ? apunte.htmlNoEsEso(apunte.nombreDeLaFactura(_m.tipo, _esRetiro(_m))) : ''), pie: _LISTO }),
+  documento: () => ({ titulo: 'Leer documento', cuerpo: htmlDocumento() }),
   queEs: () => ({ titulo: '¿Qué es?', cuerpo: apunte.htmlQueEs(_m.tipo, _esRetiro(_m)) }),
   nombreDeOtra: () => _casilla('¿Cómo se llama esa cuenta?', 'texto', 'Su nombre', ''),
   paraQuien: () => ({ titulo: '¿Fue para alguien más?', cuerpo: apunte.htmlParaQuien() }),
@@ -1083,6 +1165,7 @@ function _guardar() {
 function _terminar(guardar, m = _m) {
   const rapido = _enElApunte();
   const queda = (rapido ? apunte : datos).lineasDeComoQueda(m, S, _d()).map(_enTexto);
+  const eraRetiro = _esRetiro(_m);
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   const elegido = datos.deCuales(m.tipo, S).find(x => x.id === m.id);
   const nombre = elegido?.nombre ?? (rapido && !m.nombre.trim() ? _sinNombre(m) : m.nombre);
@@ -1091,7 +1174,7 @@ function _terminar(guardar, m = _m) {
   if (_volver) { _regresar(_volver, S.cuentas.find(c => !antes.has(c.id))?.id); announce('La cuenta quedó agregada.'); return; }
   _p.listo = true;
   cerrarModal(_overlay());
-  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo, lugar: _p.lugar }) } : {}) });
+  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo, lugar: _p.lugar, ...(eraRetiro ? { con: { retiro: true } } : {}) }) } : {}) });
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */
@@ -1109,11 +1192,7 @@ export function registrarMano() {
   _listo = true;
   const acciones = {
     'mano-cambiar': () => { _cerrarHoja(); Object.assign(_p, { desde: _p.pantalla, pantalla: 'todas', cambiar: true, error: null }); _pintar({ arriba: true, foco: '#mano-titulo' }); },
-    'mano-atras': () => {
-      if (_p.oyendo) { _escucha?.soltar(); _escucha = null; _p.oyendo = false; _pintar({ arriba: true, foco: _focoSinVoz() }); return; }
-      Object.assign(_p, { pantalla: _p.desde, cambiar: false });
-      _pintar({ arriba: true, foco: '#mano-cambiar' });
-    },
+    'mano-atras': _volverUnPaso,
     'mano-tipo': ({ dataset: { tipo } }) => {
       _p.rapido = false;
       if (_m?.tipo === tipo && !_preguntaCual(tipo)) { Object.assign(_p, { pantalla: 'form', cambiar: false }); _pintar({ foco: '#mano-titulo' }); return; }
@@ -1174,11 +1253,11 @@ export function registrarMano() {
     'apunte-empezar': _empezarAOir,
     'apunte-listo': () => _escucha?.terminar(),
     'apunte-escribir': _FORMAS.escribir,
-    'apunte-formas': () => { Object.assign(_p, { escribe: false, teclas: false, error: null }); _pintar({ arriba: true, foco: '#mano-pie button' }); },
+    'apunte-documento': el => _abrirHoja('documento', el),
     'apunte-foto': _FORMAS.foto,
     'apunte-archivo': _FORMAS.archivo,
     'apunte-aviso-visto': () => { const { fuente } = _mini().dataset; S.config.avisoFoto = hoy(); save(); _cerrarHoja(); _tomarFoto(fuente); },
-    'apunte-sin-foto': _cerrarHoja,
+    'apunte-sin-foto': () => { _cerrarHoja(); if (_p.pantalla === 'como') _aMano(); },
     'apunte-otra-cuenta': ({ dataset: { valor } }) => { if (valor === 'Otro') _abrirHoja('nombreDeOtra'); else _ponerOtraCuenta(valor); },
     'apunte-no-es': () => { _m.noEs = true; _pintar({ foco: '#mano-pie .ini-boton' }); },
     'apunte-mensaje': _FORMAS.mensaje,
@@ -1197,6 +1276,8 @@ export function registrarMano() {
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
 
   const overlay = _overlay();
+  _volverDeslizando(overlay);
+  window.addEventListener('resize', () => acomodarTino(_el('mano-entrada')));
   overlay.addEventListener('input', ({ target }) => {
     if (target.id === 'mano-monto') {
       Object.assign(_m, { monto: desdeMiles(target.value), pesosDichos: true, montoDicho: null });
@@ -1222,7 +1303,7 @@ export function registrarMano() {
   });
   overlay.addEventListener('change', ({ target }) => {
     if (target.id === 'mano-nombre') { _nombreCompleto(); if (_p.parece) announce(`${_p.parece.titulo}. ${_p.parece.texto}`); return; }
-    if (target.id === 'mano-camara' || (target.id === 'mano-archivo' && _enElApunte())) { _llegaLaFoto(target.files?.[0]); return; }
+    if (target.id === 'mano-camara' || (target.id === 'mano-archivo' && (_enElApunte() || _enLaEntrada()))) { _llegaLaFoto(target.files?.[0]); return; }
     if (target.id !== 'mano-archivo' || !target.files?.[0]) return;
     _m.adjunto = { archivo: target.files[0] };
     _pintar({ foco: '#mano-form [data-hoja="factura"]' });
