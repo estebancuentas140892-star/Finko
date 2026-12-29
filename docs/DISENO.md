@@ -33,7 +33,7 @@ El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdm
 
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
 - **En los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
-- **Nada abruma**: a la vista, lo principal. Consejos y detalles, en su ventana, cuando quiera.
+- **Nada abruma**: a la vista, lo clave. Consejos y detalles, en su ventana, cuando quiera.
 
 ---
 
@@ -76,7 +76,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre o ícono.
 - **Las categorías:** [dibujos](DECISIONS/353-las-categorias-con-grosor.md) de metal vivo, líneas negras y grosor.
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
-- **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. Sola, redonda; con opciones, en punta abajo. En cuadrícula, la misma curva en todas y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
+- **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. **Un conjunto lo cierra solo su última pieza, y todas van a la misma distancia.** Sola, redonda; con opciones, en punta abajo. En cuadrícula, la misma curva en todas y todo al centro. En una lista, el primer ícono, como el logo; el último, su espejo.
 - **Detalle** completo o sencillo, por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** color de su banco.
@@ -96,9 +96,9 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
-- **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Se reparte **sin apretar:** primero lo necesario; lo demás, en su ventana o en un renglón que lo diga. El botón principal siempre se ve.
+- **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). **Sin apretar:** lo demás, en su ventana. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado en su cuadro.**
-- **Se usa con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones no llevan flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
+- **Con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra se parte ni cifra se corta. Antes baja de renglón que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5) y 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.

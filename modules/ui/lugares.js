@@ -329,7 +329,7 @@ function _htmlAbierto(l, falta, b, pedido) {
         <div class="pu-abierto">
           <div class="pu-abierto__cabeza" style="--marca-fondo:${color};--marca-tinta:${texto}">
             ${_logo(l.id)}<h2 id="lugares-titulo" tabindex="-1">${nombre}</h2>
-            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">Quitar</button>
+            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">${icon('trash')}</button>
           </div>
           ${_esOtro(l.id) ? `
           <div class="pu-nombre pu-dato">
@@ -393,9 +393,9 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       <div class="pu-cuadro">
         ${_htmlTotal(suma)}
         ${_htmlAbierto(abierto, falta, b, pedido)}
-        <div class="pu__pie">${seguir}</div>
-        <div class="pu__salidas">
-          <button type="button" class="pu-enlace pu-despues" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
+        <div class="pu__pie">
+          <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
+          ${seguir}
         </div>
       </div>
     </form>

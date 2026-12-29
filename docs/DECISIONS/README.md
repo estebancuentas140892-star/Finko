@@ -356,6 +356,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
 | 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
+| 385 | [La primera vez, para todos](385-la-primera-vez-para-todos.md) | Vigente (cambia D4 del 383, D1 del 098, D6 del 106 y dónde va Volver del 367) |
 | 386 | [Tino, grande o no sale, en los celulares pequeños](386-tino-grande-o-no-sale-en-los-pequenos.md) | Vigente (cambia D7 y D10 del 324, y el 348, en los celulares bajitos) |
 | 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |

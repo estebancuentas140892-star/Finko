@@ -119,14 +119,14 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--nombre .pu__titulo { margin-bottom: 7px; }
 .pu--nombre .pu-cuadro > .pu__pie { padding: 0; }
 .pu--nombre .pu-cuadro > .pu__pie > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
-.pu--nombre .pu-cuadro > .pu__salidas { flex-wrap: nowrap; gap: 5px; margin-top: 9px; }
+.pu--nombre .pu-cuadro > .pu__pie:has(+ .pu__salidas) > .pu-boton { border-radius: var(--pu-punta); }
+.pu--nombre .pu-cuadro > .pu__salidas { flex-wrap: nowrap; gap: 5px; margin-top: 0; }
 .pu--nombre .pu__salidas > .pu-enlace { flex: 1 1 auto; min-height: 46px; padding: 0 6px; border-radius: var(--pu-punta); background: var(--fk-pieza-suave); color: var(--fk-text-primary); font-size: min(1rem, 3.9vw); text-decoration: none; }
-.pu--nombre .pu__salidas > :first-child { border-radius: var(--pu-curva) var(--pu-punta) var(--pu-punta) var(--pu-curva); }
-.pu--nombre .pu__salidas > :last-child { border-radius: var(--pu-punta) var(--pu-curva) var(--pu-curva) var(--pu-punta); }
+.pu--nombre .pu__salidas > :first-child { border-bottom-left-radius: var(--pu-curva); }
+.pu--nombre .pu__salidas > :last-child { border-bottom-right-radius: var(--pu-curva); }
 /* "Lo hago después" deja todo como está: en plata, y cierra el conjunto. */
 .pu__salidas > .pu-despues,
 .pu--nombre .pu__salidas > .pu-despues { flex: 1 1 100%; min-height: 52px; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); }
-.pu--lugares .pu-cuadro > .pu__salidas { margin-top: 1px; }
 /* Aire para la sombra del botón, sin ocupar más alto. */
 .pu--nombre > .pu-cuadro { margin-bottom: -20px; padding-bottom: 20px; }
 /* Con un lugar abierto, el botón va sobre una franja de borde a borde: no se le ven los lados. */
@@ -142,7 +142,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu-aceptar { padding-block: 5px; }
   .pu-leer button,
   .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
-  .pu--nombre .pu-cuadro > .pu__salidas { margin-top: 7px; }
   .pu--abierto .pu-globo,
   .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
 }
@@ -220,10 +219,13 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 /* El lugar abierto (ADR 363): el metal de su logo arriba y, encajados debajo, los
    datos que se escriben. Los demás lugares esperan en "Agregar otro lugar". */
 .pu-abierto { display: flex; flex-direction: column; gap: 5px; }
-.pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 12px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: color-mix(in srgb, var(--marca-fondo), black 12%); color: var(--marca-tinta); }
+.pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 72px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: color-mix(in srgb, var(--marca-fondo), black 12%); color: var(--marca-tinta); }
 .pu-abierto__cabeza > .bank-avatar { flex: none; width: 46px; height: 46px; }
 .pu-abierto__cabeza > h2 { position: relative; flex: 1; min-width: 0; margin: 0; color: inherit; font-family: var(--fk-font-display); font-size: min(1.375rem, 6.2vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; outline: none; }
-.pu-abierto__quitar { position: relative; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1rem, 4.4vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+/* Quitar es la esquina de la pieza, como Volver es la de la pantalla (ADR 385 D17). */
+.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 62px; height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) 32px; background: color-mix(in srgb, black 30%, transparent); box-shadow: inset 1.5px -1.5px 0 color-mix(in srgb, var(--marca-tinta), transparent 62%); color: var(--marca-tinta); cursor: pointer; }
+.pu-abierto__quitar > .icon { --fk-icon-size: 25px; stroke-width: 2.4; }
+.pu-total:not([hidden]) + .pu-abierto .pu-abierto__quitar { border-radius: 0 var(--pu-punta) var(--pu-punta) 32px; }
 .pu-dato { border-radius: var(--pu-punta); box-shadow: none; }
 .pu-dato:focus-within { box-shadow: inset 0 0 0 3px var(--fk-pz-girasol); }
 .pu-dato__texto { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0; border: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(1.625rem, 6.6vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
@@ -243,8 +245,11 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu .pu-total > b[data-largo="largo"] { font-size: min(1.5rem, 6.4vw); }
 .pu-total:not([hidden]) ~ .pu-listo { border-radius: var(--pu-punta); }
 .pu-total:not([hidden]) + .pu-abierto > .pu-abierto__cabeza { border-radius: var(--pu-punta); }
-.pu--lista .pu__pie { display: flex; flex-direction: column; gap: 8px; }
-.pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
+/* Todo es un solo conjunto: "Otro lugar" va en medio y el botón principal lo cierra (ADR 385 D16). */
+:is(.pu--lista, .pu--abierto) .pu__pie { display: flex; flex-direction: column; gap: 5px; }
+.pu--lista .pu__pie { gap: 8px; }
+.pu--nombre:is(.pu--lista, .pu--abierto) .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
+html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display: none; }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
 .pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
 /* El ícono de cada lugar sigue la lista: el primero, como el logo; el último, su
@@ -254,7 +259,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--lista .pu-listo:nth-last-child(1 of .pu-listo) { --ficha: 13% 38% 13% 38%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
 .pu-despues > .icon { --fk-icon-size: 20px; }
-.pu--abierto .pu-despues { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .pu-monto { display: flex; align-items: baseline; justify-content: center; font-family: var(--fk-font-display); font-size: min(3rem, 12.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; }
 .pu-monto[data-largo="medio"] { font-size: min(2.75rem, 11.6vw); }
 .pu-monto[data-largo="largo"] { font-size: min(2.25rem, 9.4vw); }

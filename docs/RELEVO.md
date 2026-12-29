@@ -47,14 +47,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). Toca `primer-uso.css`, como el PR 253, que debe traer `main` antes de unirse. El lienzo ya lo muestra.
+- También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). El lienzo ya lo muestra.
 - **Se espera de Astrid:** que la pruebe y diga si queda lista.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. 2026-12-28, 11:25 p. m.
-- **Ya funciona, sin publicar:** ocho arreglos para quien toca al azar y para personas con discapacidad, los documentos sin "Borrador", el código familiar en ocho cuadros, Volver en la punta, la lista de lugares abajo con Tino arriba, "Cerrar" en "¿Dónde más?" y las secciones sin flecha de volver.
-- **También en este PR:** Volver en la punta en Buscar y en las ventanas, menos Registrar, que es del ADR 381.
-- **Se espera:** su visto a la lista de lugares, "¿Dónde más?", el código y las secciones sin flecha; que revise los cuadros 4 a 8 y las sugerencias 1 a 6; va de a poco. También, el responsable y el correo de contacto de los textos legales. **Siguiente paso:** ADR 385, pruebas y publicar. Falta un celular real y un lector de pantalla.
+- **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. 2026-12-29, 12:30 a. m. Cambia el logo de la lista del ADR 383 y quita la flecha de las secciones.
+- **Siguiente paso:** su visto bueno a las piezas que cierran el conjunto y a la caneca de "Quitar" (385, D16 y D17); después, todas las pruebas y publicar.
+- **Se espera:** que la pruebe en su celular; que revise los cuadros 4 a 8 del lienzo; y el responsable y el correo de contacto de los textos legales. Falta un lector de pantalla real.
+- **También:** Efectivo como un billete, adelante de los bancos, en Mis cuentas. Muestra en curso; se programa en su turno.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

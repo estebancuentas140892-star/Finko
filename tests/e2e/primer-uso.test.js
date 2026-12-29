@@ -69,8 +69,10 @@ test.describe('primer uso (ADR 271)', () => {
     const sobra = () => onb(page).evaluate(o => o.scrollHeight - o.clientHeight);
     const cuadros = onb(page).locator('.pu-lugar');
     const otro = async () => {
+      // "Otro lugar" queda donde estaba "Agregar otro lugar", y "Otro", debajo del dedo:
+      // el segundo de dos toques seguidos no cuenta.
+      await page.waitForTimeout(410);
       await onb(page).locator('[data-action="lugar-otros"]').click();
-      // "Otro" sale debajo del dedo: el segundo de dos toques seguidos no cuenta.
       await page.waitForTimeout(410);
       await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').click();
     };

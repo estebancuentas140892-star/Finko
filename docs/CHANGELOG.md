@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primer-uso): la primera vez, para todos · 2026-12-29
+
+Pedido de Carlos Mario. SW v1175, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+
+- Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
+- El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
+- Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
+- `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
+
 ### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
 
 SW v1174. [ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md).
