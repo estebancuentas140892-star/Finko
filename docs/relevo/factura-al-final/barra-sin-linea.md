@@ -16,26 +16,32 @@
 
 En todas las ventanas de Registrar que llevan esa barra: "Apunte rápido", la de cada forma ("Cuéntame tu gasto" y las demás), Hablar, las preguntas y el + de una sección.
 
-**También la X de la factura,** hundida, aunque va sin barra. No salió en la muestra: Astrid la ve por primera vez en el lienzo.
+**También la X de la factura,** hundida, aunque va sin barra. No salió en la primera muestra: Astrid la ve por primera vez en el lienzo.
 
-## Cómo se hizo la muestra
+## Cómo se hizo
 
-Sobre `styles/entrada.css` y `styles/tres-preguntas.css` del PR 281. Los valores pasan a `tokens.css`.
+Sobre la app del PR 281. Los valores pasan a `tokens.css`.
 
 ```css
 /* la barra, sin la línea */
 .ent__barra, .mano .anotar__cab[data-es] { box-shadow: var(--fk-ent-barra-sombra); }
+/* la factura: sin la línea de arriba de la ventana */
+.fsel > .fsel__hoja { box-shadow: none; }
 
-/* cerrar */
-:is(.ent, .anotar__cab[data-es]) .ent-punta { background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45); }
+/* cerrar, también en la factura */
+:is(.ent, .anotar__cab[data-es], .fsel__cab) .ent-punta { background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45); }
 /* volver, con la sombra al otro lado */
 :is(.ent, .anotar__cab[data-es]) .ent-punta:not(.ent-punta--cerrar) { box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset -7px -7px 12px -6px rgba(0, 0, 0, 0.45); }
+/* la X de "¿Qué fue?" y "¿Qué quieres cambiar?": esa ventana conserva la línea de su borde */
+.mano[data-pantalla="preguntas"] .mini-hoja__cerrar { background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 2px 0 var(--fk-barra-aqui), inset 0 8px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45); }
 ```
 
-La muestra se miró en 393 px, en claro y en oscuro. Falta en los otros anchos.
+Se miró en 393 px, en claro y en oscuro: las 12 pantallas de Gasté y las 11 de Recibí, hasta la factura. Falta en los otros anchos. [`muestra.html`](muestra.html) ya la lleva.
 
-## Siguiente paso
+## Siguiente paso, para la cuenta de Carlos Mario
 
-1. Leer otra vez [METODO](../../METODO.md), sección 3: nada se publica sin aprobar su cuadro. Después, traer `main` y ponerlo en el PR 281, con el ADR 381 (D21 y D23) al día.
-2. Rehacer con esta barra los cuadros 7 y 8 de Registrar en el lienzo, con la factura, para aprobarlos por su número.
-3. Aprobado, todas las pruebas y publicar con lo demás de ese PR.
+Ya está en el lienzo, en los cuadros 2, 5, 6, 7 y 8 de Registrar. Falta la app:
+
+1. Leer otra vez [METODO](../../METODO.md), sección 3. Después, traer `main` y ponerlo en el PR 281, con el ADR 381 (D21 y D23) al día.
+2. Si los cuadros 7 y 8 se vuelven a dibujar por otro cambio, que lleven esta barra.
+3. Aprobados por su número, todas las pruebas y publicar con lo demás de ese PR.

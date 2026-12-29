@@ -49,7 +49,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 **El orden de todo diseño** (regla del usuario, 2026-12-29, igual para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)). **Ningún paso se salta ni se adelanta:**
 
 1. **Diseño aprobado en el chat.** Claude muestra propuestas hasta llegar a lo que el usuario quiere.
-2. **Lienzo actualizado,** en ese momento, en vez del dibujo anterior, y se le avisa.
+2. **Lienzo actualizado,** en ese momento, por la cuenta que recibió la aprobación, aunque la programe otra. Se le avisa.
 3. **El usuario lo revisa** en el lienzo.
 4. **Lo aprueba ahí,** por número de cuadro. **Un "me encanta" en el chat no reemplaza este paso.**
 5. **Se hacen todas las pruebas.** Lo que falle va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
