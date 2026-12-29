@@ -88,12 +88,12 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
 
-**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
+**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. Las poses van en `tino/poses-primera.cjs`.
 
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños, grande o no sale (ADR 386) |
-| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños, grande o no sale (ADR 386) |
+| ¿Dónde tienes tu dinero? | Busca el suyo y lo tiene en la cabeza: "¿dónde lo dejé?" | **boceto entregado, sin su visto:** [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp), prompt 35. Mientras llega, en la app sigue `anota`: su cuerpo es el del original, pero escribe antes de que le digan algo |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 

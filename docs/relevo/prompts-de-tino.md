@@ -950,3 +950,49 @@ ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo c
 
 NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de movimiento, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```
+
+## 35. "¿Dónde tienes tu dinero?"
+
+Sale en: la primera vez, después del nombre. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-donde.webp) y la [ventana vacía](tino/ventana-donde.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. EL SVG DE TINO (tino-original): es el personaje, y es el que manda. Copia de ahí su cabeza, su cuerpo, sus colores, el grosor de sus líneas, su lápiz y su carriel. Si el boceto y el SVG no coinciden en algo del personaje, vale el SVG.
+2. EL BOCETO (boceto-donde-tienes-tu-dinero): es una guía de posición. Úsalo solo para la pose de los brazos, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+3. LA VENTANA VACÍA (ventana-donde-tienes-tu-dinero): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
+
+NO CAMBIES AL PERSONAJE. Es lo más importante:
+- La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
+- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
+- El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
+- Solo cambian los brazos y la moneda de la cabeza. Las piernas no se ven: quedan detrás del borde.
+Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello, el cuerpo o los brazos más anchos, corrígelo.
+
+QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino trata de acordarse de dónde dejó el suyo. Se rasca la nuca y no se acuerda. El chiste es que tiene la moneda encima de la cabeza y no se ha dado cuenta, como quien busca las gafas y las lleva puestas. Quien lo mira la ve de una vez; él, no. Es una duda simpática: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. LA MONEDA: una sola moneda dorada, lisa y grande, casi del ancho de un ojo. Está parada de canto entre las dos orejas, apoyada en la coronilla, y se ve de frente, redonda y completa. Va por delante de la punta del lápiz. Su parte más alta no pasa de la oreja de la derecha.
+2. LOS OJOS: la ceja del ojo grande sube y queda muy arqueada. La del otro ojo queda baja. Los dos ojos miran hacia arriba y a la derecha, como quien hace memoria. No miran la moneda ni la mano.
+3. LA BOCA: cerrada, en una sola línea oscura que se tuerce hacia un lado, con una puntita de sonrisa apenada. Sin lengua y sin dientes. Empieza en la misma esquina del SVG. La barbilla queda pequeña, pegada por debajo del hocico.
+4. EL BRAZO DE LA IZQUIERDA: el codo sale hacia afuera y la mano sube a rascarse la nuca, con los dedos metidos en el pelo. Queda por debajo de la oreja y del lápiz, sin taparlos.
+5. EL BRAZO DE LA DERECHA: se abre hacia el lado con la palma hacia arriba, vacía, como quien dice "no sé". Queda por debajo del hocico, sin tocarlo, y no toca los bigotes.
+6. EL CARRIEL: cerrado, al lado izquierdo, con sus tres franjas: amarilla, azul y roja. La correa sigue cruzada en el pecho. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90,5 % del alto del lienzo, no más.
+7. EL CUERPO: termina en un corte recto horizontal, a 88 % del alto del lienzo. Solo el carriel pasa de esa línea.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su moneda. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, el codo y la mano no tocan los bordes. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. El corte recto del cuerpo cae justo sobre la línea dorada, donde termina la parte verde. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+ANTES DE ENTREGAR, REVISA:
+1. ¿Se entiende en un segundo que busca algo y que lo tiene en la cabeza? ¿Da risa y no tristeza?
+2. ¿La moneda se ve completa y es una sola?
+3. ¿La cabeza, el hocico, el cuello y el cuerpo son iguales a los del SVG, y los brazos, delgados?
+4. ¿El carriel está completo?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, billetes, más monedas, otros personajes, marcos ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+```

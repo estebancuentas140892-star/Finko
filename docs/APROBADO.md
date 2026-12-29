@@ -58,7 +58,7 @@
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En los comunes y grandes nada cambia. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
 - **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla (su punta chocaba con la esquina del renglón), una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
-- **Falta escoger:** el Tino de "¿Dónde tienes tu dinero?". `saluda` pasa; `anota` conserva el cuerpo, pero ya escribe antes de que le digan algo ([opciones](relevo/tino/tino-donde-opciones.webp)): se recomienda `carriel`, que busca el suyo, y `anota` al decir cuánto hay.
+- **Falta el dibujo:** un Tino nuevo en "¿Dónde tienes tu dinero?" (Astrid, 2026-12-28: se diseña como los de Registrar, no se reutiliza otro). Busca el suyo y lo tiene en la cabeza ([boceto](relevo/tino/boceto-donde.webp)).
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
 ## 2. Inicio
