@@ -76,4 +76,16 @@ S['mano']=ca|ma
 # salvavidas
 an=C(12,12,11.200)-C(12,12,4.700)
 S['salvavidas']=an-unary_union([RO(line('M10.100 -1v9.500M13.900-1v9.500',1.100),45+90*i,origin=O) for i in range(4)])
+# NECESIDAD, tercera vuelta: el mismo billete, que se queda
+def bil(x,y,w,h):
+    cx,cy=x+w/2,y+h/2
+    return R(x,y,w,h,1.700)-ring(cx,cy,h*.31,1.100)-pes(cx,cy,h*.075)-C(x+w*.140,cy,h*.090)-C(x+w*.860,cy,h*.090)
+# en la mano
+S['enmano']=bil(3.300,1.300,19,11.300)|T(ma,0,.300)
+# con su visto: bien usado
+vis=C(18.300,17.400,5.500)
+S['visto']=(bil(.600,3.400,21.6,12.600)-vis.buffer(1.100))|(vis-line('M15.700 17.600l1.900 1.900 3.500-3.900',1.700))
+# bajo techo: se quedo en la casa
+tech=line('M2 10.300L12 2.200l10 8.100',2.600)
+S['techo']=tech|R(17.300,1.700,2.700,4,.4)|bil(2.200,11.500,19.6,11.300)
 json.dump({k:path(v) for k,v in S.items()},open(_d[4],'w'))
