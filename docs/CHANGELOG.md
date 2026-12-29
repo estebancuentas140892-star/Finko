@@ -14,12 +14,23 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
-Pedido de Carlos Mario. SW v1175, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+Pedido de Carlos Mario. SW v1176, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
 
 - Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
 - El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
+- Los avisos son piezas de la ventana: el grande, con sello ámbar; los cortos, centrados. Los lugares acostados van bajitos.
 - Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
 - `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
+
+### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
+
+SW v1175. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D13 a D16 y D18 a D22. Ficha: [`mano`](contexto/mano.md).
+
+- Una cosa por pantalla: "¿Qué quieres anotar?", "Cuéntame tu gasto" y el formulario de antes, que cambia en la parte que sigue. En Día a día se salta la primera.
+- El tipo ya no se cambia con fichas dentro del formulario: se vuelve, y lo escrito se conserva.
+- Tino va en dos imágenes, para que la mano pase por delante de la línea dorada y el cuerpo, por detrás.
+- La franja de la hora no seguía el color al pasar de un paso a otro: solo se pedía al abrir una ventana.
+- Regla del usuario, en [`METODO`](METODO.md) sección 3: lo aprobado se monta en la app de una vez, por partes.
 
 ### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
 

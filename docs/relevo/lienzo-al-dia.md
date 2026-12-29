@@ -1,7 +1,7 @@
 # El lienzo, igual a la app
 
 > Reglas del usuario (2026-12-28): **quien implementa un diseño lo actualiza también en "Finko · Rediseño",** y ahí cada ventana se ve **como está hoy, con las sugerencias aparte.**
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 ## Para qué sirve este archivo
 
@@ -9,9 +9,20 @@
 - Decir cómo se arma y cómo se pone al día después de publicar.
 - Evitar que una cuenta borre lo que hizo otra.
 
+## Cuándo se actualiza
+
+**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en tres momentos:
+
+1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
+2. **Al aprobarlo el usuario:** se dibuja o se corrige lo que escogió.
+3. **Al publicarlo:** pasa a "Ya en la app", con imágenes de la app.
+
+- Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
+- Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
+
 ## Qué hay hoy en el lienzo
 
-- **"1 Primera impresión"** y **"Contexto"** (las reglas que lee Claude Design). Nada más.
+- **"1 Primera impresión"**, **"3 Registrar"** y **"Contexto"** (las reglas que lee Claude Design). Nada más.
 - Los dibujos anteriores se quitaron el 2026-12-28 porque ya no eran la app. Hay copia completa en los archivos del proyecto de Carlos Mario, en `lienzo/completo-2026-12-28/`. Ahí está Fijos, aprobado y sin llegar a la app.
 - **Las demás ventanas se crean una por una,** en el orden de [DISENO](../DISENO.md), sección 7, cuando el usuario diga que la anterior quedó lista.
 

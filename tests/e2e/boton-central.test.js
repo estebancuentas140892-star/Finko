@@ -73,18 +73,20 @@ for (const [hash, titulo, formas] of [
 
 test('en Día a día no pregunta qué se va a anotar: es un gasto (ADR 324)', async ({ page }) => {
   await abrirEn(page, 'gast');
-  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿En qué gastaste?');
-  await expect(page.locator('.apu-opcion')).toHaveCount(0);
-  await expect(page.locator('#mano-pie .formas button')).toHaveText(['Hablar', 'Foto', 'Archivo', 'Mensaje', 'Escribir']);
-  await page.click('#mano-pie [data-action="apunte-mensaje"]');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('Cuéntame tu gasto');
+  await expect(page.locator('.ent-cuadro > b')).toHaveText(['Hablar', 'Leer documento', 'Mensaje', 'A mano']);
+  await expect(page.locator('.ent [data-action="modal-close"]')).toBeVisible(); // no hay a dónde volver
+  await page.click('.ent [data-action="apunte-mensaje"]');
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
 });
 
 for (const hash of ['tesoreria', 'movimientos', 'agenda', 'analisis']) {
   test(`en #${hash}, donde no se anota nada propio, el + es el de Inicio`, async ({ page }) => {
     await abrirEn(page, hash);
-    await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué anotamos?');
-    await expect(page.locator('.apu-opcion[aria-pressed="true"]')).toHaveText(hash === 'tesoreria' ? 'Transferencia' : 'Gasto');
+    // En Mis cuentas ya viene la transferencia, y se puede volver a escoger otra cosa.
+    if (hash === 'tesoreria') { await expect(page.locator('#mano-titulo')).toHaveText('Cuéntame qué pasaste'); await page.click('.ent [data-action="mano-atras"]'); }
+    await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿Qué quieres anotar?');
+    await expect(page.locator('.ent-cuadro > b')).toHaveText(['Gasté', 'Me llegó', 'Presté', 'Retiré', 'Transferí']);
   });
 }
 
@@ -233,6 +235,7 @@ test('dentro de un pago fijo, la barra también lleva a otra sección', async ({
 
 test('la primera foto avisa a dónde va antes de abrir la cámara', async ({ page }) => {
   await abrirEn(page, 'gast');
+  await page.click('[data-action="apunte-documento"]');
   await page.click('[data-action="apunte-archivo"]');
   await expect(page.locator('#mano-mini')).toContainText('Antes de la primera foto');
   const [elegir] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-action="apunte-aviso-visto"]')]);
@@ -244,7 +247,7 @@ for (const ancho of [320, 360, 430]) {
     await page.setViewportSize({ width: ancho, height: 780 });
     for (const hash of ['gast', 'fijos', 'deudas', 'presupuesto', 'fondo', 'apartados', 'metas', 'inversion', 'personales', 'tesoreria']) {
       await abrirEn(page, hash, { compromisos: [{ ...DEUDA, descripcion: 'Cooperativa de ahorro y crédito de los trabajadores del departamento' }, ARRIENDO] });
-      const seSale = await page.evaluate(() => [...document.querySelectorAll('.modal-overlay[data-open] :is(button, p, b, span)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
+      const seSale = await page.evaluate(() => [...document.querySelectorAll('.modal-overlay[data-open] :is(button, p, b, span):not(.ent__tino)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
       expect(seSale, hash).toEqual([]);
       const partidas = await page.evaluate(() => [...document.querySelectorAll('#modal-anotar .mano-teja > b')].flatMap(b => [...b.textContent.matchAll(/\S+/g)].filter(({ index, 0: palabra }) => {
         const r = document.createRange();

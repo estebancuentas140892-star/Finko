@@ -412,7 +412,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
         ${fallo ? `
-        <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
+        <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez</p></div>` : ''}
         ${_htmlTotal(suma)}
         ${b.lugares.map(_htmlListo).join('')}
         ${_htmlLosQueFaltan(b.lugares)}

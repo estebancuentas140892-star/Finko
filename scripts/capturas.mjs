@@ -77,12 +77,13 @@ const APROBADAS = [
     nombre: 'fijos-vacio', titulo: 'Una sección vacía', ruta: '#fijos', listo: '#sec-compromisos.active',
     estado: (e) => ({ ...e, compromisos: [], gastos: e.gastos.filter((g) => !g.compromisoId) }),
   },
-  { nombre: 'mas-en-inicio', titulo: 'El + en Inicio', ruta: '#dash', antes: abrirMas, listo: '#modal-mano[data-open] #mano-monto' },
+  { nombre: 'mas-en-inicio', titulo: 'El + en Inicio', ruta: '#dash', antes: abrirMas, listo: '#modal-mano[data-open] .ent' },
   { nombre: 'mas-en-dia-a-dia', titulo: 'El + en Día a día', ruta: '#gast', antes: abrirMas, listo: ':is(#modal-anotar, #modal-mano)[data-open]' },
   {
     nombre: 'llenar-a-mano', titulo: 'Llenar a mano', ruta: '#gast',
     antes: async (page) => {
       await abrirMas(page);
+      await page.locator('.ent [data-action="apunte-escribir"]').click();
       await page.locator('#mano-monto').fill('22000');
       await page.locator('#mano-nombre').fill('Almuerzo');
     },

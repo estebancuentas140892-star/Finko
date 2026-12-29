@@ -31,6 +31,7 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **D14. Los logos de la lista,** con la forma de Finko: el primero en punta hacia afuera, el último en espejo, los demás suaves.
 - **D16. Un conjunto lo cierra solo su última pieza,** y todas van a la misma distancia. Con un lugar abierto, "Agregar otro lugar" va en medio y "Ver mi dinero" cierra. En "¿Cómo te llamas?", "Continuar" va en medio y cierran las dos salidas.
 - **D17. Quitar un lugar es una caneca en la esquina de su pieza,** como Volver es la esquina de la pantalla. No es una X: la X cierra, y acá se borra el lugar con su dinero.
+- **D18. Un aviso es una pieza más de la ventana.** El grande ("No se guardó tu dinero") abre el conjunto, del material de la ventana y con un sello ámbar. Los cortos, dentro de su casilla, van centrados con el triángulo sencillo y sin sello. Al faltar aceptar, solo la casilla va en ámbar. Todos se entienden por sus palabras, no por el color. En la fila de lugares, los de los lados van en punta por fuera; acostado, la fila es bajita y los botones quedan a la vista.
 - **D15. "Borrador" y el número de versión** de los textos legales son solo para nosotros. La persona ve cuándo se actualizaron.
 
 ## Lo que falta
@@ -43,4 +44,5 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **El código en un renglón, con Tino, en cuadros sueltos o sobre verde;** y la línea dorada alrededor, que no convenció.
 - **Volver en una barra con Finko, o sin botón.**
 - **"Otro" estirado de lado a lado, y "Cerrar" con sello verde.**
+- **El aviso todo en ámbar** (competía con el botón), **en dos piezas** (ocupaba más) **y el sello en los avisos cortos.**
 - **La flecha en cada sección:** la app está armada para encontrar todo rápido, y ocupaba lugar.

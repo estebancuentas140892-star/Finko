@@ -238,7 +238,7 @@ export default {
       }))),
     },
     {
-      id: 'ayudas', titulo: '9. Con ayudas del celular', soloClaro: true,
+      id: 'ayudas', titulo: '9. Con ayudas del celular', soloClaro: true, visto: ['claro'],
       pasos: [
         { id: 'acostado', titulo: 'Con el celular acostado', dice: 'La cifra a un lado y el teclado al otro, todo a la vista.', ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') },
         { id: 'doble-letra', titulo: 'Con la letra al doble', dice: 'Los lugares van de a dos, para no deslizar tanto.', ancho: 360, alto: 780, letra: 200, antes: (p) => lugares(p) },

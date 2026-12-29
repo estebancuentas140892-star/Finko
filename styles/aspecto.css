@@ -954,16 +954,19 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) { --logo: 56px; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar:nth-child(n) { --cuadro: var(--en-punta); flex-direction: row; width: 100%; min-height: 56px; padding-block: 4px; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
-  /* En una fila, las curvas van en las de los lados, que arriba empiezan en punta, como el renglón
-     de encima; las del centro, cuadradas y con las
-     cuatro puntas suaves (ADR 383 D5). */
+  /* En una fila, las de los lados van en punta por fuera, arriba y abajo, como los renglones que
+     tocan, y curvas por dentro; las del centro, con las cuatro suaves (ADR 383 D5 y 385 D18). */
   body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(2):nth-last-child(2) { --cuadro: 28px; }
-  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):last-child { --cuadro: var(--curva) var(--en-punta); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(3):last-child { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
+  body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:first-child:nth-last-child(3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
   @container (min-width: 328px) and (min-width: 17.8rem) {
     body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):is(:nth-last-child(4):first-child, :nth-last-child(4):first-child ~ *) { --en-punta: 11px; aspect-ratio: 1; min-height: 0; gap: 5px; padding: 6px 2px; font-size: 13px; letter-spacing: -0.04em; }
     body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:is(:nth-child(2):nth-last-child(3), :nth-child(3):nth-last-child(2)) { --cuadro: 22px; }
-    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta); }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:first-child:nth-last-child(4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
   }
+  /* Acostado no hay alto para cuadros: van bajitos y los botones quedan a la vista. */
+  @media (max-height: 520px) { body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto; min-height: 66px; max-height: 78px; gap: 2px; padding-block: 4px; } }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }

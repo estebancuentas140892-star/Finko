@@ -92,6 +92,33 @@ export async function hacer(page, accion, datos = {}) {
 export async function abrirLaCaja(page) {
   await page.locator('.nav-item--registrar').click();
   await expect(page.locator(':is(#modal-anotar, #modal-mano)[data-open]')).toHaveCount(1);
-  if (await page.locator('#modal-mano[data-open]').count()) await page.click('[data-action="apunte-mensaje"]');
+  if (await page.locator('#modal-mano[data-open]').count()) {
+    await escogerQue(page);
+    await page.click('[data-action="apunte-mensaje"]');
+  }
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
+}
+
+/**
+ * Con el + recién tocado (ADR 381 D13): qué se anota y "A mano". Donde el +
+ * no pregunta qué es (Día a día), va directo a cómo.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} [tipo] 'gasto', 'ingreso', 'presto', 'transferir' o 'retiro'.
+ */
+export async function llenarAMano(page, tipo = 'gasto') {
+  await escogerQue(page, tipo);
+  await page.click('.ent [data-action="apunte-escribir"]');
+}
+
+/** Solo qué se anota: queda en cómo contarlo. */
+export async function escogerQue(page, tipo = 'gasto') {
+  await expect(page.locator('#modal-mano[data-open] .ent')).toHaveCount(1);
+  if (await page.locator('#modal-mano[data-pantalla="que"]').count()) await page.click(tipo === 'retiro' ? '.ent [data-retiro]' : `.ent [data-tipo="${tipo}"]:not([data-retiro])`);
+}
+
+/** Desde el formulario, atrás hasta "¿Qué quieres anotar?" y otra cosa. */
+export async function cambiarQue(page, tipo) {
+  await page.click('#mano-atras');
+  await page.click('.ent [data-action="mano-atras"]');
+  await llenarAMano(page, tipo);
 }
