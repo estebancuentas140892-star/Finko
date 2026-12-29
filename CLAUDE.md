@@ -63,7 +63,7 @@ Reglas del usuario. Aplican siempre, sin pedirlas.
 
 **Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
 
-**Escoger o corregir no es aprobar: se muestra cómo quedó y se espera el visto bueno.** Con él, se prueba todo y se publica (`METODO.md`, sección 3). Se prueba varias veces en los tres niveles, como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+**Escoger o corregir no es aprobar: se monta en el lienzo y el usuario aprueba por número de cuadro.** Con eso, se prueba todo y se publica (`METODO.md`, sección 3). Se prueba varias veces en los tres niveles, como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
 
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. No se improvisa la secuencia.
 
