@@ -545,7 +545,6 @@
   --fk-ruta-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
   --fk-ruta-tinta: #ffffff;
   --fk-ruta-paso: #f7cd6b;
-  --fk-esmeralda-hundida: linear-gradient(180deg, #0f5a3a, #177a4d);
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
   /* El verde de "Lo hago después" en lo que acepta (ADR 394 D10) y su franja, azul de noche; el hueco de quitar. */
   --fk-tinta-bancolombia: #1d1a14; --fk-tinta-lulo: #e6ff00;
