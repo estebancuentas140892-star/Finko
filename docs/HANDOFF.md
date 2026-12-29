@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-28. Última tarea cerrada: Tino grande o no sale en los pequeños. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: el + empieza por qué y cómo. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9338/9338 (2026-12-28, SW v1174) |
-| Tests E2E | 1.510/1.510 y tres que dependen del día (SW v1174). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9341/9341 (2026-12-29, SW v1175) |
+| Tests E2E | 1.515/1.515 y tres que dependen del día (SW v1175). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El + empieza por qué y cómo, con Tino - 2026-12-29**
+Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Sigue Gasté completo. SW v1175.
 
 **Tino, grande o no sale, en los pequeños - 2026-12-28**
 El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
@@ -40,9 +43,6 @@ Tres teclas al tocar la inicial de Inicio ([ADR 384](DECISIONS/384-el-nivel-en-t
 
 **La app rápida en cualquier celular - 2026-12-28**
 Abre antes, y un tope avisa si un cambio la frena ([ADR 379](DECISIONS/379-la-app-rapida-en-cualquier-celular.md)). También al cambiar de tema. SW v1171.
-
-**Distribuir paga cada fijo desde su cuenta - 2026-12-28**
-Y dice de cuál sale ([ADR 380](DECISIONS/380-distribuir-paga-desde-la-cuenta-de-cada-pago.md)). SW v1169.
 
 ---
 

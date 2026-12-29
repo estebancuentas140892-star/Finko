@@ -220,7 +220,7 @@ test.describe('Primera vez y mes sin gastos (GAS.7g, ADR 179 D7; GAS.8c, ADR 182
     await expect(page.locator('.dia-piezas--vacias')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('.dia-total')).toHaveText('$0');
     await page.locator('.dia-vacio__boton').click();
-    await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('¿En qué gastaste?');
+    await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('Cuéntame tu gasto');
   });
 
   test('un mes pasado sin gastos lo dice y ofrece volver', async ({ page }) => {

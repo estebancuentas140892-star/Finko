@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 ---
 
@@ -48,7 +48,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
 - También en la app: Tino grande o no sale en los celulares pequeños (PR 265, ADR 386). Toca `primer-uso.css`, como el PR 253, que debe traer `main` antes de unirse. El lienzo ya lo muestra.
-- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (PR 269, ADR 387, [prompt 35](relevo/prompts-de-tino.md)), y para "¿Cómo te llamas?", la mano en la línea (prompt 36) y el visto a su combinación, ya programada ([muestra](relevo/como-te-llamas/); la de niños usa el mismo código y no se toca).
+- **Se espera de Astrid:** el Tino de "¿Dónde tienes tu dinero?" (PR 269, ADR 387, [prompt 35](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
@@ -79,11 +79,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
 
-### Llenar fácil y la factura al final, con sus Tinos (cuenta de Astrid)
-- Rama `claude/project-thread-8t1vrg`. 2026-12-28, 11:20 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
-- **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). Regla nueva: actúa según el lugar, con escenas graciosas (guía, regla 5). Gasté quedó aprobado, detrás de la línea dorada (regla 3).
-- **Se espera de Astrid:** el dibujo de Retiré; el visto de la escena de Transferí y de la frase "Cuéntame tu gasto".
-- **Siguiente paso:** medir ese Retiré; después, el boceto y el prompt de Me llegó con su escena, y así de a uno. Se programa en el turno de Registrar.
+### Registrar, por partes (cuenta de Astrid)
+- Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
+- **En la app** (SW v1175): "¿Qué quieres anotar?" y "Cuéntame tu gasto", con Tino en Gasté y Retiré. Cambió `apunte.js`, `mano.js` y `apunte.css`: los PR 243 y 266 deben traer `main`.
+- **Siguiente paso:** Gasté completo: las tres preguntas y la factura con su sello. Después, los otros cuatro.
+- **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

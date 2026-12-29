@@ -1,7 +1,10 @@
 /** apunte.test.js - las palabras y las piezas de "Apunte rápido" (ADR 293 y 324). */
 
 import { describe, expect, it } from 'vitest';
+import { readFileSync, statSync } from 'node:fs';
+import { TINO_EN_CAPAS } from '../../modules/infra/ilustraciones.js';
 import * as apunte from '../../modules/ui/apunte.js';
+import { htmlComo, htmlQue } from '../../modules/ui/entrada.js';
 import { cuentaNueva } from '../../modules/ui/mano-datos.js';
 import { f } from '../../modules/infra/utils.js';
 import { leerFrase } from '../../modules/ui/lo-dicho.js';
@@ -21,9 +24,8 @@ it('caben un gasto, un ingreso, una transferencia y los dos préstamos; lo demá
   expect(['fijos', 'metas', 'abono', 'cuenta'].some(apunte.cabeEnElApunte)).toBe(false);
 });
 
-it('"Me prestaron" deja marcado Préstamo', () => {
-  const marcados = [...apunte.htmlOpciones('deudas').matchAll(/aria-pressed="true"[\s\S]*?<b>(.*?)<\/b>/g)].map(x => x[1]);
-  expect(marcados).toEqual(['Préstamo']);
+it('"Me prestaron" es un préstamo, con su propio título', () => {
+  expect([apunte.opcionDe('deudas').nombre, apunte.tituloDe('deudas'), apunte.tituloDe('presto')]).toEqual(['Préstamo', 'Me prestaron', 'Presté']);
 });
 
 describe('lo que falta, con las palabras de cada una', () => {
@@ -61,9 +63,29 @@ describe('las formas de contarlo (ADR 324)', () => {
 });
 
 describe('un retiro es una transferencia al efectivo (ADR 324)', () => {
-  const marcada = (...con) => /aria-pressed="true"[\s\S]*?<b>(.*?)<\/b>/.exec(apunte.htmlOpciones(...con))[1];
-  it('cada uno marca el suyo', () => expect([marcada('transferir'), marcada('transferir', true), marcada('gasto')]).toEqual(['Transferencia', 'Retiro', 'Gasto']));
+  it('cada uno se llama distinto', () => expect([apunte.tituloDe('transferir'), apunte.tituloDe('transferir', true), apunte.tituloDe('gasto')]).toEqual(['Transferí', 'Retiré', 'Gasté']));
   it('dice lo que falta con sus palabras', () => expect(apunte.falta(m('transferir', { monto: null }), S, true).texto).toBe('Escribe cuánto sacaste.'));
+});
+
+describe('cómo empieza el + (ADR 381 D13 a D22)', () => {
+  const nombres = html => [...html.matchAll(/<b>(.*?)<\/b>/g)].map(x => x[1]);
+  it('los cinco, y solo cerrar', () => {
+    expect(nombres(htmlQue())).toEqual(['Gasté', 'Me llegó', 'Presté', 'Retiré', 'Transferí']);
+    expect(htmlQue()).toContain('modal-close');
+    expect(htmlQue()).not.toContain('mano-atras');
+  });
+  it('cómo se cuenta: sin voz en el navegador, sin Hablar', () => {
+    const [gasto] = apunte.OPCIONES;
+    expect(nombres(htmlComo(gasto, { voz: true, cierra: false }))).toEqual(['Hablar', 'Leer documento', 'Mensaje', 'A mano']);
+    expect(nombres(htmlComo(gasto, { voz: false, cierra: true }))).toEqual(['Leer documento', 'Mensaje', 'A mano']);
+  });
+  it('cada Tino de Registrar tiene sus dos capas, livianas y guardadas para abrir sin internet', () => {
+    const sw = readFileSync('service-worker.js', 'utf-8');
+    for (const pose of Object.keys(TINO_EN_CAPAS)) for (const capa of ['', '-f']) {
+      expect(statSync(`assets/tino/tino-${pose}${capa}.webp`).size, pose).toBeLessThan(80 * 1024);
+      expect(sw).toContain(`'./assets/tino/tino-${pose}${capa}.webp'`);
+    }
+  });
 });
 
 it('lo que propone decir, Finko lo entiende', () => {

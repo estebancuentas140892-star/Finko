@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, abrirHojaDelComputador } from './helpers/registrar.js';
+import { abrirLaCaja, abrirHojaDelComputador, llenarAMano } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 360, height: 780 } });
 
@@ -31,6 +31,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
   test(`en ${nivel}, Apunte rápido no la descuenta de una cuenta: pregunta con cuál`, async ({ page }) => {
     await abrir(page, { nivel });
     await page.click('.nav-item--registrar');
+    await llenarAMano(page);
     await page.fill('#mano-nombre', 'Almuerzo 30 mil con tarjeta de crédito');
     await page.locator('#mano-nombre').blur();
     const con = page.locator('#mano-form [data-hoja="cuenta"]');
@@ -89,6 +90,7 @@ test('de lo escrito a todos los datos, la pregunta sigue; "es de una cuenta" tam
 test('el mensaje del banco con dos tarjetas suyas: también pregunta', async ({ page }) => {
   await abrir(page, { dos: 'Mastercard Bancolombia' });
   await page.click('.nav-item--registrar');
+  await llenarAMano(page);
   // La hoja se pinta un momento después del toque; con el equipo cargado, el pegado llegaba antes.
   await page.locator('#mano-nombre').waitFor();
   await page.evaluate((t) => {
