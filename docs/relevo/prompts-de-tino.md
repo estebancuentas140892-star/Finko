@@ -887,42 +887,53 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, billetes, la otra pe
 
 ## 33. Retiré, "Cuéntame qué retiraste"
 
-Sale en: el + de Inicio, al tocar Retiré. **El dibujo del 2026-12-28 ya conserva las proporciones:** solo falta completarle el carriel, así que no se dibuja de nuevo. Se adjuntan cuatro cosas: [ese dibujo](tino/retire-para-corregir.webp), el [boceto](tino/boceto-retire.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-retire.webp).
+Sale en: el + de Inicio, al tocar Retiré. **El dibujo del 2026-12-28 ya conserva las proporciones:** solo falta completarle el carriel y ponerle una boquilla al billete, así que no se dibuja de nuevo. Se adjuntan cuatro cosas: [ese dibujo](tino/retire-para-corregir.webp), el [boceto](tino/boceto-retire.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-retire.webp).
 
 ```text
 Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
 
 1. EL DIBUJO (retire-para-corregir): es el dibujo que vas a corregir. Ya está bien. Parte de él, no hagas uno nuevo.
-2. EL BOCETO (boceto-retire): muestra lo único que falta. Lo punteado en rojo es la parte de abajo del carriel. No copies los puntos rojos, los números, la línea dorada, los cuadros azules, el fondo verde ni los textos.
+2. EL BOCETO (boceto-retire): muestra lo único que falta. Lo punteado en rojo son dos cosas: la parte de abajo del carriel y la boquilla de donde sale el billete. No copies los puntos rojos, los números, la línea dorada, los cuadros azules, el fondo verde ni los textos.
 3. EL SVG DE TINO (tino-original): mira ahí cómo es el carriel completo, con su base redondeada.
 4. LA VENTANA VACÍA (ventana-retire): es la pantalla real de la app. Úsala solo para la segunda imagen.
 
-QUÉ PASA HOY: el carriel quedó cortado en línea recta por abajo, como con tijeras. Tiene que verse completo, porque cuelga por delante del borde.
+QUÉ PASA HOY: el carriel quedó cortado en línea recta por abajo, como con tijeras, y tiene que verse completo, porque cuelga por delante del borde. Además, no se entiende de dónde sale el billete.
 
-HAZ UN SOLO CAMBIO: completa el carriel.
+HAZ SOLO DOS CAMBIOS.
+
+CAMBIO 1, COMPLETA EL CARRIEL:
 - Agrega la parte de abajo que le falta, siguiendo lo punteado del boceto: el cuero blanco con manchas cafés, la punta de la correa con la hebilla y los pliegues amarillos del fuelle. Todo sigue hacia abajo y se cierra en una base redondeada.
 - El contorno del carriel es café muy oscuro, grueso y continuo: rodea toda la base, sin cortes rectos.
 - La parte más baja del carriel llega a 89 % del alto del lienzo, no más. Ahí termina todo.
 - El carriel no cambia de lugar, ni de tamaño, ni de inclinación. La mano sigue apoyada en él.
 
-LO DEMÁS SE QUEDA EXACTAMENTE IGUAL: la cabeza, el hocico, los ojos, la boca, las orejas, el lápiz, el cuello, el cuerpo, los dos brazos, la correa del pecho y el billete. No los muevas, no los agrandes y no los vuelvas a dibujar.
+CAMBIO 2, PONLE UNA BOQUILLA AL BILLETE, como la ranura de un cajero automático por donde sale el dinero:
+- Es una sola pieza pequeña, acostada: una barra de metal gris, lisa, con las dos esquinas de arriba redondeadas y la base recta.
+- Tiene una ranura negra, delgada y larga en su borde de arriba. El billete sale de esa ranura hacia arriba, derecho. La boquilla tapa la parte de abajo del billete: por debajo de la ranura ya no se ve.
+- Es apenas más ancha que el billete: sobresale un poquito a cada lado, lo mismo a la izquierda que a la derecha. Mide de alto cerca de la cuarta parte de lo que se ve del billete.
+- Su base recta queda a 86,5 % del alto del lienzo, apoyada en la misma línea donde termina el cuerpo. No baja de ahí y no toca el cuerpo de Tino.
+- Lleva el mismo contorno café muy oscuro y grueso del resto del dibujo, y una sola sombra suave.
+- No dibujes nada más del cajero: ni pantalla, ni teclas, ni caja, ni luces, ni letras.
+
+LO DEMÁS SE QUEDA EXACTAMENTE IGUAL: la cabeza, el hocico, los ojos, la boca, las orejas, el lápiz, el cuello, el cuerpo, los dos brazos, la correa del pecho y lo que se ve del billete. No los muevas, no los agrandes y no los vuelvas a dibujar.
 
 DÓNDE TERMINA CADA COSA:
-- El cuerpo y el billete terminan en un corte recto horizontal, donde están hoy, a 86,5 % del alto del lienzo. Ese corte está bien: queda escondido detrás del borde de la ventana. No los alargues.
+- El cuerpo termina en un corte recto horizontal, donde está hoy, a 86,5 % del alto del lienzo. Ese corte está bien: queda escondido detrás del borde de la ventana. No lo alargues.
+- La base de la boquilla termina en esa misma línea.
 - Solo el carriel pasa de esa línea, porque va por delante. Ninguna otra cosa baja de ahí.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: Tino con el carriel completo, del mismo tamaño y en el mismo lugar del lienzo que el dibujo que te di. Cuadrado, 2048 x 2048 px, PNG con fondo transparente, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima. Con bigotes y todo, ocupa el 88 % del ancho y va centrado. El corte recto del cuerpo y del billete cae justo sobre la línea dorada de abajo de la parte verde. La base del carriel pasa por delante de esa línea y queda en la franja clara, sin tocar los cuadros azules. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+- IMAGEN 1, EL DIBUJO LIMPIO: Tino con el carriel completo y la boquilla, del mismo tamaño y en el mismo lugar del lienzo que el dibujo que te di. Cuadrado, 2048 x 2048 px, PNG con fondo transparente, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima. Con bigotes y todo, ocupa el 88 % del ancho y va centrado. El corte recto del cuerpo y la base de la boquilla caen justo sobre la línea dorada de abajo de la parte verde. La base del carriel pasa por delante de esa línea y queda en la franja clara, sin tocar los cuadros azules. No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 
 ANTES DE ENTREGAR, REVISA:
 1. ¿El carriel se ve completo, con la base redondeada y su contorno cerrado?
-2. ¿El cuerpo y el billete siguen terminando rectos, en el mismo lugar?
+2. ¿El billete sale de la ranura de la boquilla, y la boquilla está apoyada en la misma línea donde termina el cuerpo?
 3. ¿La cara y el cuerpo son idénticos a los del dibujo que te di?
 4. ¿El carriel tapa algún cuadro azul, texto o ícono? No debe.
 Si algo falla, corrígelo antes de entregar.
 
-NO PONGAS: textos nuevos, números, puntos rojos, líneas doradas en la imagen 1, sombra en el piso, un segundo carriel, más billetes ni monedas.
+NO PONGAS: textos nuevos, números, puntos rojos, líneas doradas en la imagen 1, sombra en el piso, un segundo carriel, otra boquilla, un cajero completo, más billetes ni monedas.
 ```
 
 ## 34. Transferí, "Cuéntame qué pasaste"

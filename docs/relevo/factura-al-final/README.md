@@ -60,7 +60,7 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **se vuelve a dibujar** (2026-12-28): cambió el personaje. En la muestra, el primero | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |
-| Tino de Retiré | el segundo dibujo conserva las proporciones; **falta completarle el carriel** (2026-12-28) | [cómo queda](imagenes/tino-retire-nuevo.webp), [prompt 33](../prompts-de-tino.md) |
+| Tino de Retiré | el segundo dibujo conserva las proporciones; **falta completarle el carriel y la boquilla del billete** (2026-12-28) | [cómo queda](imagenes/tino-retire-nuevo.webp), [prompt 33](../prompts-de-tino.md) |
 | Tino de Presté y de Transferí | Astrid tiene los bocetos y sus prompts: faltan los dibujos | [dibujos](../dibujos-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
