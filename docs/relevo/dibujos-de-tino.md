@@ -20,14 +20,14 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
 | 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
 | 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
-| 5. Poner | Claude | Toma el dibujo limpio, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
+| 5. Poner | Claude | Toma el dibujo limpio, **lo mide contra el original** (regla 6), lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
 | 6. Aprobar | Astrid | Lo mira en la muestra. Se anota en [APROBADO](../APROBADO.md) ese mismo día |
 | 7. Programar | Claude | En el turno de su sección (sección 7) |
 
 - **Claude nunca dibuja a Tino,** tampoco en un boceto. Ya se intentó y no quedó bien.
 - **El prompt dice para qué es cada archivo:** el SVG, para el personaje; el boceto, solo para la pose, el tamaño y el lugar, sin copiar sus líneas, números, colores ni textos; la ventana vacía, solo para la segunda imagen.
 - **Dos imágenes separadas** (Astrid, 2026-12-28). La limpia, con fondo transparente, es la que se usa. La otra es solo para mirar si algo, como el carriel, estorba en la ventana. La prueba que vale es la del paso 5.
-- El boceto se revisa antes de entregarlo: nada tapa un texto ni queda apretado bajo el hocico, y Tino conserva el tamaño y el lugar de Gasté.
+- El boceto se revisa antes de entregarlo: nada tapa un texto ni queda apretado bajo el hocico, y Tino conserva las proporciones del original (regla 6).
 - Mientras llega, en la muestra va una silueta punteada o un Tino que ya exista y tenga sentido ahí. En la app, nada nuevo hasta tener el dibujo.
 
 ## 2. Las reglas
@@ -51,6 +51,21 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
 
+**6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
+
+- **El original** es [`tino-saluda.svg`](../../assets/tino/tino-saluda.svg): se adjunta en cada pedido, y manda sobre el boceto.
+- **El boceto se calca de ese original.** `guia.cjs` ya trae su contorno: no se inventa una silueta. La anterior tenía el hocico largo y el cuello grueso, y la herramienta los copió.
+- **Se mide antes de mostrarlo.** La unidad es la altura de la cabeza: de la coronilla a la esquina de la boca, en vertical. Si algo se aleja más de 10 %, se corrige el dibujo antes de ponerlo ([comparación](tino/comparacion.webp)):
+
+| Medida, en alturas de cabeza | Original | Gasté | Me llegó | Retiré |
+|---|---|---|---|---|
+| Hocico: de la esquina de la boca a la nariz | 1,21 | 1,14 | **1,43** | **1,36** |
+| Nuca: de la esquina de la boca hacia atrás | 0,68 | 0,61 | **0,80** | **0,86** |
+| Cuello, en lo más angosto | 0,81 | 0,76 | 0,87 | **0,96** |
+| Cuerpo, 0,7 alturas debajo del cuello | 1,62 | 1,54 | lo tapa el carriel | 1,54 |
+
+Medido a mano sobre una cuadrícula: puede variar 3 %. Gasté pasa. Me llegó y Retiré se vuelven a dibujar.
+
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
 ## 3. En qué va cada ventana
@@ -63,9 +78,9 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
 | Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
-| Me llegó | Abre el carriel y le caen tres monedas adentro | en la muestra ([cómo queda](factura-al-final/imagenes/tino-llego.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-llego.svg) y [con pelo y luz](tino/tino-llego.webp) | [boceto](tino/boceto-llego.webp), prompt 31 |
+| Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
-| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | en la muestra ([cómo queda](factura-al-final/imagenes/tino-retire.webp)). **Falta el visto de Astrid.** Dibujo: [PNG](tino/tino-retire.png) y [con pelo y luz](tino/tino-retire.webp) | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-retire.png), mientras llega | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
 | Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
