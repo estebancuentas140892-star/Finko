@@ -149,7 +149,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .par .rojo{background:linear-gradient(180deg,#d0382e,#a91d16 60%,#8a120c);color:#fff}
 .link{height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.9375rem;color:#dbe7e0}
 
-#aviso{position:absolute;z-index:9;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));padding:12px 16px;border-radius:18px;background:#0f3029;color:#fff;box-shadow:0 0 0 1.5px #e9bd48,0 12px 26px rgb(0 0 0/.4);display:flex;align-items:center;gap:12px}
+#aviso{position:absolute;z-index:9;left:12px;right:12px;top:calc(66px + env(safe-area-inset-top,0px));padding:12px 16px;border-radius:18px;background:#0f3029;color:#fff;box-shadow:0 0 0 1.5px #e9bd48,0 12px 26px rgb(0 0 0/.4);display:flex;align-items:center;gap:12px}
 #aviso span{flex:1}#aviso button{flex:none;height:44px;padding:0 14px;border-radius:99px;background:#dbe7e0;color:#0d3327;font-weight:600}
 #todas{z-index:7;justify-content:flex-end;background:rgb(6 24 19/.7)}
 #todas>div{background:var(--bg);border-radius:24px 24px 0 0;box-shadow:inset 0 2px 0 #e9bd48;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
@@ -327,6 +327,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* volver y cerrar, parte de la casilla */
 #abre .volver,#voz .volver,#llenar.inicio .volver{top:0!important;left:0;width:62px!important;height:calc(58px + env(safe-area-inset-top,0px))!important;color:#fff!important;border-radius:0 0 32px 26px!important;background:rgb(0 0 0/.3)!important;box-shadow:inset -2px -2px 0 #e9bd48!important}#abre .volver.x,#llenar.inicio .volver.x{left:auto;right:0;border-radius:0 0 26px 32px!important;box-shadow:inset 2px -2px 0 #e9bd48!important}
+/* las preguntas llevan la barra con el nombre, y volver y cerrar en las esquinas; la factura, solo cerrar, con su curva unida a la linea */
+#llenar:not(.inicio) .cab{padding:0 0 12px}#llenar:not(.inicio) .leer{justify-content:flex-start;padding:0}#llenar:not(.inicio) .leer>h1{margin-top:auto}#llenar:not(.inicio) .leer>:last-child{margin-bottom:auto}#llenar:not(.inicio) .leer>:not(.placa){max-width:calc(100% - 28px)}
+#llenar .volver,#capa .volver{top:0;left:0;width:62px;height:calc(58px + env(safe-area-inset-top,0px));color:#fff;border-radius:0 0 32px 26px;background:rgb(0 0 0/.3);box-shadow:inset -2px -2px 0 #e9bd48}#llenar .volver.x,#capa .volver.x{left:auto;right:0;border-radius:0 0 26px 32px;box-shadow:inset 2px -2px 0 #e9bd48}
+#llenar.inicio #b-cx,#capa.velo .volver,#capa.velo::before{display:none}#capa .volver.x{border-radius:0 0 0 32px}#capa::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:#e9bd48}
 /* Tino solo donde cabe en proporcion: si no, la ventana va sin el y las casillas toman su lugar */
 .sin-tino .leer .tino{display:none!important}.sin-tino .cab{flex:none!important}.sin-tino .leer{position:static!important}.sin-tino .leer .tit{padding-bottom:clamp(8px,1.8dvh,16px)!important}
 .sin-tino .cuerpo{flex:1 1 0!important;min-height:0;max-height:none!important;display:flex!important;flex-direction:column;overflow-y:auto}
@@ -343,11 +347,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="app" data-t="1">
 <section class="vista" id="ver" hidden><header class="cab"><p id="ver-t"></p><div class="total" id="ver-n"></div></header><div class="lista" id="filas"></div>
 <nav class="barra"><button id="b-dia">Día a día</button><button id="b-fij">Fijos</button><button class="mas" id="b-mas" aria-label="Anotar algo nuevo"></button><button id="b-mov">Movimientos</button></nav></section>
-<section class="vista" id="llenar"><header class="cab"><button id="b-x" class="volver"></button><div class="leer" id="leer" aria-live="polite"></div></header>
+<section class="vista" id="llenar"><header class="cab"><button id="b-x" class="volver"></button><button id="b-cx" class="volver x" aria-label="Cerrar"></button><div class="leer" id="leer" aria-live="polite"></div></header>
 <div class="cuerpo"><div id="tit-c"></div><div id="preguntas"></div><div id="extra"></div><div id="panel"></div><div class="pie-f"><button id="b-tipo" aria-haspopup="dialog"></button><button class="boton" id="b-ok"></button></div></div></section>
 <section class="vista" id="abre" hidden><header class="cab"><button class="volver x" id="a-x" aria-label="Cerrar"></button><div class="leer" id="abre-l"></div></header><div class="cuerpo" id="abre-c"></div></section>
 <section class="vista" id="voz" hidden><header class="cab" id="voz-cab"><button class="volver" id="v-x" aria-label="Volver"></button><div id="voz-lee" class="leer"></div></header><div class="cuerpo"><div id="tit-v" aria-live="polite"></div><div class="decir" id="decir"></div><div class="pie-v"><button class="boton" id="v-ok"></button></div></div></section>
-<section class="vista" id="capa" hidden role="dialog" aria-modal="true" aria-labelledby="capa-t"><div class="alto"><h1 id="capa-t" tabindex="-1"></h1></div><div class="ranura"></div><div class="boca"><div class="papel" id="papel"></div></div><div class="acc" id="acc"></div></section>
+<section class="vista" id="capa" hidden role="dialog" aria-modal="true" aria-labelledby="capa-t"><button id="c-x" class="volver x" aria-label="Cerrar"></button><div class="alto"><h1 id="capa-t" tabindex="-1"></h1></div><div class="ranura"></div><div class="boca"><div class="papel" id="papel"></div></div><div class="acc" id="acc"></div></section>
 <section class="vista" id="todas" hidden role="dialog" aria-modal="true" aria-labelledby="todas-t"><div><header><h2 id="todas-t"></h2></header><div class="rej" id="todas-r"></div><button class="cerrar" id="b-tx">Cerrar</button></div></section>
 <div id="aviso" hidden role="status"><span></span><button hidden></button></div>
 <input type="file" id="foto" accept="image/*" hidden>
@@ -402,7 +406,7 @@ function pinta(conPanel=true){
  else if(p==1&&+m.monto)sub=ok(`${E.edita?'Corriges un':'Un'}${m.tipo=='transf'?'a':''} ${t.n.toLowerCase()} de ${plata(+m.monto)}`);
  else if(p==0&&E.edita)sub=ok('Corriges '+nombre(E.edita));
  const g=p==0?`<div class="gran valor" style="--n:${tx(0).length}">${tx(0)}<i></i></div>`:v[p]?`<div class="gran${tx(p).length>18?' largo':''}">${m.tipo=='fijo'?'':cara(v[p])}<span>${esc(tx(p))}</span></div>`:`<div class="gran"><span class="pend">${esDia()?'Escribe el día':'Escoge abajo'}</span></div>`;
- $('leer').innerHTML=`<h1>${t.q[p]}</h1>${g}${sub}`;
+ $('leer').innerHTML=`<div class="placa" style="--a:${t.a};--z:${t.z}"><p class="es">${ico(m.tipo)}${t.v}</p></div><h1>${t.q[p]}</h1>${g}${sub}`;
  $('preguntas').innerHTML=t.c.map((q,i)=>{const on=i==p?'aria-current="step"':'',fijo=t.p[1]=='fijo'&&i==2?'disabled':'',no=i==2&&sp?' mal':'';
   return`<button class="preg" data-paso="${i}" ${on} ${fijo}><span class="q">${q}</span><span class="r${i?'':' valor'}${no}" style="--n:${tx(0).length}">${(i?v[i]:+m.monto)?esc(tx(i)):'<span class="pend">Falta</span>'}</span></button>`}).join('');
  const nada=!+m.monto&&!m.nombre&&!E.edita&&p==0;
@@ -410,7 +414,7 @@ function pinta(conPanel=true){
  const tc=ini?`<p class="es">${ico(m.tipo)}${t.v}</p><h1>${CUENTA[m.tipo]||'¿Cómo lo anotas?'}</h1>`:'';if(ini)$('leer').innerHTML=escena(tc,{gasto:'gaste',ingreso:'llego',retiro:'retire'}[m.tipo]||'anota',m.tipo);$('tit-c').innerHTML=ini?enHoja(tc):'';
  $('extra').innerHTML=ini?cua(m.tipo,'data-x="voz"','mic','Hablar','Dilo como lo contarías')+cua(m.tipo,'data-x="doc"','cam','Leer documento','Una factura, un recibo')+cua('','data-x="msj"','msj','Mensaje','','pl')+cua('','data-x="mano"','lapiz','A mano','','pl'):`${m.tipo=='fijo'?'':`<button data-x="dia">${ic('cal')}${dia(m.dia)}</button>`}<button data-x="foto">${ic(m.foto?'ok':'cam')}${m.foto?'Con foto':'Agregar foto'}</button>`;
  if(conPanel)panel();
- const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');$('b-x').classList.toggle('x',!vuelta);
+ const vuelta=p||!E.edita&&(!E.directo||!E.como&&!+m.monto);$('b-x').innerHTML=ic(vuelta?'vuelve':'x');$('b-x').setAttribute('aria-label',vuelta?'Volver':'Cerrar');$('b-x').classList.toggle('x',!vuelta);$('b-cx').hidden=ini||!vuelta;
  $('b-tipo').innerHTML=t.n+ic('sube');$('b-tipo').setAttribute('aria-label',`Estás anotando: ${t.n}. Cambiar`);
  const listo=f<0&&!sp;$('b-ok').className='boton'+(listo?'':' espera');$('b-ok').innerHTML=listo?ic('ok')+'Aprobar':'Seguir';
  document.querySelector('.pie-f').classList.toggle('dos',!ini&&(!E.oido||!!E.directo));
@@ -587,7 +591,7 @@ $('filas').onclick=e=>{const b=e.target.closest('.fila');if(b)abre(E.L.find(x=>x
 $('b-dia').onclick=()=>{E.tab='dia';lista()};$('b-fij').onclick=()=>{E.tab='fijo';lista()};$('b-mov').onclick=()=>{E.tab='mov';lista()};$('b-mas').onclick=()=>form(false,E.tab=='dia'?'gasto':E.tab=='fijo'?'fijo':'');
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('todas').hidden)$('todas').hidden=true;else if(V)vozSale();else if(!$('capa').hidden)cierra()}
  if(!$('llenar').hidden&&E.paso==0&&!e.ctrlKey&&!e.metaKey){const k=/^\d$/.test(e.key)?e.key:e.key=='Backspace'?'del':0;if(k)$('panel').querySelector(`[data-k="${k}"]`)?.click()}});
-$('b-mas').innerHTML=ic('mas');$('v-x').innerHTML=ic('vuelve');$('a-x').innerHTML=ic('x');$('a-x').onclick=()=>cerrar();
+$('b-mas').innerHTML=ic('mas');$('v-x').innerHTML=ic('vuelve');$('a-x').innerHTML=ic('x');$('a-x').onclick=()=>cerrar();$('b-cx').innerHTML=$('c-x').innerHTML=ic('x');$('b-cx').onclick=()=>cerrar();$('c-x').onclick=()=>guarda();
 const mide=()=>['abre','llenar','voz'].forEach(i=>{const v=$(i),l=v.querySelector('.leer');if(v.hidden)return;v.classList.remove('sin-tino');if(!l.querySelector('.tino'))return;const alto=l.clientHeight-l.querySelector('.placa').offsetHeight-l.querySelector('.tit').offsetHeight;v.classList.toggle('sin-tino',alto<$('app').clientWidth*.55)});
 new MutationObserver(mide).observe($('app'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',mide);
 const op=o=>{OP=o;$('app').dataset.t=o;document.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.op==o))};op('4');$('app').ondblclick=null;const nada_=e=>{const o=e.target.closest('[data-op]')?.dataset.op;if(o){op(o);pinta();abre_()}};

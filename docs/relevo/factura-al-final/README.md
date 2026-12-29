@@ -126,7 +126,7 @@ Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`r
 
 - **Ojo:** rehacerlo vuelve a poner la muestra en la parte 1 (`que-*`, `como-*` y `t*-que-*`): esas no se suben. Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
-- Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D22).
+- **Al día el 2026-12-29:** las partes 2, 5, 6 y "Tócalo" llevan la barra con el nombre, y volver y cerrar con la forma de la caneca, también en las preguntas y en la factura. "Contexto" ya trae lo nuevo del ADR 381. El teclado de la muestra es el sencillo; el que hace cuentas ([387](../../DECISIONS/387-el-teclado-hace-cuentas.md)) ya está en la app.
 - Faltan los Tinos de Me llegó, Presté, Transferí y Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
 
 ## Lo que la muestra no trae
