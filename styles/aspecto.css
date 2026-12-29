@@ -883,6 +883,8 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"]:not([data-paso="2"]) .anotar__resto, body:not(.kid) .mano[data-pantalla="preguntas"] #mano-teclas { border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz); }
   body:not(.kid) .mano[data-pantalla="preguntas"]:not([data-paso="2"]) .anotar__pie { background: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__pie { background: var(--fk-saludo-abajo-fin); }
+  /* Las teclas se montan 34 px sobre el fondo de la charla: si empezaran debajo, se vería la costura. */
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__cuerpo { padding-bottom: calc(34px + var(--preg-aire)); }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto:not(:has(> #mano-si > *)) { flex: none; padding: 0; }
   /* La hora, sobre el tono hondo de la barra (D23). */
   body:not(.kid) .modal-overlay.mano:is([data-pantalla="preguntas"], [data-pantalla="que"], [data-pantalla="como"]) { --franja: color-mix(in srgb, var(--portada-1), black 40%); }
