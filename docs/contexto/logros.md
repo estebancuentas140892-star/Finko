@@ -22,11 +22,11 @@
 |---|---|---|---|
 | Catálogo (18 logros; familias `registro` 6 niveles, `metas` 1, `deudas` 2, `comportamiento` 1) | `modules/dominio/logros/logic.js` | `LOGROS` | ~258 |
 | Metadata de familias (nombre por familia) | `modules/dominio/logros/logic.js` | `FAMILIAS` | ~47 |
-| Derivación "mes completo de registro" (D3, ≥3 semanas del mes) | `modules/dominio/logros/logic.js` | `mesCompleto()`, helper interno `_semanasPorMes()` | ~92 |
+| Derivación "mes completo de registro" (D3, ≥3 semanas del mes) | `modules/dominio/logros/logic.js` | helper interno `_semanasPorMes()` | ~92 |
 | Racha de meses completos consecutivos (memoizada por gastos) | `modules/dominio/logros/logic.js` | `rachaMesesCompletos()`, `_rachaMesesCompletosMemo` | ~106, ~129 |
 | Conteo de deudas saldadas (excluye consolidadas) | `modules/dominio/logros/logic.js` | `deudasSaldadas()` | ~142 |
 | Umbrales de gasto hormiga (≤20.000 por transacción, vive en `infra/hormiga.js` desde APR.1a y se re-exporta acá; piso de relevancia 100.000) | `modules/dominio/logros/logic.js` | `UMBRAL_GASTO_HORMIGA`, `UMBRAL_HORMIGA_RELEVANTE` | ~158, ~165 |
-| Gasto hormiga por mes (LG.2e) | `modules/dominio/logros/logic.js` | `gastoHormigaMes()`, helper interno `_hormigaPorMes()` | ~195 |
+| Gasto hormiga por mes (LG.2e) | `modules/dominio/logros/logic.js` | helper interno `_hormigaPorMes()` | ~195 |
 | Bajada de hormiga vs promedio de 3 meses (memoizada por gastos) | `modules/dominio/logros/logic.js` | `hormigaALaRaya()`, `_hormigaALaRayaMemo` | ~237, ~255 |
 | Evaluación (ids cumplidos ahora, try/catch por logro) | `modules/dominio/logros/logic.js` | `evaluarLogros()` | ~447 |
 | El aviso lleva a Tu progreso (H9) | `modules/dominio/logros/index.js` | `.logro-toast__ver`, `_enProgreso()` | |

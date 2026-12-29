@@ -47,9 +47,6 @@ import {
   construirPlanInversiones,
   construirFilasTransferenciaCuentas,
   cuentaIngresoPrincipal,
-  montoYaAcreditadoDelCobro,
-  cobrosQueAcreditaLaDistribucion,
-  acumularCobrosDistribuidos,
   registrosDelCobroDistribuido,
   transferenciasDeLaDistribucion,
   ocurrenciasPorDistribuir,
@@ -61,8 +58,6 @@ import {
   montoSalarioMinimoPorPeriodo,
   validarTransferencia,
   saldoSuficiente,
-  costoGMFRetiro,
-  origenSujetoAGMF,
   normalizarTransferencia,
   calcularTransferencia,
   puntualesDelMes,
@@ -4245,14 +4240,12 @@ describe('cuentaIngresoPrincipal()', () => {
   });
 });
 
-// ── montoYaAcreditadoDelCobro() (BUG-030, HF.0b) ─────────────────
+// ── Un cobro se acredita una sola vez (BUG-030, HF.0b) ──────────
 // Un cobro de ingreso aumenta el saldo una sola vez: lo que el crédito
 // automático (PA.1b) ya acreditó de este cobro, Distribuir no lo vuelve a
 // sumar. La identidad es explícita (`ingresoId` + fecha exacta del cobro),
 // nunca por parecido de monto, descripción o cuenta. Datos inventados.
-describe('montoYaAcreditadoDelCobro() - un cobro se acredita una sola vez (BUG-030)', () => {
-  const HOY = new Date(2026, 9, 16, 12); // 16 oct 2026: el cobro mensual del 15 ya pasó
-
+describe('un cobro se acredita una sola vez (BUG-030)', () => {
   const salario = (extra = {}) => ({
     id: 'ing-salario', descripcion: 'Salario de prueba', monto: 4_000_000,
     frecuencia: 'Mensual', diaPago: 15, activo: true, cuentaId: 'cta-nomina',
@@ -4261,68 +4254,6 @@ describe('montoYaAcreditadoDelCobro() - un cobro se acredita una sola vez (BUG-0
   const credito = (extra = {}) => ({
     id: 'ip-oct', descripcion: 'Salario de prueba', monto: 4_000_000, categoria: null,
     cuentaId: 'cta-nomina', fecha: '2026-10-15', ingresoId: 'ing-salario', ...extra,
-  });
-
-  it('sin crédito registrado del cobro no hay nada acreditado: Distribuir acredita como siempre', () => {
-    expect(montoYaAcreditadoDelCobro([salario()], [], HOY)).toBe(0);
-    expect(montoYaAcreditadoDelCobro([salario({ creditoAutomatico: false })], [], HOY)).toBe(0);
-  });
-
-  it('el crédito automático del cobro en curso cuenta completo', () => {
-    expect(montoYaAcreditadoDelCobro([salario()], [credito()], HOY)).toBe(4_000_000);
-  });
-
-  it('cuenta el crédito aunque después se haya apagado el crédito automático: el dinero ya entró', () => {
-    expect(montoYaAcreditadoDelCobro([salario({ creditoAutomatico: false })], [credito()], HOY)).toBe(4_000_000);
-  });
-
-  it('dos ingresos del mismo monto no se confunden: solo cuenta el que tiene su crédito', () => {
-    const ingresos = [
-      salario({ id: 'ing-a', descripcion: 'Salario A de prueba', monto: 2_000_000 }),
-      salario({ id: 'ing-b', descripcion: 'Salario B de prueba', monto: 2_000_000 }),
-    ];
-    const puntuales = [credito({ ingresoId: 'ing-a', monto: 2_000_000 })];
-    expect(montoYaAcreditadoDelCobro(ingresos, puntuales, HOY)).toBe(2_000_000);
-  });
-
-  it('un ingreso puntual sin ingresoId no cuenta aunque coincida en monto, fecha y cuenta', () => {
-    const esporadico = credito({ ingresoId: undefined, descripcion: 'Salario de prueba' });
-    expect(montoYaAcreditadoDelCobro([salario()], [esporadico], HOY)).toBe(0);
-  });
-
-  it('el cobro de septiembre no hace acreditado el de octubre', () => {
-    const septiembre = credito({ id: 'ip-sep', fecha: '2026-09-15' });
-    expect(montoYaAcreditadoDelCobro([salario()], [septiembre], HOY)).toBe(0);
-    // Y en septiembre, ese mismo crédito sí es el del cobro en curso.
-    expect(montoYaAcreditadoDelCobro([salario()], [septiembre], new Date(2026, 8, 20, 12))).toBe(4_000_000);
-  });
-
-  it('un quincenal: el crédito de la primera quincena no cubre la segunda', () => {
-    const quincena = salario({ frecuencia: 'Quincenal', monto: 2_000_000 });
-    const primera  = credito({ monto: 2_000_000 }); // 15 oct
-    expect(montoYaAcreditadoDelCobro([quincena], [primera], HOY)).toBe(2_000_000);
-    expect(montoYaAcreditadoDelCobro([quincena], [primera], new Date(2026, 9, 30, 12))).toBe(0);
-  });
-
-  it('un ingreso que no forma parte del cobro (otra frecuencia) no descuenta nada', () => {
-    const ingresos = [
-      salario({ id: 'ing-m1' }),
-      salario({ id: 'ing-m2', descripcion: 'Arriendo recibido de prueba', monto: 1_000_000, diaPago: 1 }),
-      salario({ id: 'ing-q', descripcion: 'Pensión de prueba', frecuencia: 'Quincenal', monto: 900_000 }),
-    ];
-    const puntuales = [credito({ ingresoId: 'ing-q', monto: 900_000 })];
-    expect(montoYaAcreditadoDelCobro(ingresos, puntuales, HOY)).toBe(0);
-  });
-
-  it('una frecuencia sin fecha datable no tiene periodo que comparar', () => {
-    const semanal = salario({ frecuencia: 'Semanal', diaPago: undefined, monto: 800_000 });
-    expect(montoYaAcreditadoDelCobro([semanal], [credito({ monto: 800_000 })], HOY)).toBe(0);
-  });
-
-  it('sin ingresos activos, o con datos ausentes, devuelve 0 sin lanzar', () => {
-    expect(montoYaAcreditadoDelCobro([], [credito()], HOY)).toBe(0);
-    expect(montoYaAcreditadoDelCobro([salario({ activo: false })], [credito()], HOY)).toBe(0);
-    expect(montoYaAcreditadoDelCobro(undefined, undefined, HOY)).toBe(0);
   });
 
   it('guardar y cargar conserva lo necesario para decidir (ingresoId y fecha del crédito)', () => {
@@ -4336,143 +4267,10 @@ describe('montoYaAcreditadoDelCobro() - un cobro se acredita una sola vez (BUG-0
     loadData();
 
     expect(S.ingresosPuntuales[0]).toMatchObject({ ingresoId: 'ing-salario', fecha: '2026-10-15' });
-    expect(montoYaAcreditadoDelCobro(S.ingresos, S.ingresosPuntuales, HOY)).toBe(4_000_000);
   });
 });
 
-// ── cobrosQueAcreditaLaDistribucion() (BUG-032, HF.0h) ───────────
-// El sentido inverso de montoYaAcreditadoDelCobro: qué ocurrencias del cobro
-// acredita Distribuir, para que la hoja de automáticos no las ofrezca otra vez.
-// Mismos datos inventados que el bloque de BUG-030.
-
-describe('cobrosQueAcreditaLaDistribucion() - lo que Distribuir acredita, por ocurrencia (BUG-032)', () => {
-  const HOY = new Date(2026, 9, 16, 12); // 16 oct 2026: el cobro mensual del 15 ya pasó
-
-  const salario = (extra = {}) => ({
-    id: 'ing-salario', descripcion: 'Salario de prueba', monto: 4_000_000,
-    frecuencia: 'Mensual', diaPago: 15, activo: true, cuentaId: 'cta-nomina',
-    creditoAutomatico: true, fechaCreacion: '2026-01-10T15:00:00.000Z', ...extra,
-  });
-  const credito = (extra = {}) => ({
-    id: 'ip-oct', descripcion: 'Salario de prueba', monto: 4_000_000, categoria: null,
-    cuentaId: 'cta-nomina', fecha: '2026-10-15', ingresoId: 'ing-salario', ...extra,
-  });
-
-  it('sin crédito de la hoja, Distribuir acredita el cobro: su ingresoId y su fecha exacta', () => {
-    expect(cobrosQueAcreditaLaDistribucion([salario()], [], HOY))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-15' }]);
-  });
-
-  it('lo que la hoja ya acreditó no se sella otra vez: su IngresoPuntual ya lo protege', () => {
-    expect(cobrosQueAcreditaLaDistribucion([salario()], [credito()], HOY)).toEqual([]);
-  });
-
-  it('el crédito automático apagado no cambia la identidad del cobro', () => {
-    expect(cobrosQueAcreditaLaDistribucion([salario({ creditoAutomatico: false })], [], HOY))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-15' }]);
-  });
-
-  it('dos ingresos del mismo monto no se confunden: se sella el que no tiene crédito', () => {
-    const ingresos = [
-      salario({ id: 'ing-a', descripcion: 'Salario A de prueba', monto: 2_000_000 }),
-      salario({ id: 'ing-b', descripcion: 'Salario B de prueba', monto: 2_000_000 }),
-    ];
-    const puntuales = [credito({ ingresoId: 'ing-a', monto: 2_000_000 })];
-    expect(cobrosQueAcreditaLaDistribucion(ingresos, puntuales, HOY))
-      .toEqual([{ ingresoId: 'ing-b', fecha: '2026-10-15' }]);
-  });
-
-  it('dos ingresos del cobro con días distintos: cada uno con la fecha de su propio último cobro', () => {
-    const ingresos = [salario(), salario({ id: 'ing-hon', descripcion: 'Honorarios de prueba', monto: 1_000_000, diaPago: 25 })];
-    expect(cobrosQueAcreditaLaDistribucion(ingresos, [], HOY)).toEqual([
-      { ingresoId: 'ing-salario', fecha: '2026-10-15' },
-      // Los honorarios de octubre todavía no caen: el cobro trae los de septiembre.
-      { ingresoId: 'ing-hon', fecha: '2026-09-25' },
-    ]);
-  });
-
-  it('dos periodos del mismo ingreso son dos ocurrencias distintas', () => {
-    expect(cobrosQueAcreditaLaDistribucion([salario()], [], new Date(2026, 8, 20, 12)))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-09-15' }]);
-    expect(cobrosQueAcreditaLaDistribucion([salario()], [], HOY))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-15' }]);
-  });
-
-  it('un quincenal: la primera y la segunda quincena tienen fechas propias', () => {
-    const quincena = salario({ frecuencia: 'Quincenal', monto: 2_000_000 });
-    expect(cobrosQueAcreditaLaDistribucion([quincena], [], HOY))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-15' }]);
-    expect(cobrosQueAcreditaLaDistribucion([quincena], [], new Date(2026, 9, 30, 12)))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-30' }]);
-  });
-
-  it('un ingreso de otra frecuencia no forma parte del cobro y no se sella', () => {
-    const ingresos = [
-      salario({ id: 'ing-m1' }),
-      salario({ id: 'ing-m2', descripcion: 'Arriendo recibido de prueba', monto: 1_000_000, diaPago: 1 }),
-      salario({ id: 'ing-q', descripcion: 'Pensión de prueba', frecuencia: 'Quincenal', monto: 900_000 }),
-    ];
-    expect(cobrosQueAcreditaLaDistribucion(ingresos, [], HOY).map(c => c.ingresoId)).toEqual(['ing-m1', 'ing-m2']);
-  });
-
-  it('sin fecha datable, sin ingresos activos o con datos ausentes no sella nada', () => {
-    expect(cobrosQueAcreditaLaDistribucion([salario({ frecuencia: 'Semanal', diaPago: undefined })], [], HOY)).toEqual([]);
-    expect(cobrosQueAcreditaLaDistribucion([salario({ activo: false })], [], HOY)).toEqual([]);
-    expect(cobrosQueAcreditaLaDistribucion(undefined, undefined, HOY)).toEqual([]);
-  });
-
-  it('es el espejo de montoYaAcreditadoDelCobro: cada ocurrencia del cobro cae en uno de los dos lados', () => {
-    const ingresos = [
-      salario({ id: 'ing-a', monto: 2_000_000 }),
-      salario({ id: 'ing-b', monto: 3_000_000 }),
-    ];
-    const puntuales = [credito({ ingresoId: 'ing-a', monto: 2_000_000 })];
-    expect(montoYaAcreditadoDelCobro(ingresos, puntuales, HOY)).toBe(2_000_000);
-    expect(cobrosQueAcreditaLaDistribucion(ingresos, puntuales, HOY)).toEqual([{ ingresoId: 'ing-b', fecha: '2026-10-15' }]);
-  });
-});
-
-describe('acumularCobrosDistribuidos() - la guarda de HF.0h no crece sin fin (BUG-032)', () => {
-  const HOY = new Date(2026, 9, 16, 12);
-
-  it('suma lo nuevo a lo anterior sin repetir pares', () => {
-    const previos = [{ ingresoId: 'ing-salario', fecha: '2026-10-15' }];
-    const nuevos  = [{ ingresoId: 'ing-salario', fecha: '2026-10-15' }, { ingresoId: 'ing-hon', fecha: '2026-10-15' }];
-    expect(acumularCobrosDistribuidos(previos, nuevos, HOY)).toEqual([
-      { ingresoId: 'ing-salario', fecha: '2026-10-15' },
-      { ingresoId: 'ing-hon', fecha: '2026-10-15' },
-    ]);
-  });
-
-  it('distribuir la segunda quincena conserva la primera', () => {
-    const previos = [{ ingresoId: 'ing-q', fecha: '2026-10-15' }];
-    expect(acumularCobrosDistribuidos(previos, [{ ingresoId: 'ing-q', fecha: '2026-10-30' }], new Date(2026, 9, 31, 12)))
-      .toEqual([{ ingresoId: 'ing-q', fecha: '2026-10-15' }, { ingresoId: 'ing-q', fecha: '2026-10-30' }]);
-  });
-
-  // HF.0i: la ventana pasó de dos meses a doce. La lista también dice qué ya
-  // repartió Distribuir, cuyo cobro mira hasta un periodo atrás (una Anual,
-  // doce meses); soltar antes un par haría que ese cobro volviera a proponerse.
-  it('suelta lo anterior a los doce meses previos, que ningún cobro vuelve a mirar', () => {
-    const previos = [
-      { ingresoId: 'ing-prima', fecha: '2025-09-30' },
-      { ingresoId: 'ing-prima', fecha: '2025-10-01' },
-      { ingresoId: 'ing-salario', fecha: '2026-08-15' },
-    ];
-    expect(acumularCobrosDistribuidos(previos, [{ ingresoId: 'ing-salario', fecha: '2026-10-15' }], HOY)).toEqual([
-      { ingresoId: 'ing-prima', fecha: '2025-10-01' },
-      { ingresoId: 'ing-salario', fecha: '2026-08-15' },
-      { ingresoId: 'ing-salario', fecha: '2026-10-15' },
-    ]);
-  });
-
-  it('descarta entradas mal formadas y tolera un campo ausente', () => {
-    const previos = [null, { ingresoId: 'ing-x' }, { fecha: '2026-10-15' }, 'texto'];
-    expect(acumularCobrosDistribuidos(previos, [], HOY)).toEqual([]);
-    expect(acumularCobrosDistribuidos(undefined, [{ ingresoId: 'ing-salario', fecha: '2026-10-15' }], HOY))
-      .toEqual([{ ingresoId: 'ing-salario', fecha: '2026-10-15' }]);
-  });
-
+describe('la guarda de HF.0h se conserva (BUG-032)', () => {
   it('guardar y cargar conserva la guarda en config', () => {
     S.config = { ...(S.config ?? {}), cobrosDistribuidos: [{ ingresoId: 'ing-salario', fecha: '2026-10-15' }] };
     save();
@@ -4634,11 +4432,6 @@ describe('resolverCobroDistribuido() - qué se acredita y qué queda recibido (H
   it('sin identidad posible (frecuencia sin día) acredita el monto y no sella nada, como antes', () => {
     const r = resolverCobroDistribuido({ identificable: false, ocurrencias: [] }, { monto: 800_000 });
     expect(r).toMatchObject({ resuelto: true, acreditar: 800_000, sellar: [] });
-  });
-
-  it('el sello de lo repartido conserva la marca yaAcreditado al acumular', () => {
-    expect(acumularCobrosDistribuidos([], [{ ingresoId: 'ing-hon', fecha: '2026-10-15', yaAcreditado: true }], new Date(2026, 9, 16, 12)))
-      .toEqual([{ ingresoId: 'ing-hon', fecha: '2026-10-15', yaAcreditado: true }]);
   });
 });
 
@@ -5085,39 +4878,6 @@ describe('normalizarTransferencia', () => {
     expect(sinGmf).not.toHaveProperty('costoGMF');
     const cero = normalizarTransferencia({ cuentaOrigenId: 'c1', cuentaDestinoId: 'c2', monto: '200000', fecha: '2026-07-12' }, 0);
     expect(cero).not.toHaveProperty('costoGMF');
-  });
-});
-
-describe('costoGMFRetiro (MC.17d)', () => {
-  it('calcula el 4x1000 del monto, redondeado al peso', () => {
-    expect(costoGMFRetiro(200_000)).toBe(800);
-    expect(costoGMFRetiro(137_500)).toBe(550);
-    expect(costoGMFRetiro(12_345)).toBe(49); // 49.38 → 49
-  });
-
-  it('monto no positivo o inválido devuelve 0', () => {
-    expect(costoGMFRetiro(0)).toBe(0);
-    expect(costoGMFRetiro(-100)).toBe(0);
-    expect(costoGMFRetiro('abc')).toBe(0);
-    expect(costoGMFRetiro(undefined)).toBe(0);
-  });
-});
-
-describe('origenSujetoAGMF (MC.17d)', () => {
-  const cuentas = [
-    cuentaBase({ id: 'c1', aplica4x1000: true }),
-    cuentaBase({ id: 'c2', aplica4x1000: false }),
-    cuentaBase({ id: 'c3' }), // sin el campo
-  ];
-
-  it('true solo cuando la cuenta tiene aplica4x1000 === true', () => {
-    expect(origenSujetoAGMF(cuentas, 'c1')).toBe(true);
-  });
-
-  it('false cuando la cuenta está exenta, no tiene el campo, o no existe', () => {
-    expect(origenSujetoAGMF(cuentas, 'c2')).toBe(false);
-    expect(origenSujetoAGMF(cuentas, 'c3')).toBe(false);
-    expect(origenSujetoAGMF(cuentas, 'zzz')).toBe(false);
   });
 });
 

@@ -206,7 +206,7 @@ export function renderAgenda() {
   // MT.6d (ADR 048 D3): el plan de aportes de cada meta activa, ya generado y
   // guardado por Metas (MT.6c). Igual que el ingreso, es recordatorio, no
   // pago: entra al mismo mapa mergeado para compartir grilla, detalle del
-  // día y leyenda, pero `totalDia`/`totalesDelMes` lo excluyen de la suma.
+  // día y leyenda, pero `totalDia` lo excluye de la suma.
   const metas       = Array.isArray(S.metas) ? S.metas : [];
   const eventosMeta = eventosMetasDelMes(metas, _viewYear, _viewMonth);
 

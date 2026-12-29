@@ -59,88 +59,13 @@ function _deudaSaldada(c) {
   return Number.isFinite(saldo) && saldo <= 0;
 }
 
-/**
- * Detecta compromisos fijos activos cuyo día de pago ya pasó en el mes actual.
- * Sirve como recordatorio para registrar el gasto correspondiente.
- *
- * Nota: Finko no persiste un historial de pagos en compromisos.
- * Esta función no verifica si el pago fue registrado - avisa que el plazo ya
- * pasó para que el usuario confirme que lo pagó y lo registró en gastos.
- *
- * @param {import('../../../core/state.js').Compromiso[]} compromisos
- * @param {string} hoyISO   YYYY-MM-DD
- * @param {object} [config]
- * @param {number} [config.umbralDiasAtraso=0] Mínimo de días de atraso para incluir.
- * @returns {Array<{
- *   id: string, descripcion: string, monto: number,
- *   diaPago: number, diasAtraso: number, severidad: 'leve'|'moderada'|'urgente'
- * }>}
- */
-export function detectarFijosSinPagarEsteMes(compromisos, hoyISO, config = {}) {
-  if (!Array.isArray(compromisos) || compromisos.length === 0) return [];
-  if (typeof hoyISO !== 'string') return [];
-
-  const mh = _RX_FECHA_COMP.exec(hoyISO);
-  if (!mh) return [];
-
-  const anioHoy = +mh[1];
-  const mesHoy  = +mh[2];
-  const diaHoy  = +mh[3];
-  const cfg = typeof config === 'object' && config ? config : {};
-  const umbral = Number.isFinite(+cfg.umbralDiasAtraso) && +cfg.umbralDiasAtraso >= 0
-    ? Math.floor(+cfg.umbralDiasAtraso) : 0;
-
-  const out = [];
-
-  for (const c of compromisos) {
-    if (!c || typeof c !== 'object') continue;
-    if (c.activo === false) continue;
-    if (c.tipo !== 'fijo') continue;
-
-    const diaPago = Number(c.diaPago) || 1;
-    if (diaPago < 1 || diaPago > 31) continue;
-
-    const diasAtraso = diaHoy - diaPago;
-    if (diasAtraso < umbral) continue;
-
-    // Si el fijo se creó este mes después de su día de pago, el ciclo de
-    // este mes no le aplica: el próximo vencimiento real es el mes siguiente.
-    const mc = _creacionLocal(c);
-    if (mc) {
-      const anioC = +mc[1];
-      const mesC  = +mc[2];
-      const diaC  = +mc[3];
-      if (anioC === anioHoy && mesC === mesHoy && diaC > diaPago) continue;
-    }
-
-    const severidad = diasAtraso <= 3 ? 'leve'
-      : diasAtraso <= 10             ? 'moderada'
-      :                                'urgente';
-
-    out.push({
-      id:          c.id,
-      descripcion: c.descripcion || 'Sin nombre',
-      monto:       Number(c.monto) || 0,
-      diaPago,
-      diasAtraso,
-      severidad,
-    });
-  }
-
-  // Mas urgentes (mayor atraso) primero.
-  out.sort((a, b) => b.diasAtraso - a.diasAtraso);
-  return out;
-}
-
 // ── DASHBOARD: PRIORIDADES + VENCIDOS ────────────────────────────
 
 /**
  * Detecta compromisos activos cuyo día de pago ya pasó este mes,
  * cubriendo los tres tipos (fijo, deuda, agenda).
  *
- * Generalización de `detectarFijosSinPagarEsteMes` para alimentar el panel
- * "Pendientes/Vencidos" del dashboard. La función vieja queda intacta para
- * el nudge de la sección compromisos (retrocompatibilidad).
+ * Alimenta el panel "Pendientes/Vencidos" del dashboard.
  *
  * Regla anti-falso-positivo: si el compromiso se creó este mismo mes/año
  * y su `fechaCreacion` es posterior al día de pago, no se marca como vencido.

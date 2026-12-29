@@ -36,9 +36,6 @@ const _ESTILOS = Object.freeze({
   totalPorcentaje: 11,
 });
 
-/** Los nombres de estilo que acepta una celda. */
-export const ESTILOS_XLSX = Object.freeze(Object.keys(_ESTILOS));
-
 const _NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const _NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const _XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';

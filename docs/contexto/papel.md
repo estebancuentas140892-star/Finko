@@ -48,8 +48,7 @@
 
 **Cambios pendientes**:
 
-- La factura del gasto quedó sin uso en el teléfono (GAS.20g): sus reglas en `captura.css` e `identidad.css` (`#form-gasto[data-ficha] .factura`, `.recibo__fila` del gasto, la banda bosque `[data-etapa-cab="ficha"]` con `.modal__marca`) y el parámetro `papel` de `_htmlMonto`, `_htmlCategoria` y `_htmlDetalle` (siempre `true`). Se podan con la próxima rebanada que toque el gasto.
-- `montosSugeridosLimite` (`presupuesto/view.js`) quedó sin uso en la app con GAS.20d: solo lo prueba `limites-subcategoria.test.js`. Se borra con la próxima rebanada que toque el límite.
+- La factura del gasto quedó sin uso en el teléfono (GAS.20g): sus reglas en `captura.css` e `identidad.css` (`#form-gasto[data-ficha] .factura`, `.recibo__fila` del gasto) y el parámetro `papel` de `_htmlMonto`, `_htmlCategoria` y `_htmlDetalle` (siempre `true`). Se podan con la próxima rebanada que toque el gasto.
 
 **Cambios realizados**:
 

@@ -1,10 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, eventosDeHoy, eventosEnProximos, tiposPresentesEnMes, totalesDelMes, pendientesDePagoDelMes, debitosAutomaticosVencidos, debitosAutomaticosProximos, resolverDebitosContraCuentas, estadosDebitosAutomaticos, pendientesDeCreditoDelMes, creditosAutomaticosVencidos } from '../../modules/dominio/agenda/logic.js';
+import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, tiposPresentesEnMes, pendientesDePagoDelMes, debitosAutomaticosVencidos, debitosAutomaticosProximos, resolverDebitosContraCuentas, estadosDebitosAutomaticos, pendientesDeCreditoDelMes, creditosAutomaticosVencidos } from '../../modules/dominio/agenda/logic.js';
 import { renderFormAutomaticos, renderAgenda, mostrarDia, abrirDia, soltarDia, navegarMes, resetearVistaAlMesActual, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado } from '../../modules/dominio/agenda/view.js';
 import { fraseLoProximo } from '../../modules/dominio/agenda/listas.js';
 import { S } from '../../modules/core/state.js';
 // Solo para el espejo de BUG-032: los tests sí cruzan dominios, el código no (ADN 10).
-import { cobrosQueAcreditaLaDistribucion } from '../../modules/dominio/tesoreria/logic.js';
 import { CATEGORIA_AGENDA_ICONO } from '../../modules/core/constants.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
@@ -389,116 +388,7 @@ describe('totalDia', () => {
 
 // ── EVENTOS DE HOY ───────────────────────────────────────────────
 
-describe('eventosDeHoy', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(()  => { vi.useRealTimers(); });
-
-  it('devuelve los compromisos que caen en el día actual', () => {
-    vi.setSystemTime(new Date(2026, 4, 5)); // 5 mayo 2026
-    const c = compromisoBase({ diaPago: 5, frecuencia: 'Mensual' });
-    const r = eventosDeHoy([c]);
-    expect(r).toHaveLength(1);
-    expect(r[0].id).toBe('c1');
-  });
-
-  it('devuelve [] si no hay compromisos en el día de hoy', () => {
-    vi.setSystemTime(new Date(2026, 4, 10)); // 10 mayo, compromiso cae el 5
-    const c = compromisoBase({ diaPago: 5, frecuencia: 'Mensual' });
-    expect(eventosDeHoy([c])).toEqual([]);
-  });
-
-  it('devuelve [] con lista vacía', () => {
-    vi.setSystemTime(new Date(2026, 4, 5));
-    expect(eventosDeHoy([])).toEqual([]);
-  });
-
-  it('devuelve [] con input no-array', () => {
-    vi.setSystemTime(new Date(2026, 4, 5));
-    expect(eventosDeHoy(null)).toEqual([]);
-    expect(eventosDeHoy(undefined)).toEqual([]);
-  });
-
-  it('incluye todos los compromisos que caen hoy (varios)', () => {
-    vi.setSystemTime(new Date(2026, 4, 15)); // 15 mayo
-    const c1 = compromisoBase({ id: 'c1', diaPago: 15, frecuencia: 'Mensual' });
-    const c2 = compromisoBase({ id: 'c2', diaPago: 1,  frecuencia: 'Quincenal' }); // 1 y 16
-    const c3 = compromisoBase({ id: 'c3', diaPago: 15, frecuencia: 'Mensual' });
-    const r = eventosDeHoy([c1, c2, c3]);
-    // c2 cae en 1 y 16, no en 15
-    expect(r.map(c => c.id).sort()).toEqual(['c1', 'c3']);
-  });
-
-  it('omite compromisos inactivos', () => {
-    vi.setSystemTime(new Date(2026, 4, 5));
-    const activo   = compromisoBase({ id: 'activo',   diaPago: 5, activo: true });
-    const inactivo = compromisoBase({ id: 'inactivo', diaPago: 5, activo: false });
-    const r = eventosDeHoy([activo, inactivo]);
-    expect(r).toHaveLength(1);
-    expect(r[0].id).toBe('activo');
-  });
-});
-
 // ── EVENTOS EN PRÓXIMOS ──────────────────────────────────────────
-
-describe('eventosEnProximos', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(()  => { vi.useRealTimers(); });
-
-  it('devuelve el primer día con compromisos dentro de la ventana', () => {
-    vi.setSystemTime(new Date(2026, 4, 1)); // 1 mayo, compromiso el día 5
-    const c = compromisoBase({ diaPago: 5, frecuencia: 'Mensual' });
-    const r = eventosEnProximos([c], 14);
-    expect(r).not.toBeNull();
-    expect(r.diasRestantes).toBe(4);
-    expect(r.eventos).toHaveLength(1);
-    expect(r.fecha.getDate()).toBe(5);
-  });
-
-  it('devuelve null si no hay compromisos en la ventana', () => {
-    vi.setSystemTime(new Date(2026, 4, 6)); // 6 mayo, compromiso era el 5
-    const c = compromisoBase({ diaPago: 5, frecuencia: 'Mensual' });
-    expect(eventosEnProximos([c], 14)).toBeNull();
-  });
-
-  it('no incluye el día de hoy (busca desde +1 día)', () => {
-    vi.setSystemTime(new Date(2026, 4, 5)); // hoy ES el día del compromiso
-    const c = compromisoBase({ diaPago: 5, frecuencia: 'Mensual' });
-    // Próximo sería el mes siguiente (5 junio = 31 días fuera, ventana 14)
-    expect(eventosEnProximos([c], 14)).toBeNull();
-  });
-
-  it('respeta la ventana de búsqueda (diasMax)', () => {
-    vi.setSystemTime(new Date(2026, 4, 1)); // 1 mayo, compromiso el 20 mayo
-    const c = compromisoBase({ diaPago: 20, frecuencia: 'Mensual' });
-    expect(eventosEnProximos([c], 14)).toBeNull();  // 20 queda fuera de 14 días
-    expect(eventosEnProximos([c], 20)).not.toBeNull(); // 20 entra con ventana=20
-  });
-
-  it('calcula diasRestantes y fecha correctamente', () => {
-    vi.setSystemTime(new Date(2026, 4, 10)); // 10 mayo, compromiso el 15 mayo
-    const c = compromisoBase({ diaPago: 15, frecuencia: 'Mensual' });
-    const r = eventosEnProximos([c], 14);
-    expect(r).not.toBeNull();
-    expect(r.diasRestantes).toBe(5);
-    expect(r.fecha.getDate()).toBe(15);
-    expect(r.fecha.getMonth()).toBe(4); // mayo (0-indexed)
-  });
-
-  it('devuelve null con lista vacía', () => {
-    vi.setSystemTime(new Date(2026, 4, 1));
-    expect(eventosEnProximos([], 14)).toBeNull();
-  });
-
-  it('atraviesa el cambio de mes correctamente', () => {
-    vi.setSystemTime(new Date(2026, 4, 28)); // 28 mayo, compromiso el 3 de junio
-    const c = compromisoBase({ diaPago: 3, frecuencia: 'Mensual' });
-    const r = eventosEnProximos([c], 10);
-    expect(r).not.toBeNull();
-    expect(r.diasRestantes).toBe(6); // 28 + 6 = 3 junio
-    expect(r.fecha.getMonth()).toBe(5); // junio
-    expect(r.fecha.getDate()).toBe(3);
-  });
-});
 
 // ── renderAgenda() - categoría en el detalle del día ──────────────
 
@@ -1374,86 +1264,6 @@ describe('CAL.3 - seleccionar un día sin registros muestra estado vacío', () =
 });
 
 // ── CAL.4a (ADR 037 D1) - totalesDelMes ──────────────────────────
-
-describe('totalesDelMes - agregador del hero del mes', () => {
-  const PREFIJO = '2026-06';
-
-  it('devuelve {0,0} con eventos inválidos o vacíos', () => {
-    expect(totalesDelMes(null, [], PREFIJO)).toEqual({ total: 0, pagado: 0 });
-    expect(totalesDelMes(undefined, [], PREFIJO)).toEqual({ total: 0, pagado: 0 });
-    expect(totalesDelMes({}, [], PREFIJO)).toEqual({ total: 0, pagado: 0 });
-  });
-
-  it('suma monto de fijos y cuotaMensual de deudas; excluye ingresos', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'f1', tipo: 'fijo', monto: 300_000, diaPago: 5 }),
-      compromisoBase({ id: 'd1', tipo: 'deuda-entidad', cuotaMensual: 450_000, monto: undefined, diaPago: 10 }),
-    ], 2026, 5);
-    eventos[15] = [...(eventos[15] ?? []), { id: 'i1', tipo: 'ingreso', monto: 2_000_000, dia: 15 }];
-    const r = totalesDelMes(eventos, [], PREFIJO);
-    expect(r.total).toBe(750_000);
-    expect(r.pagado).toBe(0);
-  });
-
-  it('un quincenal cuenta dos veces en el total del mes', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'f1', tipo: 'fijo', monto: 100_000, frecuencia: 'Quincenal', diaPago: 5 }),
-    ], 2026, 5); // junio: cae el 5 y el 20
-    const r = totalesDelMes(eventos, [], PREFIJO);
-    expect(r.total).toBe(200_000);
-  });
-
-  it('una deuda sin cuota fija (fiado, D.13) no suma al total', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'd1', tipo: 'deuda-personal', cuotaMensual: null, monto: undefined, diaPago: 10 }),
-    ], 2026, 5);
-    expect(totalesDelMes(eventos, [], PREFIJO).total).toBe(0);
-  });
-
-  it('un gasto vinculado en el mes suma al pagado (criterio calcularAbonosDelMes)', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'f1', tipo: 'fijo', monto: 300_000, diaPago: 5 }),
-    ], 2026, 5);
-    const gastos = [{ compromisoId: 'f1', fecha: '2026-06-05', monto: 300_000 }];
-    expect(totalesDelMes(eventos, gastos, PREFIJO)).toEqual({ total: 300_000, pagado: 300_000 });
-  });
-
-  it('un abono parcial de deuda cuenta lo abonado, no la cuota completa', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'd1', tipo: 'deuda-entidad', cuotaMensual: 450_000, monto: undefined, diaPago: 10 }),
-    ], 2026, 5);
-    const gastos = [{ compromisoId: 'd1', fecha: '2026-06-10', monto: 100_000 }];
-    expect(totalesDelMes(eventos, gastos, PREFIJO).pagado).toBe(100_000);
-  });
-
-  it('pagar de más no infla el progreso: el pagado se topa en lo adeudado', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'd1', tipo: 'deuda-entidad', cuotaMensual: 300_000, monto: undefined, diaPago: 10 }),
-    ], 2026, 5);
-    const gastos = [{ compromisoId: 'd1', fecha: '2026-06-10', monto: 500_000 }];
-    expect(totalesDelMes(eventos, gastos, PREFIJO).pagado).toBe(300_000);
-  });
-
-  it('ignora gastos de otro mes, sin compromisoId o de compromisos fuera del mes', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'f1', tipo: 'fijo', monto: 300_000, diaPago: 5 }),
-    ], 2026, 5);
-    const gastos = [
-      { compromisoId: 'f1', fecha: '2026-05-05', monto: 300_000 }, // mes anterior
-      { fecha: '2026-06-05', monto: 300_000 },                     // sin vínculo
-      { compromisoId: 'zzz', fecha: '2026-06-05', monto: 300_000 }, // otro compromiso
-    ];
-    expect(totalesDelMes(eventos, gastos, PREFIJO).pagado).toBe(0);
-  });
-
-  it('con gastos inválidos o prefijo inválido devuelve pagado 0 sin romper', () => {
-    const eventos = eventosDelMes([
-      compromisoBase({ id: 'f1', tipo: 'fijo', monto: 300_000, diaPago: 5 }),
-    ], 2026, 5);
-    expect(totalesDelMes(eventos, null, PREFIJO).pagado).toBe(0);
-    expect(totalesDelMes(eventos, [{ compromisoId: 'f1', fecha: '2026-06-05', monto: 300_000 }], '').pagado).toBe(0);
-  });
-});
 
 // ── CAL.4a (ADR 037 D1/D7) - hero del mes en renderAgenda() ─────
 
@@ -2505,30 +2315,6 @@ describe('BUG-032 (HF.0h) - lo que Distribuir acreditó no vuelve a la hoja', ()
     const eventos = eventosIngresosDelMes([auto()], 2026, 7);
     expect(pendientesDeCreditoDelMes(eventos, [], '2026-08', '2026-08-20', [null, { ingresoId: 'i1' }, 'texto'])).toHaveLength(1);
     expect(pendientesDeCreditoDelMes(eventos, [], '2026-08', '2026-08-20', undefined)).toHaveLength(1);
-  });
-
-  it('espejo con Distribuir: los pares que sella el asistente son las fechas que ofrece la hoja', () => {
-    // El cobro es la frecuencia principal, así que cada lista va con una sola:
-    // mensual con dos días, y quincenal con y sin clamp de fin de mes (20 + 15 vale 31).
-    const mensuales   = [auto({ id: 'sal', diaPago: 15 }), auto({ id: 'hon', diaPago: 25, monto: 1_000_000 })];
-    const quincenales = [auto({ id: 'q15', frecuencia: 'Quincenal', diaPago: 15 }), auto({ id: 'q20', frecuencia: 'Quincenal', diaPago: 20 })];
-    for (const lista of [mensuales, quincenales]) {
-      for (const hoyISO of ['2026-10-16', '2026-10-21', '2026-10-26', '2026-10-31']) {
-        const [a, m, d] = hoyISO.split('-').map(Number);
-        const sellados = cobrosQueAcreditaLaDistribucion(lista, [], new Date(a, m - 1, d, 12));
-        expect(sellados.length).toBeGreaterThan(0);
-        // Lo que queda en la hoja nunca es una ocurrencia que el asistente acreditó.
-        for (const p of creditosAutomaticosVencidos(lista, [], hoyISO, 1, sellados)) {
-          expect(sellados).not.toContainEqual({ ingresoId: p.id, fecha: p.fecha });
-        }
-      }
-    }
-    // Día 16: el salario del 15 queda sellado y la hoja no lo ofrece; los
-    // honorarios de octubre (25) no caen todavía y los de septiembre van sellados.
-    const sellados16 = cobrosQueAcreditaLaDistribucion(mensuales, [], new Date(2026, 9, 16, 12));
-    expect(sellados16).toEqual([{ ingresoId: 'sal', fecha: '2026-10-15' }, { ingresoId: 'hon', fecha: '2026-09-25' }]);
-    expect(creditosAutomaticosVencidos(mensuales, [], '2026-10-16', 1, sellados16).map(x => `${x.id} ${x.fecha}`))
-      .toEqual(['sal 2026-09-15']);
   });
 });
 

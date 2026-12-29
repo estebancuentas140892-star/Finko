@@ -32,7 +32,6 @@ import {
   momentoInversion,
   fechaVencimientoInversion,
   yaVencio,
-  rasgoTipo,
 } from './logic.js';
 import { htmlOjoTarjeta, montosOcultos } from '../../infra/privacidad.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
@@ -51,25 +50,6 @@ export function fmtTasa(n) {
   const num = Math.round((Number(n) || 0) * 100) / 100;
   const entero = Math.abs(num - Math.round(num)) < 0.005;
   return entero ? String(Math.round(num)) : num.toString().replace('.', ',');
-}
-
-/**
- * Lo que dice la fila bajo el nombre: el monto, el tipo y su rasgo, la tasa y
- * cuándo vence ("$5.000.000 · CDT · 10,2% al año · vence en jun de 2027").
- * Una de las que suben o bajan dice desde cuándo la tienes.
- *
- * @param {import('../../core/state.js').Inversion} inv
- * @returns {string}
- */
-export function datoInversion(inv) {
-  const partes = [`<strong>${_m(Number(inv.monto) || 0)}</strong>`, _esc(inv.tipo)];
-  if (Number(inv.tasaEA) > 0) partes.push(`${fmtTasa(inv.tasaEA)}% al año`);
-  else if (rasgoTipo(inv.tipo)) partes.push(_esc(rasgoTipo(inv.tipo)));
-  const vence = fechaVencimientoInversion(inv);
-  if (vence) partes.push(`${yaVencio(inv, hoy()) ? 'venció' : 'vence'} en ${mesCorto(vence)}`);
-  else if (Number(inv.tasaEA) > 0) partes.push('sin plazo fijo');
-  else if (inv.fechaInicio) partes.push(`desde ${mesCorto(inv.fechaInicio)}`);
-  return partes.join(' · ');
 }
 
 /**

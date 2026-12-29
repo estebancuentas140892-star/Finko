@@ -65,7 +65,6 @@ export {
 } from './logic/etapas.js';
 
 export {
-  detectarFijosSinPagarEsteMes,
   detectarVencidosCompletos,
   vencidosSinPagar,
   pendientesDeObligacion,
@@ -102,8 +101,6 @@ export {
 } from './logic/motor-deudas.js';
 
 export {
-  aplicarAbonoASaldo,
-  revertirAbonoDeSaldo,
   ajustarMontoAbono,
   consecuenciaDeAbono,
   validarAbono,
@@ -111,7 +108,6 @@ export {
   totalesPagadosDelAnio,
   fechaUltimoAbono,
   estadoPagoMes,
-  deltasSaldoCompromisoPorEdicionGasto,
 } from './logic/abonos.js';
 
 export {

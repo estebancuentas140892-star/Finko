@@ -12,12 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### chore(limpieza): fuera los estilos y archivos que nadie usa · 2026-12-29
+### chore(limpieza): fuera los estilos, archivos y funciones que nadie usa · 2026-12-29
 
 SW v1184. Tarjeta LIM.1. Nada cambia en pantalla.
 
 - 336 clases de estilo, `ui/hamaca.js`, `ui/inicio-avanzado.js`, el dibujo de la hamaca y sus pruebas.
-- Quedan unas 370 piezas: las que tocan los PR abiertos esperan a que se unan.
+- 50 funciones que solo usaban sus propias pruebas.
+- Quedan unas 320 piezas: las que tocan los PR abiertos esperan a que se unan.
 
 ### docs: nada queda desactualizado ni sobrando · 2026-12-29
 

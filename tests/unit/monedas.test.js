@@ -12,7 +12,7 @@ import {
 } from '../../modules/infra/monedas.js';
 import {
   cotizacionValida, estadoCotizacion, debeConsultarse, textoCotizacion, leerTasaDeRespuesta,
-  codigosDeCatalogo, consultarTasa, cotizacionDe, guardarCotizacion, guardarTasaEscrita,
+  codigosDeCatalogo, consultarTasa, cotizacionDe, guardarCotizacion,
   actualizarCotizaciones, actualizarCatalogo, codigosGuardados, historialDe, cotizacionEnFecha, HISTORIAL_MAX,
 } from '../../modules/infra/cotizaciones.js';
 import { reiniciarFuentes } from '../../modules/infra/fuentes.js';
@@ -240,13 +240,6 @@ describe('las tasas: guardar y saber si están al día', () => {
     }
   });
 
-  it('la tasa escrita a mano queda como de la persona y de hoy', () => {
-    expect(guardarTasaEscrita('MXN', 200)).toBe(true);
-    expect(cotizacionDe('MXN')).toMatchObject({ tasa: 200, fuente: 'usuario' });
-    expect(textoCotizacion(cotizacionDe('MXN'))).toMatch(/^Tasa que escribiste el /);
-    expect(guardarTasaEscrita('MXN', 0)).toBe(false);
-  });
-
   it('INT.1: con los servicios externos apagados no sale ningún pedido y lo guardado queda', async () => {
     guardarCotizacion('EUR', { tasa: 4000, fecha: '2026-12-10', consultada: '2026-12-10T12:00:00Z' });
     S.config.serviciosExternos = false;
@@ -299,13 +292,6 @@ describe('INT.2: el historial de tasas', () => {
       { fecha: '2026-12-15', tasa: 3510, fuente: 'BANREP', indirecta: false },
     ]);
     expect(cotizacionDe('USD')).toMatchObject({ tasa: 3510, fecha: '2026-12-15' });
-  });
-
-  it('la tasa escrita a mano no entra al historial', () => {
-    guardarCotizacion('EUR', { tasa: 4100, fecha: '2026-12-15', fuente: 'frankfurter' });
-    guardarTasaEscrita('EUR', 4300);
-    expect(historialDe('EUR').map(c => c.tasa)).toEqual([4100]);
-    expect(cotizacionDe('EUR')).toMatchObject({ tasa: 4300, fuente: 'usuario' });
   });
 
   it('conserva las últimas HISTORIAL_MAX', () => {

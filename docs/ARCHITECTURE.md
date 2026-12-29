@@ -70,7 +70,7 @@ Utilidades transversales sin dependencias de dominio.
 | `a11y.js` | `announce()` para lectores de pantalla, `trapFocus()`/`releaseFocus()` para modales |
 | `crud.js` | Helper genérico: `guardar()`/`editar()`/`eliminar()` sobre `S`, emite `state:change` |
 | `router.js` | Hash routing con hashes abreviados que no coinciden con la sección (`#dash`, `#gast`; tabla `SECTIONS`) |
-| `financiero.js` | Fórmulas financieras puras compartidas: `calcularCDT`, `calcularCredito` (sistema francés), `calcularInteresCompuesto`, `calcularRegla72`, `calcularRentabilidadReal`, `validarCampos` |
+| `financiero.js` | Fórmulas financieras puras compartidas: `calcularCDT`, `calcularInteresCompuesto`, `calcularRegla72`, `calcularRentabilidadReal` |
 | `cuenta-helper.js` | Patrón compartido "0/1/varias cuentas": `renderSelectorCuenta()` + `resolverPagoConPreferida()`, usado por Gastos, Deudas, Apartados y Metas |
 | `distribuir-pago.js` | `distribuirPago()`: reparte un monto entre varias cuentas cuando ninguna alcanza sola |
 | `icons.js` | `icon(id)` y `emptyArt(id)`: helpers que referencian el sprite SVG inline de `index.html` |
@@ -337,7 +337,7 @@ document.addEventListener('click', e => {
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
 | `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |
-| `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
+| `utils` | `.sr-only`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG
 

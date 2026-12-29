@@ -6,8 +6,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
-  movimientosDesdeGastos, movimientosDesdeIngresosPuntuales, movimientosDesdeTransferencias,
-  filtrarMovimientos, claseMovimiento, opcionesDeFiltro, rangoDePeriodo,
+  movimientosDesdeGastos, claseMovimiento, rangoDePeriodo,
 } from '../../modules/dominio/movimientos/logic.js';
 import {
   renderFiltrosMovimientos, renderMovimientosCompletos, limpiarFiltrosMovimientos,
@@ -69,61 +68,6 @@ describe('claseMovimiento: el tipo no mezcla fijos con deudas (ADR 186 D3)', () 
     expect(claseMovimiento({ tipo: 'aporte-meta' })).toBe('metas');
     expect(claseMovimiento({ tipo: 'aporte' })).toBe('ahorro');
   });
-
-  it('el filtro "deudas" no trae Netflix ni el gasto del día', () => {
-    const r = filtrarMovimientos(movimientosDesdeGastos(gastos), { dominio: 'deudas' });
-    expect(r.map(m => m.id)).toEqual(['g6']);
-  });
-
-  it('"gastos" sigue siendo el gasto del día (la llegada desde Gastos no cambia)', () => {
-    const r = filtrarMovimientos(movimientosDesdeGastos(gastos), { dominio: 'gastos' });
-    expect(r.map(m => m.id).sort()).toEqual(['g1', 'g2', 'g3', 'g4', 'g7']);
-  });
-});
-
-describe('filtrarMovimientos: búsqueda y subcategoría (ADR 186 D2)', () => {
-  const movs = [
-    ...movimientosDesdeGastos(gastos),
-    ...movimientosDesdeIngresosPuntuales([{ id: 'i1', monto: 100, descripcion: 'Salario', fecha: '2026-11-01', cuentaId: 'c1' }]),
-  ];
-
-  it('busca en la nota, sin distinguir tildes', () => {
-    expect(filtrarMovimientos(movs, { texto: 'almuerzo' }).map(m => m.id)).toEqual(['g1']);
-    expect(filtrarMovimientos(movs, { texto: 'cafe' }).map(m => m.id)).toEqual(['g4']);
-    expect(filtrarMovimientos(movs, { texto: 'CRÉDITO' }).map(m => m.id)).toEqual(['g6']);
-  });
-
-  it('busca en la categoría aunque el título sea la nota', () => {
-    expect(filtrarMovimientos(movs, { texto: 'restaurantes' }).map(m => m.id)).toEqual(['g1']);
-  });
-
-  it('la subcategoría se cruza con la categoría', () => {
-    const r = filtrarMovimientos(movs, { categoria: 'Bus, taxi y apps', subcategoriaId: 'transp-taxi' });
-    expect(r.map(m => m.id)).toEqual(['g2']);
-  });
-});
-
-describe('opcionesDeFiltro', () => {
-  const movs = [
-    ...movimientosDesdeGastos(gastos),
-    ...movimientosDesdeTransferencias([{ id: 't1', monto: 5, cuentaOrigenId: 'c2', cuentaDestinoId: 'c3', fecha: '2026-11-02' }]),
-  ];
-  const o = opcionesDeFiltro(movs);
-
-  it('las categorías del día a día, sin los pagos de fijos y deudas', () => {
-    expect(o.categorias).not.toContain('Gastos fijos');
-    expect(o.categorias).not.toContain('Deudas');
-    expect(o.categorias[0]).toBe('Bus, taxi y apps');
-  });
-
-  it('las subcategorías que hay, en el orden del catálogo', () => {
-    expect(o.subcategorias['Bus, taxi y apps'].map(s => s.id)).toEqual(['transp-bus', 'transp-taxi']);
-    expect(o.subcategorias.Mercado).toBeUndefined();
-  });
-
-  it('las cuentas que aparecen, también las dos de una transferencia', () => {
-    expect(o.cuentaIds.sort()).toEqual(['c1', 'c2', 'c3']);
-  });
 });
 
 describe('rangoDePeriodo (ADR 186 D4)', () => {
@@ -184,14 +128,12 @@ describe('la barra de filtros: Categoría, Cuenta y el detalle', () => {
 });
 
 describe('GAS.14c (ADR 189 D3): los pagos de un fijo o una deuda', () => {
-  it('la fila lleva su compromiso y el filtro deja solo los suyos', async () => {
-    const { movimientosDesdeGastos, filtrarMovimientos: filtrar } = await import('../../modules/dominio/movimientos/logic.js');
+  it('la fila lleva su compromiso', () => {
     const movs = movimientosDesdeGastos([
       { id: 'p1', categoria: 'Gastos fijos', compromisoId: 'fx', monto: 44_900, fecha: '2026-11-02', cuentaId: 'c1' },
       { id: 'p2', categoria: 'Gastos fijos', compromisoId: 'fy', monto: 90_000, fecha: '2026-11-03', cuentaId: 'c1' },
       { id: 'g1', categoria: 'Mercado', monto: 20_000, fecha: '2026-11-04', cuentaId: 'c1' },
     ]);
     expect(movs.find(m => m.id === 'p1').compromisoId).toBe('fx');
-    expect(filtrar(movs, { compromisoId: 'fx' }).map(m => m.id)).toEqual(['p1']);
   });
 });

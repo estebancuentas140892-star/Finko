@@ -22,13 +22,11 @@
 | Total de eventos del mes (badge de cabecera) | `modules/dominio/agenda/logic.js` | `totalEventosDelMes()` | ~177 |
 | Tipos de evento presentes en el mes (CAL.2, leyenda dinámica) | `modules/dominio/agenda/logic.js` | `tiposPresentesEnMes()` | ~186 |
 | Total a pagar de un día (AG.5) | `modules/dominio/agenda/logic.js` | `totalDia()` | ~204 |
-| Totales del mes para el hero (CAL.4a: total adeudado + pagado con tope por compromiso) | `modules/dominio/agenda/logic.js` | `totalesDelMes()` | ~245 |
 | Hero del mes (CAL.4a, ADR 037 D1/D7: total + progreso + ojo) | `modules/dominio/agenda/view.js` | `_renderHeroMes()` | ~230 |
 | Vencidos y sin cubrir del mes (motor puro; se queda acá y lo consume "Por pagar") | `modules/dominio/agenda/logic.js` | `pendientesDePagoDelMes()` | ~230 |
 | Marca de día vencido en la grilla (único consumidor local del motor de arriba) | `modules/dominio/agenda/view.js` | `renderAgenda()`, mapa `vencidosPorDia` | ~178 |
 | Fecha con la que se registra el pago de un mes que no es el actual (BUG-015) | `modules/infra/pago-compromiso.js` | `fechaPagoDelMes()` | |
 | Escritura de los pagos y abonos (compartida con el lote de "Por pagar") | `modules/infra/pago-compromiso.js` | `aplicarPagosCompromisos()` | |
-| Próximo vencimiento fuera del mes visible | `modules/dominio/agenda/logic.js` | `eventosEnProximos()` | ~228 |
 | Orquestador del render (única entrada) | `modules/dominio/agenda/view.js` | `renderAgenda()` | ~85 |
 | Leyenda de tipos al pie de `.cal-card` (CAL.2 dinámica; DIS.11 C6: dentro de la tarjeta, sin sticky) | `modules/dominio/agenda/view.js` | `_renderLeyenda()`, `_LABEL_LEYENDA` | ~244 |
 | Grid del mes + dots por día (hasta 3 + "+N"), CAL.3 todos los días clickeables, CAL.4b fila de dots siempre presente, DIS.11 C2/V-5 marca de vencido y V-6 sin `role="grid"` | `modules/dominio/agenda/view.js` | `_renderGrid()`, `_renderDots()` | ~195, ~260 |

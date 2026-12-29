@@ -12,7 +12,7 @@
 - Prioridad  : baja
 - Estado     : pendiente (borrar archivos pide confirmación)
 - Área       : code
-- Objetivo   : quitar del código lo que el [ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md) dejó sin uso en el teléfono: los estilos de `styles/` que `pnpm run sin-uso --todo` siga señalando; la acción `limites-sugerencia-descartar`; `categoriaParaSugerirLimite()`, `limiteDeLaAlerta()` y la rama de Límites en la hoja Resumen (`ui/bloque-gastos.js`)
+- Objetivo   : quitar del código lo que el [ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md) dejó sin uso en el teléfono: los estilos de `styles/` que `pnpm run sin-uso --todo` siga señalando; la acción `limites-sugerencia-descartar` y la rama de Límites en la hoja Resumen (`ui/bloque-gastos.js`)
 - Secciones  : Límites
 - Archivos   : `styles/`, `modules/dominio/presupuesto/`, `modules/ui/bloque-gastos.js`
 - Depende de : nada

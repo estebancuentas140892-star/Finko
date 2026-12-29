@@ -10,7 +10,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   loQueFrena, avisoRenta, htmlFilaRenta, subRenta, SUB_DETALLE,
-  nombresEnLinea, fraseHoy, cambiarLenteAnalisis, lenteAnalisis,
+  nombresEnLinea, fraseHoy, cambiarLenteAnalisis,
 } from '../../modules/dominio/analisis/telefono.js';
 import { renderAnalisis, htmlHojaAnalisis } from '../../modules/dominio/analisis/view.js';
 import { S } from '../../modules/core/state.js';
@@ -119,7 +119,6 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     const tabs = [...panel.querySelectorAll('.ana-lentes__tab')];
     expect(tabs.map(t => t.textContent.trim())).toEqual(['Tus gastos', 'Tu situación']);
     expect(tabs.map(t => t.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
-    expect(lenteAnalisis()).toBe('gastos');
     expect(panel.querySelector('.ana-salud')).toBeNull();
     expect(panel.querySelector('.analisis-grupo')).toBeNull();
     expect(panel.querySelector('.score-hero')).toBeNull();
@@ -146,11 +145,6 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     cambiarLenteAnalisis('situacion');
     renderAnalisis();
     expect(document.querySelector('.ana-fila[data-hoja="debes"]')).toBeNull();
-  });
-
-  it('un valor desconocido vuelve a Tus gastos', () => {
-    cambiarLenteAnalisis('otra');
-    expect(lenteAnalisis()).toBe('gastos');
   });
 
   it('la barra de cada categoría mide su parte del total (ADR 176 D5)', () => {

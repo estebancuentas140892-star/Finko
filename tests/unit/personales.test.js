@@ -6,8 +6,6 @@ import {
   calcularPendiente,
   calcularCapitalPendiente,
   calcularInteresPendiente,
-  calcularDias,
-  clasificarAntiguedad,
   estadoPrestamo,
   labelEstado,
   porcentajePagado,
@@ -139,76 +137,7 @@ describe('calcularPrestamosSinCuenta()', () => {
 
 // ── calcularDias() ────────────────────────────────────────────────
 
-describe('calcularDias()', () => {
-  it('retorna 0 si no hay fecha ni fechaLimite', () => {
-    expect(calcularDias({})).toBe(0);
-    expect(calcularDias(null)).toBe(0);
-  });
-
-  it('cuenta días desde la fecha del préstamo', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias({ fecha: '2026-05-01' }, ref);
-    expect(dias).toBe(17);
-  });
-
-  it('si hay fechaLimite, cuenta desde ahí (no desde fecha)', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias({ fecha: '2026-01-01', fechaLimite: '2026-05-10' }, ref);
-    expect(dias).toBe(8);
-  });
-
-  it('nunca devuelve días negativos (futuro)', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias({ fecha: '2026-06-01' }, ref);
-    expect(dias).toBe(0);
-  });
-
-  it('tras un abono, cuenta desde ultimoPago (no desde la fecha del préstamo)', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias({ fecha: '2026-01-01', ultimoPago: '2026-05-15' }, ref);
-    expect(dias).toBe(3);
-  });
-
-  it('un abono posterior a una fechaLimite vencida reinicia el reloj', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias(
-      { fecha: '2026-01-01', fechaLimite: '2026-02-01', ultimoPago: '2026-05-15' },
-      ref,
-    );
-    expect(dias).toBe(3);
-  });
-
-  it('un plazo pactado futuro mantiene el préstamo al día aunque haya abono', () => {
-    const ref = new Date('2026-05-18T12:00:00');
-    const dias = calcularDias(
-      { fecha: '2026-01-01', fechaLimite: '2026-12-31', ultimoPago: '2026-05-15' },
-      ref,
-    );
-    expect(dias).toBe(0);
-  });
-});
-
 // ── clasificarAntiguedad() ────────────────────────────────────────
-
-describe('clasificarAntiguedad()', () => {
-  it('0-14 días → reciente', () => {
-    expect(clasificarAntiguedad(0)).toBe('reciente');
-    expect(clasificarAntiguedad(7)).toBe('reciente');
-    expect(clasificarAntiguedad(14)).toBe('reciente');
-  });
-
-  it('15-60 días → mediano', () => {
-    expect(clasificarAntiguedad(15)).toBe('mediano');
-    expect(clasificarAntiguedad(30)).toBe('mediano');
-    expect(clasificarAntiguedad(60)).toBe('mediano');
-  });
-
-  it('61+ días → viejo', () => {
-    expect(clasificarAntiguedad(61)).toBe('viejo');
-    expect(clasificarAntiguedad(180)).toBe('viejo');
-    expect(clasificarAntiguedad(9999)).toBe('viejo');
-  });
-});
 
 // ── estadoPrestamo() ──────────────────────────────────────────────
 

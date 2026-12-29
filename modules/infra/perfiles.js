@@ -40,11 +40,6 @@ export const COMO_TE_NOMBRA = Object.freeze(['Papá', 'Mamá']);
  * @property {object|null} premio   - premio por ahorrar (APR.3e).
  */
 
-/** Progreso de Aprende vacío: el niño usa el mismo motor que el adulto. */
-export function aprendeVacio() {
-  return { hechas: {}, sabidas: [], semanas: [], enCurso: null, ubicacion: null };
-}
-
 const _esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 /**

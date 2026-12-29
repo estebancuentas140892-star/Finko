@@ -156,7 +156,7 @@
 |---|---|---|
 | Origen y altura de cada entrada | `modules/ui/volver.js` | `clasificarLlegada()`, `_anotarAncla()`, `_restaurar()` |
 | Hoja de detalle | `modules/ui/detalle-fila.js`, `index.html` | `htmlDetalleFila()`, `datosDeFila()` (`.list-item` y `.cuenta-card`, notas), `#modal-detalle-fila` |
-| Cabecera del bloque en una fila: nombre, pastilla del mes, lupa y ojo (GAS.4a, ADR 157 D1) | `modules/ui/bloque-gastos.js`, `infra/mes-bloque.js`, `styles/identidad.css` (bloque GAS.4a, al final) | `htmlBloqueGastos()`, `etiquetaCortaMesBloque()`, `irABuscar()` |
+| Cabecera del bloque en una fila: nombre, pastilla del mes, lupa y ojo (GAS.4a, ADR 157 D1) | `modules/ui/bloque-gastos.js`, `infra/mes-bloque.js`, `styles/identidad.css` (bloque GAS.4a, al final) | `htmlBloqueGastos()`, `irABuscar()` |
 | Fila del título: teja, nombre y ojo ([ADR 106](../DECISIONS/106-un-encabezado-tres-niveles.md) D1 y D3; sin crear ni frase desde ADR 157 D2) | `styles/responsive.css` (final del bloque MV2), `styles/identidad.css` (GAS.4a), `index.html`, `ui/shell.js` | `.section > .section__header` en rejilla; el primario sigue en el DOM, oculto, con `data-barra` para la barra de escritorio y como fuente del botón central (ADR 148); el ojo: `.section__ojo`, acción `bloque-saldo-visibilidad` (en Inicio va al lado de la cifra, ADR 304 D3) |
 | Botón que mueve dinero ([ADR 107](../DECISIONS/107-el-peso-de-cada-cosa.md) D1, todos los anchos) | `styles/components/buttons.css` | `.btn-dominio` + `data-dom` |
 | Avisos sin filete, ícono en caja tintada (ADR 107 D4) | `styles/components/nudges.css` | `.nudge__icon` + `--nudge-tono` por nivel |

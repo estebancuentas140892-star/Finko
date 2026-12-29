@@ -94,7 +94,7 @@
 | Dominio nuevo: derivación de movimientos (TX.8a) | `modules/dominio/movimientos/logic.js` | `movimientosDesdeGastos()`, `movimientosDesdeIngresosPuntuales()`, `movimientosDesdeAportes()`, `movimientosRecientes()` | |
 | Panel "Actividad reciente" (render, header simplificado desde IN.8g) | `modules/dominio/movimientos/view.js` | `renderActividadReciente()` | ~40 |
 | Orquestador de movimientos (registrarRender, state:change) | `modules/dominio/movimientos/index.js` | `initMovimientos()` | |
-| Fusión con Accesos rápidos en un solo bento__cell, acotada a móvil desde IN.9d (IN.8g, ADR 034 D7 + ADR 057 D4) | `index.html` / `styles/components/domain.css` | `#accesos-actividad-movil`, `.accesos-actividad__seccion(--actividad)`, `.accesos-actividad__header`, `.accesos-actividad__label` | ~494 |
+| Fusión con Accesos rápidos en un solo bento__cell, acotada a móvil desde IN.9d (IN.8g, ADR 034 D7 + ADR 057 D4) | `index.html` / `styles/components/domain.css` | `#accesos-actividad-movil`, `.accesos-actividad__seccion(--actividad)` | ~494 |
 | Elemento del panel de actividad en el DOM (dentro del bloque fusionado, solo móvil) | `index.html` | `#panel-actividad-reciente` | ~500 |
 | Cierre de Inicio según el ancho: fusión móvil visible, Resumen semanal fuera de escritorio (DSK.1a, ADR 070 D2) | `modules/infra/render.js` | `_repartoCierreInicio()`, `_enEscritorio()` | ~287 |
 | Banda de contexto: envoltorio del hero + cuentas, `display: contents` bajo 1024px (DSK.1b, ADR 070 D6) | `index.html` / `styles/components/domain.css` | `.banda-inicio` | ~540 |
@@ -124,7 +124,6 @@
 | Sección y ruta `#movimientos` (sin ícono fijo en la barra) | `index.html` / `modules/infra/router.js` | `#sec-movimientos` / `SECTIONS.get('movimientos')` | |
 | Link "Ver todo" del panel compacto, solo con más historial del que cabe (ficha 02, ADR 069) | `modules/dominio/movimientos/view.js` | `.actividad-reciente__ver-todo`, `hayMas` (se pide `limite + 1`) | |
 | Salidas de "Pendientes del mes" hacia la lente "Por pagar" (ficha 02, ADR 069) | `modules/dominio/compromisos/views/dashboard.js` | `.vencidos-card__link` ("Ver todos"), `.vencidos-card__ver-mas` ("Ver los N"), ambas a `#compromisos` | ~140, ~160 |
-| Alcance declarado del resumen semanal (ficha 02, ADR 069) | `modules/dominio/resumen/view.js` / `styles/components/domain.css` | `.resumen-semana__label` ("Todo lo que salió esta semana"), `.resumen-semana__alcance` | |
 | Gastos deja de listar categorías internas (TX.8b) | `modules/dominio/gastos/view.js` | `_CATEGORIAS_INTERNAS`, `_sinInternas()` (usado en `renderListaGastos()` y `renderFiltrosGastos()`) | |
 | Preferencia del usuario (bump v23) | `modules/core/state.js` / `modules/core/storage.js` | `S.config.accesosInicio` / migración v22→v23 | |
 

@@ -9,7 +9,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { datosCategoria, SIN_DETALLE } from '../../modules/dominio/analisis/logic.js';
 import {
-  abrirCategoriaAnalisis, categoriaAnalisis, cambiarPeriodoAnalisis, cambiarLenteAnalisis,
+  abrirCategoriaAnalisis, cambiarPeriodoAnalisis, cambiarLenteAnalisis,
 } from '../../modules/dominio/analisis/telefono.js';
 import { renderAnalisis } from '../../modules/dominio/analisis/view.js';
 import { S } from '../../modules/core/state.js';
@@ -95,7 +95,6 @@ describe('el detalle en el teléfono (ADR 176 D8)', () => {
 
   it('el detalle: volver, el total, el límite, los gastos más grandes y su salida', () => {
     abrirCategoriaAnalisis('Restaurantes');
-    expect(categoriaAnalisis()).toBe('Restaurantes');
     renderAnalisis();
     expect(document.querySelector('.ana-volver').textContent.trim()).toBe('Análisis');
     expect(document.querySelector('#ana-cat-titulo').textContent).toBe('Restaurantes');

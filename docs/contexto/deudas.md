@@ -81,7 +81,7 @@
 | Validación del formulario de compromiso | `modules/dominio/compromisos/logic/modelo.js` | `validarCompromiso()` | ~211 |
 | Normalización (form crudo → shape de `S.compromisos`) | `modules/dominio/compromisos/logic/modelo.js` | `normalizarCompromiso()` | ~346 |
 | Alerta de deuda creciente (cuota no cubre interés) | `modules/dominio/compromisos/logic/modelo.js` | `detectarDeudaCreciente()` | ~301 |
-| Aritmética de abonos (ADR 002: abono descuenta cuenta + `saldoTotal`) | `modules/dominio/compromisos/logic/abonos.js` | `aplicarAbonoASaldo()`, `revertirAbonoDeSaldo()`, `ajustarMontoAbono()`, `validarAbono()` | |
+| Aritmética de abonos (ADR 002: abono descuenta cuenta + `saldoTotal`) | `modules/dominio/compromisos/logic/abonos.js` | `ajustarMontoAbono()`, `validarAbono()` | |
 | Simulación de estrategias (Avalancha, Bola de nieve, consolidación, renegociación) | `modules/dominio/compromisos/logic.js` (barrel) | `filtrarDeudasPagables()`, `compararEstrategias()`, `simularRenegociacion()`, `simularConsolidacion()`, `repartirExtraEnCuotas()` | |
 | Motor de recomendación de palanca (D.15d, Aumentar/Renegociar/Consolidar) | `modules/dominio/compromisos/logic/estrategia.js` | `recomendarPalanca(deudas, { ingresoMensual, fijosMensuales })`, `_ordenarPalancas()`, `_razonPalanca()` | |
 | Motor de deudas (GAS.14e, [ADR 189](../DECISIONS/189-revision-tecnica-de-gastos-y-motor-de-deudas.md) D5) | `logic/motor-deudas.js` | `analizarDeudas()`, `deudasSimulables()`, `deudasUnibles()`, `efectoAbonoUnico()` | lo pinta `views/plan-salida.js` |
