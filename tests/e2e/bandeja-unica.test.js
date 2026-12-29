@@ -37,7 +37,7 @@ function zonasChicasBandeja() {
   const bandeja = [...hoja.querySelectorAll('.papel-teclado, .bandeja')].find(b => b.getClientRects().length > 0);
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   const out = [];
-  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(visible)) {
+  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(e => visible(e) && !e.closest('.kp__aparte'))) {
     const r = c.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
@@ -101,18 +101,18 @@ const deslizar = (page, selector, dy) => page.evaluate(([sel, d]) => {
 }, [selector, dy]);
 
 test.describe('ENT.1 - la bandeja del papel', () => {
-  test('D1 y D2: teclas de 52, el ícono del teléfono y "Ocultar" junto a la pregunta, con zonas de 44 y axe', async ({ page }) => {
+  test('D1 y D2: teclas de 52, sin nada encima, con zonas de 44 y axe', async ({ page }) => {
     const hoja = await deudaEnElMonto(page);
     const on = hoja.locator('.papel-teclado [data-pregunta-on]');
     expect(await altoTecla(on.locator('[data-tecla="5"]'))).toBe(52);
-    await expect(on.locator('.kp__cab .kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
-    await expect(on.locator('.kp__cab [data-kp-ocultar]')).toHaveAttribute('aria-label', 'Ocultar el teclado');
-    // Los dos botones van arriba a la derecha, sin tapar la pregunta.
-    const [pregunta, cab] = await Promise.all([
-      hoja.locator('.papel-teclado [data-preguntas-t]').boundingBox(),
-      on.locator('.kp__cab').boundingBox(),
-    ]);
-    expect(pregunta.x + pregunta.width).toBeLessThanOrEqual(cab.x + 1);
+    // Nada encima de las teclas: los dos botones salen al llegar con Tab.
+    await expect(on.locator('.kp__cab')).toHaveCount(0);
+    const aparte = on.locator('.kp__aparte');
+    expect((await aparte.boundingBox()).width).toBeLessThan(2);
+    await on.locator('[data-kp-sistema]').focus();
+    expect((await aparte.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(on.locator('[data-kp-ocultar]')).toBeInViewport();
+    await on.locator('[data-tecla="5"]').focus();
     await revisar(page);
   });
 
@@ -120,7 +120,7 @@ test.describe('ENT.1 - la bandeja del papel', () => {
     const hoja = await deudaEnElMonto(page);
     const on = hoja.locator('.papel-teclado [data-pregunta-on]');
     for (const t of ['4', '5', '000', '000']) await on.locator(`[data-tecla="${t}"]`).click();
-    await on.locator('[data-kp-ocultar]').click();
+    await on.locator('[data-kp-ocultar]').press('Enter');
     const barra = hoja.locator('.papel-teclado > .bandeja-barra');
     await expect(barra).toBeVisible();
     await expect(barra.locator('.bandeja-barra__q')).toHaveText('¿Cuánto debes hoy?');
@@ -154,7 +154,7 @@ test.describe('ENT.1 - la bandeja del papel', () => {
     const hoja = await deudaEnElMonto(page);
     const on = hoja.locator('.papel-teclado [data-pregunta-on]');
     for (const t of ['3', '000', '000']) await on.locator(`[data-tecla="${t}"]`).click();
-    await on.locator('[data-kp-ocultar]').click();
+    await on.locator('[data-kp-ocultar]').press('Enter');
     await hoja.locator('.papel-teclado > .bandeja-barra').click();
     await hoja.locator('[data-preguntas-seguir]').click();
     await expect(hoja.locator('.papel-teclado [data-preguntas-t]')).not.toHaveText('¿Cuánto debes hoy?');
@@ -181,31 +181,29 @@ test.describe('ENT.1 - la bandeja del papel', () => {
 });
 
 test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
-  test('Monto · Revisar: la pregunta, el ícono, "Ocultar", las teclas de 52 y "Siguiente" en el teclado', async ({ page }) => {
+  test('Monto · Revisar: la pregunta, las teclas de 52 y "Siguiente" en el teclado', async ({ page }) => {
     await inicio(page);
     await abrir(page, 'nuevo-ingreso-puntual');
     const hoja = page.locator('.modal-overlay[data-open]').last();
     const bandeja = hoja.locator('.bandeja--etapa');
     await expect(bandeja.locator('.bandeja__q')).toHaveText('¿Cuánto te llegó?');
-    await expect(bandeja.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
-    await expect(bandeja.locator('[data-kp-ocultar]')).toBeVisible();
-    // GUI.2 (ADR 219 D3): "Siguiente" es la cuarta columna del teclado.
+    await expect(bandeja.locator('[data-kp-sistema]')).toHaveText('Usar el teclado del teléfono');
+    // GUI.2 (ADR 219 D3): "Siguiente" es una tecla más.
     await expect(bandeja.locator('.kp > [data-etapa-seguir]')).toBeVisible();
-    await expect(hoja.locator('.kp__sistema:not(.kp__sistema--icono)')).toHaveCount(0);
     expect(await altoTecla(bandeja.locator('[data-tecla="5"]'))).toBe(52);
     await revisar(page);
-    // El ícono cambia al teclado del teléfono y vuelve, con la cifra intacta.
+    // Cambia al teclado del teléfono y vuelve, con la cifra intacta.
     for (const t of ['8', '000']) await bandeja.locator(`[data-tecla="${t}"]`).click();
-    await bandeja.locator('.kp__sistema--icono').click();
+    await bandeja.locator('[data-kp-sistema]').press('Enter');
     // Las teclas se van; "Siguiente" queda como botón ancho.
     await expect(bandeja.locator('.kp__k').first()).toBeHidden();
     await expect(bandeja.locator('[data-etapa-seguir]')).toBeVisible();
-    await expect(bandeja.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado de Finko');
-    await bandeja.locator('.kp__sistema--icono').click();
+    await expect(bandeja.locator('[data-kp-sistema]')).toHaveText('Usar el teclado de Finko');
+    await bandeja.locator('[data-kp-sistema]').press('Enter');
     await expect(bandeja.locator('.kp')).toBeVisible();
     await expect(hoja.locator('.pmonto__in')).toHaveValue('8.000');
     // Recoger y seguir: "Seguir" abre, no avanza.
-    await bandeja.locator('[data-kp-ocultar]').click();
+    await bandeja.locator('[data-kp-ocultar]').press('Enter');
     await expect(bandeja.locator('.bandeja-barra__v')).toHaveText('$8.000');
     await bandeja.locator('.bandeja-barra').click();
     await expect(hoja.locator('form')).toHaveAttribute('data-etapa-actual', 'monto');
@@ -214,7 +212,7 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
 
   // GUI.6a (ADR 219 D8): el Ingreso fijo ya tiene su papel y Nuevo límite
   // también (GAS.20d); las preguntas sin papel siguen al editar un límite.
-  test('preguntas sin papel (editar un límite): el teclado en su bandeja, con los dos botones arriba', async ({ page }) => {
+  test('preguntas sin papel (editar un límite): el teclado en su bandeja', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
       presupuestos: [{ id: 'p1', categoria: 'Mercado', montoMensual: 300_000, activo: true }],
@@ -235,11 +233,9 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
     const bandeja = hoja.locator('[data-pregunta-on] .bandeja--suelta');
     await expect(bandeja.locator('.kp')).toBeVisible();
     expect(await altoTecla(bandeja.locator('[data-tecla="5"]'))).toBe(52);
-    const [cab, kp] = await Promise.all([bandeja.locator('.kp__cab').boundingBox(), bandeja.locator('.kp').boundingBox()]);
-    expect(cab.y + cab.height).toBeLessThanOrEqual(kp.y + 1);
     await revisar(page);
     await bandeja.locator('[data-tecla="2"]').click();
-    await bandeja.locator('[data-kp-ocultar]').click();
+    await bandeja.locator('[data-kp-ocultar]').press('Enter');
     await expect(bandeja.locator('.bandeja-barra__q')).toHaveText('¿Cuánto es lo máximo al mes?');
     // El 2 se escribe tras los $300.000 que ya tenía el límite.
     await expect(bandeja.locator('.bandeja-barra__v')).toHaveText('$3.000.002');

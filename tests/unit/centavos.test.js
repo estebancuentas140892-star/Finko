@@ -7,7 +7,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { f } from '../../modules/infra/utils.js';
 import { miles, desdeMiles } from '../../modules/infra/miles.js';
-import { montoEnPalabras, htmlTecladoFinko, montarTecladoFinko } from '../../modules/ui/teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko } from '../../modules/ui/teclado-finko.js';
 
 beforeEach(() => { Object.assign(S, createInitialState()); });
 afterEach(() => { S.config.centavos = false; document.body.innerHTML = ''; });
@@ -25,12 +25,6 @@ describe('apagado: lo de siempre', () => {
     expect(desdeMiles('1.500.000')).toBe(1_500_000);
     expect(desdeMiles('-120.000')).toBe(-120_000);
     expect(desdeMiles('')).toBeNull();
-  });
-
-  it('el teclado trae "000"', () => {
-    document.body.innerHTML = htmlTecladoFinko();
-    expect(document.querySelector('[data-tecla="000"]')).not.toBeNull();
-    expect(document.querySelector('[data-tecla=","]')).toBeNull();
   });
 });
 
@@ -65,18 +59,11 @@ describe('encendido', () => {
     expect(desdeMiles(',')).toBeNull();
   });
 
-  it('la lectura en palabras dice los centavos', () => {
-    expect(montoEnPalabras(5000.6)).toBe('Cinco mil pesos con sesenta centavos');
-    expect(montoEnPalabras(1.01)).toBe('Un peso con un centavo');
-    expect(montoEnPalabras(0.5)).toBe('Cincuenta centavos');
-  });
-
-  it('el teclado cambia "000" por la coma y escribe hasta dos decimales', () => {
+  it('el teclado escribe hasta dos decimales', () => {
     document.body.innerHTML = `<div id="r">${htmlTecladoFinko()}</div><input id="m" data-miles />`;
     const raiz = document.getElementById('r');
     const campo = document.getElementById('m');
     montarTecladoFinko(raiz, campo);
-    expect(raiz.querySelector('[data-tecla="000"]')).toBeNull();
     for (const t of ['5', '0', '0', '0', ',', '6', '0', '9']) raiz.querySelector(`[data-tecla="${t}"]`).click();
     expect(campo.value).toBe('5.000,60');
     expect(desdeMiles(campo.value)).toBe(5000.6);

@@ -7512,7 +7512,6 @@ label.config-accion { cursor: pointer; }
     cursor: pointer;
   }
   .limite-monto__sugerido[aria-pressed="true"] { border-color: var(--fk-text-primary); background: var(--fk-text-primary); color: var(--fk-bg-base, var(--fk-bg-surface)); font-weight: var(--fk-font-bold); }
-  .limite-monto__teclado .kp { gap: 8px; }
   .limite-pasos--lienzo .limite-pasos__pie { margin-top: 4px; }
   .limite-pasos--lienzo .limite-pasos__principal { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); }
 }

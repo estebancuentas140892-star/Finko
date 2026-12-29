@@ -79,6 +79,10 @@ body.light-theme {
   --fk-bg-glass:    rgba(255, 255, 255, 0.8);
   /* DEU.2 (ADR 208): en claro la tecla es blanca y la ranura, gris. */
   --fk-tecla-bg:     #ffffff;
+  --fk-tecla-signo:  #cbe2d5;
+  --fk-tecla-signo-tinta: #0b4a33;
+  --fk-tecla-activa: #184e40;
+  --fk-tecla-sombra: inset 0 1px 0 #ffffff, 0 1px 2px rgb(13 60 44 / 0.26), 0 5px 10px -3px rgb(13 60 44 / 0.26);
   --fk-papel-ranura: #c9c5bb;
   /* GAS.C: la hoja del comprobante de gasto es crema detrás del papel. */
   --fk-cmp-fondo:   #f6efe3;

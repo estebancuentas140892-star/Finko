@@ -38,7 +38,7 @@ function zonasChicas(sel) {
   const raiz = (sel && document.querySelector(sel)) ?? [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('section.section.active');
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
   const out = [];
-  for (const c of [...raiz.querySelectorAll('button:not(:disabled), a[href]')].filter(visible)) {
+  for (const c of [...raiz.querySelectorAll('button:not(:disabled), a[href]')].filter(e => visible(e) && !e.closest('.kp__aparte'))) {
     c.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     const r = c.getBoundingClientRect();
     const cx = r.left + r.width / 2;

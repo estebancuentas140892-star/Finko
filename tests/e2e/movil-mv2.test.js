@@ -285,9 +285,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
-    // Monto con el teclado de Finko: "Continuar" y el teclado a la vista.
+    // Monto con el teclado de Finko: "Listo" y las teclas a la vista.
     const form = page.locator('#form-gasto');
-    const continuar = form.locator('[data-etapa="monto"] .modal__footer--principal .btn-primary');
+    const continuar = form.locator('[data-gasto-seguir="monto"]');
     await expect(continuar).toBeInViewport();
     await expect(form.locator('.kp__k[data-tecla="0"]')).toBeInViewport();
     for (const t of ['2', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
@@ -910,7 +910,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(form.locator('.pmonto__q')).toHaveText('¿Cuánto gastaste?', { timeout: 10_000 });
     expect(await form.locator('.pmonto__q').evaluate(el => getComputedStyle(el).textTransform)).toBe('none');
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
-    await expect(form.locator('#gasto-monto-lee')).toHaveText('Cuarenta y cinco mil pesos');
     await form.locator('[data-gasto-seguir="monto"]').click();
     await expect(form.locator('#gasto-cat-q')).toHaveText('¿En qué fue?');
     await form.locator('.teja-op', { hasText: 'Mercado' }).click();
@@ -1744,7 +1743,6 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await expect(falta).toHaveText('Falta qué es y cuándo se paga');
     for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await expect(form.locator('#gfijo-papel-monto .papel__monto')).toHaveText('$85.000');
-    await expect(form.locator('#gfijo-papel-monto .papel__lee')).toHaveText('ochenta y cinco mil pesos');
     await expect(seguir).toHaveText('Siguiente');
     await seguir.click();
 

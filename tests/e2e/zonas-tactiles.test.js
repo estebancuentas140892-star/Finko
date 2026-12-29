@@ -45,7 +45,7 @@ function chicos() {
     'button, a[href], [role="button"], select, summary, input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"])',
   )]);
   return controles
-    .filter(visible)
+    .filter(e => visible(e) && !e.closest('.kp__aparte'))
     // Un control dentro de otro (el texto dentro de un botón) no es otro blanco.
     .filter(el => !el.parentElement?.closest('button, a[href], [role="button"]'))
     .map(el => ({ el, ...zona(el) }))

@@ -67,7 +67,6 @@ test.describe('AHO.4b (ADR 216): nueva meta con la tarjeta viva', () => {
     await expect(form.locator('#meta-objetivo')).toBeHidden();
     for (const t of ['2', '8', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await expect(form.locator('#meta-viva-objetivo .tviva__big')).toHaveText('$2.800.000');
-    await expect(form.locator('#meta-viva-objetivo .tviva__sub')).toHaveText('dos millones ochocientos mil pesos');
     await form.locator('[data-preguntas-seguir]').click();
 
     // "¿Para cuándo la quieres?": un día dibuja el camino y lleva a la tarjeta completa.

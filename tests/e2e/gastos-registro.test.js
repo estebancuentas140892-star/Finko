@@ -31,7 +31,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     const form = page.locator('#form-gasto');
 
     // 1. Monto: el teclado de Finko y nada más; la cifra se escribe en el papel.
-    await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
+    await expect(form.locator('.kp__k')).toHaveCount(19, { timeout: 10_000 });
     await expect(form.locator('[data-kp-sistema]')).toHaveCount(0);
     await expect(form.locator('.etapas')).toHaveCount(0);
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
@@ -140,7 +140,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await page.goto('/#gast');
     await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
-    await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
+    await expect(form.locator('.kp__k')).toHaveCount(19, { timeout: 10_000 });
     for (const t of ['3', '3', '1', '0', '0']) await form.locator(`[data-tecla="${t}"]`).click();
     await form.locator('[data-gasto-seguir="monto"]').click();
     await form.locator('.teja-op', { hasText: 'Mercado' }).click();
@@ -176,7 +176,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await page.goto('/#gast');
     await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
-    await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
+    await expect(form.locator('.kp__k')).toHaveCount(19, { timeout: 10_000 });
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
     await expect(form).toHaveClass(/form-papel--tira/);
     const tira = form.locator('[data-gasto-tira]');

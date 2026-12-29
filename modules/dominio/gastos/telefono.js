@@ -162,12 +162,10 @@ function _htmlMonto({ sugerencias, papel = false }) {
         <p class="pmonto__lee" id="gasto-monto-lee" aria-live="polite"></p>
       </div>
       ${riel}
-      <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ sistema: false })}</div>
-      <div class="modal__footer modal__footer--principal">
-        ${papel
-    ? `<button type="button" class="btn btn-primary" data-gasto-seguir="monto">${icon('check-circle')}Listo</button>`
-    : `<button type="button" class="btn btn-primary" data-gasto-seguir="monto">Continuar${icon('arrow-right')}</button>`}
-      </div>
+      <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({
+    sistema: false,
+    accion: `<button type="button" class="btn btn-primary kp__accion" data-gasto-seguir="monto">${papel ? `${icon('check')}Listo` : `Continuar${icon('arrow-right')}`}</button>`,
+  })}</div>
     </section>`;
 }
 

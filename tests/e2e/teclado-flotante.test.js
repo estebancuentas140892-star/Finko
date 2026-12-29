@@ -73,7 +73,7 @@ test.describe('ADR 251 - el teclado de Finko en los montos sueltos', () => {
     await expect(bandeja).toBeVisible();
     for (const k of ['1', '5', ',', '9', '9']) await bandeja.locator(`[data-tecla="${k}"]`).tap();
     await expect(campo).toHaveValue('15,99');
-    await bandeja.locator('[data-kp-ocultar]').tap();
+    await page.keyboard.press('Escape');
     await expect(page.locator('.bandeja--flotante')).toHaveCount(0);
   });
 

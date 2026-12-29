@@ -39,11 +39,9 @@ test.describe('teléfono', () => {
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
     await abrir(page, 'nuevo-gasto-fijo');
     const form = page.locator('#form-gasto-fijo');
-    await expect(form.locator('[data-pregunta-on] [data-tecla="000"]')).toHaveCount(0);
     for (const t of ['8', '5', '0', '0', '0', ',', '5']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await expect(form.locator('[name="monto"]')).toHaveValue('85.000,5');
     await expect(form.locator('#gfijo-papel-monto .papel__monto')).toHaveText('$85.000,50');
-    await expect(form.locator('#gfijo-papel-monto .papel__lee')).toHaveText('ochenta y cinco mil pesos con cincuenta centavos');
     await form.locator('[data-preguntas-seguir]:visible').click();
     await form.locator('.chip-cat', { hasText: 'Arriendo' }).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'cuando');
