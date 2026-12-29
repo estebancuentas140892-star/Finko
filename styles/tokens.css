@@ -505,8 +505,8 @@
   --fk-pieza-escribir: var(--fk-aviso-pieza);
   --fk-pieza-suave: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
   /* Hundido, sin línea: la casilla vacía, la que falta y la X (ADR 392 D11). */
-  --fk-aceptar-hueco: rgba(0, 0, 0, 0.44);
-  --fk-aceptar-hondo: inset 0 5px 9px rgba(0, 0, 0, 0.5), inset 0 -2px 3px rgba(255, 255, 255, 0.12);
+  --fk-aceptar-hueco: #0d2e27;
+  --fk-aceptar-hondo: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(255, 255, 255, 0.12);
   --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);

@@ -20,7 +20,7 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
 - **D9. El paisaje y lo que se toca flotan,** cada uno con sus puntas curvas: un brillo dorado difuminado en el borde y sombra, sin línea. Entre los dos queda un espacio más oscuro, para que se note la separación en claro y en oscuro. La mano de Tino pasa por delante. Mientras se escribe queda solo la curva de arriba, junto al teclado. Las demás ventanas no cambian. Reemplaza el marco que reunía las casillas en oscuro.
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
-- **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
+- **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y el hueco es más oscuro que la separación de D9 para que el renglón no parezca cortado, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar la sigue en el PR 281, con la misma pieza (`--fk-esquina-honda`).
 
 ## Alternativas rechazadas
 
