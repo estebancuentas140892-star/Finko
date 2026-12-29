@@ -1121,20 +1121,25 @@ Corrige el dibujo del prompt 37, que cumple las medidas. Idea de Astrid, 2026-12
 Te adjunto cuatro archivos y cada uno sirve para una cosa distinta.
 
 1. TU DIBUJO (tu-dibujo-para-corregir): Tino escribiendo en la libreta. Quedó muy bien y es la base: no lo vuelvas a dibujar desde cero.
-2. EL BOCETO (boceto-lengua): ese mismo dibujo, con lo que cambia en líneas punteadas. Úsalo solo para saber dónde va cada cambio. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni los textos.
+2. EL BOCETO (boceto-lengua-y-libreta): ese mismo dibujo, con lo que cambia numerado. Úsalo solo para saber dónde va cada cambio. No copies las líneas punteadas, ni la flecha, ni los círculos con números, ni los textos.
 3. EL SVG DE TINO (tino-original): el Tino de siempre. Úsalo solo para comparar que siga siendo el mismo.
 4. LA VENTANA VACÍA (ventana-dime-cuanto-hay): úsala solo para la segunda imagen.
 
 QUÉ PASA: Tino anota cuánto dinero hay y está tan concentrado que se muerde la lengua, como hace la gente cuando escribe con mucho cuidado. Se ve tierno, tranquilo y contento.
 
 CAMBIA SOLO ESTO, siguiendo los números del boceto:
-1. LOS OJOS: las dos pupilas bajan y miran la punta del lápiz. Solo se mueven las pupilas: el tamaño y la forma de los ojos quedan iguales.
+1. LOS OJOS: las dos pupilas bajan y miran la punta del lápiz, abajo en la hoja. Solo se mueven las pupilas: el tamaño y la forma de los ojos quedan iguales.
 2. LA BOCA: ahora está cerrada, en una sonrisa. Es la misma línea de la sonrisa de hoy, con la mandíbula cerrada debajo, en el mismo color claro del hocico. Ya no se ve el interior oscuro de la boca. No se ven dientes.
 3. LA LENGUA: por el lado de la boca que vemos, cerca de la comisura, asoma solo la puntita, apretada entre los labios. Es rosada, redonda y corta, con el contorno café y una rayita suave en el centro. Mide de ancho cerca de la mitad del ojo grande: pequeña, pero se distingue en un celular. No cuelga, no gotea y no llega al borde de la mandíbula.
 4. LA HEBILLA DE LA CORREA: hoy queda medio escondida entre el lápiz y la mano y no se entiende. Súbela por la correa hasta que se vea completa sobre el pecho, sin que la toquen el lápiz ni la mano. Debajo sigue la correa sola.
-5. EL CODO: el pelo del codo no pasa por debajo de la línea dorada. Solo la libreta pasa de ahí.
+5. LA LIBRETA, GIRADA HACIA TINO: es suya y él escribe para él, no para quien mira la pantalla. Tino está sentado al otro lado de la mesa, frente a nosotros, así que vemos la libreta AL REVÉS de como la ve él:
+   - El espiral va en el lado de ADELANTE, el más cercano a nosotros, junto a la línea dorada: cinco argollas grises que abrazan ese borde. En el lado de atrás, junto a Tino, NO hay argollas: solo el borde liso de la hoja.
+   - La hoja se abre hacia Tino. La forma, el tamaño y el lugar de la libreta no cambian: más angosta atrás y más ancha adelante.
+   - Tino apenas empieza a escribir: hay un solo renglón, cerca del espiral, que va desde la derecha de la hoja hasta la punta del lápiz. El resto de la hoja está en blanco. Quita los renglones de antes. No dibujes letras ni números.
+   - El lápiz y las manos quedan donde están: el borrador hacia Tino y la punta en el papel.
+6. EL CODO: el pelo del codo no pasa por debajo de la línea dorada. Solo la libreta pasa de ahí.
 
-TODO LO DEMÁS QUEDA IDÉNTICO: la cabeza, el largo y el grueso del hocico, la nariz, los bigotes, las orejas, las cejas, el cuello, el pecho, los brazos, las dos manos, el lápiz, la libreta, los colores, el grosor de las líneas, el tamaño y la posición.
+TODO LO DEMÁS QUEDA IDÉNTICO: la cabeza, el largo y el grueso del hocico, la nariz, los bigotes, las orejas, las cejas, el cuello, el pecho, los brazos, las dos manos, el lápiz, los colores, el grosor de las líneas, el tamaño y la posición.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, no blanco ni verde. Sin la línea dorada. El cuerpo termina en un corte recto horizontal, a 88 % del alto, sin contorno abajo; solo la libreta baja un poco más, hasta 91 %. Nada toca los bordes del lienzo. Es la que voy a usar.
@@ -1142,11 +1147,12 @@ ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 ANTES DE ENTREGAR, REVISA:
-1. Pon la imagen nueva encima de tu dibujo anterior. ¿Coincide todo, menos los ojos, la boca, la hebilla y el codo?
+1. Pon la imagen nueva encima de tu dibujo anterior. ¿Coincide todo, menos los ojos, la boca, la hebilla, el codo, y el espiral y los renglones de la libreta?
 2. ¿La boca está cerrada y la puntita de la lengua se ve por un lado, sin colgar?
 3. ¿Se ve concentrado y contento, no cansado, enfermo ni burlón?
 4. ¿Los ojos miran la punta del lápiz?
 5. ¿La hebilla se ve completa y no la toca nada?
+6. ¿Las argollas están adelante, junto a la línea dorada, y no quedó ninguna atrás? Si parece que la libreta espera que escriba quien mira la pantalla, está al revés.
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, gotas, babas, líneas de movimiento, el carriel ni un segundo Tino.
