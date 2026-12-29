@@ -22,7 +22,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { ACERO, htmlCuadroOtro } from '../infra/cuadros.js';
 import { tejaMarca } from '../infra/marcas.js';
 import { icon } from '../infra/icons.js';
-import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
@@ -390,7 +390,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
       <div class="pu-llegada">
         ${atras}
         <p class="pu-globo">${pedido?.sale > 0 ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b>`}<span>${pedido?.sale > 0 ? pedido.dice : 'Dime cuánto hay y yo lo anoto.'}</span></p>
-        ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
+        ${htmlTinoEnCapas('escribe', 'pu__tino')}
       </div>
       <div class="pu-cuadro">
         ${_htmlTotal(suma)}

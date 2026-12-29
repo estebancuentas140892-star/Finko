@@ -1,8 +1,8 @@
 """Parte un Tino en dos capas para que la linea dorada pase entre ellas (regla de Astrid, 2026-12-28).
 
-Uso, desde la raiz: python3 docs/relevo/tino/capas.py <pose> <dibujo.png de 2048 x 2048, sin fondo> <carpeta>
+Uso, desde la raiz: python3 docs/relevo/tino/capas.py <pose> <dibujo.png de 2048 de ancho, sin fondo> <carpeta>
 Pide numpy, scipy y pillow. Deja <pose>.webp (todo, con el cuerpo que sigue por debajo de la linea) y <pose>-f.webp
-(solo lo que va por delante: el carriel y la mano). Las dos miden lo mismo y van una encima de la otra.
+(solo lo que va por delante: el carriel, la mano o la libreta). Las dos miden lo mismo y van una encima de la otra.
 
 No redibuja a Tino: le quita el contorno recto de abajo y alarga el cuerpo hacia abajo, donde lo tapa la linea.
 """
@@ -21,7 +21,10 @@ POSES = {'gaste': {'arriba': 1841, 'abajo': 1862, 'fila': 1838, 'panza': 1060, '
     [[(1760, 1014), (1785, 1030), (1810, 1040), (1844, 1047), (1859, 1049), (1864, 1049.5)], [(1760, 1400), (1864, 1400)]]]},
     'balcon': {'arriba': 1939, 'abajo': 1956, 'fila': 1934, 'panza': 650, 'huecos': [
         [[(1900, 5), (1920, 5), (1934, 5), (1944, 5), (1956, 5)], [(1900, 236), (1918, 237), (1936, 239.5), (1945, 242.5), (1956, 246.5)]],
-        [[(1900, 578), (1920, 591), (1935, 591), (1942, 593), (1956, 593)], [(1900, 2048), (1956, 2048)]]]}}
+        [[(1900, 578), (1920, 591), (1935, 591), (1942, 593), (1956, 593)], [(1900, 2048), (1956, 2048)]]]},
+    # por delante va la libreta; el dibujo mide 2048 x 2218
+    'escribe': {'arriba': 2112, 'abajo': 2136, 'fila': 2127, 'panza': 650, 'huecos': [
+        [[(2112, -5), (2118, -5), (2124, 3), (2130, 3), (2136, 3)], [(2112, 1140), (2122, 1141), (2128, 1144), (2132, 1146.5), (2136, 1148)]]]}}
 
 
 def main():

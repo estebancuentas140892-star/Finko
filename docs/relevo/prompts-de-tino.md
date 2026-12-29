@@ -1152,3 +1152,78 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, monedas, billetes, otros personajes, marcos ni un segundo Tino.
 ```
+
+## 38. "Dime cuánto hay", concentrado
+
+Astrid, 2026-12-29: el primer dibujo le gustó, sin la lengua. El segundo no: "tiene cara de loco", no agachaba la cabeza ni se veía concentrado, porque el pedido dejaba la cabeza quieta. Ahora se adjunta la cara ya armada. Se adjuntan tres cosas: la [base](tino/concentrado/tino-base.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-dime.webp). [El boceto, con números](tino/concentrado/boceto.webp).
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. LA BASE (tino-concentrado-base): Tino escribiendo, ya con la posición y la expresión que quiero. Está armada con recortes: tu trabajo es volver a dibujarla limpia, no inventar otra.
+2. EL SVG DE TINO (tino-original): el Tino de siempre. Úsalo para comprobar que sigue siendo el mismo personaje y para copiar el acabado de sus líneas.
+3. LA VENTANA VACÍA (ventana-dime-cuanto-hay): úsala solo para la segunda imagen.
+
+QUÉ PASA: Tino anota cuánto dinero hay. Está metido en lo que escribe: agacha la cabeza hacia la libreta, sigue la punta del lápiz con los ojos y se muerde la lengua sin darse cuenta, como un niño haciendo la tarea con mucho cuidado. Se ve tierno, atento y tranquilo.
+
+LA CARA ES LO MÁS IMPORTANTE. Así va en la base, y así debe quedar:
+1. LA CABEZA está inclinada hacia la libreta, con el hocico hacia abajo. Toda la cabeza gira junta desde el cuello, unos 14 grados frente al SVG: orejas, frente, ojos y hocico. No la endereces ni la levantes. La nariz queda cerca de la mano de atrás, sin tocarla.
+2. LOS OJOS miran la punta del lápiz, no a la persona. Los dos párpados de arriba bajan un poco y tapan cerca de la cuarta parte del ojo. Las pupilas, grandes, van en la parte de abajo. No van redondos y muy abiertos, porque parece loco; tampoco a medio cerrar, porque parece dormido.
+3. LAS CEJAS van bajas, cerca de los ojos y casi planas, con dos arruguitas cortas entre ellas. Es esfuerzo, no rabia: no se inclinan en forma de V.
+4. LA BOCA es pequeña y tranquila, casi recta. Sin sonrisa grande, sin la curva en la mejilla y sin dientes.
+5. LA LENGUA: solo la puntita, redonda y rosada, apretada entre los labios. No cuelga ni gotea.
+
+LO DEMÁS, IGUAL A LA BASE:
+6. EL CUELLO une la cabeza y el cuerpo con una sola línea suave. En la base se notan cortes en la nuca y debajo de la oreja: bórralos, con el pelo y la sombra continuos.
+7. LA CORREA oscura baja cruzada por el pecho, sola: sin hebilla.
+8. LA LIBRETA, acostada frente a él, con el espiral en el lado derecho y los renglones en el mismo sentido del espiral. El lápiz toca la hoja donde termina el último renglón.
+9. LAS MANOS: una escribe y la otra sostiene la libreta por el borde de atrás.
+
+ES EL MISMO TINO: el largo y el grueso del hocico, el tamaño de la cabeza, de la nariz, de los ojos y de las orejas, el cuello y los colores son los del SVG. No engordes la cabeza ni el hocico, y no los acortes para que quepan.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su lápiz y su libreta. Lienzo cuadrado, 2048 x 2048 px, en SVG o en PNG con fondo transparente de verdad, sin puntos ni manchas sueltas. Todo en el mismo lugar y del mismo tamaño que en la base. El cuerpo termina en un corte recto horizontal, sin contorno abajo; solo la libreta baja un poco más. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1. El lienzo de la imagen 1 ocupa el 90 % del ancho de la ventana, centrado, y el corte del cuerpo queda justo en la línea dorada. Solo la libreta tapa esa línea. Las orejas no tocan "Dime cuánto hay y yo lo anoto." y la libreta no toca la casilla morada. No cambies nada de la ventana.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura, sin brillos y sin degradados.
+
+ANTES DE ENTREGAR, REVISA:
+1. Mira solo la cara, del tamaño de una estampilla. ¿Lo primero que piensas es "está concentrado"? Si parece loco, pícaro, bravo, triste o dormido, corrígela.
+2. ¿La cabeza está agachada hacia la libreta?
+3. ¿Los dos ojos miran la punta del lápiz?
+4. Pon tu dibujo encima de la base. ¿Coinciden la cabeza, el hocico, el cuerpo, las manos y la libreta?
+5. ¿No quedó ningún corte en el cuello?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, gotas, líneas de movimiento, el carriel, la hebilla ni un segundo Tino. Dos brazos, dos manos y dos orejas.
+```
+
+## 39. "Dime cuánto hay", solo las cejas
+
+Astrid, 2026-12-29, pidió seguir lo recomendado: publicar con el dibujo de hoy y ajustar las cejas aparte. Se adjuntan el [dibujo](tino/tino-escribe.svg) y el [boceto](tino/boceto-cejas.webp).
+
+```text
+Te adjunto dos archivos:
+
+1. TINO ESCRIBIENDO (tino-escribe): mi dibujo, ya aprobado. Es la base y casi todo se queda igual.
+2. EL BOCETO DE LAS CEJAS (boceto-cejas): a la izquierda, cómo están hoy; a la derecha, unas rayas azules con números que dicen por dónde va cada ceja. Las rayas son solo una guía: no las dibujes.
+
+QUÉ PASA HOY: Tino anota cuánto dinero hay, muy concentrado. El dibujo está muy bien, pero las puntas de las cejas suben hacia el centro de la frente y parece preocupado. Quiero que se vea atento y tranquilo.
+
+CAMBIA SOLO ESTAS TRES COSAS:
+1. LA CEJA DEL OJO GRANDE baja y queda cerca del ojo, siguiendo la misma inclinación del párpado de arriba. Es casi recta, con una curva muy suave, y su punta de adentro ya no se levanta. Mismo grosor, largo y color de hoy.
+2. LA CEJA DEL OJO PEQUEÑO baja y queda cerca del ojo, casi plana. Llega hasta el contorno de la cabeza, sin salirse.
+3. LAS DOS ARRUGUITAS entre las cejas se quitan. Ahí queda el pelo liso, del mismo color.
+
+NO CAMBIES NADA MÁS: la cabeza, el hocico, los ojos, los párpados, las pupilas, la lengua, las orejas, el cuerpo, las manos, el lápiz y la libreta quedan idénticos, en el mismo lugar y del mismo tamaño.
+
+OJO CON LA EXPRESIÓN: no es rabia. Las cejas no forman una V ni aplastan los ojos: entre cada ceja y su ojo se ve una franja de pelo. Tampoco es tristeza ni sueño.
+
+ENTRÉGAME UNA SOLA IMAGEN: el mismo dibujo con las cejas nuevas, en SVG, o en PNG de 2048 px de ancho con fondo transparente de verdad, con el mismo tamaño y la misma posición de mi dibujo. Sin las rayas azules ni los números.
+
+ANTES DE ENTREGAR, REVISA:
+1. Mira solo la cara, del tamaño de una estampilla. ¿Lo primero que piensas es "está concentrado"? Si parece preocupado, baja más la punta de adentro. Si parece bravo, súbela un poquito.
+2. Pon tu dibujo encima del mío. ¿Solo cambian las cejas y las arruguitas?
+Si algo falla, corrígelo antes de entregar.
+```

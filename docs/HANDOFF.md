@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: la primera vez, para todos. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: Tino anota en "Dime cuánto hay". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9349/9349 (2026-12-29, SW v1181) |
-| Tests E2E | 1.557/1.557 y tres que dependen del día (SW v1181). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9303/9303 de unidad (2026-12-29, SW v1182) |
+| Tests E2E | 1.558/1.558 y tres que dependen del día (SW v1182). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tino anota en "Dime cuánto hay" - 2026-12-29**
+Con la calculadora queda el saludo ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1182.
 
 **El aviso, del color de su lugar - 2026-12-29**
 Con su logo, y cerrar en la esquina ([ADR 391](DECISIONS/391-el-aviso-del-color-del-lugar.md)). SW v1181.
@@ -40,9 +43,6 @@ Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y
 
 **Tino saluda de cerca - 2026-12-29**
 "¿Cómo te llamas?" con su mano en la línea y todo encajado ([ADR 388](DECISIONS/388-tino-saluda-de-cerca.md)). SW v1177.
-
-**El teclado de los valores hace cuentas - 2026-12-29**
-Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-teclado-hace-cuentas.md)). SW v1176.
 
 ---
 
