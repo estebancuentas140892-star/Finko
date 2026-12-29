@@ -11,9 +11,10 @@
 **Cada ventana tiene su Tino, hecho para ese espacio** (regla de Astrid, 2026-12-28). Al trabajar una ventana, y una a la vez:
 
 1. Claude mira el espacio que queda y revisa esta lista, para no pedir dos veces el mismo dibujo.
-2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Le da tres cosas: una imagen de guía, una plantilla SVG del tamaño del espacio y **un prompt listo para copiar**, que se guarda en [`prompts-de-tino.md`](prompts-de-tino.md).
-3. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
-4. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
+2. **Primero hace un boceto** (regla de Astrid, 2026-12-28), dentro de la ventana de verdad, en un celular común y uno pequeño, con notas numeradas. Si hay otra pose que luzca mejor, va al lado, con la recomendada marcada. Se revisa que no tape nada, que no quede apretado y que Tino no salte de tamaño ni de lugar entre una ventana y otra. **Nada se dibuja hasta que Astrid apruebe el boceto.**
+3. Con el boceto aprobado, le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Le da tres cosas: una imagen de guía, una plantilla SVG del tamaño del espacio y **un prompt listo para copiar**, que se guarda en [`prompts-de-tino.md`](prompts-de-tino.md).
+4. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
+5. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
 
 **La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
 
@@ -85,7 +86,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Ventana | Qué hace Tino | Estado |
 |---|---|---|
 | Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | dibujado por Astrid el 2026-12-28 y puesto en la [muestra](factura-al-final/README.md): [SVG](tino/tino-gaste.svg) |
-| Me llegó | En el mismo espacio de Gasté. Abre el carriel, apoyado en el borde, y le cae una moneda. Nada baja de la línea | pedido a Astrid el 2026-12-28, [prompt 31](prompts-de-tino.md). Mientras tanto, `anota` |
+| Me llegó | El mismo cuerpo y lugar de Gasté. Ataja una moneda con la palma. La otra pose, abrir el carriel, queda apretada bajo el hocico | [boceto](tino/boceto-me-llego.webp) por escoger; el [prompt 31](prompts-de-tino.md) ya va con la recomendada. Mientras tanto, `anota` |
 | Presté | Idea: estira la mano, por encima del borde, y entrega unas monedas | sin aprobar, después de Me llegó |
 | Retiré | Idea: saca un billete del borde mismo, como de la ranura del cajero. Así no hay que dibujar un cajero, que le quitaría espacio | sin aprobar |
 | Transferí | Idea: pasa una moneda de una mano a la otra, sobre el borde | sin aprobar |

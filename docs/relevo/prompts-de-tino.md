@@ -793,26 +793,26 @@ ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscur
 NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. El recibo lleva solo unas rayas, nada escrito.
 ```
 
-## 31. Me llegó, "¿Cómo lo anotas?"
+## 31. Me llegó, "Cuéntame qué te llegó"
 
-Sale en: el + de Inicio, al tocar Me llegó. El mismo espacio de Gasté.
+Sale en: el + de Inicio, al tocar Me llegó. **Espera el visto de Astrid al [boceto](tino/boceto-me-llego.webp).** Se adjuntan dos imágenes: el Tino de Gasté y el [boceto](tino/boceto-me-llego.svg).
 
 ```text
-Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+Te adjunto dos imágenes. La primera es Tino, terminado: es la referencia del personaje. La segunda es un boceto de la pose nueva. Dibuja la pose del boceto con el acabado de la primera.
 
-QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+DEJA IGUAL que en la primera imagen: el tamaño y el lugar de Tino en el lienzo, la cabeza, las orejas, el lápiz, los bigotes, el cuerpo, la correa y el carriel a la izquierda, con sus tres franjas (amarilla, azul y roja). Los mismos colores y el mismo contorno.
 
-QUÉ HACE: a Tino le acaba de llegar dinero. Está detrás de un borde, como detrás de un mostrador. Tiene el carriel al frente, a la derecha de su barriga, apoyado en ese borde. Con una mano levanta la tapa y con la otra lo sostiene abierto. Una sola moneda dorada, grande y lisa, cae justo encima de la abertura, debajo del hocico y sin tocarlo.
+CAMBIA SOLO ESTO:
+1. Quita el recibo. En su lugar, el brazo de la derecha se dobla y muestra la palma abierta hacia arriba, como un cuenco, a la altura de la barriga.
+2. Una sola moneda dorada, lisa y grande, cae justo encima de la palma, sin tocarla. Está lejos del hocico y de los bigotes. Tres rayitas cortas doradas encima dicen que viene cayendo.
+3. La cara: sorpresa alegre. Cejas levantadas, boca abierta en una sonrisa y los dos ojos en la moneda. Sin ceño fruncido.
+4. El otro brazo baja por delante del cuerpo y la mano queda detrás del borde: no se ve.
 
-CARA: sorpresa alegre, con la boca abierta en una sonrisa y las cejas levantadas. Los dos ojos miran la moneda.
+ENCUADRE: el cuerpo, el carriel y el brazo de la izquierda terminan en la misma línea recta horizontal, a 90 % del alto del lienzo, y nada baja de esa línea. Debajo queda vacío. No dibujes el borde ni la línea. La mano y la moneda no tocan el borde derecho.
 
-TONO: cálido y gracioso, como quien recibe una buena noticia.
+LIENZO: del mismo tamaño y forma de la primera imagen, con fondo transparente. Si no puedes, fondo blanco liso.
 
-ENCUADRE: de la cintura hacia arriba, centrado. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo, y nada baja de esa línea. Debajo queda vacío. No dibujes el mostrador ni la línea. Orejas, bigotes, moneda y carriel no tocan los bordes de los lados ni el de arriba. La cara ocupa cerca de la mitad del alto.
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
-LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
-
-ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
-
-NO PONGAS: textos, letras, números, el signo pesos, marcas, marcos, cuadros, billetes, otros personajes ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos, letras, números, el signo pesos, billetes, más monedas, marcos, otros personajes ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
 ```

@@ -1,7 +1,7 @@
 # ADR 367: Volver y cerrar, con aro de metal
 
 - **Fecha:** 2026-12-27
-- **Estado:** Vigente. Cambia D4 del [ADR 363](363-un-lugar-a-la-vez.md).
+- **Estado:** Vigente. En las ventanas con casilla de color arriba, lo cambia el [ADR 381](381-llenar-facil-y-la-factura-al-final.md) D21. Cambia D4 del [ADR 363](363-un-lugar-a-la-vez.md).
 - **Alcance:** el teléfono, en los tres niveles y los dos temas. El computador y el modo niño conservan los suyos.
 
 ## Contexto
