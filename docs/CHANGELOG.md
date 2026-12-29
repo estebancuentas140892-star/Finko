@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(metodo): el orden de todo diseño, para las cuatro cuentas · 2026-12-29
+
+Pedido de Astrid. [METODO](METODO.md), sección 3.
+
+- Diseño aprobado en el chat, lienzo actualizado, el usuario lo revisa ahí, lo aprueba por número, pruebas y publicar. Un "me encanta" en el chat no reemplaza su visto en el lienzo.
+- Se quitó lo que decía montar en la app de una vez lo aprobado en el chat.
+
 ### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
 
 SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).
