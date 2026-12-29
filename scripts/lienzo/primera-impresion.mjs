@@ -249,5 +249,25 @@ export default {
       ],
     },
   ],
-  sugerencias: [],
+  // Lo que apareció al probar lo aprobado (METODO, sección 3): lo decide el usuario.
+  sugerencias: [
+    {
+      titulo: 'Acostado, “000” toca los bordes de su tecla', estado: 'propuesta', ancho: 780, alto: 360, foco: true, columnas: 1,
+      hoy: { ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') },
+      porque: 'Pasa con el celular acostado. Propuesta: el “000” un poco más pequeño, solo ahí.',
+      estilo: '.kp .kp__k--ceros { font-size: 16px !important; }', antes: (p) => enNequi(p, '420000'),
+    },
+    {
+      titulo: 'Letra grande en un celular pequeño: Volver queda cortado', estado: 'propuesta', ancho: 320, alto: 568, letra: 130, foco: true,
+      hoy: { ancho: 320, alto: 568, letra: 130, foco: true, antes: (p) => enNequi(p, '420000') },
+      porque: 'Pasa en 320 de ancho, con la letra al 130 % y el teclado abierto. Propuesta: con el teclado abierto, los tres renglones van más bajitos y Volver se ve completo.',
+      estilo: '#form-lugares { zoom: 0.76; }', antes: (p) => enNequi(p, '420000'),
+    },
+    {
+      titulo: 'Letra grande en un celular pequeño: no se ve “Lo hago después”', estado: 'propuesta', ancho: 320, alto: 568, letra: 130,
+      hoy: { ancho: 320, alto: 568, letra: 130, antes: (p) => lugares(p) },
+      porque: 'Pasa en 320 de ancho, con la letra al 130 %: hay que deslizar para verlo. Propuesta: los cuadros más bajitos, para que quepa todo.',
+      estilo: '#onboarding .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto !important; min-height: 0 !important; height: 122px !important; }', antes: (p) => lugares(p),
+    },
+  ],
 };

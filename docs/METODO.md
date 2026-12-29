@@ -46,7 +46,7 @@
 
 Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
-**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó. **Con su visto bueno** se prueba en distintos escenarios y se publica de una vez lo que está bien. Un detalle de diseño que aparezca (un texto tapado en un celular pequeño) no se arregla por cuenta propia ni frena: va a Sugerencias, con su imagen y una propuesta. **Antes de publicar solo se arregla** lo que dañe datos o dinero, o no deje seguir.
+**Escoger o corregir no es aprobar** (regla del usuario, 2026-12-29). Se espera su visto bueno a cómo quedó. **Con su visto bueno** se prueba en distintos escenarios y se publica de una vez lo que está bien. Un detalle de diseño (un texto tapado) no se arregla por cuenta propia ni frena: va a Sugerencias, con imagen y propuesta. **Antes de publicar solo se arregla** lo que dañe datos o dinero, o no deje seguir.
 
 **El lienzo, igual a la app** ([cómo](relevo/lienzo-al-dia.md), 2026-12-29). Lo demás va aparte, con el letrero "Todavía no está en la app". Al aprobar, el dibujo nuevo reemplaza al anterior; al publicar, sale.
 
