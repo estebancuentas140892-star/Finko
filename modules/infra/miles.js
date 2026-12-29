@@ -16,8 +16,8 @@ import { centavosActivos } from './nivel.js';
 
 const _conCentavos = () => centavosActivos();
 
-/** "$2,500,000" o "2,500.00": la coma separa miles. Se pasa a como se escribe acá. */
-const _comoAca = (texto) => (/^[^\d]*\d{1,3}(,\d{3})+(\.\d{1,2}|,\d{3})\D*$/.test(texto) ? texto.replace(/,/g, '').replace('.', ',') : texto);
+/** "$2,500,000", "2,500.00" o, sin centavos, "2,500": la coma separa miles. Se pasa a como se escribe acá. */
+const _comoAca = (texto) => ((!_conCentavos() && /^[^\d]*\d{1,3},\d{3}$/.test(texto)) || /^[^\d]*\d{1,3}(,\d{3})+(\.\d{1,2}|,\d{3})\D*$/.test(texto) ? texto.replace(/,/g, '').replace('.', ',') : texto);
 
 const _NUM = '\\d[\\d.,]*';
 const _CON_PALABRA = new RegExp(`^\\s*\\$?\\s*(${_NUM})\\s*(mil|mill[oó]n|millones)(?:\\s*(${_NUM})\\s*mil)?(?:\\s+(?:de\\s+)?pesos)?\\s*$`, 'i');

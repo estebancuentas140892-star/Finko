@@ -2,13 +2,59 @@
  * Las cuentas del teclado de los valores (ADR 387).
  */
 import { describe, it, expect } from 'vitest';
-import { nuevaCuenta, teclear, escogerPorcentaje, valorDe, leerCuenta, total, enCuenta, problema, MENU_PORCENTAJE } from '../../modules/ui/calculadora.js';
+import { aplicarTecla, DIGITOS_MAX, nuevaCuenta, teclear, escogerPorcentaje, valorDe, leerCuenta, total, enCuenta, problema, MENU_PORCENTAJE } from '../../modules/ui/calculadora.js';
 
 /** Toca las teclas en orden. "menu:×" escoge en el menú del %. */
 const tocar = (teclas, desde = '', op) => teclas.split(' ').filter(Boolean)
   .reduce((c, k) => (k.startsWith('menu:') ? escogerPorcentaje(c, k.slice(5)) : teclear(c, k, op)), nuevaCuenta(desde));
 const vale = (teclas, desde, op) => valorDe(tocar(teclas, desde, op), op);
 const lee = (teclas, desde) => leerCuenta(tocar(teclas, desde));
+
+describe('aplicarTecla()', () => {
+  it('un dígito se agrega al final y "000" agrega tres ceros', () => {
+    expect(aplicarTecla('', '4')).toBe('4');
+    expect(aplicarTecla('4', '5')).toBe('45');
+    expect(aplicarTecla('45', '000')).toBe('45000');
+  });
+
+  it('cuánto hay en una cuenta sí puede ser cero (ADR 382 D6)', () => {
+    expect(aplicarTecla('', '0', { cero: true })).toBe('0');
+    expect(aplicarTecla('', '000', { cero: true })).toBe('0');
+  });
+
+  it('un monto no empieza en cero', () => {
+    expect(aplicarTecla('', '0')).toBe('');
+    expect(aplicarTecla('', '000')).toBe('');
+    expect(aplicarTecla('1', '0')).toBe('10');
+  });
+
+  it('borrar quita el último carácter; sobre vacío no pasa nada', () => {
+    expect(aplicarTecla('45000', 'borrar')).toBe('4500');
+    expect(aplicarTecla('', 'borrar')).toBe('');
+  });
+
+  it('no pasa del máximo de dígitos, tampoco con "000"', () => {
+    const lleno = '9'.repeat(DIGITOS_MAX);
+    expect(aplicarTecla(lleno, '1')).toBe(lleno);
+    expect(aplicarTecla('9'.repeat(DIGITOS_MAX - 2), '000')).toBe('9'.repeat(DIGITOS_MAX - 2));
+  });
+
+  it('sin decimales la coma no escribe; una tecla desconocida tampoco', () => {
+    expect(aplicarTecla('28', ',')).toBe('28');
+    expect(aplicarTecla('28', 'x')).toBe('28');
+  });
+
+  it('con decimales (tasas): una sola coma, "0," al empezar y hasta los decimales pedidos', () => {
+    const op = { decimales: 2 };
+    expect(aplicarTecla('28', ',', op)).toBe('28,');
+    expect(aplicarTecla('28,', ',', op)).toBe('28,');
+    expect(aplicarTecla('', ',', op)).toBe('0,');
+    expect(aplicarTecla('28,', '5', op)).toBe('28,5');
+    expect(aplicarTecla('28,5', '0', op)).toBe('28,50');
+    expect(aplicarTecla('28,50', '1', op)).toBe('28,50');
+    expect(aplicarTecla('28,5', '000', op)).toBe('28,50');
+  });
+});
 
 describe('calculadora: los cuatro signos', () => {
   it.each([

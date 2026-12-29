@@ -22,8 +22,9 @@ describe('miles() y desdeMiles()', () => {
   });
 
   it('un valor copiado del banco con sus centavos no se multiplica por cien (ADR 378 D5)', () => {
-    expect(miles('$ 2.500.000,00')).toBe('2.500.000');
-    expect(desdeMiles('$2.500.000,50 ')).toBe(2_500_000);
+    expect(miles('$ 2.500.000,00')).toBe('2.500.000,00');
+    expect(desdeMiles('$ 2.500.000,00')).toBe(2_500_000);
+    expect(desdeMiles('$2.500.000,50 ')).toBe(2_500_001);
     expect(miles('1,500')).toBe('1.500');
   });
 

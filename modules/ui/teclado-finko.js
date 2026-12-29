@@ -66,6 +66,11 @@ const _TECLAS = {
   decimal: ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'borrar'],
   entero: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'borrar'],
 };
+/** Las cuatro puntas de afuera del teclado: superior e inferior, izquierda y derecha. */
+const _ESQUINA = {
+  dinero: { 1: ' kp__k--si', '÷': ' kp__k--sd', borrar: ' kp__k--ii', '%': ' kp__k--id' },
+  numero: { 1: ' kp__k--si', 3: ' kp__k--sd', ',': ' kp__k--ii', borrar: ' kp__k--id' },
+};
 const _ICONO_SIGNO = { '÷': 'i-dividir', '×': 'i-x', '−': 'i-menos', '+': 'i-plus' };
 /** Las teclas de un teclado físico que hacen cuentas. */
 const _DEL_FISICO = { Backspace: 'borrar', ',': ',', '.': ',', '/': '÷', '*': '×', '-': '−', '+': '+', '%': '%' };
@@ -105,21 +110,22 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, modo = '', ocu
   const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el valor');
   const icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
   const tecla = (t) => {
-    if (t === 'borrar') return '<button type="button" class="kp__k kp__k--signo kp__k--palabra" data-tecla="borrar">Borrar</button>';
-    if (t === '%') return '<button type="button" class="kp__k kp__k--signo" data-tecla="%" aria-label="Porcentaje" aria-pressed="false">%</button>';
-    if (t in SIGNOS) return `<button type="button" class="kp__k kp__k--signo" data-tecla="${t}" aria-label="${SIGNOS[t]}" aria-pressed="false">${icono(_ICONO_SIGNO[t])}</button>`;
-    if (t === ',') return '<button type="button" class="kp__k kp__k--coma" data-tecla="," aria-label="Coma">,</button>';
-    if (t === '000') return '<button type="button" class="kp__k kp__k--ceros" data-tecla="000" aria-label="Tres ceros">000</button>';
-    return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
+    const clase = `kp__k${_ESQUINA[modo ? 'numero' : 'dinero'][t] ?? ''}`;
+    if (t === 'borrar') return `<button type="button" class="${clase} kp__k--signo kp__k--palabra kp__k--ancha" data-tecla="borrar">Borrar</button>`;
+    if (t === '%') return `<button type="button" class="${clase} kp__k--signo kp__k--ancha" data-tecla="%" aria-label="Porcentaje" aria-pressed="false">%</button>`;
+    if (t in SIGNOS) return `<button type="button" class="${clase} kp__k--signo" data-tecla="${t}" aria-label="${SIGNOS[t]}" aria-pressed="false">${icono(_ICONO_SIGNO[t])}</button>`;
+    if (t === ',') return `<button type="button" class="${clase} kp__k--coma" data-tecla="," aria-label="Coma">,</button>`;
+    if (t === '000') return `<button type="button" class="${clase} kp__k--ceros" data-tecla="000" aria-label="Tres ceros">000</button>`;
+    return `<button type="button" class="${clase}${modo === 'entero' && t === '0' ? ' kp__k--ii' : ''}" data-tecla="${t}">${t}</button>`;
   };
   const teclas = _TECLAS[!modo ? 'dinero' : modo === 'entero' ? 'entero' : 'decimal'];
   const menu = modo ? '' : `
     <div class="kp-menu" role="group" aria-label="Porcentaje" data-sin-arrastre hidden>
-      ${MENU_PORCENTAJE.map(m => `<button type="button" class="kp-menu__op" data-kp-porcentaje="${m.clave}">${icono(m.icono)}<span class="kp-menu__t">${m.titulo}</span><span class="kp-menu__e">${m.ejemplo}</span></button>`).join('')}
-      <button type="button" class="kp__k kp__k--signo kp__k--palabra" data-kp-porcentaje="">Volver a los números</button>
+      ${MENU_PORCENTAJE.map((m, i) => `<button type="button" class="kp-menu__op${[' kp__k--si', ' kp__k--sd'][i] ?? ''}" data-kp-porcentaje="${m.clave}">${icono(m.icono)}<span class="kp-menu__t">${m.titulo}</span><span class="kp-menu__e">${m.ejemplo}</span></button>`).join('')}
+      <button type="button" class="kp__k kp__k--signo kp__k--palabra kp-menu__volver" data-kp-porcentaje="">Volver a los números</button>
     </div>`;
   const aparte = !sistema && !ocultar ? '' : `
-    <div class="kp__aparte">${sistema ? '<button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>' : ''}${ocultar ? '<button type="button" class="kp__sistema" data-kp-ocultar>Ocultar el teclado</button>' : ''}</div>`;
+    <div class="kp__aparte">${sistema ? '<button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>' : ''}${ocultar ? '<button type="button" class="kp__sistema kp__ocultar-aparte" data-kp-ocultar>Ocultar el teclado</button>' : ''}</div>`;
   return `
     <div class="kp kp--${!modo ? 'dinero' : modo === 'entero' ? 'entero' : 'decimal'}${accion ? ' kp--accion' : ''}" role="group" aria-label="${nombre}" data-sin-arrastre>
       ${teclas.map(tecla).join('')}${accion}
@@ -305,15 +311,14 @@ const _lineas = new WeakMap();
  * @param {ReturnType<typeof leerCuenta>} l
  */
 function _pintarCuenta(campo, lectura, l) {
-  const html = l.mal ? `<b class="kp-cuenta__mal">${l.mal}</b>`
-    : l.pide ? `<b>${l.pide}</b>`
-      : l.cuenta ? `<b>${l.cuenta}</b>${l.dato ? `<b class="kp-cuenta__dato">${l.dato}</b>` : ''}${l.notas.map(n => `<span>${n}</span>`).join('')}` : '';
+  const parte = (clase, t) => (t ? `<span class="kp-cuenta__${clase}">${t}</span>` : '');
+  const html = parte('t kp-cuenta__mal', l.mal) + parte('t', l.pide) + parte('t', l.cuenta) + parte('t kp-cuenta__dato', l.dato) + l.notas.map(n => parte('nota', n)).join('');
   const zona = campo.closest('form') ?? campo.parentElement;
   const dibujada = zona?.querySelector('.papel__caret');
   let linea = _lineas.get(campo);
   // La tarjeta recogida en su tira (ADR 209 D3) también dice la operación.
   const tira = zona?.querySelector('[data-tira-s]');
-  if (tira) { if (html) tira.dataset.cuenta = l.mal || l.pide || l.cuenta; else delete tira.dataset.cuenta; }
+  if (tira) { if (html) tira.dataset.cuenta = l.mal || l.pide || l.dato || l.cuenta; else delete tira.dataset.cuenta; }
   if (!html) { linea?.remove(); return; }
   if (!linea?.isConnected) {
     linea = document.createElement('span');
@@ -325,7 +330,10 @@ function _pintarCuenta(campo, lectura, l) {
     else if (lectura) lectura.replaceChildren(linea);
     else (campo.closest(_CAJA) ?? campo).after(linea);
   }
-  if (linea.innerHTML !== html) linea.innerHTML = html;
+  if (linea.innerHTML === html) return;
+  linea.innerHTML = html;
+  // En una hoja larga, la operación no queda debajo de un botón fijo.
+  if (!('kpMontado' in campo.dataset)) linea.scrollIntoView?.({ block: 'nearest' });
 }
 
 /**
