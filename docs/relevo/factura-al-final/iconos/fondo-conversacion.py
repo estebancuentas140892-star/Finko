@@ -57,3 +57,13 @@ for i,(n,e,gi) in enumerate(T):
     _,x,y=mej;pos.append((n,x+dw/2,y+dh/2));pos4.append((n,x+dw/2,y+dh/2,(dw*dh)**.5*.42));a0,b0,a1,b1=max(0,x),max(0,y),min(w,x+dw),min(h,y+dh)
     lum[b0:b1,a0:a1]+=D2[b0-y:b1-y,a0-x:a1-x];Z=np.asarray(M)>40;oc[b0:b1,a0:a1]|=Z[b0-y:b1-y,a0-x:a1-x]
 print(len(pos));Image.fromarray(np.clip(base+lum*FUERZA,0,255).astype('uint8')).save(OUT)
+# De noche: el mismo relieve sobre el verde oscuro (n) o con luz de luna (l)
+g=lum.mean(-1,keepdims=True);Y,X=np.mgrid[0:h,0:w].astype(np.float32);t=(Y/h)[...,None]
+c=lambda x:np.array([int(x[i:i+2],16) for i in(1,3,5)],np.float32)
+for n,ar,ab,lz,luz in(('n','#1a4a40','#0f2f28','#9fd8bf',.0),('l','#19464a','#0e2c30','#aadccf',1)):
+    b=c(ar)*(1-t)+c(ab)*t
+    r=np.sqrt(((X-w*.74)/(w*.62))**2+((Y-h*.16)/(h*.62))**2)[...,None];gl=np.clip(1-r,0,1)**1.6*luz
+    b=b+gl*np.array([30,54,56],np.float32)
+    out=b+np.clip(g,0,None)*c(lz)/255*(.95+.9*gl)+np.clip(g,None,0)*np.array([.32,.5,.46],np.float32)*.9
+    out+=np.random.default_rng(1).normal(0,.6,(h,w,1))
+    Image.fromarray(np.clip(out,0,255).astype('uint8')).save(OUT.replace('.png','-'+n+'.png'))
