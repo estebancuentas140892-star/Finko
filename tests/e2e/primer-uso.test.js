@@ -407,7 +407,7 @@ test.describe('primer uso (ADR 271)', () => {
       const m = await page.evaluate(() => {
         const caja = document.querySelector('.pu-codigo__cuadros');
         const hoja = document.querySelector('.pu-hoja');
-        return { columnas: getComputedStyle(caja).gridTemplateColumns.split(' ').length, ancho: hoja.scrollWidth <= hoja.clientWidth, caben: [...caja.children].every(e => e.scrollWidth <= e.clientWidth) };
+        return { columnas: [...caja.children].filter(e => e.offsetTop === caja.children[0].offsetTop).length, ancho: hoja.scrollWidth <= hoja.clientWidth, caben: [...caja.children].every(e => e.scrollWidth <= e.clientWidth) };
       });
       expect(m, `${width} al ${letra} %`).toEqual({ columnas, ancho: true, caben: true });
     }
@@ -425,9 +425,10 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
         const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
         const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map(e => {
+        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map((e, n, todos) => {
+          const forma = n === 0 ? '38% 13%' : n === todos.length - 1 ? '13% 38%' : '28%';
           const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
-          return getComputedStyle(e).borderRadius === '30%' && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+          return getComputedStyle(e).borderRadius === forma && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
         });
         return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
@@ -484,7 +485,7 @@ test.describe('primer uso (ADR 271)', () => {
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
     await pasarNombre(page);
     await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
-    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro suaves, "U" redondo abajo, "O" todas. */
+    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro, "U" redondo abajo. */
     const formas = () => page.locator('.pu .pu-lugares').evaluate((caja) => {
       const modelo = caja.querySelector('.pu-lugar');
       return Array.from({ length: 9 }, (_, n) => {
@@ -492,16 +493,16 @@ test.describe('primer uso (ADR 271)', () => {
         return [...caja.children].map((c) => {
           const e = getComputedStyle(c);
           const p = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(l => e[`border${l}Radius`]).join(' ');
-          return { '44px 14px 44px 14px': 'C', '14px 44px 14px 44px': 'D', '28px 28px 28px 28px': '-', '32px 32px 32px 32px': '-', '14px 14px 44px 44px': 'U', '44px 44px 44px 44px': 'O' }[p] ?? p;
+          return { '28px 14px 28px 14px': 'C', '14px 28px 14px 28px': 'D', '28px 28px 28px 28px': '-', '14px 14px 28px 28px': 'U' }[p] ?? p;
         }).join('');
       });
     });
-    expect(await formas(), 'de a tres').toEqual(['O', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
+    expect(await formas(), 'de a tres').toEqual(['-', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
     await page.setViewportSize({ width: 320, height: 800 });
     await page.reload();
     await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
-    expect(await formas(), 'de a dos').toEqual(['O', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
+    expect(await formas(), 'de a dos').toEqual(['-', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
   });
 
   test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {

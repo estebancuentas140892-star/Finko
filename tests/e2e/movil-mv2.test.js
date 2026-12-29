@@ -211,11 +211,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // La sección nueva arranca arriba, no a la altura de la anterior.
     await expect.poll(() => scrollY(page)).toBeLessThan(5);
 
-    const volver = page.locator('#sec-movimientos .section__volver--contexto');
-    await expect(volver).toHaveText('Gastos');
-    await expect(page.locator('#sec-movimientos > .section__volver:not(.section__volver--contexto)')).toBeHidden();
-
-    await volver.click();
+    // Sin flecha: se vuelve con el gesto o el botón del teléfono (ADR 385 D13).
+    await expect(page.locator('#sec-movimientos [aria-label^="Volver a"]')).toHaveCount(0);
+    await page.goBack();
     await expect(page.locator('#sec-gast.active')).toBeVisible();
     // De vuelta en la misma fila, a la misma altura de la pantalla.
     await expect.poll(() => page.evaluate((id) => Math.round(
@@ -227,15 +225,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect.poll(() => page.evaluate((id) => Math.round(
       document.querySelector(`#lista-gastos .dia-gasto[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
       .toBeLessThan(leida.top + 4);
-  });
-
-  test('por la barra inferior no aparece volver contextual', async ({ page }) => {
-    await seedConGastos(page);
-    await page.goto('/#gast');
-    await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('.sidebar .nav-item[href="#dash"]');
-    await expect(page.locator('#sec-dash.active')).toBeVisible();
-    await expect(page.locator('.section__volver--contexto')).toHaveCount(0);
   });
 
   test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
@@ -540,15 +529,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(sec.locator('[data-action="registrar-segun-seccion"]:visible')).toHaveCount(1);
     await expect(sec.locator('.medeben-vacio [data-action="registrar-segun-seccion"]')).toHaveText('Registrar un préstamo');
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
-  });
-
-  test('Movimientos desde "Más" no tiene volver: es nivel raíz (ADR 106 D6)', async ({ page }) => {
-    await seedConTipos(page);
-    await page.goto('/#dash');
-    await page.locator('.nav-item[data-section="mas"]').click();
-    await page.locator('#sec-mas .mas-parte[data-parte="movimientos"]').click();
-    await expect(page.locator('#sec-movimientos.active')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#sec-movimientos > .section__volver:visible')).toHaveCount(0);
   });
 
   // MOV.4 (ADR 200 D2): supera el ADR 105. Un solo botón Filtros; lo puesto
@@ -962,9 +942,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
     await expect(page.locator('#modal-dia-calendario[data-open]')).toHaveCount(0);
 
-    const volver = page.locator('#sec-compromisos .section__volver--contexto');
-    await expect(volver).toContainText('Calendario');
-    await volver.click();
+    await page.goBack();
     await expect(page.locator('#sec-agenda.active')).toBeVisible();
     await expect(page.locator('#modal-dia-calendario[data-open] .cal-detail__title')).toHaveText(/ 18 de /);
   });
@@ -1138,7 +1116,6 @@ test.describe('MV2 - escritorio sin cambios', () => {
 
     await page.locator('#sec-gast [data-action="gastos-ver-historial"]').click();
     await expect(page.locator('#sec-movimientos.active')).toBeVisible();
-    await expect(page.locator('.section__volver--contexto')).toBeHidden();
 
     // MOV.4 (ADR 200 D9): en escritorio, el mismo buscador y Filtros sobre el
     // ledger, con lo que llegó de Gastos como chip.

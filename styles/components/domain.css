@@ -4355,7 +4355,7 @@ div.meta-fila__btn { cursor: default; }
 
 /* D6 del ADR 072 (DSK.3a): los chevrons de mes dejan de ser caracteres de la
    fuente de texto y pasan al glifo del sistema. El de "mes anterior" es el
-   mismo símbolo girado, igual que `.section__volver`: la app tiene un solo
+   mismo símbolo girado: la app tiene un solo
    chevron y así los dos comparten grosor de trazo y remate. */
 .hero-gastos__chev-prev { rotate: 180deg; }
 

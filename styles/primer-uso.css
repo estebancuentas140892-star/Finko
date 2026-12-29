@@ -69,7 +69,7 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 /* "¿Dónde tienes tu dinero?": Tino, con la libreta, espera lo que se toque. */
 /* Volver es la punta de la pantalla, con su curva dorada, como en Registrar
    (ADR 385 D10 y 381 D21): llega hasta el borde y se toca toda. */
-.pu__volver { display: flex; flex: none; align-items: center; align-self: flex-start; justify-content: center; position: relative; box-sizing: border-box; width: min(66px, 100% + 2 * var(--pu-orilla, 14px)); height: calc(var(--pu-arriba, 20px) + 42px); margin: calc(2px - var(--pu-arriba, 20px)) 0 6px calc(-1 * var(--pu-orilla, 14px)); padding: 0; border: solid var(--fk-pz-girasol); border-width: 0 2px 2px 0; border-radius: 0 0 32px; background: var(--fk-volver-fondo); box-shadow: 0 5px 12px rgb(0 0 0 / 0.35); color: inherit; font-size: 0; cursor: pointer; }
+.pu__volver { display: flex; flex: none; align-items: center; align-self: flex-start; justify-content: center; position: relative; box-sizing: border-box; width: min(66px, 100% + 2 * var(--pu-orilla, 14px)); height: calc(var(--pu-arriba, 20px) + 42px); margin: calc(2px - var(--pu-arriba, 20px)) 0 6px calc(-1 * var(--pu-orilla, 14px)); padding: 0; border: solid var(--fk-pz-girasol); border-width: 0 2px 2px 0; border-radius: 0 0 32px; background: var(--fk-volver-fondo); box-shadow: 0 5px 12px var(--fk-ini-sombra); color: inherit; font-size: 0; cursor: pointer; }
 .pu__volver:active { filter: brightness(1.2); }
 .primer-uso .pu__volver.pu__volver:focus-visible { outline: 3px solid var(--fk-pz-girasol); outline-offset: -7px; }
 .pu-cuadro { position: relative; display: flex; flex: none; flex-direction: column; gap: 10px; margin: -28px var(--pu-salto) 0; padding: 16px 14px 0; border-radius: 30px 30px 0 0; background: var(--fk-bg-base); box-shadow: 0 -10px 24px rgb(0 0 0 / 0.28); clip-path: inset(-40px 0 0); }
@@ -247,9 +247,11 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
 .pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
-/* El ícono de cada lugar es el mismo de Mis cuentas y de Inicio: las cuatro puntas
-   suaves, en cualquier renglón, sin acercarse a sus esquinas (ADR 383 D4). */
-.pu .pu-listo > .pu-teja > .bank-avatar { width: 40px; height: 40px; border-radius: 30%; }
+/* El ícono de cada lugar sigue la lista: el primero, como el logo; el último, su
+   espejo; los de en medio, las cuatro puntas suaves (ADR 385 D14, supera el 383 D4). */
+.pu .pu-listo > .pu-teja > .bank-avatar { width: 40px; height: 40px; border-radius: var(--ficha, 28%); }
+.pu--lista .pu-listo:nth-child(1 of .pu-listo) { --ficha: 38% 13% 38% 13%; }
+.pu--lista .pu-listo:nth-last-child(1 of .pu-listo) { --ficha: 13% 38% 13% 38%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
 .pu-despues > .icon { --fk-icon-size: 20px; }
 .pu--abierto .pu-despues { display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -287,9 +289,13 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-codigo__campo { container-type: inline-size; position: relative; margin-top: 8px; }
 .pu-codigo input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; border: 0; opacity: 0; font-size: 1rem; cursor: text; }
 /* Con la letra muy grande, o en un celular angosto, van de a cuatro. */
-.pu-codigo__cuadros { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
-@container (max-width: 17.5rem) { .pu-codigo__cuadros { grid-template-columns: repeat(4, 1fr); } }
-.pu-codigo__cuadros > span { display: grid; place-items: center; min-height: max(56px, 2.4rem); border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); font-family: var(--fk-font-display); font-size: 1.5rem; font-weight: var(--fk-font-extrabold); }
+/* Dos grupos de cuatro: redondos por fuera y rectos por dentro. */
+.pu-codigo__cuadros { display: grid; grid-template-columns: repeat(4, 1fr) 4px repeat(4, 1fr); gap: 4px; }
+.pu-codigo__cuadros > span:nth-child(5) { grid-column: 6; }
+@container (max-width: 17.5rem) { .pu-codigo__cuadros { grid-template-columns: repeat(4, 1fr); } .pu-codigo__cuadros > span:nth-child(5) { grid-column: 1; } }
+.pu-codigo__cuadros > span { display: grid; place-items: center; min-height: max(56px, 2.4rem); border-radius: 5px; background: var(--fk-pieza-nombre); font-family: var(--fk-font-display); font-size: 1.5rem; font-weight: var(--fk-font-extrabold); }
+.pu-codigo__cuadros > span:nth-child(4n + 1) { border-radius: 16px 5px 5px 16px; }
+.pu-codigo__cuadros > span:nth-child(4n) { border-radius: 5px 16px 16px 5px; }
 .pu-codigo:focus-within [data-sigue] { box-shadow: inset 0 0 0 3px var(--fk-pz-girasol); }
 .pu-hoja__donde { display: flex; flex-direction: column; justify-content: center; gap: 2px; box-sizing: border-box; min-height: 60px; margin: 0; padding: 8px 14px; border-radius: var(--pu-punta); background: var(--fk-pieza-nombre); font-size: min(1.0625rem, 6vw); line-height: 1.25; text-align: center; text-wrap: balance; }
 .pu-hoja--codigo > .pu-boton { border-radius: var(--pu-punta) var(--pu-punta) var(--pu-curva) var(--pu-curva); }
@@ -299,7 +305,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-otros h2:focus { outline: none; }
 .pu-otros > .pu-lugares { flex: none; }
 .pu-otros .pu-despues { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 14px 14px var(--fk-aviso-curva) var(--fk-aviso-curva); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-weight: var(--fk-font-bold); cursor: pointer; text-align: center; justify-content: center; }
-.pu-otros .pu-despues > .pu-hoja__cerrar { display: none; }
+.pu-otros .pu-despues > .icon { display: none; }
 html[data-teclado] .pu-hoja { bottom: calc(100dvh - var(--fk-vv-alto, 100dvh)); max-height: var(--fk-vv-alto); }
 @media (min-width: 1024px) {
   .pu__tino { --tino-sol: 230px !important; container-type: normal; flex: 1 1 120px; width: var(--tino-sol); min-height: 170px; }

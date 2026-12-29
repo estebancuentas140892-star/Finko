@@ -138,7 +138,7 @@ test('la línea del fondo dice con el color qué queda y qué se usa', async ({ 
   expect(toda.pedazos).toEqual([larga.marcas[1]]);
 });
 
-// ADR 385 D13: Volver es la punta de la pantalla. En Gastos y Ahorro las pestañas la tapaban.
+// ADR 385 D13: Volver es la punta de la pantalla en Buscar, y las secciones no la llevan.
 for (const [ancho, alto] of [[320, 568], [393, 873], [430, 932]]) {
   test(`Volver llega a la esquina y se puede tocar, ${ancho} de ancho`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
@@ -150,17 +150,13 @@ for (const [ancho, alto] of [[320, 568], [393, 873], [430, 932]]) {
         return [Math.round(r.left), Math.round(r.top), r.height >= 44, e.contains(document.elementFromPoint(r.left + 30, r.top + 22))];
       })).toEqual([0, 0, true, true]);
     };
-    for (const seccion of ['gast', 'fondo', 'tesoreria']) {
-      await page.evaluate(() => { location.hash = 'agenda'; });
-      await expect(page.locator('#sec-agenda')).toBeVisible();
-      // Con un enlace adentro de la sección, como quien toca un pago del Calendario.
-      await page.evaluate(s => {
-        const a = Object.assign(document.createElement('a'), { href: `#${s}` });
-        document.getElementById('sec-agenda').append(a);
-        a.click();
-        a.remove();
-      }, seccion);
-      await enLaEsquina(page.locator(`#sec-${seccion} > .section__volver:visible`));
+    for (const seccion of ['gast', 'fondo', 'tesoreria', 'movimientos', 'agenda']) {
+      await page.evaluate(h => { location.hash = h; }, seccion);
+      await expect(page.locator(`#sec-${seccion}`)).toBeVisible();
+      await expect(page.locator(`#sec-${seccion} [aria-label^="Volver a "]:visible`)).toHaveCount(0);
     }
+    await page.evaluate(() => { location.hash = 'mas'; });
+    await page.locator('#sec-mas .mas-buscar').click();
+    await enLaEsquina(page.locator('.buscar__barra > .boton-cab'));
   });
 }
