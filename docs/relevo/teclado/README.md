@@ -8,13 +8,15 @@
 
 **Lo que pidió (2026-12-28):** el teclado de hoy no le gusta. En Intermedio y Avanzado, coma para los decimales y cálculos, para dividir una cuenta o multiplicar unos productos.
 
-**Estado:** en diseño. Se ve en [opciones](opciones.jpg) y [detalles](detalles.jpg), y se toca en [`muestra.html`](muestra.html).
+Después pidió el porcentaje: saber cuánto le quitan en un préstamo y qué porcentaje le deja algo. Y tener las operaciones que más se usan.
+
+**Estado:** en diseño. Se ve en [opciones](opciones.jpg), [porcentaje](porcentaje.jpg) y [detalles](detalles.jpg), y se toca en [`muestra.html`](muestra.html).
 
 | Opción | Cómo es |
 |---|---|
-| **A, recomendada** | Los signos en una columna, al lado de los números. Mide lo mismo que en Principiante |
-| B | Los signos en una fila arriba. Teclas más anchas, pero ocupa una fila más |
-| C | Un botón "Calcular" que pregunta con palabras. Un toque más por cada signo |
+| **A, recomendada** | Los signos en una columna, al lado de los números, y el % abajo, junto a borrar. Mide lo mismo que en Principiante |
+| B | Los signos y el % en una fila arriba. Teclas más anchas, pero ocupa una fila más |
+| C | Un botón "Calcular" que pregunta con palabras, también por el porcentaje. Un toque más por cada signo |
 
 **Igual en las tres**
 
@@ -24,6 +26,22 @@
 4. Primero multiplica y divide, y después suma y resta. Sin centavos escritos, el resultado va en pesos completos.
 5. Dividir entre cero, dar menos que cero o pasar de 12 cifras: lo dice en ámbar y "Listo" se apaga.
 6. Se guarda solo el resultado, no la operación.
+
+**El porcentaje**
+
+| Al tocar %, con un valor escrito | Ejemplo | Sale en grande | Debajo |
+|---|---|---|---|
+| Sacar un porcentaje | 3 % de 500.000 | $15.000 | sumado, $515.000; restado, $485.000 |
+| Qué porcentaje es | de 120.000 a 150.000 | $30.000 | 25 % más |
+| Sumar un porcentaje | 84.500 + 10 % | $92.950 | |
+| Quitar un porcentaje | 80.000 - 10 % | $72.000 | |
+
+- **Un porcentaje nunca se guarda como dinero:** se lee, y "Listo" deja los pesos.
+- Con una operación a medias no pregunta: "80.000 - 10" y % lo aplica de una vez.
+- El porcentaje de un préstamo se puede multiplicar: 3 % de 500.000 × 6 meses.
+- Cuentas ya comprobadas en la muestra, además de dividir, multiplicar con coma y borrar paso a paso.
+
+**Al aprobarse:** se prueba también como quien toca sin leer, al azar y al revés (regla del usuario, 2026-12-28).
 
 **Al programarlo**
 

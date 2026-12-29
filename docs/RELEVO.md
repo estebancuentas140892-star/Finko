@@ -58,7 +58,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
 ### El teclado de los valores (cuenta de Carlos Mario)
-- Rama `claude/project-thread-vmou19`, PR 266, ADR 387. 2026-12-28, 10 p. m. El usuario no quiere el de hoy: uno nuevo, con coma y cálculos en Intermedio y Avanzado.
+- Rama `claude/project-thread-vmou19`, PR 266, ADR 387. 2026-12-28, 10 p. m. El usuario no quiere el de hoy: uno nuevo, con coma, cálculos y porcentaje en Intermedio y Avanzado.
 - **Se espera:** que escoja entre A, B y C ([opciones y muestra](relevo/teclado/README.md)). Se conserva lo del PR 253: cabe en medio ancho y 360 px de alto, y `data-teclado="finko"`.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
