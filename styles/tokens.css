@@ -532,10 +532,10 @@
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
   --fk-ruta-plata: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
+  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
   --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
   --fk-ruta-tinta: #12302a;
-  --fk-ruta-hueco: rgba(0, 50, 38, 0.13);
-  --fk-ruta-hondo: inset 0 1.5px 3px rgba(0, 40, 30, 0.28);
+  --fk-ruta-paso: #0f6b45;
   --fk-esmeralda-hundida: linear-gradient(180deg, #0f5a3a, #177a4d);
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
   --fk-noche-farol: radial-gradient(circle at 50% 45%, #f7cd6b, #dba23a 60%, #a9721d);
