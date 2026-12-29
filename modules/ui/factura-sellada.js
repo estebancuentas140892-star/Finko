@@ -135,6 +135,36 @@ function _desenrollar(papel, fila) {
   _corre(papel, [{ transform: `translateY(${r.top - q.top}px)`, clipPath: corte, opacity: 0.25 }, { transform: 'none', clipPath: corte, opacity: 1, offset: 0.4 }, { transform: 'none', clipPath: 'inset(0)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' }).onfinish = _terminarYa;
 }
 
+/** "Ver dónde quedó": el papel se enrolla en su renglón de Día a día, que tarda unos cuadros en pintarse. */
+function _enrollar(papel, caja, id, espera = 30) {
+  const fila = document.querySelector(`#sec-gast.active .dia-gasto[data-id="${CSS.escape(id)}"]`);
+  if (!fila) { if (espera) requestAnimationFrame(() => _enrollar(papel, caja, id, espera - 1)); else papel.remove(); return; }
+  // La barra de abajo tapa lo último: si el renglón cae ahí, sube.
+  if (fila.getBoundingClientRect().bottom > window.innerHeight - 110) fila.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const r = fila.getBoundingClientRect();
+  papel.animate([
+    { transform: 'none', clipPath: 'inset(0)', opacity: 1 },
+    { transform: `translateY(${r.top - caja.top}px)`, clipPath: `inset(0 0 ${Math.max(0, caja.height - r.height)}px 0)`, opacity: 0.9, offset: 0.85 },
+    { transform: `translateY(${r.top - caja.top}px)`, clipPath: `inset(0 0 ${Math.max(0, caja.height - r.height)}px 0)`, opacity: 0 },
+  ], { duration: 440, easing: 'cubic-bezier(0.6, 0, 0.4, 1)', fill: 'both' }).onfinish = () => papel.remove();
+}
+
+function _verDonde() {
+  const { id } = _f;
+  if (_anima.length) _terminarYa();
+  const papel = _el('factura-papel').firstElementChild;
+  const caja = papel.getBoundingClientRect();
+  _cerrar(() => {
+    _hacer('ir-a-seccion', { target: 'gast' });
+    if (_quieto() || typeof papel.animate !== 'function') return;
+    papel.classList.add('fsel__rollo');
+    papel.setAttribute('aria-hidden', 'true');
+    Object.assign(papel.style, { left: `${caja.left}px`, top: `${caja.top}px`, width: `${caja.width}px` });
+    document.body.append(papel);
+    _enrollar(papel, caja, id);
+  });
+}
+
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 const _par = (a, b) => `<div class="fsel__par">${a}${b}</div>`;
@@ -215,7 +245,7 @@ export function initFacturaSellada() {
   const overlay = _overlay();
   if (!overlay) return;
   const acciones = {
-    'factura-ver': () => { const { ver } = _f; _cerrar(ver ?? (() => _hacer('ir-a-seccion', { target: 'gast' }))); },
+    'factura-ver': _verDonde,
     'factura-deshacer': _deshacer,
     'factura-otro': () => _cerrar(_f.otro),
     'factura-corregir': () => { const { id } = _f; _cerrar(() => _hacer('recibo-abrir', { id })); },

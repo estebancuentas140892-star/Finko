@@ -81,3 +81,13 @@ for (const [ancho, alto] of [[320, 568], [360, 640], [430, 932]]) {
     });
   }
 }
+
+test('"Ver dónde quedó" enrolla el papel en su renglón y lo quita', async ({ page }) => {
+  await abrir(page, 'dash');
+  await anotar(page, ['8', '000'], 'Pan');
+  await guardarAMano(page);
+  await factura(page).getByRole('button', { name: 'Ver dónde quedó' }).click();
+  await expect(page.locator('#sec-gast.active .dia-gasto')).toContainText('Pan');
+  await expect(page.locator('.fsel__rollo')).toHaveCount(0);
+  await expect(factura(page)).toHaveCount(0);
+});

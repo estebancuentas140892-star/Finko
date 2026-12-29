@@ -21,6 +21,9 @@
   .fsel__papel.fac { margin: 0 0 18px; color: var(--fk-tiquete-tinta); }
   .fsel[data-sale] .fsel__papel { filter: none; }
 
+  /* Al ver dónde quedó: suelto sobre la página mientras se enrolla. */
+  .fsel__papel.fsel__rollo { position: fixed; z-index: var(--fk-z-toast); margin: 0; pointer-events: none; }
+
   /* ── EL PAPEL ─────────────────────────────────────────────── */
   .fsel__papel :is(.fsel__que, .fsel__total, .fsel__legal) { margin: 0; }
   .fsel__papel :is(.fsel__que, .fsel__total) { color: var(--fk-tiquete-tinta); }
