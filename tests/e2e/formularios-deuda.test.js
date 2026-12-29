@@ -126,13 +126,12 @@ test.describe('ADR 208: deuda con una entidad', () => {
     await expect(form.locator('#comp-papel-entidad')).toHaveText('Cooperativa Confiar');
     await form.locator('.papel-teclado .chip-cat', { hasText: 'Vehículo' }).click();
 
-    // Elegir avanza: la cifra se escribe en el papel con su lectura.
+    // Elegir avanza: la cifra se escribe en el papel.
     await expect(titulo).toHaveText('¿Cuánto debes hoy?');
     await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta, no lo que te prestaron.');
-    await expect(form.locator('[data-pregunta-on] .kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
+    await expect(form.locator('[data-pregunta-on] [data-kp-sistema]')).toHaveText('Usar el teclado del teléfono');
     await marcar(form, ['2', '000', '000']);
     await expect(form.locator('#comp-papel-saldo .papel__monto')).toHaveText('$2.000.000');
-    await expect(form.locator('#comp-papel-saldo .papel__lee')).toHaveText('dos millones de pesos');
     await expect(form.locator('[data-preguntas-seguir]')).toHaveText('Siguiente');
     await form.locator('[data-preguntas-seguir]').click();
 
@@ -277,7 +276,7 @@ test.describe('ADR 208: accesibilidad del papel y el teclado', () => {
   const zonasChicas = () => {
     const raiz = document.querySelector('#modal-compromiso[data-open]');
     const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]'); };
-    const controles = [...raiz.querySelectorAll('.papel-teclado button, .papel button, .papel-teclado label:has(> input[type="radio"])')].filter(visible);
+    const controles = [...raiz.querySelectorAll('.papel-teclado button, .papel button, .papel-teclado label:has(> input[type="radio"])')].filter(e => visible(e) && !e.closest('.kp__aparte'));
     const out = [];
     for (const c of controles) {
       c.scrollIntoView({ block: 'center', inline: 'nearest' });

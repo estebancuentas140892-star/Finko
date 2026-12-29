@@ -80,7 +80,8 @@ function _bandejaDe(campo) {
   for (const tipo of ['pointerdown', 'mousedown']) bandeja.addEventListener(tipo, (e) => e.preventDefault());
   const teclado = montarTecladoFinko(bandeja.querySelector('[data-kp-zona]'), campo, null, { modo, max: Number(campo.dataset.tecladoMax) || 9 });
   bandeja.addEventListener('click', (e) => {
-    if (e.target.closest('[data-kp-listo]')) cerrarTecladoFlotante({ soltar: true });
+    // Con una cuenta que no da, "Listo" no la borra: arriba dice por qué.
+    if (e.target.closest('[data-kp-listo]')) { if (!bandeja.querySelector('.kp--mal')) cerrarTecladoFlotante({ soltar: true }); }
     // Eligió el teclado del teléfono: la bandeja se va y el campo lo abre.
     else if (e.target.closest('[data-kp-sistema]') && S.config?.tecladoTelefono === true) cerrarTecladoFlotante();
   });

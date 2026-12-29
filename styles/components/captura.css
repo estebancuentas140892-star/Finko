@@ -283,6 +283,9 @@
   .kp--dinero [data-tecla="7"] { border-bottom-left-radius: var(--kp-esquina); }
   .kp--dinero:not(.kp--accion) [data-tecla="000"] { border-bottom-right-radius: var(--kp-esquina); }
   .kp-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kp-cuenta { scroll-margin: 64px 0 4px; }
+  /* "Listo" ya está en el teclado; guardar vuelve al cerrarlo. */
+  html[data-teclado="finko"] .mano .anotar__pie { display: none; }
   .kp-menu .kp__k--sd { border-top-right-radius: var(--kp-punta); }
 }
 
@@ -296,6 +299,8 @@
 .papel .kp-cuenta { color: var(--fk-factura-tinta); }
 .papel .kp-cuenta__nota { color: var(--fk-factura-tinta-2); }
 .papel .kp-cuenta__mal { color: var(--fk-papel-aviso); }
+/* Sobre una portada de color, con su letra. */
+.mano-arriba .kp-cuenta, .mano-arriba .kp-cuenta__nota, .mano-arriba .kp-cuenta__mal { color: inherit; }
 /* En la tarjeta viva ocupa el lugar de su línea de apoyo. */
 .kp-cuenta + .tviva__sub { display: none; }
 
@@ -910,7 +915,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   place-items: center;
   width: 32px;
   height: 32px;
-  margin: -6px 0 -6px 2px;
+  margin: -6px 6px -6px 2px;
   vertical-align: middle;
   border: 0;
   border-radius: 50%;
@@ -6371,11 +6376,6 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
 }
 :is(.kp--decimal, .kp--entero) > .btn.kp__accion { grid-column: 1 / -1; border-bottom-left-radius: var(--kp-esquina); }
 .kp > .kp__accion .icon { flex: none; width: 22px; height: 22px; }
-/* Sin escribir, o con una cuenta que no da: apagada, y responde. */
-:is(.kp--vacio > .btn.kp__accion:not([data-vacio-sigue]), .kp--mal > .btn.kp__accion) {
-  background: color-mix(in srgb, var(--fk-text-secondary) 22%, var(--fk-tecla-bg));
-  color: color-mix(in srgb, var(--fk-text-primary) 50%, var(--fk-text-secondary));
-}
 .kp-oculto .kp:not(.kp--accion) { display: none; }
 .kp-oculto .kp.kp--accion { display: grid; grid-template-columns: minmax(0, 1fr); }
 .kp-oculto .kp.kp--accion .kp__k { display: none; }
@@ -6635,7 +6635,7 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
   place-items: center;
   width: 32px;
   height: 32px;
-  margin: -6px 0 -6px 2px;
+  margin: -6px 6px -6px 2px;
   padding: 0;
   border: 0;
   border-radius: 50%;

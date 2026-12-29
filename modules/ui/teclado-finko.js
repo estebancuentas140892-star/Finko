@@ -243,7 +243,9 @@ export function recogerBandeja(bandeja, recoger, { pregunta = '', valor = '', fo
     if (foco) barra.focus({ preventScroll: true });
   } else {
     delete bandeja.dataset.recogida;
-    if (foco && antes) bandeja.querySelector('[data-pregunta-on] [data-kp-ocultar], .kp-zona:not([hidden]) [data-kp-ocultar]')?.focus({ preventScroll: true });
+    // A la primera tecla; el de letras, a su "Ocultar".
+    if (foco && antes) (bandeja.querySelector('[data-pregunta-on] .kp__k, .kp-zona:not([hidden]) .kp__k')
+      ?? bandeja.querySelector('[data-kp-ocultar]'))?.focus({ preventScroll: true });
   }
   if (antes !== recoger) bandeja.dispatchEvent(new CustomEvent('bandeja:cambio', { bubbles: true, detail: { recogida: recoger, foco } }));
 }
@@ -314,7 +316,7 @@ function _pintarCuenta(campo, lectura, l) {
   const parte = (clase, t) => (t ? `<span class="kp-cuenta__${clase}">${t}</span>` : '');
   const html = parte('t kp-cuenta__mal', l.mal) + parte('t', l.pide) + parte('t', l.cuenta) + parte('t kp-cuenta__dato', l.dato) + l.notas.map(n => parte('nota', n)).join('');
   const zona = campo.closest('form') ?? campo.parentElement;
-  const dibujada = zona?.querySelector('.papel__caret');
+  const dibujada = zona?.querySelector('.papel__caret') ?? zona?.querySelector('.papel__l--on .papel__monto--vacio, .papel__cifra .papel__monto--vacio');
   let linea = _lineas.get(campo);
   // La tarjeta recogida en su tira (ADR 209 D3) también dice la operación.
   const tira = zona?.querySelector('[data-tira-s]');

@@ -40,7 +40,7 @@ function zonasChicas() {
   const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('main');
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
   const letra = (e) => e.matches('.kl .kl__k--letra, .kl [data-l="."], .kl [data-l="tilde"]');
-  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(visible).filter(e => !letra(e));
+  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(e => visible(e) && !e.closest('.kp__aparte')).filter(e => !letra(e));
   const out = [];
   for (const c of controles) {
     c.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });

@@ -255,7 +255,7 @@ describe('ENT.1 (ADR 218) - una sola bandeja', () => {
     bandeja.querySelector('.bandeja-barra__v').click();
     expect('recogida' in bandeja.dataset).toBe(false);
     expect(campo.value).toBe('5');
-    expect(document.activeElement).toBe(raiz.querySelector('[data-kp-ocultar]'));
+    expect(document.activeElement).toBe(raiz.querySelector('[data-tecla="1"]'));
     tocar('0');
     expect(campo.value).toBe('50');
   });
