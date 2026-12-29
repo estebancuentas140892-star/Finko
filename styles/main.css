@@ -39,7 +39,9 @@
 @import './mano.css' layer(captura);
 @import './apunte.css' layer(captura);
 @import './entrada.css' layer(captura);
+@import './tres-preguntas.css' layer(captura);
 @import './factura-viva.css' layer(captura);
+@import './factura-sellada.css' layer(captura);
 @import './dia.css' layer(captura);
 @import './piezas-metal.css' layer(captura);
 @import './fijos.css' layer(captura);

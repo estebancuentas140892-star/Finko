@@ -45,7 +45,7 @@
   body.light-theme:not(.kid) .pu--nombre .pu__salidas > .pu-enlace { box-shadow: var(--fk-metal-plata-borde); }
 
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
-  body.light-theme:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
+  body.light-theme:not(.kid) .modal-overlay:not(.anotar, .fsel, .buscar, .primer-uso, .leccion-overlay) > .modal,
   body.light-theme:not(.kid) .mini-hoja__panel,
   body.light-theme:not(.kid) .pu-hoja,
   body.light-theme:not(.kid) .pu-cuadro { background: var(--fondo); }

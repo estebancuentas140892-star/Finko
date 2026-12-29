@@ -26,12 +26,13 @@ import { guardarConElGasto, tarjetasConCupo } from '../dominio/documentos/index.
 import { gastosDelDia, htmlFilaGasto, nombreDelGasto, origenDelGasto, plata } from '../dominio/gastos/dia.js';
 import { limiteDeLaCategoria, piezasDelMes } from '../dominio/gastos/dia-datos.js';
 import { borrarGasto, corregirGasto } from '../dominio/gastos/index.js';
-import { totalGastos } from '../dominio/gastos/logic.js';
+import { esDelDiaADia, totalGastos } from '../dominio/gastos/logic.js';
 import { mesTopeGastos } from '../dominio/gastos/view.js';
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas, ayer, categoriasParaElegir, detalleDe } from './anotar-datos.js';
 import * as vista from './anotar-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
+import { abrirFactura } from './factura-sellada.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaCobro } from './en-moneda.js';
@@ -45,6 +46,9 @@ const _el = id => document.getElementById(id);
 const _overlay = () => _el('modal-dia');
 const _mini = () => _el('dia-mini').firstElementChild;
 const _enTelefono = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
+
+/** Desde su sección, todos; desde Movimientos o el buscador, los del día a día. */
+const _tieneFactura = ({ id, desde }) => desde !== 'movimientos' || (S.gastos ?? []).some(g => g.id === id && esDelDiaADia(g));
 
 /** El gasto del recibo abierto. */
 let _id = '';
@@ -147,7 +151,7 @@ function _htmlRecibo(g) {
 export function abrirRecibo(id) {
   _id = id;
   const g = _gasto();
-  if (g) _mostrar('Tu gasto', _htmlRecibo(g));
+  if (g) _mostrar('Corregir tu gasto', _htmlRecibo(g));
 }
 
 const _lista = (titulo, cuerpo) => ({ titulo, cuerpo });
@@ -314,8 +318,9 @@ export function initReciboGasto() {
   if (!_overlay()) return;
   const detalleDeSiempre = accionRegistrada('gasto-detalle');
   const acciones = {
-    // Desde Movimientos y el buscador sigue su hoja, que ofrece deshacer.
-    'gasto-detalle': (el, e) => (_enTelefono() && el.dataset.desde !== 'movimientos' ? abrirRecibo(el.dataset.id) : detalleDeSiempre?.(el, e)),
+    // Su factura con el sello (ADR 381). Lo que no es del día a día (un pago, un abono) sigue en su hoja.
+    'gasto-detalle': (el, e) => { if (!_enTelefono() || !_tieneFactura(el.dataset) || !abrirFactura(el.dataset.id, { fila: el })) detalleDeSiempre?.(el, e); },
+    'recibo-abrir': el => abrirRecibo(el.dataset.id),
     'dia-categoria': el => _abrirCategoria(el.dataset.categoria),
     'dia-otras': _abrirOtras,
     'dia-elegir-mes': _elegirMes,

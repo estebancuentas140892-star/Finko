@@ -32,12 +32,9 @@ body .pu--saludo > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 22
 /* La pregunta es el rótulo del nombre; el título queda para quien escucha la pantalla. */
 .pu--saludo .pu-cuadro > .pu__titulo { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* El nombre abre el conjunto con la misma plata de las salidas, que lo cierran. */
-.pu--saludo .pu-nombre,
-.pu--saludo .pu-nombre:focus-within { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
-.pu--saludo .pu-nombre > label { color: inherit; font-size: min(1.1875rem, 5.4vw); font-weight: var(--fk-font-bold); }
+.pu--saludo .pu-nombre > label { font-size: min(1.1875rem, 5.4vw); }
 /* El aviso ocupa lo mismo que la pregunta: el campo no se encoge al salir. */
 .pu--saludo .pu-nombre .pu-falta { align-items: center; min-height: calc(1.35 * min(1.1875rem, 5.4vw)); }
-.pu--saludo .pu-nombre textarea::placeholder { color: color-mix(in srgb, var(--fk-metal-plata-tinta) 80%, transparent); opacity: 1; }
 body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); }
 /* Todo es un solo conjunto: el nombre lo abre y lo último lo cierra. */
 .pu--saludo .pu-cuadro > .pu__salidas { margin-top: 0; }

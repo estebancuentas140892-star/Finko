@@ -2640,6 +2640,22 @@
     </div>
   </div>
 
+  <!-- LA FACTURA CON SU SELLO (ADR 381): sale al aprobar un gasto y al tocarlo, en el teléfono. ui/factura-sellada.js. -->
+  <div class="modal-overlay fsel con-mini con-portada" id="modal-factura"
+       role="dialog" aria-modal="true" aria-labelledby="factura-titulo" aria-hidden="true">
+    <div class="modal fsel__hoja">
+      <header class="fsel__cab">
+        <h2 id="factura-titulo" tabindex="-1">Tu gasto</h2>
+        <button class="ent-punta ent-punta--cerrar" type="button" data-action="modal-close" aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="fsel__ranura" aria-hidden="true"></div>
+      <div class="fsel__boca" id="factura-papel"></div>
+      <div class="fsel__botones" id="factura-pie"></div>
+    </div>
+  </div>
+
   <!-- UN PAGO FIJO (ADR 277): pagarlo, su detalle y el mes, en el teléfono: ui/recibo-fijo.js. -->
   <div class="modal-overlay modal-overlay--sheet con-mini" id="modal-fijo"
        role="dialog" aria-modal="true" aria-labelledby="fijo-hoja-titulo" aria-hidden="true">

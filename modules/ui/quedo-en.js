@@ -7,7 +7,10 @@
 import { verCuadroDelDia } from '../dominio/gastos/index.js';
 import { parte } from '../infra/partes.js';
 import { dispatch } from './actions.js';
+import { abrirFactura } from './factura-sellada.js';
 import { mostrarToast } from './toast.js';
+
+const _enTelefono = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
 
 function _irA(accion, datos) {
   const puente = document.createElement('button');
@@ -20,10 +23,13 @@ function _irA(accion, datos) {
  *   lo que abre su detalle; sin él, "Ver" va a la parte. `titulo`: lo que se
  *   dice si no es "Quedó en ...". `despues`: lo que se ofrece al terminar.
  *   `otro`: apuntar otro, en lugar de "Ver" ("Apunte rápido"). `cifras` y
- *   `escena`: las de `mostrarToast()`.
+ *   `escena`: las de `mostrarToast()`. `volver`: a lo que se había llenado, al
+ *   deshacer. Un gasto, en el teléfono, no se dice con un aviso: sale su
+ *   factura con el sello (ADR 381 D1). `enAviso`: se abrió otra ventana, y no va encima.
  */
-export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, cifras, escena }) {
+export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, volver, enAviso, cifras, escena }) {
   if (donde === 'gast') verCuadroDelDia();
+  if (ver?.accion === 'gasto-detalle' && !enAviso && _enTelefono() && abrirFactura(ver.id, { recien: true, titulo, deshacer, otro, volver, despues })) return;
   mostrarToast({
     titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle, cifras, escena,
     accion: { texto: 'Deshacer', alTocar: deshacer },

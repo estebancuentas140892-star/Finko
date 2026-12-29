@@ -847,12 +847,20 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
 
   /* "Apunte rápido" (ADR 324): la portada termina en la curva de Inicio y baja
      con lo de arriba; el título, que no baja, lleva el mismo color. */
+  /* La factura con su sello (ADR 381 D3): sale sobre el verde noche de Registrar. */
+  body:not(.kid) .modal-overlay.fsel { background: linear-gradient(170deg, var(--portada-1), var(--portada-2) 70%); }
+  body:not(.kid) .modal-overlay.fsel::after { display: none; }
   body:not(.kid) .modal-overlay.mano[data-pantalla="apunte"] { background: var(--fk-bg-base); }
   body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: linear-gradient(var(--franja), transparent 56px), var(--portada-color); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba { border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--portada-color); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
   body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="apunte"] .anotar__resto { padding: 14px 12px 8px; border-radius: 0; background: none; }
+  /* Las tres preguntas (ADR 381): lo de abajo mide lo suyo y la portada toma el resto. */
+  body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"] { background: var(--fk-bg-base); }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__cab { padding-bottom: 0; }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { flex: none; padding: 10px 14px 0; border-radius: 0; background: none; }
+  @media (max-height: 700px) { body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { padding: 7px 10px 0; } }
 
   /* La portada es del color de lo que se anota (ADR 288) o de la sección donde
      se tocó el + (ADR 293). */
@@ -941,6 +949,15 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     body:not(.kid) .pu-otros > .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) { grid-template-columns: repeat(6, 1fr); }
   }
   @media (max-height: 520px) { body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar { aspect-ratio: auto; min-height: 72px; max-height: 84px; padding-block: 4px; } body:not(.kid) .pu-otros .pu-despues { min-height: 44px; padding-block: 4px; } }
+  /* Sobre "Lo hago después", la última fila cierra en punta por fuera (ADR 385). */
+  @container not (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(2n + 3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(2n + 4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
+  }
+  @container (min-width: calc(15.9rem + 12px)) {
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(3):nth-child(3n + 4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
+    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 6) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
+  }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
   /* Debajo de la lista, los que faltan miden igual entre sí. Cuatro van en una fila,

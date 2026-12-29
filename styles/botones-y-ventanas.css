@@ -72,7 +72,7 @@
   body:not(.kid) .pu-hoja { border: 0; box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -8px 24px rgb(0 0 0 / 0.3); }
   body:not(.kid) .pu-cuadro { box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -10px 24px rgb(0 0 0 / 0.28); }
 
-  body:not(.kid, .light-theme) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
+  body:not(.kid, .light-theme) .modal-overlay:not(.anotar, .fsel, .buscar, .primer-uso, .leccion-overlay) > .modal,
   body:not(.kid, .light-theme) .mini-hoja__panel,
   body:not(.kid, .light-theme) .pu-hoja,
   body:not(.kid, .light-theme) .pu-cuadro {

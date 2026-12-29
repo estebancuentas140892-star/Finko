@@ -32,6 +32,9 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **D16. Un conjunto lo cierra solo su última pieza,** y todas van a la misma distancia. Con un lugar abierto, "Agregar otro lugar" va en medio y "Ver mi dinero" cierra. En "¿Cómo te llamas?", "Continuar" va en medio y cierran las dos salidas.
 - **D17. Quitar un lugar es una caneca en la esquina de su pieza,** como Volver es la esquina de la pantalla. No es una X: la X cierra, y acá se borra el lugar con su dinero.
 - **D18. Un aviso es una pieza más de la ventana.** El grande ("No se guardó tu dinero") abre el conjunto, del material de la ventana y con un sello ámbar. Los cortos, dentro de su casilla, van centrados con el triángulo sencillo y sin sello. Al faltar aceptar, solo la casilla va en ámbar. Todos se entienden por sus palabras, no por el color. En la fila de lugares, los de los lados van en punta por fuera; acostado, la fila es bajita y los botones quedan a la vista.
+- **D19. Las casillas, sin línea dorada.** Van en la misma plata del nombre. La casilla donde se escribe se hunde y muestra el cursor; la que hay que corregir va en ámbar muy suave, con su triángulo y su frase.
+- **D20. Las respuestas a un valor raro** ("Son $50.000", "Son $50") salen del cuadro: dos piezas del mismo ancho, a la misma distancia que las demás.
+- **D21. En "¿Dónde tienes tu dinero?"** la última fila encaja con "Lo hago después": el cuadro de la izquierda lleva sus dos puntas a la izquierda, y el de la derecha, a la derecha. También cuando van de a dos.
 - **D15. "Borrador" y el número de versión** de los textos legales son solo para nosotros. La persona ve cuándo se actualizaron.
 
 ## Lo que falta
@@ -45,4 +48,6 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **Volver en una barra con Finko, o sin botón.**
 - **"Otro" estirado de lado a lado, y "Cerrar" con sello verde.**
 - **El aviso todo en ámbar** (competía con el botón), **en dos piezas** (ocupaba más) **y el sello en los avisos cortos.**
+- **En la casilla del valor:** la línea dorada alrededor, solo arriba o solo bajo la cifra, y una luz dorada detrás. Ninguna convenció.
+- **Las respuestas dentro del cuadro,** de anchos distintos, en su base o redondas.
 - **La flecha en cada sección:** la app está armada para encontrar todo rápido, y ocupaba lugar.

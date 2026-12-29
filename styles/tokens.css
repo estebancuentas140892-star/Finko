@@ -59,6 +59,9 @@
   --fk-tiquete-lapiz:  #0b3d2b;   /* su pregunta y su raya: 7 a 1 o más en los dos */
   --fk-tiquete-mesa:   #e3e8df;   /* el fondo en claro, para que el papel resalte */
   --fk-tiquete: linear-gradient(90deg, rgba(40, 44, 50, 0.13), transparent 7% 93%, rgba(40, 44, 50, 0.13)), repeating-linear-gradient(180deg, rgba(40, 44, 50, 0.022) 0 1px, transparent 1px 3px), linear-gradient(175deg, #ffffff, #f6f6f3 55%, #fdfdfb);
+  --fk-tiquete-sello:  #0a6a45;   /* la tinta del sello (ADR 381) */
+  --fk-ranura: linear-gradient(180deg, #04110d, #16352c);   /* por donde sale la factura */
+  --fk-ranura-sombra: inset 0 2px 5px #000000, 0 1.5px 0 var(--fk-barra-aqui);
   --fk-font-tiquete: 'DM Mono', ui-monospace, monospace;
   --fk-factura-marco:   #123e2c;
   --fk-factura-papel:   #f3ecda;
@@ -554,6 +557,7 @@
   --fk-metal-plata-en-cuadro: var(--fk-metal-plata);   /* "Ahora no", sobre una tarjeta */
   --fk-metal-plata-tinta: #1c2a26;
   --fk-metal-plata-borde: var(--fk-metal-cuadro-borde);
+  --fk-metal-plata-hundida: inset 0 3px 7px rgb(0 40 30 / 0.28), inset 0 0 0 1px rgb(0 40 30 / 0.14);   /* la casilla donde se escribe */
   --fk-metal-cobre: radial-gradient(48% 60% at 92% 0, rgba(255, 226, 205, 0.5), transparent), linear-gradient(165deg, #a04f26, #87401b 50%, #642c10);
   --fk-metal-acero: radial-gradient(48% 60% at 92% 0, rgba(214, 236, 255, 0.5), transparent), linear-gradient(165deg, #2a5f87, #1d4c73 50%, #123450);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */

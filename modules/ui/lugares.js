@@ -342,8 +342,8 @@ function _htmlAbierto(l, falta, b, pedido) {
             ${duda ? htmlFalta('lugar-falta', duda === 'poco' ? `¿Son ${f(l.monto)} o ${f(l.monto * 1_000)}?` : _FALTA.mucho) : aviso('monto')}
             <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles data-con-cero value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
             <p class="pu-dato__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
-            ${duda ? _htmlDuda(duda, l.monto) : ''}
           </div>
+          ${duda ? _htmlDuda(duda, l.monto) : ''}
         </div>`;
 }
 
