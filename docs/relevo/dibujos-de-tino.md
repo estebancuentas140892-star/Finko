@@ -146,7 +146,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 **Los archivos**
 
-1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que lo que se apoya termine a ras del borde.
+1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que el cuerpo termine a ras del borde. Lo que va por delante (una mano, el carriel) se ve completo.
 2. **El tamaño de la imagen:** los de una ventana van en `GRANDES`, dentro de `scripts/tino.mjs` (760 px de ancho); los de una categoría, en `CATEGORIAS` (500 px).
 3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté y a Me llegó les hace falta.
 4. **El pelo y la luz:** `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
@@ -156,7 +156,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro, sin correrlo.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado).
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 
