@@ -20,9 +20,11 @@ En el tema claro, el verde noche de arriba hacía ver todo como el oscuro. Mient
 - **D8. El texto de aceptar va centrado** entre su casilla y "Leer", a la misma distancia de las dos.
 - **D9. Dos líneas doradas,** de lado a lado: la de arriba sube en las puntas y la de abajo baja, abrazando lo que se toca. Son de 1 px y muy suaves: Astrid pidió que casi no se noten (`--fk-saludo-linea`). La mano de Tino pasa por delante de las dos. Mientras se escribe queda solo la de arriba, junto al teclado. La línea de las demás ventanas no cambia. Reemplaza el marco que reunía las casillas en oscuro.
 - **D10. Al aceptar solo cambia la casilla:** se pone verde y el renglón conserva su color suave. Sin aceptar, la casilla se llena del mismo ámbar del nombre vacío, sin línea dorada. También en la pantalla de los niños. Astrid lo pidió al revisar el lienzo.
+- **D11. Sin líneas que delineen:** la casilla y la X van hundidas, con sombra por dentro, y la ventana de los documentos se separa con sombra y un brillo suave. También en "Entra con tu familia", que es la misma ventana. Astrid escogió "Todo hundido". Registrar conserva su línea dorada hasta que decida.
 
 ## Alternativas rechazadas
 
+- **La casilla en relieve, como "Leer", con un hueco adentro,** con la X hundida o también en relieve: Astrid prefirió todo hundido.
 - **Una sola línea con las puntas hacia abajo, o la misma más abajo:** Astrid quería las dos.
 - **La segunda línea alrededor de las casillas:** queda muy pegada al nombre.
 

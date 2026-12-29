@@ -169,22 +169,21 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
 }
 
 /* ── "ENTRA CON TU FAMILIA" (ADR 390) ──────────────────────────── */
-/* En el teléfono (ADR 390): el verde abarca hasta "Entrar" y termina en su curva
-   dorada, junto a las teclas. La X es la esquina de la ventana. */
+/* En el teléfono (ADR 390): el verde abarca hasta "Entrar" y termina en su curva,
+   junto a las teclas. La X es la esquina de la ventana, hundida y sin línea (ADR 392 D11). */
 @media (max-width: 1023px) {
-  body:not(.kid) .pu-hoja.pu-hoja--codigo { padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); box-shadow: inset 0 2px 0 var(--fk-pz-girasol); color: var(--fk-portada-tinta); }
+  body:not(.kid) .pu-hoja.pu-hoja--codigo { padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); box-shadow: var(--fk-hoja-luz); color: var(--fk-portada-tinta); }
   body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 58px; margin: 0; padding: 4px var(--fk-esquina-ancho); }
   .pu-hoja--codigo > .pu-hoja__cabeza > h2 { font-size: min(1.5rem, 6.2vw); color: inherit; }
   .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { color: var(--fk-text-primary); }
   /* Mientras busca, "Entrando…" se lee: hundido, sobre el verde de la hoja. */
   body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-portada-inicio-1); color: inherit; box-shadow: none; }
-  body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 2px -2px 0 var(--fk-pz-girasol), inset 0 2px 0 var(--fk-pz-girasol); color: inherit; }
+  body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: inherit; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar:active { background: var(--fk-esquina-apretada); transform: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
 }
 @media (max-width: 1023px) and (orientation: portrait) {
   html[data-teclado-hoja] body:not(.kid) .pu-hoja.pu-hoja--codigo { bottom: var(--fk-kp-flotante); max-height: var(--fk-vv-alto); padding-bottom: 14px; border-radius: 30px 30px 28px 28px; }
-  html[data-teclado-hoja] .pu-hoja--codigo::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
   /* Detrás de la curva sigue el fondo de las teclas. */
   html[data-teclado-hoja] .pu-velo:has(+ .pu-hoja--codigo)::after { position: absolute; right: 0; bottom: 0; left: 0; height: calc(var(--fk-kp-flotante) + 30px); background: var(--fk-ini-hoja); content: ''; }
 }
