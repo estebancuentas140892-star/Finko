@@ -102,7 +102,6 @@ body.light-theme {
   --fk-aceptado: linear-gradient(150deg, #c6efd7, #93d8b2);
   --fk-aceptado-tinta: #0d3d2a;
   --fk-tinta-elegida: var(--fk-bg-surface);
-  --fk-aviso: linear-gradient(160deg, #f4f9f6, #e9f2ed);
   --fk-aviso-pieza: linear-gradient(150deg, #e2f6fe, #bfe7f8);
   --fk-aviso-pieza-debe: var(--fk-parte-deudas);
   --fk-escena: linear-gradient(180deg, #cfead9, #e3f3e9);

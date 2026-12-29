@@ -51,6 +51,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera de Astrid:** dos Tinos, "¿Dónde tienes tu dinero?" (ADR 389) y "Dime cuánto hay" ([prompts 35 y 37](relevo/prompts-de-tino.md)).
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
+### El aviso de Deshacer (cuenta de Astrid)
+- Rama `claude/project-thread-aecpmr`, ADR 391. Se une después de los PR 253 y 277, que trae.
+- **Ya funciona:** el aviso, del color de su lugar. **Se espera:** el visto de Astrid. **Sin probar:** E2E.
+
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1179. Las casillas van sin línea dorada (D19 a D21).
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
@@ -132,5 +136,5 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
 - **2026-12-29, el lienzo es igual a la app,** lo propuesto va con letrero y lo aprobado se publica de una vez; lo hallado al probar, a Sugerencias ([METODO](METODO.md), 3).
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y el usuario lo mira en la app: no quiere copia de prueba.
-- **2026-12-25, diseñar y programar van a la par.** Lo aprobado en una muestra se prueba y se publica, una ventana a la vez. Si la app queda distinta, el lienzo se corrige.
+- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente, y se mira en la app.
+- **2026-12-25, diseñar y programar van a la par.** El lienzo se corrige según la app.
