@@ -1,12 +1,7 @@
 import { createRequire } from 'module';import {readFileSync,writeFileSync} from 'fs';
 const {chromium}=createRequire('/home/user/Finko/')('playwright');
 const {estadoBase,sembrar}=await import('/home/user/Finko/tests/e2e/helpers/estado.js');
-// billetera y tarjetas, un solo metal
-const M={cuero:{L:['#c98d66','#8a4a22','#6b3413','#a8663a','#7a3f1b','#3f1c08'],D:['#f2c6a0','#cf8d5c','#b06d3c','#dfa676','#a86536','#5a2c10']},
-negro:{L:['#7d858c','#343a40','#1d2226','#565e65','#262b30','#07090b'],D:['#ffffff','#cfd8dc','#a9b5bb','#eaf0f2','#9fabb2','#4d585e']}};
-const I={billetera:['cuero',`<path d="M12 11V8.500A4.500 4.500 0 0 1 16.500 4h27A4.500 4.500 0 0 1 48 8.500V11z" fill="#fff"/><rect x="3" y="14" width="55" height="46" rx="10" fill="#fff"/><path d="M12 22h37M12 52h37" stroke="#000" stroke-width="2.600" stroke-dasharray="5 4" /><path d="M66 27H42a10 10 0 0 0 0 20h24z" fill="#000"/><path d="M58 30H42.500a7 7 0 0 0 0 14H58a4 4 0 0 0 4-4v-6a4 4 0 0 0-4-4z" fill="#fff"/><circle cx="44" cy="37" r="3.300" fill="#000"/>`],
-tarjetas:['negro',`<g transform="rotate(-8 32 32)"><rect x="13" y="5" width="49" height="34" rx="6.500" fill="#fff"/><rect x="-1" y="17" width="55.500" height="42" rx="9" fill="#000"/><rect x="2" y="20" width="49.500" height="36" rx="6.500" fill="#fff"/><path d="M9 28.500h11a2 2 0 0 1 2 2v6.500a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-6.500a2 2 0 0 1 2-2z" fill="#000"/><path d="M8 48h13" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M39 38v12M33 44h12" stroke="#000" stroke-width="4" stroke-linecap="round"/></g>`]};
-export const icono=(k,L,z)=>{const [m,d]=I[k],c=M[m][L?'L':'D'],u=k+(L?'l':'d')+z;return `<svg width="${z}" height="${z}" viewBox="0 0 64 64" style="overflow:visible;filter:drop-shadow(0 ${z/64}px 0 ${c[5]}) drop-shadow(0 ${z/64}px 0 ${c[5]}) drop-shadow(0 4px 3px rgb(20 18 10/.35))"><defs><linearGradient id="g${u}" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="58" y2="60">${[0,.3,.5,.7,1].map((o,i)=>`<stop offset="${o}" stop-color="${c[i]}"/>`).join('')}</linearGradient><mask id="k${u}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="72" height="72">${d}</mask></defs><rect x="-4" y="-4" width="72" height="72" fill="url(#g${u})" mask="url(#k${u})"/></svg>`};
+import {icono} from './familia.mjs';
 const im=p=>'data:image/png;base64,'+readFileSync(p).toString('base64');
 const cat=im('/mnt/project-files/registrar/lienzo-7/7.3-claro.png');
 const b=await chromium.launch(),q=await b.newPage({viewport:{width:1000,height:1180},deviceScaleFactor:2});
