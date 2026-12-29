@@ -84,8 +84,11 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 
 | Ventana | Qué hace Tino | Estado |
 |---|---|---|
-| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
-| Me llegó, Presté, Retiré y Transferí | Por definir, uno a la vez. Mientras tanto, `anota` | después de Gasté |
+| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | dibujado por Astrid el 2026-12-28 y puesto en la [muestra](factura-al-final/README.md): [SVG](tino/tino-gaste.svg) |
+| Me llegó | En el mismo espacio de Gasté. Abre el carriel, apoyado en el borde, y le cae una moneda. Nada baja de la línea | pedido a Astrid el 2026-12-28, [prompt 31](prompts-de-tino.md). Mientras tanto, `anota` |
+| Presté | Idea: estira la mano, por encima del borde, y entrega unas monedas | sin aprobar, después de Me llegó |
+| Retiré | Idea: saca un billete del borde mismo, como de la ranura del cajero. Así no hay que dibujar un cajero, que le quitaría espacio | sin aprobar |
+| Transferí | Idea: pasa una moneda de una mano a la otra, sobre el borde | sin aprobar |
 
 ## 4. Cómo dibujarlos
 

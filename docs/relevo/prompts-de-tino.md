@@ -792,3 +792,27 @@ ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscur
 
 NO PONGAS: textos, letras, números, marcas, marcos, cuadros, otros personajes ni un segundo Tino. Dos brazos y dos orejas, sin dedos de más. El recibo lleva solo unas rayas, nada escrito.
 ```
+
+## 31. Me llegó, "¿Cómo lo anotas?"
+
+Sale en: el + de Inicio, al tocar Me llegó. El mismo espacio de Gasté.
+
+```text
+Dibuja a Tino, la mascota de la imagen de referencia adjunta. Tiene que ser el mismo personaje: respeta su cara, sus proporciones, sus colores y su estilo.
+
+QUIÉN ES: un guatín (roedor colombiano) de pelaje café #904F25, con el hocico largo hacia la derecha, nariz oscura y tres bigotes. Ojos grandes y blancos con pupila oscura. Orejas redondas; la de la izquierda se ve por dentro, rosada #F56F5C y con forma de corazón. Un lápiz amarillo con borrador rosado detrás de esa oreja. Boca, pecho y barriga color crema #F6B574. Lleva cruzado un carriel: tapa café oscuro con tres franjas (amarilla, azul y roja), cuerpo de cuero blanco con manchas cafés, hebilla dorada y fuelle amarillo.
+
+QUÉ HACE: a Tino le acaba de llegar dinero. Está detrás de un borde, como detrás de un mostrador. Tiene el carriel al frente, a la derecha de su barriga, apoyado en ese borde. Con una mano levanta la tapa y con la otra lo sostiene abierto. Una sola moneda dorada, grande y lisa, cae justo encima de la abertura, debajo del hocico y sin tocarlo.
+
+CARA: sorpresa alegre, con la boca abierta en una sonrisa y las cejas levantadas. Los dos ojos miran la moneda.
+
+TONO: cálido y gracioso, como quien recibe una buena noticia.
+
+ENCUADRE: de la cintura hacia arriba, centrado. El cuerpo y el carriel terminan en la misma línea recta horizontal, a 88 % del alto del lienzo, y nada baja de esa línea. Debajo queda vacío. No dibujes el mostrador ni la línea. Orejas, bigotes, moneda y carriel no tocan los bordes de los lados ni el de arriba. La cara ocupa cerca de la mitad del alto.
+
+LIENZO: cuadrado, 1200 x 1200 px, con fondo transparente. Si no puedes, fondo blanco liso.
+
+ESTILO: caricatura vectorial plana, con contorno grueso y parejo café muy oscuro #42180F, colores lisos y una sola sombra suave por zona, igual que la referencia. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+
+NO PONGAS: textos, letras, números, el signo pesos, marcas, marcos, cuadros, billetes, otros personajes ni un segundo Tino. Un solo carriel. Dos brazos y dos orejas, sin dedos de más.
+```

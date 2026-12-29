@@ -26,7 +26,7 @@ const ESCENAS = new Set(['tino-ataja', 'tino-separa', 'tino-meta-cumplida', 'tin
 /** Ancho de la imagen final: el doble o el triple de lo que mide en pantalla. */
 const ANCHO = 420;
 const ANCHO_GRANDE = 760;
-const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado', 'tino-oreja', 'tino-cierra', 'tino-avion']);
+const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-festeja', 'tino-catalejo', 'tino-grafica', 'tino-piensa', 'tino-carriel', 'tino-despertando', 'tino-foto', 'tino-enredado', 'tino-oreja', 'tino-cierra', 'tino-avion', 'tino-gaste']);
 /** Los de las categorías (ADR 339): salen de unos 150 px y son muchos. */
 const ANCHO_CATEGORIA = 500;
 const CATEGORIAS = new Set(['tino-melena', 'tino-mercado', 'tino-restaurante', 'tino-cafe', 'tino-antojo', 'tino-bus']);

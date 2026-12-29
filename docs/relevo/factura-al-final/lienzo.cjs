@@ -14,11 +14,10 @@ const K=s=>s.split(' ').map(k=>`[data-k="${k}"]`),es=k=>`[data-es=${k}]`,x=k=>`#
 const G=[es('gasto'),x('mano')],GV=[...G,...K('1 8 000')],GC=[...GV,ok,v('Restaurantes')],GF=[...GC,v('Nequi'),ok];
 const FI=['#a-x','#b-fij','#b-mas'],FV=[...FI,x('mano'),...K('1 2 0 000')],FQ=[...FV,ok,v('Internet')],FD=[...FQ,...K('6')];
 const f=(id,titulo,dice,h,toca={},o={})=>({id,titulo,dice,h,toca,...o});
-const falta='Falta el dibujo de Tino';
 const grupos=[
 {id:'empezar',titulo:'1. Qué y cómo, desde Inicio',pasos:[
  f('que','Tocó el + en Inicio','Primero, qué quiere anotar. Cada cuadro lleva el color de su sección, un dibujo y una frase.',[],{[es('gasto')]:'como-gasto',[es('ingreso')]:'como-ingreso',[es('prestamo')]:'como-prestamo',[es('retiro')]:'como-retiro',[es('transf')]:'como-transf'}),
- f('como-gasto','Tocó “Gasté”','Después, cómo lo anota. Gasté va en el café de Día a día.',[es('gasto')],{'#b-x':'que',[x('voz')]:'voz',[x('doc')]:'doc',[x('msj')]:'mensaje',[x('mano')]:'cuanto'},{mejora:falta}),
+ f('como-gasto','Tocó “Gasté”','Después, cómo lo anota. Gasté va en el café de Día a día.',[es('gasto')],{'#b-x':'que',[x('voz')]:'voz',[x('doc')]:'doc',[x('msj')]:'mensaje',[x('mano')]:'cuanto'}),
  f('como-ingreso','Tocó “Me llegó”','El azul de Mis cuentas. Igual en Retiré y Transferí.',[es('ingreso')],{'#b-x':'que',[x('mano')]:'ingreso'}),
  f('como-prestamo','Tocó “Presté”','El violeta de Me deben.',[es('prestamo')],{'#b-x':'que',[x('mano')]:'prestamo'}),
 ]},
@@ -100,7 +99,7 @@ nota('cambios-registrar',-3120,0,1000,60,'pink','ESCRIBE AQUÍ lo que quieres ca
 nota('cambios-registrar-van',-2080,0,1000,60,'blue','CÓMO VAN (esto lo escribe Claude)\n\nTodavía no hay cambios.');
 ti('aprobado',0,-620,'3 Registrar, aprobado: todavía no está en la app',3400,150);
 nota('registrar-aprobado-n',3560,-640,900,40,'orange','Aprobado el 28 de diciembre de 2026. Son imágenes de la muestra, no de la app.\n\nCómo es hoy en la app se agrega en su turno. A la izquierda, en claro; a la derecha, en oscuro.');
-nota('registrar-pendiente',4540,-640,900,40,'pink','FALTAN DOS DIBUJOS DE TINO\n\n1. Gasté: va donde está la silueta punteada.\n\n2. Carro, con la cabrilla completa. Sale en Día a día, no en estas pantallas.');
+nota('registrar-pendiente',4540,-640,900,40,'pink','DIBUJOS DE TINO\n\nGasté ya tiene el suyo.\n\nFaltan, uno a la vez: Me llegó, Presté, Retiré, Transferí y Carro, con la cabrilla completa. Carro sale en Día a día, no en estas pantallas.');
 const xo=Math.max(...T.filter(t=>t.t=='claro').map(t=>t.w))+240;let y=0;
 for(const g of grupos){const F=T.filter(t=>t.g==g.id);for(const t of F){t.x=t.t=='claro'?0:xo;t.y=y;ti(`${g.id}-${t.t}`,t.x,y-170,g.soloClaro?g.titulo:`${g.titulo}, en ${t.t}`,Math.max(t.w,1400),96)}y+=Math.max(...F.map(t=>t.h))+360}
 const to=T.find(t=>t.tocar);to.x=0;to.y=y;ti('tocar',0,y-170,'Tócalo: recorre todo como en el celular',2400,96);

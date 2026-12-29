@@ -28,7 +28,7 @@ SIN_PELO = {'tino-meta-cumplida': (.59, 0), 'tino-sembrar': (.50, .80), 'tino-at
 LINEA_NEGRA = {'tino-festeja', 'tino-oreja', 'tino-melena'}
 
 # Dibujos con el café más anaranjado: se llevan al de los demás.
-CAFE_NARANJA = {'tino-carriel', 'tino-cafe', 'tino-antojo'}
+CAFE_NARANJA = {'tino-carriel', 'tino-cafe', 'tino-antojo', 'tino-gaste'}
 
 
 def suave(m, s):

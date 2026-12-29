@@ -55,19 +55,16 @@ Al 2026-12-28, 5:30 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Volver a la izquierda, cerrar a la derecha | aprobado | [imagen](imagenes/aprobado-volver-y-cerrar.webp) |
 | Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
 | El color de cada sección (abajo) | aprobado | la muestra |
-| **Cómo se distinguen Me llegó, Retiré y Transferí** | **sin decidir** | las tres imágenes de abajo |
-| Tino de Gasté | espera el dibujo de Astrid | [guía](../tino/guia-gaste.webp), [plantilla](../tino/plantilla-gaste.svg), [prompt 30](../prompts-de-tino.md) |
+| Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario (PR 255) | la muestra |
+| Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
+| Tino de Me llegó | espera el dibujo de Astrid | [prompt 31](../prompts-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
 **Los colores:** Gasté, café de Día a día. Presté, violeta de Me deben. Me llegó, Retiré y Transferí, azul de Mis cuentas. Un pago fijo, el de Fijos. "Apunte rápido", verde.
 
-**Lo que falta escoger.** Los tres comparten el azul y ya tienen dibujo propio, también por ver. Las opciones, que en la muestra se abren con `?o=1`, `?o=2` y `?o=3`:
+**Después de eso:** poner el Tino de Me llegó y el de Carro en la muestra. **Sin probar:** un celular real.
 
-1. [Dibujo y una frase](imagenes/por-escoger-1-dibujo-y-frase.webp): la recomendada, y la que trae puesta la muestra.
-2. [Dibujo y tres tonos de azul](imagenes/por-escoger-2-tres-tonos.webp).
-3. [Dibujo en una moneda blanca](imagenes/por-escoger-3-moneda-blanca.webp).
-
-**Después de eso:** poner los dos dibujos de Astrid en la muestra, y pedir el de Me llegó. **Sin probar:** un celular real.
+**Al pasar el Tino de Gasté a la app:** el SVG va a `assets/tino/` y la imagen sale con `node scripts/tino.mjs gaste`. En el SVG, el carriel está recortado a ras del borde; solo la mano baja. Va corrido 7,7 % a la izquierda, para que el dedo caiga entre las dos casillas, y 10,2 % hacia abajo.
 
 ## En el lienzo
 
@@ -76,7 +73,7 @@ Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`r
 - Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.
 - Falta poner en "Contexto" lo nuevo del ADR 381 (D17 a D20).
-- Faltan Tino de Gasté (va la silueta) y Tino de Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
+- Faltan Tino de Me llegó y Tino de Carro. En la imagen de Carro, el tablero quedó descartado: solo va la cabrilla completa.
 
 ## Lo que la muestra no trae
 
