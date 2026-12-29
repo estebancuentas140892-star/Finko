@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(registrar): MANO.11, volver y cerrar con la forma de la caneca · 2026-12-29
+
+SW v1179. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D21.
+
+- En la factura, la curva dorada de la X quedaba suelta: ahora baja de la línea de arriba. Con barra, se une a la de la barra.
+- Arriba, la esquina empieza en el color de la franja de la hora: sin eso se veía el corte (`portadas.test.js`).
+- La medida vive en `--fk-esquina-*`, para que la caneca del PR 253 sea la misma pieza.
+
 ### feat(registrar): MANO.10, Gasté completo: tres preguntas y la factura con su sello · 2026-12-29
 
 SW v1178. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D1 a D7, D9, D17 y D20. Ficha: [`mano`](contexto/mano.md).
