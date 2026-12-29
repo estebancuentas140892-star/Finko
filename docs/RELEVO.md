@@ -46,10 +46,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383), con todo lo del PR 255 (cuenta de Carlos Mario), que ya no se une. El lienzo ya la muestra así.
-- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388). Sus reglas están en `saludo.css`; el PR 253 debe traer `main` antes de unirse.
+- En la app desde el PR 246 (ADR 383), con lo del PR 255, que ya no se une.
+- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388).
 - **Se espera de Astrid:** el visto de "Dime cuánto hay" (PR 276, ADR 390) y el Tino de "¿Dónde tienes tu dinero?" (ADR 389, [prompt 35](relevo/prompts-de-tino.md)).
-- **Siguiente paso:** con su visto, probar todo y publicar.
+- **Falta que escoja:** [con el teclado](relevo/dime-cuanto-hay/README.md) y [código solo con números](relevo/codigo-de-familia/README.md). Van después del PR 253.
 
 ### Primera impresión, publicada (cuenta de Carlos Mario)
 - En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
