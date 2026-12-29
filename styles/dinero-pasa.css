@@ -7,11 +7,10 @@
    que sin movimiento se ve el final.
    ============================================================ */
 
-.escena { --banco: 64px; --izq: 25%; --der: 75%; position: relative; box-sizing: border-box; flex: 1 1 100%; order: 1; grid-column: 1 / -1; margin-top: 14px; border-radius: var(--fk-aviso-curva) var(--fk-aviso-curva) var(--fk-aviso-punta) var(--fk-aviso-punta); background: var(--fk-escena); overflow: hidden; isolation: isolate; }
+.escena { --banco: 64px; --izq: 25%; --der: 75%; position: relative; box-sizing: border-box; flex: 1 1 100%; order: 1; grid-column: 1 / -1; margin-top: 5px; border-radius: var(--fk-aviso-punta); background: var(--fk-escena); overflow: hidden; isolation: isolate; }
 .escena__verde { position: absolute; width: 0; height: 0; }
 .escena .bank-avatar__glifo:not(.bank-avatar__glifo--logo) { width: 60%; height: 60%; }
 body .escena ~ .fk-toast__cifras { margin-top: 5px; }
-body:not(.kid) .escena ~ .fk-toast__cifras .cifra-pieza:first-child { border-radius: var(--fk-aviso-punta); }
 .escena p { margin: 0; color: var(--fk-text-primary); font-size: 0.9375rem; font-weight: var(--fk-font-bold); line-height: 1.2; text-align: center; }
 
 .billete { display: block; width: 54px; height: 30px; }

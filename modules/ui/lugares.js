@@ -61,6 +61,8 @@ const NOMBRE_LUGAR_MAX = 40;
 // "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3. El cuadro pide "otro-nuevo",
 // para no abrir el que ya está escrito.
 const _base = (id) => [...LUGARES, ...OTROS_LUGARES].find(l => l.id === String(id).split('-')[0]) ?? null;
+/** El banco de un lugar del borrador (BANCOS_CO). */
+export const bancoDelLugar = (lugar) => _base(lugar.id).banco;
 const _esOtro = (id) => _base(id)?.id === 'otro';
 
 // ── EL BORRADOR (puro) ───────────────────────────────────────────

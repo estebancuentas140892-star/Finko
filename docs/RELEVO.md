@@ -46,13 +46,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app desde el PR 246 (ADR 383), con lo del PR 255, que ya no se une.
-- También en la app: Tino grande o no sale (PR 265, ADR 386), y "¿Cómo te llamas?" con Tino de cerca (PR 269, ADR 388).
-- "Dime cuánto hay", en la app (PR 276, ADR 390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (ADR 389) y las cejas de este ([prompts 35 y 39](relevo/prompts-de-tino.md)).
+- En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (PR 276, ADR 390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (ADR 389) y las cejas de este ([prompts 35 y 39](relevo/prompts-de-tino.md)).
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos. Cualquier cuenta puede tomarlo.
 
+### El aviso de Deshacer, publicado (cuenta de Astrid)
+- En la app desde el PR 278 (SW v1181, ADR 391). **Falta en el lienzo:** el aviso de "Quitaste Nequi" en Primera impresión.
+
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3). **El PR 278 ya puede seguir:** traer `main` primero.
+- **En la app desde el PR 253** (SW v1180, ADR 385), con el saludo de Tino (388 D3).
 - Su recorrido completo está en el lienzo. Termina cuando esa página quede vacía. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
