@@ -938,6 +938,21 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
   body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  /* Un solo lugar lleno: el renglón es su cuadro alargado, con el logo sin caja. El velo
+     oscurece el metal hasta que la letra blanca se lee (ADR 383 D7). */
+  body:not(.kid) .pu-listo--solo { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--marca-tinta); }
+  body:not(.kid) .pu-listo--solo > .pu-teja { border-radius: inherit; }
+  body:not(.kid) .pu .pu-listo--solo > .pu-teja > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::before {
+    background:
+      radial-gradient(60% 120% at 6% -10%, color-mix(in srgb, var(--marca-luz), transparent 45%), transparent 70%),
+      radial-gradient(40% 90% at 96% -20%, color-mix(in srgb, var(--marca-luz), transparent 65%), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--marca-base), black var(--velo)) 35%, color-mix(in srgb, var(--marca-hondo), black var(--velo)));
+    box-shadow: var(--fk-metal-cuadro-borde);
+  }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::after { content: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon { flex: none; width: 50px; height: 50px; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { width: 30px; height: 30px; }
   /* Sombra detrás del nombre: el blanco se lee también sobre los rojos y el verde. */
   body:not(.kid) .pu-lugar > .bank-avatar::after { background: linear-gradient(transparent 38%, rgb(0 0 0 / 0.12) 74%); }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon { flex: none; width: var(--logo); height: 178%; max-height: var(--logo); }

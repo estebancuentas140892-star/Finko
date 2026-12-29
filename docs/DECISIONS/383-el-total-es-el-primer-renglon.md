@@ -16,6 +16,7 @@ Con cinco lugares o más, "Suman" iba fijo abajo, junto al botón, y cortaba a "
 - **D4. El ícono de cada lugar es el mismo de Mis cuentas y de Inicio** (Astrid, 2026-12-28): 40 px y las cuatro puntas suaves (30 %), en cualquier renglón y también en los de "Otro lugar". Queda a 6 px del borde. Antes conservaba las puntas de su casilla, como pidió Carlos Mario: la punta de Nu chocaba con la esquina del renglón y no era la forma de Finko.
 - **D5. Los que faltan miden igual entre sí,** debajo de la lista: cuatro o tres van en una fila, cuadrados. Cuatro de a dos se veían estirados; solo quedan así donde el nombre no cabe (320 px o letra grande). Si quedan dos o uno, son renglones. En la fila, las curvas van en las dos de los lados, que arriba empiezan en punta para seguir el renglón de encima. Las del centro son cuadradas, con las cuatro puntas suaves: 22 px si son cuatro y 28 si son tres (Astrid la escogió entre tres, el 2026-12-28; con puntas pequeñas no parecían de Finko). La cuadrícula de la primera pantalla no cambia. Antes Efectivo quedaba estirado de lado a lado.
 - **D6. "Ver mi dinero" cierra el conjunto:** recto arriba y curvo abajo, al revés de "En total tienes". "Otro lugar" va en la mitad: el mismo alto y las mismas puntas de los renglones de los bancos.
+- **D7. Un solo lugar lleva todo el color de su banco** (Astrid, 2026-12-28), con el logo sin caja, como los cuadros de abajo: el renglón claro, solo, no combinaba. **Con dos o más, los renglones son claros,** con el ícono de D4: tanto color puede cansar la vista. El cambio nunca ocurre a la vista: entre uno y otro se abre el lugar que se llena o se quita. La letra da 4,5 a 1 o más en los catorce.
 
 ## Alternativas rechazadas
 
@@ -23,6 +24,8 @@ El usuario escogió entre tres, con imágenes y una muestra para tocar:
 
 - **El total sobre el verde, y los dos botones en un renglón.** Era la recomendada.
 - **El total sobre el verde, y los lugares de a dos.**
+
+Para el lugar ya lleno: el color con el ícono en su caja, y el color en todos los renglones.
 
 Después, Carlos Mario vio la flecha y la pregunta en un mismo renglón, sobre el verde, y prefirió dejarlas como estaban: la flecha arriba y la pregunta dentro del cuadro.
 

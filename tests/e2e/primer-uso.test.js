@@ -325,6 +325,30 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
+  test('un solo lugar lleva el color de su banco; con dos, renglones claros, y al quitar uno vuelve el color (ADR 383 D7)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares: [{ id: 'nequi', monto: 250_000, nombre: '' }], abierto: null } } }));
+    await page.goto('/');
+    const filas = page.locator('.pu--lista .pu-listo');
+    const letra = () => filas.first().evaluate(e => getComputedStyle(e).color);
+    await expect(filas).toHaveCount(1);
+    await expect(filas).toHaveClass(/pu-listo--solo/);
+    expect(await letra()).toBe('rgb(255, 255, 255)');
+    await page.locator('.pu--lista [data-lugar="bancolombia"]').click();
+    await page.fill('#lugar-monto', '100000');
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await expect(filas).toHaveCount(2);
+    await expect(page.locator('.pu-listo--solo')).toHaveCount(0);
+    expect(await letra()).not.toBe('rgb(255, 255, 255)');
+    await filas.first().click();
+    await page.locator('[data-action="lugar-quitar"]').click();
+    await expect(filas).toHaveCount(1);
+    await expect(filas).toHaveClass(/pu-listo--solo/);
+    await expect(filas).toContainText('Bancolombia');
+    expect(await letra(), 'sobre el amarillo, letra oscura').not.toBe('rgb(255, 255, 255)');
+  });
+
   test('debajo de la lista, los que faltan miden igual, y dos o uno son renglones (ADR 383 D5)', async ({ page }) => {
     for (const [width, height] of [[320, 568], [360, 740], [393, 787]]) {
       await page.setViewportSize({ width, height });
