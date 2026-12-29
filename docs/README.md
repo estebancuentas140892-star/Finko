@@ -5,7 +5,7 @@
 ## Empieza aquí
 
 1. [`../README.md`](../README.md): qué es Finko y los comandos para correrla.
-2. [`OBJETIVO.md`](OBJETIVO.md): qué buscamos, para qué sirve cada sección, qué está aprobado y qué se descartó.
+2. [`OBJETIVO.md`](OBJETIVO.md): qué buscamos, para qué sirve cada sección, y qué se descartó. Lo aprobado en cada ventana: [`APROBADO.md`](APROBADO.md).
 3. [`METODO.md`](METODO.md): cómo trabajamos, de un pedido en el chat a la app.
 4. [`DISENO.md`](DISENO.md): cómo se ve, habla y se comporta Finko. Lo aprobado, en imágenes: [`capturas/`](capturas/README.md).
 5. [`RELEVO.md`](RELEVO.md): qué está haciendo cada cuenta ahora.
