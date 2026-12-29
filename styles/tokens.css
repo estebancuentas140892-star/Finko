@@ -536,6 +536,9 @@
   --fk-ruta-ajustes-1: #ffedc1; --fk-ruta-ajustes-2: #e6cf94; --fk-ruta-ajustes-3: #b59c5f; --fk-ruta-ajustes-4: #ecd8a4; --fk-ruta-ajustes-5: #5a4715;
   --fk-ruta-familia-1: #ffe5f0; --fk-ruta-familia-2: #fe9bcb; --fk-ruta-familia-3: #e0529f; --fk-ruta-familia-4: #ffb0d5; --fk-ruta-familia-5: #7a0a50;
   --fk-ruta-telefono-1: #bcd4ff; --fk-ruta-telefono-2: #78a5fe; --fk-ruta-telefono-3: #3a75ee; --fk-ruta-telefono-4: #8db3ff; --fk-ruta-telefono-5: #0b2f86;
+  /* El triángulo con sombrero (ADR 394 D8): ámbar avisa, rojo es peligro. */
+  --fk-aviso-1: #fff0c2; --fk-aviso-2: #ffd469; --fk-aviso-3: #eba41c; --fk-aviso-4: #ffde8a; --fk-aviso-5: #6b4300;
+  --fk-peligro-1: #ffd9d2; --fk-peligro-2: #ff9a8c; --fk-peligro-3: #ee5a4a; --fk-peligro-4: #ffb0a5; --fk-peligro-5: #7a130b;
   --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
   --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
   --fk-ruta-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);

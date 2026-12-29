@@ -160,6 +160,9 @@ body.light-theme {
   --fk-ruta-ajustes-1: #c0a566; --fk-ruta-ajustes-2: #8f7534; --fk-ruta-ajustes-3: #5f4a12; --fk-ruta-ajustes-4: #a0864a; --fk-ruta-ajustes-5: #3b2d06;
   --fk-ruta-familia-1: #ea86b9; --fk-ruta-familia-2: #c93a88; --fk-ruta-familia-3: #8f0f5c; --fk-ruta-familia-4: #d4559b; --fk-ruta-familia-5: #560336;
   --fk-ruta-telefono-1: #7f9fea; --fk-ruta-telefono-2: #2f62d8; --fk-ruta-telefono-3: #0d3aa6; --fk-ruta-telefono-4: #4a77df; --fk-ruta-telefono-5: #06215f;
+  /* El triángulo con sombrero (ADR 394 D8): ámbar avisa, rojo es peligro. */
+  --fk-aviso-1: #e0a02e; --fk-aviso-2: #b87408; --fk-aviso-3: #8a5200; --fk-aviso-4: #c98715; --fk-aviso-5: #4d2d00;
+  --fk-peligro-1: #ea6a5c; --fk-peligro-2: #cc2f22; --fk-peligro-3: #9a150c; --fk-peligro-4: #d94a3c; --fk-peligro-5: #560803;
   --fk-parte-config: linear-gradient(150deg, #efe7d3, #dfd1af);
   --fk-parte-config-fuerte: #64635e;
   --fk-parte-sobre: #ffffff;
