@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.12, Me llegó con tres preguntas y su factura · 2026-12-29
+
+SW v1181. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Ficha: [`mano`](contexto/mano.md).
+
+- ¿Cuánto te llegó?, ¿de qué fue? y ¿a dónde llegó?; al aprobar sale la factura con su sello.
+- Al tocar un ingreso en Movimientos, Mis cuentas o el buscador se abre su factura, y ahí se corrige o se borra. El saldo cuadra y todo se deshace.
+- La celebración del primer ingreso ya no tapa la factura: espera a que se cierre.
+
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
 Pedido de Carlos Mario. SW v1180, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).

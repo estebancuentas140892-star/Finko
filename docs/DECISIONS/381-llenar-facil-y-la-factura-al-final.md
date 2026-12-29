@@ -61,6 +61,11 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - "Ver dónde quedó" enrolla el papel en su renglón, y tocar el renglón lo desenrolla.
   - Corregir abre la ventana de siempre, con "Pasar a Fijos". La factura trae Corregir, Borrar y, si lo hay, Ver el documento.
   - En un celular bajito, la fecha y la foto salen después de escribir cuánto: el teclado con cuentas ([387](387-el-teclado-hace-cuentas.md)) ocupa ese espacio.
-  - Desde Movimientos, por ahora, solo los gastos del día a día abren su factura.
+  - Desde Movimientos, por ahora, solo los gastos del día a día y los ingresos abren su factura.
   - "Anotar otra cosa" no sale en el + de Día a día (D13): ahí ya se sabe que es un gasto.
+- **En Me llegó, además** (2026-12-29):
+  - En lugar de la foto lleva "Solo esta vez" o "Cada mes": Finko no guarda fotos de los ingresos.
+  - "¿De qué fue?" ofrece seis respuestas y ninguna más. Lo que se escribe solo lleva "Fue de" si se sabe qué es.
+  - Corregir abre las mismas tres preguntas, ya respondidas. El que ya se repartió no se corrige, y se dice por qué.
+  - La celebración del primer ingreso espera a que se cierre la factura, para no taparla.
 - La muestra y el orden para programarla: [`relevo/factura-al-final`](../relevo/factura-al-final/README.md).
