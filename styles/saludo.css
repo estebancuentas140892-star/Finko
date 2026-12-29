@@ -118,7 +118,8 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   body:not(.kid, .light-theme) .primer-uso .pu--lugares .pu-total { background: var(--fk-noche-cielo); }
   body:not(.kid, .light-theme) .primer-uso .pu--lista .pu-listo { background: var(--fk-noche-renglon); }
   body:not(.kid, .light-theme) .primer-uso .pu-hoja.pu-otros { background: var(--fk-noche-abajo); }
-  body:not(.kid, .light-theme) .primer-uso .pu-codigo { background: var(--fk-noche-cielo); --fk-pieza-nombre: var(--fk-noche-cielo-hondo); }
+  body:not(.kid, .light-theme) .primer-uso .pu-codigo { background: var(--fk-noche-cielo); --fk-aceptar-hueco: var(--fk-noche-cielo-hondo); }
+  body:not(.kid, .light-theme) .primer-uso .pu-codigo:focus-within span[data-sigue] { background: var(--fk-noche-ambar); }
 }
 body:not(.kid) .primer-uso .pu-hoja { box-shadow: var(--fk-hoja-luz); }
 /* Las teclas son del mismo lugar. */

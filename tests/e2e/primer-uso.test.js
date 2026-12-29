@@ -408,6 +408,12 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(campo).toBeFocused();
     await page.keyboard.type('4a82');
     await expect(cuadros).toHaveText(['4', '8', '2', '', '', '', '', '']);
+    // Huecos, y el que sigue de otro color, sin línea dorada (ADR 394 D6).
+    const pinta = i => cuadros.nth(i).evaluate(e => [getComputedStyle(e).backgroundImage, getComputedStyle(e).boxShadow]);
+    const [escrito, sigue, vacio] = [await pinta(2), await pinta(3), await pinta(4)];
+    expect(escrito).toEqual(vacio);
+    expect(sigue[0]).not.toBe(vacio[0]);
+    for (const [, sombra] of [sigue, vacio]) expect(sombra).toMatch(/^rgba\([^)]+\) 0px 5px 9px 0px inset/);
     await page.locator('#form-nube-codigo-nino [type="submit"]').click();
     await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
     await page.keyboard.type('7');

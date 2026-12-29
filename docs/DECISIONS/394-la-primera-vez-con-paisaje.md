@@ -15,6 +15,7 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
 - **D3. De noche, cada espacio con su color:** lo que se escribe y el total, en azul; los lugares puestos, "Otro lugar" y las salidas, en gris; solo lo que acepta, en verde. Cada banco conserva el suyo. Lo que falta, en ámbar.
 - **D4. Las teclas de Finko son del mismo lugar:** grises, con los signos en azul. Solo en la primera vez.
 - **D5. De día cambia solo lo de arriba y los bordes:** las casillas ya iban a juego.
+- **D6. El código familiar se escribe en huecos** (pedido de Astrid, 2026-12-29): las ocho casillas, hundidas como la de aceptar los términos, con el número en blanco. Donde va el siguiente, el ámbar de las casillas y una rayita, sin línea dorada. El ámbar es solo "aquí sigue": un código equivocado se dice con el aviso, y las casillas quedan igual.
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia
