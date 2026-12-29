@@ -116,13 +116,24 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-aceptar__texto { flex: 1; text-align: center; text-wrap: balance; }
 /* Sin aceptar, el mismo ámbar suave del nombre vacío, sin línea (ADR 392 D10). */
 .pu-casilla--falta .pu-casilla__marca { background: linear-gradient(var(--pu-cuidado), var(--pu-cuidado)), var(--fk-metal-plata); box-shadow: var(--fk-aceptar-falta); }
-/* La mano de Tino presiona dos veces dónde tocar y se queda quieta (ADR 392 D12). */
-.pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { position: absolute; width: 50px; height: 54px; background: url("../assets/tino/tino-mano.webp") center / contain no-repeat; filter: var(--fk-mano-sombra); content: ""; }
+/* La mano de Tino aprieta dos veces, como un botón muy duro: baja, la casilla
+   se hunde, tiembla de la fuerza y suelta (ADR 392 D12). */
+.pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { position: absolute; z-index: 1; width: 38px; height: 42px; background: url("../assets/tino/tino-mano.webp") center / contain no-repeat; filter: var(--fk-mano-sombra); transform-origin: 40% 100%; content: ""; }
+.pu-casilla--falta :not(:checked) + .pu-casilla__marca::after { position: absolute; bottom: 2px; left: 4px; width: 46px; height: 18px; background: var(--fk-huella); opacity: 0; content: ""; }
 @media (prefers-reduced-motion: no-preference) {
-  .pu-casilla--falta .pu-casilla__marca::before { animation: pu-mano-sale 0.22s ease-out 0.25s backwards, pu-mano-toca 0.62s ease-in-out 0.7s 2; }
+  .pu-casilla--falta .pu-casilla__marca::before { animation: pu-mano-sale 0.22s ease-out 0.25s backwards, pu-mano-aprieta 1.3s ease-in-out 0.6s 2; }
+  .pu-casilla--falta :not(:checked) + .pu-casilla__marca { animation: pu-casilla-hunde 1.3s ease-in-out 0.6s 2; }
+  .pu-casilla--falta .pu-casilla__marca::after { animation: pu-huella 1.3s ease-in-out 0.6s 2; }
 }
 @keyframes pu-mano-sale { from { transform: scale(0); } }
-@keyframes pu-mano-toca { 50% { transform: translateY(3px) scale(0.87); } }
+@keyframes pu-mano-aprieta {
+  20% { transform: translateY(-7px) rotate(4deg); }
+  36%, 68% { transform: translateY(4px) scale(1.07, 0.9); }
+  42%, 54%, 64% { transform: translate(-0.9px, 4.6px) scale(1.09, 0.87); }
+  48%, 59% { transform: translate(0.9px, 4.6px) scale(1.09, 0.87); }
+}
+@keyframes pu-casilla-hunde { 26% { box-shadow: var(--fk-aceptar-falta); } 38%, 66% { box-shadow: var(--fk-aceptar-apretada); } 80% { box-shadow: var(--fk-aceptar-falta); } }
+@keyframes pu-huella { 26% { opacity: 0; transform: scale(0.7); } 38%, 66% { opacity: 1; transform: none; } 80% { opacity: 0; } }
 .pu-casilla--falta .pu-aceptar__texto:not(#onboarding-falta-casilla) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pu-aceptar :checked + .pu-casilla__marca { background: var(--fk-metal-esmeralda); box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-metal-tinta); }
 .pu-aceptar:not([data-con-dedo]):has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
