@@ -86,8 +86,8 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Ventana | Qué hace Tino | Estado |
 |---|---|---|
 | Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | dibujado por Astrid el 2026-12-28 y puesto en la [muestra](factura-al-final/README.md): [SVG](tino/tino-gaste.svg) |
-| Me llegó | Recibe el dinero que le llegó, en el mismo espacio de Gasté | Astrid ya lo dibujó y va a pasar el SVG. Mientras tanto, `anota` |
-| Presté | Estira la mano y le ofrece tres monedas a quien le presta, a la derecha | [boceto](tino/boceto-preste.webp) y [prompt 32](prompts-de-tino.md) listos. Se entregan cuando Me llegó esté puesto |
+| Me llegó | Recibe el dinero que le llegó, en el mismo espacio de Gasté | [boceto](tino/boceto-llego.webp) y [prompt 31](prompts-de-tino.md) entregados el 2026-12-28. Mientras tanto, `anota` |
+| Presté | Estira la mano y le ofrece tres monedas a quien le presta, a la derecha | [boceto](tino/boceto-preste.webp) y [prompt 32](prompts-de-tino.md) entregados el 2026-12-28 |
 | Retiré | Idea: saca un billete del borde mismo, como de la ranura del cajero. Así no hay que dibujar un cajero, que le quitaría espacio | sin aprobar |
 | Transferí | Idea: pasa una moneda de una mano a la otra, sobre el borde | sin aprobar |
 
