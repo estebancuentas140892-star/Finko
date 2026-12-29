@@ -115,7 +115,7 @@
   .preg-piezas > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .preg-piezas > button:first-child { border-top-left-radius: 26px; }
   .preg-piezas > button:nth-child(2), .preg-piezas > button:only-child { border-top-right-radius: 26px; }
-  .preg-rejilla > button { flex-direction: column; justify-content: center; gap: 8px; padding: 6px 4px; font-size: min(1rem, 4.2vw); line-height: 1.12; text-align: center; }
+  .preg-rejilla > button { flex-direction: column; justify-content: center; gap: clamp(4px, 0.9dvh, 8px); padding: 6px 4px; font-size: min(1rem, 4.2vw); line-height: 1.12; text-align: center; }
   .preg-rejilla > button > span:last-child { max-width: 100%; font-size: clamp(13px, calc((33vw - 26px) / var(--letras, 1) * 1.7), 1rem); }
   .preg-lista > button { gap: 16px; padding: 8px 20px; font-size: clamp(1.0625rem, 2.7dvh, 1.25rem); line-height: 1.2; text-align: left; overflow-wrap: anywhere; }
   .preg-lista > button > span:not(.ano-logo, .bank-avatar) { flex: 1; min-width: 0; }
@@ -126,7 +126,7 @@
   .preg-lista--dos small { font-size: min(0.9375rem, 4.1vw); }
   .preg-lista--dos > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :is(.preg-rejilla, .preg-lista) .ano-logo { flex: none; background: none; color: var(--fk-pz-bien-icono); }
-  .preg-rejilla .ano-logo, .preg-rejilla .ano-logo > .icon { --fk-icon-size: clamp(28px, 5dvh, 42px); width: clamp(28px, 5dvh, 42px); height: clamp(28px, 5dvh, 42px); }
+  .preg-rejilla .ano-logo, .preg-rejilla .ano-logo > .icon { --fk-icon-size: clamp(32px, 7.2dvh, 60px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
   .preg-lista > button > :is(.bank-avatar, .ano-logo), .preg-lista .ano-logo > .icon { --fk-icon-size: clamp(30px, 5dvh, 40px); flex: none; width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
   .preg-lista .ano-logo { display: grid; place-items: center; }
   .preg-lista .ano-logo > .icon { width: var(--fk-icon-size); height: var(--fk-icon-size); }
@@ -134,8 +134,8 @@
   :is(.preg-rejilla, .preg-lista, .preg-piezas) > button[aria-pressed="true"] { outline: 3px solid var(--fk-barra-aqui); outline-offset: -3px; }
   /* El sello: el dibujo, blanco, en el metal de lo que se anota. */
   .mano .preg-sello { display: grid; place-items: center; border-radius: 15px 6px; background: var(--fk-metal-luz-arriba), var(--fk-ent-luz), linear-gradient(160deg, color-mix(in srgb, var(--es-1), white 10%), var(--es-2)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-tiquete-blanco); }
-  .mano .preg-rejilla .preg-sello { width: clamp(30px, 5.2dvh, 44px); height: clamp(30px, 5.2dvh, 44px); }
-  .mano .preg-rejilla .preg-sello > .icon { --fk-icon-size: clamp(24px, 4dvh, 32px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
+  .mano .preg-rejilla .preg-sello { width: clamp(32px, 7.2dvh, 60px); height: clamp(32px, 7.2dvh, 60px); }
+  .mano .preg-rejilla .preg-sello > .icon { --fk-icon-size: clamp(24px, 5dvh, 40px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
   .mano .preg-lista .preg-sello > .icon { --fk-icon-size: clamp(24px, 3.6dvh, 28px); }
   /* Las esquinas de afuera cierran el conjunto. */
   .preg-lista:not(.preg-lista--dos) > button:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }

@@ -98,8 +98,8 @@ function _sticker(m, d) {
   return r ? `<span class="sr-only">, ${r.nombre}</span><span class="preg-sticker" data-razon="${r.valor}"${m.monto > 0 ? '' : ' data-nuevo'} aria-hidden="true">${icon(r.pegado)}</span>` : '';
 }
 
-/** Lo que ya se habló: cada pregunta y, debajo, su respuesta. Necesidad o deseo no lleva renglón: queda en el sticker. */
-const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && p !== POR_QUE && !seSalta(p, d)).map((p) => {
+/** Lo que ya se habló: cada pregunta y, debajo, su respuesta. Necesidad o deseo no lleva renglón: queda en el sticker. La única cuenta, que ya viene puesta, espera su turno: no se responde antes de preguntar cuánto. */
+const _hablado = (m, d, paso) => _TODAS.filter(p => p !== paso && p !== POR_QUE && !seSalta(p, d) && (p !== CON_QUE || m.monto > 0)).map((p) => {
   const r = _respuesta(p, m, d);
   const sticker = p === EN_QUE && paso !== POR_QUE ? _sticker(m, d) : '';
   return r && `<div class="preg-turno">${_TINO}<p class="preg-ella">${_DE[d.tipo].largas[p]}</p><p class="preg-yo">${_suDibujo(p, m, d)}<span>${r}</span>${sticker}</p>${_persona(d)}</div>`;
