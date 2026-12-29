@@ -21,8 +21,8 @@ export const CON_QUE = 2;
 const _ESCOGE = 'Escoge una abajo.';
 /** Las palabras de cada tipo. `falta`: lo que se dice si se toca Seguir sin responder. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['Cuánto', 'En qué', 'Con qué'], largas: ['¿Cuánto fue?', '¿En qué fue?', '¿Con qué pagaste?'], uno: 'Un gasto', corriges: 'Corriges un gasto', falta: 'Escribe cuánto fue.', escribe: 'En qué fue. Escríbelo, si quieres', otra: 'Otra cuenta o tarjeta' },
-  ingreso: { cortas: ['Cuánto', 'De qué', 'A dónde'], largas: ['¿Cuánto te llegó?', '¿De qué fue?', '¿A dónde llegó?'], uno: 'Un ingreso', corriges: 'Corriges un ingreso', falta: 'Escribe cuánto te llegó.', escribe: 'De qué fue. Escríbelo, si quieres', otra: 'Otra cuenta' },
+  gasto: { cortas: ['Cuánto', 'En qué', 'Con qué'], largas: ['¿Cuánto fue?', '¿En qué fue?', '¿Con qué pagaste?'], uno: 'Un gasto', falta: 'Escribe cuánto fue.', escribe: 'En qué fue. Escríbelo, si quieres', otra: 'Otra cuenta o tarjeta' },
+  ingreso: { cortas: ['Cuánto', 'De qué', 'A dónde'], largas: ['¿Cuánto te llegó?', '¿De qué fue?', '¿A dónde llegó?'], uno: 'Un ingreso', falta: 'Escribe cuánto te llegó.', escribe: 'De qué fue. Escríbelo, si quieres', otra: 'Otra cuenta' },
 });
 /** ¿Se llena con preguntas? Los demás, todavía sobre la factura. */
 export const conPreguntas = tipo => tipo in _DE;
@@ -98,7 +98,7 @@ export function htmlArriba(m, d, paso, logo) {
 export function htmlSub(m, d, paso, queda, error) {
   if (error && error.campo !== 'monto') return htmlError(error.campo, error.texto);
   const linea = paso === CON_QUE ? queda
-    : paso === EN_QUE ? (m.nombre.trim() && _categoria(m, d) && _categoria(m, d) !== m.nombre.trim() ? esc(_categoria(m, d)) : m.monto > 0 ? `${m.corrige ? _DE[d.tipo].corriges : _DE[d.tipo].uno} de ${f(m.monto)}` : '') : m.corrige ? _DE[d.tipo].corriges : '';
+    : paso === EN_QUE ? (m.nombre.trim() && _categoria(m, d) && _categoria(m, d) !== m.nombre.trim() ? esc(_categoria(m, d)) : m.monto > 0 ? `${_DE[d.tipo].uno} de ${f(m.monto)}` : '') : '';
   return linea ? `<p class="preg__linea"${paso === CON_QUE ? ' id="mano-queda"' : ''}>${linea}</p>` : '';
 }
 

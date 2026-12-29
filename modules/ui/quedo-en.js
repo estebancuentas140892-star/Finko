@@ -32,7 +32,7 @@ function _irA(accion, datos) {
  */
 export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, volver, enAviso, cifras, escena }) {
   if (donde === 'gast') verCuadroDelDia();
-  if (_CON_FACTURA.has(ver?.accion) && !enAviso && _enTelefono() && abrirFactura(ver.id, { recien: true, titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, donde, deshacer, otro, volver, despues })) return;
+  if (_CON_FACTURA.has(ver?.accion) && !enAviso && _enTelefono() && abrirFactura(ver.id, { recien: true, titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, deshacer, otro, volver, despues })) return;
   mostrarToast({
     titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle, cifras, escena,
     accion: { texto: 'Deshacer', alTocar: deshacer },

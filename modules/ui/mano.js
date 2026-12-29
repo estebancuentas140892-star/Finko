@@ -654,7 +654,7 @@ function _pintarPreguntas() {
   const d = _dePreguntas();
   if (_p.paso === undefined) { const falta = preg.sinResponder(_m, d); _p.paso = falta < 0 ? preg.ultima(d) : falta; }
   const e = _estadoDeLasPreguntas(d);
-  _el('mano-titulo').innerHTML = `${icon(_laOpcion().icono)}${_laOpcion().verbo}`;
+  _el('mano-titulo').innerHTML = `${icon(_laOpcion().icono)}${_m.corrige ? 'Corrige tu ingreso' : _laOpcion().verbo}`;
   _el('mano-arriba').innerHTML = _arribaDeLasPreguntas(d, e);
   _el('mano-cuerpo').innerHTML = `<div id="mano-si"></div><div id="preg-casillas"></div><div id="preg-medio"></div>${_panelDeLasPreguntas(d)}`;
   _puesto = {};

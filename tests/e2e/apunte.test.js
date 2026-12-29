@@ -334,7 +334,7 @@ test.describe('hablar', () => {
     await queEs();
     await expect(page.locator('.que-es button')).toHaveText(['Gasto', 'Ingreso', 'Préstamo', 'Retiro', 'Transferencia', 'Otra cosa']);
     await page.click('.que-es [data-es="ingreso"]');
-    await expect(page.locator('.fac__cab > b')).toHaveText('Ingreso');
+    await expect(page.locator('#mano-titulo')).toHaveText('Me llegó');
     await expect(page.locator('.apu-dicho')).toBeFocused();
     await esperar(page, '18.000');
     await queEs();
@@ -412,7 +412,8 @@ test('al escribir, la categoría se llena sola en los tres niveles', async ({ pa
   await nombre(page, 'Almuerzo');
   await expect(page.locator('.preg-rejilla [data-valor="Restaurantes"]')).toHaveAttribute('aria-pressed', 'true');
   await opcion(page, 'ingreso');
-  await expect(page.locator('#modal-mano :is([data-hoja="categoria"], .preg)')).toHaveCount(0);
+  await aLaPregunta(page, 1);
+  await expect(page.locator('.preg-rejilla [data-campo="categoria"]')).toHaveCount(0);
 });
 
 test('lo que se dejó a medias vuelve a su lugar', async ({ page }) => {

@@ -146,9 +146,26 @@ function _hayBloqueo() {
   return Boolean(document.querySelector('.modal-overlay[data-open]'));
 }
 
+let _espera = null;
+
+/** Revisa cuando esa ventana se cierre. */
+function _alCerrarse(ventana) {
+  if (_espera) return;
+  _espera = new MutationObserver(() => {
+    if (ventana.hasAttribute('data-open')) return;
+    _espera.disconnect();
+    _espera = null;
+    _programar();
+  });
+  _espera.observe(ventana, { attributes: true, attributeFilter: ['data-open'] });
+}
+
 function _revisar() {
   _pendiente = false;
   if (esPerfilNino() || document.body.classList.contains('kid')) { _foto = null; return; }
+  // Con la factura recién salida encima, se espera: no se tapa, y si se deshace, no hay qué celebrar.
+  const factura = document.querySelector('#modal-factura[data-open]');
+  if (factura) { _alCerrarse(factura); return; }
   const ahora = fotoHitos(S);
   const antes = _foto;
   _foto = ahora;
