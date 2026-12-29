@@ -1306,3 +1306,49 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
 ```
+
+## 43. La mano de Tino que presiona la casilla
+
+**Se espera de Astrid** (2026-12-29). Sale en "¿Cómo te llamas?" cuando falta aceptar los términos (ADR 392 D12); mientras llega, va la plateada. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-mano.webp) y la [casilla vacía](tino/casilla-vacia.webp). La recortada de `tino-cuenta.svg` no le gustó: plana, con el dedo recto y el brazo cortado. Al llegar, el pelo y la luz los pone `scripts/tino.mjs`.
+
+```text
+Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+
+1. TINO (tino-original.svg): es el personaje, y es el que manda. Copia de su mano los colores, el grosor de las líneas y la forma de los dedos.
+2. EL BOCETO (boceto-mano.png): es una guía de la postura. Úsalo solo para el gesto, la inclinación y el tamaño. No copies las líneas punteadas, ni los círculos con números, ni el fondo verde, ni los textos.
+3. LA CASILLA (casilla-vacia.png): es el lugar de la app donde va a vivir la mano, visto de cerca. Úsala solo para la segunda imagen.
+
+QUÉ NECESITO: solo la mano de Tino, presionando con un dedo, como quien toca un botón en el celular. Le muestra a la persona dónde tocar. No dibujes a Tino completo: ni cabeza, ni cuerpo, ni brazo.
+
+ES LA MANO DE TINO, NO LA DE UNA PERSONA:
+- Tiene cuatro dedos, como en el SVG: el que señala, dos recogidos y el pulgar.
+- Dedos gorditos, cortos y de punta redonda. Sin uñas, sin garras y sin arrugas.
+- El color es el café de su mano en el SVG, el mismo por encima. Tiene una sola sombra suave, de un café más oscuro, por el lado de abajo.
+
+SIGUE LOS NÚMEROS DEL BOCETO:
+1. EL DEDO QUE SEÑALA: derecho y grueso, inclinado hacia arriba y a la izquierda, como a las once en un reloj. Es lo más largo de la mano y lo primero que se ve. No lo pongas recto hacia arriba: así parece decir "uno" o "espera".
+2. LOS OTROS DOS DEDOS: recogidos hacia la mano, uno al lado del otro. Se ven sus nudillos redondos, separados por una sola línea corta. Sin huecos entre ellos.
+3. EL PULGAR: corto, abierto hacia la izquierda y separado del dedo que señala, con un espacio claro entre los dos.
+4. LA MANO: se ve por encima, no la palma.
+5. LA MUÑECA: corta y completa. Termina redondeada y cerrada con el mismo contorno. El brazo no sigue y nada queda cortado.
+6. EL AIRE: la mano queda centrada y ocupa cerca del 80 % del lienzo. Nada toca los bordes.
+
+SE VA A VER MUY PEQUEÑA: en el celular mide lo que mide la yema de un dedo. Por eso va simple: pocas líneas, formas grandes y contorno grueso, más o menos 4 % del ancho del lienzo.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo la mano. Lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la casilla vacía, igual a como te la adjunté y del mismo tamaño, con la misma mano de la imagen 1 centrada en el cuadro crema de la izquierda, sin salirse de él. No cambies nada más: ni textos, ni colores, ni tamaños.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos y sin degradados: el pelo, la luz y el volumen se los pongo después.
+
+ANTES DE ENTREGAR, REVISA:
+1. Achica el dibujo a 50 px de ancho. ¿Se entiende en un segundo que la mano está tocando algo?
+2. ¿El dedo está inclinado, y no recto hacia arriba?
+3. ¿Parece la mano de Tino y tiene cuatro dedos en total?
+4. ¿La muñeca está completa y nada toca los bordes?
+5. ¿El fondo es transparente de verdad?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, flechas, círculos, ondas, líneas de movimiento, destellos, mangas, relojes, pulseras, un botón, sombra en el piso ni otra mano.
+```

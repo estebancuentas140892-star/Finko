@@ -23,8 +23,8 @@
 3. Al volver y borrar el nombre, el aviso salía con el nombre anterior puesto.
 4. Con la tecla del teclado del celular salía una línea oscura en ese renglón.
 
-## Falta que escoja
+## Se espera de Astrid
 
-La mano plateada, que ya está puesta, o la de Tino ([imagen](mano.jpg)). La de Tino no hay que dibujarla: es la de `tino-cuenta.svg`, recortada con `viewBox="82.75 73.25 37 35.8"`.
+La mano de Tino, dibujada por Astrid: [prompt 43](../prompts-de-tino.md). La recortada de `tino-cuenta.svg` ([imagen](mano.jpg)) no le gustó. Mientras llega, va la plateada.
 
 Falta oírla en un celular con lector de pantalla.
