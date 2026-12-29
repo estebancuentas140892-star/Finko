@@ -116,9 +116,15 @@ export async function escogerQue(page, tipo = 'gasto') {
   if (await page.locator('#modal-mano[data-pantalla="que"]').count()) await page.click(tipo === 'retiro' ? '.ent [data-retiro]' : `.ent [data-tipo="${tipo}"]:not([data-retiro])`);
 }
 
+/** Atrás hasta cómo contarlo: en un gasto, pregunta por pregunta. */
+export async function aComo(page) {
+  await aLaPregunta(page, 0);
+  await page.click('#mano-atras');
+}
+
 /** Desde el formulario, atrás hasta "¿Qué quieres anotar?" y otra cosa. */
 export async function cambiarQue(page, tipo) {
-  await page.click('#mano-atras');
+  await aComo(page);
   await page.click('.ent [data-action="mano-atras"]');
   await llenarAMano(page, tipo);
 }
@@ -152,6 +158,9 @@ export async function guardarAMano(page) {
   if (await _enPreguntas(page) && !(await page.locator('.preg__una:last-child[aria-current]').count())) await page.click('.preg__una:last-child');
   await page.click('#mano-pie [data-action="mano-guardar"]');
 }
+
+/** De la factura de un gasto, recién tocado, a su recibo, donde se corrige. */
+export const aCorregir = page => page.click('#modal-factura[data-open] [data-action="factura-corregir"]');
 
 /** Lo que dice la factura que sale al guardar un gasto; después se cierra. */
 export async function cerrarFactura(page, ...textos) {

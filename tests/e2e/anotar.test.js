@@ -11,7 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { hacer } from './helpers/registrar.js';
+import { aCorregir, cerrarFactura, hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 852 } });
 
@@ -185,8 +185,10 @@ test.describe('Lo demás que se le puede contar', () => {
     await cerrada(page);
     let st = await guardado(page, s => s.gastos.length === 3);
     expect(st.gastos.at(-1)).toMatchObject({ monto: 35_000, moneda: 'USD', montoOriginal: 10, tasaCambio: 3500, cobroEstimado: true });
+    await cerrarFactura(page, 'USD 10');
     await page.goto('/#gast');
     await page.locator(`#sec-gast [data-id="${st.gastos.at(-1).id}"]:visible`).first().click();
+    await aCorregir(page);
     await page.getByRole('button', { name: 'Poner lo que cobró el banco' }).click();
     await page.fill('#cobro-monto', '36400');
     await page.locator('[data-action="cobro-listo"]').click();

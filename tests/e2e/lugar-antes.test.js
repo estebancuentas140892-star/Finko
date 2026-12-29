@@ -12,7 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, leerEstado, sembrar } from './helpers/estado.js';
-import { llenarAMano } from './helpers/registrar.js';
+import { cerrarFactura, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 787 }, hasTouch: true });
 
@@ -57,8 +57,10 @@ for (const nivel of NIVELES) {
     await expect(mano(page).locator('#mano-titulo')).toHaveText('¿Qué quieres anotar?');
     await llenarAMano(page);
     for (const t of ['1', '8', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
-    await expect(page.locator('#apunte-queda')).toContainText('$402.000');
-    await page.click('#mano-pie [data-action="mano-guardar"]');
+    await nombrar(page, 'Almuerzo');
+    await page.click('.preg__una:last-child');
+    await expect(page.locator('#mano-queda')).toContainText('$402.000');
+    await guardarAMano(page);
     await expect(mano(page)).toHaveCount(0);
     await expect.poll(() => guardado(page)).toEqual({ cuentas: [['Nequi', 402_000]], gastos: [[18_000, 'Nequi']] });
   });
@@ -76,6 +78,7 @@ for (const nivel of NIVELES) {
     await page.click('#anotar-pie [data-action="anotar-guardar"]');
     await page.fill('#lugar-monto', '300000');
     await seguir(page);
+    await cerrarFactura(page, '$18.500');
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
     await expect.poll(() => guardado(page)).toEqual({ cuentas: [['Bancolombia', 300_000]], gastos: [[18_500, 'Bancolombia']] });
   });

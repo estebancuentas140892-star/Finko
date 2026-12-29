@@ -972,48 +972,41 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de 
 
 ## 35. "¿Qué quieres anotar?"
 
-Sale en: el + de Inicio, al abrirlo. Reemplaza a `asomado`, con su misma pose y el cuerpo del original. La mano en la barbilla se dibujó y Astrid la descartó (2026-12-29). Se adjuntan cinco cosas: [el Retiré aprobado](tino/tino-retire-original.webp), que manda en el cuerpo; [la pose de antes](../../assets/tino/tino-asomado.webp); el [boceto](tino/boceto-que.webp); el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-que.webp).
+Sale en: el + de Inicio, al abrirlo. **Se corrige `asomado`, no se dibuja otro:** Astrid probó dos poses nuevas (la mano en la barbilla y los brazos sobre la línea) y prefiere cómo se apoya el de hoy (2026-12-29). Se adjuntan cuatro cosas: [el dibujo de hoy](../../assets/tino/tino-asomado.webp), el [boceto](tino/boceto-que.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y la [ventana vacía](tino/ventana-que.webp).
 
 ```text
-Te adjunto cinco archivos y cada uno sirve para una cosa distinta.
+Te adjunto cuatro archivos.
 
-1. EL DIBUJO APROBADO (tino-aprobado): es Tino ya bien dibujado, en otra escena. MANDA EN EL CUERPO: copia de ahí la cabeza, el cuello, el cuerpo delgado, el lápiz, el carriel, el grosor de las líneas y los colores, en el mismo lugar y del mismo tamaño. No copies el billete, la boquilla gris, las rayitas de fuerza, las cejas de esfuerzo ni la pose de los brazos.
-2. LA POSE DE ANTES (pose-de-antes): es el dibujo que quiero arreglar. Úsalo SOLO para ver la actitud: los brazos cruzados sobre el borde y la sonrisa. NO copies su cuerpo: tiene el cuello y los hombros muy anchos, está de frente y el carriel sale cortado.
-3. EL BOCETO (boceto-que): dice dónde va cada cosa. Es una guía de posición, no trazos para calcar. No copies las líneas punteadas, los números, la línea dorada, los cuadros, el fondo verde ni los textos.
-4. EL SVG DE TINO (tino-original): es el personaje original. De ahí sale la cara: los mismos ojos y la misma sonrisa abierta, con su lengua.
-5. LA VENTANA VACÍA (ventana-que): es la pantalla real de la app. Úsala solo para la segunda imagen.
+1. EL DIBUJO DE HOY (dibujo-de-hoy): es el que vas a corregir. PARTE DE ESTE DIBUJO. No hagas uno nuevo.
+2. EL BOCETO (boceto): es ese mismo dibujo con lo que cambia marcado. Lo rojo es lo que sobra y lo punteado es lo que falta. No copies las marcas, los números ni los textos.
+3. EL SVG DE TINO (tino-original): es el personaje original. Úsalo solo para ver qué tan delgado es su cuello y cómo es el carriel completo.
+4. LA VENTANA VACÍA (ventana-que): es la pantalla real de la app. Úsala solo para la segunda imagen.
 
-NO CAMBIES AL PERSONAJE. Es lo más importante:
-- La cabeza y la cara son las del SVG: el mismo hocico, inclinado hacia abajo, las mismas orejas, el lápiz, la misma nuca y la misma sonrisa. No la gires, no la levantes y no la agrandes.
-- El cuello es delgado: mide 0,8 veces el ancho de la cabeza. El cuerpo también es delgado: a la altura del pecho mide 1,4 veces el ancho de la cabeza, no más. No abras los hombros ni lo pongas de frente: sigue de lado, como en el original.
-- Los brazos son delgados, iguales de gruesos que los del dibujo aprobado.
-- Cambian solo los brazos.
+LO QUE NO CAMBIA, porque es lo que me gusta:
+- Cómo se apoya: inclinado hacia adelante, con los codos abiertos, los brazos cruzados y las dos manos colgando por delante del borde.
+- La cabeza, las orejas, el lápiz, los ojos, las cejas, el hocico, los bigotes y la sonrisa abierta con su lengua.
+- El tamaño, el lugar, los colores y el grueso de las líneas.
 
-QUÉ HACE: Tino está apoyado en el borde de la ventana, con los brazos cruzados sobre la línea dorada, tranquilo y contento de ver a la persona. Es una escena tierna, sin chiste.
+LO ÚNICO QUE CAMBIA:
+1. El cuello, un poco más delgado: 10 % menos que hoy. Quita lo rojo de la nuca y de la espalda.
+2. El cuerpo, un poco más angosto: 12 % menos que hoy, repartido entre la espalda y el lado de afuera del brazo derecho. No lo adelgaces más: se pierde la postura.
+3. Los brazos: del mismo grueso o apenas más delgados, nunca más gruesos.
+4. El carriel, completo. Hoy sale cortado por debajo: termina la bolsa, con sus manchas y su broche dorado enteros, como en el SVG. No baja más que las manos.
 
-SIGUE LOS NÚMEROS DEL BOCETO:
-1. La cara, igual a la del SVG: los dos ojos completos y la sonrisa abierta.
-2. El cuello y el cuerpo, delgados y de lado.
-3. Un brazo baja pegado al cuerpo, dobla el codo y se acuesta sobre la línea dorada, hacia la derecha.
-4. El otro brazo se cruza por encima. Su mano descansa, relajada, sobre el primer brazo.
-5. Los brazos se apoyan justo en la línea dorada. Ninguna mano, ningún dedo y ningún codo baja de ella: debajo están los cuadros que se tocan.
-6. El carriel, en la cadera, completo, con sus tres franjas (amarilla, azul y roja), sus manchas y su broche dorado. Ningún lado se ve cortado.
-
-DÓNDE TERMINA: el cuerpo y los brazos terminan en la línea dorada, a 88 % del alto del lienzo. El corte del cuerpo es recto, horizontal y sin contorno. Las piernas no se ven. Solo el carriel pasa de esa línea: su parte más baja llega a 91 % del alto del lienzo, no más.
+DÓNDE TERMINA: el cuerpo termina en un corte recto y horizontal, donde se apoyan los brazos, sin contorno en ese corte. Solo las manos y el carriel bajan de ahí. Las piernas no se ven.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Nada toca los bordes del lienzo. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Ocupa cerca del 80 % del ancho y va centrado. El cuerpo queda detrás del borde: la línea dorada de abajo de la parte verde se ve completa y del mismo grueso. Los brazos descansan justo encima de ella. Solo el carriel pasa por delante de la línea dorada, sin tocar los cuadros de colores. No tapa el título ni la X. No cambies nada de la ventana.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Ocupa cerca del 80 % del ancho y va centrado. Los brazos se apoyan en la línea dorada de abajo de la parte verde. La línea pasa por delante del cuerpo, y las manos y el carriel pasan por delante de la línea. No cambies nada de la ventana.
 
-ESTILO: caricatura vectorial plana, igual al dibujo aprobado: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+ESTILO: caricatura vectorial plana, igual al dibujo de hoy. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
-1. Al poner tu dibujo encima del aprobado, ¿coinciden la cabeza, el cuello y la espalda? Si el cuello, los hombros o el cuerpo quedaron más anchos, corrígelo.
-2. ¿La sonrisa es la misma del SVG, abierta?
-3. ¿Las dos manos quedan por encima de la línea dorada, sin tocar los cuadros?
-4. ¿El carriel está completo, sin ningún lado cortado?
-5. ¿Hay exactamente dos brazos y dos manos?
+1. Al poner tu dibujo encima del de hoy, ¿la cabeza, los brazos y las manos caen en el mismo lugar? Si la pose cambió, vuelve a empezar desde el dibujo de hoy.
+2. ¿El cuello y el cuerpo quedaron un poco más delgados, sin perder la inclinación?
+3. ¿El carriel está completo, sin ningún lado cortado?
+4. ¿Hay exactamente dos brazos y dos manos?
 Si algo falla, corrígelo antes de entregar.
 
-NO PONGAS: la mano en la barbilla, textos, letras, números, signos de pregunta, monedas, billetes, otros personajes, marcos ni un segundo Tino.
+NO PONGAS: textos, letras, números, monedas, billetes, otros personajes, marcos ni un segundo Tino.
 ```

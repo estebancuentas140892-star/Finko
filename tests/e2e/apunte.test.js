@@ -5,7 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
+import { aComo, aLaPregunta, cambiarQue, cerrarFactura, escogerQue, esperar, guardarAMano, llenarAMano, nombrar as nombre } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -34,7 +34,7 @@ async function registrar(page, escribe = true) {
   if (escribe) await llenarAMano(page);
 }
 /** De escribir a las otras formas: hablar, un documento o un mensaje. */
-const lasFormas = async (page) => { if (await page.locator('#modal-mano:is([data-pantalla="apunte"], [data-pantalla="preguntas"])').count()) await page.click('#mano-atras'); else await escogerQue(page); };
+const lasFormas = async (page) => { if (await page.locator('#modal-mano:is([data-pantalla="apunte"], [data-pantalla="preguntas"])').count()) await aComo(page); else await escogerQue(page); };
 const teclas = async (page, ...cuales) => { for (const t of cuales) await page.click(`#mano-teclas [data-tecla="${t}"]`); };
 const opcion = cambiarQue;
 const boton = page => page.locator('#mano-pie [data-action="mano-guardar"]');
@@ -63,8 +63,7 @@ test('un gasto se llena con tres preguntas y al aprobar sale su factura, con el 
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
   await boton(page).click();
   await expect(page.locator('.preg__q')).toHaveText('¿En qué fue?');
-  await page.click('.preg-rejilla [data-valor="Restaurantes"]');
-  await boton(page).click();
+  await page.click('.preg-rejilla [data-valor="Restaurantes"]'); // escoger ya lleva a la siguiente
   await expect(page.locator('.preg__q')).toHaveText('¿Con qué pagaste?');
   await expect(page.locator('#mano-queda')).toHaveText('Te quedan $982.000');
   await expect(page.locator('.preg__una b')).toHaveText(['$18.000', 'Restaurantes', 'Bancolombia']);
@@ -96,7 +95,7 @@ test('Deshacer en la factura devuelve el dinero y deja lo que se había llenado 
   await guardarAMano(page);
   await expect.poll(async () => (await datos(page)).gastos.length).toBe(1);
   await page.click('#modal-factura [data-action="factura-ver"]');
-  await expect(page.locator('#sec-gastos.active')).toBeVisible();
+  await expect(page.locator('#sec-gast.active')).toBeVisible();
 });
 
 test('escrito todo en una frase, pone el valor y la cuenta en su lugar', async ({ page }) => {
@@ -380,7 +379,7 @@ test.describe('hablar', () => {
     await expect(page.locator('#mano-cuerpo')).toContainText('Finko no entendió');
     await expect(page.locator('.apu-dicho')).toContainText('pues eso que te decía ayer de la cosa');
     // Se puede decir otra vez o escribirlo, sin buscar nada.
-    await expect(page.locator('.formas__hablar')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Hablar otra vez' })).toBeVisible();
     await expect(page.locator('.preg__una')).toHaveCount(3);
   });
 });

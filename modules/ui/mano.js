@@ -668,7 +668,7 @@ function _seguirPreguntando() {
   const d = _dePreguntas();
   const falta = preg.sinResponder(_m, d);
   if (falta >= 0 && falta === _p.paso) {
-    _p.error = preg.FALTA[falta];
+    _p.error = falta === preg.CON_QUE && sabe.faltaLaTarjeta(_m) ? datos.falta(_m) : preg.FALTA[falta];
     _pintar({ foco: falta === preg.CUANTO ? '#mano-monto' : '.preg [aria-current]' });
     announce(_p.error.texto, 'assertive');
     return;

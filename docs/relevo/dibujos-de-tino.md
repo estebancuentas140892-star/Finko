@@ -87,6 +87,8 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El segundo Retiré, dibujado con el boceto calcado, sí:** 1,22 de hocico, 0,73 de nuca, 0,85 de cuello, 0,31 de brazo y 0,43 de cintura. **El segundo Gasté, también:** la cabeza, el cuello y el cuerpo caen casi encima del original, con 0,33 de brazo y 0,43 de cintura. Al primer Gasté se le dio el visto midiendo solo la cabeza, el cuello y el pecho; Astrid lo vio gordo por el brazo y la cintura ([comparación](tino/comparacion-gaste.webp)). **Por eso se miden las seis, y si Astrid lo ve distinto, manda lo que ve.**
 
+**Apoyado hacia adelante se mide distinto.** Los hombros se abren y el cuerpo se ve más ancho que de lado: ahí llega hasta 1,65 en vez de 1,4. La cabeza y el cuello siguen con el 10 %.
+
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
 ## 3. En qué va cada ventana
@@ -107,7 +109,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
-| ¿Qué quieres anotar? | Los brazos cruzados sobre la línea y la sonrisa abierta, como `asomado`, con el cuerpo del original. Descartada: la mano en la barbilla | **boceto entregado.** Reemplaza a `asomado`, que sigue en la app mientras llega: Astrid lo vio distinto, y al medirlo no pasa. El cuello es cerca de 20 % más ancho (0,96), y el cuerpo, 30 %; la cabeza sí es igual. Además, el carriel se ve cortado y las manos caen sobre dos cuadros ([comparación](tino/comparacion-que.webp)) | [boceto](tino/boceto-que.webp), [ventana vacía](tino/ventana-que.webp), prompt 35 |
+| ¿Qué quieres anotar? | La de hoy (`asomado`): inclinado hacia adelante, codos abiertos y las manos colgando por delante del borde | **boceto entregado.** Se corrige el de hoy: el cuello, de 0,96 a 0,86 cabezas; el cuerpo, de 1,8 a 1,6; el carriel, completo ([por qué](tino/comparacion-que.webp)). Si las manos pisan los cuadros, se acomoda Tino en la ventana, no la pose. Descartadas: la mano en la barbilla y los brazos sobre la línea | [boceto](tino/boceto-que.webp) (lo hace `guia-que.cjs`), [ventana vacía](tino/ventana-que.webp), prompt 35 |
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la app** ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Feliz, abraza el carriel bien abierto y ataja tres monedas | **en turno: boceto y prompt nuevos, con Astrid.** Se vuelve a dibujar, a partir del Retiré aprobado, porque en el primero cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |

@@ -29,8 +29,8 @@
   #preg-sub:empty { display: none; }
   .preg__linea { margin: 0; color: inherit; font-size: 1.0625rem; line-height: 1.35; text-wrap: balance; }
   .preg__linea > span { display: block; }
-  .mano[data-pantalla="preguntas"] .apu-dicho { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; width: auto; max-width: 100%; min-height: 44px; padding: 6px 16px; border-radius: 22px; text-align: center; }
-  .mano[data-pantalla="preguntas"] .apu-dicho__que { display: -webkit-box; flex: 1 1 100%; overflow: hidden; font-size: 1rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .mano[data-pantalla="preguntas"] .apu-dicho { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; width: auto; max-width: 100%; min-height: 44px; padding: 6px 16px; border-radius: 22px; text-align: center; }
+  .mano[data-pantalla="preguntas"] .apu-dicho__que { display: -webkit-box; order: 1; flex: 1 1 100%; overflow: hidden; font-size: 1rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
   /* ── LAS CASILLAS ─────────────────────────────────────────── */
   .mano[data-pantalla="preguntas"] .anotar__resto { flex: none; gap: 8px; box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding: 10px 14px 0; }
@@ -99,6 +99,7 @@
   html[data-teclado] .mano[data-pantalla="preguntas"] :is(#preg-medio, .preg__linea) { display: none; }
   @media (max-height: 700px) {
     .mano[data-pantalla="preguntas"] { --preg-panel: clamp(188px, 34dvh, 240px); }
+    .mano[data-pantalla="preguntas"]:has(.apu-dicho) { --preg-panel: clamp(120px, 27dvh, 220px); }
     .mano[data-pantalla="preguntas"] .mano-arriba { padding: calc(var(--ent-curva) + 4px) 14px 9px; }
     .preg__una { min-height: 50px; padding-block: 3px 4px; }
     .preg-rejilla { grid-auto-rows: minmax(46px, 1fr); }

@@ -25,11 +25,11 @@ function _irA(accion, datos) {
  *   `otro`: apuntar otro, en lugar de "Ver" ("Apunte rápido"). `cifras` y
  *   `escena`: las de `mostrarToast()`. `volver`: a lo que se había llenado, al
  *   deshacer. Un gasto, en el teléfono, no se dice con un aviso: sale su
- *   factura con el sello (ADR 381 D1).
+ *   factura con el sello (ADR 381 D1). `enAviso`: se abrió otra ventana, y no va encima.
  */
-export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, volver, cifras, escena }) {
+export function decirDondeQuedo({ parte: donde, deshacer, ver = null, titulo, detalle = '', despues, otro, volver, enAviso, cifras, escena }) {
   if (donde === 'gast') verCuadroDelDia();
-  if (ver?.accion === 'gasto-detalle' && _enTelefono() && abrirFactura(ver.id, { recien: true, titulo, deshacer, otro, volver, despues })) return;
+  if (ver?.accion === 'gasto-detalle' && !enAviso && _enTelefono() && abrirFactura(ver.id, { recien: true, titulo, deshacer, otro, volver, despues })) return;
   mostrarToast({
     titulo: titulo ?? `Quedó en ${parte(donde).nombre}`, detalle, cifras, escena,
     accion: { texto: 'Deshacer', alTocar: deshacer },

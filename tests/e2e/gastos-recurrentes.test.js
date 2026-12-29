@@ -6,7 +6,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 import { cosa, ficha } from './helpers/inicio.js';
-import { abrirLaCaja, llenarAMano } from './helpers/registrar.js';
+import { abrirLaCaja, aCorregir, cerrarFactura, llenarAMano, nombrar } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -61,6 +61,7 @@ test.describe('Al anotar', () => {
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu gasto');
     await page.getByRole('button', { name: 'Guardar gasto' }).click();
     await expect.poll(() => guardado(page)).toEqual({ saldo: 355_100, fijos: 0, gastos: 1 });
+    await cerrarFactura(page, 'Netflix');
     await anotar(page, 'netflix 50.000');
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu gasto');
     await expect(page.locator('.ano-cada')).toHaveCount(0);
@@ -131,11 +132,9 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     const rapido = page.locator('#modal-mano[data-open]');
     await llenarAMano(page);
     for (const t of ['6', '2', '000']) await rapido.locator(`#mano-teclas [data-tecla="${t}"]`).click();
-    await page.fill('#mano-nombre', 'Gimnasio');
-    await page.locator('#mano-nombre').blur();
+    await nombrar(page, 'Gimnasio');
     await expect(rapido).toContainText('¿Lo pagas cada mes?');
-    await page.fill('#mano-nombre', 'Internet');
-    await page.locator('#mano-nombre').blur();
+    await nombrar(page, 'Internet');
     await expect(rapido).not.toContainText('¿Lo pagas cada mes?');
     await rapido.locator('[data-action="modal-close"]').first().click();
     await page.goto('/#movimientos');
@@ -155,6 +154,7 @@ test.describe('De un lado al otro', () => {
   test('desde el recibo, corrigiendo el valor y el día; y "Era solo esta vez" lo devuelve', async ({ page }) => {
     await abrir(page, estado([gasto('g1', '2026-12-22', 'Internet', { categoria: 'Tecnología' })], 'avanzado'));
     await page.locator('[data-action="dia-gasto"]:visible, .dia-gasto:visible').first().click();
+    await aCorregir(page);
     await page.getByRole('button', { name: 'Pasar a Fijos' }).click();
     const hoja = page.locator('#modal-dia');
     await expect(hoja).toContainText('Baja a $0');
@@ -189,6 +189,7 @@ test.describe('De un lado al otro', () => {
     const compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Internet', monto: 62_000, frecuencia: 'Mensual', diaPago: 26, activo: true, fechaCreacion: '2026-12-01' }];
     await abrir(page, estado([gasto('g1', '2026-12-22')], 'intermedio', { compromisos }));
     await page.locator('.dia-gasto:visible').first().click();
+    await aCorregir(page);
     await page.getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect(page.locator('#modal-dia')).toContainText('Ya tienes el internet en Fijos. Este gasto queda como su pago.');
     await page.locator('#modal-dia').getByRole('button', { name: 'Pasarlo' }).click();

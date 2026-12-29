@@ -42,7 +42,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirFichaDeLaDeuda, hacer } from './helpers/registrar.js';
+import { abrirFichaDeLaDeuda, aCorregir, hacer } from './helpers/registrar.js';
 
 /**
  * GAS.5c (ADR 162 D1): tras la categoría va "¿En qué fue?". Elige "Otra
@@ -238,7 +238,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('.section__volver--contexto')).toHaveCount(0);
   });
 
-  test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
+  test('la fila abre la factura, el recibo se corrige y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
     // El primero, de hoy: así "Ayer" siempre es un cambio, también el día 29.
     const [primero, ...resto] = gastos();
     await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: [{ ...primero, fecha: fechaDelMes(31) }, ...resto] }));
@@ -250,6 +250,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(caja.height).toBeLessThan(90);
 
     await fila.click();
+    await aCorregir(page);
     await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     // FORM.2d (ADR 142 D6): la ficha es el formulario; editar ya no reabre el de crear.
     const hoja = page.locator('#modal-gasto[data-open]');
