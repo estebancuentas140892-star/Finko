@@ -35,7 +35,7 @@ self.HUELLAS = {
   './styles/anotar.css': '31f85d839d0a',
   './styles/mano.css': 'b6c1e8054e56',
   './styles/apunte.css': 'a2a75b2f3d25',
-  './styles/entrada.css': '36e1c92ab9a5',
+  './styles/entrada.css': '9e97091d3a42',
   './styles/factura-viva.css': 'ef2ed2bad19e',
   './styles/factura-sellada.css': '142203607ef5',
   './styles/tres-preguntas.css': '8c8c5b8fa4bc',
