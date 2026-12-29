@@ -88,7 +88,7 @@ async function juntar(raiz, dist, entrada) {
     legalComments: 'none',
     sourcemap: true,
     sourcesContent: false,
-    external: ['*.woff2', '*.svg'],
+    external: ['*.woff2', '*.svg', '*.webp'],
     plugins: [rutaPropia(raiz), selectoresRapidos],
     metafile: true,
     logLevel: 'error',

@@ -490,7 +490,7 @@ const OPTIONAL_ASSETS = [
 
   // Tino, los dibujos originales (ADR 127 D6): con luz y pelo (ADR 325);
   // se precachean para que el vacío de una sección se vea sin red.
-  './assets/paisaje/dia.svg',
+  './assets/paisaje/dia.webp',
   './assets/paisaje/noche.svg',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',

@@ -1265,7 +1265,7 @@ NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes
 
 ## 41. El fondo de "¿Cómo te llamas?", corregido
 
-**Ya lo hizo** (2026-12-29): su [segunda versión](como-te-llamas/fondo-dia.webp) trae las montañas y el sol corregidos. [Se probó puesta](como-te-llamas/fondo-de-prueba.webp) en siete tamaños, de 320 a 430 px: nada se corta. Las palmas **se quedan donde están**: más adentro quedarían detrás de Tino, y su contorno fino no molesta. **Se espera** el archivo en SVG, por capas. Este fue el prompt de la corrección:
+**Ya lo hizo** (2026-12-29): su [segunda versión](como-te-llamas/fondo-dia.webp) trae las montañas y el sol corregidos. [Se probó puesta](como-te-llamas/fondo-de-prueba.webp) en siete tamaños, de 320 a 430 px: nada se corta. Las palmas **se quedan donde están**: más adentro quedarían detrás de Tino, y su contorno fino no molesta. En SVG perdía el detalle de las palmas: se usa su PNG, liviano, en `assets/paisaje/dia.webp`. Este fue el prompt de la corrección:
 
 ```text
 Conserva este fondo igual: el cielo, los colores, las lomas, el tamaño y el lugar de cada cosa. Cambia solo tres cosas:
@@ -1275,4 +1275,34 @@ Conserva este fondo igual: el cielo, los colores, las lomas, el tamaño y el lug
 3. LAS PALMAS: sin contorno oscuro, en colores planos como el resto. Déjalas en el mismo lugar y del mismo tamaño.
 
 Entrégalo vertical, de 1290 x 1800, en SVG, con el cielo y el sol separados de las montañas. Si no puedes en SVG, en PNG.
+```
+
+---
+
+## 42. El fondo de "¿Cómo te llamas?", de noche
+
+**Se espera de Astrid** (2026-12-29). Se adjunta [su fondo de día](como-te-llamas/fondo-dia.webp). Cuando llegue, reemplaza `assets/paisaje/noche.svg`.
+
+```text
+Te adjunto un paisaje de día. Hazme EXACTAMENTE el mismo paisaje, pero de noche. Es para la misma pantalla de Finko: de día se ve uno y de noche el otro, así que las formas no pueden cambiar.
+
+NO CAMBIES: las montañas, las lomas, las palmas, su tamaño, su lugar ni el encuadre. Si pongo un dibujo encima del otro, deben coincidir.
+
+CAMBIA SOLO ESTO:
+1. EL CIELO: verde azulado muy oscuro arriba (#0E2A33), un poco más claro hacia las montañas (#1F4F4C). Encima va el saludo en letra dorada y blanca, así que ahí no pongas estrellas grandes, nubes ni nada que se cruce con la letra. Unas pocas estrellas muy pequeñas y suaves, sí.
+2. EL SOL SE VUELVE LUNA: en el mismo lugar y del mismo tamaño, asomada detrás de la misma montaña, de color crema suave (#F3E9C4), con un resplandor muy leve.
+3. LAS MONTAÑAS Y LAS LOMAS: verdes noche profundos. Las de atrás, un poco más claras; las de adelante, más oscuras. Se deben distinguir unas de otras.
+4. LAS PALMAS: verdes oscuras, un poco más claras que las lomas, para que se reconozcan. Los troncos, en verde grisáceo.
+
+ESTILO: el mismo del dibujo de día. Una noche tranquila, que dé calma, no miedo. Nada negro, morado ni azul fuerte.
+
+ENTRÉGAME UNA SOLA IMAGEN: PNG, vertical, de 1290 x 1800 px o lo más grande que puedas, con la misma proporción del dibujo de día. Llega hasta los cuatro bordes, sin marco, sin esquinas redondas y sin transparencia.
+
+ANTES DE ENTREGAR, REVISA:
+1. ¿Las palmas, las montañas y la luna están en el mismo lugar que en el de día?
+2. Imagina letra dorada y blanca arriba. ¿Se lee toda sin esfuerzo?
+3. ¿Se distinguen las palmas y las montañas, o todo se ve como una mancha oscura?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
 ```
