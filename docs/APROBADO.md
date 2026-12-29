@@ -11,7 +11,7 @@
 |---|---|---|
 | `sin dibujo` | Funciona, pero con un diseño anterior | No se copia su forma. Espera su turno |
 | `en diseño` | Hay muestra y falta que escoja algo | Seguir desde "Falta escoger" |
-| `aprobado` | Ya escogió, y no está en la app | Montarlo de una vez, como quedó ([METODO](METODO.md), 3) |
+| `aprobado` | Ya escogió, y no está en la app | Lienzo, su visto, pruebas y app ([METODO](METODO.md), 3) |
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
@@ -87,7 +87,7 @@
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la app.
-- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va directo a la app. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Sigue:** que pruebe Gasté; después, los otros cuatro, de a uno ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 

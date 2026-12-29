@@ -205,7 +205,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 ## 7. Cómo pasa a la app
 
-**Aprobado el dibujo, va a la app de una vez** ([METODO](../METODO.md), sección 3). Gasté y Retiré ya están. Me llegó, Presté y Transferí muestran el de la libreta (`anota`) hasta que llegue el suyo: se cambia en `_TINO`, dentro de `modules/ui/entrada.js`.
+**Aprobado el dibujo, se monta en el lienzo; con su visto ahí, se prueba y va a la app** ([METODO](../METODO.md), sección 3). Gasté y Retiré ya están. Me llegó, Presté y Transferí muestran el de la libreta (`anota`) hasta que llegue el suyo: se cambia en `_TINO`, dentro de `modules/ui/entrada.js`.
 
 **Los archivos**
 
