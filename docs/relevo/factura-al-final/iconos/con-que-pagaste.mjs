@@ -1,3 +1,4 @@
+// Muestra de la 7.6. Antes: servidor en 8081, casas.py a /tmp/t/casas.json y efectivo.py a /tmp/t/ef.json. Sin color de fondo: usar solo la parte .lg de css.
 import { createRequire } from 'module';import {readFileSync} from 'fs';
 const {chromium}=createRequire('/home/user/Finko/')('playwright');
 const {tonosDeMarca}=await import('/home/user/Finko/modules/infra/tonos.js');
