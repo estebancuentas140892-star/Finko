@@ -84,7 +84,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuentas de Astrid y Carlos Mario)
 - ADR 381, [plan](relevo/factura-al-final/README.md). **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`.
-- **Lo sigue la cuenta de Carlos Mario**: Recibí (era Me llegó), Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). PR 281: un chat, en Recibí y Gasté ([imagen](aprobado/registrar-conversacion.jpg)). Escogió los ocho íconos (381 D29). **Siguiente paso:** su visto a la 7.4 (D31), Rediseño, la suite y publicar.
+- **Lo sigue la cuenta de Carlos Mario**: Recibí (era Me llegó), Presté, Retiré y Transferí, de a uno ([cómo](relevo/factura-al-final/README.md#si-otra-cuenta-continúa)). PR 281: un chat, en Recibí y Gasté ([imagen](aprobado/registrar-conversacion.jpg)). Escogió los ocho íconos (381 D29). **Siguiente paso:** la 7.3 y la 7.4 esperan su número en Rediseño (D29 a D32); seguir con la 7.5.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste.
 
 ### Tino en las categorías (cuenta de Linay)

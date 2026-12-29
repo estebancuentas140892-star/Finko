@@ -20,7 +20,7 @@
   #preg-lleva { display: grid; gap: 7px; }
   /* Como en un chat: Tino a la izquierda; debajo, a la derecha, la persona. */
   .preg-turno, .preg-ahora { display: grid; grid-template-columns: var(--preg-tino) minmax(0, 1fr) var(--preg-yo); align-items: end; gap: 6px 7px; }
-  .preg-cara { grid-column: 1; box-sizing: border-box; width: var(--preg-tino); height: var(--preg-tino); border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-tiquete-blanco) url("../assets/tino/tino-asomado.webp") 74% 6% / 152% no-repeat; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
+  .preg-cara { grid-column: 1; box-sizing: border-box; width: var(--preg-tino); height: var(--preg-tino); border: 2px solid var(--fk-barra-aqui); border-radius: 50%; background: var(--fk-tiquete-blanco) url("../assets/tino/tino-perfil.webp") center / cover; box-shadow: 0 2px 6px var(--fk-ini-sombra); }
   .preg-cara--yo { display: grid; grid-column: 3; place-items: center; width: var(--preg-yo); height: var(--preg-yo); background: linear-gradient(160deg, var(--es-1), var(--es-2)); color: var(--fk-portada-tinta); font-size: calc(var(--preg-tino) * 0.5); line-height: 1; font-weight: var(--fk-font-bold); }
   .preg-cara--yo > .icon { --fk-icon-size: 18px; }
   .preg-ella, .preg-yo, .preg__q, .preg-ahora > label { box-sizing: border-box; max-width: 100%; margin: 0; border-radius: var(--fk-preg-forma-ella); background: linear-gradient(var(--fk-tiquete-blanco) 30%, var(--fk-preg-ella)); box-shadow: var(--fk-preg-sombra-ella); color: var(--fk-preg-tinta); overflow-wrap: anywhere; }
@@ -44,14 +44,16 @@
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { display: none; }
   .mano[data-paso="1"] .preg__q { max-width: 11.8em; }
   .preg-opciones { display: grid; grid-column: 1 / 3; grid-template-columns: auto auto; gap: 6px; justify-self: end; width: min(100%, 320px); }
-  .preg-sticker { --es-1: var(--fk-sticker-necesidad-1); --es-2: var(--fk-sticker-necesidad-2); }
-  .preg-sticker[data-razon="gusto"] { --es-1: var(--fk-sticker-gusto-1); --es-2: var(--fk-sticker-gusto-2); }
-  .preg-opciones [data-campo] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; border-radius: 26px var(--fk-punta) var(--fk-punta) 26px; background: linear-gradient(170deg, color-mix(in srgb, var(--es-1), white 8%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.25rem, 4.9vw); font-weight: var(--fk-font-bold); cursor: pointer; }
+  /* En los dos sale dinero. Necesidad: sale, pero sale bien. Deseo: se fue. */
+  :is(.preg-sticker, .preg-opciones > button) { --es-1: var(--fk-razon-necesidad-1); --es-2: var(--fk-razon-necesidad-2); }
+  :is(.preg-sticker[data-razon="gusto"], .preg-opciones > [data-valor="gusto"]) { --es-1: var(--fk-razon-gusto-1); --es-2: var(--fk-razon-gusto-2); }
+  .preg-opciones [data-campo] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; border-radius: 26px var(--fk-punta) var(--fk-punta) 26px; background: linear-gradient(170deg, color-mix(in srgb, var(--es-1), white 10%), var(--es-1) 55%, var(--es-2)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.25rem, 4.9vw); font-weight: var(--fk-font-bold); cursor: pointer; }
   .preg-opciones [data-campo]:last-child { border-radius: var(--fk-punta) 26px 6px var(--fk-punta); }
   .preg-opciones [data-campo][aria-pressed="true"] { outline: 2.5px solid var(--fk-barra-aqui); outline-offset: -2.5px; }
   /* El sticker: redondo, con su borde de papel, en la esquina de la categoría. La palabra es para el lector de pantalla. */
-  .preg-sticker { position: absolute; top: -9px; right: -7px; display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; border: 2px solid var(--fk-tiquete-blanco); border-radius: 50%; background: linear-gradient(160deg, var(--es-1), var(--es-2)); box-shadow: 0 2px 5px var(--fk-ini-sombra); color: var(--fk-tiquete-blanco); rotate: 8deg; }
-  .preg-sticker > .icon { --fk-icon-size: 14px; }
+  .preg-yo:has(> .preg-sticker) { padding-right: 24px; }
+  .preg-sticker { position: absolute; top: -11px; right: -9px; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--fk-tiquete-blanco); border-radius: 50%; background: linear-gradient(160deg, var(--es-1), var(--es-2)); box-shadow: 0 2px 5px var(--fk-ini-sombra); color: var(--fk-tiquete-blanco); rotate: 8deg; }
+  .preg-sticker > .anota-dibujo { width: 21px; height: 21px; }
   /* Tino hace la primera pregunta, apoyado en la línea. */
   .preg-charla[data-tino] { align-items: center; padding-bottom: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .mano[data-pantalla="preguntas"] .mano-arriba:has([data-tino]) { padding-bottom: 0; }
@@ -139,7 +141,9 @@
   [data-cat="mas"] { --anota-metal: url("#cat-mas") var(--fk-cat-mas-2); --anota-3: var(--fk-cat-mas-3); }
   .ano-logo > .anota-dibujo { display: block; width: 100%; height: 100%; margin: 0; }
   /* En el globo café, en cobre claro: su color no se vería. */
-  .preg-yo .anota-dibujo { fill: var(--fk-portada-tinta); filter: none; }
+  :is(.preg-yo, .preg-opciones, .preg-sticker) .anota-dibujo { fill: url("#anota-oro") var(--fk-anota-oro-2); filter: drop-shadow(0 1px 1px var(--fk-ini-sombra)); }
+  .preg-opciones .anota-dibujo { flex: none; width: 28px; height: 28px; }
+  .preg-opciones > [data-valor="gusto"] > .anota-dibujo { width: 32px; height: 32px; }
   .preg-lista > button > :is(.bank-avatar, .ano-logo), .preg-lista .ano-logo > .icon { --fk-icon-size: clamp(30px, 5dvh, 40px); flex: none; width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
   .preg-lista .ano-logo { display: grid; place-items: center; }
   .preg-lista .ano-logo > .icon { width: var(--fk-icon-size); height: var(--fk-icon-size); }

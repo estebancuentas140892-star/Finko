@@ -508,6 +508,7 @@ const OPTIONAL_ASSETS = [
   // ORI.2 (ADR 215 D7): la pose de cada lugar.
   './assets/tino/tino-anota.webp',
   './assets/tino/tino-asomado.webp',
+  './assets/tino/tino-perfil.webp',
   './assets/tino/tino-festeja.webp',
   './assets/tino/tino-catalejo.webp',
   './assets/tino/tino-grafica.webp',

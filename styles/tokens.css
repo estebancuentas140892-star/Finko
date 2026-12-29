@@ -474,6 +474,10 @@
   --fk-anota-turquesa-2: #158a95;
   --fk-anota-turquesa-3: #035e68;
   --fk-anota-turquesa-4: #29949e;
+  --fk-anota-oro-1: #fff3c4;    /* el dibujo de lo que se respondio, sobre su color */
+  --fk-anota-oro-2: #ffd968;
+  --fk-anota-oro-3: #f0b93c;
+  --fk-anota-oro-4: #ffe48f;
   --fk-anota-cobre-1: #ffd9bd;
   --fk-anota-cobre-2: #eba67b;
   --fk-anota-cobre-3: #c9743f;
@@ -553,10 +557,10 @@
   /* Los globos, como el cuadro de un banco (ADR 311): dos luces arriba y lo hondo abajo. La punta mira a quien habla. */
   --fk-preg-forma-ella: 18px 18px 18px 6px;
   --fk-preg-forma-yo:   18px 18px 6px 18px;
-  --fk-sticker-necesidad-1: #1c7152;  /* el sticker de Tino en la categoría; la letra, blanca */
-  --fk-sticker-necesidad-2: #0b4a34;
-  --fk-sticker-gusto-1: #b22f73;
-  --fk-sticker-gusto-2: #7c164e;
+  --fk-razon-necesidad-1: #1f6fb0;  /* sale, pero sale bien (ADR 381 D32); la letra, blanca */
+  --fk-razon-necesidad-2: #114a80;
+  --fk-razon-gusto-1: #b93d2a;      /* se fue volando: teja, distinto del vino de lo vencido */
+  --fk-razon-gusto-2: #8a2417;
   --fk-preg-sombra-ella: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(20, 52, 45, 0.16), 0 4px 10px rgba(0, 0, 0, 0.3);
   --fk-preg-sombra-yo: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.34);
   --fk-portada-rotulo: #fff0c2;   /* de qué es la cifra: el dorado de Inicio, más claro */
