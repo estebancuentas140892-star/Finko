@@ -146,6 +146,44 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--lista .pu-llegada { flex: none; padding-bottom: 40px; }
 }
 
+/* Tino, grande o no sale (ADR 386). En un celular pequeño el saludo sube junto al
+   logo o a la flecha, y la frase de abajo queda solo para quien escucha la pantalla:
+   Tino ocupa lo que ella dejaba. Si aun así no llega a casi media pantalla, no sale.
+   Con un lugar abierto, en la lista o al registrar (`pu--pide`: su frase dice para qué
+   se pregunta) todo sigue igual: ahí ya tenía su espacio. */
+.pu-globo__soy { display: none; }
+@media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-llegada { position: relative; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-llegada__marca { position: absolute; top: calc(var(--pu-arriba) - 2px); left: 18px; margin: 0; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-llegada__marca > b { display: none; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 36px; padding: 0 0 0 42px; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo__soy { display: inline; }
+  html[data-teclado] .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo__soy { display: none; }
+  html[data-teclado] .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide, .pu--lugares) .pu-globo { padding: 0; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b { font-size: min(2.05rem, 9vw); line-height: 1.2; }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b[data-largo="medio"] { font-size: min(1.75rem, 7.4vw); }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b[data-largo="largo"] { font-size: min(1.5rem, 6.2vw); }
+  .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu__tino { flex-basis: 36px; min-height: 36px; margin-top: 0; }
+  @container (max-height: calc(45vw + 28px)) {
+    .pu--nombre:not(.pu--pide) .pu__tino > .tino-sol__img { visibility: hidden; }
+    .pu--nombre:not(.pu--pide) .pu__tino::after { content: none; }
+  }
+}
+/* Aquí ni así cabe: saluda Finko, y las casillas crecen y toman su lugar. */
+@media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu--nombre:not(.pu--lugares).pu .pu__tino,
+  .pu--nombre:not(.pu--lugares).pu .pu-globo__soy { display: none; }
+  .pu--nombre:not(.pu--lugares).pu .pu-llegada { justify-content: center; padding-bottom: 38px; }
+  .pu--nombre:not(.pu--lugares).pu .pu-llegada__marca { position: static; }
+  .pu--nombre:not(.pu--lugares).pu .pu-llegada__marca > b { display: inline; }
+  .pu--nombre:not(.pu--lugares).pu .pu-globo { padding: 0; }
+  .pu--nombre:not(.pu--lugares).pu .pu-globo > b[data-largo="corto"] { font-size: min(2.6rem, 11.4vw); }
+  .pu--nombre:not(.pu--lugares).pu .pu-cuadro { padding-top: 14px; }
+  .pu--nombre:not(.pu--lugares).pu .pu-nombre { padding-block: 9px; }
+  .pu--nombre:not(.pu--lugares).pu .pu-aceptar { padding-block: 9px; }
+}
+
 /* ── LOS LUGARES ──────────────────────────────────────────────── */
 .pu-lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(10.1rem, 34%)), 1fr)); gap: 8px; }
 .pu-lugar { display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 8px 8px 8px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; font-size: 1rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
