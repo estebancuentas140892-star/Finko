@@ -39,7 +39,7 @@ El color del nombre cambia de una vez en lugar de fundirse en 0,12 segundos: cad
 
 El 2026-12-28 el usuario probó en su Redmi: solo notaba lento pasar de claro a oscuro. Se calculaba todo tres veces.
 
-- **`::selection` empieza en `body`:** si alcanza a `<html>`, el navegador recalcula la página al empezar y al terminar el fundido.
+- **`::selection` empieza en `body`:** si alcanza a `<html>`, el navegador recalcula la página al empezar y al terminar el fundido. Los demás elementos lo heredan; en Safari y Firefox, que no lo heredan, va suelto dentro de `@supports`. `body ::selection` no sirve: hace más pesado abrir el +.
 - **Los degradados que no leen un color del tema van al lado de `<body>`:** `apartarDegradados()` los mueve después de arrancar. Eran más de la mitad de las piezas.
 
 ## Alternativas rechazadas

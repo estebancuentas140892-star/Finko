@@ -79,10 +79,10 @@ describe('lo que ya se arregló no se devuelve', () => {
 });
 
 describe('cambiar de claro a oscuro calcula la página una sola vez (PERF.23)', () => {
-  it('ningún ::selection alcanza a <html>', () => {
-    const reglas = css.match(/[^{}]*::selection[^{}]*(?=\{)/g) ?? [];
-    expect(reglas.length).toBeGreaterThan(0);
-    reglas.flatMap((r) => r.split(',')).filter((s) => s.includes('::selection')).forEach((s) => expect(s.trim()).toMatch(/^body(?: \*?)?::selection$/));
+  it('ningún ::selection alcanza a <html>, salvo donde no se hereda', () => {
+    const sinSafari = css.replace(/@supports \(font: ?-apple-system-body\)[^{]*\{::selection\{[^}]*\}\}/, '');
+    expect(sinSafari).not.toBe(css);
+    expect(sinSafari.match(/[^{}]*::selection[^{}]*(?=\{)/g)).toEqual(['body::selection']);
   });
 
   it('los degradados que no dependen del tema salen del body, y los demás se quedan', () => {

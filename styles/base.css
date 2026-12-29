@@ -153,13 +153,20 @@ select:focus {
 }
 
 /* ── SELECCIÓN DE TEXTO ─────────────────────────────────────── */
-/* Desde `body`, nunca suelto: un `::selection` que alcance a `<html>` obliga al
-   navegador a recalcular la página entera al empezar y al terminar el fundido
-   del cambio de tema (PERF.23). */
-body::selection,
-body ::selection {
+/* Solo en `body`, y los demás lo heredan. Un `::selection` suelto alcanza a
+   `<html>` y obliga al navegador a recalcular la página entera al empezar y al
+   terminar el fundido del cambio de tema (PERF.23). Safari y Firefox no lo
+   heredan: para ellos va suelto. */
+body::selection {
   background: var(--fk-accent-subtle);
   color: var(--fk-text-primary);
+}
+
+@supports (font: -apple-system-body) or (-moz-appearance: none) {
+  ::selection {
+    background: var(--fk-accent-subtle);
+    color: var(--fk-text-primary);
+  }
 }
 
 /* ── ANIMACIONES DE ENTRADA ────────────────────────────────── */
