@@ -24,11 +24,13 @@
 
 ## Propuesta para 1 y 2, falta que escoja
 
-El aviso sale desde el primer toque y dice "Toca aquí para aceptar los términos" ([imagen](falta-aceptar.jpg)):
+El aviso sale desde el primer toque y dice "Toca aquí para aceptar los términos". A Astrid le gustó una mano dentro de la casilla, pero no plana ([imagen](mano.jpg), [dibujo](mano.mjs.txt)):
 
-- Opción 1: solo cambia el texto.
-- **Opción 2, recomendada:** además, un dedo dentro de la casilla.
-- Opción 3: todo el renglón en ámbar, como el nombre.
+- Opción 1: plateada. Opción 2: dorada.
+- **Opción 3, recomendada:** verde esmeralda, el color de aceptar.
+- Opción 4: la mano de Tino, que dibuja Astrid.
+
+La mano presiona dos veces y se queda quieta; con menos movimiento, no se mueve.
 
 Al marcarla vuelve "Acepto los términos y el tratamiento de mis datos". La de los niños cambia igual.
 
