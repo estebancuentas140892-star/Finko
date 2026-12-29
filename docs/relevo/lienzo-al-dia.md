@@ -11,7 +11,7 @@
 
 ## Cuándo se actualiza
 
-**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en cuatro momentos:
+**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que recibió la aprobación, aunque la ventana la programe otra (regla del usuario, 2026-12-29). Cambia solo eso, con copia de lo anterior. Son cuatro momentos:
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
 2. **Al aprobar él el diseño en el chat:** en ese momento, antes de las pruebas y de publicar, se le avisa y reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
