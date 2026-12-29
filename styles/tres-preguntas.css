@@ -43,7 +43,7 @@
   .mano[data-pantalla="preguntas"][data-paso="1"] .mano-arriba { flex: 1 0 auto; height: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 0; box-shadow: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="1"] .anotar__resto { display: none; }
   .mano[data-paso="1"] .preg__q { max-width: 11.8em; }
-  .preg-opciones { display: grid; grid-column: 1 / 3; grid-template-columns: 1fr 1fr; gap: 6px; justify-self: end; width: min(100%, 320px); }
+  .preg-opciones { display: grid; grid-column: 1 / 3; grid-template-columns: auto auto; gap: 6px; justify-self: end; width: min(100%, 320px); }
   .preg-sticker { --es-1: var(--fk-sticker-necesidad-1); --es-2: var(--fk-sticker-necesidad-2); }
   .preg-sticker[data-razon="gusto"] { --es-1: var(--fk-sticker-gusto-1); --es-2: var(--fk-sticker-gusto-2); }
   .preg-opciones [data-campo] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; border-radius: 26px var(--fk-punta) var(--fk-punta) 26px; background: linear-gradient(170deg, color-mix(in srgb, var(--es-1), white 8%), var(--es-1)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-portada-tinta); font: inherit; font-size: min(1.25rem, 4.9vw); font-weight: var(--fk-font-bold); cursor: pointer; }

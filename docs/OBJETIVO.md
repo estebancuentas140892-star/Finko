@@ -64,6 +64,7 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, valores al día, su información y la app | *Nada del día a día* |
 
 - **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
+- **¿Necesidad o deseo?** En los dos sale dinero. Necesidad es dinero que sale, pero sale bien; deseo, el que se fue y pudo ser una mala elección. Se avisa, sin regañar (2026-12-29).
 - En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.
 
 ---
