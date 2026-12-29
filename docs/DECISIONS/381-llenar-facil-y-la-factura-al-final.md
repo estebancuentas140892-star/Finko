@@ -24,6 +24,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Con tarjeta de crédito pregunta a cuántas cuotas. El sueldo, la pensión y el arriendo que llegan, cada cuánto.
   - Lo dicho, leído o pegado salta lo que ya trae: se pregunta solo lo que falta. Sin fecha dicha, es hoy.
   - Al final, "¿Quieres agregar algo más?": un nombre, la foto o cada cuánto llega, y "Cambiar una respuesta", que no borra las demás. El botón dice "No, generar la factura": nada mueve el saldo antes de tocarlo.
+  - **"¿Qué fue?" va ahí, al final y sin obligar** (2026-12-29): los detalles de la categoría para tocar, o escribirlo. Tras la categoría solo se pregunta necesidad o deseo.
   - Si parece otra cosa (un pago fijo, un préstamo), se dice de una vez, sin preguntar lo de un gasto.
 - **D3. "Aprobar" guarda primero y anima después.** Cerrar la app a mitad de la animación no pierde nada.
 - **D4. La factura sale impresa** en el papel del 347 y recibe el sello. Lo que se dijo, se leyó o se pegó llega a las preguntas ya respondidas, no a la factura.
