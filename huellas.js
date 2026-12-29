@@ -426,7 +426,7 @@ self.HUELLAS = {
   './assets/fonts/plus-jakarta-sans-variable.woff2': '153fc85b7029',
   './assets/fonts/dm-mono-400.woff2': 'e1896b13b2b1',
   './assets/fonts/dm-mono-500.woff2': '9964608a8493',
-  './assets/paisaje/dia.webp': '76b5588451b5',
+  './assets/paisaje/dia.webp': 'fc09adad7346',
   './assets/paisaje/noche.svg': '438c63591dbc',
   './assets/tino/tino.webp': '1f9f1014d0a3',
   './assets/tino/tino-saluda.webp': 'ec7e75bed25b',
