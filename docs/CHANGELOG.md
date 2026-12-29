@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.9, el + empieza por qué y cómo, con Tino · 2026-12-29
+
+SW v1175. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D13 a D16 y D18 a D22. Ficha: [`mano`](contexto/mano.md).
+
+- Una cosa por pantalla: "¿Qué quieres anotar?", "Cuéntame tu gasto" y el formulario de antes, que cambia en la parte que sigue. En Día a día se salta la primera.
+- El tipo ya no se cambia con fichas dentro del formulario: se vuelve, y lo escrito se conserva.
+- Tino va en dos imágenes, para que la mano pase por delante de la línea dorada y el cuerpo, por detrás.
+- La franja de la hora no seguía el color al pasar de un paso a otro: solo se pedía al abrir una ventana.
+- Regla del usuario, en [`METODO`](METODO.md) sección 3: lo aprobado se monta en la app de una vez, por partes.
+
 ### feat(primer-uso): TIN.23, Tino grande o no sale en los celulares pequeños · 2026-12-28
 
 SW v1174. [ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md).

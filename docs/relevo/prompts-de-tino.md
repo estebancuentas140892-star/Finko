@@ -829,7 +829,7 @@ NO CAMBIES AL PERSONAJE. Es lo más importante:
 - El cuello y el cuerpo siguen delgados, iguales a los del dibujo aprobado. Los brazos, del mismo grueso que en ese dibujo. No lo engordes.
 - Cambian solo la cara, los brazos y el lugar del carriel.
 
-QUÉ HACE: a Tino le está cayendo dinero y no quiere perder ni una moneda. Abraza su carriel, bien abierto, como quien pone un balde debajo de una gotera, y las ataja. Está feliz y sorprendido, como si no lo pudiera creer. Tiene que dar risa y simpatía.
+QUÉ HACE: a Tino le está cayendo dinero y no quiere perder ni una moneda. Abraza su carriel, bien abierto, como quien pone un balde debajo de una gotera, y las ataja. Está feliz, con una sorpresa tierna. Tiene que dar cariño y alegría: no es una escena de chiste.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
 1. La cara: los dos ojos completos, redondos y muy abiertos, mirando las monedas. Las dos cejas arriba, en arco, dentro de la cabeza, sin salirse del contorno. La boca, abierta y sonriente, como en el SVG original. No se ven los dientes apretados.

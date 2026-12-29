@@ -1,6 +1,6 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-28. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado; falta en la app.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya está cómo empieza el + (parte 1b); lo demás va llegando.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
@@ -10,17 +10,17 @@
 
 ## Cuándo
 
-1. Cuando el usuario cierre lo que va antes: una sección a la vez, y esto es de Registrar.
-2. Con el [PR 243](https://github.com/estebancuentas140892-star/Finko/pull/243) ya en `main`: cambia `mano.js`, `mano-datos.js`, `mano-vista.js` y `mano-guardar.js`.
+1. **Ya, por partes** (Astrid, 2026-12-28: lo aprobado se monta de una vez). Primero cómo empieza; después **Gasté completo**, de las tres preguntas a la factura sellada; al final, los otros cuatro.
+2. El [PR 243](https://github.com/estebancuentas140892-star/Finko/pull/243) cambia `mano.js`, `mano-datos.js`, `mano-vista.js` y `mano-guardar.js`: se une después, sobre esto.
 
 ## En qué orden
 
-Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las seis estén, para que nadie vea la app a medias.
+Cada parte se prueba en los tres niveles antes de seguir. Se publica cada una apenas sirve sola.
 
 | Parte | Qué se hace | Dónde |
 |---|---|---|
 | 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
-| 1b. Cómo empieza el + | En Inicio, qué se anota. En una sección, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío | `ui/apunte.js`, `ui/anotar-seccion.js`, `ui/formas.js` |
+| 1b. Cómo empieza el + **(en la app)** | En Inicio, qué se anota. En Día a día, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío. Falta en las otras secciones: va con la parte 5 | `ui/entrada.js`, `styles/entrada.css`, `_pintarEntrada()` en `ui/mano.js` |
 | 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
 | 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
 | 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
@@ -47,7 +47,7 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cuando las 
 
 ## En qué va, para seguir desde otra cuenta
 
-Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra es un solo archivo y se corrige ahí mismo.
+Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retiré.** La muestra es un solo archivo y se corrige ahí mismo.
 
 | Tema | Estado | Se ve en |
 |---|---|---|
@@ -56,11 +56,11 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Tino grande y en proporción, o no sale | aprobado | [imagen](imagenes/aprobado-tino-grande-o-no-sale.webp) |
 | El color de cada sección (abajo) | aprobado | la muestra |
 | Me llegó, Retiré y Transferí, con dibujo y frase | aprobado, desde la cuenta de Carlos Mario | [imagen](imagenes/aprobado-dibujo-y-frase.webp) |
-| Tino de Gasté | aprobado (2026-12-28), en la muestra | [cómo queda](../../aprobado/tino-gaste.jpg), [dibujo](../tino/tino-gaste.svg) |
+| Tino de Gasté | aprobado (2026-12-28), en la app | [cómo queda](../../aprobado/tino-gaste.jpg), [dibujo](../tino/tino-gaste.svg) |
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
 | Tino de Me llegó | **se vuelve a dibujar** (2026-12-28): cambió el personaje. En la muestra, el primero | [cómo queda](imagenes/tino-llego.webp), [dibujo](../tino/tino-llego.svg) |
-| Tino de Retiré | aprobado (2026-12-28), en la muestra | [prueba en su ventana](imagenes/tino-retire-nuevo.webp) |
+| Tino de Retiré | aprobado (2026-12-28), en la app | [prueba en su ventana](imagenes/tino-retire-nuevo.webp) |
 | Tino de Presté y de Transferí | Astrid tiene los bocetos y sus prompts: faltan los dibujos | [dibujos](../dibujos-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
@@ -72,7 +72,7 @@ Al 2026-12-28, 9:40 p. m. **Nada de esto está en la app todavía.** La muestra 
 
 ## En el lienzo
 
-Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado y sin "Hoy", porque no está en la app.
+Desde el 2026-12-28, "Finko · Rediseño" tiene la página **"3 Registrar"** (`registrar`), con lo aprobado. Falta su "Hoy", con lo que ya está en la app.
 
 - Al cambiar `muestra.html`, se rehace con `node docs/relevo/factura-al-final/lienzo.cjs <carpeta>` y se une a su índice. Las notas "Cambios" no se tocan.
 - **Cuidado:** `pnpm run lienzo` borra los tableros de la página que arma. Al dibujar cómo es hoy Registrar, conservar los `R-*.dc.html` mientras no esté publicado.

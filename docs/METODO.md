@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 ---
 
@@ -16,16 +16,16 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. Si alguna no aparece, se abre antes de responder. **Al usuario no se le pide pegar reglas en ningún proyecto** (2026-12-28): viven acá, y si las instrucciones de un proyecto dicen otra cosa, mandan estas.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. **Al usuario no se le pide pegar reglas en ningún proyecto:** viven acá, y mandan estas.
 
 ---
 
 ## 2. Al abrir una sesión
 
-1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, qué quedó a medias y qué se cruza. Sin ese comando: [RELEVO](RELEVO.md) en `main` y los PR abiertos.
+1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, qué quedó a medias y qué se cruza.
 2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md). **No se recorre el código para entender la app.**
-4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
+4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
 5. **Si dice "sigamos",** se sigue con la sección en la que vamos ([RELEVO](RELEVO.md), sección 2): primero lo que otra cuenta dejó a medias en ella.
 
 ---
@@ -44,18 +44,20 @@
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app. **Si cambió lo que se ve, la misma cuenta lo actualiza en "Finko · Rediseño"** | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) y [el lienzo al día](relevo/lienzo-al-dia.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco el 7. Ningún otro se salta.
+Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
-**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le vuelve a mostrar si un arreglo cambia lo que aprobó.
+**Primero se aprueba, después se prueba** (regla del usuario, 2026-12-28). Mientras corrige el diseño no se corren todas las pruebas. Al aprobarlo se corren, se arregla lo que falle y **se publica sin preguntar otra vez**. Solo se le muestra otra vez si un arreglo cambia lo aprobado.
 
-**Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas trabajan en la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina, pero no se abre nada nuevo; solo se salta el turno un error que daña datos o un valor legal con fecha. Está lista cuando:
+**Lo aprobado se monta en la app de una vez** (regla del usuario, 2026-12-28). Sin esperar el resto de la ventana ni su turno: esa parte se programa, se prueba y se publica, y ahí se ve qué falta. Cada parte sirve sola y no quita nada que ya había.
+
+**Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), hasta lo más mínimo: cada botón, campo, ventana y mensaje, en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario dijo que quedó satisfecho.** Ahí se cambia la sección en el relevo.
 
-**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto, y las pruebas fallan si queda algo. Lo que otra pantalla todavía usa se cambia, no se borra.
+**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa se cambia, no se borra.
 
 **Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
@@ -110,7 +112,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día.
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
 3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
-4. **Lo aprobado va a la app** en su turno, y se prueba en cada espacio donde sale.
+4. **Se monta en la app de una vez** (sección 3), y se prueba en cada espacio donde sale.
 5. La opción que escoge dice "Queda aprobada y la ven las cuatro cuentas": con eso, un PR de solo documentos se une sin preguntar otra vez.
 
 Una regla vive en **un solo lugar**. Los demás la enlazan.
