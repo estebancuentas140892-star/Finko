@@ -21,10 +21,11 @@
 1. **Escribe el nombre y toca Continuar con el teclado abierto:** el teclado baja y nada dice qué falta. El aviso sale al segundo toque.
 2. **Falta aceptar:** la casilla queda en ámbar, vacía, y el texto casi no cambia ("Acepto" por "Acepta"). No dice que hay que tocarla.
 3. **Volvía, borraba el nombre y tocaba Continuar:** pedía escribirlo con el nombre anterior puesto. Arreglado; prueba en `primer-uso.test.js`.
+4. **Continuar con la tecla del teclado del celular:** sale una línea oscura alrededor del renglón de aceptar. Es la marca de foco. Falta quitarla al tocar y dejarla para quien usa un teclado físico.
 
 ## Propuesta para 1 y 2, falta que escoja
 
-El aviso sale desde el primer toque y dice "Toca aquí para aceptar los términos". A Astrid le gustó una mano dentro de la casilla, pero no plana ([imagen](mano.jpg), [dibujo](mano.mjs.txt)):
+El aviso sale desde el primer toque y dice "Toca aquí para aceptar los términos". A Astrid le gustó una mano dentro de la casilla, pero no plana ([imagen](mano.jpg), [dibujo](mano.mjs.txt), [animación](animacion.mjs.txt)):
 
 - Opción 1: plateada. Opción 2: dorada.
 - **Opción 3, recomendada:** verde esmeralda, el color de aceptar.
