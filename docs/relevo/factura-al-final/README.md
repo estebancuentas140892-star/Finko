@@ -59,7 +59,7 @@ Al 2026-12-28, 5:30 p. m. **Nada de esto está en la app todavía.** La muestra 
 | Tino de Gasté | **puesto en la muestra** (dibujo de Astrid, 2026-12-28). Falta su visto | [cómo queda](imagenes/tino-gaste.webp), [dibujo](../tino/tino-gaste.svg), [con pelo y luz](../tino/tino-gaste.webp) |
 | Volver y cerrar, en la punta redondeada de la casilla | aprobado por Astrid el 2026-12-28 (ADR 381 D21) | [la 3 de seis](imagenes/por-escoger-volver.webp) |
 | La frase de cada forma | **por ver**: "Cuéntame tu gasto" en vez de "¿Cómo lo anotas?", y una para cada una. "¿En qué te lo gastaste?" repite la pregunta que sigue en A mano | la muestra |
-| Tino de Me llegó | boceto por escoger | [boceto](../tino/boceto-me-llego.webp), [prompt 31](../prompts-de-tino.md) |
+| Tino de Me llegó | Astrid ya lo dibujó: falta que pase el SVG | [dibujos](../dibujos-de-tino.md) |
 | Tino de Carro, con la cabrilla completa | espera el dibujo de Astrid | [cómo queda](imagenes/tino-carro-a-la-derecha.webp), [dibujo de hoy](../tino/tino-carro.svg), [prompt 20](../prompts-de-tino.md) |
 
 **Los colores:** Gasté, café de Día a día. Presté, violeta de Me deben. Me llegó, Retiré y Transferí, azul de Mis cuentas. Un pago fijo, el de Fijos. "Apunte rápido", verde.
