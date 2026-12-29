@@ -6,7 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirLaCaja, abrirHojaDelComputador, llenarAMano } from './helpers/registrar.js';
+import { aLaPregunta, abrirLaCaja, abrirHojaDelComputador, guardarAMano, llenarAMano, nombrar } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 360, height: 780 } });
 
@@ -32,16 +32,13 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
     await abrir(page, { nivel });
     await page.click('.nav-item--registrar');
     await llenarAMano(page);
-    await page.fill('#mano-nombre', 'Almuerzo 30 mil con tarjeta de crédito');
-    await page.locator('#mano-nombre').blur();
-    const con = page.locator('#mano-form [data-hoja="cuenta"]');
-    await expect(con).toHaveText('Pagaste con ¿Cuál?');
-    await page.locator('#mano-pie [data-action="mano-guardar"]').click();
-    await expect(page.locator('#mano-form')).toContainText(CON_CUAL);
+    await nombrar(page, 'Almuerzo 30 mil con tarjeta de crédito');
+    await expect(page.locator('.preg__una').last()).toHaveText('Con qué Falta');
+    await guardarAMano(page);
+    await expect(page.locator('#mano-arriba')).toContainText(CON_CUAL);
     expect((await como(page)).gastos).toBe(0);
-    await con.click();
-    await opcion(page, 'Mastercard').click();
-    await page.locator('#mano-pie [data-action="mano-guardar"]').click();
+    await page.locator('.preg-rejilla--cuentas button', { hasText: 'Mastercard' }).click();
+    await guardarAMano(page);
     await expect.poll(() => como(page)).toEqual({ cuentas: [1000000, 200000], deben: [500000, 230000], gastos: 1 });
   });
 
@@ -92,6 +89,7 @@ test('el mensaje del banco con dos tarjetas suyas: también pregunta', async ({ 
   await page.click('.nav-item--registrar');
   await llenarAMano(page);
   // La hoja se pinta un momento después del toque; con el equipo cargado, el pegado llegaba antes.
+  await aLaPregunta(page, 1);
   await page.locator('#mano-nombre').waitFor();
   await page.evaluate((t) => {
     const pegado = new window.DataTransfer();

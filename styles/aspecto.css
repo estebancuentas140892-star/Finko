@@ -849,12 +849,20 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
 
   /* "Apunte rápido" (ADR 324): la portada termina en la curva de Inicio y baja
      con lo de arriba; el título, que no baja, lleva el mismo color. */
+  /* La factura con su sello (ADR 381 D3): sale sobre el verde noche de Registrar. */
+  body:not(.kid) .modal-overlay.fsel { background: linear-gradient(170deg, var(--portada-1), var(--portada-2) 70%); }
+  body:not(.kid) .modal-overlay.fsel::after { display: none; }
   body:not(.kid) .modal-overlay.mano[data-pantalla="apunte"] { background: var(--fk-bg-base); }
   body:not(.kid) .mano[data-pantalla="apunte"] .anotar__cab { position: relative; z-index: 1; background: linear-gradient(var(--franja), transparent 56px), var(--portada-color); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba { border-radius: 0 0 var(--barra-curva) var(--barra-curva); background: var(--portada-color); box-shadow: inset 0 -1.5px 0 var(--fk-portada-linea), 0 8px 20px var(--fk-ini-sombra); }
   body:not(.kid) .mano[data-pantalla="apunte"] .mano-arriba:empty { box-sizing: border-box; height: 20px; }
   body:not(.kid) .mano[data-pantalla="apunte"][data-escribe] .anotar__cab { padding-bottom: 0; }
   body:not(.kid) .mano[data-pantalla="apunte"] .anotar__resto { padding: 14px 12px 8px; border-radius: 0; background: none; }
+  /* Las tres preguntas (ADR 381): lo de abajo mide lo suyo y la portada toma el resto. */
+  body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"] { background: var(--fk-bg-base); }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__cab { padding-bottom: 0; }
+  body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { flex: none; padding: 10px 14px 0; border-radius: 0; background: none; }
+  @media (max-height: 700px) { body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { padding: 7px 10px 0; } }
 
   /* La portada es del color de lo que se anota (ADR 288) o de la sección donde
      se tocó el + (ADR 293). */

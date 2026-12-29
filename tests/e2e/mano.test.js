@@ -35,8 +35,8 @@ test('un gasto: el valor, el nombre y listo', async ({ page }) => {
   await page.fill('#mano-nombre', 'Almuerzo');
   await expect(page.locator('#mano-queda')).toContainText('te quedan');
   await guardar(page);
-  await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
-  await expect(page.getByText('Quedó en Día a día')).toBeVisible();
+  await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
+  await expect(page.locator('#modal-factura[data-open] h2')).toHaveText('Quedó en Día a día');
   await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.nota])).toEqual([[22000, 'Almuerzo']]);
   await page.getByRole('button', { name: 'Deshacer' }).click();
   await expect.poll(async () => (await datos(page)).gastos.length).toBe(0);

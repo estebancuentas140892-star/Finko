@@ -11,7 +11,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
 import { DIA, problemasAlLimite, semillaAlLimite, semillaRara } from './helpers/limite.js';
-import { abrirFichaDelFijo, hacer } from './helpers/registrar.js';
+import { aCorregir, abrirFichaDelFijo, hacer } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -177,6 +177,10 @@ test.describe('un enlace sin espacios y la frase del pago automático caben ente
 
       await page.goto('/#gast');
       await page.locator('#sec-gast .dia-gasto', { hasText: ENLACE }).click();
+      const sellada = page.locator('#modal-factura[data-open] .fsel__que');
+      await expect(sellada).toHaveText(ENLACE);
+      expect(await sellada.evaluate(seSale), 'factura sellada').toBe(0);
+      await aCorregir(page);
       const recibo = page.locator('#modal-dia .ano-nombre');
       await expect(recibo).toHaveText(ENLACE);
       expect(await recibo.evaluate(seSale), 'recibo').toBe(0);
@@ -399,6 +403,7 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await sembrar(page, ESTADO);
     await page.goto('/#gast');
     await page.locator('#lista-gastos .dia-gasto').first().click({ timeout: 15_000 });
+    await aCorregir(page);
     await page.locator('#modal-dia [data-action="recibo-datos"]').click();
     const cab = page.locator('#modal-gasto[data-open] .modal__header[data-etapa-cab="ficha"]');
     await expect(cab).toBeVisible();

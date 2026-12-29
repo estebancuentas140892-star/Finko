@@ -5,6 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
+import { aCorregir } from './helpers/registrar.js';
 
 const HOY = '2026-12-22T10:00:00';
 const g = (id, nota, categoria, monto, dia, cuentaId = 'a') => ({ id, nota, categoria, monto, fecha: `2026-12-${dia}`, cuentaId, fechaCreacion: `2026-12-${dia}T10:00:00` });
@@ -52,8 +53,14 @@ test('las piezas crecen con lo que llevan y abren sus gastos', async ({ page }) 
   await expect(hoja(page)).toContainText('Te pasaste $86.000');
   await expect(hoja(page).locator('.dia-gasto')).toHaveCount(2);
   await hoja(page).locator('.dia-gasto', { hasText: 'Cena' }).click();
-  await expect(page.locator('#dia-hoja-titulo')).toHaveText('Tu gasto');
-
+  // Su factura, con el sello, encima de la categoría (ADR 381).
+  const factura = page.locator('#modal-factura[data-open]');
+  await expect(factura.locator('h2')).toHaveText('Tu gasto');
+  await expect(factura.locator('.fsel__que')).toHaveText('Cena');
+  await expect(factura.getByRole('img', { name: 'Sello de Finko: anotado' })).toBeVisible();
+  await expect(factura.locator('.fac__fila', { hasText: 'Te quedan' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(factura).toHaveCount(0);
   await page.keyboard.press('Escape');
   await page.locator('.dia-pieza--otras').click();
   await expect(hoja(page).locator('.dia-otra')).toHaveCount(2);
@@ -64,6 +71,7 @@ test('las piezas crecen con lo que llevan y abren sus gastos', async ({ page }) 
 test('el recibo se corrige dato por dato, sin formulario', async ({ page }) => {
   await abrir(page);
   await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
+  await aCorregir(page);
   await hoja(page).locator('[data-hoja="corregir"]').click();
   await page.locator('#recibo-monto').fill('25000');
   await page.locator('#recibo-nombre').fill('Almuerzo con Camila');
@@ -72,6 +80,7 @@ test('el recibo se corrige dato por dato, sin formulario', async ({ page }) => {
   await expect(page.locator('.fk-toast')).toContainText('Nequi queda en $397.000');
   await expect(page.locator('.dia-total')).toHaveText('$1.002.200');
   await page.locator('.dia-gasto', { hasText: 'Almuerzo con Camila' }).click();
+  await aCorregir(page);
   await expect(hoja(page).locator('.ano-valor')).toHaveText('$25.000');
 
   await hoja(page).locator('[data-hoja="fecha"]').click();
@@ -96,6 +105,7 @@ test('el recibo se corrige dato por dato, sin formulario', async ({ page }) => {
 test('corregir el valor se puede deshacer, y el aviso sale arriba', async ({ page }) => {
   await abrir(page);
   await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
+  await aCorregir(page);
   await hoja(page).locator('[data-hoja="corregir"]').click();
   await page.locator('#recibo-monto').fill('30000');
   await page.locator('[data-action="recibo-guardar"]').click();
@@ -114,7 +124,7 @@ test('corregir el valor se puede deshacer, y el aviso sale arriba', async ({ pag
 test('borrar no pregunta y se puede deshacer', async ({ page }) => {
   await abrir(page);
   await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
-  await hoja(page).locator('[data-action="recibo-borrar"]').click();
+  await page.click('#modal-factura [data-action="factura-borrar"]');
   await expect(page.locator('.fk-toast')).toContainText('Nequi vuelve a $422.000');
   await expect(page.locator('.dia-total')).toHaveText('$977.200');
   await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
@@ -128,6 +138,7 @@ test('borrar no pregunta y se puede deshacer', async ({ page }) => {
 test('la factura se pone, se ve y se quita', async ({ page }) => {
   await abrir(page);
   await page.locator('.dia-gasto', { hasText: 'Almuerzo de trabajo' }).click();
+  await aCorregir(page);
   await hoja(page).locator('[data-hoja="factura"]').click();
   await page.locator('#dia-archivo').setInputFiles({ name: 'factura.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
   await expect(hoja(page).locator('[data-hoja="foto"]')).toHaveText('Con factura');

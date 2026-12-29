@@ -1,6 +1,6 @@
 # El formulario fácil y la factura al final: cómo se programa
 
-> Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya está cómo empieza el + (parte 1b); lo demás va llegando.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
+> Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya están cómo empieza el + y Gasté completo; siguen los otros cuatro.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
 ## Para qué sirve este archivo
 
@@ -19,12 +19,12 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cada una ap
 
 | Parte | Qué se hace | Dónde |
 |---|---|---|
-| 1. La factura sellada | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-viva.js`, `styles/factura-viva.css` |
+| 1. La factura sellada **(en la app)** | El papel ya lleno, el sello y sus tres movimientos: imprimir, enrollar y desenrollar | `ui/factura-sellada.js`, `styles/factura-sellada.css` |
 | 1b. Cómo empieza el + **(en la app)** | En Inicio, qué se anota. En Día a día, directo a cómo. Hablar y Leer documento, sin dorado, también en Inicio vacío. Falta en las otras secciones: va con la parte 5 | `ui/entrada.js`, `styles/entrada.css`, `_pintarEntrada()` en `ui/mano.js` |
-| 2. Las tres preguntas | En Inicio y Día a día, con los cinco tipos | `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
+| 2. Las tres preguntas **(Gasté, en la app)** | Faltan Me llegó, Presté, Retiré y Transferí | `ui/tres-preguntas.js`, `styles/tres-preguntas.css`, `ui/apunte.js`, `_cuerpoDelApunte()` en `ui/mano.js`, `styles/apunte.css` |
 | 2b. Hablar | Los ejemplos con la frase por partes, y qué falta mientras oye | `htmlOyendo()` en `ui/apunte.js`, `ui/voz.js` |
-| 3. Aprobar | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
-| 4. Volver a abrirla | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
+| 3. Aprobar **(Gasté, en la app)** | Guardar, y en vez del aviso "Quedó en ...", la factura con Ver dónde quedó, Deshacer y Anotar otro | `_terminar()` en `ui/mano.js`, `ui/quedo-en.js` |
+| 4. Volver a abrirla **(gastos del día a día, en la app)** | Al tocar un renglón en Día a día y Movimientos. También lo anotado antes | `ui/recibo-gasto.js`, `_htmlRecibo()` |
 | 5. Las demás puertas | El + de las otras secciones, y lo que llega por voz, foto o mensaje | `ui/anotar.js`, `ui/anotar-vista.js`, `ui/mano.js` |
 | 6. Quitar lo que sobra | El resaltador y los campos dentro del papel, con sus pruebas | `pnpm run sin-uso` |
 
@@ -47,7 +47,7 @@ Cada parte se prueba en los tres niveles antes de seguir. Se publica cada una ap
 
 ## En qué va, para seguir desde otra cuenta
 
-Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retiré.** La muestra es un solo archivo y se corrige ahí mismo.
+Al 2026-12-29. **En la app: cómo empieza el +, con los Tinos de Gasté y Retiré, y Gasté completo.** Sigue Me llegó. La muestra es un solo archivo y se corrige ahí mismo.
 
 | Tema | Estado | Se ve en |
 |---|---|---|
