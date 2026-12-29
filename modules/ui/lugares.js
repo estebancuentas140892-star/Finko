@@ -29,16 +29,15 @@ import { ejemploQueToca } from '../infra/ejemplos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 
 /**
- * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO. `forma`: las puntas
- * de su casilla en la cuadrícula, que su ícono conserva en la lista (ADR 383 D4).
+ * Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO.
  */
 export const LUGARES = Object.freeze([
-  { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi',       forma: 'logo' },
+  { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi' },
   { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata' },
-  { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia', forma: 'espejo' },
-  { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda',  forma: 'espejo' },
+  { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia' },
+  { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda' },
   { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo' },
-  { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro',        forma: 'logo' },
+  { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
 ]);
 
 /**
@@ -46,13 +45,13 @@ export const LUGARES = Object.freeze([
  * renglón (ADR 355 D7); la cuenta y el lector de pantalla llevan el nombre completo.
  */
 export const OTROS_LUGARES = Object.freeze([
-  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank',               forma: 'logo' },
+  { id: 'nu',         nombre: 'Nu',                   banco: 'Nubank' },
   { id: 'lulo',       nombre: 'Lulo Bank',            banco: 'Lulo Bank',            cuadro: 'Lulo\u00a0Bank' },
-  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia',        forma: 'espejo' },
+  { id: 'bbva',       nombre: 'BBVA',                 banco: 'BBVA Colombia' },
   { id: 'bogota',     nombre: 'Banco de Bogotá',      banco: 'Banco de Bogotá',      cuadro: 'Bogotá' },
   { id: 'occidente',  nombre: 'Banco de Occidente',   banco: 'Banco de Occidente',   cuadro: 'Occidente' },
   { id: 'popular',    nombre: 'Banco Popular',        banco: 'Banco Popular',        cuadro: 'Popular' },
-  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas', forma: 'espejo' },
+  { id: 'avvillas',   nombre: 'AV Villas',            banco: 'Banco AV Villas',      cuadro: 'AV\u00a0Villas' },
   { id: 'scotiabank', nombre: 'Scotiabank Colpatria', banco: 'Scotiabank Colpatria', cuadro: 'Colpatria' },
 ]);
 
@@ -163,7 +162,7 @@ export function cuentaDelLugar(lugar) {
 // ── EL HTML (puro) ───────────────────────────────────────────────
 
 const _logo = (id) => (_esOtro(id) ? tejaMarca({ color: ACERO, texto: '#ffffff', simbolo: 'i-plus' }) : bancoAvatar(_base(id).banco));
-const _teja = (id) => `<span class="pu-teja" data-forma="${_base(id).forma ?? 'suave'}" aria-hidden="true">${_logo(id)}</span>`;
+const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</span>`;
 
 const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
 

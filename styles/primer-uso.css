@@ -189,12 +189,10 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu--lista .pu__pie { display: flex; flex-direction: column; gap: 8px; }
 .pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
-.pu--lista .pu-listo { min-height: 52px; padding-block: 4px; }
-/* El ícono de cada lugar es su casilla en pequeño, con las mismas puntas que
-   tiene en la cuadrícula, esté en el renglón que esté (ADR 383 D4). */
-.pu .pu-listo > .pu-teja > .bank-avatar { width: 44px; height: 44px; border-radius: 28%; }
-.pu .pu-listo > .pu-teja[data-forma="logo"] > .bank-avatar { border-radius: 42% 14%; }
-.pu .pu-listo > .pu-teja[data-forma="espejo"] > .bank-avatar { border-radius: 14% 42%; }
+.pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
+/* El ícono de cada lugar es el mismo de Mis cuentas y de Inicio: las cuatro puntas
+   suaves, en cualquier renglón, sin acercarse a sus esquinas (ADR 383 D4). */
+.pu .pu-listo > .pu-teja > .bank-avatar { width: 40px; height: 40px; border-radius: 30%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
 .pu-despues > .icon { --fk-icon-size: 20px; }
 .pu--abierto .pu-despues { display: flex; align-items: center; justify-content: center; gap: 8px; }

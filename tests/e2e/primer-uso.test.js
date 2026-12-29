@@ -315,10 +315,13 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
         const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
         const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        const puntas = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map(e => getComputedStyle(e).borderRadius);
-        return { formas: puntas.map(p => ({ '42% 14%': 'C', '14% 42%': 'D', '28%': '-' })[p] ?? p).join(''), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map(e => {
+          const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
+          return getComputedStyle(e).borderRadius === '30%' && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+        });
+        return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
-      expect(m, `${width} x ${height}`).toEqual({ formas: 'C-DD-C-', primero: true, abajo: true, enOrden: true, caben: true });
+      expect(m, `${width} x ${height}`).toEqual({ iconos: true, primero: true, abajo: true, enOrden: true, caben: true });
     }
   });
 

@@ -17,7 +17,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 SW v1171. [ADR 383](DECISIONS/383-el-total-es-el-primer-renglon.md).
 
 - `_htmlTotal()` va antes de los lugares; "Otro lugar" pasa al pie, encima de "Ver mi dinero".
-- El ícono de cada lugar conserva la forma de su casilla, los que faltan miden igual y "Ver mi dinero" cierra el conjunto.
+- El ícono de cada lugar es el de Mis cuentas, los que faltan miden igual y "Ver mi dinero" cierra el conjunto.
 
 ### perf(app): PERF.22, la app rápida en cualquier celular, con un tope · 2026-12-28
 
