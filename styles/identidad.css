@@ -7944,7 +7944,6 @@ label.config-accion { cursor: pointer; }
 @media (max-width: 1023.98px) {
   /* Al enfocar: se oculta el encabezado y aparece ←. */
   #sec-movimientos.mov-buscando > .section__header,
-  #sec-movimientos.mov-buscando > .section__volver { display: none; }
   /* Con el panel abierto, las sugerencias ocupan el espacio libre. */
   #sec-movimientos.mov-sugiriendo #movimientos-activos,
   #sec-movimientos.mov-sugiriendo #lista-movimientos { display: none; }

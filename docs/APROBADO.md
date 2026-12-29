@@ -24,12 +24,10 @@
 - **Estado:** en la app
 - **Aprobado:**
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)). Se ve en [`capturas/`](capturas/README.md).
-  - 2026-12-23. Qué espera de cada nivel. Principiante: guía, consejos y pistas. Intermedio: cosas como pagar en otra moneda (en Principiante, solo a quien ya la usa). Avanzado: estadísticas, análisis e inversión.
+  - 2026-12-23. Qué espera de cada nivel. Principiante: guía y consejos. Intermedio: cosas como pagar en otra moneda. Avanzado: estadísticas, análisis e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-28. Una sola mano: lo que se toca, abajo.
-  - 2026-12-28. Lo aprobado se monta en la app de una vez, por partes.
-  - 2026-12-28. Un diseño se muestra en imágenes cortas: hoy y tres opciones, la recomendada marcada y una muestra.
-  - 2026-12-28. La barra de arriba de cada formulario lleva el color de la sección donde queda lo anotado.
+  - 2026-12-29. Las secciones no llevan flecha: la barra, Más y Buscar llegan a todo. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
+  - 2026-12-28. La barra de arriba de un formulario, del color de su sección.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)).
 - **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez, en el orden de esta página.
@@ -45,7 +43,6 @@
   - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; las escenas graciosas, solo cuando hagan falta, sin burlarse de nadie. En la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, la palma estirada en Me llegó, y otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
-- **En Primera impresión:** qué se aprobó y qué falta, en la ventana 1.
 - **Sigue:** de a uno, sin adelantarse. Ahora, Me llegó; después Presté y Transferí (falta el visto de las dos escenas, ya sin chiste). **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
@@ -54,15 +51,17 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - Los arreglos de la primera vez ([378](DECISIONS/378-la-primera-vez-sin-tropiezos.md) y [382](DECISIONS/382-la-primera-vez-a-prueba-de-todo.md)), publicados.
-  - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). Su ícono, el de Mis cuentas. Los que faltan van en una fila, y "Ver mi dinero" cierra ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Un solo lugar lleva todo el color de su banco y el logo sin caja; con más, renglones claros.
-  - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En los lugares, espera con la libreta ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
-  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-  - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, sin carriel y con una mano en la línea, que sube a los lados como en Gasté. Dice que es un guatín. El nombre, sin línea dorada y plateado como "Es para un niño"; "Acepto", en verde claro. En la app.
-- **Descartado:** el total sobre el verde, los lugares de a dos, la flecha junto a la pregunta, el ícono con la forma de su casilla, una casilla estirada y todos los renglones de color.
-- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?", con el carriel abierto y café en la cabeza ([boceto](relevo/tino/boceto-donde.webp)); y, idea de Astrid, "Dime cuánto hay": escribe sobre la línea ([boceto](relevo/tino/boceto-dime.webp)).
-- **Para después,** las ventanas de niños: irá el hijo de Tino con su mamá.
-- **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
+  - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
+  - 2026-12-29. La segunda ronda completa ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "¿Dónde más?" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
+  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; "Son $50.000" y "Son $50", iguales; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
+  - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
+  - 2026-12-28. "Entra con tu familia": un cuadro por letra, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
+  - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)).
+  - 2026-12-28, Tino, grande en los pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg), [386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
+  - 2026-12-29, "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas.jpg), [388](DECISIONS/388-tino-saluda-de-cerca.md)): Tino de cerca, con una mano en la línea; dice "¡Hola! Soy Tino". La pregunta, dentro del nombre.
+- **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
+- **Faltan dos dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y "Dime cuánto hay" ([boceto](relevo/tino/boceto-dime.webp)). Después, en las de niños, su hijo con la mamá.
+- **Sigue:** que la pruebe y diga si quedó satisfecho. Lo legal, un abogado.
 
 ## 2. Inicio
 
@@ -80,9 +79,7 @@
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
   - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
   - Las casillas, en color profundo. Hablar y Leer documento, del color de lo que se anota: el dorado es solo del +.
-  - Gasté va en la cuadrícula y Transferí, en el renglón largo.
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
-  - El nombre va en la barra de arriba, y la pregunta, debajo.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - 2026-12-29. Volver y cerrar, con la forma de la caneca de Nequi: llegan a los bordes y su curva dorada se une a una línea ([imagen](aprobado/registrar-volver.jpg), 381 D21).
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
@@ -94,13 +91,14 @@
 
 - **Estado:** en la app
 - **Aprobado:** los dos cuadros, Historial y En qué se va ([317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md)), sobre el borde de la portada ([327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)).
-- **Sigue:** su turno. Se prueba completa y toma el formulario de Registrar.
+- **Falta su visto,** 2026-12-29: esos cuadros, más bajitos: el nombre y, debajo, el ícono con la cantidad. También los tres de Inicio ([imagen](aprobado/dia-a-dia-cuadros.jpg)).
+- **Sigue:** su turno, con el formulario de Registrar.
 
 ## 5. Gastos: Fijos
 
 - **Estado:** aprobado
 - **Aprobado:**
-  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos, con las más usadas primero ([imagen](aprobado/fijos.jpg)). El pedido completo: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
+  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos ([imagen](aprobado/fijos.jpg)). El pedido: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d9189519108e73e0ddc3be78fa7cad8fc0f8d72/docs/relevo/fijos.md).
   - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, los cuadros "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
   - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos: la nevera de la imagen ya no va.
 - **Descartado:** cuadros sueltos con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
@@ -138,7 +136,8 @@
 
 - **Estado:** sin dibujo
 - **Aprobado:**
-  - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). En la app; falta su visto.
+  - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
+  - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago, como en la vida real ([pedido](relevo/tarjeta-de-credito.md)).
 - **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).
 
@@ -170,4 +169,4 @@
 - **Aprobado:**
   - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
   - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
-- **Sigue:** su turno. El usuario quiere cambiar más adelante el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).
+- **Sigue:** su turno. Más adelante cambia el apartado del nivel: él dice cuándo y qué. El pedido: [`ajustes.md`](relevo/ajustes.md).

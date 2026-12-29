@@ -123,7 +123,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
   // ADR 213: la lente Todo se retiró. Un enlace viejo a `#ahorro` llega al
   // fondo con su pestaña marcada. Ninguna lente ofrece subir a otra
   // pantalla; ir de lado son las pestañas.
-  test('#ahorro lleva al fondo y ninguna lente tiene "volver"', async ({ page }) => {
+  test('#ahorro lleva al fondo y cada lente trae sus pestañas', async ({ page }) => {
     await seedConAhorros(page);
     await page.goto('/#ahorro');
     await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
@@ -134,7 +134,6 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
       await page.evaluate((h) => { window.location.hash = h; }, hash);
       const sec = page.locator(`${hash.replace('#', '#sec-')}.active`);
       await expect(sec).toHaveCount(1);
-      await expect(sec.locator('.section__volver')).toHaveCount(0);
       await expect(sec.locator('.bloque-tabs--ahorro')).toBeVisible();
     }
   });

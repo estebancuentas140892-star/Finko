@@ -69,7 +69,11 @@ test.describe('primer uso (ADR 271)', () => {
     const sobra = () => onb(page).evaluate(o => o.scrollHeight - o.clientHeight);
     const cuadros = onb(page).locator('.pu-lugar');
     const otro = async () => {
+      // "Otro lugar" queda donde estaba "Agregar otro lugar", y "Otro", debajo del dedo:
+      // el segundo de dos toques seguidos no cuenta.
+      await page.waitForTimeout(410);
       await onb(page).locator('[data-action="lugar-otros"]').click();
+      await page.waitForTimeout(410);
       await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').click();
     };
     await otro();
@@ -178,10 +182,45 @@ test.describe('primer uso (ADR 271)', () => {
     await onb(page).locator('[data-action="lugar-otros"]').dblclick();
     await expect(onb(page).locator('.pu-otros')).toBeVisible();
     await expect(page.locator('#lugar-monto')).toHaveCount(0);
-    await onb(page).locator('.pu-hoja__cerrar').click();
+    await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).click();
     await lugar(page, 'efectivo').dblclick();
     await expect(page.locator('#lugar-monto')).toBeFocused();
     await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
+  });
+
+  for (const [ancho, alto, letra] of [[393, 873, 100], [360, 640, 130], [844, 390, 100]]) {
+    test(`"Cerrar" va abajo y siempre a la vista, ${ancho} x ${alto} al ${letra} % (ADR 385 D12)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await page.goto('/');
+      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+      await pasarNombre(page);
+      await onb(page).locator('[data-action="lugar-otros"]').click();
+      const cerrar = onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' });
+      await expect(cerrar).toBeInViewport({ ratio: 0.95 });
+      const caja = await cerrar.boundingBox();
+      expect(caja.y).toBeGreaterThan(alto * 0.7);
+      expect(caja.height).toBeGreaterThanOrEqual(44);
+      await cerrar.click();
+      await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
+    });
+  }
+
+  test('con un banco ya usado, "Cerrar" va al lado de "Otro", que no se estira (ADR 385 D12)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 873 });
+    await pasarNombre(page);
+    // Sale donde estaba "Agregar otro lugar": el segundo de dos toques seguidos no cuenta.
+    const abrir = async () => { await page.waitForTimeout(410); await onb(page).locator('[data-action="lugar-otros"]').click(); };
+    await abrir();
+    await onb(page).locator('.pu-otros [data-lugar]').nth(3).click();
+    await page.locator('#lugar-monto').fill('5000');
+    await page.locator('#lugar-monto').blur();
+    await page.locator('[data-action="lugar-agregar"]').click();
+    await abrir();
+    const otro = await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').boundingBox();
+    const cerrar = await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).boundingBox();
+    expect(Math.abs(otro.width - otro.height)).toBeLessThanOrEqual(1);
+    expect([cerrar.y, cerrar.width, cerrar.height].map(Math.round)).toEqual([otro.y, otro.width, otro.height].map(Math.round));
+    expect(cerrar.x).toBeGreaterThan(otro.x);
   });
 
   test('con un lugar abierto, volver y el atrás llevan a los lugares; el aviso se va al escribir (ADR 378 D3)', async ({ page }) => {
@@ -211,7 +250,7 @@ test.describe('primer uso (ADR 271)', () => {
     const nombre = page.locator('#onboarding-nombre');
     const seguir = page.locator('#form-onboarding [type="submit"]');
     await nombre.fill('3001234567');
-    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola!', { useInnerText: true });
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola! Soy Tino', { useInnerText: true });
     await onb(page).locator('.pu-casilla__marca').click();
     await seguir.click();
     await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre.');
@@ -241,6 +280,11 @@ test.describe('primer uso (ADR 271)', () => {
     await monto.blur();
     await page.locator('[data-action="lugar-agregar"]').click();
     await expect(page.locator('#lugar-falta')).toHaveText('¿Son $50 o $50.000?');
+    // Las dos respuestas, fuera del cuadro y del mismo ancho; lo que hay que corregir, en ámbar y sin línea (ADR 385).
+    const anchos = await page.locator('#lugar-duda button').evaluateAll(bs => bs.map(b => Math.round(b.getBoundingClientRect().width)));
+    expect(anchos[0]).toBe(anchos[1]);
+    await expect(page.locator('.pu-dato #lugar-duda')).toHaveCount(0);
+    await expect(page.locator('.pu-dato:has(#lugar-monto)')).toHaveCSS('background-image', /^linear-gradient.*linear-gradient/);
     await page.locator('[data-action="lugar-son-mil"]').click();
     await expect(onb(page).locator('.pu-listo__monto')).toHaveText('$50.000');
 
@@ -304,6 +348,80 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
   });
 
+  test('si cierra el código mientras entra, la ventana no vuelve a abrirse sola (ADR 385)', async ({ page }) => {
+    let soltar;
+    const espera = new Promise((r) => { soltar = r; });
+    await page.route('**/rest/v1/rpc/canjear_codigo_nino', async (ruta) => { await espera; await ruta.abort(); });
+    await page.goto('/');
+    await onb(page).locator('[data-action="nube-codigo-nino"]').click();
+    const pidio = page.waitForRequest('**/rest/v1/rpc/canjear_codigo_nino');
+    const fallo = page.waitForEvent('requestfailed', (r) => r.url().includes('canjear_codigo_nino'));
+    await page.locator('#nube-codigo-nino').fill('abcd2345');
+    await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+    await pidio;
+    await page.locator('.pu-hoja__cerrar').click();
+    await page.locator('#onboarding-nombre').fill('Laura');
+    soltar();
+    await fallo;
+    await page.waitForTimeout(200);
+    await expect(page.locator('#form-nube-codigo-nino')).toHaveCount(0);
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Laura');
+  });
+
+  test('volver es la punta de la pantalla: llega al borde y no tapa nada (ADR 385)', async ({ page }) => {
+    await pasarNombre(page);
+    const mide = () => page.evaluate(() => {
+      const b = document.querySelector('#onboarding .pu__volver');
+      const r = b.getBoundingClientRect();
+      const choca = [...document.querySelectorAll('#onboarding .pu-globo > *, #onboarding .pu-cuadro')].some(e => {
+        const t = document.createRange(); t.selectNodeContents(e);
+        const q = e.matches('.pu-cuadro') ? e.getBoundingClientRect() : t.getBoundingClientRect();
+        return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom - 1 && q.bottom > r.top;
+      });
+      return { x: r.left, arriba: Math.abs(r.top) <= 2, color: getComputedStyle(b).backgroundImage !== 'none', seToca: r.width >= 44 && r.height >= 44 && b.contains(document.elementFromPoint(3, 3)), choca };
+    });
+    const bien = { x: 0, arriba: true, color: true, seToca: true, choca: false };
+    for (const [width, height] of [[393, 787], [430, 932], [360, 640], [780, 360]]) {
+      await page.setViewportSize({ width, height });
+      expect(await mide(), `saludo, ${width}`).toEqual(bien);
+      await lugar(page, 'nequi').click();
+      await expect(page.locator('#lugar-monto')).toBeFocused();
+      expect(await mide(), `Nequi, ${width}`).toEqual(bien);
+      await onb(page).locator('.pu__volver').click();
+    }
+  });
+
+  test('el código de la familia se ve en ocho cuadros, y sin las ocho dice cuántas van (ADR 385)', async ({ page }) => {
+    await page.goto('/');
+    await onb(page).locator('[data-action="nube-codigo-nino"]').click();
+    const campo = page.getByLabel('Son 8 letras o números');
+    const cuadros = page.locator('.pu-codigo__cuadros > span');
+    await expect(campo).toBeFocused();
+    await page.keyboard.type('abc');
+    await expect(cuadros).toHaveText(['A', 'B', 'C', '', '', '', '', '']);
+    await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+    await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
+    await page.keyboard.type('d');
+    await expect(page.locator('#nube-codigo-error')).toHaveCount(0);
+    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Backspace');
+    await expect(cuadros).toHaveText(['A', 'B', '', '', '', '', '', '']);
+    await campo.fill('abcd 2345');
+    await expect(cuadros).toHaveText([...'ABCD2345']);
+    await page.keyboard.type('9');
+    await expect(cuadros).toHaveText([...'ABCD2345']);
+    for (const [width, height, letra, columnas] of [[393, 787, 100, 8], [360, 640, 130, 4], [320, 568, 130, 4], [360, 740, 200, 4]]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
+      const m = await page.evaluate(() => {
+        const caja = document.querySelector('.pu-codigo__cuadros');
+        const hoja = document.querySelector('.pu-hoja');
+        return { columnas: [...caja.children].filter(e => e.offsetTop === caja.children[0].offsetTop).length, ancho: hoja.scrollWidth <= hoja.clientWidth, caben: [...caja.children].every(e => e.scrollWidth <= e.clientWidth) };
+      });
+      expect(m, `${width} al ${letra} %`).toEqual({ columnas, ancho: true, caben: true });
+    }
+  });
+
   test('con todos los lugares llenos, el total va arriba y los dos botones quedan completos abajo (ADR 383)', async ({ page }) => {
     for (const [width, height, letra] of [[320, 568, 100], [360, 640, 130], [393, 700, 100]]) {
       await page.setViewportSize({ width, height });
@@ -316,9 +434,10 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
         const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
         const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map(e => {
+        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map((e, n, todos) => {
+          const forma = n === 0 ? '38% 13%' : n === todos.length - 1 ? '13% 38%' : '28%';
           const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
-          return getComputedStyle(e).borderRadius === '30%' && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+          return getComputedStyle(e).borderRadius === forma && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
         });
         return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
@@ -362,8 +481,8 @@ test.describe('primer uso (ADR 271)', () => {
         const caso = `${usados} usados a ${width} px`;
         expect(m, caso).toHaveLength(5 - usados);
         const puntas = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => getComputedStyle(e).borderRadius.split(' ').length));
-        // Una sola medida es la casilla cuadrada; dos, la que lleva curvas.
-        if (porFila > 2) expect(puntas, caso).toEqual(porFila === 4 ? [2, 1, 1, 2] : [2, 1, 2]);
+        // Una sola medida es la casilla del centro; cuatro, la de un lado, en punta por fuera (ADR 385 D18).
+        if (porFila > 2) expect(puntas, caso).toEqual(porFila === 4 ? [4, 1, 1, 4] : [4, 1, 4]);
         expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
         expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
         if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
@@ -375,7 +494,7 @@ test.describe('primer uso (ADR 271)', () => {
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
     await pasarNombre(page);
     await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
-    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro suaves, "U" redondo abajo, "O" todas. */
+    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro, "U" redondo abajo; en la última fila, "I" en punta por la izquierda y "E" por la derecha. */
     const formas = () => page.locator('.pu .pu-lugares').evaluate((caja) => {
       const modelo = caja.querySelector('.pu-lugar');
       return Array.from({ length: 9 }, (_, n) => {
@@ -383,16 +502,16 @@ test.describe('primer uso (ADR 271)', () => {
         return [...caja.children].map((c) => {
           const e = getComputedStyle(c);
           const p = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(l => e[`border${l}Radius`]).join(' ');
-          return { '44px 14px 44px 14px': 'C', '14px 44px 14px 44px': 'D', '28px 28px 28px 28px': '-', '32px 32px 32px 32px': '-', '14px 14px 44px 44px': 'U', '44px 44px 44px 44px': 'O' }[p] ?? p;
+          return { '28px 14px 28px 14px': 'C', '14px 28px 14px 28px': 'D', '28px 28px 28px 28px': '-', '14px 14px 28px 28px': 'U', '14px 28px 28px 14px': 'I', '28px 14px 14px 28px': 'E' }[p] ?? p;
         }).join('');
       });
     });
-    expect(await formas(), 'de a tres').toEqual(['O', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
+    expect(await formas(), 'de a tres').toEqual(['-', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DI-E', 'C-D---C', 'C-D---DC', 'C-D---I-E']);
     await page.setViewportSize({ width: 320, height: 800 });
     await page.reload();
     await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await expect(page.locator('.pu .pu-lugar')).toHaveCount(6);
-    expect(await formas(), 'de a dos').toEqual(['O', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
+    expect(await formas(), 'de a dos').toEqual(['-', 'CD', 'CDU', 'CDIE', 'CD--U', 'CD--IE', 'CD----U', 'CD----IE', 'CD------U']);
   });
 
   test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {
@@ -467,6 +586,17 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
+// La última fila cierra en punta por fuera, contra "Lo hago después" (ADR 385).
+for (const [letra, izquierda] of [[100, 'davivienda'], [200, 'efectivo']]) {
+  test(`los seis cuadros encajan con "Lo hago después", con la letra al ${letra} %`, async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await pasarNombre(page);
+    await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+    await expect(lugar(page, izquierda)).toHaveCSS('border-radius', '14px 28px 28px 14px');
+    await expect(onb(page).locator('[data-action="lugar-otros"]')).toHaveCSS('border-radius', '28px 14px 14px 28px');
+  });
+}
+
 // Del nombre a "Continuar" todo es un solo conjunto (ADR 351).
 test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 787 });
@@ -510,6 +640,34 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   }
 });
 
+// Con tres lugares o más todo queda abajo y Tino espera arriba, si cabe grande.
+// Si no, los renglones toman su lugar: nunca queda un hueco (ADR 385 D11).
+for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5, true], [393, 787, 3, true], [393, 787, 5, false], [360, 640, 3, false]]) {
+  test(`con ${lugares} lugares no sobra espacio, ${ancho} x ${alto}`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    await pasarNombre(page);
+    for (const id of ['nequi', 'bancolombia', 'efectivo', 'daviplata', 'davivienda'].slice(0, lugares)) {
+      await onb(page).locator(`[data-action="lugar-abrir"][data-lugar="${id}"]`).first().click();
+      await page.locator('#lugar-monto').fill('50000');
+      await page.locator('#lugar-monto').blur();
+      await page.locator('#form-lugares [data-action="lugar-agregar"]').click();
+    }
+    await expect(onb(page).locator('.pu-listo')).toHaveCount(lugares);
+    const medir = () => onb(page).evaluate((r) => {
+      const caja = (q) => r.querySelector(q).getBoundingClientRect();
+      const img = r.querySelector('.pu__tino img');
+      return {
+        tino: getComputedStyle(img).visibility === 'visible' && caja('.pu__tino img').width >= 0.45 * window.innerWidth,
+        abajo: window.innerHeight - caja('[type="submit"]').bottom <= 40,
+        verdeVacio: caja('.pu-cuadro').top - caja('.pu__volver').bottom,
+      };
+    });
+    await expect.poll(medir).toMatchObject({ tino: conTino, abajo: true });
+    if (!conTino) expect((await medir()).verdeVacio).toBeLessThan(100);
+  });
+}
+
 // En un celular pequeño Tino va grande o no sale, y nada se desliza (ADR 386).
 for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [320, 568, false]]) {
   test(`Tino sale grande o no sale, ${ancho} x ${alto}`, async ({ page }) => {
@@ -526,7 +684,7 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
     };
     if (enElNombre) {
       await grande();
-      await expect(onb(page).getByText('Soy Tino, el guatín')).toBeVisible();
+      await expect(onb(page).getByText('El guatín que te ayuda con tu dinero')).toBeVisible();
     } else {
       await expect(onb(page).locator('.pu__tino')).toBeHidden();
       expect((await medir()).sobra).toBe(0);

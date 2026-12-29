@@ -2286,7 +2286,7 @@ describe('renderFiltrosGastos() - cabecera de escritorio (DSK.3a)', () => {
     setFiltroCategoria(null);
   });
 
-  // D6: la app tiene un solo chevron y lo usa en `.section__volver`, en la
+  // D6: la app tiene un solo chevron y lo usa en la
   // ficha de aviso y en los enlaces de salida. Estos dos se dibujaban con la
   // fuente de texto, así que no compartían grosor de trazo ni remate.
   it('los chevrons de mes son el glifo del sistema, no caracteres', () => {
@@ -2300,7 +2300,7 @@ describe('renderFiltrosGastos() - cabecera de escritorio (DSK.3a)', () => {
     expect(next.textContent).not.toContain('›');
   });
 
-  it('el de "mes anterior" es el mismo glifo girado, como .section__volver', () => {
+  it('el de "mes anterior" es el mismo glifo girado', () => {
     S.gastos = [gastoBase({ id: 'g1', fecha: fechaEnMes(0) })];
     renderFiltrosGastos();
     const prev = document.querySelector('[data-action="gastos-prev-mes"] .icon');

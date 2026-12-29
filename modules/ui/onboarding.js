@@ -19,11 +19,11 @@
  */
 
 import { S, EventBus } from '../core/state.js';
-import { save } from '../core/storage.js';
+import { save, STORAGE_KEY } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
-import { esc, hoy } from '../infra/utils.js';
+import { esc, f, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
 import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
@@ -31,12 +31,13 @@ import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
+  abrirLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, nombreDelLugar, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -74,8 +75,10 @@ export function initOnboarding() {
   registrarAccion('lugar-otros-cerrar', _cerrarOtros);
   registrarAccion('lugar-agregar', _agregarOtro);
   registrarAccion('lugar-quitar', (el) => {
-    _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
+    const antes = _borrador();
+    _anotarBorrador(quitarLugar(antes, el?.dataset?.lugar));
     _pintarLugares();
+    _ofrecerDeshacer(antes.lugares.find(l => l.id === el?.dataset?.lugar));
   });
   registrarAccion('lugar-son-mil', () => _responder(true));
   registrarAccion('lugar-seguro', () => _responder());
@@ -97,6 +100,8 @@ export function initOnboarding() {
     e.target.form.requestSubmit();
   });
 
+  window.addEventListener('storage', _enOtraVentana);
+
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   if (!S.onboarded) {
     _abrir();
@@ -105,6 +110,17 @@ export function initOnboarding() {
     _abrir();
     _pintarLugares();
   }
+}
+
+/**
+ * Finko abierto dos veces: si en la otra ventana ya se terminó, esta se pone al
+ * día. Antes seguía con su copia vieja y borraba lo que se llenó allá (ADR 385 D6).
+ */
+function _enOtraVentana(e) {
+  if (e.key !== STORAGE_KEY || !e.newValue || !('open' in (_overlay()?.dataset ?? {}))) return;
+  let otra;
+  try { otra = JSON.parse(e.newValue); } catch { return; }
+  if (S.onboarded ? otra.cuentas?.length > (S.cuentas ?? []).length : otra.onboarded) location.reload();
 }
 
 /** El último toque, y si desde entonces cambió la pantalla. */
@@ -193,7 +209,10 @@ function _pintar(html, foco) {
 const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
 
 /** En la del niño, en un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
-const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : `¡Hola${nino ? '<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>' : ''}!`);
+const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola! Soy Tino');
+
+/** Tino se presenta en el saludo; con el nombre ya escrito, lo hace en la frase de abajo (ADR 388 D3). */
+const _fraseDeTino = (nombre) => (_aQuien(nombre) ? 'Soy Tino y te ayudo con tu dinero' : 'El guatín que te ayuda con tu dinero');
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -208,7 +227,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
         aceptar: 'Para seguir, di que lo cuidas y acepta los términos y el tratamiento de sus datos', datos: 'Sus datos' }
-    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: '<span>Soy Tino, el guatín</span> <span>Te ayudo con tu dinero</span>', falta: 'Escribe tu nombre para seguir.',
+    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: _fraseDeTino(nombre), falta: 'Escribe tu nombre para seguir.',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
         aceptar: 'Para seguir, acepta los términos y el tratamiento de tus datos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
@@ -368,6 +387,20 @@ function _tocarLugar(id) {
   _pintarLugares();
 }
 
+/** Quitar un lugar con algo escrito se deshace (ADR 385 D3). */
+function _ofrecerDeshacer(l) {
+  if (!l || (l.monto === null && !l.nombre.trim())) return;
+  mostrarToast({
+    titulo: `Quitaste ${nombreDelLugar(l)}`, detalle: l.monto === null ? '' : `Tenía ${f(l.monto)}`,
+    accion: { texto: 'Deshacer', alTocar: () => {
+      const b = _borrador();
+      if (!document.getElementById('form-lugares') || b.lugares.some(x => x.id === l.id)) return;
+      _anotarBorrador({ ...b, lugares: [...b.lugares, l] });
+      _pintarLugares();
+    } },
+  });
+}
+
 /** Termina el lugar abierto y vuelve a mostrar los demás. */
 function _agregarOtro() {
   if (!_terminado(_agregarOtro)) return;
@@ -428,6 +461,7 @@ function _alEscribir(e) {
     const b = document.getElementById('onboarding-saludo');
     b.innerHTML = _saludoDeTino(campo.value, _paso1.nino);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
+    if (!_paso1.nino) b.nextElementSibling.textContent = _fraseDeTino(campo.value);
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;

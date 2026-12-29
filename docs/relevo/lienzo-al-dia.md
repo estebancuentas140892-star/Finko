@@ -11,18 +11,19 @@
 
 ## Cuándo se actualiza
 
-**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en tres momentos:
+**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que lleva esa ventana, en cuatro momentos:
 
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
-2. **Al aprobarlo el usuario:** se dibuja o se corrige lo que escogió.
-3. **Al publicarlo:** ese apartado sale del lienzo, y "Cómo van" lo dice.
+2. **Al llegar al resultado que el usuario quiere:** en ese momento, antes de las pruebas y de publicar, reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
+3. **Al aprobarlo él por su número:** "Cómo van" lo dice, y se prueba y se publica.
+4. **Aprobado y publicado:** sale del lienzo. **La sección termina cuando su página queda vacía** (regla del usuario, 2026-12-29). Antes no se prepara la siguiente.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
 - Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
 
 ## Qué hay hoy en el lienzo
 
-- **"1 Primera impresión"**, **"3 Registrar"** y **"Contexto"** (las reglas que lee Claude Design). Nada más.
+- **"1 Primera impresión"**, **"3 Registrar"**, **"Otras ventanas, por publicar"** (arriba lo aprobado; abajo lo que escogió y espera su visto) y **"Contexto"** (las reglas que lee Claude Design). Nada más.
 - Los dibujos anteriores se quitaron el 2026-12-28 porque ya no eran la app. Hay copia completa en los archivos del proyecto de Carlos Mario, en `lienzo/completo-2026-12-28/`. Ahí está Fijos, aprobado y sin llegar a la app.
 - **Las demás ventanas se crean una por una,** en el orden de [DISENO](../DISENO.md), sección 7, cuando el usuario diga que la anterior quedó lista.
 
@@ -30,26 +31,25 @@
 
 | Parte | Qué muestra | Quién la cambia |
 |---|---|---|
-| **Hoy** | La app real, un renglón por tema: abrir, llenar, preguntas, errores, casos extremos, cerrar a la mitad y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
+| **Recorrido** | **Todo lo que una persona puede hacer en esa ventana** (regla del usuario, 2026-12-29), con la app real. Cada apartado lleva número y nombre, y cada celular, una acción: cada botón, deslizar, volver, cerrar, dejar vacío, escribir mal, casos extremos y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
 | **Tócalo** | El recorrido, para tocarlo como en el celular | Sale solo |
-| **Sugerencias** | Aparte, abajo. Cada una con dos celulares, hoy y con el cambio, por qué conviene y si ya está programada o la decide el usuario | Cualquier cuenta |
+| **Errores** | Aparte, abajo: lo que falló en el recorrido. Cada uno con dos celulares, hoy y con el cambio, dónde pasa y la propuesta. Se corrigen con el usuario | Cualquier cuenta |
 | **Cambios, "Escribe aquí"** | Lo que pide el usuario | Solo el usuario ([más](cambios-en-el-lienzo.md)) |
 
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
-- Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
-- Una sugerencia aprobada y publicada sale del lienzo.
+- Si la ventana cambia con el nivel, el recorrido la muestra en los tres.
+- También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
+- Un error con su propuesta escogida pasa a su cuadro, ya aplicada.
+- **Todo se ve tal cual la app** (regla del usuario, 2026-12-29). Lo que no esté en ella va abajo, bajo el título "TODAVÍA NO ESTÁ EN LA APP". Nunca se mezclan.
 
 ## Mostrar, aprobar, publicar, borrar
 
 Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el lienzo no es un depósito de bocetos. Cada ventana lleva sus apartados numerados, y se trabaja **un apartado a la vez:**
 
-1. El usuario lo revisa y dice qué cambiar, en el chat o en "Escribe aquí".
-2. Claude le muestra los diseños que recomienda, y escoge.
-3. El lienzo se actualiza con el cambio, y él lo vuelve a mirar. Se corrige hasta que quede satisfecho.
-4. Dice que ese apartado está aprobado, con el título que lee en el lienzo.
-5. Se prueba todo: tamaños, claro y oscuro, los tres niveles y los casos extremos.
-6. Si pasa todo, se publica.
-7. Ya en la app, el apartado **se quita del todo,** también su pantalla, y se sigue con el siguiente. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo (2026-12-29).
+1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: ensayo, propuestas, lienzo, aprobación por número, pruebas y publicación.
+2. Pide los cambios en el chat o en "Escribe aquí".
+3. Lo que aparezca al probar va a Errores, con su imagen, dónde pasa y la propuesta.
+4. Aprobado y publicado, el apartado **se quita del todo,** también su pantalla. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo.
 
 **Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.
 
@@ -60,7 +60,7 @@ Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el l
 - En el recorrido, su renglón lleva `visto: ['claro']`, para que no se vuelva a dibujar.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).
 
-**Solo se borra lo que cumple las tres:** el usuario lo revisó, lo aprobó y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
+**Solo se borra lo que cumple las tres:** el usuario lo vio aplicado ahí, lo aprobó por su número y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
 
 ## Pasos
 

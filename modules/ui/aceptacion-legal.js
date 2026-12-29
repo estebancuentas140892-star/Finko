@@ -41,7 +41,7 @@ export function faltaAceptarLegal() {
 /**
  * Fragmento HTML compartido: checkbox único de aceptación con enlaces al
  * Centro Legal (reutiliza la acción global `abrir-legal` ya registrada por
- * config/index.js) + nota de versión en borrador. Sin `<form>` propio: cada
+ * config/index.js). Sin `<form>` propio: cada
  * llamador lo envuelve en el suyo.
  * @returns {string}
  */
@@ -61,9 +61,7 @@ export function renderBloqueAceptacion() {
       </label>
     </div>
     <p class="onboarding__note">
-      Paquete legal en <strong>${VERSION_LEGAL}</strong>: seguimos completando algunos datos
-      (contacto y responsable) antes de la versión final. Tus datos ya viven solo en tu
-      dispositivo, hoy y siempre.
+      Tus datos viven solo en tu dispositivo.
     </p>`;
 }
 

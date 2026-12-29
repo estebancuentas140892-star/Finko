@@ -1564,14 +1564,6 @@
   #sec-movimientos > #movimientos-filtros  { grid-column: 1 / span 8; grid-row: 2; }
   #sec-movimientos > #lista-movimientos    { grid-column: 1 / span 8; grid-row: 3; }
 
-  /* D5: el "Volver a Inicio" se retira. Su motivo, escrito en layout.css, es
-     que las secciones sin ícono en la barra quedarían sin salida en la PWA
-     instalada; acá Movimientos SÍ tiene entrada propia en la barra lateral,
-     con su estado activo. Es la misma regla que INT.1b ya aplica a las cuatro
-     hijas de Ahorro, extendida a la sección que se había quedado fuera. Bajo
-     1024px el control sigue intacto, que es donde sí es la única salida. */
-  #sec-movimientos > .section__volver { display: none; }
-
   /* D6: el divisor de mes acompaña al desplazamiento. Con filas de 80px el
      rótulo sale de pantalla a las doce, y "cuándo" es la mitad de la pregunta
      de la sección. Sigue siendo `role="presentation"`: para un lector de
@@ -1861,7 +1853,6 @@
 
 /* Piezas que solo existen en móvil. */
 .section__ojo,
-.section__volver--contexto,
 .list-item__detalle,
 #plan-salida-entrada,
 .filtros-bar__mas,
@@ -1872,15 +1863,6 @@
 .list-item__solo-hoja { display: none; }
 
 @media (max-width: 1023px) {
-
-  /* ── D1-D2: volver al origen real ──────────────────────────────────────
-     volver.js pinta "‹ {origen}" cuando se llegó desde el contenido de otra
-     sección. Mientras se ve, el volver fijo de la sección (el "‹ Inicio" de
-     Movimientos, escrito a mano) se aparta: diría un lugar que no es. */
-  .section__volver--contexto { display: inline-flex; }
-  .section.tiene-volver-contexto > .section__volver:not(.section__volver--contexto) {
-    display: none;
-  }
 
   /* ── ADR 104 (MV2.12): una sola barra para ir de lado ─────────────────
      Lo que cambia de pantalla es una barra; lo que filtra la lista, un chip.
@@ -2866,14 +2848,6 @@
   .hero-tesoreria__ojo,
   .hero-agenda__ojo,
   .patri-card__ojo { display: none; }
-
-  /* ── ADR 106 D6: volver solo en el nivel 3 ────────────────────────────
-     Movimientos abierto desde la barra o desde "Más" decía "‹ Inicio" (el
-     enlace fijo de TX.8b) sin venir de Inicio. En el teléfono la barra
-     inferior siempre está, así que ese enlace se calla; el volver contextual
-     (ADR 098 D1) sigue diciendo el origen real cuando se llega desde el
-     contenido ("‹ Gastos"). */
-  #sec-movimientos > .section__volver:not(.section__volver--contexto) { display: none; }
 
   /* ── ADR 106 D4: crear es tonal, de 44px y con el nombre corto ────────
      Crear una ficha pesa menos que mover dinero (R38): tinte y texto de
