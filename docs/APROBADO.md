@@ -41,7 +41,7 @@
   - Se apoya en algo real: el borde de la ventana o el del celular. Primero la información: ninguna casilla se mueve por él.
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
   - En Me llegó abre el carriel y le caen monedas adentro. El primer dibujo no quedó: salió más gordito.
-  - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original, medidos antes de mostrarlo.
+  - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
 - **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)).
 - **En Primera impresión** ya está en la app, con dos dibujos (`saluda` y `anota`): qué se aprobó y qué falta, en la ventana 1.

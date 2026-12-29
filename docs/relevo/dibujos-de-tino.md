@@ -20,7 +20,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 | 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
 | 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
 | 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
-| 5. Poner | Claude | Toma el dibujo limpio, **lo mide contra el original** (regla 6), lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
+| 5. Poner | Claude | **Mide el dibujo limpio contra el original** (regla 6). Si no cumple, vuelve al paso 3. Si cumple, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
 | 6. Aprobar | Astrid | Lo mira en la muestra. Se anota en [APROBADO](../APROBADO.md) ese mismo día |
 | 7. Programar | Claude | En el turno de su sección (sección 7) |
 
@@ -55,7 +55,8 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 - **El original** es [`tino-saluda.svg`](../../assets/tino/tino-saluda.svg): se adjunta en cada pedido, y manda sobre el boceto.
 - **El boceto se calca de ese original.** `guia.cjs` ya trae su contorno: no se inventa una silueta. La anterior tenía el hocico largo y el cuello grueso, y la herramienta los copió.
-- **Se mide antes de mostrarlo.** La unidad es la altura de la cabeza: de la coronilla a la esquina de la boca, en vertical. Si algo se aleja más de 10 %, se corrige el dibujo antes de ponerlo ([comparación](tino/comparacion.webp)):
+- **Al llegar un dibujo, lo primero es medirlo** (Astrid, 2026-12-28; vale para las cuatro cuentas). Si no cumple, **no se pone ni se ajusta:** se le dice a Astrid qué cambió, con una imagen al lado del original, y se le da el prompt corregido para que pase otro.
+- **Cómo se mide.** La unidad es la altura de la cabeza: de la coronilla a la esquina de la boca, en vertical. No cumple si algo se aleja más de 10 % ([así se le muestra](tino/comparacion.webp)):
 
 | Medida, en alturas de cabeza | Original | Gasté | Me llegó | Retiré |
 |---|---|---|---|---|
