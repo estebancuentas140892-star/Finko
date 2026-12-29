@@ -48,11 +48,11 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 
 **La forma de trabajar, con el lienzo** (regla del usuario, 2026-12-29, igual para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)):
 
-1. **Al abrir una sección,** se ensaya como la usaría cualquier persona, y los errores que salgan se ponen en Rediseño.
+1. **Al abrir una sección,** **todo su recorrido** va al lienzo, como lo haría cualquiera: qué pasa con cada botón, al deslizar, volver, dejar vacío o escribir mal. Lo que falle, en "Errores".
 2. Claude muestra propuestas, hasta llegar al resultado que el usuario quiere. **Escoger o corregir no es aprobar.**
-3. Se monta en el lienzo **en ese momento,** en lugar del dibujo anterior. Lo que no está en la app lo dice con su letrero.
+3. Se monta en el lienzo **en ese momento,** en lugar del dibujo anterior.
 4. El usuario lo revisa ahí y **aprueba por número de cuadro.** Ese es el visto bueno.
-5. Se prueba todo y se publica, sin esperar el resto de la ventana. Lo que se encuentre va a Rediseño, con imagen y propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
+5. Se prueba todo y se publica, sin esperar el resto de la ventana. Lo que se encuentre va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
 6. Lo aprobado y publicado sale del lienzo.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
@@ -60,7 +60,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), hasta lo más mínimo: cada botón, campo, ventana y mensaje, en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
-4. **El usuario dijo que quedó satisfecho.** Ahí se cambia la sección en el relevo.
+4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
 **Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa no se borra.
 

@@ -16,7 +16,7 @@
 1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
 2. **Al llegar al resultado que el usuario quiere:** en ese momento, antes de las pruebas y de publicar, reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
 3. **Al aprobarlo él por su número:** "Cómo van" lo dice, y se prueba y se publica.
-4. **Aprobado y publicado:** sale del lienzo.
+4. **Aprobado y publicado:** sale del lienzo. **La sección termina cuando su página queda vacía** (regla del usuario, 2026-12-29). Antes no se prepara la siguiente.
 
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
 - Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
@@ -31,15 +31,15 @@
 
 | Parte | Qué muestra | Quién la cambia |
 |---|---|---|
-| **Hoy** | La app real, un renglón por tema: abrir, llenar, preguntas, errores, casos extremos, cerrar a la mitad y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
+| **Recorrido** | **Todo lo que una persona puede hacer en esa ventana** (regla del usuario, 2026-12-29), con la app real. Cada apartado lleva número y nombre, y cada celular, una acción: cada botón, deslizar, volver, cerrar, dejar vacío, escribir mal, casos extremos y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
 | **Tócalo** | El recorrido, para tocarlo como en el celular | Sale solo |
-| **Sugerencias** | Aparte, abajo. Cada una con dos celulares, hoy y con el cambio, por qué conviene y si ya está programada o la decide el usuario | Cualquier cuenta |
+| **Errores** | Aparte, abajo: lo que falló en el recorrido. Cada uno con dos celulares, hoy y con el cambio, dónde pasa y la propuesta. Se corrigen con el usuario | Cualquier cuenta |
 | **Cambios, "Escribe aquí"** | Lo que pide el usuario | Solo el usuario ([más](cambios-en-el-lienzo.md)) |
 
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
-- Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
+- Si la ventana cambia con el nivel, el recorrido la muestra en los tres.
 - También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
-- Una sugerencia escogida pasa a su cuadro, ya aplicada.
+- Un error con su propuesta escogida pasa a su cuadro, ya aplicada.
 - **Todo se ve tal cual la app** (regla del usuario, 2026-12-29). Lo que no esté en ella va abajo, bajo el título "TODAVÍA NO ESTÁ EN LA APP". Nunca se mezclan.
 
 ## Mostrar, aprobar, publicar, borrar
@@ -48,7 +48,7 @@ Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el l
 
 1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: ensayo, propuestas, lienzo, aprobación por número, pruebas y publicación.
 2. Pide los cambios en el chat o en "Escribe aquí".
-3. Lo que aparezca al probar va a Sugerencias, con su imagen, dónde pasa y la propuesta.
+3. Lo que aparezca al probar va a Errores, con su imagen, dónde pasa y la propuesta.
 4. Aprobado y publicado, el apartado **se quita del todo,** también su pantalla. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo.
 
 **Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.

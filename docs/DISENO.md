@@ -122,8 +122,8 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
 - **Se crea una a la vez.** Por ahora, solo la 1.
-- **Adentro:** la app de hoy, con todo lo que pasa al usarla (llenar, preguntas, errores, casos extremos, tamaños), en claro y oscuro; "Tócalo"; y **Sugerencias, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
-- **Un cambio se dibuja en Sugerencias,** en la página de su ventana. Aprobado, pasa a "Hoy".
+- **Adentro:** el **recorrido** en la app de hoy, por apartados con número y nombre: qué pasa con cada botón, al deslizar, volver o equivocarse, en claro y oscuro; "Tócalo"; y **Errores, aparte: hoy y con el cambio** ([cómo](relevo/lienzo-al-dia.md)).
+- **Un cambio** se dibuja en la página de su ventana.
 
 ---
 
