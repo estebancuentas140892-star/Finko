@@ -1201,7 +1201,7 @@ NO PONGAS: textos, letras, números, gotas, líneas de movimiento, el carriel, l
 
 ## 39. "Dime cuánto hay", solo las cejas
 
-Astrid, 2026-12-29, pidió seguir lo recomendado: publicar con el dibujo de hoy y ajustar las cejas aparte. Se adjuntan el [dibujo](tino/tino-escribe.svg) y el [boceto](tino/boceto-cejas.webp).
+**Ya está en la app** (Astrid, 2026-12-29). Se adjuntan el [dibujo](tino/tino-escribe.svg) y el [boceto](tino/boceto-cejas.webp).
 
 ```text
 Te adjunto dos archivos:

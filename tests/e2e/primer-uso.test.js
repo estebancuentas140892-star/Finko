@@ -425,6 +425,23 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
+  test('en "Dime cuánto hay" la libreta de Tino pasa completa sobre la línea dorada (ADR 390)', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 787 });
+    await page.goto('/');
+    await onb(page).locator('#onboarding-nombre').fill('Laura');
+    await onb(page).locator('.pu-casilla__marca').click();
+    await onb(page).locator('#form-onboarding [type="submit"]').click();
+    await onb(page).locator('[data-lugar="nequi"]').click();
+    await page.evaluate(() => document.activeElement?.blur());
+    const libreta = onb(page).locator('.pu--abierto .pu__tino > img').last();
+    await expect(libreta).toBeVisible();
+    // Quien recorta es la parte verde: la libreta baja más que ella y no se corta.
+    await expect.poll(() => libreta.evaluate((img) => {
+      const verde = img.closest('.pu-llegada');
+      return img.getBoundingClientRect().bottom - verde.getBoundingClientRect().bottom > 5 && window.getComputedStyle(verde).overflow === 'visible';
+    })).toBe(true);
+  });
+
   test('el código se llena con las teclas de Finko, y "Entrar" se ve siempre (ADR 390)', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     for (const [width, height, letra] of [[393, 787, 100], [360, 640, 100], [320, 568, 130], [360, 740, 200], [740, 360, 100]]) {

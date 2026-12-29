@@ -83,6 +83,7 @@ body:not(.kid) .pu--saludo :is(.pu-leer button, .pu__salidas > .pu-enlace) { bac
 /* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
    Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
    La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */
+.pu--abierto .pu-llegada { overflow: visible; }
 .pu--abierto .pu__tino { --tino-ancho: min(380px, 90vw, 100cqh / 1.037); --tino-arriba: calc(100% - 1.037 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 4px; overflow: visible; }
 .pu--abierto .pu__tino > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
 .pu--abierto .pu__tino > img:first-child { clip-path: inset(0 0 calc(4.24% + 1.5px)); }

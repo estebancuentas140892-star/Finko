@@ -7,9 +7,9 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | en la app (ADR 388) | nada |
+| ¿Cómo te llamas? | en la app (ADR 388) | mientras se escribe: el botón, el verde unido, la ventana junto al teclado y un color para el tema claro. Se le muestran opciones |
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
-| Dime cuánto hay | en la app (ADR 390, SW v1182) | solo las cejas: [dibujo](tino/tino-escribe.svg), [boceto](tino/boceto-cejas.webp) y prompt 39 |
+| Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
 | Entra con tu familia | en la app (ADR 390, SW v1183) | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
