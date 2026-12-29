@@ -19,6 +19,8 @@ SW v1184. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md). Ficha: [`aspec
 - Los paisajes son de Astrid, en webp: `publicar.js` los deja como archivos aparte y el SW los guarda para usarlos sin red.
 - Quien llega de día ve Finko claro, y de noche, oscuro. Se decide una vez y queda guardado; a quien ya usa la app no le cambia.
 - Mientras se escribe, el paisaje abarca hasta "Continuar", el logo sigue en su esquina y Tino no sale: ahí habla Finko.
+- De noche, cada espacio lleva su color (D13): el nombre en azul, lo demás en gris piedra y verde solo "Continuar".
+- Sin aceptar, una mano señala dónde tocar (D12). Es plateada mientras llega la de Tino.
 - Los tres documentos legales pasan a "Leer". Las pruebas del navegador corren en oscuro para no depender de la hora.
 
 ### docs(metodo): el orden de todo diseño, para las cuatro cuentas · 2026-12-29

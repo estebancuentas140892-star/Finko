@@ -50,14 +50,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (ADR 383), Tino grande o no sale (386), "¿Cómo te llamas?" (388) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
 - "Entra con tu familia" (ADR 390): en la app. **Se espera** probarla con dos teléfonos.
-- **"¿Cómo te llamas?" con paisaje** (392, PR 287): aprobado en claro. **Se espera** el oscuro y [su mano](relevo/prompts-de-tino.md) (43). Sigue quitar el teclado de letras.
+- **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
+- **Ese estilo en las demás** (394): rama `claude/project-thread-qj7g1a`, en el lienzo. **Se espera** su visto. Sigue: sin letras.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta en cada pantalla y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 1 al 9 por su número y qué errores se corrigen, del 1 al 7; el responsable y el correo de los textos legales.
+- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 2 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

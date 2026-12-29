@@ -57,12 +57,13 @@
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; los avisos, con sello ámbar solo en el grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), también grande [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
-  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, todo flota. Aprobada en claro. Falta el oscuro, [cada espacio con su color](relevo/como-te-llamas/noche.md), y [la mano](relevo/como-te-llamas/escenarios.md). En la app, [antes](aprobado/como-te-llamas.jpg).
+  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o de noche, todo flota. En la app, con [cada espacio de su color](relevo/como-te-llamas/noche.md) en oscuro. Falta [la mano](relevo/como-te-llamas/escenarios.md). [Era](aprobado/como-te-llamas.jpg).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, en las de niños, su hijo con la mamá.
-- **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
+- **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, su hijo con la mamá.
+- **Falta su visto:** ese estilo en lo demás (394).
+- **Sigue:** que apruebe en el lienzo, del 2 al 9. Lo legal, abogado.
 
 ## 2. Inicio
 

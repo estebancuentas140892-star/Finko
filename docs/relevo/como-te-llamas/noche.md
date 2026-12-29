@@ -1,6 +1,6 @@
 # El tema oscuro de "¿Cómo te llamas?"
 
-> **Astrid escogió la 2** (2026-12-29). Está programada en la rama: ADR 392 D13, tokens `--fk-noche-*`, y dibujada en el lienzo. Falta su visto ahí ([cómo queda](../../aprobado/como-te-llamas-paisaje.jpg)).
+> **Astrid escogió la 2** (2026-12-29). Aprobada en el lienzo y en la app: ADR 392 D13, tokens `--fk-noche-*` ([cómo queda](../../aprobado/como-te-llamas-paisaje.jpg)).
 
 ![Las tres combinaciones](noche.jpg)
 

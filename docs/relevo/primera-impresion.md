@@ -7,12 +7,14 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | paisaje de día y de noche (ADR 392): en el lienzo, falta su visto para publicar | llevar ese estilo a las otras pantallas, con muestra primero |
+| ¿Cómo te llamas? | en la app, con paisaje de día y de noche (ADR 392, SW v1184) | la mano de Tino (prompt 43) |
 | ¿Dónde tienes tu dinero? | en la app, con el Tino que anota | su dibujo: [boceto](tino/boceto-donde.webp), [ventana vacía](tino/ventana-donde.webp) y prompt 35 de [`prompts-de-tino.md`](prompts-de-tino.md). Falta su visto al boceto. ADR 389 |
 | Dime cuánto hay | en la app (ADR 390), con las cejas nuevas (SW v1183) | nada |
 | ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
 | Entra con tu familia | en la app (ADR 390, SW v1183) | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
+
+**El mismo estilo en las demás** (ADR 394): programado en la rama `claude/project-thread-qj7g1a` y dibujado en el lienzo. Falta su visto. Las de niños y las de Inicio no cambian.
 
 ## Pasos, en orden
 
