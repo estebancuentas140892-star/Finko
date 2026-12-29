@@ -1261,30 +1261,42 @@ Si algo falla, corrígelo antes de entregar.
 NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes ni monedas.
 ```
 
-## 41. La foto de perfil de Tino, con gafas negras
+## 41. La foto de perfil de Tino, en el Peñol y con gafas negras
 
-**Solo si Carlos Mario escoge F5** (381 D32). Las gafas del [boceto](tino/boceto-gafas.webp) las puso Claude encima de un dibujo que ya está en la app: el definitivo lo hace Astrid. Se adjuntan el boceto y `assets/tino/tino-asomado.svg`. Las gafas son solo de esta foto: Tino no cambia en el resto de la app.
+**Escogida por Carlos Mario** (2026-12-29, 381 D32), que pidió este prompt. Las gafas y el paisaje del [boceto](tino/boceto-gafas.webp) los puso Claude con un dibujo que ya está en la app; el definitivo es el que llegue. Se adjuntan el boceto y `assets/tino/tino-asomado.svg` (o en PNG). Las gafas son solo de esta foto: Tino no cambia en el resto de la app. Al llegar, se mide la imagen B contra el original ([regla 6](dibujos-de-tino.md)).
 
 ```text
-Te adjunto dos archivos:
+Te adjunto dos imágenes:
 
-1. MI DIBUJO (tino-asomado, en SVG): es Tino, mi personaje. Es el original y no cambia.
-2. EL BOCETO (boceto-gafas): dónde van las gafas y de qué tamaño. Los círculos azules con números y el paisaje son solo una ayuda: no los dibujes.
+1. MI PERSONAJE (tino-original): es Tino. Es el original y debe quedar igual: el mismo personaje, no uno parecido.
+2. EL BOCETO (boceto-tino-en-el-penol): la pose, el encuadre y dónde va cada cosa. Los círculos azules son solo una ayuda: no los dibujes. El paisaje del boceto es muy sencillo: hazlo mejor.
 
-QUÉ NECESITO: el mismo dibujo de Tino, con unas gafas negras de sol. Es su foto de perfil en un chat, como la selfie de un paseo. Debe dar risa con cariño: se cree muy importante, sin burlarse de nadie.
+QUÉ NECESITO: la foto de perfil de Tino para un chat. Es su selfie de paseo en la Piedra del Peñol, en Guatapé, Colombia, con unas gafas negras de sol. Debe dar risa con cariño: se cree muy importante en su foto, sin burlarse de nadie.
 
 LAS GAFAS:
-1. Dos lentes negros, grandes, que tapan los ojos completos. Cada uno con uno o dos reflejos claros en diagonal, sencillos.
-2. La pata va derecha desde el lente hasta detrás de la oreja.
-3. El puente queda apoyado en el hocico. El lente de la derecha es más angosto, porque la cara está de lado, y no se sale mucho de ella.
-El marco es grueso, de esquinas redondeadas, con el mismo contorno oscuro y el mismo acabado de mi dibujo.
+1. Dos lentes negros y grandes que tapan los ojos completos, cada uno con uno o dos reflejos claros en diagonal.
+2. La pata va derecha desde el lente hasta la oreja.
+3. El puente se apoya en el hocico. El lente de la derecha es más angosto, porque la cara está de lado, y casi no se sale de ella.
+El marco es grueso, de esquinas redondeadas, con el mismo contorno oscuro de mi personaje.
 
-LO QUE NO CAMBIA: la cabeza, las orejas, el lápiz, las cejas, el hocico, la sonrisa, el cuello, el cuerpo, la correa, los colores y la textura del pelo. Ni el tamaño ni la posición.
+EL PAISAJE, DETRÁS DE TINO:
+4. A la derecha, la Piedra del Peñol: una roca gris enorme, alta y redondeada arriba, con su escalera en zigzag clara subiendo por la grieta. Se debe reconocer de una, sin que Tino la tape toda.
+5. Abajo, el agua azul del embalse con islas y lomas verdes. Arriba, cielo azul claro y despejado.
+Formas grandes y pocos detalles, más suaves que Tino, para que él resalte.
 
-ENTRÉGAME UNA SOLA IMAGEN: Tino con las gafas, en SVG, o en PNG de 2048 px de ancho con fondo transparente de verdad. Sin paisaje, sin círculo, sin números y sin textos.
+LO QUE NO CAMBIA DE TINO: la forma de la cabeza, el hocico largo, las orejas, el lápiz en la oreja, las cejas, la sonrisa, los bigotes, el cuello, la correa, los colores, la textura del pelo y el contorno oscuro.
+
+EL ENCUADRE: cuadrado. Tino de los hombros para arriba, grande, casi de lado a lado. La app lo recorta en círculo: las orejas, las gafas y la nariz deben caber completas dentro de ese círculo, y en las esquinas no va nada importante.
+
+ENTRÉGAME DOS IMÁGENES CUADRADAS, de 2048 x 2048 px:
+A. La foto completa: Tino con las gafas y el paisaje, hasta los cuatro bordes, sin marco ni círculo.
+B. Solo Tino con las gafas, en el mismo tamaño y lugar, con fondo transparente de verdad.
 
 ANTES DE ENTREGAR, REVISA:
-1. Mírala del tamaño de una uña. ¿Se ven las gafas y la sonrisa de una?
-2. Pon tu dibujo encima del mío. ¿Solo cambian las gafas?
+1. Mírala del tamaño de una uña. ¿Se ven de una las gafas y la sonrisa?
+2. Compárala con mi personaje. ¿Es el mismo Tino, solo que con gafas?
+3. Recórtala en círculo. ¿Siguen completas las orejas y la nariz?
 Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, otras personas o animales, celulares ni marcas en las gafas.
 ```
