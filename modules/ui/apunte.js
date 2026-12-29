@@ -20,19 +20,24 @@ import { FORMULARIOS } from './mano-tipos.js';
 import { htmlTecladoFinko } from './teclado-finko.js';
 
 /**
- * Los cinco, en su orden: arriba lo que entra, sale o se presta; abajo, lo que
- * solo cambia de lugar. `tipos`: los de FORMULARIOS que caben ahí; el primero
- * es con el que abre. Un retiro es una transferencia al efectivo (ADR 324).
+ * Los cinco, en el orden de sus cuadros (ADR 381 D15). `tipos`: los de
+ * FORMULARIOS que caben ahí; el primero es con el que abre. Un retiro es una
+ * transferencia al efectivo (ADR 324). `verbo` y `frase`: su cuadro; `cuenta`:
+ * lo que se pregunta después de tocarlo.
  */
 export const OPCIONES = Object.freeze([
-  { nombre: 'Gasto', tipos: ['gasto'], es: 'gasto', icono: 'gastos', ejemplo: 'Almuerzo 18 mil' },
-  { nombre: 'Ingreso', tipos: ['ingreso'], es: 'ingreso', icono: 'entra', ejemplo: 'Me llegaron 250 mil' },
-  { nombre: 'Préstamo', tipos: ['presto', 'deudas'], es: 'prestamo', icono: 'personales', ejemplo: 'Le presté 50 mil a Andrés' },
-  { nombre: 'Transferencia', tipos: ['transferir'], es: 'transferencia', icono: 'transferencia', ejemplo: 'Pasé 100 mil a Nequi' },
-  { nombre: 'Retiro', tipos: ['transferir'], retiro: true, es: 'retiro', icono: 'cuentas', ejemplo: 'Saqué 200 mil del cajero' },
+  { nombre: 'Gasto', tipos: ['gasto'], es: 'gasto', icono: 'gastos', verbo: 'Gasté', frase: 'Comida, compras', cuenta: 'Cuéntame tu gasto', ejemplo: 'Almuerzo 18 mil' },
+  { nombre: 'Ingreso', tipos: ['ingreso'], es: 'ingreso', icono: 'me-llego', verbo: 'Me llegó', frase: 'Sueldo, una venta', cuenta: 'Cuéntame qué te llegó', ejemplo: 'Me llegaron 250 mil' },
+  { nombre: 'Préstamo', tipos: ['presto', 'deudas'], es: 'prestamo', icono: 'preste', verbo: 'Presté', frase: 'A alguien', cuenta: 'Cuéntame qué prestaste', ejemplo: 'Le presté 50 mil a Andrés' },
+  { nombre: 'Retiro', tipos: ['transferir'], retiro: true, es: 'retiro', icono: 'retire', verbo: 'Retiré', frase: 'Del banco a efectivo', cuenta: 'Cuéntame qué retiraste', ejemplo: 'Saqué 200 mil del cajero' },
+  { nombre: 'Transferencia', tipos: ['transferir'], es: 'transferencia', icono: 'transferi', verbo: 'Transferí', frase: 'Entre tus cuentas', cuenta: 'Cuéntame qué pasaste', ejemplo: 'Pasé 100 mil a Nequi' },
 ]);
 /** Cómo se llama lo que se anota, en la cabeza de su factura. */
-export const nombreDeLaFactura = (tipo, retiro = false) => OPCIONES.find(o => _esEsta(o, tipo, retiro))?.nombre ?? FORMULARIOS[tipo].nombre;
+export const nombreDeLaFactura = (tipo, retiro = false) => opcionDe(tipo, retiro)?.nombre ?? FORMULARIOS[tipo].nombre;
+/** La de lo que se está anotando. */
+export const opcionDe = (tipo, retiro = false) => OPCIONES.find(o => _esEsta(o, tipo, retiro));
+/** El título del formulario: lo que la persona hizo. */
+export const tituloDe = (tipo, retiro) => (tipo === 'deudas' ? 'Me prestaron' : opcionDe(tipo, retiro).verbo);
 const _esEsta = (o, tipo, retiro) => o.tipos.includes(tipo) && Boolean(o.retiro) === (tipo === 'transferir' && retiro);
 
 /** ¿Se puede apuntar aquí? */
@@ -128,9 +133,6 @@ const _EJEMPLO = { gasto: 'Almuerzo, 18 mil con Nequi', deudas: 'Ana me prestó 
 export const ejemploDe = (tipo, lugar) => SECCIONES[lugar]?.ejemplos[0].replace(/^"|"$/g, '')
   ?? _EJEMPLO[tipo] ?? OPCIONES.find(o => _esEsta(o, tipo === 'retiro' ? 'transferir' : tipo, tipo === 'retiro')).ejemplo;
 
-/** El título del +, según dónde se tocó. */
-export const tituloDe = lugar => SECCIONES[lugar]?.titulo ?? '¿Qué anotamos?';
-
 /** Qué se puede decir, en la portada. */
 export const htmlEjemplo = (tipo, lugar) => `
   <p class="apu-decir"><span class="apu-decir__t">${icon('micro')}Di</span> <span class="apu-decir__que">“${ejemploDe(tipo, lugar)}”</span></p>`;
@@ -144,16 +146,8 @@ export const htmlDicho = dicho => `
   </button>`;
 
 export const htmlAMano = () => `<h3 class="apu-mano">${icon('edit')}O llena la factura</h3>`;
-export const enlaceALasFormas = () => enlace({ texto: 'Hablar o leer un documento', accion: 'apunte-formas' });
 
 const _icono = tipo => icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono);
-
-/** Los cinco y "Otra cosa", sobre los campos. @param {boolean} [retiro] */
-export const htmlOpciones = (tipo, retiro = false) => `
-  <div class="apu-opciones" role="group" aria-label="Qué vas a apuntar">${OPCIONES.map(o => `
-    <button type="button" class="apu-opcion" data-action="apunte-opcion" data-tipo="${o.tipos[0]}"${o.retiro ? ' data-retiro' : ''} aria-pressed="${_esEsta(o, tipo, retiro)}"><b>${o.nombre}</b></button>`).join('')}
-    <button type="button" class="apu-opcion" data-action="mano-cambiar"><b>Otra cosa</b></button>
-  </div>`;
 
 /**
  * Todo lo que se puede anotar, para cuando Finko entendió otra cosa (ADR 347 D4).

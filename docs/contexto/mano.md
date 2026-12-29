@@ -1,14 +1,14 @@
 # Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
-> Revisado: 2026-12-28.
+> Revisado: 2026-12-29.
 
 > El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
 > **Qué NO buscar acá:** contar algo por voz, foto o mensaje ([`anotar.md`](anotar.md)); los formularios del computador (la ficha de cada sección).
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
-- **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" (así se llama en el código; en pantalla, "¿Qué anotamos?" o "¿En qué gastaste?") abre con el + de Inicio, de Día a día y de donde no se anota nada propio ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
-- **Verificado contra**: MANO.7 (2026-12-27, SW v1110).
+- **Estado actual**  : los doce tipos, en el teléfono, solo para registrar lo nuevo. Nada paga ni aporta a lo que ya existe, salvo sacar del fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)). `pago-fijo`, `abono` y `me-pagaron` siguen: llegan de una frase o de la sección. "Apunte rápido" (así se llama en el código; en pantalla empieza por "¿Qué quieres anotar?" y "Cuéntame tu gasto", [ADR 381](../DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) abre con el + de Inicio, de Día a día y de donde no se anota nada propio ([ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)).
+- **Verificado contra**: MANO.9 (2026-12-29, SW v1175).
 
 **Dónde vive**
 
@@ -20,6 +20,7 @@
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
 | "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
+| Cómo empieza | `modules/ui/entrada.js`, `styles/entrada.css` | puro, salvo `acomodarTino()`: qué se anota y cómo. `_p.pantalla` es `que` o `como`; la mueven `_entrar()` y `_volverUnPaso()` en `mano.js` |
 | La factura | `modules/ui/factura-viva.js`, `styles/factura-viva.css` | puro: renglones, lo que falta y el papel ([ADR 326](../DECISIONS/326-la-factura-se-va-llenando.md) y [347](../DECISIONS/347-la-factura-de-papel-termico.md)). Qué lleva cada una lo dice `datosDeLaFactura()`: la de `apunte.js` y la de `anotar-vista.js` |
 | Las formas de contarlo | `modules/ui/formas.js` | puro: `htmlFormas()`, en el + y en Inicio recién llegado (`registrar-forma`) |
 | Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
@@ -32,6 +33,8 @@
 - `#modal-mano` no lleva `<form>`: `hojas.js` preguntaría "¿Salir sin guardar?", y aquí queda un borrador.
 - Mientras se escribe solo se pintan `#mano-si`, las fichas y el pie. Repintar el campo cierra el teclado.
 - Un dato con `valor` es renglón; sin él, botón. El código de barras lo esconde el CSS (`:has`) mientras quede un campo vacío o un `data-necesario`.
+- En `que` y `como` el formulario queda vacío y escondido detrás de `#mano-entrada`: lo que se lleva está en `_m`, y volver no lo pierde.
+- Un paso que cambia de color llama a `pedirFranja()`: sin eso, la franja de la hora se queda con el anterior.
 - `_pintarFichas()` no repinta si nada cambió: cortaría el resalte de lo que acaba de entrar.
 - El HTML de `detalle()` y `comoQueda()` ya sale escapado; el de `aviso()` se escapa en la vista.
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
@@ -58,4 +61,5 @@
 - 2026-12-24 MANO.5: salen pagar, abonar, aportar y "Me pagaron"; las palabras largas ya no se parten en 320 y 360 px.
 - 2026-12-27 MANO.6: formas abajo, cinco tipos, la categoría junto al nombre y el mismo + en Día a día.
 - 2026-12-25 BUG-057: "con tarjeta de crédito" y varias tarjetas: pregunta con cuál.
+- 2026-12-29 MANO.9: el + empieza por qué y cómo, con Tino; deslizar a la derecha vuelve.
 - 2026-12-28 MANO.8: cabe sin deslizar; una medida nueva se mira también en 360 x 740 ([ADR 375](../DECISIONS/375-registrar-cabe-sin-deslizar.md)).

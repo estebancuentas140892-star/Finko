@@ -12,6 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, leerEstado, sembrar } from './helpers/estado.js';
+import { llenarAMano } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 787 }, hasTouch: true });
 
@@ -53,8 +54,8 @@ for (const nivel of NIVELES) {
     await page.fill('#lugar-monto', '420000');
     await seguir(page);
     await expect(onb(page)).toHaveCount(0);
-    await expect(mano(page).locator('#mano-titulo')).toHaveText('¿Qué anotamos?');
-    await page.click('#mano-pie [data-action="apunte-escribir"]');
+    await expect(mano(page).locator('#mano-titulo')).toHaveText('¿Qué quieres anotar?');
+    await llenarAMano(page);
     for (const t of ['1', '8', '000']) await page.click(`#mano-teclas [data-tecla="${t}"]`);
     await expect(page.locator('#apunte-queda')).toContainText('$402.000');
     await page.click('#mano-pie [data-action="mano-guardar"]');

@@ -180,6 +180,22 @@ export const POSE_TINO_INTERINA = Object.freeze({
   'sorpresa-cabeza': 'pensando',
 });
 
+/**
+ * Los de Registrar (ADR 381 D19): dos imágenes del mismo tamaño, el cuerpo y
+ * lo que pasa por delante de la línea dorada (la mano, el carriel). Salen de
+ * `docs/relevo/tino/capas.py`; en CSS, `.ent__tino[data-pose]` dice cuánto bajan.
+ */
+export const TINO_EN_CAPAS = Object.freeze({
+  gaste:  { ancho: 760, alto: 880 },
+  retire: { ancho: 760, alto: 833 },
+});
+
+/** @param {string} pose clave de TINO_EN_CAPAS */
+export function htmlTinoEnCapas(pose, clase = '') {
+  const { ancho, alto } = TINO_EN_CAPAS[pose];
+  return `<span class="${esc(clase)}" data-pose="${pose}" aria-hidden="true">${['', '-f'].map(capa => `<img src="assets/tino/tino-${pose}${capa}.webp" alt="" width="${ancho}" height="${alto}" decoding="async" draggable="false">`).join('')}</span>`;
+}
+
 /** La imagen de una pose de `TINO_ORIGINAL`, con su lienzo reservado. */
 function _imgTino(pose, clase) {
   const { ancho, alto } = TINO_ORIGINAL[pose];
