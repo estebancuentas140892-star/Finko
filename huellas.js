@@ -442,7 +442,7 @@ self.HUELLAS = {
   './assets/tino/tino-tranquilo.webp': 'b3b6faa766a8',
   './assets/tino/tino-anota.webp': '54a516ae4e3b',
   './assets/tino/tino-asomado.webp': '3456e3c3c366',
-  './assets/tino/tino-perfil.webp': '736c4adf9fc7',
+  './assets/tino/tino-perfil.webp': '9bbecc993f87',
   './assets/tino/tino-festeja.webp': '174e1475d00d',
   './assets/tino/tino-catalejo.webp': 'ffa65e965234',
   './assets/tino/tino-grafica.webp': 'bb6c294d86c4',
