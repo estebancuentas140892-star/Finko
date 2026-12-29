@@ -173,7 +173,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). Retiré, 2,75 %: en el dibujo que llegó, el carriel colgaba 10 % y pisaba Hablar, así que se alargaron el cuerpo y el billete hacia abajo, y Tino subió. **El carriel baja 3 % como máximo.**
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 
