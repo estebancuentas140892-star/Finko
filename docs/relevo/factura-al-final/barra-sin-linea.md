@@ -16,7 +16,7 @@
 
 En todas las ventanas de Registrar que llevan esa barra: "Apunte rápido", la de cada forma ("Cuéntame tu gasto" y las demás), Hablar, las preguntas y el + de una sección.
 
-**Falta mostrarle** la X de la factura, que va sin barra: no salió en la muestra.
+**También la X de la factura,** hundida, aunque va sin barra. No salió en la muestra: Astrid la ve por primera vez en el lienzo.
 
 ## Cómo se hizo la muestra
 
@@ -36,6 +36,6 @@ La muestra se miró en 393 px, en claro y en oscuro. Falta en los otros anchos.
 
 ## Siguiente paso
 
-1. Ponerlo en el PR 281, con el ADR 381 (D21 y D23) al día.
-2. Rehacer con esta barra los cuadros 7 y 8 de Registrar en el lienzo, para aprobarlos por su número.
+1. Leer otra vez [METODO](../../METODO.md), sección 3: nada se publica sin aprobar su cuadro. Después, traer `main` y ponerlo en el PR 281, con el ADR 381 (D21 y D23) al día.
+2. Rehacer con esta barra los cuadros 7 y 8 de Registrar en el lienzo, con la factura, para aprobarlos por su número.
 3. Aprobado, todas las pruebas y publicar con lo demás de ese PR.
