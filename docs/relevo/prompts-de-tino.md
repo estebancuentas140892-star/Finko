@@ -972,44 +972,40 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de 
 
 ## 35. "¿Qué quieres anotar?"
 
-Sale en: el + de Inicio, al abrirlo. **El cuerpo y la pose de `asomado`, con la cabeza del original.** Astrid probó dos poses nuevas y prefiere cómo se apoya el de hoy, pero le ve la cara más grande que a Tino, y es verdad (2026-12-29). Se adjuntan cinco cosas: [el dibujo de hoy](../../assets/tino/tino-asomado.webp), el [boceto](tino/boceto-que.webp), el [SVG de Tino](../../assets/tino/tino-saluda.svg), la [ventana vacía](tino/ventana-que.webp) y la cabeza de ese SVG, de cerca.
+Sale en: el + de Inicio, al abrirlo. **Solo falta el carriel.** Astrid aprobó la cara y el cuerpo del [dibujo que llegó](tino/que-para-corregir.webp) el 2026-12-29, y pidió el carriel hacia atrás, como en el de hoy: por delante tapaba "Gasté". Se adjuntan cinco cosas: ese dibujo, el [boceto](tino/boceto-que.webp), [el de hoy](../../assets/tino/tino-asomado.webp) por el carriel, la cabeza del [SVG de Tino](../../assets/tino/tino-saluda.svg) de cerca y la [ventana vacía](tino/ventana-que.webp).
 
 ```text
 Te adjunto cinco archivos.
 
-1. EL DIBUJO DE HOY (dibujo-de-hoy): de aquí salen el cuerpo, los brazos, las manos y la forma de apoyarse. NO uses su cabeza.
-2. EL BOCETO (boceto): así debe quedar. Ya tiene la cabeza correcta puesta sobre el cuerpo de hoy, en su lugar y su tamaño. Lo rojo es lo que sobra y lo punteado es lo que falta unir o completar. No copies las marcas, los números, los textos ni el corte que se ve en el cuello.
-3. EL SVG DE TINO (tino-original): es el personaje original. LA CABEZA Y EL CUELLO SE COPIAN DE AQUÍ, sin cambiarles nada. También muestra cómo es el carriel completo.
-4. LA VENTANA VACÍA (ventana-que): es la pantalla real de la app. Úsala solo para la segunda imagen.
-5. LA CABEZA DE CERCA (cabeza-original): es la misma cabeza del original, en grande, para que la copies bien.
+1. TU DIBUJO (tu-dibujo): es el último que hiciste y ya está casi listo. PARTE DE ESTE DIBUJO. No hagas uno nuevo.
+2. EL BOCETO (boceto): así debe quedar, con el carriel ya en su lugar. No copies los números, los textos ni las uniones que se notan entre las partes.
+3. EL CARRIEL (carriel-de-hoy): el carriel se copia de aquí: su forma, su inclinación y su lugar contra la espalda. De este dibujo NO uses nada más.
+4. LA CABEZA (cabeza-original): es la del personaje original. Úsala solo para el ojo del fondo y la nariz.
+5. LA VENTANA VACÍA (ventana-vacia): es la pantalla real de la app. Úsala solo para la segunda imagen.
 
-LO QUE NO CAMBIA, porque es lo que me gusta:
-- Cómo se apoya: inclinado hacia adelante, con los codos abiertos, los brazos cruzados y las dos manos colgando por delante del borde.
-- El tamaño, el lugar, los colores y el grueso de las líneas.
+LO QUE NO CAMBIA, porque ya me gusta:
+- La cara, la sonrisa, las orejas, el lápiz, el cuello, los hombros, los brazos cruzados, las dos manos y la correa con su hebilla.
+- La forma de apoyarse, los colores y el grueso de las líneas.
 
 LO QUE CAMBIA:
-1. La cabeza: es la del Tino original, con las mismas orejas, lápiz, cejas, ojos y sonrisa abierta con su lengua. En el dibujo de hoy la cara se ve más ancha. Fíjate en tres cosas:
-   - El hocico, delgado: baja en una curva suave y termina en punta.
-   - La nariz, pequeña.
-   - El ojo del fondo, angosto y pegado al borde de la cara. No lo dibujes completo ni de frente.
-2. El cuello: delgado, como el del original. Únelo con los hombros sin ensancharlo.
-3. El cuerpo, un poco más angosto por el lado de afuera del brazo derecho. Quita solo lo rojo: si lo adelgazas más, se pierde la postura.
-4. Los brazos: del mismo grueso o apenas más delgados, nunca más gruesos.
-5. El carriel, completo. Hoy sale cortado por debajo: termina la bolsa, con sus manchas y su broche dorado enteros, como en el SVG. No baja más que las manos.
+1. El carriel va hacia atrás. Hoy cuelga por delante y tapa un cuadro de la ventana. Pásalo detrás de la espalda, inclinado, como en el carriel de hoy: se ven la tapa con la franja amarilla, azul y roja, la parte de arriba del broche y un poco de la piel de manchas. Lo demás queda escondido detrás del borde.
+2. Donde estaba el carriel se ve la espalda de Tino completa, con su contorno.
+3. El ojo del fondo, un poco más angosto, como en la cabeza original: hoy es una cuarta parte más ancho. Conserva la misma mirada.
+4. La nariz, un poco más pequeña, como en la cabeza original.
 
-DÓNDE TERMINA: el cuerpo termina en un corte recto y horizontal, donde se apoyan los brazos, sin contorno en ese corte. Solo las manos y el carriel bajan de ahí. Las piernas no se ven.
+DÓNDE TERMINA: el cuerpo y el carriel terminan en el mismo corte recto y horizontal, justo debajo de los brazos, sin contorno en ese corte. SOLO LAS DOS MANOS bajan de ahí. El carriel no baja. Las piernas no se ven.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Nada toca los bordes del lienzo. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Ocupa cerca del 80 % del ancho y va centrado. Los brazos se apoyan en la línea dorada de abajo de la parte verde. La línea pasa por delante del cuerpo, y las manos y el carriel pasan por delante de la línea. No cambies nada de la ventana.
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel. Cuadrado, 2048 x 2048 px, en SVG o PNG con fondo transparente de verdad, sin puntos ni manchas sueltas alrededor. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, sin volver a dibujarlo. Los brazos se apoyan en la línea dorada de abajo de la parte verde. La línea pasa por delante del cuerpo y del carriel, y solo las manos pasan por delante de la línea. No cambies nada de la ventana.
 
-ESTILO: caricatura vectorial plana, igual al dibujo de hoy. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
+ESTILO: caricatura vectorial plana, igual a tu dibujo. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
-1. Al poner tu dibujo encima del boceto, ¿la cabeza cae sobre la cabeza y los brazos y las manos sobre los de hoy? Si no, vuelve a empezar desde el boceto.
-2. ¿El hocico, la nariz y el ojo del fondo son iguales a los del original, sin verse más grandes?
-3. ¿El carriel está completo, sin ningún lado cortado?
-4. ¿Hay exactamente dos brazos y dos manos?
+1. Al poner tu dibujo encima del anterior, ¿la cabeza, los brazos y las manos caen en el mismo lugar?
+2. ¿El carriel quedó detrás de la espalda y no baja del corte recto?
+3. ¿Solo las manos bajan de ese corte?
+4. ¿Hay un solo carriel, dos brazos y dos manos?
 Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, monedas, billetes, otros personajes, marcos ni un segundo Tino.

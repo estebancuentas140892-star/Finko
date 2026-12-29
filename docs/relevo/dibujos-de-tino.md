@@ -92,8 +92,8 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 | Medida, en alturas de cabeza | Original | `asomado` |
 |---|---|---|
 | Hocico, en su grueso: a tres cuartos del camino entre la boca y la nariz | 0,55 | 0,60 |
-| Nariz, en su ancho | 0,26 | **0,31** |
-| Ojo del fondo, en su ancho | 0,18 | **0,24** |
+| Nariz, en su ancho | 0,27 | **0,31** |
+| Ojo del fondo, en su ancho, con el contorno | 0,20 | **0,26** |
 
 **Apoyado hacia adelante se mide distinto.** Los hombros se abren y el cuerpo se ve más ancho que de lado: ahí llega hasta 1,65 en vez de 1,4. La cabeza y el cuello siguen con el 10 %.
 
@@ -117,7 +117,7 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 
 | Ventana | Para qué está Tino | Estado | Boceto y prompt |
 |---|---|---|---|
-| ¿Qué quieres anotar? | La de hoy (`asomado`): inclinado hacia adelante, codos abiertos y las manos colgando por delante del borde | **boceto entregado.** El cuerpo y la pose de hoy, con la cabeza y el cuello del original, y el carriel completo ([por qué](tino/comparacion-que.webp)). Si las manos pisan los cuadros, se acomoda Tino en la ventana, no la pose. Descartadas: la mano en la barbilla y los brazos sobre la línea | [boceto](tino/boceto-que.webp) (lo hace `guia-que.cjs`), [ventana vacía](tino/ventana-que.webp), prompt 35 |
+| ¿Qué quieres anotar? | Inclinado hacia adelante, codos abiertos, brazos cruzados y las manos colgando por delante del borde. El carriel, hacia atrás: la línea dorada pasa por delante de él, y solo las manos la cruzan | **boceto entregado.** Llegó el dibujo y Astrid aprobó la cara y el cuerpo. Falta el carriel hacia atrás y, de paso, el ojo del fondo (0,26 cabezas; el original, 0,20) y la nariz (0,31; el original, 0,27). Descartadas: la mano en la barbilla, los brazos sobre la línea y el carriel completo por delante | [boceto](tino/boceto-que.webp), [ventana vacía](tino/ventana-que.webp), prompt 35 |
 | Gasté | Mira el recibo y no le cuadra: "¿en qué momento gasté tanto?". Con la otra mano señala dónde anotarlo | **en la app** ([cómo queda](../aprobado/tino-gaste.jpg)) | [dibujo](tino/tino-gaste.svg), prompt 30 |
 | Me llegó | Feliz, abraza el carriel bien abierto y ataja tres monedas | **en turno: boceto y prompt nuevos, con Astrid.** Se vuelve a dibujar, a partir del Retiré aprobado, porque en el primero cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
