@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** medirlo contra el original; si cumple, ponerlo, probar y publicar.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1179. Las casillas van sin línea dorada (D19 a D22).
+- En la app desde el PR 253 (ADR 385), con su visto bueno. SW v1180. Las casillas van sin línea dorada (D19 a D22).
 - **Se espera:** que la pruebe en su celular y diga si queda lista; que revise los cuadros 4 a 8 del lienzo; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
@@ -85,7 +85,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`, ADR 381, [plan](relevo/factura-al-final/README.md). **Se adelantó a su turno:** Astrid pidió montar lo aprobado de una vez ([METODO](METODO.md), sección 3).
-- **En la app** (SW v1178): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo: las tres preguntas y la factura con su sello. Cambió `apunte.js`, `mano.js` y `apunte.css`: el PR 243 debe traer `main`.
+- **En la app** (SW v1179): cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura. El PR 243 debe traer `main`. **El PR 253, también:** su caneca usa `--fk-esquina-*`, como volver y cerrar.
 - **En proceso, no empezar en otra cuenta:** Me llegó, Presté, Retiré y Transferí, con las mismas tres preguntas y su factura, de a uno.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 

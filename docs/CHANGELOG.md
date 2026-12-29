@@ -14,16 +14,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(primer-uso): la primera vez, para todos · 2026-12-29
 
-Pedido de Carlos Mario. SW v1179, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
+Pedido de Carlos Mario. SW v1180, [ADR 385](DECISIONS/385-la-primera-vez-para-todos.md).
 
 - Celular acostado, letra al doble, alto contraste, dos ventanas abiertas y "Quitar" que se deshace.
 - El código de la familia va en ocho cuadros; la lista de lugares baja con Tino arriba; "¿Dónde más?" cierra parejo.
 - Los avisos son piezas de la ventana: el grande, con sello ámbar; los cortos, centrados. Los lugares acostados van bajitos.
 - La línea dorada sube en las esquinas de todas las pantallas.
+- Tino se presenta: "¡Hola! Soy Tino", una sola frase y el logo en la esquina.
 - Casillas en plata y sin línea dorada, respuestas del mismo ancho y los seis cuadros encajados con "Lo hago después".
 - "Hablar", en el +, se lee: iba oscuro sobre oscuro.
 - Las secciones ya no llevan flecha de volver: `ui/volver.js` solo conserva dónde iba la pantalla y el regreso a los 30 minutos.
 - `scripts/lienzo.mjs` sube los cuadros que quedan cuando uno sale del lienzo.
+
+### style(registrar): MANO.11, volver y cerrar con la forma de la caneca · 2026-12-29
+
+SW v1179. [ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D21.
+
+- En la factura, la curva dorada de la X quedaba suelta: ahora baja de la línea de arriba. Con barra, se une a la de la barra.
+- Arriba, la esquina empieza en el color de la franja de la hora: sin eso se veía el corte (`portadas.test.js`).
+- La medida vive en `--fk-esquina-*`, para que la caneca del PR 253 sea la misma pieza.
 
 ### feat(registrar): MANO.10, Gasté completo: tres preguntas y la factura con su sello · 2026-12-29
 
