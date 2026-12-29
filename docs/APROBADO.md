@@ -62,6 +62,7 @@
   - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8).
 - **Descartado:** Volver en barra o sin botón, la línea dorada en las casillas, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Faltan dibujos:** "¿Dónde tienes tu dinero?" ([boceto](relevo/tino/boceto-donde.webp)) y, después, en las de niños, su hijo con la mamá.
+- **Falta su número en el lienzo,** 2026-12-29: "¿Dónde tienes tu dinero?" con casillas claras, oscuras de noche ([imagen](aprobado/primera-impresion-donde.jpg), 381 D35).
 - **Falta su visto:** [el nombre con paisaje](relevo/primera-impresion.md).
 - **Sigue:** que apruebe por número en el lienzo, del 1 al 9. Lo legal, abogado.
 
