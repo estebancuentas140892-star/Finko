@@ -130,6 +130,6 @@ Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Ll
 ## 8. Al recibir un diseño aprobado
 
 1. Mirarlo completo, con casos especiales y "Tócalo".
-2. Compararlo con la app y este archivo. Decir antes qué contradice.
+2. Compararlo con la app y esto. Decir antes qué contradice.
 3. Usar las piezas que hay. Lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.
