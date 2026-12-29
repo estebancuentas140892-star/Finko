@@ -1,7 +1,7 @@
 # ADR 392: "¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche
 
 - **Fecha:** 2026-12-29
-- **Estado:** En curso. Aprobado en el chat y montado en el lienzo; falta su visto ahí para publicarlo.
+- **Estado:** En curso. Aprobado en el chat y montado en el lienzo; aprobado ahí en claro; falta el oscuro para publicarlo.
 - **Alcance:** la primera pantalla de la persona adulta, en el teléfono, y el tema de quien llega por primera vez. Cambia el [388](388-tino-saluda-de-cerca.md) y el [348](348-tino-saluda-sin-cuadro.md) D5; completa el [370](370-el-tema-en-tu-perfil.md).
 
 ## Contexto

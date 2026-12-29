@@ -974,6 +974,17 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
   }
 
+  test('quien vuelve y borra su nombre ve la casilla vacía con su aviso, no el nombre anterior', async ({ page }) => {
+    await pasarNombre(page, 'Laura');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Laura');
+    await page.locator('#onboarding-nombre').fill('');
+    await page.locator('#form-onboarding [type="submit"]').click();
+    await expect(page.locator('#onboarding-falta-nombre')).toContainText('Escribe tu nombre');
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('');
+    await expect(page.locator('#onboarding-acepto')).toBeChecked();
+  });
+
   test('mientras se escribe: el logo sigue, Tino no sale y quien habla es Finko', async ({ page }) => {
     await page.goto('/');
     await page.locator('#onboarding-nombre').fill('Laura');

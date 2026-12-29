@@ -188,7 +188,11 @@ function _volver() {
     _anotarBorrador(faltaEnBorrador(b) ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
     _pintarLugares();
   } else if (_desdeInicio) _dejarParaDespues();
-  else _pintarNombre();
+  else {
+    // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
+    if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
+    _pintarNombre();
+  }
 }
 
 /** Quien tocó un solo lugar en Inicio, o lo abrió para registrar algo, vuelve allá. */
@@ -291,8 +295,6 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
 
 function _pintarNombre(falta = [], alAbrir = '#onboarding-titulo') {
   _desdeInicio = false;
-  // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
-  if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
   const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : alAbrir;
   _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
 }
