@@ -83,6 +83,7 @@ const CORE_ASSETS = [
   './styles/dinero-pasa.css',
   './styles/botones-y-ventanas.css',
   './styles/claro.css',
+  './styles/saludo.css',
   './styles/fijos.css',
   './styles/deudas.css',
   './styles/limites.css',
