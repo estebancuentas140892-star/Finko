@@ -11,8 +11,9 @@ import { filasDelCobro } from '../infra/cobro-textos.js';
 import { isotipo } from '../infra/icons.js';
 import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { diaCorto, esc, hoy } from '../infra/utils.js';
-import { nombreDelGasto, origenDelGasto, plata } from '../dominio/gastos/dia.js';
+import { SALDO_MASCARA } from '../infra/render.js';
+import { diaCorto, esc, f, hoy } from '../infra/utils.js';
+import { nombreDelGasto, origenDelGasto } from '../dominio/gastos/dia.js';
 import { borrarGasto } from '../dominio/gastos/index.js';
 import { dispatch, registrarAccion } from './actions.js';
 import { boton } from './anotar-vista.js';
@@ -22,6 +23,8 @@ import { mostrarToast } from './toast.js';
 
 const _el = id => document.getElementById(id);
 const _overlay = () => _el('modal-factura');
+/** Sigue el ojo de la sección que está a la vista (ADR 166). */
+const plata = n => (montosOcultos() ? SALDO_MASCARA : f(n));
 const _quieto = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
 /** Lo que está abierto: el gasto y, si acaba de salir, lo que se puede hacer con él. */
@@ -71,7 +74,7 @@ export function htmlFacturaSellada(g, { recien = false } = {}) {
     ['Categoría', g.categoria ?? 'Otros'],
     ..._filasDeLaCuenta(g, recien),
     ['Fecha', diaCorto(g.fecha, hoy())],
-    ...(g.moneda && !montosOcultos('gast') ? filasDelCobro(g, nivelActual()) : []),
+    ...(g.moneda && !montosOcultos() ? filasDelCobro(g, nivelActual()) : []),
     ...(g.adjuntoId ? [['Foto', 'Guardada']] : []),
   ];
   return `

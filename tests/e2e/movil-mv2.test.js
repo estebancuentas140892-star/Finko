@@ -987,10 +987,10 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.click();
-    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-factura[data-open]')).toHaveCount(1);
 
     await page.evaluate(() => window.__vigias.at(-1).close());
-    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-factura[data-open]')).toHaveCount(0);
     await expect(page).toHaveURL(/#gast$/);
   });
 
