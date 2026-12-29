@@ -57,9 +57,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app desde el PR 247 (ADR 379), con tope automático.
 - **Se espera:** que el usuario la pruebe en su Redmi.
 
-### Primera impresión, publicada (cuenta de Carlos Mario)
-- En la app: las diez sugerencias del lienzo (PR 251, ADR 378 y 382).
-- **Se espera:** que el usuario la pruebe en su celular y diga si quedó lista. Falta un celular real para el atrás de Android.
+### Primera impresión, segunda ronda (cuenta de Carlos Mario)
+- **Rama:** `claude/project-thread-9fkvli`, PR 253, ADR 385. Va encima del PR 246: se une después. 2026-12-28, 9:00 p. m.
+- **Ya funciona, sin publicar:** ocho arreglos para quien toca al azar y para personas con discapacidad. Siete dibujos en Sugerencias del lienzo.
+- **Se espera:** que el usuario los apruebe. **Siguiente paso:** ADR 385, pruebas y publicar. Falta un celular real y un lector de pantalla.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

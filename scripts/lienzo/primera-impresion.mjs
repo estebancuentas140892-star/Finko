@@ -110,6 +110,37 @@ async function politicaNueva(p) {
   await p.locator('#aceptacion-legal[data-open]').waitFor();
 }
 
+/** Lo escrito en Nequi, y un toque en "Quitar". */
+async function quitarSinQuerer(p) {
+  await enNequi(p, '1850000');
+  await guardarTeclado(p);
+  await p.waitForTimeout(200);
+  await accion(p, 'lugar-quitar');
+  await p.waitForTimeout(600);
+}
+async function codigoCorto(p) {
+  await p.route('**/rest/**', (r) => r.abort());
+  await accion(p, 'nube-codigo-nino');
+  await p.locator('#nube-codigo-nino').fill('ABC');
+  await p.locator('#form-nube-codigo-nino [type="submit"]').click();
+  await p.locator('#onboarding-hoja [role="alert"]').waitFor();
+}
+
+// ── LAS OTRAS DOS FORMAS CON EL CELULAR ACOSTADO (solo muestra) ──
+
+const DEBAJO = `
+  html .pu--nombre.pu--abierto { flex-direction: column !important; }
+  html .pu--abierto > .pu-llegada, html .pu--abierto .pu-abierto__cabeza { display: none !important; }
+  html .pu--nombre.pu--abierto > .pu-cuadro { flex: none !important; margin: -16px auto 0 !important; width: 100%; max-width: 560px; }
+  html[data-primer-uso] .bandeja.bandeja--flotante { inset: auto 0 0 !important; width: 560px !important; margin-inline: auto !important; padding-block: 2px 6px !important; }
+  html .bandeja .kp__k { min-height: 38px !important; }`;
+const pedirGiro = (p) => p.evaluate(() => {
+  const d = document.createElement('div');
+  d.innerHTML = '<b style="font-size:30px">Endereza tu celular</b><span style="font-size:19px">Así ves la cifra y el teclado</span>';
+  d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:grid;place-content:center;gap:8px;text-align:center;background:#184E40;color:#fff;font-family:Onest';
+  document.body.append(d);
+});
+
 /** Lo que en el más pequeño no se ve sin deslizar. */
 const DESLIZA = {
   nombre: ' “Es para un niño” y el código quedan más abajo.',
@@ -217,5 +248,47 @@ export default {
       }))),
     },
   ],
-  sugerencias: [],
+  sugerencias: [
+    {
+      titulo: 'Con el celular acostado, el teclado tapa la cifra', estado: 'propuesta', otra: true, ancho: 780, alto: 360, foco: true,
+      porque: 'Quien tiene el celular en un soporte, o lo usa acostado, hoy escribe sin ver qué escribe. Pasa igual con el nombre.',
+      hoy: { ancho: 780, alto: 360, foco: true, antes: (p) => enNequi(p, '420000') }, diceHoy: 'El botón y el teclado tapan la cifra.',
+      antes: (p) => enNequi(p, '420000'),
+      opciones: [
+        { nombre: 'A. Lado a lado', dice: 'La cifra a un lado y el teclado al otro. Todo a la vista, sin deslizar.' },
+        { nombre: 'B. Una debajo de otra', dice: 'La cifra queda sola arriba. Para ver el botón hay que bajar el teclado.', estilo: DEBAJO },
+        { nombre: 'C. Pedir que lo enderece', dice: 'No sirve a quien no puede girar su celular.', antes: async (p) => { await enNequi(p, '420000'); await pedirGiro(p); } },
+      ],
+    },
+    {
+      titulo: 'Tocó “Quitar” sin querer', estado: 'propuesta', otra: true,
+      porque: 'Hoy lo escrito se pierde con un solo toque, sin aviso. Con el cambio, Finko dice qué quitó y “Deshacer” lo devuelve. También se lo dice a quien no ve la pantalla.',
+      hoy: { antes: quitarSinQuerer }, antes: quitarSinQuerer,
+    },
+    {
+      titulo: 'No aceptó, y en claro no se nota qué falta', estado: 'propuesta', otra: true,
+      porque: 'El borde dorado que señala la casilla solo salía en oscuro. En claro cambiaban las palabras y nada más.',
+      hoy: { antes: async (p) => { await nombre(p, 'Laura', false); await continuar(p); } }, antes: async (p) => { await nombre(p, 'Laura', false); await continuar(p); },
+    },
+    {
+      titulo: 'Con la letra al doble, los bancos ocupan toda la pantalla', estado: 'propuesta', otra: true, letra: 200, ancho: 360, alto: 780,
+      porque: 'Quien ve poco sube la letra. Hoy, en un celular de 360 de ancho, cada banco llena la pantalla y hay que deslizar tres veces para llegar a “Efectivo”. Con el cambio van de a dos.',
+      hoy: { letra: 200, ancho: 360, alto: 780, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
+    },
+    {
+      titulo: 'Con alto contraste, la casilla parece marcada', estado: 'propuesta', otra: true, contraste: true,
+      porque: 'Es una ayuda del sistema para quien ve poco: quita los colores. Hoy el chulo sale sin haber aceptado, y los botones no tienen borde.',
+      hoy: { contraste: true, antes: (p) => nombre(p, 'Laura', false) }, antes: (p) => nombre(p, 'Laura', false),
+    },
+    {
+      titulo: 'Con alto contraste no se ven los logos', estado: 'propuesta', otra: true, contraste: true,
+      porque: 'Daviplata, Davivienda y otros quedaban en blanco sobre blanco. Con el cambio, cada banco conserva su color.',
+      hoy: { contraste: true, antes: (p) => lugares(p) }, antes: (p) => lugares(p),
+    },
+    {
+      titulo: 'Escribió mal el código familiar', estado: 'propuesta', otra: true,
+      porque: 'Sin internet, hoy un código de tres letras responde “Sin conexión”. Con el cambio dice lo que de verdad falta: son 8.',
+      hoy: { antes: codigoCorto }, antes: codigoCorto,
+    },
+  ],
 };

@@ -27,6 +27,18 @@
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
 - Si la ventana cambia con el nivel, "Hoy" la muestra en los tres.
 - Una sugerencia que se publica pasa a "Hoy" y sale de Sugerencias.
+- También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
+
+## Mostrar, aprobar, publicar, borrar
+
+Regla del usuario (2026-12-28): el lienzo no es un depósito de bocetos.
+
+1. Lo que se encuentra se dibuja en Sugerencias, hoy y con el cambio.
+2. El usuario lo mira y lo aprueba, o pide una corrección.
+3. Aprobado: se prueba todo y se publica.
+4. Ya en la app: su dibujo sale de Sugerencias, y "Hoy" muestra el cambio.
+
+**Solo se borra lo que cumple las tres:** el usuario lo revisó, lo aprobó y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
 
 ## Pasos
 

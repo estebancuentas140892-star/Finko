@@ -20,7 +20,11 @@
  * - ancho, alto, letra : otro tamaño de celular.
  * Una sugerencia: `hoy` (id de un paso, o uno propio), `antes` (el cambio),
  * `porque`, `estado` ('lista' o 'propuesta') y `otra: true` si el cambio ya
- * está programado en la copia que dice FK_OTRA.
+ * está programado en la copia que dice FK_OTRA. Con `opciones` (nombre, dice,
+ * `antes` o `estilo`), se ven hoy y todas, y la primera es la recomendada.
+ * `contraste` y `estilo` (CSS de una muestra) sirven en pasos y sugerencias.
+ *
+ * Con `--sugerencias` al final arma solo las sugerencias y deja "Hoy" como está.
  *
  * Variables:
  *   CHROMIUM=<ruta>   otro navegador ya instalado
@@ -50,6 +54,7 @@ async function sacar(navegador, url, ventana, paso, tema, archivo) {
   const alto = paso.alto ?? TELEFONO.viewport.height;
   const contexto = await navegador.newContext({
     ...TELEFONO, baseURL: url, viewport: { width: ancho, height: alto }, deviceScaleFactor: 1.5, colorScheme: tema, serviceWorkers: 'block',
+    ...(paso.contraste && { forcedColors: 'active' }),
   });
   await contexto.addInitScript((t) => { try { localStorage.setItem('fk_theme', t); } catch { /* about:blank */ } }, tema);
   const page = await contexto.newPage();
@@ -59,6 +64,7 @@ async function sacar(navegador, url, ventana, paso, tema, archivo) {
     await page.goto('/');
     await page.locator(ventana.listo).waitFor();
     if (paso.letra > 100) await page.addStyleTag({ content: `html { font-size: ${paso.letra}% !important; }` });
+    if (paso.estilo) await page.addStyleTag({ content: paso.estilo });
     if (paso.antes) await paso.antes(page);
     await asentar(page, paso.foco);
     await page.screenshot({ path: archivo, animations: 'disabled', caret: 'hide', quality: 74 });
@@ -100,14 +106,19 @@ ${telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x)}
 
 function tableroSugerencia(s, n, img) {
   const p = PAPEL.claro;
-  const lado = (titulo, color, src) => `
-<div style="width: 393px; display: flex; flex-direction: column; gap: 18px">
+  const ancho = s.ancho ?? 393;
+  const w = 2 * ancho + 152;
+  const lado = (titulo, color, src, dice = '') => `
+<div style="width: ${ancho}px; display: flex; flex-direction: column; gap: 18px">
 <div style="align-self: flex-start; padding: 6px 18px; border-radius: 20px; background: ${color}; color: #FFFFFF; font-size: 24px; line-height: 32px; font-weight: 700">${titulo}</div>
-${telefono(src, `${s.titulo}: ${titulo}`, s)}
+${telefono(src, `${s.titulo}: ${titulo}`, s)}${dice && `
+<div style="font-size: 22px; line-height: 31px; color: ${p.apoyo}">${esc(dice)}</div>`}
 </div>`;
   const hoy = typeof s.hoy === 'string' ? img(s.hoy, 'claro') : img(`s${n}-hoy`, 'claro');
-  return { w: 938, html: caja(p, 938, `<div style="min-height: 84px; font-size: 34px; line-height: 42px; font-weight: 800">${n}. ${esc(s.titulo)}</div>
-<div style="display: flex; gap: 56px; margin-top: 20px">${lado('Hoy', '#55615B', hoy)}${lado('Con el cambio', '#184E40', img(`s${n}-cambio`, 'claro'))}
+  const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i ? '' : ' (recomendada)'}`, i ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice)).join('')
+    ?? lado('Con el cambio', '#184E40', img(`s${n}-cambio`, 'claro'));
+  return { w, html: caja(p, w, `<div style="min-height: 84px; font-size: 34px; line-height: 42px; font-weight: 800">${n}. ${esc(s.titulo)}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 20px">${lado('Hoy', '#55615B', hoy, s.diceHoy)}${cambios}
 </div>
 <div style="min-height: 128px; margin-top: 24px; font-size: 23px; line-height: 32px">${esc(s.porque)}</div>
 <div style="margin-top: 16px; font-size: 21px; line-height: 28px; font-weight: 700; color: ${s.estado === 'lista' ? '#184E40' : '#7A4700'}">${ESTADOS[s.estado]}</div>`) };
@@ -215,11 +226,32 @@ function unir(indice, ventana, tableros, notas) {
   if (!indice.pages.some((p) => p.id === pagina)) indice.pages.push({ id: pagina, name: `${ventana.numero} ${ventana.nombre}` });
 }
 
+const _titulo = (notas, pagina) => (id, x, y, text, maxW, size) => { notas[`${pagina}-${id}`] = { kind: 'title1', page: pagina, x, y, w: 240, maxW, text, ...(size ? { size } : {}) }; };
+
+/** Las sugerencias, aparte y debajo de todo. */
+function acomodarSugerencias(ventana, tableros, y) {
+  const { pagina } = ventana;
+  const notas = {};
+  const titulo = _titulo(notas, pagina);
+  titulo('sugerencias', 0, y - 420, 'Sugerencias: hoy y con el cambio', 3400, 150);
+  notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: ventana.sugerencias.length ? 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' : 'Todas las que escogiste ya están en la app.\n\n¿Quieres cambiar algo? Dilo en el chat o en la nota ESCRIBE AQUÍ.' };
+  const filas = { lista: 'Ya programadas, falta publicarlas', propuesta: 'Propuestas para que decidas' };
+  for (const [estado, texto] of Object.entries(filas)) {
+    const fila = tableros.filter((t) => t.estado === estado);
+    if (!fila.length) continue;
+    titulo(`sugerencias-${estado}`, 0, y - 170, texto, 2400, 96);
+    let x = 0;
+    for (const t of fila) { Object.assign(t, { x, y }); x += t.w + 80; }
+    y += Math.max(...fila.map((t) => t.h)) + 360;
+  }
+  return notas;
+}
+
 /** Una fila por grupo, en claro y a la derecha en oscuro; después "Tócalo" y, aparte, las sugerencias. */
 function acomodar(ventana, tableros, version) {
   const { pagina, numero, nombre } = ventana;
   const notas = {};
-  const titulo = (id, x, y, text, maxW, size) => { notas[`${pagina}-${id}`] = { kind: 'title1', page: pagina, x, y, w: 240, maxW, text, ...(size ? { size } : {}) }; };
+  const titulo = _titulo(notas, pagina);
   const deGrupos = tableros.filter((t) => t.grupo);
   const xOscuro = Math.max(...deGrupos.filter((t) => t.tema === 'claro').map((t) => t.w)) + 240;
   titulo('hoy', 0, -620, `${numero} ${nombre}, como está hoy en la app`, 3400, 150);
@@ -239,25 +271,31 @@ function acomodar(ventana, tableros, version) {
   Object.assign(tocar, { x: 0, y });
   titulo('tocar', 0, y - 170, 'Tócalo: recorre todo como en el celular', 2400, 96);
   y += tocar.h + 700;
-  titulo('sugerencias', 0, y - 420, 'Sugerencias: hoy y con el cambio', 3400, 150);
-  notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: ventana.sugerencias.length ? 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' : 'Todas las que escogiste ya están en la app.\n\n¿Quieres cambiar algo? Dilo en el chat o en la nota ESCRIBE AQUÍ.' };
-  const filas = { lista: 'Ya programadas, falta publicarlas', propuesta: 'Propuestas para que decidas' };
-  for (const [estado, texto] of Object.entries(filas)) {
-    const fila = tableros.filter((t) => t.estado === estado);
-    if (!fila.length) continue;
-    titulo(`sugerencias-${estado}`, 0, y - 170, texto, 2400, 96);
-    fila.forEach((t, i) => Object.assign(t, { x: i * (t.w + 80), y }));
-    y += Math.max(...fila.map((t) => t.h)) + 360;
-  }
-  return notas;
+  return { ...notas, ...acomodarSugerencias(ventana, tableros, y) };
 }
 
 // ── PRINCIPAL ────────────────────────────────────────────────────
 
+/** Solo las sugerencias en el índice: lo de "Hoy" cambia al publicar. */
+function unirSugerencias(indice, ventana, tableros) {
+  const { pagina, prefijo } = ventana;
+  const mia = (id) => id.startsWith(`${prefijo}-sugerencia-`);
+  for (const a of Object.keys(indice.boards)) if (mia(a)) delete indice.boards[a];
+  for (const id of Object.keys(indice.notes)) if (id.startsWith(`${pagina}-sugerencias`)) delete indice.notes[id];
+  const y = Math.max(...Object.values(indice.boards).filter((b) => b.page === pagina).map((b) => b.y + b.h)) + 700;
+  const notas = acomodarSugerencias(ventana, tableros, y);
+  Object.assign(indice.notes, notas);
+  for (const t of tableros) indice.boards[t.archivo] = { x: t.x, y: t.y, w: t.w, h: t.h, title: t.titulo, page: pagina };
+  indice.order = [...indice.order.filter((a) => indice.boards[a]), ...tableros.map((t) => t.archivo)];
+  if (indice.noteOrder) indice.noteOrder = [...indice.noteOrder.filter((id) => indice.notes[id] && !notas[id]), ...Object.keys(notas)];
+}
+
 async function main() {
-  const [carpeta, cual] = process.argv.slice(2);
+  const [carpeta, cual, solo] = process.argv.slice(2);
   if (!carpeta || !cual) throw new Error('Uso: pnpm run lienzo <carpeta> <ventana>. Las ventanas están en scripts/lienzo/.');
-  const { default: ventana } = await import(`./lienzo/${cual}.mjs`);
+  const soloSugerencias = solo === '--sugerencias';
+  const { default: completa } = await import(`./lienzo/${cual}.mjs`);
+  const ventana = soloSugerencias ? { ...completa, grupos: [] } : completa;
   const project = path.join(path.resolve(carpeta), 'project');
   const fotos = path.join(project, cual);
   await rm(fotos, { recursive: true, force: true });
@@ -272,7 +310,8 @@ async function main() {
     (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).map(([tema, sub]) => ({ paso, tema, sub }))));
   ventana.sugerencias.forEach((s, i) => {
     if (typeof s.hoy === 'object') trabajos.push({ paso: { ...s.hoy, id: `s${i + 1}-hoy` }, tema: 'light', sub: 'claro' });
-    trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: 'light', sub: 'claro', otra: s.otra });
+    if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: 'light', sub: 'claro', otra: s.otra }));
+    else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: 'light', sub: 'claro', otra: s.otra });
   });
   if (trabajos.some((t) => t.otra) && !process.env.FK_OTRA) throw new Error('Hay cambios sin publicar: di en FK_OTRA dónde está su copia');
 
@@ -315,7 +354,7 @@ async function main() {
         await agregar({ archivo: `${ventana.prefijo}-${g.id}-${tema}.dc.html`, titulo: `${de} · ${g.titulo}, ${tema}`, grupo: g.id, tema }, tableroGrupo(g, tema, img));
       }
     }
-    await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
+    if (!soloSugerencias) await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
       tableroTocar(ventana.grupos.filter((g) => !g.soloClaro).flatMap((g) => g.pasos), zonas, img));
     for (const [i, s] of ventana.sugerencias.entries()) {
       await agregar({ archivo: `${ventana.prefijo}-sugerencia-${i + 1}.dc.html`, titulo: `${de} · Sugerencia ${i + 1}: ${s.titulo}`, estado: s.estado }, tableroSugerencia(s, i + 1, img));
@@ -326,11 +365,11 @@ async function main() {
     otra?.cerrar();
   }
 
-  const notas = acomodar(ventana, tableros, await cacheName());
   const archivoIndice = path.join(project, 'canvas.json');
   if (existsSync(archivoIndice)) {
     const indice = JSON.parse(await readFile(archivoIndice, 'utf8'));
-    unir(indice, ventana, tableros, notas);
+    if (soloSugerencias) unirSugerencias(indice, ventana, tableros);
+    else unir(indice, ventana, tableros, acomodar(ventana, tableros, await cacheName()));
     await writeFile(archivoIndice, JSON.stringify(indice, null, 2), 'utf8');
   }
   console.log(`${tableros.length} tableros y ${trabajos.length} imágenes en ${project}`);
