@@ -41,10 +41,10 @@ const _GASTADO = Array.from({ length: 46 }, (_, i) => {
 /** El sello, con el día del gasto. @param {string} fecha ISO */
 export function htmlSello(fecha) {
   const [, mes, dia] = String(fecha).split('-').map(Number);
-  return `<svg class="fsel__sello" viewBox="0 0 128 128" role="img" aria-label="Sello de Finko: anotado"><defs><path id="fsel-aro" d="M64 64m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/><mask id="fsel-gastado"><rect width="128" height="128" fill="white"/><g fill="black">${_GASTADO}</g></mask></defs>
+  return `<svg class="fsel__sello" viewBox="0 0 128 128" role="img" aria-label="Sello de Finko: anotado"><defs><path id="fsel-aro" d="M64 64m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/><mask id="fsel-gastado"><rect width="128" height="128" fill="white"/><g fill="black">${_GASTADO}</g></mask><filter id="fsel-tinta"><feFlood class="fsel__tinta"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
     <g mask="url(#fsel-gastado)" fill="currentColor"><circle cx="64" cy="64" r="60" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
     <text font-size="13" textLength="284" lengthAdjust="spacing"><textPath href="#fsel-aro">FINKO · FINKO · FINKO · FINKO ·</textPath></text>
-    <svg x="53" y="28" width="22" height="26">${isotipo()}</svg>
+    <g filter="url(#fsel-tinta)"><svg x="53" y="28" width="22" height="26">${isotipo()}</svg></g>
     <rect class="fsel__franja" x="8" y="58" width="112" height="25" rx="4" stroke="currentColor" stroke-width="2.6"/><text x="64" y="76.5" text-anchor="middle" font-size="17" letter-spacing="1.2">ANOTADO</text>
     <text x="64" y="96" text-anchor="middle" font-size="11.5">${mes ? `${dia} ${_MESES[mes - 1]}` : ''}</text></g></svg>`;
 }

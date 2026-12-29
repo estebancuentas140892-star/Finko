@@ -18,11 +18,12 @@
   .fsel__boca { position: relative; z-index: 1; flex: 1 1 0; box-sizing: border-box; width: 100%; max-width: 452px; min-height: 0; margin: -7px auto 0; padding: 0 20px; overflow: hidden auto; overscroll-behavior: contain; }
   .fsel[data-sale] .fsel__boca { overflow: hidden; }
   .fsel[data-sale]:not([data-recien]) .fsel__boca { overflow: visible; }
-  .fsel__papel { margin: 0 0 18px; }
+  .fsel__papel.fac { margin: 0 0 18px; color: var(--fk-tiquete-tinta); }
   .fsel[data-sale] .fsel__papel { filter: none; }
 
   /* ── EL PAPEL ─────────────────────────────────────────────── */
-  .fsel__papel p { margin: 0; }
+  .fsel__papel :is(.fsel__que, .fsel__total, .fsel__legal) { margin: 0; }
+  .fsel__papel :is(.fsel__que, .fsel__total) { color: var(--fk-tiquete-tinta); }
   .fsel__que { padding-top: 9px; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
   .fsel__total > b { font-size: min(2.25rem, calc((min(100vw, 452px) - 140px) / var(--n, 1) * 1.6)); line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; -webkit-text-stroke: 0.9px currentColor; }
   .fsel__papel .fac__fila { flex-wrap: nowrap; min-height: clamp(30px, 5dvh, 42px); }
@@ -35,7 +36,7 @@
   .fsel__sello text { font-family: var(--fk-font-display); font-weight: 700; }
   .fsel__sello .fsel__franja { fill: var(--fk-tiquete-blanco); }
   .fsel__sello .marca-isotipo { width: 100%; height: 100%; }
-  .fsel__sello .marca-isotipo * { fill: currentColor; }
+  .fsel__sello .fsel__tinta { flood-color: var(--fk-tiquete-sello); }
   .fsel__legal { padding-top: 4px; color: var(--fk-tiquete-tenue); font-size: 0.875rem; line-height: 1.35; text-align: center; }
   .fsel__legal > span { display: block; }
 
@@ -44,8 +45,8 @@
   .fsel__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .fsel__botones .ano-boton-suave { background: var(--metal, var(--fk-metal-plata)); box-shadow: var(--metal-borde, var(--fk-metal-plata-borde)); color: var(--metal-tinta, var(--fk-metal-plata-tinta)); }
   .fsel__par > .ini-boton { padding-inline: 8px; border-radius: var(--fk-aviso-punta); }
-  .fsel__par > :first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
-  .fsel__par > :last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
+  .fsel__par > .ini-boton:first-child { border-top-left-radius: var(--fk-aviso-curva); border-bottom-left-radius: var(--fk-aviso-curva); }
+  .fsel__par > .ini-boton:last-child { border-top-right-radius: var(--fk-aviso-curva); border-bottom-right-radius: var(--fk-aviso-curva); }
 
   @media (max-height: 700px) {
     .fsel__papel .fac__hoja { padding-block: 13px 12px; }
@@ -58,7 +59,7 @@
     .fsel__sello { width: 84px; height: 84px; }
     .fsel__botones { gap: 6px; }
     .fsel__botones > .ini-boton, .fsel__par > .ini-boton { min-height: 48px; }
-    .fsel__papel { margin-bottom: 4px; }
+    .fsel__papel.fac { margin-bottom: 4px; }
   }
   .fsel__papel[data-larga] .fac__fila { min-height: 27px; padding-block: 1px; }
   .fsel__papel[data-larga] .fsel__sello { width: 84px; height: 84px; }

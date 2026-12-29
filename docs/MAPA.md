@@ -79,7 +79,7 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 
 ## 4. Registrar (el +)
 
-Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`](contexto/documentos.md), [`captura`](contexto/captura.md). Estilos: `entrada.css`, `anotar.css`, `mano.css`, `apunte.css`, `factura-viva.css`.
+Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`](contexto/documentos.md), [`captura`](contexto/captura.md). Estilos: `entrada.css`, `anotar.css`, `mano.css`, `apunte.css`, `tres-preguntas.css`, `factura-viva.css`, `factura-sellada.css`.
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
@@ -92,6 +92,8 @@ Ficha: [`anotar`](contexto/anotar.md), [`mano`](contexto/mano.md), [`documentos`
 | Leer una foto o un PDF | Texto, total, fecha y lugar | `dominio/documentos/motor.js`, `dominio/documentos/logic.js` |
 | Leer el mensaje del banco | Valor, comercio y cuenta | `dominio/documentos/mensajes.js` |
 | Llenar a mano | Un solo formulario para todo | `ui/mano.js`; qué pide cada tipo, `ui/mano-tipos.js`; su dibujo, `ui/mano-vista.js` |
+| Llenar un gasto | Cuánto, en qué y con qué, de a una pregunta | `ui/tres-preguntas.js` |
+| La factura con su sello | Sale al aprobar un gasto y al tocarlo | `ui/factura-sellada.js` |
 | Guardar | Usa las funciones de cada sección | `ui/mano-guardar.js` |
 | Al terminar | "Quedó en...", con Ver y Deshacer | `ui/quedo-en.js` |
 
@@ -114,7 +116,7 @@ Ficha: [`dia-a-dia`](contexto/dia-a-dia.md), [`gastos`](contexto/gastos.md). Est
 | Dos cuadros | Historial y En qué se va | `infra/cuadros.js`, `htmlCuadros()` |
 | Historial | Esta semana día por día, y las anteriores | `dominio/gastos/dia.js`, `_historial()` y `_dias()` |
 | En qué se va | Las categorías en piezas | `dominio/gastos/dia.js`, `_enQueSeVa()` |
-| Tocar algo | El recibo, la categoría o el mes | `ui/recibo-gasto.js` |
+| Tocar algo | Su factura con el sello, la categoría o el mes. Se corrige en el recibo | `ui/factura-sellada.js`, `ui/recibo-gasto.js` |
 
 Las cuentas: `dominio/gastos/dia-datos.js`.
 
