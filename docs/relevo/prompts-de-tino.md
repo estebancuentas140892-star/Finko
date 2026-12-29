@@ -1309,50 +1309,60 @@ NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
 
 ## 43. La mano de Tino que aprieta la casilla
 
-**Se espera de Astrid** (2026-12-29). Sale en "¿Cómo te llamas?" cuando falta aceptar los términos (ADR 392 D12); mientras llega, va la plateada. **Es la mano sola, con tres dedos juntos que empujan fuerte, como un botón muy duro.** Reemplaza la de un solo dedo. La que hizo Claude no le gustó. Se adjuntan: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-tres-dedos.webp) ([cómo se hace](tino/boceto-tres-dedos.cjs)) y la [casilla vacía](tino/casilla-vacia.webp). Al llegar: el pelo y la luz los pone `scripts/tino.mjs`; el hundido y las rayitas, la app; y va primero al lienzo.
+**Se espera de Astrid** (2026-12-29). Sale en "¿Cómo te llamas?" cuando falta aceptar los términos (ADR 392 D12); mientras llega, va la plateada. **Es la mano sola, con tres dedos que empujan fuerte, como un botón muy duro.**
+
+- **Descartado:** la de un solo dedo, la que hizo Claude y la que salió del boceto de Claude. La otra IA lo calcó, con los dedos larguísimos y casi sin dorso. **Por eso este va sin boceto.**
+- **Se adjuntan** dos imágenes de un Tino ya aprobado, el que cierra el carriel a la fuerza ([tino-cierra.svg](../../assets/tino/tino-cierra.svg)): [sus manos de cerca](tino/mano-referencia.webp) y [el dibujo entero](tino/mano-gesto.webp). **Se pega en un chat nuevo.**
+- **Al llegar:** se miden las proporciones contra esas manos; el pelo y la luz los pone `scripts/tino-luz.py`; el hundido y las rayitas, la app; y va primero al lienzo.
 
 ```text
-Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+Te adjunto dos imágenes del mismo personaje. Se llama Tino y ya está aprobado.
 
-1. TINO (tino-original.svg): es el personaje, y es el que manda. Copia de su mano los colores, el grosor de las líneas y la forma de los dedos.
-2. EL BOCETO (boceto-tres-dedos.png): es una guía de la postura. Úsalo solo para el gesto y la posición de los dedos. No copies su silueta tal cual, ni las líneas punteadas, ni los círculos con números, ni el fondo verde, ni los textos.
-3. LA CASILLA (casilla-vacia.png): es el lugar de la app donde va a vivir la mano, visto de cerca. Úsala solo para la segunda imagen.
+1. LAS MANOS DE TINO (1-manos-de-tino.png): sus dos manos vistas de cerca, apretando la tapa de un bolso. Es la referencia que manda: de ahí salen la forma, las proporciones, los colores y las líneas.
+2. TINO COMPLETO (2-tino-apretando.png): el mismo dibujo entero, para que veas con cuánta fuerza empuja. Es solo para entender el gesto.
 
-QUÉ NECESITO: solo la mano de Tino, apretando con tres dedos un botón muy duro. Debe notarse el esfuerzo: empuja hacia abajo con toda la fuerza y el botón casi no cede. Tiene que verse simpática, no brava ni adolorida. No dibujes a Tino completo: ni cabeza, ni cuerpo, ni brazo.
+QUÉ NECESITO: una sola mano de Tino, sin el resto del cuerpo, apretando hacia abajo un botón muy duro con sus tres dedos. Es la mano izquierda de la imagen 1, la que se ve más grande, haciendo todavía más fuerza. No inventes otra mano: tiene que parecer sacada de ese dibujo.
 
-ES LA MANO DE TINO, NO LA DE UNA PERSONA:
-- Tiene cuatro dedos en total, como en el SVG: los tres que aprietan y el pulgar. Ni uno más.
-- Dedos gorditos, cortos y de punta redonda. Sin uñas, sin garras y sin arrugas.
-- El color es el café de su mano en el SVG, el mismo por encima. Tiene una sola sombra suave, de un café más oscuro, por el lado derecho.
-- No es un guante, ni una garra, ni un puño cerrado.
+LAS PROPORCIONES, que son lo más importante:
+- La mano es ancha y bajita, como una almohadilla: más ancha que alta.
+- El dorso es una sola loma grande y redonda. Ocupa la mitad de la mano o más.
+- Los dedos son cortos: la parte que se ve de cada uno mide menos de dos veces su ancho. Nunca son más largos que el dorso.
+- Son tres dedos gorditos y de punta redonda, casi iguales. Cada uno ocupa más o menos una cuarta parte del ancho de la mano.
+- Los separan dos líneas cortas y curvas que nacen en la punta y se acaban antes de llegar a la mitad del dorso.
+- La muñeca es más angosta que la mano: más o menos la mitad de su ancho.
 
-SIGUE LOS NÚMEROS DEL BOCETO:
-1. LOS TRES DEDOS: juntos, uno al lado del otro, cortos y gorditos. Apuntan hacia abajo y empujan al mismo tiempo. Los separa una sola línea, sin huecos entre ellos. El del medio va un poco adelante.
-2. LAS YEMAS: las tres se apoyan en la misma superficie. Se ven un poco aplastadas y más anchas que el resto del dedo, por la fuerza. Es el detalle más importante.
-3. EL DOBLEZ: cada dedo se dobla en la mitad y se arquea hacia afuera, como cuando uno empuja algo que no se mueve. No los dibujes rectos: así parece que cuelgan.
-4. EL PULGAR: corto, a la derecha y pegado a la mano. No toca la superficie y no se confunde con los otros tres.
-5. LA MANO: se ve por encima, no la palma. Va más arriba que los dedos y cae sobre ellos, como quien empuja con el peso del cuerpo. Entra desde arriba a la derecha.
-6. LA MUÑECA: corta y completa. Termina redondeada y cerrada con el mismo contorno. El brazo no sigue y nada queda cortado.
+EL GESTO, para que se note la fuerza:
+- Los tres dedos empujan juntos hacia abajo, sobre una superficie plana que no se dibuja. Las tres puntas llegan a la misma altura.
+- Las puntas se aplastan un poco contra esa superficie y se ensanchan hacia los lados.
+- Los dedos van doblados y el dorso sube como una loma, porque el peso cae encima.
+- La muñeca viene desde arriba, inclinada, como quien empuja con todo el cuerpo.
+- Es simpática: hace fuerza, pero no se ve brava ni adolorida.
 
-EL AIRE: la mano queda centrada y ocupa cerca del 80 % del lienzo. Nada toca los bordes.
+PRIMERO, MUÉSTRAME TRES OPCIONES en una sola imagen, una al lado de la otra, sobre fondo blanco y marcadas A, B y C. Las tres son la misma mano, con las mismas proporciones. Solo cambia la postura:
+- A: igual a la mano izquierda de la imagen 1, con los dedos un poco más doblados.
+- B: más inclinada hacia adelante, con el dorso más alto y el peso sobre las puntas.
+- C: como la A, pero con el pulgar asomado a un lado, corto y gordito.
+Detente ahí y espera a que yo escoja una.
 
-SE VA A VER MUY PEQUEÑA: en el celular mide lo que mide la yema de un dedo. Por eso va simple: pocas líneas, formas grandes y contorno grueso, más o menos 4 % del ancho del lienzo.
+DESPUÉS, cuando te diga cuál, entrégame solo esa:
+- La mano sola y centrada, sin letra, ocupando cerca del 80 % del lienzo. Nada toca los bordes.
+- Lienzo cuadrado, en SVG con trazos de vector y fondo transparente de verdad. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente.
+- La muñeca es corta y termina redondeada, cerrada con el mismo contorno. El brazo no sigue.
 
-ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo la mano. Lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Dibujada con trazos de vector, no una foto metida dentro del SVG. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la casilla vacía, igual a como te la adjunté y del mismo tamaño, con la misma mano de la imagen 1 dentro del cuadro crema de la izquierda, sin salirse de él. Las yemas quedan cerca del borde de abajo del cuadro. No cambies nada más: ni textos, ni colores, ni tamaños.
-Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+ESTILO: caricatura vectorial plana, igual a la imagen 1.
+- Contorno grueso y parejo, café muy oscuro (#41160D), nunca negro.
+- Color de la mano: café (#9B5221). Una sola sombra, café más oscuro (#823C1A), a lo largo del borde izquierdo, como en la imagen 1.
+- Sin textura de pelo, sin brillos y sin degradados: eso se lo pongo yo después.
 
-ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos y sin degradados: el pelo, la luz y el volumen se los pongo después.
+SE VA A VER MUY PEQUEÑA, del tamaño de la yema de un dedo en un celular. Por eso va con pocas líneas y formas grandes.
 
-ANTES DE ENTREGAR, REVISA:
-1. Achica el dibujo a 50 px de ancho. ¿Se entiende en un segundo que la mano está apretando algo con fuerza?
-2. ¿Los tres dedos se doblan y las yemas se ven aplastadas? ¿O parece una mano que cuelga?
-3. ¿Hay cuatro dedos en total, contando el pulgar?
-4. ¿Se parece a la mano de Tino en el SVG?
-5. ¿La muñeca está completa y nada toca los bordes?
-6. ¿El fondo es transparente de verdad?
-Si algo falla, corrígelo antes de entregar.
+ERRORES QUE NO QUIERO:
+- Dedos largos, rectos o que cuelgan.
+- Dedos tan anchos que parezcan los de un pie.
+- Un dorso pequeño, o la mano más alta que ancha.
+- Una mano de persona, un guante, una garra o un puño cerrado.
+- Uñas, arrugas o más de tres dedos, sin contar el pulgar de la C.
+- El bolso, la correa, los granos de café, el botón, gotas de sudor, rayitas de esfuerzo, flechas, textos o sombra en el piso.
 
-NO PONGAS: textos, letras, números, flechas, círculos, el botón, el hundido, rayitas de esfuerzo, gotas de sudor, ondas, destellos, mangas, relojes, pulseras, sombra en el piso ni otra mano. El hundido y las rayitas los pongo yo en la app.
+ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si los dedos son más largos o el dorso más pequeño que en la imagen 1, corrígelo.
 ```
