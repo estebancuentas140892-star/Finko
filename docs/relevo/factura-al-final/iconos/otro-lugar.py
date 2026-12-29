@@ -140,3 +140,27 @@ fr1=LineString(arco(0,24,7,8.3,p=2.6)).buffer(.6).intersection(Polygon(arco(3.2,
 fl=U([LineString([(x,12),(x,y)]).buffer(.75) for x,y in ((5.6,19.4),(8.8,21.8),(12,22.4),(15.2,21.8),(18.4,19.4))])
 D['hamaca']=path(U([P,cu,tl.difference(fr1),fl.difference(tl)]))
 json.dump(D,open('/tmp/t/desp.json','w'))
+# mas alternativas al tinto
+L=lambda p,w:LineString(p).buffer(w)
+def humo(cx,y0,h,w=.75,a=.95): return L([(cx+a*math.sin(t/10*math.pi*2),y0+t*h/10) for t in range(11)],w)
+# pocillo de peltre: jarro recto, borde volteado y pintas
+j=U([Polygon([(3.4,9.4),(16.2,9.4),(15.6,22.2),(4,22.2)]).buffer(.7)])
+borde=rb(1.7,7.4,17.9,9.9,1.2)
+asa=U([rb(13,11.3,22.6,20,3.4)]).difference(rb(13,13.6,20.3,17.7,1.7)).difference(j)
+pin=U([Point(x,y).buffer(r) for x,y,r in ((6.6,13.2,.85),(11.4,12.7,.7),(9,16.1,.95),(13,17.2,.8),(6.3,19.2,.75),(11,20.1,.8))])
+D['peltre']=path(U([j.difference(borde.buffer(.55)).difference(pin),borde,asa.difference(borde.buffer(.2)),humo(6.9,.8,5.2),humo(12.6,.8,5.2)]))
+# termo del tintero con su vasito
+t=U([rb(1.6,7.2,11.8,23.2,1.9)]); tapa=rb(3.2,.8,10.2,5.9,1.3)
+asa=rb(9.5,9.4,15,18.6,2.4).difference(rb(9.5,11.4,13,16.6,1.2)).difference(t)
+v=Polygon([(15.8,16.6),(22.8,16.6),(21.9,22.8),(16.7,22.8)]).buffer(.4)
+D['termo']=path(U([t.difference(box(0,10.4,20,11.7)).difference(box(0,18.9,12,20.2)),tapa,asa,v,humo(19.3,10.2,4.6,.7,.8)]))
+# pocillo con las manecillas de un reloj
+taza=Polygon([(2.2,8),(17,8),(16.6,15.2),(13.9,19.4),(5.3,19.4),(2.6,15.2)]).buffer(.9).buffer(-.2)
+asa=Point(17.8,12.4).buffer(4).difference(Point(17.8,12.4).buffer(1.9)).difference(taza.buffer(-.2))
+cara=Point(9.6,13.5).buffer(4.5); man=U([L([(9.6,13.7),(9.6,10.9)],.75),L([(9.6,13.7),(11.7,14.9)],.75)])
+D['tintoreloj']=path(U([taza.difference(cara).union(man),asa,rb(1.2,21,18,23.2,1),humo(6.6,.6,5),humo(12.4,.6,5)]))
+# mecedora, de lado
+bal=[(12+13.5*math.sin(math.radians(a)),9.3+13.2*math.cos(math.radians(a))) for a in range(-56,57,4)]
+esp=L([(5.6,1.8),(8.6,13.6)],1.35)
+D['mecedora']=path(U([L(bal,1),esp,L([(8.6,13.6),(18.6,13.6)],1.5),L([(9.2,14),(7,20.8)],.95),L([(17.8,14),(19,19.8)],.95),L([(7.4,8.6),(17.6,8.6)],1.05),L([(17,8.6),(17,13)],.9)]))
+json.dump(D,open('/tmp/t/desp.json','w'))
