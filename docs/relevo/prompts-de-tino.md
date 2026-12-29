@@ -1269,6 +1269,7 @@ NO PONGAS: personas, animales, a Tino, casas, textos, letras, números, billetes
 - **El boceto no se adjunta.** Con él, la herramienta copió la misma pose, el mismo encuadre y las mismas gafas. Además, salía del Tino asomado, que tiene el cuello más ancho que el original: 0,92 alturas de cabeza contra 0,81. [La muestra](tino/boceto-gafas.webp) queda solo en la app, mientras llega el definitivo.
 - **Llegó el 2026-12-29** ([la foto](tino/perfil-penol.webp)), con este prompt. Contra el original, en alturas de cabeza: hocico 1,21 (igual), nuca 0,66 (0,68) y cuello 0,64 (0,81). El cuello es cerca de un 20 % más delgado y pasa el tope de la regla 6: se le dijo a Carlos Mario. **Falta su visto.**
 - **El pelo y la luz** los pone [`pelaje.py`](factura-al-final/perfil/pelaje.py), con la misma receta de la app. No hace falta pedir la versión sin fondo: el programa separa a Tino por su contorno.
+- **El paisaje** no combinaba con Tino (Carlos Mario): [`paisaje.py`](factura-al-final/perfil/paisaje.py) le pone la misma luz, volumen y textura, y los colores de Finko, en dos versiones, de día y al atardecer. **Falta que escoja.** Montada, la de día.
 
 **1. El prompt:**
 

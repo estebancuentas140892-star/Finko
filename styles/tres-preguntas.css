@@ -182,7 +182,7 @@
 
   /* ── EL TECLADO Y SEGUIR ──────────────────────────────────── */
   .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__cuerpo { flex: 0 0 auto; }
-  .mano[data-pantalla="preguntas"] #mano-teclas { order: 1; box-sizing: border-box; position: relative; z-index: 1; width: 100%; margin: -34px 0 0; padding: 16px max(12px, calc((100% - 536px) / 2)) 0; }
+  .mano[data-pantalla="preguntas"] #mano-teclas { order: 1; box-sizing: border-box; position: relative; z-index: 1; width: 100%; margin: -34px 0 0; padding: 20px max(12px, calc((100% - 536px) / 2)) 0; }
   .mano[data-pantalla="preguntas"] #mano-teclas:not([hidden]) { display: flex; flex: 1 0 auto; flex-direction: column; }
   .mano[data-pantalla="preguntas"] #mano-teclas > *, .mano[data-pantalla="preguntas"] .kp { flex: 1; }
   .mano[data-pantalla="preguntas"] .anotar__pie { order: 2; padding: 6px 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
@@ -200,7 +200,7 @@
     .mano[data-pantalla="preguntas"] .mano-arriba { gap: 3px; padding-bottom: 8px; }
     .preg-charla { gap: 6px; }
     body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__resto { gap: 6px; margin-top: 6px; padding-top: 10px; }
-    .mano[data-pantalla="preguntas"] #mano-teclas { padding-top: 10px; }
+    .mano[data-pantalla="preguntas"] #mano-teclas { padding-top: 14px; }
     .preg__linea { font-size: 1rem; }
     .preg-lista { grid-auto-rows: minmax(50px, 1fr); }
     .preg-lista > button { padding-block: 4px; }

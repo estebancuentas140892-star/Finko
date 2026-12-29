@@ -1,7 +1,7 @@
 """La foto de perfil de Tino, con el pelo y la luz de los demas dibujos (ADR 325, 381 D32).
 
 Uso, desde la raiz: python3 docs/relevo/factura-al-final/perfil/pelaje.py <foto cuadrada> <carpeta>
-Pide numpy, scipy y pillow. Deja <carpeta>/perfil-antes.png y perfil-despues.png, de 1400 px.
+Pide numpy, scipy y pillow. Deja <carpeta>/perfil-antes.png, perfil-despues.png y perfil-alfa.png, de 1400 px.
 
 No redibuja nada: separa a Tino del paisaje por su contorno y le pasa scripts/tino-luz.py, el mismo de la app.
 Las gafas y el paisaje quedan como llegaron.
@@ -54,6 +54,7 @@ def main():
     o = o * (1 - g) + a * g
     k = alfa[..., None]
     foto.save(f'{carpeta}/perfil-antes.png')
+    Image.fromarray((alfa * 255).round().astype('uint8')).save(f'{carpeta}/perfil-alfa.png')
     Image.fromarray((o * k + a * (1 - k)).clip(0, 255).round().astype('uint8')).save(f'{carpeta}/perfil-despues.png')
 
 

@@ -883,8 +883,8 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .mano[data-pantalla="preguntas"]:not([data-paso="2"]) .anotar__resto, body:not(.kid) .mano[data-pantalla="preguntas"] #mano-teclas { border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz); }
   body:not(.kid) .mano[data-pantalla="preguntas"] .anotar__pie { background: none; }
   /* Las teclas y Seguir, sobre un mismo fondo y sin sombra entre ellos. */
-  body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"][data-paso="2"] { background: var(--fk-saludo-abajo-fin); }
-  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] #mano-teclas { box-shadow: var(--fk-saludo-abajo-filo); }
+  body:not(.kid) .modal-overlay.mano[data-pantalla="preguntas"][data-paso="2"] { background: var(--fk-teclas-fondo); }
+  body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] #mano-teclas { background: none var(--fk-teclas-fondo); box-shadow: var(--fk-teclas-filo); }
   /* Las teclas se montan 34 px sobre el fondo de la charla: si empezaran debajo, se vería la costura. */
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__cuerpo { padding-bottom: calc(34px + var(--preg-aire)); }
   body:not(.kid) .mano[data-pantalla="preguntas"][data-paso="2"] .anotar__resto:not(:has(> #mano-si > *)) { flex: none; padding: 0; }

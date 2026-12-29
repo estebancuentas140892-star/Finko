@@ -8,11 +8,11 @@ body.light-theme {
   /* Aquí la plata es blanca y se separa del fondo por su relieve y su sombra, sin contorno (ADR 360). */
   --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
-  --fk-saludo-abajo-filo: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8);
-  --fk-saludo-abajo-luz: var(--fk-saludo-abajo-filo), 0 -4px 14px rgba(13, 60, 44, 0.3);
+  --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
-  --fk-saludo-abajo-fin: var(--fk-bg-base);
+  --fk-teclas-fondo: #b5d1c3;
+  --fk-teclas-filo: inset 0 8px 9px -8px rgba(255, 219, 120, 0.95);
   --fk-metal-plata: linear-gradient(180deg, #ffffff, #f7faf8 50%, #d6e1db);
   --fk-metal-plata-tinta: #0d3327;
   --fk-metal-plata-borde: inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.2), 0 0 6px rgba(13, 60, 44, 0.2), 0 2px 3px rgba(13, 60, 44, 0.2), 0 10px 18px -3px rgba(13, 60, 44, 0.42);
