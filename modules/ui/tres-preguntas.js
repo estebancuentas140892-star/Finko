@@ -7,7 +7,7 @@
  */
 
 import { CARRO_O_MOTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
-import { bancoAvatar } from '../infra/bancos.js';
+import { bancoAvatar, coloresDelLugar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { boton } from './anotar-vista.js';
@@ -26,8 +26,8 @@ const _TODAS = [EN_QUE, POR_QUE, CUANTO, CON_QUE, CUANDO];
 
 /** Las palabras de cada tipo, en el orden en que se preguntan. `falta`: lo que se dice si se toca Seguir sin escribir la cifra. */
 const _DE = Object.freeze({
-  gasto: { cortas: ['En qué', 'Necesidad o deseo', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Fue una necesidad o un deseo?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Ejemplo: almuerzo con Laura' },
-  ingreso: { cortas: ['De qué', '', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'Ejemplo: la torta de Marta' },
+  gasto: { cortas: ['En qué', 'Necesidad o deseo', 'Cuánto', 'Con qué', 'Cuándo'], largas: ['¿En qué gastaste?', '¿Fue una necesidad o un deseo?', '¿Cuánto fue?', '¿Con qué pagaste?', '¿Cuándo fue?'], falta: 'Escribe cuánto fue.', otra: 'Otra cuenta o tarjeta', nombre: 'Almuerzo con Laura' },
+  ingreso: { cortas: ['De qué', '', 'Cuánto', 'A dónde', 'Cuándo'], largas: ['¿De qué fue?', '', '¿Cuánto recibiste?', '¿A dónde llegó?', '¿Cuándo lo recibiste?'], falta: 'Escribe cuánto recibiste.', otra: 'Otra cuenta', nombre: 'La torta de Marta' },
 });
 const _ALGO_MAS = '¿Quieres agregar algo más?';
 /** ¿Se llena con preguntas? Los demás, todavía sobre la factura. */
@@ -72,7 +72,7 @@ export const faltaEn = (tipo, paso) => ({ campo: ['nombre', 'caracter', 'monto',
 
 /** La respuesta de cada una, HTML ya escapado, o '' si falta. */
 const _respuesta = (paso, m, d) => (paso === CUANTO ? (m.monto > 0 ? f(m.monto) : '')
-  : paso === EN_QUE ? esc(m.nombre.trim() || _categoria(m, d) || '')
+  : paso === EN_QUE ? esc(_categoria(m, d) || m.nombre.trim())
     : paso === CON_QUE ? esc(_conQue(m, d)?.nombre ?? '') : paso === POR_QUE ? _razon(m)?.nombre ?? '' : m.fechaDicha ? esc(diaCorto(m.fecha, d.hoyISO)) : '');
 const _RAZONES = [{ valor: 'necesidad', nombre: 'Necesidad', icono: 'check-circle', pegado: 'check' }, { valor: 'gusto', nombre: 'Deseo', icono: 'star', pegado: 'star' }];
 const _razon = m => _RAZONES.find(x => x.valor === m.caracter);
@@ -137,25 +137,28 @@ export const htmlPie = (paso, { texto, seguir, escrito }) => (seguir ? boton({ a
   : paso === CUANTO ? boton({ accion: 'mano-guardar', texto: 'Seguir', principal: escrito })
     : paso === MAS ? boton({ accion: 'mano-guardar', texto, icono: 'check' }) : '');
 
-const _fila = ({ hoja, icono, texto, sub = '', puesto = false, accion = 'mano-hoja' }) => `<button type="button" data-action="${accion}" data-hoja="${hoja}" aria-haspopup="dialog">${_sello(icon(puesto ? 'check' : icono))}<span>${texto}${sub ? `<small>${sub}</small>` : ''}</span>${icon('chevron-right')}</button>`;
+/** Una pieza de metal, como las de "¿Cómo lo anotas?": en el color de lo que se anota o, `plata`, de apoyo. */
+const _pieza = ({ hoja, icono, texto, sub = '', puesto = false, plata = false, accion = 'mano-hoja' }) => `<button type="button"${plata ? ' class="preg-plata"' : ''} data-action="${accion}" data-hoja="${hoja}"${puesto ? ' data-puesto' : ''} aria-haspopup="dialog">${icon(puesto ? 'check-circle' : icono)}<span>${texto}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
 
 const _CAMBIAR = { hoja: 'corregir', icono: 'edit', texto: 'Cambiar una respuesta' };
 /** Lo que no hace falta para anotarlo, y cambiar algo de lo dicho. `parece`: Finko cree que es otra cosa, y eso va primero. */
-export function htmlAlgoMas(m, d, { conCuotas, conMoneda, parece }) {
+export function htmlAlgoMas(m, d, { conPartes, conCuotas, conMoneda, parece }) {
   const nombre = m.nombre.trim();
-  const filas = parece ? [_CAMBIAR] : [
-    { hoja: 'nombre', icono: 'nota', texto: nombre ? esc(nombre) : 'Ponerle un nombre', sub: nombre ? 'Su nombre' : '', puesto: Boolean(nombre) },
+  const piezas = parece ? [] : [
+    { hoja: 'nombre', icono: 'nota', texto: nombre ? esc(nombre) : d.tipo === 'gasto' ? '¿Qué fue?' : 'Ponerle un nombre', sub: nombre ? (d.tipo === 'gasto' ? 'Qué fue' : 'Su nombre') : conPartes ? 'Escoge o escribe' : 'Si quieres', puesto: Boolean(nombre) },
     ...(d.tipo === 'ingreso'
       ? (m.corrige ? [] : [{ hoja: 'repite', icono: 'recurring', texto: 'Cada cuánto llega', sub: m.frecuencia ? cadaCuanto(m.frecuencia) : 'Solo esta vez', puesto: Boolean(m.frecuencia) }])
       : [
-        { hoja: 'factura', icono: 'camara', texto: m.adjunto ? 'Con foto' : 'Agregar foto', accion: 'apunte-archivo', puesto: Boolean(m.adjunto) },
+        { hoja: 'factura', icono: 'camara', texto: m.adjunto ? 'Con foto' : 'Agregar foto', sub: 'La factura o el recibo', accion: 'apunte-archivo', puesto: Boolean(m.adjunto) },
         ...(conCuotas ? [{ hoja: 'cuotas', icono: 'deudas', texto: m.cuotas > 1 ? `${m.cuotas} cuotas` : 'Una cuota', puesto: true }] : []),
         ...(conMoneda ? [{ hoja: 'moneda', icono: 'saldo', texto: m.moneda ? 'En otra moneda' : 'Fue en otra moneda', puesto: Boolean(m.moneda) }] : []),
       ]),
-    _CAMBIAR,
   ];
-  return `<div class="preg-panel"><div class="preg-lista">${filas.map(_fila).join('')}</div></div>`;
+  return `<div class="preg-panel"><div class="preg-piezas">${piezas.map(_pieza).join('')}</div>${_pieza({ ..._CAMBIAR, plata: true })}</div>`;
 }
+
+/** "¿Qué fue?": los detalles de su categoría, a un toque; al lado va la casilla para escribirlo. @param {{ nombre: string }[]} partes */
+export const htmlQueFue = (partes, nombre) => (partes.length ? `<div class="preg-piezas preg-piezas--textos" role="group" aria-label="Escoge uno">${partes.map(x => _poner('nombre', x.nombre, x.nombre === nombre, `<span>${esc(x.nombre)}</span>`)).join('')}</div>` : '');
 
 /** Cada respuesta, para cambiar solo esa. */
 export const htmlHojaCorregir = (m, d) => `<div class="preg-lista">${_TODAS.filter(p => !seSalta(p, d)).map(p => `<button type="button" data-action="preg-ir" data-paso="${p}"><span>${_DE[d.tipo].cortas[p]}<small>${_respuesta(p, m, d) || 'Falta'}</small></span>${icon('chevron-right')}</button>`).join('')}</div>`;
@@ -167,7 +170,7 @@ export const htmlSeguidos = lista => `
   <section class="preg-seguidos"><h3>Lo que más anotas</h3><div>${lista.slice(0, 2).map(g => `
     <button type="button" data-action="apunte-seguido" data-id="${esc(g.id)}">${g.logo}<span>${esc(g.nombre)} <b>${esc(f(g.monto))}</b></span></button>`).join('')}</div></section>`;
 
-const _poner = (campo, valor, elegida, cuerpo) => `<button type="button" data-action="mano-poner" data-campo="${campo}" data-valor="${esc(valor)}" aria-pressed="${elegida}">${cuerpo}</button>`;
+const _poner = (campo, valor, elegida, cuerpo, con = '') => `<button type="button"${con} data-action="mano-poner" data-campo="${campo}" data-valor="${esc(valor)}" aria-pressed="${elegida}">${cuerpo}</button>`;
 
 /** Las primeras y, si es otra, la elegida al final. */
 const _aLaVista = (lista, cuantas, elegida) => (elegida && lista.indexOf(elegida) >= cuantas ? [...lista.slice(0, cuantas - 1), elegida] : lista.slice(0, cuantas));
@@ -186,19 +189,20 @@ export const htmlEnQue = (m, categorias) => `
     </div>
   </div>`;
 
-const _cuenta = (campo, valor, elegida, html, nombre, sub = '') => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`);
+/** Una cuenta, con los colores de su banco (ADR 372); la tarjeta de crédito, con los de lo que se anota. */
+const _cuenta = (campo, valor, elegida, { html, nombre, sub = '', banco = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`, banco ? ` class="preg-lugar" style="${coloresDelLugar(banco)}"` : ' class="preg-metal"');
 const _otra = texto => `<button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${texto}</button>`;
 
 /** Con qué o a dónde: cada cuenta con lo que tiene; la tarjeta, con lo que se debe. Sin ninguna cuenta, dónde está: Finko la agrega. */
 export function htmlConQue(m, d) {
   const id = String(m.cuentaId ?? '');
   const todas = [
-    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
+    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, banco: c.banco || 'Otro', html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
     ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _sello(icon('deudas')), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
   ];
   const botones = todas.length
-    ? _aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _cuenta('cuentaId', c.id, c.id === id, c.html, c.nombre, c.sub))
-    : _aLaVista(LUGARES, LUGARES.length, m.bancoNuevo).map(b => _cuenta('bancoNuevo', b, b === m.bancoNuevo, bancoAvatar(b), b));
+    ? _aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _cuenta('cuentaId', c.id, c.id === id, c))
+    : _aLaVista(LUGARES, LUGARES.length, m.bancoNuevo).map(b => _cuenta('bancoNuevo', b, b === m.bancoNuevo, { html: bancoAvatar(b), nombre: b, banco: b }));
   return `
   <div class="preg-panel">
     <div class="preg-lista${botones.length > 4 ? ' preg-lista--dos' : ''}">${botones.join('')}</div>
@@ -214,8 +218,8 @@ export function htmlCuando(m, d) {
   const cuerpo = (texto, sub) => `${_sello(icon('agenda'))}<span>${texto}<small>${sub}</small></span>`;
   return `
   <div class="preg-panel">
-    <div class="preg-lista">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, cuerpo(t, dia(iso)))).join('')}
-      <button type="button" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog" aria-pressed="${Boolean(otro)}">${cuerpo('Otro día', otro ? esc(diaCorto(m.fecha, d.hoyISO)) : 'Escoger en el calendario')}</button>
+    <div class="preg-lista">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, cuerpo(t, dia(iso)), ' class="preg-metal"')).join('')}
+      <button type="button" class="preg-plata" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog" aria-pressed="${Boolean(otro)}">${cuerpo('Otro día', otro ? esc(diaCorto(m.fecha, d.hoyISO)) : 'Escoger en el calendario')}</button>
     </div>
   </div>`;
 }

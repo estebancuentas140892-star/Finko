@@ -5,7 +5,7 @@
  */
 
 import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
-import { icon } from '../infra/icons.js';
+import { icon, isotipo } from '../infra/icons.js';
 import { OPCIONES } from './apunte.js';
 
 /** Las que ya tienen el Tino hecho para su ventana; las demás esperan el suyo con el de la libreta. */
@@ -32,11 +32,14 @@ const _punta = cierra => (cierra
   ? `<button type="button" class="ent-punta ent-punta--cerrar" data-action="modal-close" aria-label="Cerrar">${icon('x')}</button>`
   : `<button type="button" class="ent-punta" data-action="mano-atras" aria-label="Volver">${icon('chevron-right')}</button>`);
 
+/** El nombre de la barra: con el logo de Finko, en dorado (ADR 381 D23). */
+export const htmlNombre = texto => `${isotipo({ metal: true })}<span class="ent-nombre">${texto}</span>`;
+
 const _pantalla = ({ es, cierra, nombre, titulo, tino, cuadros }) => `
   <div class="ent" data-es="${es}">
     <header class="ent__cab">
       ${_punta(cierra)}
-      <p class="ent__barra">${nombre}</p>
+      <p class="ent__barra">${htmlNombre(nombre)}</p>
       <h2 class="ent__titulo" tabindex="-1">${titulo}</h2>
       ${tino}
     </header>
@@ -59,7 +62,7 @@ export const htmlQue = () => _pantalla({
  * @param {{ voz: boolean, cierra: boolean }} d `voz`: ¿este navegador puede oír? `cierra`: es la primera pantalla, no hay a dónde volver.
  */
 export const htmlComo = (o, { voz, cierra }) => _pantalla({
-  es: o.es, cierra, nombre: `${icon(o.icono)}${o.verbo}`, titulo: o.cuenta, tino: tinoDe(o.es),
+  es: o.es, cierra, nombre: o.verbo, titulo: o.cuenta, tino: tinoDe(o.es),
   cuadros: `<div class="ent-cuadros ent-cuadros--como${voz ? '' : ' ent-cuadros--sin-voz'}" role="group" aria-label="Cómo lo anotas">${_FORMAS.filter(x => voz || !x.voz).map(x => _cuadro({
     datos: `data-action="${x.accion}"${x.accion === 'apunte-documento' ? ' aria-haspopup="dialog"' : ''}`, icono: x.icono, nombre: x.nombre, frase: x.frase, clase: x.frase ? '' : ' ent-cuadro--plata',
   })).join('')}</div>`,

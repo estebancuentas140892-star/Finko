@@ -47,7 +47,7 @@ import * as hojas from './anotar-vista.js';
 import * as apunte from './apunte.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { hojaMoneda } from './en-moneda.js';
-import { TITULO_QUE, acomodarTino, htmlComo, htmlDocumento, htmlQue, tinoDe } from './entrada.js';
+import { TITULO_QUE, acomodarTino, htmlComo, htmlDocumento, htmlNombre, htmlQue, tinoDe } from './entrada.js';
 import { pedirFranja } from './franja.js';
 import { htmlPapel, htmlRenglones, htmlTotal, LAPIZ, recordarRenglones } from './factura-viva.js';
 import { htmlCuando } from './fijo-vista.js';
@@ -586,7 +586,7 @@ function _cuerpoDelApunte(d) {
 const _dePreguntas = () => {
   const d = _d();
   return { ...d, tipo: _m.tipo, cuentas: _sinLoQueSeCorrige().filter(c => d.cuentas.some(x => x.id === c.id)), tarjetas: _m.tipo === 'gasto' ? d.tarjetas : [], personalizadas: S.categoriasPersonalizadas ?? [],
-    depende: _m.tipo === 'gasto' && sabe.puedeSerDeseo(_m.nombre, _m.categoria, S.categoriasPersonalizadas ?? []), inicial: [...String(S.perfil?.nombre ?? '').trim()][0]?.toUpperCase() ?? '' };
+    depende: _m.tipo === 'gasto' && sabe.puedeSerDeseo(_m.caracter ? '' : _m.nombre, _m.categoria, S.categoriasPersonalizadas ?? []), inicial: [...String(S.perfil?.nombre ?? '').trim()][0]?.toUpperCase() ?? '' };
 };
 
 /** Las cuentas como estarían sin el ingreso que se corrige: a eso se le suma lo nuevo. */
@@ -653,7 +653,7 @@ const _PANELES = {
   [preg.EN_QUE]: () => (_m.tipo === 'ingreso' ? preg.htmlDeQue(_m) : preg.htmlEnQue(_m, primeroLosVehiculos(sabe.categoriasParaElegir(S), _m.categoria))),
   [preg.CON_QUE]: d => preg.htmlConQue(_loQueSeGuarda(), d),
   [preg.CUANDO]: d => preg.htmlCuando(_m, d),
-  [preg.MAS]: d => preg.htmlAlgoMas(_m, d, { conCuotas: sabe.esTarjeta(_m.cuentaId), conMoneda: Boolean(_m.moneda) || seMuestra('otra-moneda'), parece: Boolean(_p.parece) }),
+  [preg.MAS]: d => preg.htmlAlgoMas(_m, d, { conPartes: _m.tipo === 'gasto' && _partesDe(_m.categoria).length > 0, conCuotas: sabe.esTarjeta(_m.cuentaId), conMoneda: Boolean(_m.moneda) || seMuestra('otra-moneda'), parece: Boolean(_p.parece) }),
 };
 
 /** Lo último que se puso en cada lugar. Mientras se escribe solo se toca lo que cambió: un toque que empezó no se pierde. */
@@ -666,7 +666,7 @@ function _pintarPreguntas() {
   // Si parece otra cosa, primero se dice: no se pregunta lo de un gasto.
   _p.paso ??= _p.parece ? preg.MAS : preg.sinResponder(_m, d);
   const e = _estadoDeLasPreguntas(d);
-  _el('mano-titulo').innerHTML = `${icon(_laOpcion().icono)}${_m.corrige ? 'Corrige tu ingreso' : _laOpcion().verbo}`;
+  _el('mano-titulo').innerHTML = htmlNombre(_m.corrige ? 'Corrige tu ingreso' : _laOpcion().verbo);
   _el('mano-arriba').innerHTML = _arribaDeLasPreguntas(d, e);
   _el('mano-cuerpo').innerHTML = `<div id="mano-si"></div><div id="preg-medio"></div>${_PANELES[_p.paso]?.(d) ?? ''}`;
   _puesto = {};
@@ -1135,7 +1135,7 @@ function _regresar({ m, p, campo }, cuentaId) {
 
 const _LISTO = hojas.boton({ texto: 'Listo', accion: 'mano-casilla' });
 const _PONER = 'mano-poner';
-const _casilla = (titulo, tipo, rotulo, valor, sub = null) => ({ titulo, sub, cuerpo: vista.htmlHojaCasilla({ tipo, rotulo, valor }), pie: _LISTO });
+const _casilla = (titulo, tipo, rotulo, valor, sub = null, ejemplo = '') => ({ titulo, sub, cuerpo: vista.htmlHojaCasilla({ tipo, rotulo, valor, ejemplo }), pie: _LISTO });
 
 const _TITULO_CUENTA = { ingreso: '¿A dónde llegó?', 'me-pagaron': '¿A dónde llegó?', transferir: '¿De dónde sale?', fondo: '¿Dónde está?', deudas: '¿A qué cuenta entró?' };
 /** Los que pueden salir de una cuenta que no está en Finko. */
@@ -1189,7 +1189,11 @@ const HOJAS = {
     const titulo = _m.tipo === 'inversion' ? '¿Cuánto te da al año?' : _interesDelMes() ? '¿Cuánto cobran al mes?' : '¿Cuánto cobra al año?';
     return _casilla(_m.tipo === 'presto' ? '¿Cuánto le cobras al mes?' : titulo, 'porcentaje', 'El interés', _m.interes, _m.tipo === 'deudas' && !_interesDelMes() ? 'Está en tu extracto como E.A.' : null);
   },
-  nombre: () => _casilla('Ponle un nombre', 'texto', preg.ejemploDeNombre(_m.tipo), _m.nombre),
+  nombre: () => {
+    const partes = _m.tipo === 'gasto' ? _partesDe(_m.categoria) : [];
+    const casilla = _casilla(_m.tipo === 'gasto' ? '¿Qué fue?' : 'Ponle un nombre', 'texto', partes.length ? 'O escríbelo' : 'Escríbelo', _m.nombre, null, preg.ejemploDeNombre(_m.tipo));
+    return { ...casilla, cuerpo: preg.htmlQueFue(partes, _m.nombre) + casilla.cuerpo };
+  },
   corregir: () => ({ titulo: '¿Qué quieres cambiar?', cuerpo: preg.htmlHojaCorregir({ ..._m, cuentaId: _loQueSeGuarda().cuentaId }, _dePreguntas()) }),
   nota: () => _casilla('Una nota', 'texto', 'Lo que quieras recordar', _m.nota),
   otraCuenta: () => ({

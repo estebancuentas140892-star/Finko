@@ -13,8 +13,13 @@
 
   /* ── ARRIBA SE LEE ────────────────────────────────────────── */
   .ent__cab { position: relative; z-index: 2; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; min-height: 0; padding-top: env(safe-area-inset-top, 0px); border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(180deg, var(--fk-portada-registrar-1), var(--fk-portada-registrar-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui); color: var(--fk-portada-tinta); pointer-events: none; }
-  .ent__barra { display: flex; flex: none; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box; align-self: stretch; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); margin: calc(-1 * env(safe-area-inset-top, 0px)) 0 0; padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: linear-gradient(var(--franja), transparent), linear-gradient(135deg, var(--es-1), var(--es-2)); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui), var(--fk-ent-barra-sombra); font-size: min(1.1875rem, 5.6vw); font-weight: var(--fk-font-semibold); white-space: nowrap; }
-  .ent__barra .icon { --fk-icon-size: 28px; flex: none; }
+  .ent__barra { display: flex; flex: none; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box; align-self: stretch; height: calc(var(--ent-barra) + env(safe-area-inset-top, 0px)); margin: calc(-1 * env(safe-area-inset-top, 0px)) 0 0; padding: env(safe-area-inset-top, 0px) 66px 0; border-radius: 0 0 var(--ent-curva) var(--ent-curva); background: var(--barra-honda); box-shadow: inset 0 -2px 0 var(--fk-barra-aqui), var(--fk-ent-barra-sombra); white-space: nowrap; }
+  /* La barra va en el tono hondo de lo que se anota, y volver y cerrar, en el suyo: el logo y el nombre dorado resaltan (D23). */
+  :is(.ent, .anotar__cab[data-es]) { --barra-honda: var(--fk-ent-luz), linear-gradient(135deg, color-mix(in srgb, var(--es-1), black 40%), color-mix(in srgb, var(--es-2), black 42%)); }
+  :is(.ent, .anotar__cab[data-es]) .ent-punta { background: linear-gradient(135deg, color-mix(in srgb, var(--es-1), white 6%), var(--es-2)); }
+  :is(.ent, .anotar__cab[data-es]) .ent-punta:active { background: var(--es-2); }
+  :is(.ent__barra, .anotar__cab[data-es]) .marca-isotipo { flex: none; width: auto; height: 28px; }
+  .ent-nombre { padding-inline: 0.04em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--fk-font-display); font-size: min(1.4375rem, 6.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
   .ent__cab :is(p, h2) { color: inherit; }
   .ent__titulo { flex: none; margin: 0 0 auto; padding: clamp(8px, 1.8dvh, 16px) 14px 6px; font-family: var(--fk-font-display); font-size: min(clamp(1.375rem, 3.8dvh, 1.875rem), 7.6vw); line-height: 1.15; font-weight: var(--fk-font-bold); letter-spacing: -0.02em; text-align: center; }
   .ent__titulo:focus-visible { outline: none; }

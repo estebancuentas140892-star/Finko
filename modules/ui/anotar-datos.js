@@ -210,10 +210,17 @@ export function repeticionDelIngreso(a, { ingresos = [], ingresosPuntuales = [] 
 /** El día antes de `iso`. */
 export const ayer = (iso) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() - 1); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
 
-/** Lo que Finko sabe de un gasto por su nombre y su categoría: el detalle y si es necesidad o deseo. */
 /** ¿Pudo ser una necesidad o un deseo? Mercado o Salud no se preguntan (ADR 162 D2). */
 export const puedeSerDeseo = (nombre, categoria, personalizadas) => Boolean(categoria) && caracterDeGasto({ categoria, subcategoriaId: detalleDe(nombre, categoria).subcategoriaId }, personalizadas) === 'depende';
-export const detalleDe = (nombre, categoria) => (categoria ? detalleDelDictado(String(nombre ?? '').toLowerCase(), categoria) : { subcategoriaId: null, caracter: null });
+/** Lo que Finko sabe de un gasto por su nombre y su categoría: el detalle y si es necesidad o deseo. */
+export function detalleDe(nombre, categoria) {
+  if (!categoria) return { subcategoriaId: null, caracter: null };
+  const dicho = String(nombre ?? '').trim().toLowerCase();
+  const detalle = detalleDelDictado(dicho, categoria);
+  // El que se tocó en "¿Qué fue?" llega con su nombre completo.
+  const suyo = SUBCATEGORIAS_GASTO.find(s => s.categorias.includes(categoria) && s.nombre.toLowerCase() === dicho);
+  return suyo ? { subcategoriaId: suyo.id, caracter: ['necesidad', 'gusto'].includes(suyo.caracter) ? suyo.caracter : detalle.caracter } : detalle;
+}
 
 /** Las categorías de un gasto, primero las que más se usan, con su dibujo. */
 export function categoriasParaElegir({ gastos = [], categoriasPersonalizadas: propias = [] }) {

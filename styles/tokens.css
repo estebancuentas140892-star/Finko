@@ -462,6 +462,10 @@
   --fk-preg-forma-ella: 18px 18px 18px 6px;
   --fk-preg-forma-yo:   18px 18px 6px 18px;
   --fk-preg-hondo: #c3d8c8;
+  /* Lo que se toca: una hoja con su línea dorada, y el hueco que la separa de la conversación (ADR 381 D24). */
+  --fk-preg-hoja-1: #143c30;
+  --fk-preg-hoja-2: #0b241c;
+  --fk-preg-hueco: #050d0a;
   --fk-sticker-necesidad-1: #1c7152;  /* el sticker de Tino en la categoría; la letra, blanca */
   --fk-sticker-necesidad-2: #0b4a34;
   --fk-sticker-gusto-1: #b22f73;
