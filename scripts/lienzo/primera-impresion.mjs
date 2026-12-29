@@ -173,7 +173,7 @@ export default {
       ],
     },
     {
-      id: 'nombre-error', titulo: '2. Si se equivoca con el nombre',
+      id: 'nombre-error', titulo: '2. Si se equivoca con el nombre', visto: ['claro'],
       pasos: [
         { id: 'faltan', titulo: 'Tocó “Continuar” sin nada', dice: 'Dice qué falta en cada parte, sin rojo. Escribir solo espacios cuenta como vacío.', antes: continuar, toca: { '.pu-nombre': 'nombre' } },
         { id: 'falta-nombre', titulo: 'Aceptó, pero sin nombre', dice: 'Pide solo el nombre. Lo aceptado sigue marcado.', antes: async (p) => { await nombre(p, ''); await continuar(p); }, toca: { '.pu-nombre': 'acepta' } },

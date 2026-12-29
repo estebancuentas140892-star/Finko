@@ -211,6 +211,9 @@ otroTema: tema === 'claro' ? 'Ver en oscuro' : 'Ver en claro',
   return { w: 1000, h: 969, html, clase };
 }
 
+/** Los temas de un renglón que el usuario no ha aprobado. `visto` son los que ya aprobó: no se vuelven a dibujar. */
+const porVer = (g) => (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).filter(([, tema]) => !g.visto?.includes(tema));
+
 // ── EL ÍNDICE DEL LIENZO ─────────────────────────────────────────
 
 /** Cambia solo la página de esta ventana. "Cambios" es del usuario y no se toca. */
@@ -253,13 +256,14 @@ function acomodar(ventana, tableros, version) {
   const notas = {};
   const titulo = _titulo(notas, pagina);
   const deGrupos = tableros.filter((t) => t.grupo);
-  const xOscuro = Math.max(...deGrupos.filter((t) => t.tema === 'claro').map((t) => t.w)) + 240;
+  const xOscuro = Math.max(0, ...deGrupos.filter((t) => t.tema === 'claro').map((t) => t.w)) + 240;
   titulo('hoy', 0, -620, `${numero} ${nombre}, como está hoy en la app`, 3400, 150);
   const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'America/Bogota' }).format(new Date());
   notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -640, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Lo que se puede mejorar está abajo, en Sugerencias.` };
   let y = 0;
   for (const g of ventana.grupos) {
     const fila = deGrupos.filter((t) => t.grupo === g.id);
+    if (!fila.length) continue;
     for (const t of fila) {
       t.x = t.tema === 'claro' ? 0 : xOscuro;
       t.y = y;
@@ -350,7 +354,7 @@ async function main() {
     };
     const de = `${ventana.numero} ${ventana.nombre}`;
     for (const g of ventana.grupos) {
-      for (const [, tema] of g.soloClaro ? TEMAS.slice(0, 1) : TEMAS) {
+      for (const [, tema] of porVer(g)) {
         await agregar({ archivo: `${ventana.prefijo}-${g.id}-${tema}.dc.html`, titulo: `${de} · ${g.titulo}, ${tema}`, grupo: g.id, tema }, tableroGrupo(g, tema, img));
       }
     }
