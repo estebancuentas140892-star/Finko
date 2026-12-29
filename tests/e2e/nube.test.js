@@ -96,8 +96,8 @@ function supabaseFalso() {
     if (url.pathname === '/rest/v1/rpc/crear_codigo_nino') {
       const { p_nino_id } = req.postDataJSON();
       if (!nube.fila('perfiles', p_nino_id)) return aviso('nino-sin-sincronizar');
-      codigos.set('ABCD2345', p_nino_id);
-      return responder(200, 'ABCD2345');
+      codigos.set('48271596', p_nino_id);
+      return responder(200, '48271596');
     }
     if (url.pathname === '/rest/v1/rpc/canjear_codigo_nino') {
       const codigo = String(req.postDataJSON().p_codigo).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -350,14 +350,14 @@ test.describe('NUBE - cuenta y sincronización entre dispositivos', () => {
     await padre.check('#nube-representante');
     await padre.check('#nube-escuchado');
     await padre.click('#form-nube-vincular [type="submit"]');
-    await expect(padre.locator('#nube-codigo-generado')).toHaveText('ABCD-2345');
+    await expect(padre.locator('#nube-codigo-generado')).toHaveText('4827-1596');
 
     // El teléfono de Sofía, recién instalado, entra con el código.
     const nino = await (await browser.newContext()).newPage();
     await instalar(nino);
     await nino.goto('/');
     await nino.click('[data-action="nube-codigo-nino"]');
-    await nino.fill('#nube-codigo-nino', 'abcd-2345');
+    await nino.fill('#nube-codigo-nino', '4827-1596');
     await nino.click('#form-nube-codigo-nino [type="submit"]');
     await expect(nino.locator('#nino-nav')).toBeVisible();
     await expect(nino.locator('#nino-main')).toContainText('Sofía');

@@ -34,6 +34,7 @@ import { registrarAccion } from './actions.js';
 import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
+import { cerrarTecladoFlotante } from './teclado-flotante.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
@@ -330,6 +331,7 @@ function _ajustarNombre(campo) {
 /** Cierra la hoja del código de la familia (config/nube.js). */
 export function cerrarHojaCodigo() {
   const hoja = document.getElementById('onboarding-hoja');
+  cerrarTecladoFlotante();
   if (hoja) hoja.innerHTML = '';
   permitirAtras();
   document.getElementById('form-onboarding')?.removeAttribute('inert');

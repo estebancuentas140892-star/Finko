@@ -10,7 +10,7 @@
  *
  * Qué hace: en el teléfono, todo `input[data-miles]` que no tiene ya su
  * teclado de Finko (lo marca `montarTecladoFinko` con `data-kp-montado`), y
- * todo `input[data-teclado-flotante]` (un decimal: "decimal"), abre al
+ * todo `input[data-teclado-flotante]` ("decimal", o "codigo" sin "Listo"), abre al
  * tocarlo una bandeja fija abajo con el mismo teclado y "Listo". La bandeja hace lo que hace el teclado
  * del teléfono con `ui/teclado.js` (ADR 115): deja en `<html>` la marca
  * `data-teclado="finko"` y el alto que queda libre, así que la hoja abierta
@@ -58,6 +58,12 @@ export function pideFlotante(campo, { movil, telefono, propia = false }) {
   return propia || !('kpMontado' in (campo.dataset ?? {}));
 }
 
+/**
+ * Lo que marca `<html>` mientras la bandeja está abierta. El código de la familia
+ * lleva la suya: solo sube su ventana, y lo de atrás no se mueve (ADR 390).
+ */
+const _marca = (campo) => (campo.dataset.tecladoFlotante === 'codigo' ? 'tecladoHoja' : 'teclado');
+
 /** La bandeja de cada campo: se arma la primera vez y se reutiliza. */
 const _bandejas = new WeakMap();
 
@@ -71,11 +77,12 @@ const _contexto = (campo) => ({ movil: _esMovil(), telefono: S.config?.tecladoTe
 function _bandejaDe(campo) {
   const hecha = _bandejas.get(campo);
   if (hecha) return hecha;
-  const modo = campo.dataset.tecladoFlotante === 'decimal' ? 'decimal' : '';
+  const pide = campo.dataset.tecladoFlotante;
+  const modo = pide === 'decimal' || pide === 'codigo' ? pide : '';
   const bandeja = document.createElement('div');
   bandeja.className = 'bandeja bandeja--suelta bandeja--flotante';
   bandeja.dataset.kpFlotante = '';
-  bandeja.innerHTML = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ modo, accion: _LISTO })}</div>`;
+  bandeja.innerHTML = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ modo, accion: modo === 'codigo' ? '' : _LISTO })}</div>`;
   // Tocar la bandeja no le quita el foco al campo (como el de letras): ni
   // una tecla ni su borde, que además puede quedar bajo el dedo que tocó el
   // campo mientras abre.
@@ -113,7 +120,7 @@ export function abrirTecladoFlotante(campo) {
   raiz.style.setProperty('--fk-vv-alto', `${libre}px`);
   raiz.style.setProperty('--fk-vv-arriba', '0px');
   raiz.style.setProperty('--fk-kp-flotante', `${alto}px`);
-  raiz.dataset.teclado = 'finko';
+  raiz.dataset[_marca(campo)] = 'finko';
   requestAnimationFrame(() => {
     if (_abierta?.campo !== campo) return;
     if (llevarCampoALaVista(campo, { height: libre, offsetTop: 0 })) return;
@@ -135,8 +142,9 @@ export function cerrarTecladoFlotante({ soltar = false } = {}) {
   abierta.bandeja.remove();
   abierta.cerrarCuenta();
   const raiz = document.documentElement;
-  if (raiz.dataset.teclado === 'finko') {
-    delete raiz.dataset.teclado;
+  const marca = _marca(abierta.campo);
+  if (raiz.dataset[marca] === 'finko') {
+    delete raiz.dataset[marca];
     raiz.style.removeProperty('--fk-vv-alto');
     raiz.style.removeProperty('--fk-vv-arriba');
   }

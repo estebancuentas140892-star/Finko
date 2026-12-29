@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): "Entra con tu familia", con 8 números · 2026-12-29
+
+SW v1183. [ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md) D4 a D8. Ficha: [`nube`](contexto/nube.md).
+
+- El código se escribe con las teclas de Finko (modo `codigo`), con "Pegar", y tiene límite de intentos en la base.
+- Los estilos de la hoja van en `saludo.css`, que se carga de último: antes los pisaban los temas.
+- "Dime cuánto hay": Tino con las cejas nuevas de Astrid, atento y sin preocupación. Su libreta vuelve a pasar completa sobre la línea dorada: al unir dos ramas se había perdido ese estilo.
+- En el teléfono, el primer Escape baja las teclas y el segundo cierra la hoja, como en los valores.
+
 ### fix(nube): BUG-070, traer los datos podía borrarlos de la nube · 2026-12-29
 
 SW v1182. Ficha: [`nube`](contexto/nube.md).

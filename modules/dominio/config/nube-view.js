@@ -39,6 +39,7 @@ export const MENSAJES_NUBE = {
   'nino-sin-sincronizar': 'Este perfil todavía no llegó a la nube. Espera unos segundos y vuelve a intentar.',
   'fuera-del-nino':      'La nube no aceptó el cambio. Intenta de nuevo en un momento.',
   'autorizacion-nino':   'Marca las dos casillas para generar el código.',
+  'codigo-pegar':        'No encontré el código. Escríbelo con los números.',
   'codigo-vacio':        'Escribe el código para entrar.',
 };
 
@@ -174,7 +175,7 @@ export function htmlNube(e) {
 
 // ── FAMILIA (NUBE.3) ─────────────────────────────────────────────
 
-/** "ABCD2345" → "ABCD-2345", más fácil de dictar. */
+/** "48271596" → "4827-1596", más fácil de dictar. */
 export function codigoLegible(codigo) {
   const c = String(codigo ?? '');
   return c.length === 8 ? `${c.slice(0, 4)}-${c.slice(4)}` : c;
@@ -211,7 +212,7 @@ export function htmlVincularNino(e) {
   if (e.paso === 'codigo') {
     return `
       <p class="config-section__desc">
-        En el teléfono de ${nombre}, abre Finko y toca <strong>Tengo un código de mi familia</strong>.
+        En el teléfono de ${nombre}, abre Finko y toca <strong>Tengo un código familiar</strong>.
         Escribe este código:
       </p>
       <p class="nube-codigo" id="nube-codigo-generado">${esc(codigoLegible(e.codigo))}</p>
@@ -251,17 +252,17 @@ export function htmlVincularNino(e) {
       ${vinculados}`;
 }
 
-/** Cuántas letras tiene el código de la familia (supabase/002-familia.sql). */
+/** Cuántos números tiene el código de la familia (supabase/005-codigo-solo-numeros.sql). */
 export const LARGO_CODIGO = 8;
 
-/**
- * Lo escrito o pegado, sin espacios ni guiones, en mayúscula y sin pasar de ocho.
- * Si pegó el mensaje completo ("Tu código es ABCD-2345"), toma solo el código.
- */
+/** El código dentro de un mensaje ("Tu código es 4827-1596. Vence en 10 minutos"), o vacío si no hay. */
+export function codigoEnTexto(texto) {
+  return String(texto ?? '').match(/(?<!\d)\d{4}[\s-]?\d{4}(?!\d)/g)?.at(-1).replace(/\D/g, '') ?? '';
+}
+
+/** Lo escrito o pegado: solo números y sin pasar de ocho. Si trae el mensaje completo, toma el código. */
 export function limpiarCodigo(texto) {
-  const t = String(texto ?? '').toUpperCase();
-  const enElMensaje = t.match(/(?<![\p{L}\d])(?:[A-Z\d]{4}-[A-Z\d]{4}|(?=[A-Z]*\d)[A-Z\d]{8})(?![\p{L}\d])/gu)?.at(-1);
-  return (enElMensaje ?? t).replace(/[^A-Z\d]/g, '').slice(0, LARGO_CODIGO);
+  return codigoEnTexto(texto) || String(texto ?? '').replace(/\D/g, '').slice(0, LARGO_CODIGO);
 }
 
 /** Los ocho cuadros. El que sigue lleva el borde dorado. */
@@ -286,11 +287,11 @@ export function htmlCodigoNino(e) {
         <button type="button" class="pu-hoja__cerrar" data-action="nube-codigo-nino-volver" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-codigo">
-        <label for="nube-codigo-nino">Son ${LARGO_CODIGO} letras o números</label>
+        <label for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
         ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(aviso)}</span></p>` : ''}
         <div class="pu-codigo__campo">
           <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"
-                 autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 inputmode="numeric" autocomplete="one-time-code" data-teclado-flotante="codigo" data-teclado-max="${LARGO_CODIGO}"
                  aria-required="true" aria-describedby="nube-codigo-donde${e.error ? ' nube-codigo-error' : ''}"${e.error ? ' aria-invalid="true"' : ''} />
           <div class="pu-codigo__cuadros" aria-hidden="true">${htmlCuadrosCodigo(codigo)}</div>
         </div>
