@@ -9,8 +9,8 @@ El proyecto es `finko-prueba` (São Paulo). Estos archivos son la fuente de verd
 | [`001-registros.sql`](001-registros.sql) | tabla `registros` (NUBE.2): una fila por registro, hora del servidor, RLS por usuario | 2026-10-27 |
 | [`002-familia.sql`](002-familia.sql) | códigos y vínculos del teléfono del niño, y sus funciones (NUBE.3) | 2026-10-27 |
 | [`003-borrar-cuenta.sql`](003-borrar-cuenta.sql) | función `borrar_mi_cuenta()`: el usuario y, en cascada, todo lo suyo (NUBE.2b) | 2026-10-28 |
-| [`funciones/leer-recibo.js`](funciones/leer-recibo.js) | Edge Function `leer-recibo` (LEC.8, [ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md)): lee la foto de un recibo con IA. Se pega en Edge Functions > Via Editor; pide el secreto `GROQ_API_KEY` | pendiente |
-| [`004-lector-sin-cuenta.sql`](004-lector-sin-cuenta.sql) | regla que niega `registros` a las sesiones anónimas del lector con IA ([ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md), resolución sin cuenta) | pendiente |
+| [`funciones/leer-recibo.js`](funciones/leer-recibo.js) | Edge Function `leer-recibo` (LEC.8, [ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md)): lee la foto de un recibo con IA. Se pega en Edge Functions > Via Editor; pide el secreto `GROQ_API_KEY` | por confirmar en el panel |
+| [`004-lector-sin-cuenta.sql`](004-lector-sin-cuenta.sql) | regla que niega `registros` a las sesiones anónimas del lector con IA ([ADR 241](../docs/DECISIONS/241-leer-recibos-con-ia-abierta.md), resolución sin cuenta) | por confirmar en el panel |
 | [`005-codigo-solo-numeros.sql`](005-codigo-solo-numeros.sql) | el código de la familia, de 8 números y con límite de intentos (ADR 390). Sirve con la app de antes y con la nueva | 2026-12-29 |
 | [`pruebas-seguridad.sql`](pruebas-seguridad.sql) | pruebas de las reglas de acceso; corre en una transacción que se deshace | cada cambio de reglas |
 | [`pruebas-borrar-cuenta.sql`](pruebas-borrar-cuenta.sql) | prueba de `borrar_mi_cuenta()`; transacción que se deshace | cada cambio de la función |
@@ -19,7 +19,7 @@ El proyecto es `finko-prueba` (São Paulo). Estos archivos son la fuente de verd
 
 ## Abrir Finko a cualquier persona (2026-12-19)
 
-Todo en planes gratis, sin tarjeta. Se hace una sola vez, en este orden:
+Todo en planes gratis, sin tarjeta. Se hace una sola vez, en este orden. **Visto el 2026-12-29:** las sesiones anónimas y el registro abierto ya están encendidos; falta confirmar `004`, el correo con Brevo y el código en la plantilla:
 
 1. **Sesiones anónimas** (para que la IA lea sin cuenta): Authentication > Sign In / Providers > "Allow anonymous sign-ins" encendido. Luego pegar y correr [`004-lector-sin-cuenta.sql`](004-lector-sin-cuenta.sql) y [`pruebas-seguridad.sql`](pruebas-seguridad.sql) (debe decir "Success").
 2. **Registro abierto:** en la misma pantalla, "Allow new users to sign up" encendido y, en Email, "Confirm email" encendido.

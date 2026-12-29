@@ -8,7 +8,7 @@
 
 ## 0. Qué es Finko
 
-PWA offline-first de gestión financiera personal para Colombia. Sin servidor, sin cuenta, sin sync: todo vive en `localStorage` (clave `fk_v1`), salvo los documentos que guarda el lector de recibos, en IndexedDB `fk_adjuntos` ([ADR 228](docs/DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10). La cuenta opcional con nube en Supabase llega con la iniciativa NUBE ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Pensada para personas con poco conocimiento financiero, con normativa colombiana (SMMLV, UVT, GMF).
+PWA offline-first de gestión financiera personal para Colombia. Todo vive en `localStorage` (clave `fk_v1`), salvo los documentos del lector, en IndexedDB `fk_adjuntos` ([ADR 228](docs/DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10). Con la cuenta, opcional, también en Supabase ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Para quien sabe poco de finanzas, con normativa colombiana.
 
 Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y rediseño por sección.
 
@@ -51,11 +51,11 @@ Reglas del usuario. Aplican siempre, sin pedirlas.
 
 **Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos, y se sube en ese momento** (sección 6).
 
-**Una sección a la vez, hasta que el usuario quede satisfecho,** probada hasta lo más mínimo. **Al quitar algo, se va también su código** (`METODO.md`, sección 3).
+**Una sección a la vez, hasta que el usuario quede satisfecho,** probada hasta lo más mínimo. **Al cambiar o quitar algo, se actualiza todo lo que hable de eso y se va su código; lo viejo que se encuentre se le dice sin que pregunte** (`METODO.md`, sección 3).
 
 **Todo se entrega completo y un paso a la vez,** revisado contra [`OBJETIVO.md`](docs/OBJETIVO.md). Solo se pregunta lo que solo el usuario puede decidir ([`METODO.md`](docs/METODO.md), sección 5).
 
-**Una tarea a la vez,** verificada en la app y commiteada antes de la siguiente.
+**Una tarea a la vez,** verificada y commiteada antes de la siguiente.
 
 **Toda idea nueva pasa por triaje antes de implementarse:** ¿ya existe?, ¿modifica algo aprobado?, ¿se integra a una iniciativa?, ¿depende de algo?, ¿se difiere? Tres reglas siempre activas: **continuidad** (no cambiar de frente a mitad de tarea), **fuente única** (una funcionalidad, una sola entrada canónica en el tablero) y **nunca revertir un ADR en silencio** (se dice y se decide con el usuario). El procedimiento completo: skill `triaje-tarea`.
 
@@ -117,7 +117,7 @@ Si no existe, el primer paso de la tarea es el análisis profundo y **escribir e
 9. **`logic.js` sin DOM** - funciones puras, testeables en happy-dom/Node.
 10. **Ningún dominio importa a otro** - comunicación por EventBus.
 11. **Lenguaje humano, neutral y profesional** - claro y sin jerga, pero serio y accesible para cualquier edad. Voz "tú" (tuteo, no voseo ni usted), "dinero" (no "plata"). Ej: "Tu dinero disponible hoy" antes que "Saldo disponible". Ver [ADR 003](docs/DECISIONS/003-tono-neutral-profesional.md).
-12. **Datos externos según cada cuánto cambian** - primero se busca una API. **Anuales** (SMMLV, UVT, auxilio de transporte): si no hay API, a mano en `constants.js` con fecha de revisión. **Más frecuentes** (inflación, usura, dólar): si no hay API, no se implementan; nunca una tabla ni una cifra fija de respaldo (ver [ADR 225](docs/DECISIONS/225-inflacion-y-usura-al-dia.md) D5, que supera el 004).
+12. **Datos externos según cada cuánto cambian** - primero se busca una API. **Anuales** (SMMLV, UVT, auxilio de transporte): si no hay API, a mano en `constants.js` con fecha de revisión. **Más frecuentes** (inflación, usura, dólar): si no hay API, no se implementan; nunca una tabla ni una cifra fija de respaldo ([ADR 225](docs/DECISIONS/225-inflacion-y-usura-al-dia.md) D5).
 
 Tocar cualquiera de estas reglas requiere un ADR en `docs/DECISIONS/` y discusión explícita.
 
@@ -143,7 +143,7 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 | Para | Usar | Ejemplo |
 |---|---|---|
 | Pausa o aclaración | `:` | "Resumen: 2981 tests verdes." |
-| Apertura de explicación | `.` | "App estable. Modo mantenimiento." |
+| Apertura de explicación | `.` | "App estable." |
 | Inciso corto | `(...)` | "El SMMLV (vigente 2026) es $1.750.905." |
 | Conector de continuación | `-` | "Fase 2 - purga del tablero." |
 | Rango numérico | `-` o "a" | "30-90 min" / "30 a 90 min" |
@@ -151,7 +151,7 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 
 **Excepción única:** los guiones largos que vengan en datos del usuario por copy/paste externo (ej. un CSV importado) se preservan tal cual. La regla aplica a lo que escribimos nosotros.
 
-**Estado:** limpieza terminada, cero U+2014 y U+2013 en archivos trackeados. La verificación es la compuerta 3 de la skill `cerrar-tarea`.
+**Estado:** limpieza terminada, cero U+2014 y U+2013 en archivos trackeados. Lo verifica la compuerta 3 de `cerrar-tarea`.
 
 **Formato de los documentos** (desde ORD.2): [METODO](docs/METODO.md), sección 7.
 
@@ -159,4 +159,4 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 
 ## 7. Comandos
 
-Lista completa y de uso diario: [`README.md`](README.md) y `package.json`. **No abrir `index.html` directo:** los ES6 modules necesitan servidor HTTP.
+Lista completa: [`README.md`](README.md) y `package.json`. **No abrir `index.html` directo:** los ES6 modules necesitan servidor HTTP.

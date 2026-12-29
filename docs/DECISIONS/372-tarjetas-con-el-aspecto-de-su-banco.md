@@ -1,6 +1,6 @@
 # ADR 372: Las cuentas y las tarjetas llevan el aspecto de su banco
 
-- **Estado:** Vigente (cambia D1 y D2 del [210](210-mis-cuentas-y-me-deben-en-papel.md) en Mis cuentas y D1 del [135](135-mis-cuentas-y-tu-ingreso-en-el-telefono.md); completa el [051](051-tarjeta-de-credito-como-medio-de-pago.md))
+- **Estado:** Vigente (cambia D1 y D2 del [210](210-mis-cuentas-y-me-deben-en-papel.md) en Mis cuentas y D1 del [135](135-mis-cuentas-y-me-deben-en-el-telefono.md); completa el [051](051-tarjeta-de-credito-producto-integrado.md))
 - **Fecha:** 2026-12-27
 - **Aprobó:** el usuario, sobre una muestra con seis bancos, los tres niveles y los casos especiales
 

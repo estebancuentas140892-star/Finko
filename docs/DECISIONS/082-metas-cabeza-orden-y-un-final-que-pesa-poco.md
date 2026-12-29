@@ -70,7 +70,7 @@ Consecuencia obligatoria: **el picker sale en el mismo orden que la lista.** Una
 
 `ordenarBolsasPorFecha(bolsas, campoFecha)` es nueva en `infra/bolsas.js`, y `metas/logic.js` la envuelve como `ordenarMetasPorPlazo()` con el nombre del dominio.
 
-El motivo es D4. La cabecera de `ui/registrar.js` declara que no importa dominios y llega a duplicar su propio `_TIPOS_DEUDA` para no hacerlo, así que el picker no puede llamar a Metas. Con el orden en infra, ninguno de los dos lo define por su cuenta: es el mismo movimiento que `infra/vencimientos.js` hizo con el ritmo de aporte (MC.13b, [ADR 041](041-motor-unico-de-vencimientos.md)) y que `progresoDeBolsa` hizo con el progreso (ARQ.1a). El campo de la fecha se recibe como parámetro porque cada bolsa llama a su fecha distinto: `fechaLimite` en Metas, `fechaObjetivo` en Apartados.
+El motivo es D4. La cabecera de `ui/registrar.js` declara que no importa dominios y llega a duplicar su propio `_TIPOS_DEUDA` para no hacerlo, así que el picker no puede llamar a Metas. Con el orden en infra, ninguno de los dos lo define por su cuenta: es el mismo movimiento que `infra/vencimientos.js` hizo con el ritmo de aporte (MC.13b, [ADR 041](041-motor-vencimientos-y-distribucion-v2.md)) y que `progresoDeBolsa` hizo con el progreso (ARQ.1a). El campo de la fecha se recibe como parámetro porque cada bolsa llama a su fecha distinto: `fechaLimite` en Metas, `fechaObjetivo` en Apartados.
 
 Efecto lateral buscado: si la ficha 10 encuentra que a Reservas también le falta orden, la pieza ya está.
 

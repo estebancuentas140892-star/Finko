@@ -44,7 +44,7 @@
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
+Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 
 **El orden de todo diseño** (regla del usuario, 2026-12-29, igual para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)). **Ningún paso se salta ni se adelanta:**
 
@@ -55,7 +55,7 @@ Un arreglo pequeño no necesita el paso 3; uno de solo documentos, tampoco el 7.
 5. **Se hacen todas las pruebas.** Lo que falle va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
 6. **Se publica,** sin esperar el resto de la ventana, y sale del lienzo.
 
-Si después cambia algo que se ve, vuelve al paso 2. **Al abrir una sección,** todo su recorrido va al lienzo: cada botón, deslizar, volver, dejar vacío o escribir mal.
+Si algo que se ve cambia, vuelve al paso 2. **Al abrir una sección,** todo su recorrido va al lienzo: cada botón, deslizar, volver, dejar vacío o escribir mal.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
@@ -64,7 +64,11 @@ Si después cambia algo que se ve, vuelve al paso 2. **Al abrir una sección,** 
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
-**Al quitar algo, se va también lo que tenía detrás** (regla del usuario, 2026-12-28): su función, estilo, dibujo, texto y prueba, en ese mismo cambio. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla usa no se borra.
+**Nada queda desactualizado ni sobrando** (reglas del usuario, 2026-12-28 y 29, para las cuatro cuentas):
+
+1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
+2. **Al quitar algo,** se va lo que tenía detrás: función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato ya guardado usa no se borra.
+3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo que la gente ve o usa, y lo legal, espera su visto.
 
 **Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
@@ -74,7 +78,6 @@ Si después cambia algo que se ve, vuelve al paso 2. **Al abrir una sección,** 
 
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
-- **Una duda que no frena:** se sigue con lo recomendado y se dice.
 
 **Claude Design dibuja y Claude Code programa** (regla del usuario, 2026-12-24):
 
@@ -86,7 +89,6 @@ Si después cambia algo que se ve, vuelve al paso 2. **Al abrir una sección,** 
 
 - **Claude Code no inventa pantallas.** Si falta un dibujo, escribe el pedido ([DISENO](DISENO.md), sección 7) y adelanta lo que no se ve.
 - **Sin pedido:** un arreglo que deja la pantalla como fue aprobada (algo que no cabe, un color que no se lee, una palabra mal escrita).
-- Una tarea que cambia la experiencia y la lógica pasa por los dos: primero el dibujo aprobado, después el código.
 
 ---
 
@@ -95,17 +97,17 @@ Si después cambia algo que se ve, vuelve al paso 2. **Al abrir una sección,** 
 La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más importa:
 
 - Español sencillo, de tú, sin palabras técnicas. Primero el resultado y después el detalle.
-- Listas, números y tablas cortas en vez de párrafos largos. También en los documentos.
-- Si algo falló, no se probó o quedó por fuera, se dice.
+- Listas y tablas cortas, no párrafos largos.
+- Lo que falló o no se probó, se dice.
 
-**Cómo se le entrega algo** (regla del usuario, 2026-12-24: explicar todo otra vez es lo que quiere evitar):
+**Cómo se le entrega algo** (2026-12-24: explicar todo otra vez es lo que quiere evitar):
 
-1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
+1. **Completo.** Antes de darle algo, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
-3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
-4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras: lo mejor para la app y para quien la usa (regla del usuario, 2026-12-28).
-5. **Un diseño se decide viéndolo** (regla del usuario, 2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
-6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
+3. **Un paso a la vez.** Se le dice cuál le toca ahora; el siguiente, cuando termine ese.
+4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras (2026-12-28).
+5. **Un diseño se decide viéndolo** (2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
+6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día.
 
 ---
 
@@ -121,7 +123,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 4. Se sigue el orden de la sección 3: lienzo, su aprobación, pruebas y app.
 5. Con su visto bueno, un PR de solo documentos se une sin preguntar.
 
-Una regla vive en **un solo lugar**. Los demás la enlazan.
+Cada regla vive en **un solo lugar**.
 
 | La regla es sobre... | Va en |
 |---|---|
