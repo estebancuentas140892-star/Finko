@@ -39,12 +39,13 @@
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
   - Se apoya en algo real: el borde de la ventana o el del celular. Primero la información: ninguna casilla se mueve por él.
-  - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt que dice para qué es cada archivo. Lo dibuja el usuario, uno a la vez.
-  - En Me llegó abre el carriel y le caen monedas adentro. Es la idea; el [boceto](relevo/tino/boceto-llego.webp) espera su visto.
+  - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
+  - En Me llegó abre el carriel y le caen monedas adentro. El primer dibujo no quedó: salió más gordito.
+  - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice al usuario qué cambió y se le da el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
-- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)), y los bocetos de Me llegó y Presté.
+- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)).
 - **En Primera impresión** ya está en la app, con dos dibujos (`saluda` y `anota`): qué se aprobó y qué falta, en la ventana 1.
-- **Sigue:** el usuario dibuja Me llegó. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
+- **Sigue:** el usuario dibuja Retiré y Me llegó otra vez; después, Presté y Transferí. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
 
@@ -79,6 +80,7 @@
   - El nombre va en la barra de arriba, y la pregunta, debajo.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - Volver y cerrar son la punta redondeada de la barra, de su mismo color y con una curva dorada ([imagen](aprobado/registrar-volver.jpg), 381 D21).
+  - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
 - **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la muestra.
 - **Sigue:** poner en la muestra los Tinos que falten, a medida que lleguen. Se programa en su turno, por partes: [el plan](relevo/factura-al-final/README.md). Antes se une [lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376), aprobado y programado: le faltan pruebas.
