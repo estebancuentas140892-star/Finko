@@ -61,7 +61,7 @@
   - 2026-12-28. "Entra con tu familia": un cuadro por letra, en dos grupos de cuatro, sin línea alrededor ([imagen](aprobado/primera-impresion-codigo.jpg)). Y Volver es la punta de la pantalla, con su curva dorada, como en Registrar ([imagen](aprobado/primera-impresion-volver.jpg)). Sin publicar: PR 253.
   - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
   - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En la app ([386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)).
-- **Descartado:** Volver en una barra con Finko o sin botón, el código con Tino o en un renglón, el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla, una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
+- **Descartado:** Volver en una barra o sin botón, el código con Tino o en un renglón, el total sobre el verde, los lugares de a dos, la flecha junto a la pregunta, una casilla estirada de lado a lado y todos los renglones de color.
 - **Falta su visto,** PR 253: con lugares puestos, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); en "¿Dónde más?", las puntas iguales y "Cerrar" sin botón verde ([imagen](aprobado/primera-impresion-cerrar.jpg)); los logos de la lista, con la forma de Finko (cambia el 383 D4).
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los revisa un abogado.
 
@@ -94,6 +94,7 @@
 
 - **Estado:** en la app
 - **Aprobado:** los dos cuadros, Historial y En qué se va ([317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md)), sobre el borde de la portada ([327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)).
+- **Falta su visto,** 2026-12-29: esos cuadros, más bajitos: el nombre y, debajo, el ícono con la cantidad. También los tres de Inicio ([imagen](aprobado/dia-a-dia-cuadros.jpg)).
 - **Sigue:** su turno. Se prueba completa y toma el formulario de Registrar.
 
 ## 5. Gastos: Fijos
