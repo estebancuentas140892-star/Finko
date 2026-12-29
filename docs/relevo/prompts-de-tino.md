@@ -1114,7 +1114,7 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, líneas de movimient
 
 ## 38. "¿Qué quieres anotar?"
 
-Sale en: el + de Inicio, al abrirlo. **Solo falta el carriel.** Astrid aprobó la cara y el cuerpo del [dibujo que llegó](tino/que-para-corregir.webp) el 2026-12-29, y pidió el carriel hacia atrás, como en el de hoy: por delante tapaba "Gasté". Se adjuntan cinco cosas: ese dibujo, el [boceto](tino/boceto-que.webp), [el de hoy](../../assets/tino/tino-asomado.webp) por el carriel, la cabeza del [SVG de Tino](../../assets/tino/tino-saluda.svg) de cerca y la [ventana vacía](tino/ventana-que.webp).
+Sale en: el + de Inicio, al abrirlo. **Solo falta el carriel.** Astrid aprobó la cara y el cuerpo del [dibujo que llegó](tino/que-para-corregir.webp) el 2026-12-29, y pidió el carriel hacia atrás, como en el de hoy: por delante tapaba "Gasté". Se adjuntan cinco cosas: ese dibujo, el [boceto](tino/boceto-que.webp), [el de hoy](tino/que-carriel.webp) por el carriel, [la cabeza original](tino/que-cabeza.webp) de cerca y la [ventana vacía](tino/ventana-que.webp).
 
 ```text
 Te adjunto cinco archivos.
