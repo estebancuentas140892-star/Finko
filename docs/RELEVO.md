@@ -77,8 +77,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Llenar fácil y la factura al final, con sus Tinos (cuenta de Astrid)
 - Rama `claude/project-thread-8t1vrg`. 2026-12-28, 9:40 p. m. ADR 381, [plan](relevo/factura-al-final/README.md). En el lienzo, página "3 Registrar".
 - **Tino:** [cómo trabajamos, en qué va cada uno y cómo pasa a la app](relevo/dibujos-de-tino.md). En la muestra: Gasté.
-- **Se espera de Astrid:** el dibujo de Me llegó, luego el de Presté; el visto de Gasté y de la frase "Cuéntame tu gasto".
-- **Siguiente paso:** los bocetos de Retiré, Transferí y Carro, uno a la vez. Se programa en el turno de Registrar.
+- **Se espera de Astrid:** el dibujo de Me llegó, luego los de Presté y Retiré; el visto de Gasté y de la frase "Cuéntame tu gasto".
+- **Siguiente paso:** los bocetos de Transferí y Carro, uno a la vez. Se programa en el turno de Registrar.
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.

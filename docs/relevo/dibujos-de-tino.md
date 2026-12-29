@@ -64,8 +64,8 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 | Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
 | Me llegó | Abre el carriel y le caen tres monedas adentro | boceto entregado. Astrid escogió abrir el carriel; el boceto todavía no tiene su visto | [boceto](tino/boceto-llego.webp), prompt 31 |
 | Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), prompt 32 |
-| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | idea | después de Presté |
-| Transferí | Pasa una moneda de una mano a la otra, sobre el borde | idea | después de Presté |
+| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | boceto entregado, sin su visto | [boceto](tino/boceto-retire.webp), prompt 33 |
+| Transferí | Pasa una moneda de una mano a la otra, sobre el borde | idea | después de Retiré |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
 

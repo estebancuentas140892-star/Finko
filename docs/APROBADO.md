@@ -42,7 +42,7 @@
   - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt que dice para qué es cada archivo. Lo dibuja el usuario, uno a la vez.
   - En Me llegó abre el carriel y le caen monedas adentro. Es la idea; el [boceto](relevo/tino/boceto-llego.webp) espera su visto.
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
-- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)), y los bocetos de Me llegó y Presté.
+- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)), y los bocetos de Me llegó, Presté y Retiré.
 - **Sigue:** el usuario dibuja Me llegó. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---

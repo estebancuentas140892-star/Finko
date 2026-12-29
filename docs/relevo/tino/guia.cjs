@@ -9,7 +9,10 @@ const POSES={llego:{titulo:'Tino en Me llegó',color:'#1f3f8f',giro:-8,tapado:1,
  notas:[[455,290,'Cara de sorpresa alegre, un poco levantada. Mira las monedas'],[948,684,'Tres monedas caen desde la derecha, lejos del hocico'],[585,630,'Una mano abre la tapa hacia su barriga'],[722,826,'El carriel, al frente y con la boca ancha. La otra mano lo sostiene'],[470,850,'Cuerpo y carriel terminan rectos en la línea dorada']]},
 preste:{titulo:'Tino en Presté',color:'#7a2682',encima:ENCIMA,
  monedas:[[858,688],[918,688],[888,634]],
- notas:[[455,290,'Cara amable. Mira a la derecha, a quien le presta'],[888,780,'La mano ofrece tres monedas, sin tocar el hocico'],[372,700,'La otra mano descansa sobre el carriel'],[590,850,'Cuerpo y carriel terminan rectos en la línea dorada']]}};
+ notas:[[455,290,'Cara amable. Mira a la derecha, a quien le presta'],[888,780,'La mano ofrece tres monedas, sin tocar el hocico'],[372,700,'La otra mano descansa sobre el carriel'],[590,850,'Cuerpo y carriel terminan rectos en la línea dorada']]},
+retire:{titulo:'Tino en Retiré',color:'#1f3f8f',monedas:[],
+ encima:[ENCIMA[0],ENCIMA[1],'M728 712H900V880H728Z','M648 640C684 668 722 676 764 664 806 650 862 652 878 690 886 724 868 752 840 746 836 764 806 766 800 748 770 770 712 780 668 770'],
+ notas:[[455,290,'Cara contenta. Mira el billete'],[814,700,'La mano toma el billete por arriba y lo hala, lejos del hocico'],[814,822,'Un solo billete, de pie: sale de la línea dorada'],[372,700,'La otra mano descansa sobre el carriel'],[590,850,'Cuerpo, carriel y billete terminan rectos en la línea dorada']]}};
 // Inclina solo la cabeza: gira los puntos que van del cuello al cuello
 const gira=(d,g)=>{const i=d.indexOf('330 560'),f=d.indexOf('600 545')+7,r=g*Math.PI/180;return d.slice(0,i)+d.slice(i,f).replace(/(\d+) (\d+)/g,(_,x,y)=>{x-=440;y-=540;return Math.round(440+x*Math.cos(r)-y*Math.sin(r))+' '+Math.round(540+x*Math.sin(r)+y*Math.cos(r))})+d.slice(f)};
 // Con algo delante de la barriga, el cuerpo termina ahi
