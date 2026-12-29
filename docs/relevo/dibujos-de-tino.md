@@ -1,42 +1,110 @@
-# Los dibujos de Tino, uno para cada espacio
+# Tino: cómo se trabaja, qué falta y cómo pasa a la app
 
-> **Para qué sirve este archivo:** qué dibujos de Tino sirven como están, cuáles faltan y qué forma tiene el espacio de cada uno. Decidido el 2026-12-27: pueden ser varios y algunos graciosos; no se publican los cortes de solo cabeza. El ejemplo que quedó bien es Tino con la libreta en "¿Dónde tienes tu dinero?".
+> **Para qué sirve este archivo:** es el punto de partida de cualquier cuenta que vaya a tocar a Tino.
+> - Cómo se pide un dibujo y quién hace qué.
+> - Las reglas que ya decidió el usuario.
+> - En qué va cada ventana, con su boceto y su prompt.
+> - Los pasos para llevar un dibujo a la app.
+>
+> Revisado: 2026-12-28.
 
-## 1. La regla
+**Contenido:** 1. Cómo trabajamos. 2. Las reglas. 3. En qué va cada ventana. 4. Las categorías. 5. Los que ya sirven. 6. Cómo tiene que venir el dibujo. 7. Cómo pasa a la app.
 
-**Tino sale grande, detrás de un cuadro.** El cuadro le tapa las patas, así que no se ve cortado y se le aprecian la cara y lo que tiene en las manos. No va un Tino pequeño al lado de un texto: o tiene su espacio, o no va.
+## 1. Cómo trabajamos
 
-**Lo que hace y lo que lleva en las manos cuentan de qué trata el lugar.** En Movimientos busca con una lupa en una factura; en "¿Dónde tienes tu dinero?" anota en su libreta. Gracioso donde se pueda, para que la gente le coja aprecio; serio donde el tema lo es: deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
+Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
-**Cada ventana tiene su Tino, hecho para ese espacio** (regla de Astrid, 2026-12-28). Al trabajar una ventana, y una a la vez:
+| Paso | Quién | Qué hace |
+|---|---|---|
+| 1. Mirar | Claude | El espacio que queda libre, y las secciones 3 a 5, para no pedir dos veces el mismo dibujo |
+| 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
+| 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar |
+| 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto y el prompt, y entrega el SVG nuevo |
+| 5. Poner | Claude | Lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
+| 6. Aprobar | Astrid | Lo mira en la muestra. Se anota en [APROBADO](../APROBADO.md) ese mismo día |
+| 7. Programar | Claude | En el turno de su sección (sección 7) |
 
-1. Claude mira el espacio que queda y revisa esta lista, para no pedir dos veces el mismo dibujo.
-2. Le dice a quien dibuja: qué hace Tino y por qué, hacia dónde mira, qué lleva, dónde se apoya, qué va cortado y qué entero. Le da tres cosas: una imagen de guía, una plantilla SVG del tamaño del espacio y **un prompt listo para copiar**, que se guarda en [`prompts-de-tino.md`](prompts-de-tino.md).
-3. En la muestra, el espacio va con una silueta punteada. En la app no: espera el dibujo.
-4. Llega el SVG, Claude lo pone y lo prueba en todos los tamaños.
+- **Claude nunca dibuja a Tino,** tampoco en un boceto. Ya se intentó y no quedó bien.
+- **El prompt dice para qué es cada archivo:** el SVG, para el personaje; el boceto, solo para la pose, el tamaño y el lugar. No se copian sus líneas, números, colores ni textos.
+- El boceto se revisa antes de entregarlo: nada tapa un texto ni queda apretado bajo el hocico, y Tino conserva el tamaño y el lugar de Gasté.
+- Mientras llega, en la muestra va una silueta punteada o un Tino que ya exista y tenga sentido ahí. En la app, nada nuevo hasta tener el dibujo.
 
-**La pose decide el lugar.** Brazos: se apoyan sobre el borde. Cortado en la cintura: detrás del borde, a ras. Entero: de pie en la línea. Con un objeto a un lado: en la esquina. Nunca se ve cortado en el aire ni tapa un texto.
+## 2. Las reglas
 
-**Nunca está por estar** (regla de Astrid, 2026-12-28). En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
+**1. Nunca está por estar.** En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
 
-| Ventana de Registrar | Para qué está |
-|---|---|
-| ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas |
-| Gasté, ¿cómo lo anotas? | Muestra el recibo de lo que compró y señala dónde anotarlo |
-| Me llegó, Presté, Retiré y Transferí | Toma nota de lo que le vas a contar, hasta que llegue el dibujo de cada una |
-| Hablar | Se estira la oreja: te está escuchando |
-| Las preguntas, los errores y la factura | No va: ahí se escribe o se lee, y en la factura habla el sello |
+**2. Grande o no sale.** Nunca se encoge para caber.
 
-**Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío para acomodar a Tino (regla de Astrid, 2026-12-28): él se adapta al espacio que queda. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
-
-**Grande o no sale.** Tino nunca se encoge para caber (regla de Astrid, 2026-12-28). La medida es "¿Qué quieres anotar?" en 393 x 787: mide el 80 % del ancho, no tapa texto y deja las casillas en su lugar.
-
+- La medida es "¿Qué quieres anotar?" en 393 x 787: cerca del 80 % del ancho, sin tapar texto ([imagen](../aprobado/registrar-1.jpg)).
 - Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
 - En la muestra, con 393 px de ancho, sale desde este alto: "¿Cómo lo anotas?", 500; "¿Qué quieres anotar?", 590; Hablar, 790.
 
-**Lo que lleva o en lo que se apoya termina en algo real:** la ventana o el borde del celular (regla de Astrid, 2026-12-28). La cabrilla se une a la derecha de la pantalla, como si el celular fuera el carro.
+**3. Se apoya en algo real,** y lo que lleva también termina ahí: el borde de la ventana o el del celular. Nunca se ve cortado en el aire. La pose decide el lugar:
 
-## 2. Los que ya sirven, sin dibujar nada
+- Con los brazos encima: apoyado sobre el borde.
+- De la cintura para arriba: detrás del borde, a ras.
+- Entero: de pie en la línea.
+- Con un objeto a un lado: en la esquina. La cabrilla del carro se une a la derecha de la pantalla, como si el celular fuera el carro.
+
+**4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede caer entre dos casillas, sin tocar su ícono ni su texto.
+
+**5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
+
+**Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
+
+## 3. En qué va cada ventana
+
+Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`, dibujado y puesto, sin publicar; `boceto entregado`, falta que Astrid lo dibuje; `idea`, falta que la apruebe.
+
+**Registrar (el +).** Todas se programan en el turno de Registrar. La muestra: [`muestra.html`](factura-al-final/muestra.html).
+
+| Ventana | Para qué está Tino | Estado | Boceto y prompt |
+|---|---|---|---|
+| ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
+| Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
+| Me llegó | Abre el carriel y le caen tres monedas adentro | boceto entregado. Astrid escogió abrir el carriel; el boceto todavía no tiene su visto | [boceto](tino/boceto-llego.webp), prompt 31 |
+| Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), prompt 32 |
+| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | idea | después de Presté |
+| Transferí | Pasa una moneda de una mano a la otra, sobre el borde | idea | después de Presté |
+| Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
+| Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
+
+Mientras llegan los suyos, Me llegó, Presté, Retiré y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
+
+**Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
+
+| Ventana | Para qué está Tino | Estado |
+|---|---|---|
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | en la app. En los pequeños, grande o no sale: aprobado, en curso |
+| ¿Dónde tienes tu dinero? | Espera con la libreta lo que le dictes (`anota`) | en la app. En los pequeños, grande o no sale: aprobado, en curso |
+| Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
+| Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
+
+**Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
+
+## 4. Las categorías
+
+Cuadrados, de la cintura para arriba. Salen al tocar la categoría en Día a día, y se programan en su turno. Las seis que ya están en la app: Mercado, Restaurantes, Café, Antojos, Cuidado personal y Bus.
+
+**Carro es la que sigue.** Astrid ya [lo dibujó](tino/tino-carro.svg) y escogió que vaya pegado a la derecha: el borde del celular tapa parte del aro, como si fuera el carro. Falta completar la cabrilla (prompt 20). Va sin tablero, aunque la [imagen de prueba](factura-al-final/imagenes/tino-carro-a-la-derecha.webp) todavía lo muestra.
+
+Las que faltan, en orden. El número es el de su [prompt](prompts-de-tino.md):
+
+| # | Categoría | Qué hace Tino | Tono |
+|---|---|---|---|
+| 19 | Moto | Con un casco que le queda enorme | gracioso |
+| 20 | Carro | Al timón, con gafas de sol | gracioso |
+| 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
+| 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
+| 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
+| 24 | Ropa | Con un saco tres tallas más grande | gracioso |
+| 25 | Hogar | Con plumero, a punto de estornudar | gracioso |
+| 26 | Mascotas | Pasea un caracol con correa | gracioso |
+| 27 | Familia | Abraza una foto de tres guatines | cálido |
+| 28 | Tecnología | Enredado en cables | gracioso |
+| 29 | Regalos y cumpleaños | Con el moño en la cabeza y cinta en los dedos | gracioso |
+
+## 5. Los que ya sirven, sin dibujar nada
 
 En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimientos, Fondo, Reservas, Inversión, Metas y Análisis.
 
@@ -62,32 +130,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Volver después de días (llegó el 2026-12-27; falta su ventana) | `despertando` |
 | Qué deuda pagar primero (llegó el 2026-12-27); falta ponerlo al repartir el ingreso | `piensa` |
 
-## 3. Los que faltan, en orden
-
-**Las categorías.** Cuadrados, de la cintura para arriba. Salen al tocar la categoría en Día a día.
-
-| # | Categoría | Qué hace Tino | Tono |
-|---|---|---|---|
-| 19 | Moto | Con un casco que le queda enorme | gracioso |
-| 20 | Carro. [Dibujado](tino/tino-carro.svg); falta completar la cabrilla. Va pegado a la derecha y el borde del celular tapa parte del aro, como si fuera el carro (lo escogió Astrid, sin tablero) | Al timón, con gafas de sol | gracioso |
-| 21 | Salud | Con una curita y un termómetro, tranquilo | serio |
-| 22 | Educación | Con birrete torcido y una torre de libros | gracioso |
-| 23 | Entretenimiento | Con gafas 3D y crispetas que saltan | gracioso |
-| 24 | Ropa | Con un saco tres tallas más grande | gracioso |
-| 25 | Hogar | Con plumero, a punto de estornudar | gracioso |
-| 26 | Mascotas | Pasea un caracol con correa | gracioso |
-| 27 | Familia | Abraza una foto de tres guatines | cálido |
-| 28 | Tecnología | Enredado en cables | gracioso |
-| 29 | Regalos y cumpleaños | Con el moño en la cabeza y cinta en los dedos | gracioso |
-
-**Las ventanas de Registrar.** Aparte de las categorías.
-
-| Ventana | Qué hace Tino | Estado |
-|---|---|---|
-| Gasté, "¿Cómo lo anotas?" | Detrás del borde, mira hacia los botones. Con una mano muestra el recibo de lo que compró; el otro brazo cuelga por delante, justo en el centro, y la mano cae entre Hablar y Leer documento | pedido a Astrid el 2026-12-28, con su [plantilla](tino/plantilla-gaste.svg) de 1000 x 1000: el borde está a 880 |
-| Me llegó, Presté, Retiré y Transferí | Por definir, uno a la vez. Mientras tanto, `anota` | después de Gasté |
-
-## 4. Cómo dibujarlos
+## 6. Cómo tiene que venir el dibujo
 
 El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
@@ -96,3 +139,33 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 3. De la cintura para arriba. El cuerpo termina en una línea recta: el borde de la hoja.
 4. Que nada quede cortado arriba ni a los lados. Si algo sigue (una baranda), recto y del mismo ancho: la app lo alarga.
 5. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.
+
+## 7. Cómo pasa a la app
+
+**Nada de Registrar está en la app todavía.** Se hace en el turno de su sección, con todo lo demás de esa ventana, y no antes ([METODO](../METODO.md), sección 3).
+
+**Los archivos**
+
+1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que lo que se apoya termine a ras del borde.
+2. **El tamaño de la imagen:** los de una ventana van en `GRANDES`, dentro de `scripts/tino.mjs` (760 px de ancho); los de una categoría, en `CATEGORIAS` (500 px).
+3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté le hace falta.
+4. **El pelo y la luz:** `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
+5. **Registrarlo:** su ancho y su alto en `TINO_ORIGINAL`, dentro de `modules/infra/ilustraciones.js`. Una categoría, además, en `TINO_DE_CATEGORIA`.
+6. **Sin internet:** el `.webp` se suma a la lista de `service-worker.js`. Al final, `node scripts/huellas.js`.
+
+**El lugar**
+
+- Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde.
+- La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
+- Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
+
+**Las pruebas**
+
+1. En 320, 360, 393 y 430 px de ancho, y en celulares bajitos (de 390 x 410 a 390 x 600), donde no debe salir.
+2. Letra al 130 %, claro y oscuro, y los tres [niveles](../contexto/niveles.md).
+3. No tapa ningún texto ni ícono, no mueve casillas y termina exacto en el borde.
+4. Que se vea sin internet y no vuelva lenta la app (`rendimiento.test.js`).
+5. En un iPhone y un Android reales. **Todavía no se ha hecho con ninguno de Registrar.**
+
+**Al reemplazar uno prestado** se busca si otra pantalla lo usa. Si nadie lo pide, se borra su archivo y su línea en esas listas (`pnpm run sin-uso`).

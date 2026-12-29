@@ -39,9 +39,12 @@
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale. La medida es "¿Qué quieres anotar?": cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va, y las casillas toman su lugar.
   - Se apoya en algo real: el borde de la ventana o el del celular. Primero la información: ninguna casilla se mueve por él.
-  - Claude lo describe y da un prompt listo para copiar. Lo dibuja el usuario.
-- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, y el tablero en el dibujo del carro.
-- **Sigue:** llegan dos dibujos del usuario, Gasté y la cabrilla completa de Carro. Cuáles faltan: [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md). Los prompts: [`prompts-de-tino.md`](relevo/prompts-de-tino.md).
+  - Claude nunca lo dibuja. Entrega un boceto, que es solo la silueta con números, y un prompt que dice para qué es cada archivo. Lo dibuja el usuario, uno a la vez.
+  - En Me llegó abre el carriel y le caen monedas adentro. Es la idea; el [boceto](relevo/tino/boceto-llego.webp) espera su visto.
+- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, y la palma estirada en Me llegó.
+- **Falta escoger:** si Gasté queda como está en la muestra ([imagen](relevo/factura-al-final/imagenes/tino-gaste.webp)), y los bocetos de Me llegó y Presté.
+- **En Primera impresión** ya está en la app, con dos dibujos (`saluda` y `anota`): qué se aprobó y qué falta, en la ventana 1.
+- **Sigue:** el usuario dibuja Me llegó. **Se empieza a leer en** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md): cómo trabajamos, en qué va cada ventana y cómo pasa a la app.
 
 ---
 
@@ -53,6 +56,8 @@
   - 2026-12-28. "En total tienes" es el primer renglón de la lista, y "Otro lugar" se lee completo encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg)). El ícono de cada lugar es el de Mis cuentas, con las cuatro puntas suaves. Los que faltan van en una fila, cuadrados: los del centro, con las cuatro puntas suaves, y los de los lados, con sus curvas, y "Ver mi dinero" cierra el conjunto ([383](DECISIONS/383-el-total-es-el-primer-renglon.md)). Un solo lugar lleva todo el color de su banco y el logo sin caja; con dos o más, renglones claros. Publicado (PR 246).
   - 2026-12-28. "Borrador" y el número de versión no se le muestran a la persona: son solo para nosotros. El documento dice cuándo se actualizó (sugerencia 8 del lienzo). Sin publicar: PR 253.
   - 2026-12-28. Cuadros del lienzo ya revisados y aprobados, uno por uno: "2. Si se equivoca con el nombre", en claro; "1. Tu nombre", en claro, que sale del lienzo cuando se publique sin "Borrador".
+  - 2026-12-27, Tino ([imagen](aprobado/primera-impresion-tino.jpg)), en la app. En "¿Cómo te llamas?" saluda, y mientras se escribe dice el nombre ([324](DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md) D7). En "¿Dónde tienes tu dinero?" espera con la libreta (D10). El saludo va suelto, sin cuadro ([348](DECISIONS/348-tino-saluda-sin-cuadro.md)).
+  - 2026-12-28, Tino en los celulares pequeños ([imagen](aprobado/primera-impresion-tino-pequenos.jpg)): grande. El saludo sube junto al logo o a la flecha de volver, sin la frase de debajo, y Tino crece. Donde ni así cabe grande, no sale y las casillas toman su lugar. En los comunes y grandes nada cambia. **Falta en la app:** la programa la cuenta de Astrid (ADR 386).
 - **Descartado:** el total sobre el verde, los lugares de a dos, la flecha en el mismo renglón de la pregunta, el ícono con la forma de su casilla (su punta chocaba con la esquina del renglón), una casilla estirada de lado a lado, y todos los renglones de color (cansa la vista).
 - **Sigue:** que el usuario la pruebe en su celular y diga si quedó satisfecho. Los textos legales los debe revisar un abogado.
 
@@ -75,9 +80,10 @@
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - El nombre va en la barra de arriba, y la pregunta, debajo.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
+  - Volver y cerrar son la punta redondeada de la barra, de su mismo color y con una curva dorada ([imagen](aprobado/registrar-volver.jpg), 381 D21).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, y volver o cerrar abajo.
-- **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12).
-- **Sigue:** poner en la muestra los Tinos de Gasté y Carro cuando lleguen. Se programa en su turno, por partes: [el plan](relevo/factura-al-final/README.md). Antes se une [lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376), aprobado y programado: le faltan pruebas.
+- **Falta escoger:** si el micrófono se enciende solo después de tres usos (381 D12), y si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno. Ya se ve en la muestra.
+- **Sigue:** poner en la muestra los Tinos que falten, a medida que lleguen. Se programa en su turno, por partes: [el plan](relevo/factura-al-final/README.md). Antes se une [lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376), aprobado y programado: le faltan pruebas.
 
 ## 4. Gastos: Día a día
 
