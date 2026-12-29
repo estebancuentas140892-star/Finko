@@ -195,18 +195,18 @@ export const htmlEnQue = (m, categorias) => `
     </div>
   </div>`;
 
-/** Una cuenta o tarjeta: casilla clara, y el color de su banco solo en el logo (ADR 381 D33). */
-const _cuenta = (campo, valor, elegida, { html, nombre, sub = '' }) => _poner(campo, valor, elegida, `${html}<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}${sub ? `<small style="--cifras:${sub.length}">${esc(sub)}</small>` : ''}</span>`, ' class="preg-plata"');
+/** Una cuenta o tarjeta: casilla clara, el color de su banco solo en el logo y lo que tiene, en grande (ADR 381 D33). */
+const _cuenta = (campo, valor, elegida, { html, nombre, monto = '', debe = false }) => _poner(campo, valor, elegida, `${html}${monto ? `<span class="preg-monto" style="--cifras:${monto.length}"><small>${esc(nombre)}${debe ? ', debes' : ''}</small> <b>${esc(monto)}</b></span>` : `<span style="--letras:${_letras(esc(nombre))}">${esc(nombre)}</span>`}`, ' class="preg-plata"');
 /** El logo de su banco; si no se conoce, una tarjeta. */
 const _logoDeTarjeta = (t) => { const m = marcaDePago(t); return m ? tejaMarca(m) : _sello(icon('deudas')); };
-const _otra = (texto, icono) => `<button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${icon(icono)}<span>${texto}</span></button>`;
+const _otra = (texto, icono) => `<button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="cuenta" aria-haspopup="dialog">${icon(`cat-${icono}`, 'anota-dibujo')}<span>${texto}</span></button>`;
 
 /** Con qué o a dónde: cada cuenta con lo que tiene; la tarjeta, con lo que se debe. Sin ninguna cuenta, dónde está: Finko la agrega. */
 export function htmlConQue(m, d) {
   const id = String(m.cuentaId ?? '');
   const todas = [
-    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, html: bancoAvatar(c.banco, c.icono), sub: d.plata(Number(c.saldo) || 0) })),
-    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _logoDeTarjeta(t), sub: `Debes ${d.plata(Number(t.saldoTotal) || 0)}` })),
+    ...d.cuentas.map(c => ({ id: c.id, nombre: c.nombre, html: bancoAvatar(c.banco, c.icono), monto: d.plata(Number(c.saldo) || 0) })),
+    ...d.tarjetas.map(t => ({ id: TARJETA_PREFIJO + t.id, nombre: t.descripcion || 'Tarjeta', html: _logoDeTarjeta(t), debe: true, monto: d.plata(Number(t.saldoTotal) || 0) })),
   ];
   const botones = todas.length
     ? _aLaVista(todas, CUENTAS, todas.find(c => c.id === id)).map(c => _cuenta('cuentaId', c.id, c.id === id, c))
@@ -214,7 +214,7 @@ export function htmlConQue(m, d) {
   return `
   <div class="preg-panel">
     <div class="preg-lista${botones.length > 4 ? ' preg-lista--dos' : ''}">${botones.join('')}</div>
-    ${!todas.length ? _otra('Ver todos', 'cuentas') : todas.length > CUENTAS ? _otra('Ver todas', 'cuentas') : _otra(_DE[d.tipo].otra, 'plus')}
+    ${!todas.length ? _otra('Ver todos', 'mas') : todas.length > CUENTAS ? _otra('Ver todas', 'mas') : _otra(_DE[d.tipo].otra, 'otra')}
   </div>`;
 }
 
@@ -229,6 +229,6 @@ export function htmlCuando(m, d) {
   return `
   <div class="preg-panel">
     <div class="preg-lista preg-lista--dias">${[['Hoy', d.hoyISO], ['Ayer', ayerISO]].map(([t, iso]) => _poner('fecha', iso, Boolean(m.fechaDicha) && m.fecha === iso, `${_hoja(iso, t === 'Ayer')}<span>${t}<small>${dia(iso)}</small></span>`, ' class="preg-plata"')).join('')}</div>
-    <button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog">${icon('agenda')}<span>${otro ? `${esc(dia(m.fecha, { month: 'long' }))}<small>Cambiar el día</small>` : 'Otro día'}</span></button>
+    <button type="button" class="preg-otra" data-action="mano-hoja" data-hoja="fecha" aria-haspopup="dialog">${icon('cat-dia', 'anota-dibujo')}<span>${otro ? `${esc(dia(m.fecha, { month: 'long' }))}<small>Cambiar el día</small>` : 'Otro día'}</span></button>
   </div>`;
 }

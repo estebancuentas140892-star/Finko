@@ -111,7 +111,7 @@
   .preg-piezas > button[data-puesto] > .icon { color: var(--fk-portada-rotulo); }
   .preg-piezas small { display: block; margin-top: 4px; font-size: min(0.9375rem, 4vw); font-weight: var(--fk-font-regular, 400); }
   .preg-panel > :is(.preg-plata, .preg-otra) { flex: none; flex-direction: row; gap: 10px; min-height: 64px; }
-  .preg-panel > :is(.preg-plata, .preg-otra) > .icon { --fk-icon-size: 26px; }
+  .preg-panel > .preg-plata > .icon { --fk-icon-size: 26px; }
   .preg-piezas > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .preg-piezas > button:first-child { border-top-left-radius: 26px; }
   .preg-piezas > button:nth-child(2), .preg-piezas > button:only-child { border-top-right-radius: 26px; }
@@ -123,7 +123,18 @@
   .preg-lista > button > .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-secondary); }
   .preg-lista--dos > button { gap: min(10px, 2.4vw); padding: 8px min(10px, 2.4vw); font-size: 1rem; }
   .preg-lista--dos > button > span:not(.ano-logo, .bank-avatar) { font-size: clamp(13px, calc((50vw - 71px) / var(--letras, 1) * 1.7), 1rem); }
-  .preg-lista--dos small { font-size: min(0.9375rem, 4.1vw, calc((50vw - 71px) / var(--cifras, 1) * 1.75)); white-space: nowrap; }
+  /* Lo que tiene cada cuenta manda; el nombre, arriba y pequeño: el logo ya dice cuál es (D33). */
+  .preg-monto { line-height: 1.1; }
+  .preg-lista .preg-monto > small { margin: 0; font-size: min(1.0625rem, 4.6vw); }
+  .preg-monto > b { display: block; margin-top: 3px; font-size: min(1.75rem, 7.4vw, calc((100vw - 130px) / var(--cifras, 1) * 1.7)); font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
+  .preg-lista--dos .preg-monto > small { font-size: min(0.9375rem, 4vw); }
+  .preg-lista--dos .preg-monto > b { font-size: min(1.375rem, calc((50vw - 80px) / var(--cifras, 1) * 1.7)); }
+  @media (max-width: 374px) {
+    .preg-lista--dos > button:has(.preg-monto) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 2px 8px; padding: 6px 10px; }
+    .preg-lista--dos .preg-monto { display: contents; }
+    .preg-lista--dos .preg-monto > b { grid-column: 1 / -1; margin: 0; font-size: min(1.375rem, 3.5dvh, calc((50vw - 36px) / var(--cifras, 1) * 1.7)); }
+    .preg-lista--dos > button > :is(.bank-avatar, .ano-logo) { width: min(36px, 5.8dvh); height: min(36px, 5.8dvh); }
+  }
   .preg-lista--dos > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :is(.preg-rejilla, .preg-lista) .ano-logo { flex: none; background: none; color: var(--fk-pz-bien-icono); }
   .preg-rejilla .ano-logo, .preg-rejilla .ano-logo > .icon { --fk-icon-size: clamp(32px, 7.2dvh, 60px); width: var(--fk-icon-size); height: var(--fk-icon-size); }
@@ -139,7 +150,7 @@
   [data-cat="mas"] { --anota-metal: url("#cat-mas") var(--fk-cat-mas-2); --anota-3: var(--fk-cat-mas-3); }
   .ano-logo > .anota-dibujo { display: block; width: 100%; height: 100%; margin: 0; }
   /* En el globo café, en cobre claro: su color no se vería. */
-  :is(.preg-yo, .preg-opciones, .preg-sticker) .anota-dibujo { fill: url("#anota-oro") var(--fk-anota-oro-2); filter: drop-shadow(0 1px 1px var(--fk-ini-sombra)); }
+  :is(.preg-yo, .preg-opciones, .preg-sticker, .preg-otra) .anota-dibujo { fill: url("#anota-oro") var(--fk-anota-oro-2); filter: drop-shadow(0 1px 1px var(--fk-ini-sombra)); }
   .preg-opciones .anota-dibujo { flex: none; width: 28px; height: 28px; }
   .preg-opciones > [data-valor="gusto"] > .anota-dibujo { width: 32px; height: 32px; }
   .preg-lista > button > :is(.bank-avatar, .ano-logo), .preg-lista .ano-logo > .icon { --fk-icon-size: clamp(30px, 5dvh, 40px); flex: none; width: clamp(40px, 6.6dvh, 54px); height: clamp(40px, 6.6dvh, 54px); }
@@ -160,11 +171,14 @@
   :is(.preg-rejilla, .preg-lista--dos) > button:last-child { border-bottom-right-radius: 26px; }
   .preg-rejilla > button:nth-last-child(3) { border-bottom-left-radius: 26px; }
   /* Buscar otra es parte del conjunto: va pegada a la lista y es la que lo cierra. */
-  .mano .preg-panel > .preg-otra { min-height: 56px; border-radius: var(--fk-punta) var(--fk-punta) 26px 26px; background: var(--fk-tecla-signo); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-tecla-signo-tinta); }
+  .mano .preg-panel > .preg-otra { min-height: 66px; gap: 12px; border-radius: var(--fk-punta) var(--fk-punta) 26px 26px; background: linear-gradient(170deg, var(--es-1), color-mix(in srgb, var(--es-1), var(--es-2) 70%) 55%, var(--es-2)); box-shadow: var(--fk-preg-sombra-yo); color: var(--fk-tiquete-blanco); font-size: min(1.375rem, 5.9vw); font-weight: var(--fk-font-bold); text-shadow: 0 1px 1px var(--fk-ini-sombra); }
+  .preg-otra > .anota-dibujo { flex: none; width: 30px; height: 30px; }
   .preg-lista:has(+ .preg-otra) > button:is(:last-child, :nth-last-child(2)) { border-bottom-right-radius: var(--fk-punta); border-bottom-left-radius: var(--fk-punta); }
   /* ¿Cuándo?: la hoja del almanaque, en el metal de lo que se anota, con el número del día (D34). */
   .preg-hoja { position: relative; flex: none; width: clamp(50px, 9.8dvh, 82px); aspect-ratio: 1; filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--es-2), black 35%)) drop-shadow(0 3px 2px var(--fk-ini-sombra)); }
   .preg-hoja > b { display: grid; place-items: center; box-sizing: border-box; height: 100%; padding-top: 24%; border-radius: 18%; background: radial-gradient(circle at 28% 13%, var(--fk-tiquete-blanco) 5.5%, transparent 6.5%), radial-gradient(circle at 72% 13%, var(--fk-tiquete-blanco) 5.5%, transparent 6.5%), linear-gradient(transparent 25%, var(--fk-tiquete-blanco) 25% 29.5%, transparent 29.5%), linear-gradient(145deg, color-mix(in srgb, var(--es-1), white 26%), var(--es-1) 34%, var(--es-2) 58%, var(--es-1) 78%, var(--es-2)); color: var(--fk-tiquete-blanco); font-size: clamp(25px, 5dvh, 42px); line-height: 1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; }
+  .mano .preg-lista--dias > button > span:not(.preg-hoja) { font-size: min(1.75rem, 7.4vw); line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
+  .preg-lista--dias small { margin-top: 4px; font-size: 1.0625rem; letter-spacing: 0; }
   .preg-hoja[data-arrancada] { rotate: -9deg; }
   .preg-hoja[data-arrancada] > b { padding-top: 6%; background: linear-gradient(145deg, color-mix(in srgb, var(--es-1), white 26%), var(--es-1) 34%, var(--es-2) 58%, var(--es-1) 78%, var(--es-2)); clip-path: polygon(0 13%, 9% 5%, 18% 14%, 28% 4%, 38% 13%, 48% 5%, 58% 14%, 68% 5%, 78% 13%, 89% 4%, 100% 12%, 100% 74%, 76% 100%, 0 100%); }
   /* La punta de abajo, doblada. */
