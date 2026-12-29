@@ -18,15 +18,16 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 |---|---|---|
 | 1. Mirar | Claude | El espacio que queda libre, y las secciones 3 a 5, para no pedir dos veces el mismo dibujo |
 | 2. Boceto | Claude | **Solo la silueta punteada,** con notas numeradas, puesta en su ventana ([ejemplo](tino/guia-gaste.webp)). Sale con `node docs/relevo/tino/guia.cjs <pose> <salida.png>` |
-| 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar |
-| 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto y el prompt, y entrega el SVG nuevo |
-| 5. Poner | Claude | Lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
+| 3. Prompt | Claude | Uno para ese boceto, en [`prompts-de-tino.md`](prompts-de-tino.md), listo para copiar, con **la ventana vacía** a su tamaño real: `node docs/relevo/tino/ventana.cjs <tipo> <salida.png>` |
+| 4. Dibujar | Astrid | Le pasa a su herramienta el SVG de Tino, el boceto, la ventana vacía y el prompt. Recibe **dos imágenes:** el dibujo limpio y cómo se ve en la app |
+| 5. Poner | Claude | **Mide el dibujo limpio contra el original** (regla 6). Si no cumple, vuelve al paso 3. Si cumple, lo pone en la muestra y lo prueba en todos los tamaños, en claro y en oscuro |
 | 6. Aprobar | Astrid | Lo mira en la muestra. Se anota en [APROBADO](../APROBADO.md) ese mismo día |
 | 7. Programar | Claude | En el turno de su sección (sección 7) |
 
 - **Claude nunca dibuja a Tino,** tampoco en un boceto. Ya se intentó y no quedó bien.
-- **El prompt dice para qué es cada archivo:** el SVG, para el personaje; el boceto, solo para la pose, el tamaño y el lugar. No se copian sus líneas, números, colores ni textos.
-- El boceto se revisa antes de entregarlo: nada tapa un texto ni queda apretado bajo el hocico, y Tino conserva el tamaño y el lugar de Gasté.
+- **El prompt dice para qué es cada archivo:** el SVG, para el personaje; el boceto, solo para la pose, el tamaño y el lugar, sin copiar sus líneas, números, colores ni textos; la ventana vacía, solo para la segunda imagen.
+- **Dos imágenes separadas** (Astrid, 2026-12-28). La limpia, con fondo transparente, es la que se usa. La otra es solo para mirar si algo, como el carriel, estorba en la ventana. La prueba que vale es la del paso 5.
+- El boceto se revisa antes de entregarlo: nada tapa un texto ni queda apretado bajo el hocico, y Tino conserva las proporciones del original (regla 6).
 - Mientras llega, en la muestra va una silueta punteada o un Tino que ya exista y tenga sentido ahí. En la app, nada nuevo hasta tener el dibujo.
 
 ## 2. Las reglas
@@ -50,6 +51,22 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **5. Cuenta de qué trata el lugar,** con lo que hace y lo que lleva. Gracioso donde se pueda; serio en deudas, lo vencido, emergencias y salud. El chiste es de Tino, nunca de la persona.
 
+**6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
+
+- **El original** es [`tino-saluda.svg`](../../assets/tino/tino-saluda.svg): se adjunta en cada pedido, y manda sobre el boceto.
+- **El boceto se calca de ese original.** `guia.cjs` ya trae su contorno: no se inventa una silueta. La anterior tenía el hocico largo y el cuello grueso, y la herramienta los copió.
+- **Al llegar un dibujo, lo primero es medirlo** (Astrid, 2026-12-28; vale para las cuatro cuentas). Si no cumple, **no se pone ni se ajusta:** se le dice a Astrid qué cambió, con una imagen al lado del original, y se le da el prompt corregido para que pase otro.
+- **Cómo se mide.** La unidad es la altura de la cabeza: de la coronilla a la esquina de la boca, en vertical. No cumple si algo se aleja más de 10 % ([así se le muestra](tino/comparacion.webp)):
+
+| Medida, en alturas de cabeza | Original | Gasté | Me llegó | Retiré |
+|---|---|---|---|---|
+| Hocico: de la esquina de la boca a la nariz | 1,21 | 1,14 | **1,43** | **1,36** |
+| Nuca: de la esquina de la boca hacia atrás | 0,68 | 0,61 | **0,80** | **0,86** |
+| Cuello, en lo más angosto | 0,81 | 0,76 | 0,87 | **0,96** |
+| Cuerpo, 0,7 alturas debajo del cuello | 1,62 | 1,54 | lo tapa el carriel | 1,54 |
+
+Medido a mano sobre una cuadrícula: puede variar 3 %. Gasté pasa. Me llegó y Retiré se vuelven a dibujar.
+
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
 ## 3. En qué va cada ventana
@@ -62,14 +79,14 @@ Cada estado quiere decir una sola cosa: `en la app`, publicado; `en la muestra`,
 |---|---|---|---|
 | ¿Qué quieres anotar? | Te hace la pregunta, y sus manos llevan la vista a las casillas (`asomado`) | en la muestra, **aprobado** el 2026-12-28 | no hace falta: el dibujo ya existe |
 | Gasté | Muestra el recibo de lo que compró y señala dónde anotarlo | en la muestra ([cómo queda](factura-al-final/imagenes/tino-gaste.webp)). **Falta el visto de Astrid.** Dibujo: [SVG](tino/tino-gaste.svg) y [con pelo y luz](tino/tino-gaste.webp) | [boceto](tino/guia-gaste.webp), prompt 30 |
-| Me llegó | Abre el carriel y le caen tres monedas adentro | boceto entregado. Astrid escogió abrir el carriel; el boceto todavía no tiene su visto | [boceto](tino/boceto-llego.webp), prompt 31 |
-| Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), prompt 32 |
-| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | idea | después de Presté |
-| Transferí | Pasa una moneda de una mano a la otra, sobre el borde | idea | después de Presté |
+| Me llegó | Abre el carriel y le caen tres monedas adentro | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-llego.svg), mientras llega | [boceto](tino/boceto-llego.webp), [ventana vacía](tino/ventana-llego.webp), prompt 31 |
+| Presté | Estira la mano con tres monedas hacia quien le presta, a la derecha | boceto entregado, sin su visto | [boceto](tino/boceto-preste.webp), [ventana vacía](tino/ventana-preste.webp), prompt 32 |
+| Retiré | Saca un billete del borde mismo, como de la ranura de un cajero. Dibujar el cajero le quitaría espacio | **se vuelve a dibujar:** cambió el personaje. En la muestra sigue el [primero](tino/tino-retire.png), mientras llega | [boceto](tino/boceto-retire.webp), [ventana vacía](tino/ventana-retire.webp), prompt 33 |
+| Transferí | Pasa una moneda de una mano a la otra, como entre dos cuentas suyas | boceto entregado, sin su visto | [boceto](tino/boceto-transferi.webp), [ventana vacía](tino/ventana-transferi.webp), prompt 34 |
 | Hablar | Se estira la oreja: te está escuchando (`oreja`) | en la muestra | no hace falta: el dibujo ya existe |
 | Las preguntas, los errores y la factura | **No va:** ahí se escribe o se lee, y en la factura habla el sello | decidido | |
 
-Mientras llegan los suyos, Me llegó, Presté, Retiré y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
+Mientras llegan los suyos, Presté y Transferí muestran a `anota`, que toma nota de lo que le vas a contar.
 
 **Primera impresión.** La lleva la cuenta de Astrid. Qué se aprobó y qué falta: [APROBADO](../APROBADO.md), ventana 1. No hay que dibujar nada nuevo.
 
@@ -146,9 +163,9 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 **Los archivos**
 
-1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que lo que se apoya termine a ras del borde.
+1. **El SVG** va a `assets/tino/tino-<pose>.svg`, sin datos de quién lo hizo. Es el original: no se redibuja. Solo se ajusta su recorte, para que el cuerpo termine a ras del borde. Lo que va por delante (una mano, el carriel) se ve completo.
 2. **El tamaño de la imagen:** los de una ventana van en `GRANDES`, dentro de `scripts/tino.mjs` (760 px de ancho); los de una categoría, en `CATEGORIAS` (500 px).
-3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté le hace falta.
+3. **El color:** si el café sale anaranjado, también en `CAFE_NARANJA`, dentro de `scripts/tino-luz.py`. A Gasté, a Me llegó y a Retiré les hace falta. Retiré llegó en PNG: es su original.
 4. **El pelo y la luz:** `node scripts/tino.mjs <pose>` crea el `.webp`, que es lo que muestra la app ([325](../DECISIONS/325-tino-con-luz-volumen-y-pelaje.md)).
 5. **Registrarlo:** su ancho y su alto en `TINO_ORIGINAL`, dentro de `modules/infra/ilustraciones.js`. Una categoría, además, en `TINO_DE_CATEGORIA`.
 6. **Sin internet:** el `.webp` se suma a la lista de `service-worker.js`. Al final, `node scripts/huellas.js`.
@@ -156,7 +173,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 **El lugar**
 
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
-- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde.
+- El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 7,7 % a la izquierda, y así el dedo cae entre las dos casillas, y 10,2 % hacia abajo, para que solo la mano pase del borde. Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura ya está en la muestra, en la función `mide()`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
 - Es la misma imagen en claro y en oscuro. Cambia el fondo, así que se revisa que las orejas y los bigotes se distingan en los dos.
 
