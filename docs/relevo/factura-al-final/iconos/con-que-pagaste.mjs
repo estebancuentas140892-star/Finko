@@ -19,9 +19,9 @@ const poner=([d,modo,ef])=>{document.querySelectorAll('.preg-lista>button').forE
  if(modo==='sin'){
   const cuerpo={Bancolombia:d.N}[n]||g;let c;
   if(n==='Efectivo')c=`<path fill="url(#${id})" fill-rule="evenodd" d="${d.EF[ef]}"/>`;
-  else if(n==='Davivienda'||n==='Daviplata')c=`<path fill="url(#${id})" d="${d.CA[n]}"/>`+ps.map(p=>`<path fill="url(#w${id})" stroke="#fff" stroke-width="${n==='Davivienda'?.55:.18}" d="${p.d}"/>`).join('');
+  else if(n==='Davivienda'||n==='Daviplata')c=`<path fill="url(#${id})" fill-rule="evenodd" d="${d.CA[n]}"/>`;
   else c=ps.map(p=>`<path fill="${p.f==='#fe0086'?'#fe0086':`url(#${id})`}" d="${p.d}"/>`).join('');
-  const bb={Bancolombia:'4.6 4.4 14.8 14.8',Nequi:'2.600 2.600 18.800 18.800',Davivienda:'1 1 22 22',Daviplata:'1 1 22 22',Nubank:'1.4 1.4 21.2 21.2',Efectivo:'0 0 24 24'}[n];
+  const bb={Bancolombia:'4.6 4.4 14.8 14.8',Nequi:'2.600 2.600 18.800 18.800',Davivienda:'2.600 2.600 18.800 18.800',Daviplata:'2.300 2.300 19.400 19.400',Nubank:'1.4 1.4 21.2 21.2',Efectivo:'0 0 24 24'}[n];
   s=`<svg class="lg" viewBox="${bb}" style="${canto(cuerpo[5],1.3)}"><defs>${gr(id,cuerpo)}${gr('w'+id,blanco)}</defs>${c}</svg>`;
  }else{
   const osc=n==='Bancolombia'?d.N:blanco;
@@ -38,4 +38,4 @@ await sembrar(q,estadoBase({perfil:{nombre:'Laura'},config:{nivel:'principiante'
 try{await q.click('.nav-item--registrar');await q.click('.ent [data-tipo="gasto"]');await q.waitForTimeout(500);await q.click('.ent [data-action="apunte-escribir"]');await q.waitForTimeout(500);await q.click('.preg-panel [data-valor="Restaurantes"]');await q.waitForTimeout(500);await q.click('.preg-opciones [data-valor="gusto"]');await q.waitForTimeout(500);
 for(const t of ['5','0','000'])await q.click(`#mano-teclas [data-tecla="${t}"]`);await q.click('#mano-pie button');await q.waitForTimeout(900);
 const html=await q.evaluate(()=>document.querySelector('.preg-lista').innerHTML);
-for(const [m,ef] of (c==='a'?[['sin','fajo'],['sin','monedero'],['sin','monedas'],['con','monedero']]:[['sin','monedero'],['con','monedero']])){await q.evaluate(h=>{document.querySelector('.preg-lista').innerHTML=h},html);await q.evaluate(poner,[data,m,ef]);await q.waitForTimeout(150);await q.screenshot({path:`/tmp/t/lg-${m}-${ef}-${tema}-${c}.png`})}}catch(e){console.log(j,e.message.slice(0,300))}await x.close()}}));await b.close();
+for(const [m,ef] of (c==='a'?[['sin','vueltiao'],['sin','bolsillo'],['sin','fajo'],['sin','monedas']]:[['sin','vueltiao']])){await q.evaluate(h=>{document.querySelector('.preg-lista').innerHTML=h},html);await q.evaluate(poner,[data,m,ef]);await q.waitForTimeout(150);await q.screenshot({path:`/tmp/t/lg-${m}-${ef}-${tema}-${c}.png`})}}catch(e){console.log(j,e.message.slice(0,300))}await x.close()}}));await b.close();

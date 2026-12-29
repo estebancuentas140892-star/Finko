@@ -31,5 +31,37 @@ def monedas():
     p=R(.8,20.200,8.600,3,1.450)|R(1.500,16.300,8,3,1.450)
     return (b-m.buffer(.9)-C(16.300,16.200,7.9)-p.buffer(.9))|m|(p-C(16.300,16.200,7.900))
 S['monedas']=monedas()
+# SEGUNDA VUELTA
+def billete(w=20,h=11.5,r=1.700,k=1.0):
+    b=R(-w/2,-h/2,w,h,r)-ring(0,0,3.300,1.100)-peso(0,0,.78)-C(-w/2+2.700,0,.95)-C(w/2-2.700,0,.95)
+    return b
+# 4. bolsillo de jean con los billetes asomados
+def bolsillo():
+    bo=soft(P((2.200,10.200),(21.8,10.2),(21.8,18.600),(12,23.600),(2.200,18.600)),.8)
+    cos=line('M4.300 14.600h15.400',.95,'flat')|line('M4.300 14.600v2.900l7.700 3.900 7.700-3.900v-2.900',.95,'flat')
+    bo=bo-line('M2 13.400h20',1.0,'flat')-line('M6 16.300l6 3.300 6-3.300',1.050)
+    b1=RO(R(4.200,2.600,9.400,14,1.300)-C(8.900,6.800,1.500),-13,(8.900,12)); b2=RO(R(10,1.400,9.4,15,1.300)-peso(14.700,5.500,.95,1.150),9,(14.700,12))
+    f=b2|(b1-b2.buffer(.85).convex_hull)
+    return (f-bo.convex_hull.buffer(.9)-box(0,9.300,24,24))|bo
+S['bolsillo']=bolsillo()
+# 5. tres billetes en abanico
+def abanico():
+    una=lambda a: RO(R(7.500,1.500,9,18,1.400),a,(12,24.500))
+    hue=lambda a: RO(peso(12,8.300,1.250,1.100),a,(12,24.500))
+    c=una(0)-hue(0); l=una(-24)-RO(C(12,5.900,1.500),-24,(12,24.500)); r=una(24)-RO(C(12,5.900,1.500),24,(12,24.500))
+    l=l-box(6.600,0,24,24); r=r-box(0,0,17.400,24)
+    g=T(SC(unary_union([c,l,r]),.9,.98,(12,12)),0,.4)
+    return g
+S['abanico']=abanico()
+# 6. el billete con el sombrero vueltiao puesto
+def vueltiao():
+    copa=fill('M7.300 8.200c.1-3.900 1-7 2.700-7 .9 0 1.200.7 2 .7s1.100-.7 2-.7c1.700 0 2.600 3.100 2.700 7z')
+    ala=fill('M.8 5.900c1 1.500 3.300 2.300 6.300 2.600h9.800c3-.3 5.300-1.100 6.300-2.600.4 3.500-4.800 6.200-11.200 6.200S.4 9.400.8 5.900z')
+    so=copa|ala
+    so=so-line('M7 7.300h10',.95,'flat')-line('M8 4.700h8',.9,'flat')
+    so=so-line('M3.500 8.900c2.400 1.400 5.200 1.900 8.500 1.900s6.100-.5 8.500-1.900',.8)
+    b=R(2.200,5,19.600,18.200,2)-peso(12,18,1.120,1.100)-C(5.400,17.700,1.050)-C(18.600,17.700,1.050)
+    return (b-(copa|ala).buffer(.9)-box(0,0,24,9))|so
+S['vueltiao']=vueltiao()
 json.dump({k:path(g) for k,g in S.items()},open(sys.argv[1],'w'))
 print({k:(len(path(g)),[round(v,1) for v in g.bounds]) for k,g in S.items()})
