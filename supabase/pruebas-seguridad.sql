@@ -33,7 +33,7 @@ begin
     assert sqlerrm = 'nino-sin-sincronizar', 'un niño que no está en su nube no recibe código: ' || sqlerrm;
   end;
   perform set_config('prueba.codigo', public.crear_codigo_nino('n-sofi', '{"version":"0.2"}'), true);
-  assert current_setting('prueba.codigo') ~ '^[A-HJ-KM-NP-Z2-9]{8}$', 'código de 8 letras sin ambiguas: ' || current_setting('prueba.codigo');
+  assert current_setting('prueba.codigo') ~ '^[0-9]{8}$', 'código de 8 números: ' || current_setting('prueba.codigo');
   assert (select count(*) from public.codigos_nino) = 1, 'el padre ve su código';
 end $$;
 
@@ -57,22 +57,18 @@ begin
   exception when insufficient_privilege then null;
   end;
   begin
-    perform public.canjear_codigo_nino('ZZZZZZZZ');
+    perform count(*) from public.intentos_codigo;
     raise exception 'debía fallar';
-  exception when others then
-    assert sqlerrm = 'codigo-invalido', 'un código inventado no entra: ' || sqlerrm;
+  exception when insufficient_privilege then null;
   end;
-  -- El código se escribe como sea: con guion, espacio o minúsculas.
+  assert not exists (select 1 from public.canjear_codigo_nino('ZZZZZZZZ')), 'un código inventado no entra';
+  -- El código se escribe como sea: con guion o espacio.
   select c.token into t from public.canjear_codigo_nino(
-    lower(substr(current_setting('prueba.codigo'), 1, 4)) || '-' || substr(current_setting('prueba.codigo'), 5), 'Prueba') c;
+    substr(current_setting('prueba.codigo'), 1, 4) || '-' || substr(current_setting('prueba.codigo'), 5), 'Prueba') c;
   assert length(t) = 64, 'el canje entrega un token largo';
   perform set_config('prueba.token', t, true);
-  begin
-    perform public.canjear_codigo_nino(current_setting('prueba.codigo'));
-    raise exception 'debía fallar';
-  exception when others then
-    assert sqlerrm = 'codigo-invalido', 'el código sirve una sola vez: ' || sqlerrm;
-  end;
+  assert not exists (select 1 from public.canjear_codigo_nino(current_setting('prueba.codigo'))),
+    'el código sirve una sola vez';
 
   assert (select count(*) from public.nino_bajar(t)) = 3, 'el niño baja su perfil, su progreso y su movimiento';
   assert not exists (select 1 from public.nino_bajar(t) r where r.coleccion = 'cuentas' or r.id like 'n-tomi%'),
@@ -167,6 +163,73 @@ begin
     raise exception 'debía fallar';
   exception when insufficient_privilege then null;
   end;
+end $$;
+
+-- ── El límite de intentos del código (005) ────────────────────────
+reset role;
+delete from public.intentos_codigo;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000000a1","role":"authenticated"}', true);
+select set_config('prueba.codigo', public.crear_codigo_nino('n-sofi', '{}'), true);
+reset role;
+set local role anon;
+
+do $$
+begin
+  perform set_config('request.headers', '{"cf-connecting-ip":"203.0.113.7"}', true);
+  for i in 1..10 loop
+    assert not exists (select 1 from public.canjear_codigo_nino('no-es-' || i)), 'los primeros 10 fallos solo dicen que no';
+  end loop;
+  begin
+    perform public.canjear_codigo_nino(current_setting('prueba.codigo'));
+    raise exception 'debía fallar';
+  exception when sqlstate 'PT429' then null;
+  end;
+  -- Escribir otra dirección en x-forwarded-for no abre otro cupo.
+  perform set_config('request.headers', '{"cf-connecting-ip":"203.0.113.7","x-forwarded-for":"198.51.100.9"}', true);
+  begin
+    perform public.canjear_codigo_nino('otro');
+    raise exception 'debía fallar';
+  exception when sqlstate 'PT429' then null;
+  end;
+  -- En IPv6 cuenta la red, no la dirección.
+  for i in 1..10 loop
+    perform set_config('request.headers', '{"cf-connecting-ip":"2001:db8:1:2::' || i || '"}', true);
+    perform public.canjear_codigo_nino('no-es');
+  end loop;
+  begin
+    perform public.canjear_codigo_nino('no-es');
+    raise exception 'debía fallar';
+  exception when sqlstate 'PT429' then null;
+  end;
+  -- El bloqueo de una conexión no toca a las demás: el código sigue vivo.
+  perform set_config('request.headers', '{"cf-connecting-ip":"203.0.113.8"}', true);
+  assert exists (select 1 from public.canjear_codigo_nino(current_setting('prueba.codigo'))), 'desde otra conexión sí entra';
+  -- Entre todas las conexiones, 100 fallos (ya van 20).
+  for i in 1..80 loop
+    perform set_config('request.headers', '{"cf-connecting-ip":"198.51.100.' || i || '"}', true);
+    perform public.canjear_codigo_nino('no-es');
+  end loop;
+  perform set_config('request.headers', '{"cf-connecting-ip":"203.0.113.8"}', true);
+  begin
+    perform public.canjear_codigo_nino('no-es');
+    raise exception 'debía fallar';
+  exception when sqlstate 'PT429' then null;
+  end;
+end $$;
+
+-- Pasados 10 minutos se puede otra vez, y no queda rastro de los fallos.
+reset role;
+update public.intentos_codigo set cuando = cuando - interval '11 minutes';
+set local role anon;
+do $$
+begin
+  assert not exists (select 1 from public.canjear_codigo_nino('no-es')), 'a los 10 minutos se puede otra vez';
+end $$;
+reset role;
+do $$
+begin
+  assert (select count(*) from public.intentos_codigo) = 1, 'los fallos viejos se borran';
 end $$;
 
 rollback;

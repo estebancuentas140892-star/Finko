@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-29. Última tarea cerrada: Gasté completo. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-29. Última tarea cerrada: Tino anota en "Dime cuánto hay". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Tino anota en "Dime cuánto hay" - 2026-12-29**
+Con la calculadora queda el saludo ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1180.
+
 **Gasté completo, con la factura al final - 2026-12-29**
 Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). Siguen los otros cuatro. SW v1179.
 
@@ -40,9 +43,6 @@ Con coma, signos y porcentaje, en los tres niveles ([ADR 387](DECISIONS/387-el-t
 
 **El + empieza por qué y cómo, con Tino - 2026-12-29**
 Primera parte de Registrar ([ADR 381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)). SW v1175.
-
-**Tino, grande o no sale, en los pequeños - 2026-12-28**
-El saludo sube junto al logo ([ADR 386](DECISIONS/386-tino-grande-o-no-sale-en-los-pequenos.md)). SW v1174.
 
 ---
 

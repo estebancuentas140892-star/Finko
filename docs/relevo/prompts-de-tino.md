@@ -1198,3 +1198,32 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, gotas, líneas de movimiento, el carriel, la hebilla ni un segundo Tino. Dos brazos, dos manos y dos orejas.
 ```
+
+## 39. "Dime cuánto hay", solo las cejas
+
+Astrid, 2026-12-29, pidió seguir lo recomendado: publicar con el dibujo de hoy y ajustar las cejas aparte. Se adjuntan el [dibujo](tino/tino-escribe.svg) y el [boceto](tino/boceto-cejas.webp).
+
+```text
+Te adjunto dos archivos:
+
+1. TINO ESCRIBIENDO (tino-escribe): mi dibujo, ya aprobado. Es la base y casi todo se queda igual.
+2. EL BOCETO DE LAS CEJAS (boceto-cejas): a la izquierda, cómo están hoy; a la derecha, unas rayas azules con números que dicen por dónde va cada ceja. Las rayas son solo una guía: no las dibujes.
+
+QUÉ PASA HOY: Tino anota cuánto dinero hay, muy concentrado. El dibujo está muy bien, pero las puntas de las cejas suben hacia el centro de la frente y parece preocupado. Quiero que se vea atento y tranquilo.
+
+CAMBIA SOLO ESTAS TRES COSAS:
+1. LA CEJA DEL OJO GRANDE baja y queda cerca del ojo, siguiendo la misma inclinación del párpado de arriba. Es casi recta, con una curva muy suave, y su punta de adentro ya no se levanta. Mismo grosor, largo y color de hoy.
+2. LA CEJA DEL OJO PEQUEÑO baja y queda cerca del ojo, casi plana. Llega hasta el contorno de la cabeza, sin salirse.
+3. LAS DOS ARRUGUITAS entre las cejas se quitan. Ahí queda el pelo liso, del mismo color.
+
+NO CAMBIES NADA MÁS: la cabeza, el hocico, los ojos, los párpados, las pupilas, la lengua, las orejas, el cuerpo, las manos, el lápiz y la libreta quedan idénticos, en el mismo lugar y del mismo tamaño.
+
+OJO CON LA EXPRESIÓN: no es rabia. Las cejas no forman una V ni aplastan los ojos: entre cada ceja y su ojo se ve una franja de pelo. Tampoco es tristeza ni sueño.
+
+ENTRÉGAME UNA SOLA IMAGEN: el mismo dibujo con las cejas nuevas, en SVG, o en PNG de 2048 px de ancho con fondo transparente de verdad, con el mismo tamaño y la misma posición de mi dibujo. Sin las rayas azules ni los números.
+
+ANTES DE ENTREGAR, REVISA:
+1. Mira solo la cara, del tamaño de una estampilla. ¿Lo primero que piensas es "está concentrado"? Si parece preocupado, baja más la punta de adentro. Si parece bravo, súbela un poquito.
+2. Pon tu dibujo encima del mío. ¿Solo cambian las cejas y las arruguitas?
+Si algo falla, corrígelo antes de entregar.
+```

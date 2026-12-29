@@ -87,7 +87,7 @@ body .pu--abierto > .pu-cuadro { margin: 0 var(--pu-salto) -20px; padding-top: 2
   /* Si no cabe completo, no sale. */
   @container (max-height: 80px) { html[data-teclado] .pu--abierto .pu-globo { visibility: hidden; } }
   html[data-teclado] body:not(.kid) .pu--abierto > .pu-cuadro { margin: 0; padding: 0 12px 14px; background: none; }
-  html[data-teclado="finko"]:has(.pu--abierto) .bandeja--flotante { box-shadow: none; }
+  #onboarding[data-open] ~ .bandeja--flotante { box-shadow: none; }
 }
 /* En los más bajitos, "Ver mi dinero" espera a que bajen las teclas. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
