@@ -63,6 +63,8 @@ const _bandejas = new WeakMap();
 
 /** Lo abierto ahora. */
 let _abierta = null;
+/** El foco vuelve al campo sin que eso la abra otra vez. */
+let _callado = false;
 
 const _contexto = (campo) => ({ movil: _esMovil(), telefono: S.config?.tecladoTelefono === true, propia: _bandejas.has(campo) });
 
@@ -129,6 +131,7 @@ export function cerrarTecladoFlotante({ soltar = false } = {}) {
   const abierta = _abierta;
   if (!abierta) return;
   _abierta = null;
+  const conFoco = abierta.bandeja.contains(document.activeElement);
   abierta.bandeja.remove();
   abierta.cerrarCuenta();
   const raiz = document.documentElement;
@@ -139,6 +142,8 @@ export function cerrarTecladoFlotante({ soltar = false } = {}) {
   }
   raiz.style.removeProperty('--fk-kp-flotante');
   if (soltar && document.activeElement === abierta.campo) abierta.campo.blur();
+  // Con teclado físico, "Listo" deja en el campo y no al principio de la página.
+  if (conFoco) { _callado = true; abierta.campo.focus({ preventScroll: true }); _callado = false; }
   if (abierta.campo.value !== abierta.valor) abierta.campo.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
@@ -160,12 +165,16 @@ export function initTecladoFlotante() {
   }, { capture: true, passive: true });
   document.addEventListener('focusin', (e) => {
     const campo = e.target;
-    if (campo?.matches?.(CAMPO_FLOTANTE) && pideFlotante(campo, _contexto(campo))) abrirTecladoFlotante(campo);
+    if (!_callado && campo?.matches?.(CAMPO_FLOTANTE) && pideFlotante(campo, _contexto(campo))) abrirTecladoFlotante(campo);
   });
   document.addEventListener('focusout', (e) => {
-    if (_abierta?.campo !== e.target) return;
+    if (_abierta?.campo !== e.target && !_abierta?.bandeja.contains(e.target)) return;
     // Un cuadro después: el foco que sigue ya llegó (otro monto abre su bandeja).
-    setTimeout(() => { if (_abierta && document.activeElement !== _abierta.campo) cerrarTecladoFlotante(); }, 0);
+    // En la propia bandeja (con teclado físico) sigue abierta.
+    setTimeout(() => {
+      const foco = document.activeElement;
+      if (_abierta && foco !== _abierta.campo && !_abierta.bandeja.contains(foco)) cerrarTecladoFlotante();
+    }, 0);
   });
   // Tocar fuera cierra (un toque, no un desplazamiento: ese no da `click`).
   document.addEventListener('click', (e) => {

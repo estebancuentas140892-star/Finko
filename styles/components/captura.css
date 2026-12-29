@@ -173,6 +173,7 @@
    pieza. Todas las teclas miden lo mismo; por dentro, puntas suaves, y solo las
    cuatro de afuera, redondas. */
 .kp-zona {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--fk-space-1);
@@ -305,9 +306,11 @@
 .kp-cuenta + .tviva__sub { display: none; }
 
 /* Esconder las teclas o cambiarlas por las del teléfono: no se ven (ADR 387
-   D3). Las lee el lector de pantalla y salen al llegar con Tab. */
+   D3). Las lee el lector de pantalla y salen al llegar con Tab, encima de las
+   teclas: así nada se corre bajo el dedo. */
 .kp__aparte { display: flex; flex-wrap: wrap; justify-content: center; }
-.kp-zona:not(.kp-oculto) > .kp__aparte:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kp-zona:not(.kp-oculto) > .kp__aparte { position: absolute; top: 0; left: 0; z-index: 2; border-radius: var(--fk-radius-md); background: var(--fk-tecla-signo); box-shadow: var(--fk-tecla-sombra); }
+.kp-zona:not(.kp-oculto) > .kp__aparte:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kp-oculto .kp__ocultar-aparte { display: none; }
 .kp__sistema {
   min-height: 44px;
