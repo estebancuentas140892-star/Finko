@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **Rama:** `claude/project-thread-qj7g1a`, PR 246, ADR 383. 2026-12-28, 7:25 p. m. Sigue el PR 255 (cuenta de Carlos Mario, sin uso), con todo lo suyo.
-- **Se espera:** que escoja la forma de los cuadros del centro; lo demás ya está aprobado.
+- **Se espera:** que escoja [la forma de los cuadros del centro](relevo/cuadros-del-centro/README.md); lo demás ya está aprobado.
 - **Siguiente paso:** ponerla, todas las pruebas, unirlo sin preguntar otra vez y poner al día el lienzo.
 
 ### La app rápida, publicada (cuenta de Carlos Mario)
