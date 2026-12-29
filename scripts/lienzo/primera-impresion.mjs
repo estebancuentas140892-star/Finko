@@ -13,6 +13,7 @@ const accion = (p, nombre) => p.locator(`#onboarding [data-action="${nombre}"]`)
 const banco = (p, id) => p.locator(`#onboarding [data-action="lugar-abrir"][data-lugar="${id}"]`).click();
 const valor = (p, v) => p.locator('#lugar-monto').fill(v);
 const guardarTeclado = (p) => p.locator('#lugar-monto').blur();
+const tecla = (p, t) => p.locator(`.bandeja--flotante [data-tecla="${t}"]`).click();
 
 async function nombre(p, texto = 'Laura', acepta = true) {
   if (texto) await p.locator('#onboarding-nombre').fill(texto);
@@ -165,7 +166,7 @@ export default {
         { id: 'lugares', titulo: 'Los lugares', dice: 'Los más usados, con su color. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
         { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. “Quitar” devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
         { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
-        { id: 'cuenta', titulo: 'Hizo una cuenta', dice: 'El resultado sale en grande y la operación, debajo. “Listo” deja solo el resultado.', antes: async (p) => { await enNequi(p); for (const t of ['120', '000', '÷', '3']) await teclas(p, t); }, foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'cuenta', titulo: 'Hizo una cuenta', dice: 'El resultado sale en grande y la operación, debajo. “Listo” deja solo el resultado.', antes: async (p) => { await enNequi(p); for (const t of ['1', '2', '0', '000', '÷', '3']) await tecla(p, t); }, foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'listo', titulo: 'Bajó el teclado', dice: 'Con un solo lugar, su casilla lleva el color del banco. Ahora puede ver su dinero o agregar otro.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio', '[data-action="lugar-otros"]': 'otros' } },
         { id: 'otros', titulo: 'Tocó “Otro lugar”', dice: 'Los demás bancos. “Otro” es para lo que no está.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); }, toca: { '[data-lugar="otro-nuevo"]': 'otro-nuevo', '[data-action="lugar-otros-cerrar"]': 'lugares' } },
