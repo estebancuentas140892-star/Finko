@@ -92,3 +92,26 @@ mm=cruz(19,16.2,2.5,.78)
 for n,k in (('black','k'),('platino','t')):
     O[n]=[[k,path(G(cu.difference(chip.buffer(.35)).difference(mm.buffer(.02))))],['y' if k=='k' else 'o',path(G(chip.difference(lin)))],['y' if k=='k' else 'n',path(G(mm))]]
 json.dump(O,open('/tmp/t/otro.json','w'))
+# tres disenos de la misma tarjeta: K de dia (black), T de noche (platino)
+O=json.load(open('/tmp/t/otro.json'))
+def chipo(x,y,w=5.8,h=4.7):
+    c=rb(x,y,x+w,y+h,1.15); cy=y+h/2
+    l=U([LineString([(x-.4,cy),(x+w*.29,cy)]),LineString([(x+w*.71,cy),(x+w+.4,cy)]),rb(x+w*.28,y+h*.23,x+w*.72,y+h*.77,.6).boundary]).buffer(.2)
+    return c,c.difference(l)
+def ondas(cx,cy,rs=(1.5,3,4.5),w=.42,a=42):
+    return U([LineString([(cx+r*math.cos(math.radians(t)),cy+r*math.sin(math.radians(t))) for t in range(-a,a+1,6)]).buffer(w) for r in rs])
+R=lambda g,a:rotate(g,a,origin=(12,12))
+for s,k,ac,mas_ in (('K','k','y','y'),('T','t','o','n')):
+    # 1. dos tarjetas: la de atras, dorada, asoma por arriba
+    fr=R(rb(.4,7.2,22.4,22,2.6),-6); at=R(rb(3.2,2.2,23.4,16,2.6),7)
+    c,ch=chipo(3.4,11.2); m=cruz(18.2,18.1,2.45,.78); c,ch,m=(R(g,-6) for g in (c,ch,m))
+    O['dos'+s]=[[ac,path(lim(at.difference(fr.buffer(.7))))],[k,path(fr.difference(c.buffer(.35)).difference(m))],[ac,path(ch)],[mas_,path(m)]]
+    # 2. de pie, con chip y ondas de pago sin contacto
+    fr=rb(4.4,.2,19.6,23.8,2.7); c,ch=chipo(6.9,3.4,5.4,5.6); on=ondas(12.6,6.2,(1.6,3.1,4.6),.42,38); m=cruz(12,17.2,3.5,1.1)
+    c,ch,on,m=(R(g,8) for g in (c,ch,on,m)); fr=R(fr,8)
+    O['pie'+s]=[[k,path(fr.difference(c.buffer(.35)).difference(on).difference(m))],[ac,path(ch)],[mas_,path(U([on,m]))]]
+    # 3. el + en una moneda dorada, en la esquina, y una curva grabada
+    fr=R(rb(.2,2.6,22.6,18.4,2.7),-6); mo=Point(18.3,17.6).buffer(5.6,32); cr=cruz(18.3,17.6,3.3,1.05)
+    c,ch=chipo(3.4,5.8); on=ondas(9.2,8.15,(1.6,3,4.4),.4,38); c,ch,on=(R(g,-6) for g in (c,ch,on))
+    O['moneda'+s]=[[k,path(lim(fr.difference(mo.buffer(.75)).difference(c.buffer(.35)).difference(on)))],[ac,path(U([ch,on]))],['y',path(mo.difference(cr))],['n',path(cr)]]
+json.dump(O,open('/tmp/t/otro.json','w'))
