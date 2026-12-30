@@ -30,7 +30,7 @@
   - 2026-12-29. Las secciones no llevan flecha. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
-  - 2026-12-29. El teclado hace cuentas (387), con relieve y color ([imagen](aprobado/teclado-con-relieve.jpg), [401](DECISIONS/401-el-teclado-con-relieve.md)), en la app. El de letras se quita.
+  - 2026-12-29. El teclado hace cuentas (387), con relieve y color ([imagen](aprobado/teclado-con-relieve.jpg), 401): de noche, escogido; [de día](relevo/teclado-de-dia/README.md), falta. El de letras se quita.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). También, contar hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** de a una
