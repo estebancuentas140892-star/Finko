@@ -1,0 +1,215 @@
+diff --git a/assets/svg/iconos/secciones/anota-documento.svg b/assets/svg/iconos/secciones/anota-documento.svg
+new file mode 100644
+index 00000000..0a4c44ee
+--- /dev/null
++++ b/assets/svg/iconos/secciones/anota-documento.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 22.1l2.15-1.5l2.15 1.5l2.1-1.5l0-7.5l-12.8 0l0 7.5l2.1 1.5l2.15-1.5zM8.54 16.17l-.16-.04l-.19-.12l-.1-.14l-.06-.21l.01-.17l.08-.21l.16-.16l.15-.07l.17-.02l2.26 0l.16 .04l.14 .09l.12 .12l.07 .15l.02 .23l-.06 .21l-.15 .17l-.19 .11l-.17 .03zM13.4 16.18l-.22-.05l-.19-.12l-.1-.14l-.06-.21l.01-.17l.08-.21l.16-.16l.15-.07l.17-.02l2.06 0l.16 .04l.14 .09l.12 .12l.07 .15l.02 .23l-.06 .21l-.15 .17l-.19 .11l-.17 .03zM8.6 18.77l-.17-.02l-.19-.11l-.15-.17l-.06-.21l.02-.23l.11-.19l.17-.15l.21-.06l6.92 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM18.35 2.8l-.13-.38l-.1-.18l-.25-.31l-.15-.14l-.34-.21l-.19-.08l-.39-.09l-9.4-.01l-.4 .05l-.19 .05l-.37 .18l-.31 .25l-.25 .31l-.18 .37l-.09 .39l-.01 7.5l12.8 0l0-7.3zM8.54 5.77l-.21-.06l-.17-.15l-.09-.14l-.04-.22l.04-.22l.09-.14l.17-.15l.21-.06l6.92 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM8.54 8.57l-.16-.04l-.19-.12l-.12-.19l-.04-.22l.04-.22l.09-.14l.17-.15l.21-.06l4.32 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM22.15 12.54l.27-.12l.16-.14l.14-.26l.03-.29l-.06-.22l-.16-.24l-.24-.16l-.29-.06l-20 0l-.29 .06l-.24 .16l-.16 .24l-.06 .29l.06 .29l.16 .24l.24 .16l.29 .06zM2.22 2.99l.2-.37l.32-.28l.38-.16l.43-.04l.18-.05l.24-.13l.2-.2l.09-.16l.06-.18l.03-.18l-.01-.19l-.05-.18l-.08-.16l-.11-.15l-.14-.13l-.16-.09l-.18-.06l-.18-.03l-.34 .02l-.35 .05l-.34 .09l-.42 .18l-.51 .32l-.34 .3l-.38 .47l-.22 .4l-.2 .57l-.07 .45l-.02 2.99l.07 .27l.15 .24l.2 .19l.25 .12l.19 .04l.18 0l.19-.04l.17-.07l.15-.11l.13-.13l.11-.15l.07-.17l.04-.28l0-2.57zM21.14 2.28l.24 .14l.2 .2l.14 .24l.1 .26l.03 .31l0 2.57l.02 .19l.05 .17l.09 .17l.12 .14l.14 .12l.17 .09l.17 .05l.19 .02l.19-.02l.17-.05l.24-.15l.13-.13l.15-.24l.07-.27l-.02-2.99l-.07-.45l-.2-.57l-.22-.4l-.38-.47l-.34-.3l-.51-.32l-.42-.18l-.58-.13l-.45-.03l-.18 .03l-.18 .06l-.16 .09l-.14 .13l-.11 .15l-.08 .16l-.05 .18l-.01 .19l.03 .18l.06 .18l.15 .23l.14 .13l.16 .1l.26 .08l.43 .04zM.28 21.01l.06 .34l.11 .34l.14 .32l.17 .31l.21 .28l.24 .26l.27 .23l.29 .2l.31 .17l.57 .2l.34 .06l.45 .03l.27-.05l.17-.08l.15-.11l.18-.22l.11-.25l.03-.28l-.05-.27l-.08-.17l-.11-.15l-.14-.13l-.24-.13l-.18-.05l-.43-.04l-.38-.16l-.22-.18l-.24-.34l-.1-.26l-.03-.31l-.02-2.76l-.05-.17l-.15-.24l-.2-.19l-.25-.12l-.19-.04l-.18 0l-.19 .04l-.17 .07l-.15 .11l-.13 .13l-.11 .15l-.07 .17l-.04 .28l0 2.6zM21.35 23.66l.34-.11l.32-.14l.51-.32l.27-.23l.24-.26l.26-.37l.17-.31l.2-.57l.06-.34l.03-.41l0-2.69l-.07-.27l-.15-.24l-.2-.19l-.25-.12l-.19-.04l-.18 0l-.19 .04l-.17 .07l-.15 .11l-.13 .13l-.11 .15l-.07 .17l-.04 .28l-.01 2.74l-.06 .27l-.12 .25l-.28 .32l-.24 .14l-.26 .1l-.52 .06l-.25 .11l-.15 .11l-.13 .14l-.09 .16l-.06 .18l-.03 .27l.03 .19l.06 .17l.16 .23l.22 .18l.17 .08l.27 .05l.45-.03z"/></svg>
+diff --git a/assets/svg/iconos/secciones/anota-hablar.svg b/assets/svg/iconos/secciones/anota-hablar.svg
+new file mode 100644
+index 00000000..d22fb032
+--- /dev/null
++++ b/assets/svg/iconos/secciones/anota-hablar.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.66 1.1l-.42 .15l-.41 .19l-.39 .24l-.36 .26l-.33 .31l-.31 .33l-.26 .36l-.24 .39l-.19 .41l-.15 .42l-.11 .44l-.07 .45l-.02 .45l0 4.6l.02 .45l.07 .45l.11 .44l.15 .42l.19 .41l.24 .39l.26 .36l.31 .33l.33 .31l.36 .26l.39 .24l.41 .19l.42 .15l.44 .11l.45 .07l.45 .02l.45-.02l.45-.07l.44-.11l.42-.15l.41-.19l.39-.24l.36-.26l.33-.31l.31-.33l.26-.36l.24-.39l.19-.41l.15-.42l.11-.44l.07-.45l.02-.45l0-4.6l-.02-.45l-.07-.45l-.11-.44l-.15-.42l-.19-.41l-.24-.39l-.26-.36l-.31-.33l-.33-.31l-.36-.26l-.39-.24l-.41-.19l-.42-.15l-.44-.11l-.45-.07l-.45-.02l-.45 .02l-.45 .07zM10.1 5.51l-.15-.05l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM10.15 8.12l-.2-.06l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM10.15 10.72l-.2-.06l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM3.37 12.97l.66 1.87l.98 1.58l.15 .19l1.32 1.31l1.58 1l.21 .1l1.76 .61l.92 .11l0 .86l-2.67 .01l-.34 .08l-.3 .18l-.17 .17l-.18 .3l-.07 .23l-.02 .23l.02 .23l.07 .23l.18 .3l.17 .17l.19 .13l.22 .09l.35 .05l7.2 0l.23-.02l.34-.12l.19-.13l.24-.26l.15-.32l.04-.23l-.01-.35l-.12-.34l-.13-.19l-.17-.17l-.19-.13l-.22-.09l-.23-.04l-2.67-.01l0-.86l.92-.11l1.87-.66l1.68-1.05l1.4-1.4l1.05-1.68l.63-1.76l.05-.23l.19-1.73l-.01-.92l-.1-.29l-.12-.18l-.23-.2l-.28-.13l-.3-.05l-.3 .05l-.19 .07l-.25 .19l-.19 .25l-.1 .29l-.02 .74l-.18 1.56l-.49 1.43l-.81 1.27l-1.07 1.07l-1.27 .81l-1.43 .49l-1.5 .17l-1.5-.17l-1.43-.49l-1.27-.81l-1.07-1.07l-.81-1.27l-.49-1.43l-.18-1.56l-.01-.64l-.04-.2l-.07-.19l-.19-.25l-.25-.19l-.19-.07l-.2-.04l-.2 0l-.2 .04l-.19 .07l-.18 .12l-.14 .14l-.12 .18l-.07 .19l-.05 .3l.01 .72z"/></svg>
+diff --git a/assets/svg/iconos/secciones/cambio-hoja.svg b/assets/svg/iconos/secciones/cambio-hoja.svg
+new file mode 100644
+index 00000000..63d3666e
+--- /dev/null
++++ b/assets/svg/iconos/secciones/cambio-hoja.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 2h8.2l4.7 4.7v13A2.3 2.3 0 0 1 17.2 22H6.8a2.3 2.3 0 0 1-2.3-2.3V4.1A2.1 2.1 0 0 1 6.6 2ZM8 9.2v1.9h8V9.2Zm0 3.7v1.9h8v-1.9Zm0 3.7v1.9h5v-1.9Z"/></svg>
+diff --git a/assets/svg/iconos/secciones/cambio-nube.svg b/assets/svg/iconos/secciones/cambio-nube.svg
+new file mode 100644
+index 00000000..8a79b147
+--- /dev/null
++++ b/assets/svg/iconos/secciones/cambio-nube.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 19.6a5.1 5.1 0 0 1-.7-10.15A6.6 6.6 0 0 1 18.5 8.9a5.4 5.4 0 0 1-.6 10.7ZM12 9.2 8.3 13.1h2.4v3.7h2.6v-3.7h2.4Z"/></svg>
+diff --git a/index.html b/index.html
+index 53a4b74e..ffc4199a 100644
+--- a/index.html
++++ b/index.html
+@@ -389,6 +389,10 @@
+     <symbol id="i-boton-repite" viewBox="0 0 24 24"><path d="M20.5 11.5A8.5 8.5 0 1 1 18 6M20.5 3v5h-5"/></symbol>
+     <symbol id="i-ruta-ajustes" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.63 1.72l-.51-.37l-.28-.16l-.29-.13l-.6-.2l-.63-.1l-.64 0l-.31 .04l-.32 .06l-.6 .2l-.29 .13l-.54 .33l-.25 .2l-.45 .45l-.37 .51l-.23 .44l-.47-.15l-.62-.1l-.64 0l-.31 .04l-.32 .06l-.6 .2l-.29 .13l-.54 .33l-.48 .42l-.42 .48l-.33 .54l-.24 .59l-.15 .62l-.05 .63l.05 .63l.06 .31l.15 .47l-.44 .23l-.51 .37l-.45 .45l-.2 .25l-.33 .54l-.13 .29l-.2 .6l-.06 .32l-.05 .63l.05 .63l.15 .62l.24 .59l.33 .54l.42 .48l.48 .42l.26 .17l.44 .23l-.15 .47l-.1 .62l0 .64l.04 .31l.15 .62l.24 .59l.33 .54l.2 .25l.45 .45l.51 .37l.57 .29l.6 .2l.63 .1l.64 0l.62-.1l.47-.15l.23 .44l.37 .51l.45 .45l.25 .2l.54 .33l.29 .13l.3 .11l.62 .15l.63 .05l.63-.05l.62-.15l.59-.24l.54-.33l.48-.42l.42-.48l.17-.26l.23-.44l.47 .15l.62 .1l.64 0l.31-.04l.62-.15l.59-.24l.28-.16l.51-.37l.45-.45l.37-.51l.29-.57l.2-.6l.1-.63l0-.64l-.1-.62l-.15-.47l.44-.23l.51-.37l.45-.45l.2-.25l.33-.54l.13-.29l.11-.3l.15-.62l.05-.63l-.05-.63l-.15-.62l-.24-.59l-.33-.54l-.42-.48l-.48-.42l-.26-.17l-.44-.23l.15-.47l.1-.62l0-.64l-.04-.31l-.15-.62l-.11-.3l-.29-.57l-.17-.26l-.42-.48l-.48-.42l-.54-.33l-.59-.24l-.62-.15l-.63-.05l-.63 .05l-.31 .06l-.47 .15l-.23-.44l-.17-.26l-.2-.25zM12.58 8.7l-.58 .6l-.58-.6l-.47-.6l-.36-.59l-.25-.59l-.09-.29l-.1-.58l-.02-.57l.06-.59l.13-.56l.19-.46l.25-.38l.29-.29l.35-.19l.39-.1l.42 0l.39 .1l.35 .19l.15 .13l.27 .34l.22 .42l.16 .51l.06 .29l.06 .59l-.02 .57l-.1 .58l-.09 .29l-.25 .59l-.17 .29l-.41 .6zM10.08 9.25l.01 .84l-.84-.01l-.75-.09l-.67-.17l-.59-.24l-.27-.14l-.49-.34l-.41-.39l-.38-.46l-.3-.48l-.2-.47l-.09-.44l.01-.41l.11-.38l.21-.35l.29-.29l.35-.21l.38-.11l.2-.02l.43 .04l.45 .15l.48 .25l.24 .16l.46 .38l.39 .41l.34 .49l.14 .27l.24 .59l.09 .33l.13 .71zM14.75 10.08l-.84 .01l.01-.84l.09-.75l.17-.67l.24-.59l.14-.27l.34-.49l.39-.41l.46-.38l.48-.3l.47-.2l.44-.09l.41 .01l.38 .11l.35 .21l.29 .29l.21 .35l.11 .38l.02 .2l-.04 .43l-.15 .45l-.25 .48l-.16 .24l-.38 .46l-.41 .39l-.49 .34l-.27 .14l-.59 .24l-.33 .09l-.71 .13zM8.7 11.42l.6 .58l-.6 .58l-.6 .47l-.59 .36l-.59 .25l-.29 .09l-.58 .1l-.57 .02l-.59-.06l-.56-.13l-.46-.19l-.38-.25l-.29-.29l-.19-.35l-.1-.39l0-.42l.1-.39l.19-.35l.13-.15l.34-.27l.42-.22l.51-.16l.29-.06l.59-.06l.57 .02l.58 .1l.29 .09l.59 .25l.29 .17l.6 .41zM15.3 12.58l-.6-.58l.6-.58l.6-.47l.59-.36l.59-.25l.29-.09l.58-.1l.57-.02l.59 .06l.56 .13l.46 .19l.38 .25l.29 .29l.19 .35l.1 .39l0 .42l-.1 .39l-.19 .35l-.13 .15l-.34 .27l-.42 .22l-.51 .16l-.29 .06l-.59 .06l-.57-.02l-.58-.1l-.29-.09l-.59-.25l-.29-.17l-.6-.41zM9.25 13.92l.84-.01l-.01 .84l-.09 .75l-.17 .67l-.24 .59l-.14 .27l-.34 .49l-.39 .41l-.46 .38l-.48 .3l-.47 .2l-.44 .09l-.41-.01l-.38-.11l-.35-.21l-.29-.29l-.21-.35l-.11-.38l-.02-.2l.04-.43l.15-.45l.25-.48l.16-.24l.38-.46l.41-.39l.49-.34l.27-.14l.59-.24l.33-.09l.71-.13zM13.92 14.75l-.01-.84l.84 .01l.75 .09l.67 .17l.59 .24l.27 .14l.49 .34l.41 .39l.38 .46l.3 .48l.2 .47l.09 .44l-.01 .41l-.11 .38l-.21 .35l-.29 .29l-.35 .21l-.38 .11l-.2 .02l-.43-.04l-.45-.15l-.48-.25l-.24-.16l-.46-.38l-.39-.41l-.34-.49l-.14-.27l-.24-.59l-.09-.33l-.13-.71zM11.42 15.3l.58-.6l.58 .6l.47 .6l.36 .59l.25 .59l.09 .29l.1 .58l.02 .57l-.06 .59l-.13 .56l-.19 .46l-.25 .38l-.29 .29l-.35 .19l-.39 .1l-.42 0l-.39-.1l-.35-.19l-.15-.13l-.27-.34l-.22-.42l-.16-.51l-.06-.29l-.06-.59l.02-.57l.1-.58l.09-.29l.25-.59l.17-.29l.41-.6zM13.35 12.11l-.04 .21l-.11 .29l-.11 .18l-.21 .24l-.27 .17l-.19 .08l-.21 .05l-.32 .02l-.21-.04l-.29-.11l-.18-.11l-.24-.21l-.12-.17l-.13-.29l-.05-.21l-.02-.32l.04-.21l.11-.29l.11-.18l.21-.24l.17-.12l.29-.13l.21-.05l.32-.02l.21 .04l.29 .11l.18 .11l.24 .21l.12 .17l.13 .29l.05 .21z"/></symbol>
+     <symbol id="i-ruta-familia" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.82 11.69l-.2 .27l-.33 .56l-.43 .98l-2.16 6.22l20.64 0l-2.07-6.62l-.26-.7l-.46-.93l-.37-.54l-.43-.48l-.6-.49l-.68 .19l-.66 .05l-.29-.02l-.52-.08l-.68-.23l-.04 .55l-.2 .68l-.26 .53l-.32 .42l-.52 .48l-.44 .28l-.55 .23l-.5 .11l-.72 .03l-.33-.04l-.43-.1l-.55-.23l-.39-.23l-.26-.21l-.48-.52l-.18-.28l-.21-.4l-.18-.56l-.07-.45l-.01-.29l-.4 .15l-.57 .14l-.52 .04l-.51-.03l0 .08l-.64 .34l-.55 .4l-.24 .22zM9.01 16.32l-1.66 1.95l-1.67-1.95l1.67-1.94zM12 14.38l1.66 1.94l-1.66 1.95l-1.66-1.95zM16.65 14.38l1.67 1.94l-1.67 1.95l-1.66-1.95zM1.55 21.83l.22 .16l.29 .1l.35 .03l.42 0l.01 .84l.05 .23l.13 .2l.11 .11l.2 .13l.23 .05l.24-.01l.22-.08l.19-.14l.14-.19l.09-.3l.01-.84l2.56 0l.01 .84l.09 .3l.14 .19l.12 .1l.22 .1l.23 .04l.23-.04l.22-.1l.12-.1l.14-.19l.09-.3l.01-.84l2.56 0l.01 .84l.09 .3l.14 .19l.12 .1l.22 .1l.23 .04l.23-.04l.22-.1l.12-.1l.14-.19l.09-.3l.01-.84l2.56 0l.01 .84l.09 .3l.14 .19l.12 .1l.22 .1l.23 .04l.23-.04l.22-.1l.12-.1l.14-.19l.09-.3l.01-.84l2.56 0l.01 .84l.09 .3l.14 .19l.12 .1l.22 .1l.23 .04l.23-.04l.22-.1l.12-.1l.14-.19l.09-.3l.01-.84l.43 0l.34-.03l.15-.05l.26-.13l.2-.18l.07-.12l.09-.26l.01-.15l-.02-.29l-1.75 0l-.14-.13l-.14-.07l-.31-.06l-.31 .06l-.14 .07l-.14 .13l-3 0l-.14-.13l-.14-.07l-.31-.06l-.31 .06l-.14 .07l-.14 .13l-3 0l-.14-.13l-.14-.07l-.31-.06l-.31 .06l-.14 .07l-.14 .13l-3 0l-.14-.13l-.14-.07l-.31-.06l-.31 .06l-.14 .07l-.14 .13l-3 0l-.14-.13l-.14-.07l-.31-.06l-.31 .06l-.14 .07l-.14 .13l-1.75 0l-.02 .29l.05 .29l.05 .12zM4.52 7.54l.2 .39l.27 .37l.49 .45l.38 .23l.41 .18l.44 .1l.45 .04l.66-.08l.63-.24l.43-.27l.17-.39l.24-.38l.33-.4l.25-.23l.1-.42l.03-.59l-.94 .24l-.6 .11l-1.28 .16l-1.32 .07l-.61-.01l-.92-.07l.05 .31zM19.48 5.35l-.2-.39l-.27-.37l-.49-.45l-.38-.23l-.41-.18l-.66-.13l-.45 0l-.66 .13l-.41 .18l-.56 .37l-.31 .31l-.37 .56l-.18 .41l-.13 .66l0 .45l.13 .64l.25 .23l.33 .4l.24 .38l.17 .39l.43 .27l.63 .24l.44 .07l.45 0l.66-.13l.6-.28l.53-.42l.29-.34l.33-.58l.14-.43l.08-.66l-.04-.45zM14.36 9.3l-.12-.36l-.28-.5l-.25-.29l-.44-.35l-.52-.24l-.37-.09l-.57-.02l-.38 .06l-.36 .12l-.49 .28l-.29 .24l-.36 .45l-.17 .34l-.15 .55l-.03 .57l.06 .37l.12 .36l.28 .5l.39 .42l.3 .22l.34 .17l.55 .16l.57 .02l.38-.06l.53-.2l.32-.2l.42-.38l.23-.31l.17-.34l.15-.55l.03-.57zM2.14 5.43l.32 .16l.79 .26l.96 .17l1.08 .09l1.19-.01l.62-.04l.62-.07l1.17-.19l.54-.13l.98-.31l.83-.37l.34-.2l.29-.22l.24-.22l.18-.23l.12-.24l.05-.25l-.02-.26l-.08-.21l-.15-.16l-.19-.11l-.34-.05l-.25 .04l-.72 .26l-1.24 .36l-1.27 .26l-1.29 .16l-1.3 .06l-.65 0l-1.29-.09l-1.39-.21l-.38 .03l-.29 .15l-.14 .16l-.09 .2l-.01 .25l.02 .13l.1 .24l.15 .21l.22 .2zM9.89 2.35l-1.39 .27l-1.69 .21l-1.69 .09l-1.41-.03l0 .38l.65 .06l1.24 .03l.63-.01l1.25-.11l1.24-.21l1.23-.3zM8.69 .22l-.28-.18l-.32-.14l-.34-.11l-.37-.06l-.41-.03l-.43 .02l-.43 .06l-.39 .09l-.35 .13l-.32 .16l-.29 .2l-.25 .23l-.21 .25l-.18 .29l-.15 .32l-.15 .5l1.28 .02l1.63-.09l1.63-.2l1.25-.24l-.23-.47l-.2-.28l-.23-.25zM18.77 2l-.1-.37l-.12-.23l-.16-.21l-.28-.27l-.34-.19l-.25-.08l-.39-.05l-.26 .02l-.38 .11l-.23 .12l-.21 .15l-.26 .29l-.2 .34l-.08 .25l-.04 .39l.02 .26l.06 .25l.13 .3l.64-.16l.5-.04l.28 .01l.6 .1l.48 .15l.27 .13l.16-.25l.14-.37l.04-.25z"/></symbol>
++    <symbol id="i-cambio-hoja" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 2h8.2l4.7 4.7v13A2.3 2.3 0 0 1 17.2 22H6.8a2.3 2.3 0 0 1-2.3-2.3V4.1A2.1 2.1 0 0 1 6.6 2ZM8 9.2v1.9h8V9.2Zm0 3.7v1.9h8v-1.9Zm0 3.7v1.9h5v-1.9Z"/></symbol>
++    <symbol id="i-cambio-nube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 19.6a5.1 5.1 0 0 1-.7-10.15A6.6 6.6 0 0 1 18.5 8.9a5.4 5.4 0 0 1-.6 10.7ZM12 9.2 8.3 13.1h2.4v3.7h2.6v-3.7h2.4Z"/></symbol>
++    <symbol id="i-anota-documento" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 22.1l2.15-1.5l2.15 1.5l2.1-1.5l0-7.5l-12.8 0l0 7.5l2.1 1.5l2.15-1.5zM8.54 16.17l-.16-.04l-.19-.12l-.1-.14l-.06-.21l.01-.17l.08-.21l.16-.16l.15-.07l.17-.02l2.26 0l.16 .04l.14 .09l.12 .12l.07 .15l.02 .23l-.06 .21l-.15 .17l-.19 .11l-.17 .03zM13.4 16.18l-.22-.05l-.19-.12l-.1-.14l-.06-.21l.01-.17l.08-.21l.16-.16l.15-.07l.17-.02l2.06 0l.16 .04l.14 .09l.12 .12l.07 .15l.02 .23l-.06 .21l-.15 .17l-.19 .11l-.17 .03zM8.6 18.77l-.17-.02l-.19-.11l-.15-.17l-.06-.21l.02-.23l.11-.19l.17-.15l.21-.06l6.92 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM18.35 2.8l-.13-.38l-.1-.18l-.25-.31l-.15-.14l-.34-.21l-.19-.08l-.39-.09l-9.4-.01l-.4 .05l-.19 .05l-.37 .18l-.31 .25l-.25 .31l-.18 .37l-.09 .39l-.01 7.5l12.8 0l0-7.3zM8.54 5.77l-.21-.06l-.17-.15l-.09-.14l-.04-.22l.04-.22l.09-.14l.17-.15l.21-.06l6.92 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM8.54 8.57l-.16-.04l-.19-.12l-.12-.19l-.04-.22l.04-.22l.09-.14l.17-.15l.21-.06l4.32 0l.21 .06l.14 .1l.12 .19l.04 .16l-.02 .23l-.11 .19l-.17 .15l-.21 .06zM22.15 12.54l.27-.12l.16-.14l.14-.26l.03-.29l-.06-.22l-.16-.24l-.24-.16l-.29-.06l-20 0l-.29 .06l-.24 .16l-.16 .24l-.06 .29l.06 .29l.16 .24l.24 .16l.29 .06zM2.22 2.99l.2-.37l.32-.28l.38-.16l.43-.04l.18-.05l.24-.13l.2-.2l.09-.16l.06-.18l.03-.18l-.01-.19l-.05-.18l-.08-.16l-.11-.15l-.14-.13l-.16-.09l-.18-.06l-.18-.03l-.34 .02l-.35 .05l-.34 .09l-.42 .18l-.51 .32l-.34 .3l-.38 .47l-.22 .4l-.2 .57l-.07 .45l-.02 2.99l.07 .27l.15 .24l.2 .19l.25 .12l.19 .04l.18 0l.19-.04l.17-.07l.15-.11l.13-.13l.11-.15l.07-.17l.04-.28l0-2.57zM21.14 2.28l.24 .14l.2 .2l.14 .24l.1 .26l.03 .31l0 2.57l.02 .19l.05 .17l.09 .17l.12 .14l.14 .12l.17 .09l.17 .05l.19 .02l.19-.02l.17-.05l.24-.15l.13-.13l.15-.24l.07-.27l-.02-2.99l-.07-.45l-.2-.57l-.22-.4l-.38-.47l-.34-.3l-.51-.32l-.42-.18l-.58-.13l-.45-.03l-.18 .03l-.18 .06l-.16 .09l-.14 .13l-.11 .15l-.08 .16l-.05 .18l-.01 .19l.03 .18l.06 .18l.15 .23l.14 .13l.16 .1l.26 .08l.43 .04zM.28 21.01l.06 .34l.11 .34l.14 .32l.17 .31l.21 .28l.24 .26l.27 .23l.29 .2l.31 .17l.57 .2l.34 .06l.45 .03l.27-.05l.17-.08l.15-.11l.18-.22l.11-.25l.03-.28l-.05-.27l-.08-.17l-.11-.15l-.14-.13l-.24-.13l-.18-.05l-.43-.04l-.38-.16l-.22-.18l-.24-.34l-.1-.26l-.03-.31l-.02-2.76l-.05-.17l-.15-.24l-.2-.19l-.25-.12l-.19-.04l-.18 0l-.19 .04l-.17 .07l-.15 .11l-.13 .13l-.11 .15l-.07 .17l-.04 .28l0 2.6zM21.35 23.66l.34-.11l.32-.14l.51-.32l.27-.23l.24-.26l.26-.37l.17-.31l.2-.57l.06-.34l.03-.41l0-2.69l-.07-.27l-.15-.24l-.2-.19l-.25-.12l-.19-.04l-.18 0l-.19 .04l-.17 .07l-.15 .11l-.13 .13l-.11 .15l-.07 .17l-.04 .28l-.01 2.74l-.06 .27l-.12 .25l-.28 .32l-.24 .14l-.26 .1l-.52 .06l-.25 .11l-.15 .11l-.13 .14l-.09 .16l-.06 .18l-.03 .27l.03 .19l.06 .17l.16 .23l.22 .18l.17 .08l.27 .05l.45-.03z"/></symbol>
++    <symbol id="i-anota-hablar" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.66 1.1l-.42 .15l-.41 .19l-.39 .24l-.36 .26l-.33 .31l-.31 .33l-.26 .36l-.24 .39l-.19 .41l-.15 .42l-.11 .44l-.07 .45l-.02 .45l0 4.6l.02 .45l.07 .45l.11 .44l.15 .42l.19 .41l.24 .39l.26 .36l.31 .33l.33 .31l.36 .26l.39 .24l.41 .19l.42 .15l.44 .11l.45 .07l.45 .02l.45-.02l.45-.07l.44-.11l.42-.15l.41-.19l.39-.24l.36-.26l.33-.31l.31-.33l.26-.36l.24-.39l.19-.41l.15-.42l.11-.44l.07-.45l.02-.45l0-4.6l-.02-.45l-.07-.45l-.11-.44l-.15-.42l-.19-.41l-.24-.39l-.26-.36l-.31-.33l-.33-.31l-.36-.26l-.39-.24l-.41-.19l-.42-.15l-.44-.11l-.45-.07l-.45-.02l-.45 .02l-.45 .07zM10.1 5.51l-.15-.05l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM10.15 8.12l-.2-.06l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM10.15 10.72l-.2-.06l-.16-.13l-.08-.13l-.04-.2l.04-.2l.08-.13l.16-.13l.2-.06l3.7 0l.2 .06l.12 .09l.09 .12l.06 .2l-.02 .2l-.09 .18l-.16 .13l-.2 .06zM3.37 12.97l.66 1.87l.98 1.58l.15 .19l1.32 1.31l1.58 1l.21 .1l1.76 .61l.92 .11l0 .86l-2.67 .01l-.34 .08l-.3 .18l-.17 .17l-.18 .3l-.07 .23l-.02 .23l.02 .23l.07 .23l.18 .3l.17 .17l.19 .13l.22 .09l.35 .05l7.2 0l.23-.02l.34-.12l.19-.13l.24-.26l.15-.32l.04-.23l-.01-.35l-.12-.34l-.13-.19l-.17-.17l-.19-.13l-.22-.09l-.23-.04l-2.67-.01l0-.86l.92-.11l1.87-.66l1.68-1.05l1.4-1.4l1.05-1.68l.63-1.76l.05-.23l.19-1.73l-.01-.92l-.1-.29l-.12-.18l-.23-.2l-.28-.13l-.3-.05l-.3 .05l-.19 .07l-.25 .19l-.19 .25l-.1 .29l-.02 .74l-.18 1.56l-.49 1.43l-.81 1.27l-1.07 1.07l-1.27 .81l-1.43 .49l-1.5 .17l-1.5-.17l-1.43-.49l-1.27-.81l-1.07-1.07l-.81-1.27l-.49-1.43l-.18-1.56l-.01-.64l-.04-.2l-.07-.19l-.19-.25l-.25-.19l-.19-.07l-.2-.04l-.2 0l-.2 .04l-.19 .07l-.18 .12l-.14 .14l-.12 .18l-.07 .19l-.05 .3l.01 .72z"/></symbol>
+     <symbol id="i-ruta-telefono" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.67 8.84l.46 .28l.54 .25l.62 .21l.69 .17l.76 .14l.82 .09l.87 .06l.91 .02l.96-.02l.99-.06l1.01-.1l1.02-.15l.97-.18l.93-.21l.89-.24l.83-.27l.77-.29l.7-.32l.63-.33l.55-.35l.47-.37l.38-.38l.28-.4l.18-.39l.07-.41l-.05-.43l-.15-.34l-.25-.26l-.31-.16l-.37-.07l-.19 0l-.41 .08l-1.18 .47l-1 .35l-1.01 .3l-1.03 .27l-1.04 .23l-1.05 .19l-1.06 .15l-1.06 .11l-1.07 .07l-1.06 .03l-1.06-.01l-1.06-.05l-1.05-.1l-1.26-.17l-.41 .02l-.19 .05l-.34 .15l-.27 .24l-.17 .3l-.07 .38l.06 .43l.17 .37l.27 .34zM10.27 5.74l1.51-.14l1.5-.23l1.46-.31l.72-.18l1.36-.43l-.1-.59l-.19 .26l-1.85-1.72l-1.4 2.05l-1.85-1.72l-1.39 2.12l-1.85-1.66l-1.38 2.13l-.24-.21l.04 .59l1.43 .09l.73 .01zM15.41 .95l-.39-.4l-.44-.34l-.47-.29l-.53-.21l-.57-.16l-.61-.08l-.66-.02l-.71 .05l-.7 .12l-.64 .18l-.57 .23l-.52 .29l-.45 .34l-.4 .38l-.34 .44l-.28 .48l-.22 .53l-.17 .56l-.13 .81l1.38-2.14l1.86 1.66l1.39-2.15l1.87 1.75l1.4-2.06l1.87 1.74l-.33-.75l-.3-.51zM4.71 20.59l.05 .3l.17 .56l.28 .52l.17 .23l.42 .42l.49 .33l.26 .12l.56 .17l.59 .06l8.89-.01l.3-.05l.56-.17l.26-.12l.49-.33l.42-.42l.33-.49l.22-.54l.12-.58l.01-11.82l-.52 .28l-.75 .33l-.82 .31l-.87 .28l-.92 .25l-.97 .22l-1.01 .18l-1.04 .15l-1.02 .11l-1.03 .06l-.99 .02l-1-.02l-.91-.06l-.87-.11l-.82-.15l-.69-.17l-.37-.12zM8.97 14.2l-.03 .27l-.06 .18l-.13 .24l-.12 .14l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.24-.13l-.14-.12l-.12-.14l-.13-.24l-.06-.18l-.03-.27l.03-.27l.06-.18l.08-.16l.17-.22l.22-.17l.16-.08l.18-.06l.27-.03l.27 .03l.18 .06l.16 .08l.22 .17l.12 .14l.13 .24l.06 .18zM11.77 14.2l-.03 .27l-.06 .18l-.13 .24l-.12 .14l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.24-.13l-.14-.12l-.12-.14l-.13-.24l-.06-.18l-.03-.27l.01-.18l.08-.27l.08-.16l.17-.22l.22-.17l.16-.08l.18-.06l.27-.03l.27 .03l.18 .06l.16 .08l.22 .17l.12 .14l.13 .24l.08 .27zM14.57 14.2l-.03 .27l-.06 .18l-.13 .24l-.12 .14l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.24-.13l-.14-.12l-.12-.14l-.13-.24l-.06-.18l-.03-.27l.03-.27l.06-.18l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.27 .03l.18 .06l.16 .08l.22 .17l.12 .14l.13 .24l.06 .18zM17.37 14.2l-.03 .27l-.06 .18l-.13 .24l-.12 .14l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.24-.13l-.14-.12l-.12-.14l-.13-.24l-.06-.18l-.03-.27l.03-.27l.06-.18l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.18 .01l.27 .08l.16 .08l.22 .17l.12 .14l.13 .24l.06 .18zM8.97 18.4l-.01 .18l-.08 .27l-.08 .16l-.17 .22l-.22 .17l-.16 .08l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.16-.08l-.22-.17l-.17-.22l-.08-.16l-.06-.18l-.03-.27l.01-.18l.08-.27l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.27 .03l.18 .06l.24 .13l.14 .12l.17 .22l.08 .16l.06 .18zM11.76 18.22l0 .36l-.08 .27l-.08 .16l-.17 .22l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.16-.08l-.22-.17l-.17-.22l-.08-.16l-.06-.18l-.03-.27l.01-.18l.08-.27l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.27 .03l.18 .06l.24 .13l.14 .12l.17 .22l.08 .16zM14.57 18.4l-.01 .18l-.08 .27l-.08 .16l-.17 .22l-.14 .12l-.24 .13l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.16-.08l-.22-.17l-.17-.22l-.08-.16l-.06-.18l-.03-.27l.01-.18l.08-.27l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.27 .03l.18 .06l.24 .13l.14 .12l.17 .22l.08 .16l.06 .18zM17.37 18.4l-.03 .27l-.06 .18l-.08 .16l-.17 .22l-.22 .17l-.16 .08l-.18 .06l-.27 .03l-.27-.03l-.18-.06l-.16-.08l-.22-.17l-.17-.22l-.08-.16l-.06-.18l-.03-.27l.01-.18l.08-.27l.08-.16l.17-.22l.14-.12l.24-.13l.18-.06l.27-.03l.27 .03l.18 .06l.24 .13l.14 .12l.17 .22l.08 .16l.06 .18z"/></symbol>
+     <symbol id="i-aviso-sombrero" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.52 7.2l.41 .25l.49 .22l.56 .18l.62 .16l.68 .12l.73 .09l.78 .05l.82 .02l.86-.02l.89-.05l.91-.1l.91-.13l.88-.16l.83-.19l.8-.21l.74-.24l.69-.27l.63-.28l.57-.3l.49-.32l.42-.33l.34-.34l.25-.35l.17-.36l.06-.36l-.04-.39l-.14-.31l-.22-.23l-.28-.15l-.33-.06l-.18 .01l-.36 .07l-1.06 .42l-.89 .31l-.91 .28l-.93 .24l-.93 .2l-.94 .17l-.95 .14l-.96 .1l-.95 .06l-.96 .03l-.95-.02l-.95-.04l-.94-.09l-1.13-.15l-.37 .02l-.18 .04l-.3 .14l-.24 .21l-.15 .27l-.07 .34l.05 .38l.16 .34l.24 .31zM10.45 4.41l1.35-.13l1.35-.2l1.31-.28l.64-.16l1.23-.39l-.1-.52l-.16 .23l-1.67-1.55l-1.25 1.85l-1.66-1.55l-1.25 1.9l-1.66-1.48l-1.24 1.9l-.22-.18l.04 .53l1.28 .07l.66 .01zM15.06 .11l-.35-.36l-.39-.31l-.43-.25l-.47-.19l-.51-.14l-.55-.08l-.6-.01l-.63 .04l-.63 .11l-.57 .16l-.52 .21l-.46 .25l-.41 .31l-.35 .35l-.31 .39l-.25 .43l-.2 .47l-.15 .51l-.12 .72l1.25-1.92l1.66 1.49l1.25-1.92l1.68 1.56l1.25-1.84l1.68 1.55l-.29-.67l-.27-.45zM.01 21.41l-.07 .45l.04 .44l.07 .22l.22 .39l.32 .33l.38 .23l.44 .11l.23 .02l20.95-.02l.22-.04l.42-.18l.18-.12l.32-.33l.22-.39l.07-.22l.04-.44l-.02-.23l-.13-.43l-6.18-13.67l-1.05 .42l-.78 .25l-.83 .22l-.87 .2l-.91 .17l-1.85 .22l-.95 .06l-.89 .02l-.86-.02l-.78-.05l-.78-.09l-.72-.13l-.68-.17zM10.01 10.51l.07-.16l.08-.1l.12-.07l.17-.03l3.14 0l.21 .08l.15 .16l.04 .12l.01 .13l-.5 5l-.07 .21l-.16 .15l-.22 .05l-2.15 0l-.2-.08l-.15-.16l-.05-.17l-.5-5zM13.6 19.14l-.08 .24l-.19 .34l-.26 .28l-.21 .16l-.23 .11l-.37 .11l-.39 .01l-.26-.04l-.36-.13l-.22-.14l-.28-.26l-.16-.21l-.16-.35l-.06-.25l-.01-.39l.04-.26l.08-.24l.19-.34l.26-.28l.21-.16l.23-.11l.37-.11l.39-.01l.26 .04l.36 .13l.22 .14l.28 .26l.16 .21l.16 .35l.06 .25l.01 .39z"/></symbol>
+     <symbol id="p-parte-apartados" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.99 23.6c.13-.04 .32-.24 .36-.37c.02-.08 .03-.34 .02-.98l-.01-.88 5.64 0l5.64 0-.01 .88c-.01 1.01-.01 1.02 .17 1.2c.18 .18 .17 .17 1.33 .17c1.15 0 1.14 .01 1.32-.17c.18-.18 .18-.19 .17-1.2l-.01-.87 .17-.01c.78-.07 1.41-.6 1.65-1.38l.06-.17 0-2.36l.01-2.36-.12 .06l-.13 .06-10.25 0l-10.25 0-.13-.06l-.12-.06 .01 2.36l0 2.36 .06 .17c.24 .8 .97 1.38 1.73 1.38l.09 0-.01 .88c-.01 .64 0 .9 .02 .98c.04 .12 .23 .33 .35 .36c.12 .04 2.11 .04 2.24 .01zM9.89 18.79c-.73-.27-.79-1.21-.1-1.53l.14-.07 2.07 0l2.07 0 .14 .07c.31 .14 .47 .4 .47 .74c0 .34-.16 .6-.47 .74l-.14 .07-2.05 0c-1.64 .01-2.06 0-2.13-.02zM12 14.03l10.25 0 .13 .06l.12 .06 0-2.9l0-2.9-.12 .06l-.13 .06-10.25 0l-10.25 0-.13-.06l-.12-.06 0 2.9l0 2.9 .12-.06l.13-.06 10.25 0zM9.89 12.04c-.73-.27-.79-1.21-.1-1.53l.14-.07 2.07 0l2.07 0 .14 .07c.31 .14 .47 .4 .47 .74c0 .34-.16 .6-.47 .74l-.14 .07-2.05 0c-1.64 .01-2.06 0-2.13-.02zM12 7.28l10.25 0 .13 .06l.12 .06-.01-2.36l0-2.36-.06-.17c-.19-.64-.64-1.1-1.25-1.3l-.24-.07-8.94 0l-8.94 0-.24 .07c-.59 .2-1.02 .62-1.23 1.23l-.08 .22 0 2.37l-.01 2.37 .12-.06l.13-.06 10.25 0zM9.89 5.29c-.73-.27-.79-1.21-.1-1.53l.14-.07 2.07 0l2.07 0 .14 .07c.64 .29 .64 1.19 0 1.48l-.14 .07-2.05 0c-1.64 .01-2.06 0-2.13-.02z"/></symbol>
+@@ -465,6 +469,9 @@
+   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+     <linearGradient id="ruta-ajustes-metal" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="var(--fk-ruta-ajustes-1)"/><stop offset=".3" stop-color="var(--fk-ruta-ajustes-2)"/><stop offset=".55" stop-color="var(--fk-ruta-ajustes-3)"/><stop offset=".75" stop-color="var(--fk-ruta-ajustes-4)"/><stop offset="1" stop-color="var(--fk-ruta-ajustes-3)"/></linearGradient>
+     <linearGradient id="ruta-familia-metal" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="var(--fk-ruta-familia-1)"/><stop offset=".3" stop-color="var(--fk-ruta-familia-2)"/><stop offset=".55" stop-color="var(--fk-ruta-familia-3)"/><stop offset=".75" stop-color="var(--fk-ruta-familia-4)"/><stop offset="1" stop-color="var(--fk-ruta-familia-3)"/></linearGradient>
++    <linearGradient id="cambio-hoja" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="color-mix(in srgb, var(--fk-parte-analisis-fuerte), white 38%)"/><stop offset=".45" stop-color="var(--fk-parte-analisis-fuerte)"/><stop offset=".6" stop-color="color-mix(in srgb, var(--fk-parte-analisis-fuerte), white 30%)"/><stop offset="1" stop-color="color-mix(in srgb, var(--fk-parte-analisis-fuerte), black 28%)"/></linearGradient>
++    <linearGradient id="cambio-foto" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="color-mix(in srgb, var(--fk-cambio-foto), white 38%)"/><stop offset=".45" stop-color="var(--fk-cambio-foto)"/><stop offset=".6" stop-color="color-mix(in srgb, var(--fk-cambio-foto), white 30%)"/><stop offset="1" stop-color="color-mix(in srgb, var(--fk-cambio-foto), black 28%)"/></linearGradient>
++    <linearGradient id="cambio-voz" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="color-mix(in srgb, var(--fk-cambio-voz), white 38%)"/><stop offset=".45" stop-color="var(--fk-cambio-voz)"/><stop offset=".6" stop-color="color-mix(in srgb, var(--fk-cambio-voz), white 30%)"/><stop offset="1" stop-color="color-mix(in srgb, var(--fk-cambio-voz), black 28%)"/></linearGradient>
+     <linearGradient id="ruta-telefono-metal" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="var(--fk-ruta-telefono-1)"/><stop offset=".3" stop-color="var(--fk-ruta-telefono-2)"/><stop offset=".55" stop-color="var(--fk-ruta-telefono-3)"/><stop offset=".75" stop-color="var(--fk-ruta-telefono-4)"/><stop offset="1" stop-color="var(--fk-ruta-telefono-3)"/></linearGradient>
+     <linearGradient id="aviso-metal" gradientUnits="userSpaceOnUse" x1="4" y1="1" x2="19" y2="23"><stop offset="0" stop-color="var(--fk-aviso-1)"/><stop offset=".3" stop-color="var(--fk-aviso-2)"/><stop offset=".55" stop-color="var(--fk-aviso-3)"/><stop offset=".75" stop-color="var(--fk-aviso-4)"/><stop offset="1" stop-color="var(--fk-aviso-3)"/></linearGradient>
+   </svg>
+diff --git a/modules/dominio/config/legal.js b/modules/dominio/config/legal.js
+index 73b24d77..e08c8875 100644
+--- a/modules/dominio/config/legal.js
++++ b/modules/dominio/config/legal.js
+@@ -23,10 +23,10 @@ export const VERSION_LEGAL = '0.3';
+  * (ADR 398 D11). Una idea por línea. Se reescribe en cada subida de `VERSION_LEGAL`.
+  */
+ export const CAMBIOS_LEGALES = [
+-  'Los términos ahora son cortos, por preguntas',
+-  'Si creas una cuenta, queda una copia en la nube',
+-  'La foto de un recibo se lee fuera de tu celular',
+-  '"Hablar" usa el servicio de voz de tu navegador',
++  ['cambio-hoja', 'cambio-hoja', 'Los términos ahora son cortos, por preguntas'],
++  ['ruta-telefono-metal', 'cambio-nube', 'Si creas una cuenta, queda una copia en la nube'],
++  ['cambio-foto', 'anota-documento', 'La foto de un recibo se lee fuera de tu celular'],
++  ['cambio-voz', 'anota-hablar', '"Hablar" usa el servicio de voz de tu navegador'],
+ ];
+ 
+ /**
+diff --git a/modules/ui/aceptacion-legal.js b/modules/ui/aceptacion-legal.js
+index 5623c58a..700ce972 100644
+--- a/modules/ui/aceptacion-legal.js
++++ b/modules/ui/aceptacion-legal.js
+@@ -120,7 +120,7 @@ export function initAceptacionLegal() {
+           <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
+           <h2 id="aceptacion-legal-titulo" tabindex="-1">Lo que cambió</h2>
+         </div>
+-        <ul class="acepta__cambios" id="aceptacion-legal-cambio">${CAMBIOS_LEGALES.map(c => `<li>${c}</li>`).join('')}</ul>
++        <ul class="acepta__cambios" id="aceptacion-legal-cambio">${CAMBIOS_LEGALES.map(([color, dibujo, texto]) => `<li style="--metal:url(#${color})">${icon(dibujo)}<span>${texto}</span></li>`).join('')}</ul>
+         ${renderBloqueAceptacion()}
+         <button type="submit" class="pu-boton">Aceptar y continuar</button>
+       </form>`;
+diff --git a/styles/saludo.css b/styles/saludo.css
+index 338e22d0..409d89a7 100644
+--- a/styles/saludo.css
++++ b/styles/saludo.css
+@@ -285,21 +285,21 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp
+    En los documentos y "Lo que aceptas", el título es una casilla más: del verde de los
+    botones, con el logo. Todas miden igual, no tocan los lados y encajan. Sin líneas. */
+ .sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: var(--fk-emblema-sombra); }
+-body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); }
+-body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 10px; box-shadow: var(--fk-hoja-luz); }
++body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); box-shadow: var(--fk-saludo-abajo-luz); }
++body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 14px; }
+ body:not(.kid) :is(#modal-legal .modal__header.modal__header, .acepta__cabeza) { position: relative; justify-content: center; min-height: 62px; margin: 0 10px; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: 24px 24px 0 0; background: var(--fk-emblema-alto); }
+ body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2, #aceptacion-legal-titulo) { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
+ body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: var(--fk-pz-sobre); }
+ body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal__body { padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+ .legal-doc .legal-doc__resumen { margin: 0 0 6px; padding: 4px 10px 16px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-pz-sobre); }
+ .legal-doc .legal-doc__resumen + div > details:first-child { border-radius: 7px; }
+-:is(.legal-doc__resumen, .acepta__cambios) li::before { background: var(--fk-pz-girasol); }
++.legal-doc__resumen li::before { background: var(--fk-pz-girasol); }
+ body:not(.kid) #modal-legal .legal-doc details { box-shadow: var(--fk-emblema-pieza); }
+ body:not(.kid) #modal-legal .legal-doc details[open] > summary { border-radius: 7px 7px 0 0; background: var(--fk-emblema-solo); color: var(--fk-pz-sobre); }
+ body:not(.kid) #modal-legal .legal-doc details[open] > summary::after { border-color: var(--fk-pz-girasol); }
+ body:not(.kid) #modal-legal .legal-doc details[open] > div { padding-top: 14px; }
+ body:not(.kid) #modal-legal .modal::before { position: absolute; top: 3px; left: calc(50% - 20px); margin: 0; }
+-body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { gap: 6px; padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
++body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { gap: 6px; padding: 14px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+ body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: relative; justify-content: center; min-height: 72px; margin: 0; padding: 4px var(--fk-esquina-ancho); border-radius: 24px 24px 7px 7px; background: var(--fk-emblema-solo); }
+ body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc { border-radius: 7px; box-shadow: var(--fk-emblema-pieza); }
+ body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc:last-child { border-radius: 7px 7px 24px 24px; }
+@@ -307,22 +307,25 @@ body:not(.kid) .pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar { position: absol
+ #onboarding-leer-titulo:focus-visible, #aceptacion-legal-titulo:focus-visible { outline: none; }
+ /* "Lo que cambió": quien ya usa Finko acepta de nuevo, con las mismas piezas (ADR 398 D11). */
+ .acepta { --pu-punta: 7px; --pu-curva: 24px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+-body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { display: flex; align-items: center; margin: 0 0 -6px; }
++body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { display: flex; align-items: center; margin: 0; border-radius: 24px 24px 7px 7px; }
+ #aceptacion-legal-titulo { margin: 0; font-weight: var(--fk-font-extrabold); line-height: 1.15; }
+-.acepta__cambios { display: grid; gap: 10px; margin: 0; padding: 6px 16px 18px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-pz-sobre); font-size: 1.0625rem; font-weight: var(--fk-font-medium); line-height: 1.35; list-style: none; }
+-.acepta li { position: relative; padding-left: 20px; text-wrap: balance; }
+-.acepta li::before { position: absolute; top: 0.45em; left: 2px; width: 8px; height: 8px; border-radius: 50%; content: ''; }
++/* Neutro y sin relieve: no se toca. El color, en los dibujos. */
++.acepta__cambios { display: grid; margin: 0; padding: 6px 0; border-radius: 7px; background: var(--fk-pz-neutra); font-size: 1.0625rem; font-weight: var(--fk-font-medium); line-height: 1.35; }
++.acepta li { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 13px; padding: 7px 16px; text-wrap: balance; }
++.acepta li > .icon { width: 36px; height: 36px; fill: var(--metal); stroke: none; filter: var(--fk-emblema-sombra); }
+ .acepta__docs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+ .acepta__docs > .pu-leer-doc.pu-leer-doc { padding-inline: 4px; border-radius: 7px; box-shadow: var(--fk-emblema-pieza); font-size: min(1.0625rem, 4.7vw); }
+ .acepta .pu-casilla > .pu-aceptar.pu-aceptar { box-shadow: var(--fk-emblema-pieza); }
+ .acepta > .pu-boton { border-radius: 7px 7px 24px 24px; }
+-body:not(.light-theme) .acepta { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); }
++.light-theme .acepta { --fk-pieza-nombre: var(--fk-loma-1); --fk-aceptar-hueco: var(--fk-loma-2); }
++body:not(.light-theme) .acepta { --fk-pz-neutra: var(--fk-noche-abajo-2); --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); }
+ /* Acostado, lo que cambió a un lado y lo que se toca al otro: todo a la vista. */
+ @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+   body #aceptacion-legal .modal { max-width: 720px; }
+   #form-aceptacion-legal { display: grid; grid-template: auto 1fr 1fr / 1.15fr 1fr; }
+-  body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { border-radius: 24px 7px 0 0; }
+-  #form-aceptacion-legal .acepta__cambios { grid-area: 2 / 1 / 4; align-content: center; gap: 8px; padding-bottom: 14px; border-radius: 0 0 7px 24px; }
++  body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { border-radius: 24px 7px 7px; }
++  #form-aceptacion-legal .acepta__cambios { grid-area: 2 / 1 / 4; align-content: center; padding: 0; border-bottom-left-radius: 24px; }
++  .acepta li { padding-block: 4px; }
+   #form-aceptacion-legal .acepta__docs > :last-child.pu-leer-doc.pu-leer-doc { border-radius: 7px 24px 7px 7px; }
+   #form-aceptacion-legal .pu-casilla { display: grid; }
+   #form-aceptacion-legal .pu-boton { border-radius: 7px 7px 24px; }
+diff --git a/styles/themes.css b/styles/themes.css
+index e370da70..47c67ec8 100644
+--- a/styles/themes.css
++++ b/styles/themes.css
+@@ -112,6 +112,7 @@ body.light-theme {
+   --fk-ruta-paso: #0f6b45;
+   --fk-ruta-ajustes-1: #a39a85; --fk-ruta-ajustes-2: #756c58; --fk-ruta-ajustes-3: #4a4335; --fk-ruta-ajustes-4: #8b816c; --fk-ruta-ajustes-5: #26221a;
+   --fk-ruta-familia-1: #d98ab0; --fk-ruta-familia-2: #b04375; --fk-ruta-familia-3: #7a1f4c; --fk-ruta-familia-4: #c2608f; --fk-ruta-familia-5: #47102b;
++  --fk-cambio-foto: #a87205; --fk-cambio-voz: #cc4f3b;
+   --fk-ruta-telefono-1: #8fbfd6; --fk-ruta-telefono-2: #3f83a4; --fk-ruta-telefono-3: #1d5872; --fk-ruta-telefono-4: #6aa5c0; --fk-ruta-telefono-5: #0a3346;
+   /* El triángulo con sombrero (ADR 394 D8). */
+   --fk-aviso-1: #ffab4a; --fk-aviso-2: #e57300; --fk-aviso-3: #b04f00; --fk-aviso-4: #f58a1f; --fk-aviso-5: #5c2600;
+@@ -119,7 +120,8 @@ body.light-theme {
+   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
+   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
+   --fk-saludo-hueco: #7fa793;
+-  --fk-emblema-fondo: linear-gradient(#bfd9c7, #bfd9c7);   /* claro, y las casillas blancas se ven (ADR 398 D10) */
++  --fk-loma-1: #e3f3da; --fk-loma-2: #3b6a3f;
++  --fk-emblema-fondo: radial-gradient(110% 60% at top, #d6efcb, transparent 75%), linear-gradient(#b9deb0, #a4d09b 55%, #8dc085);   /* las lomas (ADR 398 D10) */
+   --fk-emblema-pieza: inset 0 -8px 8px -8px rgba(13, 74, 56, 0.16), 0 3px 6px -1px rgba(13, 60, 44, 0.38);
+   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
+   --fk-nombre-halo: 0 0 9px rgba(13, 60, 44, 0.42);
+@@ -132,7 +134,6 @@ body.light-theme {
+   --fk-pz-bien-icono:  #1b6a51;
+   --fk-pz-bien-sobre:  #ffffff;
+   --fk-pz-bien-boton:  #bfe1cf;
+-  --fk-pz-entra:       #cde6da;
+   --fk-pz-suave:       #e3eee8;
+   --fk-pz-limite:      #b97a08;
+   --fk-pz-limite-paso: #7a4700;
+diff --git a/styles/tokens.css b/styles/tokens.css
+index c9b17df4..76ef572b 100644
+--- a/styles/tokens.css
++++ b/styles/tokens.css
+@@ -255,7 +255,6 @@
+   --fk-shadow-sobre-banda: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+   --fk-shadow-marca:       0 4px 12px -4px rgba(0, 0, 0, 0.4);
+   --fk-shadow-sol:         0 10px 24px -12px rgba(0, 0, 0, 0.45);
+-  --fk-shadow-fab-claro:   0 10px 22px -6px rgba(24, 78, 64, 0.55);
+ 
+   /* El café de Tino (ADR 128): el grano que el guatín levanta en
+      "celebra grande", con los colores del dibujo original. Llena los
+@@ -309,7 +308,6 @@
+   --fk-pz-bien-sobre:    #1a2d26;   /* el dibujo sobre `bien-icono` */
+   --fk-pz-bien-teja:     linear-gradient(150deg, #23805f, #175a45);   /* el ícono de Finko te aconseja; el dibujo va en blanco */
+   --fk-pz-bien-boton:    #335546;   /* su botón */
+-  --fk-pz-entra:         #1f4a3c;
+   --fk-pz-suave:         #24382f;   /* el botón de apoyo */
+   --fk-pz-limite:        #d9a03a;
+   --fk-pz-limite-paso:   #ffd27a;   /* pasado: ámbar; el rojo es de lo vencido */
+@@ -479,8 +477,6 @@
+   --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
+   --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
+   --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
+-  --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
+-  --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
+   --fk-metal-oro-tinta: #3a2703;
+   --fk-metal-ambar: linear-gradient(160deg, #ffd873, #eba92c 55%, #c98512);  /* el sello de un aviso (ADR 385 D18) */
+   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
+@@ -540,6 +536,7 @@
+   --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
+   --fk-ruta-ajustes-1: #ffffff; --fk-ruta-ajustes-2: #e4e0d6; --fk-ruta-ajustes-3: #aaa596; --fk-ruta-ajustes-4: #ece8de; --fk-ruta-ajustes-5: #4a463c;
+   --fk-ruta-familia-1: #ffe3ef; --fk-ruta-familia-2: #f0a0c6; --fk-ruta-familia-3: #cc5f94; --fk-ruta-familia-4: #f5b9d4; --fk-ruta-familia-5: #6a1a41;
++  --fk-cambio-foto: #e8bd55; --fk-cambio-voz: #f08a78;
+   --fk-ruta-telefono-1: #d8f0fa; --fk-ruta-telefono-2: #8fc4dc; --fk-ruta-telefono-3: #4b8fae; --fk-ruta-telefono-4: #a7d3e6; --fk-ruta-telefono-5: #123f54;
+   --fk-ruta-tinta: #ffffff;
+   --fk-ruta-paso: #f7cd6b;

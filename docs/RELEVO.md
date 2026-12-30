@@ -12,7 +12,7 @@
 
 ### Al empezar
 
-1. Correr `pnpm run relevo`: lee este archivo en `main` y en la rama de cada PR abierto. Con el número de un PR, cómo seguirlo.
+1. Correr `pnpm run relevo`: lee este archivo en `main` y en la rama de cada PR abierto. Con un número de PR, cómo seguirlo.
 2. **Si otra cuenta ya lleva ese mismo diseño, no se hace:** se le avisa al usuario ([METODO](METODO.md), 8).
 3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso. El bloque dice:
    - **Rama,** PR, cuenta y última subida, con hora. **Qué diseño lleva,** exacto: "la esquina del tema", no "Primera impresión".
@@ -51,8 +51,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
 Escogido no es aprobado
-- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** con Gasté, hasta terminar Primera impresión.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
+
+### Colores con propósito (cuenta de Carlos Mario)
+- PR 315. Escogió "Color en los dibujos". **Astrid:** va en "Lo que cambió" (PR 303) antes de publicar ([parche](relevo/colores-con-proposito/README.md)).
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
@@ -76,7 +79,7 @@ Escogido no es aprobado
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
-- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Sigue:** su pedido, tras Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
@@ -86,12 +89,12 @@ Escogido no es aprobado
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
-- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
+- **Siguiente paso:** los filtros de Movimientos, que obligan a deslizar.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
 - **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
-- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
+- **Sin subir:** Fijos, y los bancos con Mercado Pago
+- **Sigue:** probar y publicar Fijos; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
@@ -104,16 +107,16 @@ Escogido no es aprobado
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md).
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.
+- **En pausa:** los diez, escritos; se ajustan en su turno. Las imágenes las tiene Esteban.
 
 ---
 
 ## 3. Claude Design
 
-**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. Qué cuenta lleva cada página: su nota "Cómo van".
+**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. Quién lleva cada página: su nota "Cómo van".
 
 **El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** los pedidos de abajo esperan a que llegue la suya.
 
@@ -136,5 +139,5 @@ Escogido no es aprobado
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
+- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. Sin copia de prueba: lo mira en el lienzo.
 - **2026-12-25, diseñar y programar van a la par.** Si la app queda distinta, el lienzo se corrige.
