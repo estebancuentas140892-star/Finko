@@ -81,6 +81,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - Si un botón cierra el conjunto por debajo, la última fila va como la del medio.
   - Corregidas: Antojos y Moto en "¿Para qué fue?", y "¿Con qué pagaste?" con seis cuentas. Curva `min(28px, 7vw)`, punta `min(14px, 3.5vw)`.
   - Los íconos conservan su color: se probaron tres más suaves y los descartó al verlos a su tamaño.
+- **D42. "¿Quieres agregar algo más?" toma el aspecto de las otras siete** (muestra del 2026-12-30, **falta que escoja**). "¿Qué fue?" pasa a "Un detalle" y "Agregar foto" a "Una foto". Tres íconos propios: nota con chinche (gris azulado, como A mano), cámara que saca el recibo (mostaza, como Leer documento) y lápiz con la flecha que vuelve (cobre, que corrige). "Te quedan" no se leía de día: va en verde oscuro. Tres formas de ordenarla: `OCHO=A` (recomendada: caben las cuotas y la otra moneda), `B` y `C` en `iconos/gaste.mjs`.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
