@@ -76,7 +76,11 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
   - El verde menta que antes se veía azul en "¿Cuándo fue?" era `#b5d1c3`; este empieza en `#d2e5d8`, más claro, y termina en el verde de la app. No es el mismo.
   - **Acabado único de los botones de color:** brillo en la esquina de arriba a la derecha, de más claro a más oscuro hacia abajo, luz en el borde y relieve (`--fk-franja-borde`), letra dorada. El café usa la misma luz de cada paso que "Lo hago después" (OKLCH): de día `#8a431d`, `#612d11`, `#3e1a07`; de noche `#6e3415`, `#58280f`, `#3e1a07`. Va en Gasté, "Otra cuenta o tarjeta" y "Otro día". La letra dorada da 5,7 a 1 o más, y la blanca, 7,2 a 1.
   - Al programar: nacen como tokens junto a `--fk-selva` y `--fk-azul-noche`. Muestra: `iconos/gaste.mjs`; `PAN=no`, `CAS3=no` y `CAFE=no` dejan ver lo de antes.
-- **D41. Los íconos, con menos brillo y menos color** (Carlos Mario, 2026-12-30: los sintió muy encendidos, sobre todo el de Gasté; **falta que escoja** la intensidad). Mismo dibujo y mismo tono; baja el color y se acercan la parte clara y la oscura del metal. Tres intensidades: `SUAVE=1`, `2` (recomendada) y `3` en `iconos/gaste.mjs`. La escogida va también en las categorías, y cambia la receta de DISENO.
+- **D41. Varias casillas juntas: las puntas van hacia afuera** (Carlos Mario, 2026-12-30). La regla y sus ejemplos viven en [DISENO](../DISENO.md), sección 5, y en el manual de marca.
+  - En una esquina del conjunto, curva ahí y en la contraria. En el medio de un lado, las dos puntas afuera y las dos curvas hacia el centro. En la columna del medio, las cuatro curvas.
+  - Si un botón cierra el conjunto por debajo, la última fila va como la del medio.
+  - Corregidas: Antojos y Moto en "¿Para qué fue?", y "¿Con qué pagaste?" con seis cuentas. Curva `min(28px, 7vw)`, punta `min(14px, 3.5vw)`.
+  - Los íconos conservan su color: se probaron tres más suaves y los descartó al verlos a su tamaño.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta.
 - **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
 
