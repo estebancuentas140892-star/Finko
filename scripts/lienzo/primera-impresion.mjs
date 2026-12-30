@@ -163,6 +163,13 @@ async function formaDeInicio(p, forma) {
   await p.waitForTimeout(700);
 }
 
+/** Una ventana de otra sección, abierta encima de Inicio, solo para ver su X. */
+async function ventanaCualquiera(p, id) {
+  await enInicio(p);
+  await p.evaluate((v) => { const m = document.getElementById(`modal-${v}`); m.hidden = false; m.setAttribute('data-open', ''); m.setAttribute('aria-hidden', 'false'); }, id);
+  await p.waitForTimeout(500);
+}
+
 /** Lo que en el más pequeño no se ve sin deslizar. */
 const DESLIZA = {
   nombre: ' Tino no sale: no cabe grande.',
@@ -181,7 +188,7 @@ export default {
   // Lo que se ve en el lienzo: una sola ventana para la sección (METODO, sección 3), con los escenarios debajo de su paso.
   // El `id` repite un paso de `grupos` o trae sus propios toques en `antes`.
   estado: 'EN DISEÑO',
-  nota: 'Una sola ventana para toda la sección. Va la primera función completa, “Decir tu nombre”: usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Si así te sirve, sumo aquí mismo lo que falta: entrar con tu familia, decir dónde está tu dinero, cuánto hay, agregar otro lugar y llegar a Inicio.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
+  nota: 'Una sola ventana para toda la sección, por funciones: decir tu nombre, entrar con tu familia, decir dónde está tu dinero, decir cuánto hay, agregar otro lugar y llegar a Inicio. Usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final de cada función, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Cuando una función te guste completa, di “apruebo Decir tu nombre”, por ejemplo.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
   funciones: [
     {
       titulo: 'Decir tu nombre',
@@ -195,7 +202,7 @@ export default {
           { id: 'n-360', titulo: 'Celular mediano', dice: 'Tino sale completo.', ancho: 360, alto: 640, antes: nada },
           { id: 'n-430', titulo: 'Celular grande', dice: 'Igual, con más aire.', ancho: 430, alto: 932, antes: nada },
           { id: 'n-doble', titulo: 'Letra al doble', dice: 'Todo cabe, pero la letra casi no crece. Lo explico al final.', ancho: 360, alto: 780, letra: 200, antes: nada },
-          { id: 'contraste-nombre', titulo: 'Con alto contraste', dice: 'La casilla vacía se ve vacía, y cada botón tiene su borde.' },
+          { id: 'contraste-nombre', titulo: 'Si la persona ve poco y usa letras y bordes más marcados', dice: 'Es un ajuste del celular o del computador, no un tema de Finko. Cada botón se ve con su borde.' },
           { id: 'n-acostado', titulo: 'Celular acostado', dice: 'Los tres documentos quedan a la vista, sin “Leer”, y todo va centrado.', ancho: 780, alto: 360, antes: nada },
           { id: 'n-acostado-falta', titulo: 'Acostado, y toca “Continuar” sin escribir', dice: 'El aviso cabe y nada se mueve.', ancho: 780, alto: 360, antes: (p) => p.locator('.primer-uso button', { hasText: 'Continuar' }).click() },
           { id: 'n-acostado-letra', titulo: 'Acostado y con letra grande', dice: 'Todo sigue cabiendo.', ancho: 780, alto: 360, letra: 130, antes: nada },
@@ -257,6 +264,136 @@ export default {
         { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click(); await p.waitForTimeout(700); } },
         { id: 'n-doc-estilo', titulo: 'El documento tiene el estilo anterior', dice: 'La X ya va en la esquina, como pediste. El fondo y la letra del título todavía no son los de las demás ventanas de aquí.', propongo: 'el mismo fondo y el mismo título de “Lo que aceptas”.', antes: (p) => abrirDocumento(p) },
         { id: 'n-doc-viejo', titulo: 'Los términos dicen algo que ya no es', dice: 'Dicen que Finko no tiene cuentas ni sincroniza, y en la misma pantalla está “Tengo un código familiar”, que sí lo hace.', propongo: 'corregir los textos. Necesitan tu visto y el de un abogado.', antes: async (p) => { await abrirDocumento(p); } },
+      ],
+    },
+    {
+      titulo: 'Entrar con tu familia',
+      pasos: [
+        { titulo: 'Toca “Tengo un código familiar”', escenarios: [
+          { id: 'codigo', titulo: 'Se abre la ventana', dice: 'Ocho casillas, y dónde pedir el código.' },
+          { id: 'codigo-fuera', titulo: 'Toca afuera o la X', dice: 'Se cierra y vuelve a su nombre.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.waitForTimeout(500); await p.locator('.pu-hoja__cerrar').click(); await p.waitForTimeout(500); } },
+          { id: 'codigo-320', titulo: 'Celular muy pequeño', dice: 'Todo cabe, con las teclas a la vista.', ancho: 320, alto: 568, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
+          { id: 'codigo-acostado', titulo: 'Celular acostado', dice: 'La ventana a un lado y las teclas al otro.', ancho: 780, alto: 360, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
+          { id: 'codigo-acostado-320', titulo: 'Muy pequeño, acostado', dice: 'El camino no cabe. Quedan las casillas, a quién pedirlo y “Entrar”.', ancho: 568, alto: 320, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
+        ] },
+        { titulo: 'Escribe el código', escenarios: [
+          { id: 'codigo-va', titulo: 'Va por la mitad', dice: 'La casilla que sigue se marca en ámbar.' },
+          { id: 'codigo-ocho', titulo: 'Escribe los ocho', dice: 'Ya puede tocar “Entrar”.', antes: (p) => escribirCodigo(p, '48271596'), foco: true },
+          { id: 'codigo-mas', titulo: 'Escribe letras o números de más', dice: 'Las letras no entran, y después del octavo no sigue.', antes: (p) => escribirCodigo(p, 'ab4827cd159633'), foco: true },
+        ] },
+        { titulo: 'Toca “Entrar”', escenarios: [
+          { id: 'codigo-falta', titulo: 'Sin escribir nada', dice: 'Pide el código ahí mismo.' },
+          { id: 'codigo-incompleto', titulo: 'Con tres números', dice: 'Dice cuántos lleva. Lo escrito no se borra.' },
+          { id: 'codigo-busca', titulo: 'Con los ocho', dice: 'Mientras busca, dice “Entrando…”.' },
+          { id: 'codigo-malo', titulo: 'El código no es', dice: 'Lo dice y deja corregirlo.', antes: (p) => codigoCompleto(p, (r) => r.fulfill({ status: 400, contentType: 'application/json', body: '{"message":"codigo_invalido"}' })) },
+          { id: 'codigo-sin-red', titulo: 'No hay internet', dice: 'Lo dice y deja intentar otra vez, con el código escrito.' },
+        ] },
+      ],
+      hallazgos: [],
+    },
+    {
+      titulo: 'Decir dónde está tu dinero',
+      pasos: [
+        { titulo: 'Ve los lugares', escenarios: [
+          { id: 'd-lugares', titulo: 'Así abre', dice: 'Los cinco más usados y “Otro lugar”.', antes: (p) => lugares(p) },
+          { id: 'd-nada', titulo: 'Toca a Tino o el paisaje', dice: 'No pasa nada. No son botones.', antes: async (p) => { await lugares(p); for (const [x, y] of [[196, 120], [196, 300], [30, 200]]) await p.mouse.click(x, y); } },
+          { id: 't320-lugares', titulo: 'Muy pequeño y con letra grande', dice: 'Tino no cabe, así que no sale. Lo explico al final.', ancho: 320, alto: 568 },
+          { id: 't360-lugares', titulo: 'Celular mediano', dice: 'Los cuadros son más bajitos para que Tino quepa.' },
+          { id: 't430-lugares', titulo: 'Celular grande', dice: 'Igual, con más aire.' },
+          { id: 'doble-letra', titulo: 'Letra al doble', dice: 'Los lugares van de a dos.' },
+          { id: 'contraste-lugares', titulo: 'Si la persona ve poco y usa letras y bordes más marcados', dice: 'Es un ajuste del celular o del computador, no un tema de Finko. Cada banco conserva su color.' },
+          { id: 'd-acostado', titulo: 'Celular acostado', dice: 'Tino a un lado y los lugares al otro.', ancho: 780, alto: 360, antes: (p) => lugares(p) },
+          { id: 'd-acostado-320', titulo: 'Muy pequeño, acostado', dice: 'Tino ya sale completo. Antes quedaba cortado.', ancho: 568, alto: 320, antes: (p) => lugares(p) },
+        ] },
+        { titulo: 'Toca uno', escenarios: [
+          { id: 'nequi', titulo: 'Toca Nequi', dice: 'Se abre con el teclado de Finko.' },
+          { id: 'efectivo', titulo: 'Toca Efectivo', dice: 'Pregunta lo mismo. Con los demás solo cambia el logo.' },
+          { id: 'd-dos', titulo: 'Toca dos veces seguidas', dice: 'Se abre una sola vez.', antes: async (p) => { await lugares(p); const c = await p.locator('#onboarding [data-lugar="nequi"]').boundingBox(); await p.touchscreen.tap(c.x + 30, c.y + 30); await p.waitForTimeout(150); await p.touchscreen.tap(c.x + 30, c.y + 30); await p.waitForTimeout(500); }, foco: true },
+        ] },
+        { titulo: 'O no toca ninguno', escenarios: [
+          { id: 'inicio-despues', titulo: 'Toca “Lo hago después”', dice: 'Entra a Inicio. Los lugares lo esperan ahí.' },
+          { id: 'd-reabre', titulo: 'Cierra Finko y vuelve', dice: 'Sigue aquí. No repite el nombre.', antes: async (p) => { await lugares(p); await volverAEntrar(p); await p.locator('#form-lugares').waitFor(); } },
+          { id: 'volver-nombre', titulo: 'Se devuelve', dice: 'Su nombre y lo aceptado siguen como los dejó.' },
+        ] },
+      ],
+      hallazgos: [
+        { id: 'd-letra', titulo: 'Letra grande en un celular muy pequeño', dice: 'Hay que deslizar para ver “Lo hago después”.', propongo: 'los cuadros más bajitos, para que quepa todo.', ancho: 320, alto: 568, letra: 130, antes: (p) => lugares(p) },
+      ],
+    },
+    {
+      titulo: 'Decir cuánto hay',
+      pasos: [
+        { titulo: 'Escribe el valor', escenarios: [
+          { id: 'valor', titulo: 'Escribe cuánto hay', dice: 'Los puntos se ponen solos.' },
+          { id: 'borrar', titulo: 'Toca “Borrar”', dice: 'Quita el último número. Dejarlo apretado borra todo.' },
+          { id: 'cuenta', titulo: 'Hace una cuenta', dice: 'El resultado, en grande. La operación, debajo.' },
+          { id: 'v-cero-entre', titulo: 'Divide por cero', dice: 'No inventa un número: avisa que esa cuenta no da.', antes: async (p) => { await enNequi(p); await p.waitForTimeout(450); for (const t of ['5', '÷', '0']) await tecla(p, t); }, foco: true },
+          { id: 'cincuenta', titulo: 'Escribe “50 mil”', dice: 'Lo entiende: quedan $50.000.' },
+          { id: 'pegado', titulo: 'Pega “$ 50.000,00”', dice: 'Lo entiende: quedan $50.000.' },
+          { id: 'listo', titulo: 'Toca “Listo”', dice: 'Baja el teclado y vuelve Tino.' },
+        ] },
+        { titulo: 'Toca “Ver mi dinero”', escenarios: [
+          { id: 'sin-valor', titulo: 'Sin escribir cuánto', dice: 'Lo pide y dice qué hacer si no tiene nada.' },
+          { id: 'corrigio', titulo: 'Escribe lo que faltaba', dice: 'El aviso se va solo.' },
+          { id: 'cero', titulo: 'Tiene cero', dice: 'Vale: “Está bien empezar en cero”.' },
+          { id: 'poco', titulo: 'Escribió 50', dice: 'Pregunta si son 50 mil. Con cualquiera sigue.' },
+          { id: 'enorme', titulo: 'Un número enorme', dice: 'Se ve completo y pide revisarlo.' },
+          { id: 'corregir', titulo: 'Toca “Corregir”', dice: 'Vuelve al valor, listo para escribir encima.' },
+          { id: 'lleno', titulo: 'El celular no tiene espacio', dice: 'Dice que no se guardó y por qué. Lo escrito sigue ahí.' },
+        ] },
+        { titulo: 'Se arrepiente', escenarios: [
+          { id: 'quito', titulo: 'Toca la caneca', dice: 'Dice qué quitó y deja deshacer.' },
+          { id: 'deshizo', titulo: 'Toca “Deshacer”', dice: 'Nequi vuelve con su valor.' },
+          { id: 'volver-lugares', titulo: 'Toca Volver', dice: 'Nequi conserva su valor.' },
+          { id: 'cerro-valor', titulo: 'Cierra Finko y vuelve', dice: 'Vuelve donde iba, con lo que ya había escrito.' },
+        ] },
+        { titulo: 'En otros celulares', escenarios: [
+          { id: 't320-valor', titulo: 'Muy pequeño y con letra grande', dice: 'Todo a la vista, sin deslizar.' },
+          { id: 't360-valor', titulo: 'Celular mediano', dice: 'Igual.' },
+          { id: 't430-valor', titulo: 'Celular grande', dice: 'Igual, con más aire.' },
+          { id: 'acostado', titulo: 'Celular acostado', dice: 'El valor a un lado y las teclas al otro, centrado.' },
+          { id: 'v-acostado-320', titulo: 'Muy pequeño, acostado', dice: 'La cifra completa, con sus millones. Antes se cortaba.', ancho: 568, alto: 320, foco: true, antes: (p) => enNequi(p, '1850000') },
+        ] },
+      ],
+      hallazgos: [],
+    },
+    {
+      titulo: 'Agregar otro lugar',
+      pasos: [
+        { titulo: 'Toca “Agregar otro lugar”', escenarios: [
+          { id: 'agrego', titulo: 'Con uno puesto', dice: 'Nequi queda arriba con su valor. Debajo, los que faltan.' },
+          { id: 'tres', titulo: 'Con tres', dice: 'Arriba, cuánto tiene en total.' },
+          { id: 'cinco', titulo: 'Con cinco', dice: 'Los botones de abajo siempre se ven.' },
+          { id: 'corrige', titulo: 'Toca uno que ya puso', dice: 'Se abre con su valor para corregirlo.' },
+          { id: 'a-acostado', titulo: 'Celular acostado', dice: 'Los lugares puestos arriba y los que faltan, debajo.', ancho: 780, alto: 360, antes: (p) => varios(p, 1) },
+        ] },
+        { titulo: 'Toca “Otro lugar”', escenarios: [
+          { id: 'otros', titulo: 'Se abre la lista', dice: 'Los demás bancos y billeteras.' },
+          { id: 'otros-nu', titulo: 'Escoge Nu', dice: 'La lista se cierra y pregunta cuánto hay.' },
+          { id: 'otros-cierra', titulo: 'Cierra la lista', dice: 'Vuelve a los lugares.' },
+          { id: 'otro-nuevo', titulo: 'Escoge “Otro” y le pone nombre', dice: 'Cómo lo llama y cuánto hay.' },
+          { id: 'otro-sin-nombre', titulo: 'No le pone nombre', dice: 'Pide el nombre primero, y el valor después.' },
+        ] },
+      ],
+      hallazgos: [],
+    },
+    {
+      titulo: 'Llegar a Inicio',
+      pasos: [
+        { titulo: 'Entra', escenarios: [
+          { id: 'inicio', titulo: 'Con dinero', dice: 'Ve cuánto tiene y dónde. Finko le propone anotar su primer gasto.' },
+          { id: 'inicio-tres', titulo: 'Con tres lugares', dice: 'El total es el mismo, y dice dónde está.' },
+          { id: 'inicio-cero', titulo: 'Con cero', dice: 'Le propone anotar lo que le llegue, no un gasto.' },
+        ] },
+        { titulo: 'Más adelante', escenarios: [
+          { id: 'politica', titulo: 'Cambian las políticas', dice: 'Dice qué cambió y pide aceptar otra vez.' },
+        ] },
+      ],
+      hallazgos: [
+        { id: 'politica-sin', titulo: 'Sigue sin aceptar las políticas nuevas', dice: 'No aparece nada, y el botón parece dañado.', propongo: 'la casilla en ámbar y la mano de Tino, como al empezar.' },
+        { id: 'x-prestamo', titulo: 'La X nueva, en las demás ventanas', dice: 'Así se vería en Me deben. La X es una sola pieza: cambia igual en las 50 ventanas. Las revisé todas, y no tapa ningún título.', propongo: 'cambiarlas todas de una vez, con tu visto.', antes: (p) => ventanaCualquiera(p, 'personal') },
+        { id: 'x-cuenta', titulo: 'En Mis cuentas', dice: 'La misma X, en “Nueva cuenta”.', antes: (p) => ventanaCualquiera(p, 'cuenta') },
+        { id: 'x-reserva', titulo: 'En Reservas', dice: 'La misma X, en “Nuevo apartado”.', antes: (p) => ventanaCualquiera(p, 'apartado') },
       ],
     },
   ],

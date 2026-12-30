@@ -18,7 +18,8 @@
 
 ## Qué espera su visto
 
-- **La ventana 1 completa,** por su número ([cómo](lienzo-al-dia.md)), y cada cosa de "Qué encontré".
+- **La ventana 1,** función por función: "apruebo Decir tu nombre" ([cómo](lienzo-al-dia.md)), y cada cosa de "Qué encontré". Son seis, ya completas en el lienzo.
+- **La X nueva en todas las ventanas** (394 D21). La de Registrar es de la cuenta de Carlos Mario y ya va igual.
 - **Los colores de las catorce secciones** ([imagen](colores/guia.jpg), [395](../DECISIONS/395-los-colores-no-se-confunden.md) D1), todos a la vez. Listos en [`por-aprobar.patch`](colores/por-aprobar.patch): `git apply --3way`, `node scripts/huellas.js` y probar.
 - **El triángulo rojo** en "No se guardó tu dinero" (en el mismo archivo). Hoy va en naranja. Amplía la regla "rojo, solo vencido": con su visto se corrigen DISENO y OBJETIVO.
 - **La ruana** ([imagen](../aprobado/primera-impresion-iconos.jpg)) también en la categoría Familia y en "Tu perfil", donde hay una figura provisional.

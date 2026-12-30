@@ -265,7 +265,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre, 'aviso-sombrero') : ''}
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
@@ -281,6 +281,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? `<div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>`
     : '<button type="button" class="pu-leer-uno" data-action="onboarding-leer" aria-label="Leer lo que aceptas" aria-haspopup="dialog">Leer</button>'}
         </section>
+        ${nino ? '' : `<div class="pu-docs">${doc('terminos-y-condiciones', 'Términos y condiciones')}${doc('tratamiento-de-datos-personales', 'Tratamiento de mis datos')}${doc('politica-de-privacidad', 'Política de privacidad')}</div>`}
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
         </div>
