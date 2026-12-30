@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo**
 > - Seguir el rediseño de Registrar desde otra cuenta, sin preguntar. Lo dejó la cuenta de Carlos Mario el 2026-12-29.
-> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D51.
+> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D52.
 > - **Nada de esto está en la app.** Son dibujos: no se han corrido las pruebas.
 
 ## 1. Escogido por Carlos Mario
@@ -25,9 +25,9 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 | La factura: sin sello, se arranca y se sella | [antes](pantallas/9-factura-sin-anotar.webp), [después](pantallas/9b-factura-anotada.webp) |
 | La factura cuando se abre después: tocas el dato | [ver](pantallas/9c-factura-abierta-despues.webp) |
 | No alcanza en la cuenta: Tino pregunta qué pasó | [ver](pantallas/11-no-alcanza.webp) |
-| Hablar, como un audio para Tino | [al abrir](pantallas/10-hablar.webp), [oyendo](pantallas/10b-hablar-oyendo.webp) |
+| Hablar, como un audio para Tino | [todo en el micrófono](pantallas/10-hablar.webp) (D52) |
 
-**Para tocar:** `hablar/index.html` (con `python3 -m http.server`). Trae Hablar, cambiar un dato tocándolo, y cómo se arranca y se sella la factura.
+**Para tocar:** `hablar/index.html` (con `python3 -m http.server`). Trae Hablar (todavía con el botón de antes: manda la imagen), cambiar un dato tocándolo, y cómo se arranca y se sella la factura.
 
 **Propuestos, sin su visto** (D49): [el valor, volver y cambiar una respuesta](pantallas/11b-casos-del-valor.webp), [cerrar, Deshacer y Ver más](pantallas/11c-cerrar-deshacer-ver-mas.webp), [celular pequeño](pantallas/11d-celular-pequeno.webp), [letra grande](pantallas/11e-letra-grande.webp), [lo que sigue si no alcanza, la factura con dos cuentas y tocar un dato](pantallas/11f-lo-que-sigue-y-factura.webp), [la factura en pequeño y con letra grande](pantallas/11g-factura-pequeno-y-letra-grande.webp) y [Otro día](pantallas/7b-otro-dia.webp), que se rehízo con el aspecto de hoy.
 
@@ -35,7 +35,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 2. Espera su respuesta
 
-Pidió que en Hablar todo pase en el micrófono, sin botón abajo (2026-12-30): lo tocas, hablas y el mismo micrófono se vuelve "enviar". Se le mostraron dos maneras de darlo a entender: con una palabra debajo (recomendada) o como en un chat, donde solo cambia el ícono. Las dos traen Repetir y Cancelar. Se dibujan con `taller/hablar-mic.mjs`. El micrófono lo enciende siempre la persona (D12).
+Nada. El micrófono lo enciende siempre la persona (D12).
 
 ## 3. Lo que falta, en orden
 
@@ -60,6 +60,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `doce.mjs` | "Cambiar una respuesta" |
 | `ver-ideas.mjs`, `ver-hoja.mjs`, `armar-ver.mjs` | el ícono de "Ver recibo" (escogido: 2) |
 | `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, 7, `vermas`, `cerrar`, `otro`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
+| `hablar-mic.mjs` | Hablar, todo en el micrófono (`PASOS=0,1,4,5,6 node hablar-mic.mjs 393 787 1 mi`) |
 | `leer.mjs` | Leer documento y Mensaje (`CASOS=leer node casos-tres.mjs c g 11 R light`) |
 | `catorce.mjs` | la factura: tocar un dato, dos cuentas, en pequeño y con letra grande |
 | `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |
