@@ -13,6 +13,8 @@
 | Recibo, la foto | mostaza | Leer documento, en Registrar (381 D27) |
 | Micrófono, "Hablar" | coral | Hablar, en Registrar (381 D27) |
 
+**El fondo de día, verde de las lomas** (Carlos Mario, 2026-12-30: el gris verdoso `#bfd9c7` se le veía azul). Es el degradado del teclado ([ADR 401](https://github.com/estebancuentas140892-star/Finko/pull/308)), en `--fk-emblema-fondo`: por eso también cambian "Lo que aceptas" y los documentos. La casilla de aceptar, igual. De noche no cambia. Al publicar, corregir el ADR 398 D10.
+
 **No escogió:** azul noche en el título y el fondo, ni una franja de color por cambio.
 
 ## Siguiente paso
