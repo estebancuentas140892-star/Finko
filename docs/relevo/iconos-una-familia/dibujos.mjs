@@ -245,10 +245,13 @@ export const GRUPOS = [{ id: 1, nombre: 'Casa y familia', categorias: {
     ['Sombrero, cruz y bastón', vueltiao(25, 19, 1.600) + p('M18 28h14v10h10v13H32v11H18V51H8V38h10z') + LW('M59 61V37c0-10-13-10-13-1', 6)],
   ] },
 } }, { id: 5, nombre: 'Fijos: lo demás', categorias: {
-  Impuestos: { rec: 1, por: 'El sello es de cualquier trámite de acá, y ningún otro ícono tiene esa figura', color: '#4a5b7c', ideas: [
+  Impuestos: { nuevas: 3, rec: 4, ver: [4, 5, 6], por: 'De cada moneda, una tajada: eso es un impuesto, y es la figura más clara en pequeño', color: '#4a5b7c', ideas: [
     ['Sello con porcentaje', p('M32 1c8 0 12 5 12 11 0 7-5 9-5 16h15a5 5 0 0 1 5 5v18H5V33a5 5 0 0 1 5-5h15c0-7-5-9-5-16C20 6 24 1 32 1z') + r(3, 55, 58, 8, 3) + LK('M39 33 25 47', 4) + c(25, 35, 3.600, K) + c(39, 45, 3.600, K)],
     ['Capitolio', r(3, 3, 58, 10, 2) + r(7, 16, 50, 6, 1) + [8, 20.300, 32.700, 45].map((x) => r(x, 24, 11, 24, 1)).join('') + r(5, 50, 54, 5, 1) + r(0, 57, 64, 6, 1.500)],
     ['Recibo con porcentaje', p('M9 5a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v57l-7.700-6-7.600 6-7.700-6-7.700 6-7.600-6L9 62z') + LK('M42 14 22 38', 5.400) + c(23, 17, 5.400, K) + c(41, 35, 5.400, K) + LK('M19 48h26', 3.600)],
+    ['La tajada de la moneda', p('M29 7a27 27 0 1 0 27 28H29z') + p('M36 1a27 27 0 0 1 27 27H36z') + LK('M23.500 27.500 12.500 44.500', 4.200) + c(12.500, 30, 3.700, K) + c(24, 42, 3.700, K)],
+    ['Edificio con bandera', p('M31 1h4v17h-4z') + p('M35 1c5-2 8 3 15 0v10c-7 3-10-2-15 0z') + p('M32 16 60 28v6H4v-6z') + [9, 27, 45].map((x) => r(x, 37, 10, 15, 1)).join('') + r(1, 55, 62, 8, 2)],
+    ['Billete con porcentaje', r(1, 12, 62, 40, 5) + c(32, 32, 15.500, K) + c(32, 32, 13) + LK('M37.95 24.35 26.05 39.65', 3.7) + c(26.1, 26.9, 3.2, K) + c(38.0, 37.1, 3.2, K) + LK('M9 32h.1M55 32h.1', 6)],
   ] },
   Gimnasio: { lista: 1, rec: 1, por: 'Las pesas nos dieron el primer oro olímpico, y la figura no se parece a ninguna otra', color: '#4f8f24', ideas: [
     ['Levantador de pesas', LW('M6 12h52', 4) + r(1, 1, 7, 22, 3) + r(9.500, 4, 5, 16, 2) + r(56, 1, 7, 22, 3) + r(49.500, 4, 5, 16, 2) + LW('M16 13c0 12 6 20 16 21 10-1 16-9 16-21', 5.600) + c(32, 21.500, 9.200, K) + c(32, 21.500, 6.600) + p('M24 33h16l-1 12H25z') + LW('M28 44c-1 7-9 6-9 17M36 44c1 7 9 6 9 17', 6.600)],
@@ -285,5 +288,41 @@ export const GRUPOS = [{ id: 1, nombre: 'Casa y familia', categorias: {
     ['Sombrero que recoge', p('M32 27.5C13.099999999999998 14 15.799999999999997 0.5 23.9 0.5c4.050000000000001 0 6.75 2.0250000000000004 8.100000000000001 5.4c1.35 -3.375 4.050000000000001 -5.4 8.100000000000001 -5.4c8.100000000000001 0 10.8 13.5 -8.100000000000001 27.0z') + p('M14 36h36c0 17-3 26-10 26-3 0-5-2-8-2s-5 2-8 2c-7 0-10-9-10-26z') + e(32, 36, 32, 8, 'fill="#fff" stroke="#000" stroke-width="2.600"') + e(32, 35.500, 17, 3, K) + LK('M17 50c9 3 21 3 30 0', 3.400)],
     ['Mano con corazón', p('M33 37.0C7.800000000000001 19 11.399999999999999 1.0 22.2 1.0c5.4 0 9.0 2.7 10.8 7.2c1.8 -4.5 5.4 -7.2 10.8 -7.2c10.8 0 14.4 18.0 -10.8 36.0z') + p('M1 40h11v23H1z') + p('M15 42c5-4 10-4 15-1l4 2h9c5 0 5 7 0 7h-9 10l12-7c5-2 8 3 4 6L46 60c-2 1.500-4 2-6 2H15z')],
     ['Caja con corazón', p('M32 27.5C13.099999999999998 14 15.799999999999997 0.5 23.9 0.5c4.050000000000001 0 6.75 2.0250000000000004 8.100000000000001 5.4c1.35 -3.375 4.050000000000001 -5.4 8.100000000000001 -5.4c8.100000000000001 0 10.8 13.5 -8.100000000000001 27.0z') + p('M3 31h58v27a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z') + r(17, 36, 30, 6, 3, K) + LK('M14 53h36', 3.400)],
+  ] },
+} }, { id: 7, nombre: 'Las partes de Más', categorias: {
+  'Mis cuentas': { rec: 2, por: 'La billetera se entiende de una. El carriel es más de acá, pero en pequeño se parece a un bolso', color: '#1d2fac', ideas: [
+    ['Carriel con moneda', LW('M9 24C4-6 60-6 55 24', 5) + r(5, 20, 54, 42, 7) + p('M5 24h54v10c0 10-10 15-27 15S5 44 5 34z', 'fill="#fff" stroke="#000" stroke-width="3"') + c(32, 47, 9.500, K) + c(32, 47, 6.800) + LK('M13 31h38', 2.800)],
+    ['Billetera con tarjeta', p('M12 14 44 2c2-.7 4 0 4.600 2L52 14z') + LK('M17 14.500 47 14.500', 3) + r(2, 16, 58, 46, 7) + p('M38 31h26v17H38a8.500 8.500 0 0 1 0-17z', 'fill="#fff" stroke="#000" stroke-width="3.400"') + c(41, 39.500, 3.400, K)],
+    ['Tarjetas montadas', p('M12 2h40a4 4 0 0 1 4 4v7H8V6a4 4 0 0 1 4-4z') + p('M9 16h46a4 4 0 0 1 4 4v7H5v-7a4 4 0 0 1 4-4z') + r(2, 30, 60, 33, 5) + LK('M10 53h16', 4) + r(41, 38, 13, 9, 2, K)],
+  ] },
+  Movimientos: { rec: 1, por: 'Es la libreta donde la tienda anota: una flecha que entra y otra que sale', color: '#6b3a10', ideas: [
+    ['Libreta con flechas', r(8, 2, 50, 60, 6) + LK('M18 3v58', 2.800) + LW('M3 13h10M3 26h10M3 39h10M3 52h10', 5) + LK('M30 47V20M23.500 26.500 30 19l6.500 7.500M46 18v27M39.500 38.500 46 46l6.500-7.500', 4.600)],
+    ['Entra y sale', p('M18 1 35 20H24v41H12V20H1z') + p('M46 63 29 44h11V3h12v41h11z')],
+    ['Tirilla larga', p('M12 1h40a8 8 0 0 1 8 8v8H46v45l-7-5-7 5-7-5-7 5-6-5V9c0-3-1-5-4-6 1-1.500 2-2 4-2z') + LK('M46 17V9c0-3 2-5 5-5', 2.800) + LK('M20 15h17M20 26h17M20 37h17M20 47h10', 4)],
+  ] },
+  'Me deben': { rec: 2, por: 'Una moneda que vuelve a ti: así es lo que te deben, y se lee bien en pequeño', color: '#871389', ideas: [
+    ['Persona con moneda', c(23, 14, 12) + p('M1 62V50c0-12 8-19 19-19h6c11 0 19 7 19 19v12z') + c(46, 43, 19.500, K) + c(46, 43, 16.500) + LK('M51 37.500c-2-2-9-2.500-9.500 1.500-.5 4 10 3 9.500 7.500-.5 4-8 4-10.500 1M46 32.500v21', 3)],
+    ['Moneda que vuelve', c(32, 33, 15.500) + LK('M37 27.500c-2-2.500-9.500-2.500-10 1.500-.5 4.500 10.500 3.500 10 8-.5 4.500-8.500 4-11 1M32 22v22', 3.200) + LW('M12 48A25.500 25.500 0 1 0 9 22', 6.400) + p('M1 9l3 20 18-7z')],
+    ['Pagaré firmado', p('M8 1h34l14 14v43a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5z') + LK('M13 14h18M13 24h31', 4) + LK('M12 47c6-16 12-14 8-4-3 8 4 6 8-1 3-5 5 0 4 3 5 1 6-3 14-3', 3.600)],
+  ] },
+  Calendario: { rec: 1, por: 'El almanaque colgado de la puntilla está en cualquier casa y tienda de acá', color: '#5b4ba8', ideas: [
+    ['Almanaque colgado', LW('M12 21 32 5l20 16', 3.600) + c(32, 5, 4.600) + r(4, 19, 56, 44, 5) + LK('M5 31h54', 3.400) + LK('M16 40.500h.1M27 40.500h.1M38 40.500h.1M16 52.500h.1M27 52.500h.1', 7) + LK('M38 51l5.500 5.500L54 43', 4.600)],
+    ['Calendario con visto', LW('M18 3v10M46 3v10', 6.400) + r(3, 9, 58, 53, 7) + LK('M18 4v9M46 4v9', 1.400) + LK('M4 23h56', 3.200) + LK('M20 42l9 9 16-18', 6)],
+    ['Hoja del día', p('M8 3h48a5 5 0 0 1 5 5v9H3V8a5 5 0 0 1 5-5z') + LK('M17 10h.1M47 10h.1', 5) + p('M3 20h58v26L46 62H8a5 5 0 0 1-5-5z') + LK('M46 62V46h15', 3) + LK('M13 30h10l-6 6.500c8 0 8 13-1 13-2 0-3-.5-4-1.500M33 33l6-3.500V50', 5)],
+  ] },
+  'Análisis': { rec: 1, por: 'La lupa sobre las barras dice mirar en qué se va el dinero, y no se parece a ningún otro', color: '#3f4c63', ideas: [
+    ['Lupa con barras', LW('M43 43 58 58', 9.500) + c(26, 26, 25) + c(26, 26, 19, K) + r(14.500, 27, 6, 11, 1) + r(23, 20, 6, 18, 1) + r(31.500, 13.500, 6, 24.500, 1)],
+    ['Palmas que crecen', [[11, 40, .72], [30, 26, .88], [51, 11, 1]].map(([x, y, k]) => LW(`M${x} ${y}V58`, 5.500) + LW(`M${x} ${y}c-3-6-8-6-10-1M${x} ${y}c3-6 8-6 10-1M${x} ${y}c-2-4-4-7-6-7.500M${x} ${y}c2-4 4-7 6-7.500`, 3.800 * k)).join('') + r(1, 57, 62, 6, 3)],
+    ['Barras con flecha', r(2, 40, 13, 22, 2) + r(18.500, 32, 13, 30, 2) + r(35, 36, 13, 26, 2) + r(51, 24, 12, 38, 2) + LW('M4 28 22 15l14 7L55 6', 5.400) + p('M46 1h17v16z')],
+  ] },
+  Ajustes: { rec: 2, ver: [2, 1, 3], por: 'Es el que todos reconocen y el más claro en pequeño. El piñón de la bicicleta es más de acá, pero se enreda a ese tamaño', color: '#655c4a', ideas: [
+    ['Piñón con biela', '<rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(0 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(30 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(60 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(90 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(120 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(150 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(180 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(210 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(240 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(270 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(300 24 26)"/><rect x="21.500" y="1" width="5" height="8" rx="1.500" fill="#fff" transform="rotate(330 24 26)"/>' + c(24, 26, 20.500) + c(24, 26, 13, K) + LW('M24 26 50 52', 8) + c(24, 26, 6.500) + c(24, 26, 2.600, K) + r(40, 50, 23, 10, 3)],
+    ['Engranaje', '<rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(0 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(45 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(90 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(135 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(180 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(225 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(270 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(315 32 32)"/>' + c(32, 32, 23) + c(32, 32, 9.500, K)],
+    ['Perillas', LW('M4 13h56M4 32h56M4 51h56', 5.400) + [[42, 13], [20, 32], [46, 51]].map(([x, y]) => c(x, y, 10, K) + c(x, y, 7.500)).join('')],
+  ] },
+  'Guardar una copia': { rec: 1, por: 'El baúl de la abuela guarda lo que no se puede perder, y nadie más tiene esa figura', color: '#7d6a3e', ideas: [
+    ['Baúl con flecha', LW('M32 2v17', 6.400) + p('M20 15h24L32 28z') + p('M2 40c0-10 5-16 13-17l17 13 17-13c8 1 13 7 13 17z') + r(2, 43, 60, 20, 4) + r(26, 39, 12, 14, 2.500, 'fill="#fff" stroke="#000" stroke-width="3"') + LK('M32 45v2.500', 3.600)],
+    ['Nube con flecha', p('M16 50C-2 50-3 28 13 26 14 6 42 1 47 21c18-1 21 28 3 29z') + LK('M32 24v14', 6) + p('M22 36h20L32 48z', K) + r(12, 55, 40, 7, 3.500)],
+    ['Dos hojas', p('M20 1h26l15 15v29a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z') + LK('M46 1v15h15', 3) + p('M3 15h9v34a5 5 0 0 0 5 5h30v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z') + LK('M25 25h20M25 36h26', 4)],
   ] },
 } }];
