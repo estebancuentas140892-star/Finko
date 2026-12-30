@@ -326,7 +326,7 @@ export const GRUPOS = [{ id: 1, nombre: 'Casa y familia', categorias: {
     ['Dos hojas', p('M20 1h26l15 15v29a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z') + LK('M46 1v15h15', 3) + p('M3 15h9v34a5 5 0 0 0 5 5h30v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z') + LK('M25 25h20M25 36h26', 4)],
   ] },
 } }, { id: 8, nombre: 'La barra, Gastos y Ahorro', categorias: {
-  Inicio: { nuevas: 6, rec: 4, ver: [4, 5, 6, 7, 8, 9], por: 'Es el tablero que se pone en la puerta del restaurante de barrio: ahí se ve de una lo de hoy', color: '#14614a', ideas: [
+  Inicio: { lista: 8, nuevas: 6, rec: 4, ver: [4, 5, 6, 7, 8, 9], por: 'Es el tablero que se pone en la puerta del restaurante de barrio: ahí se ve de una lo de hoy', color: '#14614a', ideas: [
     ['Casa de teja', p('M32 2 63 27c0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0z') + p('M8 36c3 1 5 0 7-2 3 3 7 3 9.500 0 2 3 6 3 7.500 0 2 3 6 3 8 0 2 3 6 3 8 0 2 2 5 3 8 2v22a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z') + p('M25 62V49a7 7 0 0 1 14 0v13z', K)],
     ['Bohío', p('M32 1c5 10 18 24 31 33 1 .8.500 2-.5 2l-6 4-6-3-6 4-6-3-6.500 4-6.500-4-6 3-6-4-6 3-6-4c-1 0-1.500-1.200-.5-2C14 25 27 11 32 1z') + r(9, 43, 46, 19, 3) + LK('M32 12v14M24 22l-5 8M40 22l5 8', 2.800) + p('M26 62V50h12v12z', K)],
     ['Sol en las montañas', c(32, 21, 12) + LW('M32 1v3M12 9l2 2M52 9l-2 2M5 24h4M55 24h4', 4.600) + p('M1 61 20 30l10 14 9-10 24 27z', 'fill="#fff" stroke="#000" stroke-width="3"') + LK('M20 31l-5 9 5 3 5-4', 2.600)],

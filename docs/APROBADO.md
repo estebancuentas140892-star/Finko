@@ -23,7 +23,7 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-29. Una familia de íconos ([396](DECISIONS/396-una-sola-familia-de-iconos.md), [en qué va](relevo/iconos-una-familia/README.md)). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
+  - 2026-12-29. Una familia de íconos ([396](DECISIONS/396-una-sola-familia-de-iconos.md)): [todos escogidos](relevo/iconos-una-familia/README.md). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)): [capturas](capturas/README.md).
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
