@@ -17,7 +17,8 @@ Astrid pidió que las políticas digan lo que de verdad le interesa a la gente, 
 - **D5. Lo del equipo sale:** versiones, archivos, historial y programas de desarrollo. Las licencias de letras y programas se quedan, porque ellas mismas lo piden.
 - **D6. Es un cambio importante:** quien ya usa Finko acepta de nuevo, una vez, con una línea que dice qué cambió. En el teléfono de un niño no se pide.
 - **D7. Se corrigen las frases de la app** que decían que todo se queda en el celular.
-- **D8. El sello Finko** ([imagen](../aprobado/privacidad-por-preguntas.jpg)), escogido entre tres: arriba, el verde esmeralda de los botones con su luz, el logo, el título dorado, lo importante en blanco y la línea dorada curva de Inicio. Las preguntas van debajo: de día, sobre un claro sin azul; de noche, sobre piedra. Igual en los tres documentos y en "Lo que aceptas". En un texto para leer, el fondo no distrae.
+- **D8. El sello Finko** ([imagen](../aprobado/privacidad-por-preguntas.jpg)), escogido entre tres: arriba, el verde esmeralda de los botones con su luz, el logo, el título dorado y lo importante en blanco. Las preguntas van debajo: de día, sobre un claro sin azul; de noche, sobre piedra. Igual en los tres documentos y en "Lo que aceptas". En un texto para leer, el fondo no distrae.
+- **D9. Una sola figura, sin líneas** (Astrid, 2026-12-30): el título y lo de abajo tienen el mismo ancho y la misma separación, en punta donde se tocan y curvos arriba y al final. Se separan con luz y sombra: se quitaron la línea dorada bajo el verde y los bordes de las piezas.
 
 ## Lo que se apartó del lienzo
 

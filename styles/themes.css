@@ -120,6 +120,7 @@ body.light-theme {
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
   --fk-emblema-fondo: linear-gradient(#eef3e2, #eef3e2);   /* claro y sin azul (ADR 398 D8) */
+  --fk-emblema-pieza: inset 0 -8px 8px -8px rgba(13, 74, 56, 0.22), 0 2px 5px rgba(13, 60, 44, 0.22);
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
   --fk-nombre-halo: 0 0 9px rgba(13, 60, 44, 0.42);
   --fk-aceptar-hondo: inset 0 5px 9px rgba(8, 50, 35, 0.65), inset 0 0 7px rgba(8, 50, 35, 0.6), inset 0 -2px 3px rgba(255, 255, 255, 0.6);

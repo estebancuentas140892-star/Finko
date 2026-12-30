@@ -620,7 +620,8 @@
   --fk-emblema-alto: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, #1a7049, #14633f);
   --fk-emblema-bajo: linear-gradient(180deg, #14633f, #115c3a 40%, #08432a);
   --fk-emblema-solo: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, #1a7049, #08432a);
-  --fk-emblema-linea: inset 0 -2.5px 0 var(--fk-pz-girasol), 0 8px 16px -4px rgba(0, 0, 0, 0.45);
+  --fk-emblema-luz: 0 3px 6px -2px rgba(0, 0, 0, 0.35);
+  --fk-emblema-pieza: inset 0 6px 8px -7px rgba(255, 255, 255, 0.22), 0 2px 5px rgba(0, 0, 0, 0.4);
   --fk-emblema-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
   --fk-emblema-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
   --fk-emblema-fondo: linear-gradient(90deg, var(--fk-noche-abajo-1), var(--fk-noche-abajo-2));
