@@ -216,7 +216,7 @@ export function htmlMas(d, aviso = null) {
     <section class="mas-grupo" aria-labelledby="mas-finko">
       <h2 class="mas-grupo__titulo" id="mas-finko">Tú y Finko</h2>
       <button type="button" class="mas-renglon${d.copia.estado === 'bien' ? ' mas-renglon--bien' : ''}" data-parte="copia" data-action="copia-abrir" aria-haspopup="dialog">
-        ${icon('download', 'icon mas-renglon__icono')}
+        ${_dibujo('copia')}
         <span class="mas-parte__textos"><span class="mas-renglon__nombre">Guardar una copia</span><span class="mas-parte__linea">${estadoCopia}<span>${d.copia.texto}</span></span></span>
         ${icon('chevron-right', 'icon mas-renglon__ir')}
       </button>
