@@ -65,9 +65,9 @@
 
 ![Los botones](laminas/Botones.jpg)
 
-**Cómo encajan las piezas.** Las puntas se acomodan al lugar. Juntas, redondas por fuera y en punta entre ellas. Un conjunto lo cierra su última pieza. Una casilla nunca lleva línea dorada.
+**La forma de Finko.** Curvas y puntas se acomodan al lugar. Una sola pieza, redonda. Dos juntas o una lista, curvas por fuera y puntas donde se tocan. En cuadrícula: las esquinas, curva afuera y en la contraria; los lados, sus dos puntas hacia afuera; la columna del medio, siempre redonda. Un conjunto lo cierra su última pieza. Una casilla nunca lleva línea dorada. La cuadrícula la pidió Carlos Mario el 2026-12-30; falta su visto para escribirla en DISENO.
 
-![Cómo encajan las piezas](laminas/Conjuntos.jpg)
+![La forma de Finko](laminas/LaForma.jpg)
 
 **Tino.** Claude nunca dibuja a Tino: lo describe y lo dibuja el usuario. La cabeza, el hocico, el cuello y el cuerpo no cambian. Todo lo demás: [dibujos-de-tino.md](../relevo/dibujos-de-tino.md).
 

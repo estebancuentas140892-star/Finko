@@ -72,7 +72,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca (cuenta de Carlos Mario)
-- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md), sin crear reglas. **Se espera:** que lo revise.
+- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). **Se espera:** que lo revise y su visto a las puntas en cuadrícula, para pasarlas a DISENO.
 - **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja el grupo 1.
 
 ### En pausa, para quien siga
