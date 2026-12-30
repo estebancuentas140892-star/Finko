@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(teclado): con relieve y sobre color, en toda la app · 2026-12-30
+
+SW v1191. [ADR 401](DECISIONS/401-el-teclado-con-relieve.md). Aprobado por Carlos Mario en el lienzo.
+
+- De noche, teclas gris piedra sobre el azul del cielo. De día, blancas sobre el verde de Finko. Un solo juego de colores, `--fk-kp-*`: ninguna pantalla lleva los suyos, tampoco "Entrar con tu familia".
+- En las bandejas con pregunta el color empieza en las teclas (`.kp-zona`) y, sin pie, llega hasta abajo. Ahí ya no va el desvanecido: tapaba la última fila.
+- Acostado, en Gasté, "Borrar" y "%" ya miden lo mismo que "000".
+
 ### feat(primera-impresion): "Entrar con tu familia" con el estilo del paisaje · 2026-12-30
 
 SW v1190. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D6, D7, D8, D11, D20 y D24. Aprobada por Astrid en claro y oscuro.
@@ -899,24 +907,3 @@ SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefo
 - No era el diseño: una regla con `body:has(...)` recalculaba todo tres veces por toque.
 - "Quitar animaciones" la frenaba más.
 - Diseño sencillo, solo con 3 GB o menos.
-
-### feat(inicio): INI.14, tres grupos y una cosa a la vez · 2026-12-25
-
-SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](contexto/por-resolver.md), [consejos](contexto/consejos.md) e [inicio](contexto/inicio.md).
-
-- Debajo del dinero salía todo junto. Ahora hay tres cuadros, Urgente, Pendientes y Consejos, con cuántas cosas trae cada uno, y una sola a la vista.
-- Cada cuadro lleva su color y su ícono plateado; el abierto, la marca dorada de la barra.
-- "Ahora no" pasa a la siguiente sin perder nada: lo pendiente vuelve al otro día y un consejo, en una semana. En Avanzado se ve la lista.
-- Lo que tiene fecha lleva una franja arriba: roja si ya venció, ámbar si viene pronto. El valor va en grande, con el logo del banco o de la empresa.
-- Los botones toman el color de su apartado, y "Ahora no" ya se lee también en claro.
-- Cada apartado tiene su sello: ícono plateado sobre su color. El computador no cambia.
-
-### feat(inicio): ASP.7, el total en grande y cuánto puedes gastar · 2026-12-25
-
-SW v1087. [ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), fichas [inicio](contexto/inicio.md), [aspecto-telefono](contexto/aspecto-telefono.md), [niveles](contexto/niveles.md) y [por-resolver](contexto/por-resolver.md).
-
-- "Tu dinero disponible" contaba dinero que ya tenía dueño. Arriba va lo que tienes en total y, en una casilla dorada, lo que puedes gastar o lo que te falta.
-- Bancos, efectivo y fondo forman una sola figura con la casilla. Un solo banco ya no repite el total: "Todo está en Nequi".
-- El fondo que no está a la mano ahora cuenta en el total, con su nota. En lo que puedes gastar, nunca.
-- El fondo de arriba lleva el verde de la barra y su misma curva en las puntas de abajo.
-- Principiante lee también cuánto es para cada día. Salen los cuadros de los días.

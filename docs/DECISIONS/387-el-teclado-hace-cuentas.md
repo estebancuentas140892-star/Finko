@@ -1,7 +1,7 @@
 # ADR 387: El teclado de los valores hace cuentas
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada. Carlos Mario la aprobó el 2026-12-28, viéndola en imágenes y en una muestra que se toca.
+- **Estado:** Aceptada. Carlos Mario la aprobó el 2026-12-28, viéndola en imágenes y en una muestra que se toca. Los colores los cambió el [401](401-el-teclado-con-relieve.md).
 - **Relación:** reemplaza la forma de las teclas y la lectura en palabras del [142](142-formularios-por-tarea.md) D3 y del [218](218-un-teclado-para-cada-dato.md) D2, D5 y D7; la acción en la cuarta columna del [219](219-captura-guiada.md) D3; que la coma ocupe el lugar de "000" del [221](221-mostrar-centavos.md) D4 y el [265](265-ajustes-solo-lo-que-sirve.md); y parte del [378](378-la-primera-vez-sin-tropiezos.md) D5. Conserva la bandeja flotante del [251](251-el-teclado-de-finko-en-cada-monto.md).
 - **Alcance:** el teléfono, en los tres niveles y en la primera vez. El teclado de letras, el computador y el Finko del niño no cambian.
 

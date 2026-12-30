@@ -218,7 +218,6 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
   /* Si no cabe completo, no sale. */
   @container (max-height: 80px) { html[data-teclado] .pu--abierto .pu-globo { display: none; } }
   html[data-teclado] body:not(.kid) .pu--abierto > .pu-cuadro { margin: 0; padding: 0 12px 14px; background: none; }
-  #onboarding[data-open] ~ .bandeja--flotante { box-shadow: none; }
 }
 /* En los más bajitos, "Ver mi dinero" espera a que bajen las teclas. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
@@ -276,9 +275,5 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
 @media (orientation: landscape) and (min-width: 661px) and (max-width: 1023px) and (max-height: 520px) {
   .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__k--ceros { font-size: 0.9375rem; }
 }
-/* Las teclas del código son otra pieza: un hueco las separa y detrás va un tono más hondo que ellas (ADR 394 D11). */
-body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-fondo); --fk-tecla-bg: var(--fk-noche-tecla); --fk-tecla-signo: var(--fk-noche-signo); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-activa: var(--fk-noche-cielo-hondo); }
-#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-metal-esmeralda: var(--fk-selva); padding-top: 18px; box-shadow: 0 -4px 14px color-mix(in srgb, black 28%, transparent); }
-#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
-body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-sombra: var(--fk-tecla-borde); }
-body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-teclas); }
+/* Las teclas del código son otra pieza: un hueco las separa (ADR 394 D11). Su aspecto, el de todo el teclado (ADR 401). */
+#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { padding-top: 18px; }
