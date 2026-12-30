@@ -21,6 +21,24 @@
 - **Solo en Avanzado:** seguro de vida deudor, comisión por comprar en otra moneda, si cobra interés desde la primera cuota y, calculado, cuánto cuesta al año tener la tarjeta.
 - El aviso, en Ajustes con los valores al día. En los términos, dentro del PR 303.
 
+## La explicación de cada cobro
+
+Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata, cómo se consulta y por qué se cobra. Los textos y el lugar son propuesta de Claude: **falta su visto.**
+
+- **Dónde:** en Mis cuentas, dentro de la tarjeta de crédito, una fila "Qué te puede cobrar". Abre una lista; al tocar un cobro sale su explicación con Tino (la mini-hoja del [ADR 219](../DECISIONS/219-captura-guiada.md) D9).
+- La misma explicación se abre con la ⓘ junto a la cuota de manejo y desde "Ver por qué" del consejo de Inicio. Un solo texto para los tres lugares.
+- En Avanzado queda solo la ⓘ junto a cada dato.
+
+| Cobro | Qué es | Por qué te lo cobran | Dónde verlo | Qué puedes hacer |
+|---|---|---|---|---|
+| Cuota de manejo | Lo que pagas cada mes por tener la tarjeta | Por mantenerla disponible, aunque no la uses | En tu extracto, como "Cuota de manejo" | Pregunta en tu banco cómo pagar menos o nada |
+| Seguro de vida deudor | Un seguro que paga tu deuda si mueres o quedas con una incapacidad total | El banco lo pide para que la deuda quede paga si te pasa algo | En tu extracto, como "Seguro de vida" | Pregunta si puedes usar un seguro que ya tengas |
+| Intereses | Lo que pagas por usar el dinero del banco | Porque pagas una compra en varias cuotas o no pagas el total | En tu extracto, como "Intereses" | Paga a una cuota. En casi todas las tarjetas no cobra intereses |
+| Compras en otra moneda | Una comisión por pasar la compra a pesos | Por hacer el cambio de moneda | En las tarifas de tu banco, como "Compras internacionales" | Antes de comprar, mira cuánto cobra cada tarjeta |
+| Avances | Lo que cuesta sacar efectivo con la tarjeta | Es un préstamo: cobra comisión e intereses desde el primer día | En tu extracto, como "Avances" | Úsalo solo si no tienes otra opción |
+
+**Fuentes:** Superintendencia Financiera, [cuota de manejo](https://www.superfinanciera.gov.co/publicaciones/10097491/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-numero-tarjeta-de-credito-cuota-de-manejo-legalidad-de-su-cobro-10097491/) y [seguro de deudores](https://www.superfinanciera.gov.co/publicaciones/15943/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-no-seguro-de-vida-grupo-deudores-15943/) (cada banco decide si lo exige); [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html), que acepta un seguro propio; [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito), sobre intereses y avances. **Sin comprobar:** el nombre exacto de cada cobro en el extracto de cada banco.
+
 ## Banco por banco
 
 Leído el 2026-12-30 con una herramienta que resume. **Antes de cargar un valor se compara con el documento original.**
