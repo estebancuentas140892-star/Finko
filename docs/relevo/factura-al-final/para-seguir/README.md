@@ -35,7 +35,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 2. Espera su respuesta
 
-Nada más: el micrófono lo enciende siempre la persona (D12).
+Pidió un texto que diga "Mandar audio" (2026-12-30). Se le mostraron tres lugares: junto al micrófono, en vez de "Hablar", o al terminar en vez de "Enviar a Tino" (recomendado). Se dibuja con `taller/hablar-audio.mjs`. El micrófono lo enciende siempre la persona (D12).
 
 ## 3. Lo que falta, en orden
 
