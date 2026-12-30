@@ -1,5 +1,8 @@
 /* Muestra, no es código de la app: se monta encima de Mis cuentas para ver cómo quedaría.
    Los textos son los aprobados el 2026-12-30 (docs/relevo/cobros-de-la-tarjeta.md). */
+import { resolverMarca } from '/modules/infra/marcas.js';
+import { CSS as TARJETA, CHIP, logo, bolsillo, tonos } from '../tarjetas-ideas/ideas.js';
+
 export const COBROS = [
   { id: 'manejo', n: 'Cuota de manejo', si: 'No uso la tarjeta', ico: 'i-deudas',
     que: [['Qué es', 'lo que el banco te cobra por tener la tarjeta. En muchos bancos la pagas cada mes, aunque ese mes no compres nada.'], ['Quién recibe el dinero', 'el banco. No baja tu deuda ni sirve para comprar.']],
@@ -75,23 +78,18 @@ const CSS = `
 .zz-total span{font-size:1rem;color:var(--fk-text-primary)}.zz-total b{font-size:1.75rem;font-weight:800;letter-spacing:-.04em}
 .zz-signo{display:inline-flex!important;align-items:center;gap:4px;text-decoration:none!important;white-space:nowrap}
 .zz-signo .icon{flex:none;--fk-icon-size:17px;width:17px;height:17px}
-.cuenta-card__dato{display:flex;flex-direction:column;justify-content:space-between}
-/* Encima de la tarjeta abierta: "Mi pago", con lo que se mira seguido, y "Mi tarjeta", con todo lo demás. */
-.zz-caras{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
-.cuenta-card+.zz-caras{margin-top:10px}
-.zz-caras button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:0;border:0;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;font-size:.9375rem;font-weight:700;line-height:1.2;text-align:center}
-.zz-caras small{font-size:.8125rem;font-weight:500}
-.zz-caras button:first-child{border-radius:22px 10px 10px 10px}.zz-caras button:last-child{border-radius:10px 22px 10px 10px}
-.zz-caras [aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));color:var(--tj-letra)}
-.zz-caras+.cuenta-card{margin-top:0!important;border-top-left-radius:10px!important;border-top-right-radius:10px!important}
-.cuenta-card--tarjeta .cuenta-card__cuerpo{padding-bottom:0}
-.zz-cara{min-height:130px}
-.zz-cobra{grid-column:1/-1;justify-self:start;margin-top:3px!important;font-size:1rem!important;font-weight:700!important}.zz-cobra::before{inset:-8px -10px -14px!important}
-.zz-ext{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:.875rem;font-weight:500;line-height:1.25}.zz-ext div:last-child{text-align:right}.zz-ext b,.zz-datos b{display:block;font-size:1rem;font-weight:700;letter-spacing:-.015em}
-.zz-datos{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;align-content:center;font-size:.875rem;font-weight:500;line-height:1.25}
-.zz-llave{grid-column:1/-1;flex-direction:row!important;align-items:center}
-.zz-llave .zz-ver{text-decoration:none}.zz-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
-.zz-llave .zz-copia{min-height:36px;padding:0 18px;border-radius:18px;background:color-mix(in srgb,var(--tj-letra),transparent 84%);font-weight:700;text-decoration:none}
+/* La tarjeta por renglones que escogió Esteban: su dibujo está en ../tarjetas-ideas/ideas.js. */
+.tj button{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:inherit}
+.tj .tj-bot button{display:grid;place-content:center;text-align:center;min-height:46px;font-size:.9375rem;font-weight:600;line-height:1.15;border-radius:10px 10px 16px 16px}
+.tj .tj-bot button.si{font-weight:800;font-size:1.0625rem}
+.tj .tj-bot button.no{background:var(--hueco)}.tj .tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.tj .tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
+.tj b button:not(.zz-copia),.tj .tj-cob{position:relative;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:700}
+.tj b button::before,.tj .tj-cob::before,.tj .zz-signo::before{content:"";position:absolute;inset:-14px -10px}
+.tj .zz-signo{position:relative}.tj .tj-dat .zz-signo .icon{margin:0}
+.tj .tj-llave .zz-copia{min-height:44px;padding:0 18px;border-radius:22px;background:color-mix(in srgb,currentColor,transparent 86%);font-size:.9375rem;font-weight:700}
+.tj-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
+.tj.credito.ab .tj-cu{display:flex;flex-direction:column;justify-content:center;min-height:138px}
+@container (max-width:19rem){.tj .tj-dat{gap:10px 8px;font-size:.8125rem}.tj .tj-dat>div{white-space:nowrap}.tj .zz-signo{gap:3px}}
 .zz-cajas{display:flex;justify-content:center;gap:8px;padding:8px 0}
 .zz-cajas div{display:grid;gap:8px;justify-items:center;font-size:1rem;font-weight:600;color:var(--fk-text-primary)}
 .zz-cajas span{display:grid;place-items:center;width:112px;height:76px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);font-size:2.25rem;font-weight:800}
@@ -113,13 +111,15 @@ const listo = (a = 'mis') => `<button class="btn btn-primary" ${ir(a)}>Entendido
 /* Qué palabras llevan signo de pregunta en cada nivel (Esteban, 2026-12-30). La misma palabra, una vez por tarjeta. */
 const SIGNOS = { principiante: ['cupo', 'fechas', 'C-manejo', 'gmf', 'manejo', 'llave'], intermedio: ['fechas', 'gmf'], avanzado: [] };
 let nivel = 'intermedio';
-const signo = (texto, a) => (SIGNOS[nivel].includes(a) ? `<button type="button" class="cuenta-card__pide zz-signo" ${ir(a)} aria-label="Qué es: ${texto}">${texto} ${ico('i-ayuda')}</button>` : texto);
+const signo = (texto, a) => (SIGNOS[nivel].includes(a) ? `<button type="button" class="zz-signo" ${ir(a)} aria-label="Qué es: ${texto}">${texto} ${ico('i-ayuda')}</button>` : texto);
 
 /** Cada pantalla: título, línea, cuerpo, pie y a dónde vuelve. */
 export function pantalla(id) {
   const [op, cual, paso] = id.split('-');
   const c = COBROS.find((x) => x.id === cual);
   if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
+  if (id === 'pagar') return { t: '¿Cuál vas a pagar?', c: `<div class="zz-lista">${[...document.querySelectorAll('.tj.credito')].map((t) => `<button class="zz-fila" ${ir('mis')}><span><b>${t.querySelector('h3').textContent}</b><small>Debes ${t.querySelector('.tj-cab>b').lastChild.data}</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`).join('')}</div>` };
+  if (id === 'avance') return { t: '¿Sacar un avance?', c: '<p class="zz-t" style="margin:0 6px 2px">No es dinero tuyo: es un préstamo, con intereses desde el primer día. Se suma a lo que debes.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Seguir</button><button class="zz-solo" ${ir('mis')}>Ahora no</button>` };
   if (id === 'cupo') return { t: '¿Qué es el cupo?', c: `<p class="zz-t" style="margin:0 6px 2px">Es lo máximo que el banco te presta con esta tarjeta. No es dinero tuyo: lo que uses, lo debes.</p><p class="zz-rot">En tu tarjeta</p>${suma({ cuenta: [['Cupo total', '$4.000.000'], ['Debes', '$1.944.000'], ['Te queda', '$2.056.000']] })}`, p: listo() };
   if (id === 'gmf') return { t: '¿Qué es el 4x1000?', c: `<p class="zz-t" style="margin:0 6px 2px">Es un impuesto: $4 por cada $1.000 que sacas o transfieres.</p><p class="zz-rot">Ejemplo</p>${suma({ cuenta: [['Sacas', '$500.000'], ['El impuesto', '$2.000'], ['Sale de tu cuenta', '$502.000']] })}<p class="zz-t" style="margin:2px 6px 0">Si tu cuenta dice "Exenta", no lo pagas hasta cierto monto al mes.</p>`, p: listo() };
   if (id === 'llave') return { t: '¿Qué es una llave?', s: 'La usas en Bre-B', c: `<div class="zz-paso">${parr([['Qué es', 'el dato que das para que te envíen dinero, aunque la otra persona use otro banco.'], ['Cuál puede ser', 'tu celular, tu documento, tu correo o un código que empieza con @.'], ['Ten en cuenta', 'para recibir dinero nunca tienes que dar tu clave.']])}</div>`, p: listo() };
@@ -147,53 +147,70 @@ export function avisar() {
   c.querySelector('.ini-boton').lastChild.data = 'Ya la tengo';
 }
 
+const pide = (texto) => `<button type="button" class="cuenta-card__pide">${texto}</button>`;
+const pares = (l) => `<div class="tj-dos">${l.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
+const leer = (a) => [...a.querySelectorAll('.cuenta-card__dato')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').innerHTML]);
+
+function marco({ marca, nombre, que, abierta, credito, fin, dentro = '' }) {
+  const cab = `<div class="tj-cab"><span class="tj-logo">${logo(marca)}</span><div><h3>${nombre}</h3><p>${que}</p></div>${fin}</div>`;
+  return `<article class="tj ${credito ? 'credito' : 'cuenta'}${abierta ? ' ab' : ''}" style="${tonos(marca)}">${cab}${dentro}</article>`;
+}
+
+/** Una tarjeta de crédito, con lo que la app ya calcula. */
+function credito(a, S) {
+  const t = S.compromisos.find((x) => x.id === a.dataset.id), abierta = a.classList.contains('cuenta-card--abierta');
+  const datos = leer(a), de = (re) => datos.find(([k]) => re.test(k)) ?? ['', ''];
+  const debe = a.querySelector('.cuenta-card__cifra').textContent;
+  const comun = { marca: resolverMarca(t.acreedor), nombre: t.descripcion.replace(/^Tarjeta /, ''), que: 'Tarjeta de crédito', abierta, credito: true };
+  if (!abierta) return marco({ ...comun, fin: `<b><small>Debes</small>${debe}</b>` });
+  const [cuando, pago] = de(/^(Paga|Venció)/), queda = de(/Cupo/)[1], sinVence = document.documentElement.dataset.sinVence;
+  const total = [debe, queda].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
+  const filas = [['Cupo total', `$${total}`], [signo('Fecha de corte', 'fechas'), de(/corte/)[1] || pide('Agrégala')], [signo('Cuota de manejo', 'C-manejo'), de(/Cuota/)[1] || pide('Agrégala')], ['Vence la tarjeta', sinVence ? pide('Agrégalo') : '10/28']];
+  const faltan = filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
+  const uso = a.querySelector('.cuenta-card__barra-uso').dataset.pct;
+  const k = /^Venció/.test(cuando) ? `<span class="tj-venc">${cuando}</span>` : cuando.replace(/^Paga el/, 'Paga hasta el');
+  const caras = `<div class="tj-cu" data-cara="0"><div class="tj-pago"><p class="tj-k">${k}</p><p class="tj-c">${pago}</p></div>${pares([['Debes', debe], [signo('Cupo que te queda', 'cupo'), queda]])}<div class="tj-bar"><i style="width:${uso}%"></i></div></div>`
+    + `<div class="tj-cu" data-cara="1" style="display:none"><div class="tj-dat">${filas.map(([c, v]) => `<div>${c}<b>${v}</b></div>`).join('')}<button type="button" class="tj-cob" ${ir('C')}>¿Qué me cobra esta tarjeta?</button></div></div>`;
+  const botones = `<div class="tj-bot"><button type="button" class="si" aria-pressed="true">Mi pago</button><button type="button" class="no" aria-pressed="false">Mi tarjeta${faltan ? `<small>${faltan === 1 ? 'Falta 1 dato' : `Faltan ${faltan} datos`}</small>` : ''}</button></div>`;
+  return marco({ ...comun, fin: CHIP, dentro: caras + botones });
+}
+
+/** Una cuenta. Copiar la llave es la acción que la app ya tiene. */
+function cuenta(a, S) {
+  const c = S.cuentas.find((x) => x.id === a.dataset.id), abierta = a.classList.contains('cuenta-card--abierta'), saldo = `$${c.saldo.toLocaleString('es-CO')}`;
+  const comun = { marca: resolverMarca(c.banco), nombre: c.nombre, que: c.tipo === 'billetera' ? 'Billetera digital' : 'Cuenta de ahorros', abierta };
+  if (!abierta) return marco({ ...comun, fin: `<b>${saldo}</b>` });
+  const l = c.datosTransferencia?.llaves ?? [], v = String(l[0]?.valor ?? '');
+  const filas = leer(a).map(([k, x]) => [k === '4x1000' ? signo(k, 'gmf') : k === 'Cuota de manejo' ? signo(k, 'manejo') : k, x]);
+  const llave = `<div class="tj-dat"><div class="tj-llave"><div>${signo('Tu llave de Bre-B', 'llave')}<b>${v ? `<button type="button" class="zz-ver" data-v="${v}" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : pide('Agrégala')}</b></div>${v ? `<button type="button" class="zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">Copiar</button>` : ''}</div></div>`;
+  return marco({ ...comun, fin: '', dentro: `<div class="tj-cu"><div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${saldo}</p></div>${pares(filas)}${llave}</div>` });
+}
+
+/** Cambia las tarjetas de la app por las que escogió Esteban, cada grupo en su billetera. */
+function montar(S) {
+  for (const [sel, hacer, dos] of [['.cuenta-card:not(.cuenta-card--tarjeta)', cuenta, [['transferir', 'Transferir'], ['retirar', 'Retirar']]], ['.cuenta-card--tarjeta', credito, [['pagar', 'Pagar'], ['avance', 'Avance']]]]) {
+    const viejas = [...document.querySelectorAll(sel)];
+    if (!viejas.length) continue;
+    viejas[0].insertAdjacentHTML('beforebegin', `<div class="zz-caja"><div class="zz">${viejas.map((a) => hacer(a, S)).join('')}${bolsillo(dos)}</div></div>`);
+    viejas.forEach((a) => a.remove());
+  }
+  document.getElementById('tesoreria-transferir')?.remove();
+  document.querySelectorAll('.tj-bot button').forEach((b, i) => b.addEventListener('click', () => {
+    const n = i % 2;
+    [...b.parentNode.children].forEach((x, j) => { x.className = j === n ? 'si' : 'no'; x.setAttribute('aria-pressed', j === n); });
+    b.closest('.tj').querySelectorAll('[data-cara]').forEach((x) => { x.style.display = Number(x.dataset.cara) === n ? '' : 'none'; });
+  }));
+  document.querySelectorAll('.zz-ver').forEach((b) => b.addEventListener('click', () => { b.textContent = b.dataset.v.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3'); }));
+}
+
 /** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
 export async function pintar(id) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
-  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
+  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = TARJETA + CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
   document.getElementById('zz')?.remove();
   const { S } = await import('/modules/core/state.js');
   nivel = S.config?.nivel ?? nivel;
-  document.querySelectorAll('.cuenta-card--tarjeta').forEach((a) => {
-    for (const d of a.querySelectorAll('.cuenta-card__dato')) {
-      const dt = d.querySelector('dt');
-      dt.textContent = dt.textContent.replace(/^Paga el/, 'Paga hasta el').replace(/^Venció el/, 'Debías pagar el');
-      if (dt.textContent === 'Fecha de corte') dt.innerHTML = signo('Fecha de corte', 'fechas');
-    }
-    const cu = a.querySelector('.cuenta-card__cuerpo'), datos = [...a.querySelectorAll('.cuenta-card__dato')].map((d) => [d.querySelector('dt').innerHTML, d.querySelector('dd').innerHTML]);
-    if (!cu || !datos.length) return;
-    const de = (re) => datos.find(([k]) => re.test(k)) ?? ['', ''];
-    const [cuando, pago] = de(/^(Paga|Debías)/), queda = de(/Cupo/), corte = de(/corte/), cuota = de(/Cuota/);
-    const cifra = cu.querySelector('.cuenta-card__cifra').textContent;
-    const total = [cifra, queda[1]].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
-    const pide = (v, texto) => v || `<button type="button" class="cuenta-card__pide">${texto}</button>`;
-    const filas = [['Cupo total', `$${total}`], [corte[0] || 'Fecha de corte', pide(corte[1], 'Agrégala')], [signo('Cuota de manejo', 'C-manejo'), pide(cuota[1], 'Agrégala')],
-      ['Vence la tarjeta', document.documentElement.dataset.sinVence ? pide('', 'Agrégalo') : '10/28']];
-    const faltan = filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
-    const tapas = document.createElement('div');
-    tapas.className = 'zz-caras';
-    tapas.style.cssText = a.getAttribute('style');
-    tapas.innerHTML = `<button type="button">Mi pago</button><button type="button">Mi tarjeta${faltan ? `<small>${faltan === 1 ? 'Falta 1 dato' : `Faltan ${faltan} datos`}</small>` : ''}</button>`;
-    const cara = (n) => {
-      cu.innerHTML = n === 0
-        ? `<div class="zz-cara"><p class="cuenta-card__k">${cuando}</p><p class="cuenta-card__cifra">${pago}</p><div class="zz-ext"><div>Debes<b>${cifra}</b></div><div>${signo('Cupo que te queda', 'cupo')}<b>${queda[1]}</b></div></div>${barra}</div>`
-        : `<div class="zz-cara zz-datos">${filas.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}<button type="button" class="cuenta-card__pide zz-cobra" ${ir('C')}>¿Qué me cobra esta tarjeta?</button></div>`;
-      [...tapas.children].forEach((x, i) => { x.setAttribute('aria-pressed', i === n); x.onclick = () => cara(i); });
-    };
-    if (a.classList.contains('cuenta-card--abierta')) a.before(tapas);
-    const barra = cu.querySelector('.cuenta-card__barra').outerHTML;
-    cara(0);
-  });
-  /* La llave de cada cuenta. Copiar es la acción que la app ya tiene en la hoja de la cuenta. */
-  document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)').forEach((a) => {
-    const c = S.cuentas.find((x) => x.id === a.dataset.id), dl = a.querySelector('.cuenta-card__datos');
-    if (!c || !dl || dl.querySelector('.zz-llave')) return;
-    for (const dt of dl.querySelectorAll('dt')) dt.innerHTML = dt.textContent === '4x1000' ? signo('4x1000', 'gmf') : dt.textContent === 'Cuota de manejo' ? signo('Cuota de manejo', 'manejo') : dt.innerHTML;
-    const l = c.datosTransferencia?.llaves ?? [];
-    const v = String(l[0]?.valor ?? '');
-    dl.insertAdjacentHTML('beforeend', `<div class="cuenta-card__dato zz-llave"><div><dt>${signo('Tu llave de Bre-B', 'llave')}</dt><dd>${v ? `<button type="button" class="cuenta-card__pide zz-ver" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : '<button type="button" class="cuenta-card__pide">Agrégala</button>'}</dd></div>${v ? `<button type="button" class="cuenta-card__pide zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">Copiar</button>` : ''}</div>`);
-    a.querySelector('.zz-ver')?.addEventListener('click', (e) => { e.currentTarget.textContent = v.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3'); });
-  });
+  if (!document.querySelector('.zz')) montar(S);
   if (id === 'mis' || id === 'hoy') return;
   const x = pantalla(id);
   const o = document.createElement('div'); o.id = 'zz'; o.className = `modal-overlay${x.atras ? ' con-atras' : ''}`; o.setAttribute('data-open', '');
