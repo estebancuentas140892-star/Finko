@@ -29,7 +29,7 @@ Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata,
 - La misma explicación se abre con la ⓘ junto a la cuota de manejo y desde "Ver por qué" del consejo de Inicio. Un solo texto para los tres lugares.
 - En Avanzado queda solo la ⓘ junto a cada dato.
 
-**2026-12-30: Esteban no aprobó los primeros textos.** El del seguro confundía: hablaba de la muerte y enseguida decía "usa un seguro que ya tengas". Estos son los nuevos, y falta su visto. Las cifras de los ejemplos son inventadas.
+**2026-12-30: Esteban no aprobó los primeros textos.** El del seguro confundía: hablaba de la muerte y enseguida decía "usa un seguro que ya tengas". **Aprobó los nuevos ese mismo día,** con dos condiciones: todo verídico, y no aplicar lo que afecte el diseño. Después de su visto se revisó frase por frase y se corrigieron tres, que se le contaron. Las cifras de los ejemplos son inventadas.
 
 ### Cuota de manejo
 
@@ -46,10 +46,10 @@ Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata,
 - **Cuándo sirve:** si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.
 - **Quién recibe el dinero:** el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.
 - **Ejemplo:** Marta debe $2.000.000 y muere. Si el seguro aprueba el caso, la aseguradora le paga esa deuda al banco. Así no se cobra de lo que Marta le dejó a su familia.
-- **Qué no hace:** no te da dinero a ti ni a tu familia, y no paga tus cuotas si te quedas sin trabajo.
+- **Qué no hace:** no es dinero para ti. Tampoco paga tus cuotas si te quedas sin trabajo.
 - **Ten en cuenta:** responde con la verdad lo que te pregunten sobre tu salud. Si no, la aseguradora puede negarse a pagar.
 
-*Qué se podía entender mal:* que la persona lo puede usar en vida, que la familia recibe dinero o que cubre quedarse sin trabajo.
+*Qué se podía entender mal:* que la persona lo puede usar en vida, que es un ahorro o que cubre quedarse sin trabajo.
 
 **Aparte, solo al tocar "Ya pago otro seguro de vida":** "Algunos bancos aceptan que el seguro de vida que ya pagas cubra también la deuda de la tarjeta, en lugar del seguro del banco. No es cobrar tu seguro: es cambiar cuál de los dos cubre la deuda. Tu banco te dice si lo acepta y qué debe cubrir. No canceles ninguno antes de que te lo confirme."
 
@@ -67,39 +67,53 @@ Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata,
 
 - **Qué es:** lo que algunos bancos cobran por pasar a pesos una compra hecha en dólares o en otra moneda.
 - **Cuándo te lo cobran:** al comprar en otro país o en una página que cobra en otra moneda, aunque estés en Colombia.
-- **Quién recibe el dinero:** el banco. No es un impuesto ni parte del precio.
+- **Quién recibe el dinero:** el banco o la marca de la tarjeta, como Visa o Mastercard. No es parte del precio.
 - **Ejemplo:** tu compra equivale a $200.000 y el banco cobra el 3 %. Pagas $6.000 más: $206.000 en total.
 - **Ten en cuenta:** el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.
 
-*Qué se podía entender mal:* que solo pasa al viajar, o que es un impuesto.
+*Qué se podía entender mal:* que solo pasa al viajar.
 
 ### Sacar efectivo con la tarjeta de crédito
 
 - **Qué es:** los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.
-- **Qué te cobran:** casi siempre, un valor por cada retiro, más intereses desde el primer día.
+- **Qué te cobran:** intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.
 - **Quién recibe el dinero:** los billetes, tú. El cobro y los intereses, el banco.
-- **Ejemplo:** sacas $200.000. El banco te cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.
+- **Ejemplo:** sacas $200.000. Tu banco cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.
 - **Ten en cuenta:** sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.
 
 *Qué se podía entender mal:* que es como retirar de una cuenta, o que a una sola cuota no tiene intereses.
 
 **Dónde verlo, igual en los cinco:** "Lo que te cobraron está en tu extracto, el resumen que el banco te entrega cada mes. Si no entiendes un cobro, pregúntale al banco por qué te lo hizo." El nombre exacto de cada cobro en el extracto de cada banco está sin comprobar: no se escribe.
 
-**Fuentes:** Superintendencia Financiera, [cuota de manejo](https://www.superfinanciera.gov.co/publicaciones/10097491/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-numero-tarjeta-de-credito-cuota-de-manejo-legalidad-de-su-cobro-10097491/) y [seguro de deudores](https://www.superfinanciera.gov.co/publicaciones/15943/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-no-seguro-de-vida-grupo-deudores-15943/) (cada banco decide si lo exige); [Corte Constitucional, T-025 de 2024](https://www.corteconstitucional.gov.co/relatoria/2024/T-025-24.htm) (recibe el banco, afecta la herencia y la aseguradora puede negarse si se ocultó una enfermedad); [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html) (muerte o incapacidad del 50 % o más, y seguro propio); Bancolombia, sobre [intereses](https://www.bancolombia.com/educacion-financiera/finanzas-personales/como-saber-interes-tarjetas-de-credito) y [avances](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito).
+**Si cabe en el diseño** (medido el 2026-12-30 en la ventana de ayuda de hoy, en 320, 360, 393 y 430 px):
+
+- Completos caben en un celular mediano con letra normal. En uno pequeño, o con la letra al 130 %, casi todos obligan a deslizar.
+- **Propuesta, falta su visto:** las mismas palabras en tres pasos cortos: "Qué es", "Un ejemplo" y "Ten en cuenta" ("Qué no hace" va en el tercero). Con letra normal caben en los cuatro tamaños. Con la letra al 130 %, el primer paso todavía desliza en 320 y 360 px.
+- En el seguro no va Tino: hoy sale sonriendo encima de un texto sobre la muerte.
+
+**De dónde sale cada texto** (leído el 2026-12-30):
+
+| Cobro | Fuente |
+|---|---|
+| Cuota de manejo | [Superintendencia Financiera](https://www.superfinanciera.gov.co/preguntas-frecuentes/6/6-tarifas-servicios-financieros/): se cobra por tener el cupo disponible. Que se quita al comprar un mínimo: tarifario del Banco Popular |
+| Seguro de vida deudor | [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html): cubre muerte o incapacidad, por el saldo de la deuda, y acepta un seguro propio. [Corte Constitucional, T-025 de 2024](https://www.corteconstitucional.gov.co/relatoria/2024/T-025-24.htm): recibe el banco, afecta la herencia y pueden negarse a pagar |
+| Intereses | [Bancolombia](https://www.bancolombia.com/educacion-financiera/finanzas-personales/como-saber-interes-tarjetas-de-credito) y sus [excepciones](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito) |
+| Otra moneda | [Nu](https://blog.nu.com.co/comision-por-compras-internacionales/): también al comprar por internet, y la cobra Mastercard. [Banco de Bogotá](https://www.bancodebogota.com/s/banco-de-bogota/pdf/productos-para-ti/tarifas/tarifas-tarjeta-credito-internacional.pdf) |
+| Sacar efectivo | [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito): intereses desde el primer día. El valor por retiro: tarifarios de Bancolombia, Nu y DAVIbank |
 
 ## Banco por banco
 
-Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. Esteban aprueba los valores antes de que entren a la app.
+Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
 
 | Banco | Cuota de manejo | Seguro de vida deudor | Rige desde |
 |---|---|---|---|
 | [Bancolombia](https://www.bancolombia.com/personas/tarifario/tarjeta-de-credito) | se puede sugerir | no aparece en su lista | 1 de diciembre de 2026 |
-| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | se puede sugerir | no aparece en su lista | 1 de noviembre de 2026 |
+| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | **no se carga todavía:** falta confirmar que es al mes | no aparece en su lista | 1 de noviembre de 2026 |
 | [DAVIbank](https://cdn.aglty.io/scotiabank-colombia/davibank/pdf/tasas-y-tarifas/segmento-persona-natural.pdf) (Scotiabank Colpatria) | se puede sugerir | según la deuda: lo escribe la persona | 1 de noviembre de 2026 |
 | [AV Villas](https://www.avvillas.com.co/documents/d/productos-en-oficina/tarifas-1-de-noviembre-2026) | se puede sugerir la de cada mes; también cobra por trimestre | fijo por tarjeta | 1 de noviembre de 2026 |
 | [Banco Popular](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/57ef2648-fdb7-435d-b803-055931d9805d/Tarifario-2027.pdf?MOD=AJPERES&CVID=q9CztKI) | se puede sugerir | fijo por tarjeta | 1 de enero de 2027 |
 | [Nu](https://cdn.nubank.com.br/colombia/tarjeta_credito_tarifas_y_costos.pdf) | $0 | $0 | 30 de septiembre de 2026 |
-| [Lulo](https://ayuda.lulobank.com/hc/es/articles/55556751597460--Qu%C3%A9-es-la-Tarjeta-de-Cr%C3%A9dito-Lulo-y-qu%C3%A9-beneficios-me-ofrece) | $0, según su página de ayuda, leída con una herramienta que resume | según la deuda: $340 por millón | página del 11 de noviembre de 2026 |
+| [Lulo](https://ayuda.lulobank.com/hc/es/articles/55556751597460--Qu%C3%A9-es-la-Tarjeta-de-Cr%C3%A9dito-Lulo-y-qu%C3%A9-beneficios-me-ofrece) | **no se carga todavía:** $0 en su página de ayuda, sin ver el original | según la deuda: $340 por millón | página del 11 de noviembre de 2026 |
 | [BBVA](https://www.bbva.com.co/personas/informacion-practica/tasas-y-tarifas.html) | publicada la de 2027, **sin comparar:** su sitio no deja abrir el documento desde acá | fijo; la lista encontrada regía hasta noviembre de 2026 | 2027 |
 | Banco de Occidente | **sin comprobar:** su sitio no deja abrir el documento | sin comprobar | |
 | Davivienda | **sin comprobar:** su sitio no permite lectores automáticos | según la deuda, en una lista de julio | |
@@ -128,4 +142,4 @@ Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** q
 - No se encontró una API de cuotas de manejo.
 - **UVT de 2027:** varios medios dicen que la DIAN la fijó en $55.673, el valor que ya tiene la app, con la Resolución 000045 del 23 de diciembre de 2026 ([Infobae](https://www.infobae.com/colombia/2026/12/29/la-dian-fijo-la-uvt-para-2027-y-asi-incide-en-la-declaracion-de-renta-el-pago-de-impuestos-el-4x1000-sanciones-y-deducciones/)). Falta poner su número en `constants.js`: lo lleva la cuenta de Astrid.
 
-**Sigue:** el visto de Esteban a los datos de Avanzado y a los valores. Después, tres opciones de diseño, cuando Primera impresión quede lista. **Falta comprobar:** BBVA, Banco de Occidente y Davivienda; su valor lo escribe la persona mientras tanto.
+**Sigue:** cuando Primera impresión quede lista, tres opciones de diseño con los textos aprobados, los valores y los datos de Avanzado, para su visto. **Falta comprobar:** Banco de Bogotá (si es al mes), Lulo, BBVA, Banco de Occidente y Davivienda.
