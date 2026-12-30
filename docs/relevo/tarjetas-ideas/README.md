@@ -14,7 +14,7 @@
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 - **Davivienda:** la casa en su rojo, sobre una tarjeta vino. Es la excepción al color de su banco: rojo sobre rojo se pierde.
 - **Sin el cuadro "¿Cuál de tus cuentas está exenta del 4x1000?"** La pregunta queda dentro de su cuenta de ahorros: "4x1000: ¿Es exenta?", que se toca y ya existe en la app. Mientras no responda, Finko no le descuenta el 4x1000 en esa cuenta. Al programar: quitar `_renderPreguntaMarcada()` y `#tesoreria-gmf-marcada` (`tesoreria/views/cuentas.js`), con sus estilos y pruebas, y mirar cómo se ve en el computador.
-- **"Copiar" va en cuero cosido,** el mismo de la billetera, con su ícono de dos hojas. Descartado: plano, de plata y del color de la tarjeta. Falta escoger la forma: etiqueta de viaje, correa con broche o parche en hoja; el óvalo no va.
+- **"Copiar" es una correa de cuero cosido,** el mismo de la billetera: sale del borde de la tarjeta y cierra con un broche dorado. Descartado: el óvalo, la etiqueta de viaje, el parche en hoja, y plano, de plata o del color de la tarjeta.
 - **Ahorros y corriente, con dos caras:** "Mi dinero" y "Mi cuenta" ([detalle](ahorros-y-corriente.md)).
 - **Al crear una cuenta se pregunta si ahí le pagan** el sueldo o la pensión ([cómo](ahorros-y-corriente.md), sección 3).
 - **Todo se pregunta al crear la cuenta o la tarjeta. Lo que la persona no responda queda en su tarjeta, para tocarlo después** (Esteban, 2026-12-30). Nada más se lo vuelve a pedir en otra parte de la sección.

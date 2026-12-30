@@ -60,10 +60,9 @@ const CSS = `
 .tj-dat u,.tj-cob{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.tj-cob{grid-column:1/-1;font-size:1rem;font-weight:700}
 .tj-llave{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}/* Copiar, del mismo cuero que la billetera. */
 .tj-llave i{font-style:normal}
-.cop{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:calc(var(--w)*.0625rem);height:2.875rem;color:#fff;font-size:1rem;font-weight:700}
+.cop{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:8.875rem;padding-left:26px;margin-right:-16px;height:2.875rem;color:#fff;font-size:1rem;font-weight:700}
 .cop .piel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px rgb(0 0 0/.35)) drop-shadow(0 4px 4px rgb(0 0 0/.38))}
 .cop .ic{position:relative;width:21px;height:21px;filter:drop-shadow(0 1px .5px rgb(0 0 0/.35))}.cop span{position:relative}
-.cop1{padding-left:18px}.cop2{padding-left:26px;margin-right:-16px}
 .tj-bar{height:9px;margin-top:8px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--tj-letra),transparent 76%);box-shadow:inset 0 1px 2px rgb(0 0 0/.3)}.tj-bar i{display:block;height:100%;border-radius:9px;background:var(--tj-letra)}
 .zz{--neutro:linear-gradient(180deg,#464c57,#343a44);--sombra:inset 0 1.5px 0 rgb(255 255 255/.16),inset 0 -2px 3px rgb(0 0 0/.3),0 6px 12px -5px rgb(0 0 0/.6);--rojo:#ffb3b0}
 .light-theme .zz{--neutro:linear-gradient(180deg,#fff 40%,#e9f1ec);--sombra:inset 0 1.5px 0 #fff,inset 0 -2px 2px rgb(22 66 58/.12),0 6px 12px -5px rgb(22 66 58/.4);--rojo:#a81d29}
@@ -125,17 +124,15 @@ const pago = (d) => (d.tipo === 'cuenta'
   : `<div class="tj-pago"><p class="tj-k">${d.vencida ? '<span class="tj-venc">Venció el 15 de diciembre</span>' : 'Paga hasta el 10 de enero'}</p><p class="tj-c">${$(d.pago)}</p></div>`);
 const pares = (d) => [['Debes', $(d.debe)], ['Cupo que te queda', $(d.cupo - d.debe)]];
 const barra = (d) => `<div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`;
-/** El botón Copiar: un pedazo de cuero cosido. */
-const FORMAS = {
-  1: [124, 'M17 1H112Q123 1 123 12V34Q123 45 112 45H17Q12 45 9.500 41L2 27Q0 23 2 19L9.500 5Q12 1 17 1Z', 'M18 5.500H111Q118.500 5.500 118.500 13V33Q118.500 40.500 111 40.500H18Q15 40.500 13.500 38L6.500 25.500Q5 23 6.500 20.500L13.500 8Q15 5.500 18 5.500Z'],
-  2: [142, 'M23 1H150V45H23A22 22 0 0 1 23 1Z', 'M150 5.500H23A17.500 17.500 0 0 0 23 40.500H150'],
-  3: [118, 'M23 1H113Q117 1 117 5V23A22 22 0 0 1 95 45H5Q1 45 1 41V23A22 22 0 0 1 23 1Z', 'M23 5.500H112.500V23A17.500 17.500 0 0 1 95 40.500H5.500V23A17.500 17.500 0 0 1 23 5.500Z'],
-};
+/** El botón Copiar: una correa de cuero cosido que sale del borde y cierra con un broche. */
+const CORREA = 'M23 1H150V45H23A22 22 0 0 1 23 1Z', HILO = 'M150 5.500H23A17.500 17.500 0 0 0 23 40.500H150';
 function copiar() {
-  const n = window.COP ?? 2, [w, borde, hilo] = FORMAS[n], u = `tjc${serie++}`;
+  const u = `tjc${serie++}`;
   const metal = `<radialGradient id="${u}m" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#e0b873"/><stop offset="1" stop-color="#8f6329"/></radialGradient>`;
-  const pieza = { 1: `<circle cx="16" cy="23" r="5.500" fill="url(#${u}m)"/><circle cx="16" cy="23" r="2.800" fill="#2a160b"/>`, 2: `<circle cx="22" cy="24" r="9" fill="#000" opacity=".35"/><circle cx="22" cy="23" r="8.500" fill="url(#${u}m)"/><circle cx="22" cy="23" r="5.200" fill="none" stroke="#7d5522" stroke-width="1.2" opacity=".7"/>`, 3: '' }[n];
-  return `<i class="cop cop${n}" style="--w:${w}"><svg class="piel" viewBox="0 0 ${w} 46" preserveAspectRatio="none" aria-hidden="true"><defs>${metal}<linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde}" fill="url(#${u})"/><path d="${borde}" filter="url(#${u}f)" opacity=".5"/><path d="${borde}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${hilo}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity=".9"/>${pieza}</svg>${icono('copiar')}<span>Copiar</span></i>`;
+  const cuero = `<linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient>`;
+  const grano = `<filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+  const broche = `<circle cx="22" cy="24" r="9" fill="#000" opacity=".35"/><circle cx="22" cy="23" r="8.500" fill="url(#${u}m)"/><circle cx="22" cy="23" r="5.200" fill="none" stroke="#7d5522" stroke-width="1.2" opacity=".7"/>`;
+  return `<i class="cop"><svg class="piel" viewBox="0 0 142 46" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs>${metal}${cuero}${grano}</defs><path d="${CORREA}" fill="url(#${u})"/><path d="${CORREA}" filter="url(#${u}f)" opacity=".5"/><path d="${CORREA}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${HILO}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity=".9"/>${broche}</svg>${icono('copiar')}<span>Copiar</span></i>`;
 }
 const llave = () => `<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div>${copiar()}</div></div></div>`;
 const dos = (d) => `<div class="tj-dos">${pares(d).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
