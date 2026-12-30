@@ -62,6 +62,28 @@ body.light-theme .ent-cuadro:not(.ent-cuadro--gasto){background:linear-gradient(
 .ent-cuadros>.ent-cuadro--gasto{border-radius:14px 14px 28px 28px!important}
 .ent__titulo{background:linear-gradient(180deg,#fff3c4,#f6cb50 48%,#e0a62c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 2px 3px rgb(0 0 0/.45))}
 body.light-theme .ent__titulo{background:linear-gradient(180deg,#127a52,#0a4a33)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:none}`;
+// Valores de "Mucho gusto" tomados del PR 295 (themes.css: --fk-metal-plata, --fk-saludo-abajo, --fk-saludo-abajo-luz, --fk-saludo-hueco y sus --fk-noche-*). FALTA SU VISTO.
+// CAS3=no: 7.3 como estaba. PAN=no: el panel de abajo como estaba (tambien las filas de 7.6 y 7.7).
+const TONO='{background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2),0 0 6px rgb(13 60 44/.2),0 2px 3px rgb(13 60 44/.2),0 10px 18px -3px rgb(13 60 44/.42)!important}';
+const D='body.light-theme',N='body:not(.light-theme)',PQ='.mano[data-pantalla="preguntas"]',R3='.mano .preg-rejilla>button:nth-child',gr='min(28px,7vw)',ch='min(14px,3.5vw)';
+// El cafe con el acabado de "Lo hago despues" (--fk-selva de dia, --fk-azul-noche de noche): la misma luz en cada paso (OKLCH), en tono cafe. CAFE=no: como estaba.
+const cssE=process.env.CAFE==='no'?'':`
+${D} :is(.ent .ent-cuadros>.ent-cuadro--gasto.ent-cuadro--gasto,.mano .preg-panel>.preg-otra.preg-otra){background:radial-gradient(70% 120% at 80% 0,#8a431d,transparent),linear-gradient(180deg,#612d11,#3e1a07)!important}
+${N} :is(.ent .ent-cuadros>.ent-cuadro--gasto.ent-cuadro--gasto,.mano .preg-panel>.preg-otra.preg-otra){background:radial-gradient(70% 120% at 80% 0,#6e3415,transparent),linear-gradient(180deg,#58280f,#3e1a07)!important}
+body :is(.ent .ent-cuadros>.ent-cuadro--gasto.ent-cuadro--gasto,.mano .preg-panel>.preg-otra.preg-otra){box-shadow:inset 0 1.5px 0 rgb(255 255 255/.22),inset 0 -3px 0 rgb(0 0 0/.42),0 2px 3px rgb(0 0 0/.3),0 7px 12px rgb(0 0 0/.36)!important;color:#ffe28c!important}
+body .ent .ent-cuadro--gasto>b{color:#ffe28c!important}body .ent .ent-cuadro--gasto>small{color:#fff!important}`;
+const cssD=(process.env.CAS3==='no'?'':`
+${D} .mano .preg-rejilla>button${TONO}
+${R3}(3n+2){border-radius:${gr}!important}${R3}(1),${R3}(6),${R3}(9){border-radius:${gr} ${ch}!important}${R3}(3),${R3}(4),${R3}(7){border-radius:${ch} ${gr}!important}
+${N} .mano .preg-charla[data-tino] .preg__q.preg__q{background:linear-gradient(180deg,#fff3c4,#f6cb50 48%,#e0a62c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px rgb(0 0 0/.45))}
+${D} .mano .preg-charla[data-tino] .preg__q.preg__q{background:linear-gradient(180deg,#127a52,#0a4a33)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;box-shadow:none!important;filter:none}`)+(process.env.PAN==='no'?'':`
+${D} .mano .preg-lista>button:not(.preg-otra)${TONO}
+${D} .ent .ent-cuadros.ent-cuadros,${D}:not(.kid) ${PQ}${PQ}:not([data-paso="2"]) .anotar__resto{background:linear-gradient(180deg,#d2e5d8,#d9e9de 90px,#e2e9df 260px)!important;box-shadow:inset 0 16px 20px -14px rgb(255 212 100/.8),0 -4px 14px rgb(13 60 44/.3)!important}
+${N} .ent .ent-cuadros.ent-cuadros,${N}:not(.kid) ${PQ}${PQ}:not([data-paso="2"]) .anotar__resto{background:linear-gradient(180deg,#343c44,#15181c)!important;box-shadow:inset 0 16px 20px -15px rgb(255 200 74/.22),0 -6px 16px rgb(0 0 0/.42)!important}
+${D} .ent.ent,${D} ${PQ}${PQ} .anotar__cuerpo{background:#7fa793!important}${N} .ent.ent,${N} ${PQ}${PQ} .anotar__cuerpo{background:#050607!important}
+${N} .modal-overlay${PQ}{background:#15181c!important}
+${D} ${PQ}${PQ} #mano-teclas#mano-teclas{background:linear-gradient(180deg,#d2e5d8,#d9e9de 90px,#e2e9df 260px)!important;box-shadow:inset 0 16px 20px -14px rgb(255 212 100/.8),0 -4px 14px rgb(13 60 44/.3)!important}
+${N} ${PQ}${PQ} #mano-teclas#mano-teclas{background:linear-gradient(180deg,#343c44,#15181c)!important;box-shadow:inset 0 16px 20px -15px rgb(255 200 74/.22),0 -6px 16px rgb(0 0 0/.42)!important}`);
 const cssT=`
 body.light-theme .ent__cab{background:${FO}!important;color:#0d3527!important}
 body:not(.light-theme) .ent__cab{background:url(data:image/webp;base64,${readFileSync('/tmp/t/fondo-b-l.webp').toString('base64')}) center bottom/cover no-repeat!important}
@@ -161,7 +183,7 @@ const b=await chromium.launch();
 await Promise.all(temas.split(',').map(async tema=>{const x=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:2});const q=await x.newPage();q.setDefaultTimeout(12000);await x.route(u=>!/localhost/.test(u.host),r=>r.abort());q.on('pageerror',e=>console.log('ERR',e.message));
 await q.clock.setFixedTime(new Date(fecha+'T10:00:00'));await q.addInitScript(t=>localStorage.setItem('fk_theme',t),tema);
 await sembrar(q,estadoBase({perfil:{nombre:'Laura'},config:{nivel:'principiante'},compromisos:process.env.SEIS?[P6.tarjeta]:[],cuentas:(process.env.SEIS?[['Bancolombia',1e6],['Nequi',2e5],['Davivienda',3e5],['Daviplata',45e4],['Efectivo',8e4]]:[['Bancolombia',1e6],['Nequi',2e5],['Efectivo',8e4]]).map(([n,s],i)=>cta(n,s,i))}));
-await q.goto('http://localhost:8081/');await q.waitForTimeout(900);await q.addStyleTag({content:css+P6.cssL+P6.cssB+cssT+cssC+(zoom==='1'?'':`html{font-size:${zoom*100}%!important}`)});
+await q.goto('http://localhost:8081/');await q.waitForTimeout(900);await q.addStyleTag({content:css+P6.cssL+P6.cssB+cssT+cssC+cssD+cssE+(zoom==='1'?'':`html{font-size:${zoom*100}%!important}`)});
 const c=async s=>{await q.click(s);await q.waitForTimeout(400)};
 const mal=()=>[...document.querySelectorAll('.ent-cuadro,.preg-rejilla>button,.preg-lista>button,.preg-otra,.preg-opciones>button,.preg__q,.ent__titulo,#mano-teclas button')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).map(b=>b.textContent.trim().slice(0,20)+' '+b.scrollWidth+'/'+b.clientWidth+' '+b.scrollHeight+'/'+b.clientHeight);
 const f=async n=>{await q.evaluate(()=>{const b=document.querySelector('.preg-rejilla [data-valor^="Bus"]')||[...document.querySelectorAll('.preg-rejilla button')].find(b=>/^Bus/.test(b.textContent));if(b){const s=b.lastElementChild;s.textContent='Transporte';s.style.setProperty('--letras',10)}});await q.evaluate(metales);await q.waitForTimeout(250);const m=await q.evaluate(mal);if(m.length)console.log(n,tema,w,m);await q.screenshot({path:`/tmp/t/g-${tag}-${n}-${tema}.png`})};
