@@ -46,7 +46,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
 
   it('dice qué falta, junto a cada campo', () => {
     const d = div(htmlPasoNombre({ falta: ['nombre', 'casilla'] }));
-    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.']);
+    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir']);
     expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Toca aquí para aceptar los términos');
     expect(d.querySelector('[name="nombre"]').getAttribute('aria-describedby')).toBe('onboarding-falta-nombre');
     expect(d.querySelector('[name="acepto"]').getAttribute('aria-describedby')).toBe('onboarding-falta-casilla');
@@ -147,9 +147,11 @@ describe('htmlPasoLugares()', () => {
 
   it('dice qué falta y qué pasó si no se guardó', () => {
     const b = { lugares: [lugar('nequi')], abierto: 'nequi' };
-    expect(div(htmlPasoLugares(b, { falta: 'monto' })).querySelector('.pu-falta').textContent).toBe('Escribe cuánto tienes. Si no hay nada, escribe 0.');
+    expect([...div(htmlPasoLugares(b, { falta: 'monto' })).querySelectorAll('.pu-falta span')].map(i => i.textContent)).toEqual(['Escribe cuánto tienes', 'Si no hay nada, escribe 0']);
     const d = div(htmlPasoLugares({ ...b, abierto: null, lugares: [lugar('nequi', 5)] }, { fallo: true }));
     expect(d.querySelector('.pu-fallo b').textContent).toBe('No se guardó tu dinero');
+    expect(d.querySelectorAll('.pu-fallo .pu-idea')).toHaveLength(2);
+    expect(d.querySelector('.pu-fallo b > .icon')).not.toBeNull();
     expect(d.querySelector('[type="submit"]').textContent).toBe('Intentar otra vez');
   });
 

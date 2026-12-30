@@ -79,15 +79,36 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   .pu--saludo.pu--nombre .pu-globo > b[data-largo="corto"] { font-size: 1.875rem; white-space: nowrap; }
 }
-/* Los tres documentos a la vista: solo acostado y si caben. Si no, queda "Leer" (ADR 394 D22). */
+/* Los tres documentos a la vista: solo acostado y si caben. Si no, queda "Leer". */
 .pu-docs { display: none; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
-  .pu--saludo.pu--nombre > .pu-cuadro { justify-content: safe center; }
+  .pu--nombre > .pu-cuadro { justify-content: safe center; }
   .pu--saludo .pu-casilla:has(> .pu-leer-uno) > .pu-aceptar { font-size: 0.9375rem; }
-  /* El anillo oscuro es para la punta de arriba: abajo asomaba como un corte junto al paisaje. */
-  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro.pu-cuadro::before { clip-path: polygon(-40px -40px, 100% -40px, 100% 100%, 1.5px 100%, 1.5px calc(100dvh - 60px), 0 calc(100dvh - 60px), 0 60px, -40px 60px); }
+}
+@media (orientation: landscape) and (max-width: 660px) and (max-height: 520px) {
+  .pu--lugares .pu-globo.pu-globo.pu-globo > b { font-size: 1.375rem; line-height: 1.15; }
+  .pu--lugares .pu-globo.pu-globo.pu-globo > span { font-size: 0.9375rem; }
+  .pu--abierto .pu-abierto__cabeza.pu-abierto__cabeza { gap: 6px; padding-left: 8px; font-size: 1rem; }
+  .kp .kp__k--ceros.kp__k--ceros { font-size: 0.8125rem; }
+  body .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza { justify-content: flex-start; min-height: 48px; padding-left: 10px; }
+  .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza > h2 { max-width: none; font-size: 1rem; white-space: nowrap; }
+  .pu-hoja--codigo .pu-codigo__cuadros > span { min-height: 42px; }
+  .pu-hoja--codigo .pu-ruta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kp .kp__accion.kp__accion { padding-inline: 4px; font-size: 1rem; }
+  .kp .kp__accion > .icon { display: none; }
+}
+/* El anillo oscuro es para la punta de arriba: abajo asomaba como un corte junto al paisaje. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-cuadro.pu-cuadro::before { clip-path: polygon(-40px -40px, 100% -40px, 100% 100%, 1.5px 100%, 1.5px calc(100dvh - 60px), 0 calc(100dvh - 60px), 0 60px, -40px 60px); }
   /* El paisaje termina redondo arriba y abajo; detrás de esa punta sigue el mismo hueco (Astrid, 2026-12-29). */
-  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada.pu-llegada { border-radius: 0 28px 28px 28px; }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-llegada.pu-llegada { border-radius: 0 28px 28px 28px; }
+}
+/* Con las teclas al lado, la cifra se mide contra su mitad: completa siempre. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .kp .kp__k--ceros { font-size: 0.9375rem; }
+  html[data-teclado="finko"] .pu-monto { --mitad: calc(50vw - 84px); font-size: min(3rem, 0.14 * var(--mitad)); }
+  html[data-teclado="finko"] .pu-monto[data-largo="medio"] { font-size: min(2.75rem, 0.125 * var(--mitad)); }
+  html[data-teclado="finko"] .pu-monto[data-largo="largo"] { font-size: min(2.25rem, 0.1 * var(--mitad)); }
 }
 @media (orientation: landscape) and (min-width: 40em) and (min-height: 21.8em) and (max-height: 520px) and (max-width: 1023px) {
   html:not([data-teclado]) .pu--saludo .pu-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
@@ -97,14 +118,6 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   /* Sin "Leer" que la cierre, la fila lleva el relieve de las demás: su lado derecho se perdía con el fondo. */
   html:not([data-teclado]) .pu--saludo .pu-casilla > .pu-aceptar.pu-aceptar { box-shadow: var(--fk-metal-plata-borde); }
   html:not([data-teclado]) body:not(.kid, .light-theme) .pu--saludo .pu-casilla > .pu-aceptar.pu-aceptar { background: var(--fk-metal-plata); }
-}
-/* La X de los documentos es la esquina de su ventana, como en "Lo que aceptas" (ADR 394 D21). */
-@media (max-width: 1023px) {
-  body:not(.kid) #modal-legal .modal { box-shadow: var(--fk-hoja-luz); }
-  body:not(.kid) #modal-legal .modal__header { padding-right: calc(var(--fk-esquina-ancho) + 8px); }
-  body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; margin: 0; border-radius: 0 0 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda); }
-  body:not(.kid) #modal-legal .modal__header > .modal__close::before { content: none; }
-  body:not(.kid) #modal-legal .modal__header > .modal__close:active { background: var(--fk-esquina-apretada); transform: none; }
 }
 
 /* ── AL ABRIR POR PRIMERA VEZ (ADR 392 D15) ───────────────────────
@@ -117,39 +130,70 @@ html[data-llegada] #app { visibility: hidden; }
 /* ── EL PAISAJE (ADR 392) ─────────────────────────────────────────
    De día en claro y de noche en oscuro. En claro el saludo va en verde. */
 @media (max-width: 1023px) {
-  body:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/noche.webp") center bottom / cover no-repeat; }
-  body.light-theme:not(.kid) .primer-uso .pu--saludo { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.webp") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
-  body:not(.kid) .primer-uso .pu--saludo .pu-llegada { background: var(--pu-paisaje); }
-  body.light-theme:not(.kid) .primer-uso .pu--saludo .pu-globo > b { filter: none; }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/noche.webp") center bottom / cover no-repeat; }
+  body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) { --pu-paisaje: var(--fk-paisaje-suelo) url("../assets/paisaje/dia.webp") center bottom / cover no-repeat; --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-llegada { background: var(--pu-paisaje); }
+  body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-globo > b { filter: none; }
   /* El paisaje y lo de abajo flotan (ADR 392 D9): brillo dorado difuminado en el borde y
      sombra, sin línea. La mano de Tino pasa por delante. */
-  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada { box-shadow: var(--fk-saludo-flota); }
-  body:not(.kid) .primer-uso .pu--saludo > .pu-llegada::after { box-shadow: var(--fk-saludo-brillo); }
-  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { isolation: isolate; }
-  body:not(.kid) .primer-uso .pu--saludo > .pu-cuadro::before { position: absolute; inset: 8px 0 0; z-index: -1; clip-path: inset(-40px 0 0); border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz), 0 0 0 40px var(--fk-saludo-hueco); content: ''; }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-llegada { box-shadow: var(--fk-saludo-flota); }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-llegada::after { box-shadow: var(--fk-saludo-brillo); }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-cuadro { isolation: isolate; }
+  body:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-cuadro::before { position: absolute; inset: 8px 0 0; z-index: -1; clip-path: inset(-40px 0 0); border-radius: 34px 34px 0 0; background: var(--fk-saludo-abajo); box-shadow: var(--fk-saludo-abajo-luz), 0 0 0 40px var(--fk-saludo-hueco); content: ''; }
+  /* El paisaje baja: las palmas no cruzan la frase, y en la lista se ve el cielo. */
+  html:not([data-teclado]) body:not(.kid) .primer-uso .pu--lugares > .pu-llegada { background-position: center 62%; }
+  @media (max-height: 610px) { html:not([data-teclado]) body:not(.kid) .primer-uso .pu--lugares > .pu-llegada { background-position: center 12%; } }
+  /* Volver es la misma esquina, hundida en el cielo y sin línea (ADR 394). */
+  body:not(.kid) .primer-uso .pu--lugares .pu__volver { border: 0; border-radius: 0 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda-izq); }
 }
 /* De noche, cada espacio tiene su color (ADR 392 D13): el nombre, del cielo; lo demás, gris
    piedra; en verde, solo lo que acepta. La ventana de "Leer" es del mismo lugar. */
 @media (max-width: 1023px) {
-  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu-hoja--leer, .pu-hoja--codigo) {
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu--lugares, .pu-hoja) {
     --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); --fk-metal-plata-hundida: var(--fk-noche-hundida);
     --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); --fk-paisaje-suelo: var(--fk-noche-suelo);
     --fk-saludo-abajo: var(--fk-noche-abajo); --fk-saludo-abajo-luz: var(--fk-noche-abajo-luz); --fk-saludo-hueco: var(--fk-noche-separa); --fk-saludo-brillo: var(--fk-noche-brillo);
   }
-  body:not(.kid, .light-theme) .primer-uso:has(.pu--saludo) { --fk-bg-base: var(--fk-noche-fondo); }
+  body:not(.kid, .light-theme) .primer-uso:has(:is(.pu--saludo, .pu--lugares)) { --fk-bg-base: var(--fk-noche-fondo); }
   body:not(.kid, .light-theme) .primer-uso :is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-portada-inicio-1: var(--fk-noche-abajo-1); --fk-portada-inicio-2: var(--fk-noche-abajo-2); }
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre { background: var(--fk-noche-cielo); }
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:focus-within { background: var(--fk-noche-cielo-hondo); box-shadow: var(--fk-noche-hundida); }
-  body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-nombre { background: var(--fk-noche-cielo); }
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-nombre:focus-within { background: var(--fk-noche-cielo-hondo); box-shadow: var(--fk-noche-hundida); }
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu--lugares) .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-casilla--falta .pu-casilla__marca { background: var(--fk-noche-farol); }
+  /* El dinero va en el azul del nombre; los lugares ya puestos y las salidas, en gris. */
+  body:not(.kid, .light-theme) .primer-uso .pu--lugares { --fk-pieza-escribir: var(--fk-noche-renglon); }
+  body:not(.kid, .light-theme) .primer-uso .pu--lugares .pu-total { background: var(--fk-noche-cielo); }
+  body:not(.kid, .light-theme) .primer-uso .pu--lista > .pu-cuadro > .pu__pie { background: var(--fk-noche-fondo); }
+  body:not(.kid, .light-theme) .primer-uso .pu-hoja.pu-otros { background: var(--fk-noche-abajo); }
   body:not(.kid, .light-theme) .primer-uso .pu-codigo { background: var(--fk-noche-cielo); --fk-aceptar-hueco: var(--fk-noche-cielo-hondo); }
   body:not(.kid, .light-theme) .primer-uso .pu-codigo:focus-within span[data-sigue] { background: var(--fk-noche-ambar); }
 }
-/* "Continuar", en el verde de "Lo hago después" y con la letra más gruesa (ADR 394 D10). */
+body:not(.kid) .primer-uso .pu-hoja { box-shadow: var(--fk-hoja-luz); }
+body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante { --fk-tecla-bg: var(--fk-noche-tecla); --fk-tecla-signo: var(--fk-noche-signo); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-activa: var(--fk-noche-cielo-hondo); }
+/* ── EL COLOR, SOLO EN EL LOGO (ADR 394 D9 a D11) ─────────────────
+   Las casillas, claras de día y de piedra de noche. Lo que acepta va en el verde de "Lo hago
+   después", que de noche es azul. */
+body:not(.kid) .primer-uso :is(.pu-lugares > .pu-lugar, .pu--lista .pu-listo) { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-semibold); }
+body:not(.kid) .primer-uso .pu-lugar > .logo-suelto { width: min(0.74 * var(--logo), 8.6vh); height: min(0.74 * var(--logo), 8.6vh); }
 @media (max-width: 1023px) {
-  body:not(.kid) .primer-uso #form-onboarding .pu-boton[type="submit"],
-  body:not(.kid) .pu-hoja--codigo .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); font-size: min(1.375rem, 6.6vw); font-weight: 800; text-shadow: var(--fk-boton-letra); }
+  body:not(.kid, .light-theme) :is(.logo-suelto, .logo-suelto linearGradient) { --metal: var(--noche); }
+  body:not(.kid) :is(.primer-uso, .pu-hoja--codigo) .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); }
+  body:not(.kid) .primer-uso .pu--lugares .pu-boton--otro { background: var(--fk-azul-noche); box-shadow: var(--fk-franja-borde); }
+  body.light-theme:not(.kid) .primer-uso .pu--lugares .pu-total { background: var(--fk-selva); }
+  body:not(.kid) .primer-uso :is(.pu--lugares, .pu-otros) .pu-despues { background: var(--fk-franja); box-shadow: var(--fk-franja-borde); color: var(--fk-franja-tinta); }
+  body:not(.kid) .primer-uso .pu--lugares .pu__salidas > .pu-despues { min-height: min(62px, 9vh); font-size: min(1.25rem, 5.4vw); }
+  body:not(.kid) .primer-uso .pu--lugares .pu-despues > .icon { --fk-icon-size: 34px; filter: drop-shadow(0 1.5px 1px color-mix(in srgb, black 40%, transparent)); }
 }
+/* En un celular bajito los cuadros son más anchos que altos: Tino sigue grande. */
+@media (max-height: 700px) and (max-width: 1023px) and (orientation: portrait) { body:not(.kid) .primer-uso .pu--nombre .pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: 1.17; min-height: 0; gap: 5px; } }
+/* La calculadora es otra pieza: entre las dos va el mismo hueco que separa el paisaje, y
+   detrás de las teclas va un tono más hondo que ellas, para que se vea el borde de todas. */
+body:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-selva); --fk-tecla-sombra: var(--fk-tecla-borde); padding-top: 18px; background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); }
+#onboarding[data-open] ~ .bandeja--flotante .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
+body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-listo-vivo); --fk-tecla-bg: var(--fk-tecla-serena); }
+html[data-teclado="finko"] body:not(.kid) :is(#onboarding, .primer-uso > .modal--onboarding) { background: var(--fk-teclas-separa); }
+html[data-teclado="finko"] #onboarding::before { background: inherit; }
+html[data-teclado="finko"] body:not(.kid) #onboarding::after { content: none; }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
    vista, quien habla es Finko. */
@@ -188,6 +232,24 @@ html[data-llegada] #app { visibility: hidden; }
   .pu--saludo .pu-globo__finko { display: inline; }
 }
 
+
+/* ── "¿DÓNDE TIENES TU DINERO?" (ADR 389) ─────────────────────────
+   Tino busca en su carriel, que cuelga por delante de la línea: queda al
+   123 % del ancho y el carriel baja un 7,4 % más. */
+.pu--lugares .pu-llegada:has([data-pose="donde"]) { overflow: visible; }
+.pu__tino[data-pose="donde"] { --tino-ancho: min(322px, 82vw, 100cqh / 1.2306); --tino-arriba: calc(100% - 1.2306 * var(--tino-ancho)); position: relative; z-index: 2; margin-top: 4px; overflow: visible; }
+.pu__tino[data-pose="donde"] > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
+.pu__tino[data-pose="donde"] > img:first-child { clip-path: inset(0 0 calc(5.66% + 1.5px)); }
+.pu__tino[data-pose="donde"]::after { content: none; }
+/* Donde Tino sale más grande, la pregunta baja un poco: el carriel no la toca. */
+@media (min-height: 760px) and (max-width: 1023px) {
+  body .pu--lugares:has([data-pose="donde"]) > .pu-cuadro { padding-top: 31px; }
+  .pu--lugares .pu-globo > span { font-size: min(1.25rem, 5.4vw); }
+}
+@media (min-width: 1024px) {
+  .pu--lugares .pu__tino[data-pose="donde"] { --tino-ancho: 140px; width: 100%; }
+}
+
 /* ── "DIME CUÁNTO HAY" (ADR 390) ──────────────────────────────────
    Tino anota con la libreta sobre la línea: es lo único que pasa por delante.
    La línea queda al 103,7 % del ancho; la libreta baja un 4,6 % más. */
@@ -196,7 +258,8 @@ html[data-llegada] #app { visibility: hidden; }
 .pu--abierto .pu__tino > img { position: absolute; top: var(--tino-arriba); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); height: auto; }
 .pu--abierto .pu__tino > img:first-child { clip-path: inset(0 0 calc(4.24% + 1.5px)); }
 .pu--abierto .pu__tino::after { content: none; }
-body .pu--abierto > .pu-cuadro { padding-top: 24px; }
+body .pu--abierto > .pu-cuadro { padding-top: 31px; }
+  .pu--lugares .pu-globo > span { font-size: min(1.25rem, 5.4vw); }
 /* En el computador, hasta donde deje ver todo el cuadro. */
 @media (min-width: 1024px) {
   .pu--abierto .pu__tino { --tino-ancho: clamp(130px, 100vh - 590px, 190px); width: 100%; height: calc(1.037 * var(--tino-ancho)); }
@@ -209,16 +272,18 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
    le deja su lugar al saludo. Una sola línea dorada, entre el botón y las teclas. */
 @media (max-width: 1023px) and (orientation: portrait) {
   html[data-teclado] .primer-uso .modal__body:has(.pu--abierto) { padding-bottom: 0; }
-  html[data-teclado] .pu--abierto { position: relative; gap: 0; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) -8px; border-radius: 0 0 28px 28px; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); }
-  html[data-teclado] .pu--abierto::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
-  html[data-teclado] .pu--abierto > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin: 0; padding: 52px 14px 6px; background: none; }
+  html[data-teclado] .pu--abierto { position: relative; gap: 0; margin: calc(-1 * var(--pu-arriba)) calc(-1 * var(--pu-borde)) -8px; border-radius: 0 0 28px 28px; background: var(--pu-paisaje); background-position: center 35%; box-shadow: var(--fk-saludo-flota); }
+  html[data-teclado] .pu--abierto::after { position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--fk-saludo-brillo); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
+  html[data-teclado] body:not(.kid) .primer-uso .pu--abierto > .pu-llegada { container-type: size; flex: 1 1 0; justify-content: center; margin: 0; padding: 52px 14px 6px; background: none; box-shadow: none; }
+  html[data-teclado] body .primer-uso .pu--abierto > .pu-cuadro::before { content: none; }
   html[data-teclado] .pu--abierto > .pu-llegada::after { content: none; }
   html[data-teclado] .pu--abierto > .pu-llegada > .pu__volver { position: absolute; top: 0; left: 0; margin: 0; }
   html[data-teclado] .pu--abierto .pu-globo { display: block; }
   /* Si no cabe completo, no sale. */
   @container (max-height: 80px) { html[data-teclado] .pu--abierto .pu-globo { display: none; } }
   html[data-teclado] body:not(.kid) .pu--abierto > .pu-cuadro { margin: 0; padding: 0 12px 14px; background: none; }
-  #onboarding[data-open] ~ .bandeja--flotante { box-shadow: none; }
+  /* La primera pieza queda sobre el cielo claro: su borde de arriba se dice con sombra (ADR 394 D25). */
+  html[data-teclado] body.light-theme:not(.kid) .pu--abierto > .pu-cuadro .pu-total[hidden] + .pu-abierto > .pu-abierto__cabeza { box-shadow: var(--fk-metal-plata-borde), var(--fk-borde-cielo); }
 }
 /* En los más bajitos, "Ver mi dinero" espera a que bajen las teclas. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
@@ -230,9 +295,8 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
    junto a las teclas. La X es la esquina de la ventana, hundida y sin línea (ADR 392 D11). */
 @media (max-width: 1023px) {
   body:not(.kid) .pu-hoja.pu-hoja--codigo { padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); box-shadow: var(--fk-hoja-luz); color: var(--fk-portada-tinta); }
-  body .pu-hoja--leer > .pu-hoja__cabeza { min-height: 66px; padding: 4px 0; }
   body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 66px; margin: 0; padding: 4px 0; }
-  :is(.pu-hoja--leer, .pu-hoja--codigo) > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: var(--fk-letrero-sombra); }
+  .pu-hoja--codigo > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: var(--fk-letrero-sombra); }
   .pu-hoja--codigo > .pu-codigo { color: var(--fk-text-primary); }
   body:not(.kid) .pu-hoja--codigo > .pu-hoja__donde { background: var(--fk-ruta-placa); color: var(--fk-ruta-tinta); }
   /* Mientras busca, "Entrando…" se lee: es el mismo botón, hundido. */
@@ -241,8 +305,8 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar:active { background: var(--fk-esquina-apretada); transform: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
   /* De día, el mismo fondo claro de "¿Cómo te llamas?": título verde y la X como Volver (ADR 392 D14). */
-  body.light-theme:not(.kid) .pu-hoja:is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); color: var(--fk-text-primary); }
-  body.light-theme:not(.kid) :is(.pu-hoja--leer, .pu-hoja--codigo) .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
+  body.light-theme:not(.kid) .pu-hoja.pu-hoja--codigo { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); color: var(--fk-text-primary); }
+  body.light-theme:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
   body.light-theme:not(.kid) .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { box-shadow: var(--fk-metal-plata-borde); }
 }
 @media (max-width: 1023px) and (orientation: portrait) {
@@ -263,22 +327,69 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
 @media (max-height: 610px) and (orientation: portrait) {
   html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; }
 }
-/* Acostado, el título y la X van en un renglón y caben el aviso y "Entrar". */
-@media (orientation: landscape) and (max-width: 660px) and (max-height: 520px) {
-  body .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza { justify-content: flex-start; min-height: 48px; padding-left: 10px; }
-  .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza > h2 { max-width: none; font-size: 1rem; white-space: nowrap; }
-  .pu-hoja--codigo .pu-codigo__cuadros > span { min-height: 42px; }
-  .pu-hoja--codigo .pu-ruta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__k--ceros.kp__k--ceros { font-size: 0.8125rem; }
-  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__accion.kp__accion { padding-inline: 4px; font-size: 1rem; }
-  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__accion > .icon { display: none; }
+
+/* ── LOS LUGARES SE ACOMODAN A CADA CELULAR (ADR 394 D26) ─────── */
+/* La letra de estas dos pantallas va topada: con letra grande el celular ya no la agranda. */
+@media (max-height: 759px) and (max-width: 1023px) and (orientation: portrait) {
+  body .pu--lugares:has([data-pose="donde"]) > .pu-cuadro { padding-top: 26px; }
+  .pu--lugares .pu-cuadro > .pu__donde { font-size: min(1.65rem, 6.7vw); }
+  /* La pregunta, una sola vez: donde el título se ve, el renglón de Tino no la repite. */
+  .ini-lugares .pu-globo > span { display: none; }
 }
-@media (orientation: landscape) and (min-width: 661px) and (max-width: 1023px) and (max-height: 520px) {
-  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__k--ceros { font-size: 0.9375rem; }
+@media (max-width: 340px) and (max-height: 740px) and (orientation: portrait) {
+  .pu.pu--nombre.pu--pregunta .pu-globo { padding: 0 44px; }
 }
-/* Las teclas del código son otra pieza: un hueco las separa y detrás va un tono más hondo que ellas (ADR 394 D11). */
-body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-fondo); --fk-tecla-bg: var(--fk-noche-tecla); --fk-tecla-signo: var(--fk-noche-signo); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-activa: var(--fk-noche-cielo-hondo); }
-#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-metal-esmeralda: var(--fk-selva); padding-top: 18px; box-shadow: 0 -4px 14px color-mix(in srgb, black 28%, transparent); }
-#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
-body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-sombra: var(--fk-tecla-borde); }
-body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-teclas); }
+@media (min-width: 341px) and (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu.pu--nombre.pu--pregunta .pu-globo:has(> b[data-largo="corto"]) { padding: 0 42px; }
+  .pu.pu--nombre.pu--pregunta .pu-globo > b[data-largo="corto"] { font-size: min(2.05rem, 8.1vw); white-space: nowrap; }
+}
+/* El saludo, a la altura de la flecha de volver, centrado y sin tocarla. */
+@media (min-height: 741px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu.pu--nombre.pu--pregunta .pu-globo { margin-top: -48px; }
+  .pu.pu--nombre.pu--pregunta .pu-globo > b { padding-inline: 58px; font-size: min(2.05rem, 8vw); line-height: 1.2; }
+}
+/* Acostado, las casillas respiran arriba y a los lados. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) .pu.pu--pregunta > .pu-cuadro.pu-cuadro { box-sizing: border-box; height: 100dvh; padding: 28px 22px 20px; justify-content: stretch; }
+  body:not(.kid) .pu.pu--pregunta .pu-lugares.pu-lugares { flex: 1 1 0; min-height: 0; grid-auto-rows: 1fr; }
+  body:not(.kid) .pu.pu--pregunta .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: auto; min-height: 0; gap: 5px; padding-block: 4px; }
+  body:not(.kid) .pu.pu--pregunta .pu-lugar > .logo-suelto { width: min(56px, 14vh); height: min(56px, 14vh); }
+  body:not(.kid) .pu.pu--pregunta .pu__salidas > .pu-despues.pu-despues { min-height: 46px; }
+  .pu.pu--pregunta .pu-globo.pu-globo.pu-globo > b { font-size: min(2.05rem, 4.1vw); line-height: 1.15; }
+  .pu.pu--pregunta .pu-globo.pu-globo.pu-globo > span { font-size: min(1.1rem, 2.5vw); }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 660px) {
+  body:not(.kid) .pu.pu--pregunta .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { padding-inline: 4px; font-size: 14px; }
+}
+
+/* ── INICIO SIN LUGARES, CON EL MISMO PAISAJE (ADR 394 D26) ────── */
+@media (max-width: 1023px) {
+  body:not(.kid) .ini-lugares .pu-lugares > .pu-lugar { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-semibold); }
+  body:not(.kid) .ini-lugares .pu-lugar > .logo-suelto { width: min(0.74 * var(--logo), 8.6vh); height: min(0.74 * var(--logo), 8.6vh); }
+  body:not(.kid, .light-theme) .ini-lugares { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] { --pu-cielo: var(--fk-noche-suelo); --pu-vista: url("/assets/paisaje/noche.webp"); background: var(--pu-cielo); }
+  body.light-theme:not(.kid) #sec-dash[data-llegada="lugares"] { --pu-cielo: var(--fk-paisaje-suelo); --pu-vista: url("/assets/paisaje/dia.webp"); --fk-portada-tinta: var(--fk-metal-plata-tinta); --fk-saludo-oro: var(--fk-saludo-verde); }
+  body.light-theme:not(.kid) .ini-lugares .pu-globo > b, body.light-theme:not(.kid) #sec-dash[data-llegada="lugares"] .marca-isotipo { filter: none; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada { position: relative; isolation: isolate; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada::before { position: absolute; top: -74px; right: calc(50% - 50vw); bottom: -44px; left: calc(50% - 50vw); z-index: -1; width: auto; height: auto; background: var(--pu-cielo) var(--pu-vista) center 62% / cover no-repeat; content: ""; }
+}
+@media (max-height: 700px) and (max-width: 1023px) and (orientation: portrait) {
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada::before { background-position: center 12%; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: 1.17; min-height: 0; gap: 5px; }
+}
+/* Acostado va sin Tino: la barra lo cortaba. El saludo queda en el centro de su lado. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) #sec-dash[data-llegada="lugares"].active { padding-top: 0; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] > .perfil-inicio.perfil-inicio { position: absolute; top: 10px; left: 0; z-index: 3; box-sizing: border-box; width: 34vw; margin: 0; padding: 0 12px 0 16px; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] .ini-lugares.ini-lugares { flex-direction: row; margin-top: -18px; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada.pu-llegada { flex: 0 0 34%; justify-content: center; margin: 0; padding: 34px 10px calc(var(--tras-barra, 0px) + 10px); }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada.pu-llegada::before { top: 0; right: -14px; bottom: var(--tras-barra, 0px); border-radius: 0; background-position: center 42%; background-size: 118% auto; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-globo.pu-globo > b { font-size: min(2.6rem, 4.6vw); line-height: 1.15; white-space: normal; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-globo.pu-globo > span { display: block; font-size: min(1.25rem, 2.25vw); text-wrap: balance; }
+  body:not(.kid) #sec-dash .ini-lugares .pu__tino { display: none; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] .ini-lugares .pu-cuadro.pu-cuadro { flex: 1; min-width: 0; margin: 0 calc(50% - 50vw) 0 14px; padding: 26px 22px calc(var(--tras-barra, 0px) + 20px); }
+  body:not(.kid) #sec-dash .ini-lugares .pu-cuadro::before { content: none; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: auto; min-height: 0; gap: 4px; padding: 4px; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugar.pu-lugar > .logo-suelto { width: min(48px, 12vh); height: min(48px, 12vh); }
+}

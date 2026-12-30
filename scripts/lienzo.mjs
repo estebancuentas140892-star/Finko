@@ -284,7 +284,7 @@ ${conMano(x, tema, telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x))}
 ${fila(lista)}`;
     return caja(p, wLado, funciones.map((g, i) => `<div style="margin-top: ${i ? 160 : 0}px; font-size: 88px; line-height: 104px; font-weight: 800">${esc(g.titulo)}</div>
 ${g.pasos.map((x) => paso(x.titulo, x.escenarios)).join('\n')}
-${paso(g.hallazgos.length ? 'Qué encontré, para que decidas' : 'Qué encontré: todo funciona', g.hallazgos)}`).join('\n'));
+${paso(g.subtitulo ? g.subtitulo : g.hallazgos.length ? 'Qué encontré, para que decidas' : 'Qué encontré: todo funciona', g.hallazgos)}`).join('\n'));
   };
   return { w: wLado * 2, html: `<div style="display: flex; align-items: stretch; width: ${wLado * 2}px">${lado('claro')}${lado('oscuro')}</div>` };
 }
@@ -360,7 +360,8 @@ async function main() {
   }
   const project = path.join(path.resolve(carpeta), 'project');
   const fotos = path.join(project, cual);
-  await rm(fotos, { recursive: true, force: true });
+  const rehacer = process.env.FK_SOLO?.split(','); // FK_SOLO=id,id rehace esas imágenes y deja las demás
+  if (!rehacer) await rm(fotos, { recursive: true, force: true });
   await mkdir(fotos, { recursive: true });
   const img = (id, sub) => `${cual}/${id}-${sub}.jpg`;
   for (const [, sub] of TEMAS) await copyFile(new URL(`./lienzo/${MANO}-${sub}.webp`, import.meta.url), path.join(project, `${MANO}-${sub}.webp`));
@@ -369,7 +370,7 @@ async function main() {
   const conocidos = new Set(pasos.map((p) => p.id));
   for (const p of pasos) for (const va of Object.values(p.toca ?? {})) if (!conocidos.has(va)) throw new Error(`"${p.id}" lleva a "${va}", que no existe`);
 
-  const trabajos = ventana.grupos.flatMap((g) => g.pasos.flatMap((paso) =>
+  let trabajos = ventana.grupos.flatMap((g) => g.pasos.flatMap((paso) =>
     (g.soloClaro ? TEMAS.slice(0, 1) : TEMAS).map(([tema, sub]) => ({ paso, tema, sub }))));
   ventana.sugerencias.forEach((s, i) => {
     if (s.resuelta) return;
@@ -377,6 +378,7 @@ async function main() {
     if (s.opciones) s.opciones.forEach((o, j) => trabajos.push({ paso: { ...s, ...o, id: `s${i + 1}-${j}` }, tema: o.tema ?? s.tema ?? 'light', sub: 'claro', otra: s.otra }));
     else trabajos.push({ paso: { ...s, id: `s${i + 1}-cambio` }, tema: s.tema ?? 'light', sub: 'claro', otra: s.otra });
   });
+  if (rehacer) trabajos = trabajos.filter((t) => rehacer.includes(t.paso.id));
   if (trabajos.some((t) => t.otra) && !process.env.FK_OTRA) throw new Error('Hay cambios sin publicar: di en FK_OTRA dónde está su copia');
 
   const servidor = await levantarServidor();
@@ -389,6 +391,8 @@ async function main() {
     const pendientes = [...trabajos];
     await Promise.all([1, 2, 3, 4].map(async () => {
       for (let t = pendientes.shift(); t; t = pendientes.shift()) {
+        // `fija`: la imagen se copia a mano, porque todavía no hay pantalla que la dibuje.
+        if (t.paso.fija) continue;
         try {
           const z = await sacar(navegador, (t.otra ? otra : servidor).url, ventana, t.paso, t.tema, path.join(fotos, `${t.paso.id}-${t.sub}.jpg`));
           if (t.sub === 'claro') zonas[t.paso.id] = z;

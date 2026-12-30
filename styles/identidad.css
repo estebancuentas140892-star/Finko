@@ -3979,8 +3979,6 @@ label.config-accion { cursor: pointer; }
   #sec-gast .hero-gastos__label,
   #compromisos-hero .hero-compromisos__label { padding-inline-end: 44px; }
 }
-@media (min-width: 1024px) {
-}
 
 /* D2: la hoja "Elige el mes": sin filete bajo el título, como el tablero. */
 .modal--elegir-mes .modal__header { border-bottom: 0; }
@@ -4242,15 +4240,7 @@ label.config-accion { cursor: pointer; }
     --cat-dom: var(--fk-dom-gastos);
     --cat-dom-text: var(--fk-dom-gastos-text);
   }
-  .limites-grupo { display: flex; flex-direction: column; gap: var(--fk-space-2); }
-  .limites-grupo__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: calc(var(--fk-text-sm) + 0.0625rem);
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-text-primary);
-  }
-  .limites-grupo--excedido .limites-grupo__titulo { color: var(--fk-danger-text, var(--fk-danger)); }
+
   /* La línea bajo la barra: una sola frase, en el color de su estado. */
   .limite-fila__meta { justify-content: flex-start; }
   /* "Sin límite": el monto del mes bajo el nombre y "+ Límite" a la derecha. */
@@ -4674,69 +4664,8 @@ label.config-accion { cursor: pointer; }
 
   /* La franja de la alerta (D1): el ícono sólido en un círculo, el dato y
      el verbo. Roja si venció o te pasaste; ámbar si te estás acercando. */
-  .franja-alerta {
-    --franja: var(--fk-alerta);
-    --franja-solido: var(--fk-alerta-solido);
-    --franja-fondo: var(--fk-alerta-fondo);
-    --franja-borde: var(--fk-alerta-borde);
-    --franja-sobre: var(--fk-alerta-sobre);
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-3);
-    width: 100%;
-    min-height: 56px;
-    padding: 10px var(--fk-space-3) 10px 10px;
-    border: 1px solid var(--franja-borde);
-    border-radius: var(--fk-radius-lg);
-    background: var(--franja-fondo);
-    color: var(--fk-text-primary);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-  .franja-alerta--ambar {
-    --franja: var(--fk-cerca);
-    --franja-solido: var(--fk-cerca-solido);
-    --franja-fondo: var(--fk-cerca-fondo);
-    --franja-borde: var(--fk-cerca-borde);
-    --franja-sobre: var(--fk-cerca-sobre);
-  }
-  .franja-alerta__icono {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--fk-radius-full);
-    background: var(--franja-solido);
-    color: var(--franja-sobre);
-  }
-  .franja-alerta__icono .icon { --fk-icon-size: 18px; }
-  .franja-alerta__textos { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-  .franja-alerta__titulo {
-    font-size: 0.84375rem;
-    font-weight: var(--fk-font-bold);
-    line-height: 1.3;
-  }
-  .franja-alerta__sub {
-    font-size: var(--fk-text-xs);
-    font-weight: var(--fk-font-medium);
-    line-height: 1.35;
-    color: var(--franja);
-  }
-  .franja-alerta__verbo {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 1px;
-    font-size: 0.8125rem;
-    font-weight: var(--fk-font-bold);
-    color: var(--franja);
-  }
-  .franja-alerta__verbo .icon { --fk-icon-size: 16px; }
+
   /* La de Día a día va con aire debajo, antes de los filtros. */
-  .gastos-vencido.franja-alerta { margin-block-end: 13px; }
 
   /* El día: "Hoy" en la display, más firme. */
   #lista-gastos .gastos-dia__label { font-weight: var(--fk-font-extrabold); }
@@ -5299,60 +5228,10 @@ label.config-accion { cursor: pointer; }
   :is(.estilo-limites--lista, .estilo-limites--primera) .sugerencia { margin-block: 0; }
 
   /* La alerta: Tino sorprendido en ámbar (o el ícono en rojo) y "Ver". */
-  .limites-alerta {
-    min-height: 66px;
-    padding: 9px var(--fk-space-3) 9px 9px;
-    border-radius: var(--fk-radius-lg);
-  }
-  .limites-alerta__tino { flex: none; }
 
   /* "Tus límites · N activos" y "+ Nuevo". */
-  .limites-cabeza {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-block-end: -4px;
-    padding: 0 var(--fk-space-1);
-  }
-  .limites-cabeza__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    font-weight: var(--fk-font-extrabold);
-    color: var(--fk-text-primary);
-  }
-  .limites-cabeza__cuantos {
-    font-family: var(--fk-font-body);
-    font-size: 0.78125rem;
-    font-weight: var(--fk-font-medium);
-    color: var(--fk-text-muted);
-  }
-  .limites-cabeza__nuevo {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fk-space-1);
-    height: 32px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--fk-text-primary);
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: var(--fk-font-bold);
-    cursor: pointer;
-  }
-  .limites-cabeza__nuevo .icon { --fk-icon-size: 16px; }
+
   /* Zona sensible de 44 sin agrandar el dibujo (R4). */
-  .limites-cabeza__nuevo::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: calc(100% + 16px);
-    height: 44px;
-    translate: -50% -50%;
-  }
 
   /* La fila: teja, "Usaste $X de $Y", lo que queda y la barra con su
      pastilla en el color de su estado. */
@@ -5419,14 +5298,6 @@ label.config-accion { cursor: pointer; }
   }
 
   /* La sugerencia: sus dos botones bajo el texto. */
-  .limites-sugerencia { align-items: flex-start; }
-  .limites-sugerencia__botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--fk-space-2);
-    margin-block-start: 10px;
-  }
-  .limites-sugerencia__botones .btn { min-height: 36px; border-radius: var(--fk-radius-full); }
 
   /* "Otras categorías sin límite": la suma y los gastos bajo el nombre y
      "+ Límite" como pastilla con borde. */
@@ -5449,62 +5320,6 @@ label.config-accion { cursor: pointer; }
   }
 
   /* El primer uso: "¿Qué es un límite?" con sus tres pasos. */
-  .limites-que {
-    padding: 18px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 22px;
-    background: var(--fk-bg-surface);
-    box-shadow: var(--fk-shadow-sm);
-  }
-  .limites-que__top { display: flex; align-items: center; gap: 14px; }
-  .limites-que__tino { flex: none; }
-  .limites-que__textos { min-width: 0; }
-  .limites-que__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.25rem;
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1.2;
-    color: var(--fk-text-primary);
-  }
-  .limites-que__texto {
-    margin: 6px 0 0;
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--fk-text-secondary);
-  }
-  .limites-que__pasos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--fk-space-2);
-    margin: var(--fk-space-4) 0 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--fk-border-subtle);
-    list-style: none;
-  }
-  .limites-que__paso {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78125rem;
-    font-weight: var(--fk-font-semibold);
-    line-height: 1.3;
-    color: var(--fk-text-secondary);
-    text-align: center;
-  }
-  .limites-que__num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-text-primary);
-    color: var(--fk-tinta-elegida);
-    font-size: var(--fk-text-xs);
-    font-weight: var(--fk-font-extrabold);
-  }
 
   /* "Empieza por {categoría}": girasol, con el botón a lo ancho. */
 }
@@ -6897,10 +6712,6 @@ label.config-accion { cursor: pointer; }
    y las otras en chips. */
 @media (max-width: 1023px) {
 
-  .limites-cabeza__titulo { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
-  .limites-cabeza__cuantos { color: var(--fk-text-muted); font-weight: var(--fk-font-medium); }
-  .limites-cabeza__nuevo { color: var(--fk-accent-text, var(--fk-accent)); font-weight: var(--fk-font-bold); }
-
   .envelope-huerfanas__title { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
   .envelope-huerfanas__btn,
   .envelope-huerfanas__fija { min-height: 56px; }
@@ -6912,37 +6723,7 @@ label.config-accion { cursor: pointer; }
   /* La primera vez. */
   .estilo-limites--primera { display: flex; flex-direction: column; gap: 14px; }
   .estilo-limites--primera > * { flex: none; }
-  .limites-vacio {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 24px;
-    background: var(--fk-bg-surface);
-  }
-  .limites-vacio__tino.tino-sol { width: 104px; }
-  .limites-vacio__textos { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; }
-  .limites-vacio__titulo { margin: 0; font-family: var(--fk-font-display); font-size: 1.1875rem; font-weight: var(--fk-font-extrabold); line-height: 1.2; }
-  .limites-vacio__texto { margin: 0; font-size: 0.875rem; color: var(--fk-text-secondary); }
-  .limites-otras__t { margin: 4px 4px 8px; font-size: 0.78125rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-muted); }
-  .limites-otras__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .limites-otras__chip {
-    height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--fk-border-default, var(--fk-border-subtle));
-    border-radius: var(--fk-radius-full);
-    background: transparent;
-    color: var(--fk-text-primary);
-    font-size: 0.84375rem;
-    font-weight: var(--fk-font-semibold);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .limites-otras__chip:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-}
-@media (max-width: 374px) {
-  .limites-vacio__tino.tino-sol { width: 84px; }
+
 }
 
 /* GAS.15k (ADR 196 D3 y D4): "Nuevo límite", página 9 del lienzo. La
@@ -6988,8 +6769,7 @@ label.config-accion { cursor: pointer; }
   .limite-cat--tiene :is(.limite-cat__teja, .limite-cat__txt) { opacity: 0.5; }
   .limite-monto { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; text-align: center; }
   .limite-monto__k { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
-  .limite-monto__cifra { display: flex; align-items: baseline; justify-content: center; gap: 6px; max-width: 100%; }
-  .limite-monto__signo { font-family: var(--fk-font-display); font-size: 1.625rem; font-weight: var(--fk-font-bold); color: var(--fk-text-muted); }
+
   .limite-monto__campo {
     width: 6.5ch;
     text-align: center;
@@ -7012,21 +6792,7 @@ label.config-accion { cursor: pointer; }
   }
   .limite-monto__campo:focus { outline: none; }
   .limite-monto__campo::placeholder { color: var(--fk-text-muted); }
-  .limite-monto__llevas { margin: 0; font-size: 0.84375rem; color: var(--fk-text-muted); }
-  .limite-monto__sugeridos { display: flex; justify-content: center; gap: 8px; }
-  .limite-monto__sugerido {
-    height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--fk-border-default, var(--fk-border-subtle));
-    border-radius: var(--fk-radius-full);
-    background: transparent;
-    color: var(--fk-text-primary);
-    font-family: var(--fk-font-display);
-    font-size: 0.84375rem;
-    font-weight: var(--fk-font-semibold);
-    cursor: pointer;
-  }
-  .limite-monto__sugerido[aria-pressed="true"] { border-color: var(--fk-text-primary); background: var(--fk-text-primary); color: var(--fk-bg-base, var(--fk-bg-surface)); font-weight: var(--fk-font-bold); }
+
 }
 
 /* TEL.1b (ADR 199 D9): la cifra de la tarjeta del mes, en las cuatro
@@ -8048,9 +7814,6 @@ label.config-accion { cursor: pointer; }
   }
 
   }
-@media (max-width: 1023px) {
-  .limites-cabeza__titulo .limites-cabeza__cuantos { display: inline-block; vertical-align: 2px; margin-inline-start: 4px; color: var(--fk-text-secondary); }
-}
 
 /* ════════════════════════════════════════════════════════════
    LO ESENCIAL EN LA FILA, EL RESTO EN LA FACTURA (SIT.2, ADR 203,
@@ -10322,8 +10085,7 @@ label.config-accion { cursor: pointer; }
   .medeben-vacio__tino { position: absolute; right: -24px; bottom: -20px; }
   /* D3 (ORI.1d): los puentes de Gastos. En Límites con gastos, Tino
      pequeño y solo el título. */
-  .limites-vacio--chico { padding: 12px 16px; }
-  .limites-vacio--chico .limites-vacio__tino.tino-sol { width: 56px; }
+
   .gfijo-puente { margin-block-start: var(--fk-space-3); }
   /* "¿Es al revés?" va con la pregunta del nombre, que se escribe en el
      papel: fuera de ella no se ve. */

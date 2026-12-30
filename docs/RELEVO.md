@@ -58,7 +58,7 @@ Escogido no es aprobado.
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
-- **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`, con lo de Carlos Mario.
+- **Se espera** su visto: las otras cuatro funciones, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - **Para seguir:** [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
@@ -81,8 +81,8 @@ Escogido no es aprobado.
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
 
-### Cómo se distribuye el texto (cuenta de Astrid)
-- [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
+### Reglas nuevas para las cuatro (cuenta de Astrid)
+- El texto: [400](DECISIONS/400-como-se-distribuye-el-texto.md). Los íconos, [nunca en un cuadro](relevo/iconos-en-cuadro.md): cada ventana, en su turno.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).

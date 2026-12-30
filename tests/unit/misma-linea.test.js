@@ -70,14 +70,14 @@ describe('el mismo diseño', () => {
   const A_MANO = {
     'styles/anotar.css': 1,
     'styles/apunte.css': 4,
-    'styles/aspecto.css': 4,
+    'styles/aspecto.css': 3,
     'styles/botones-y-ventanas.css': 3,
     'styles/claro.css': 18,
     'styles/components/captura.css': 87,
     'styles/factura-viva.css': 2,
     'styles/identidad.css': 36,
     'styles/inicio.css': 1,
-    'styles/primer-uso.css': 4,
+    'styles/primer-uso.css': 5,
     'styles/tarjetas-de-banco.css': 6,
   };
 

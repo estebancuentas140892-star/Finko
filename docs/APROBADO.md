@@ -28,7 +28,7 @@
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-29. Las secciones no llevan flecha. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
-  - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
+  - 2026-12-29. Deshacer, [del color de su lugar](aprobado/aviso-del-lugar.jpg) ([391](DECISIONS/391-el-aviso-del-color-del-lugar.md)). [Tercera ronda](aprobado/avisos-tercera-ronda.jpg): falta su visto.
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.

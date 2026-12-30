@@ -38,6 +38,10 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
   - En uno muy pequeño, el saludo, las teclas y el título del código son más bajos, y la cifra se mide contra su mitad: nada se corta.
 - **D23. Acostado, el paisaje termina redondo arriba y abajo** (Astrid, 2026-12-29: "punto superior derecha al voltear celular redondear"). Detrás de esa punta sigue el mismo hueco que separa las dos mitades, sin otro color.
 - **D24. En claro, las teclas van sobre el verde de los botones** (Astrid, 2026-12-30, viendo tres): el fondo gris verdoso de la D20 se le veía azul. Descartó un verde parejo ("se ve muy plano y pierde la identidad de Finko"), las lomas y el verde menta. Lleva degradado y luz arriba, como "Entrar", y un hueco más claro lo separa de la ventana. "Pegar" y "Borrar" siguen en azul. En la calculadora, "Listo" pasa a un verde más vivo para resaltar; sale con "Dime cuánto hay". De noche no cambia.
+- **D25. Una pieza blanca sobre el cielo de día marca su borde de arriba** con sombra (Astrid, 2026-12-30: "parece que no tuviera cierre en la parte superior"). Vale para la fila del lugar en "Dime cuánto hay" y para los avisos.
+- **D26. Los lugares se acomodan a cada celular, e Inicio sin lugares lleva el mismo paisaje** (Carlos Mario, 2026-12-30, [cómo](../relevo/lugares-que-se-acomodan/README.md)). El saludo sube a la altura de la flecha (Astrid, el mismo día), y la letra de esas dos pantallas no crece. La pregunta se ve una sola vez.
+- **D27. El teclado de noche, con relieve y sobre el azul del cielo** (Carlos Mario, 2026-12-30, PR 308). Cambia lo de noche de la D4, la D11 y la D20. De día sigue la D24, de Astrid.
+- **D28. Los avisos, centrados y con cada idea en su renglón** (ADR 400). El triángulo va junto al título.
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia

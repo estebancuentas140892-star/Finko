@@ -584,6 +584,7 @@ async function _guardarGasto() {
     titulo:  idEdit ? 'Gasto actualizado' : `${nombreAviso} · ${f(montoGasto)}`,
     detalle: detalle?.texto,
     tono:    detalle?.tono ?? 'ok',
+    figura:  tejaCategoria(iconoDeCategoriaGasto(categoriaGasto, S.categoriasPersonalizadas ?? []), 'gastos', tonoDeCategoria(categoriaGasto)),
     accion:  guardados.length > 0
       ? { texto: 'Deshacer', alTocar: () => _deshacerGastos(guardados) }
       : (quedarse && previo ? { texto: 'Deshacer', alTocar: () => _restaurarGasto(previo) } : null),

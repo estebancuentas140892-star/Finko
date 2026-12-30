@@ -70,14 +70,11 @@ body.light-theme {
   --fk-ini-semana-tinta: #6b2f0e;
   --fk-ini-cuentas:  #0e34b9;
   --fk-ini-apoyo:    #55615b;
-  --fk-ini-contorno: #5e7f75;
-  --fk-ini-agenda:   #665cd0;
   --fk-pz-tinta:     #184e40;
   --fk-bg-surface:  #ffffff;
   --fk-bg-elevated: #f0eee8;
   --fk-bg-hover:    rgba(23, 32, 29, 0.04);
   --fk-bg-active:   rgba(23, 32, 29, 0.08);
-  --fk-bg-glass:    rgba(255, 255, 255, 0.8);
   /* DEU.2 (ADR 208): en claro la tecla es blanca y la ranura, gris. */
   --fk-tecla-bg:     #ffffff;
   --fk-tecla-signo:  #cbe2d5;
@@ -97,24 +94,22 @@ body.light-theme {
   --fk-pieza-nombre: linear-gradient(150deg, #e3f5ea, #cbe8d8);
   --fk-pieza-escribir: #ffffff;
   --fk-pieza-suave: #ffffff;
-  --fk-volver-cielo: #2f6b59;
   --fk-aceptar-hueco: #3f6757;
+  --fk-volver-cielo: #2f6b59;
   --fk-paisaje-suelo: #a4d998;
   --fk-selva: radial-gradient(70% 120% at 80% 0, #2b6657, transparent), linear-gradient(180deg, #17473b, #0c2c25);
+  --fk-franja: var(--fk-selva);
+  --fk-quitar-hueco: #d3e2d9;
+  --fk-quitar-hondo: inset 0 4px 7px rgba(8, 50, 35, 0.34), inset 5px -5px 9px -5px rgba(8, 50, 35, 0.24);
   /* Las teclas van sobre el verde de los botones, con su luz (ADR 394 D24). */
   --fk-teclas-hueco: radial-gradient(75% 55% at 85% 0, #4a9c83, transparent), linear-gradient(180deg, #2f7663, #1f5a4b 55%, #194b3e);
   --fk-teclas-separa: #8db5a1;
+  --fk-aviso-junta: linear-gradient(90deg, #8db5a1, #c3dccf 60%, #8db5a1);
+  --fk-borde-cielo: 0 0 2px rgba(13, 60, 44, 0.55), 0 -3px 10px rgba(13, 60, 44, 0.36);
   --fk-teclas-luz: inset 0 1.5px 0 rgba(255, 255, 255, 0.4), inset 0 18px 22px -18px rgba(255, 255, 255, 0.55), 0 -4px 14px rgba(0, 0, 0, 0.28);
+  --fk-listo-vivo: radial-gradient(60% 120% at 88% 0, rgba(255, 255, 255, 0.35), transparent), linear-gradient(165deg, #2aa56c, #17804f 55%, #0f6640);
   --fk-tecla-serena: #edf3ef;
   --fk-tecla-borde: inset 0 1px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.16), 0 0 3px rgba(13, 60, 44, 0.3), 0 2px 4px rgba(13, 60, 44, 0.3);
-  --fk-ruta-placa: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
-  --fk-ruta-tinta: #12302a;
-  --fk-ruta-paso: #0f6b45;
-  --fk-ruta-ajustes-1: #a39a85; --fk-ruta-ajustes-2: #756c58; --fk-ruta-ajustes-3: #4a4335; --fk-ruta-ajustes-4: #8b816c; --fk-ruta-ajustes-5: #26221a;
-  --fk-ruta-familia-1: #d98ab0; --fk-ruta-familia-2: #b04375; --fk-ruta-familia-3: #7a1f4c; --fk-ruta-familia-4: #c2608f; --fk-ruta-familia-5: #47102b;
-  --fk-ruta-telefono-1: #8fbfd6; --fk-ruta-telefono-2: #3f83a4; --fk-ruta-telefono-3: #1d5872; --fk-ruta-telefono-4: #6aa5c0; --fk-ruta-telefono-5: #0a3346;
-  /* El triángulo con sombrero (ADR 394 D8). */
-  --fk-aviso-1: #ffab4a; --fk-aviso-2: #e57300; --fk-aviso-3: #b04f00; --fk-aviso-4: #f58a1f; --fk-aviso-5: #5c2600;
   --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
@@ -130,7 +125,6 @@ body.light-theme {
   --fk-pz-bien-icono:  #1b6a51;
   --fk-pz-bien-sobre:  #ffffff;
   --fk-pz-bien-boton:  #bfe1cf;
-  --fk-pz-entra:       #cde6da;
   --fk-pz-suave:       #e3eee8;
   --fk-pz-limite:      #b97a08;
   --fk-pz-limite-paso: #7a4700;
@@ -169,6 +163,14 @@ body.light-theme {
   --fk-parte-agenda-fuerte: #665cd0;
   --fk-parte-analisis: linear-gradient(150deg, #d9e0e9, #c2cbd9);
   --fk-parte-analisis-fuerte: #2a364b;
+  --fk-ruta-placa: linear-gradient(180deg, #f7faf9, #dfe7e4 55%, #c3cecb);   /* dónde está el código (ADR 394 D7) */
+  --fk-ruta-tinta: #12302a;
+  --fk-ruta-paso: #0f6b45;
+  --fk-ruta-ajustes-1: #a39a85; --fk-ruta-ajustes-2: #756c58; --fk-ruta-ajustes-3: #4a4335; --fk-ruta-ajustes-4: #8b816c; --fk-ruta-ajustes-5: #26221a;
+  --fk-ruta-familia-1: #d98ab0; --fk-ruta-familia-2: #b04375; --fk-ruta-familia-3: #7a1f4c; --fk-ruta-familia-4: #c2608f; --fk-ruta-familia-5: #47102b;
+  --fk-ruta-telefono-1: #8fbfd6; --fk-ruta-telefono-2: #3f83a4; --fk-ruta-telefono-3: #1d5872; --fk-ruta-telefono-4: #6aa5c0; --fk-ruta-telefono-5: #0a3346;
+  /* El triángulo con sombrero (ADR 394 D8). */
+  --fk-aviso-1: #ffab4a; --fk-aviso-2: #e57300; --fk-aviso-3: #b04f00; --fk-aviso-4: #f58a1f; --fk-aviso-5: #5c2600;
   --fk-parte-config: linear-gradient(150deg, #f0e9d7, #e2d5b5);
   --fk-parte-config-fuerte: #64635e;
   --fk-parte-sobre: #ffffff;
@@ -221,7 +223,6 @@ body.light-theme {
   --fk-text-disabled:  #8f9792;
   --fk-text-on-accent: #ffffff;
   --fk-text-accent:    #0f6b4c;
-  --fk-text-inverse:   #eef3f0;
 
   /* ── BORDES ──────────────────────────────────────────────── */
   --fk-border-subtle:  rgba(23, 32, 29, 0.07);
@@ -292,15 +293,10 @@ body.light-theme {
   --fk-sugerencia-borde: #efd98f;
   --fk-tarjeta-dibujo:   #17201d;
   --fk-filtro-borde:     rgba(23, 32, 29, 0.18);
-  --fk-filtro-texto:     #2c3833;
-  --fk-filtro-activo:    #17201d;
-  --fk-filtro-activo-texto: #ffffff;
   --fk-boton-redondo:    rgba(23, 32, 29, 0.05);
   --fk-riel:             #ebe9e2;
   --fk-riel-activo:      #ffffff;
   --fk-riel-sombra:      0 1px 2px rgba(24, 78, 64, 0.12), 0 2px 8px rgba(24, 78, 64, 0.06);
-  --fk-seccion-coral:      #c4402a;
-  --fk-seccion-coral-capa: rgba(251, 125, 95, 0.16);
   --fk-icono-caida:         rgba(0, 0, 0, 0.26);
   --fk-cat-mercado:         #ce6404;
   --fk-cat-restaurantes:    #a55027;
