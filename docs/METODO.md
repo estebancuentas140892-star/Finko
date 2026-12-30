@@ -160,7 +160,7 @@ Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo qu
 2. El bloque del [RELEVO](RELEVO.md) dice lo que no cabe ahí: lo decidido, lo que se espera y lo que falta probar.
 3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
 
-**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y el hilo se cierra; se reabre si hace falta.
+**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y se cierra; se reabre si hace falta.
 
 **Para seguir lo que dejó otra cuenta**
 
