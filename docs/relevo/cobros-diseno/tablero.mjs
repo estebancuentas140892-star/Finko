@@ -14,9 +14,10 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
-  ['fechas', 'Entender las fechas de la tarjeta', [
-    ['mis', 'La tarjeta abierta', 'Dice hasta cuándo se paga y cuánto.'],
+  ['fechas', 'Las fechas de la tarjeta', [
+    ['mis', 'La tarjeta abierta', 'Arriba, cuándo vence la tarjeta. Abajo, hasta cuándo se paga.'],
     ['fechas', 'Toca "Fecha de corte"', 'Una ventana corta explica las dos fechas.'],
+    ['vence', 'Escribe cuándo vence', 'Al agregarla o corregirla, si quiere. Sin eso, la tarjeta se ve igual que hoy.'],
     ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }],
     ['mis', 'No pagó a tiempo', 'Dice qué día debía pagar.', { vencida: true }],
     ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }]]],
@@ -58,7 +59,7 @@ const FILAS = [
 const ENCONTRE = [
   ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
   ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
-  ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave también queda en la nube. Falta escribirlo en Privacidad.'],
+  ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
   ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.'],
 ];
 

@@ -107,7 +107,7 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. Rama `claude/project-thread-c3kyib`. Escogió la opción 1, ya en el lienzo, en "Otras ventanas". Lleva también la llave de Bre-B. **Se espera** su visto. **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube ([frase](relevo/cobros-de-la-tarjeta.md)).
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. Rama `claude/project-thread-c3kyib`. Escogió la opción 1, ya en el lienzo, en "Otras ventanas". Lleva también la llave de Bre-B y cuándo vence la tarjeta. **Se espera** su visto. **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube ([frase](relevo/cobros-de-la-tarjeta.md)).
 
 ---
 
