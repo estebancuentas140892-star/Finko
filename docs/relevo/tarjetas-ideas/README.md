@@ -13,10 +13,12 @@
 - **Guardada, recta; afuera, con sus puntas.** Siempre van una detrás de otra, sin separación. La guardada sigue recta por detrás. La que sale también queda detrás de la siguiente, pero se le ven las puntas redondas de abajo.
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 - **Davivienda:** la casa en su rojo, sobre una tarjeta vino. Es la excepción al color de su banco: rojo sobre rojo se pierde.
+- **Sin el cuadro "¿Cuál de tus cuentas está exenta del 4x1000?"** La pregunta queda dentro de su cuenta de ahorros: "4x1000: ¿Es exenta?", que se toca y ya existe en la app. Mientras no responda, Finko no le descuenta el 4x1000 en esa cuenta. Al programar: quitar `_renderPreguntaMarcada()` y `#tesoreria-gmf-marcada` (`tesoreria/views/cuentas.js`), con sus estilos y pruebas, y mirar cómo se ve en el computador.
+- **Todo se pregunta al crear la cuenta o la tarjeta. Lo que la persona no responda queda en su tarjeta, para tocarlo después** (Esteban, 2026-12-30). Nada más se lo vuelve a pedir en otra parte de la sección.
 
 **Lo que propone Claude, falta su visto:**
 
-- **Sin el cuadro "¿Cuál de tus cuentas está exenta del 4x1000?"** A Esteban le parece que sobra (2026-12-30). La pregunta queda dentro de su cuenta de ahorros: "4x1000: ¿Es exenta?", que se toca y ya existe en la app. Mientras no responda, Finko no le descuenta el 4x1000 en esa cuenta. Al programar: quitar `_renderPreguntaMarcada()` y `#tesoreria-gmf-marcada` (`tesoreria/views/cuentas.js`), con sus estilos y pruebas, y mirar cómo se ve en el computador.
+- Al crear una cuenta, la pregunta del 4x1000 suma "No sé, lo miro después". Hoy obliga a decir sí o no (`_validarConGMF()`, en `tesoreria/acciones/cuentas.js`), y sin esa salida el "¿Es exenta?" solo lo verían las cuentas viejas.
 - Los íconos de "Pagar deuda" y "Ver compras", nuevos. "Ver compras" abre Movimientos solo con lo de esa tarjeta; con varias, primero pregunta cuál.
 - El avance sale de "Transferir" si llega a la cuenta, y de "Retirar" si es efectivo ([cómo funciona](avances.md)).
 - Una tarjeta vencida lo dice en rojo, sobre blanco.
