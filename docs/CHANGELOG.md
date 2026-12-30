@@ -18,7 +18,7 @@ SW v1192. [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Aprob
 
 - De diez documentos a tres, con lo importante arriba y las preguntas cerradas. Los viejos decían que Finko no tiene cuentas.
 - Todos aceptan de nuevo una vez, menos en el teléfono de un niño.
-- El verde del título es la hoja completa y las casillas van encima, sin líneas. La regla quedó en DISENO, sección 5.
+- El título verde es una casilla más y encaja con las de abajo, sin líneas y sin tocar los lados. La regla quedó en DISENO, sección 5.
 - **Falta** quién responde: los textos dicen "está por definir". Ponerlo es un cambio menor.
 - `legal-al-dia.test.js` compara los sitios a los que se conecta la app con los que nombra el texto.
 

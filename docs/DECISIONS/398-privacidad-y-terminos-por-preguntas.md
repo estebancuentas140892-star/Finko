@@ -19,7 +19,7 @@ Astrid pidió que las políticas digan lo que de verdad le interesa a la gente, 
 - **D7. Se corrigen las frases de la app** que decían que todo se queda en el celular.
 - **D8. El sello Finko** ([imagen](../aprobado/privacidad-por-preguntas.jpg)), escogido entre tres: arriba, el verde esmeralda de los botones con su luz, el logo, el título dorado y lo importante en blanco. Las preguntas, de día blancas y de noche de piedra (el fondo, en D10). Igual en los tres documentos y en "Lo que aceptas". En un texto para leer, el fondo no distrae.
 - **D9. Una sola figura, sin líneas** (Astrid, 2026-12-30): sin la línea dorada bajo el verde ni bordes en las piezas. Las separa la sombra.
-- **D10. Todo sobre el verde** (Astrid, 2026-12-30: las casillas "se mezclan con el blanco de fondo" y "no se ve su cuadro"): el verde del título es la hoja completa, de día y de noche, y las casillas van encima, con 12 px de verde a los lados y 7 entre ellas: ninguna toca la pared.
+- **D10. El título es una casilla más** (Astrid, 2026-12-30): el verde con el logo y lo importante mide igual que las de abajo y encaja con ellas, curvo arriba, y la última cierra. Entre ellas, 6 px; a los lados, 10: ninguna toca la pared. El fondo es claro de día (verde suave, donde el blanco se distingue) y oscuro de noche. El esmeralda no cambia con el tema. La pregunta abierta se pone del mismo verde, para no perderse.
 
 ## Lo que se apartó del lienzo
 
@@ -39,4 +39,5 @@ Astrid pidió que las políticas digan lo que de verdad le interesa a la gente, 
 - **Cambiar solo el color** (crema, verde hoja o arena): se veía igual que antes.
 - **El paisaje de la bienvenida:** le gustó de noche, pero la luz de la luna molesta al leer y obliga a deslizar.
 - **Una franja con el tejido del vueltiao:** no la escogió.
-- **Las casillas de lado a lado sobre un fondo claro** (blanco crema o verde suave): su cuadro no se distinguía.
+- **Las casillas de lado a lado sobre un fondo claro** crema: su cuadro no se distinguía.
+- **Toda la hoja en esmeralda,** con las casillas encima: de día seguía pareciendo el tema oscuro.

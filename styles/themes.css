@@ -119,6 +119,7 @@ body.light-theme {
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
+  --fk-emblema-fondo: linear-gradient(#bfd9c7, #bfd9c7);   /* claro, y las casillas blancas se ven (ADR 398 D10) */
   --fk-emblema-pieza: inset 0 -8px 8px -8px rgba(13, 74, 56, 0.16), 0 3px 6px -1px rgba(13, 60, 44, 0.38);
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
   --fk-nombre-halo: 0 0 9px rgba(13, 60, 44, 0.42);
