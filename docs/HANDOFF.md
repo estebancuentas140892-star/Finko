@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: si se equivoca con el nombre. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: Finko abre como el celular. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Finko abre como el celular - 2026-12-30**
+Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1188.
+
 **"Decir tu nombre", completa - 2026-12-30**
 Acostado, la X de los documentos y "Lo que aceptas" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23). SW v1187.
 
@@ -40,9 +43,6 @@ De día o de noche según la hora, sin líneas: todo flota y de noche cada espac
 
 **"Entra con tu familia", con 8 números - 2026-12-29**
 Con las teclas de Finko y límite de intentos ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1183.
-
-**Tino anota en "Dime cuánto hay" - 2026-12-29**
-Con la calculadora queda el saludo ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1182.
 
 ---
 

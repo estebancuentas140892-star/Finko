@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tema): Finko abre como el celular · 2026-12-30
+
+SW v1188. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). Escogido por Carlos Mario.
+
+- Quien nunca escogió tema ve el de su aparato y cambia con él. Antes la hora se miraba una sola vez y quedaba guardada.
+- Lo guardado no se toca: quien llegó el 29 o el 30 puede tener el de esa hora, y lo cambia en "Tu perfil".
+
 ### feat(primera-impresion): "Decir tu nombre", completa · 2026-12-30
 
 SW v1187. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23 y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D14. Aprobada por Astrid en el lienzo, en claro y oscuro.
