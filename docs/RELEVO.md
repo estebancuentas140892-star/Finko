@@ -49,6 +49,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
+### PARA ASTRID: la cuenta de Carlos Mario se queda sin uso (2026-12-29, 11 p. m.)
+**Puedes tomarlo todo.** Nada está aprobado ni en la app: escogido no es aprobado. [Detalle y pasos](relevo/para-astrid.md).
+1. **Tu ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397).
+2. **Registrar,** PR 281, rama `claude/registrar-me-llego`: "Anotar un gasto". Falta cómo se ve lo ya escrito, "Cambiar una respuesta" y los casos en que algo sale mal. Después, Recibí, Presté, Retiré y Transferí.
+3. **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`: faltan Arriendo, el grupo 4 y los siguientes.
+4. **Reglas,** PR 300: toda muestra parte del lienzo.
+
+**Esperan a Carlos Mario:** el visto de "Anotar un gasto", Arriendo y el grupo 4, y unir los PR 298 y 300.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
@@ -57,17 +66,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
-### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- **Para la cuenta de Astrid, en la ventana 1:** las puntas de "Otro lugar" cambian (PR 298, ADR 397).
-- Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
-
-### El nivel en el perfil, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
-
-### El teclado de los valores, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 266 (ADR 387).
-- **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
+### Lo publicado de Carlos Mario
+- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado en su celular.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
@@ -120,7 +120,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app | no se pega: lo reemplazó el lienzo nuevo | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b | Fijos en dos cuadros (cuenta de Linay) | pedido el 2026-12-27 | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, en su turno | [`ahorro.md`](relevo/ahorro.md) |
