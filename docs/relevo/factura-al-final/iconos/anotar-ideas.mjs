@@ -1,4 +1,5 @@
 import {MOV as A,C,pinta} from './anotar.mjs';
+import {R3,REC3} from './anotar-ronda3.mjs';
 import {CAJAS,MANOS} from './anotar-ronda2.mjs';
 const W='fill="#fff"',K='fill="#000"',k=w=>`fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`,w=n=>`fill="none" stroke="#fff" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round"`;
 const peso=(x,y,s=1,c='#000')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>`;
@@ -50,4 +51,5 @@ mano:{t:'A mano',color:'pizarra',rec:0,ideas:[
 const m=(L,D)=>({L,D});
 Object.assign(C,{naranja:m(['#f3ad72','#c95f12','#a04404','#dd7c30','#b04f0a','#5a2500'],['#ffdcb8','#ffa558','#ea8230','#ffc083','#dc7626','#6e3205']),coral:m(['#f2a298','#c84a3f','#a02c24','#dc6b60','#ae352c','#5c120d'],['#ffd5cf','#f79287','#e06c60','#ffb3aa','#d46055','#732520']),ocre:m(['#e2c069','#a97c12','#835c02','#c29530','#8f6606','#483200'],['#ffeab0','#edc052','#cd9c2c','#fad681','#c09023','#5b4206']),morado:m(['#c29fea','#7a3fc0','#5a249a','#9460d4','#652ca8','#300c5a'],['#e8d6ff','#b98df0','#9b69da','#d2b0fb','#8f5ccf','#442076']),pizarra:m(['#9fb3c8','#4c647e','#344a62','#677f99','#3c536c','#17263a'],['#dfeaf6','#9fb6d0','#7c96b4','#bfd1e6','#718ba9','#2c3f56'])});
 IC.gaste.ideas.push(...CAJAS);IC.mano.ideas.push(...MANOS);IC.gaste.rec=5;IC.mano.rec=4;IC.gaste.nuevo=5;IC.mano.nuevo=3;
+for(const c in R3){IC[c].nuevo=IC[c].ideas.length;IC[c].rec=IC[c].nuevo+REC3[c];IC[c].ideas.push(...R3[c])}
 export {C,pinta};
