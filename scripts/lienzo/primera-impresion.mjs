@@ -188,28 +188,13 @@ export default {
   // Lo que se ve en el lienzo: una sola ventana para la sección (METODO, sección 3), con los escenarios debajo de su paso.
   // El `id` repite un paso de `grupos` o trae sus propios toques en `antes`.
   estado: 'EN DISEÑO',
-  nota: '“Decir tu nombre” ya está en la app, así que salió de aquí: quedan las seis cosas que encontré ahí, para que decidas.\n\nUna sola ventana para toda la sección, por funciones: entrar con tu familia, decir dónde está tu dinero, decir cuánto hay, agregar otro lugar y llegar a Inicio. Usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final de cada función, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Cuando una función te guste completa, di “apruebo Entrar con tu familia”, por ejemplo.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
+  nota: 'Una sola ventana para toda la sección, por funciones: entrar con tu familia, decir dónde está tu dinero, decir cuánto hay, agregar otro lugar y llegar a Inicio. Al final, las mejoras por decidir. Usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final de cada función, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Cuando una función te guste completa, di “apruebo Entrar con tu familia”, por ejemplo.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
   funciones: [
-    {
-      // Ya está en la app: en el lienzo queda solo lo que falta decidir. Sus escenarios, en `git show b1e2aeb55:scripts/lienzo/primera-impresion.mjs`.
-      titulo: 'Decir tu nombre: ya está en la app',
-      pasos: [],
-      hallazgos: [
-        { id: 'n-mensaje', titulo: 'Pegó un mensaje del banco', dice: 'Lo recibe como si fuera su nombre y lo saluda “¡Mucho gusto, Bancolombia:!”. Pasa igual con “$50.000 pesos” o una página web.', propongo: 'que lo note, como con el celular. Así, a la derecha.', antes: (p) => lugares(p, MENSAJE) },
-        { id: 'n-mensaje-si', titulo: 'Mi propuesta', dice: 'Dice qué pasó y pide solo el nombre.', antes: async (p) => { await nombre(p, '3001234567'); await continuar(p); await p.evaluate((t) => { const n = document.querySelector('#onboarding-nombre'); n.value = t; n.style.fontSize = '17px'; n.style.height = '48px'; const w = document.createTreeWalker(document.querySelector('.pu-nombre .pu-falta'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/número/.test(w.currentNode.data)) w.currentNode.data = 'Es un mensaje. Escribe tu nombre.'; }, 'Bancolombia: Transferiste $50.000 desde tu…'); } },
-        { id: 'n-letra', titulo: 'Usa el celular con la letra al doble', dice: 'La letra de esta pantalla casi no crece, para que todo quepa. Quien ve poco no la puede leer mejor.', propongo: 'que la letra crezca, y que Tino le deje el espacio.', ancho: 360, alto: 780, letra: 200, antes: nada },
-        { id: 'n-sin-red', titulo: 'Se va el internet la primera vez', dice: 'Puede seguir, pero Tino no carga y queda una imagen rota. Lo vi solo en la primera visita, antes de que Finko termine de guardarse en el celular.', propongo: 'cargar a Tino desde el principio y, si no llega, dejar el paisaje solo.', antes: async (p) => { await p.context().setOffline(true); await lugares(p); } },
-        { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click(); await p.waitForTimeout(700); } },
-        { id: 'n-doc-estilo', titulo: 'El documento tiene el estilo anterior', dice: 'La X ya va en la esquina, como pediste. El fondo y la letra del título todavía no son los de las demás ventanas de aquí.', propongo: 'el mismo fondo y el mismo título de “Lo que aceptas”.', antes: (p) => abrirDocumento(p) },
-        { id: 'n-doc-viejo', titulo: 'Los términos dicen algo que ya no es', dice: 'Dicen que Finko no tiene cuentas ni sincroniza, y en la misma pantalla está “Tengo un código familiar”, que sí lo hace.', propongo: 'corregir los textos. Necesitan tu visto y el de un abogado.', antes: async (p) => { await abrirDocumento(p); } },
-      ],
-    },
     {
       titulo: 'Entrar con tu familia',
       pasos: [
         { titulo: 'Toca “Tengo un código familiar”', escenarios: [
-          { id: 'codigo', titulo: 'Se abre la ventana', dice: 'Ocho casillas, y dónde pedir el código.' },
-          { id: 'codigo-fuera', titulo: 'Toca afuera o la X', dice: 'Se cierra y vuelve a su nombre.', antes: async (p) => { await accion(p, 'nube-codigo-nino'); await p.waitForTimeout(500); await p.locator('.pu-hoja__cerrar').click(); await p.waitForTimeout(500); } },
+          { id: 'codigo', titulo: 'Se abre la ventana', dice: 'Ocho casillas, y dónde pedir el código. La X, o tocar afuera, la cierra.' },
           { id: 'codigo-320', titulo: 'Celular muy pequeño', dice: 'Todo cabe, con las teclas a la vista.', ancho: 320, alto: 568, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
           { id: 'codigo-acostado', titulo: 'Celular acostado', dice: 'La ventana a un lado y las teclas al otro.', ancho: 780, alto: 360, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
           { id: 'codigo-acostado-320', titulo: 'Muy pequeño, acostado', dice: 'El camino no cabe. Quedan las casillas, a quién pedirlo y “Entrar”.', ancho: 568, alto: 320, antes: (p) => accion(p, 'nube-codigo-nino'), foco: true },
@@ -233,7 +218,7 @@ export default {
       titulo: 'Decir dónde está tu dinero',
       pasos: [
         { titulo: 'Ve los lugares', escenarios: [
-          { id: 'd-lugares', titulo: 'Así abre', dice: 'Los cinco más usados y “Otro lugar”.', antes: (p) => lugares(p) },
+          { id: 'd-lugares', titulo: 'Así abre', dice: 'Los cinco más usados y “Otro lugar”. Volver lo lleva a su nombre, que sigue puesto.', antes: (p) => lugares(p) },
           { id: 'd-nada', titulo: 'Toca a Tino o el paisaje', dice: 'No pasa nada. No son botones.', antes: async (p) => { await lugares(p); for (const [x, y] of [[196, 120], [196, 300], [30, 200]]) await p.mouse.click(x, y); } },
           { id: 't320-lugares', titulo: 'Muy pequeño y con letra grande', dice: 'Tino no cabe, así que no sale. Lo explico al final.', ancho: 320, alto: 568 },
           { id: 't360-lugares', titulo: 'Celular mediano', dice: 'Los cuadros son más bajitos para que Tino quepa.' },
@@ -251,7 +236,6 @@ export default {
         { titulo: 'O no toca ninguno', escenarios: [
           { id: 'inicio-despues', titulo: 'Toca “Lo hago después”', dice: 'Entra a Inicio. Los lugares lo esperan ahí.' },
           { id: 'd-reabre', titulo: 'Cierra Finko y vuelve', dice: 'Sigue aquí. No repite el nombre.', antes: async (p) => { await lugares(p); await volverAEntrar(p); await p.locator('#form-lugares').waitFor(); } },
-          { id: 'volver-nombre', titulo: 'Se devuelve', dice: 'Su nombre y lo aceptado siguen como los dejó.' },
         ] },
       ],
       hallazgos: [
@@ -332,6 +316,21 @@ export default {
         { id: 'x-prestamo', titulo: 'La X nueva, en las demás ventanas', dice: 'Así se vería en Me deben. La X es una sola pieza: cambia igual en las 50 ventanas. Las revisé todas, y no tapa ningún título.', propongo: 'cambiarlas todas de una vez, con tu visto.', antes: (p) => ventanaCualquiera(p, 'personal') },
         { id: 'x-cuenta', titulo: 'En Mis cuentas', dice: 'La misma X, en “Nueva cuenta”.', antes: (p) => ventanaCualquiera(p, 'cuenta') },
         { id: 'x-reserva', titulo: 'En Reservas', dice: 'La misma X, en “Nuevo apartado”.', antes: (p) => ventanaCualquiera(p, 'apartado') },
+      ],
+    },
+    {
+      // Ya está en la app: en el lienzo queda solo lo que falta decidir, y al final (Astrid, 2026-12-29). Sus escenarios, en `git show b1e2aeb55:scripts/lienzo/primera-impresion.mjs`.
+      titulo: 'Mejoras por decidir',
+      pasos: [],
+      subtitulo: 'Son de la pantalla donde la persona dice su nombre',
+      hallazgos: [
+        { id: 'n-mensaje', titulo: 'Pegó un mensaje del banco', dice: 'Lo recibe como si fuera su nombre y lo saluda “¡Mucho gusto, Bancolombia:!”. Pasa igual con “$50.000 pesos” o una página web.', propongo: 'que lo note, como con el celular. Así, a la derecha.', antes: (p) => lugares(p, MENSAJE) },
+        { id: 'n-mensaje-si', titulo: 'Mi propuesta', dice: 'Dice qué pasó y pide solo el nombre.', antes: async (p) => { await nombre(p, '3001234567'); await continuar(p); await p.evaluate((t) => { const n = document.querySelector('#onboarding-nombre'); n.value = t; n.style.fontSize = '17px'; n.style.height = '48px'; const w = document.createTreeWalker(document.querySelector('.pu-nombre .pu-falta'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/número/.test(w.currentNode.data)) w.currentNode.data = 'Es un mensaje. Escribe tu nombre.'; }, 'Bancolombia: Transferiste $50.000 desde tu…'); } },
+        { id: 'n-letra', titulo: 'Usa el celular con la letra al doble', dice: 'La letra de esta pantalla casi no crece, para que todo quepa. Quien ve poco no la puede leer mejor.', propongo: 'que la letra crezca, y que Tino le deje el espacio.', ancho: 360, alto: 780, letra: 200, antes: nada },
+        { id: 'n-sin-red', titulo: 'Se va el internet la primera vez', dice: 'Puede seguir, pero Tino no carga y queda una imagen rota. Lo vi solo en la primera visita, antes de que Finko termine de guardarse en el celular.', propongo: 'cargar a Tino desde el principio y, si no llega, dejar el paisaje solo.', antes: async (p) => { await p.context().setOffline(true); await lugares(p); } },
+        { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click(); await p.waitForTimeout(700); } },
+        { id: 'n-doc-estilo', titulo: 'El documento tiene el estilo anterior', dice: 'La X ya va en la esquina, como pediste. El fondo y la letra del título todavía no son los de las demás ventanas de aquí.', propongo: 'el mismo fondo y el mismo título de “Lo que aceptas”.', antes: (p) => abrirDocumento(p) },
+        { id: 'n-doc-viejo', titulo: 'Los términos dicen algo que ya no es', dice: 'Dicen que Finko no tiene cuentas ni sincroniza, y en la misma pantalla está “Tengo un código familiar”, que sí lo hace.', propongo: 'corregir los textos. Necesitan tu visto y el de un abogado.', antes: async (p) => { await abrirDocumento(p); } },
       ],
     },
   ],

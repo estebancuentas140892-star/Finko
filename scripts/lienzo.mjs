@@ -284,7 +284,7 @@ ${conMano(x, tema, telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x))}
 ${fila(lista)}`;
     return caja(p, wLado, funciones.map((g, i) => `<div style="margin-top: ${i ? 160 : 0}px; font-size: 88px; line-height: 104px; font-weight: 800">${esc(g.titulo)}</div>
 ${g.pasos.map((x) => paso(x.titulo, x.escenarios)).join('\n')}
-${paso(g.hallazgos.length ? 'Qué encontré, para que decidas' : 'Qué encontré: todo funciona', g.hallazgos)}`).join('\n'));
+${paso(g.subtitulo ? g.subtitulo : g.hallazgos.length ? 'Qué encontré, para que decidas' : 'Qué encontré: todo funciona', g.hallazgos)}`).join('\n'));
   };
   return { w: wLado * 2, html: `<div style="display: flex; align-items: stretch; width: ${wLado * 2}px">${lado('claro')}${lado('oscuro')}</div>` };
 }

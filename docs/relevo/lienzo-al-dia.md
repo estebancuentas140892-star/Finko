@@ -15,7 +15,7 @@
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
 4. **Aprueba por el número de la sección:** "la 1 queda aprobada". Ahí se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
-5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta.
+5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta. Con una función, igual: sale con su título. Lo que se encontró en ella va al final, en "Mejoras por decidir" (Astrid, 2026-12-29).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
 
