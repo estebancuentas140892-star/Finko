@@ -51,10 +51,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
-- **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
-- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md). La 1 se está armando así.
+- **"Decir tu nombre"** completa (394), en la app: SW v1187. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - La 4.1 es [el ejemplo](DISENO.md); cada logo, [en sus tamaños](contexto/niveles.md).
-- **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
+- **Se espera** su visto: las otras cinco funciones de la ventana 1, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
