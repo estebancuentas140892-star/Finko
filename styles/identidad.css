@@ -2860,6 +2860,22 @@ body:not(.light-theme) .cov__fill {
   .ana-deudas { flex-direction: row; align-items: center; gap: var(--fk-space-3); padding: var(--fk-space-3) var(--fk-space-4); color: inherit; text-decoration: none; }
   .ana-deudas__nombres { font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
 
+  .ana-meses { padding: var(--fk-space-4); }
+  .ana-meses__frase { margin: 0; font-weight: var(--fk-font-semibold); line-height: var(--fk-leading-snug); color: var(--fk-text-primary); }
+  .ana-meses__monto { font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
+  .ana-meses__barras { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: var(--fk-space-4); }
+  .ana-mes { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--fk-space-1); height: 100%; min-width: 0; }
+  .ana-mes__barra {
+    display: block;
+    width: 100%;
+    min-height: 2px;
+    border-radius: 3px 3px 0 0;
+    background: color-mix(in srgb, var(--fk-dom-gastos) 45%, transparent);
+  }
+  .ana-mes--actual .ana-mes__barra { background: var(--fk-dom-gastos); }
+  .ana-mes--vacio .ana-mes__barra { border: 1px dashed var(--fk-border-default); background: none; }
+  .ana-mes__lb { font-size: 10px; color: var(--fk-text-muted); } /* doce rótulos en 358px */
+  .ana-mes--actual .ana-mes__lb { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
   .ana-nota { margin: var(--fk-space-3) 0 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
 
   /* "Más análisis": dos filas que abren su hoja. */

@@ -287,8 +287,8 @@ export function htmlCodigoNino(e) {
         <button type="button" class="pu-hoja__cerrar" data-action="nube-codigo-nino-volver" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-codigo">
-        <label class="sr-only" for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
-        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('aviso-sombrero')}<span>${esc(aviso)}</span></p>` : ''}
+        <label for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
+        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(aviso)}</span></p>` : ''}
         <div class="pu-codigo__campo">
           <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"
                  inputmode="numeric" autocomplete="one-time-code" data-teclado-flotante="codigo" data-teclado-max="${LARGO_CODIGO}"
@@ -296,7 +296,7 @@ export function htmlCodigoNino(e) {
           <div class="pu-codigo__cuadros" aria-hidden="true">${htmlCuadrosCodigo(codigo)}</div>
         </div>
       </div>
-      <p class="pu-hoja__donde" id="nube-codigo-donde"><b>Pídelo a quien ya usa Finko</b> <span class="pu-ruta"><span class="sr-only">Está en </span>${[['ruta-ajustes', 'Ajustes'], ['ruta-familia', 'Familia'], ['ruta-telefono', 'Su teléfono']].map(([i, p]) => `<i>${icon(i)}${p}</i>`).join('<span class="sr-only">, </span>')}</span></p>
+      <p class="pu-hoja__donde" id="nube-codigo-donde"><b>Pídelo a quien ya usa Finko</b> <span>Está en Ajustes, Familia, Su teléfono</span></p>
       <button type="submit" class="pu-boton"${e.ocupado ? ' disabled' : ''}>${e.ocupado ? 'Entrando…' : 'Entrar'}</button>
     </form>`;
 }

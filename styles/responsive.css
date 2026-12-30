@@ -317,6 +317,7 @@
   .perfil-inicio__ajustes,
   .vencidos-card__link,
   .prioridades-card__link,
+  .actividad-reciente__ver-todo,
   .accesos-inicio__personalizar,
   .hero-gastos__ojo,
   .hero-gastos__mes-btn {
@@ -326,6 +327,7 @@
   .perfil-inicio__ajustes::after,
   .vencidos-card__link::after,
   .prioridades-card__link::after,
+  .actividad-reciente__ver-todo::after,
   .accesos-inicio__personalizar::after,
   .hero-gastos__ojo::after,
   .hero-gastos__mes-btn::after {
@@ -2973,6 +2975,16 @@
   flex-direction: column;
   gap: 2px;
 }
+.atencion-hoy__sev {
+  margin: 0;
+  font-size: var(--fk-text-xs);
+  line-height: 16px;
+  font-weight: 650;
+}
+.atencion-hoy__sev--danger  { color: var(--fk-danger-text); }
+.atencion-hoy__sev--warning { color: var(--fk-warning-text); }
+.atencion-hoy__sev--info    { color: var(--fk-info-text); }
+.atencion-hoy__sev--neutro  { color: var(--fk-text-secondary); }
 .atencion-hoy__fila--destacada .atencion-hoy__frase {
   font-size: var(--fk-text-base);
   line-height: 22px;
