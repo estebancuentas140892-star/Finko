@@ -47,7 +47,7 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 /* Lo que falta: el triángulo con sombrero va en el renglón, junto al texto
    centrado, en ámbar y sin sello (ADR 385 D18 y 394 D8). */
 .pu-falta { margin: 0; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); color: inherit; text-align: center; text-wrap: balance; }
-.pu-falta .icon { --fk-icon-size: 25px; margin-right: 8px; vertical-align: -6px; }
+.pu-falta .icon { --fk-icon-size: max(18px, 1em); margin-right: 6px; vertical-align: -0.14em; }
 :is(.pu-falta, .pu--lista .pu-fallo) > .icon { --canto: var(--fk-aviso-5); fill: url("#aviso-metal") var(--fk-aviso-2); stroke: none; overflow: visible; filter: drop-shadow(0 1px 0 var(--canto)) drop-shadow(var(--fk-ruta-sombra)); }
 
 /* ── EL NOMBRE (ADR 324) ──────────────────────────────────────────
@@ -313,7 +313,7 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 /* El aviso grande es la pieza que abre el conjunto, del material de la ventana.
    Lo que dice que es un aviso es su dibujo (ADR 394 D8). */
 .pu--lista .pu-fallo { align-items: center; padding: 12px 16px 12px 12px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-pieza-escribir); box-shadow: var(--fk-pz-sombra); }
-.pu--lista .pu-fallo > .icon { --fk-icon-size: 42px; }
+.pu--lista .pu-fallo > .icon { --fk-icon-size: 26px; }
 .pu--lista .pu-fallo b { margin: 0; }
 .pu--lista .pu-fallo ~ :is(.pu-total, .pu-listo) { border-radius: var(--pu-punta); }
 
