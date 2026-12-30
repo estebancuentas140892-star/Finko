@@ -11,16 +11,16 @@
 | Aire entre "Dime dónde está tu dinero" y Tino | Margen arriba y a los lados |
 | Letra al doble: no se ve nada | **Escogió "Sin agrandar la letra"** (2026-12-30): en estas dos pantallas la letra se queda en su tamaño normal |
 | Celular acostado: las casillas chocan arriba | Margen en los cuatro lados |
-| Inicio, con las casillas viejas de color | Casillas claras con el logo suelto e íconos nuevos en la barra. **Falta que escoja** la parte de arriba: con paisaje (recomendada) o portada verde |
+| Inicio, con las casillas viejas de color | Casillas claras con el logo suelto e íconos nuevos en la barra. Arriba, **escogió "Con el paisaje"** (2026-12-30); con el primer lugar puesto, pasa al verde de siempre |
 
-Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio, dos opciones](inicio-dos-opciones.webp), [Inicio en los demás celulares](inicio-otros-tamanos.webp).
+Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los demás celulares](inicio-otros-tamanos.webp).
 
 ## Cómo se pone en la app
 
 Los estilos son un parche sobre la rama de PR 302 (`ca3e17c2`). Se reparten en sus archivos, no se copian como archivo aparte. Tienen medidas escritas a mano: pasan a `--fk-*` donde exista la medida.
 
 1. [`donde-esta-tu-dinero.css`](donde-esta-tu-dinero.css).
-2. [`inicio-con-paisaje.css`](inicio-con-paisaje.css) o [`inicio-portada-verde.css`](inicio-portada-verde.css), según lo que escoja.
+2. [`inicio-con-paisaje.css`](inicio-con-paisaje.css).
 3. **La letra que no crece:** en estas dos pantallas, los tamaños van en px o topados, no en `rem`. Se descartaron la lista y las casillas de a dos.
 4. En `modules/ui/primeros-pasos.js`, `htmlPreguntaLugares` de Inicio: `llenas: true` pasa a `false`. Después, revisar si `llenas` queda sin uso.
 
