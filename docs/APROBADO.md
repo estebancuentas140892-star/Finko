@@ -63,7 +63,7 @@
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-29. Lo que falta en el nombre, con la mano, en la app ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)). Corregidos, esperan su visto: "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Dónde está tu dinero:** la letra no crece. **Falta escoger:** arriba en Inicio ([ver](relevo/lugares-que-se-acomodan/README.md)).
+- **Dónde está tu dinero:** la letra no crece. **Falta escoger:** Inicio ([ver](relevo/lugares-que-se-acomodan/README.md)).
 - **Falta su visto:** las otras cinco funciones, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
