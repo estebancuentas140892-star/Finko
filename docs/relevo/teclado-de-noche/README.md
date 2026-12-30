@@ -20,7 +20,6 @@
 - `radial-gradient(110% 60% at 50% 0, #34506f, transparent 75%), linear-gradient(180deg, #22374f, #17273c 55%, #0e1927)`.
 - Luz de arriba: `inset 0 1.5px 0 rgb(255 255 255 / 0.16), inset 0 14px 22px -14px rgb(255 255 255 / 0.14)`.
 - **En el lienzo:** las tres funciones de la ventana 1 que usan el teclado. No se tocó "Entrar con tu familia", que Astrid ya aprobó: usa las mismas teclas y se acuerda con su cuenta.
-- **Falta en el lienzo:** Registrar.
 
 ## De día
 
@@ -39,17 +38,17 @@ Le gustan las teclas con el mismo estilo; **el fondo azulado, no** ([imagen](dia
 | C. Crema del amanecer | `#fff9e8` | `#f8ebcb, #efdcb2 55%, #dfc592` |
 | D. Verde oscuro de Finko | `#2f7a63` | `#1f5a49, #164438 55%, #0e3029` |
 
-**Segunda ronda,** 2026-12-30: el D le gusta, pero parece de tema oscuro. Va ese verde, aclarado ([imagen](verde-de-dia.jpg)). **Falta que escoja:**
+**Segunda ronda,** 2026-12-30: el D le gusta, pero parece de tema oscuro. Va ese verde, aclarado ([imagen](verde-de-dia.jpg)). **Escogió el G. Intenso,** 2026-12-30; falta su visto. Luz de arriba: `inset 0 1.5px 0 rgb(255 255 255 / 0.4), inset 0 14px 22px -14px rgb(255 255 255 / 0.45)`. [Los dos juntos](escogido.jpg).
 
 | Opción | Luz | Degradado |
 |---|---|---|
 | E. Suave | `#c4e6d5` | `#9fd0ba, #7fbba2 55%, #62a389` |
-| **F. Medio** (recomendada) | `#9fd6bf` | `#76b99f, #569f84 55%, #40876d` |
-| G. Intenso | `#7cc2a6` | `#559b80, #3b8068 55%, #2a6852` |
+| F. Medio | `#9fd6bf` | `#76b99f, #569f84 55%, #40876d` |
+| **G. Intenso** (escogida) | `#7cc2a6` | `#559b80, #3b8068 55%, #2a6852` |
 
 ## Sigue
 
-1. Con el fondo de día escogido, ponerlo en el lienzo en claro. Después, Registrar en los dos.
-2. Esperar a que apruebe con sus palabras.
-3. Programarlo en los colores (`--fk-tecla-*` y el fondo), no por pantalla: primera vez, Registrar, Fijos, Deudas y Límites (381 D37, en el PR 281).
-4. Acordar con los PR 302 y 281, que tocan esas mismas teclas.
+1. **En el lienzo ya están los dos,** en las 19 pantallas de la ventana 1 que usan el teclado. Esperar a que apruebe con sus palabras: no se le pide.
+2. Programarlo en los colores (`--fk-tecla-*` y el fondo), no por pantalla: primera vez, Registrar, Fijos, Deudas y Límites (381 D37, en el PR 281).
+3. Acordar con los PR 302 y 281, que tocan esas mismas teclas.
+4. Registrar está en pausa hasta terminar Primera impresión: su lienzo se pone al día cuando se retome.
