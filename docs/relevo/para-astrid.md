@@ -42,9 +42,12 @@
 
 **Rama** `claude/project-thread-e1z3gw`, PR 298, ADR 396 y 397. En qué va cada ícono: `docs/relevo/iconos-una-familia/README.md`, en esa rama.
 
-- **Escogidos:** las ocho categorías de Mercado a Salud, los nueve de Registrar y los trece de Hogar a Celular.
-- **Faltan:** Arriendo; el grupo 4 (Streaming, Suscripciones, Seguros, Medicina prepagada y Seguridad social); los grupos 5 y 6 de Fijos, y las partes de Más.
-- **Sus tres condiciones,** del 2026-12-29: que se relacione con Colombia; que sea totalmente distinto a los demás; y, lo más importante, que se vea muy bien en pequeño. No un dibujo solo por llamativo.
+- **Escogidos:** las ocho categorías de Mercado a Salud y los nueve de Registrar. Y, con el número de su idea: Hogar 6, Mascotas 7, Cuidado personal 4, Familia (tu ruana), Educación 1, Entretenimiento 2, Ropa 2, Tecnología 9, Otros 9, Administración 1, Servicios públicos 3, Internet y TV 1 y Celular 3.
+- **Por escoger, ya dibujados** (entre paréntesis, la sugerida): Arriendo (14), Streaming (7), Suscripciones (3), Seguros (8), Medicina prepagada (7) y Seguridad social (7). Se ven en `docs/relevo/iconos-una-familia/escoger-hoy.html`, abierto en el navegador, o en `grupo-4.jpg`.
+- **Por dibujar:** Impuestos, Gimnasio, Servicio doméstico, Cuota de manejo y Transporte escolar; después, Parqueadero, Ayuda a la familia y Donaciones; al final, las partes de Más.
+- **Sus tres condiciones** (ADR 396 D6): que se relacione con Colombia; que sea totalmente distinto a los demás; y, la más importante, que se vea muy bien en pequeño. Nada solo por ser llamativo.
+- **Cómo se dibuja:** `dibujos.mjs` tiene los dibujos y `armar.mjs` arma la hoja y la página, en esa misma carpeta.
+- **El manual,** en `docs/marca/`: falta su visto.
 - Llegan a la app todos juntos.
 
 ## 4. Las reglas
