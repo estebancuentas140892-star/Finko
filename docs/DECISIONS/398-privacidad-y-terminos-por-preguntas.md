@@ -41,3 +41,4 @@ Astrid pidió que las políticas digan lo que de verdad le interesa a la gente, 
 - **Una franja con el tejido del vueltiao:** no la escogió.
 - **Las casillas de lado a lado sobre un fondo claro** crema: su cuadro no se distinguía.
 - **Toda la hoja en esmeralda,** con las casillas encima: de día seguía pareciendo el tema oscuro.
+- **Las preguntas en tres grupos con título:** obligaba a deslizar para ver las últimas.

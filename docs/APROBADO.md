@@ -62,9 +62,9 @@
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
-  - 2026-12-30. Privacidad y términos [por preguntas](aprobado/privacidad-por-preguntas.jpg), el título encaja con sus casillas (398). Falta su visto.
-  - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con las teclas sobre el verde de los botones.
-  - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2026-12-30. Privacidad y términos [por preguntas](aprobado/privacidad-por-preguntas.jpg), en la app (398). Falta quién responde.
+  - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, también ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con teclas sobre el verde.
+  - Espera su visto: dónde está tu dinero ([ejemplo](aprobado/la-referencia.jpg)).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)); [franja clara, verde lomas](relevo/para-astrid.md).
 - **Falta su visto:** las otras cuatro funciones, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
@@ -76,7 +76,7 @@
 - **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Ya están programados y probados en el commit `feda4f04`; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
-- **Sigue:** cuando Primera impresión quede `lista`, traer esos dos casos, mirar su línea dorada (398 D9) y probarla completa.
+- **Sigue:** cuando Primera impresión quede `lista`, traer esos dos casos, su línea dorada (398 D9) y probarla.
 
 ## 3. Registrar (el +)
 
