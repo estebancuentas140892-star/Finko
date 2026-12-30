@@ -118,8 +118,7 @@ export function pantalla(id) {
   const [op, cual, paso] = id.split('-');
   const c = COBROS.find((x) => x.id === cual);
   if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
-  if (id === 'pagar') return { t: '¿Cuál vas a pagar?', c: `<div class="zz-lista">${[...document.querySelectorAll('.tj.credito')].map((t) => `<button class="zz-fila" ${ir('mis')}><span><b>${t.querySelector('h3').textContent}</b><small>Debes ${t.querySelector('.tj-cab>b').lastChild.data}</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`).join('')}</div>` };
-  if (id === 'avance') return { t: '¿Sacar un avance?', c: '<p class="zz-t" style="margin:0 6px 2px">No es dinero tuyo: es un préstamo, con intereses desde el primer día. Se suma a lo que debes.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Seguir</button><button class="zz-solo" ${ir('mis')}>Ahora no</button>` };
+  if (id === 'pagar' || id === 'compras') return { t: id === 'pagar' ? '¿Cuál vas a pagar?' : '¿De cuál tarjeta?', c: `<div class="zz-lista">${[...document.querySelectorAll('.tj.credito')].map((t) => `<button class="zz-fila" ${ir('mis')}><span><b>${t.querySelector('h3').textContent}</b><small>Debes ${t.querySelector('.tj-cab>b').lastChild.data}</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`).join('')}</div>` };
   if (id === 'cupo') return { t: '¿Qué es el cupo?', c: `<p class="zz-t" style="margin:0 6px 2px">Es lo máximo que el banco te presta con esta tarjeta. No es dinero tuyo: lo que uses, lo debes.</p><p class="zz-rot">En tu tarjeta</p>${suma({ cuenta: [['Cupo total', '$4.000.000'], ['Debes', '$1.944.000'], ['Te queda', '$2.056.000']] })}`, p: listo() };
   if (id === 'gmf') return { t: '¿Qué es el 4x1000?', c: `<p class="zz-t" style="margin:0 6px 2px">Es un impuesto: $4 por cada $1.000 que sacas o transfieres.</p><p class="zz-rot">Ejemplo</p>${suma({ cuenta: [['Sacas', '$500.000'], ['El impuesto', '$2.000'], ['Sale de tu cuenta', '$502.000']] })}<p class="zz-t" style="margin:2px 6px 0">Si tu cuenta dice "Exenta", no lo pagas hasta cierto monto al mes.</p>`, p: listo() };
   if (id === 'llave') return { t: '¿Qué es una llave?', s: 'La usas en Bre-B', c: `<div class="zz-paso">${parr([['Qué es', 'el dato que das para que te envíen dinero, aunque la otra persona use otro banco.'], ['Cuál puede ser', 'tu celular, tu documento, tu correo o un código que empieza con @.'], ['Ten en cuenta', 'para recibir dinero nunca tienes que dar tu clave.']])}</div>`, p: listo() };
@@ -188,7 +187,7 @@ function cuenta(a, S) {
 
 /** Cambia las tarjetas de la app por las que escogió Esteban, cada grupo en su billetera. */
 function montar(S) {
-  for (const [sel, hacer, dos] of [['.cuenta-card:not(.cuenta-card--tarjeta)', cuenta, [['transferir', 'Transferir'], ['retirar', 'Retirar']]], ['.cuenta-card--tarjeta', credito, [['pagar', 'Pagar'], ['avance', 'Avance']]]]) {
+  for (const [sel, hacer, dos] of [['.cuenta-card:not(.cuenta-card--tarjeta)', cuenta, [['transferir', 'Transferir'], ['retirar', 'Retirar']]], ['.cuenta-card--tarjeta', credito, [['pagar', 'Pagar'], ['compras', 'Mis compras']]]]) {
     const viejas = [...document.querySelectorAll(sel)];
     if (!viejas.length) continue;
     viejas[0].insertAdjacentHTML('beforebegin', `<div class="zz-caja"><div class="zz">${viejas.map((a) => hacer(a, S)).join('')}${bolsillo(dos)}</div></div>`);

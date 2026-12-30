@@ -21,11 +21,11 @@ const FILAS = [
     ['mis', 'No pagó a tiempo', 'Dice qué día venció, en rojo.', { vencida: true }],
     ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }],
     ['mis', 'Celular muy pequeño, "Mi tarjeta"', 'Los cuatro datos caben sin cortarse.', { w: 320, cara: 1 }]]],
-  ['billetera', 'Tarjetas de varios bancos, y pagar o sacar un avance', [
+  ['billetera', 'Tarjetas de varios bancos, con Pagar y Mis compras', [
     ['mis', 'Tiene tres tarjetas', 'Montadas en la misma billetera. Cada una dice cuánto debe.', { bancos: true, cerrada: true, baja: true }],
-    ['mis', 'Abre la de Davivienda', 'Se abre en su lugar, sin separarse de las otras.', { bancos: true, abre: 0, baja: true }],
+    ['mis', 'Abre la de Davivienda', 'Sale con sus puntas redondas, por detrás de la siguiente.', { bancos: true, abre: 0, baja: true }],
     ['pagar', 'Toca "Pagar"', 'Con varias tarjetas, pregunta cuál. Con una sola, sigue directo.', { bancos: true, cerrada: true }],
-    ['avance', 'Toca "Avance"', 'Antes de seguir, le dice que es un préstamo.', { cerrada: true }],
+    ['compras', 'Toca "Mis compras"', 'Pregunta de cuál. Después abre Movimientos solo con lo de esa tarjeta.', { bancos: true, cerrada: true }],
     ['mis', 'Celular muy pequeño', 'Las tres y la billetera caben sin cortarse.', { bancos: true, cerrada: true, w: 320, baja: true }],
     ['mis', 'Celular muy pequeño, abierta', 'Cada dato cabe en su lugar.', { bancos: true, abre: 1, w: 320, baja: true }]]],
   ['aviso', 'Completar sus datos y saber que está por vencer', [
@@ -87,7 +87,7 @@ const TABLEROS = [
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta y tu llave', filas: ['fechas', 'billetera', 'aviso', 'llave', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
-    ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Pagar y Avance son mi propuesta.', 'También sus dos íconos, y que una tarjeta vencida lo diga en rojo sobre blanco.']] },
+    ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Los íconos de Pagar y Mis compras son propuesta.', 'También, que una tarjeta vencida lo diga en rojo sobre blanco.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
     ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],

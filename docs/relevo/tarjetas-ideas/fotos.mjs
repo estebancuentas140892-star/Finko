@@ -13,15 +13,17 @@ const dv = { tipo: 'credito', banco: 'Davivienda', que: 'Tarjeta de crédito', p
 const bg = { tipo: 'credito', banco: 'Banco de Bogotá', que: 'Tarjeta de crédito', pago: 310000, debe: 2150000, cupo: 5000000 };
 const a = (x, o = {}) => ({ ...x, abierta: true, ...o });
 const CASOS = [
-  ['De día: cuánto pagar', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
-  ['De día: abre su cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
+  ['Guardadas', 'light', 393, [nequi, ahorros], [dv, bc]],
+  ['Sale una tarjeta', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
+  ['Sale una cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
+  ['Sale la última cuenta', 'light', 393, [nequi, a(ahorros)], [bc, bg]],
+  ['De noche: sale la última', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
-  ['De noche: otro banco', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
 ];
 const nav = await chromium.launch();
 async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
-  const c = await nav.newContext({ viewport: { width: w, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
+  const c = await nav.newContext({ viewport: { width: w, height: 930 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', idea, e.message));
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: 'intermedio', tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true }],
@@ -31,7 +33,7 @@ async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
   await p.evaluate(async ([cu, ta]) => (await import('/docs/relevo/tarjetas-ideas/ideas.js')).pintar(cu, ta), [cuentas, tarjetas]);
   await p.waitForTimeout(250);
   const corte = await p.evaluate(() => [...document.querySelectorAll('.zz b,.zz h3,.zz p,.zz i,.zz em')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent));
-  const alto = await p.evaluate(() => Math.round(document.querySelector('.zz .ab').getBoundingClientRect().height));
+  const alto = await p.evaluate(() => Math.round(document.querySelector('.zz .ab')?.getBoundingClientRect().height ?? 0));
   console.log(idea, tema, w, 'alto', alto, corte.length ? `CORTA ${corte}` : '');
   /* Contraste: se quita la letra y se mira el fondo que queda detrás de cada texto. */
   const textos = await p.evaluate(() => { const w = document.createTreeWalker(document.querySelector('#sec-tesoreria'), 4), l = []; while (w.nextNode()) { const e = w.currentNode.parentElement; if (!e.closest('.zz') || !w.currentNode.data.trim() || e.closest('svg')) continue; const g = document.createRange(); g.selectNodeContents(w.currentNode); const b = g.getBoundingClientRect(); if (b.bottom < 700) l.push([w.currentNode.data, getComputedStyle(e).color, b.x, b.y, b.width, b.height]); } return l; });
@@ -45,7 +47,7 @@ async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
 await Promise.all(pedidas.map(async (idea) => {
   const f = []; for (const x of CASOS) f.push(await foto(idea, x));
   
-  if (process.env.FK_LETRA) { const g = await foto(idea, [0, 'light', 360, [nequi, ahorros], [a(bc)]], 130); await (await import('node:fs/promises')).writeFile(path.join(sale, `letra-${idea}.png`), Buffer.from(g.src.split(',')[1], 'base64')); }
+  if (process.env.FK_LETRA) { const g = await foto(idea, [0, 'light', 360, [nequi, ahorros], [bc]], 130); await (await import('node:fs/promises')).writeFile(path.join(sale, `letra-${idea}.png`), Buffer.from(g.src.split(',')[1], 'base64')); }
   const p = await nav.newPage({ viewport: { width: 2100, height: 1000 }, deviceScaleFactor: 1.5 });
   await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
   await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0 0 14px;font-size:40px">${IDEAS[idea]}</h1><div style="display:flex;gap:22px">${f.map((x, i) => `<div style="width:${x.w}px"><p style="margin:0 0 8px;font-size:21px;font-weight:600">${CASOS[i][0]}</p><img src="${x.src}" style="width:${x.w}px;display:block;border-radius:30px;box-shadow:0 4px 14px #0005"></div>`).join('')}</div></body>`);
