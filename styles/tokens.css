@@ -616,11 +616,14 @@
   --fk-aviso-punta: 7px;            /* la que toca otra pieza */
   /* Cada metal dice qué hace el botón (ADR 350): esmeralda, confirma;
      plata, deshace o deja como está; cobre, corrige; acero, cambia por otra cosa. */
-  /* El sello Finko (ADR 398 D8): el verde de los botones, de arriba abajo. */
-  --fk-sello-alto: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, #1a7049, #14633f);
-  --fk-sello-bajo: linear-gradient(180deg, #14633f, #115c3a 40%, #08432a);
-  --fk-sello-linea: inset 0 -2.5px 0 var(--fk-pz-girasol), 0 8px 16px -4px rgba(0, 0, 0, 0.45);
-  --fk-sello-fondo: linear-gradient(90deg, var(--fk-noche-abajo-1), var(--fk-noche-abajo-2));
+  /* El sello Finko (ADR 398 D8): el verde de los botones, de arriba abajo, y el logo. */
+  --fk-emblema-alto: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, #1a7049, #14633f);
+  --fk-emblema-bajo: linear-gradient(180deg, #14633f, #115c3a 40%, #08432a);
+  --fk-emblema-solo: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(180deg, #1a7049, #08432a);
+  --fk-emblema-linea: inset 0 -2.5px 0 var(--fk-pz-girasol), 0 8px 16px -4px rgba(0, 0, 0, 0.45);
+  --fk-emblema-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
+  --fk-emblema-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+  --fk-emblema-fondo: linear-gradient(90deg, var(--fk-noche-abajo-1), var(--fk-noche-abajo-2));
   --fk-metal-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(165deg, #1a7049, #115c3a 50%, #08432a);
   --fk-metal-plata: radial-gradient(60% 90% at 85% 0, #ffffff, transparent), linear-gradient(165deg, #f1f5f4, #cdd6d3 50%, #9aa8a3);
   --fk-metal-plata-en-cuadro: var(--fk-metal-plata);   /* "Ahora no", sobre una tarjeta */

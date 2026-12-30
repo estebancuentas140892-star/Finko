@@ -284,17 +284,21 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp
 /* ── EL SELLO FINKO (ADR 398 D8) ──────────────────────────────────
    Los documentos y "Lo que aceptas" abren con el verde de los botones, el
    logo y la línea dorada de Inicio. Lo demás flota debajo, en claro sin azul. */
-.sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35)); }
-body:not(.kid) #modal-legal .modal { background: var(--fk-sello-fondo); box-shadow: var(--fk-hoja-luz); }
-body:not(.kid) #modal-legal .modal__header { position: relative; justify-content: center; min-height: 66px; margin: 0; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: var(--fk-sello-alto); }
-body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2) { padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; filter: var(--fk-letrero-sombra); }
-body:not(.kid) #modal-legal .modal__close { color: var(--fk-pz-sobre); }
+.sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: var(--fk-emblema-sombra); }
+body:not(.kid) #modal-legal .modal { background: var(--fk-emblema-fondo); box-shadow: var(--fk-hoja-luz); }
+body:not(.kid) #modal-legal .modal__header { position: relative; justify-content: center; min-height: 66px; margin: 0; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: var(--fk-emblema-alto); }
+body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2) { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
+body:not(.kid) #modal-legal .modal__close { position: absolute; right: 18px; color: var(--fk-pz-sobre); }
 body:not(.kid) #modal-legal .modal__body { padding: 0 12px calc(20px + env(safe-area-inset-bottom, 0px)); }
-.legal-doc .legal-doc__resumen { margin: 0 -12px 14px; padding: 4px 22px 22px; border-radius: 0 0 28px 28px; background: var(--fk-sello-bajo); box-shadow: var(--fk-sello-linea); color: var(--fk-pz-sobre); }
+.legal-doc .legal-doc__resumen { margin: 0 -12px 14px; padding: 4px 22px 22px; border-radius: 0 0 28px 28px; background: var(--fk-emblema-bajo); box-shadow: var(--fk-emblema-linea); color: var(--fk-pz-sobre); }
 .legal-doc__resumen li::before { background: var(--fk-pz-girasol); }
-body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { background: var(--fk-sello-fondo); }
-body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: relative; justify-content: center; min-height: 72px; margin: 0 -12px 12px; padding: 4px var(--fk-esquina-ancho); border-radius: 30px 30px 28px 28px; background: var(--fk-sello-bajo); box-shadow: var(--fk-sello-linea); }
+body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { background: var(--fk-emblema-fondo); }
+body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: relative; justify-content: center; min-height: 72px; margin: 0 -12px 12px; padding: 4px var(--fk-esquina-ancho); border-radius: 30px 30px 28px 28px; background: var(--fk-emblema-solo); box-shadow: var(--fk-emblema-linea); }
 body:not(.kid) .pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-esquina-fondo); color: var(--fk-pz-sobre); }
 @media (max-width: 1023px) {
+  /* El verde abarca la franja de deslizar, y la X es la punta de la hoja. */
+  body:not(.kid) #modal-legal .modal { background-image: var(--fk-emblema-alto), var(--fk-emblema-fondo); background-size: 100% 78px, 100% 78px, auto; background-repeat: no-repeat; }
+  body:not(.kid) #modal-legal .modal__header { position: static; background: none; }
+  #modal-legal .sello-finko { top: 40px; }
   body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { background: var(--fk-esquina-fondo); }
 }
