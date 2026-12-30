@@ -101,6 +101,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). Lo demás, en su ventana. El botón principal siempre se ve.
 - **Sin huecos.** **Un título o texto corto va centrado.**
 - **Con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve.
+- **Sin textos de relleno** (Carlos Mario, 2026-12-30): si al quitar una ayuda la persona igual sabe qué hacer, no va. Lo dicen el botón, el dibujo o Tino.
 - **Los ejemplos cambian,** propios de su sección.
 - Ninguna palabra ni cifra se corta. Baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
