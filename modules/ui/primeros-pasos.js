@@ -148,7 +148,7 @@ export function renderPrimerosPasos() {
   else seccion?.removeAttribute('data-llegada');
 
   const lugares = document.getElementById('hero-lugares');
-  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlPreguntaLugares({ nombre: S.perfil?.nombre, clase: ' portada', id: 'hero-lugares-titulo' }) : '';
+  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlPreguntaLugares({ nombre: S.perfil?.nombre, clase: ' portada', id: 'hero-lugares-titulo', tino: htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' }), llenas: true }) : '';
 
   const el = document.getElementById('panel-primeros-pasos');
   if (!el) return;

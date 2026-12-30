@@ -71,6 +71,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
    pnpm run lienzo ~/lienzo primera-impresion
    ```
    Si el diseño está en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
+   Para rehacer solo una imagen: `FK_SOLO=<id>,<id>` delante del mismo comando. Las demás quedan como están.
 4. Mirar las imágenes y los tableros antes de subir.
 5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
 6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.
