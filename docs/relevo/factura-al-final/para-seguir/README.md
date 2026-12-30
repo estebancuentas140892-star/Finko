@@ -33,7 +33,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. **"Cambiar una respuesta":** tres opciones. Sin empezar.
+1. **"Cambiar una respuesta":** tres opciones. Sin empezar. **La sigue la cuenta de Astrid** (Carlos Mario, 2026-12-29).
 2. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
 3. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
 4. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
