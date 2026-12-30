@@ -1,4 +1,5 @@
 import {MOV as A,C,pinta} from './anotar.mjs';
+import {VUELVE} from './anotar-ronda5.mjs';
 import {APRETON} from './anotar-ronda4.mjs';
 import {R3,REC3} from './anotar-ronda3.mjs';
 import {CAJAS,MANOS} from './anotar-ronda2.mjs';
@@ -54,4 +55,5 @@ Object.assign(C,{naranja:m(['#f3ad72','#c95f12','#a04404','#dd7c30','#b04f0a','#
 IC.gaste.ideas.push(...CAJAS);IC.mano.ideas.push(...MANOS);IC.gaste.rec=5;IC.mano.rec=4;IC.gaste.nuevo=5;IC.mano.nuevo=3;
 for(const c in R3){IC[c].nuevo=IC[c].ideas.length;IC[c].rec=IC[c].nuevo+REC3[c];IC[c].ideas.push(...R3[c])}
 IC.preste.nuevo=IC.preste.ideas.length;IC.preste.rec=IC.preste.nuevo;IC.preste.ideas.push(...APRETON);
+IC.preste.nuevo=IC.preste.ideas.length;IC.preste.rec=IC.preste.nuevo+1;IC.preste.ideas.push(...VUELVE);
 export {C,pinta};
