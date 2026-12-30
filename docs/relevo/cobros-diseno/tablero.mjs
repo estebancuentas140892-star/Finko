@@ -1,6 +1,6 @@
 /* Arma el cuadro "Los cobros de la tarjeta" del lienzo con la opción que escogió Esteban.
    node docs/relevo/cobros-diseno/tablero.mjs ~/lienzo/project
-   Deja Q-cobros.dc.html y cobros/<fila>-<tema>.jpg. Se sube como dice docs/relevo/lienzo-al-dia.md. */
+   Deja Q-tarjeta.dc.html, Q-cobros.dc.html y cobros/<fila>-<tema>.jpg. FK_SOLO=fila,fila repite solo esas fotos. Se sube como dice docs/relevo/lienzo-al-dia.md. */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -14,13 +14,18 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
-  ['fechas', 'Las fechas de la tarjeta', [
-    ['mis', 'La tarjeta abierta', 'Arriba, cuándo vence la tarjeta. Abajo, hasta cuándo se paga.'],
+  ['fechas', 'Abrir la tarjeta', [
+    ['mis', 'Abre su tarjeta', 'Lo que se mira seguido: cuánto pagar, hasta cuándo, cuánto debe y cuánto cupo le queda.'],
+    ['mis', 'Toca "Mi tarjeta"', 'Todo lo demás de esa tarjeta, en el mismo lugar.', { cara: 1 }],
     ['fechas', 'Toca "Fecha de corte"', 'Una ventana corta explica las dos fechas.'],
-    ['vence', 'Escribe cuándo vence', 'Al agregarla o corregirla, si quiere. Sin eso, la tarjeta se ve igual que hoy.'],
-    ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }],
     ['mis', 'No pagó a tiempo', 'Dice qué día debía pagar.', { vencida: true }],
-    ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }]]],
+    ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }],
+    ['mis', 'Celular muy pequeño, "Mi tarjeta"', 'Los cuatro datos caben sin cortarse.', { w: 320, cara: 1 }]]],
+  ['aviso', 'Saber que la tarjeta está por vencer', [
+    ['vence', 'Escribe cuándo vence', 'Al agregarla o corregirla, si quiere. Nunca se piden los números de la tarjeta.'],
+    ['ini', 'Un mes antes', 'Sale en Inicio, en Pendientes. Se ve al abrir Finko: cerrado no puede avisar.'],
+    ['nueva', 'Toca "Ya la tengo"', 'Escribe la fecha de la nueva y el aviso se va.'],
+    ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }]]],
   ['llave', 'Tener la llave de Bre-B a la mano', [
     ['mis', 'Abre su cuenta', 'La llave sale tapada en parte.', { cuenta: 0, llaves: 1 }],
     ['mis', 'Toca "Copiar"', 'Queda lista para pegarla en un mensaje.', { cuenta: 0, llaves: 1, toca: '.cuenta-card--abierta .zz-copia' }],
@@ -29,12 +34,12 @@ const FILAS = [
     ['mis', 'Tiene varias llaves', 'Sale la primera. Las demás, al abrir la cuenta.', { cuenta: 1, llaves: 3 }],
     ['mis', 'Celular muy pequeño', 'La llave y "Copiar" caben juntos.', { cuenta: 0, llaves: 1, w: 320 }]]],
   ['cuota', 'Poner la cuota de manejo', [
-    ['mis', 'La tarjeta, sin ese dato', 'Laura toca "Agrégala", en Cuota de manejo.', { cuota: null }],
+    ['mis', 'La tarjeta, sin ese dato', 'Laura toca "Agrégala", en Cuota de manejo.', { cuota: null, cara: 1 }],
     ['cual', '¿Cuál tarjeta tienes?', 'Toca Clásica. Si no sabe o es otra, escribe el valor.'],
     ['confirma', 'Finko sugiere y Laura confirma', 'Compara con su extracto. Nada se guarda hasta que ella responda.'],
-    ['mis', 'Toca "Sí, me cobran eso"', 'El valor queda en su tarjeta.'],
-    ['otro', 'Toca "Es otro valor"', 'DISEÑO ANTERIOR: es la ventana de hoy en la app. Ahí escribe el valor.', { cuota: null }],
-    ['mis', 'Toca "No me la cobran"', 'La tarjeta dice "No cobra".', { cuota: 0 }]]],
+    ['mis', 'Toca "Sí, me cobran eso"', 'El valor queda en su tarjeta.', { cara: 1 }],
+    ['otro', 'Toca "Es otro valor"', 'DISEÑO ANTERIOR: es la ventana de hoy en la app. Ahí escribe el valor.', { cuota: null, cara: 1 }],
+    ['mis', 'Toca "No me la cobran"', 'La tarjeta dice "No cobra".', { cuota: 0, cara: 1 }]]],
   ['cobros', 'Entender un cobro', [
     ['C', 'Toca "¿Qué me cobra esta tarjeta?"', 'Escoge lo que hace, sin saber cómo se llama el cobro.'],
     ['C-manejo', 'No usa la tarjeta', 'Una frase y un ejemplo con la suma.'],
@@ -56,33 +61,40 @@ const FILAS = [
     ['C', 'Letra grande', 'La lista crece y sigue cabiendo.', { letra: 130 }],
     ['C-seguro', 'Letra grande, un ejemplo', 'Ninguna cifra se corta.', { letra: 130 }]]],
 ];
-const ENCONTRE = [
-  ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
-  ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
-  ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
-  ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.'],
+/* Dos cuadros: el lienzo no dibuja más de 8.000 px de alto. */
+const TABLEROS = [
+  { archivo: 'Q-tarjeta.dc.html', titulo: 'La tarjeta y tu llave', filas: ['fechas', 'aviso', 'llave'], encontre: [
+    ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
+    ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.']] },
+  { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['cuota', 'cobros', 'mas', 'otros'], encontre: [
+    ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
+    ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
+    ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.']] },
 ];
 
 const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '' } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0 } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : 'intermedio', tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true, ...conLlave(1) }],
-    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: vencida ? 15 : 10, diaCorte: vencida ? 25 : 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
-    gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: '2026-12-10', cuentaId: 'c2' }] }));
-  await p.goto(`${servidor.url}/#tesoreria`);
-  await p.waitForSelector('#sec-tesoreria.active');
+    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
+  const ini = id === 'ini';
+  await p.goto(`${servidor.url}/#${ini ? 'dashboard' : 'tesoreria'}`);
+  await p.waitForSelector(ini ? '.gru-cosa' : '#sec-tesoreria.active');
   if (letra > 100) await p.addStyleTag({ content: `html{font-size:${letra}%!important}` });
   await p.waitForTimeout(900);
-  if (cuenta >= 0) await p.evaluate((i) => { const a = document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)')[i]; if (!a.classList.contains('cuenta-card--abierta')) a.querySelector('.list-item__detalle').click(); }, cuenta);
+  if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
+  else if (cuenta >= 0) await p.evaluate((i) => { const a = document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)')[i]; if (!a.classList.contains('cuenta-card--abierta')) a.querySelector('.list-item__detalle').click(); }, cuenta);
   else if (!cerrada) await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .list-item__detalle').click());
   await p.waitForTimeout(600);
-  await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
+  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
+  if (cara) await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .zz-caras button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .cuenta-card__pide:not(#zz-corte)').click());
   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
   await p.waitForTimeout(id === 'otro' || toca ? 1300 : 350);
@@ -100,42 +112,42 @@ async function tira(tema, [clave, , pasos]) {
   await p.setContent(`<body style="margin:0;padding:12px 16px;background:${fondo};display:flex;align-items:flex-start;gap:${HUECO}px">${fotos.map((f) => `<div style="flex:none;width:${ANCHO}px"><img src="${f.src}" style="display:block;width:${f.w}px;height:${f.h}px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</body>`);
   await p.screenshot({ path: path.join(sale, 'cobros', `${clave}-${tema}.jpg`), type: 'jpeg', quality: 80 });
   await p.close();
-  return { ancho, alto };
 }
 
 await mkdir(path.join(sale, 'cobros'), { recursive: true });
-const medidas = {};
+const medidas = (pasos) => ({ ancho: pasos.length * ANCHO + (pasos.length - 1) * HUECO + 32, alto: Math.max(...pasos.map((x) => x[3]?.h ?? 852)) + 32 });
 const SOLO = process.env.FK_SOLO?.split(',');
-for (const f of FILAS) if (!SOLO || SOLO.includes(f[0])) await Promise.all(Object.keys(TEMAS).map(async (t) => { medidas[`${f[0]}-${t}`] = await tira(t, f); }));
+for (const f of FILAS) if (!SOLO || SOLO.includes(f[0])) await Promise.all(Object.keys(TEMAS).map((t) => tira(t, f)));
 
-const lado = (tema) => {
+const lado = (tema, { titulo: rotulo, filas: claves, encontre }) => {
   const [, fondo, tinta, apoyo] = TEMAS[tema];
   const col = (l) => `<div style="display: flex; gap: ${HUECO}px">${l.join('')}</div>`;
-  const filas = FILAS.map(([clave, titulo, pasos]) => {
-    const m = medidas[`${clave}-${tema}`] ?? { ancho: 1, alto: 1 };
+  const filas = FILAS.filter((f) => claves.includes(f[0])).map(([clave, titulo, pasos]) => {
+    const m = medidas(pasos);
     return `<div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${apoyo}; font-size: 48px; line-height: 60px; font-weight: 800">${esc(titulo)}</div>
 ${col(pasos.map((x) => `<div style="width: ${ANCHO}px; min-height: 92px; margin-bottom: 8px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${esc(x[1])}</div>`))}
 <img src="cobros/${clave}-${tema}.jpg" width="${m.ancho}" height="${m.alto}" alt="${esc(`${titulo}: ${pasos.map((x) => x[1]).join('; ')}`)}" style="display: block; width: ${m.ancho}px; height: ${m.alto}px; margin-left: -16px">
 ${col(pasos.map((x) => `<div style="width: ${ANCHO}px; margin-top: 4px; font-size: 24px; line-height: 33px; color: ${apoyo}">${esc(x[2])}</div>`))}`;
   }).join('\n');
   return `<div style="box-sizing: border-box; width: ${LADO}px; padding: 48px; background: ${fondo}; color: ${tinta}; font-family: Onest, 'Helvetica Neue', Arial, sans-serif">
-<div style="font-size: 88px; line-height: 104px; font-weight: 800">La tarjeta, sus cobros y tu llave</div>
+<div style="font-size: 88px; line-height: 104px; font-weight: 800">${rotulo}</div>
 ${filas}
 <div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${apoyo}; font-size: 48px; line-height: 60px; font-weight: 800">Qué encontré, para que decidas</div>
-<div style="display: flex; gap: ${HUECO}px; margin-top: 20px">${ENCONTRE.map(([a, b]) => `<div style="flex: 1; padding: 24px 28px; border-radius: 24px; background: #F9DE9C; color: #573500; font-size: 28px; line-height: 38px"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>
+<div style="display: flex; gap: ${HUECO}px; margin-top: 20px">${encontre.map(([a, b]) => `<div style="flex: 1; padding: 24px 28px; border-radius: 24px; background: #F9DE9C; color: #573500; font-size: 28px; line-height: 38px"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>
 </div>`;
 };
-const html = `<div style="display: flex; align-items: stretch; width: ${LADO * 2}px">${lado('claro')}${lado('oscuro')}</div>`;
+for (const tablero of TABLEROS) {
+const html = `<div style="display: flex; align-items: stretch; width: ${LADO * 2}px">${lado('claro', tablero)}${lado('oscuro', tablero)}</div>`;
 const regla = await nav.newPage();
 await regla.goto(`${servidor.url}/index.html`);
 await regla.setContent(`<base href="${servidor.url}/"><style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:400 800}body{margin:0}</style>${html}`);
 await regla.evaluate(() => document.fonts.ready);
 const h = await regla.evaluate(() => Math.ceil(document.body.querySelector('div').getBoundingClientRect().height));
-await writeFile(path.join(sale, 'Q-cobros.dc.html'), `<!doctype html>
+await writeFile(path.join(sale, tablero.archivo), `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>13 Mis cuentas · Los cobros de la tarjeta</title>
+<title>13 Mis cuentas · ${tablero.titulo}</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -159,6 +171,8 @@ return {};
 </body>
 </html>
 `);
+console.log(tablero.archivo, JSON.stringify({ w: LADO * 2, h }));
+await regla.close();
+}
 await nav.close();
 servidor.cerrar();
-console.log(JSON.stringify({ w: LADO * 2, h }));

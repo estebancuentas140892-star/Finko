@@ -75,10 +75,16 @@ const CSS = `
 .zz-total span{font-size:1rem;color:var(--fk-text-primary)}.zz-total b{font-size:1.75rem;font-weight:800;letter-spacing:-.04em}
 #zz-corte{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 #zz-corte .icon{--fk-icon-size:17px;width:17px;height:17px}
-.cuenta-card--tarjeta .cuenta-card__datos{grid-template-columns:1.3fr 1fr}
 .cuenta-card__dato{display:flex;flex-direction:column;justify-content:space-between}
-@media(max-width:359px){.cuenta-card--tarjeta .cuenta-card__datos{grid-template-columns:1fr 1fr}.cuenta-card__chip{display:none!important}}
-.zz-vence{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Dos caras: "Mi pago", con lo que se mira seguido, y "Mi tarjeta", con todo lo demás. */
+.zz-caras{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 12px}
+.zz-caras button{position:relative;z-index:2;min-height:44px;padding:0;border:0;background:color-mix(in srgb,var(--tj-letra),transparent 88%);color:inherit;font:inherit;font-size:.9375rem;font-weight:700;text-align:center;justify-content:center}
+.zz-caras button:first-child{border-radius:22px 10px 10px 22px}.zz-caras button:last-child{border-radius:10px 22px 22px 10px}
+.zz-caras [aria-pressed=true]{background:var(--tj-letra);color:var(--tj-alto)}
+.zz-cara{min-height:156px}
+.zz-ext{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:.875rem;font-weight:500;line-height:1.25}.zz-ext div:last-child{text-align:right}.zz-ext b{display:block;font-size:1rem;font-weight:700;letter-spacing:-.015em}
+.zz-datos p{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;min-height:39px;font-size:1rem;font-weight:500}.zz-datos p+p{border-top:1.5px solid color-mix(in srgb,var(--tj-letra),transparent 80%)}
+.zz-datos p,.zz-datos p>*{color:var(--tj-letra)}.zz-datos b{font-weight:700;text-align:right}
 .zz-llave{grid-column:1/-1;flex-direction:row!important;align-items:center}
 .zz-llave .zz-ver{text-decoration:none}.zz-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
 .zz-llave .zz-copia{min-height:36px;padding:0 18px;border-radius:18px;background:color-mix(in srgb,var(--tj-letra),transparent 84%);font-weight:700;text-decoration:none}
@@ -107,7 +113,7 @@ export function pantalla(id) {
   const c = COBROS.find((x) => x.id === cual);
   if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
   if (id === 'fechas') return { t: 'Son dos fechas distintas', c: `<div class="zz-lista"><div class="zz-fecha"><p><span>Fecha de corte</span><span>Día 20</span></p><p>El banco cierra la cuenta del mes y suma lo que compraste.</p></div><div class="zz-fecha"><p><span>Paga hasta</span><span>10 de enero</span></p><p>Es el último día para pagar sin atrasarte.</p></div></div><p class="zz-t" style="margin:2px 6px 0">Lo que compres después del corte pasa, casi siempre, a la cuenta del mes siguiente.</p>`, p: listo() };
-  if (id === 'vence') return { t: '¿Cuándo vence tu tarjeta?', s: 'Opcional. Está escrito en ella', c: '<div class="zz-cajas"><div>Mes<span>10</span></div><div>Año<span>28</span></div></div><p class="zz-t" style="text-align:center;text-wrap:balance">Finko nunca te pide los números de la tarjeta ni el código de seguridad.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Guardar</button>` };
+  if (id === 'vence' || id === 'nueva') return { t: '¿Cuándo vence tu tarjeta?', s: 'Opcional. Está escrito en ella', c: `<div class="zz-cajas"><div>Mes<span>${id === 'nueva' ? '01' : '10'}</span></div><div>Año<span>${id === 'nueva' ? '32' : '28'}</span></div></div><p class="zz-t" style="text-align:center;text-wrap:balance">Finko nunca te pide los números de la tarjeta ni el código de seguridad.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Guardar</button>` };
   if (id === 'confirma') return { t: '¿Te cobran esta cuota de manejo?', atras: 'cual',
     c: `<div class="zz-cifra"><strong>$32.900</strong><span>al mes</span><p>Es la de Bancolombia Clásica desde el 1 de diciembre de 2026, sin IVA. Compárala con tu extracto.</p></div><button class="zz-que" ${ir('C-manejo')}>¿Qué es la cuota de manejo?</button>`,
     p: `<button class="btn btn-primary" ${ir('mis')}>Sí, me cobran eso</button><div class="zz-dos"><button ${ir('otro')}>Es otro valor</button><button ${ir('gratis')}>No me la cobran</button></div>` };
@@ -118,6 +124,17 @@ export function pantalla(id) {
   if (op === 'V') return { t: 'Qué te puede cobrar', s: 'Con los valores de tu tarjeta', c: `<div class="zz-total"><span>Tenerla un año te cuesta</span><b>$454.800</b></div>${lista([['$32.900', 'Al mes'], ['2,1 %', 'Al mes. Desde la segunda cuota'], ['3 %', 'De cada compra. Lo escribiste tú'], ['$7.400', 'Por cada retiro en la app'], ['$5.000', 'Al mes. Lo escribiste tú']].map(([v, s], i) => fila(COBROS[i], ['Cuota de manejo', 'Intereses', 'Otra moneda', 'Sacar efectivo', 'Seguro de vida'][i], s, `C-${COBROS[i].id}`, `<span class="zz-va">${v}</span>`)).join(''))}<p class="zz-rot" style="margin-top:2px">Es la cuota más el seguro, por 12 meses. No cuenta intereses ni compras.</p>`, p: listo() };
 }
 
+/** El aviso en Inicio, montado sobre un pago pendiente: sale desde un mes antes de que venza la tarjeta. */
+export function avisar() {
+  const w = document.createTreeWalker(document.body, 4);
+  while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('TestUser', 'Laura').replace(/^T$/, 'L');
+  const c = document.querySelector('.gru-cosa');
+  c.querySelector('.gru-franja span').textContent = 'Vence el 31 de enero';
+  c.querySelector('h3').textContent = 'Tu tarjeta Bancolombia está por vencer';
+  c.querySelector('.gru-cosa__monto').outerHTML = '<p style="margin:10px 0 14px;font-size:1rem;line-height:1.4;text-wrap:balance;color:var(--fk-text-primary)">Pregúntale a tu banco cuándo te llega la nueva</p>';
+  c.querySelector('.ini-boton').lastChild.data = 'Ya la tengo';
+}
+
 /** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
 export async function pintar(id) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
@@ -125,12 +142,25 @@ export async function pintar(id) {
   document.getElementById('zz')?.remove(); document.getElementById('zz-fila')?.remove();
   document.getElementById('tesoreria-transferir')?.insertAdjacentHTML('afterbegin', `<button id="zz-fila" class="zz-fila" ${ir('C')}>${ico('i-percent')}<span><b>¿Qué me cobra esta tarjeta?</b><small>Cinco cobros, con ejemplos</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`);
   document.querySelectorAll('.cuenta-card--tarjeta').forEach((a) => {
-    a.querySelector('.cuenta-card__largo').innerHTML = 'Crédito <span class="zz-vence">· Vence 10/28</span>';
     for (const d of a.querySelectorAll('.cuenta-card__dato')) {
       const dt = d.querySelector('dt');
       dt.textContent = dt.textContent.replace(/^Paga el/, 'Paga hasta el').replace(/^Venció el/, 'Debías pagar el');
       if (dt.textContent === 'Fecha de corte') dt.innerHTML = `<button type="button" class="cuenta-card__pide" id="zz-corte" ${ir('fechas')} aria-label="Qué es la fecha de corte">Fecha de corte ${ico('i-ayuda')}</button>`;
     }
+    const cu = a.querySelector('.cuenta-card__cuerpo'), datos = [...a.querySelectorAll('.cuenta-card__dato')].map((d) => [d.querySelector('dt').innerHTML, d.querySelector('dd').innerHTML]);
+    if (!cu || !datos.length) return;
+    const de = (re) => datos.find(([k]) => re.test(k)) ?? ['', ''];
+    const [cuando, pago] = de(/^(Paga|Debías)/), queda = de(/Cupo/), corte = de(/corte/), cuota = de(/Cuota/);
+    const cifra = cu.querySelector('.cuenta-card__cifra').textContent;
+    const total = [cifra, queda[1]].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
+    const cara = (n) => {
+      cu.innerHTML = `<div class="zz-caras">${['Mi pago', 'Mi tarjeta'].map((t, i) => `<button type="button" aria-pressed="${i === n}">${t}</button>`).join('')}</div>${n === 0
+        ? `<div class="zz-cara"><p class="cuenta-card__k">${cuando}</p><p class="cuenta-card__cifra">${pago}</p><div class="zz-ext"><div>Debes<b>${cifra}</b></div><div>Cupo que te queda<b>${queda[1]}</b></div></div>${barra}</div>`
+        : `<div class="zz-cara zz-datos"><p><span>Cupo total</span><b>$${total}</b></p><p><span>${corte[0]}</span><b>${corte[1]}</b></p><p><span>Cuota de manejo</span><b>${cuota[1]}</b></p><p><span>Vence la tarjeta</span><b>10/28</b></p></div>`}`;
+      cu.querySelectorAll('.zz-caras button').forEach((b, i) => { b.onclick = () => cara(i); });
+    };
+    const barra = cu.querySelector('.cuenta-card__barra').outerHTML;
+    cara(0);
   });
   /* La llave de cada cuenta. Copiar es la acción que la app ya tiene en la hoja de la cuenta. */
   const { S } = await import('/modules/core/state.js');
