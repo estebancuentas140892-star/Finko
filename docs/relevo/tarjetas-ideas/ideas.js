@@ -18,12 +18,13 @@ const PLATA = ['#ffffff', '#d5dade', '#f6f8f9', '#aeb6bc'];
 const TINTA = ['#57524a', '#1d1a14', '#3a352c', '#12100c'];
 /** Sobre su color: plata, o negro si la letra es negra. Sobre neutro: el color del banco que se vea. */
 const sobreColor = (m) => logo(m, (m.texto ?? '#fff').toLowerCase() === '#ffffff' ? PLATA : TINTA);
+/* La casa de Davivienda, llena, como en "¿Dónde tienes tu dinero?": solo su contorno de afuera. */
+const llena = (m, tinta) => { const l = logo(m, tinta); return m.id === 'Davivienda' ? l.replace(/ d="([^"]*)"/, (_, d) => ` d="${d.slice(0, d.search(/z/i) + 1)}"`).replace(/stroke="#fff"/, 'stroke="none"') : l; };
+const metalSobreColor = (m) => llena(m, (m.texto ?? '#fff').toLowerCase() === '#ffffff' ? PLATA : ['#7a7263', '#1d1a14', '#5a5345', '#1d1a14', '#0c0a07']);
 function sobreNeutro(m) {
   if (m.id === 'Bancolombia') return logo(m, claro() ? TINTA : metal('#ffd400'));
   if (m.id === 'Nequi') return logo(m, claro() ? ['#6b2f73', '#3a1040', '#59235f', '#260a2b'] : PLATA);
-  const l = logo(m, metal(m.color));
-  /* La casa de Davivienda, llena, como en "¿Dónde tienes tu dinero?": solo su contorno de afuera. */
-  return m.id === 'Davivienda' ? l.replace(/ d="([^"]*)"/, (_, d) => ` d="${d.slice(0, d.search(/z/i) + 1)}"`).replace(/stroke="#fff"/, 'stroke="none"') : l;
+  return llena(m, metal(m.color));
 }
 
 /* 2. Lomas y palmas de cera en los tonos del banco; el logo sale como el sol. */
@@ -88,6 +89,15 @@ const CSS = `
 .metal :is(.cara1,.vencida) .tj-gran{width:58px;height:58px;top:2px}
 .metal .tj-bar{background:color-mix(in srgb,var(--fk-text-primary),transparent 86%)}.metal .tj-bar i{background:linear-gradient(180deg,rgb(255 255 255/.45),transparent 60%),var(--barra)}
 
+/* 5. Actual con el logo en metal (Esteban, 2026-12-30): el fondo de hoy, la franja y el chip; el logo, grande y suelto */
+.actual .tj{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--tj-luz),transparent 30%),transparent 60%),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo))}
+.actual .credito{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),linear-gradient(118deg,transparent 57%,var(--tj-franja) 57.2%,var(--tj-alto) 72%,transparent 72.2%),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo))}
+.actual .ab .tj-logo{display:none}.actual .ab .tj-cab{padding-left:16px}
+.actual .tj-gran{position:absolute;right:14px;top:8px;width:104px;height:104px}.actual .tj-gran svg{width:100%;height:100%;filter:drop-shadow(0 1px 0 rgb(255 255 255/.35)) drop-shadow(0 5px 4px rgb(0 0 0/.42))}
+.actual :is(.cara1,.vencida) .tj-gran{width:58px;height:58px;top:2px}
+.actual .chip{position:absolute;left:196px;top:13px;width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#fdf3cf,#d9b866 45%,#f3dea0 60%,#a98439);box-shadow:inset 0 0 0 1px rgb(80 55 10/.55),0 1px 2px rgb(0 0 0/.35)}
+.actual .chip::before,.actual .chip::after{content:"";position:absolute;border:solid rgb(80 55 10/.6)}.actual .chip::before{inset:9px 0;border-width:1px 0}.actual .chip::after{inset:0 13px;border-width:0 1px}
+
 /* 2. Paisaje */
 .paisaje .tj{background:linear-gradient(180deg,rgb(255 255 255/.3),transparent 12px),linear-gradient(180deg,var(--cielo1),var(--cielo2) 75%)}
 .paisaje .lomas{position:absolute;inset:auto 0 0;width:100%;height:100%;min-height:150px}
@@ -107,7 +117,7 @@ const CSS = `
 .tejida .h1{fill:var(--h1)}.tejida .h2{fill:var(--h2)}
 .tejida .tj-cab{padding-right:4px}.tejida .tj-cu{padding-right:6px}
 
-@container (max-width:19rem){.metal .ab .tj-gran{width:50px;height:50px;top:4px}.paisaje .ab .sol{width:54px;height:54px;top:3px;right:14px}.paisaje .ab .sol svg{width:40px;height:40px}.paisaje .p1,.paisaje .p2{display:none}.tejida .tj-dos,.tiquete .tj-dos{font-size:.8125rem;gap:6px}.zz .tj-c{font-size:1.75rem}.tiquete .tj{grid-template-columns:4.4rem 1fr!important}.tiquete .cabo em:first-child{font-size:.8125rem!important}.tiquete .cabo b{font-size:2.25rem!important}.tiquete .tj-cab{padding-right:11px}.tiquete .tj-cu{padding:7px 11px 0 14px}}
+@container (max-width:19rem){.actual .chip{display:none}:is(.metal,.actual) .ab .tj-gran{width:50px;height:50px;top:4px}.paisaje .ab .sol{width:54px;height:54px;top:3px;right:14px}.paisaje .ab .sol svg{width:40px;height:40px}.paisaje .p1,.paisaje .p2{display:none}.tejida .tj-dos,.tiquete .tj-dos{font-size:.8125rem;gap:6px}.zz .tj-c{font-size:1.75rem}.tiquete .tj{grid-template-columns:4.4rem 1fr!important}.tiquete .cabo em:first-child{font-size:.8125rem!important}.tiquete .cabo b{font-size:2.25rem!important}.tiquete .tj-cab{padding-right:11px}.tiquete .tj-cu{padding:7px 11px 0 14px}}
 
 /* 4. Tiquete */
 .tiquete .tj{display:grid;grid-template-columns:4.875rem 1fr;padding:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 6px 7px rgb(0 0 0/.3));color:var(--fk-text-primary)}
@@ -150,13 +160,14 @@ function cuerpo(d, idea) {
 }
 function deco(d, m, idea) {
   if (idea === 'metal') return d.abierta ? `<div class="tj-gran">${sobreNeutro(m)}</div>` : '';
+  if (idea === 'actual') return d.abierta ? `${d.tipo === 'credito' ? '<div class="chip"></div>' : ''}<div class="tj-gran">${metalSobreColor(m)}</div>` : '';
   if (idea === 'paisaje') return `<div class="sol">${sobreColor(m)}</div>${lomas()}`;
   if (idea === 'tejida') return `<div class="faja">${tejido(m)}</div>`;
   return '';
 }
 function tarjeta(d, idea) {
   const m = resolverMarca(d.banco), credito = d.tipo === 'credito';
-  const suLogo = idea === 'metal' || idea === 'tiquete' ? sobreNeutro(m) : sobreColor(m);
+  const suLogo = idea === 'actual' ? metalSobreColor(m) : idea === 'metal' || idea === 'tiquete' ? sobreNeutro(m) : sobreColor(m);
   const cifra = d.abierta ? '' : `<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`;
   const cab = `<div class="tj-cab"><span class="tj-logo">${suLogo}</span><div><h3>${d.nombre ?? d.banco}</h3><p>${d.que}</p></div>${cifra}</div>`;
   const dentro = d.abierta ? `<div class="tj-cu">${cuerpo(d, idea)}</div>` : '';

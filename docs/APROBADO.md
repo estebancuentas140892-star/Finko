@@ -143,6 +143,7 @@
 - **Estado:** sin dibujo
 - **Aprobado:**
   - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
+  - 2026-12-30. La tarjeta actual, con el logo grande en metal ([imagen](aprobado/mis-cuentas-logo-en-metal.jpg)). Falta su visto.
   - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago ([pedido](relevo/tarjeta-de-credito.md)).
   - 2026-12-30. La cuota de manejo se sugiere y la persona confirma. Textos de los cinco cobros; falta dibujo ([detalle](relevo/cobros-de-la-tarjeta.md)).
