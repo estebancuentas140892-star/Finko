@@ -23,3 +23,5 @@
 4. También arma `<carpeta>/escoger.html`: la página donde él escoge o pide más ideas, y copia su resumen al chat. Lo pidió así el 2026-12-29: varias ideas, y seguir hasta dar con la deseada. Se actualiza la misma página en cada grupo.
 5. Anotar acá lo que escoja y lo que descarte. **Los números de las ideas no se cambian:** las nuevas se suman al final.
 6. Con todos escogidos: lienzo, su aprobación por número, pruebas y app. Los nombres `p-*` no cambian.
+
+**En el lienzo** (2026-12-29): los trece escogidos, de Hogar a Celular, están en "Otras ventanas, por publicar", como en diseño. Los pone el hilo de Registrar (cuenta de Carlos Mario): cada vez que se escoja otro, se le avisa y lo suma.
