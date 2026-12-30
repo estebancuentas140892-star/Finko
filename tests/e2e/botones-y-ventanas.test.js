@@ -42,9 +42,9 @@ for (const tema of ['light', 'dark']) {
     await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
     await page.goto('/');
     const boton = page.locator('#form-onboarding [type="submit"]');
-    // De noche el esmeralda sube un tono para verse sobre lo oscuro (ADR 392 D13).
+    // El verde de la selva, igual en toda la primera vez (ADR 394 D10).
     await expect(boton).toHaveCSS('color', 'rgb(255, 255, 255)');
-    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toContain(tema === 'dark' ? 'rgb(23, 128, 79)' : 'rgb(17, 92, 58)');
+    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toMatch(/^radial-gradient/);
     await expect(page.locator('.pu__marca')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.pu__marca use')).toHaveAttribute('href', '#id-isotipo-metal');
   });

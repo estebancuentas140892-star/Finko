@@ -509,6 +509,8 @@
   --fk-aceptar-hondo: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(255, 255, 255, 0.12);
   --fk-mano-sombra: drop-shadow(0 3px 3px rgba(40, 28, 0, 0.42));
   --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
+  --fk-aceptar-apretada: inset 0 9px 14px rgba(60, 40, 0, 0.72);
+  --fk-huella: radial-gradient(closest-side, rgba(50, 32, 0, 0.62) 45%, rgba(50, 32, 0, 0.34) 78%, transparent);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
@@ -527,7 +529,13 @@
   --fk-noche-tinta: #f3f7f5;
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
-  --fk-noche-farol: radial-gradient(circle at 50% 45%, #f7cd6b, #dba23a 60%, #a9721d);
+  /* El triángulo con sombrero (ADR 394 D8) y el verde de Continuar (D10). */
+  --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
+  --fk-aviso-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
+  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
+  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
+  --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
+  --fk-noche-farol: radial-gradient(circle at 50% 45%, #c6b48b, #a08c62 62%, #766441);
   --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
   --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);
   --fk-noche-abajo: linear-gradient(180deg, #343c44, #15181c);

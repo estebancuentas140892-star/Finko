@@ -972,49 +972,49 @@ NO PONGAS: textos nuevos, letras, números, el signo pesos, flechas, líneas de 
 
 ## 35. "¿Dónde tienes tu dinero?"
 
-Sale en: la primera vez, después del nombre. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-donde.webp) y la [ventana vacía](tino/ventana-donde.webp).
+Sale en: la primera vez, después del nombre. **Se espera el dibujo de Astrid.** El 2026-12-29 escogió los granos en la frente, de oreja a oreja. Descartó la ramita con frutos rojos: parecían cerezas. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-donde.webp) ([cómo se hace](tino/boceto-donde.cjs)) y la [ventana vacía](tino/ventana-donde.webp).
 
 ```text
 Te adjunto tres archivos y cada uno sirve para una cosa distinta.
 
 1. EL SVG DE TINO (tino-original): es el personaje, y es el que manda. Copia de ahí su cabeza, su cuerpo, sus colores, el grosor de sus líneas, su lápiz y su carriel. Si el boceto y el SVG no coinciden en algo del personaje, vale el SVG.
-2. EL BOCETO (boceto-donde-tienes-tu-dinero): es una guía de posición. Úsalo solo para la pose de los brazos, el tamaño y el lugar de cada parte. No copies nada de cómo se ve: ni las líneas punteadas, ni los círculos con números, ni los colores, ni el fondo verde, ni la línea dorada, ni la franja clara, ni los textos.
+2. EL BOCETO (boceto-donde-tienes-tu-dinero): es una guía de la escena. La cabeza que ves ahí es la misma del SVG, para que compruebes el tamaño; su cara va a cambiar. Lo punteado solo dice dónde va cada cosa: NO copies su silueta, su grosor ni sus proporciones, porque los brazos, la mano y el carriel están apenas marcados. Dibújalos como los del SVG. Tampoco copies los círculos con números, ni el fondo verde, ni la franja clara, ni los textos.
 3. LA VENTANA VACÍA (ventana-donde-tienes-tu-dinero): es la pantalla real de la app donde va a vivir Tino. Úsala solo para la segunda imagen.
 
 NO CAMBIES AL PERSONAJE. Es lo más importante:
 - La cabeza es la del SVG, tal cual: el mismo hocico, con el mismo largo y la misma inclinación hacia abajo, las mismas orejas, los mismos ojos y la misma nuca. No la gires, no la levantes y no la redibujes. Solo cambian la mirada y la expresión.
 - El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
 - El cuello y el cuerpo son delgados, como en el SVG: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. No lo engordes. Cada brazo es delgado: su grueso es 0,3 veces esa altura, no más.
-- Solo cambian los brazos, el lugar del carriel y la ramita de café. Las piernas no se ven: quedan detrás del borde.
+- Solo cambian los brazos, el lugar del carriel y los granos de café. Las piernas no se ven: quedan detrás del borde.
 Antes de entregar, pon tu dibujo al lado del SVG, con la cabeza del mismo tamaño. Si el hocico quedó más largo, o la cabeza, el cuello, el cuerpo o los brazos más anchos, corrígelo.
 
-QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino trata de acordarse de dónde puso el suyo. Tiene el carriel abierto delante, mira adentro y piensa: "¿dónde lo habré dejado?". Es una escena quieta: nada vuela, nada salta y nada se cae. El chiste es que lleva una ramita de café enredada en la cabeza y ni cuenta se ha dado. Está pensativo y curioso: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
+QUÉ PASA: la app pregunta "¿Dónde tienes tu dinero?" y Tino trata de acordarse de dónde puso el suyo. Tiene el carriel abierto delante, mira adentro y piensa: "¿dónde lo habré dejado?". Es una escena quieta: nada vuela, nada salta y nada se cae. El chiste es que lleva una fila de granos de café en la cabeza y ni cuenta se ha dado. Está pensativo y curioso: no está triste, ni preocupado, ni asustado, y no se burla de nadie.
 
 SIGUE LOS NÚMEROS DEL BOCETO:
-1. EL CAFÉ: una ramita de cafeto descansa quieta en la coronilla, entre las dos orejas, como si se le hubiera quedado enredada. Lleva dos frutos de café maduros, redondos, lisos y rojo intenso, cada uno un poco más de la mitad del ancho del ojo grande, y dos hojas verdes claras, cortas y en punta, para que se distingan sobre el fondo verde oscuro. No son granos tostados ni cerezas de postre. Va por delante de la punta del lápiz, no tapa la oreja rosada, y las hojas apenas llegan a la altura de la oreja de la derecha. El lápiz sigue detrás de la oreja, como en el SVG.
+1. LOS GRANOS DE CAFÉ: cuatro granos tostados, en fila sobre la frente, como una diadema que va de una oreja a la otra. Siguen la curva de la cabeza: el primero queda junto a la oreja rosada, los dos del medio, al pie de la otra oreja, y el último baja un poco hacia la frente. Van quietos y casi tocándose, por delante de las orejas y de la punta del lápiz, y dejan un espacio limpio antes de la ceja: no la tocan aunque suba. Cada grano es ovalado, café oscuro (#6B3018), con contorno muy oscuro, un brillo suave (#C97B48) y su raya clara en el centro (#F3CF9C), en forma de S acostada: esa raya es la que dice que es café. Los cuatro son iguales y cada uno mide de largo la mitad del ancho del ojo grande. No son frutos rojos, ni cerezas, ni bolitas, y no llevan hojas. El lápiz sigue detrás de la oreja, como en el SVG.
 2. LOS OJOS: la ceja del ojo grande sube y queda muy arqueada. Los dos ojos miran hacia abajo, a la boca del carriel. Solo se mueven las pupilas: la cabeza no se agacha.
 3. LA BOCA: cerrada, en una sola línea oscura que se tuerce hacia un lado, como quien hace memoria. Sin lengua, sin dientes y sin sonrisa grande, pero tampoco triste. Empieza en la misma esquina del SVG. La barbilla queda pequeña, pegada por debajo del hocico.
 4. EL BRAZO DE LA DERECHA: el codo se apoya en el borde del carriel, a la derecha, y la mano sube a sostener la barbilla, como quien piensa. Toca la barbilla por debajo, sin tapar la boca, la nariz ni los bigotes, y sin empujar el hocico hacia arriba.
 5. EL BRAZO DE LA IZQUIERDA: cruza por delante de la barriga y esa mano sostiene la tapa abierta del carriel. La tapa se abre hacia la barriga de Tino y tiene tres franjas: amarilla, azul y roja.
-6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura y vacía por dentro. La correa sigue cruzada en el pecho y llega hasta él. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante de la línea donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
+6. EL CARRIEL: uno solo. No va al lado: va al frente, delante de la barriga, abierto y de frente. La boca es ancha y se ve oscura y vacía por dentro. La correa sigue cruzada en el pecho y llega hasta él. Va completo, con su base redondeada: no lo cortes. Cuelga un poco por delante del borde donde termina el cuerpo, y su parte más baja llega a 90 % del alto del lienzo, no más.
 7. EL CUERPO: Tino está detrás del borde, no parado encima. Termina en un corte recto horizontal, a 88 % del alto del lienzo, y ese corte va sin contorno: no dibujes ninguna línea oscura por debajo del cuerpo. Los contornos de los lados bajan derecho hasta el corte. Solo el carriel pasa de esa línea, por delante.
 
 ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel y su ramita de café. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, los codos y las hojas no tocan los bordes. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. La línea dorada pasa entera y continua por delante del cuerpo y tapa el corte: se ve que Tino está detrás. Solo el carriel tapa un pedazo de esa línea. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga por delante de la línea dorada, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino con su carriel y sus cuatro granos de café. Lienzo cuadrado, 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Las orejas, los bigotes, los codos y los granos no tocan los bordes. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual a como te la adjunté y del mismo tamaño, con el mismo Tino de la imagen 1 encima, centrado. El lienzo de la imagen 1 ocupa el 82 % del ancho de la ventana. El cuerpo termina justo en el borde de abajo del paisaje: se ve que Tino está detrás. Solo el carriel pasa por delante de ese borde. Las orejas quedan debajo de "Toca un lugar y dime cuánto hay", sin tocarlo. El carriel cuelga un poco por delante del borde, sin tocar el título "¿Dónde tienes tu dinero?". No cambies nada de la ventana: ni textos, ni colores, ni cuadros, ni tamaños.
 Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
 
 ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro, colores lisos y una sola sombra suave por zona. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
 1. ¿Se entiende en un segundo que mira el carriel y trata de acordarse de algo? ¿Se ve pensativo y simpático, y no triste?
-2. ¿La ramita está quieta entre las orejas, y se distinguen sus dos frutos rojos aunque el dibujo se vea pequeño?
+2. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que son granos de café, en fila, y no se confunden con su pelo?
 3. ¿La cabeza, el hocico, el cuello y el cuerpo son iguales a los del SVG, y los brazos, delgados?
 4. ¿Hay un solo carriel, completo y abierto?
-5. ¿Tino se ve detrás del borde, con la línea dorada continua por delante de su cuerpo y sin una raya oscura abajo?
+5. ¿Tino se ve detrás del borde, con el cuerpo cortado justo en el borde y sin una raya oscura abajo?
 Si algo falla, corrígelo antes de entregar.
 
-NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos sueltos, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola ramita. Dos brazos y dos orejas, sin dedos de más.
+NO PONGAS: textos nuevos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, billetes, granos fuera de la fila, hojas, flores, otros personajes, marcos ni un segundo Tino. Un solo carriel y una sola fila de granos. Dos brazos y dos orejas, sin dedos de más.
 ```
 
 ## 36. "¿Cómo te llamas?"
@@ -1307,72 +1307,99 @@ Si algo falla, corrígelo antes de entregar.
 NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
 ```
 
-## 43. La mano de Tino que presiona la casilla
+## 43. La mano de Tino que aprieta la casilla
 
-**Se espera de Astrid** (2026-12-29). Sale en "¿Cómo te llamas?" cuando falta aceptar los términos (ADR 392 D12); mientras llega, va la plateada. Se adjuntan tres cosas: el [SVG de Tino](../../assets/tino/tino-saluda.svg), el [boceto](tino/boceto-mano.webp) y la [casilla vacía](tino/casilla-vacia.webp). La recortada de `tino-cuenta.svg` no le gustó: plana, con el dedo recto y el brazo cortado. Al llegar, el pelo y la luz los pone `scripts/tino.mjs`.
+**Llegó el 2026-12-29** ([su dibujo](tino/tino-boton.svg)) y va en `assets/tino/tino-mano.webp`, con el café y el pelo de Tino. Solo se le cerró la muñeca con el mismo contorno. Aprobado y en la app (SW v1186). Ya es la mano presionando: no se le agrega otro hundido ni rayitas (Astrid).
+
+- **Descartado:** la de un solo dedo, la que hizo Claude y la que salió del boceto de Claude. La otra IA lo calcó, con los dedos larguísimos y casi sin dorso. **Por eso este va sin boceto.**
+- **Se adjuntan** dos imágenes de un Tino ya aprobado, el que cierra el carriel a la fuerza ([tino-cierra.svg](../../assets/tino/tino-cierra.svg)): [sus manos de cerca](tino/mano-referencia.webp) y [el dibujo entero](tino/mano-gesto.webp). **Se pega en un chat nuevo.**
 
 ```text
-Te adjunto tres archivos y cada uno sirve para una cosa distinta.
+Te adjunto dos imágenes del mismo personaje. Se llama Tino y ya está aprobado.
 
-1. TINO (tino-original.svg): es el personaje, y es el que manda. Copia de su mano los colores, el grosor de las líneas y la forma de los dedos.
-2. EL BOCETO (boceto-mano.png): es una guía de la postura. Úsalo solo para el gesto, la inclinación y el tamaño. No copies las líneas punteadas, ni los círculos con números, ni el fondo verde, ni los textos.
-3. LA CASILLA (casilla-vacia.png): es el lugar de la app donde va a vivir la mano, visto de cerca. Úsala solo para la segunda imagen.
+1. LAS MANOS DE TINO (1-manos-de-tino.png): sus dos manos vistas de cerca, apretando la tapa de un bolso. Es la referencia que manda: de ahí salen la forma, las proporciones, los colores y las líneas.
+2. TINO COMPLETO (2-tino-apretando.png): el mismo dibujo entero, para que veas con cuánta fuerza empuja. Es solo para entender el gesto.
 
-QUÉ NECESITO: solo la mano de Tino, presionando con un dedo, como quien toca un botón en el celular. Le muestra a la persona dónde tocar. No dibujes a Tino completo: ni cabeza, ni cuerpo, ni brazo.
+QUÉ NECESITO: una sola mano de Tino, sin el resto del cuerpo, apretando hacia abajo un botón muy duro con sus tres dedos. Es la mano izquierda de la imagen 1, la que se ve más grande, haciendo todavía más fuerza. No inventes otra mano: tiene que parecer sacada de ese dibujo.
 
-ES LA MANO DE TINO, NO LA DE UNA PERSONA:
-- Tiene cuatro dedos, como en el SVG: el que señala, dos recogidos y el pulgar.
-- Dedos gorditos, cortos y de punta redonda. Sin uñas, sin garras y sin arrugas.
-- El color es el café de su mano en el SVG, el mismo por encima. Tiene una sola sombra suave, de un café más oscuro, por el lado de abajo.
+LAS PROPORCIONES, que son lo más importante:
+- La mano es ancha y bajita, como una almohadilla: más ancha que alta.
+- El dorso es una sola loma grande y redonda. Ocupa la mitad de la mano o más.
+- Los dedos son cortos: la parte que se ve de cada uno mide menos de dos veces su ancho. Nunca son más largos que el dorso.
+- Son tres dedos gorditos y de punta redonda, casi iguales. Cada uno ocupa más o menos una cuarta parte del ancho de la mano.
+- Los separan dos líneas cortas y curvas que nacen en la punta y se acaban antes de llegar a la mitad del dorso.
+- La muñeca es más angosta que la mano: más o menos la mitad de su ancho.
 
-SIGUE LOS NÚMEROS DEL BOCETO:
-1. EL DEDO QUE SEÑALA: derecho, corto y gordito, inclinado hacia arriba y a la izquierda, como a las once en un reloj. Sobresale de los nudillos solo un poco más de lo que mide de ancho. Aun así es el más largo de la mano y lo primero que se ve. No lo pongas recto hacia arriba: así parece decir "uno" o "espera".
-2. LOS OTROS DOS DEDOS: recogidos hacia la mano, uno al lado del otro. Se ven sus nudillos redondos, separados por una sola línea corta. Sin huecos entre ellos.
-3. EL PULGAR: corto, abierto hacia la izquierda y separado del dedo que señala, con un espacio claro entre los dos.
-4. LA MANO: se ve por encima, no la palma.
-5. LA MUÑECA: corta y completa. Termina redondeada y cerrada con el mismo contorno. El brazo no sigue y nada queda cortado.
-6. EL AIRE: la mano queda centrada y ocupa cerca del 80 % del lienzo. Nada toca los bordes.
+EL GESTO, para que se note la fuerza:
+- Los tres dedos empujan juntos hacia abajo, sobre una superficie plana que no se dibuja. Las tres puntas llegan a la misma altura.
+- Las puntas se aplastan un poco contra esa superficie y se ensanchan hacia los lados.
+- Los dedos van doblados y el dorso sube como una loma, porque el peso cae encima.
+- La muñeca viene desde arriba, inclinada, como quien empuja con todo el cuerpo.
+- Es simpática: hace fuerza, pero no se ve brava ni adolorida.
 
-SE VA A VER MUY PEQUEÑA: en el celular mide lo que mide la yema de un dedo. Por eso va simple: pocas líneas, formas grandes y contorno grueso, más o menos 4 % del ancho del lienzo.
+PRIMERO, MUÉSTRAME TRES OPCIONES en una sola imagen, una al lado de la otra, sobre fondo blanco y marcadas A, B y C. Las tres son la misma mano, con las mismas proporciones. Solo cambia la postura:
+- A: igual a la mano izquierda de la imagen 1, con los dedos un poco más doblados.
+- B: más inclinada hacia adelante, con el dorso más alto y el peso sobre las puntas.
+- C: como la A, pero con el pulgar asomado a un lado, corto y gordito.
+Detente ahí y espera a que yo escoja una.
 
-ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo la mano. Lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la casilla vacía, igual a como te la adjunté y del mismo tamaño, con la misma mano de la imagen 1 centrada en el cuadro crema de la izquierda, sin salirse de él. No cambies nada más: ni textos, ni colores, ni tamaños.
-Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+DESPUÉS, cuando te diga cuál, entrégame solo esa:
+- La mano sola y centrada, sin letra, ocupando cerca del 80 % del lienzo. Nada toca los bordes.
+- Lienzo cuadrado, en SVG con trazos de vector y fondo transparente de verdad. Si no puedes hacer SVG, en PNG de 2048 x 2048 px con fondo transparente.
+- La muñeca es corta y termina redondeada, cerrada con el mismo contorno. El brazo no sigue.
 
-ESTILO: caricatura vectorial plana, igual que el SVG: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos y sin degradados: el pelo, la luz y el volumen se los pongo después.
+ESTILO: caricatura vectorial plana, igual a la imagen 1.
+- Contorno grueso y parejo, café muy oscuro (#41160D), nunca negro.
+- Color de la mano: café (#9B5221). Una sola sombra, café más oscuro (#823C1A), a lo largo del borde izquierdo, como en la imagen 1.
+- Sin textura de pelo, sin brillos y sin degradados: eso se lo pongo yo después.
 
-ANTES DE ENTREGAR, REVISA:
-1. Achica el dibujo a 50 px de ancho. ¿Se entiende en un segundo que la mano está tocando algo?
-2. ¿El dedo está inclinado, y no recto hacia arriba?
-3. ¿Parece la mano de Tino, con cuatro dedos en total y el que señala corto y gordito?
-4. ¿La muñeca está completa y nada toca los bordes?
-5. ¿El fondo es transparente de verdad?
-Si algo falla, corrígelo antes de entregar.
+SE VA A VER MUY PEQUEÑA, del tamaño de la yema de un dedo en un celular. Por eso va con pocas líneas y formas grandes.
 
-NO PONGAS: textos, letras, números, flechas, círculos, ondas, líneas de movimiento, destellos, mangas, relojes, pulseras, un botón, sombra en el piso ni otra mano.
+ERRORES QUE NO QUIERO:
+- Dedos largos, rectos o que cuelgan.
+- Dedos tan anchos que parezcan los de un pie.
+- Un dorso pequeño, o la mano más alta que ancha.
+- Una mano de persona, un guante, una garra o un puño cerrado.
+- Uñas, arrugas o más de tres dedos, sin contar el pulgar de la C.
+- El bolso, la correa, los granos de café, el botón, gotas de sudor, rayitas de esfuerzo, flechas, textos o sombra en el piso.
+
+ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si los dedos son más largos o el dorso más pequeño que en la imagen 1, corrígelo.
 ```
 
-### Corrección: el dedo, más corto
+## 44. "¿Dónde tienes tu dinero?", la corrección
 
-Astrid mandó la primera el 2026-12-29 y le pareció bien, pero grande en la casilla y con el dedo muy largo. Se pega en el mismo chat donde hizo la mano, con el [boceto](tino/boceto-mano.webp). La prueba con el dedo corto le gustó, más pequeña: 35 px de alto en la casilla (con menos de 30 los dedos se pegan). **Falta que escoja la inclinación:** 19 o 4 grados, girando su mismo dibujo.
+**Dibujado, aprobado y en la app** ([dibujo](tino/tino-donde.svg)).
+
+**Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
+
+- **Los granos son los de Astrid:** llegó con una torre de siete y así se queda. Claude los había cambiado por cuatro en la frente, y lo devolvió (2026-12-29).
+- **Por qué falló:** la otra IA calcó el boceto, con su carriel de cilindro y sus granos. La referencia es siempre un dibujo de Tino ya aprobado.
 
 ```text
-Corrige la mano que acabas de hacer. Quedó muy bien: cambia una sola cosa, el largo del dedo que señala.
+Me encanta la expresión de Tino. Corrige este mismo dibujo, sin hacer uno nuevo.
 
-QUÉ CAMBIA:
-- Ese dedo quedó muy largo. Hazlo un tercio más corto, mirando solo la parte que sobresale de los nudillos.
-- La medida: debe sobresalir solo un poco más de lo que mide de ancho. Corto y gordito, como los dedos de Tino.
-- Sigue siendo el dedo más largo de la mano, un poco por encima de los otros dos.
-- Conserva su mismo ancho y su punta redonda. No lo adelgaces ni achiques la mano entera.
+NO TOQUES NADA DE ESTO, déjalo exactamente igual: la cabeza, las orejas, el lápiz, los ojos, la mirada, las cejas, la boca, el hocico, los bigotes, la mano en la barbilla y ese brazo, la pose, el tamaño y el lugar de Tino en el lienzo, los colores y el grosor de las líneas.
 
-Te adjunto boceto-mano-corta.png como guía de esa proporción. No copies sus líneas punteadas, sus números, sus textos ni su fondo verde.
+CAMBIA SOLO ESTAS TRES COSAS:
 
-QUÉ NO CAMBIA: los otros dos dedos, el pulgar, la palma, la muñeca, la inclinación, los colores, la sombra y el grosor del contorno. Todo queda igual al dibujo que ya hiciste.
+1. EL CARRIEL. El que hiciste parece una olla: es liso, redondo y de un solo color. Bórralo completo y dibuja el carriel de Tino. Te adjunto dos imágenes de carrieles suyos, ya aprobados. Fíjate solo en el carriel, no en los brazos ni en lo demás:
+- 1-carriel-de-tino.png: así es el frente. Un bolso de cuero, más ancho que alto, con las esquinas de abajo redondeadas. El frente es de piel de vaca: crema con manchas café rojizo grandes e irregulares. Lo rodea un ribete de cuero café muy oscuro. En el centro lleva una correa corta con hebilla dorada. A un lado se ven sus pliegues, como un acordeón amarillo mostaza, y arriba, una argolla dorada de donde sale la correa.
+- 2-carriel-abierto-de-lado.png: así se abre. La tapa es una sola pieza de cuero y nace del borde de atrás del bolso: está unida a él de lado a lado, no flota ni está suelta.
+En este dibujo, el carriel va en el mismo lugar que la olla, del mismo ancho y con la base a la misma altura, visto de frente y apenas girado, para que se vean los pliegues amarillos por el lado derecho. La tapa está levantada hacia la barriga de Tino, y la mano de la izquierda la sostiene por la punta. Como se ve por dentro, es de cuero oscuro y lisa: las franjas de colores quedan por fuera y no se ven. Adentro del carriel está oscuro y vacío, sin granos: Tino no encuentra lo que busca. El codo de la derecha se apoya en el borde.
 
-Con el dedo más corto, vuelve a centrar la mano y agrándala para que ocupe cerca del 80 % del lienzo, sin tocar los bordes.
+2. LA ESPALDA. Abajo a la izquierda se ve doble: detrás del brazo sale otra forma con su propio contorno, como una segunda espalda. Tino tiene una sola espalda: un único contorno continuo que baja desde la nuca hasta el corte de abajo. El brazo sale del hombro y va por delante, con su propia línea. Entre el brazo y la espalda no hay ninguna otra línea ni otra forma.
+Quita también la correa que cruza por debajo del brazo. La correa es una sola: baja del cuello por el pecho, con su hebilla, y llega a la argolla del carriel.
 
-ENTRÉGAME UNA SOLA IMAGEN: la mano sola, en un lienzo cuadrado, en SVG con fondo transparente de verdad, no blanco. Dibujada con trazos de vector, no una foto metida dentro del SVG. Sin textos, sin números y sin sombra en el piso.
+3. LOS GRANOS DE CAFÉ. Quítalos todos. Donde estaban, completa la frente, las orejas, la punta del lápiz y el contorno de la cabeza, como en el SVG de Tino que te di al principio. No dibujes otros granos en ninguna parte: esos los pongo yo después.
 
-ANTES DE ENTREGAR, REVISA: ¿el dedo sobresale solo un poco más de lo que mide de ancho? ¿Lo demás quedó igual? ¿Achicada a 45 px todavía se entiende que está tocando algo? Si algo falla, corrígelo.
+ENTRÉGAME UNA SOLA IMAGEN: Tino solo, completo, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, o en SVG. El fondo va limpio: en el anterior quedaron muchos puntitos sueltos, sobre todo debajo del carriel. No dejes ninguno. El cuerpo termina abajo en un corte recto, sin línea oscura; el carriel va completo y baja un poco más que el cuerpo.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon la cabeza encima de la del dibujo anterior: ¿es idéntica, menos los granos?
+2. ¿Se nota de una vez que es un carriel de cuero con piel de vaca, y no una olla ni un balde?
+3. ¿La tapa está unida al borde de atrás, sin flotar?
+4. Sigue con el dedo el contorno de la espalda: ¿es una sola línea, de la nuca hasta abajo?
+5. ¿Hay dos brazos, dos manos, un carriel, una correa y ningún grano de café?
+6. ¿El fondo es transparente y no tiene puntos?
+Si algo falla, corrígelo antes de entregar.
 ```
