@@ -1,7 +1,7 @@
 # Los íconos nuevos, en toda la app
 
 > **En qué va cada ícono de la familia nueva y cómo se sigue.** El porqué: [ADR 396](../../DECISIONS/396-una-sola-familia-de-iconos.md).
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 | Grupo | Íconos | En qué va |
 |---|---|---|
@@ -14,7 +14,7 @@
 **Cómo se sigue**
 
 1. Agregar el grupo en `dibujos.mjs`, seis ideas por ícono, con el color de [iconos-propios](../iconos-propios.md).
-2. `node docs/relevo/iconos-una-familia/armar.mjs <grupo> <carpeta>` arma la hoja: al lado de los escogidos, de día, de noche y a 24 px.
+2. `node docs/relevo/iconos-una-familia/armar.mjs <grupo> <carpeta>` arma la hoja: al lado de los escogidos, de día, de noche y a 24 px. El color de noche sale solo (ADR 396 D4); si dos vecinos quedan iguales, se les pone su viveza en `VIVA`.
 3. También arma `<carpeta>/escoger.html`: la página donde él escoge o pide más ideas, y copia su resumen al chat. Lo pidió así el 2026-12-29: varias ideas, y seguir hasta dar con la deseada. Se actualiza la misma página en cada grupo.
 4. Anotar acá lo que escoja y lo que descarte. **Los números de las ideas no se cambian:** las nuevas se suman al final.
 5. Con todos escogidos: lienzo, su aprobación por número, pruebas y app. Los nombres `p-*` no cambian.

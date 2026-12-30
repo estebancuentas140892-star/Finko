@@ -83,7 +83,7 @@
 
 ### En proceso
 
-**La familia nueva de íconos.** Va en toda la app ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): todo ícono nuevo sigue esta receta. Los dibujos todavía no están en la app. Hoy y Ayer también los escogió; falta su visto de la billetera y las tarjetas. El 2026-12-29 escogió los nueve de Registrar: Recibí, Presté (en naranja), Retiré, Transferí, Gasté, Hablar, Leer documento, Mensaje y A mano.
+**La familia nueva de íconos.** Va en toda la app ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): todo ícono nuevo sigue esta receta. El color se adapta a cada tema (Carlos Mario, 2026-12-30): el mismo, con más luz de noche y sin apagarse. Los dibujos todavía no están en la app. Hoy y Ayer también los escogió; falta su visto de la billetera y las tarjetas. El 2026-12-29 escogió los nueve de Registrar: Recibí, Presté (en naranja), Retiré, Transferí, Gasté, Hablar, Leer documento, Mensaje y A mano.
 
 ![La familia nueva de íconos](laminas/IconosNuevos.jpg)
 

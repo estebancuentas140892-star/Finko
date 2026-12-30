@@ -13,6 +13,12 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
 - **D1. Los nuevos reemplazan a los de hoy en toda la app.** Lo escogió frente a dejarlos solo al anotar y frente a conservar los de hoy.
 - **D2. La receta es la de Registrar:** una sola figura llena, de un solo metal con brillo en diagonal; los detalles, recortados; canto del mismo color, más oscuro. De noche, el mismo metal más claro. Fuera de lo común, con aire de Colombia si se entiende de una, y claro a 24 px.
 - **D3. Se escogen por grupos pequeños,** viéndolos al lado de los ya escogidos. La app cambia cuando estén todos: nunca dos familias a la vez.
+- **D4. El color se adapta a cada tema para verse lo mejor posible** (Carlos Mario, 2026-12-30, al ver las nueve categorías en claro y oscuro). El dibujo y la familia de color no cambian: Moto sigue azul y Café sigue café.
+  - **De día,** el metal del color. **De noche,** el mismo matiz con más luz y sin apagarlo: en HSL, luz = 40 % + 0,62 por la de día, con tope de 86 %; viveza de la de día por 0,95, entre 49 % y 68 %. Nunca se aclara mezclando blanco, que lo apaga.
+  - **Los que faltan** suben otro poco si alguna parte no llega a 3 a 1 sobre la casilla de noche.
+  - **Dos vecinos no pueden quedar iguales.** Con la fórmula, Hogar, Familia y Mascotas daban el mismo rosado: cada una lleva su propia viveza (vino claro, rosado vivo y lila apagado).
+  - **Un logo casi negro** pasa a otro color de su marca o a un tono claro, a mano: Bancolombia, amarillo.
+  - Al programarlo son colores fijos por tema en `tokens.css`, no un cálculo en pantalla. La fórmula está en [`armar.mjs`](../relevo/iconos-una-familia/armar.mjs).
 
 ## Consecuencias
 
