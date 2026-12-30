@@ -79,6 +79,18 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   .pu--saludo.pu--nombre .pu-globo > b[data-largo="corto"] { font-size: 1.875rem; white-space: nowrap; }
 }
+/* Los tres documentos a la vista: solo acostado y si caben. Si no, queda "Leer". */
+.pu-docs { display: none; }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .pu--nombre > .pu-cuadro { justify-content: safe center; }
+  .pu--saludo .pu-casilla:has(> .pu-leer-uno) > .pu-aceptar { font-size: 0.9375rem; }
+}
+@media (orientation: landscape) and (min-width: 40em) and (min-height: 21.8em) and (max-height: 520px) and (max-width: 1023px) {
+  html:not([data-teclado]) .pu--saludo .pu-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .pu-docs > button { min-height: 48px; padding: 4px 8px; border: 0; border-radius: var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: var(--fk-font-bold) 0.9375rem/1.2 var(--fk-font-display); text-align: center; text-wrap: balance; cursor: pointer; }
+  html:not([data-teclado]) .pu--saludo .pu-leer-uno { display: none; }
+  html:not([data-teclado]) .pu--saludo .pu-casilla:has(> .pu-leer-uno) > .pu-aceptar { padding-right: 14px; }
+}
 
 /* ── EL PAISAJE (ADR 392) ─────────────────────────────────────────
    De día en claro y de noche en oscuro. En claro el saludo va en verde. */
@@ -184,6 +196,15 @@ html[data-teclado="finko"] body:not(.kid) #onboarding::after { content: none; }
   html:not([data-teclado]) body:not(.kid) .primer-uso .pu--saludo.pu--nombre .pu-globo { margin-block: 8px auto; }
   .pu--saludo .pu-globo__tino { display: none; }
   .pu--saludo .pu-globo__finko { display: inline; }
+}
+
+/* La X de los documentos es la esquina de su ventana, como en "Lo que aceptas" (Astrid, 2026-12-29). */
+@media (max-width: 1023px) {
+  body:not(.kid) #modal-legal .modal { box-shadow: var(--fk-hoja-luz); }
+  body:not(.kid) #modal-legal .modal__header { padding-right: calc(var(--fk-esquina-ancho) + 8px); }
+  body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; margin: 0; border-radius: 0 0 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda); }
+  body:not(.kid) #modal-legal .modal__header > .modal__close::before { content: none; }
+  body:not(.kid) #modal-legal .modal__header > .modal__close:active { background: var(--fk-esquina-apretada); transform: none; }
 }
 
 /* ── "¿DÓNDE TIENES TU DINERO?" (ADR 389) ─────────────────────────

@@ -2973,16 +2973,6 @@
   flex-direction: column;
   gap: 2px;
 }
-.atencion-hoy__sev {
-  margin: 0;
-  font-size: var(--fk-text-xs);
-  line-height: 16px;
-  font-weight: 650;
-}
-.atencion-hoy__sev--danger  { color: var(--fk-danger-text); }
-.atencion-hoy__sev--warning { color: var(--fk-warning-text); }
-.atencion-hoy__sev--info    { color: var(--fk-info-text); }
-.atencion-hoy__sev--neutro  { color: var(--fk-text-secondary); }
 .atencion-hoy__fila--destacada .atencion-hoy__frase {
   font-size: var(--fk-text-base);
   line-height: 22px;

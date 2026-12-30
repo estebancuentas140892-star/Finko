@@ -407,7 +407,7 @@ async function main() {
     const medir = async (t) => {
       await regla.setContent(`<style>@font-face{font-family:Onest;src:url(${servidor.url}/assets/fonts/onest-variable.woff2);font-weight:400 800}body{margin:0}</style>${t.html}`);
       await regla.evaluate(() => document.fonts.ready);
-      return regla.evaluate(() => Math.ceil(document.body.firstElementChild.getBoundingClientRect().height) + 8);
+      return regla.evaluate(() => Math.ceil(document.body.firstElementChild.getBoundingClientRect().height) + 84);
     };
     const agregar = async (datos, t) => {
       const h = t.h ?? await medir(t);
