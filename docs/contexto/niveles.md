@@ -1,6 +1,6 @@
 # Ficha de contexto: Niveles de experiencia
 
-> Revisado: 2026-12-28 (ADR 384: el nivel en Tu perfil).
+> Revisado: 2026-12-30 (el signo de pregunta, según el nivel).
 
 > Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -29,6 +29,23 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 5. **En pantalla:** celular de 320 y 393, claro y oscuro, y computador si el cambio también vive ahí.
 6. **Dejar una prueba automática** por cada nivel que se comporte distinto. El nivel se siembra con `config: { nivel: 'principiante' }`, como en `tests/e2e/niveles.test.js`.
 7. **En el reporte,** qué se probó en cada nivel, qué falló y qué no se alcanzó a probar.
+
+## El signo de pregunta, según el nivel
+
+Regla de Esteban (2026-12-30), para todas las secciones y las cuatro cuentas. La palabra que confunde lleva al lado un signo de pregunta (`i-ayuda`); al tocarla se abre una ventana corta que dice qué es.
+
+| Nivel | Qué palabras lo llevan |
+|---|---|
+| **Principiante** | Toda palabra del banco que no se usa a diario: cupo, fecha de corte, cuota de manejo, 4x1000, llave de Bre-B |
+| **Intermedio** | Solo las que más se confunden: fecha de corte, 4x1000 |
+| **Avanzado** | Ninguna |
+
+1. **Lo obvio no lo lleva.** Si se entiende igual sin esa ayuda, no va. La misma palabra, una sola vez por tarjeta o pantalla.
+2. **La ventana:** qué es, en una o dos frases, y un ejemplo con cifras que sumen, si es de dinero. Con los números de la persona cuando los hay.
+3. **Cada frase, comprobada** en una fuente oficial antes de publicarla.
+4. **Se toca toda la palabra,** no solo el signo: 44 px. El lector de pantalla dice "Qué es: fecha de corte".
+
+El primer ejemplo: [la tarjeta](../relevo/cobros-de-la-tarjeta.md).
 
 ## Cada logo, ícono o dibujo, en todos sus tamaños
 
