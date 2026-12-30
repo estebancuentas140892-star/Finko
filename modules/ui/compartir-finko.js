@@ -73,7 +73,7 @@ export function htmlCompartirFinko() {
 async function _copiarEnlace() {
   const url = enlaceFinko(location.origin);
   if (await copiarTexto(url)) {
-    mostrarToast({ titulo: 'Copiaste el enlace de Finko', detalle: 'Pégalo en el chat o el correo que quieras.' });
+    mostrarToast({ titulo: 'Copiaste el enlace', detalle: 'Pégalo donde quieras' });
     return;
   }
   mostrarToast({ titulo: 'No se pudo copiar', detalle: `Aquí está el enlace: ${url}`, tono: 'alerta' });

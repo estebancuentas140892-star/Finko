@@ -147,6 +147,9 @@ describe('lo que dice el aviso', () => {
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: 'Quedó en Fijos.' });
     expect(detalle().innerHTML).toBe('Quedó en Fijos');
     vi.runAllTimers();
+    mostrarToast({ titulo: 'Cambiaste la hora', detalle: 'Suena a las 6 p. m. del martes. Tu dinero no se movió.' });
+    expect([...detalle().querySelectorAll('.linea')].map(l => l.textContent)).toEqual(['Suena a las 6 p. m. del martes', 'Tu dinero no se movió']);
+    vi.runAllTimers();
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: [] });
     expect(detalle()).toBeNull();
   });

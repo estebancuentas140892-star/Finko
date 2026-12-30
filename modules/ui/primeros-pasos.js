@@ -164,7 +164,7 @@ function _responderMasDetalle(el) {
   S.config.masDetalleVisto = true;
   save();
   if (el?.hasAttribute('data-probar') && elegirNivel('intermedio')) {
-    mostrarToast({ titulo: 'Ahora ves más detalle', detalle: 'Estás en Intermedio. Lo cambias al tocar tu inicial.' });
+    mostrarToast({ titulo: 'Ahora ves más detalle', detalle: ['Estás en Intermedio', 'Se cambia en tu perfil'] });
   }
   EventBus.emit('state:change', { section: 'config' });
 }

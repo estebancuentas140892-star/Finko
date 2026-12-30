@@ -508,7 +508,7 @@ function _pasarLaCuota() {
   const volver = elegirPlan({ extra: libera });
   _cerrar();
   renderAll();
-  mostrarToast({ titulo: `Cada mes, ${_plata(libera)} más ${sigueA}`, detalle: 'Tu plan ya lo tiene en cuenta. Tu dinero no se movió.', accion: _deshacer(volver) });
+  mostrarToast({ titulo: `Cada mes, ${_plata(libera)} más ${sigueA}`, detalle: ['Tu plan ya lo tiene en cuenta', 'Tu dinero no se movió'], accion: _deshacer(volver) });
 }
 
 // ── CONECTAR ─────────────────────────────────────────────────────

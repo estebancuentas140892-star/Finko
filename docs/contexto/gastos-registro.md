@@ -120,7 +120,7 @@
 |---|---|
 | Gasto repartido entre varias cuentas | sin cuenta única que nombrar; el aviso de límite (prioridad 1/2) sigue aplicando igual |
 | Consumo con tarjeta (`consumoTC`) | no descuenta ninguna cuenta; mismo tratamiento que el repartido |
-| Edición de un gasto existente | el toast queda en una línea ("Gasto actualizado"), sin recalcular consecuencia |
+| Edición de un gasto existente | el toast queda en una línea ("Corregiste el gasto"), sin recalcular consecuencia |
 | Ojo de privacidad activo (`S.config.ocultarSaldo`) | ninguna cifra, ni de límite ni de saldo: corta antes de mirar el progreso |
 
 **Riesgos**:

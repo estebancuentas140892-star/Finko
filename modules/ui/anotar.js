@@ -773,7 +773,7 @@ async function _pegar() {
   try { texto = (await navigator.clipboard?.readText?.()) ?? ''; } catch { /* el celular no dejó leer lo copiado */ }
   if (texto.trim()) { _leerMensaje(texto); return; }
   _escribir();
-  mostrarToast({ titulo: 'Pega el mensaje en la caja', detalle: 'Mantén el dedo en la caja y elige Pegar.', icono: 'nota' });
+  mostrarToast({ titulo: 'Pega el mensaje en la caja', detalle: 'Deja el dedo encima y elige Pegar', icono: 'nota' });
 }
 
 /** ¿Lo que se lee aquí es la factura o el mensaje de un pago fijo? */

@@ -650,7 +650,7 @@ export function anotarDelExtracto(mod, elegidos, cuentaId) {
   ].filter(Boolean).join(' y ');
   mostrarToast({
     titulo: `Agregaste ${partes} del extracto`,
-    detalle: 'El saldo de tus cuentas no cambió: el banco ya lo había descontado o sumado.',
+    detalle: 'El saldo de tus cuentas no cambió',
     accion: {
       texto: 'Deshacer',
       alTocar: () => {
@@ -1153,7 +1153,7 @@ function _quitarFranja({ cerrar = false } = {}) {
 async function _copiarTextoLeido(el) {
   const texto = el?.closest?.('details')?.querySelector('pre')?.textContent ?? '';
   if (await copiarTexto(texto)) mostrarToast({ titulo: 'Copiaste el texto leído' });
-  else mostrarToast({ titulo: 'No se pudo copiar', detalle: 'Mantén el dedo sobre el texto para seleccionarlo y copiarlo.', tono: 'alerta' });
+  else mostrarToast({ titulo: 'No se pudo copiar', detalle: 'Deja el dedo encima y elige Copiar', tono: 'alerta' });
 }
 
 /**

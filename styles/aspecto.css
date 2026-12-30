@@ -551,7 +551,8 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   body:not(.kid) .fk-toast.fk-toast--peligro::before { background: var(--fk-aviso-error); }
   body:not(.kid) .fk-toast > :is(.fk-toast__icono, .fk-toast__tino, .bank-avatar, .cat-teja, .logo-suelto) { grid-area: 1 / 1; margin: 0 0 0 14px; }
   body:not(.kid) .fk-toast > :is(.bank-avatar, .cat-teja, .logo-suelto) { width: 46px; height: 46px; }
-  body:not(.kid) .fk-toast__body { grid-area: 1 / 2; padding: 14px 10px 14px 12px; }
+  body:not(.kid) .fk-toast__body { grid-area: 1 / 2; padding: 14px 6px; text-align: center; }
+  body:not(.kid) .fk-toast--tino .fk-toast__body { padding-left: 12px; text-align: left; }
   body:not(.kid) .fk-toast__icono {
     display: flex;
     align-items: center;
@@ -566,7 +567,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   body:not(.kid) .fk-toast__icono .icon:has(> [href="#i-aviso-sombrero"]) { fill: url("#aviso-metal-noche") var(--fk-aviso-2); stroke: none; overflow: visible; filter: drop-shadow(0 1px 0 var(--fk-aviso-5)); }
   body:not(.kid) .fk-toast__icono .icon { --fk-icon-size: 34px; width: 34px; height: 34px; stroke-width: 3.4; }
   body:not(.kid) .fk-toast__titulo { color: inherit; font-size: min(1.1875rem, 5.4vw); line-height: 1.2; font-weight: var(--fk-font-bold); text-wrap: balance; }
-  body:not(.kid) .fk-toast__detalle { color: inherit; font-size: min(1rem, 4.4vw); line-height: 1.35; text-wrap: balance; }
+  body:not(.kid) .fk-toast__detalle { color: inherit; font-size: min(0.9375rem, 4.1vw); line-height: 1.35; text-wrap: balance; }
   body:not(.kid) .fk-toast .fk-toast__cerrar { grid-area: 1 / 3; display: grid; place-items: center; align-self: stretch; box-sizing: border-box; width: var(--fk-esquina-ancho); min-height: 66px; margin: 0; padding: 0; border-radius: 0 var(--fk-aviso-curva) var(--fk-aviso-punta) var(--fk-esquina-curva); background: var(--fk-quitar-hueco); box-shadow: var(--fk-quitar-hondo); color: inherit; opacity: 1; line-height: 0; }
   body:not(.kid) .fk-toast .fk-toast__cerrar:active { background: var(--fk-esquina-apretada); }
   body:not(.kid) .fk-toast .fk-toast__cerrar:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
@@ -580,7 +581,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   body:not(.kid) .fk-toast:not(:has(> :is(.escena, .fk-toast__cifras, .fk-toast__pie))) .fk-toast__cerrar { border-bottom-right-radius: var(--fk-aviso-curva); }
   @media (max-width: 340px) {
     body:not(.kid) .fk-toast > :is(.fk-toast__icono, .bank-avatar, .cat-teja) { width: 38px; height: 38px; margin-left: 10px; }
-    body:not(.kid) .fk-toast__body { padding-inline: 9px 4px; }
+    body:not(.kid) .fk-toast__body { padding-inline: 4px; }
     body:not(.kid) .fk-toast .fk-toast__cerrar { width: 56px; }
   }
 

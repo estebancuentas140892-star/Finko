@@ -78,7 +78,7 @@ export async function deshacerConConfirmacion(id, {
       return false;
     }
     updSaldo();
-    mostrarToast({ titulo: listo, detalle: `"${vigente.nombre}" de ${f(vigente.monto)} ya no está en tus registros.` });
+    mostrarToast({ titulo: listo, detalle: `${vigente.nombre}, de ${f(vigente.monto)}` });
     return true;
   } finally {
     _enCurso = false;

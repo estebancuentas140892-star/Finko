@@ -567,12 +567,12 @@ describe('consecuenciaDeGasto()', () => {
 
   it('prioridad 1: límite excedido, con el monto pasado en la cifra', () => {
     const r = consecuenciaDeGasto({ progreso: progresoExcedido, categoria: 'Mercado', ocultarSaldo: false });
-    expect(r).toEqual({ texto: 'Te pasaste $100.000 del límite de Mercado este mes.', tono: 'peligro' });
+    expect(r).toEqual({ titulo: 'Te pasaste $100.000', texto: 'Del límite de Mercado', tono: 'alerta' });
   });
 
   it('prioridad 2: límite en alerta (75%-100%), con lo que resta', () => {
     const r = consecuenciaDeGasto({ progreso: progresoAlerta, categoria: 'Mercado', ocultarSaldo: false });
-    expect(r).toEqual({ texto: 'Te quedan $100.000 en Mercado este mes.', tono: 'alerta' });
+    expect(r).toEqual({ texto: 'Mercado: quedan $100.000', tono: 'alerta' });
   });
 
   it('prioridad 3: sin límite que avisar, cae al saldo de la cuenta usada', () => {
@@ -581,7 +581,7 @@ describe('consecuenciaDeGasto()', () => {
       saldoCuenta: 250_000, nombreCuenta: 'Bancolombia',
       ocultarSaldo: false,
     });
-    expect(r).toEqual({ texto: 'Quedan $250.000 en Bancolombia.', tono: 'ok' });
+    expect(r).toEqual({ texto: 'Bancolombia: quedan $250.000', tono: 'ok' });
   });
 
   it('sin presupuesto para la categoría (progreso null) también cae al saldo de cuenta', () => {
@@ -590,7 +590,7 @@ describe('consecuenciaDeGasto()', () => {
       saldoCuenta: 900_000, nombreCuenta: 'Nequi',
       ocultarSaldo: false,
     });
-    expect(r).toEqual({ texto: 'Quedan $900.000 en Nequi.', tono: 'ok' });
+    expect(r).toEqual({ texto: 'Nequi: quedan $900.000', tono: 'ok' });
   });
 
   it('caso "nada que decir": sin límite y sin cuenta (repartido o consumo con tarjeta)', () => {
@@ -600,7 +600,7 @@ describe('consecuenciaDeGasto()', () => {
 
   it('gasto repartido o consumo con tarjeta: sin cuenta única, el límite sigue avisando', () => {
     const r = consecuenciaDeGasto({ progreso: progresoExcedido, categoria: 'Mercado', saldoCuenta: null, ocultarSaldo: false });
-    expect(r?.tono).toBe('peligro');
+    expect(r?.tono).toBe('alerta');
   });
 
   it('ojo de privacidad activo: ninguna cifra, ni de límite ni de saldo', () => {

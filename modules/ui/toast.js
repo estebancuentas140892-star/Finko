@@ -64,8 +64,8 @@ let _cederLugar = null;
  *   enlace?:  { texto: string, metal?: string, alTocar: () => void }|null,
  *   cede?:    boolean,
  *   escena?:  string,
- * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
- *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
+ * }} opciones - `detalle`: con una lista, cada dato va en su línea. Cada
+ *   frase, también, y sin punto final. `cifras`:
  *   cómo quedó cada lugar, con su logo (HTML ya seguro), qué es y cuánto (ADR 349). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `lugar`: la cuenta de la que habla: su logo suelto, en el metal de su color (ADR 391 D6).
  *   `figura`: HTML ya seguro del dibujo de lo que se anotó, como su categoría (ADR 391 D7).
@@ -88,8 +88,8 @@ function _siguiente() {
   _crear(sig);
 }
 
-/** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
-const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
+/** Cada idea va en su renglón y sin punto final (ADR 391 D9 y 400). "p. m." no cierra una idea. */
+const _ideas = (t) => t.replace(/([^\s.]{2}[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\n').split('\n').map(i => i.replace(/\.$/, ''));
 
 /** "Te queda en Bancolombia" y, debajo, "$2.460.000". */
 const _htmlCifra = ({ logo, texto, valor, debe = false }) => `<div class="fk-toast__cifra cifra-pieza${debe ? ' cifra-pieza--debe' : ''}">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
@@ -106,7 +106,7 @@ function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, fig
     ? htmlTinoSol(tino, { tamano: 64, clase: 'fk-toast__tino' })
     : lugar ? (lugar.banco === 'Otro' ? bancoAvatar(lugar.banco, lugar.icono) : logoSuelto(lugar.banco))
     : propia || `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
-  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_sinPuntoSiEsUnDato).map(_esc));
+  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).flatMap(_ideas).map(_esc));
   toast.innerHTML = `
     ${figura}
     <div class="fk-toast__body">

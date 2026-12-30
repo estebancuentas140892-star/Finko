@@ -17,14 +17,20 @@ El aviso era una caja blanca con línea dorada, un chulo verde y la X suelta. No
 - **D5. No tapa volver ni cerrar.** Al empezar a anotar, el aviso espera debajo de la barra.
 - **D6. El color, solo en el logo** (Astrid, 2026-12-30: "se sigue viendo como una versión anterior"; reemplaza el fondo de D2). La pieza de arriba es la casilla de la primera vez, clara de día y de piedra de noche, con el logo suelto (394 D9). La X va hundida y sin línea en todos los avisos. Verde, ámbar y rojo cambian con la D8.
 - **D7. "Deshacer" es un botón** (Astrid, 2026-12-30: "no que se vea como simple información"). Va en azul, con relieve y una flecha que se devuelve: la de dos flechas parecía "actualizar". Cambia la regla de que la plata deshace.
-- **D8. Los colores de siempre, no unos parecidos** (Astrid, 2026-12-30, en tres rondas). Espera su visto. ([imagen](../aprobado/avisos-tercera-ronda.jpg))
+- **D8. Los colores de siempre, no unos parecidos** (Astrid, 2026-12-30, en tres rondas). Los vio el mismo día: "ahora sí se ve mucho mejor" ([imagen](../aprobado/avisos-al-centro.jpg)).
   - Lo anotado o guardado va en el verde de "Ver mi dinero" (`--fk-selva`). "Deshacer", en el azul del cuadro "¿Cómo te llamas?" de noche (`--fk-noche-cielo`), en los dos temas.
   - Cuidado y lo que no se pudo usan ese mismo metal hondo, en amarillo y en rojo. El pastel no se notaba como aviso.
   - El dibujo va suelto, sin cuadro, y se acomoda al fondo: un gasto muestra el de su categoría, con su metal de noche. El triángulo mide 34 px, y sobre el amarillo va en crema.
   - Entre dos piezas hay una costura verde con luz, no una franja negra. De día, el aviso blanco marca también su borde de arriba (394 D25).
+- **D9. Arriba, qué pasó; debajo, un solo dato, y todo al centro** (Astrid, 2026-12-30, entre tres). El dibujo queda a la izquierda y la X a la derecha.
+  - "Anotaste $32.000" y "Bancolombia: quedan $850.000", en vez de "Mercado · $32.000", que no decía qué pasó.
+  - Cada idea va en su renglón y sin punto final (400). Lo hace `toast.js` con cualquier texto; "p. m." no corta.
+  - Pasarse de un límite va en ámbar, no en rojo, como ya decía OBJETIVO. El rojo es solo para lo que no se pudo guardar.
+  - Con Tino habla una frase larga: esa sigue a la izquierda.
 
 ## Alternativas rechazadas
 
+- **La información a la izquierda, y la cifra en grande** (2026-12-30): la primera deja el aviso cargado a un lado; en la segunda no cabe cuánto queda del límite.
 - **Lo anotado sobre la casilla blanca, y un verde, un azul y un amarillo más vivos:** Astrid los vio y pidió los de siempre.
 - **El dibujo en un cuadro blanco:** "los íconos nunca deben ir encerrados en cuadros".
 - **Siempre verde, con línea dorada en la X:** sobre el fondo verde de una ventana se distingue menos.
