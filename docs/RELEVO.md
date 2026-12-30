@@ -78,7 +78,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
-- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
+- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
+
+### Privacidad y términos, claros (cuenta de Astrid)
+- Rama `claude/project-thread-539ubl`, ADR 398. **Sigue:** que escoja entre [tres formas](relevo/textos-legales/README.md). Reemplaza los textos de LEG.2.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
