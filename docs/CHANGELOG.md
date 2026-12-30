@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(mis-cuentas): entre cuentas propias no hay 4x1000 · 2026-12-30
+
+SW v1193. [ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md). Ley 2646 de 2026, artículo 137, leída firmada.
+
+- Rige por la fecha del traslado: desde el 1 de enero de 2027. Uno anterior conserva lo que se le descontó.
+- Retirar, pagar y enviar a otra persona siguen igual. La cuenta exenta sigue siendo una.
+
 ### fix(calendario): el total cuenta lo atrasado de otros meses · 2026-12-30
 
 SW v1192. [ADR 402](DECISIONS/402-el-calendario-cuenta-lo-atrasado.md).
