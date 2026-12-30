@@ -36,6 +36,7 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
   - "Carro o moto", que solo queda en lo ya anotado, usa el de Carro.
   - **Quedan para su turno,** con los de antes: los sellos de Inicio y las ventanas de Registrar. Los nueve de Registrar llegan con el PR 281.
   - En un celular limitado van sin sombra.
+- **D8. El botón se adapta al ícono, no al revés** (2026-12-30). En Más y en Buscar varios dibujos casi se perdían en su botón, del mismo color. El dibujo ya estaba aprobado: el botón se aclaró de día (Mis cuentas, Movimientos, Análisis, Reservas, Metas, Inversión y Ajustes) y se oscureció de noche (Día a día, Fijos, Deudas, Límites, Fondo, Movimientos, Me deben, Calendario y Análisis), sin cambiar de color. Mínimo, 3 a 1. Son los `--fk-parte-*`: cambian igual donde se usen.
 
 ## Consecuencias
 

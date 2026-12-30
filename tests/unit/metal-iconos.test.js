@@ -31,6 +31,16 @@ describe('la familia de íconos (ADR 396)', () => {
     expect(apagados).toEqual([]);
   });
 
+  it('las partes se separan de su propio botón, en Más y en Buscar: 3 a 1 (el brillo de la esquina, de día, no cuenta)', () => {
+    const botones = archivo => Object.fromEntries([...readFileSync(archivo, 'utf8').matchAll(/--fk-parte-([a-z]+): linear-gradient\(150deg, (#\w+), (#\w+)\)/g)].map(m => [m[1], [m[2], m[3]]]));
+    const pegados = [['dia', 'styles/themes.css', 1], ['noche', 'styles/tokens.css', 0]].flatMap(([cual, archivo, desde]) => {
+      const fondos = botones(archivo);
+      return NOMBRES.filter(n => n.startsWith('parte-')).filter(n => (fondos[n.slice(6)] ?? fondos.config)
+        .some(fondo => metalDe(n)[cual].slice(desde, 4).some(tono => contraste(tono, fondo) < 3))).map(n => `${n}, ${cual}`);
+    });
+    expect(pegados).toEqual([]);
+  });
+
   it('la app le pone sus dos metales y su canto; los demás íconos no los llevan', () => {
     const mercado = iconoCategoria('p-mercado');
     expect(mercado).toContain('--metal:url(#metal-mercado)');
