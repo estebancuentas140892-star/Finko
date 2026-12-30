@@ -4,20 +4,20 @@ import path from 'node:path';
 import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const sale = path.resolve(process.argv[2]), URL_ = process.env.FK_URL ?? 'http://localhost:8123';
-const IDEAS = { metal: 'Logo en metal', paisaje: 'El paisaje de tu banco', tejida: 'Tejida', tiquete: 'Tiquete con la fecha', actual: 'La tarjeta actual, con el logo en metal' };
-const pedidas = process.argv[3]?.split(',') ?? Object.keys(IDEAS).slice(0, 4);
+const IDEAS = { mate: 'Mate', cepillado: 'Metal cepillado', lineas: 'Líneas grabadas', negra: 'Negra con borde de color' };
+const pedidas = process.argv[3]?.split(',') ?? Object.keys(IDEAS);
 const nequi = { tipo: 'cuenta', banco: 'Nequi', que: 'Billetera digital', saldo: 420000, gmf: 'Exenta' };
 const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta' };
 const bc = { tipo: 'credito', banco: 'Bancolombia', que: 'Tarjeta de crédito', pago: 162000, debe: 1944000, cupo: 4000000 };
 const dv = { tipo: 'credito', banco: 'Davivienda', que: 'Tarjeta de crédito', pago: 85000, debe: 620000, cupo: 3000000 };
-const nu = { tipo: 'credito', banco: 'Nubank', nombre: 'Nu', que: 'Tarjeta de crédito', pago: 1210000, debe: 11850000, cupo: 12000000 };
+const bg = { tipo: 'credito', banco: 'Banco de Bogotá', que: 'Tarjeta de crédito', pago: 310000, debe: 2150000, cupo: 5000000 };
 const a = (x, o = {}) => ({ ...x, abierta: true, ...o });
 const CASOS = [
-  ['De día: cuánto pagar', 'light', 393, [nequi, ahorros], [a(bc), dv]],
-  ['De día: abre su cuenta', 'light', 393, [a(nequi), ahorros], [bc]],
+  ['De día: cuánto pagar', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
+  ['De día: abre su cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
   ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
   ['De noche: otro banco', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
-  ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(nu, { vencida: true })]],
+  ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
 ];
 const todas = {};
 const nav = await chromium.launch();
@@ -53,12 +53,12 @@ await Promise.all(pedidas.map(async (idea) => {
   await p.evaluate(() => document.fonts.ready);
   await (await p.$('body')).screenshot({ path: path.join(sale, `${n}-${idea}.jpg`), type: 'jpeg', quality: 88 });
 }));
-/* La comparación: la misma pantalla en las cuatro ideas, de día y de noche. */
-if (pedidas.length === 4) {
-  const p = await nav.newPage({ viewport: { width: 1700, height: 1200 }, deviceScaleFactor: 1.5 });
+/* La comparación: la misma pantalla en todas las ideas, de día y de noche. */
+if (pedidas.length > 3) {
+  const p = await nav.newPage({ viewport: { width: 2150, height: 1200 }, deviceScaleFactor: 1.5 });
   await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><div style="display:grid;grid-template-columns:repeat(4,393px);gap:14px 22px">${pedidas.map((i, n) => `<h2 style="margin:0;font-size:27px">${n + 1}. ${IDEAS[i]}</h2>`).join('')}${[0, 3].map((k) => pedidas.map((i) => `<div style="height:${k ? 550 : 545}px;overflow:hidden;border-radius:28px;box-shadow:0 4px 14px #0005"><img src="${todas[i][k].src}" style="width:393px;margin-top:-128px;display:block"></div>`).join('')).join('')}</div></body>`);
+  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><div style="display:grid;grid-template-columns:repeat(${pedidas.length},393px);gap:14px 22px">${pedidas.map((i, n) => `<h2 style="margin:0;font-size:27px">${n + 1}. ${IDEAS[i]}</h2>`).join('')}${[0, 3].map((k) => pedidas.map((i) => `<div style="height:605px;overflow:hidden;border-radius:28px;box-shadow:0 4px 14px #0005"><img src="${todas[i][k].src}" style="width:393px;margin-top:-128px;display:block"></div>`).join('')).join('')}</div></body>`);
   await p.evaluate(() => document.fonts.ready);
-  await (await p.$('body')).screenshot({ path: path.join(sale, '0-las-cuatro.jpg'), type: 'jpeg', quality: 88 });
+  await (await p.$('body')).screenshot({ path: path.join(sale, '0-juntas.jpg'), type: 'jpeg', quality: 88 });
 }
 await nav.close();

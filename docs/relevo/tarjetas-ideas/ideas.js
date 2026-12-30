@@ -1,51 +1,24 @@
-/* Muestra, no es código de la app: ideas de aspecto para las tarjetas de Mis cuentas, montadas sobre la sección real.
+/* Muestra, no es código de la app: acabados de tarjeta real para Mis cuentas, montados sobre la sección real.
    Los datos y los dos botones son los que Esteban ya escogió (docs/relevo/cobros-diseno). Cifras inventadas. */
 import { coloresDeTarjeta, resolverMarca } from '/modules/infra/marcas.js';
-import { tonosDeMarca } from '/modules/infra/tonos.js';
 
-const claro = () => document.body.classList.contains('light-theme');
 const P = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 let serie = 0;
+const PLATA = ['#ffffff', '#d5dade', '#f6f8f9', '#aeb6bc'], ORO = ['#fff0a8', '#ffd400', '#ffe875', '#d9a400'];
+const TINTA = ['#7a7263', '#1d1a14', '#5a5345', '#1d1a14', '#0c0a07'];
+const negra = (m) => (m.texto ?? '#fff').toLowerCase() !== '#ffffff';
 
-/** El logo suelto, en un solo metal. El punto rosado de Nequi no cambia. */
-function logo(m, tinta) {
-  const g = `tjl${serie++}`, s = document.getElementById(m.simbolo);
-  const cuerpo = s.innerHTML.replace(/fill="(?!none|#fe0086)[^"]*"/g, `fill="url(#${g})"`);
-  return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">${tinta.map((c, i) => `<stop offset="${i / (tinta.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>${cuerpo}</svg>`;
-}
-const metal = (hex) => { const t = tonosDeMarca(hex); return [t.luz, t.color, t.base, t.color, t.hondo]; };
-const PLATA = ['#ffffff', '#d5dade', '#f6f8f9', '#aeb6bc'];
-const TINTA = ['#57524a', '#1d1a14', '#3a352c', '#12100c'];
-/** Sobre su color: plata, o negro si la letra es negra. Sobre neutro: el color del banco que se vea. */
-const sobreColor = (m) => logo(m, (m.texto ?? '#fff').toLowerCase() === '#ffffff' ? PLATA : TINTA);
-/* La casa de Davivienda, llena, como en "¿Dónde tienes tu dinero?": solo su contorno de afuera. */
-const llena = (m, tinta) => { const l = logo(m, tinta); return m.id === 'Davivienda' ? l.replace(/ d="([^"]*)"/, (_, d) => ` d="${d.slice(0, d.search(/z/i) + 1)}"`).replace(/stroke="#fff"/, 'stroke="none"') : l; };
-const metalSobreColor = (m) => llena(m, (m.texto ?? '#fff').toLowerCase() === '#ffffff' ? PLATA : ['#7a7263', '#1d1a14', '#5a5345', '#1d1a14', '#0c0a07']);
-function sobreNeutro(m) {
-  if (m.id === 'Bancolombia') return logo(m, claro() ? TINTA : metal('#ffd400'));
-  if (m.id === 'Nequi') return logo(m, claro() ? ['#6b2f73', '#3a1040', '#59235f', '#260a2b'] : PLATA);
-  return llena(m, metal(m.color));
+/** El logo suelto, en metal. Conserva sus colores el que se reconoce por ellos: el punto de Nequi, el rojo de Banco de Bogotá y la casa de Davivienda. */
+function logo(m, idea) {
+  if (m.id === 'Banco de Bogotá') return `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${m.simbolo}"/></svg>`;
+  const g = `tjl${serie++}`, cuerpo = document.getElementById(m.simbolo).innerHTML;
+  const def = (tinta) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">${tinta.map((c, i) => `<stop offset="${i / (tinta.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+  if (m.id === 'Davivienda') { const d = cuerpo.match(/ d="([^"]*)"/)[1]; return `<svg viewBox="0 0 24 24" aria-hidden="true">${def(PLATA)}<path d="${d.slice(0, d.search(/z/i) + 1)}" fill="#e5141f" stroke="url(#${g})" stroke-width="1.15" stroke-linejoin="round"/></svg>`; }
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${def(!negra(m) ? PLATA : idea === 'negra' ? ORO : TINTA)}${cuerpo.replace(/fill="(?!none|#fe0086)[^"]*"/g, `fill="url(#${g})"`)}</svg>`;
 }
 
-/* 2. Lomas y palmas de cera en los tonos del banco; el logo sale como el sol. */
-const palma = (x, y, h, o) => `<g transform="translate(${x} ${y})" opacity="${o}"><path d="M-1.3 0L-.7 ${-h}H.7L1.3 0Z"/>${P(9, (i) => { const a = -170 + i * 20, r = h * 0.3, q = (a * Math.PI) / 180, ex = Math.cos(q) * r, ey = Math.sin(q) * r * 0.75 + r * 0.32; return `<path d="M0 ${-h}Q${(ex * 0.55).toFixed(1)} ${(-h + ey - r * 0.5).toFixed(1)} ${ex.toFixed(1)} ${(-h + ey).toFixed(1)}Q${(ex * 0.5).toFixed(1)} ${(-h + ey - r * 0.22).toFixed(1)} 0 ${-h}Z"/>`; })}</g>`;
-const lomas = () => `<svg class="lomas" viewBox="0 0 361 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path class="l1" d="M0 118C50 92 96 98 150 112S262 74 361 96V190H0Z"/><g class="p1">${palma(341, 94, 50, 1)}${palma(222, 101, 24, 1)}</g>
-<path class="l2" d="M0 142C70 116 130 140 196 134S300 108 361 124V190H0Z"/><g class="p2">${palma(325, 116, 58, 1)}</g>
-<path class="l3" d="M0 166C80 146 150 170 230 160S330 148 361 154V190H0Z"/></svg>`;
-
-/* 3. Tejido: cada banco con su figura, punto por punto. */
-const FIGURAS = {
-  rombo: ['....X....', '...XXX...', '..XX.XX..', '.XX.o.XX.', 'XX.ooo.XX', '.XX.o.XX.', '..XX.XX..', '...XXX...'],
-  rayo: ['X...o...X', 'XX.ooo.XX', '.XXo.oXX.', '..XX.XX..', 'o..XXX..o', 'oo..X..oo', '.oo...oo.', '..oo.oo..'],
-  grada: ['XXXXXXXXX', '..XXXXX..', '...XXX...', '....X....', 'o.......o', 'ooo...ooo', '..oo.oo..', '...ooo...'],
-};
-const FIGURA = { Bancolombia: 'rombo', Nequi: 'rayo', Davivienda: 'grada', Nubank: 'rayo' };
-function tejido(m) {
-  const f = FIGURAS[FIGURA[m.id] ?? 'rombo'], k = 4, id = `tjt${serie++}`;
-  const hilo = f.map((r, y) => [...r].map((c, x) => (c === '.' ? '' : `<rect class="${c === 'X' ? 'h1' : 'h2'}" x="${x * k + 0.3}" y="${y * k + 0.3}" width="${k - 0.6}" height="${k - 0.6}" rx="1.1"/>`)).join('')).join('');
-  return `<svg class="tejido" aria-hidden="true"><defs><pattern id="${id}" width="${9 * k}" height="${8 * k}" patternUnits="userSpaceOnUse">${hilo}</pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`;
-}
+/* Líneas finas grabadas, como las de seguridad de un plástico. */
+const lineas = () => `<svg class="lin" viewBox="0 0 361 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P(26, (i) => { let d = ''; for (let x = -4; x <= 366; x += 6) d += `${d ? 'L' : 'M'}${x} ${(i * 10 - 12 + (10 + i * 0.7) * Math.sin(x / 52 + i * 0.13) + 5 * Math.sin(x / 21 - i * 0.2)).toFixed(1)}`; return `<path d="${d}"/>`; })}</svg>`;
 
 const CSS = `
 .zz{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -53,7 +26,7 @@ const CSS = `
 .zz *{box-sizing:border-box}
 .tj{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:0 0 26px;color:var(--tj-letra);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.2),0 -3px 8px rgb(0 0 0/.18),0 8px 16px -6px rgb(0 0 0/.42)}
 .tj+.tj{margin-top:-18px}.tj:last-child{padding-bottom:10px}.tj.ab{padding-bottom:28px}.tj.ab:last-child{padding-bottom:14px}
-.tj:has(+.tj-bot){padding-bottom:10px}.tj p,.tj h3{margin:0;color:inherit}.tj-c,.tj-dos b,.tj-dat b,.tj-n{white-space:nowrap}
+.tj p,.tj h3{margin:0;color:inherit}.tj-c,.tj-dos b,.tj-dat b,.tj-n{white-space:nowrap}
 .tj-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 11px;min-height:50px;padding:9px 15px 0 12px}
 .tj-cab>div{flex:1 1 auto;min-width:0}
 .tj-cab h3{font-size:1.0625rem;font-weight:700;letter-spacing:-.02em}.tj-cab p{font-size:.875rem;font-weight:500}
@@ -69,124 +42,97 @@ const CSS = `
 .tj-dat u,.tj-cob{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.tj-cob{grid-column:1/-1;font-size:1rem;font-weight:700}
 .tj-llave{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.tj-llave i{font-style:normal;font-weight:700;font-size:.9375rem;padding:9px 18px;border-radius:18px;background:color-mix(in srgb,currentColor,transparent 86%)}
 .tj-bar{height:9px;margin-top:8px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--tj-letra),transparent 76%);box-shadow:inset 0 1px 2px rgb(0 0 0/.3)}.tj-bar i{display:block;height:100%;border-radius:9px;background:var(--tj-letra)}
-.tj-bot{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
-.tj+.tj-bot{margin-top:10px}
-.tj-bot span{display:grid;place-content:center;text-align:center;min-height:46px;font-size:.9375rem;font-weight:600;background:var(--neutro);box-shadow:var(--sombra);color:var(--fk-text-primary)}
-.tj-bot small{display:block;font-size:.8125rem;font-weight:500}
-.tj-bot span:first-child{border-radius:22px 10px 10px 10px}.tj-bot span:last-child{border-radius:10px 22px 10px 10px}
-.tj-bot .si{background:linear-gradient(180deg,rgb(255 255 255/.3),transparent 14px),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));color:var(--tj-letra)}
-.tj-bot+.tj{border-top-left-radius:10px;border-top-right-radius:10px;margin-top:0}
 .tj-deco{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .zz{--neutro:linear-gradient(180deg,#464c57,#343a44);--sombra:inset 0 1.5px 0 rgb(255 255 255/.16),inset 0 -2px 3px rgb(0 0 0/.3),0 6px 12px -5px rgb(0 0 0/.6);--rojo:#ffb3b0}
 .light-theme .zz{--neutro:linear-gradient(180deg,#fff 40%,#e9f1ec);--sombra:inset 0 1.5px 0 #fff,inset 0 -2px 2px rgb(22 66 58/.12),0 6px 12px -5px rgb(22 66 58/.4);--rojo:#a81d29}
+/* La tarjeta abierta trae los dos botones adentro: el que se ve es la misma tarjeta; el otro, un hueco en su color. */
+.tj-bot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 7px 0}
+.tj-bot span{display:grid;place-content:center;text-align:center;min-height:44px;font-size:.9375rem;font-weight:600;line-height:1.15}
+.tj-bot small{display:block;font-size:.8125rem;font-weight:500}
+.tj-bot .si{font-weight:800;font-size:1.0625rem}
+.tj-bot .no{background:var(--hueco);box-shadow:inset 0 3px 6px rgb(0 0 0/.42),inset 0 1px 2px rgb(0 0 0/.35),0 1px 0 rgb(255 255 255/.38)}
+.tj-bot .no:first-child{border-radius:16px 10px 10px 10px}.tj-bot .no:last-child{border-radius:10px 16px 10px 10px}
+.tj+.credito.ab{margin-top:8px;border-radius:22px}.tj:has(+.credito.ab){padding-bottom:10px}
+/* Chip y logo, cada uno en su lado: el chip a la izquierda, junto al pago; el logo, arriba a la derecha. */
+.tj{--chapa:linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));background:var(--chapa)}
+.ab .tj-cab{padding:6px 16px 0;min-height:46px}.cuenta.ab .tj-cab{padding-top:12px}.ab .tj-logo{display:none}
+.tj-gran{position:absolute;right:16px;top:-2px;width:74px;height:74px}.tj-gran svg{width:100%;height:100%;filter:drop-shadow(0 1px 0 rgb(255 255 255/.3)) drop-shadow(0 4px 3px rgb(0 0 0/.42))}
+.tj-frente{position:relative}.cuenta .tj-gran{top:8px;width:92px;height:92px}.cara1 .tj-gran,.vencida .tj-gran{width:50px;height:50px;top:2px}
+.tj-pago{display:flex;align-items:center;gap:13px}
+.chip{flex:none;position:relative;width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#fdf3cf,#d9b866 45%,#f3dea0 60%,#a98439);box-shadow:inset 0 0 0 1px rgb(80 55 10/.55),0 1px 2px rgb(0 0 0/.35)}
+.chip::before,.chip::after{content:"";position:absolute;border:solid rgb(80 55 10/.6)}.chip::before{inset:10px 0;border-width:1px 0}.chip::after{inset:0 14px;border-width:0 1px}
+.cara1 .tj-dat{min-height:112px}
+@container (max-width:19rem){.zz .tj-c{font-size:1.75rem}.tj-gran{width:46px!important;height:46px!important;top:2px!important}.chip{width:36px;height:28px}.chip::before{inset:8px 0}.chip::after{inset:0 11px}.tj-pago{gap:10px}.vencida .chip{display:none}.tj-dos{font-size:.8125rem}}
 
-/* 1. Metal: casilla neutra, el color va en el logo */
-.metal .tj{background:var(--neutro);color:var(--fk-text-primary);--tj-letra:var(--fk-text-primary);box-shadow:var(--sombra),0 -3px 8px rgb(0 0 0/.12)}
-.metal .tj-logo svg{width:38px;height:38px}
-.metal .ab .tj-logo{display:none}
-.metal .ab .tj-cab{padding-left:16px}
-.metal .tj-gran{position:absolute;right:14px;top:8px;width:104px;height:104px}.metal .tj-gran svg{width:100%;height:100%;filter:drop-shadow(0 5px 5px rgb(0 0 0/.35))}
-.metal :is(.cara1,.vencida) .tj-gran{width:58px;height:58px;top:2px}
-.metal .tj-bar{background:color-mix(in srgb,var(--fk-text-primary),transparent 86%)}.metal .tj-bar i{background:linear-gradient(180deg,rgb(255 255 255/.45),transparent 60%),var(--barra)}
+/* La billetera: la última tarjeta queda metida en el bolsillo. El de las cuentas lleva "Transferir o retirar". */
+.zz{padding:0 5px;--c1:#8f5733;--c2:#54301b;--hilo:#e7c08a}
+.zz:not(.light-theme *){--c1:#6d4229;--c2:#371e11}
+.bols{position:relative;z-index:1;margin:-22px -5px 0;height:var(--alto);filter:drop-shadow(0 -2px 3px rgb(0 0 0/.4)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}
+.bols svg.cuero{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bols>p{position:absolute;inset:auto 22px 12px;margin:0;display:flex;align-items:center;gap:11px;min-height:44px;color:#fff;font-size:1rem;font-weight:600;line-height:1.2}
+.bols>p .icon{width:26px;height:26px;--fk-icon-size:26px;color:var(--hilo)}.bols>p .fin{margin-left:auto;width:18px;height:18px;--fk-icon-size:18px;color:#fff}
+.bols>p small{display:block;font-size:.875rem;font-weight:500}
+.zz .tj:nth-last-child(2){padding-bottom:32px}
 
-/* 5. Actual con el logo en metal (Esteban, 2026-12-30): el fondo de hoy, la franja y el chip; el logo, grande y suelto */
-.actual .tj{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--tj-luz),transparent 30%),transparent 60%),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo))}
-.actual .credito{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),linear-gradient(118deg,transparent 57%,var(--tj-franja) 57.2%,var(--tj-alto) 72%,transparent 72.2%),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo))}
-.actual .ab .tj-logo{display:none}.actual .ab .tj-cab{padding-left:16px}
-.actual .tj-gran{position:absolute;right:14px;top:8px;width:104px;height:104px}.actual .tj-gran svg{width:100%;height:100%;filter:drop-shadow(0 1px 0 rgb(255 255 255/.35)) drop-shadow(0 5px 4px rgb(0 0 0/.42))}
-.actual :is(.cara1,.vencida) .tj-gran{width:58px;height:58px;top:2px}
-.actual .chip{position:absolute;left:196px;top:13px;width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#fdf3cf,#d9b866 45%,#f3dea0 60%,#a98439);box-shadow:inset 0 0 0 1px rgb(80 55 10/.55),0 1px 2px rgb(0 0 0/.35)}
-.actual .chip::before,.actual .chip::after{content:"";position:absolute;border:solid rgb(80 55 10/.6)}.actual .chip::before{inset:9px 0;border-width:1px 0}.actual .chip::after{inset:0 13px;border-width:0 1px}
+@container (max-width:19rem){.bols>p small{display:none}}
+@container (max-width:17rem){.tj-pago .chip{display:none}}
 
-/* 2. Paisaje */
-.paisaje .tj{background:linear-gradient(180deg,rgb(255 255 255/.3),transparent 12px),linear-gradient(180deg,var(--cielo1),var(--cielo2) 75%)}
-.paisaje .lomas{position:absolute;inset:auto 0 0;width:100%;height:100%;min-height:150px}
-.paisaje .l1,.paisaje .p1{fill:var(--l1)}.paisaje .l2,.paisaje .p2{fill:var(--l2)}.paisaje .l3{fill:var(--l3)}
-.paisaje .sol{position:absolute;right:50px;top:10px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--sol1),var(--sol2));box-shadow:0 0 34px 8px color-mix(in srgb,var(--sol1),transparent 55%);display:grid;place-items:center}
-.paisaje .sol svg{width:66px;height:66px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.3))}
-.paisaje .tj:not(.ab) .sol,.paisaje .cara1 .sol,.paisaje .ab:not(.cara1) .tj-logo{display:none}
-.paisaje .ab:not(.cara1) .tj-cab{padding-left:16px}
-.paisaje .tj:not(.ab){background:linear-gradient(180deg,rgb(255 255 255/.3),transparent 12px),var(--l1)}.paisaje .tj:not(.ab) .lomas{min-height:0;height:112px}.paisaje .tj:not(.ab) .p1,.paisaje .tj:not(.ab) .p2,.paisaje .cara1 .p1,.paisaje .cara1 .p2{display:none}
-.paisaje .vencida .sol{width:54px;height:54px;top:3px;right:14px}.paisaje .vencida .sol svg{width:40px;height:40px}.paisaje .vencida .p1,.paisaje .vencida .p2{display:none}
-
-/* 3. Tejida */
-.tejida .tj{background:linear-gradient(180deg,rgb(255 255 255/.28),transparent 12px),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));padding-right:46px}
-.tejida .faja{position:absolute;inset:0 0 0 auto;width:41px;background:var(--faja);border-left:3px solid var(--filo);box-shadow:-3px 0 6px rgb(0 0 0/.25)}
-.tejida .faja::before{content:"";position:absolute;inset:0 auto 0 -10px;border-left:2px dashed color-mix(in srgb,var(--tj-letra),transparent 45%)}
-.tejida .tejido{position:absolute;inset:0;left:1px;width:36px;height:100%}
-.tejida .h1{fill:var(--h1)}.tejida .h2{fill:var(--h2)}
-.tejida .tj-cab{padding-right:4px}.tejida .tj-cu{padding-right:6px}
-
-@container (max-width:19rem){.actual .chip{display:none}:is(.metal,.actual) .ab .tj-gran{width:50px;height:50px;top:4px}.paisaje .ab .sol{width:54px;height:54px;top:3px;right:14px}.paisaje .ab .sol svg{width:40px;height:40px}.paisaje .p1,.paisaje .p2{display:none}.tejida .tj-dos,.tiquete .tj-dos{font-size:.8125rem;gap:6px}.zz .tj-c{font-size:1.75rem}.tiquete .tj{grid-template-columns:4.4rem 1fr!important}.tiquete .cabo em:first-child{font-size:.8125rem!important}.tiquete .cabo b{font-size:2.25rem!important}.tiquete .tj-cab{padding-right:11px}.tiquete .tj-cu{padding:7px 11px 0 14px}}
-
-/* 4. Tiquete */
-.tiquete .tj{display:grid;grid-template-columns:4.875rem 1fr;padding:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 6px 7px rgb(0 0 0/.3));color:var(--fk-text-primary)}
-.tiquete .tj+.tj{margin-top:6px}
-.tiquete .cabo,.tiquete .resto{--m:9px}
-.tiquete .cabo{display:grid;place-content:center;justify-items:center;text-align:center;border-radius:22px 0 0 22px;color:var(--tj-letra);background:linear-gradient(180deg,rgb(255 255 255/.32),transparent 12px),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));-webkit-mask:radial-gradient(circle var(--m) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--m) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;font-weight:600;font-size:.875rem}
-.tiquete .cabo b{font-size:2.75rem;line-height:.95;font-weight:800;letter-spacing:-.05em}.tiquete .cabo em{font-style:normal;font-size:.875rem;font-weight:700}.tiquete .cabo b+em{font-size:1.0625rem}
-.tiquete .cabo svg{width:46px;height:46px;filter:drop-shadow(0 2px 2px rgb(0 0 0/.35))}.tiquete .tj:not(.ab) .cabo svg{width:38px;height:38px}
-.tiquete .resto{position:relative;min-width:0;border-radius:0 22px 22px 0;background:var(--neutro);-webkit-mask:radial-gradient(circle var(--m) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--m) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;padding-bottom:9px}
-.tiquete .ab .resto{padding-bottom:14px}
-.tiquete .resto::before{content:"";position:absolute;left:-1px;top:15px;bottom:15px;border-left:2.5px dotted color-mix(in srgb,var(--fk-text-primary),transparent 62%)}
-.tiquete .tj-bot+.tj .cabo{border-top-left-radius:10px}.tiquete .tj-bot+.tj .resto{border-top-right-radius:10px}
-.tiquete .tj .tj-logo{display:none}.tiquete .ab .resto .tj-logo{display:grid;width:30px;height:30px;order:2}.tiquete .cuenta.ab .resto .tj-logo{display:none}
-.tiquete .tj-bar{--tj-letra:var(--fk-text-primary)}.tiquete .tj-bar i{background:linear-gradient(180deg,rgb(255 255 255/.45),transparent 60%),var(--barra)}
-.tiquete .tj-dos b,.tiquete .tj-dat b{font-size:.9375rem}.tiquete .tj-dat{gap:10px 8px}
-.tiquete .vencida .cabo{background:linear-gradient(180deg,rgb(255 255 255/.25),transparent 12px),linear-gradient(155deg,#b4232f,#861620);color:#fff}
-.tiquete .tj-cab{padding-left:16px}
+/* 1. Mate: luz suave y pareja, sin raya */
+.mate .tj{background:radial-gradient(130% 120% at 12% -10%,color-mix(in srgb,var(--tj-luz),transparent 25%),transparent 62%),radial-gradient(90% 90% at 100% 110%,rgb(0 0 0/.16),transparent 70%),var(--chapa)}
+/* 2. Metal cepillado */
+.cepillado .tj{background:linear-gradient(100deg,transparent 4%,rgb(255 255 255/var(--brillo)) 24%,transparent 46%,rgb(0 0 0/.12) 66%,rgb(255 255 255/calc(var(--brillo)*.6)) 90%,transparent),var(--chapa);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34),inset 0 -2px 3px rgb(0 0 0/.3),0 -3px 8px rgb(0 0 0/.18),0 8px 16px -6px rgb(0 0 0/.5)}
+.cepillado .tj-deco{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.35'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 1.1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='400' height='300' filter='url(%23b)'/%3E%3C/svg%3E");opacity:var(--grano);border-radius:inherit}
+/* 3. Líneas grabadas */
+.lineas .lin{position:absolute;inset:0;width:100%;height:100%}.lineas .lin path{fill:none;stroke:var(--tj-letra);stroke-width:.8;opacity:var(--raya)}
+/* 4. Negra, con el canto y el botón del color del banco */
+.negra .tj{color:#fff;--tj-letra:#fff;background:radial-gradient(120% 110% at 10% -10%,#4a4f57,transparent 60%),linear-gradient(155deg,#2b2f35,#101215);box-shadow:inset 0 0 0 2px var(--canto),inset 0 -3px 4px rgb(0 0 0/.4),0 -3px 8px rgb(0 0 0/.2),0 8px 16px -6px rgb(0 0 0/.5)}
+.negra .tj-bar i{background:linear-gradient(180deg,rgb(255 255 255/.4),transparent 60%),var(--canto)}
+.negra .tj-bot .no{background:color-mix(in oklab,#0c0e10,var(--canto) 16%)}
 `;
 
-const mezcla = (a, b, n) => `color-mix(in oklab,${a},${b} ${n}%)`;
-/** Los tonos de cada idea, sacados del color del banco. Con letra negra, todo claro; con blanca, todo hondo. */
+/** El bolsillo de cuero, con su costura y la muesca del dedo. */
+function bolsillo(texto) {
+  const h = texto ? 84 : 46, u = `tjb${serie++}`;
+  const borde = (k) => `M${k} ${22 + k}Q${k} ${6 + k} ${18 + k} ${6 + k}H140C158 ${6 + k} 160 ${20 + k} 185 ${20 + k}S212 ${6 + k} 230 ${6 + k}H${353 - k}Q${371 - k} ${6 + k} ${371 - k} ${22 + k}V${h - 26}Q${371 - k} ${h - k} ${345 - k} ${h - k}H${26 + k}Q${k} ${h - k} ${k} ${h - 26}Z`;
+  return `<div class="bols" style="--alto:${h}px"><svg class="cuero" viewBox="0 0 371 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde(0)}" fill="url(#${u})"/><path d="${borde(0)}" filter="url(#${u}f)" opacity=".5"/><path d="${borde(1)}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${borde(6)}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85" vector-effect="non-scaling-stroke"/></svg>${texto ? '<p><svg class="icon"><use href="#i-transferencia"/></svg><span>Transferir o retirar<small>Entre tus cuentas o a efectivo</small></span><svg class="icon fin"><use href="#i-chevron-right"/></svg></p>' : ''}</div>`;
+}
+
 function tonos(m) {
-  const negra = (m.texto ?? '#fff').toLowerCase() !== '#ffffff', A = 'var(--tj-alto)', B = 'var(--tj-bajo)', n = !claro();
-  const v = negra
-    ? { cielo1: n ? '#f5b41d' : '#ffe680', cielo2: n ? '#ffd65c' : '#fff0b8', sol1: '#fffbe6', sol2: '#ffe27a', l1: '#f7c640', l2: '#f0b429', l3: n ? '#e2a01c' : '#e9a91f', faja: '#241c0c', filo: '#1d1a14', h1: '#ffd21f', h2: '#f4f0e2' }
-    : { cielo1: B, cielo2: mezcla(A, 'var(--tj-luz)', 60), sol1: mezcla('var(--tj-luz)', '#fff', 22), sol2: A, l1: mezcla(A, B, 45), l2: B, l3: mezcla(B, '#000', 28), faja: mezcla('#f6efdc', 'var(--tj-luz)', 6), filo: '#fffaf0', h1: A, h2: mezcla(A, '#e0a526', 78) };
-  const barra = m.id === 'Nequi' ? '#8a3a94' : tonosDeMarca(m.color).base;
-  return `${coloresDeTarjeta(m)};--barra:${barra};${Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';')}`;
+  const A = 'var(--tj-alto)', B = 'var(--tj-bajo)', mez = (a, b, n) => `color-mix(in oklab,${a},${b} ${n}%)`;
+  const v = negra(m)
+    ? { hueco: '#e3a500', brillo: 0.42, grano: 0.5, raya: 0.13 }
+    : { hueco: mez(B, '#000', 14), brillo: 0.13, grano: 0.13, raya: 0.16 };
+  const canto = { Bancolombia: '#ffd400', Davivienda: '#e5141f', Nequi: '#c3479f', 'Banco de Bogotá': '#2f6fc4', Nubank: '#8f3fe0' }[m.id];
+  return `${coloresDeTarjeta(m)};--canto:${canto};${Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';')}`;
 }
 const $ = (n) => `$${n.toLocaleString('es-CO')}`;
 
-function cuerpo(d, idea) {
+function cuerpo(d) {
   if (d.tipo === 'cuenta') return `<p class="tj-k">Tienes</p><p class="tj-c">${$(d.saldo)}</p><div class="tj-dat" style="min-height:0;margin-top:11px"><div>4x1000<b>${d.gmf}</b></div><div>Cuota de manejo<b>No cobra</b></div><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i>Copiar</i></div></div>`;
   if (d.cara) {
     const f = (v) => (v ? v : null), ay = '<svg class="icon"><use href="#i-ayuda"/></svg>';
     return `<div class="tj-dat"><div>Cupo total<b>${$(d.cupo)}</b></div><div><span class="tj-n">Fecha de corte${ay}</span><b>${f(!d.falta && 'Día 20') ?? '<u>Agrégala</u>'}</b></div><div>Cuota de manejo<b>${f(!d.falta && '$32.900 al mes') ?? '<u>Agrégala</u>'}</b></div><div>Vence la tarjeta<b>${f(!d.falta && '10/28') ?? '<u>Agrégalo</u>'}</b></div><div class="tj-cob">¿Qué me cobra esta tarjeta?</div></div>`;
   }
-  const cuando = idea === 'tiquete' ? (d.vencida ? 'Debías pagar' : 'Paga') : d.vencida ? 'Debías pagar el 15 de diciembre' : 'Paga hasta el 10 de enero';
-  return `<p class="tj-k">${cuando}</p><p class="tj-c">${$(d.pago)}</p><div class="tj-dos"><div>Debes<b>${$(d.debe)}</b></div><div>${idea === 'tiquete' ? 'Te queda' : 'Cupo que te queda'}<b>${$(d.cupo - d.debe)}</b></div></div><div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`;
-}
-function deco(d, m, idea) {
-  if (idea === 'metal') return d.abierta ? `<div class="tj-gran">${sobreNeutro(m)}</div>` : '';
-  if (idea === 'actual') return d.abierta ? `${d.tipo === 'credito' ? '<div class="chip"></div>' : ''}<div class="tj-gran">${metalSobreColor(m)}</div>` : '';
-  if (idea === 'paisaje') return `<div class="sol">${sobreColor(m)}</div>${lomas()}`;
-  if (idea === 'tejida') return `<div class="faja">${tejido(m)}</div>`;
-  return '';
+  return `<div class="tj-pago"><div class="chip"></div><div><p class="tj-k">${d.vencida ? 'Debías pagar el 15 de diciembre' : 'Paga hasta el 10 de enero'}</p><p class="tj-c">${$(d.pago)}</p></div></div><div class="tj-dos"><div>Debes<b>${$(d.debe)}</b></div><div>Cupo que te queda<b>${$(d.cupo - d.debe)}</b></div></div><div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`;
 }
 function tarjeta(d, idea) {
   const m = resolverMarca(d.banco), credito = d.tipo === 'credito';
-  const suLogo = idea === 'actual' ? metalSobreColor(m) : idea === 'metal' || idea === 'tiquete' ? sobreNeutro(m) : sobreColor(m);
   const cifra = d.abierta ? '' : `<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`;
-  const cab = `<div class="tj-cab"><span class="tj-logo">${suLogo}</span><div><h3>${d.nombre ?? d.banco}</h3><p>${d.que}</p></div>${cifra}</div>`;
-  const dentro = d.abierta ? `<div class="tj-cu">${cuerpo(d, idea)}</div>` : '';
-  const cls = `tj ${d.tipo}${d.abierta ? ' ab' : ''}${d.cara ? ' cara1' : ''}${d.vencida ? ' vencida' : ''}`;
-  const botones = credito && d.abierta ? `<div class="tj-bot" style="${tonos(m)}"><span class="${d.cara ? '' : 'si'}">Mi pago</span><span class="${d.cara ? 'si' : ''}">Mi tarjeta${d.falta ? '<small>Faltan 3 datos</small>' : ''}</span></div>` : '';
-  const html = idea === 'tiquete'
-    ? `<article class="${cls}" style="${tonos(m)}"><div class="cabo">${credito && d.abierta ? (d.vencida ? '<em>Venció el</em><b>15</b><em>dic</em>' : '<em>Hasta el</em><b>10</b><em>ene</em>') : sobreColor(m)}</div><div class="resto">${cab}${dentro}</div></article>`
-    : `<article class="${cls}" style="${tonos(m)}"><div class="tj-deco">${deco(d, m, idea)}</div>${cab}${dentro}</article>`;
-  return botones + html;
+  const cab = `<div class="tj-cab"><span class="tj-logo">${logo(m, idea)}</span><div><h3>${d.nombre ?? d.banco}</h3><p>${d.que}</p></div>${cifra}</div>`;
+  const botones = credito && d.abierta ? `<div class="tj-bot"><span class="${d.cara ? 'no' : 'si'}">Mi pago</span><span class="${d.cara ? 'si' : 'no'}">Mi tarjeta${d.falta ? '<small>Faltan 3 datos</small>' : ''}</span></div>` : '';
+  const dentro = d.abierta ? `<div class="tj-frente"><div class="tj-gran">${logo(m, idea)}</div>${cab}<div class="tj-cu">${cuerpo(d)}</div></div>` : cab;
+  return `<article class="tj ${d.tipo}${d.abierta ? ' ab' : ''}${d.cara ? ' cara1' : ''}${d.vencida ? ' vencida' : ''}" style="${tonos(m)}"><div class="tj-deco">${idea === 'lineas' ? lineas() : ''}</div>${botones}${dentro}</article>`;
 }
 
 export function pintar(idea, cuentas, tarjetas) {
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); }
-  const poner = (sel, datos) => {
+  const poner = (sel, datos, texto) => {
     const viejas = [...document.querySelectorAll(sel)], caja = document.createElement('div');
     caja.className = `zz ${idea}`;
-    caja.innerHTML = datos.map((d) => tarjeta(d, idea)).join('');
+    caja.innerHTML = datos.map((d) => tarjeta(d, idea)).join('') + bolsillo(texto);
     const fuera = document.createElement('div'); fuera.className = 'zz-caja'; fuera.append(caja); viejas[0].before(fuera); viejas.forEach((v) => v.remove());
   };
-  poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas);
+  poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas, true);
+  document.getElementById('tesoreria-transferir')?.remove();
   poner('.cuenta-card--tarjeta', tarjetas);
 }
