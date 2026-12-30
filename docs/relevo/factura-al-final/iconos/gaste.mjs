@@ -53,8 +53,8 @@ import * as P6 from './gaste-logos.mjs';
 const piedra='linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)',pborde='inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 0 8px rgb(0 0 0/.35),0 7px 14px rgb(0 0 0/.42)';
 const alto=n=>'data:image/webp;base64,'+readFileSync('/tmp/t/fondo-alto'+n+'.webp').toString('base64');
 const TEC='body:not(.light-theme) .mano[data-pantalla="preguntas"] .kp .kp__k{background:linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 3px 7px rgb(0 0 0/.4)!important}body:not(.light-theme) .mano[data-pantalla="preguntas"] .kp :is(.kp__k--op,.kp__k--ii,.kp__k--id,.kp__k--ed){background:linear-gradient(165deg,#2d343b,#1d2328)!important}';
-// CAS=1: las casillas y el titulo de "Mucho gusto" (ADR 394) en 7.1 y 7.2, sin tocar los fondos.
-const cssC=!process.env.CAS?'':`
+// CAS=no las quita. Las casillas y el titulo de "Mucho gusto" (ADR 394) en 7.1 y 7.2, sin tocar los fondos.
+const cssC=process.env.CAS==="no"?'':`
 body.light-theme .ent-cuadro:not(.ent-cuadro--gasto){background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2),0 0 6px rgb(13 60 44/.2),0 2px 3px rgb(13 60 44/.2),0 10px 18px -3px rgb(13 60 44/.42)!important}
 .ent-cuadros>.ent-cuadro:nth-child(1){border-radius:28px 14px!important}.ent-cuadros>.ent-cuadro:nth-child(2){border-radius:14px 28px!important}
 .ent-cuadros>.ent-cuadro:nth-child(3){border-radius:14px 28px 28px 14px!important}.ent-cuadros>.ent-cuadro:nth-child(4){border-radius:28px 14px 14px 28px!important}
