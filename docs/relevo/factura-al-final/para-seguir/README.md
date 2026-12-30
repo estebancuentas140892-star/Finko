@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo**
 > - Seguir el rediseño de Registrar desde otra cuenta, sin preguntar. Lo dejó la cuenta de Carlos Mario el 2026-12-29.
-> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D46.
+> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D48.
 > - **Nada de esto está en la app.** Son dibujos: no se han corrido las pruebas.
 
 ## 1. Escogido por Carlos Mario
@@ -23,6 +23,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 | Ya escrito, con su chulito, y con el recibo | [ver](pantallas/8d-ya-escrito.webp) |
 | Cambiar una respuesta: tocas tu globo | [ver](pantallas/8e-cambiar-una-respuesta.webp) |
 | La factura: sin sello, se arranca y se sella | [antes](pantallas/9-factura-sin-anotar.webp), [después](pantallas/9b-factura-anotada.webp) |
+| La factura cuando se abre después: tocas el dato | [ver](pantallas/9c-factura-abierta-despues.webp) |
 | Hablar, como un audio para Tino | [al abrir](pantallas/10-hablar.webp), [oyendo](pantallas/10b-hablar-oyendo.webp) |
 
 **Para tocar:** `hablar/index.html` (con `python3 -m http.server`). Trae Hablar, cambiar un dato tocándolo, y cómo se arranca y se sella la factura.
@@ -34,7 +35,8 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. La factura cuando se abre después: [tres opciones](pantallas/por-escoger-factura-despues.webp), por escoger. Recomendada: la 1, tocar el dato. No dice "Te quedan", porque la cuenta ya cambió. El ícono de "Ver recibo" es provisional.
+1. **El ícono de "Ver recibo":** el de la imagen es provisional. Se le muestra una página con varias ideas y "Seguir buscando".
+   También dos dibujos de "Cambiar una respuesta": la pregunta abierta para corregir, y la conversación con el cambio hecho.
 2. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
 3. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
 4. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
