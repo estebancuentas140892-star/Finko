@@ -117,7 +117,7 @@
   - Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)).
   - 2026-12-25. "¿A quién le debes?": Banco, Almacén (da crédito), Tienda (fía) y Otra, más la persona.
   - 2026-12-27. La tarjeta de crédito no se agrega acá: su deuda sale sola al usarla ([334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)).
-- **Sigue:** su turno. El pedido está escrito, sin pegar: [`deudas.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/deudas.md).
+- **Sigue:** su turno. El pedido: [`deudas.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/deudas.md).
 
 ## 7. Gastos: Límites
 
