@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -52,22 +52,22 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y la anterior desaparece. Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Aprueba por el número de la sección.** Se programa, se prueba todo, se publica y sale del lienzo.
+5. **Revisa con calma en el lienzo y dice cuándo aprueba,** por el número de la sección. **No se le pide el visto, ni con tarjeta** (2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo.
 
-**Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
+**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), hasta lo más mínimo: cada botón, campo, ventana y mensaje, en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
-**Nada queda desactualizado ni sobrando** (reglas del usuario, 2026-12-28 y 29, para las cuatro cuentas):
+**Nada queda desactualizado ni sobrando** (2026-12-28 y 29, para las cuatro cuentas):
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Al quitar algo,** se va lo que tenía detrás: función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato ya guardado usa no se borra.
 3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo que la gente ve o usa, y lo legal, espera su visto.
 
-**Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
+**Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
 ---
 
@@ -76,7 +76,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 
-**Claude Design dibuja y Claude Code programa** (regla del usuario, 2026-12-24):
+**Claude Design dibuja y Claude Code programa** (2026-12-24):
 
 | Quién | De qué se encarga |
 |---|---|
@@ -103,7 +103,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál le toca ahora; el siguiente, cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras (2026-12-28).
-5. **Un diseño se decide viéndolo** (2026-12-28): cómo está en el lienzo y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
+5. **Un diseño se decide viéndolo** (2026-12-28): cómo está en el lienzo y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger,** nunca para aprobar.
 6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día.
 
 ---

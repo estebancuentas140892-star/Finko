@@ -14,7 +14,7 @@
 1. **Se recorre la app de hoy y se llena la ventana de la sección:** una para los primeros pasos, otra para Inicio, otra para Gastos. No importa si queda llena.
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
-4. **Aprueba por el número de la sección:** "la 1 queda aprobada". Ahí se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
+4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** por el número de la sección: "la 1 queda aprobada". Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto, ni con una tarjeta (regla del usuario, 2026-12-30). La tarjeta es solo para escoger entre opciones. Ahí se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
 5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta.
 
 **Nunca se le muestra un diseño antiguo** (Carlos Mario, 2026-12-29; completa el paso 2):
