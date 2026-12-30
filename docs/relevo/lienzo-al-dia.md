@@ -1,66 +1,66 @@
-# El lienzo, igual a la app
+# El lienzo: cada apartado, una sola vez
 
-> Reglas del usuario (2026-12-28): **quien implementa un diseño lo actualiza también en "Finko · Rediseño",** y ahí cada ventana se ve **como está hoy, con las sugerencias aparte.**
+> Regla estricta del usuario (2026-12-29), igual para las cuatro cuentas. "Finko · Rediseño" muestra **lo que todavía no está publicado,** y nada más.
 > Revisado: 2026-12-29.
 
 ## Para qué sirve este archivo
 
-- Decir qué lleva cada página del lienzo.
-- Decir cómo se arma y cómo se pone al día después de publicar.
+- Decir cómo se trabaja un apartado en el lienzo, del primer boceto a la app.
+- Decir qué lleva cada página y cómo se pone al día.
 - Evitar que una cuenta borre lo que hizo otra.
 
-## Cuándo se actualiza
+## Los cinco pasos
 
-**Siempre al día, para que dos cuentas no trabajen en lo mismo** (regla del usuario, 2026-12-29). Lo hace la cuenta que recibió la aprobación, aunque la ventana la programe otra (regla del usuario, 2026-12-29). Cambia solo eso, con copia de lo anterior. Son cuatro momentos:
+1. **El apartado se dibuja como está hoy en la app,** con todo su procedimiento. Ejemplo: agregar una tarjeta en Mis cuentas, desde el primer toque hasta que queda guardada.
+2. **Cada cambio que el usuario acepta se aplica en ese mismo boceto,** el mismo día. El anterior deja de verse. No hay versiones, ni "antes", ni opciones que no escogió. Se cambia en **todos** los cuadros donde sale esa pantalla, en claro y en oscuro, y se miran uno por uno antes de avisar.
+3. **Mientras se diseña no se prueba ni se publica.** Solo ideas y el lienzo al día. El boceto puede salir de la app armada en una rama: eso no es publicarlo.
+4. **Cuando dice "aprobado"** a ese apartado, se programa y se hacen todas las pruebas, en todos los escenarios y en los tres niveles ([niveles](../contexto/niveles.md)). Lo que pueda fallar va al lado, como **"Posible falla"**: qué pasa y la propuesta. Mientras lo decide, se sigue con lo que está bien.
+5. **Ya en la app, el apartado se borra del lienzo.** Si sigue ahí, es que falta.
 
-1. **Al empezar algo:** en "Cómo van" de su página, "EN PROCESO", con el nombre de la cuenta. El título de ese tablero también lo dice.
-2. **Al aprobar él el diseño en el chat:** en ese momento, antes de las pruebas y de publicar, se le avisa y reemplaza al dibujo anterior. Salen las versiones viejas y las opciones que no escogió, para que no parezcan cosas por cambiar. Queda bajo **"Te falta revisar"**, con su número.
-3. **Al aprobarlo él aquí, por su número:** "Cómo van" lo dice. Solo entonces se hacen todas las pruebas y se publica.
-4. **Aprobado y publicado:** sale del lienzo. **La sección termina cuando su página queda vacía** (regla del usuario, 2026-12-29). Antes no se prepara la siguiente.
+**Escoger una opción o decir "me encanta" no es aprobar el apartado:** es el paso 2.
 
-- Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
-- Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
+## El título dice en qué va
+
+`4. Dónde está tu dinero, en claro · EN DISEÑO`
+
+| Estado | Qué significa |
+|---|---|
+| `EN DISEÑO` | Se está cambiando, o espera su visto. No se prueba |
+| `APROBADO` | Dijo "aprobado". Se programa y se prueba |
+| `EN PAUSA` | Lo dejó para después |
+
+- "Cómo van", la nota azul de cada página, dice lo mismo y **qué cuenta lo lleva.** Se mira antes de empezar, además de `pnpm run relevo`.
+- El texto debajo de cada celular dice qué hizo la persona y qué responde Finko. **Nunca qué cambió:** ni "NUEVO", ni "CORREGIDO", ni "ahora".
 
 ## Qué hay hoy en el lienzo
 
-- **"1 Primera impresión"**, **"3 Registrar"**, **"Otras ventanas, por publicar"** (arriba lo aprobado; abajo lo que escogió y espera su visto) y **"Contexto"** (las reglas que lee Claude Design). Nada más.
-- Los dibujos anteriores se quitaron el 2026-12-28 porque ya no eran la app. Hay copia completa en los archivos del proyecto de Carlos Mario, en `lienzo/completo-2026-12-28/`. Ahí está Fijos, aprobado y sin llegar a la app.
+- **"1 Primera impresión"**, **"3 Registrar"**, **"Otras ventanas, por publicar"** y **"Contexto"** (las reglas que lee Claude Design). Nada más.
+- Se ordenó con esta regla el 2026-12-29. La copia de como estaba antes: archivos del proyecto de Astrid, `lienzo/copia-2026-12-29-antes-de-ordenar/`. Una más vieja, con Fijos: archivos del proyecto de Carlos Mario, `lienzo/completo-2026-12-28/`.
 - **Las demás ventanas se crean una por una,** en el orden de [DISENO](../DISENO.md), sección 7, cuando el usuario diga que la anterior quedó lista.
 
 ## Qué lleva cada página
 
 | Parte | Qué muestra | Quién la cambia |
 |---|---|---|
-| **Recorrido** | **Todo lo que una persona puede hacer en esa ventana** (regla del usuario, 2026-12-29), con la app real. Cada apartado lleva número y nombre, y cada celular, una acción: cada botón, deslizar, volver, cerrar, dejar vacío, escribir mal, casos extremos y tamaños. Claro a la izquierda, oscuro a la derecha. Debajo de cada celular, qué hizo la persona y qué responde Finko | La cuenta que publica |
+| **Apartados** | **Todo lo que una persona puede hacer en esa ventana.** Cada uno con número y nombre, y cada celular, una acción: cada botón, deslizar, volver, cerrar, dejar vacío, escribir mal, casos extremos y tamaños. Claro a la izquierda, oscuro a la derecha | La cuenta que lo lleva |
+| **Posible falla** | A la derecha de su apartado, con dos celulares: "Lo que falla" y "Mi propuesta" | Cualquier cuenta |
 | **Tócalo** | El recorrido, para tocarlo como en el celular | Sale solo |
-| **Errores** | Aparte, abajo: lo que falló en el recorrido. Cada uno con dos celulares, hoy y con el cambio, dónde pasa y la propuesta. Se corrigen con el usuario | Cualquier cuenta |
 | **Cambios, "Escribe aquí"** | Lo que pide el usuario | Solo el usuario ([más](cambios-en-el-lienzo.md)) |
 
 - **Se recorre como quien menos sabe usar un celular:** toca dos veces, pega cualquier cosa, escribe donde no es, deja vacío, se devuelve y cierra a la mitad.
 - Si la ventana cambia con el nivel, el recorrido la muestra en los tres.
-- También se prueba **para personas con discapacidad:** letra al doble, alto contraste, celular acostado, solo teclado y lector de pantalla. Siempre en claro y en oscuro.
-- Un error con su propuesta escogida pasa a su cuadro, ya aplicada.
-- **Todo se ve tal cual la app** (regla del usuario, 2026-12-29). Lo que no esté en ella va abajo, bajo el título "TODAVÍA NO ESTÁ EN LA APP". Nunca se mezclan.
+- **Lo que se mueve en la app, se mueve en el lienzo,** en cada cuadro donde sale: una captura lo deja quieto.
+- Una falla con su propuesta aceptada pasa a su cuadro, ya aplicada, y el tablero de la falla se quita.
 
-## Mostrar, aprobar, publicar, borrar
+## Al borrar un apartado
 
-Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el lienzo no es un depósito de bocetos. Cada ventana lleva sus apartados numerados, y se trabaja **un apartado a la vez:**
+**Solo se borra lo que cumple las tres:** el usuario lo vio aplicado ahí, lo aprobó por su número y ya está en la app, comprobado. Lo que nadie ha revisado se queda.
 
-1. Se sigue la forma de trabajar de [METODO](../METODO.md), sección 3: diseño aprobado en el chat, lienzo, revisión, aprobación por número, pruebas y publicación.
-2. Pide los cambios en el chat o en "Escribe aquí".
-3. Lo que aparezca al probar va a Errores, con su imagen, dónde pasa y la propuesta.
-4. Aprobado y publicado, el apartado **se quita del todo,** también su pantalla. En el lienzo queda solo lo que falta: si algo sigue ahí, parece que le falta algo.
-
-**Al quitar un apartado.** No espera que el usuario lo pruebe en su celular: si encuentra algo, lo dice y vuelve al lienzo.
-
-- Se quita ese cuadro y su título, solo en el tema que dijo.
-- Los demás suben para que no quede un hueco. Conservan su número y su título: con ellos se aprueban.
-- Quita cada cuenta lo suyo, cuando lo publica. Lo que otra tiene en marcha no se toca.
 - Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
+- Se quita el cuadro y su título, solo en el tema que dijo. Los demás suben, con su mismo número: con él se aprueban.
+- Quita cada cuenta lo suyo. Lo que otra tiene a medias se puede acomodar, nunca borrar.
 - En el recorrido, su renglón lleva `visto: ['claro']`, para que no se vuelva a dibujar.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).
-
-**Solo se borra lo que cumple las tres:** el usuario lo vio aplicado ahí, lo aprobó por su número y ya está en la app. Lo que nadie ha revisado se queda, aunque no se le haya encontrado ningún error.
 
 ## Pasos
 
@@ -70,11 +70,13 @@ Regla del usuario (2026-12-28 y 2026-12-29), igual para las cuatro cuentas: el l
    ```bash
    pnpm run lienzo ~/lienzo primera-impresion
    ```
-   Si una sugerencia ya está programada en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
+   Si el diseño está en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
 4. Mirar las imágenes y los tableros antes de subir.
 5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
 6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.
-7. En "Cómo van" de esa página, pasar el cambio a `Ya en la app`.
+7. En "Cómo van" de esa página, decir en qué quedó cada apartado.
+
+Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
 
 **Si responde que alguien guardó antes:** no se fuerza. Se vuelve al paso 2. El lienzo no guarda versiones que se puedan recuperar: antes de quitar algo, se copia.
 
