@@ -319,7 +319,7 @@
      Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
      nunca va solo: siempre con su nombre o su ícono. `-fuerte` es para el
      ícono y la figura. El rojo sigue siendo solo de lo vencido. */
-  --fk-parte-gast: linear-gradient(150deg, #623508, #4b2700);   /* durazno */
+  --fk-parte-gast: linear-gradient(150deg, #6b2f10, #521f06);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
   --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
   --fk-dia-otras: linear-gradient(155deg, #3d2a1a, #312114);     /* las demás juntas y las que faltan */
@@ -327,7 +327,7 @@
   --fk-dia-trazo: #ffd3ae;     /* el dibujo de una categoría */
   --fk-dia-riel: #6e3e14;      /* lo que falta de una barra */
   --fk-dia-raya: #2c3633;
-  --fk-parte-fijos: linear-gradient(150deg, #064e60, #023a49);   /* cielo */
+  --fk-parte-fijos: linear-gradient(150deg, #0a4a74, #063558);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
   --fk-parte-deudas: linear-gradient(150deg, #6d273c, #4e1828);   /* rosado */
   --fk-parte-deudas-fuerte: #feb7b9;
