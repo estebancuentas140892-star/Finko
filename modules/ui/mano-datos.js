@@ -16,7 +16,7 @@ import { esTarjeta } from '../dominio/compromisos/logic/deudas-plan.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
 import { calcularProgreso } from '../dominio/presupuesto/logic.js';
 import { normal } from '../dominio/documentos/entender.js';
-import { costoGMF, retirosGMFDelMes, trasladoMismoBanco } from '../infra/gmf.js';
+import { costoGMF, retirosGMFDelMes, trasladoExento } from '../infra/gmf.js';
 import { dineroDeInicio } from '../infra/inicio.js';
 import { interesDelPago } from '../infra/interes-deuda.js';
 import { proyectarInversion } from '../infra/portafolio.js';
@@ -140,11 +140,11 @@ const _SACAN = new Set(['gasto', 'transferir', 'pago-fijo', 'abono', 'inversion'
 /** Los que lo suben. */
 const _SUBEN = new Set(['ingreso', 'me-pagaron']);
 
-/** El 4x1000 de pasar dinero, como lo cobra el banco (ADR 165). */
+/** El 4x1000 de pasar dinero, como lo cobra el banco (ADR 165 y 403). */
 export function cobroDelGobierno(m, s) {
   const origen = cuentaDe(m, s);
   const destino = destinoDe(m, s);
-  if (!origen || !destino || trasladoMismoBanco(origen, destino)) return 0;
+  if (!origen || !destino || trasladoExento(origen, destino, m.fecha)) return 0;
   return costoGMF(origen, m.monto, retirosGMFDelMes(origen.id, s, m.fecha));
 }
 
