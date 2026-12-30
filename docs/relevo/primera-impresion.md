@@ -18,7 +18,7 @@
 
 ## Qué espera su visto
 
-- **La ventana 1,** función por función: "apruebo Entrar con tu familia" ([cómo](lienzo-al-dia.md)). Faltan cinco, y cada cosa de "Qué encontré".
+- **La ventana 1,** función por función, con sus palabras ([cómo](lienzo-al-dia.md)). Faltan cinco, y cada cosa de "Qué encontré".
 - **Lo que se encontró en "Decir tu nombre",** sin aplicar porque cambia lo que Astrid vio. Se recomiendan todas:
   1. La letra crece con la letra grande del celular, y Tino le da espacio. Hoy casi no crece.
   2. Si pega un mensaje del banco como nombre, se nota y se pide solo el nombre.

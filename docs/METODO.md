@@ -52,11 +52,11 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla,** y la anterior desaparece. Sin versiones ni "antes".
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Aprueba por el número de la sección.** Se programa, se prueba todo, se publica y sale del lienzo.
+5. **Aprueba con sus palabras.** Se programa, se prueba todo, se publica y sale del lienzo. **A veces dice "publica" y quiere decir "actualiza el lienzo":** si hay duda, se le pregunta en una línea antes de subir algo a la app. Nunca se le pide una frase fija (2026-12-29).
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
-1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), hasta lo más mínimo: cada botón, campo, ventana y mensaje, en los tres niveles y con los casos extremos.
+1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
@@ -65,7 +65,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Al quitar algo,** se va lo que tenía detrás: función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato ya guardado usa no se borra.
-3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo que la gente ve o usa, y lo legal, espera su visto.
+3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo demás espera su visto.
 
 **Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 

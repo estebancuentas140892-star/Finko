@@ -188,7 +188,7 @@ export default {
   // Lo que se ve en el lienzo: una sola ventana para la sección (METODO, sección 3), con los escenarios debajo de su paso.
   // El `id` repite un paso de `grupos` o trae sus propios toques en `antes`.
   estado: 'EN DISEÑO',
-  nota: 'Una sola ventana para toda la sección, por funciones: entrar con tu familia, decir dónde está tu dinero, decir cuánto hay, agregar otro lugar y llegar a Inicio. Al final, las mejoras por decidir. Usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final de cada función, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Cuando una función te guste completa, di “apruebo Entrar con tu familia”, por ejemplo.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
+  nota: 'Una sola ventana para toda la sección, por funciones: entrar con tu familia, decir dónde está tu dinero, decir cuánto hay, agregar otro lugar y llegar a Inicio. Al final, las mejoras por decidir. Usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final de cada función, lo que encontré y lo que propongo.\n\nDime con tus palabras qué cambiarías o qué te gustó. Si algo no me queda claro, te pregunto.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
   funciones: [
     {
       titulo: 'Entrar con tu familia',

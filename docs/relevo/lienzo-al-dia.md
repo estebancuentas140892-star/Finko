@@ -14,7 +14,7 @@
 1. **Se recorre la app de hoy y se llena la ventana de la sección:** una para los primeros pasos, otra para Inicio, otra para Gastos. No importa si queda llena.
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
-4. **Aprueba por el número de la sección:** "la 1 queda aprobada". Ahí se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
+4. **Aprueba con sus palabras,** la sección o una función: "quedó excelente", "publícalo". No se le pide una frase fija. Si no es claro si habla del lienzo o de la app, se le pregunta en una línea antes de subir algo a la app (Astrid, 2026-12-29). Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
 5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta. Con una función, igual: sale con su título. Lo que se encontró en ella va al final, en "Mejoras por decidir" (Astrid, 2026-12-29).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
@@ -56,7 +56,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
 
 ## Al borrar una ventana
 
-**Solo si cumple las tres:** el usuario la vio ahí, la aprobó por su número y ya está en la app, comprobada.
+**Solo si cumple las tres:** el usuario la vio ahí, la aprobó y ya está en la app, comprobada.
 
 - Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
 - Las demás conservan su número. Quita cada cuenta lo suyo: lo que otra tiene a medias, nunca.
