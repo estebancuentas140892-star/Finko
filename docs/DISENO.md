@@ -10,10 +10,10 @@
 
 | Sobre... | Manda | Por qué |
 |---|---|---|
-| las reglas de diseño | **este archivo** | lo lee cada cuenta. "Contexto", en el lienzo, es su copia |
-| una pantalla que ya está en la app | **la app y su ADR** | es lo que se usa. El lienzo se corrige |
+| las reglas de diseño | **este archivo** | "Contexto", en el lienzo, es su copia |
+| una pantalla que ya está en la app | **la app y su ADR** | es lo que se usa |
 | una pantalla aprobada sin programar | **el lienzo** | es lo último aprobado |
-| un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | tienen pruebas de contraste |
+| un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | con pruebas |
 
 **Para que sigan iguales:**
 
@@ -105,27 +105,26 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ---
 
-## 7. Pedirle algo a Claude Design
+## 7. El lienzo, y pedirle algo a Claude Design
 
-Se guarda primero en [`relevo/`](relevo/). Lleva:
+Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo quiere, en [`relevo/`](relevo/), con:
 
-1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
+1. El enlace del lienzo y "Lee completa la página Contexto".
 2. Qué quiere y para qué.
-3. Las reglas nuevas, para "Contexto".
+3. Reglas nuevas, para "Contexto".
 4. Casos extremos, error, vencido y deshacer.
 5. Cómo revisar (6) y que las sumas cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-**El lienzo se ordena como la app.** Cada "ventana" es **una sola página**, sin 2.1:
+**El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana" es **una sola página**, sin 2.1:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
-- **Una a la vez.**
 - **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
 
 ---
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirar todos sus casos y compararlo con la app y este archivo. Decir qué contradice.
-2. Usar las piezas que hay. Lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
+1. Mirar todos sus casos y compararlo con la app y este archivo. Decir qué choca.
+2. Usar las piezas que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 3. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.

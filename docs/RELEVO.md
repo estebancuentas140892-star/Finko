@@ -25,10 +25,10 @@
 
 Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mensaje.** Se deja en su bloque de acá, en `main`; en un comentario de su PR; y en "Cómo van", en el lienzo. **Cada cuenta mira los tres lugares al empezar y antes de publicar.**
 
-### Al pedirle algo a Claude Design
+### En el lienzo, y si se le pide algo a Claude Design
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
-2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
+2. Mover su estado: `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
 3. **En el lienzo, cada cuenta cambia solo el diseño que lleva,** sin esperar turno ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
@@ -76,7 +76,7 @@ Escogido no es aprobado
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
-- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
@@ -106,9 +106,6 @@ Escogido no es aprobado
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
-### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez, escritos.
-
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
 
@@ -118,20 +115,20 @@ Escogido no es aprobado
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. Qué cuenta lleva cada página: su nota "Cómo van".
 
-**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** los pedidos de abajo esperan a que llegue la suya.
+**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** la dibuja Claude Code (2026-12-30), y el texto de abajo le dice qué debe llevar. No se pega.
 
-| Orden | Pedido | Estado | Texto |
+| Orden | Ventana | Estado | Texto |
 |---|---|---|---|
 | 1b | Fijos en dos cuadros (cuenta de Linay) | pedido el 2026-12-27 | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
-| 2 | Tarjeta de crédito como medio de pago | por pegar, en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
-| 3 | Ahorro (ventanas 8 a 11) | por pegar, en su turno | [`ahorro.md`](relevo/ahorro.md) |
-| 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
-| 5 | Movimientos (14) | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
-| 6 | Me deben (15) | por pegar, en su turno | [`me-deben.md`](relevo/me-deben.md) |
-| 7 | Calendario (16) | por pegar, en su turno | [`calendario.md`](relevo/calendario.md) |
-| 8 | Análisis, con las estadísticas de Avanzado (17) | por pegar, en su turno | [`analisis.md`](relevo/analisis.md) |
-| 9 | Ajustes (18) | por pegar, en su turno | [`ajustes.md`](relevo/ajustes.md) |
-| 10 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
+| 2 | Tarjeta de crédito como medio de pago | en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
+| 3 | Ahorro (ventanas 8 a 11) | en su turno | [`ahorro.md`](relevo/ahorro.md) |
+| 4 | Mis cuentas (13) | después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
+| 5 | Movimientos (14) | después del 2 | [`movimientos.md`](relevo/movimientos.md) |
+| 6 | Me deben (15) | en su turno | [`me-deben.md`](relevo/me-deben.md) |
+| 7 | Calendario (16) | en su turno | [`calendario.md`](relevo/calendario.md) |
+| 8 | Análisis, con las estadísticas de Avanzado (17) | en su turno | [`analisis.md`](relevo/analisis.md) |
+| 9 | Ajustes (18) | en su turno | [`ajustes.md`](relevo/ajustes.md) |
+| 10 | Adjuntar la foto o el documento (MEJ.7) | después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 

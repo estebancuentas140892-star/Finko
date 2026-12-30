@@ -36,7 +36,7 @@
 |---|---|---|---|
 | 1. Entender | Qué quiere lograr, qué otra función toca y si hay una idea mejor | el usuario decidió | skill `triaje-tarea` |
 | 2. Avisar | Rama, PR en borrador y bloque en el relevo, **antes** de programar | las otras lo ven | [RELEVO](RELEVO.md), sección 1 |
-| 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
+| 3. Diseñar | Solo si cambia lo que se ve: Claude Code muestra tres opciones y monta en el lienzo la que escoja | el usuario escogió | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué falta, qué no se puede | las diferencias están decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Mostrar | En el lienzo, cómo queda | dijo "aprobado" | abajo |
 | 6. Programar | Una parte pequeña a la vez | se puede usar | [ARCHITECTURE](ARCHITECTURE.md) |
@@ -82,16 +82,16 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar un ADR, borrar y unir a `main` (su visto lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, documentos y arreglar lo que rompió.
 
-**Claude Design dibuja y Claude Code programa** (2026-12-24):
+**Claude Code dibuja y programa** (Esteban, 2026-12-30; antes dibujaba Claude Design):
 
 | Quién | De qué se encarga |
 |---|---|
-| **Claude Design** | Lo gráfico: pantallas, textos, estilos, íconos, estados y movimientos |
-| **Claude Code** | Lógica, código y pruebas. También escribe los pedidos para Claude Design |
-| **El usuario** | Pega el pedido y lo aprueba. Dibuja a Tino |
+| **Claude Code** | Las opciones, el lienzo, la lógica, el código y las pruebas |
+| **El usuario** | Escoge y aprueba. Dibuja a Tino |
+| **Claude Design** | Solo cuando el usuario lo pida ([DISENO](DISENO.md), sección 7) |
 
-- **Claude Code no inventa pantallas.** Si falta un dibujo, escribe el pedido ([DISENO](DISENO.md), sección 7) y adelanta lo que no se ve.
-- **Sin pedido:** un arreglo que deja la pantalla como fue aprobada.
+- **Ninguna pantalla nueva se programa sin que la apruebe en el lienzo.** Mientras tanto se adelanta lo que no se ve.
+- **Sin mostrar opciones:** un arreglo que deja la pantalla como fue aprobada.
 
 ---
 

@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: correcciones de Fijos
 
-> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: una parte dibujada, lo demás por pegar.**
+> Revisado: 2026-12-27, por la cuenta de Linay. **Estado: una parte dibujada, lo demás por dibujar.**
 > **Ya quedó en el lienzo, revisado:** la nevera fuera, cada pago en su ficha, el teléfono del plan del celular, las sumas, y pagar y deshacer en "Tócalo".
 > **Falta** lo del mensaje de abajo. **Pedido a Claude Design el 2026-12-27,** con seis imágenes: `barra-escogida`, `casos-fijos`, `casos-dia-a-dia`, `factura-que-se-llena`, `suscripciones-botones-abajo` y `usas-todos-1`.
 

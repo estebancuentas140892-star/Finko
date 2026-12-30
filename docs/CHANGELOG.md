@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(metodo): Claude Code dibuja en el lienzo · 2026-12-30
+
+Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 4. Reemplaza la del 2026-12-24.
+
+- Claude Design queda para cuando el usuario lo pida. Los diez pedidos ya no se pegan: dicen qué debe llevar cada ventana.
+
 ### docs(metodo): lo importante queda como regla, y en `main` ese día · 2026-12-30
 
 Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 6.
