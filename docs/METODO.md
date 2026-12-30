@@ -112,7 +112,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 
 **Lo que cualquiera de las cuatro personas decide en su chat vale para todas las cuentas** (regla del usuario, 2026-12-28: "ser todos en 1"). Si contradice otra regla, vale la última y se le dice.
 
-**Cuando aprueba, escoge o descarta algo, se guarda en ese momento** (2026-12-28).
+**Cuando aprueba, escoge o descarta algo** (cuándo: sección 8):
 
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Sin visto bueno: "Falta su visto".
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
@@ -148,16 +148,16 @@ Para que cualquier persona lo entienda de un vistazo (ORD.2):
 
 ## 8. Que otra cuenta pueda seguir
 
-Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo que dejó.
+Una sesión se queda sin uso **sin avisar**. **No se espera al final para guardar** (Carlos Mario, 2026-12-30): cada vez que el usuario escoge o cambia algo, y en cada avance, se sube y se pone al día el relevo.
 
 **Mientras se trabaja**
 
-1. Se sube cada parte que ya funciona, y **nunca pasa media hora sin subir**, aunque esté a medias:
+1. Aunque esté a medias, **nunca pasa media hora sin subir**:
    ```bash
    FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" -m "Sigue: archivo, función y qué falta" && git push
    ```
    Sin el "Sigue:" no deja guardar. No espera las pruebas del navegador (las rápidas de lo que se tocó, sí) ni sirve en `main`; el commit que cierra la tarea las pide todas.
-2. El bloque del [RELEVO](RELEVO.md) dice lo que no cabe ahí: lo decidido, lo que se espera y lo que falta probar.
+2. En el [RELEVO](RELEVO.md): lo decidido, lo que se espera y lo que falta probar.
 3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
 
 **Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y se cierra; se reabre si hace falta.
