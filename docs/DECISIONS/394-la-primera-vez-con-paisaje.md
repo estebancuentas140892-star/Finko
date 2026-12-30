@@ -41,8 +41,8 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
 - **D25. Una pieza blanca sobre el cielo de día marca su borde de arriba** con sombra (Astrid, 2026-12-30: "parece que no tuviera cierre en la parte superior"). Vale para la fila del lugar en "Dime cuánto hay" y para los avisos.
 - **D26. Los lugares se acomodan a cada celular, e Inicio sin lugares lleva el mismo paisaje** (Carlos Mario, 2026-12-30, [cómo](../relevo/lugares-que-se-acomodan/README.md)). El saludo sube a la altura de la flecha (Astrid, el mismo día), y la letra de esas dos pantallas no crece. La pregunta se ve una sola vez.
 - **D27. El teclado de noche, con relieve y sobre el azul del cielo** (Carlos Mario, 2026-12-30, PR 308). Cambia lo de noche de la D4, la D11 y la D20. De día, la D29.
-- **D29. El teclado de día, sobre el verde de las lomas** (2026-12-30). Lo escogió Carlos Mario y, viéndolo al lado del suyo, también Astrid ([imagen](../aprobado/teclado-lomas.jpg)). Cambia la D24: fondo claro, teclas con relieve y "Listo" en el verde de "Ver mi dinero". La franja junto a las teclas sigue el mismo tono.
 - **D28. Los avisos, centrados y con cada idea en su renglón** (ADR 400). El triángulo va junto al título.
+- **D29. El teclado de día, sobre el verde de las lomas** (2026-12-30). Lo escogió Carlos Mario y, viéndolo al lado del suyo, también Astrid ([imagen](../aprobado/teclado-lomas.jpg)). Cambia la D24: fondo claro, teclas con relieve y "Listo" en el verde de "Ver mi dinero". La franja junto a las teclas sigue el mismo tono.
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia
