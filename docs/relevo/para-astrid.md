@@ -21,7 +21,7 @@ Si ya habías empezado algo de esto, déjalo escrito en el PR para que no se hag
 
 | Qué | Dónde | En qué va |
 |---|---|---|
-| Registrar | PR 281, `claude/registrar-me-llego` | "Cambiar una respuesta" ya está escogida; siguen la factura cuando se abre después y los casos en que algo sale mal; después, Recibí, Presté, Retiré y Transferí |
+| Registrar | PR 281, `claude/registrar-me-llego` | "Cambiar una respuesta" y la factura que se abre después ya están escogidas; siguen tocar un dato, borrar y los casos en que algo sale mal; después, Recibí, Presté, Retiré y Transferí |
 | Íconos y manual | PR 298, `claude/project-thread-e1z3gw` | diecinueve escogidos; siguen los ocho que faltan de Fijos (grupos 5 y 6) y los de Más |
 | Reglas | PR 300, `claude/project-thread-9fkvli` | falta unirlo |
 
