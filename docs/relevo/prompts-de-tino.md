@@ -1309,7 +1309,7 @@ NO PONGAS: personas, animales, casas, luces, textos, letras ni números.
 
 ## 43. La mano de Tino que aprieta la casilla
 
-**Llegó el 2026-12-29** ([su dibujo](tino/tino-boton.svg)) y va en `assets/tino/tino-mano.webp`, con el café y el pelo de Tino. Solo se le cerró la muñeca con el mismo contorno. **Falta su visto en el lienzo.** Ya es la mano presionando: no se le agrega otro hundido ni rayitas (Astrid).
+**Llegó el 2026-12-29** ([su dibujo](tino/tino-boton.svg)) y va en `assets/tino/tino-mano.webp`, con el café y el pelo de Tino. Solo se le cerró la muñeca con el mismo contorno. Aprobado y en la app (SW v1186). Ya es la mano presionando: no se le agrega otro hundido ni rayitas (Astrid).
 
 - **Descartado:** la de un solo dedo, la que hizo Claude y la que salió del boceto de Claude. La otra IA lo calcó, con los dedos larguísimos y casi sin dorso. **Por eso este va sin boceto.**
 - **Se adjuntan** dos imágenes de un Tino ya aprobado, el que cierra el carriel a la fuerza ([tino-cierra.svg](../../assets/tino/tino-cierra.svg)): [sus manos de cerca](tino/mano-referencia.webp) y [el dibujo entero](tino/mano-gesto.webp). **Se pega en un chat nuevo.**
@@ -1368,7 +1368,7 @@ ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si l
 
 ## 44. "¿Dónde tienes tu dinero?", la corrección
 
-**Dibujado y en el lienzo, por aprobar** ([dibujo](tino/tino-donde.svg)).
+**Dibujado, aprobado y en la app** ([dibujo](tino/tino-donde.svg)).
 
 **Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
 

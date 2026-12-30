@@ -50,15 +50,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 **Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). El Tino de "¿Dónde tienes tu dinero?" (389), en el lienzo: **falta su visto**.
-- "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
-- **"¿Cómo te llamas?" con paisaje** (392): en la app. Su mano (43), en el lienzo: **falta su visto**.
-- **Ese estilo** (394, con la D35 del PR 281) y los colores (395): PR 295. La 4.1, [ejemplo](DISENO.md). **Se espera** su visto, 2 al 9. Sigue: 393.
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
+- **Los cuadros 2, 3 y 4** (394, con la D35 del PR 281): en la app, aprobados. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Reglas nuevas para las cuatro cuentas:** la 4.1 es [el ejemplo](DISENO.md), y cada logo, ícono o dibujo se prueba [en todos sus tamaños](contexto/niveles.md).
+- **Se espera** su visto: 5 a 9, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 2 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
+- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 5 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

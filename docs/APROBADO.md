@@ -58,13 +58,12 @@
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - 2026-12-28. Volver es la punta de la pantalla ([imagen](aprobado/primera-impresion-volver.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), y [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
-  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o noche. En la app, con [cada espacio de su color](relevo/como-te-llamas/noche.md) en oscuro. Falta su visto a la mano. [Era](aprobado/como-te-llamas.jpg).
+  - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o noche. En la app, con [cada espacio de su color](relevo/como-te-llamas/noche.md) en oscuro.
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
-  - 2026-12-29. "Entra con tu familia", en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). Escogidos [sus íconos](aprobado/primera-impresion-iconos.jpg): mandala, ruana, celular y triángulo con sombrero para avisar.
+  - 2026-12-29. Los cuadros 2, 3 y 4, en la app ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)): lo que falta en el nombre, con la mano; "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
-  - 2026-12-29. El 4.1 es [el ejemplo de la app](aprobado/la-referencia.jpg).
-- **Falta su visto:** su texto nuevo y lo demás ([394](relevo/primera-impresion.md)). **Falta dibujo:** el hijo con su mamá.
-- **Sigue:** su visto, 2 a 9.
+- **Falta su visto:** 5 a 9, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
+- **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio
 

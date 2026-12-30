@@ -1,6 +1,6 @@
 # ADR 395 - Los colores de Finko no se confunden
 
-**Estado:** Escogida por Astrid en el chat (2026-12-29). Programada en la rama del PR 295; falta su visto en el lienzo.
+**Estado:** Escogida por Astrid en el chat (2026-12-29). En la app, desde la SW v1186, solo D3 y D4. D1 y el color de Ajustes esperan su visto en el lienzo: están listos en [`por-aprobar.patch`](../relevo/colores/por-aprobar.patch).
 **Fecha:** 2026-12-29
 **Autores:** Astrid pidió mirar qué color lleva cada cosa y que no se confundan. Claude Opus 5.6 (análisis e implementación).
 **Relación:** **ajusta** los tonos del [ADR 272](272-un-color-para-cada-parte.md) y **completa** el [ADR 365](365-un-color-una-sola-idea.md). Cambia el color de los íconos del [ADR 394](394-la-primera-vez-con-paisaje.md) D7 y D8.

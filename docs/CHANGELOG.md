@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(primera-impresion): el paisaje y sus colores, en toda la primera vez · 2026-12-30
+
+SW v1186. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) y [395](DECISIONS/395-los-colores-no-se-confunden.md) D3 y D4. Aprobado por Astrid: cuadros 2, 3 y 4.
+
+- "¿Dónde tienes tu dinero?" es el ejemplo para toda la app: Tino busca en su carriel y el color va solo en el logo.
+- Tino pide "Dime dónde está tu dinero". En un celular corto lo dice el cuadro, y un lector de pantalla oye las dos frases.
+- "Entra con tu familia" se lee de un vistazo, con tres íconos propios. Los avisos llevan un triángulo con sombrero vueltiao, en naranja.
+- El logo suelto de Bancolombia es un trazo propio: en pequeño sus franjas se juntaban. Regla nueva: todo logo, ícono o dibujo se prueba en cada tamaño en que sale.
+- No salieron, porque falta su visto: los colores de las catorce secciones y el triángulo rojo.
+- Se fue el estilo que nadie usaba de la actividad reciente y de otras piezas viejas.
 
 ### chore(derechos): aviso de derechos · 2026-12-29
 
