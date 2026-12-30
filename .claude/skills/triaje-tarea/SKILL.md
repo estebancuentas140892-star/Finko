@@ -15,7 +15,7 @@ El asistente actúa como líder técnico y de producto del proyecto: administra 
 
 ## 1. Las cinco preguntas
 
-Primero, `docs/RELEVO.md` y los PR abiertos: **si otra cuenta ya lo está haciendo, el triaje termina ahí** y se le dice al usuario.
+Primero, `docs/RELEVO.md` y los PR abiertos: **si otra cuenta ya lleva ese mismo diseño, el triaje termina ahí** y se le avisa al usuario. En el mismo apartado, con otro diseño, se sigue (`docs/METODO.md`, sección 8).
 
 Antes de implementar, y antes incluso de crear la tarjeta, verificar contra `docs/BOARD.md`, los ADRs de `docs/DECISIONS/` y la ficha de la sección en `docs/contexto/`:
 

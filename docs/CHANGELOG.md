@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(metodo): dos cuentas en el mismo diseño, se avisa · 2026-12-30
+
+Regla de Astrid, para las cuatro cuentas. [METODO](METODO.md), sección 8.
+
+- En el mismo apartado se puede trabajar a la vez. Si dos cuentas llevan el mismo diseño, se para y se le avisa al usuario.
+- El bloque del relevo dice qué diseño lleva, exacto. En el lienzo, cada cuenta cambia solo el suyo.
+
 ### fix(tema): el oscuro que dejó la hora, en la primera vez · 2026-12-30
 
 SW v1191. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md) D4.
