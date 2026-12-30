@@ -34,7 +34,7 @@ body .mano[data-pantalla="preguntas"]:has(.diez) #mano-pie{background:none!impor
 export const poner=([v])=>{const q=x=>document.querySelector(x),p=q('.preg-panel');p.classList.remove('ocho');p.classList.add('diez');p.dataset.v=v;
 const S=['Almuerzo de trabajo','Comida rápida','Domicilio','Cena en familia'],op=(t,c='')=>`<button class="op ${c}">${t}</button>`,cur='<span class="cur"></span>';
 const cua=`<div class="cua">${S.map((t,i)=>op(t,['i','d'][i])).join('')}</div>`;
-p.innerHTML=v==='A'?`<p class="guia">O escoge uno</p>${cua}`:v==='B'?`<div class="campo">${cur}Almuerzo con Laura</div><p class="guia">O escoge uno</p>${cua}`:v==='C'?`${S.map((t,i)=>op(t,i?'':'i')).join('')}<button class="otra">Escribir otra cosa</button>`:'';
+p.innerHTML=v==='A'?`${cua}`:v==='B'?`<div class="campo">${cur}Almuerzo con Laura</div>${cua}`:v==='C'?`${S.map((t,i)=>op(t,i?'':'i')).join('')}<button class="otra">Escribir otra cosa</button>`:'';
 q('.preg__q').textContent='¿Qué fue?';
 const a=q('.preg-ahora'),pie=q('#mano-pie button');pie.querySelector('span').textContent='Listo';pie.querySelector('svg')?.remove();
 if(v==='A'||v==='K'){const t=document.createElement('div');t.className='preg-turno escribe';t.innerHTML=`<p class="preg-yo"><span>${v==='K'?'Almuerzo con La'+cur.replace('margin','x'):cur+'Escríbelo aquí'}</span></p><span class="preg-cara preg-cara--yo">L</span>`;a.after(t)}

@@ -60,7 +60,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `doce.mjs` | "Cambiar una respuesta" |
 | `ver-ideas.mjs`, `ver-hoja.mjs`, `armar-ver.mjs` | el ícono de "Ver recibo" (escogido: 2) |
 | `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, 7, `vermas`, `cerrar`, `otro`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
-| `hablar-mic.mjs` | Hablar, todo en el micrófono (`PASOS=0,1,4,5,6 node hablar-mic.mjs 393 787 1 mi`) |
+| `hablar-preguntas.mjs` | Hablar, como quedó (`PASOS=0,1,4,5,6 node hablar-preguntas.mjs 393 787 1 ha`). Antes de `leer.mjs`, una vez con `TIRA=1 PASOS=3`: le deja la Tira de Tino. `hablar-mic.mjs` es el de antes |
 | `leer.mjs` | Leer documento y Mensaje (`CASOS=leer node casos-tres.mjs c g 11 R light`) |
 | `catorce.mjs` | la factura: tocar un dato, dos cuentas, en pequeño y con letra grande |
 | `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |

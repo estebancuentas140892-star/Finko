@@ -25,7 +25,7 @@ const lapiz='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.800 4.200
 export const poner=([w,lap])=>{const q=x=>document.querySelector(x),p=q('.preg-panel');p.classList.remove('ocho');p.classList.add('doce');p.dataset.w=w;
 const R=[['Para qué','Restaurantes'],['Fue','Un deseo'],['Cuánto','$50.000'],['Con qué','Nequi'],['Cuándo','Hoy']];
 const pie=q('#mano-pie button');pie.querySelector('svg')?.remove();pie.querySelector('span').textContent='Dejar todo así';
-if(w==='1'){p.innerHTML='<p class="guia">Toca lo que quieras cambiar</p>';
+if(w==='1'){p.innerHTML='';
 const T=[...document.querySelectorAll('.preg-turno')],t=T[0].cloneNode(true);T[0].querySelectorAll('.preg-yo :is(img,i,b,.preg-pegado,[class*=sticker],[class*=sello])').forEach(x=>x.remove());
 t.querySelector('.preg-ella').textContent='¿Necesidad o deseo?';t.querySelector('.preg-yo').innerHTML='<span>Un deseo</span>';T[0].after(t);
 document.querySelectorAll('.preg-cara--yo').forEach(c=>c.innerHTML=lap)}
