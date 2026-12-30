@@ -106,7 +106,7 @@ const TABLEROS = [
     ['Falta lo que cobra una cuenta.', '"¿Qué me cobra esta cuenta?" todavía no tiene su lista. La armo con fuentes oficiales, como la de la tarjeta.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
-    ['Solo se sugiere lo que cambia una vez al año.', 'Si no está comprobado en ese banco, la persona escribe su cuota. El Banco Popular la cambió dos veces en 2025: no se sugiere.'],
+    ['Se sugiere lo que cambia rara vez.', 'La cuota de manejo, con su fecha, y la persona confirma. En los bancos sin valor comprobado, ella la escribe.'],
     ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.']] },
 ];
 

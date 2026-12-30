@@ -7,7 +7,7 @@
 
 - Finko **sugiere** la cuota de manejo oficial, con el banco y la fecha, y **la persona la confirma**.
 - Todo dato tiene que ser verídico. Sin fuente oficial, el campo queda vacío.
-- **Solo se ponen datos que cambian una vez al año, y comprobado** (Esteban, 2026-12-30). Los demás llegan por una API o los escribe la persona.
+- **Se ponen los datos que cambian rara vez, una o dos veces al año** (Esteban, 2026-12-30). Los demás llegan por una API o los escribe la persona.
 - La app avisa que sus valores son aproximados: el dólar, la cuota de manejo y otros cambian.
 - **Es regla permanente,** para las cuatro cuentas: [METODO](../METODO.md), sección 3.
 - Los detalles los decide Claude.
@@ -130,19 +130,24 @@ Cambió el 2026-12-30 ([cómo funciona](tarjetas-ideas/avances.md)).
 
 ### Qué se sugiere y qué escribe la persona
 
-Regla de Esteban, 2026-12-30: la cuota de manejo se sugiere solo si está comprobado que ese banco la cambia una vez al año. Comparado con las listas anteriores de cada banco:
+Regla de Esteban, 2026-12-30: **se pone lo que cambia rara vez, una o dos veces al año. Lo que tocaría vigilar todos los días, no.** Corrige lo que se entendió antes ese día, que dejaba por fuera al Popular.
 
-| Banco | Qué se vio | Qué se hace |
+| Banco | Qué se hace | Cómo ha cambiado |
 |---|---|---|
-| Popular | Clásica: $29.500 en [enero de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/70aa3ad5-f241-407d-b563-68573a4d7e86/Tarifario-2025.pdf?MOD=AJPERES&CVID=pcNEZWr), $30.000 en [julio de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c300083f-dfa2-4226-8a3b-a0e6cb74937b/Tarifario-2025-V-01072025.pdf?MOD=AJPERES&CVID=prkVbyy) y $32.000 en [enero de 2026](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c86f2b1b-e940-4c68-ba44-61d83b01dacb/Tarifario-2026.pdf?MOD=AJPERES&CVID=pGsZhQX): cambió dos veces en doce meses | **la escribe la persona** |
-| AV Villas | Clásica por trimestre: $118.800 en [septiembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+04+SEPTIEMBREv1.pdf/866337e4-b90a-3bdd-efda-a27682734be6?t=1756931695335), $125.000 en [diciembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+17+DICIEMBRE+2025.pdf/9d654ace-26dd-edab-6615-826b44e8c020?t=1765989091623) y en [enero de 2026](https://www.avvillas.com.co/documents/2920580/51181844/TARIFAS+12+ENERO+2026v1.pdf/46ce3442-b528-b8d7-9410-f9286b201c75?t=1770905732946), $130.000 en noviembre de 2026 | parece una vez al año. **Falta** ver las listas de febrero a octubre de 2026 |
-| Bancolombia, Banco de Bogotá, DAVIbank, Nu, Lulo, BBVA, Occidente, Davivienda | sin comparar con sus listas anteriores | **falta.** Mientras tanto, la escribe la persona |
+| Popular | se sugieren la cuota y el seguro | Clásica: $29.500 en [enero de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/70aa3ad5-f241-407d-b563-68573a4d7e86/Tarifario-2025.pdf?MOD=AJPERES&CVID=pcNEZWr), $30.000 en [julio de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c300083f-dfa2-4226-8a3b-a0e6cb74937b/Tarifario-2025-V-01072025.pdf?MOD=AJPERES&CVID=prkVbyy) y $32.000 en [enero de 2026](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c86f2b1b-e940-4c68-ba44-61d83b01dacb/Tarifario-2026.pdf?MOD=AJPERES&CVID=pGsZhQX) |
+| AV Villas | se sugieren la cuota y el seguro | Clásica por trimestre: $118.800 en [septiembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+04+SEPTIEMBREv1.pdf/866337e4-b90a-3bdd-efda-a27682734be6?t=1756931695335), $125.000 en [diciembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+17+DICIEMBRE+2025.pdf/9d654ace-26dd-edab-6615-826b44e8c020?t=1765989091623) y en [enero de 2026](https://www.avvillas.com.co/documents/2920580/51181844/TARIFAS+12+ENERO+2026v1.pdf/46ce3442-b528-b8d7-9410-f9286b201c75?t=1770905732946), $130.000 en noviembre de 2026 |
+| Bancolombia | se sugiere la cuota | sin comparar con su lista anterior |
+| DAVIbank | se sugiere la cuota. El seguro depende de la deuda: lo escribe la persona | sin comparar |
+| Nu | $0 los dos | sin comparar |
+| Banco de Bogotá, Lulo, BBVA, Occidente, Davivienda | la escribe la persona, porque falta comprobar el valor | |
 
-**El seguro de vida deudor lo escribe siempre la persona:** el del Popular subió a mitad de 2026, y en otros depende de la deuda.
+- Cada valor lleva su fecha. Vencido, no se muestra.
+- La persona siempre confirma.
+- **Falta** que Esteban apruebe los valores antes de que entren a la app.
 
 ### Los valores leídos
 
-Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. **Manda la tabla de arriba:** hoy ninguno se sugiere todavía. Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
+Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. **Manda la tabla de arriba.** Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
 
 | Banco | Cuota de manejo | Seguro de vida deudor | Rige desde |
 |---|---|---|---|
@@ -176,7 +181,7 @@ Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** q
 - **Seguro al mes, AV Villas:** $4.179 Clásica, $4.230 Gold, $4.593 Platinum, $4.812 Black, $3.294 Facilísima, $7.346 Dinero Extra.
 - **Seguro al mes, DAVIbank:** $0 hasta $50.000 de deuda; $3.290 hasta $500.000; $4.390 hasta $2.500.000; $5.490 hasta $5.000.000; $6.290 de ahí en adelante.
 - **Una tarjeta adicional** (amparada) vale la mitad en Bogotá, DAVIbank y Popular. En AV Villas tiene su propio valor.
-- **No siempre cambia una sola vez al año:** el seguro del Popular subió entre mayo y octubre de 2026. Por eso se guarda la fecha de cada valor y, si vence, no se muestra.
+- **A veces cambia dos veces al año:** el seguro del Popular subió entre mayo y octubre de 2026. Por eso se guarda la fecha de cada valor y, si vence, no se muestra.
 - Un banco puede subir una tarifa si [avisa 45 días antes](https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45054). La norma no dice cada cuánto.
 - No se encontró una API de cuotas de manejo.
 - **UVT de 2027:** varios medios dicen que la DIAN la fijó en $55.673, el valor que ya tiene la app, con la Resolución 000045 del 23 de diciembre de 2026 ([Infobae](https://www.infobae.com/colombia/2026/12/29/la-dian-fijo-la-uvt-para-2027-y-asi-incide-en-la-declaracion-de-renta-el-pago-de-impuestos-el-4x1000-sanciones-y-deducciones/)). Falta poner su número en `constants.js`: lo lleva la cuenta de Astrid.
