@@ -6,7 +6,7 @@
 
 ## Contexto
 
-Astrid pidió dejar al Tino de siempre, que es más entrañable, pero sin su carriel cortado, con la línea dorada curva como en Gasté y con la parte de abajo a juego con la de arriba. Además, alguien podría confundirlo con una rata. Escogió viéndolo ([imagen](../aprobado/como-te-llamas.jpg)).
+Astrid pidió dejar al Tino de siempre, que es más entrañable, pero sin su carriel cortado, con la línea dorada curva como en Gasté y con la parte de abajo a juego con la de arriba. Además, alguien podría confundirlo con una rata. Escogió viéndolo .
 
 ## Decisión
 

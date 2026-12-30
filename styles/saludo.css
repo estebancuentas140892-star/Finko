@@ -109,6 +109,10 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-casilla--falta .pu-casilla__marca { background: var(--fk-noche-farol); }
 }
+/* "Continuar", en el verde de "Lo hago después" y con la letra más gruesa (ADR 394 D10). */
+@media (max-width: 1023px) {
+  body:not(.kid) .primer-uso .pu--saludo .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); font-size: min(1.375rem, 6.6vw); font-weight: 800; text-shadow: var(--fk-boton-letra); }
+}
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
    vista, quien habla es Finko. */

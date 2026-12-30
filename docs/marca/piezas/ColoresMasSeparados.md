@@ -1,1 +1,1 @@
-ADR 395, en el PR 295. Son de la cuenta de Astrid: falta su visto. Mientras tanto se usan los de la app. Cambian todos a la vez, nunca uno solo. Astrid propuso también que el aviso de "falta algo" vaya en naranja, para que no se confunda con el dorado.
+ADR 395. Son de la cuenta de Astrid: falta su visto. Mientras tanto se usan los de la app. Cambian todos a la vez, nunca uno solo. Astrid propuso también que el aviso de "falta algo" vaya en naranja, para que no se confunda con el dorado.

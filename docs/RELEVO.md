@@ -29,13 +29,13 @@ Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mens
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. **Dibujar en el lienzo, una cuenta a la vez:** la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario. **"Hoy" no espera turno:** la cambia quien publica, solo la de su ventana ([cómo](relevo/lienzo-al-dia.md)).
+3. **Dibujar en el lienzo, una cuenta a la vez:** la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario. **Lo acordado no espera turno:** se aplica en su apartado ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
 ### Al terminar o hacer una pausa
 
-- **Terminado:** si cambió lo que se ve, su ventana queda al día en el lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
+- **Terminado:** su apartado sale del lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
 - **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
 - **Lo que el usuario aprobó** ya está en [APROBADO](APROBADO.md): se escribe en el momento, no al final.
 
@@ -47,18 +47,19 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
-**Vamos en:** Primera impresión. Las cuatro cuentas trabajan en esta hasta que el usuario diga que quedó satisfecho ([METODO](METODO.md), sección 3). Sigue Inicio.
+**Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
-- "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
-- **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
-- **Ese estilo en las demás** (394): rama `claude/project-thread-qj7g1a`, en el lienzo. **Se espera** su visto. Sigue: 393.
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
+- **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md). La 1 se está armando así.
+- La 4.1 es [el ejemplo](DISENO.md); cada logo, [en sus tamaños](contexto/niveles.md).
+- **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 2 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
+- Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
@@ -72,7 +73,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca (cuenta de Carlos Mario)
-- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). **Se espera:** que lo revise y su visto a las puntas en cuadrícula, para pasarlas a DISENO.
+- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). **En pausa,** las puntas en cuadrícula: el 2026-12-29 dijo que sí y luego pidió ver la forma de hoy. No se aplican. **Se espera:** que escoja la forma y revise el manual.
 - **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja Arriendo y el grupo 4.
 
 ### En pausa, para quien siga

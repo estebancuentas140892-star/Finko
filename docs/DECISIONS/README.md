@@ -387,3 +387,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |
 | 347 | [La factura se ve como la que imprimen en la caja](347-la-factura-de-papel-termico.md) | Vigente (cambia D3 y D5 del 326 y D9 del 338) |
 | 348 | [Tino saluda sin cuadro](348-tino-saluda-sin-cuadro.md) | Vigente (cambia D6 del 344; completa el 346) |
+| 394 | [El paisaje y sus colores, en toda la primera vez](394-la-primera-vez-con-paisaje.md) | En curso: falta el visto (extiende el 392; cambia D10 y D22 del 385) |
+| 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
