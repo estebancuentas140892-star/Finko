@@ -1,6 +1,6 @@
 # Cómo funciona un avance
 
-> **Para qué sirve este archivo:** qué es un avance con tarjeta de crédito, comprobado en cada banco el 2026-12-30, y qué cambia en Finko. **Estado:** lo pidió Esteban. Los textos y los cambios son propuesta, falta su visto. No está programado.
+> **Para qué sirve este archivo:** qué es un avance con tarjeta de crédito, comprobado en cada banco el 2026-12-30, y qué cambia en Finko. **Estado:** lo pidió Esteban. El texto se queda (2026-12-30), sin cifras de bancos. Los cambios de la parte 3 son propuesta. No está programado.
 
 ## 1. Qué se comprobó
 
@@ -22,7 +22,7 @@ El banco presta dinero del cupo de la tarjeta. No es solo sacar efectivo. Ese di
 - **Intereses:** corren desde el primer día, también a una cuota ([Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/generacion-intereses-avances-en-tarjeta-credito), BBVA). Nu dice desde el día siguiente. Paran al pagar todo.
 - **El cobro fijo es por cada avance.** Dos de $500.000 pagan dos cobros.
 - **Sin comprobar:** si el avance paga 4x1000 en cada caso. DAVIbank lo cobra en oficina. No se escribe en la app.
-- Los valores cambian y no hay API: **la persona escribe el suyo,** como hoy.
+- **Esta tabla es solo la comprobación: ninguna de sus cifras va en la app** (Esteban, 2026-12-30). Cambian y no hay API: **la persona escribe lo que le cobra su banco,** como hoy, y Finko hace la cuenta.
 
 ## 2. El texto que cambia
 
@@ -33,12 +33,12 @@ Reemplaza "Sacar efectivo con la tarjeta de crédito", en [`cobros-de-la-tarjeta
 - **Qué es:** el banco te presta dinero del cupo de tu tarjeta. Puede llegar a tu cuenta o salir en efectivo por un cajero. Los bancos lo llaman "avance".
 - **Qué te cobran:** intereses desde el primer día, aunque sea a una cuota. Muchos bancos cobran además un valor fijo por cada avance.
 - **Quién recibe el dinero:** el préstamo, tú. El cobro y los intereses, el banco.
-- **Ejemplo:** pasas $200.000 a tu cuenta. Tu banco cobra $7.000 y, si pagas al mes, $4.000 de intereses. Devuelves $211.000. A 36 cuotas devuelves unos $289.500.
-- **Ten en cuenta:** algunos bancos lo ponen solos a 36 cuotas. Entre más cuotas, más intereses pagas.
+- **Ejemplo con cifras inventadas:** pasas $200.000 a tu cuenta. El banco cobra $10.000 por el avance y, si pagas todo al mes, $4.000 de intereses. Devuelves $214.000.
+- **Ten en cuenta:** algunos bancos lo ponen solos a muchas cuotas. Entre más cuotas, más intereses pagas. Antes de aceptar, pregúntale a tu banco cuánto cobra.
 
 *Qué se podía entender mal:* que es dinero tuyo porque aparece en tu cuenta, o que a una cuota no tiene intereses.
 
-*La cuenta:* interés de ejemplo del 2 % al mes. A 36 cuotas, $7.847 cada mes: $82.477 de intereses, más $7.000.
+*Qué cambió con lo que dijo Esteban:* el cobro de $7.000 se parecía al de un banco de verdad, y "36 cuotas" es un dato de cada banco que puede cambiar. Salieron los dos.
 
 ## 3. Qué cambia en Finko
 
