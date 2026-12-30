@@ -29,7 +29,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 **Para tocar:** `hablar/index.html` (con `python3 -m http.server`). Trae Hablar, cambiar un dato tocándolo, y cómo se arranca y se sella la factura.
 
-**Propuestos, sin su visto** (D49): [el valor, volver y cambiar una respuesta](pantallas/11b-casos-del-valor.webp), [cerrar, Deshacer y Ver más](pantallas/11c-cerrar-deshacer-ver-mas.webp), [celular pequeño](pantallas/11d-celular-pequeno.webp) y [letra grande](pantallas/11e-letra-grande.webp).
+**Propuestos, sin su visto** (D49): [el valor, volver y cambiar una respuesta](pantallas/11b-casos-del-valor.webp), [cerrar, Deshacer y Ver más](pantallas/11c-cerrar-deshacer-ver-mas.webp), [celular pequeño](pantallas/11d-celular-pequeno.webp), [letra grande](pantallas/11e-letra-grande.webp), [lo que sigue si no alcanza, la factura con dos cuentas y tocar un dato](pantallas/11f-lo-que-sigue-y-factura.webp), [la factura en pequeño y con letra grande](pantallas/11g-factura-pequeno-y-letra-grande.webp) y [Otro día](pantallas/7b-otro-dia.webp), que se rehízo con el aspecto de hoy.
 
 ## 2. Espera su respuesta
 
@@ -38,9 +38,8 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. Lo que sigue al tocar cada salida de "No alcanza" (corregir lo que tenía, pagar con dos cuentas), y tocar un dato o "Borrar" en la factura que se abre después. La factura escogida, en celular pequeño y con letra grande.
-2. Que apruebe la sección en Rediseño. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
-3. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
+1. Que apruebe la sección en Rediseño. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
+2. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
 
 **Al programar, corregir también:** al hablar, "me fue bien hoy" pone "Bien" como categoría; y en Gasté, Hablar da ejemplos de otros tipos.
 
@@ -59,7 +58,8 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `diez.mjs`, `once.mjs` | "Escribir qué fue" y cómo se ve ya escrito |
 | `doce.mjs` | "Cambiar una respuesta" |
 | `ver-ideas.mjs`, `ver-hoja.mjs`, `armar-ver.mjs` | el ícono de "Ver recibo" (escogido: 2) |
-| `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, `vermas`, `cerrar`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
+| `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, 7, `vermas`, `cerrar`, `otro`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
+| `catorce.mjs` | la factura: tocar un dato, dos cuentas, en pequeño y con letra grande |
 | `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |
 | `mov2.mjs`, `algo-ideas.mjs`, `foto-ideas.mjs`, `fac-ideas.mjs` | los íconos |
 

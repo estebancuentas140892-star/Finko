@@ -32,20 +32,23 @@ export async function correr(q,n,tema,tag,w){
  await q.addStyleTag({content:css});
  const h=await q.evaluate(()=>document.querySelector('.mano').innerHTML),volver=()=>q.evaluate(h=>{document.querySelector('.mano').innerHTML=h},h);
  const no='[...document.querySelectorAll(".casos button,.preg-yo,.preg-ella,.preg__q,.linea,#mano-pie button,.mano-valor__campo")].filter(b=>b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().right>innerWidth).map(b=>b.className+b.textContent.slice(0,30))';
- if(n==='5')for(const v of ['cambiar','vacio','cero','mucho']){await volver();
+ if(n==='5')for(const v of ['cambiar','vacio','cero','mucho','tenia']){await volver();
   await q.evaluate(([v])=>{const s=x=>document.querySelector(x),val=s('.mano-valor__campo'),i=s('#mano-monto'),pone=(t)=>{i.setAttribute('value',t);i.value=t;val.style.setProperty('--letras',Math.max(4,t.length));val.style.setProperty('--n',(t.length*.56+.3).toFixed(2))},sub=t=>{s('#preg-sub').innerHTML=t?`<p class="linea">${t}</p>`:''};
    if(v==='cambiar'){const y=s('.preg-turno .preg-yo');s('.preg-turno .preg-ella').textContent='¿Cuánto fue?';y.classList.add('antes');y.innerHTML='<span>$50.000</span>';s('.preg-ahora>label').textContent='¿Cuál es el valor?';pone('80.000');s('#mano-pie button span').textContent='Cambiar';}
+   else if(v==='tenia'){const y=s('.preg-turno .preg-yo');s('.preg-turno .preg-ella').innerHTML='Tienes $200.000<br>¿Qué pasó?';y.innerHTML='<span>Tenía más en Nequi</span>';s('.preg-ahora>label').textContent='¿Cuánto tenías?';pone('400.000');sub('Te quedan $50.000')}
    else{val.classList.add('duda');pone(v==='mucho'?'50.000.000':'0');if(v==='mucho')[...val.children].forEach(e=>e.style.setProperty('font-size','min(2.6rem,10.4vw)','important'));sub({vacio:'Escribe cuánto te costó',cero:'Si fue gratis, no hace falta anotarlo',mucho:'Son cincuenta millones de pesos'}[v]);
     if(v==='mucho'){s('.preg-ahora>label').textContent='¿Fue tanto?';s('#mano-pie button span').textContent='Sí, seguir'}}},[v]);await foto(v,await q.evaluate(no))}
- if(n==='6')for(const v of ['volver','n1','n2','n3','lista']){await volver();
+ if(n==='6')for(const v of ['volver','n1','n2','n3','lista','dos']){await volver();
   await q.evaluate(([v,CH])=>{const s=x=>document.querySelector(x),B=[...document.querySelectorAll('.preg-lista>button')];if(v==='volver'){B[1].insertAdjacentHTML('beforeend',`<span class="chulo">${CH}</span>`);return}
    const yo=document.querySelectorAll('.preg-turno .preg-yo')[1];yo.innerHTML='<span>$350.000</span>';
    const logo=B.map(b=>b.querySelector('svg').outerHTML),p=s('.preg-panel');
    if(v==='lista'||v==='n3'){B.slice(1).forEach((b,i)=>{b.querySelector('small').innerHTML+=''});if(v==='n3'){const P=p;P.classList.add('casos');s('.preg__q').textContent='En Nequi no alcanza. ¿Con qué pagaste?';B[1].classList.add('duda');B[1].querySelector('small').textContent='Nequi, te faltan $150.000';P.classList.remove('casos')}return}
    const t=document.querySelectorAll('.preg-turno')[1].cloneNode(true);t.querySelector('.preg-ella').textContent='¿Con qué pagaste?';const y=t.querySelector('.preg-yo');y.innerHTML=`${logo[1].replace('class="lg"','class="lg" width="30" height="30" style="width:30px;height:30px;margin-left:-4px"')}<span>Nequi</span>`;s('#preg-lleva').append(t);y.querySelectorAll('path').forEach(p=>{if(p.getBBox().width>8)p.setAttribute('fill','#fff'),p.style.fill='#fff'});
+   if(v==='dos'){const u=t.cloneNode(true);u.querySelector('.preg-ella').innerHTML='Tienes $200.000<br>¿Qué pasó?';u.querySelector('.preg-yo').innerHTML='<span>Pagué con dos cuentas</span>';s('#preg-lleva').append(u);s('.preg__q').textContent='Faltan $150.000\n¿Con cuál más?';B[1].remove();B[2].querySelector('small').textContent='Efectivo, no alcanza';return}
    p.classList.add('casos');p.dataset.w=v[1];
    if(v==='n1'){s('.preg__q').textContent='Tienes $200.000\n¿Qué pasó?';p.innerHTML=[[logo[1],'Tenía más en Nequi','Corriges lo que tenías'],[`<span class="dos">${logo[1]}${logo[0]}</span>`,'Pagué con dos cuentas','Una parte con cada una'],[logo[0],'Fue con otra cuenta','La escoges de nuevo']].map(([l,a,b])=>`<button class="op">${l}<span>${a}<small>${b}</small></span></button>`).join('')}
    else{s('.preg__q').textContent='Faltan $150.000\n¿Fue así?';p.innerHTML=`<button class="op">${logo[1]}<span>Nequi<small>Todo lo que tienes</small></span><b>$200.000</b></button><button class="op">${logo[0]}<span>Bancolombia<small>Lo que faltaba</small></span><b>$150.000</b></button><button class="op" style="justify-content:center">No, fue de otra forma</button><button class="si">Sí, así fue</button>`}},[v,CH]);await foto(v,await q.evaluate(no))}
+ if(n==='7'){await q.evaluate(()=>{const T=[...document.querySelectorAll('.preg-turno .preg-yo')],y=T.at(-1),g=y.querySelector('svg')?.outerHTML||'';T.find(x=>/50\.000/.test(x.textContent)).innerHTML='<span>$350.000</span>';y.innerHTML='<span style="display:grid;grid-template-columns:auto auto;gap:2px 14px"><span>Nequi</span><b style="font-weight:600">$200.000</b><span>Bancolombia</span><b style="font-weight:600">$150.000</b></span>'});await foto('dosya',await q.evaluate(no))}
  if(n==='8'){await q.addStyleTag({content:css12});await q.evaluate(poner12,['1',LAP]);await q.evaluate(([CH])=>{const y=[...document.querySelectorAll('.preg-yo')].find(x=>/50\.000/.test(x.textContent));y.innerHTML=`<span>$80.000</span><i class="cambio">${CH}</i>`;document.querySelector('.guia').textContent='Cambiaste cuánto fue';document.querySelector('#mano-pie button span').textContent='Listo'},[CH]);await foto('cambiado',await q.evaluate(no))}
 }
 
@@ -64,3 +67,16 @@ export async function cerrar(q,tema,tag,nuevos,f,P6){const L=tema==='light',S=n=
  await av(cu.des,'Quitaste este gasto','Nequi vuelve a $200.000','Volver a ponerlo');await S('deshacer');
  await q.evaluate(()=>document.querySelector('.fk-toast')?.remove());await q.click('.nav-item--registrar');await q.waitForTimeout(700);await nuevos([0,5]);
  await q.evaluate(()=>{document.querySelector('.ent-cuadro--gasto small').textContent='Sigue: Restaurantes, $50.000'});await S('reabrir')}
+
+// Otro dia: el calendario, con la barra cafe de Gaste y el panel de la misma pantalla
+export async function otro(q,tema,tag){await q.click('.preg-otra');await q.waitForTimeout(700);
+ await q.addStyleTag({content:`#mano-hoja{background:none!important}#mano-hoja::before,#mano-hoja>:not(.mini-hoja__panel){opacity:0!important}
+.mini-hoja__panel{height:404px!important;max-height:none!important;padding:0!important;border-radius:28px 28px 0 0!important;overflow:visible!important}
+${L}.mini-hoja__panel{background:linear-gradient(180deg,#d2e5d8,#d9e9de 90px,#e2e9df 260px)!important;box-shadow:inset 0 16px 20px -14px rgb(255 212 100/.8),0 0 0 8px #7fa793!important}
+${D}.mini-hoja__panel{background:linear-gradient(180deg,#343c44,#15181c)!important;box-shadow:inset 0 16px 20px -15px rgb(255 200 74/.22),0 0 0 8px #050607!important}
+.mini-hoja__panel>:not(.mini-hoja__cuerpo){display:none!important}.mini-hoja__cuerpo{height:404px!important;padding:14px 12px!important}
+.calf.calf{flex:1!important;border-radius:28px!important;padding:10px 10px 8px!important}${L}.calf.calf{${claro}}${D}.calf.calf{${piedra}}
+.calf__rejilla{flex:1!important;justify-content:space-between!important}.calf__semana>span{height:48px!important}.calf .calf__dia{font-size:1.1875rem!important;width:44px!important;height:44px!important;margin:auto!important}
+.calf .calf__dia:is([aria-pressed=true],[aria-current],.calf__dia--elegido,[aria-selected=true]){background:linear-gradient(180deg,#8a431d,#5a290f)!important;color:#ffe28c!important;border-color:#c98a4a!important;box-shadow:0 3px 6px rgb(0 0 0/.35)!important}`});
+ await q.evaluate(()=>{document.querySelector('.preg__q').textContent='¿Qué día fue?'});await q.waitForTimeout(250);
+ await q.screenshot({path:`/tmp/t/g-${tag}-otro-${tema}.png`})}
