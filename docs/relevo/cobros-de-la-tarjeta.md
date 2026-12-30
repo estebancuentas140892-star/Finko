@@ -23,21 +23,69 @@
 
 ## La explicación de cada cobro
 
-Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata, cómo se consulta y por qué se cobra. Los textos y el lugar son propuesta de Claude: **falta su visto.**
+Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata, cómo se consulta y por qué se cobra. El lugar es propuesta de Claude: **falta su visto.**
 
 - **Dónde:** en Mis cuentas, dentro de la tarjeta de crédito, una fila "Qué te puede cobrar". Abre una lista; al tocar un cobro sale su explicación con Tino (la mini-hoja del [ADR 219](../DECISIONS/219-captura-guiada.md) D9).
 - La misma explicación se abre con la ⓘ junto a la cuota de manejo y desde "Ver por qué" del consejo de Inicio. Un solo texto para los tres lugares.
 - En Avanzado queda solo la ⓘ junto a cada dato.
 
-| Cobro | Qué es | Por qué te lo cobran | Dónde verlo | Qué puedes hacer |
-|---|---|---|---|---|
-| Cuota de manejo | Lo que pagas cada mes por tener la tarjeta | Por mantenerla disponible, aunque no la uses | En tu extracto, como "Cuota de manejo" | Pregunta en tu banco cómo pagar menos o nada |
-| Seguro de vida deudor | Un seguro que paga tu deuda si mueres o quedas con una incapacidad total | El banco lo pide para que la deuda quede paga si te pasa algo | En tu extracto, como "Seguro de vida" | Pregunta si puedes usar un seguro que ya tengas |
-| Intereses | Lo que pagas por usar el dinero del banco | Porque pagas una compra en varias cuotas o no pagas el total | En tu extracto, como "Intereses" | Paga a una cuota. En casi todas las tarjetas no cobra intereses |
-| Compras en otra moneda | Una comisión por pasar la compra a pesos | Por hacer el cambio de moneda | En las tarifas de tu banco, como "Compras internacionales" | Antes de comprar, mira cuánto cobra cada tarjeta |
-| Avances | Lo que cuesta sacar efectivo con la tarjeta | Es un préstamo: cobra comisión e intereses desde el primer día | En tu extracto, como "Avances" | Úsalo solo si no tienes otra opción |
+**2026-12-30: Esteban no aprobó los primeros textos.** El del seguro confundía: hablaba de la muerte y enseguida decía "usa un seguro que ya tengas". Estos son los nuevos, y falta su visto. Las cifras de los ejemplos son inventadas.
 
-**Fuentes:** Superintendencia Financiera, [cuota de manejo](https://www.superfinanciera.gov.co/publicaciones/10097491/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-numero-tarjeta-de-credito-cuota-de-manejo-legalidad-de-su-cobro-10097491/) y [seguro de deudores](https://www.superfinanciera.gov.co/publicaciones/15943/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-no-seguro-de-vida-grupo-deudores-15943/) (cada banco decide si lo exige); [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html), que acepta un seguro propio; [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito), sobre intereses y avances. **Sin comprobar:** el nombre exacto de cada cobro en el extracto de cada banco.
+### Cuota de manejo
+
+- **Qué es:** lo que el banco te cobra por tener la tarjeta. En muchos bancos la pagas cada mes, aunque ese mes no compres nada.
+- **Quién recibe el dinero:** el banco. No baja tu deuda ni sirve para comprar.
+- **Ejemplo:** si es de $30.000 al mes, en un año pagas $360.000 solo por tener la tarjeta.
+- **Ten en cuenta:** algunas tarjetas no la cobran, y algunos bancos la quitan si compras cierta cantidad al mes. Las condiciones te las dice tu banco.
+
+*Qué se podía entender mal:* que es la cuota de una compra, que abona a la deuda o que sin usar la tarjeta no se cobra.
+
+### Seguro de vida deudor
+
+- **Qué es:** un seguro que cubre lo que debes en la tarjeta. Si tu banco lo cobra, lo pagas cada mes junto con la tarjeta.
+- **Cuándo sirve:** si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.
+- **Quién recibe el dinero:** el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.
+- **Ejemplo:** Marta debe $2.000.000 y muere. Si el seguro aprueba el caso, la aseguradora le paga esa deuda al banco. Así no se cobra de lo que Marta le dejó a su familia.
+- **Qué no hace:** no te da dinero a ti ni a tu familia, y no paga tus cuotas si te quedas sin trabajo.
+- **Ten en cuenta:** responde con la verdad lo que te pregunten sobre tu salud. Si no, la aseguradora puede negarse a pagar.
+
+*Qué se podía entender mal:* que la persona lo puede usar en vida, que la familia recibe dinero o que cubre quedarse sin trabajo.
+
+**Aparte, solo al tocar "Ya pago otro seguro de vida":** "Algunos bancos aceptan que el seguro de vida que ya pagas cubra también la deuda de la tarjeta, en lugar del seguro del banco. No es cobrar tu seguro: es cambiar cuál de los dos cubre la deuda. Tu banco te dice si lo acepta y qué debe cubrir. No canceles ninguno antes de que te lo confirme."
+
+### Intereses
+
+- **Qué son:** lo que pagas de más porque el banco te prestó el dinero de la compra.
+- **Cuándo te los cobran:** casi siempre, al pagar una compra en dos cuotas o más. En la mayoría de las tarjetas, una compra a una sola cuota, pagada a tiempo, no los tiene. Hay tarjetas que los cobran desde la primera.
+- **Quién recibe el dinero:** el banco.
+- **Ejemplo:** compras algo de $300.000 a tres cuotas, con un interés del 2 % cada mes. Pagas $300.000 de la compra y $12.000 de intereses: $312.000 en total.
+- **Ten en cuenta:** si te atrasas en un pago, se suman otros intereses, llamados "de mora".
+
+*Qué se podía entender mal:* que toda compra los tiene, que son lo mismo que la cuota de manejo o que "una cuota" es pagar una parte.
+
+### Comprar en otra moneda
+
+- **Qué es:** lo que algunos bancos cobran por pasar a pesos una compra hecha en dólares o en otra moneda.
+- **Cuándo te lo cobran:** al comprar en otro país o en una página que cobra en otra moneda, aunque estés en Colombia.
+- **Quién recibe el dinero:** el banco. No es un impuesto ni parte del precio.
+- **Ejemplo:** tu compra equivale a $200.000 y el banco cobra el 3 %. Pagas $6.000 más: $206.000 en total.
+- **Ten en cuenta:** el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.
+
+*Qué se podía entender mal:* que solo pasa al viajar, o que es un impuesto.
+
+### Sacar efectivo con la tarjeta de crédito
+
+- **Qué es:** los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.
+- **Qué te cobran:** casi siempre, un valor por cada retiro, más intereses desde el primer día.
+- **Quién recibe el dinero:** los billetes, tú. El cobro y los intereses, el banco.
+- **Ejemplo:** sacas $200.000. El banco te cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.
+- **Ten en cuenta:** sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.
+
+*Qué se podía entender mal:* que es como retirar de una cuenta, o que a una sola cuota no tiene intereses.
+
+**Dónde verlo, igual en los cinco:** "Lo que te cobraron está en tu extracto, el resumen que el banco te entrega cada mes. Si no entiendes un cobro, pregúntale al banco por qué te lo hizo." El nombre exacto de cada cobro en el extracto de cada banco está sin comprobar: no se escribe.
+
+**Fuentes:** Superintendencia Financiera, [cuota de manejo](https://www.superfinanciera.gov.co/publicaciones/10097491/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-numero-tarjeta-de-credito-cuota-de-manejo-legalidad-de-su-cobro-10097491/) y [seguro de deudores](https://www.superfinanciera.gov.co/publicaciones/15943/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-no-seguro-de-vida-grupo-deudores-15943/) (cada banco decide si lo exige); [Corte Constitucional, T-025 de 2024](https://www.corteconstitucional.gov.co/relatoria/2024/T-025-24.htm) (recibe el banco, afecta la herencia y la aseguradora puede negarse si se ocultó una enfermedad); [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html) (muerte o incapacidad del 50 % o más, y seguro propio); Bancolombia, sobre [intereses](https://www.bancolombia.com/educacion-financiera/finanzas-personales/como-saber-interes-tarjetas-de-credito) y [avances](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito).
 
 ## Banco por banco
 
