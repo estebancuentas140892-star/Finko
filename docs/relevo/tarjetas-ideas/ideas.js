@@ -1,4 +1,4 @@
-/* Muestra, no es código de la app: la tarjeta mate de Mis cuentas en tres distribuciones, montada sobre la sección real.
+/* Muestra, no es código de la app: la tarjeta mate de Mis cuentas, montada sobre la sección real.
    Los datos y los dos botones son los que Esteban ya escogió (docs/relevo/cobros-de-la-tarjeta.md). Cifras inventadas. */
 import { coloresDeTarjeta, resolverMarca } from '/modules/infra/marcas.js';
 
@@ -8,17 +8,19 @@ const PLATA = ['#ffffff', '#d5dade', '#f6f8f9', '#aeb6bc'];
 /* El logo de Bancolombia aprobado en "¿Dónde tienes tu dinero?" (ADR 394 D16): franjas más separadas, en el mismo metal. */
 const TINTA = ['#837f79', '#352f27', '#1d1a14', '#444036', '#1d1a14'];
 const FRANJAS = '<path d="M11.91 19.03c-0.37 0.17 -0.85 0.41 -1.16 0.03c-0.11 -0.14 -0.18 -0.31 -0.23 -0.48l-0.87 -2.71c-0.08 -0.27 -0.18 -0.51 -0.11 -0.79c0.04 -0.14 0.18 -0.29 0.33 -0.35c0.7 -0.3 1.4 -0.53 2.14 -0.73c1.26 -0.36 2.52 -0.66 3.8 -0.95l0.52 -0.11l0.69 -0.15l0.78 -0.16c0.47 -0.1 1.21 -0.32 1.38 0.19l0.2 0.56l0.56 1.68c0.06 0.18 0.06 0.4 -0.01 0.56c-0.11 0.22 -0.33 0.31 -0.54 0.4l-0.81 0.33l-0.78 0.31c-1.77 0.71 -3.55 1.36 -5.3 2.11l-0.3 0.13l-0.28 0.13Z" fill="currentColor" stroke="none"/><path d="M6.18 14.67c-0.3 0.11 -0.57 0.22 -0.88 0.29c-0.2 0.04 -0.54 -0.11 -0.61 -0.35l-0.5 -1.9c-0.1 -0.38 -0.28 -0.95 -0.11 -1.2c0.08 -0.13 0.2 -0.22 0.35 -0.27c2.84 -1.12 6.07 -1.96 9.08 -2.48l1.42 -0.2c0.68 -0.1 1.34 -0.14 2.03 -0.17c0.51 -0.02 1.01 -0.02 1.52 -0.01c0.34 0.01 0.52 0.15 0.63 0.46l0.63 1.73c0.04 0.12 0.07 0.28 0.03 0.4c-0.04 0.13 -0.2 0.22 -0.35 0.24l-3.58 0.75l-0.94 0.19c-1.74 0.35 -3.46 0.77 -5.16 1.31l-3.57 1.22Z" fill="currentColor" stroke="none"/><path d="M11.98 7.63l-0.9 0.17l-0.66 0.14c-0.93 0.2 -1.83 0.44 -2.75 0.71c-0.2 0.06 -0.4 0.13 -0.61 0.08c-0.21 -0.1 -0.3 -0.4 -0.38 -0.65l-0.47 -1.31c-0.05 -0.14 -0.12 -0.32 -0.04 -0.46c0.08 -0.15 0.29 -0.22 0.44 -0.29c0.29 -0.13 0.66 -0.25 0.97 -0.33c1.72 -0.49 3.47 -0.78 5.25 -0.92l0.62 -0.04l0.38 -0.03l3.07 -0.03c0.25 -0 0.47 0.25 0.57 0.47l0.66 1.45c0.04 0.09 0.07 0.22 0.02 0.31c-0.05 0.09 -0.19 0.11 -0.29 0.13l-1.21 0.12l-0.44 0.03l-0.57 0.03l-0.42 0.02l-0.32 0.02l-1.69 0.19l-0.32 0.05l-0.9 0.15Z" fill="currentColor" stroke="none"/>';
+/* La casa de Davivienda, de la misma pantalla, maciza y sin línea. En plata, porque en rojo se pierde sobre su tarjeta. */
+const PLATA_VIVA = ['#ffffff', '#e9edf0', '#b9c1c7', '#f4f6f7', '#a3acb3'];
+const CASA = '<path fill="currentColor" fill-rule="evenodd" d="M15.44 5.54l-.06 .28l-.05 0l-1.38-.66l-.55-.22l-.68-.21l-.41-.08l-.31-.02l-.31 .03l-.32 .07l-1.06 .35l-.85 .35l-.89 .44l-1.1 .63l-1.06 .68l-1.03 .74l-1.31 1.06l-.28 .31l-.3 .47l-.11 .24l-.05 .2l-.01 .2l.03 .19l.11 .26l.12 .17l.15 .14l.27 .18l.45 .17l.49 .09l.96 .01l.04 .04l-.1 .56l-.19 .56l-.35 .68l-.56 .8l-.19 .32l-.2 .52l-.1 .54l.01 .55l.08 .37l.12 .34l.14 .32l.18 .29l.21 .28l.47 .47l.27 .2l.6 .33l.65 .24l.69 .15l.48 .05l.5 0l1.13-.14l.64 .15l.65 .09l.65 .05l.65 0l.97-.09l.96-.2l.66 .1l.67 .04l.66-.05l.65-.12l.62-.2l.58-.3l.53-.38l.51-.53l.27-.41l.2-.46l.08-.36l.04-.37l-.03-.56l-.16-.54l-.17-.35l-.57-.84l-.4-.71l-.15-.38l-.12-.38l-.1-.58l.04-.04l.62 .02l.65-.07l.45-.13l.29-.14l.3-.24l.12-.16l.09-.18l.06-.3l-.01-.21l-.05-.21l-.24-.46l-.36-.45l-.76-.65l-1.2-.92l.06-.56l.24-1.19l-.02-.26l-.12-.24l-.24-.12l-.23-.05l-1.81 0l-.22 .07l-.17 .14z"/>';
 /* Los íconos aprobados de Transferí y Retiré (relevo/iconos-una-familia/registrar.json). */
 const ICONOS = { transferir: '<path d="M60.500 4.500L4.500 27c-2.700 1.100-2.700 4.700.1 5.700L22 38.500z" fill="#fff"/><path d="M62 7L27 41l-1 15.500c0 2.700 3 3.800 4.700 1.800L38 49.500l11.500 6.300c1.900 1 4 .1 4.500-2L63.500 9z" fill="#fff"/><circle cx="14" cy="50" r="13.500" fill="#000"/><circle cx="14" cy="50" r="11" fill="#fff"/><g transform="translate(14 50) scale(0.9)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>', retirar: '<path d="M6 1h52a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 12h40" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><g transform=""><rect x="18" y="12" width="28" height="34" rx="3.500" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle cx="32" cy="29" r="8.12" fill="#000"/><circle cx="32" cy="17" r="1.700" fill="#000"/><circle cx="32" cy="41" r="1.700" fill="#000"/></g><path d="M11 64V50c0-4 2-7 5-10l8-8c4-4 9 1 6 5l-4 6h16c5 0 5 6.500 1 7 3 1 3 6-1 6.500 1 3-1 7.500-4 7.500z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>' };
 const negra = (m) => (m.texto ?? '#fff').toLowerCase() !== '#ffffff';
 
-/** El logo suelto, en metal. Conserva sus colores el que se reconoce por ellos: el punto de Nequi, el rojo de Banco de Bogotá y la casa de Davivienda. */
+/** El logo suelto, en metal. Conserva sus colores el que se reconoce por ellos: el punto de Nequi y el rojo de Banco de Bogotá. */
 function logo(m) {
   if (m.id === 'Banco de Bogotá') return `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${m.simbolo}"/></svg>`;
-  const g = `tjl${serie++}`, cuerpo = m.id === 'Bancolombia' ? FRANJAS : document.getElementById(m.simbolo).innerHTML;
-  const def = (tinta) => `<defs><linearGradient id="${g}" x1="4" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse">${tinta.map((c, i) => `<stop offset="${i / (tinta.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
-  if (m.id === 'Davivienda') { const d = cuerpo.match(/ d="([^"]*)"/)[1]; return `<svg viewBox="0 0 24 24" aria-hidden="true">${def(PLATA)}<path d="${d.slice(0, d.search(/z/i) + 1)}" fill="#e5141f" stroke="url(#${g})" stroke-width="1.15" stroke-linejoin="round"/></svg>`; }
-  return `<svg viewBox="${m.id === 'Bancolombia' ? '3.4 3.3 17.2 17.2' : '0 0 24 24'}" aria-hidden="true">${def(negra(m) ? TINTA : PLATA)}${cuerpo.replace(/fill="(?!none|#fe0086)[^"]*"/g, `fill="url(#${g})"`)}</svg>`;
+  const g = `tjl${serie++}`;
+  const [cuerpo, tinta, caja] = { Bancolombia: [FRANJAS, TINTA, '3.4 3.3 17.2 17.2'], Davivienda: [CASA, PLATA_VIVA, '2.9 2.9 18.2 18.2'] }[m.id] ?? [document.getElementById(m.simbolo).innerHTML, PLATA, '0 0 24 24'];
+  return `<svg viewBox="${caja}" aria-hidden="true"><defs><linearGradient id="${g}" x1="4" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse">${tinta.map((c, i) => `<stop offset="${i / (tinta.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>${cuerpo.replace(/fill="(?!none|#fe0086)[^"]*"/g, `fill="url(#${g})"`)}</svg>`;
 }
 /** Un ícono de la familia, en el metal del hilo: lo negro del dibujo es hueco. */
 function icono(n) {
@@ -61,29 +63,17 @@ const CSS = `
 /* Mate: luz suave y pareja, sin raya. */
 .tj{--chapa:linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));background:radial-gradient(130% 120% at 12% -10%,color-mix(in srgb,var(--tj-luz),transparent 25%),transparent 62%),radial-gradient(90% 90% at 100% 110%,rgb(0 0 0/.16),transparent 70%),var(--chapa)}
 .ab .tj-cab{padding:9px 16px 0;min-height:0}
-.ab .tj-logo svg,.tj-gran svg{filter:drop-shadow(0 1px 0 rgb(255 255 255/.3)) drop-shadow(0 3px 2.5px rgb(0 0 0/.38))}
-.tj-gran{flex:none}.tj-gran svg{display:block;width:100%;height:100%}
+.ab .tj-logo svg{filter:drop-shadow(0 1px 0 rgb(255 255 255/.3)) drop-shadow(0 3px 2.5px rgb(0 0 0/.38))}
 .chip{flex:none;position:relative;width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#fdf3cf,#d9b866 45%,#f3dea0 60%,#a98439);box-shadow:inset 0 0 0 1px rgb(80 55 10/.55),0 1px 2px rgb(0 0 0/.35)}
 .chip::before,.chip::after{content:"";position:absolute;border:solid rgb(80 55 10/.6)}.chip::before{inset:10px 0;border-width:1px 0}.chip::after{inset:0 14px;border-width:0 1px}
-.onda{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;justify-self:end}
 .tj-pago .tj-k{white-space:nowrap}.tj-venc{display:inline-block;margin-bottom:4px;line-height:1.3;padding:2px 10px;border-radius:12px;background:#fff;color:#a81d29;font-weight:700}
 .tj-dat{min-height:0;padding:11px 0 3px}
-.tj-hueco{margin:7px 8px 0;padding:7px 12px 10px;border-radius:14px;background:var(--fondo);box-shadow:inset 0 2px 5px rgb(0 0 0/.3),inset 0 1px 2px rgb(0 0 0/.25),0 1px 0 rgb(255 255 255/.3)}.tj-hueco .tj-dos{margin:0}
 /* Los dos botones, abajo: al alcance del dedo. */
-.abajo .tj-bot{padding-top:7px}.abajo .tj-bot span{border-radius:10px 10px 16px 16px}.abajo .tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.abajo .tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
-.abajo .credito.ab{padding-bottom:25px}.abajo .credito.ab:last-child{padding-bottom:7px}
-/* 1. El logo con su nombre, el pago solo y lo demás hundido */
-.renglones .ab .tj-logo{width:46px;height:46px}.renglones .ab .tj-cu{padding-top:4px}
-/* 2. Como el plástico: nombre a la izquierda, logo grande a la derecha, chip a media altura */
-.plastico .tj-frente{position:relative}.plastico .ab .tj-logo{display:none}.plastico .tj-gran{position:absolute;right:16px;top:8px;width:70px;height:70px}
-.plastico .tj-chip{padding-bottom:7px}.plastico .cara1 .tj-gran{width:48px;height:48px;top:6px}
-.tj-par{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.tj-par dl{margin:0;text-align:end;font-size:.875rem;font-weight:500;white-space:nowrap}.tj-par dd{margin:0;font-size:1rem;font-weight:700}.tj-par dd+dt{margin-top:5px}
-/* 3. Todo al centro */
-.centro .tj-tres{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 18px 0}.centro .tj-gran{width:48px;height:48px;grid-column:2}
-.centro .tj-nom{text-align:center;font-size:.9375rem;font-weight:500;padding:3px 10px 0}.centro .tj-nom b{font-weight:700}
-.centro .tj-cu{padding-top:4px}.centro .tj-dos{margin-top:5px}.centro .tj-pago{text-align:center}.centro .tj-c{font-size:2.25rem}.centro .cara1 .tj-gran{width:42px;height:42px}
-@container (max-width:20.4rem){.tj-par{flex-wrap:wrap}.tj-par>div{width:100%}.tj-par dl{flex:1;display:grid;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:space-between;text-align:start}.tj-par dt:last-of-type,.tj-par dd:last-of-type{text-align:end;margin-top:0}}
-@container (max-width:19rem){.zz .tj-c{font-size:1.75rem}.zz .tj-gran{width:52px;height:52px}.tj-dos{font-size:.8125rem}.tj-par dl{font-size:.8125rem}.tj-hueco{padding-inline:9px}}
+.tj-bot{padding-top:7px}.tj-bot span{border-radius:10px 10px 16px 16px}.tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
+.credito.ab{padding-bottom:25px}.credito.ab:last-child{padding-bottom:7px}
+/* Por renglones: el logo con su nombre, el pago y lo demás, todo en el mismo margen. */
+.ab .tj-logo{width:46px;height:46px}.ab .tj-cu{padding-top:4px}
+@container (max-width:19rem){.zz .tj-c{font-size:1.75rem}.tj-dos{font-size:.8125rem}}
 
 /* La billetera: la última tarjeta queda metida en el bolsillo. El de las cuentas lleva "Transferir o retirar". */
 .zz{padding:0 5px;--c1:#8f5733;--c2:#54301b;--hilo:#e7c08a}
@@ -96,8 +86,7 @@ const CSS = `
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:nth-last-child(2){padding-bottom:32px}
 
-@container (max-width:17rem){.bols .ic{width:26px;height:26px}.bols>div span{gap:7px;font-size:1rem}.onda{display:none}}
-`;
+@container (max-width:17rem){.bols .ic{width:26px;height:26px}.bols>div span{gap:7px;font-size:1rem}`;
 
 /** El bolsillo de cuero, con su costura y la muesca del dedo. */
 function bolsillo(texto) {
@@ -108,12 +97,11 @@ function bolsillo(texto) {
 
 function tonos(m) {
   const n = negra(m);
-  return `${coloresDeTarjeta(m)};--hueco:${n ? '#e3a500' : 'color-mix(in oklab,var(--tj-bajo),#000 14%)'};--fondo:${n ? '#efb71c' : 'color-mix(in oklab,var(--tj-bajo),#000 14%)'}`;
+  return `${coloresDeTarjeta(m)};--hueco:${n ? '#e3a500' : 'color-mix(in oklab,var(--tj-bajo),#000 14%)'}`;
 }
 const $ = (n) => `$${n.toLocaleString('es-CO')}`;
-const CHIP = '<div class="chip"></div>', ONDA = '<svg class="onda" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500q1.800 2.500 0 5M10 7q3.600 5 0 10M14 4.500q5.400 7.500 0 15"/></svg>';
+const CHIP = '<div class="chip"></div>';
 
-/* Lo de adentro. La distribución solo cambia el orden: los datos son los mismos en las tres. */
 const pago = (d) => (d.tipo === 'cuenta'
   ? `<div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${$(d.saldo)}</p></div>`
   : `<div class="tj-pago"><p class="tj-k">${d.vencida ? '<span class="tj-venc">Venció el 15 de diciembre</span>' : 'Paga hasta el 10 de enero'}</p><p class="tj-c">${$(d.pago)}</p></div>`);
@@ -125,25 +113,20 @@ function datos(d) {
   const f = (v, t) => (d.falta ? `<u>${t}</u>` : v), ay = '<svg class="icon"><use href="#i-ayuda"/></svg>';
   return `<div class="tj-cu"><div class="tj-dat"><div>Cupo total<b>${$(d.cupo)}</b></div><div><span class="tj-n">Fecha de corte${ay}</span><b>${f('Día 20', 'Agrégala')}</b></div><div>Cuota de manejo<b>${f('$32.900 al mes', 'Agrégala')}</b></div><div>Vence la tarjeta<b>${f('10/28', 'Agrégalo')}</b></div><div class="tj-cob">¿Qué me cobra esta tarjeta?</div></div></div>`;
 }
-const ARMAR = {
-  renglones: (d, m, cab) => cab(d.tipo === 'credito' ? CHIP : '') + (d.cara ? datos(d) : `<div class="tj-cu">${pago(d)}</div><div class="tj-hueco">${dos(d)}${barra(d)}</div>${llave(d)}`),
-  plastico: (d, m, cab) => `<div class="tj-gran">${logo(m)}</div>${cab('')}${d.cara ? datos(d) : `<div class="tj-cu"><div class="tj-par"><div>${d.tipo === 'credito' ? `<div class="tj-chip">${CHIP}</div>` : ''}${pago(d)}</div>${d.tipo === 'credito' ? `<dl>${pares(d).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}</div>${d.tipo === 'cuenta' ? dos(d) : barra(d)}</div>${llave(d)}`}`,
-  centro: (d, m) => `<div class="tj-tres">${d.tipo === 'credito' ? CHIP : ''}<div class="tj-gran">${logo(m)}</div>${d.tipo === 'credito' ? ONDA : ''}</div><p class="tj-nom"><b>${d.banco}</b>, ${d.que.toLowerCase()}</p>${d.cara ? datos(d) : `<div class="tj-cu">${pago(d)}${dos(d)}${barra(d)}</div>${llave(d)}`}`,
-};
-function tarjeta(d, idea) {
+function tarjeta(d) {
   const m = resolverMarca(d.banco), credito = d.tipo === 'credito';
   const cab = (fin) => `<div class="tj-cab"><span class="tj-logo">${logo(m)}</span><div><h3>${d.banco}</h3><p>${d.que}</p></div>${fin}</div>`;
   const botones = credito && d.abierta ? `<div class="tj-bot"><span class="${d.cara ? 'no' : 'si'}">Mi pago</span><span class="${d.cara ? 'si' : 'no'}">Mi tarjeta${d.falta ? '<small>Faltan 3 datos</small>' : ''}</span></div>` : '';
-  const dentro = d.abierta ? `<div class="tj-frente">${ARMAR[idea](d, m, cab)}</div>` : cab(`<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`);
-  return `<article class="tj ${d.tipo}${d.abierta ? ' ab' : ''}${d.cara ? ' cara1' : ''}" style="${tonos(m)}">${idea === 'centro' ? botones + dentro : dentro + botones}</article>`;
+  const dentro = d.abierta ? `<div class="tj-frente">${cab(credito ? CHIP : '')}${d.cara ? datos(d) : `<div class="tj-cu">${pago(d)}${dos(d)}${barra(d)}</div>${llave(d)}`}</div>` : cab(`<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`);
+  return `<article class="tj ${d.tipo}${d.abierta ? ' ab' : ''}${d.cara ? ' cara1' : ''}" style="${tonos(m)}">${dentro}${botones}</article>`;
 }
 
-export function pintar(idea, cuentas, tarjetas) {
+export function pintar(cuentas, tarjetas) {
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); }
   const poner = (sel, datos, texto) => {
     const viejas = [...document.querySelectorAll(sel)], caja = document.createElement('div');
-    caja.className = `zz ${idea}${idea === 'centro' ? '' : ' abajo'}`;
-    caja.innerHTML = datos.map((d) => tarjeta(d, idea)).join('') + bolsillo(texto);
+    caja.className = 'zz';
+    caja.innerHTML = datos.map((d) => tarjeta(d)).join('') + bolsillo(texto);
     const fuera = document.createElement('div'); fuera.className = 'zz-caja'; fuera.append(caja); viejas[0].before(fuera); viejas.forEach((v) => v.remove());
   };
   poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas, true);

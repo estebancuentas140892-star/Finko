@@ -1,30 +1,23 @@
 # El aspecto de las tarjetas de Mis cuentas
 
-> **Para qué sirve este archivo:** lo que Esteban decidió el 2026-12-30 sobre cómo se ven las tarjetas y las cuentas, y las tres distribuciones entre las que escoge. **Estado:** falta que escoja. Después va al lienzo, que lleva el PR 322.
+> **Para qué sirve este archivo:** cómo se ven las tarjetas y las cuentas de Mis cuentas, según lo que Esteban escogió el 2026-12-30. **Estado:** escogido, falta en el lienzo (PR 322). No está aprobado ni en la app.
 
-![Las tres distribuciones](0-juntas.jpg)
+![La tarjeta](../../aprobado/mis-cuentas-tarjeta.jpg)
 
 **Lo que escogió:**
 
-- **Acabado mate,** en el color de su banco, con el logo en metal y suelto. Sin raya de luz.
-- **La billetera de cuero,** bajita, de la que salen las tarjetas. Transferir va en ella.
-- El chip y el logo, cada uno en su lado.
-- "Mi pago" y "Mi tarjeta", dentro de la tarjeta: el que se ve es la tarjeta misma; el otro, un hueco en su color.
-- Que parezca una tarjeta de verdad, sin motivos colombianos.
-- El logo de Bancolombia ya aprobado: el de "¿Dónde tienes tu dinero?" (ADR 394 D16).
+- **Tarjeta mate,** en el color de su banco. Sin raya de luz ni motivos colombianos.
+- **Por renglones:** el logo con su nombre y, al otro lado, el chip; el pago en grande; debe y cupo con su barra; abajo, "Mi pago" y "Mi tarjeta".
+- **Solo el botón que no se está viendo va hundido,** en el color de la tarjeta. Los datos nunca van en un hueco.
+- **La billetera de cuero,** bajita, de la que salen las tarjetas, con "Transferir" y "Retirar" y sus íconos aprobados. La fila de hoy sale.
+- **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 
 **Lo que propone Claude, falta su visto:**
 
-- En la billetera, dos opciones: "Transferir" y "Retirar", con sus íconos aprobados. La fila de hoy sale.
+- La casa de Davivienda, en plata: en rojo se pierde sobre su tarjeta roja.
 - Una tarjeta vencida lo dice en rojo, sobre blanco.
-- Conservan sus colores la casa roja de Davivienda, con borde plateado, el rojo de Banco de Bogotá y el punto de Nequi.
 
-| Distribución | Cómo es | Ojo |
-|---|---|---|
-| 1. Por renglones (recomendada) | Logo con su nombre, el pago solo, y debe y cupo en un hueco. Botones abajo | |
-| 2. Como el plástico | Logo grande a la derecha, chip a media altura. Botones abajo | En un celular pequeño es la más alta: 310 px |
-| 3. Todo al centro | Logo y pago al centro. Botones arriba | La más alta en los demás: 287 px |
+**Descartado:** metal cepillado, líneas grabadas, negra con borde de color, el logo grande a la derecha, todo al centro, la casilla blanca, el paisaje, la tejida y el tiquete.
 
-- **Descartado:** metal cepillado, líneas grabadas, negra con borde de color, la casilla blanca, el paisaje, la tejida y el tiquete.
-- Contraste medido en los textos: 5,1 a 1 o más.
-- Para rehacer las imágenes: servir la carpeta en el puerto 8123 y `node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta>`.
+- Contraste medido en los textos: 5,2 a 1 o más.
+- Para rehacer la imagen: servir la carpeta en el puerto 8123 y `node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta>`. El dibujo está en `ideas.js`.

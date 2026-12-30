@@ -1,11 +1,11 @@
-/* Las láminas de las ideas. Con la app servida en FK_URL: node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta> [idea,idea] */
+/* Las láminas de las ideas. Con la app servida en FK_URL: node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta> */
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const sale = path.resolve(process.argv[2]), URL_ = process.env.FK_URL ?? 'http://localhost:8123';
-const IDEAS = { renglones: 'Por renglones', plastico: 'Como el plástico', centro: 'Todo al centro' };
-const pedidas = process.argv[3]?.split(',') ?? Object.keys(IDEAS);
+const IDEAS = { tarjeta: 'La tarjeta mate' };
+const pedidas = Object.keys(IDEAS);
 const nequi = { tipo: 'cuenta', banco: 'Nequi', que: 'Billetera digital', saldo: 420000, gmf: 'Exenta' };
 const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta' };
 const bc = { tipo: 'credito', banco: 'Bancolombia', que: 'Tarjeta de crédito', pago: 162000, debe: 1944000, cupo: 4000000 };
@@ -19,7 +19,6 @@ const CASOS = [
   ['De noche: otro banco', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
 ];
-const todas = {};
 const nav = await chromium.launch();
 async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
   const c = await nav.newContext({ viewport: { width: w, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
@@ -29,7 +28,7 @@ async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
     compromisos: [{ id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 1944000, valorCuota: 162000, monto: 162000, diaPago: 10, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] }));
   await p.goto(`${URL_}/#tesoreria`); await p.waitForSelector('#sec-tesoreria.active .cuenta-card--tarjeta', { state: 'attached' }); await p.waitForTimeout(700);
   if (letra) await p.addStyleTag({ content: `html{font-size:${letra}%!important}` });
-  await p.evaluate(async ([i, cu, ta]) => (await import('/docs/relevo/tarjetas-ideas/ideas.js')).pintar(i, cu, ta), [idea, cuentas, tarjetas]);
+  await p.evaluate(async ([cu, ta]) => (await import('/docs/relevo/tarjetas-ideas/ideas.js')).pintar(cu, ta), [cuentas, tarjetas]);
   await p.waitForTimeout(250);
   const corte = await p.evaluate(() => [...document.querySelectorAll('.zz b,.zz h3,.zz p,.zz i,.zz em')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent));
   const alto = await p.evaluate(() => Math.round(document.querySelector('.zz .ab').getBoundingClientRect().height));
@@ -45,20 +44,12 @@ async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
 }
 await Promise.all(pedidas.map(async (idea) => {
   const f = []; for (const x of CASOS) f.push(await foto(idea, x));
-  todas[idea] = f;
+  
   if (process.env.FK_LETRA) { const g = await foto(idea, [0, 'light', 360, [nequi, ahorros], [a(bc)]], 130); await (await import('node:fs/promises')).writeFile(path.join(sale, `letra-${idea}.png`), Buffer.from(g.src.split(',')[1], 'base64')); }
-  const n = Object.keys(IDEAS).indexOf(idea) + 1, p = await nav.newPage({ viewport: { width: 2100, height: 1000 }, deviceScaleFactor: 1.5 });
+  const p = await nav.newPage({ viewport: { width: 2100, height: 1000 }, deviceScaleFactor: 1.5 });
   await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0 0 14px;font-size:40px">${n}. ${IDEAS[idea]}</h1><div style="display:flex;gap:22px">${f.map((x, i) => `<div style="width:${x.w}px"><p style="margin:0 0 8px;font-size:21px;font-weight:600">${CASOS[i][0]}</p><img src="${x.src}" style="width:${x.w}px;display:block;border-radius:30px;box-shadow:0 4px 14px #0005"></div>`).join('')}</div></body>`);
+  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0 0 14px;font-size:40px">${IDEAS[idea]}</h1><div style="display:flex;gap:22px">${f.map((x, i) => `<div style="width:${x.w}px"><p style="margin:0 0 8px;font-size:21px;font-weight:600">${CASOS[i][0]}</p><img src="${x.src}" style="width:${x.w}px;display:block;border-radius:30px;box-shadow:0 4px 14px #0005"></div>`).join('')}</div></body>`);
   await p.evaluate(() => document.fonts.ready);
-  await (await p.$('body')).screenshot({ path: path.join(sale, `${n}-${idea}.jpg`), type: 'jpeg', quality: 88 });
+  await (await p.$('body')).screenshot({ path: path.join(sale, `${idea}.jpg`), type: 'jpeg', quality: 88 });
 }));
-/* La comparación: la misma pantalla en todas las ideas, de día y de noche. */
-if (pedidas.length > 2) {
-  const p = await nav.newPage({ viewport: { width: 2150, height: 1200 }, deviceScaleFactor: 1.5 });
-  await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><div style="display:grid;grid-template-columns:repeat(${pedidas.length},393px);gap:14px 22px">${pedidas.map((i, n) => `<h2 style="margin:0;font-size:27px">${n + 1}. ${IDEAS[i]}</h2>`).join('')}${[0, 2].map((k) => pedidas.map((i) => `<div style="height:640px;overflow:hidden;border-radius:28px;box-shadow:0 4px 14px #0005"><img src="${todas[i][k].src}" style="width:393px;margin-top:-128px;display:block"></div>`).join('')).join('')}</div></body>`);
-  await p.evaluate(() => document.fonts.ready);
-  await (await p.$('body')).screenshot({ path: path.join(sale, '0-juntas.jpg'), type: 'jpeg', quality: 88 });
-}
 await nav.close();

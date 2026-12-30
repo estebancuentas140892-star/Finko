@@ -111,7 +111,7 @@ Escogido no es aprobado
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
-- **Aspecto:** mate, con billetera; [tres distribuciones](relevo/tarjetas-ideas/README.md) (PR 328). **Se espera** que escoja; después, el lienzo.
+- **Aspecto:** escogido: [mate, por renglones, con billetera](relevo/tarjetas-ideas/README.md) (PR 328). **Sigue:** montarlo en el lienzo, con el PR 322.
 
 ---
 
