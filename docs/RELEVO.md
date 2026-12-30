@@ -110,7 +110,7 @@ Escogido no es aprobado
 - **En pausa:** los diez están escritos.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. **Se espera** su visto.
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
 
 ---
 
