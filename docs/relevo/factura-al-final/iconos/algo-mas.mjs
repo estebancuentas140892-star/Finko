@@ -25,6 +25,13 @@ ${P}[data-v="B"]>.preg-plata{flex:1 1 0!important;min-height:0!important;padding
 body ${P}[data-v="C"] .preg-piezas{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 ${P}[data-v="C"] button{font-size:min(1.1875rem,2.6dvh,4.700vw)!important}${P}[data-v="C"] small{display:none}
 ${P}[data-v="C"] .preg-piezas>button:nth-child(2){border-radius:28px!important}${P}[data-v="C"] .preg-piezas>button:nth-child(3){grid-column:auto!important;border-radius:14px 28px!important}
+${P}[data-v="A"],${P}[data-v="A"] .preg-piezas{flex:none!important}
+${P}[data-v="A"] .preg-piezas{grid-auto-rows:clamp(92px,18.6dvh,150px)!important}
+${P}[data-v="A"] .preg-piezas>button{gap:min(7px,.9dvh)!important;padding:6px!important;--z:clamp(38px,8.4dvh,66px)}
+.mano[data-pantalla="preguntas"]:has(.ocho[data-v="A"]) .mano-arriba{flex:1 1 0!important;height:auto!important;min-height:0!important}
+body:not(.kid) .mano[data-pantalla="preguntas"]:has(.ocho[data-v="A"]) .anotar__resto{flex:none!important}
+.mano:has(.ocho[data-v="A"]) #mano-pie button{min-height:min(66px,8.4dvh)!important}
+body .mano[data-pantalla="preguntas"]:has(.ocho[data-v="A"]) .anotar__cuerpo{overflow:visible!important}
 body .mano[data-pantalla="preguntas"]:has(.ocho) #mano-pie{background:none!important;box-shadow:none!important}.mano:has(.ocho) #mano-pie button{width:calc(100% + 4px)!important;margin-inline:-2px!important}
 body.light-theme .mano #mano-queda{color:#0d3327!important}.mano #mano-queda{font-size:min(1.1875rem,4.900vw)!important;font-weight:600!important}
 .mano[data-pantalla="preguntas"]:has(.ocho) .anotar__resto{padding-bottom:3px!important}.mano[data-pantalla="preguntas"]:has(.ocho) .anotar__pie{padding-top:3px!important}
@@ -33,4 +40,4 @@ export const poner=([ic,v])=>{const p=document.querySelector('.preg-piezas').par
 const t=(b,i,a,c)=>{b.innerHTML=i+`<span>${a}${c?`<small>${c}</small>`:''}</span>`};t(z[0],ic.detalle,'Un detalle','Qué compraste');t(z[1],ic.foto,'Una foto','Factura o recibo');t(pl,ic.cambiar,v==='C'?'Cambiar algo':'Cambiar una respuesta',v==='B'?'Lo demás queda igual':'');
 if(v==='C')p.querySelector('.preg-piezas').append(pl),pl.classList.remove('preg-plata');
 const q=x=>document.querySelector(x),a=q('.preg-yo > .bank-avatar');if(a){const sb=q(a.querySelector('use').getAttribute('href'));a.outerHTML=`<svg viewBox="2.9 3.6 17.900 17" style="width:30px;height:30px;flex:none;margin-left:-4px;filter:drop-shadow(0 1px 1px rgb(0 0 0/.35))">${[...sb.querySelectorAll('path')].map(p=>p.outerHTML).join('')}</svg>`}
-return[...document.querySelectorAll('.ocho button,#mano-pie button,.preg__q')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).map(b=>b.textContent.trim().slice(0,22)+' '+b.scrollWidth+'/'+b.clientWidth+' '+b.scrollHeight+'/'+b.clientHeight)};
+const ch=q('.preg-charla');ch.scrollTop=1e5;return[...document.querySelectorAll('.ocho button,#mano-pie button,.preg__q')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).map(b=>b.textContent.trim().slice(0,22)+' '+b.scrollWidth+'/'+b.clientWidth+' '+b.scrollHeight+'/'+b.clientHeight)};
