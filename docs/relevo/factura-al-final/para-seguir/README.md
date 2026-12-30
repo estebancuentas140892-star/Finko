@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo**
 > - Seguir el rediseño de Registrar desde otra cuenta, sin preguntar. Lo dejó la cuenta de Carlos Mario el 2026-12-29.
-> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D50.
+> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D51.
 > - **Nada de esto está en la app.** Son dibujos: no se han corrido las pruebas.
 
 ## 1. Escogido por Carlos Mario
@@ -31,7 +31,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 **Propuestos, sin su visto** (D49): [el valor, volver y cambiar una respuesta](pantallas/11b-casos-del-valor.webp), [cerrar, Deshacer y Ver más](pantallas/11c-cerrar-deshacer-ver-mas.webp), [celular pequeño](pantallas/11d-celular-pequeno.webp), [letra grande](pantallas/11e-letra-grande.webp), [lo que sigue si no alcanza, la factura con dos cuentas y tocar un dato](pantallas/11f-lo-que-sigue-y-factura.webp), [la factura en pequeño y con letra grande](pantallas/11g-factura-pequeno-y-letra-grande.webp) y [Otro día](pantallas/7b-otro-dia.webp), que se rehízo con el aspecto de hoy.
 
-**Leer un documento o pegar un mensaje** termina en la misma factura de Hablar, y se corrige tocándola (D50). Al programarlo se usa esa pantalla.
+**Leer un documento o pegar un mensaje** termina en la misma factura de Hablar, y se corrige tocándola (D50). Cómo empiezan, qué pasa mientras lee y si no entiende: [propuesta, sin su visto](pantallas/12-leer-y-mensaje.webp) (D51).
 
 ## 2. Espera su respuesta
 
@@ -60,6 +60,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `doce.mjs` | "Cambiar una respuesta" |
 | `ver-ideas.mjs`, `ver-hoja.mjs`, `armar-ver.mjs` | el ícono de "Ver recibo" (escogido: 2) |
 | `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, 7, `vermas`, `cerrar`, `otro`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
+| `leer.mjs` | Leer documento y Mensaje (`CASOS=leer node casos-tres.mjs c g 11 R light`) |
 | `catorce.mjs` | la factura: tocar un dato, dos cuentas, en pequeño y con letra grande |
 | `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |
 | `mov2.mjs`, `algo-ideas.mjs`, `foto-ideas.mjs`, `fac-ideas.mjs` | los íconos |
