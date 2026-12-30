@@ -89,9 +89,8 @@ Escogido no es aprobado
 - **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
-- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
+- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago.
+- **Siguiente paso, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).

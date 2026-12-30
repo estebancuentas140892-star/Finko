@@ -257,7 +257,7 @@ Ficha: [`calendario`](contexto/calendario.md).
 
 | Pieza | Qué muestra | Dónde |
 |---|---|---|
-| Portada | Lo que queda del mes, lo que entra y lo que sale | `dominio/agenda/telefono.js`, `_htmlBanda()` |
+| Portada | Lo que queda del mes, lo que entra y lo que sale, con lo atrasado | `dominio/agenda/telefono.js`, `_htmlBanda()` |
 | El mes | Los días con sus marcas | `dominio/agenda/telefono.js`, `_htmlMes()` |
 | Lo que viene y lo pagado | Dos listas por fecha | `dominio/agenda/telefono.js`, `_htmlLoQueViene()` y `_htmlPagados()` |
 | Tocar un día | Lo de ese día | `dominio/agenda/telefono.js`, `htmlTacoDia()` |
