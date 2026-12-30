@@ -41,10 +41,11 @@
 
 **Cambios realizados**:
 
+- 2026-12-30 ICO.9 ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): la familia nueva de `p-*`: una figura llena, sin cuadro ni líneas negras. Su metal, de día y de noche, y su canto los escribe `scripts/metal-iconos.js` desde `COLORES`. "Carro o moto", de lo ya anotado, usa el de Carro.
 - 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): lo pagado en Fijos y en Deudas tiene tono propio (`fijos`, `deudas`) y `tejaCategoria()` lo pinta con el sello de su parte.
-- 2026-12-27 ICO.8 ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)): los `p-*` con canto de su color (`infra/cantos.js`, lo escribe `scripts/metal-iconos.js`) y tonos nuevos en Antojos y Mascotas.
-- 2026-12-27 ICO.7 ([ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md) D3): las que solo están en Fijos también son `p-*`; su color está en `COLOR_FIJO` (`scripts/metal-iconos.js`).
-- 2026-12-26 ICO.5 ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)): los `p-*` llevan el metal de los bancos en su color y las líneas en negro, iguales en los dos temas.
+- 2026-12-27 ICO.8 ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)): los `p-*` con canto de su color y tonos nuevos en Antojos y Mascotas.
+- 2026-12-27 ICO.7 ([ADR 323](../DECISIONS/323-los-logos-vivos-y-el-metal-en-fijos.md) D3): las que solo están en Fijos también son `p-*`.
+- 2026-12-26 ICO.5 ([ADR 322](../DECISIONS/322-el-metal-de-los-bancos-en-los-iconos-propios.md)): los `p-*` llevan el metal de los bancos en su color. Las líneas negras salieron con el ADR 396.
 - 2026-12-26 ICO.3 ([ADR 318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md) D3): Cuidado personal estrena el dibujo del usuario; los suyos no se simplifican.
 - 2026-12-26 ICO.2 ([ADR 319](../DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)): íconos propios `p-*` y un tono por categoría; Moto y Carro reemplazan a "Carro o moto", que queda para lo ya anotado; migración v62.
 - 2026-12-21 CAT.5 ([ADR 259](../DECISIONS/259-las-categorias-que-finko-reconoce.md)): Tecnología y 9 subcategorías en Gastos; 4 fijos (Donaciones no esencial); Negocio y Jefe o empresa en Deudas; Natillera pasa de Deudas a Metas; migración v61.

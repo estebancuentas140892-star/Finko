@@ -1,7 +1,7 @@
 # ADR 396: Una sola familia de íconos en toda la app
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada por Carlos Mario. Falta aprobar los dibujos y programarla. Al llegar a la app reemplaza la forma de los íconos de los ADR [319](319-los-iconos-propios-y-moto-aparte-de-carro.md), [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) y [353](353-las-categorias-con-grosor.md). Los colores de cada categoría no cambian.
+- **Estado:** Aceptada por Carlos Mario, con los 62 dibujos aprobados (2026-12-29). Programada en el PR 298; falta su visto para publicarla. Reemplaza la forma de los íconos de los ADR [319](319-los-iconos-propios-y-moto-aparte-de-carro.md), [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) y [353](353-las-categorias-con-grosor.md). Los colores de cada categoría no cambian.
 - **Alcance:** los íconos propios (`p-*`): las categorías de Día a día y de Fijos, y las partes de Más.
 
 ## Contexto
@@ -18,7 +18,7 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
   - **Los que faltan** suben otro poco si alguna parte no llega a 3 a 1 sobre la casilla de noche.
   - **Dos vecinos no pueden quedar iguales.** Con la fórmula, Hogar, Familia y Mascotas daban el mismo rosado: cada una lleva su propia viveza (vino claro, rosado vivo y lila apagado). También los cuatro morados: Educación tira a azul, Tecnología se apaga, y Entretenimiento y Ropa llevan su viveza.
   - **Un logo casi negro** pasa a otro color de su marca o a un tono claro, a mano: Bancolombia, amarillo.
-  - Al programarlo son colores fijos por tema en `tokens.css`, no un cálculo en pantalla. La fórmula está en [`armar.mjs`](../relevo/iconos-una-familia/armar.mjs).
+  - En la app son colores fijos, no un cálculo en pantalla: ver D7.
 - **D5. Todo ícono parte de lo que eso es en Colombia** (Carlos Mario, 2026-12-29, al escoger el morral, las crispetas y la ruana). Antes de dibujarlo se busca con qué se relaciona acá: la ruana para la ropa, la greca para el café.
   - **Primero se entiende.** Si lo de acá no se reconoce de una, o se pierde a 24 px, gana la figura conocida.
   - **No se fuerza ni se vuelve disfraz:** un objeto real de la casa o la calle, no una bandera ni un mapa.
@@ -28,6 +28,14 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
   1. **Primero, su relación con Colombia.**
   2. **Una figura totalmente distinta** a la de los demás, para diferenciarlo.
   3. **Se ve muy bien en pequeño:** se mira a 24 px, de día y de noche, antes de mostrarlo. El que no pasa no se muestra.
+
+- **D7. Cómo queda en la app** (2026-12-30).
+  - Cada archivo de `assets/svg/iconos/propios/` es **un solo trazo lleno, sin color**. El color vive en `COLORES`, de `scripts/metal-iconos.js`, que calcula sus tonos y escribe dos degradados por ícono en `index.html` y su canto en `styles/iconos.css`. El tema escoge cuál se ve.
+  - **También en el buscador:** cada parte lleva el mismo dibujo que en Más; antes eran íconos de línea. "Guardar una copia" también estrena el suyo.
+  - **En la barra,** Inicio, Gastos y Ahorro cambian de figura y conservan su metal plateado, y dorado el abierto.
+  - "Carro o moto", que solo queda en lo ya anotado, usa el de Carro.
+  - **Quedan para su turno,** con los de antes: los sellos de Inicio y las ventanas de Registrar. Los nueve de Registrar llegan con el PR 281.
+  - En un celular limitado van sin sombra.
 
 ## Consecuencias
 
