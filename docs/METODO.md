@@ -69,8 +69,8 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 
 **Todo dato financiero, y cada frase que lo explica, es verídico** (Esteban, 2026-12-30). **Claude lo comprueba en la fuente oficial, aunque lo pida una de las cuatro.** Si no coincide, se dice. Vencido o sin confirmar texto y fecha, no se publica ([cómo](relevo/cobros-de-la-tarjeta.md)).
 
-1. **Cambia una vez al año, comprobado:** de ley (salario mínimo, IPC), se pone. De un banco (cuota de manejo), se sugiere y la persona confirma.
-2. **Cambia más seguido, o no se sabe cada cuánto:** no se pone. Por API (dólar, interés máximo) o la persona lo escribe.
+1. **Cambia rara vez, una o dos al año:** se pone, con su fecha. Si es de un banco (cuota de manejo), se sugiere y la persona confirma.
+2. **Cambia seguido, y tocaría vigilarlo:** no se pone. Por API (dólar, interés máximo) o la persona lo escribe.
 3. **Los tarifarios se revisan de noviembre a enero.** Esteban aprueba los valores nuevos.
 
 **Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, se quita lo que sobra ([OPERACION](OPERACION.md), 4).
