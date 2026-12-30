@@ -24,19 +24,19 @@
 
 - Gasté como una conversación con Tino, y el aspecto de cada pregunta.
 - "¿Quieres agregar algo más?" (D42) y "Escribir qué fue", como un mensaje a Tino (D46).
+- Lo ya escrito se ve en su casilla, con un chulito verde, y se toca para cambiarlo. Con el recibo guardado, igual, y Tino dice "Ya está todo".
 - La factura: sale sin sello, y "Anotar gasto" la arranca y la sella (D44).
 - Hablar como un audio, y corregir tocando la factura (D45).
 - "Bus, taxi y apps" pasa a llamarse "Transporte" (D30).
 
 **Falta, en este orden:**
 
-1. Cómo se ve lo ya escrito y el recibo guardado. Hay tres opciones y se recomienda la 1, con su chulito (`para-seguir/pantallas/por-escoger-ya-escrito.webp`); no ha escogido.
-2. "Cambiar una respuesta", con el aspecto nuevo: tres opciones, sin empezar.
-3. Que decida si al leer un documento o pegar un mensaje también sale la factura, como al hablar. Se recomienda que sí.
-4. La factura cuando se abre después. Y los casos: dejar vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Otro día, Ver más, celular pequeño y letra grande.
-5. Su visto: "apruebo Anotar un gasto".
-6. Recibí, Presté, Retiré y Transferí, de a uno. En el lienzo dicen "DISEÑO ANTERIOR".
-7. Con la sección aprobada, traer `main` a la rama (choca en 11 archivos), programar y probar. Mandan las reglas de `main`: el cuidado en naranja o ámbar (ADR 395). De íconos queda una sola línea en DISENO, la del PR 298.
+1. "Cambiar una respuesta", con el aspecto nuevo: tres opciones, sin empezar.
+2. Que decida si al leer un documento o pegar un mensaje también sale la factura, como al hablar. Se recomienda que sí.
+3. La factura cuando se abre después. Y los casos: dejar vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Otro día, Ver más, celular pequeño y letra grande.
+4. Su visto: "apruebo Anotar un gasto".
+5. Recibí, Presté, Retiré y Transferí, de a uno. En el lienzo dicen "DISEÑO ANTERIOR".
+6. Con la sección aprobada, traer `main` a la rama (choca en 11 archivos), programar y probar. Mandan las reglas de `main`: el cuidado en naranja o ámbar (ADR 395). De íconos queda una sola línea en DISENO, la del PR 298.
 
 ## 3. Íconos y manual de marca
 
@@ -56,6 +56,6 @@
 
 ## Qué espera a Carlos Mario
 
-- El visto de "Anotar un gasto" y las decisiones 1, 2 y 3 de Registrar. También, si el micrófono se enciende solo tras tres usos.
+- El visto de "Anotar un gasto" y las decisiones 1 y 2 de Registrar. También, si el micrófono se enciende solo tras tres usos.
 - Arriendo y el grupo 4 de íconos.
 - Unir los PR 298 y 300. El 281 no se une hasta aprobar y probar.
