@@ -96,7 +96,7 @@ const CSS = `
 .bols svg.cuero{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bols>div{position:absolute;inset:auto 8px 9px;display:grid;grid-template-columns:1fr 1fr}
 .bols>div span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
-.bols>div span+span{border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
+.bols>div span+span{flex-direction:row-reverse;border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:not(.ab):nth-last-child(2){padding-bottom:62px}
 .ab+.bols{margin-top:-20px}
