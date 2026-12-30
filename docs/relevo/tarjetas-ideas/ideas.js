@@ -41,8 +41,8 @@ const CSS = `
 .tj{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:0 0 56px;color:var(--tj-letra);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.2),0 -3px 8px rgb(0 0 0/.18),0 8px 16px -6px rgb(0 0 0/.42)}
 /* Cada tarjeta sigue recta por detrás de la siguiente: así no se le ven las esquinas de abajo. */
 .tj+.tj{margin-top:-48px}
-/* La que sale muestra sus cuatro puntas redondas y queda adelante: la siguiente asoma por debajo de ella. */
-.zz{isolation:isolate}.tj.ab{z-index:2;padding-bottom:14px}.tj.ab+.tj{margin-top:-36px;padding-top:38px}
+/* La que sale sigue por detrás de la siguiente, pero termina ahí: se le ven las puntas redondas de abajo. */
+.tj.ab{padding-bottom:28px}.tj.ab+.tj{margin-top:-18px}
 .tj p,.tj h3{margin:0;color:inherit}.tj-c,.tj-dos b,.tj-dat b,.tj-n{white-space:nowrap}
 .tj-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 11px;min-height:50px;padding:9px 15px 0 12px}
 .tj-cab>div:not(.chip){flex:1 1 auto;min-width:0}
@@ -78,7 +78,7 @@ const CSS = `
 .tj-dat{min-height:0;padding:11px 0 3px}
 /* Los dos botones, abajo: al alcance del dedo. */
 .tj-bot{padding-top:7px}.tj-bot span{border-radius:10px 10px 16px 16px}.tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
-.credito.ab{padding-bottom:7px}
+.credito.ab{padding-bottom:25px}
 /* Por renglones: el logo con su nombre, el pago y lo demás, todo en el mismo margen. */
 .ab .tj-logo{width:46px;height:46px}.ab .tj-cu{padding-top:4px}
 @container (max-width:19rem){.zz .tj-c{font-size:1.75rem}.tj-dos{font-size:.8125rem}}
@@ -93,8 +93,7 @@ const CSS = `
 .bols>div span+span{border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:not(.ab):nth-last-child(2){padding-bottom:62px}
-/* Si sale la última, se ve el fondo de la billetera por detrás. */
-.ab+.bols{margin-top:2px}.ab+.bols::before{content:"";position:absolute;inset:-40px 0 30px;border-radius:18px;background:linear-gradient(180deg,var(--c2),color-mix(in oklab,var(--c2),#000 45%) 60%);box-shadow:inset 0 1.2px 0 rgb(255 255 255/.22)}
+.ab+.bols{margin-top:-20px}
 
 @container (max-width:19.5rem){.bols .ic{width:25px;height:25px}.bols>div span{gap:6px;font-size:1rem}}
 @container (max-width:16rem){.bols .ic{display:none}}
