@@ -1,6 +1,7 @@
 # Para la cuenta de Astrid
 
 > **La cuenta de Carlos Mario ya tiene uso otra vez y sigue lo suyo** (2026-12-29, 11:10 p. m.). Reemplaza el aviso anterior, que decía que lo podías tomar todo. Se borra cuando "Otro lugar" quede lista.
+> **Hecho el 2026-12-30:** los tres puntos, en el lienzo y en la rama `claude/project-thread-qj7g1a` (PR 309). Falta el visto de Astrid.
 > Revisado: 2026-12-30.
 
 ## 1. El lienzo corta lo que pase de 8.000 px

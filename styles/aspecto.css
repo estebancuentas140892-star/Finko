@@ -927,23 +927,24 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 2) { grid-column: span 2; aspect-ratio: auto; }
     body:not(.kid) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: auto; }
   }
-  /* "¿Dónde más?" (ADR 385 D12). Con la última fila llena, "Cerrar" va debajo, a lo ancho,
-     y en esa fila solo va en punta la esquina de afuera que lo toca. Si falta uno, "Cerrar" es el cuadro que cierra, con
+  /* "¿Dónde más?" (ADR 385 D12 y 397): los lados, dos puntas en el borde de afuera; el medio, curva.
+     Con la última fila llena, "Cerrar" va debajo, a lo ancho. Si falta uno, "Cerrar" es el cuadro que cierra, con
      la forma de siempre. Si faltan dos, "Otro" y "Cerrar" son dos botones que encajan,
      redondos solo en las esquinas de abajo, que cierran el conjunto. */
-  body:not(.kid) .pu-otros .pu-lugares { --izquierda: var(--curva) var(--curva) var(--curva) var(--en-punta); --derecha: var(--curva) var(--curva) var(--en-punta) var(--curva); }
+  body:not(.kid) .pu-otros .pu-lugares { --izquierda: var(--en-punta) var(--curva) var(--curva) var(--en-punta); --derecha: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
   body:not(.kid) .pu-otros .pu-despues { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; margin: 0; padding: 10px 6px; border-radius: var(--curva) var(--en-punta); font-size: min(0.9375rem, max(3.7vw, 13px)); }
   body:not(.kid) .pu-otros .pu-despues > .icon { --fk-icon-size: 34px; display: block; }
   @container not (min-width: calc(15.9rem + 12px)) {
     body:not(.kid) .pu-otros .pu-lugares > .pu-lugar { aspect-ratio: auto; }
-    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(odd):nth-last-child(3):nth-child(n + 3) { --cuadro: var(--izquierda); }
-    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(even):nth-last-child(2):nth-child(n + 3) { --cuadro: var(--derecha); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(odd):nth-child(n + 3) { --cuadro: var(--izquierda); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(even):nth-child(n + 3) { --cuadro: var(--derecha); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(odd):nth-last-child(2) { --cuadro: var(--en-punta) var(--curva); }
     body:not(.kid) .pu-otros .pu-despues:nth-child(odd) { grid-column: 1 / -1; border-radius: var(--en-punta) var(--en-punta) var(--curva) var(--curva); }
     body:not(.kid) .pu-otros .pu-despues:nth-child(odd) > .icon { display: none; }
   }
   @container (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(4):nth-child(n + 4) { --cuadro: var(--izquierda); }
-    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n):nth-last-child(2):nth-child(n + 4) { --cuadro: var(--derecha); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-child(n + 4) { --cuadro: var(--izquierda); }
+    body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n):nth-child(n + 4) { --cuadro: var(--derecha); }
     body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(3) { --cuadro: var(--en-punta) var(--curva); }
     body:not(.kid) .pu-otros .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) > .pu-lugar:nth-child(n) { grid-column: span 2; }
     body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(2) { --cuadro: var(--en-punta) var(--en-punta) var(--en-punta) var(--curva); --logo: 56px; grid-column: span 3; flex-direction: row; aspect-ratio: auto; min-height: 64px; padding-block: 4px; }
