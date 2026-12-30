@@ -320,9 +320,65 @@ export const GRUPOS = [{ id: 1, nombre: 'Casa y familia', categorias: {
     ['Engranaje', '<rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(0 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(45 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(90 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(135 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(180 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(225 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(270 32 32)"/><rect x="28" y="1" width="8" height="12" rx="2" fill="#fff" transform="rotate(315 32 32)"/>' + c(32, 32, 23) + c(32, 32, 9.500, K)],
     ['Perillas', LW('M4 13h56M4 32h56M4 51h56', 5.400) + [[42, 13], [20, 32], [46, 51]].map(([x, y]) => c(x, y, 10, K) + c(x, y, 7.500)).join('')],
   ] },
-  'Guardar una copia': { lista: 1, rec: 1, por: 'El baúl de la abuela guarda lo que no se puede perder, y nadie más tiene esa figura', color: '#7d6a3e', ideas: [
+  'Guardar una copia': { lista: 1, rec: 1, por: 'El baúl de la abuela guarda lo que no se puede perder, y nadie más tiene esa figura', color: '#1f6a55', ideas: [
     ['Baúl con flecha', LW('M32 2v17', 6.400) + p('M20 15h24L32 28z') + p('M2 40c0-10 5-16 13-17l17 13 17-13c8 1 13 7 13 17z') + r(2, 43, 60, 20, 4) + r(26, 39, 12, 14, 2.500, 'fill="#fff" stroke="#000" stroke-width="3"') + LK('M32 45v2.500', 3.600)],
     ['Nube con flecha', p('M16 50C-2 50-3 28 13 26 14 6 42 1 47 21c18-1 21 28 3 29z') + LK('M32 24v14', 6) + p('M22 36h20L32 48z', K) + r(12, 55, 40, 7, 3.500)],
     ['Dos hojas', p('M20 1h26l15 15v29a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z') + LK('M46 1v15h15', 3) + p('M3 15h9v34a5 5 0 0 0 5 5h30v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z') + LK('M25 25h20M25 36h26', 4)],
+  ] },
+} }, { id: 8, nombre: 'La barra, Gastos y Ahorro', categorias: {
+  Inicio: { rec: 1, por: 'Todos la reconocen de una, y el techo de teja la hace de acá', color: '#14614a', ideas: [
+    ['Casa de teja', p('M32 2 63 27c0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0 0 6-7.700 6-7.700 0 0 6-7.800 6-7.800 0z') + p('M8 36c3 1 5 0 7-2 3 3 7 3 9.500 0 2 3 6 3 7.500 0 2 3 6 3 8 0 2 3 6 3 8 0 2 2 5 3 8 2v22a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z') + p('M25 62V49a7 7 0 0 1 14 0v13z', K)],
+    ['Bohío', p('M32 1c5 10 18 24 31 33 1 .8.500 2-.5 2l-6 4-6-3-6 4-6-3-6.500 4-6.500-4-6 3-6-4-6 3-6-4c-1 0-1.500-1.200-.5-2C14 25 27 11 32 1z') + r(9, 43, 46, 19, 3) + LK('M32 12v14M24 22l-5 8M40 22l5 8', 2.800) + p('M26 62V50h12v12z', K)],
+    ['Sol en las montañas', c(32, 21, 12) + LW('M32 1v3M12 9l2 2M52 9l-2 2M5 24h4M55 24h4', 4.600) + p('M1 61 20 30l10 14 9-10 24 27z', 'fill="#fff" stroke="#000" stroke-width="3"') + LK('M20 31l-5 9 5 3 5-4', 2.600)],
+  ] },
+  Gastos: { rec: 1, por: 'La bolsa de la compra dice gastar y se lee bien en pequeño', color: '#14614a', ideas: [
+    ['Bolsa con peso', LW('M20 20V14C20-1 44-1 44 14v6', 5.400) + p('M9 16h46l5 41a5 5 0 0 1-5 6H9a5 5 0 0 1-5-6z') + LK('M38.75 32.575c-2.7-2.7 -12.15-3.375 -12.825000000000001 2.0250000000000004-0.675 5.4 13.5 4.050000000000001 12.825000000000001 10.125-0.675 5.4-10.8 5.4-14.175 1.35M32 25.825v28.35', 4.1)],
+    ['Moneda que sale', c(25, 27, 24) + LK('M31.75 19.575c-2.7-2.7 -12.15-3.375 -12.825000000000001 2.0250000000000004-0.675 5.4 13.5 4.050000000000001 12.825000000000001 10.125-0.675 5.4-10.8 5.4-14.175 1.35M25 12.825v28.35', 4.1) + c(48, 47, 17, K) + p('M43 32h10v13h10L48 63 33 45h10z')],
+    ['Tirilla con peso', p('M9 5a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v57l-7.700-6-7.600 6-7.700-6-7.700 6-7.600-6L9 62z') + LK('M38.25 17.125c-2.5-2.5 -11.25-3.125 -11.875 1.875-0.625 5.0 12.5 3.75 11.875 9.375-0.625 5.0-10.0 5.0-13.125 1.25M32 10.875v26.25', 3.8) + LK('M20 46h24', 4)],
+  ] },
+  Ahorro: { rec: 1, por: 'El marranito es la alcancía de toda la vida en las casas de acá', color: '#14614a', ideas: [
+    ['Marranito', c(33, 8, 7.500) + p('M12 25 9 14c5-1 10 1 13 5 3-1.500 7-2 11-2 14 0 24 8 24 20 0 7-3 12-8 16v7a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-3c-4 .6-7 .6-10 0v3a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-7c-3-2-5-4-7-8H3a2 2 0 0 1-2-2V32a2 2 0 0 1 2-2h5c1-2 2-3.500 4-5z', 'fill="#fff" stroke="#000" stroke-width="3"') + LW('M56 32c5 1 6-5 3-7', 3.600) + c(18, 31, 2.800, K) + LK('M27 24.500c4-1.500 9-1.500 13 0', 3.600)],
+    ['Tarro con monedas', r(12, 1, 40, 10, 4) + p('M14 14h36c6 3 8 7 8 13v29a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7V27c0-6 2-10 8-13z') + e(32, 53, 17, 5.500, K) + e(32, 43, 17, 5.500, 'stroke="#fff" stroke-width="2.600"') + e(32, 33, 17, 5.500, 'stroke="#fff" stroke-width="2.600"')],
+    ['Mochila tejida', LW('M12 26C14-6 50-6 52 26', 5) + p('M9 24h46c6 10 7 20 5 29-1 7-6 10-12 10H16C10 63 5 60 4 53c-2-9-1-19 5-29z') + LK('M7 38l6.500-6 6 6 6.500-6 6 6 6.500-6 6 6 6.500-6 6 6M10 53h44', 3.400)],
+  ] },
+  'Día a día': { rec: 1, por: 'El sol es cada día y el peso, lo que gastas', color: '#8e2900', ideas: [
+    ['Sol con peso', '<rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(0 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(45 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(90 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(135 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(180 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(225 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(270 32 32)"/><rect x="29" y="0" width="6" height="11" rx="3" fill="#fff" transform="rotate(315 32 32)"/>' + c(32, 32, 19) + LK('M37.75 25.675c-2.3-2.3 -10.35-2.875 -10.924999999999999 1.7249999999999999-0.575 4.6 11.5 3.4499999999999997 10.924999999999999 8.625-0.575 4.6-9.2 4.6-12.075 1.15M32 19.925v24.15', 3.4)],
+    ['Carrito de compras', LW('M2 6h8l8 36h34', 5.600) + p('M13 13h48l-6 23H18z') + LK('M28 14l2 21M45 14l-2 21M16 24.500h42', 2.800) + c(23, 55, 6) + c(47, 55, 6)],
+    ['Moneda y reloj', c(26, 26, 25) + LK('M32.75 18.575c-2.7-2.7 -12.15-3.375 -12.825000000000001 2.0250000000000004-0.675 5.4 13.5 4.050000000000001 12.825000000000001 10.125-0.675 5.4-10.8 5.4-14.175 1.35M26 11.825v28.35', 4.1) + c(46, 46, 20, K) + c(46, 46, 17) + LK('M46 36v10l7 5', 4)],
+  ] },
+  Fijos: { rec: 1, por: 'Lo que queda fijo se clava con un chinche, y ninguno tiene esa figura', color: '#006eaa', ideas: [
+    ['Chinche', '<g transform="rotate(35 32 32)">' + p('M18 1h28a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2l2 14c6 3 9 7 9 12a2.500 2.500 0 0 1-2.500 2.500h-41A2.500 2.500 0 0 1 9 36c0-5 3-9 9-12l2-14h-2a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z') + LW('M32 38v24', 5) + LK('M27 13l-1 11', 3.400) + '</g>'],
+    ['Recibo que vuelve', p('M7 1h36a4 4 0 0 1 4 4v18H33L22 38v21l-4 3-7-5-8 5V5a4 4 0 0 1 4-4z') + LK('M12 13h26M12 24h16', 4) + LW('M57 38a14 14 0 1 0 2 11', 5.600) + p('M63 27v16H47z')],
+    ['Candado con peso', LW('M17 28V20C17-1 47-1 47 20v8', 7) + r(6, 26, 52, 37, 7) + LK('M38.0 37.9c-2.4-2.4 -10.799999999999999-3.0 -11.4 1.7999999999999998-0.6 4.8 12.0 3.5999999999999996 11.4 9.0-0.6 4.8-9.6 4.8-12.6 1.2M32 31.9v25.2', 3.6)],
+  ] },
+  Deudas: { rec: 1, por: 'Muestra que la deuda va bajando, sin regañar. La culebra es como le decimos acá, pero puede asustar', color: '#7b093a', ideas: [
+    ['Escalones que bajan', p('M2 8h14v13h15v13h15v13h16v15H2z') + LW('M27 5 52 27', 5.600) + p('M59 34l-3-18-15 16z')],
+    ['Culebra', LW('M8 56h38c14 0 14-15 0-15H22C8 41 8 25 22 25h16', 9) + p('M36 13h9c10 0 17 4 17 9.500S55 32 45 32h-9z') + c(49, 19.500, 2.600, K) + LW('M60 23l4 4', 2.600) + LW('M8 56 2 61', 5)],
+    ['Bola con cadena', c(39, 40, 23.500) + LK('M45.5 32.85c-2.6-2.6 -11.700000000000001-3.25 -12.35 1.9500000000000002-0.65 5.2 13.0 3.9000000000000004 12.35 9.75-0.65 5.2-10.4 5.2-13.65 1.3M39 26.35v27.3', 3.9) + LW('M22 20l-3-3', 5) + e(14, 13, 8, 5, 'fill="none" stroke="#fff" stroke-width="4.400"', 45) + LW('M6 5 3 2', 5)],
+  ] },
+  'Límites': { rec: 1, por: 'Dice cuánto llevas y hasta dónde puedes, como el tablero de un carro', color: '#6e6d00', ideas: [
+    ['Velocímetro', p('M32 7a31 31 0 0 1 31 31c0 6-1.500 11-4 15.500-1 1.500-2 2.500-4 2.500H9c-2 0-3-1-4-2.500C2.500 49 1 44 1 38A31 31 0 0 1 32 7z') + LK('M10 39h5M17 23l3.500 3.500M32 16v5M54 39h-5', 4.400) + LK('M32 42 46 24', 5.400) + c(32, 42, 6.500, K)],
+    ['Señal de pare', p('M60.6 43.9 43.9 60.6 20.1 60.6 3.4 43.9 3.4 20.1 20.1 3.4 43.9 3.4 60.6 20.1z') + LK('M22 34V22M28.500 32V16M35 32V15M41.500 33V19', 5) + p('M19.500 32h24.500l3.500-3c3-2 5 1 3.500 3.500L43 46c-2 3-4 4-8 4h-4c-7 0-11.500-4-11.500-11z', K)],
+    ['Vaso hasta la raya', p('M7 2h50l-6 57a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z') + p('M13 7h38l-2 19H15z', K) + LW('M1 26h9M54 26h9', 5) + LK('M24 40h16M25 50h14', 4)],
+  ] },
+  Fondo: { rec: 1, por: 'El salvavidas es para una emergencia, y se lee bien en pequeño. El dinero bajo el colchón es más de acá, con más detalle', color: '#007d3f', ideas: [
+    ['Salvavidas', c(32, 32, 28) + [0, 90, 180, 270].map((a) => `<rect x="23" y="0" width="18" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="3.200" transform="rotate(${a + 45} 32 32)"/>`).join('') + c(32, 32, 12.500, K)],
+    ['Dinero bajo el colchón', r(1, 9, 62, 21, 8) + LK('M14 19.500h.1M32 19.500h.1M50 19.500h.1', 6) + p('M19 33h43v17H19z') + c(40.500, 41.500, 5.500, K) + LK('M27 41.500h.1M54 41.500h.1', 4) + r(1, 33, 14, 17, 1) + r(1, 53, 62, 7, 2)],
+    ['Extintor', p('M22 22h20a9 9 0 0 1 9 9v27a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V31a9 9 0 0 1 9-9z') + r(26, 10, 12, 10, 2) + LW('M32 9 48 3M32 11H18C9 11 6 18 6 30', 5) + r(20, 35, 24, 15, 2.500, K)],
+  ] },
+  Reservas: { rec: 1, por: 'Un cajón para cada cosa: aseo, ropa, regalos', color: '#395005', ideas: [
+    ['Cómoda con cajones', r(4, 3, 56, 54, 5) + LK('M5 21h54M5 39h54', 3.200) + LK('M27 12h10M27 30h10M27 48h10', 4.400) + r(9, 56, 8, 7, 1.500) + r(47, 56, 8, 7, 1.500)],
+    ['Múcura con moneda', c(32, 8, 7.500) + p('M18 16h28a3 3 0 0 1 0 6.500h-2c1 5 16 10 16 23C60 57 50 63 32 63S4 57 4 45.500c0-13 15-18 16-23h-2a3 3 0 0 1 0-6.500z', 'fill="#fff" stroke="#000" stroke-width="3"') + LK('M7 40l6.500 5 6-5 6.500 5 6-5 6.500 5 6-5 6.500 5 6-5', 3.400)],
+    ['Dos frascos', r(3, 14, 24, 7, 2.500) + r(1, 24, 28, 38, 6) + r(37, 2, 24, 7, 2.500) + r(35, 12, 28, 50, 6) + r(6, 35, 18, 13, 2, K) + r(40, 31, 18, 13, 2, K)],
+  ] },
+  Metas: { rec: 1, por: 'Llegar a la cima del nevado: se entiende de una y es paisaje de acá', color: '#4c1a71', ideas: [
+    ['Bandera en el nevado', LW('M34 3v20', 4.600) + p('M35 2 53 8.500 35 15z') + p('M34 19 63 60c.8 1.500 0 3-1.500 3h-59C1 63 .2 61.500 1 60l17-24 6 6z') + LK('M23 42l5 5 6-6 6 6 6-5', 3.400)],
+    ['Diana con flecha', c(28, 36, 27) + c(28, 36, 19, K) + c(28, 36, 14) + c(28, 36, 6, K) + LK('M28 36 56 8', 10) + LW('M29 35 54 10', 4.800) + p('M46 11 55 2v7h7l-9 9h-7z')],
+    ['Cancha de tejo', `<g transform="rotate(0 32 32)">${p('M12 2h40l11 57a3 3 0 0 1-3 4H4a3 3 0 0 1-3-4z')}</g>` + c(32, 34, 15, K) + c(32, 34, 10.500) + p('M32 6l6 10H26zM10 50l11-3-4 10zM54 50l-11-3 4 10z', K) + c(32, 34, 4, K)],
+  ] },
+  Guardado: { rec: 1, por: 'Lo que guardas sin un plan queda en su caja. La mata también sirve, porque dice que crece', color: '#007174', ideas: [
+    ['Caja fuerte', r(2, 3, 60, 53, 7) + r(9, 10, 46, 39, 3, K) + r(12, 13, 40, 33, 2) + c(32, 29.500, 11, K) + c(32, 29.500, 5) + LW('M32 20v19M22.500 29.500h19', 3) + r(8, 55, 10, 8, 2) + r(46, 55, 10, 8, 2)],
+    ['Mata en la moneda', LW('M32 40V18', 5) + p('M32 24C30 8 18 2 4 4c1 14 11 22 28 20z') + p('M33 31c0-12 11-20 27-18-1 13-11 20-27 18z') + e(32, 50, 30, 12.500) + e(32, 49, 21, 6.500, 'fill="none" stroke="#000" stroke-width="3"')],
+    ['Tarro de galletas', e(32, 11, 28, 9) + p('M4 18c8 7 48 7 56 0v35c-6 13-50 13-56 0z') + c(32, 41, 13, K) + c(32, 41, 10) + LK('M35.75 36.875c-1.5-1.5 -6.75-1.875 -7.125 1.125-0.375 3.0 7.5 2.25 7.125 5.625-0.375 3.0-6.0 3.0-7.875 0.75M32 33.125v15.75', 2.2)],
   ] },
 } }];
