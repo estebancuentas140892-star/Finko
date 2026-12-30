@@ -59,7 +59,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `diez.mjs`, `once.mjs` | "Escribir qué fue" y cómo se ve ya escrito |
 | `doce.mjs` | "Cambiar una respuesta" |
 | `ver-ideas.mjs`, `ver-hoja.mjs`, `armar-ver.mjs` | el ícono de "Ver recibo" (escogido: 2) |
-| `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, `vermas`, `cerrar`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta |
+| `casos-tres.mjs`, `casos.mjs`, `hoja.py` | los casos: `CASOS=5` (o 6, 8, 3, `vermas`, `cerrar`) `node casos-tres.mjs c g 11 R light`. Al final van ancho, alto y letra: `360 740 1.3`. `hoja.py` los junta; `vermas-iconos.mjs` saca los íconos de "Ver más" |
 | `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |
 | `mov2.mjs`, `algo-ideas.mjs`, `foto-ideas.mjs`, `fac-ideas.mjs` | los íconos |
 
