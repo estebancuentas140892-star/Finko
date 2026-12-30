@@ -7,8 +7,8 @@
 |---|---|---|
 | Ya escogidos | Mercado, Restaurantes, Café, Antojos, Transporte, Moto, Carro, Salud | Carlos Mario, 2026-12-29 (PR 281) |
 | Registrar | Recibí 5, Presté 18 (naranja), Retiré 7, Transferí 4, Gasté 6, Hablar 1, Leer documento 3, Mensaje 3, A mano 8 | Carlos Mario, 2026-12-29 ([dibujos](https://github.com/estebancuentas140892-star/Finko/blob/claude/registrar-me-llego/docs/relevo/factura-al-final/iconos/anotar-ideas.mjs), PR 281). Falta aprobar sus pantallas por número |
-| 1. Casa y familia | **Escogidos** (Carlos Mario, 2026-12-29): Cuidado personal, la crema de dispensador (4); Familia, los tres bajo una sola ruana, el que ya escogió Astrid ([cómo se hace](https://github.com/estebancuentas140892-star/Finko/blob/claude/project-thread-qj7g1a/docs/relevo/iconos-familia/iconos.py), ADR 394 D7). **Por escoger:** Hogar, pidió una finca colonial; Mascotas, le gusta la lora, pero que se entienda | [las ideas](grupo-1.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR). Sugeridas: Hogar 7 y Mascotas 8 |
-| 2. Estudio y gustos | Educación, Entretenimiento, Ropa, Tecnología, Otros | por dibujar |
+| 1. Casa y familia | **Escogidos** (Carlos Mario, 2026-12-29): Hogar 6, la sala con matera; Mascotas 7, la lora de perfil, con el pico, el ojo y las plumas más marcados para que se entienda en pequeño; Cuidado personal 4, la crema de dispensador; Familia, los tres bajo una sola ruana, el que ya escogió Astrid ([cómo se hace](https://github.com/estebancuentas140892-star/Finko/blob/claude/project-thread-qj7g1a/docs/relevo/iconos-familia/iconos.py), ADR 394 D7) | [las ideas](grupo-1.jpg) |
+| 2. Estudio, gustos y otros | **Por escoger:** Educación, Entretenimiento, Ropa, Tecnología, Otros | [las ideas](grupo-2.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR). Sugeridas: morral 1, crispetas 2, ruana 2, portátil 1 y mochila 1 |
 | 3 en adelante | Los de Fijos y las partes de Más | por dibujar, de a cuatro o cinco |
 
 **Cómo se sigue**
