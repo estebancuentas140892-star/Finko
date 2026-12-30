@@ -21,7 +21,7 @@
 1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
 3. Lo que nace en el lienzo se trae acá.
-4. Si chocan, decide el usuario.
+4. Si chocan, él decide.
 
 ---
 
@@ -29,7 +29,7 @@
 
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
 - **En los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
-- **Nada abruma:** a la vista, lo clave.
+- **Nada abruma:** a la vista, lo clave
 
 ---
 
@@ -97,7 +97,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
-- **Sin huecos.** Lo corto, centrado; lo largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md), por escoger).
+- **Sin huecos.** Lo corto, centrado; lo largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md)).
 - **Con una mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
 - **Ejemplos** de su sección.
 - **Guiar, sí; lo obvio, no.** Cada pregunta, una vez.
