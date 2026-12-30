@@ -10,7 +10,7 @@
 - **Por renglones:** el logo con su nombre y, al otro lado, el chip; el pago en grande; debe y cupo con su barra; abajo, "Mi pago" y "Mi tarjeta".
 - **Solo el botón que no se está viendo va hundido,** en el color de la tarjeta. Los datos nunca van en un hueco.
 - **La billetera de cuero,** bajita, de la que salen las tarjetas, con "Transferir" y "Retirar" y sus íconos aprobados. La fila de hoy sale. La de las tarjetas de crédito lleva "Pagar" y "Mis compras".
-- **Las tarjetas, montadas una sobre otra,** sin separación, también la abierta. La de atrás sigue recta por detrás: nunca se le ven las esquinas de abajo.
+- **Guardada, recta; afuera, con sus puntas.** Las guardadas van montadas y rectas por detrás, sin separación ni esquinas de abajo a la vista. La que sale muestra sus cuatro puntas redondas y queda adelante: la siguiente asoma por debajo de ella. Si es la última, detrás se ve el fondo de la billetera.
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 - **Davivienda:** la casa en su rojo, sobre una tarjeta vino. Es la excepción al color de su banco: rojo sobre rojo se pierde.
 

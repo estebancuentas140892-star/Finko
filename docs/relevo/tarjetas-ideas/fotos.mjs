@@ -13,17 +13,17 @@ const dv = { tipo: 'credito', banco: 'Davivienda', que: 'Tarjeta de crédito', p
 const bg = { tipo: 'credito', banco: 'Banco de Bogotá', que: 'Tarjeta de crédito', pago: 310000, debe: 2150000, cupo: 5000000 };
 const a = (x, o = {}) => ({ ...x, abierta: true, ...o });
 const CASOS = [
-  ['De día: cuánto pagar', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
-  ['De día: abre su cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
+  ['Guardadas', 'light', 393, [nequi, ahorros], [dv, bc]],
+  ['Sale una tarjeta', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
+  ['Sale una cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
+  ['Sale la última cuenta', 'light', 393, [nequi, a(ahorros)], [bc, bg]],
+  ['De noche: sale la última', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
-  ['De noche: otro banco', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
-  ['La billetera en celular pequeño', 'light', 320, [nequi, ahorros], [bc]],
-  ['La billetera de crédito', 'light', 393, [nequi, ahorros], [bc]],
 ];
 const nav = await chromium.launch();
 async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
-  const c = await nav.newContext({ viewport: { width: w, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
+  const c = await nav.newContext({ viewport: { width: w, height: 930 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', idea, e.message));
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: 'intermedio', tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true }],
