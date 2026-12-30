@@ -14,7 +14,7 @@
 | Entra con tu familia | en la app (ADR 390 y 394) | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**Astrid aprobó los cuadros 2, 3 y 4** en el lienzo el 2026-12-29 (ADR 394). Los cuadros 5, 7, 8 y 9 son esas mismas pantallas con un error, al cerrar la app, en otros celulares y con ayudas: en la app ya llevan el estilo.
+**Astrid aprobó los cuadros 2, 3 y 4** en el lienzo el 2026-12-29 (ADR 394). Ese día corrigió el 4 (D17 y D18): **no se publica ninguno hasta su "apruebo el 4"**. "En la app", arriba, vale desde esa publicación. Los cuadros 5, 7, 8 y 9 son esas mismas pantallas con un error, al cerrar la app, en otros celulares y con ayudas: en la app ya llevan el estilo.
 
 ## Qué espera su visto
 
@@ -25,6 +25,12 @@
 - **Los logos pequeños del resto de la app:** Bancolombia y Daviplata, de 28 px para abajo (394 D16), en el turno de cada sección.
 
 **Quitar el teclado de letras de Finko** (ADR 393): Astrid prefiere el del celular. Programado y sin publicar, en su turno: [`cambios.patch`](teclado-letras/cambios.patch), hecho sobre `49dbe3165`. Se aplica con `git apply --3way`, se corre `node scripts/huellas.js` y se prueba todo.
+
+**Otros textos que se repiten,** por decidir (Astrid, 2026-12-29: cada pregunta, una vez):
+
+- En "Dime cuánto hay", Tino dice "Dime cuánto hay y yo lo anoto" y la casilla pregunta "¿Cuánto tienes ahí?". Propuesta: Tino dice "Yo lo anoto".
+- "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
+- En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
 
 ## Pasos, en orden
 

@@ -272,9 +272,9 @@ export const largoDelSaludo = (nombre, palabra = 'Hola') => {
   return n > 21 ? 'largo' : n > 9 ? 'medio' : 'corto';
 };
 
-/** En la primera vez Tino pregunta y el cuadro dice qué hacer; en un celular corto su frase no cabe, y el cuadro pregunta (ADR 394 D13). */
+/** Se pregunta una sola vez (ADR 394 D13): la dice Tino. En un celular corto su frase no cabe
+ *  y la muestra el título; en los demás, ese título es solo para el lector de pantalla. */
 const _PREGUNTA = 'Dime dónde está tu dinero';
-const _TOCA = `<span class="pu__donde">${_PREGUNTA}<span class="sr-only">. </span></span><span class="pu__toca">Toca un lugar</span>`;
 
 /**
  * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino y, debajo,
@@ -286,11 +286,11 @@ export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = nu
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
-        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? (llenas ? 'Toca un lugar y dime cuánto hay.' : _PREGUNTA)}</span></p>
+        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}${pedido || llenas ? `<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span>` : `<span aria-hidden="true">${_PREGUNTA}</span>`}</p>
         ${tino}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="${id}" tabindex="-1">${pedido || llenas ? '¿Dónde tienes tu dinero?' : _TOCA}</h2>
+        <h2 class="pu__titulo${pedido || llenas ? '' : ' pu__donde'}" id="${id}" tabindex="-1">${pedido || llenas ? '¿Dónde tienes tu dinero?' : _PREGUNTA}</h2>
         ${htmlTejasLugares(llenas)}
         ${pie}
       </div>`;
@@ -302,7 +302,7 @@ export function htmlOtrosLugares(usados = []) {
   return `
     <div class="pu-velo" data-action="lugar-otros-cerrar"></div>
     <section class="pu-hoja pu-otros" role="dialog" aria-modal="true" aria-labelledby="otros-titulo">
-      <h2 id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
+      <h2 class="sr-only" id="otros-titulo" tabindex="-1">¿Dónde más?</h2>
       <div class="pu-lugares juntas-en-dos">${bancos.map(_htmlLugar).join('')}
         ${_htmlOtro('Otro', 'data-action="lugar-abrir" data-lugar="otro-nuevo"')}
         <button type="button" class="pu-despues" data-action="lugar-otros-cerrar">${icon('x')}<span>Cerrar</span></button></div>
@@ -420,7 +420,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
+        <h2 class="sr-only" id="lugares-titulo" tabindex="-1">¿Dónde más tienes?</h2>
         ${fallo ? `
         <div class="pu-fallo" role="alert">${icon('aviso-sombrero')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez</p></div>` : ''}
         ${_htmlTotal(suma)}

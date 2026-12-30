@@ -137,7 +137,7 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
-| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
+| ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas-paisaje.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
 | ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una torre de siete granos de café tostados en la cabeza y no se ha dado cuenta | **[dibujado](tino/tino-donde.svg), aprobado y en la app** Va como Astrid lo dibujó: Claude le había cambiado los granos y la oreja, y lo devolvió (2026-12-29). Solo se le pone el pelo, sin mover sus colores ([cómo se hace](tino/donde/pelo.py)). Prompts 35 y 44. Mientras llega, en la app sigue `anota` |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |

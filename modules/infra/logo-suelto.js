@@ -19,10 +19,26 @@ const _DE = {
   Otro: { caja: '0 0 24 24', capas: [['i-suelto-tarjetas', '#343a40', '#d5dee2']] },
 };
 
-/** De los demás bancos se toma su dibujo, en su color. */
+/**
+ * De los demás bancos se toma su dibujo, en su color. Dentro de su cuadro cada uno trae un aire
+ * distinto: el lado de la caja los deja a todos del mismo peso que los de arriba (ADR 394 D17).
+ * De noche, el tono más vivo de su marca.
+ */
+const _BANCO = {
+  Nubank: [17, '#c380ff'],
+  'Lulo Bank': [16.6, '#e6ff00'],
+  'BBVA Colombia': [17, '#79b0ff'],
+  'Banco de Bogotá': [18.2],
+  'Banco de Occidente': [18.2],
+  'Banco Popular': [18.2, '#45c3dc'],
+  'Banco AV Villas': [17.4, '#ff3247'],
+  'Scotiabank Colpatria': [17.6, '#ff2f38'],
+};
 const _delBanco = (id) => {
   const { simbolo, color } = BANCOS_CO.find(b => b.id === id);
-  return { caja: '1.6 1.6 20.8 20.8', capas: [[simbolo, color, colorDeNoche(color)]] };
+  const [lado = 20.8, noche = colorDeNoche(color)] = _BANCO[id] ?? [];
+  const desde = 12 - lado / 2;
+  return { caja: `${desde} ${desde} ${lado} ${lado}`, capas: [[simbolo, color, noche]] };
 };
 
 /**

@@ -189,8 +189,7 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 36px; padding: 0 0 0 42px; }
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo__soy { display: inline; }
-  .pu__donde { position: static; clip-path: none; font-size: 0.94em; white-space: nowrap; }
-  .pu__toca { display: none; }
+  .pu-cuadro > .pu__donde { position: static; width: auto; height: auto; clip-path: none; font-size: min(1.65rem, 7.3vw); white-space: nowrap; }
   html[data-teclado] .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo__soy { display: none; }
   html[data-teclado] .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide, .pu--lugares) .pu-globo { padding: 0; }
   .pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b { font-size: min(2.05rem, 9vw); line-height: 1.2; }
@@ -213,16 +212,16 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu--lista { --llena: 0; }
   .pu--lista .pu__tino { flex: calc(1 - var(--llena)) 1 30px; min-height: 30px; margin-top: 0; }
   .pu--lista > .pu-cuadro { flex-grow: var(--llena); }
-  .pu--lista > .pu-cuadro > :is(.pu-total, .pu-listo) { flex: var(--llena) 0 auto; max-height: 84px; }
+  .pu--lista > .pu-cuadro > :is(.pu-total, .pu-listo) { flex: var(--llena) 0 auto; max-height: 88px; }
   .pu--lista > .pu-cuadro > .pu__pie { margin-top: auto; }
   @container (max-height: 45vw) {
     .pu--lista .pu__tino > .tino-sol__img { visibility: hidden; }
     .pu--lista .pu__tino::after { content: none; }
   }
 }
-@media (max-width: 1023px) and (max-height: 765px) { .pu--lista:has(.pu-listo:nth-of-type(n + 2)) { --llena: 1; } }
-@media (max-width: 1023px) and (max-height: 825px) { .pu--lista:has(.pu-listo:nth-of-type(n + 4)) { --llena: 1; } }
-@media (max-width: 1023px) and (max-height: 885px) { .pu--lista:has(.pu-listo:nth-of-type(n + 6)) { --llena: 1; } }
+@media (max-width: 1023px) and (max-height: 725px) { .pu--lista:has(.pu-listo:nth-of-type(n + 2)) { --llena: 1; } }
+@media (max-width: 1023px) and (max-height: 785px) { .pu--lista:has(.pu-listo:nth-of-type(n + 4)) { --llena: 1; } }
+@media (max-width: 1023px) and (max-height: 845px) { .pu--lista:has(.pu-listo:nth-of-type(n + 6)) { --llena: 1; } }
 .pu--lista:has(.pu-listo:nth-of-type(n + 7)) { --llena: 1; }
 /* Aquí ni así cabe: saluda Finko, y las casillas crecen y toman su lugar. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
@@ -284,7 +283,7 @@ symbol#b-lulo-bank [fill] { fill: var(--fk-logo-tinta, var(--fk-tinta-lulo)); }
 .pu-duda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; outline: none; }
 .pu-duda > button { text-align: center; min-height: 52px; padding: 6px 10px; border: 0; border-radius: var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); cursor: pointer; }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
-.pu--lista > .pu-cuadro { gap: 8px; }
+.pu--nombre.pu--lista > .pu-cuadro { gap: 8px; padding-top: 20px; }
 /* El total es el primer renglón del cuadro, y "Otro lugar" va fijo con el botón,
    para que siempre se lea completo (ADR 383). */
 .pu-total:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 0; padding: 8px 18px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-esmeralda); box-shadow: var(--fk-pz-sombra); color: var(--fk-metal-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-semibold); }

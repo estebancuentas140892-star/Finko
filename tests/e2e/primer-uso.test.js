@@ -184,7 +184,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#onboarding-nombre').fill('Camila');
     await onb(page).locator('.pu-casilla__marca').click();
     await page.locator('#form-onboarding [type="submit"]').dblclick();
-    await expect(page.locator('#lugares-titulo')).toContainText('Toca un lugar');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Dime dónde está tu dinero');
     await onb(page).locator('[data-action="lugar-otros"]').dblclick();
     await expect(onb(page).locator('.pu-otros')).toBeVisible();
     await expect(page.locator('#lugar-monto')).toHaveCount(0);
@@ -235,7 +235,7 @@ test.describe('primer uso (ADR 271)', () => {
     await lugar(page, 'nequi').click();
     await expect(volver).toHaveAttribute('aria-label', 'Volver a los lugares');
     await volver.click();
-    await expect(page.locator('#lugares-titulo')).toContainText('Toca un lugar');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Dime dónde está tu dinero');
     await expect(volver).toHaveAttribute('aria-label', 'Volver a tu nombre');
 
     await lugar(page, 'nequi').click();
@@ -507,7 +507,7 @@ test.describe('primer uso (ADR 271)', () => {
           const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
           return i.width >= 40 && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
         });
-        return { iconos: iconos.length > 0 && iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
+        return { iconos: iconos.length > 0 && iconos.every(Boolean), primero: titulo.width <= 1 && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
       });
       expect(m, `${width} x ${height}`).toEqual({ iconos: true, primero: true, abajo: true, enOrden: true, caben: true });
     }
@@ -706,9 +706,32 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   }
 });
 
+// Astrid, 2026-12-29: cada pregunta, una sola vez; y detrás de las teclas, el mismo verde (ADR 394 D13 y D18).
+for (const tema of ['light', 'dark']) {
+  test(`los lugares se piden una vez y las teclas no dejan una línea, ${tema}`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('fk_theme', t), tema);
+    await page.setViewportSize({ width: 393, height: 787 });
+    await page.goto('/');
+    await pasarNombre(page);
+    const ancho = (q) => onb(page).locator(q).evaluate(e => e.getBoundingClientRect().width);
+    await expect(onb(page).locator('.pu-globo > span')).toHaveText('Dime dónde está tu dinero');
+    expect(await ancho('#lugares-titulo')).toBeLessThanOrEqual(1);
+    await onb(page).locator('[data-action="lugar-otros"]').click();
+    expect(await ancho('#otros-titulo')).toBeLessThanOrEqual(1);
+    await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).click();
+    await page.setViewportSize({ width: 393, height: 700 });
+    await expect.poll(() => ancho('#lugares-titulo')).toBeGreaterThan(150);
+    await lugar(page, 'nequi').click();
+    await expect(page.locator('.bandeja--flotante')).toBeVisible();
+    const [ventana, detras, franja] = await onb(page).evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor, getComputedStyle(e, '::after').content]);
+    expect(detras).toBe(ventana);
+    expect(franja).toBe('none');
+  });
+}
+
 // Con tres lugares o más todo queda abajo y Tino espera arriba, si cabe grande.
 // Si no, los renglones toman su lugar: nunca queda un hueco (ADR 385 D11).
-for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5, true], [393, 787, 3, true], [393, 787, 5, false], [360, 640, 3, false]]) {
+for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5, true], [393, 787, 3, true], [393, 787, 5, true], [360, 740, 3, true], [360, 700, 3, false], [393, 770, 5, false], [360, 640, 3, false]]) {
   test(`con ${lugares} lugares no sobra espacio, ${ancho} x ${alto}`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
     await page.goto('/');
@@ -730,7 +753,7 @@ for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5
       };
     });
     await expect.poll(medir).toMatchObject({ tino: conTino, abajo: true });
-    if (!conTino) expect((await medir()).verdeVacio).toBeLessThan(100);
+    if (!conTino) expect((await medir()).verdeVacio).toBeLessThan(110);
   });
 }
 

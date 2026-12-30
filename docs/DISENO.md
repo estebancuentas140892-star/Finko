@@ -29,7 +29,7 @@
 
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. **Cada texto se entiende en su nivel.**
 - **En los ejemplos:** Laura, Marta, Daniel, Camilo y Elena.
-- **Nada abruma**: a la vista, lo clave. Lo demás, en su ventana.
+- **Nada abruma:** a la vista, lo clave.
 
 ---
 
@@ -91,7 +91,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 ## 6. Cómo se escribe y cómo se lee
 
-- De tú, corto y amable. "Dinero", no "plata". Lo técnico, corto.
+- De tú, corto y amable. "Dinero", no "plata".
 - Pesos así: $1.350.000. Dólares, igual.
 - Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
@@ -99,7 +99,8 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). El botón principal siempre se ve.
 - **Sin huecos.** Un título o texto corto, centrado.
 - **Con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
-- **Los ejemplos,** propios de su sección.
+- **Ejemplos** de su sección.
+- **Guiar, sí; decir lo obvio, no.** Cada pregunta, una vez.
 - Ninguna palabra se parte ni cifra se corta. Baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
 - **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena; cada logo, ícono o dibujo, [en cada tamaño](contexto/niveles.md).

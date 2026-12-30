@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El paisaje, en toda la primera vez - 2026-12-30**
-Los cuadros 2, 3 y 4, aprobados: el color solo en el logo y un solo verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1186.
+Cuadros 2, 3 y 4 (falta el 4): el color solo en el logo y un solo verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1186.
 
 **"¿Cómo te llamas?" con paisaje - 2026-12-29**
 De día o de noche según la hora, sin líneas: todo flota y de noche cada espacio lleva su color ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). SW v1184.
