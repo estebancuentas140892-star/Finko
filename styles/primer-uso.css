@@ -312,9 +312,9 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 .pu-fallo p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
 .pu-fallo b { display: block; margin-bottom: 2px; font-size: 1.0625rem; }
 /* El aviso grande es la pieza que abre el conjunto, del material de la ventana.
-   Lo que dice que es un aviso es su dibujo, en rojo (ADR 394 D8). */
+   Lo que dice que es un aviso es su dibujo (ADR 394 D8). */
 .pu--lista .pu-fallo { align-items: center; padding: 12px 16px 12px 12px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-pieza-escribir); box-shadow: var(--fk-pz-sombra); }
-.pu--lista .pu-fallo > .icon { --fk-icon-size: 42px; --canto: var(--fk-peligro-5); fill: url("#peligro-metal") var(--fk-peligro-2); }
+.pu--lista .pu-fallo > .icon { --fk-icon-size: 42px; }
 .pu--lista .pu-fallo b { margin: 0; }
 .pu--lista .pu-fallo ~ :is(.pu-total, .pu-listo) { border-radius: var(--pu-punta); }
 

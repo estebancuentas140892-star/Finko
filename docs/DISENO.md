@@ -1,9 +1,9 @@
 # Cómo diseñamos Finko
 
-> **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla.
+> **Cómo se ve, habla y se comporta Finko.**
 > Rige el **teléfono**. El computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -102,13 +102,13 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Los ejemplos,** propios de su sección.
 - Ninguna palabra se parte ni cifra se corta. Baja de renglón antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. El color nunca va solo.
-- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena.
+- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y **con los casos extremos:** nombre larguísimo o sin nombre; valor exagerado, en cero, negativo y oculto; lista vacía y llena; cada logo, ícono o dibujo, [en cada tamaño](contexto/niveles.md).
 
 ---
 
 ## 7. Pedirle algo a Claude Design
 
-Se guarda primero en [`relevo/`](relevo/); su estado, en [RELEVO](RELEVO.md). Lleva:
+Se guarda primero en [`relevo/`](relevo/). Lleva:
 
 1. El enlace del lienzo ([RELEVO](RELEVO.md), 3) y "Lee completa la página Contexto antes de cambiar algo".
 2. Qué quiere el usuario y para qué.

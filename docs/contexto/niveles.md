@@ -30,6 +30,17 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 6. **Dejar una prueba automática** por cada nivel que se comporte distinto. El nivel se siembra con `config: { nivel: 'principiante' }`, como en `tests/e2e/niveles.test.js`.
 7. **En el reporte,** qué se probó en cada nivel, qué falló y qué no se alcanzó a probar.
 
+## Cada logo, ícono o dibujo, en todos sus tamaños
+
+Regla de Astrid (2026-12-29), para las cuatro cuentas. Se mira antes de mostrarlo y otra vez antes de publicarlo.
+
+1. **Buscar dónde sale** en la app y en qué tamaños. Los logos de banco van hoy de 21 a 61 px: 21 en Día a día; 22 a 28 en la factura, Inicio y la lista de bancos; 34 a 42 en las listas; 48 y 61 en los cuadros.
+2. **Verlo a tamaño real en cada uno,** en claro y en oscuro. Ampliado engaña: lo que se junta solo se nota en pequeño.
+3. **Pasa si** se reconoce sin leer el nombre, sus líneas no se juntan y sus letras se leen.
+4. **Si no pasa,** lleva una versión para pequeño: más aire entre las líneas, y menos relieve y sombra. No cambian su forma, su inclinación ni su color.
+
+**El ejemplo:** a 40 px, la sombra llenaba los espacios entre las tres franjas de Bancolombia. Se separaron, se adelgazaron apenas y perdieron sombra. **Falta,** cada uno en el turno de su sección: Bancolombia y el "plata" de Daviplata, de 28 px para abajo.
+
 ## Y como lo usaría cualquier persona
 
 Regla del usuario (2026-12-28), para **todo** diseño que apruebe, en cualquier ventana. Va después de aprobarlo y antes de publicarlo, en claro y en oscuro. Se piensa en quien nunca ha usado una app, en quien va con afán y en quien no ve, no oye o no puede usar bien las manos.
