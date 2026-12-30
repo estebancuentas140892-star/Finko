@@ -8,8 +8,12 @@
 | Ya escogidos | Mercado, Restaurantes, Café, Antojos, Transporte, Moto, Carro, Salud | Carlos Mario, 2026-12-29 (PR 281) |
 | Registrar | Recibí 5, Presté 18 (naranja), Retiré 7, Transferí 4, Gasté 6, Hablar 1, Leer documento 3, Mensaje 3, A mano 8 | Carlos Mario, 2026-12-29 ([dibujos](https://github.com/estebancuentas140892-star/Finko/blob/claude/registrar-me-llego/docs/relevo/factura-al-final/iconos/anotar-ideas.mjs), PR 281). Falta aprobar sus pantallas por número |
 | 1. Casa y familia | **Escogidos** (Carlos Mario, 2026-12-29): Hogar 6, la sala con matera; Mascotas 7, la lora de perfil, con el pico, el ojo y las plumas más marcados para que se entienda en pequeño; Cuidado personal 4, la crema de dispensador; Familia, los tres bajo una sola ruana, el que ya escogió Astrid ([cómo se hace](https://github.com/estebancuentas140892-star/Finko/blob/claude/project-thread-qj7g1a/docs/relevo/iconos-familia/iconos.py), ADR 394 D7) | [las ideas](grupo-1.jpg) |
-| 2. Estudio, gustos y otros | **Escogidos** (Carlos Mario, 2026-12-29): Educación 1, el morral del colegio; Entretenimiento 2, las crispetas; Ropa 2, la ruana (en pequeño no se confunde con la de Familia, que lleva tres cabezas). **Por escoger:** Tecnología y Otros, con seis ideas nuevas cada uno, del 7 al 12, que parten de Colombia. En Otros, del 7 al 9 juntan varias figuras; del 10 al 12 son una sola | [las ideas](grupo-2.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR). Sugeridas: portátil con vueltiao 7 y cuatro de acá 7 |
-| 3 en adelante | Los de Fijos y las partes de Más | por dibujar, de a cuatro o cinco |
+| 2. Estudio, gustos y otros | **Escogidos** (Carlos Mario, 2026-12-29): Educación 1, el morral del colegio; Entretenimiento 2, las crispetas; Ropa 2, la ruana (en pequeño no se confunde con la de Familia, que lleva tres cabezas); Tecnología 9, el computador con tinto; Otros 9, el sello de cuatro figuras | [las ideas](grupo-2.jpg) |
+| 3. Fijos: la casa y las comunicaciones | **Por escoger:** Arriendo, Administración, Servicios públicos, Internet y TV, Celular. El color sale del que ya tiene cada uno en la app (ADR 323 D3), más hondo de día | [las ideas](grupo-3.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR). Sugeridas: la 1 de cada uno |
+| 4. Fijos: lo que se cobra solo y la protección | Streaming, Suscripciones, Seguros, Medicina prepagada, Seguridad social | por dibujar |
+| 5. Fijos: lo demás | Impuestos, Gimnasio, Servicio doméstico, Cuota de manejo, Transporte escolar | por dibujar |
+| 6. Fijos: el cierre | Parqueadero, Ayuda a la familia, Donaciones. Educación y Otros usan el del grupo 2 | por dibujar |
+| 7 en adelante | Las partes de Más | por dibujar |
 
 **Cómo se sigue**
 

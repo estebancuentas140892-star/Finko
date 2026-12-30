@@ -22,7 +22,7 @@ export const noche = (h, mas = 0, viva, giro = 0) => {
 // Los nuevos suben otro poco si alguna parte no llega a 3 a 1 sobre la casilla de noche; los que ya le gustaron, no
 const luz = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [.2126, .7152, .0722][i], 0);
 // Si con la formula dos vecinos quedan iguales de noche, cada uno lleva su viveza y, si hace falta, un giro corto del tono
-const VIVA = { '#78204f': [.42], '#d13d91': [.85], '#8a5e80': [.2], '#4527b9': [.95, -10], '#8b46df': [.85, 2], '#842b98': [.55, 2], '#8784d5': [.26] };
+const VIVA = { '#78204f': [.42], '#d13d91': [.85], '#8a5e80': [.2], '#4527b9': [.95, -10], '#8b46df': [.85, 2], '#842b98': [.55, 2], '#8784d5': [.26], '#a3631c': [.5, 6], '#7a5a3c': [.18] };
 const deNoche = (color, dia) => {
   let mas = 0;
   while (!Object.values(COLOR).includes(color) && mas < .3 && dia.some((h) => (luz(noche(h, mas, ...(VIVA[color] ?? []))) + .05) / (luz('#3a424a') + .05) < 3)) mas += .01;

@@ -73,7 +73,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### El manual de marca (cuenta de Carlos Mario)
 - Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). **Se espera:** que lo revise y su visto a las puntas en cuadrícula, para pasarlas a DISENO.
-- **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja Tecnología y Otros.
+- **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja el grupo 3, de Fijos.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
