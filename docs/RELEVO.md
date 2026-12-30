@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:40 a. m.)
 Escogido no es aprobado
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa** hasta terminar Primera impresión.
-- **Teclado,** PR 308, rama `claude/project-thread-vmou19`. Escogió: noche, azul del cielo; día, verde lomas (no el intenso). **Siguiente paso:** [ponerlo en el lienzo](relevo/teclado-de-dia/README.md).
+- **Teclado,** PR 308, rama `claude/project-thread-vmou19`. Escogió: noche, azul del cielo; día, verde lomas (no el intenso). Está en el lienzo. **Se espera** [su visto](relevo/teclado-de-dia/README.md).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)

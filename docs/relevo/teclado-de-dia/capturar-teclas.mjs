@@ -6,7 +6,7 @@ await Promise.all(J.map(async([n,w,h,l])=>{const c=await b.newContext({baseURL:s
 await c.addInitScript(()=>localStorage.setItem('fk_theme','light'));const p=await c.newPage();p.setDefaultTimeout(15000);await c.route(u=>u.hostname!=='localhost',x=>x.abort());
 try{await p.clock.setFixedTime(HOY);await p.goto('/',{waitUntil:'domcontentloaded'});if(l)await p.addStyleTag({content:`html{font-size:${l*100}% !important}`});
 await p.locator('#onboarding-nombre').fill('Laura');await p.locator('#onboarding .pu-casilla__marca').click();await p.locator('#form-onboarding [type="submit"]').click();await p.locator('#onboarding [data-action="lugar-abrir"][data-lugar="nequi"]').click();await p.waitForTimeout(900);
-for(const t of (n==='cero'?['5','÷','0']:['4','2','0','000']))await p.locator(`[data-tecla="${t}"]:visible`).first().click();await p.waitForTimeout(600);
+for(const t of (n==='cero'?['5','÷','0']:['4','2','0','000']))await p.locator(`[data-tecla="${t}"]:visible`).first().click();if(n==='a568')await p.evaluate(()=>{for(const k of document.querySelectorAll('.kp button')){const t=k.textContent.trim();if(t==='000'||t.includes('Listo'))k.style.cssText+='font-size:12px !important;padding:0 !important;gap:0 !important';if(t.includes('Listo'))k.querySelectorAll('svg,i,[class*=icon]').forEach(e=>{e.style.display='none'})}});await p.waitForTimeout(600);
 const r=await p.locator('.kp:visible').first().evaluate(e=>{const o=[];for(let x=e;x&&o.length<4;x=x.parentElement){const q=x.getBoundingClientRect();o.push([x.className.slice(0,40),q.x,q.y,q.width,q.height].join(' '))}return o});
 await p.screenshot({path:`/tmp/k/${n}.png`});console.log(n,JSON.stringify(r))}catch(e){console.log(n,'FALLA',e.message.slice(0,200))}}));
 await b.close();s.cerrar();
