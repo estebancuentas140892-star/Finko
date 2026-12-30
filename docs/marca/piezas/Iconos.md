@@ -1,1 +1,0 @@
-Los de hoy en la app: metal vivo, líneas negras y grosor ([ADR 353](../../DECISIONS/353-las-categorias-con-grosor.md)). Los reemplaza la familia nueva: no se dibujan más así. Antes de mostrar un ícono se pone al lado de los nuevos: si no parece hermano, no va. Los logos de bancos van en su metal, nunca planos.

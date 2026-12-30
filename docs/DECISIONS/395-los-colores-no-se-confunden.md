@@ -46,7 +46,7 @@ El dorado es del + y de dónde estás. El triángulo de "falta algo" va en naran
 ### D5. No cambian
 
 - Los fondos suaves y los fuertes de las gráficas (`--fk-parte-*`): medidos, ya se distinguen.
-  - **Cambia el 2026-12-30, sin publicar** ([396](396-una-sola-familia-de-iconos.md) D8, PR 298): los fondos suaves se aclaran de día y se oscurecen de noche, para que el ícono nuevo se separe de su botón. De noche, Fijos pasa a un azul más puro y Día a día, a un teja más rojizo: al oscurecerlos se acercaban a Inversión y a Movimientos. Los fuertes no cambian. Valores: `tokens.css` y `themes.css`.
+  - **Cambió el 2026-12-30, en la app** ([396](396-una-sola-familia-de-iconos.md) D8, PR 298): los fondos suaves se aclaran de día y se oscurecen de noche, para que el ícono nuevo se separe de su botón. De noche, Fijos pasa a un azul más puro y Día a día, a un teja más rojizo: al oscurecerlos se acercaban a Inversión y a Movimientos. Los fuertes no cambian. Valores: `tokens.css` y `themes.css`.
 - Los `--fk-dom-*` del computador y de las secciones sin rediseñar. Por eso la tarjeta de adentro de Metas y la de Me deben siguen con su color de antes hasta su turno.
 
 ## Cómo se midió

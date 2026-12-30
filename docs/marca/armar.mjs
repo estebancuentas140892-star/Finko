@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { metalDe } from '../../scripts/metal-iconos.js';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '../..');
@@ -58,7 +59,12 @@ for (const f of ['onest-variable', 'dm-mono-500']) cpSync(join(RAIZ, `assets/fon
 const copiar = (de, a) => cpSync(de, join(P, 'assets', a), { recursive: true });
 copiar(join(RAIZ, 'assets/svg/identidad/isotipo-metal.svg'), 'Logo/isotipo-metal.svg');
 for (const t of ['saluda', 'gaste', 'retire']) copiar(join(RAIZ, `assets/tino/tino-${t}.webp`), `Tino/tino-${t}.webp`);
-for (const i of ['mercado', 'cafe', 'bus', 'moto', 'salud', 'mascotas']) copiar(join(RAIZ, `assets/svg/iconos/propios/${i}.svg`), `Iconos/${i}.svg`);
+// Los íconos no traen color: acá llevan el metal de día, para que se vean solos.
+for (const i of ['mercado', 'cafe', 'bus', 'moto', 'salud', 'mascotas']) {
+  const [a, b, c, d] = metalDe(i).dia;
+  const metal = [['0', a], ['.3', b], ['.5', c], ['.7', d], ['1', c]].map(([x, h]) => `<stop offset="${x}" stop-color="${h}"/>`).join('');
+  poner(`assets/Iconos/${i}.svg`, leer(`assets/svg/iconos/propios/${i}.svg`).replace('<path ', `<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5">${metal}</linearGradient><path fill="url(#m)" `));
+}
 copiar(join(AQUI, 'imagenes'), 'Pantallas');
 
 // En la página, los enlaces a los documentos van a GitHub.
@@ -77,7 +83,7 @@ poner('design-system.json', JSON.stringify({
   groups: ['Logo', 'Tino', 'Iconos', 'Pantallas'], assetGroups: Object.fromEntries(['Logo', 'Tino', 'Iconos', 'Pantallas'].map(n => [n, { name: n, tile: 'm', order: [], files: {} }])),
   blobs: {}, docs: { readme: 'project/README.md', sections: [] }, lastChange: { by: 'Claude', at: new Date().toISOString(), via: 'docs/marca/armar.mjs', note: 'Desde el repositorio' },
 }, null, 1));
-const USO = { Logo: 'El logo se usa tal cual, sin redibujarlo.', Tino: 'Los tres dibujos aprobados. Claude no los cambia.', Iconos: 'Seis de las categorías que están en la app.', Pantallas: 'Capturas con datos inventados. Las de Registrar, los lugares y los íconos nuevos están en proceso.' };
+const USO = { Logo: 'El logo se usa tal cual, sin redibujarlo.', Tino: 'Los tres dibujos aprobados. Claude no los cambia.', Iconos: 'Seis de las categorías que están en la app.', Pantallas: 'Capturas con datos inventados. Las de Registrar y los lugares están en proceso.' };
 for (const [n, t] of Object.entries(USO)) poner(`assets/${n}/README.md`, t);
 
 // Las láminas en imagen, para verlas en GitHub sin abrir la página.

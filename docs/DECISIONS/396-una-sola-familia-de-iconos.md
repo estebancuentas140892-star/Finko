@@ -1,7 +1,7 @@
 # ADR 396: Una sola familia de íconos en toda la app
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada por Carlos Mario, con los 62 dibujos aprobados (2026-12-29). Programada en el PR 298; falta su visto para publicarla. Reemplaza la forma de los íconos de los ADR [319](319-los-iconos-propios-y-moto-aparte-de-carro.md), [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) y [353](353-las-categorias-con-grosor.md). Los colores de cada categoría no cambian.
+- **Estado:** Aceptada por Carlos Mario, con los 62 dibujos aprobados (2026-12-29). En la app desde el 2026-12-30 (SW v1188, PR 298), con su visto. Reemplaza la forma de los íconos de los ADR [319](319-los-iconos-propios-y-moto-aparte-de-carro.md), [322](322-el-metal-de-los-bancos-en-los-iconos-propios.md) y [353](353-las-categorias-con-grosor.md). Los colores de cada categoría no cambian.
 - **Alcance:** los íconos propios (`p-*`): las categorías de Día a día y de Fijos, y las partes de Más.
 
 ## Contexto

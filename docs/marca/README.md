@@ -2,7 +2,7 @@
 
 > **Una sola pregunta: ¿esto que voy a diseñar parece Finko?** Se mira antes de dibujar y antes de mostrar.
 > No crea reglas: reúne en imágenes lo que ya está escrito. Si algo no coincide, manda [DISENO](../DISENO.md); en qué va cada ventana, [APROBADO](../APROBADO.md).
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ## Cómo leerlo
 
@@ -37,7 +37,7 @@
 
 ## Lo que hoy se cruza
 
-- **Los íconos:** queda una sola familia, la nueva (Carlos Mario, 2026-12-29, [ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)). La app muestra los anteriores hasta que estén todos.
+- **Los íconos:** en Registrar y en los avisos de Inicio siguen los anteriores hasta que se publiquen sus pantallas.
 - **Los colores de Registrar:** Astrid pidió que cada formulario llevara el color de su sección; después, Carlos Mario pidió que el color dijera qué pasa con el dinero. Vale lo último cuando lo apruebe por número.
 - **El dorado:** en la app es del + y de dónde estás. En Registrar también está en letras y títulos.
 
@@ -81,15 +81,11 @@
 
 ![La app, en claro y en oscuro](laminas/ClaroYOscuro.jpg)
 
+**Una sola familia, en toda la app** ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)). Carlos Mario aprobó los 62 viéndolos juntos (2026-12-29) y los publicó el 2026-12-30. Una figura llena, de un solo metal, sin cuadro ni líneas negras. El color se adapta a cada tema y, en un botón de color, el fondo se adapta al ícono. Antes de dibujar uno se busca con qué se relaciona eso en Colombia, se hace distinto a los demás y se mira en pequeño, que es lo que más pesa. Los nueve de Registrar llegan con sus pantallas; los avisos de Inicio, en su turno. Falta su visto de la billetera y las tarjetas.
+
+![Los íconos](laminas/IconosNuevos.jpg)
+
 ### En proceso
-
-**La familia nueva de íconos.** Va en toda la app ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): todo ícono nuevo sigue esta receta. El color se adapta a cada tema (Carlos Mario, 2026-12-30): el mismo, con más luz de noche y sin apagarse. Los dibujos todavía no están en la app. Hoy y Ayer también los escogió; falta su visto de la billetera y las tarjetas. El 2026-12-29 escogió los nueve de Registrar: Recibí, Presté (en naranja), Retiré, Transferí, Gasté, Hablar, Leer documento, Mensaje y A mano.
-
-![La familia nueva de íconos](laminas/IconosNuevos.jpg)
-
-**Los íconos de hoy.** Los de hoy en la app: metal vivo, líneas negras y grosor ([ADR 353](../DECISIONS/353-las-categorias-con-grosor.md)). Los reemplaza la familia nueva: no se dibujan más así. Antes de mostrar un ícono se pone al lado de los nuevos: si no parece hermano, no va. Los logos de bancos van en su metal, nunca planos.
-
-![Los íconos](laminas/Iconos.jpg)
 
 **Anotar, como una conversación.** Aceptado por Carlos Mario en el chat; falta que lo apruebe por número en el lienzo (ADR 381 D25 a D35, PR 281). Falta saber si el aspecto de la conversación pasa a todas las pantallas de Gasté. Falta su visto de la billetera y las tarjetas de la última imagen.
 
