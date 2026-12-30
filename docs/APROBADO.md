@@ -41,11 +41,11 @@
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale: cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va.
   - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa; solo la mano y el carriel completo pasan por delante de ella. En "¿Qué quieres anotar?" el carriel va hacia atrás (2026-12-29). La mano puede apoyarse en una casilla sin tapar ícono ni texto. Ninguna casilla se mueve por él.
-  - Claude nunca lo dibuja. Entrega un boceto (la silueta con números) y un prompt con la ventana vacía. El usuario lo dibuja, uno a la vez, en dos imágenes: limpio y cómo se ve en la app.
+  - Claude nunca lo dibuja: entrega boceto y prompt. El usuario lo dibuja, uno a la vez.
   - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; las escenas graciosas, solo cuando hagan falta, sin burlarse de nadie. En la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada también la escena de Me llegó: feliz, ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice qué cambió, con el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, la palma estirada en Me llegó, y otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
-- **Sigue:** de a uno, sin adelantarse. Ahora, Me llegó; después Presté y Transferí (falta el visto de las dos escenas, ya sin chiste). **Se empieza por** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
+- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto de esas). El de "¡Mucho gusto, Laura!" no la convence: al final. **Se empieza por** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
 
 ---
 
