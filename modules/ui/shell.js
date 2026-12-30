@@ -121,26 +121,13 @@ function applyTheme(light) {
 
 /**
  * Lo que la persona escogió (ADR 370): claro, oscuro o como el celular. Sin
- * nada guardado, oscuro.
+ * nada guardado, como el celular (ADR 399).
  *
  * @returns {'light'|'dark'|'auto'}
  */
 export function temaElegido() {
   const t = localStorage.getItem(THEME_KEY);
-  return t === 'light' || t === 'auto' ? t : 'dark';
-}
-
-/**
- * Con qué abre quien llega por primera vez (ADR 392 D6): claro de 6 a. m. a
- * 6 p. m., y oscuro el resto o si su celular ya está en oscuro. Queda guardado:
- * desde ahí manda lo que la persona escoja en "Tu perfil".
- *
- * @param {number} [hora] - la del celular, de 0 a 23.
- */
-export function ponerTemaDeLlegada(hora = new Date().getHours()) {
-  if (localStorage.getItem(THEME_KEY) !== null) return;
-  const enOscuro = Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches);
-  localStorage.setItem(THEME_KEY, hora >= 6 && hora < 18 && !enOscuro ? 'light' : 'dark');
+  return t === 'light' || t === 'dark' ? t : 'auto';
 }
 
 /** ¿Va claro con lo que se escogió? Con `auto` lo dice el sistema. */

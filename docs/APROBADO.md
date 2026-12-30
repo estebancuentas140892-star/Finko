@@ -171,6 +171,6 @@
 
 - **Estado:** sin dibujo
 - **Aprobado:**
-  - El tema claro y oscuro se escoge en "Tu perfil" ([370](DECISIONS/370-el-tema-en-tu-perfil.md)), en la app.
+  - El tema, en "Tu perfil"; sin escoger, como el celular ([399](DECISIONS/399-finko-abre-como-el-celular.md)), en la app.
   - 2026-12-28. El nivel también se escoge en "Tu perfil", con tres teclas ([384](DECISIONS/384-el-nivel-en-tu-perfil.md)), en la app.
 - **Sigue:** su turno. El apartado del nivel cambiará: él dice qué. El pedido: [`ajustes.md`](relevo/ajustes.md).

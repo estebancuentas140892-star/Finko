@@ -208,6 +208,35 @@ test.describe('teléfono', () => {
   }
 });
 
+// ADR 399: quien ya usaba Finko y nunca escogió tema.
+for (const nivel of ['principiante', 'intermedio', 'avanzado']) for (const ancho of [320, 393, 1440]) {
+  test(`${nivel} a ${ancho} px, sin tema escogido: Finko va como el aparato, y lo escogido manda (ADR 399)`, async ({ page }) => {
+    const claro = () => page.evaluate(() => document.body.classList.contains('light-theme'));
+    await page.setViewportSize({ width: ancho, height: 850 });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await sembrarSiVacio(page, conDatos({ nivel }));
+    for (const seccion of ['dash', 'gast', 'analisis']) {
+      await page.goto(`/#${seccion}`);
+      await expect(page.locator(`#sec-${seccion}.active`)).toBeVisible();
+      expect(await claro(), seccion).toBe(true);
+    }
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect.poll(claro).toBe(false);
+    expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBeNull();
+
+    await page.goto('/#dash');
+    if (ancho === 1440) await page.locator('#topbar .topbar__theme').click();
+    else {
+      await page.locator('#perfil-boton').click();
+      await page.locator('#modal-perfil [data-tema="light"]').click();
+    }
+    await expect.poll(claro).toBe(true);
+    await page.reload();
+    await expect(page.locator('#sec-dash.active')).toBeVisible();
+    expect(await claro()).toBe(true);
+  });
+}
+
 test('escritorio: Principiante ve te entró, salió y te queda como una cuenta', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await sembrar(page, conDatos({ nivel: 'principiante' }));
