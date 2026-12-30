@@ -49,10 +49,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### Registrar con el estilo nuevo, primera parte (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 316. 2026-12-25, 10:40 p. m.
-- **Qué es:** el teclado que hace cuentas, "Apunte rápido" y el + de cada sección. En la segunda parte, lo que Finko entiende, la foto, los formularios a mano y las hojas chicas.
-- **Siguiente paso:** abrir su PR y subir lo que ya funciona.
+### Fijos y los bancos para escoger (cuenta de Esteban)
+- **Rama:** `claude/project-thread-lug3ai`, PR 150, ADR 312 y 315. 2026-12-30, 1:05 p. m. **En pausa: espera su turno** ([APROBADO](https://github.com/estebancuentas140892-star/Finko/blob/main/docs/APROBADO.md), ventana 5). No se une así.
+- **Ya funciona:** Fijos completo; Mercado Pago y PayPal como cuentas, que no están en `main`. Unidad 8987/8987. Navegador: cuatro de seis tandas; falló por tiempo `escaner.test.js:632`, sin repetir sola.
+- **Sigue:** traer `main` (39 archivos chocan) y ajustarlo a `docs/relevo/fijos-correcciones.md`: cuotas a Deudas, cada pago en su ficha y los tres cuadros. Después, todas las pruebas.
+- **Ojo:** un `:is()` con un hijo contado por dentro deja invisible una hoja recién abierta. Traer su guarda de `estilos-rapidos.test.js`.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
