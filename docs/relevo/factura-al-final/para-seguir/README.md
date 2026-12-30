@@ -21,6 +21,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 | ¿Quieres agregar algo más? | [ver](pantallas/8-algo-mas.webp) |
 | Escribir qué fue | [al abrir](pantallas/8b-escribir-que-fue.webp), [con el teclado](pantallas/8c-escribiendo.webp) |
 | Ya escrito, con su chulito, y con el recibo | [ver](pantallas/8d-ya-escrito.webp) |
+| Cambiar una respuesta: tocas tu globo | [ver](pantallas/8e-cambiar-una-respuesta.webp) |
 | La factura: sin sello, se arranca y se sella | [antes](pantallas/9-factura-sin-anotar.webp), [después](pantallas/9b-factura-anotada.webp) |
 | Hablar, como un audio para Tino | [al abrir](pantallas/10-hablar.webp), [oyendo](pantallas/10b-hablar-oyendo.webp) |
 
@@ -33,11 +34,10 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. **"Cambiar una respuesta":** [tres opciones](pantallas/por-escoger-cambiar.webp), por escoger. Recomendada: la 1, tocar la respuesta en la conversación. La lleva la cuenta de Carlos Mario.
-2. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
-3. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
-4. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
-5. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
+1. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
+2. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
+3. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
+4. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
 
 **Al programar, corregir también:** al hablar, "me fue bien hoy" pone "Bien" como categoría; y en Gasté, Hablar da ejemplos de otros tipos.
 
