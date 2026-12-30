@@ -121,7 +121,7 @@ const pares = (d) => [['Debes', $(d.debe)], ['Cupo que te queda', $(d.cupo - d.d
 const barra = (d) => `<div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`;
 const llave = '<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i>Copiar</i></div></div></div>';
 const dos = (d) => `<div class="tj-dos">${pares(d).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
-/* El sobregiro, solo en una corriente: es dinero prestado y nunca suma a "Tienes". Falta su visto. */
+/* El sobregiro, solo en una corriente: es dinero prestado y nunca suma a "Tienes". */
 const usado = (d) => (d.usado ? `<div class="tj-dos"><div>Debes de sobregiro<b>${$(d.usado)}</b></div><div>Te queda<b>${$(d.sobregiro - d.usado)}</b></div></div><div class="tj-bar"><i style="width:${(100 * d.usado) / d.sobregiro}%"></i></div>` : '');
 const faltan = (n) => (n ? `<small>${n > 1 ? `Faltan ${n} datos` : 'Falta 1 dato'}</small>` : '');
 /** "Mi cuenta": lo que cobra el banco y, en una corriente, su sobregiro. */

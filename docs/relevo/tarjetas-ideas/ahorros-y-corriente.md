@@ -1,6 +1,6 @@
 # Cuenta de ahorros y cuenta corriente
 
-> **Para qué sirve este archivo:** en qué se diferencian, qué hace Finko hoy con cada una y qué falta. Lo pidió Esteban el 2026-12-30. **Estado:** comprobado; Esteban escogió la forma ese día y falta el sobregiro. Nada está programado.
+> **Para qué sirve este archivo:** en qué se diferencian, qué hace Finko hoy con cada una y qué falta. Lo pidió Esteban el 2026-12-30. **Estado:** comprobado; Esteban escogió la forma y aceptó el sobregiro ese día. Falta su visto en el lienzo. Nada está programado.
 
 **La tarjeta débito no es otra cuenta:** es la forma de usar el dinero de una cuenta de ahorros o corriente. En Finko va una sola tarjeta por cuenta, y no se agrega aparte.
 
@@ -29,7 +29,7 @@
 
 **Falta o está mal:**
 
-1. **No existe el sobregiro.** Ninguna cuenta baja de $0 ([ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)). Quien lo usa de verdad no puede anotarlo.
+1. **No existe el sobregiro** (sección 4). Ninguna cuenta baja de $0 ([ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)). Quien lo usa de verdad no puede anotarlo.
 2. **Una corriente de un banco que no está en la lista** queda como "Otro": Finko le pregunta si es exenta del 4x1000 y no debería (`TIPOS_POR_CLASE.otro`, `core/constants.js`). Riesgo: si dice que sí, no se lo descuenta. Arreglo: sumar "Corriente" a "Otro".
 
 3. **La cuenta de nómina quedó sin entrada.** El código que la guarda y ofrece anotar el salario sigue ahí (`_ofrecerSalario()`, `tesoreria/acciones/cuentas.js`), pero ninguna pantalla la escoge desde que cambió la primera vez.
@@ -53,12 +53,23 @@ Lo pidió Esteban el 2026-12-30: preguntarlo al crear la cuenta, porque casi sie
 
 **Sin comprobar:** si los pensionados conservan hoy una segunda cuenta exenta. La [página de la Superfinanciera](https://www.superfinanciera.gov.co/publicaciones/11272/consumidor-financieroinformacion-generalinformacion-al-consumidor-financierolo-que-usted-debe-saberpensionesgravamen-a-movimientos-financieros-gmf-en-cuentas-de-pensionados-11272/) que lo dice es de 2015. No se escribe en la app.
 
-## 4. Lo que propone Claude, falta su visto
+## 4. El sobregiro
 
-- **El sobregiro, solo en una corriente y solo si la persona dice que lo tiene.** Al crearla: "¿Tu banco te deja usar más de lo que tienes?": "Sí", "No" o "No sé, lo miro después". Si dice que sí, cuánto.
-- **Es dinero prestado:** nunca suma a "Tienes" ni a "Puedes gastar". Al usarlo, la cuenta queda en $0 y dice cuánto debe.
+**Aceptado por Esteban el 2026-12-30:** se anota solo en una corriente y solo si la persona dice que lo tiene. Es una excepción al [ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md): al programarlo lleva su propio ADR.
+
+- Al crear la corriente: "¿Tu banco te deja usar más de lo que tienes?": "Sí", "No" o "No sé, lo miro después". Si dice que sí, cuánto.
+- **Es dinero prestado:** nunca suma a "Tienes", al total ni a "Puedes gastar". Al usarlo, la cuenta queda en $0 y dice cuánto debe.
 - Lo que entre a la cuenta paga primero el sobregiro.
-- Sin sobregiro, todo sigue como hoy: no baja de $0. Es una excepción al ADR 163, y necesita su sí.
+- No deja pasar del cupo. Las demás cuentas siguen sin bajar de $0.
+
+**Qué más toca, lo propone Claude:**
+
+| Dónde | Qué cambia |
+|---|---|
+| Deudas | lo que debe de sobregiro sale solo, como la tarjeta de crédito |
+| Inicio | mientras lo deba, un aviso: cuánto debe y que el banco cobra intereses. Sin cifra de intereses |
+| Gasté, Pagar y Transferir | si no alcanza, antes de guardar dice cuánto sale del sobregiro y pide confirmar |
+| Movimientos | el gasto va completo, y dice qué parte fue prestada |
 
 ## 5. El dibujo
 

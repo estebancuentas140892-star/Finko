@@ -111,7 +111,7 @@ Escogido no es aprobado
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
-- **Aspecto:** escogido: [mate, por renglones, con billetera](relevo/tarjetas-ideas/README.md) (PR 328). [Los avances](relevo/tarjetas-ideas/avances.md), comprobados; falta su visto al texto. [Ahorros y corriente](relevo/tarjetas-ideas/ahorros-y-corriente.md): escogido; falta el sobregiro. **Sigue:** montarlo en el lienzo, con el PR 322.
+- **Aspecto:** escogido: [mate, por renglones, con billetera](relevo/tarjetas-ideas/README.md) (PR 328). [Los avances](relevo/tarjetas-ideas/avances.md), comprobados; falta su visto al texto. [Ahorros y corriente](relevo/tarjetas-ideas/ahorros-y-corriente.md), con sobregiro y "¿Aquí te pagan?": escogido. **Sigue:** montarlo en el lienzo, con el PR 322.
 
 ---
 
