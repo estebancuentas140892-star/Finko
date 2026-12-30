@@ -14,7 +14,7 @@ const VINO = '--tj-alto:#6d0710;--tj-bajo:#2e0106;--tj-luz:#8d101b';
 const CASA = '<path fill="currentColor" fill-rule="evenodd" d="M15.44 5.54l-.06 .28l-.05 0l-1.38-.66l-.55-.22l-.68-.21l-.41-.08l-.31-.02l-.31 .03l-.32 .07l-1.06 .35l-.85 .35l-.89 .44l-1.1 .63l-1.06 .68l-1.03 .74l-1.31 1.06l-.28 .31l-.3 .47l-.11 .24l-.05 .2l-.01 .2l.03 .19l.11 .26l.12 .17l.15 .14l.27 .18l.45 .17l.49 .09l.96 .01l.04 .04l-.1 .56l-.19 .56l-.35 .68l-.56 .8l-.19 .32l-.2 .52l-.1 .54l.01 .55l.08 .37l.12 .34l.14 .32l.18 .29l.21 .28l.47 .47l.27 .2l.6 .33l.65 .24l.69 .15l.48 .05l.5 0l1.13-.14l.64 .15l.65 .09l.65 .05l.65 0l.97-.09l.96-.2l.66 .1l.67 .04l.66-.05l.65-.12l.62-.2l.58-.3l.53-.38l.51-.53l.27-.41l.2-.46l.08-.36l.04-.37l-.03-.56l-.16-.54l-.17-.35l-.57-.84l-.4-.71l-.15-.38l-.12-.38l-.1-.58l.04-.04l.62 .02l.65-.07l.45-.13l.29-.14l.3-.24l.12-.16l.09-.18l.06-.3l-.01-.21l-.05-.21l-.24-.46l-.36-.45l-.76-.65l-1.2-.92l.06-.56l.24-1.19l-.02-.26l-.12-.24l-.24-.12l-.23-.05l-1.81 0l-.22 .07l-.17 .14z"/>';
 /* Los íconos aprobados de Transferí y Retiré (relevo/iconos-una-familia/registrar.json). */
 const TARJ = (y) => `<rect x="3" y="${y}" width="50" height="35" rx="5.500" fill="#fff"/><path d="M3 ${y + 11}h50" stroke="#000" stroke-width="6"/><path d="M10 ${y + 26}h10" stroke="#000" stroke-width="4" stroke-linecap="round"/>`;
-/* Pagar: la tarjeta con su visto. Mis compras: la bolsa con su valor. Dibujos nuevos, falta su visto. */
+/* Pagar deuda: la tarjeta con su visto. Ver compras: la bolsa con su valor. Dibujos nuevos, falta su visto. */
 const ICONOS = {
   pagar: `${TARJ(9)}<circle cx="47" cy="44" r="17.500" fill="#000"/><circle cx="47" cy="44" r="14" fill="#fff"/><path d="M40 44.500l5 5 9.500-10.500" fill="none" stroke="#000" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/>`,
   compras: `<path d="M22 24v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M11 19h42a3.500 3.500 0 0 1 3.500 3.200l3 34a5 5 0 0 1-5 5.800H9.500a5 5 0 0 1-5-5.800l3-34A3.500 3.500 0 0 1 11 19z" fill="#fff"/><path d="M22 19v7M42 19v7" stroke="#000" stroke-width="4" stroke-linecap="round"/><g transform="translate(32 43) scale(1.45)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>`,
@@ -91,7 +91,6 @@ const CSS = `
 .bols>div{position:absolute;inset:auto 8px 9px;display:grid;grid-template-columns:1fr 1fr}
 .bols>div span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
 .bols>div span+span{border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
-.bols em{font-style:normal;line-height:1.2}.bols small{display:block;font-size:.875rem;font-weight:500}
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:not(.ab):nth-last-child(2){padding-bottom:62px}
 .ab+.bols{margin-top:-20px}
@@ -104,7 +103,7 @@ const CSS = `
 function bolsillo(opciones) {
   const h = 84, u = `tjb${serie++}`;
   const borde = (k) => `M${k} ${22 + k}Q${k} ${6 + k} ${18 + k} ${6 + k}H140C158 ${6 + k} 160 ${20 + k} 185 ${20 + k}S212 ${6 + k} 230 ${6 + k}H${353 - k}Q${371 - k} ${6 + k} ${371 - k} ${22 + k}V${h - 26}Q${371 - k} ${h - k} ${345 - k} ${h - k}H${26 + k}Q${k} ${h - k} ${k} ${h - 26}Z`;
-  return `<div class="bols" style="--alto:${h}px"><svg class="cuero" viewBox="0 0 371 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde(0)}" fill="url(#${u})"/><path d="${borde(0)}" filter="url(#${u}f)" opacity=".5"/><path d="${borde(1)}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${borde(6)}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85" vector-effect="non-scaling-stroke"/></svg><div>${opciones.map(([i, t, d]) => `<span>${icono(i)}${d ? `<em>${t}<small>${d}</small></em>` : t}</span>`).join('')}</div></div>`;
+  return `<div class="bols" style="--alto:${h}px"><svg class="cuero" viewBox="0 0 371 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde(0)}" fill="url(#${u})"/><path d="${borde(0)}" filter="url(#${u}f)" opacity=".5"/><path d="${borde(1)}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${borde(6)}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85" vector-effect="non-scaling-stroke"/></svg><div>${opciones.map(([i, t]) => `<span>${icono(i)}${t}</span>`).join('')}</div></div>`;
 }
 
 function tonos(m) {
@@ -117,7 +116,7 @@ const CHIP = '<div class="chip"></div>';
 const pago = (d) => (d.tipo === 'cuenta'
   ? `<div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${$(d.saldo)}</p></div>`
   : `<div class="tj-pago"><p class="tj-k">${d.vencida ? '<span class="tj-venc">Venció el 15 de diciembre</span>' : 'Paga hasta el 10 de enero'}</p><p class="tj-c">${$(d.pago)}</p></div>`);
-const pares = (d) => (d.tipo === 'cuenta' ? [['4x1000', d.gmf], ['Cuota de manejo', 'No cobra']] : [['Debes', $(d.debe)], ['Cupo que te queda', $(d.cupo - d.debe)]]);
+const pares = (d) => (d.tipo === 'cuenta' ? [['4x1000', d.gmf ?? '<u>¿Es exenta?</u>'], ['Cuota de manejo', 'No cobra']] : [['Debes', $(d.debe)], ['Cupo que te queda', $(d.cupo - d.debe)]]);
 const barra = (d) => (d.tipo === 'cuenta' ? '' : `<div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`);
 const llave = (d) => (d.tipo === 'cuenta' ? '<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i>Copiar</i></div></div></div>' : '');
 const dos = (d) => `<div class="tj-dos">${pares(d).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
@@ -143,5 +142,6 @@ export function pintar(cuentas, tarjetas) {
   };
   poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas, [['transferir', 'Transferir'], ['retirar', 'Retirar']]);
   document.getElementById('tesoreria-transferir')?.remove();
-  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar', 'lo que debo'], ['compras', 'Mis compras', 'con la tarjeta']]);
+  document.getElementById('tesoreria-gmf-marcada')?.remove(); /* La pregunta va en su cuenta. */
+  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar deuda'], ['compras', 'Ver compras']]);
 }

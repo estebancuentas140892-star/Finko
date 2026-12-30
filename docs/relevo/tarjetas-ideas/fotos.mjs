@@ -16,7 +16,7 @@ const CASOS = [
   ['Guardadas', 'light', 393, [nequi, ahorros], [dv, bc]],
   ['Sale una tarjeta', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
   ['Sale una cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
-  ['Sale la última cuenta', 'light', 393, [nequi, a(ahorros)], [bc, bg]],
+  ['Falta decir si es exenta', 'light', 393, [nequi, a(ahorros, { gmf: undefined })], [bc, bg]],
   ['De noche: sale la última', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
   ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
   ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
