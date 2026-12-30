@@ -3874,6 +3874,7 @@ test.describe('Mis cuentas - Transferir entre cuentas propias (MC.17b)', () => {
   });
 
   test('GMF (MC.17d, GMF.1): origen que paga descuenta monto + 4x1000 solo y lo traza en el ledger', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-15T12:00:00-05:00')); // desde 2027 no paga (ADR 403)
     await saltearOnboarding(page);
     await parchar(page, {
       cuentas: [
