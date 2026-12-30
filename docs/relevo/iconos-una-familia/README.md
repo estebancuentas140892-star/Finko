@@ -11,8 +11,8 @@
 | 2. Estudio, gustos y otros | **Escogidos** (Carlos Mario, 2026-12-29): Educación 1, el morral del colegio; Entretenimiento 2, las crispetas; Ropa 2, la ruana (en pequeño no se confunde con la de Familia, que lleva tres cabezas); Tecnología 9, el computador con tinto; Otros 9, el sello de cuatro figuras | [las ideas](grupo-2.jpg) |
 | 3. Fijos: la casa y las comunicaciones | **Escogidos** (Carlos Mario, 2026-12-29): Servicios públicos 3, el poste del barrio; Internet y TV 1, el televisor con señal; Celular 3, la tarjeta SIM; Administración 1, la portería con talanquera; Arriendo 14, la llave con techo de teja. El color sale del que ya tiene cada uno en la app (ADR 323 D3), más hondo de día | [las ideas](grupo-3.jpg). Arriendo, en la hoja del grupo 4 |
 | 4. Fijos: lo que se cobra solo y la protección | **Escogidos** (Carlos Mario, 2026-12-29): Streaming 4, el control con play; Suscripciones 3, la tarjeta que se repite; Seguros 1, la casa bajo la sombrilla; Medicina prepagada 8, la orquídea con cruz; Seguridad social 1, la planilla con cruz | [las ideas](grupo-4.jpg) |
-| 5. Fijos: lo demás | Impuestos, Gimnasio, Servicio doméstico, Cuota de manejo, Transporte escolar | por dibujar |
-| 6. Fijos: el cierre | Parqueadero, Ayuda a la familia, Donaciones. Educación y Otros usan el del grupo 2 | por dibujar |
+| 5. Fijos: lo demás | **Por escoger:** Impuestos (sugerido 1), Gimnasio (1), Servicio doméstico (3), Cuota de manejo (1), Transporte escolar (1) | [las ideas](grupo-6.jpg), en [la página](https://claude.ai/artifact/1KwAoTWkTxQbrSbaZvT5QR) |
+| 6. Fijos: el cierre | **Por escoger:** Parqueadero (sugerido 1), Ayuda a la familia (1), Donaciones (2). Educación y Otros usan el del grupo 2 | en la misma hoja y página del grupo 5 |
 | 7 en adelante | Las partes de Más | por dibujar |
 
 **Cómo se sigue**
@@ -24,4 +24,4 @@
 5. Anotar acá lo que escoja y lo que descarte. **Los números de las ideas no se cambian:** las nuevas se suman al final.
 6. Con todos escogidos: lienzo, su aprobación por número, pruebas y app. Los nombres `p-*` no cambian.
 
-**En el lienzo** (2026-12-29): los trece escogidos, de Hogar a Celular, están en "Otras ventanas, por publicar", como en diseño. Los pone el hilo de Registrar (cuenta de Carlos Mario): cada vez que se escoja otro, se le avisa y lo suma.
+**En el lienzo** (2026-12-29): los diecinueve escogidos, de Hogar a Seguridad social, están en "Otras ventanas, por publicar", como en diseño. Los pone el hilo que lleva el lienzo (cuenta de Carlos Mario): cada vez que se escoja otro, se le avisa y lo suma.
