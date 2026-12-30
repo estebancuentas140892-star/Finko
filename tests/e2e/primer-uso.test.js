@@ -954,14 +954,20 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
 
 test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
   test.use({ viewport: { width: 393, height: 787 }, colorScheme: 'light', timezoneId: 'America/Bogota' });
-  for (const [hora, claro, paisaje] of [['10', true, 'dia'], ['20', false, 'noche']]) {
-    test(`a las ${hora} abre ${claro ? 'claro' : 'oscuro'}, con el paisaje de ${paisaje}, y queda guardado`, async ({ page }) => {
-      await page.clock.setFixedTime(new Date(`2026-12-29T${hora}:00:00-05:00`));
-      await page.goto('/');
-      await expect(page.locator('#onboarding-nombre')).toBeVisible();
-      expect(await page.evaluate(() => document.body.classList.contains('light-theme'))).toBe(claro);
-      expect(await onb(page).locator('.pu-llegada').evaluate(e => getComputedStyle(e).backgroundImage)).toContain(`paisaje/${paisaje}.webp`);
-      expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBe(claro ? 'light' : 'dark');
+  for (const [celular, paisaje] of [['light', 'dia'], ['dark', 'noche']]) {
+    test(`con el celular en ${celular} abre igual, a cualquier hora, con el paisaje de ${paisaje}, y cambia con él (ADR 399)`, async ({ page }) => {
+      const claro = () => page.evaluate(() => document.body.classList.contains('light-theme'));
+      await page.emulateMedia({ colorScheme: celular });
+      for (const hora of ['06', '22']) {
+        await page.clock.setFixedTime(new Date(`2026-12-29T${hora}:30:00-05:00`));
+        await page.goto('/');
+        await expect(page.locator('#onboarding-nombre')).toBeVisible();
+        expect(await claro()).toBe(celular === 'light');
+        expect(await onb(page).locator('.pu-llegada').evaluate(e => getComputedStyle(e).backgroundImage)).toContain(`paisaje/${paisaje}.webp`);
+        expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBeNull();
+      }
+      await page.emulateMedia({ colorScheme: celular === 'light' ? 'dark' : 'light' });
+      await expect.poll(claro).toBe(celular !== 'light');
     });
   }
 

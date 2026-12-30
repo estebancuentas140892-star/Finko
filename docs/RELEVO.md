@@ -49,6 +49,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:40 a. m.)
+Escogido no es aprobado.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que revise Gasté en el lienzo y lo apruebe; después, los otros cuatro.
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares se acomodan a cada celular, "Otro lugar" va en "Curvas y puntas" (397) y el lienzo corta lo que pase de 8.000 px.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** completa (394), en la app: SW v1187. **Falta** probar "Entra con tu familia" con dos teléfonos.
@@ -57,17 +62,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera** su visto: las otras cinco funciones de la ventana 1, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
-### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app** (PR 253, ADR 385), con el saludo de Tino.
-
-### El nivel en el perfil (cuenta de Carlos Mario)
-- En la app (ADR 384). **Se espera:** él dice cuándo y qué cambiar.
-
-### El teclado de los valores (cuenta de Carlos Mario)
-- En la app (ADR 387). **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
+### Lo publicado (cuenta de Carlos Mario)
+- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** que pruebe el teclado.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
+- En la app: salario y auxilio. Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos (cuenta de Carlos Mario)
@@ -76,15 +75,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo, probar y publicar.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
-### Privacidad y términos, claros (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Aprobados y programados. **Se espera** quién responde; con eso se publica.
+### Privacidad y términos (cuenta de Astrid)
+- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Programados y probados. **Se espera** quién responde; con eso se llenan los `[ ]` de `docs/legal/` y se publica.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
@@ -109,7 +108,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban, no el repositorio.
+- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.
 
 ---
 
@@ -121,7 +120,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app | no se pega: lo reemplazó el lienzo nuevo | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b | Fijos en dos cuadros (cuenta de Linay) | pedido el 2026-12-27 | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, en su turno | [`ahorro.md`](relevo/ahorro.md) |
@@ -139,5 +137,5 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
+- **2026-12-25, un apartado a la vez.** Se publica antes del siguiente. No quiere copia de prueba: lo mira en el lienzo.
 - **2026-12-25, diseñar y programar van a la par.** Si la app queda distinta, el lienzo se corrige.

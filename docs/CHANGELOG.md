@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tema): Finko abre como el celular · 2026-12-30
+
+SW v1189. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). Escogido por Carlos Mario.
+
+- Quien nunca escogió tema ve el de su aparato y cambia con él. Antes la hora se miraba una sola vez y quedaba guardada.
+- Lo guardado no se toca: quien llegó el 29 o el 30 puede tener el de esa hora, y lo cambia en "Tu perfil".
+
 ### feat(iconos): una sola familia de íconos en toda la app · 2026-12-30
 
 SW v1188. [ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md), ficha [categorias](contexto/categorias.md). Aprobada por Carlos Mario, viendo los 62 juntos y después en la app.

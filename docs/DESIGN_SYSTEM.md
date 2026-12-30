@@ -33,7 +33,7 @@
 
 1. **Claridad sobre estética** - Si hay duda entre lo bonito y lo claro, gana lo claro.
 2. **Lenguaje humano, neutral y profesional** - "Tu dinero disponible hoy" antes que "Saldo disponible" (ADN regla 11, [ADR 003](DECISIONS/003-tono-neutral-profesional.md)).
-3. **Modo oscuro por defecto** - Reduce fatiga visual en uso prolongado. Modo claro de primera clase, no un derivado.
+3. **Claro u oscuro, como el aparato** ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)) - Los dos son de primera clase.
 4. **WCAG AA mínimo** - Texto principal con contraste >= 4.5:1 en ambos temas. Lighthouse Accessibility 100 es innegociable.
 5. **Responsive real** - Cada componente funciona en 320px y en 1440px.
 6. **Tokens siempre** - Nunca hardcodear colores, espaciados ni tamaños. Solo `var(--fk-*)`.

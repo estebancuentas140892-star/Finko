@@ -355,14 +355,14 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 366 | [En la factura se nota qué se puede llenar](366-se-nota-que-se-puede-llenar.md) | Vigente (ajusta D2 del 347) |
 | 369 | [La meta de un viaje, con un avión que avanza](369-la-meta-de-un-viaje-con-avion.md) | Vigente (ajusta D3 del 212 y D3 del 216) |
 | 367 | [Volver y cerrar, con aro de metal](367-volver-y-cerrar.md) | Vigente (cambia D4 del 363) |
-| 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (cambia el 273 D2; completa el 265) |
+| 370 | [El tema claro y oscuro se escoge en "Tu perfil"](370-el-tema-en-tu-perfil.md) | Vigente (el 399 cambia D4; cambia el 273 D2; completa el 265) |
 | 385 | [La primera vez, para todos](385-la-primera-vez-para-todos.md) | Vigente (cambia D4 del 383, D1 del 098, D6 del 106 y dónde va Volver del 367) |
 | 387 | [El teclado de los valores hace cuentas](387-el-teclado-hace-cuentas.md) | Vigente (cambia D3 del 142, D2, D5 y D7 del 218, D3 del 219 y D4 del 221) |
 | 386 | [Tino, grande o no sale, en los celulares pequeños](386-tino-grande-o-no-sale-en-los-pequenos.md) | Vigente (cambia D7 y D10 del 324, y el 348, en los celulares bajitos) |
 | 390 | [Tino anota lo que hay, y el código de la familia son números](390-tino-escribe-y-el-codigo-con-numeros.md) | Aceptada (cambia el código de 8 letras del 096) |
 | 388 | [Tino saluda de cerca, y todo encaja debajo](388-tino-saluda-de-cerca.md) | Vigente (cambia D7 del 324, el 351 y D2 del 386, solo en el nombre) |
 | 391 | [El aviso es la pieza del lugar del que habla](391-el-aviso-del-color-del-lugar.md) | Vigente (cambia la caja de 301 D7 y 349) |
-| 392 | ["¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche](392-como-te-llamas-con-paisaje.md) | Aceptado (cambia 388 y 348 D5) |
+| 392 | ["¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche](392-como-te-llamas-con-paisaje.md) | Aceptado (el 399 reemplaza D6; cambia 388 y 348 D5) |
 | 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
 | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
 | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
@@ -391,3 +391,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 394 | [El paisaje y sus colores, en toda la primera vez](394-la-primera-vez-con-paisaje.md) | En curso: falta el visto (extiende el 392; cambia D10 y D22 del 385) |
 | 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
 | 398 | [Privacidad y términos, por preguntas](398-privacidad-y-terminos-por-preguntas.md) | Aceptada; falta en la app (reduce a tres los documentos de LEG.1) |
+| 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |

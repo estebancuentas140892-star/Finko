@@ -13,7 +13,7 @@ En el teléfono el tema solo se cambiaba con un botón arriba en Más, y buscar 
 - **D1. Vive en la hoja que abre la inicial,** arriba: "Cómo se ve Finko", con Claro, Oscuro y Como el celular. Cambia al tocarlo, sin cerrar la hoja.
 - **D2. Un solo lugar en el teléfono.** Sale el botón de Más, y buscar "tema oscuro" abre la hoja.
 - **D3. "Como el celular" sigue al sistema en vivo.** `fk_theme` guarda lo escogido (`light`, `dark` o `auto`), no lo que se ve.
-- **D4. Quien ya usaba Finko queda como estaba,** y quien llega sigue empezando en oscuro.
+- **D4. Quien ya usaba Finko queda como estaba,** y quien llega sigue empezando en oscuro. Cambiado por el [ADR 399](399-finko-abre-como-el-celular.md): sin escoger, como el celular.
 - **D5. Tres teclas de plata que encajan;** la escogida queda apretada con la luz dorada de "estás aquí".
 
 ## Alternativas rechazadas

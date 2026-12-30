@@ -333,7 +333,7 @@ document.addEventListener('click', e => {
 | `layout` | Shell de app, sidebar, main content, Bento Grid |
 | `components` | `.btn`, `.card`, `.input`, `.chip`, `.modal`, `.list-item`... Barrel `styles/components.css` → 8 sub-módulos en `styles/components/` (`atoms`, `buttons`, `forms`, `domain`, `analysis`, `charts`, `config`, `nudges`) |
 | `modals` | Overlay, animaciones de apertura/cierre |
-| `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
+| `themes` | Oscuro (la base) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
 | `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |

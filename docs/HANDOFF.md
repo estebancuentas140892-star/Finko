@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: una sola familia de íconos. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: Finko abre como el celular. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1188) |
-| Tests E2E | 1.571/1.571 y 1 omitida (SW v1188). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1189) |
+| Tests E2E | 1.580/1.580 y 1 omitida (SW v1189). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Finko abre como el celular - 2026-12-30**
+Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189.
 
 **Una sola familia de íconos - 2026-12-30**
 Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
@@ -40,9 +43,6 @@ Triángulo con sombrero y la mano de Tino ([ADR 394](DECISIONS/394-la-primera-ve
 
 **"¿Cómo te llamas?" con paisaje - 2026-12-29**
 De día o de noche según la hora, sin líneas: todo flota y de noche cada espacio lleva su color ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). SW v1184.
-
-**"Entra con tu familia", con 8 números - 2026-12-29**
-Con las teclas de Finko y límite de intentos ([ADR 390](DECISIONS/390-tino-escribe-y-el-codigo-con-numeros.md)). SW v1183.
 
 ---
 
