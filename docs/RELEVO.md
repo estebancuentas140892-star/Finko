@@ -111,9 +111,7 @@ Escogido no es aprobado
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
-
-### El aspecto de las tarjetas (cuenta de Esteban)
-- Rama `claude/project-thread-rw8g45`. [Cuatro ideas](relevo/tarjetas-ideas/README.md), sin programar. **Se espera** que escoja; después, al lienzo con el PR 322.
+- **Aspecto:** [cuatro ideas](relevo/tarjetas-ideas/README.md), rama `claude/project-thread-rw8g45`: falta que escoja.
 
 ---
 
