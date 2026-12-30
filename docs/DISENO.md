@@ -128,7 +128,7 @@ Se guarda primero en [`relevo/`](relevo/). Lleva:
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirarlo con todos sus casos.
+1. Mirar todos sus casos.
 2. Compararlo con la app y este archivo. Decir qué contradice.
 3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.
