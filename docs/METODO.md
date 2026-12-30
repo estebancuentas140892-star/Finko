@@ -64,7 +64,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 **Nada queda desactualizado ni sobrando** (2026-12-28 y 29, para las cuatro cuentas):
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
-2. **Al quitar algo,** se va lo que tenía detrás: función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato ya guardado usa no se borra.
+2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
 3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo demás espera su visto.
 
 **Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).

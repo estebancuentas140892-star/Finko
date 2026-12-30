@@ -24,6 +24,21 @@ Carlos Mario pidió cuatro correcciones y cambiar Inicio después de "Lo hago de
 
 Está en Contexto, punto 9, y en el ADR 397. Cambia el D12 del ADR 385.
 
+## 4. La franja del tema claro, "verde de las lomas"
+
+Carlos Mario la escogió el 2026-12-30: la franja entre el paisaje y la hoja o el teclado, **solo en claro**. El oscuro queda igual. Ya está en el lienzo, en las ventanas 1 y 3. **No está aprobada: a la app no va hasta que lo diga.** Toda captura nueva en claro la lleva.
+
+En `styles/themes.css`, tema claro:
+
+```css
+--fk-saludo-hueco: #a9d3a0;
+--fk-teclas-separa: #a9d3a0;
+--fk-saludo-flota: 0 4px 12px rgba(13, 60, 44, .32);
+--fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, .6), 0 -3px 11px rgba(13, 60, 44, .24);
+```
+
+La esquina de arriba, donde va el sol, es otra cosa y la lleva otro hilo.
+
 ## Lo que sigue la cuenta de Carlos Mario
 
 Si ya habías empezado algo de esto, déjalo escrito en el PR para que no se haga dos veces.
