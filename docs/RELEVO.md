@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-29, 11:10 p. m.)
 Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la app.
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** tocar un dato y borrar en la factura que se abre después, y los errores de Gasté; después, los otros cuatro.
-- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. Van veintiséis escogidos. **Siguiente paso:** Impuestos y los de Más.
+- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. Van 34 escogidos. **Siguiente paso:** la barra, Gastos y Ahorro.
 - **Reglas,** PR 300: falta unirlo.
 - **Para la cuenta de Astrid, en la ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397, [detalle](relevo/para-astrid.md)).
 
