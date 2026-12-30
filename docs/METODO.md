@@ -52,7 +52,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla,** y la anterior desaparece. Sin versiones ni "antes".
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Aprueba por el número de la sección.** Se programa, se prueba todo, se publica y sale del lienzo.
+5. **Aprueba por el número de la sección,** con sus palabras y cuando termine de revisar en el lienzo: no se le pide con una tarjeta ni se le apura (Carlos Mario, 2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
