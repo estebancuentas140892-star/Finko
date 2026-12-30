@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: el Calendario cuenta lo atrasado. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: sin 4x1000 entre cuentas propias. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Sin 4x1000 entre cuentas propias - 2026-12-30**
+Desde 2027, por la Ley 2646 ([ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md)). SW v1193.
+
 **El Calendario cuenta lo atrasado - 2026-12-30**
 La cifra de arriba suma lo que quedó sin pagar de otros meses ([ADR 402](DECISIONS/402-el-calendario-cuenta-lo-atrasado.md)). SW v1192.
 
@@ -40,9 +43,6 @@ Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D1
 
 **Finko abre como el celular - 2026-12-30**
 Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
-
-**Una sola familia de íconos - 2026-12-30**
-Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
 
 ---
 

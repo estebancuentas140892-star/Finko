@@ -1,6 +1,6 @@
 # ADR 403 - Entre cuentas propias no hay 4x1000
 
-**Estado:** Propuesta (2026-12-30). Programada, sin publicar: Esteban la acepta solo con certeza completa.
+**Estado:** Aceptada (2026-12-30). En la app desde el SW v1193. Esteban la pidió con certeza completa, y entregó la ley firmada.
 **Fecha:** 2026-12-30
 **Relación:** Cambia el D3 del [ADR 165](165-el-4x1000-segun-la-cuenta.md). La cuenta exenta sigue siendo una sola.
 
@@ -15,8 +15,7 @@ Finko descuenta el 4x1000 al pasar dinero entre dos cuentas de la persona si son
 | El artículo 137 cambia el numeral 14 del artículo 879 del Estatuto Tributario: exentos los traslados entre cuentas "a nombre de un mismo y único titular", "en la misma o en diferentes entidades vigiladas". Cubre ahorros, corrientes, depósitos electrónicos y de bajo monto | [Texto conciliado](https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/FINAL-TEXTO-CONCILIADO_20_12_26_9-PM-1.pdf), Cámara, páginas 363 y 364 |
 | El artículo 166: rige desde su promulgación, salvo lo que tenga fecha propia. El 137 no la tiene | El mismo texto, página 399 |
 | Bancolombia ya lo dice en su página, con los valores de 2027 | [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/como-desmarcar-cuenta-ahorros-del-4-por-mil) |
-
-**Falta:** ver la ley firmada o el Diario Oficial. La página de Presidencia no deja leerla de forma automática.
+| La ley firmada, sancionada el 24 de diciembre de 2026, dice lo mismo que el texto conciliado | Ley 2646 de 2026, páginas 169, 170 y 205 |
 
 ## Decisión
 
