@@ -198,9 +198,9 @@
   padding: 0;
   border: 0;
   border-radius: var(--kp-punta);
-  background: var(--fk-tecla-bg);
-  box-shadow: var(--fk-tecla-sombra);
-  color: var(--fk-text-primary);
+  background: var(--fk-kp-tecla);
+  box-shadow: var(--fk-kp-relieve);
+  color: var(--fk-kp-tinta);
   font-family: var(--fk-font-display);
   font-size: min(1.625rem, 30px);
   font-weight: var(--fk-font-medium);
@@ -213,13 +213,24 @@
 }
 .kp__k:active { transform: translateY(2px); box-shadow: none; }
 .kp__k:focus-visible, .kp-menu__op:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: -3px; }
-.kp__k--signo { background: var(--fk-tecla-signo); color: var(--fk-tecla-signo-tinta); font-size: min(1.5rem, 28px); font-weight: var(--fk-font-semibold); }
+.kp__k--signo { background: var(--fk-kp-signo); color: var(--fk-kp-signo-tinta); font-size: min(1.5rem, 28px); font-weight: var(--fk-font-semibold); }
 .kp__k .icon { width: 26px; height: 26px; stroke-width: 2.2; }
-.kp__k--palabra { font-size: min(1.0625rem, 4.4vw, 20px); font-weight: var(--fk-font-bold); }
+.kp__k--palabra { background: var(--fk-azul-noche); box-shadow: var(--fk-tecla-azul-borde); color: var(--fk-noche-tinta); font-size: min(1.0625rem, 4.4vw, 20px); font-weight: var(--fk-font-semibold); }
 .kp__k--ceros { font-size: min(1.25rem, 23px); font-weight: var(--fk-font-semibold); }
 .kp__k--coma { padding-bottom: 12px; font-size: min(2rem, 32px); line-height: 0.6; }
 /* El signo que espera su número, y el % mientras se escribe. */
-.kp__k[aria-pressed="true"] { background: var(--fk-tecla-activa); box-shadow: inset 0 -3px 0 var(--fk-ventana-filo); color: var(--fk-tecla-activa-tinta); }
+.kp__k[aria-pressed="true"] { background: var(--fk-kp-activa); box-shadow: inset 0 -3px 0 var(--fk-ventana-filo); color: var(--fk-kp-activa-tinta); }
+.kp { --fk-metal-esmeralda: var(--fk-selva); }
+/* Detrás de las teclas, el azul del cielo o el verde de Finko (ADR 401). Donde arriba hay una pregunta, solo cubre las teclas: `--kp-lado` y `--kp-abajo` son el campo que les deja su bandeja. */
+.bandeja.bandeja--suelta:not(:has(.kp-oculto)),
+.mini-hoja .bandeja.bandeja--mini:not(:has(.kp-oculto)),
+:is(.papel-teclado, .bandeja--etapa) .kp-zona:not(.kp-oculto),
+.papel-teclado .limite-monto__teclado:not(.kp-oculto) { background: var(--fk-kp-fondo); box-shadow: var(--fk-kp-luz); }
+:is(.papel-teclado, .bandeja--etapa) .kp-zona:not(.kp-oculto),
+.papel-teclado .limite-monto__teclado:not(.kp-oculto) { margin-inline: calc(-1 * var(--kp-lado, 20px)); padding: 14px 12px; border-radius: 26px; }
+/* Con "Siguiente" entre las teclas no hay pie: el fondo llega hasta abajo. */
+.papel-teclado:not([data-recogida]):has(:is([data-pregunta-on], .etapa-gasto:not([hidden])) > .kp-zona:not(.kp-oculto) > .kp--accion) { padding-block-end: 0; -webkit-mask-image: none; mask-image: none; }
+.papel-teclado .kp-zona:not(.kp-oculto):has(> .kp--accion) { padding-block-end: calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; }
 /* La fila de abajo se llena siempre: con "Listo", dos lugares; sin él, los demás crecen. */
 .kp--dinero:not(.kp--accion) .kp__k--ancha, .kp--entero .kp__k--ii { grid-column: span 2; }
 /* Las cuatro puntas de afuera. "Listo", cuando está, es la de abajo a la derecha. */
@@ -240,9 +251,9 @@
   padding: 4px;
   border: 0;
   border-radius: var(--kp-punta);
-  background: var(--fk-tecla-bg);
-  box-shadow: var(--fk-tecla-sombra);
-  color: var(--fk-text-primary);
+  background: var(--fk-kp-tecla);
+  box-shadow: var(--fk-kp-relieve);
+  color: var(--fk-kp-tinta);
   font: inherit;
   line-height: 1.2;
   text-align: center;
@@ -251,9 +262,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 .kp-menu__op:active { transform: translateY(2px); box-shadow: none; }
-.kp-menu__op .icon { width: 26px; height: 26px; color: var(--fk-tecla-signo-tinta); }
+.kp-menu__op .icon { width: 26px; height: 26px; color: var(--fk-kp-signo-tinta); }
 .kp-menu__t { font-size: min(1.0625rem, 4.3vw); font-weight: var(--fk-font-semibold); }
-.kp-menu__e { font-size: min(0.875rem, 3.7vw); color: var(--fk-text-secondary); }
+.kp-menu__e { font-size: min(0.875rem, 3.7vw); color: var(--fk-kp-apoyo); }
 @media (max-height: 760px) { .kp, .kp-menu { --kp-alto: 46px; } }
 @media (max-height: 690px) { .kp, .kp-menu { --kp-alto: 44px; } }
 /* El celular acostado: las mismas teclas en tres filas, para que quepan. */
@@ -278,6 +289,7 @@
   .kp--dinero.kp--accion [data-tecla="000"] { grid-column-end: span 1; }
   .kp--dinero [data-tecla="borrar"] { grid-area: 1 / 6 / auto / span 3; }
   .kp--dinero [data-tecla="%"] { grid-area: 2 / 6 / auto / span 3; }
+  .kp--dinero:not(.kp--accion) .kp__k--ancha { grid-column-end: span 3; }
   .kp--dinero > .btn.kp__accion { grid-area: 3 / 7 / auto / span 2; }
   .kp--dinero :is(.kp__k--sd, .kp__k--ii, .kp__k--id) { border-radius: var(--kp-punta); }
   .kp--dinero [data-tecla="borrar"] { border-top-right-radius: var(--kp-esquina); }
@@ -310,7 +322,7 @@
    D3). Las lee el lector de pantalla y salen al llegar con Tab, encima de las
    teclas: así nada se corre bajo el dedo. */
 .kp__aparte { display: flex; flex-wrap: wrap; justify-content: center; }
-.kp-zona:not(.kp-oculto) > .kp__aparte { position: absolute; top: 0; left: 0; z-index: 2; border-radius: var(--fk-radius-md); background: var(--fk-tecla-signo); box-shadow: var(--fk-tecla-sombra); }
+.kp-zona:not(.kp-oculto) > .kp__aparte { position: absolute; top: 0; left: 0; z-index: 2; border-radius: var(--fk-radius-md); background: var(--fk-kp-signo); box-shadow: var(--fk-kp-relieve); }
 .kp-zona:not(.kp-oculto) > .kp__aparte:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kp-oculto .kp__ocultar-aparte { display: none; }
 .kp__sistema {
@@ -324,6 +336,7 @@
   font-weight: var(--fk-font-semibold);
   cursor: pointer;
 }
+.kp-zona:not(.kp-oculto) > .kp__aparte > .kp__sistema { color: var(--fk-kp-signo-tinta); }
 /* Pantallas bajas (iPhone SE): el teclado y la cifra se compactan. */
 @media (max-height: 700px) {
   .form-etapas { gap: var(--fk-space-2); }
@@ -3981,7 +3994,7 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 @media (max-width: 379.98px) {
   .papel-zona { padding-inline: 24px; }
   .papel__hoja { padding: 18px 14px 12px; }
-  .papel-teclado { gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .papel-teclado { --kp-lado: 16px; gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
   .papel-teclado .deuda-entidad__teja { width: 42px; height: 42px; }
   .papel-teclado .deuda-entidad__n { font-size: 0.6875rem; }
   .papel-teclado .deuda-tejas .chip-cat { min-height: 70px; }
@@ -4043,8 +4056,6 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   padding-bottom: calc(var(--fk-space-4) + var(--fk-zona-abajo));
   border-end-start-radius: 0;
   border-end-end-radius: 0;
-  background: var(--fk-ini-hoja);
-  box-shadow: inset 0 2px 0 var(--fk-ventana-filo), var(--fk-shadow-lg);
 }
 html[data-teclado="finko"] body { padding-bottom: var(--fk-kp-flotante); }
 /* En la primera vez, con el celular acostado, va a un lado de la cifra (ADR 385 D1). */

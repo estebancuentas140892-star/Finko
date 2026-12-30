@@ -1,7 +1,7 @@
 # ADR 394: El paisaje y sus colores, en toda la primera vez
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada en parte. "¿Cómo te llamas?" completa está en la app: el aviso con sombrero (D8) y el verde de "Continuar" (D10) desde la SW v1186; la X de los documentos (D21), el celular acostado (D22 y D23) y "Lo que aceptas" en claro, desde la v1187. "Entra con tu familia" completa (D6, D7, D8, D11, D20 y D24), desde la v1190. Lo demás, corregido, espera su visto.
+- **Estado:** Aceptada en parte. "¿Cómo te llamas?" completa está en la app: el aviso con sombrero (D8) y el verde de "Continuar" (D10) desde la SW v1186; la X de los documentos (D21), el celular acostado (D22 y D23) y "Lo que aceptas" en claro, desde la v1187. "Entra con tu familia" completa (D6, D7, D8, D11, D20 y D24), desde la v1190. Lo demás, corregido, espera su visto. Los colores del teclado (D4, D11, D20 y D24) los cambió el [401](401-el-teclado-con-relieve.md): uno solo en toda la app.
 - **Alcance:** en el teléfono, "¿Dónde tienes tu dinero?", "Dime cuánto hay", "¿Dónde más tienes?", "¿Dónde más?" y "Entra con tu familia". Extiende el [392](392-como-te-llamas-con-paisaje.md) y cambia el [385](385-la-primera-vez-para-todos.md) D10 y D22 y el [390](390-tino-escribe-y-el-codigo-con-numeros.md) en esas pantallas.
 
 ## Contexto

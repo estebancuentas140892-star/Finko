@@ -391,4 +391,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 394 | [El paisaje y sus colores, en toda la primera vez](394-la-primera-vez-con-paisaje.md) | En curso: falta el visto (extiende el 392; cambia D10 y D22 del 385) |
 | 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
 | 400 | [Cómo se distribuye el texto](400-como-se-distribuye-el-texto.md) | Aceptada, falta en la app (completa DISENO, sección 6) |
+| 401 | [El teclado de los valores, con relieve y sobre color](401-el-teclado-con-relieve.md) | Aceptado (cambia los colores del 387, del 394 D11, D20 y D24 y del 381 D37) |
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |

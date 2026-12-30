@@ -1,0 +1,12 @@
+import { chromium } from '@playwright/test';
+import { levantarServidor, HOY } from '../../../scripts/capturas.mjs';
+const s=await levantarServidor();const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server']});
+const J=[['n393',393,873],['cero',393,873],['n430',430,932],['n360',360,640],['n320',320,568,1.3],['a780',780,360],['a568',568,320]];
+await Promise.all(J.map(async([n,w,h,l])=>{const c=await b.newContext({baseURL:s.url,viewport:{width:w,height:h},deviceScaleFactor:1.5,hasTouch:true,isMobile:true,colorScheme:'light',serviceWorkers:'block'});
+await c.addInitScript(()=>localStorage.setItem('fk_theme','light'));const p=await c.newPage();p.setDefaultTimeout(15000);await c.route(u=>u.hostname!=='localhost',x=>x.abort());
+try{await p.clock.setFixedTime(HOY);await p.goto('/',{waitUntil:'domcontentloaded'});if(l)await p.addStyleTag({content:`html{font-size:${l*100}% !important}`});
+await p.locator('#onboarding-nombre').fill('Laura');await p.locator('#onboarding .pu-casilla__marca').click();await p.locator('#form-onboarding [type="submit"]').click();await p.locator('#onboarding [data-action="lugar-abrir"][data-lugar="nequi"]').click();await p.waitForTimeout(900);
+for(const t of (n==='cero'?['5','÷','0']:['4','2','0','000']))await p.locator(`[data-tecla="${t}"]:visible`).first().click();await p.waitForTimeout(600);
+const r=await p.locator('.kp:visible').first().evaluate(e=>{const o=[];for(let x=e;x&&o.length<4;x=x.parentElement){const q=x.getBoundingClientRect();o.push([x.className.slice(0,40),q.x,q.y,q.width,q.height].join(' '))}return o});
+await p.screenshot({path:`/tmp/k/${n}.png`});console.log(n,JSON.stringify(r))}catch(e){console.log(n,'FALLA',e.message.slice(0,200))}}));
+await b.close();s.cerrar();

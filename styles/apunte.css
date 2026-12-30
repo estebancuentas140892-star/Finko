@@ -120,7 +120,7 @@
   @media (max-height: 600px) { .apu-ejemplos li:nth-child(3) { display: none; } }
 
   /* ── EL TECLADO DE FINKO ──────────────────────────────────── */
-  #mano-teclas { flex: none; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--fk-bg-base); }
+  #mano-teclas { flex: none; padding: 14px 12px calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--fk-kp-fondo); box-shadow: var(--fk-kp-luz); }
   #mano-teclas[hidden] { display: none; }
   .mano:has(#mano-teclas:not([hidden])) .anotar__pie { padding-bottom: 8px; }
   /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
