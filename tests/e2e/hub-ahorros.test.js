@@ -101,7 +101,8 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     const hoja = page.locator('#modal-perfil');
     await expect(hoja).toHaveAttribute('data-open', '');
     const tecla = nombre => hoja.getByRole('button', { name: nombre, exact: true });
-    await expect(tecla('Oscuro')).toHaveAttribute('aria-pressed', 'true');
+    // Sin haber escogido, va como el celular (ADR 399).
+    await expect(tecla('Como el celular')).toHaveAttribute('aria-pressed', 'true');
 
     // Cambia al tocarlo, sin cerrar la hoja.
     await tecla('Claro').click();

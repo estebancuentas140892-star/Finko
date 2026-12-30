@@ -86,6 +86,7 @@ Utilidades transversales sin dependencias de dominio.
 | `form-errors.js` | Mensajes de error en formularios |
 | `bancos.js` | Catálogo de bancos colombianos + resolución de ícono por banco |
 | `animate.js` | Animación (count-up, llenado) con `prefers-reduced-motion` |
+| `llegada.js` | Va en el `<head>` y corre antes de pintar: quien llega por primera vez no alcanza a ver Inicio ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15) |
 | `sw-register.js` | Registro del Service Worker; avisa de versión nueva, no recarga (ADR 097) |
 | `avisos.js` | Motor único de avisos: arma la lista y la filtra por preferencia de sección ([ADR 066](DECISIONS/066-motor-unico-de-avisos.md)) |
 | `vencimientos.js` | Motor compartido de vencimientos: ocurrencias de una obligación o ingreso según su periodicidad ([ADR 041](DECISIONS/041-motor-vencimientos-y-distribucion-v2.md)) |
@@ -333,7 +334,7 @@ document.addEventListener('click', e => {
 | `layout` | Shell de app, sidebar, main content, Bento Grid |
 | `components` | `.btn`, `.card`, `.input`, `.chip`, `.modal`, `.list-item`... Barrel `styles/components.css` → 8 sub-módulos en `styles/components/` (`atoms`, `buttons`, `forms`, `domain`, `analysis`, `charts`, `config`, `nudges`) |
 | `modals` | Overlay, animaciones de apertura/cierre |
-| `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
+| `themes` | Oscuro (la base) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
 | `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |

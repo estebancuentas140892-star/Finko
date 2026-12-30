@@ -19,13 +19,12 @@
 /* Registrada, para que JavaScript la lea ya resuelta (ui/franja.js). */
 @property --franja { syntax: '<color>'; inherits: true; initial-value: transparent; }
 
-/* ── LOS ÍCONOS PROPIOS (ADR 319), en el teléfono y en el computador ──
-   El dibujo de una categoría trae su metal y llega a los bordes: llena el
-   lugar del ícono, sin otro cuadro detrás, y toma las puntas de su lugar. */
-.icon.icono-propio { border-radius: 24%; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--canto) 45%, transparent), 0 var(--canto-alto, 2px) 0 var(--canto), 0 calc(var(--canto-alto, 2px) + 2px) 4px var(--fk-icono-caida); }
-/* La pizza y la claqueta dejan un vacío por fuera: su canto sigue la figura. */
-.icon.icono-propio--calado { box-shadow: none; filter: drop-shadow(0 var(--canto-alto, 2px) 0 var(--canto)) drop-shadow(0 2px 2px var(--fk-icono-caida)); }
-.icon--sm.icono-propio { --canto-alto: 1.5px; --fk-icon-size: 22px; }
+/* ── LA FAMILIA DE ÍCONOS (ADR 396), en el teléfono y en el computador ──
+   Una figura llena, con el metal de su color, su canto y su sombra. Va suelta
+   sobre su lugar, sin otro cuadro detrás. */
+.icon.icono-propio { overflow: visible; fill: var(--metal-noche); stroke: none; filter: drop-shadow(0 var(--canto-alto, 1px) 0 var(--canto)) drop-shadow(0 2px 2px var(--fk-icono-caida)); }
+body.light-theme .icon.icono-propio { fill: var(--metal); }
+.icon--sm.icono-propio { --canto-alto: 0.75px; --fk-icon-size: 22px; }
 .chip-cat > .icono-propio { --fk-icon-size: 28px; }
 /* El ícono de Fijos, de Deudas y de Me deben va en el sello de su parte, esté donde esté (ADR 365). */
 @media (max-width: 1023.98px) {
@@ -36,13 +35,9 @@
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
   .teja-op__teja, .hormiga-oferta__teja, .chip-cat__icono, .confirm__teja, .familia-ico):has(> .icono-propio) { background: none; box-shadow: none; }
 :is(.cat-teja, .sello, .parte-icono, .ini-icono, .ano-logo, .dia-logo, .dia-logo__de, .dia-otra__icono, .lim-teja,
-  .teja-op__teja, .familia-ico) > .icon.icono-propio { --canto-alto: 3px; width: 100%; height: 100%; border-radius: inherit; }
-/* El filo de luz: la misma línea en blanco, corrida, debajo de la negra (ADR 322). */
-pattern[id^="metal-"] > use { --fk-icono-linea: white; opacity: 0.62; }
-/* En un celular limitado (ADR 313), una luz, una sombra y sin filo. */
-html[data-detalle="sencillo"] pattern[id^="metal-"] > :is([fill^="url(#metal-luz2"], [fill^="url(#metal-lado"], [fill^="url(#metal-hondo1"], use) { display: none; }
-html[data-detalle="sencillo"] .icon.icono-propio { box-shadow: 0 var(--canto-alto, 2px) 0 var(--canto); filter: none; }
-html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
+  .teja-op__teja, .familia-ico) > .icon.icono-propio { --canto-alto: 1.5px; width: 100%; height: 100%; }
+/* En un celular limitado (ADR 313), sin sombras. */
+html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
 
 @media (max-width: 1023.98px) {
   /* ── 1. FORMAS Y COLORES ──────────────────────────────────── */
@@ -236,7 +231,6 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   .juntas-en-dos > :first-child:nth-last-child(2),
   .juntas-en-dos > :first-child:last-child { --icono-en-dos: 35% 13% 13% 35%; }
   .juntas-en-dos > :nth-child(2):last-child { --icono-en-dos: 13% 35% 35% 13%; }
-  .ano-categoria > .icono-propio { border-radius: var(--fk-forma-icono); }
   .iconos-lista > * .cat-teja, .mov-fila .list-item__icon > :is(.cat-teja, .bank-avatar) { border-radius: var(--fk-forma-icono); }
   /* Movimientos es una sola lista con los días entre las filas: cada día
      empieza y termina su figura. */
@@ -285,6 +279,8 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   /* En una lista el cuadro es pequeño: media sombra. */
   :is(.logo-marca, .dia-logo, .dia-gasto__banco, .ano-ficha, .ano-cuenta, .ano-opcion, .mano-lado, .hero-inicio__cuenta, .fila) { --fk-logo-sombra: var(--fk-logo-sombra-chica); }
   body:not(.kid) .bank-avatar__glifo--logo { translate: var(--fk-logo-corrido, 0); scale: var(--fk-logo-escala, 0.74); }
+  symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
+  symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 
   /* Las casillas de marcar siguen la misma tabla: la lista lleva `casillas` y
      cada cuadro, `casilla`. A la derecha van en espejo, para que su lado redondo
@@ -953,6 +949,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
     body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(3) { --cuadro: var(--en-punta) var(--curva); }
     body:not(.kid) .pu-otros .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) > .pu-lugar:nth-child(n) { grid-column: span 2; }
     body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar:nth-child(3n + 1):nth-last-child(2) { --cuadro: var(--en-punta) var(--en-punta) var(--en-punta) var(--curva); --logo: 56px; grid-column: span 3; flex-direction: row; aspect-ratio: auto; min-height: 64px; padding-block: 4px; }
+    body:not(.kid) .pu-otros .pu-lugares > .pu-lugar:nth-child(3n + 1):nth-last-child(2) > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
     body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 2) { grid-column: span 3; flex-direction: row; border-radius: var(--en-punta) var(--en-punta) var(--curva); }
     body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 2) > .icon { --fk-icon-size: 24px; }
     body:not(.kid) .pu-otros .pu-despues:nth-child(3n + 1) { grid-column: 1 / -1; border-radius: var(--en-punta) var(--en-punta) var(--curva) var(--curva); font-size: min(1.0625rem, 4.6vw); }
@@ -985,6 +982,7 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   body:not(.kid) .pu--lista .pu-lugares:has(> :only-child) { display: block; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) { --logo: 56px; }
   body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar:nth-child(n) { --cuadro: var(--en-punta); flex-direction: row; width: 100%; min-height: 56px; padding-block: 4px; }
+  body:not(.kid) .pu--lista .pu-lugares:not(:has(> :nth-child(3))) > .pu-lugar > .bank-avatar { flex: 0 0 var(--logo); margin-inline: -9px; }
   /* En una fila, las de los lados van en punta por fuera, arriba y abajo, como los renglones que
      tocan, y curvas por dentro; las del centro, con las cuatro suaves (ADR 383 D5 y 385 D18). */
   body:not(.kid) .pu--lista .pu-lugares > .pu-lugar:nth-child(2):nth-last-child(2) { --cuadro: 28px; }
@@ -1001,6 +999,22 @@ html[data-detalle="sencillo"] .icon.icono-propio--calado { box-shadow: none; }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  /* Un solo lugar lleno: el renglón es su cuadro alargado, con el logo sin caja. El velo
+     oscurece el metal hasta que la letra blanca se lee (ADR 383 D7). */
+  body:not(.kid) .pu-listo--solo { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--marca-tinta); }
+  body:not(.kid) .pu-listo--solo > .pu-teja { border-radius: inherit; }
+  body:not(.kid) .pu .pu-listo--solo > .pu-teja > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::before {
+    background:
+      radial-gradient(60% 120% at 6% -10%, color-mix(in srgb, var(--marca-luz), transparent 45%), transparent 70%),
+      radial-gradient(40% 90% at 96% -20%, color-mix(in srgb, var(--marca-luz), transparent 65%), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--marca-base), black var(--velo)) 35%, color-mix(in srgb, var(--marca-hondo), black var(--velo)));
+    box-shadow: var(--fk-metal-cuadro-borde);
+  }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar::after { content: none; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon { flex: none; width: 50px; height: 50px; }
+  body:not(.kid) .pu-listo--solo > .pu-teja > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { width: 30px; height: 30px; }
   /* Sombra detrás del nombre: el blanco se lee también sobre los rojos y el verde. */
   body:not(.kid) .pu-lugar > .bank-avatar::after { background: linear-gradient(transparent 38%, rgb(0 0 0 / 0.12) 74%); }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon { flex: none; width: var(--logo); height: 178%; max-height: var(--logo); }

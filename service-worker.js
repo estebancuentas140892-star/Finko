@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1188';
+const CACHE_NAME = 'finko-v1190';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -47,6 +47,7 @@ const CORE_ASSETS = [
   // CSS
   './styles/main.css',
   './styles/tokens.css',
+  './styles/iconos.css',
   './styles/reset.css',
   './styles/base.css',
   './styles/layout.css',
@@ -107,7 +108,6 @@ const CORE_ASSETS = [
   './modules/infra/crud.js',
   './modules/infra/adjuntos.js',
   './modules/infra/taxonomia.js',
-  './modules/infra/logo-suelto.js',
   './modules/infra/tonos.js',
   './modules/infra/cuenta-helper.js',
   './modules/infra/pago-compromiso.js',
@@ -149,7 +149,6 @@ const CORE_ASSETS = [
   './modules/infra/bancos.js',
   './modules/infra/marcas.js',
   './modules/infra/cuadros.js',
-  './modules/infra/cantos.js',
   './modules/infra/fila-pago.js',
   './modules/infra/sugerencias-categoria.js',
   './modules/infra/sugerencias-nombres.js',
@@ -167,6 +166,7 @@ const CORE_ASSETS = [
   './modules/infra/categorias-propias.js',
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
+  './modules/infra/llegada.js',
   './modules/infra/actualizacion.js',
   './modules/infra/form-errors.js',
   './modules/infra/gmf.js',
@@ -535,8 +535,6 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-balcon-f.webp',
   './assets/tino/tino-escribe.webp',
   './assets/tino/tino-escribe-f.webp',
-  './assets/tino/tino-donde.webp',
-  './assets/tino/tino-donde-f.webp',
   './assets/tino/tino-retire.webp',
   './assets/tino/tino-retire-f.webp',
   './assets/tino/tino-ataja.webp',

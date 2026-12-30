@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -50,24 +50,24 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 
 1. **Una sola ventana por sección en el lienzo,** con su número y sin 1.1 ni 1.2. Adentro, cada función con su paso a paso, y debajo de cada paso, todos los casos. Se llena usando la app de verdad, tocando de todo. Usarla para dibujarla no son "las pruebas".
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
-3. **Lo que se acuerda se aplica en esa misma pantalla,** y la anterior desaparece. Sin versiones ni "antes".
+3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y la anterior desaparece. Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Aprueba con sus palabras.** Se programa, se prueba todo, se publica y sale del lienzo. **A veces dice "publica" y quiere decir "actualiza el lienzo":** si hay duda, se le pregunta en una línea antes de subir algo a la app. Nunca se le pide una frase fija (2026-12-29).
+5. **Revisa con calma en el lienzo y dice cuándo aprueba,** por el número de la sección. **No se le pide el visto, ni con tarjeta** (2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica" y no es claro, se le pregunta si habla del lienzo o de la app.
 
-**Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
+**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
-**Nada queda desactualizado ni sobrando** (reglas del usuario, 2026-12-28 y 29, para las cuatro cuentas):
+**Nada queda desactualizado ni sobrando** (2026-12-28 y 29, para las cuatro cuentas):
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Al quitar algo,** se va lo que tenía detrás: función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato ya guardado usa no se borra.
 3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo demás espera su visto.
 
-**Ningún cambio vuelve lenta la app** (regla del usuario, 2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
+**Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
 ---
 
@@ -76,7 +76,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar algo ya decidido (un ADR), borrar y unir a `main` (su visto bueno lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 
-**Claude Design dibuja y Claude Code programa** (regla del usuario, 2026-12-24):
+**Claude Design dibuja y Claude Code programa** (2026-12-24):
 
 | Quién | De qué se encarga |
 |---|---|
@@ -97,13 +97,13 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 - Listas y tablas cortas, no párrafos largos.
 - Lo que falló o no se probó, se dice.
 
-**Cómo se le entrega algo** (2026-12-24: explicar todo otra vez es lo que quiere evitar):
+**Cómo se le entrega algo**:
 
 1. **Completo.** Antes de darle algo, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál le toca ahora; el siguiente, cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras (2026-12-28).
-5. **Un diseño se decide viéndolo** (2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
+5. **Un diseño se decide viéndolo** (2026-12-28): cómo está en el lienzo y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger,** nunca para aprobar.
 6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día.
 
 ---
@@ -117,8 +117,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Sin visto bueno: "Falta su visto".
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
 3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
-4. Se sigue el orden de la sección 3: lienzo, su aprobación, pruebas y app.
-5. Con su visto bueno, un PR de solo documentos se une sin preguntar.
+4. Con su visto bueno, un PR de solo documentos se une sin preguntar.
 
 Cada regla vive en **un solo lugar**.
 
@@ -145,8 +144,6 @@ Para que cualquier persona lo entienda de un vistazo (ORD.2):
 4. Con más de 5 secciones, una lista **"Contenido"** al principio.
 5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado.
 
-ADR, CHANGELOG y fichas de contexto conservan su plantilla.
-
 ---
 
 ## 8. Que otra cuenta pueda seguir
@@ -162,6 +159,8 @@ Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo qu
    Sin el "Sigue:" no deja guardar. No espera las pruebas del navegador (las rápidas de lo que se tocó, sí) ni sirve en `main`; el commit que cierra la tarea las pide todas.
 2. El bloque del [RELEVO](RELEVO.md) dice lo que no cabe ahí: lo decidido, lo que se espera y lo que falta probar.
 3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
+
+**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y se cierra; se reabre si hace falta.
 
 **Para seguir lo que dejó otra cuenta**
 

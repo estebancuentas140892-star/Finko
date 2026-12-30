@@ -31,7 +31,7 @@ describe('publicar.js - la app sale en un archivo de código y uno de estilos', 
     const html = leer('index.html');
     expect(html).toContain(`<link rel="stylesheet" href="${css}" />`);
     expect(html).toContain(`<script type="module" src="${js}"></script>`);
-    expect(html.match(/(?:href|src)="(?:modules|styles)\/[^"]+"/g)).toEqual(['src="modules/infra/sw-register.js"']);
+    expect(html.match(/(?:href|src)="(?:modules|styles)\/[^"]+"/g)).toEqual(['src="modules/infra/llegada.js"', 'src="modules/infra/sw-register.js"']);
   });
 
   it('el código junto no importa ningún otro archivo de la app', () => {
@@ -74,7 +74,7 @@ describe('publicar.js - el Service Worker guarda justo lo publicado', () => {
     expect(rutas).toContain(`./${js}`);
     expect(rutas).toContain(`./${css}`);
     expect(rutas.filter((r) => /^\.\/(modules|styles)\//.test(r)).sort())
-      .toEqual(['./modules/dominio/documentos/qr-worker.js', './modules/infra/sw-register.js']);
+      .toEqual(['./modules/dominio/documentos/qr-worker.js', './modules/infra/llegada.js', './modules/infra/sw-register.js']);
   });
 
   it('todo lo demás que precachea el SW del repo sigue en la lista', () => {

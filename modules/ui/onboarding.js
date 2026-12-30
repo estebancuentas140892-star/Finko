@@ -116,6 +116,17 @@ export function initOnboarding() {
     _abrir();
     _pintarLugares();
   }
+  _quitarCielo();
+}
+
+/** Fuera de la vista quedó Inicio (infra/llegada.js): vuelve cuando el saludo ya lo tapa. */
+function _quitarCielo() {
+  const raiz = document.documentElement;
+  if (!raiz.dataset.llegada) return;
+  const quitar = () => { delete raiz.dataset.llegada; };
+  const overlay = _overlay();
+  if (!('open' in (overlay?.dataset ?? {}))) { quitar(); return; }
+  Promise.all((overlay.getAnimations?.({ subtree: true }) ?? []).map((a) => a.finished)).then(quitar, quitar);
 }
 
 /**
@@ -265,7 +276,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre) : ''}
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre, 'aviso-sombrero') : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>

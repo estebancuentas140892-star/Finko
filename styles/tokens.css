@@ -17,6 +17,7 @@
   --fk-brand-girasol:   #f3c13c;   /* amarillo del isotipo: sol, logros */
   --fk-brand-coral:     #f8765e;   /* coral del isotipo */
   --fk-brand-crema:     #fbf6ec;   /* papel del isotipo y del sol de Tino */
+  --fk-tino-luna:       #f6e5c7;   /* la luna detrás de Tino en la hamaca (ADR 181 D3) */
   --fk-brand-on:        #ffffff;   /* texto sobre bosque: 9,5:1 */
   --fk-brand-on-2:      rgba(255, 255, 255, 0.82);  /* secundario sobre bosque: 5,0:1 contra la parada clara */
 
@@ -36,6 +37,7 @@
   --fk-papel-tinta-3: #5b6661;
   --fk-papel-acento:  #0f6b4c;
   --fk-papel-aviso:   #8a5a00;
+  --fk-papel-verde:   var(--fk-cmp-menta);
   --fk-papel-linea:   rgba(24, 78, 64, 0.11);
   --fk-papel-trazo:   rgba(24, 78, 64, 0.26);
   --fk-papel-borde:   rgba(120, 96, 52, 0.14);
@@ -94,6 +96,7 @@
      fondo verde, y el lomo índigo con dos anillas de metal. */
   --fk-papel-rojo:         #a8231b;
   --fk-papel-rojo-bg:      rgba(179, 38, 30, 0.09);
+  --fk-papel-ok-bg:        rgba(15, 107, 76, 0.1);
   --fk-papel-morado:       #6e3fd0;
   --fk-papel-morado-bg:    rgba(132, 79, 230, 0.1);
   --fk-taco-lomo:          linear-gradient(180deg, #5a6cec 0%, #4256df 100%);
@@ -205,7 +208,9 @@
   --fk-sugerencia-borde: rgba(243, 193, 60, 0.26);
   --fk-tarjeta-dibujo:   #26302d;   /* la tarjeta dibujada de Deudas (GAS.8e) */
   --fk-filtro-borde:     rgba(255, 255, 255, 0.16);
+  --fk-filtro-texto:     #d6dfdb;
   --fk-filtro-activo:    #eef3f0;   /* la elegida se invierte */
+  --fk-filtro-activo-texto: #0d1211;
   --fk-boton-redondo:    rgba(255, 255, 255, 0.06);
   --fk-riel:             #151b1a;
   --fk-riel-activo:      #2a3431;
@@ -247,6 +252,10 @@
   --fk-shadow-riel:        inset 0 1px 2px rgba(0, 0, 0, 0.12);
   --fk-shadow-pastilla:    0 2px 8px rgba(0, 0, 0, 0.18);
   --fk-shadow-banda:       0 18px 34px -24px rgba(0, 0, 0, 0.7);
+  --fk-shadow-sobre-banda: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  --fk-shadow-marca:       0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  --fk-shadow-sol:         0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  --fk-shadow-fab-claro:   0 10px 22px -6px rgba(24, 78, 64, 0.55);
 
   /* El café de Tino (ADR 128): el grano que el guatín levanta en
      "celebra grande", con los colores del dibujo original. Llena los
@@ -266,6 +275,7 @@
   --fk-accent-hover:  #4ddcaa;
   --fk-accent-subtle: rgba(43, 212, 154, 0.12);
   --fk-accent-border: rgba(43, 212, 154, 0.32);
+  --fk-accent-glow:   rgba(43, 212, 154, 0.08);
 
   /* ── FONDOS (modo oscuro - default) ─────────────────────────── */
   /* Tinta de bosque (ADR 127 D1): el gris azulado anterior (#101218) se
@@ -309,7 +319,7 @@
      Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
      nunca va solo: siempre con su nombre o su ícono. `-fuerte` es para el
      ícono y la figura. El rojo sigue siendo solo de lo vencido. */
-  --fk-parte-gast: linear-gradient(150deg, #8a4b0b, #693700);   /* durazno */
+  --fk-parte-gast: linear-gradient(150deg, #6b2f10, #521f06);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
   --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
   --fk-dia-otras: linear-gradient(155deg, #3d2a1a, #312114);     /* las demás juntas y las que faltan */
@@ -317,13 +327,13 @@
   --fk-dia-trazo: #ffd3ae;     /* el dibujo de una categoría */
   --fk-dia-riel: #6e3e14;      /* lo que falta de una barra */
   --fk-dia-raya: #2c3633;
-  --fk-parte-fijos: linear-gradient(150deg, #0a7894, #035a70);   /* cielo */
+  --fk-parte-fijos: linear-gradient(150deg, #0a4a74, #063558);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
-  --fk-parte-deudas: linear-gradient(150deg, #7a2c43, #581b2d);   /* rosado */
+  --fk-parte-deudas: linear-gradient(150deg, #6d273c, #4e1828);   /* rosado */
   --fk-parte-deudas-fuerte: #feb7b9;
-  --fk-parte-presupuesto: linear-gradient(150deg, #75740c, #5a5906);   /* amarillo */
+  --fk-parte-presupuesto: linear-gradient(150deg, #62610a, #4c4b05);   /* amarillo */
   --fk-parte-presupuesto-fuerte: #f5dd4b;
-  --fk-parte-fondo: linear-gradient(150deg, #0b7f5a, #045c40);   /* verde */
+  --fk-parte-fondo: linear-gradient(150deg, #0a7251, #04533a);   /* verde */
   --fk-parte-fondo-fuerte: #9dfda1;
   --fk-parte-apartados: linear-gradient(150deg, #26420a, #142600);   /* oliva */
   --fk-parte-apartados-fuerte: #a5bc74;
@@ -333,13 +343,13 @@
   --fk-parte-inversion-fuerte: #43e0cc;
   --fk-parte-tesoreria: linear-gradient(150deg, #15127a, #0a0756);   /* azul */
   --fk-parte-tesoreria-fuerte: #627fe1;
-  --fk-parte-movimientos: linear-gradient(150deg, #5a430d, #3f2d05);   /* café */
+  --fk-parte-movimientos: linear-gradient(150deg, #58420d, #3e2c05);   /* café */
   --fk-parte-movimientos-fuerte: #be8d68;
-  --fk-parte-personales: linear-gradient(150deg, #862f8c, #671f6c);   /* fucsia */
+  --fk-parte-personales: linear-gradient(150deg, #67246c, #4f1853);   /* fucsia */
   --fk-parte-personales-fuerte: #f299fd;
-  --fk-parte-agenda: linear-gradient(150deg, #5566b8, #3f4f98);   /* lila */
+  --fk-parte-agenda: linear-gradient(150deg, #343e70, #26305d);   /* lila */
   --fk-parte-agenda-fuerte: #d6ceff;
-  --fk-parte-analisis: linear-gradient(150deg, #5a6064, #43484b);   /* gris azul */
+  --fk-parte-analisis: linear-gradient(150deg, #3e4245, #2e3234);   /* gris azul */
   --fk-parte-analisis-fuerte: #a8b4c5;
   --fk-parte-config: linear-gradient(150deg, #2e2d2a, #1e1d1b);   /* arena */
   --fk-parte-config-fuerte: #f6edd7;
@@ -469,7 +479,10 @@
   --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
   --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
   --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
+  --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
+  --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
+  --fk-metal-ambar: linear-gradient(160deg, #ffd873, #eba92c 55%, #c98512);  /* el sello de un aviso (ADR 385 D18) */
   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
   --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
   --fk-metal-abierta-sola: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), #0b3a2b;   /* sin placa debajo */
@@ -498,21 +511,22 @@
   --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
   --fk-aceptar-apretada: inset 0 9px 14px rgba(60, 40, 0, 0.72);
   --fk-huella: radial-gradient(closest-side, rgba(50, 32, 0, 0.62) 45%, rgba(50, 32, 0, 0.34) 78%, transparent);
+  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
+  /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
+  --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
+  --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);
   /* El paisaje y lo de abajo flotan: brillo dorado difuminado en el borde y sombra, sin línea (ADR 392 D9). */
   --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
   --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
   --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
   --fk-saludo-hueco: #040d0b;
+  --fk-teclas-separa: var(--fk-saludo-hueco);
   --fk-nombre-halo: 0 0 9px rgba(0, 0, 0, 0.5);   /* el borde de arriba del nombre también se ve */
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   /* La noche de "¿Cómo te llamas?" (ADR 392 D13): cada espacio, su color. Cielo y nombre azules, lomas verdes, lo demás gris piedra. */
-  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
-  --fk-esquina-honda-izq: inset 0 6px 12px rgba(0, 0, 0, 0.42), inset -7px -7px 12px -6px rgba(0, 0, 0, 0.36), 0 1.5px 1px rgba(255, 255, 255, 0.12);
-  --fk-noche-tecla: #424a53;
-  --fk-noche-signo: #5a656f;
   --fk-noche-piedra: linear-gradient(165deg, #4d565f, #3a424a 50%, #2b3239);
   --fk-noche-renglon: linear-gradient(165deg, #363e46, #2b3239);
   --fk-noche-cielo: linear-gradient(165deg, #3a5676, #2a415e 50%, #1e3049);
@@ -520,30 +534,26 @@
   --fk-noche-tinta: #f3f7f5;
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
-  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, y el metal de sus tres dibujos. */
+  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, el metal de sus tres dibujos y sus teclas (D11). */
+  --fk-noche-tecla: #424a53;
+  --fk-noche-signo: #5a656f;
   --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
   --fk-ruta-ajustes-1: #ffffff; --fk-ruta-ajustes-2: #e4e0d6; --fk-ruta-ajustes-3: #aaa596; --fk-ruta-ajustes-4: #ece8de; --fk-ruta-ajustes-5: #4a463c;
   --fk-ruta-familia-1: #ffe3ef; --fk-ruta-familia-2: #f0a0c6; --fk-ruta-familia-3: #cc5f94; --fk-ruta-familia-4: #f5b9d4; --fk-ruta-familia-5: #6a1a41;
   --fk-ruta-telefono-1: #d8f0fa; --fk-ruta-telefono-2: #8fc4dc; --fk-ruta-telefono-3: #4b8fae; --fk-ruta-telefono-4: #a7d3e6; --fk-ruta-telefono-5: #123f54;
-  /* El triángulo con sombrero (ADR 394 D8). */
-  --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
-  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
-  --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
-  --fk-ruta-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
   --fk-ruta-tinta: #ffffff;
   --fk-ruta-paso: #f7cd6b;
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
-  /* El verde de "Lo hago después" en lo que acepta (ADR 394 D10) y su franja, azul de noche; el hueco de quitar. */
-  --fk-tinta-bancolombia: #1d1a14; --fk-tinta-lulo: #e6ff00;
-  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
   --fk-azul-noche: radial-gradient(70% 120% at 80% 0, #2c4a63, transparent), linear-gradient(180deg, #213a50, #152739);
   --fk-tecla-azul-borde: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.32);
-  --fk-franja: var(--fk-azul-noche);
-  --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
-  --fk-franja-tinta: #ffe28c;
-  --fk-quitar-hueco: rgba(0, 0, 0, 0.26);
-  --fk-quitar-hondo: inset 0 4px 8px rgba(0, 0, 0, 0.4), inset 5px -5px 9px -5px rgba(0, 0, 0, 0.34);
   --fk-noche-teclas: #0f1215;
+  /* El triángulo con sombrero (ADR 394 D8) y el verde de Continuar (D10). */
+  --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
+  --fk-aviso-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
+  --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
+  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
+  --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
   --fk-noche-farol: radial-gradient(circle at 50% 45%, #c6b48b, #a08c62 62%, #766441);
   --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
   --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);
@@ -697,14 +707,18 @@
   --fk-logo-claro: rgba(22, 66, 58, 0.17);      /* el borde de uno blanco */
   --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
+  --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-capa: rgba(255, 255, 255, 0.11);      /* y las de bancos, efectivo y fondo */
   --fk-ini-relieve: inset 0 1.5px 0 rgba(255, 255, 255, 0.26), inset 0 -2.5px 0 rgba(0, 0, 0, 0.28), 0 5px 10px -3px rgba(0, 0, 0, 0.4);
   --fk-ini-apoyo-portada: #dbe7e1;               /* su texto de apoyo */
   --fk-ini-cifra-2: #c3cbc7;                     /* donde termina el blanco del total */
   --fk-ini-sombra: rgba(0, 0, 0, 0.4);           /* bajo la portada de Inicio */
+  --fk-ini-falta-tinta: #ffe08a;
   --fk-ini-plan-tinta: #a5ebbd;     /* el plan guardado y el fondo aparte, sobre la portada */
   --fk-ini-cuentas: #9db4fa;        /* el enlace a Mis cuentas */
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
+  --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
+  --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */
   --fk-pz-tinta: #a9e8cf;           /* el texto de un botón de apoyo */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */
