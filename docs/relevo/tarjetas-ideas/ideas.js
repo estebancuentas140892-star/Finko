@@ -52,7 +52,7 @@ const CSS = `
 .tj-logo{flex:none;display:grid;place-items:center;width:40px;height:40px}.tj-logo svg{width:100%;height:100%;filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0/.35))}
 .tj-cu{padding:7px 16px 0}
 .tj-k{font-size:.9375rem;font-weight:500}.tj-c{font-size:2.0625rem;font-weight:700;letter-spacing:-.035em;line-height:1.12}
-.tj-dos{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:.875rem;font-weight:500}.tj-dos div:last-child{text-align:end}
+.tj-dos{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:.875rem;font-weight:500}.tj-dos div+div{text-align:end}
 .tj-dos b,.tj-dat b{display:block;font-size:1rem;font-weight:700;letter-spacing:-.015em}
 .tj-dat{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:.875rem;font-weight:500;min-height:116px;align-content:center}
 .tj-dat .icon{width:17px;height:17px;--fk-icon-size:17px;vertical-align:-3px;margin-left:4px}
@@ -78,6 +78,7 @@ const CSS = `
 .tj-dat{min-height:0;padding:11px 0 3px}
 /* Los dos botones, abajo: al alcance del dedo. */
 .tj-bot{padding-top:7px}.tj-bot span{border-radius:10px 10px 16px 16px}.tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
+.tj-deb{font-size:1.0625rem;font-weight:700;letter-spacing:.02em}
 .credito.ab{padding-bottom:25px}
 /* Por renglones: el logo con su nombre, el pago y lo demás, todo en el mismo margen. */
 .ab .tj-logo{width:46px;height:46px}.ab .tj-cu{padding-top:4px}
@@ -120,6 +121,15 @@ const pares = (d) => (d.tipo === 'cuenta' ? [['4x1000', d.gmf ?? '<u>¿Es exenta
 const barra = (d) => (d.tipo === 'cuenta' ? '' : `<div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`);
 const llave = (d) => (d.tipo === 'cuenta' ? '<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i>Copiar</i></div></div></div>' : '');
 const dos = (d) => `<div class="tj-dos">${pares(d).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
+/* El sobregiro, solo en una corriente: es dinero prestado y nunca suma a "Tienes". Falta su visto. */
+const usado = (d) => (d.usado ? `<div class="tj-dos"><div>Debes de sobregiro<b>${$(d.usado)}</b></div><div>Te queda<b>${$(d.sobregiro - d.usado)}</b></div></div><div class="tj-bar"><i style="width:${(100 * d.usado) / d.sobregiro}%"></i></div>` : '');
+const suSobregiro = (d) => ('sobregiro' in d ? `<div class="tj-dos"><div>Cupo de sobregiro<b>${d.sobregiro ? $(d.sobregiro) : d.sobregiro === 0 ? 'No tienes' : '<u>¿Tienes?</u>'}</b></div></div>` : '');
+function cuenta(d, cab) {
+  const f = d.forma, llaves = llave(d);
+  const cuerpo = f < 3 ? `${pago(d)}${usado(d)}${dos(d)}${d.usado ? '' : suSobregiro(d)}` : d.cara ? `${dos(d)}${suSobregiro(d)}` : `${pago(d)}${usado(d)}`;
+  const bot = f < 3 ? '' : `<div class="tj-bot"><span class="${d.cara ? 'no' : 'si'}">Mi dinero</span><span class="${d.cara ? 'si' : 'no'}">Mi cuenta${d.falta ? `<small>Falta${d.falta > 1 ? `n ${d.falta} datos` : ' 1 dato'}</small>` : ''}</span></div>`;
+  return `<div class="tj-frente"${f === 3 ? ' style="min-height:10.75rem"' : ''}>${cab(f === 2 ? '<span class="tj-deb">Débito</span>' : CHIP)}<div class="tj-cu">${cuerpo}</div>${f < 3 || !d.cara ? llaves : ''}</div>${bot}`;
+}
 function datos(d) {
   const f = (v, t) => (d.falta ? `<u>${t}</u>` : v), ay = '<svg class="icon"><use href="#i-ayuda"/></svg>';
   return `<div class="tj-cu"><div class="tj-dat"><div>Cupo total<b>${$(d.cupo)}</b></div><div><span class="tj-n">Fecha de corte${ay}</span><b>${f('Día 20', 'Agrégala')}</b></div><div>Cuota de manejo<b>${f('$32.900 al mes', 'Agrégala')}</b></div><div>Vence la tarjeta<b>${f('10/28', 'Agrégalo')}</b></div><div class="tj-cob">¿Qué me cobra esta tarjeta?</div></div></div>`;
@@ -129,7 +139,14 @@ function tarjeta(d) {
   const cab = (fin) => `<div class="tj-cab"><span class="tj-logo">${logo(m)}</span><div><h3>${d.banco}</h3><p>${d.que}</p></div>${fin}</div>`;
   const botones = credito && d.abierta ? `<div class="tj-bot"><span class="${d.cara ? 'no' : 'si'}">Mi pago</span><span class="${d.cara ? 'si' : 'no'}">Mi tarjeta${d.falta ? '<small>Faltan 3 datos</small>' : ''}</span></div>` : '';
   const dentro = d.abierta ? `<div class="tj-frente">${cab(credito ? CHIP : '')}${d.cara ? datos(d) : `<div class="tj-cu">${pago(d)}${dos(d)}${barra(d)}</div>${llave(d)}`}</div>` : cab(`<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`);
+  if (d.forma) return `<article class="tj ab credito" style="${tonos(m)}">${cuenta(d, cab)}</article>`;
   return `<article class="tj ${d.tipo}${d.abierta ? ' ab' : ''}${d.cara ? ' cara1' : ''}" style="${tonos(m)}">${dentro}${botones}</article>`;
+}
+
+/** Tarjetas sueltas, para comparar. */
+export function sueltas(lista) {
+  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); }
+  return lista.map((d) => tarjeta(d));
 }
 
 export function pintar(cuentas, tarjetas) {
