@@ -12,17 +12,14 @@
 - **La billetera de cuero,** bajita, de la que salen las tarjetas, con "Transferir" y "Retirar" y sus íconos aprobados. La fila de hoy sale. La de las tarjetas de crédito también lleva dos opciones.
 - **Las tarjetas, montadas una sobre otra,** sin separación, también la abierta. La de atrás sigue recta por detrás: nunca se le ven las esquinas de abajo.
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
+- **Davivienda:** la casa en su rojo, sobre una tarjeta vino. Es la excepción al color de su banco: rojo sobre rojo se pierde.
 
 **Lo que propone Claude, falta su visto:**
 
 - En la billetera de crédito, "Pagar" y "Avance", con dos íconos nuevos. La app ya hace las dos cosas. Una compra se anota con el + ([ADR 289](../../DECISIONS/289-la-seccion-no-repite-el-mas.md)). Al tocar "Avance" se dice que es un préstamo y cobra intereses desde el primer día. Con varias tarjetas, primero pregunta cuál.
 - Una tarjeta vencida lo dice en rojo, sobre blanco.
 
-**Falta que escoja:** el color de Davivienda. Sobre su tarjeta roja, la casa roja se pierde. La imagen de arriba lleva la recomendada: roja sobre vino.
+**Descartado:** la casa de Davivienda dorada, plateada o sobre tarjeta perla, metal cepillado, líneas grabadas, negra con borde de color, el logo grande a la derecha, todo al centro, la casilla blanca, el paisaje, la tejida y el tiquete.
 
-![Los colores de Davivienda](davivienda-colores.jpg)
-
-**Descartado:** metal cepillado, líneas grabadas, negra con borde de color, el logo grande a la derecha, todo al centro, la casilla blanca, el paisaje, la tejida y el tiquete.
-
-- Contraste medido en los textos: 7,3 a 1 o más, con Davivienda en vino.
-- Para rehacer la imagen: servir la carpeta en el puerto 8123 y `node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta>`. El dibujo está en `ideas.js`; los colores de Davivienda, en `davivienda.mjs`.
+- Contraste medido en los textos: 7,3 a 1 o más.
+- Para rehacer la imagen: servir la carpeta en el puerto 8123 y `node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta>`. El dibujo está en `ideas.js`.
