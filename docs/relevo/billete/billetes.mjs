@@ -1,30 +1,37 @@
-/* El Efectivo como un billete de verdad: fondo de líneas finas, dibujo de grabado, hilo de seguridad
-   y franja lateral. Es un billete de Finko: no copia ninguno del Banco de la República.
-   billete(cual, valor, abierto) devuelve el SVG completo; cerrado, el dibujo sigue detrás de la billetera. */
-import { sombrero } from './colombiano.mjs';
-export const W = 361, H = 168;
+/* El Efectivo como un billete de verdad, con la orquídea: papel con margen, trenzas de línea fina arriba y
+   abajo, medallón de grabado, sello, serie, hilo de seguridad, doblez y otros billetes detrás.
+   Es de Finko: no copia ninguno real ni nombra a quien los emite. Guardado y afuera es el mismo billete. */
+export const W = 361, H = 172;
 const n = (x) => x.toFixed(1), rad = (g) => (g * Math.PI) / 180;
-const TONOS = {
-  paisaje: { f: ['#d9ebcb', '#f3efc4', '#bfe0d2'], l: ['#2f8a5c', '#b08a2a', '#1f7f86'], t: '#0a3a2a', m: '#14614a', s: '#dff0dc' },
-  sombrero: { f: ['#fbdcb8', '#fbeecb', '#f3c4ac'], l: ['#c2662a', '#b88a1e', '#a83f3a'], t: '#4a1c0c', m: '#8a3a18', s: '#fdeedb' },
-  orquidea: { f: ['#e3d5ee', '#f8e3ea', '#cfd6f0'], l: ['#7d4fa6', '#c25a88', '#4f5fae'], t: '#2f1650', m: '#6a3a94', s: '#f4e9f8' },
-};
+const LILA = { p: '#f7f1ea', f: ['#dccdea', '#f4dde6', '#c9d0ee'], m: '#5b2a86', t: '#2a1248', v: '#8a5cb4' };
+const AZUL = { p: '#f1f2ea', f: ['#b9d3e6', '#d9e6dd', '#a9c6dd'], m: '#1f4f7c', v: '#3f78a8' };
+const NARANJA = { p: '#f8efe0', f: ['#f3cda3', '#f8e4bd', '#ecb796'], m: '#9a4a17', v: '#c2723a' };
 const linea = (pts) => `M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}`;
-/** Dos familias de ondas que se cruzan: la trama de un billete. */
-function trama() {
-  let d = '';
-  for (let k = -4; k < 48; k++) for (const s of [1, -1]) {
-    const p = [];
-    for (let x = 0; x <= W; x += 6) p.push([x, k * 3.8 + 7 * Math.sin(x / 34 + s * k * 0.16) + 3 * Math.sin(x / 13 + s * 1.4 + k * 0.1)]);
-    d += linea(p);
-  }
-  return d;
-}
 function roseta(cx, cy, r, a, picos, vueltas) {
   let d = '';
   for (let v = 0; v < vueltas; v++) {
     const p = [];
     for (let g = 0; g <= 360; g += 3) { const q = r + a * Math.sin(rad(g * picos) + (v * 2 * Math.PI) / vueltas); p.push([cx + q * Math.cos(rad(g)), cy + q * Math.sin(rad(g))]); }
+    d += linea(p);
+  }
+  return d;
+}
+/** Ondas cruzadas: la trama del papel. */
+function trama() {
+  let d = '';
+  for (let k = 0; k < 44; k++) for (const s of [1, -1]) {
+    const p = [];
+    for (let x = 8; x <= W - 8; x += 6) p.push([x, k * 3.8 + 6 * Math.sin(x / 30 + s * k * 0.17) + 3 * Math.sin(x / 12 + s * 1.4 + k * 0.1)]);
+    d += linea(p);
+  }
+  return d;
+}
+/** La trenza oscura del borde. */
+function trenza(y, a, veces = 7) {
+  let d = '';
+  for (let v = 0; v < veces; v++) for (const s of [1, -1]) {
+    const p = [];
+    for (let x = 9; x <= W - 9; x += 1.5) p.push([x, y + s * a * Math.sin((x / 19) * Math.PI + (v * Math.PI) / veces)]);
     d += linea(p);
   }
   return d;
@@ -46,40 +53,24 @@ function orquidea(x, y, e, t) {
   return `<g transform="translate(${x} ${y}) scale(${e})">${p(-90, 58, 11, 0, 'url(#bq1)', t)}${p(38, 54, 10, 0, 'url(#bq1)', t)}${p(142, 54, 10, 0, 'url(#bq1)', t)}${p(-24, 58, 23, 0.06, 'url(#bq2)', t)}${p(204, 58, 23, 0.06, 'url(#bq2)', t)}
 <path d="M-7-6C-12 8-27 14-25 27c2 8 9 5 12 9 4 5 9 1 13 5 4-4 9 0 13-5 3-4 10-1 12-9C27 14 12 8 7-6 4-11-4-11-7-6Z" fill="#8a2a78" stroke="${t}" stroke-width=".9"/><path d="${labio}" stroke="#f3c6e2" stroke-width=".5" opacity=".8"/><path d="M-5-5C-7 5-6 13 0 17 6 13 7 5 5-5 3-9-3-9-5-5Z" fill="#f2b632" stroke="${t}" stroke-width=".6"/></g>`;
 }
-function palma(x, y, alto, e, t) {
-  let hojas = '';
-  for (const g of [-172, -152, -130, -108, -88, -68, -46, -26, -6, 14, 166]) {
-    const L = 15 * e, c = Math.cos(rad(g)), s = Math.sin(rad(g)), q = (u) => [L * u * c, L * u * s + 9 * e * u * u];
-    hojas += linea([0, 0.2, 0.4, 0.6, 0.8, 1].map(q));
-    for (let u = 0.25; u <= 1; u += 0.1) { const [a, b] = q(u); hojas += `M${n(a)} ${n(b)}l${n(c * 1.6)} ${n(3.6 * e)}`; }
-  }
-  let anillos = ''; for (let k = 6; k < alto; k += 4) anillos += `M${n(-1.5 * e)} ${k}h${n(3 * e)}`;
-  return `<g transform="translate(${x} ${y - alto})"><path d="M0 0C1 ${alto / 3} -.6 ${alto / 2} 0 ${alto}" stroke="${t}" stroke-width="${n(2.3 * e)}" fill="none"/><path d="${anillos}" stroke="#cfe3c0" stroke-width=".7"/><path d="${hojas}" stroke="${t}" stroke-width="${n(0.62 * e)}" fill="none" stroke-linecap="round"/></g>`;
-}
-function montes(t) {
-  const cima = (k, x) => [66, 88, 112][k] - [24, 17, 9][k] * Math.sin(x / [31, 24, 40][k] + [0.4, 2.2, 4][k]) - 6 * Math.sin(x / 11 + k);
-  return [0, 1, 2].map((k) => {
-    const pts = (b) => Array.from({ length: 43 }, (_, i) => { const x = 158 + i * 5; return [x, cima(k, x) + b * (1 + 0.012 * (x % 40))]; });
-    let r = ''; for (let b = 3; b < 62; b += 3 + k * 0.5) r += linea(pts(b));
-    return `<path d="${linea(pts(0))}L372 170H158Z" fill="${['#bfe0cd', '#8cc3a2', '#5b9f78'][k]}"/><path d="${linea(pts(0))}" stroke="${t}" stroke-width=".9" fill="none"/><path d="${r}" stroke="${t}" stroke-width=".45" opacity=".5" fill="none"/>`;
-  }).join('');
-}
-const F = "font-family=\"Onest,Arial,sans-serif\"", S = "font-family=\"Georgia,'Liberation Serif',serif\"";
+const S = "font-family=\"Georgia,'Liberation Serif',serif\"", F = 'font-family="Onest,Arial,sans-serif"';
 const txt = (x, y, s, t, c, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" ${o}>${t}</text>`;
-export function billete(cual = 'paisaje', valor = '$80.000', abierto = false) {
-  const c = TONOS[cual], id = `b${cual[0]}`, baja = abierto ? 0 : 40;
-  const arte = {
-    paisaje: `<g clip-path="url(#${id}c)"><circle cx="292" cy="46" r="17" fill="#f6d467"/><path d="${roseta(292, 46, 23, 5, 12, 5)}" stroke="#b08a2a" stroke-width=".5" fill="none"/>${montes(c.t)}${palma(236, 150, 74, 0.9, c.t)}${palma(262, 160, 104, 1.15, c.t)}${palma(296, 156, 82, 1, c.t)}${palma(322, 164, 112, 1.2, c.t)}</g>`,
-    sombrero: `<path d="${roseta(272, 84, 58, 11, 14, 7)}${roseta(272, 84, 36, 9, 10, 6)}" stroke="${c.m}" stroke-width=".45" opacity=".6" fill="none"/><ellipse cx="272" cy="84" rx="50" ry="56" fill="${c.s}" stroke="${c.m}" stroke-width="1.4"/><g fill="none" transform="translate(-20 4)">${sombrero(c.t, c.s)}</g>`,
-    orquidea: `<path d="${roseta(272, 84, 60, 12, 12, 7)}${roseta(272, 84, 34, 10, 8, 6)}" stroke="${c.m}" stroke-width=".45" opacity=".6" fill="none"/>${orquidea(272, 86, 1.12, c.t)}`,
-  }[cual];
-  let greca = ''; for (let y = -6; y < H; y += 12) greca += `M346 ${y}l7.500 6-7.500 6 0-3 3.700-3-3.700-3ZM361 ${y}v12l-6-6Z`;
-  const X = abierto ? 196 : 212; let hilo = ''; for (let y = 4; y < H; y += 26) hilo += `<rect x="${X}" y="${y}" width="7" height="17" rx="1" fill="url(#${id}h)"/><path d="M${X + 1.500} ${y + 4}h4m-4 4.500h4m-4 4.500h4" stroke="#fff" stroke-width=".9" opacity=".85"/>`;
-  const letras = abierto
-    ? `${txt(18, 32, 18, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 49, 14, 'Lo que llevas encima', c.t, F)}${txt(18, 80, 14, 'Tienes', c.t, F)}${txt(17, 114, valor.length > 9 ? 27 : 35, valor, c.t, `${F} font-weight="800" letter-spacing="-1.2"`)}${txt(18, 148, 9.500, 'PESOS COLOMBIANOS', c.m, `${S} font-weight="700" letter-spacing="1.3"`)}`
-    : `${txt(62, 27, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(62, 45, 14, 'Lo que llevas encima', c.t, F)}${txt(337, 38, 18, valor, c.t, `${F} font-weight="800" letter-spacing="-.4" text-anchor="end"`)}<circle cx="34" cy="32" r="13" fill="${c.m}"/><path d="${roseta(34, 32, 17, 3, 12, 4)}" stroke="${c.m}" stroke-width=".7" fill="none"/>${txt(34, 38.500, 18, '$', c.s, `${S} font-weight="700" text-anchor="middle"`)}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="bil" aria-hidden="true"><defs><linearGradient id="${id}f">${c.f.map((x, i) => `<stop offset="${i / 2}" stop-color="${x}"/>`).join('')}</linearGradient><linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x2="${W}">${c.l.map((x, i) => `<stop offset="${i / 2}" stop-color="${x}"/>`).join('')}</linearGradient><linearGradient id="${id}h" x2="1" y2="1"><stop stop-color="#5f7f8c"/><stop offset=".5" stop-color="#c9dcd8"/><stop offset="1" stop-color="#4d6f7a"/></linearGradient><radialGradient id="bq1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e2b8e6"/></radialGradient><radialGradient id="bq2"><stop stop-color="#fbeaf8"/><stop offset="1" stop-color="#cf93d8"/></radialGradient><linearGradient id="${id}v"><stop offset=".02" stop-color="#000"/><stop offset=".3" stop-color="#fff"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="158" y="-60" width="203" height="260"><rect x="158" y="-60" width="203" height="260" fill="url(#${id}v)"/></mask><clipPath id="${id}c"><rect x="158" width="188" height="${H}"/></clipPath></defs>
-<rect width="${W}" height="${H}" fill="url(#${id}f)"/><path d="${trama()}" fill="none" stroke="url(#${id}l)" stroke-width=".5" opacity=".42"/><path d="${roseta(100, 84 + baja, 52, 14, 9, 7)}" fill="none" stroke="${c.m}" stroke-width=".5" opacity=".3"/>
-<g transform="translate(0 ${baja})" ${cual === 'paisaje' ? `mask="url(#${id}m)"` : ''}>${arte}</g>
-<rect x="345" width="16" height="${H}" fill="${c.s}"/><path d="${greca}" fill="${c.m}"/><path d="M345 0V${H}" stroke="${c.m}" stroke-width="1"/>${hilo}${letras}</svg>`;
+/** El papel impreso, sin letras. */
+function papel(c, id) {
+  return `<linearGradient id="${id}">${c.f.map((x, i) => `<stop offset="${i / 2}" stop-color="${x}"/>`).join('')}</linearGradient><rect width="${W}" height="${H}" rx="2.5" fill="${c.p}"/><rect x="7" y="7" width="${W - 14}" height="${H - 14}" fill="url(#${id})"/><path d="${trama()}" clip-path="url(#boc)" fill="none" stroke="${c.v}" stroke-width=".5" opacity=".42"/>
+<rect x="7" y="7" width="${W - 14}" height="13" fill="${c.m}"/><rect x="7" y="${H - 20}" width="${W - 14}" height="13" fill="${c.m}"/><path d="${trenza(13.5, 5)}${trenza(H - 13.5, 5)}" fill="none" stroke="${c.p}" stroke-width=".55" opacity=".9"/><rect x="7" y="7" width="${W - 14}" height="${H - 14}" fill="none" stroke="${c.m}" stroke-width="1.3"/>`;
+}
+const sello = (x, y, r, c) => `<path d="${roseta(x, y, r + 3, 3, 16, 5)}" stroke="${c.m}" stroke-width=".6" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c.m}"/>${txt(x, y + r * 0.42, r * 1.3, '$', c.p, `${S} font-weight="700" text-anchor="middle"`)}`;
+const sombra = 'filter="drop-shadow(0 -1px 1.6px rgb(0 0 0/.38))"';
+export function billete(valor = '$80.000', abierto = false) {
+  const c = LILA, x = 214, y = 88;
+  let rayos = ''; for (let g = 0; g < 360; g += 4) rayos += `M${n(x + 18 * Math.cos(rad(g)))} ${n(y + 22 * Math.sin(rad(g)))}L${n(x + 46 * Math.cos(rad(g)))} ${n(y + 56 * Math.sin(rad(g)))}`;
+  let hilo = ''; for (let k = 22; k < 150; k += 21) hilo += `<rect x="158" y="${k}" width="5" height="14" fill="url(#boh)"/>`;
+  const letras = `${txt(18, 41, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 58, 13.5, 'Lo que llevas encima', c.t, `${F} font-weight="500"`)}`
+    + (abierto
+      ? `${txt(18, 84, 13.5, 'Tienes', c.t, `${F} font-weight="500"`)}${txt(17, 113, valor.length > 9 ? 23 : 31, valor, c.t, `${F} font-weight="800" letter-spacing="-1"`)}${txt(18, 142, 10, 'COLOMBIA', c.m, `${S} font-weight="700" letter-spacing="2.2"`)}${sello(300, 48, 15, c)}<g transform="translate(340 88) rotate(-90)">${txt(0, 0, valor.length > 9 ? 17 : 23, valor, c.m, `${S} font-weight="700" text-anchor="middle"`)}</g>${txt(296, 140, 11, 'FK 2026', '#b3202c', `${S} font-weight="700" letter-spacing="1" text-anchor="middle"`)}<path d="M276 116c6-14 11-13 9-3 7-10 10-7 9 0 5-5 9-4 13 0 4-7 8-5 11-1" fill="none" stroke="${c.t}" stroke-width="1.1" stroke-linecap="round"/>`
+      : `${txt(343, 48, 18, valor, c.t, `${F} font-weight="800" letter-spacing="-.4" text-anchor="end"`)}${sello(300, 100, 15, c)}`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -21 ${W + 14} ${H + 21}" class="bil" aria-hidden="true"><defs><clipPath id="boc"><rect x="7" y="7" width="${W - 14}" height="${H - 14}"/></clipPath><linearGradient id="boh" x2="1" y2="1"><stop stop-color="#67808f"/><stop offset=".5" stop-color="#e3eeec"/><stop offset="1" stop-color="#577585"/></linearGradient><radialGradient id="bq1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e2b8e6"/></radialGradient><radialGradient id="bq2"><stop stop-color="#fbeaf8"/><stop offset="1" stop-color="#cf93d8"/></radialGradient><linearGradient id="bod"><stop stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#000" stop-opacity=".13"/><stop offset=".52" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(4 -15) rotate(.9 180 86)" ${sombra}>${papel(AZUL, 'bo1')}</g><g transform="translate(-3 -7) rotate(-.8 180 86)" ${sombra}>${papel(NARANJA, 'bo2')}</g>
+<g ${sombra}>${papel(c, 'bo3')}${hilo}<ellipse cx="${x}" cy="${y}" rx="46" ry="57" fill="#efe2f4" stroke="${c.m}" stroke-width="2.4"/><path d="${rayos}" stroke="${c.m}" stroke-width=".5" opacity=".6"/><ellipse cx="${x}" cy="${y}" rx="42" ry="53" fill="none" stroke="${c.m}" stroke-width=".7"/>${orquidea(x, y + 1, 0.8, c.t)}${letras}<rect x="112" width="14" height="${H}" fill="url(#bod)"/></g></svg>`;
 }

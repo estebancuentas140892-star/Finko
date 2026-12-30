@@ -9,10 +9,10 @@
 - El billete va completo y entra detrás del cuero, sin corte ni franja vacía.
 - El fondo claro de la app le gusta: es suave y no molesta a la vista. Es el de hoy (ADR 360).
 
-**Falta que escoja:**
+- **Ahorros y corriente:** en el renglón donde decía "Tus cuentas y lo que te llega" van "Cuentas de ahorros" y "Corrientes", y se toca una para ver las suyas. "Ahorro" solo se confunde con el de la barra. Las billeteras digitales van con las de ahorros, y Efectivo se ve en las dos. Sin cuenta corriente, ese renglón no sale.
+- **El billete de la orquídea.** El primero le pareció bonito, pero no parecía un billete. Ahora lleva papel con margen, trenzas, medallón, sello, serie, hilo y doblez, con otros dos detrás. Guardado y afuera es el mismo. Reemplaza al del vueltiao.
 
-1. El billete de Efectivo, más parecido a uno de verdad: el valle del Cocora (recomendada), el vueltiao o la orquídea. Reemplaza al del 2026-12-29. No copia ninguno real.
-2. Cómo se distingue la corriente de la de ahorros: dibujo y palabra (recomendada), chequera o colores al revés.
+**Falta su visto** del billete nuevo y del renglón.
 
 **Propuesto por Claude, sin respuesta:**
 
@@ -20,4 +20,4 @@
 - "Solo informativo", que hoy sale vacío (BUG-069), se quita.
 - "Repartir mi ingreso" queda adentro, al tocar el sueldo.
 
-Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=billete`, `tipo` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
+Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=billete`, `tipos` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).

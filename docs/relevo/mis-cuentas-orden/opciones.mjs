@@ -17,12 +17,10 @@ const CSS = `
 .or-cu .ya::before{content:"";position:absolute;top:0;left:50%;width:36px;height:5px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#f7cc4d}
 .or-l{margin:14px 6px 12px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}
 .or-l b{font-weight:700}
-.or-bil{position:relative;height:112px;margin-top:-14px;overflow:hidden;border-radius:4px;box-shadow:0 -2px 5px rgb(0 0 0/.28)}.or-bil svg{display:block;width:100%}.zz .or-bil.lleno.lleno{height:auto;padding-bottom:0}.or-bil.lleno+.bols{margin-top:-18px}
+.zz .tj.or-bil{height:136px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}.zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
+.or-tipos{display:flex;gap:4px;margin:12px 0;padding:4px;border-radius:24px;background:rgb(20 60 40/.1);box-shadow:inset 0 1.5px 3px rgb(0 0 0/.22)}.or-tipos button{flex:1;min-height:44px;padding:0 4px;border:0;border-radius:20px;background:none;text-align:center!important;color:var(--fk-text-primary);font:600 1rem Onest,sans-serif;white-space:nowrap}.or-tipos .ya{background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);font-weight:700}
+.or-tipos:not(.light-theme *){background:rgb(255 255 255/.08)}.or-tipos .ya:not(.light-theme *){background:#3d5249}
 .or-ing{margin-top:14px}
-.or-tipo{display:flex!important;align-items:center;gap:6px}.or-tipo .icon{width:19px;height:19px;--fk-icon-size:19px;color:inherit}.or-tipo b{font-weight:700}
-.cor-2 .tj-cab{padding-left:40px!important}.cor-2::after{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:28px;pointer-events:none;border-right:2px dashed rgb(0 0 0/.5);background:radial-gradient(circle at 14px 14px,rgb(0 0 0/.72) 4px,transparent 4.6px) 0 0/28px 28px,rgb(0 0 0/.1)}
-.cor-3{--tj-alto:#3b3530!important;--tj-bajo:#1d1916!important;--tj-luz:#54493d!important;--tj-letra:#fdd23c!important;--hueco:#0f0c0a!important}.cor-3 .tj-logo{filter:brightness(0) invert(82%) sepia(60%) saturate(900%) hue-rotate(350deg)}
-.cor-2 .tj-frente>:not(.tj-cab),.cor-2 .tj-bot{padding-left:40px!important}
 .or-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 16px;border:0;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;text-align:left}
 .or-fila b{display:block;font-size:1rem;font-weight:600}.or-fila small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.or-fila span{flex:1}
 .or-fila>.icon{flex:none;width:28px;height:28px;--fk-icon-size:28px;color:#1c8a57}.or-fila>.icon.ch{width:18px;height:18px;--fk-icon-size:18px;color:inherit}
@@ -31,7 +29,7 @@ const CSS = `
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:16px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}
 .or-boton{width:100%;text-align:center!important;min-height:54px;margin-top:12px;border:0;border-radius:27px;color:#fff;font:700 1.0625rem Onest,sans-serif;background:linear-gradient(180deg,#1f7a55,#0d4a31);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),0 6px 12px -5px rgb(0 0 0/.6)}`;
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-proxy-server'] });
-async function foto([rotulo, tema, vista, abre = ''], forma, cual = 'paisaje') {
+async function foto([rotulo, tema, vista, abre = '']) {
   const c = await nav.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', rotulo, e.message));
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: 'intermedio', tema },
@@ -41,12 +39,11 @@ async function foto([rotulo, tema, vista, abre = ''], forma, cual = 'paisaje') {
   /* Se abre la que se pide y se cierra lo demás. */
   await p.evaluate((a) => document.querySelectorAll('#sec-tesoreria .cuenta-card').forEach((x) => { if (x.dataset.id === a && !x.classList.contains('cuenta-card--abierta')) x.querySelector('.list-item__detalle').click(); }), abre);
   await p.waitForTimeout(500);
-  await p.evaluate(async ([css, bil, v, a, forma]) => {
+  await p.evaluate(async ([css, bil, v, a]) => {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { if (x.dataset.id !== a) x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis');
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const s = document.getElementById('sec-tesoreria'), [cu, ta] = s.querySelectorAll('.zz-caja'), $ = (h) => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild; };
-    const CHEQUE = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.500" y="5" width="21" height="14" rx="2"/><path d="M5 9.500h7M5 14.500h3.500M11.500 15.200c1.600-3 2.500-2.600 2.300-.8 1.400-1.600 1.900-1 2 .3.900-.5 1.600-.4 2.700.1"/></svg>';
     const i = (n, k = '') => `<svg class="icon ${k}" aria-hidden="true"><use href="#${n}"/></svg>`;
     s.querySelector('.hero-tesoreria__valor').textContent = '$2.450.000';
     cu.querySelector('.bols').before($(`<article class="tj or-bil${a === 'efectivo' ? ' lleno' : ''}">${bil}</article>`));
@@ -69,37 +66,29 @@ async function foto([rotulo, tema, vista, abre = ''], forma, cual = 'paisaje') {
     if (v === 'tarjetas') { const d = cuadros(tres, 1); linea(d, P); cu.remove(); }
     if (v === 'ingresos') { const d = cuadros(tres, 2); linea(d, 'Lo que te llega, y cuándo'); cu.remove(); ta.remove(); d.nextElementSibling.after(caja); caja.innerHTML = mes; }
     const par = [['Lo tuyo', '4 cuentas'], ['Crédito', '2 tarjetas']];
-    if (v === 'mio') { linea(cuadros(par, 0), 'Tus cuentas y lo que te llega'); ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing or-lista">${sueldo(1)}</div>${arch}`; }
+    if (v === 'mio' || v === 'corriente') {
+      const cor = v === 'corriente', d = cuadros(par, 0); d.after($(`<div class="or-tipos"><button class="${cor ? '' : 'ya'}">Cuentas de ahorros</button><button class="${cor ? 'ya' : ''}">Corrientes</button></div>`));
+      cu.querySelectorAll('.tj.cuenta').forEach((t) => { if (/corriente/.test(t.querySelector('.tj-cab p').textContent) !== cor) t.remove(); });
+      ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing or-lista">${sueldo(1)}</div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
-    /* Cómo se distingue cada cuenta. */
-    s.querySelectorAll('.tj.cuenta').forEach((t) => {
-      const q = t.querySelector('.tj-cab p'), cor = /corriente/.test(q.textContent), aho = /ahorros/.test(q.textContent);
-      if (cor) t.classList.add(`cor-${forma}`);
-      if (forma === 1 && (cor || aho)) { q.innerHTML = `${cor ? CHEQUE : i('i-ahorro')}<b>${cor ? 'Corriente' : 'Ahorros'}</b>`; q.classList.add('or-tipo'); }
-    });
     scrollTo(0, 0);
-  }, [CSS, billete(cual, '$80.000', abre === 'efectivo'), vista, abre, forma]);
+  }, [CSS, billete('$80.000', abre === 'efectivo'), vista, abre]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`; await c.close(); return { rotulo, src };
 }
-const VISTAS = [['De día', 'light', 'mio'], ['Abre la corriente', 'light', 'mio', 'c4'], ['De noche', 'dark', 'mio']];
-const EFECTIVO = [['Cerrado', 'light', 'mio'], ['Abierto', 'light', 'mio', 'efectivo'], ['De noche', 'dark', 'mio']];
+const NOCHE = ['De noche', 'dark', 'mio'];
 const OPC = {
-  'billete-1': ['1. El valle del Cocora', 'Palmas de cera, montañas y sol, en verde', EFECTIVO, 'paisaje', true],
-  'billete-2': ['2. El sombrero vueltiao', 'El que ya tenías, ahora con aspecto de billete, en naranja', EFECTIVO, 'sombrero'],
-  'billete-3': ['3. La orquídea', 'La flor nacional, en morado', EFECTIVO, 'orquidea'],
-  'tipo-1': ['1. Con su dibujo y su palabra', 'La alcancía es ahorros. El cheque es corriente', VISTAS, '', true],
-  'tipo-2': ['2. Como una chequera', 'La corriente lleva el borde con huecos para arrancar', VISTAS],
-  'tipo-3': ['3. Con los colores al revés', 'La corriente cambia el fondo por el color del logo', VISTAS],
+  billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
+  tipos: ['Ahorros y corriente, en su renglón', 'El efectivo se ve en los dos lados', [['Cuentas de ahorros', 'light', 'mio'], ['Corrientes', 'light', 'corriente'], ['Abre la corriente', 'light', 'corriente', 'c4'], NOCHE]],
   credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);
-for (const [n, [t, s, casos, cual, la]] of Object.entries(OPC).filter(([k]) => !solo.length || solo.some((x) => k.startsWith(x)))) {
-  const f = await Promise.all(casos.map((x) => foto(x, n.startsWith('tipo') ? Number(n.slice(-1)) : 1, cual || undefined)));
+for (const [n, [t, s, casos, grande]] of Object.entries(OPC).filter(([k]) => !solo.length || solo.some((x) => k.startsWith(x)))) {
+  const f = await Promise.all(casos.map((x) => foto(x)));
   const p = await nav.newPage({ viewport: { width: 1780, height: 1080 }, deviceScaleFactor: 1.4 });
   await p.goto(`${URL_}/docs/relevo/mis-cuentas-orden/`);
-  const cerca = casos === EFECTIVO ? `<div style="width:640px"><p style="margin:0 0 8px;font-size:22px;font-weight:600">De cerca</p><div style="border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgb(0 0 0/.35);line-height:0">${billete(cual, '$80.000', true)}</div></div>` : '';
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}.bil{width:100%}</style><body style="margin:0;padding:26px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0;font-size:38px">${t}${la ? ' <span style="font-size:22px;vertical-align:6px;padding:5px 16px;border-radius:20px;background:#f7cc4d">Recomendada</span>' : ''}</h1><p style="margin:4px 0 16px;font-size:23px">${s}</p><div style="display:flex;gap:28px">${cerca}${f.map((x) => `<div><p style="margin:0 0 8px;font-size:22px;font-weight:600">${x.rotulo}</p><img src="${x.src}" style="display:block;width:393px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</div>`);
+  const cerca = grande ? `<div style="width:640px"><p style="margin:0 0 8px;font-size:22px;font-weight:600">De cerca</p><div style="line-height:0">${billete('$80.000', true)}</div></div>` : '';
+  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}.bil{width:100%}</style><body style="margin:0;padding:26px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0;font-size:38px">${t}</h1><p style="margin:4px 0 16px;font-size:23px">${s}</p><div style="display:flex;gap:28px">${cerca}${f.map((x) => `<div><p style="margin:0 0 8px;font-size:22px;font-weight:600">${x.rotulo}</p><img src="${x.src}" style="display:block;width:393px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</div>`);
   await p.evaluate(() => document.fonts.ready);
   await (await p.$('body')).screenshot({ path: path.join(sale, `${n}.jpg`), type: 'jpeg', quality: 86 });
   await p.close();
