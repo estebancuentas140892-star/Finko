@@ -116,7 +116,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
-- **Los cobros,** PR 322, rama `claude/project-thread-c3kyib`. **Siguiente paso:** comparar la cuota de manejo de cada banco con sus listas viejas (`cobros-de-la-tarjeta.md`, en esa rama); la del Popular ya salió. Después, dibujar "¿Qué me cobra esta cuenta?".
+- **Los cobros,** PR 322, rama `claude/project-thread-c3kyib`. **Siguiente paso:** dibujar "¿Qué me cobra esta cuenta?".
 - **El aspecto,** PR 328, rama `claude/project-thread-rw8g45`: tarjeta mate, billetera, ahorros y corriente con dos caras, avances y sobregiro. **Falta dibujar** qué cambia con el sobregiro en Deudas e Inicio. **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4). **Se espera** si está de acuerdo.
