@@ -14,11 +14,10 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
-  ['fechas', 'Reconocer la tarjeta y sus fechas', [
-    ['mis', 'La tarjeta abierta', 'Arriba, como en el plástico: sus últimos 4 números y cuándo vence. Abajo, hasta cuándo se paga.'],
+  ['fechas', 'Entender las fechas de la tarjeta', [
+    ['mis', 'La tarjeta abierta', 'Dice hasta cuándo se paga y cuánto.'],
     ['fechas', 'Toca "Fecha de corte"', 'Una ventana corta explica las dos fechas.'],
-    ['numeros', 'Escribe los datos de su tarjeta', 'Al agregarla o corregirla, si quiere. Sin ellos, la tarjeta se ve igual que hoy.'],
-    ['mis', 'Dos tarjetas del mismo banco', 'Los 4 números dicen cuál es cuál, también cerradas.', { dos: true, cerrada: true }],
+    ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }],
     ['mis', 'No pagó a tiempo', 'Dice qué día debía pagar.', { vencida: true }],
     ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }]]],
   ['llave', 'Tener la llave de Bre-B a la mano', [
@@ -59,7 +58,7 @@ const FILAS = [
 const ENCONTRE = [
   ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
   ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
-  ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y estos datos también quedan en la nube. Falta escribirlo en Privacidad.'],
+  ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave también queda en la nube. Falta escribirlo en Privacidad.'],
   ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.'],
 ];
 
@@ -73,7 +72,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : 'intermedio', tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true, ...conLlave(1) }],
-    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: vencida ? 15 : 10, diaCorte: vencida ? 25 : 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: vencida ? 15 : 10, diaCorte: vencida ? 25 : 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: '2026-12-10', cuentaId: 'c2' }] }));
   await p.goto(`${servidor.url}/#tesoreria`);
   await p.waitForSelector('#sec-tesoreria.active');
