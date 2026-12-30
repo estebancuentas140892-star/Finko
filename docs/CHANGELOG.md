@@ -14,11 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### style(teclado): con relieve y sobre color, en toda la app · 2026-12-30
 
-SW v1191. [ADR 401](DECISIONS/401-el-teclado-con-relieve.md). Aprobado por Carlos Mario en el lienzo.
+SW v1192. [ADR 401](DECISIONS/401-el-teclado-con-relieve.md). Aprobado por Carlos Mario en el lienzo.
 
 - De noche, teclas gris piedra sobre el azul del cielo. De día, blancas sobre el verde de Finko. Un solo juego de colores, `--fk-kp-*`: ninguna pantalla lleva los suyos, tampoco "Entrar con tu familia".
 - En las bandejas con pregunta el color empieza en las teclas (`.kp-zona`) y, sin pie, llega hasta abajo. Ahí ya no va el desvanecido: tapaba la última fila.
 - Acostado, en Gasté, "Borrar" y "%" ya miden lo mismo que "000".
+
+### fix(tema): el oscuro que dejó la hora, en la primera vez · 2026-12-30
+
+SW v1191. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md) D4.
+
+- Quien no ha terminado la primera vez no ha podido escoger tema: el "oscuro" que tenga guardado lo puso la hora, y se quita antes de pintar.
 
 ### feat(primera-impresion): "Entrar con tu familia" con el estilo del paisaje · 2026-12-30
 

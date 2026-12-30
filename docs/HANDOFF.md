@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9291/9291 de unidad (2026-12-30, SW v1191) |
-| Tests E2E | 1.583/1.583 y 1 omitida (SW v1190). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9291/9291 de unidad (2026-12-30, SW v1192) |
+| Tests E2E | 1.586/1.586 y 1 omitida (SW v1191). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El teclado con relieve, en toda la app - 2026-12-30**
-Azul del cielo de noche y verde de Finko de día ([ADR 401](DECISIONS/401-el-teclado-con-relieve.md)). SW v1191.
+Azul del cielo de noche y verde de Finko de día ([ADR 401](DECISIONS/401-el-teclado-con-relieve.md)). SW v1192.
 
 **"Entrar con tu familia" con el paisaje - 2026-12-30**
 Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1190.
@@ -39,7 +39,7 @@ Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394]
 Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
 
 **Finko abre como el celular - 2026-12-30**
-Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189.
+Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
 
 **Una sola familia de íconos - 2026-12-30**
 Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
