@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-29, 11:10 p. m.)
 Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la app.
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que apruebe Gasté, ya con sus casos; después, los otros cuatro.
-- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. Van 44 escogidos. **Siguiente paso:** el de Inicio.
+- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. Escogidos los 45. **Siguiente paso:** revisarlos juntos y su visto.
 - **Reglas,** PR 300: falta unirlo.
 - **Para la cuenta de Astrid, en la ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397, [detalle](relevo/para-astrid.md)).
 
