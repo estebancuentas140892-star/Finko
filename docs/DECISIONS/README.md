@@ -390,6 +390,6 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 348 | [Tino saluda sin cuadro](348-tino-saluda-sin-cuadro.md) | Vigente (cambia D6 del 344; completa el 346) |
 | 394 | [El paisaje y sus colores, en toda la primera vez](394-la-primera-vez-con-paisaje.md) | En curso: falta el visto (extiende el 392; cambia D10 y D22 del 385) |
 | 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
-| 398 | [Privacidad y términos, por preguntas](398-privacidad-y-terminos-por-preguntas.md) | Aceptada (reduce a tres los documentos de LEG.1) |
+| 398 | [Privacidad y términos, por preguntas](398-privacidad-y-terminos-por-preguntas.md) | Aceptada; falta en la app (reduce a tres los documentos de LEG.1) |
 | 400 | [Cómo se distribuye el texto](400-como-se-distribuye-el-texto.md) | Aceptada, falta en la app (completa DISENO, sección 6) |
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |

@@ -1,7 +1,7 @@
 # ADR 398: Privacidad y términos, por preguntas
 
 - **Fecha:** 2026-12-30
-- **Estado:** Aceptada por Astrid. En la app. Cambia D1 y D2 de LEG.1 (diez documentos) y completa el [392](392-como-te-llamas-con-paisaje.md) y el [394](394-la-primera-vez-con-paisaje.md).
+- **Estado:** Aceptada por Astrid; falta en la app. Cambia D1 y D2 de LEG.1 (diez documentos) y completa el [392](392-como-te-llamas-con-paisaje.md) y el [394](394-la-primera-vez-con-paisaje.md).
 - **Alcance:** los textos legales, "Lo que aceptas", la pantalla de aceptar de nuevo y Ajustes.
 
 ## Contexto

@@ -19,8 +19,7 @@
 
 1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: se escribe acá y en "Contexto" el mismo día.
-3. Lo que nace en el lienzo se trae acá.
-4. Si chocan, él decide.
+3. Lo que nace en el lienzo se trae acá. Si chocan, él decide.
 
 ---
 
@@ -79,12 +78,13 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Se mira antes 
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** color de su banco.
 - **Pocas cajas,** separadas por color. La cifra manda.
+- **Todo diseño, siempre en claro y en oscuro.**
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [cada espacio, su color](DECISIONS/392-como-te-llamas-con-paisaje.md); nunca todo de uno.
 - **Todo flota:** relieve, brillo y sombra. **Ninguna línea notoria;** contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** lo último de cada ventana. Uno por pantalla, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
-- **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
+- **Tino:** lo último de cada ventana. Uno, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **No va:** vidrio borroso, brillos (salvo barra e íconos), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
 
@@ -92,7 +92,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Se mira antes 
 
 - De tú, corto y amable. "Dinero", no "plata".
 - Pesos así: $1.350.000. Dólares, igual.
-- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, separado 8.
+- Letra de 16 px; apoyos, 13 a 15. Lo que se toca, 44 px o más, separado 8.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
