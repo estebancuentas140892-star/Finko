@@ -13,7 +13,7 @@ En "¿Para qué fue?", Carlos Mario vio que las puntas de Antojos y de Moto iban
 - **D1. Las esquinas del conjunto:** curva en la esquina de afuera y en la contraria; las otras dos, en punta.
 - **D2. Los lados,** entre dos esquinas: sus dos puntas van en el borde de afuera y sus dos curvas miran al centro.
 - **D3. La columna del medio:** curva en las cuatro, en todas las filas.
-- **D4. Si un botón cierra el conjunto,** la última fila va como las del medio y el botón lleva puntas arriba y curvas abajo.
+- **D4. Si un botón cierra el conjunto,** las casillas de los lados de la última fila llevan sus dos puntas en el borde de afuera (como en D2), y el botón lleva puntas arriba y curvas abajo.
 - **D5. La medida:** curva de 28 y punta de 14. En un celular angosto, 7 y 3,5 % del ancho. Todas, a la misma distancia.
 - **D6. Todo lo de adentro sigue al centro.** Una sola pieza, dos juntas y las listas no cambian.
 
@@ -23,7 +23,7 @@ El 2026-12-29 la confirmó viendo la pantalla de categorías con cuatro formas (
 
 ## Consecuencias
 
-- "Otro lugar", en la primera vez, y cualquier cuadrícula nueva la siguen. Se revisa al abrir cada ventana.
+- "Otro lugar", en la primera vez, y cualquier cuadrícula nueva la siguen. Se revisa al abrir cada ventana. En el lienzo ya la siguen "Anotar un gasto" y "¿Dónde tienes tu dinero?"; falta la lista que abre "Otro lugar", que lleva la cuenta de Astrid.
 - El código no cambia todavía.
 
 ## Alternativas rechazadas
