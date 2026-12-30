@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(diseno): cómo se distribuye el texto · 2026-12-30
+
+[ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). El aviso centrado, escogido por Astrid. Solo la regla: la app cambia con el PR 302, y cada ventana en su turno.
+
 ### fix(tema): Finko abre como el celular · 2026-12-30
 
 SW v1189. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). Escogido por Carlos Mario.
