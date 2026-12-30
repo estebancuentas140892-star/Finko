@@ -36,8 +36,8 @@ Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mens
 ### Al terminar o hacer una pausa
 
 - **Terminado:** su apartado sale del lienzo ([cómo](relevo/lienzo-al-dia.md)). Después se borra el bloque. La historia va al CHANGELOG (skill `cerrar-tarea`).
-- **A medias:** se sube todo a la rama y el bloque queda al día. Cómo guardar un avance y seguir el de otra: [METODO](METODO.md), sección 8.
-- **Lo que el usuario aprobó** ya está en [APROBADO](APROBADO.md): se escribe en el momento, no al final.
+- **A medias:** ya está subido. Cómo se guarda y se sigue: [METODO](METODO.md), sección 8.
+- **Lo aprobado** ya está en [APROBADO](APROBADO.md).
 
 ### Qué no va acá
 
@@ -49,9 +49,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:40 a. m.)
 Escogido no es aprobado
-- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que revise Gasté en el lienzo y lo apruebe; después, los otros cuatro.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa** hasta terminar Primera impresión.
+- **Teclado,** PR 308, rama `claude/project-thread-vmou19`. Escogió: noche, azul del cielo; día, verde lomas (no el intenso). **Siguiente paso:** [ponerlo en el lienzo](relevo/teclado-de-dia/README.md).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
@@ -62,7 +63,7 @@ Escogido no es aprobado
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
-- Primera impresión (385), nivel (384) y [teclado](relevo/teclado-de-dia/README.md) (PR 308, falta su visto). **Se espera:** responsable y correo legales.
+- Primera impresión (385), nivel (384) y teclado (387). **Se espera:** responsable y correo legales.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.

@@ -1,6 +1,6 @@
 # El fondo del teclado de día
 
-- **2026-12-30:** Carlos Mario vio el verde intenso (el del ADR 401) y sintió que no funciona en el tema claro. **No se publicó.** El de noche, azul del cielo, sigue escogido.
+- **2026-12-30:** Carlos Mario vio el [verde intenso](verde-intenso-descartado.jpg) (el del ADR 401) y sintió que no funciona en el tema claro. **No se publicó.** El de noche, azul del cielo, sigue escogido.
 - **2026-12-30, escogió A, "Verde de las lomas"** ([imagen](fondos-claros.jpg)), por ser el de la franja de ese día. El verde intenso, B y C quedan descartados. **Escogido no es aprobado.**
 - **Ya está en `styles/themes.css`** de la rama `claude/project-thread-vmou19` (PR 308), con las letras que se leen (`teclado-colores.test.js`, 8 de 8). Sin E2E.
 - **Sigue, en orden:**
