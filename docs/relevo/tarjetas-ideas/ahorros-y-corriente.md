@@ -1,6 +1,6 @@
 # Cuenta de ahorros y cuenta corriente
 
-> **Para qué sirve este archivo:** en qué se diferencian, qué hace Finko hoy con cada una y qué falta. Lo pidió Esteban el 2026-12-30. **Estado:** comprobado; el diseño y el sobregiro esperan que él escoja. Nada está programado.
+> **Para qué sirve este archivo:** en qué se diferencian, qué hace Finko hoy con cada una y qué falta. Lo pidió Esteban el 2026-12-30. **Estado:** comprobado; Esteban escogió la forma ese día y falta el sobregiro. Nada está programado.
 
 **La tarjeta débito no es otra cuenta:** es la forma de usar el dinero de una cuenta de ahorros o corriente. En Finko va una sola tarjeta por cuenta, y no se agrega aparte.
 
@@ -41,5 +41,16 @@
 
 ## 4. El dibujo
 
-- Se rehace con la carpeta servida en el puerto 8123 y `node docs/relevo/tarjetas-ideas/comparar-cuentas.mjs <salida.jpg> [ancho] [light o dark] [letra]`. Las tres formas están en `cuenta()`, en `ideas.js`; al escoger se borran las otras dos.
-- Revisadas de día y de noche, en 320 px y con la letra al 130 %. "Débito" baja de renglón en un celular pequeño.
+![Ahorros y corriente](../../aprobado/mis-cuentas-ahorros-y-corriente.jpg)
+
+**Lo que escogió Esteban** (2026-12-30): **dos caras,** como la de crédito, con "Mi dinero" y "Mi cuenta".
+
+- **Mi dinero:** cuánto tiene y su llave.
+- **Mi cuenta:** el 4x1000, la cuota de manejo, el cupo de sobregiro si es corriente y "¿Qué me cobra esta cuenta?".
+- Si falta un dato, el botón lo dice: "Falta 1 dato".
+
+**Propone Claude, falta su visto:** "¿Qué me cobra esta cuenta?", igual que en la de crédito, y una billetera digital sin chip, porque no es una tarjeta.
+
+**Descartado:** todo a la vista en una sola cara, y la palabra "Débito" en lugar del chip.
+
+Cómo rehacer las imágenes: [README](README.md).

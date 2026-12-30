@@ -14,6 +14,7 @@
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 - **Davivienda:** la casa en su rojo, sobre una tarjeta vino. Es la excepción al color de su banco: rojo sobre rojo se pierde.
 - **Sin el cuadro "¿Cuál de tus cuentas está exenta del 4x1000?"** La pregunta queda dentro de su cuenta de ahorros: "4x1000: ¿Es exenta?", que se toca y ya existe en la app. Mientras no responda, Finko no le descuenta el 4x1000 en esa cuenta. Al programar: quitar `_renderPreguntaMarcada()` y `#tesoreria-gmf-marcada` (`tesoreria/views/cuentas.js`), con sus estilos y pruebas, y mirar cómo se ve en el computador.
+- **Ahorros y corriente, con dos caras:** "Mi dinero" y "Mi cuenta" ([detalle](ahorros-y-corriente.md)).
 - **Todo se pregunta al crear la cuenta o la tarjeta. Lo que la persona no responda queda en su tarjeta, para tocarlo después** (Esteban, 2026-12-30). Nada más se lo vuelve a pedir en otra parte de la sección.
 - **Al crear una cuenta, la pregunta del 4x1000 tiene tres respuestas:** "Sí, está exenta", "No está exenta" y "No sé, lo miro después" (Esteban, 2026-12-30). Con la tercera queda "¿Es exenta?" en su tarjeta. Al programar: hoy obliga a decir sí o no (`_validarConGMF()`, en `tesoreria/acciones/cuentas.js`).
 
