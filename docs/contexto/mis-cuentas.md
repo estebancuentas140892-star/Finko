@@ -90,6 +90,7 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 **Cambios realizados**:
 
+- 2026-12-30 ([ADR 403](../DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md)): entre cuentas propias no hay 4x1000 desde 2027 (`trasladoExento`, `infra/gmf.js`).
 - 2026-12-18 MES.1 ([ADR 235](../DECISIONS/235-cada-mes-empieza-limpio.md) D1): "Tu ingreso" muestra solo los ingresos de una vez del mes; los anteriores van a Movimientos.
 
 - 2026-12-18 OJO.2 ([ADR 166](../DECISIONS/166-un-ojo-por-seccion.md)): el ojo del encabezado en el teléfono repinta Mis cuentas (`registrarRender` en `tesoreria/index.js`); tapa también "Reparte tus $X", sus grupos y el 4x1000.
@@ -126,7 +127,7 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 - **Objetivo**: mover dinero entre dos cuentas propias en un paso, con las dos actualizadas y rastro en Movimientos.
 - **Invariante crítico**: una transferencia NO es ingreso ni gasto. El patrimonio neto no cambia; no entra a `S.gastos` (Análisis, Límites, resumen y renta no la ven). En el ledger es dirección **neutra**.
 - **Modelo**: `S.transferencias` (v26), `{ id, cuentaOrigenId, cuentaDestinoId, monto, fecha, nota?, costoGMF?, comision?, fechaCreacion }`. Se valida antes de tocar saldos y los dos `editar('cuentas', ...)` caen en el mismo flush de `save()`.
-- **GMF del retiro**: `costoGMF` en la transferencia, no un `Gasto`; desde GMF.1a sale solo según el régimen de la cuenta (ADR 165 D3).
+- **GMF del retiro**: `costoGMF` en la transferencia, no un `Gasto`; desde GMF.1a sale solo según el régimen de la cuenta (ADR 165 D3). Desde 2027, solo al pasar a efectivo (ADR 403).
 - **Historial = el ledger** (`movimientosDesdeTransferencias()`); "Origen → Destino" se resuelve en vivo en `view.js`. Una tarjeta nunca es `Cuenta` (ADR 051): no puede ser extremo de una transferencia.
 
 **MC.17f - Deshacer una transferencia**: `_eliminarTransferencia()` revierte los deltas exactos de `calcularTransferencia()` (el `costoGMF` vuelve completo) y borra el registro. Deshacer = eliminar + revertir, sin editar y sin fila de reversa, como `eliminar-gasto`. Si una cuenta ya no existe, revierte solo la otra.

@@ -36,7 +36,7 @@ import {
   EFECTIVO_NUEVO,
 } from '../logic/transferencias.js';
 import { renderFormTransferencia, renderFormRetiro, renderParTransferencia, renderSeccionGMF } from '../view.js';
-import { regimenGMF, costoGMF as costoGMFDe, retirosGMFDelMes, trasladoMismoBanco } from '../../../infra/gmf.js';
+import { regimenGMF, costoGMF as costoGMFDe, retirosGMFDelMes, trasladoExento } from '../../../infra/gmf.js';
 
 /** Cuenta por id en S.cuentas, o undefined. */
 function _cuenta(id) {
@@ -91,19 +91,20 @@ function _refrescarSeccionGMF() {
 
 /**
  * GMF.1 (ADR 165): el 4x1000 de esta transferencia, como lo cobraría el banco:
- * nada entre cuentas del mismo banco; si el origen es la marcada o un depósito
+ * nada entre cuentas propias (ADR 403); si el origen es la marcada o un depósito
  * de bajo monto, solo lo que pase de su tope del mes; si paga, el 0,4 %.
  * @param {{ cuentaOrigenId?: string, cuentaDestinoId?: string, monto?: unknown, fecha?: string }} datos
- * @returns {{ costo: number, mismoBanco: boolean, origen: object|undefined }}
+ * @returns {{ costo: number, exento: boolean, origen: object|undefined }}
  */
 function _gmfDeTransferencia(datos) {
   const origen  = _cuenta(datos.cuentaOrigenId);
   const destino = _cuenta(datos.cuentaDestinoId);
   const monto   = Number(datos.monto) || 0;
-  if (!origen || monto <= 0) return { costo: 0, mismoBanco: false, origen };
-  if (trasladoMismoBanco(origen, destino)) return { costo: 0, mismoBanco: true, origen };
-  const acumulado = retirosGMFDelMes(origen.id, { gastos: S.gastos, transferencias: S.transferencias, cuentas: S.cuentas }, datos.fecha || hoy());
-  return { costo: costoGMFDe(origen, monto, acumulado), mismoBanco: false, origen };
+  if (!origen || monto <= 0) return { costo: 0, exento: false, origen };
+  const fecha = datos.fecha || hoy();
+  if (trasladoExento(origen, destino, fecha)) return { costo: 0, exento: true, origen };
+  const acumulado = retirosGMFDelMes(origen.id, { gastos: S.gastos, transferencias: S.transferencias, cuentas: S.cuentas }, fecha);
+  return { costo: costoGMFDe(origen, monto, acumulado), exento: false, origen };
 }
 
 /** La pista del 4x1000 en vivo, con el monto, el origen y el destino de ahora. */
@@ -112,13 +113,13 @@ function _actualizarHintGMF() {
   if (!hint) return;
   const form = document.getElementById('form-transferencia');
   const monto = desdeMiles(form?.querySelector('[name="monto"]')?.value) ?? 0;
-  const { costo, mismoBanco, origen } = _gmfDeTransferencia({
+  const { costo, exento, origen } = _gmfDeTransferencia({
     cuentaOrigenId: _origenActualId(), cuentaDestinoId: _destinoActualId(), monto,
     fecha: form?.querySelector('[name="fecha"]')?.value,
   });
   const regimen = regimenGMF(origen);
   if (monto <= 0) hint.textContent = 'Escribe el monto para ver si paga 4x1000.';
-  else if (mismoBanco) hint.textContent = `Entre tus cuentas de ${origen.banco} no se paga 4x1000.`;
+  else if (exento) hint.textContent = 'Entre cuentas a tu nombre no se paga 4x1000.';
   else if (costo > 0) hint.textContent = `Se descontarán ${f(costo)} de 4x1000, además de los ${f(monto)} que ${_esRetiro() ? 'sacas' : 'transfieres'}.`;
   else if (regimen.tipo === 'sin-definir') hint.textContent = `No se descuenta 4x1000: dinos en Mis cuentas si ${origen.nombre} está exenta.`;
   else hint.textContent = `No paga 4x1000: ${origen.nombre} aún no llega al tope exento del mes.`;

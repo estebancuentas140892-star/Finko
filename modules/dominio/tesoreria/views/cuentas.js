@@ -955,7 +955,7 @@ export function renderFormCuenta() {
       ${htmlAyudaTino({
         id: 'cuenta-4x1000-ayuda',
         titulo: 'El 4x1000',
-        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Puedes inscribir en tu banco una sola cuenta como exenta, entre todos tus bancos; casi siempre es la de nómina. Esa no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
+        texto: `Es el impuesto de $4 por cada $1.000 que sacas o le envías a otra persona. Entre cuentas a tu nombre no se paga. Puedes inscribir en tu banco una sola cuenta como exenta, entre todos tus bancos; casi siempre es la de nómina. Esa no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
       })}
       ${htmlAyudaTino({
         id: 'cuenta-cuota-ayuda',
