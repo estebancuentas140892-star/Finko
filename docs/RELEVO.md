@@ -49,17 +49,17 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:40 a. m.)
-Escogido no es aprobado.
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
+Escogido no es aprobado
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que revise Gasté en el lienzo y lo apruebe; después, los otros cuatro.
-- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
-- **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`, con lo de Carlos Mario.
-- **Para seguir:** [`primera-impresion.md`](relevo/primera-impresion.md).
+- **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
+- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
