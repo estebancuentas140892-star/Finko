@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tema): el oscuro que dejó la hora, en la primera vez · 2026-12-30
+
+SW v1191. [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md) D4.
+
+- Quien no ha terminado la primera vez no ha podido escoger tema: el "oscuro" que tenga guardado lo puso la hora, y se quita antes de pintar.
+
 ### feat(primera-impresion): "Entrar con tu familia" con el estilo del paisaje · 2026-12-30
 
 SW v1190. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D6, D7, D8, D11, D20 y D24. Aprobada por Astrid en claro y oscuro.

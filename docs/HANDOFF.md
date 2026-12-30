@@ -36,7 +36,7 @@ Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394]
 Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
 
 **Finko abre como el celular - 2026-12-30**
-Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189.
+Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
 
 **Una sola familia de íconos - 2026-12-30**
 Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.

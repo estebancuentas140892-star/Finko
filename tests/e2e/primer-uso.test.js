@@ -1034,6 +1034,39 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
   }
 
+  for (const ancho of [393, 1280]) {
+    test(`a ${ancho} px, el oscuro que dejó la hora se quita en la primera vez; el escogido después se respeta (ADR 399 D3 y D4)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      const conOscuroGuardado = async () => {
+        await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
+        await page.reload();
+        return page.evaluate(() => [document.body.classList.contains('light-theme'), localStorage.getItem('fk_theme')]);
+      };
+      const pideLugares = () => expect(page.locator('#form-lugares')).toBeVisible();
+      await page.clock.setFixedTime(new Date('2026-12-30T07:00:00-05:00'));
+      await page.goto('/');
+      await expect(page.locator('#onboarding-nombre')).toBeVisible();
+      expect(await conOscuroGuardado(), 'sin decir su nombre').toEqual([true, null]);
+      await pasarNombre(page);
+      await pideLugares();
+      expect(await conOscuroGuardado(), 'con su nombre, sin lugares').toEqual([true, null]);
+      await pideLugares();
+      await page.locator('[data-action="onboarding-despues"]').click();
+      await expect(page.locator('#onboarding')).toBeHidden();
+      expect(await conOscuroGuardado(), 'ya entró a Inicio').toEqual([false, 'dark']);
+    });
+  }
+
+  test('quien llega desde 2027 ya no pasa por la limpieza (ADR 399 D4)', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-05T07:00:00-05:00'));
+    await pasarNombre(page);
+    await expect(page.locator('#form-lugares')).toBeVisible();
+    await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
+    await page.reload();
+    await expect(page.locator('#form-lugares')).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBe('dark');
+  });
+
   test('el paisaje y lo de abajo flotan, cada uno con su curva, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
@@ -1058,7 +1091,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
 
   for (const tema of ['light', 'dark']) {
     test(`sin aceptar, la casilla lleva el ámbar del nombre vacío; al aceptar, el renglón no cambia (${tema})`, async ({ page }) => {
-      await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+      await page.emulateMedia({ colorScheme: tema });
       await page.goto('/');
       const fondo = s => onb(page).locator(s).evaluate(e => getComputedStyle(e).backgroundImage);
       const renglon = await fondo('.pu-aceptar');
@@ -1077,7 +1110,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
   }
 
   test('de noche, cada espacio tiene su color (D13): el nombre, los términos y Continuar son distintos', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('fk_theme', 'dark'));
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     const fondo = s => onb(page).locator(s).first().evaluate(e => getComputedStyle(e).backgroundImage);
     const colores = [await fondo('.pu-nombre'), await fondo('.pu-aceptar'), await fondo('.pu__pie > .pu-boton')];

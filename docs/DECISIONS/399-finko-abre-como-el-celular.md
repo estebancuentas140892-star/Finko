@@ -12,7 +12,8 @@ Finko se veía oscuro en plena mañana. La hora se miraba una sola vez, al llega
 
 - **D1. Sin nada escogido, manda el aparato.** Si está en claro, Finko abre claro; si está en oscuro, oscuro. Cambia con él, también con Finko abierto.
 - **D2. Solo se guarda lo que la persona escoge.** Al llegar no se escribe nada en `fk_theme`. En "Tu perfil" aparece apretada "Como el celular".
-- **D3. Lo ya guardado no se toca.** Un "claro" u "oscuro" guardado sigue igual.
+- **D3. Lo ya guardado no se toca.** Un "claro" u "oscuro" guardado sigue igual, salvo D4.
+- **D4. En la primera vez, un "oscuro" guardado se quita.** Ahí no hay dónde escoger el tema: lo puso la hora. Vale para quien no ha dicho su nombre y para quien lo dijo hasta el 2026-12-31 y no ha dicho dónde está su dinero. Lo hace `infra/llegada.js`, antes de pintar.
 
 ## Alternativas rechazadas
 
@@ -21,5 +22,5 @@ Finko se veía oscuro en plena mañana. La hora se miraba una sola vez, al llega
 
 ## Consecuencias
 
-- Quien llegó entre el 2026-12-29 y esta versión tiene guardado el tema de la hora. No se distingue de uno escogido, así que lo cambia en "Tu perfil".
+- Quien terminó la primera vez entre el 2026-12-29 y esta versión tiene guardado el tema de la hora. No se distingue de uno escogido, así que lo cambia en "Tu perfil".
 - De noche, con el celular en claro, la primera vez se ve con el paisaje de día.
