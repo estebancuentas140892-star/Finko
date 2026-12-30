@@ -32,21 +32,42 @@
 1. **No existe el sobregiro.** Ninguna cuenta baja de $0 ([ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)). Quien lo usa de verdad no puede anotarlo.
 2. **Una corriente de un banco que no está en la lista** queda como "Otro": Finko le pregunta si es exenta del 4x1000 y no debería (`TIPOS_POR_CLASE.otro`, `core/constants.js`). Riesgo: si dice que sí, no se lo descuenta. Arreglo: sumar "Corriente" a "Otro".
 
-## 3. Lo que propone Claude, falta su visto
+3. **La cuenta de nómina quedó sin entrada.** El código que la guarda y ofrece anotar el salario sigue ahí (`_ofrecerSalario()`, `tesoreria/acciones/cuentas.js`), pero ninguna pantalla la escoge desde que cambió la primera vez.
+
+## 3. ¿Aquí te pagan?
+
+Lo pidió Esteban el 2026-12-30: preguntarlo al crear la cuenta, porque casi siempre es la exenta.
+
+**Lo comprobado: no es automático.** La ley no nombra la nómina; la persona escoge una sola cuenta y se lo pide al banco.
+
+- [BBVA](https://www.bbva.com.co/personas/blog/educacion-financiera/cuentas/cuenta-nomina-empresa.html): "Solo tú puedes decidir una única cuenta exenta", y puede ser la de nómina.
+- [Bancolombia](https://www.bancolombia.com/personas/cuentas/ahorros-y-corriente/cuenta-nomina), en su cuenta de nómina: "Puedes activar que esta cuenta no pague 4x1000".
+- La ley permite varias cuentas desde 2024, pero los bancos siguen pidiendo escoger una (ADR 403).
+
+**Cómo queda:**
+
+1. "¿Aquí recibes tu sueldo o tu pensión?": "Sí" o "No". En ahorros y en corriente.
+2. Si es de ahorros, sigue la del 4x1000 con sus tres respuestas. Si dijo que sí, su ayuda dice: "Casi siempre es la cuenta donde te pagan, pero no es automático: se lo pides al banco". **Ninguna respuesta viene puesta.**
+3. Al guardar, si dijo que sí, Finko ofrece anotar ese ingreso, con la cuenta puesta. Ya está programado para el salario; falta la pensión.
+4. En "Mi cuenta" dice "Aquí recibes: Tu sueldo".
+
+**Sin comprobar:** si los pensionados conservan hoy una segunda cuenta exenta. La [página de la Superfinanciera](https://www.superfinanciera.gov.co/publicaciones/11272/consumidor-financieroinformacion-generalinformacion-al-consumidor-financierolo-que-usted-debe-saberpensionesgravamen-a-movimientos-financieros-gmf-en-cuentas-de-pensionados-11272/) que lo dice es de 2015. No se escribe en la app.
+
+## 4. Lo que propone Claude, falta su visto
 
 - **El sobregiro, solo en una corriente y solo si la persona dice que lo tiene.** Al crearla: "¿Tu banco te deja usar más de lo que tienes?": "Sí", "No" o "No sé, lo miro después". Si dice que sí, cuánto.
 - **Es dinero prestado:** nunca suma a "Tienes" ni a "Puedes gastar". Al usarlo, la cuenta queda en $0 y dice cuánto debe.
 - Lo que entre a la cuenta paga primero el sobregiro.
 - Sin sobregiro, todo sigue como hoy: no baja de $0. Es una excepción al ADR 163, y necesita su sí.
 
-## 4. El dibujo
+## 5. El dibujo
 
 ![Ahorros y corriente](../../aprobado/mis-cuentas-ahorros-y-corriente.jpg)
 
 **Lo que escogió Esteban** (2026-12-30): **dos caras,** como la de crédito, con "Mi dinero" y "Mi cuenta".
 
 - **Mi dinero:** cuánto tiene y su llave.
-- **Mi cuenta:** el 4x1000, la cuota de manejo, el cupo de sobregiro si es corriente y "¿Qué me cobra esta cuenta?".
+- **Mi cuenta:** el 4x1000, la cuota de manejo, si ahí le pagan, el cupo de sobregiro si es corriente y "¿Qué me cobra esta cuenta?".
 - Si falta un dato, el botón lo dice: "Falta 1 dato".
 
 **Propone Claude, falta su visto:** "¿Qué me cobra esta cuenta?", igual que en la de crédito, y una billetera digital sin chip, porque no es una tarjeta.

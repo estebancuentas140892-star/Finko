@@ -7,7 +7,7 @@ const sale = path.resolve(process.argv[2]), URL_ = process.env.FK_URL ?? 'http:/
 const IDEAS = { tarjeta: 'La tarjeta de crédito', cuenta: 'Ahorros y corriente' };
 const pedidas = Object.keys(IDEAS);
 const nequi = { tipo: 'cuenta', banco: 'Nequi', que: 'Billetera digital', saldo: 420000, gmf: 'Exenta' };
-const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta' };
+const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta', recibe: 'Tu sueldo' };
 const corriente = { tipo: 'cuenta', banco: 'Banco de Bogotá', que: 'Cuenta corriente', saldo: 860000, gmf: 'Lo paga', sobregiro: 500000 };
 const bc = { tipo: 'credito', banco: 'Bancolombia', que: 'Tarjeta de crédito', pago: 162000, debe: 1944000, cupo: 4000000 };
 const dv = { tipo: 'credito', banco: 'Davivienda', que: 'Tarjeta de crédito', pago: 85000, debe: 620000, cupo: 3000000 };
