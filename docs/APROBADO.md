@@ -31,7 +31,7 @@
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita.
-- **Falta escoger:** las [frases que parecen decir que Finko movió dinero](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
+- **Falta escoger:** [cómo va el texto](DECISIONS/400-como-se-distribuye-el-texto.md) y las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). También, contar hasta el próximo sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una ventana a la vez.
 
 ## Tino
