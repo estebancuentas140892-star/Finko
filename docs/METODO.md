@@ -1,6 +1,6 @@
 # Cómo trabajamos - Finko
 
-> Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las cuatro cuentas.
+> Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.**
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
 > Revisado: 2026-12-30.
 
@@ -16,7 +16,7 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cinco. **Al usuario no se le pide pegar reglas en ningún proyecto:** viven acá, y mandan estas.
+[`CLAUDE.md`](../CLAUDE.md) trae las cinco en cada sesión. **Al usuario no se le pide pegar reglas en ningún proyecto:** mandan estas.
 
 ---
 
@@ -24,7 +24,7 @@
 
 1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
 2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
-3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md). **No se recorre el código para entender la app.**
+3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md).
 4. **No pedirle al usuario que repita nada.** Si no está escrito, se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
 5. **Si dice "sigamos",** se sigue con la sección en la que vamos ([RELEVO](RELEVO.md), sección 2): primero lo que otra cuenta dejó a medias en ella.
 
@@ -67,6 +67,12 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
 3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo demás espera su visto.
 
+**Todo dato que pone Finko es verídico** (Esteban, 2026-12-30): con fuente oficial y fecha. Vencido o sin fuente, no se muestra ([cómo](relevo/cobros-de-la-tarjeta.md)).
+
+1. **Cambia cada año:** si es de ley, se pone. Si es de un banco, como la cuota de manejo, se sugiere y la persona confirma.
+2. **Cambia más seguido:** por API (dólar, interés máximo) o lo escribe la persona, según su nivel.
+3. **Los tarifarios se revisan en noviembre, diciembre y enero.** Esteban aprueba los valores nuevos antes de publicarlos.
+
 **Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, primero se quita lo que sobra ([OPERACION](OPERACION.md), sección 4).
 
 ---
@@ -94,7 +100,6 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 Norma completa: [CLAUDE.md](../CLAUDE.md), sección 2.
 
 - Español sencillo, de tú, sin palabras técnicas. Primero el resultado y después el detalle.
-- Listas y tablas cortas, no párrafos largos.
 - Lo que falló o no se probó, se dice.
 
 **Cómo se le entrega algo**:
@@ -136,7 +141,7 @@ El porqué de una decisión con alternativas descartadas va en un [ADR](DECISION
 
 ## 7. Cómo se escribe un documento
 
-Para que cualquier persona lo entienda de un vistazo (ORD.2):
+Para entenderlo de un vistazo (ORD.2):
 
 1. Abrir con **"Para qué sirve este archivo"** en 2 a 4 viñetas.
 2. Pasos en orden: lista numerada. Elementos sueltos: viñetas. Datos con columnas: tabla.

@@ -107,7 +107,10 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.
+- **En pausa:** los diez están escritos.
+
+### Los cobros de la tarjeta (cuenta de Esteban)
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. **Se espera** su visto.
 
 ---
 
