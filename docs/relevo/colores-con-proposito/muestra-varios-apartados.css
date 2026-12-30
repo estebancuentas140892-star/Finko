@@ -1,0 +1,11 @@
+html body.light-theme, html body.light-theme .primer-uso, html body.light-theme .pu--saludo, html body.light-theme .ent { --lomas: radial-gradient(110% 60% at top, #d6efcb, transparent 75%), linear-gradient(#b9deb0, #a4d09b 55%, #8dc085);
+ --fk-saludo-abajo: var(--lomas) !important; --fk-saludo-hueco: #a9d3a0 !important; --fk-pieza-nombre: #e3f3da !important; --fk-aceptar-hueco: #3b6a3f !important; }
+html body.light-theme .ent { background: #a9d3a0 !important; }
+/* secciones y buscar */
+html body.light-theme { background: var(--lomas) fixed !important; }
+html body.light-theme .buscar { background: var(--lomas) !important; }
+html body.light-theme .buscar__barra::after { background: linear-gradient(#f4dc8c, #d6efcb) !important; }
+html body:not(.light-theme) .buscar { background: linear-gradient(90deg, #2b3239, #1f2429) !important; }
+html body:not(.light-theme) .buscar__barra::after { background: linear-gradient(#6b5a33, #2b3239) !important; }
+html body:not(.light-theme) .ent { --fk-saludo-abajo: linear-gradient(#343c44, #15181c) !important; --fk-metal-plata: linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239) !important; --fk-metal-plata-tinta:#f3f7f5 !important; }
+html body.light-theme:not(.kid)::before { background: var(--lomas) !important; }

@@ -33,3 +33,10 @@
 - 320, 360, 393 y 430 px, letra al 130 %, acostado y computador, de día y de noche: cabe sin deslizar, avisa si falta la casilla y cierra al aceptar.
 - 1.261 pruebas de unidad de lo tocado, en verde.
 - **Sin probar:** la vuelta completa del navegador y los tres niveles, que van con el visto.
+
+## En varios apartados
+
+Pidió verlo en varias partes antes de decidir (Carlos Mario, 2026-12-30). **Falta que escoja dónde va.** Muestra: [de día](varios-dia.jpg), [de noche](varios-noche.jpg) y [en las secciones](varios-secciones.jpg). Es solo una muestra ([estilos](muestra-varios-apartados.css)); la app no cambió.
+
+- **Recomendado:** lomas y luz dorada donde se toca o se escoge: Primera impresión, Registrar, Buscar y ventanas. Las secciones siguen en verde muy claro ([ADR 360](../../DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)): con lomas el fondo compite con sus colores, y el contraste del texto suelto de Día a día baja de 11 a 8,5.
+- **De noche, en Registrar:** Retiré, Presté y A mano se pierden sobre el gris piedra. Antes de usarlo, sus dibujos necesitan un tono más claro.
