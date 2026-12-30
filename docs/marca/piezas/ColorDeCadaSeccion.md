@@ -1,0 +1,1 @@
+El color de arriba dice en qué parte estás. Son los de la app hoy, que escogió Astrid: ninguna otra cuenta los cambia. Los tonos más separados que también escogió esperan su visto en el lienzo, y están en "En proceso". Antes de llevar un color de un lugar a otro, se mira para qué sirve ese lugar.

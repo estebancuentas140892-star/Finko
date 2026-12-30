@@ -1,0 +1,27 @@
+@layer base;
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--fk-ini-papel,#f4f6f2);color:var(--fk-text-primary);font:400 16px/1.45 'Onest',system-ui,sans-serif}
+[data-theme="oscuro"] body{background:var(--fk-bg-base)}
+h2{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:700}
+h3{margin:0 0 8px;font-size:17px;font-weight:700}
+p{margin:0 0 14px;color:var(--fk-text-secondary)}
+small{font-size:14px;color:var(--fk-text-secondary);font-weight:400}
+b{font-weight:700}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,220px)),1fr));margin-bottom:22px}
+.f{padding:16px;border-radius:22px;background:var(--fk-bg-surface);box-shadow:0 1px 2px rgba(13,60,44,.12),0 10px 20px -8px rgba(13,60,44,.28)}
+.f :last-child{margin-bottom:0}
+.fila{display:flex;gap:14px;align-items:center}
+.sello{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;color:#fff;font-size:26px;font-weight:700;box-shadow:var(--fk-metal-cuadro-borde)}
+.parte{min-height:92px;padding:14px;border-radius:18px;color:#fff;box-shadow:var(--fk-metal-cuadro-borde);display:flex;flex-direction:column;justify-content:flex-end}
+.parte b{font-size:17px}.parte span{font-size:14px}
+.btn{display:grid;place-items:center;min-height:54px;padding:8px 18px;border-radius:27px;font-weight:700;color:var(--fk-metal-tinta);box-shadow:var(--fk-metal-cuadro-borde);margin-bottom:10px;text-align:center}
+img{display:block;max-width:100%;height:auto}
+.tel{border-radius:22px;width:100%}
+.si,.no{display:block;font-weight:700;margin-bottom:4px}
+.si{color:var(--fk-text-accent)}.no{color:var(--fk-danger-text)}
+.par{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.estado{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:14px;font-size:14px;font-weight:700}
+.estado.ok{background:#115c3a;color:#fff}.estado.pro{background:#ffd873;color:#3a2703}.estado.des{background:#a91d16;color:#fff}
+.icono{width:64px;height:64px}
+.casilla{padding:14px;text-align:center;font-weight:600;background:var(--fk-metal-plata);color:#0d3327;box-shadow:var(--fk-metal-plata-borde)}
+[data-theme="oscuro"] .casilla{background:var(--fk-noche-piedra);color:var(--fk-noche-tinta);box-shadow:var(--fk-noche-borde)}

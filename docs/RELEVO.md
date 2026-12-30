@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -59,15 +59,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
+- **Se espera:** el responsable y el correo de los textos legales.
 
 ### Finko abre como el celular (cuenta de Carlos Mario)
 - Rama `claude/project-thread-h8ubtn`, [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). 2026-12-30, 7:00 a. m.
 - **Qué es:** quien nunca escogió tema ve el de su aparato, ya no el de la hora. **Cambia** el 392 D6, de Astrid.
-- **Siguiente paso:** pasar las pruebas y publicarlo.
+- **Siguiente paso:** publicarlo, con el visto de Carlos Mario.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
+- En la app (ADR 384). **Se espera:** él dice cuándo y qué cambiar.
 
 ### El teclado de los valores, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 266 (ADR 387).
@@ -76,6 +76,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
+
+### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
+- En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
+- **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
+- **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
@@ -106,10 +111,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
-
-### Los íconos propios (cuenta de Linay)
-- En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
-- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban, no el repositorio.
