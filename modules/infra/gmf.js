@@ -7,13 +7,14 @@
  * marcó como exenta (art. 879 num. 1; casi siempre la de nómina). Un depósito
  * de bajo monto (Nequi, Daviplata) no lo paga hasta 65 UVT al mes, aparte
  * (num. 25). Las cuentas corrientes no tienen esa exención. Los traslados
- * entre cuentas del mismo titular en el mismo banco no lo pagan (num. 14).
+ * entre cuentas del mismo titular no lo pagan (num. 14): antes de 2027, solo
+ * en el mismo banco; desde 2027, tampoco entre bancos distintos (ADR 403).
  *
  * Puro: no lee `S` ni toca el DOM. Lo comparten Mis cuentas, las
  * transferencias y, desde GMF.1b, los gastos.
  */
 
-import { GMF, UVT, GMF_EXENTO_UVT, GMF_BAJO_MONTO_UVT, BANCOS_BAJO_MONTO, BANCOS_CO } from '../core/constants.js';
+import { GMF, UVT, GMF_EXENTO_UVT, GMF_BAJO_MONTO_UVT, GMF_PROPIAS_DESDE, BANCOS_BAJO_MONTO, BANCOS_CO } from '../core/constants.js';
 
 /** Tope exento al mes de la cuenta marcada (350 UVT del año vigente). */
 export const TOPE_GMF_MARCADA = GMF_EXENTO_UVT * UVT;
@@ -97,9 +98,25 @@ export function trasladoMismoBanco(origen, destino) {
 }
 
 /**
+ * ¿El traslado entre estas dos cuentas no paga 4x1000? En el mismo banco,
+ * nunca. Entre bancos distintos, desde `GMF_PROPIAS_DESDE` (Ley 2646 de 2026,
+ * art. 137): las cuentas de Finko son de la misma persona. Pasar a efectivo es
+ * un retiro y sigue igual.
+ * @param {{ banco?: string } | null | undefined} origen
+ * @param {{ banco?: string } | null | undefined} destino
+ * @param {string} fecha - ISO; un traslado viejo conserva la regla de su día.
+ * @returns {boolean}
+ */
+export function trasladoExento(origen, destino, fecha) {
+  if (trasladoMismoBanco(origen, destino)) return true;
+  if (typeof fecha !== 'string' || fecha.slice(0, 10) < GMF_PROPIAS_DESDE) return false;
+  return [origen, destino].every(c => Boolean(c?.banco) && _clase(c.banco) !== 'efectivo');
+}
+
+/**
  * Lo que una cuenta ya retiró en el mes, que es lo que consume su tope
  * exento: los gastos que salieron de ella (no los importados, que no
- * movieron el saldo) y las transferencias que salieron hacia otro banco.
+ * movieron el saldo) y las transferencias que pagan 4x1000.
  *
  * @param {string} cuentaId
  * @param {{ gastos?: object[], transferencias?: object[], cuentas?: object[] }} datos
@@ -121,7 +138,7 @@ export function retirosGMFDelMes(cuentaId, { gastos = [], transferencias = [], c
   for (const t of transferencias ?? []) {
     if (!t || t.id === excluirId || t.cuentaOrigenId !== cuentaId || !enMes(t.fecha)) continue;
     const destino = (cuentas ?? []).find(c => c?.id === t.cuentaDestinoId);
-    if (trasladoMismoBanco(origen, destino)) continue;
+    if (trasladoExento(origen, destino, t.fecha)) continue;
     total += Number(t.monto) || 0;
   }
   return total;

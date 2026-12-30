@@ -199,6 +199,10 @@ export const GMF = 0.004;
 export const GMF_EXENTO_UVT = 350;
 /** Lo que no paga al mes un depósito de bajo monto, aparte (ET art. 879 num. 25). */
 export const GMF_BAJO_MONTO_UVT = 65;
+/** ADR 403: desde este día, pasar dinero entre cuentas propias de bancos
+ *  distintos no paga 4x1000 (Ley 2646 de 2026, art. 137, que cambia el ET
+ *  art. 879 num. 14). */
+export const GMF_PROPIAS_DESDE = '2027-01-01';
 /** Billeteras de BANCOS_CO que son depósitos de bajo monto. */
 export const BANCOS_BAJO_MONTO = Object.freeze(['Nequi', 'Daviplata']);
 

@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  regimenGMF, costoGMF, retirosGMFDelMes, trasladoMismoBanco, puedeSerMarcada, esBajoMonto,
+  regimenGMF, costoGMF, retirosGMFDelMes, trasladoMismoBanco, trasladoExento, puedeSerMarcada, esBajoMonto,
   textoRegimenGMF, TOPE_GMF_MARCADA, TOPE_GMF_BAJO_MONTO,
 } from '../../modules/infra/gmf.js';
 import { f } from '../../modules/infra/utils.js';
@@ -97,5 +97,26 @@ describe('retirosGMFDelMes() y trasladoMismoBanco()', () => {
     expect(trasladoMismoBanco(cuentas[0], cuentas[2])).toBe(false);
     expect(trasladoMismoBanco({ banco: 'Otro' }, { banco: 'Otro' })).toBe(false);
     expect(trasladoMismoBanco({ banco: 'Efectivo' }, { banco: 'Efectivo' })).toBe(false);
+  });
+
+  it('entre bancos distintos: paga hasta el 31 de diciembre de 2026 y no desde 2027 (ADR 403)', () => {
+    expect(trasladoExento(cuentas[0], cuentas[2], '2026-12-31')).toBe(false);
+    expect(trasladoExento(cuentas[0], cuentas[2], '2027-01-01')).toBe(true);
+    expect(trasladoExento(cuentas[0], cuentas[1], '2026-12-31')).toBe(true);
+  });
+
+  it('pasar a efectivo es un retiro: sigue pagando en 2027; sin fecha o sin destino, tampoco es exento', () => {
+    expect(trasladoExento(cuentas[0], { banco: 'Efectivo' }, '2027-01-05')).toBe(false);
+    expect(trasladoExento(cuentas[0], undefined, '2027-01-05')).toBe(false);
+    expect(trasladoExento(cuentas[0], cuentas[2], undefined)).toBe(false);
+  });
+
+  it('desde 2027 lo que pasa a su otra cuenta no gasta el tope exento; lo que retira, sí', () => {
+    const conEfectivo = [...cuentas, { id: 'e', banco: 'Efectivo' }];
+    const transferencias = [
+      { id: 't1', cuentaOrigenId: 'a', cuentaDestinoId: 'n', monto: 200_000, fecha: '2027-01-07' },
+      { id: 't2', cuentaOrigenId: 'a', cuentaDestinoId: 'e', monto: 80_000, fecha: '2027-01-08' },
+    ];
+    expect(retirosGMFDelMes('a', { transferencias, cuentas: conEfectivo }, '2027-01')).toBe(80_000);
   });
 });
