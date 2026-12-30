@@ -113,7 +113,7 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo qu
 2. Qué quiere y para qué.
 3. Reglas nuevas, para "Contexto".
 4. Casos extremos, error, vencido y deshacer.
-5. Cómo revisar (6) y que las sumas cuadren.
+5. Cómo revisar (6) y sumas que cuadren.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
 **El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana" es **una sola página**, sin 2.1:
@@ -126,5 +126,5 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo qu
 ## 8. Al recibir un diseño aprobado
 
 1. Mirar todos sus casos y compararlo con la app y este archivo. Decir qué choca.
-2. Usar las piezas que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
+2. Usar lo que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 3. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.
