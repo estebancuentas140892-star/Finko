@@ -81,11 +81,11 @@ body.light-theme {
   /* DEU.2 (ADR 208): en claro la tecla es blanca y la ranura, gris. */
   --fk-tecla-bg:     #ffffff;
   /* El teclado de los valores, de día (ADR 401): el verde de Finko, aclarado. */
-  --fk-kp-fondo: radial-gradient(110% 60% at 50% 0, #7cc2a6, transparent 75%), linear-gradient(180deg, #559b80, #3b8068 55%, #2a6852);
+  --fk-kp-fondo: radial-gradient(110% 60% at 50% 0, #d6efcb, transparent 75%), linear-gradient(180deg, #b9deb0, #a4d09b 55%, #8dc085);
   --fk-kp-luz: inset 0 1.5px 0 rgb(255 255 255 / 0.4), inset 0 14px 22px -14px rgb(255 255 255 / 0.45);
   --fk-kp-tecla: linear-gradient(165deg, #ffffff, #f7faf8 50%, #dce7e1);
-  --fk-kp-signo: linear-gradient(165deg, #e0f0e6, #cbe2d5 50%, #aecfbd);
-  --fk-kp-relieve: inset 0 1.5px 0 #ffffff, inset 0 -2.5px 0 rgb(13 74 56 / 0.17), 0 3px 7px rgb(13 60 44 / 0.32);
+  --fk-kp-signo: linear-gradient(165deg, #e9f6e0, #d6ecca 50%, #bcdcae);
+  --fk-kp-relieve: inset 0 1.5px 0 #ffffff, inset 0 -2.5px 0 rgb(13 74 40 / 0.15), 0 3px 7px rgb(24 74 34 / 0.3);
   --fk-kp-tinta: #0d3327;
   --fk-kp-signo-tinta: #0b4a33;
   --fk-kp-apagada: #c5d3cb;

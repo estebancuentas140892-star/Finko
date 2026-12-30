@@ -1,7 +1,7 @@
 # ADR 401: El teclado de los valores, con relieve y sobre color
 
 - **Fecha:** 2026-12-30
-- **Estado:** En curso, sin publicar: el fondo de día (D2) vuelve a [diseño](../relevo/teclado-de-dia/README.md). Carlos Mario lo aprobó el 2026-12-30, viéndolo en el lienzo: "excelente, aplícalo en todas".
+- **Estado:** En curso, sin publicar: de día (D2) escogió el [verde de las lomas](../relevo/teclado-de-dia/README.md) y descartó el verde intenso; falta su visto. Carlos Mario lo aprobó el 2026-12-30, viéndolo en el lienzo: "excelente, aplícalo en todas".
 - **Relación:** cambia los colores del [387](387-el-teclado-hace-cuentas.md), no sus teclas ni sus cuentas. Reemplaza los de "Entrar con tu familia" ([394](394-la-primera-vez-con-paisaje.md) D11, D20 y D24) y la parte del [381](381-llenar-facil-y-la-factura-al-final.md) D37 que dejaba las teclas de día como estaban.
 - **Alcance:** el teléfono, en los tres niveles y en los dos temas, en todo lugar donde se escribe un valor, una tasa, unos meses o el código familiar. El de letras no cambia: se quita ([APROBADO](../APROBADO.md)).
 

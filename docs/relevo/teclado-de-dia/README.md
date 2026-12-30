@@ -1,8 +1,30 @@
 # El fondo del teclado de día
 
 - **2026-12-30:** Carlos Mario vio el verde intenso (el del ADR 401) y sintió que no funciona en el tema claro. **No se publicó.** El de noche, azul del cielo, sigue escogido.
-- **Falta escoger:** A, B o C ([imagen](fondos-claros.jpg)). Recomendado, el A: es el verde de la franja que escogió ese día.
-- **Sigue:** cambiar `--fk-kp-fondo`, `--fk-kp-signo` y `--fk-kp-relieve` en `themes.css`, ponerlo en el lienzo y, cuando lo apruebe, corregir el ADR 401, pasar la E2E completa y publicar el PR 308.
+- **2026-12-30, escogió A, "Verde de las lomas"** ([imagen](fondos-claros.jpg)), por ser el de la franja de ese día. El verde intenso, B y C quedan descartados. **Escogido no es aprobado.**
+- **Ya está en `styles/themes.css`** de la rama `claude/project-thread-vmou19` (PR 308), con las letras que se leen (`teclado-colores.test.js`, 8 de 8). Sin E2E.
+- **Sigue, en orden:**
+  1. Ponerlo en el lienzo, ventana 1, solo en claro: ahí las teclas están sobre el verde oscuro anterior. Las de noche ya van con el azul.
+  2. Cuando diga "aprobado": corregir el [ADR 401](../../DECISIONS/401-el-teclado-con-relieve.md) D2, traer `main`, tomar el SW siguiente, pasar la E2E completa y publicar el PR 308.
+  3. Registrar, cuando salga de la pausa.
+
+## Cómo ponerlo en el lienzo
+
+`node docs/relevo/teclado-de-dia/capturar-teclas.mjs` saca las teclas en cada tamaño, a 1,5, en `/tmp/k/`. Se pegan en estas imágenes de `project/p9/`, desde la altura "arriba" hasta el borde de abajo, con la punta redonda de 28 px y `#a9d3a0` detrás. Medidas en px de pantalla:
+
+| Imagen | Pantallas (x) | Tamaño | Arriba | Captura |
+|---|---|---|---|---|
+| `cuadro2-claro-0` | 0, 393, 786 | 393x873 | 560 | `n393` |
+| `cuadro3-claro-0` | 0 | 430x932 | 618,7 | `n430` |
+| `cuadro3-claro-0` | 430, 823, 1216, 2395 | 393x873 | 560 | `n393` |
+| `cuadro3-claro-0` | 1609 (divide por cero) | 393x873 | 560 | `cero` |
+| `cuadro3-claro-1` | 0, 393, 786, 1965 | 393x873 | 560 | `n393` |
+| `cuadro3-claro-2` | 1179 | 360x640 | 366,7 | `n360` |
+| `cuadro3-claro-2` | 1539 | 320x568 | 290 | `n320` |
+| `cuadro3-claro-2` | 1859 y 2639, acostado | 780x360 y 568x320 | la columna derecha completa | `a780` y `a568` |
+| `cuadro4-claro-0` | 786, 1572 | 393x873 | 560 | `n393` |
+
+En 568x320, "Listo" y "000" se salen de su tecla en `main`; el PR 302 lo corrige en su rama: esa se saca de ahí.
 
 ```
 A. Verde de las lomas

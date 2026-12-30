@@ -22,7 +22,7 @@ self.HUELLAS = {
   './styles/components/nino.css': '1edb3f56a136',
   './styles/components/captura.css': '1c32452576cf',
   './styles/modals.css': '8fcbb3e9faa5',
-  './styles/themes.css': 'ed95616c5454',
+  './styles/themes.css': 'e3de5864a122',
   './styles/a11y.css': '2306bad2c6f5',
   './styles/utils.css': 'b813f112acbf',
   './styles/responsive.css': 'dbdab9170f8c',
