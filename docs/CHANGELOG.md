@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): "Decir tu nombre", completa · 2026-12-30
+
+SW v1187. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23 y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D14. Aprobada por Astrid en el lienzo, en claro y oscuro.
+
+- Con el celular acostado, los tres documentos quedan a la vista, todo va centrado y el paisaje termina redondo arriba y abajo.
+- La X de los documentos es la esquina de su ventana, hundida y sin línea. También al abrirlos desde Ajustes.
+- "Lo que aceptas" va en claro de día, con el título verde; de noche, dorado.
+- En la pantalla de los niños, "Continuar" lleva el mismo verde oscuro.
+- Las otras cinco funciones de la primera vez no cambian: esperan su visto.
+
 ### feat(primera-impresion): si se equivoca con el nombre · 2026-12-30
 
 SW v1186. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8 y D10, y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D12. Astrid pidió publicar solo esta parte.
