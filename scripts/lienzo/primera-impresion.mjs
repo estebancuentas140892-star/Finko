@@ -91,6 +91,17 @@ const tecladoDelCelular = (p) => p.evaluate(() => {
   t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:300px;z-index:9999;background:#3b4144;color:#fff;display:grid;place-items:center;font:600 17px Onest';
   document.body.append(t);
 });
+const nada = () => {};
+const MENSAJE = 'Bancolombia: Transferiste $50.000 desde tu cuenta *1234 a Juan Perez';
+async function abrirLeer(p) {
+  await p.locator('.pu-leer-uno').click();
+  await p.waitForTimeout(500);
+}
+async function abrirDoc(p, id) {
+  await abrirLeer(p);
+  await p.locator(`.pu-hoja [data-doc="${id}"]`).click();
+  await p.waitForTimeout(700);
+}
 async function abrirDocumento(p) {
   await p.locator('.pu-leer-uno').click();
   await p.waitForTimeout(400);
@@ -167,6 +178,85 @@ export default {
   pagina: 'primer',
   prefijo: 'P',
   listo: '#onboarding-nombre',
+  // Lo que se ve en el lienzo: una sola ventana para la sección (METODO, sección 3), con los escenarios debajo de su paso.
+  // El `id` repite un paso de `grupos` o trae sus propios toques en `antes`.
+  estado: 'EN DISEÑO',
+  nota: 'Una sola ventana para toda la sección. Va la primera función completa, “Decir tu nombre”: usé la app tocando de todo. Cada fila es un paso, con todo lo que puede pasar ahí. Al final, lo que encontré y lo que propongo.\n\nPara cambiar algo, di el título de la pantalla. Si así te sirve, sumo aquí mismo lo que falta: entrar con tu familia, decir dónde está tu dinero, cuánto hay, agregar otro lugar y llegar a Inicio.\n\nEs igual en los tres niveles: aquí todavía nadie ha escogido nivel, y todos empiezan en Principiante.',
+  funciones: [
+    {
+      titulo: 'Decir tu nombre',
+      pasos: [
+        { titulo: 'Abre Finko', escenarios: [
+          { id: 'abre', titulo: 'Así abre', dice: 'Tino saluda y pide una sola cosa: el nombre. Nada se marca solo.' },
+          { id: 'n-nada', titulo: 'Toca a Tino, el cielo o el logo', dice: 'No pasa nada. No son botones.', antes: async (p) => { for (const [x, y] of [[30, 25], [196, 80], [196, 400], [380, 300]]) await p.mouse.click(x, y); } },
+          { id: 'n-desliza', titulo: 'Desliza para todos lados', dice: 'No se mueve: todo cabe en la pantalla.', antes: async (p) => { await p.mouse.move(196, 400); await p.mouse.wheel(0, 900); await p.waitForTimeout(300); } },
+          { id: 'n-320', titulo: 'Celular muy pequeño', dice: 'Tino no cabe grande, así que no sale. Todo lo demás se ve.', ancho: 320, alto: 568, antes: nada },
+          { id: 'n-320g', titulo: 'Muy pequeño y con letra grande', dice: 'Todo cabe y nada se corta, pero la letra casi no crece. Lo explico al final.', ancho: 320, alto: 568, letra: 130, antes: nada },
+          { id: 'n-360', titulo: 'Celular mediano', dice: 'Tino sale completo.', ancho: 360, alto: 640, antes: nada },
+          { id: 'n-430', titulo: 'Celular grande', dice: 'Igual, con más aire.', ancho: 430, alto: 932, antes: nada },
+          { id: 'n-doble', titulo: 'Letra al doble', dice: 'Todo cabe, pero la letra casi no crece. Lo explico al final.', ancho: 360, alto: 780, letra: 200, antes: nada },
+          { id: 'contraste-nombre', titulo: 'Con alto contraste', dice: 'La casilla vacía se ve vacía, y cada botón tiene su borde.' },
+          { id: 'n-acostado', titulo: 'Celular acostado', dice: 'Tino a un lado y las casillas al otro.', ancho: 780, alto: 360, antes: nada },
+        ] },
+        { titulo: 'Escribe su nombre', escenarios: [
+          { id: 'n-toco', titulo: 'Toca la casilla del nombre', dice: 'Se hunde, y sale el teclado del celular.', antes: (p) => p.locator('#onboarding-nombre').click(), foco: true },
+          { id: 'escribiendo', titulo: 'Mientras escribe', dice: 'Quedan el nombre y “Continuar”. El saludo cambia con cada letra.' },
+          { id: 'nombre', titulo: 'Baja el teclado', dice: 'Vuelve Tino y ya lo saluda por su nombre.' },
+          { id: 'n-borra', titulo: 'Lo borra todo', dice: 'Vuelve a como estaba, sin regaños.', antes: async (p) => { await nombre(p, 'Laura', false); await p.locator('#onboarding-nombre').fill(''); await p.locator('#onboarding-nombre').blur(); } },
+          { id: 'n-dos', titulo: 'Escribe nombres y apellidos', dice: 'Se leen completos. Tino saluda con el primero.', antes: (p) => nombre(p, 'María del Pilar Rodríguez Santamaría', false) },
+          { id: 'larguisimo', titulo: 'Un nombre larguísimo', dice: 'Baja de renglón y Tino se achica.' },
+          { id: 'n-corta', titulo: 'Escribe sin parar', dice: 'Recibe hasta 60 letras. De ahí no deja seguir.', antes: async (p) => { await p.locator('#onboarding-nombre').click(); await p.keyboard.insertText('palabra '.repeat(40)); await p.locator('#onboarding-nombre').blur(); } },
+          { id: 'cerro-nombre', titulo: 'Cierra Finko y vuelve', dice: 'Empieza de nuevo. Nada se guarda sin su permiso.' },
+        ] },
+        { titulo: 'Si quiere, toca “Leer”', escenarios: [
+          { id: 'n-leer', titulo: 'Toca “Leer”', dice: 'Escoge cuál de los tres quiere leer.', antes: abrirLeer },
+          { id: 'documento', titulo: 'Abre los términos', dice: 'El documento sale encima.' },
+          { id: 'documento-baja', titulo: 'Desliza el documento', dice: 'Se lee hasta el final. Lo de atrás no se mueve y la X queda a la mano.' },
+          { id: 'n-datos', titulo: 'Abre “Tratamiento de mis datos”', dice: 'Igual que los términos.', antes: (p) => abrirDoc(p, 'tratamiento-de-datos-personales') },
+          { id: 'n-privacidad', titulo: 'Abre “Política de privacidad”', dice: 'Igual que los términos.', antes: (p) => abrirDoc(p, 'politica-de-privacidad') },
+          { id: 'n-leer-dos', titulo: 'Toca “Leer” dos veces seguidas', dice: 'Se abre una sola vez.', antes: async (p) => { await p.locator('.pu-leer-uno').dblclick(); await p.waitForTimeout(600); } },
+          { id: 'n-leer-fuera', titulo: 'Toca afuera', dice: 'Se cierra, y el nombre sigue ahí.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirLeer(p); await p.mouse.click(200, 120); await p.waitForTimeout(600); } },
+          { id: 'documento-cierra', titulo: 'Cierra el documento', dice: 'Vuelve a la lista, por si quiere leer otro.' },
+        ] },
+        { titulo: 'Toca la casilla para aceptar', escenarios: [
+          { id: 'acepta', titulo: 'Toca la casilla', dice: 'Se pone verde.' },
+          { id: 'n-texto', titulo: 'Toca el texto, no la casilla', dice: 'También acepta.', antes: async (p) => { await nombre(p, 'Laura', false); await p.locator('.pu-aceptar__texto').first().click(); } },
+          { id: 'n-quita', titulo: 'La toca otra vez', dice: 'Se quita. Puede cambiar de idea.', antes: async (p) => { await nombre(p); await p.locator('.pu-casilla__marca').click(); } },
+          { id: 'n-gira', titulo: 'Gira el celular y vuelve', dice: 'El nombre y lo aceptado siguen igual.', antes: async (p) => { await nombre(p); await p.setViewportSize({ width: 780, height: 360 }); await p.waitForTimeout(300); await p.setViewportSize({ width: 393, height: 873 }); await p.waitForTimeout(400); } },
+        ] },
+        { titulo: 'Toca “Continuar”', escenarios: [
+          { id: 'lugares', titulo: 'Con todo listo', dice: 'Tino ya sabe cómo se llama y pregunta por su dinero.' },
+          { id: 'faltan', titulo: 'Sin llenar nada', dice: 'Pide el nombre, y la mano de Tino aprieta la casilla. En la app aprieta dos veces; acá se repite.' },
+          { id: 'n-insiste', titulo: 'Insiste cuatro veces sin llenar nada', dice: 'Dice lo mismo. No se daña ni se llena de avisos.', mano: true, antes: async (p) => { for (let i = 0; i < 4; i++) await continuar(p); } },
+          { id: 'falta-nombre', titulo: 'Aceptó, pero sin nombre', dice: 'Pide solo el nombre.' },
+          { id: 'n-espacios', titulo: 'Solo espacios', dice: 'Cuenta como vacío.', antes: async (p) => { await nombre(p, '     '); await continuar(p); } },
+          { id: 'falta-casilla', titulo: 'Puso el nombre, pero no aceptó', dice: 'Pide solo eso. El nombre no se borra.' },
+          { id: 'numero', titulo: 'Escribió su celular', dice: 'Lo nota y vuelve a pedir el nombre.' },
+          { id: 'n-correo', titulo: 'Escribió su correo', dice: 'Lo nota y vuelve a pedir el nombre.', antes: async (p) => { await nombre(p, 'laura@correo.com'); await continuar(p); } },
+          { id: 'n-emoji', titulo: 'Puso caritas', dice: 'Lo nota y vuelve a pedir el nombre.', antes: async (p) => { await nombre(p, '😀🔥'); await continuar(p); } },
+          { id: 'n-mayus', titulo: 'Escribió en mayúsculas o minúsculas', dice: '“LAURA” y “laura” quedan “Laura”.', antes: (p) => lugares(p, 'LAURA MARIA') },
+          { id: 'doble', titulo: 'Toca dos veces seguidas', dice: 'El segundo toque no cuenta.' },
+          { id: 'volver-nombre', titulo: 'Se devuelve', dice: 'El nombre y lo aceptado siguen como los dejó.' },
+          { id: 'n-reabre', titulo: 'Cierra Finko y vuelve', dice: 'Sigue en el dinero. No repite el nombre.', antes: async (p) => { await lugares(p); await volverAEntrar(p); await p.locator('#form-lugares').waitFor(); } },
+        ] },
+        { titulo: 'O toca uno de los dos botones de abajo', escenarios: [
+          { id: 'codigo', titulo: 'Toca “Tengo un código familiar”', dice: 'Se abre encima. Va completo más abajo.' },
+          { id: 'n-codigo-cierra', titulo: 'Cierra el código', dice: 'Vuelve, con su nombre puesto.', antes: async (p) => { await nombre(p, 'Laura', false); await accion(p, 'nube-codigo-nino'); await p.waitForTimeout(500); await p.mouse.click(200, 60); await p.waitForTimeout(600); } },
+          { id: 'n-nino', titulo: 'Toca “Es para un niño”', dice: 'Pregunta por el niño. Su diseño está en pausa, para más adelante.', antes: async (p) => { await accion(p, 'onboarding-nino'); await p.waitForTimeout(400); } },
+          { id: 'n-para-mi', titulo: 'Se arrepiente: “Es para mí”', dice: 'Vuelve con su nombre. Pide aceptar otra vez, porque lo que se acepta por un niño es distinto.', antes: async (p) => { await nombre(p); await accion(p, 'onboarding-nino'); await p.waitForTimeout(400); await accion(p, 'onboarding-adulto'); await p.waitForTimeout(400); } },
+        ] },
+      ],
+      hallazgos: [
+        { id: 'n-mensaje', titulo: 'Pegó un mensaje del banco', dice: 'Lo recibe como si fuera su nombre y lo saluda “¡Mucho gusto, Bancolombia:!”. Pasa igual con “$50.000 pesos” o una página web.', propongo: 'que lo note, como con el celular. Así, a la derecha.', antes: (p) => lugares(p, MENSAJE) },
+        { id: 'n-mensaje-si', titulo: 'Mi propuesta', dice: 'Dice qué pasó y pide solo el nombre.', antes: async (p) => { await nombre(p, '3001234567'); await continuar(p); await p.evaluate((t) => { const n = document.querySelector('#onboarding-nombre'); n.value = t; n.style.fontSize = '17px'; n.style.height = '48px'; const w = document.createTreeWalker(document.querySelector('.pu-nombre .pu-falta'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/número/.test(w.currentNode.data)) w.currentNode.data = 'Es un mensaje. Escribe tu nombre.'; }, 'Bancolombia: Transferiste $50.000 desde tu…'); } },
+        { id: 'n-letra', titulo: 'Usa el celular con la letra al doble', dice: 'La letra de esta pantalla casi no crece, para que todo quepa. Quien ve poco no la puede leer mejor.', propongo: 'que la letra crezca, y que Tino le deje el espacio.', ancho: 360, alto: 780, letra: 200, antes: nada },
+        { id: 'n-sin-red', titulo: 'Se va el internet la primera vez', dice: 'Puede seguir, pero Tino no carga y queda una imagen rota. Lo vi solo en la primera visita, antes de que Finko termine de guardarse en el celular.', propongo: 'cargar a Tino desde el principio y, si no llega, dejar el paisaje solo.', antes: async (p) => { await p.context().setOffline(true); await lugares(p); } },
+        { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click(); await p.waitForTimeout(700); } },
+        { id: 'n-doc-estilo', titulo: 'El documento tiene el estilo anterior', dice: 'La X, el fondo y la letra no son los de las demás ventanas de aquí.', propongo: 'la misma ventana de “Entra con tu familia”, con su X y sus colores.', antes: (p) => abrirDocumento(p) },
+        { id: 'n-doc-viejo', titulo: 'Los términos dicen algo que ya no es', dice: 'Dicen que Finko no tiene cuentas ni sincroniza, y en la misma pantalla está “Tengo un código familiar”, que sí lo hace.', propongo: 'corregir los textos. Necesitan tu visto y el de un abogado.', antes: async (p) => { await abrirDocumento(p); } },
+      ],
+    },
+  ],
   grupos: [
     {
       id: 'nombre', titulo: '1. Tu nombre', visto: ['claro', 'oscuro'],
@@ -217,7 +307,7 @@ export default {
         { id: 'listo', titulo: 'Bajó el teclado', dice: 'Ahora puede ver su dinero o agregar otro.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
         { id: 'agrego', titulo: 'Tocó “Agregar otro lugar”', dice: 'Nequi queda arriba con su valor. Debajo, los que faltan.', antes: (p) => varios(p, 1) },
         { id: 'efectivo', titulo: 'Tocó Efectivo', dice: 'Pregunta lo mismo. Bancolombia, Davivienda y Daviplata también: solo cambia el logo.', antes: async (p) => { await lugares(p); await banco(p, 'efectivo'); }, foco: true },
-        { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio', '[data-action="lugar-otros"]': 'otros' } },
+        { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio-tres', '[data-action="lugar-otros"]': 'otros' } },
         { id: 'corrige', titulo: 'Tocó un lugar que ya puso', dice: 'Se abre con su valor para corregirlo.', antes: async (p) => { await varios(p, 3); await banco(p, 'bancolombia'); }, foco: true },
         { id: 'otros', titulo: 'Tocó “Otro lugar”', dice: 'Salen los demás bancos y billeteras. “Cerrar” vuelve sin escoger.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); }, toca: { '[data-lugar="otro-nuevo"]': 'otro-nuevo', '[data-action="lugar-otros-cerrar"]': 'lugares' } },
         { id: 'otros-nu', titulo: 'Escogió Nu', dice: 'La lista se cierra y pregunta cuánto hay.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); await p.waitForTimeout(410); await banco(p, 'nu'); }, foco: true },
@@ -248,6 +338,7 @@ export default {
       id: 'llegar', titulo: '6. Llega a Inicio',
       pasos: [
         { id: 'inicio', titulo: 'Con dinero', dice: 'Ve cuánto tiene y dónde. Finko le propone anotar su primer gasto.', antes: (p) => enInicio(p), toca: { '[data-forma="escribir"]': 'primer-gasto', '[data-forma="hablar"]': 'hablar' } },
+        { id: 'inicio-tres', titulo: 'Con tres lugares', dice: 'El total es el mismo, y dice dónde está.', antes: async (p) => { await varios(p, 3); await verMiDinero(p); await p.locator('#panel-primeros-pasos').waitFor(); }, toca: { '[data-forma="escribir"]': 'primer-gasto', '[data-forma="hablar"]': 'hablar' } },
         { id: 'inicio-cero', titulo: 'Con cero', dice: 'Le propone anotar lo que le llegue, no un gasto.', antes: (p) => enInicio(p, '0') },
         { id: 'inicio-despues', titulo: 'Tocó “Lo hago después”', dice: 'Entra igual. Los lugares lo esperan en Inicio.', antes: despues, toca: { '.nav-item--registrar': 'antes-de-anotar' } },
         { id: 'antes-de-anotar', titulo: 'Tocó el + sin tener lugares', dice: 'Primero pregunta de dónde sale el dinero. Después sigue con lo que iba a anotar.', antes: async (p) => { await despues(p); await p.locator('.nav-item--registrar').click(); await p.waitForTimeout(500); } },

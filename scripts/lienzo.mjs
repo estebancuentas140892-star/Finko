@@ -263,6 +263,42 @@ function acomodarSugerencias(ventana, tableros, y) {
   return notas;
 }
 
+/**
+ * Una sola ventana por sección (METODO, sección 3): cada función con su paso a
+ * paso, los escenarios debajo de su paso y, al final, "Qué encontré". En claro a
+ * la izquierda y en oscuro a la derecha.
+ */
+function tableroSeccion(funciones, img) {
+  const wLado = 8 * 449 + 40;
+  const lado = (tema) => {
+    const p = PAPEL[tema];
+    const fila = (lista) => `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px">${lista.map((x) => `
+<div style="width: ${x.ancho ?? 393}px; display: flex; flex-direction: column; gap: 16px">
+<div style="min-height: 72px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${esc(x.titulo)}</div>
+${conMano(x, tema, telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x))}
+<div style="font-size: 24px; line-height: 33px; color: ${p.apoyo}">${esc(x.dice)}</div>${x.propongo ? `
+<div style="padding: 12px 18px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 24px; line-height: 33px; font-weight: 700">Propongo: ${esc(x.propongo)}</div>` : ''}
+</div>`).join('')}
+</div>`;
+    const paso = (texto, lista) => `<div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${p.apoyo}; font-size: 48px; line-height: 60px; margin-bottom: 20px; font-weight: 800">${esc(texto)}</div>
+${fila(lista)}`;
+    return caja(p, wLado, funciones.map((g, i) => `<div style="margin-top: ${i ? 160 : 0}px; font-size: 88px; line-height: 104px; font-weight: 800">${esc(g.titulo)}</div>
+${g.pasos.map((x) => paso(x.titulo, x.escenarios)).join('\n')}
+${paso(g.hallazgos.length ? 'Qué encontré, para que decidas' : 'Qué encontré: todo funciona', g.hallazgos)}`).join('\n'));
+  };
+  return { w: wLado * 2, html: `<div style="display: flex; align-items: stretch; width: ${wLado * 2}px">${lado('claro')}${lado('oscuro')}</div>` };
+}
+
+/** El tablero de la sección, con su número y en qué va. */
+function acomodarSeccion(ventana, tableros) {
+  const { pagina, numero, nombre } = ventana;
+  const notas = {};
+  Object.assign(tableros[0], { x: 0, y: 0 });
+  _titulo(notas, pagina)('hoy', 0, -300, `${numero} ${nombre} · ${ventana.estado}`, 3000, 150);
+  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3632, y: -700, w: 2100, size: 40, fill: 'orange', text: ventana.nota };
+  return notas;
+}
+
 /** Una fila por grupo, en claro y a la derecha en oscuro; después "Tócalo" y, aparte, las sugerencias. */
 function acomodar(ventana, tableros, version) {
   const { pagina, numero, nombre } = ventana;
@@ -312,8 +348,16 @@ async function main() {
   const [carpeta, cual, solo] = process.argv.slice(2);
   if (!carpeta || !cual) throw new Error('Uso: pnpm run lienzo <carpeta> <ventana>. Las ventanas están en scripts/lienzo/.');
   const soloSugerencias = solo === '--sugerencias';
-  const { default: completa } = await import(`./lienzo/${cual}.mjs`);
-  const ventana = soloSugerencias ? { ...completa, grupos: [] } : completa;
+  const completa = { ...(await import(`./lienzo/${cual}.mjs`)).default };
+  const ventana = soloSugerencias ? { ...completa, grupos: [], funciones: undefined } : completa;
+  if (ventana.funciones) {
+    // Un escenario trae sus propios toques (`antes`) o usa los de un paso ya escrito en `grupos`.
+    const todos = ventana.grupos.flatMap((g) => g.pasos);
+    const pasoDe = (x) => ({ ...todos.find((p) => p.id === x.id), ...x, toca: {} });
+    ventana.funciones = ventana.funciones.map((g) => ({ ...g, pasos: g.pasos.map((x) => ({ ...x, escenarios: x.escenarios.map(pasoDe) })), hallazgos: g.hallazgos.map(pasoDe) }));
+    ventana.grupos = [{ pasos: ventana.funciones.flatMap((g) => [...g.pasos.flatMap((x) => x.escenarios), ...g.hallazgos]) }];
+    ventana.sugerencias = [];
+  }
   const project = path.join(path.resolve(carpeta), 'project');
   const fotos = path.join(project, cual);
   await rm(fotos, { recursive: true, force: true });
@@ -371,12 +415,13 @@ async function main() {
       tableros.push({ ...datos, w: t.w, h });
     };
     const de = `${ventana.numero} ${ventana.nombre}`;
-    for (const g of ventana.grupos) {
+    if (ventana.funciones) await agregar({ archivo: `${ventana.prefijo}-seccion.dc.html`, titulo: de }, tableroSeccion(ventana.funciones, img));
+    for (const g of ventana.funciones ? [] : ventana.grupos) {
       for (const [, tema] of porVer(g)) {
         await agregar({ archivo: `${ventana.prefijo}-${g.id}-${tema}.dc.html`, titulo: `${de} · ${g.titulo}, ${tema}`, grupo: g.id, tema }, tableroGrupo(g, tema, img));
       }
     }
-    if (!soloSugerencias) await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
+    if (!soloSugerencias && !ventana.funciones) await agregar({ archivo: `${ventana.prefijo}-tocar.dc.html`, titulo: `Tócalo: ${ventana.nombre}`, tocar: true },
       tableroTocar(ventana.grupos.filter((g) => !g.soloClaro).flatMap((g) => g.pasos), zonas, img));
     for (const [i, s] of ventana.sugerencias.entries()) {
       if (s.resuelta) continue;
@@ -392,7 +437,7 @@ async function main() {
   if (existsSync(archivoIndice)) {
     const indice = JSON.parse(await readFile(archivoIndice, 'utf8'));
     if (soloSugerencias) unirSugerencias(indice, ventana, tableros);
-    else unir(indice, ventana, tableros, acomodar(ventana, tableros, await cacheName()));
+    else unir(indice, ventana, tableros, ventana.funciones ? acomodarSeccion(ventana, tableros) : acomodar(ventana, tableros, await cacheName()));
     await writeFile(archivoIndice, JSON.stringify(indice, null, 2), 'utf8');
   }
   console.log(`${tableros.length} tableros y ${trabajos.length} imágenes en ${project}`);
