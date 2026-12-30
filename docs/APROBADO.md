@@ -1,7 +1,7 @@
 # Qué está aprobado y dónde seguir
 
-> **Una sola pregunta: qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
-> Se escribe **en el momento en que lo dice** ([METODO](METODO.md), sección 6). Lo que todavía no está en `main` lo muestra `pnpm run relevo`.
+> **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
+> Se escribe **cuando lo dice** ([METODO](METODO.md), 6). Lo que falta en `main`: `pnpm run relevo`.
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2026-12-29.
 
@@ -15,7 +15,7 @@
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
-**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. La imagen de lo que escogió se copia en [`aprobado/`](aprobado/), con datos inventados: los enlaces y archivos de un chat no abren desde otra cuenta. Al quedar `lista`, el bloque baja a dos líneas y se borra su imagen.
+**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. La imagen va en [`aprobado/`](aprobado/), con datos inventados: lo de un chat no abre desde otra cuenta. Al quedar `lista`, el bloque baja a dos líneas y se borra su imagen.
 
 ---
 
@@ -61,6 +61,7 @@
   - 2026-12-29. **"Decir tu nombre", completa** en claro y oscuro, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-29. Lo que falta en el nombre, con la mano, en la app ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)). Corregidos, esperan su visto: "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2026-12-30. Privacidad, [por preguntas](aprobado/privacidad-por-preguntas.jpg) ([textos](relevo/textos-legales/README.md)). Falta su visto.
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Falta su visto:** las otras cinco funciones de la ventana 1, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).

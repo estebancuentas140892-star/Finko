@@ -32,7 +32,7 @@ function documento(md) {
   };
 }
 const docs = {};
-for (const id of ['tus-datos', 'terminos']) docs[id] = documento(await readFile(path.join(AQUI, `${id}.md`), 'utf8'));
+for (const id of ['tus-datos', 'terminos', 'marcas-y-licencias']) docs[id] = documento(await readFile(path.join(AQUI, `${id}.md`), 'utf8'));
 const letra = (await readFile(path.join(AQUI, '../../../assets/fonts/onest-variable.woff2'))).toString('base64');
 
 const CSS = `
@@ -60,33 +60,22 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--fuerte);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}
 [open]>summary{color:var(--fuerte);font-weight:700}[open]>summary::after{transform:translateY(3px) rotate(225deg)}
 .r{padding:4px 16px 18px;color:var(--suave)}
-.b{padding:16px 16px 18px}.b h2,.u h2{margin:0 0 10px;font-size:20px;line-height:1.25;color:var(--fuerte)}.b .r,.u .r{padding:0}
-.u{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;font-size:19px;line-height:1.55}.u h2{font-size:27px}
-.u .resumen{padding:0}.u .resumen li{font-size:19px;margin-bottom:12px}
-.pie{flex:none;padding:8px 12px 16px;text-align:center;font-weight:600}.pie div{display:flex;gap:5px;margin-top:8px}
-.pie button{flex:1;min-height:56px;border:0;font:700 17px Onest;background:var(--pieza);box-shadow:var(--sombra);color:inherit;border-radius:26px 7px 7px 26px}
-.pie button+button{background:var(--llena);color:#fff;border-radius:7px 26px 26px 7px}.pie button:only-child{border-radius:26px;background:var(--llena);color:#fff}
 .menu{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;background:#06211a}.menu button{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#1d4b41;color:#fff;font:600 14px Onest}.menu [aria-pressed=true]{background:#f6cb50;color:#0d3327}
 body:not(.foto) .hoja{height:calc(100dvh - 112px)}body.foto .menu{display:none}`;
 
 const JS = `
 const D=${JSON.stringify(docs)};
 const h=new URLSearchParams(location.hash.slice(1));
-const e={doc:h.get('doc')||'tus-datos',forma:h.get('forma')||'a',tema:h.get('tema')||'claro',abre:+(h.get('abre')??-1),paso:+(h.get('paso')||0)};
+const e={doc:h.get('doc')||'tus-datos',tema:h.get('tema')||'claro',abre:+(h.get('abre')??-1)};
 if(h.get('foto'))document.body.classList.add('foto');
 function pinta(){const d=D[e.doc];document.body.classList.toggle('claro',e.tema==='claro');
-const res='<div class="resumen">'+d.resumen+'</div>';let c='',pie='';
-if(e.forma==='a')c=res+'<div class="g">'+d.preguntas.map((p,i)=>'<details class="p" name="q"'+(i===e.abre?' open':'')+'><summary>'+p.q+'</summary><div class="r">'+p.r+'</div></details>').join('')+'</div>';
-if(e.forma==='b')c=res+'<div class="g">'+d.preguntas.map(p=>'<section class="p b"><h2>'+p.q+'</h2><div class="r">'+p.r+'</div></section>').join('')+'</div>';
-if(e.forma==='c'){const n=d.preguntas.length,p=d.preguntas[e.paso-1];c='<div class="u">'+(p?'<h2>'+p.q+'</h2><div class="r">'+p.r+'</div>':'<h2>Lo más importante</h2>'+res)+'</div>';
-pie='<div class="pie">'+(p?e.paso+' de '+n:'')+'<div>'+(p?'<button data-paso="-1">Anterior</button>':'')+'<button data-paso="1">'+(e.paso===n?'Terminar':p?'Siguiente':'Ver las preguntas')+'</button></div></div>'}
-document.querySelector('.hoja').innerHTML='<div class="papel"><div class="cab"><h1>'+d.titulo+'</h1></div><button class="x" aria-label="Cerrar">×</button><div class="lee">'+c+'</div>'+pie+'</div>';
+const res='<div class="resumen">'+d.resumen+'</div>';const c=res+'<div class="g">'+d.preguntas.map((p,i)=>'<details class="p" name="q"'+(i===e.abre?' open':'')+'><summary>'+p.q+'</summary><div class="r">'+p.r+'</div></details>').join('')+'</div>';
+document.querySelector('.hoja').innerHTML='<div class="papel"><div class="cab"><h1>'+d.titulo+'</h1></div><button class="x" aria-label="Cerrar">×</button><div class="lee">'+c+'</div></div>';
 document.querySelectorAll('.menu button').forEach(b=>b.setAttribute('aria-pressed',e[b.dataset.k]===b.dataset.v));}
-document.addEventListener('click',(v)=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.k){e[b.dataset.k]=b.dataset.v;e.paso=0;e.abre=-1;pinta()}
-if(b.dataset.paso){e.paso+=+b.dataset.paso;if(e.paso>D[e.doc].preguntas.length)e.paso=0;pinta()}});
+document.addEventListener('click',(v)=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.k){e[b.dataset.k]=b.dataset.v;e.abre=-1;pinta()}});
 pinta();`;
 const boton = (k, v, t) => `<button data-k="${k}" data-v="${v}">${t}</button>`;
-const html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad y términos, para tocar</title><meta name="claude:search" content="Muestra de cómo se leerían la privacidad y los términos de Finko en el celular. Tiene tres formas de lectura, dos documentos y tema claro u oscuro, que se cambian con botones."><style>${CSS}</style><body class="claro"><main class="hoja"></main><nav class="menu">${boton('forma', 'a', '1 Preguntas')}${boton('forma', 'b', '2 De corrido')}${boton('forma', 'c', '3 Una a la vez')}${boton('doc', 'tus-datos', 'Tus datos')}${boton('doc', 'terminos', 'Términos')}${boton('tema', 'claro', 'Claro')}${boton('tema', 'oscuro', 'Oscuro')}</nav><script>${JS}</script></body></html>`;
+const html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad y términos, para tocar</title><meta name="claude:search" content="Muestra de cómo se leerían la privacidad y los términos de Finko en el celular. Tiene tres documentos por preguntas y tema claro u oscuro, que se cambian con botones."><style>${CSS}</style><body class="claro"><main class="hoja"></main><nav class="menu">${boton('doc', 'tus-datos', 'Tus datos')}${boton('doc', 'terminos', 'Términos')}${boton('doc', 'marcas-y-licencias', 'Marcas')}${boton('tema', 'claro', 'Claro')}${boton('tema', 'oscuro', 'Oscuro')}</nav><script>${JS}</script></body></html>`;
 await writeFile(path.join(AQUI, 'muestra.html'), html);
 
 await mkdir(SALIDA, { recursive: true });
@@ -102,9 +91,10 @@ const foto = async (nombre, hash, [width, height] = [393, 873], ajuste = '') => 
   console.log(nombre, JSON.stringify(m));
 };
 for (const tema of ['claro', 'oscuro']) {
-  for (const [f, extra] of [['a', ''], ['a', '&abre=2'], ['b', ''], ['c', '&paso=2']]) await foto(`${f}${extra ? '-abierta' : ''}-${tema}`, `tema=${tema}&forma=${f}${extra}`);
-  await foto(`terminos-${tema}`, `tema=${tema}&forma=a&doc=terminos`);
+  await foto(`datos-${tema}`, `tema=${tema}`);
+  await foto(`datos-abierta-${tema}`, `tema=${tema}&abre=2`);
+  for (const d of ['terminos', 'marcas-y-licencias']) await foto(`${d}-${tema}`, `tema=${tema}&doc=${d}`);
 }
-for (const t of [[320, 568], [360, 740], [430, 932]]) await foto(`ancho-${t[0]}`, 'forma=a&abre=2', t);
-await foto('letra-130', 'forma=a&abre=7', [360, 740], '.lee,.lee li,.lee summary{font-size:22px!important}');
+for (const t of [[320, 568], [360, 740], [430, 932]]) await foto(`ancho-${t[0]}`, 'abre=2', t);
+await foto('letra-130', 'abre=7', [360, 740], '.lee,.lee li,.lee summary{font-size:22px!important}');
 await nav.close();

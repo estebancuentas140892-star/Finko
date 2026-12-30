@@ -81,7 +81,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
 ### Privacidad y términos, claros (cuenta de Astrid)
-- Rama `claude/project-thread-539ubl`, ADR 398. **Sigue:** que escoja entre [tres formas](relevo/textos-legales/README.md). Reemplaza los textos de LEG.2.
+- Rama `claude/project-thread-539ubl`, ADR 398. Escogió leerlos [por preguntas](relevo/textos-legales/README.md). **Sigue:** su visto. Reemplaza los textos de LEG.2.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
