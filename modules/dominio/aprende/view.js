@@ -252,7 +252,7 @@ export function renderRuta(abierta = null, escritorio = null) {
 /**
  * Marcadores que una lección puede usar en sus textos, para no escribir a
  * mano cifras que cambian: `{tope}` (gasto pequeño vigente) y, desde la unidad
- * 9, los valores legales del año (`{uvt}`, `{exento4x1000}`, `{topeRenta}`,
+ * 9, los valores legales del año (`{uvt}`, `{exento4x1000}`, `{topeRentaUVT}`, `{topeRenta}`,
  * `{anio}`), que salen de `core/constants.js` (ADN 12).
  */
 function _texto(t, ctx) {
