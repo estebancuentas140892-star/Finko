@@ -1,6 +1,6 @@
 # Relevo - Finko
 
-> Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
+> **Qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
@@ -66,7 +66,7 @@ Escogido no es aprobado
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`: la prensa dice que ya salió ([dato](relevo/cobros-de-la-tarjeta.md)), falta en la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
@@ -81,7 +81,7 @@ Escogido no es aprobado
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
 
-### Cómo se distribuye el texto (cuenta de Astrid)
+### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)

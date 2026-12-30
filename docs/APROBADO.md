@@ -1,7 +1,7 @@
 # Qué está aprobado y dónde seguir
 
-> **Una sola pregunta: qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
-> Se escribe **en el momento en que lo dice** ([METODO](METODO.md), sección 6). Lo que todavía no está en `main` lo muestra `pnpm run relevo`.
+> **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
+> Se escribe **cuando lo dice** ([METODO](METODO.md), 6).
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2026-12-30.
 

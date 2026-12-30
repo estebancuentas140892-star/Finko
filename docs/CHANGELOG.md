@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(metodo): lo importante queda como regla, y en `main` ese día · 2026-12-30
+
+Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 6.
+
+- Varias reglas de Astrid y Carlos Mario solo estaban en la rama de un diseño: pasan a [DISENO](DISENO.md) los íconos sueltos, deshacer en azul, claro y oscuro siempre, nada dudoso ya puesto, sin ayudas que sobran y cada apartado con lo suyo.
+- `pnpm run relevo` dice qué reglas cambió una rama y `main` no tiene.
+- Dos frases viejas de METODO pedían "aprobar" preguntando: se escoge con tarjeta, se aprueba sin que se le pida.
+
 ### docs(metodo): dos cuentas en el mismo diseño, se avisa · 2026-12-30
 
 Regla de Astrid, para las cuatro cuentas. [METODO](METODO.md), sección 8.
