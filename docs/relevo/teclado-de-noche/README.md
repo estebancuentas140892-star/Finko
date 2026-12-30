@@ -30,14 +30,22 @@ Le gustan las teclas con el mismo estilo; **el fondo azulado, no** ([imagen](dia
 - **Signos y %:** `linear-gradient(165deg, #e0f0e6, #cbe2d5 50%, #aecfbd)`, letra `#0b4a33`.
 - **Relieve:** `inset 0 1.5px 0 #ffffff, inset 0 -2.5px 0 rgb(13 74 56 / 0.17), 0 3px 7px rgb(13 60 44 / 0.32)`.
 
-**Falta que escoja el fondo** ([imagen](fondos-de-dia.jpg)). Los cuatro llevan luz arriba (`radial-gradient(110% 60% at 50% 0, <luz>, transparent 75%)`) y un degradado hacia abajo:
+**Primera ronda de fondos** ([imagen](fondos-de-dia.jpg)). Los cuatro llevan luz arriba (`radial-gradient(110% 60% at 50% 0, <luz>, transparent 75%)`) y un degradado hacia abajo:
 
 | Opción | Luz | Degradado |
 |---|---|---|
-| **A. Verde claro** (recomendada) | `#e4f2e9` | `#c3dccd, #a3c6b3 55%, #83ae98` |
+| A. Verde claro | `#e4f2e9` | `#c3dccd, #a3c6b3 55%, #83ae98` |
 | B. Verde de las lomas | `#dcefbd` | `#bddd9f, #9ccb8a 55%, #77b07a` |
 | C. Crema del amanecer | `#fff9e8` | `#f8ebcb, #efdcb2 55%, #dfc592` |
 | D. Verde oscuro de Finko | `#2f7a63` | `#1f5a49, #164438 55%, #0e3029` |
+
+**Segunda ronda,** 2026-12-30: el D le gusta, pero parece de tema oscuro. Va ese verde, aclarado ([imagen](verde-de-dia.jpg)). **Falta que escoja:**
+
+| Opción | Luz | Degradado |
+|---|---|---|
+| E. Suave | `#c4e6d5` | `#9fd0ba, #7fbba2 55%, #62a389` |
+| **F. Medio** (recomendada) | `#9fd6bf` | `#76b99f, #569f84 55%, #40876d` |
+| G. Intenso | `#7cc2a6` | `#559b80, #3b8068 55%, #2a6852` |
 
 ## Sigue
 
