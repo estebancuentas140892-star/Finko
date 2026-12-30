@@ -56,8 +56,8 @@
 - **Aprobado:**
   - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
-  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
-  - 2026-12-29. Quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
+  - Casillas sin línea dorada: se hunden, y en ámbar al corregir; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
+  - Quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - Volver es la punta, y enfrente, [el sol o la luna](aprobado/sol-y-luna.jpg) ([cómo](relevo/sol-y-luna/README.md)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
