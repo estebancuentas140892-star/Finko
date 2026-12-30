@@ -1,41 +1,44 @@
-// 7.9 La factura de Gaste con el aspecto de las otras ocho. A: barra cafe. B: titulo grande, sin barra. C: sin panel, todo sobre el fondo.
-import {readFileSync} from 'node:fs';
-const D='body.light-theme .fsel.nv',N='body:not(.light-theme) .fsel.nv',X='.modal-overlay.fsel.nv.nv';
-const alto=n=>`url(data:image/webp;base64,${readFileSync('/tmp/t/fondo-alto'+n+'.webp').toString('base64')}) center bottom/cover no-repeat`;
-// Escogidos el 2026-12-30: 4 y 1 de factura-ideas.mjs.
-export const iconos=async L=>{const {IC,pinta}=await import('./fac-ideas.mjs');return[pinta(IC.deshacer.ideas[3][1],IC.deshacer.color,L,64),pinta(IC.otro.ideas[0][1],IC.otro.color,L,64)]};
-export const css=()=>`
-body ${X}{background:#7fa793!important}${N}.nv.nv{background:#050607!important}
-${X} .fsel__hoja{background:none!important}
-.nv .nv-arriba{position:relative;z-index:1;display:flex;flex:1 1 0;flex-direction:column;min-height:0;box-sizing:border-box;margin-bottom:9px;border-radius:0 0 28px 28px;overflow:hidden}
-${D} .nv-arriba{background:${alto('')};box-shadow:0 5px 12px rgb(13 60 44/.35),inset 0 -16px 20px -14px rgb(255 212 100/.8)}
-${N} .nv-arriba{background:${alto('-l')};box-shadow:0 6px 14px rgb(0 0 0/.6),inset 0 -16px 20px -15px rgb(255 200 74/.4)}
-.nv .fsel__cab{position:relative;z-index:2}.nv .fsel__cab h2{color:#ffe28c}
-.nv .fsel__ranura{width:calc(100% - 24px)!important;margin-top:auto!important;visibility:visible!important}.nv .fsel__boca{flex:0 1 auto!important;margin-bottom:auto!important}
-.nv .fsel__papel.fac{margin-bottom:14px!important}
-.nv[data-v="A"] .fsel__cab{border-radius:0 0 28px 28px;box-shadow:0 4px 10px rgb(0 0 0/.35),inset 0 -2px 3px rgb(0 0 0/.3);background:radial-gradient(70% 120% at 80% 0,#6e3415,transparent),linear-gradient(180deg,#58280f,#3e1a07)}
-.nv[data-v="A"] .nv-arriba{margin-top:-28px;padding-top:28px}
-.nv:not([data-v="A"]) .fsel__cab{height:auto!important;min-height:58px;padding:min(22px,2.6dvh) 76px 0!important}
-.nv:not([data-v="A"]) .fsel__cab h2{font-size:min(1.75rem,3.9dvh,7.2vw)!important;font-weight:700!important;line-height:1.1!important;background:linear-gradient(180deg,#fff3c4,#f6cb50 48%,#e0a62c);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 3px rgb(0 0 0/.45))}
-${D}:not([data-v="A"]) .fsel__cab h2{background:linear-gradient(180deg,#127a52,#0a4a33);-webkit-background-clip:text;background-clip:text;filter:none}
-.nv .ent-punta{background:radial-gradient(70% 120% at 80% 0,#4a2009,transparent),linear-gradient(180deg,#3a1906,#2a1003)!important}
-.nv .fsel__botones{gap:6px!important;max-width:none!important;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))!important;border-radius:28px 28px 0 0}
-${D}:not([data-v="C"]) .fsel__botones{background:linear-gradient(180deg,#d2e5d8,#d9e9de 90px,#e2e9df 260px);box-shadow:inset 0 16px 20px -14px rgb(255 212 100/.8),0 -4px 14px rgb(13 60 44/.3)}
-${N}:not([data-v="C"]) .fsel__botones{background:linear-gradient(180deg,#343c44,#15181c);box-shadow:inset 0 16px 20px -15px rgb(255 200 74/.22),0 -6px 16px rgb(0 0 0/.42)}
-.nv[data-v="C"] .nv-arriba{margin:0;border-radius:0;box-shadow:none!important}
-.nv .fsel__par{gap:6px!important}.nv .fsel__par>button{display:flex!important;align-items:center;justify-content:center;gap:min(10px,2.4vw)!important}.nv .fsel__par>button>svg{flex:none;width:clamp(30px,5dvh,40px)!important;height:clamp(30px,5dvh,40px)!important}
-body .fsel.nv .fsel__par>.ini-boton{min-height:min(68px,8.8dvh)!important;font-size:min(1.25rem,2.7dvh,5.2vw)!important;font-weight:600!important}
-${D} .fsel__par>.ini-boton{background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2),0 0 6px rgb(13 60 44/.2),0 2px 3px rgb(13 60 44/.2),0 10px 18px -3px rgb(13 60 44/.42)!important;color:#0d3327!important}
-${N} .fsel__par>.ini-boton{background:linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 0 8px rgb(0 0 0/.35),0 7px 14px rgb(0 0 0/.42)!important;color:#f3f7f5!important}
-.nv .fsel__par>.ini-boton:first-child{border-radius:28px 14px!important}.nv .fsel__par>.ini-boton:last-child{border-radius:14px 28px!important}
-body .fsel.nv .fsel__botones>.ini-boton{min-height:min(66px,8.4dvh)!important;border-radius:14px 14px 28px 28px!important;color:#ffe28c!important;font-size:min(1.375rem,2.9dvh,5.8vw)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.22),inset 0 -3px 0 rgb(0 0 0/.42),0 2px 3px rgb(0 0 0/.3),0 7px 12px rgb(0 0 0/.36)!important}
-${D} .fsel__botones>.ini-boton{background:radial-gradient(70% 120% at 80% 0,#2b6657,transparent),linear-gradient(180deg,#17473b,#0c2c25)!important}
-${N} .fsel__botones>.ini-boton{background:radial-gradient(70% 120% at 80% 0,#3b8a70,transparent),linear-gradient(180deg,#256552,#133d30)!important}
-.nv .fsel__ranura{box-shadow:inset 0 3px 5px rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.25)!important}
-.nv[data-v="A"] .fsel__cab{overflow:hidden;gap:9px}.nv[data-v="A"] .fsel__cab{padding-inline:12px 66px!important}.nv[data-v="A"] .fsel__cab .marca-isotipo{width:auto;height:28px;flex:none}.nv[data-v="A"] .fsel__cab h2{white-space:nowrap;font-size:min(1.25rem,5.6vw)!important}
-.nv:not([data-v="A"]) .fsel__cab h2{font-size:min(1.5625rem,6.300vw)!important;white-space:nowrap}
-@media(max-height:600px){.nv .fsel__papel.fac{margin-bottom:5px!important}.nv .nv-arriba{margin-bottom:6px}.nv .fsel__botones{gap:5px!important;padding:9px 10px 8px!important}body .fsel.nv .fsel__par>.ini-boton,body .fsel.nv .fsel__botones>.ini-boton{min-height:44px!important;padding-block:4px!important}}
-`;
-/*mas*/export const poner=([v,ic])=>{const f=document.querySelector('.fsel');f.classList.add('nv');f.dataset.v=v;const r=f.querySelector('.fsel__ranura'),b=f.querySelector('.fsel__boca'),a=document.createElement('div');a.className='nv-arriba';r.before(a);if(v!=='A')a.append(f.querySelector('.fsel__cab'));a.append(r,b);const [cb,pt,iso]=window.__barra,cab=f.querySelector('.fsel__cab'),pon=(e,o)=>{for(const k in o)e.style.setProperty(k==='boxShadow'?'box-shadow':k,o[k],'important')};if(v==='A'){pon(f.querySelector('.ent-punta'),pt);pon(cab,cb);cab.prepend(iso)}
-const p=f.querySelector('.fsel__botones');p.append(p.firstElementChild);[...p.querySelectorAll('.fsel__par>button')].forEach((b,i)=>{b.querySelector('svg').outerHTML=ic[i]});if(v==='C')a.append(p);
-return[...f.querySelectorAll('button,h2,.fsel__boca')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).map(b=>b.className+' '+b.scrollHeight+'/'+b.clientHeight)};
+// node armar.mjs <grupo> <carpeta>: hoja del grupo para escoger, en claro y oscuro, grande y en pequeno.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { GRUPOS } from './dibujos.mjs';
+const AQUI = import.meta.dirname, RAIZ = '/home/user/Finko';
+const { chromium } = createRequire(join(RAIZ, 'package.json'))('playwright');
+const { tonosDeMarca } = await import(join(RAIZ, 'modules/infra/tonos.js'));
+const APROBADOS = JSON.parse(readFileSync(join(AQUI, 'aprobados.json')));
+const COLOR = { Mercado: '#ce6404', Restaurantes: '#b8451f', 'Café': '#603a23', Antojos: '#b07a18', Bus: '#1998cb', Moto: '#16426b', Carro: '#1e59cd', Salud: '#067974' };
+
+
+const mz = (h, q, a = 255) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - q / 100) + a * q / 100).toString(16).padStart(2, '0')).join('');
+// De noche, el mismo color con mas luz y sin apagarlo: la formula de las nueve de "¿Para que fue?" (ADR 396, D4)
+export const noche = (h, mas = 0, viva, giro = 0) => {
+  const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), M = Math.max(...v), d = M - Math.min(...v), l = M - d / 2;
+  const s = Math.min(.68, Math.max(d ? d / (1 - Math.abs(2 * l - 1)) : 0, d > .02 ? .52 : 0) * .95), L = Math.min(.86, .4 + mas + l * .62);
+  const S = viva ?? s;
+  const H = !d ? 0 : M === v[0] ? ((v[1] - v[2]) / d + 6) % 6 : M === v[1] ? (v[2] - v[0]) / d + 2 : (v[0] - v[1]) / d + 4, a = S * Math.min(L, 1 - L);
+  return '#' + [0, 8, 4].map((n) => { const k = (n + H * 2 + giro / 30 + 12) % 12; return Math.round(255 * (L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+};
+// Los nuevos suben otro poco si alguna parte no llega a 3 a 1 sobre la casilla de noche; los que ya le gustaron, no
+const luz = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [.2126, .7152, .0722][i], 0);
+// Si con la formula dos vecinos quedan iguales de noche, cada uno lleva su viveza y, si hace falta, un giro corto del tono
+const VIVA = { '#78204f': [.42], '#d13d91': [.85], '#8a5e80': [.2], '#4527b9': [.95, -10], '#8b46df': [.85, 2], '#842b98': [.55, 2], '#8784d5': [.26], '#a3631c': [.5, 6], '#7a5a3c': [.18], '#08797c': [.36], '#a23ab0': [.46] };
+const deNoche = (color, dia) => {
+  let mas = 0;
+  while (!Object.values(COLOR).includes(color) && mas < .3 && dia.some((h) => (luz(noche(h, mas, ...(VIVA[color] ?? []))) + .05) / (luz('#3a424a') + .05) < 3)) mas += .01;
+  return dia.map((h) => noche(h, mas, ...(VIVA[color] ?? [])));
+};
+const tonos = (color, L) => {
+  const { base, hondo } = tonosDeMarca(color);
+  return L ? [mz(base, 38), mz(base, 6), hondo, mz(base, 14), hondo, mz(hondo, 45, 0)] : deNoche(color, [mz(base, 38), mz(base, 6), hondo, mz(base, 14), hondo]).concat(mz(base, 35, 0));
+};
+let id = 0;
+export const icono = (dibujo, color, L, z) => {
+  const t = tonos(color, L), u = `i${++id}`, a = z / 64;
+  const m = dibujo.startsWith('<') ? dibujo : `<path transform="scale(2.6667)" d="${dibujo}" fill="#fff" fill-rule="evenodd"/>`;
+  return `<svg width="${z}" height="${z}" viewBox="0 0 64 64" style="overflow:visible;filter:drop-shadow(0 ${a}px 0 ${t[5]}) drop-shadow(0 ${a}px 0 ${t[5]}) drop-shadow(0 ${3 * a}px ${2.5 * a}px rgb(20 18 10/.35))"><defs><linearGradient id="g${u}" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="58" y2="60">${[0, .3, .5, .7, 1].map((o, i) => `<stop offset="${o}" stop-color="${t[i]}"/>`).join('')}</linearGradient><mask id="k${u}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="72" height="72">${m}</mask></defs><rect x="-4" y="-4" width="72" height="72" fill="url(#g${u})" mask="url(#k${u})"/></svg>`;
+};
+
+const O=['Educación','Entretenimiento','Ropa','Hogar','Mascotas','Cuidado personal','Familia','Tecnología','Otros'],K=Object.assign({},...GRUPOS.map(g=>g.categorias));
+console.error(O.map(k=>k+':'+(K[k]?K[k].lista??'sin lista':'NO')).join(' '),Object.keys(K).join());
+writeFileSync('/tmp/t/vermas.json',JSON.stringify([true,false].map(L=>O.map(k=>[k,icono(typeof K[k].lista==='number'?K[k].ideas[K[k].lista-1][1]:`<path transform="scale(2.6667)" d="${APROBADOS[k]}" fill="#fff" fill-rule="evenodd"/>`,K[k].color,L,72)]))));
