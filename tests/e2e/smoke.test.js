@@ -6292,7 +6292,7 @@ test.describe('LEG.3 - volver a aceptar la Política de privacidad', () => {
     await page.goto('/');
     const aviso = page.locator('#aceptacion-legal');
     await expect(aviso).toHaveAttribute('data-open', '');
-    await expect(aviso.locator('#aceptacion-legal-cambio')).toContainText('Cambió la Política de privacidad');
+    await expect(aviso.locator('#aceptacion-legal-cambio')).toContainText('Ahora son cortas y por preguntas');
     await aviso.locator('[name="acepto"]').check();
     await aviso.locator('button[type="submit"]').click();
     await expect(aviso).not.toHaveAttribute('data-open', '');
