@@ -52,11 +52,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### PARA ASTRID: la cuenta de Carlos Mario se queda sin uso (2026-12-29, 11 p. m.)
 **Puedes tomarlo todo.** Nada está aprobado ni en la app: escogido no es aprobado. [Detalle y pasos](relevo/para-astrid.md).
 1. **Tu ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397).
-2. **Registrar,** PR 281, rama `claude/registrar-me-llego`: "Anotar un gasto". Falta cómo se ve lo ya escrito, "Cambiar una respuesta" y los casos en que algo sale mal. Después, Recibí, Presté, Retiré y Transferí.
+2. **Registrar,** PR 281, rama `claude/registrar-me-llego`: "Anotar un gasto". Falta cómo se ve lo ya escrito, "Cambiar una respuesta" y los errores. Después, los otros cuatro.
 3. **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`: faltan Arriendo, el grupo 4 y los siguientes.
-4. **Reglas,** PR 300: toda muestra parte del lienzo.
+4. **Reglas,** PR 300.
 
-**Esperan a Carlos Mario:** el visto de "Anotar un gasto", Arriendo y el grupo 4, y unir los PR 298 y 300.
+**Esperan a Carlos Mario:** su visto a "Anotar un gasto", esos íconos y unir los PR 298 y 300.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
@@ -66,8 +66,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
-### Lo publicado de Carlos Mario
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado en su celular.
+### Lo publicado (cuenta de Carlos Mario)
+- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
@@ -108,7 +108,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban, no el repositorio.
+- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.
 
 ---
 
