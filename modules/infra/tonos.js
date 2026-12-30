@@ -71,27 +71,6 @@ export function tonosDeMarca(color) {
   };
 }
 
-/**
- * El mismo metal, más vivo y casi sin sombra: sobre él van líneas negras, y con
- * los tonos de los bancos el ícono se veía apagado (ADR 322 D1). Conserva la
- * claridad de cada color: es lo que separa Antojos de Mercado.
- * `pie` es la sombra de abajo y `canto`, el grosor que se ve por fuera (ADR 353).
- * @param {string} color '#rrggbb' @returns {{ color: string, luz: string, base: string, hondo: string, pie: string, canto: string }}
- */
-export function tonosDeIcono(color) {
-  const [claridad, suyo, h] = _aOklch(color);
-  const L = Math.max(0.6, Math.min(0.86, claridad * 1.02));
-  const C = suyo < 0.02 ? suyo : Math.min(0.24, suyo * 1.35 + 0.01);
-  return {
-    color: _aHex(Math.min(0.92, L + 0.05), C, h),
-    luz: _aHex(Math.min(0.95, L + 0.14), C * 0.75, h),
-    base: _aHex(L, C, h),
-    hondo: _aHex(L * 0.84, C, h),
-    pie: _aHex(L * 0.72, C, h),
-    canto: _aHex(L * 0.52, C * 0.85, h),
-  };
-}
-
 /** Contraste de lo blanco sobre ese color. @param {string} hex */
 function _contraste(hex) {
   const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));

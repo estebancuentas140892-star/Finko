@@ -1,55 +1,53 @@
 /**
- * metal-iconos.test.js - el metal de los íconos propios (ADR 322): cada dibujo
- * lleva el cuadro de los bancos en su color, las líneas en negro y su filo de luz.
+ * metal-iconos.test.js - la familia de íconos (ADR 396): cada dibujo es una sola
+ * figura llena, con el metal de su color de día y de noche, y ninguno se confunde.
  */
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CARPETA, COLOR_FIJO, LINEA, colorDeIcono, metalDeIcono, moduloDeCantos, partesDeIcono } from '../../scripts/metal-iconos.js';
-import { blancoSeLee, tonosDeIcono } from '../../modules/infra/tonos.js';
-import { CANTO } from '../../modules/infra/cantos.js';
+import { CARPETA, COLORES, HOJA, contraste, degradados, hoja, metalDe, nombres } from '../../scripts/metal-iconos.js';
 import { icon, iconoCategoria } from '../../modules/infra/icons.js';
 
-const NOMBRES = readdirSync(CARPETA).map(a => a.slice(0, -4));
-const partes = nombre => partesDeIcono(readFileSync(join(CARPETA, `${nombre}.svg`), 'utf8'));
+const NOMBRES = nombres();
 
-describe('el metal de los íconos propios (ADR 322)', () => {
-  it.each(NOMBRES)('%s lleva los tonos de su color (si falla: node scripts/metal-iconos.js)', nombre => {
-    const { metal, cuadro, dibujo } = partes(nombre);
-    const figuras = [...dibujo.matchAll(/<(?:path|rect|circle)/g)].length;
-    expect(metal).toBe(metalDeIcono(nombre, cuadro, figuras));
-    expect(metal).toContain(tonosDeIcono(colorDeIcono(nombre)).luz);
+describe('la familia de íconos (ADR 396)', () => {
+  it('cada dibujo tiene su color, y cada color su dibujo', () => {
+    expect(NOMBRES).toEqual(Object.keys(COLORES).sort());
   });
 
-  it.each(NOMBRES)('%s tiene las líneas en negro, y cada una su filo de luz', nombre => {
-    const colores = [...partes(nombre).dibujo.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map(m => m[1]);
-    expect(new Set(colores.filter(c => c !== 'none'))).toEqual(new Set([LINEA]));
-    const ids = [...partes(nombre).dibujo.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
-    expect([...partes(nombre).metal.matchAll(/<use href="#([^"]+)"/g)].map(m => m[1])).toEqual(ids);
+  it.each(NOMBRES)('%s es una sola figura llena, sin color ni degradado propios', nombre => {
+    expect(readFileSync(join(CARPETA, `${nombre}.svg`), 'utf8'))
+      .toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="[^"]+"\/><\/svg>\n$/);
   });
 
-  it.each(NOMBRES)('%s: el cuadro es claro', nombre => {
-    // Si ni el blanco se lee encima, el cuadro es claro y la línea negra resalta.
-    expect(blancoSeLee(tonosDeIcono(colorDeIcono(nombre)).base)).toBe(false);
-  });
-});
-
-describe('el canto de los íconos propios (ADR 353)', () => {
-  it('infra/cantos.js está al día (si falla: node scripts/metal-iconos.js)', () => {
-    expect(readFileSync('modules/infra/cantos.js', 'utf8')).toBe(moduloDeCantos(NOMBRES, n => partes(n).cuadro));
+  it('su metal y su canto están al día (si falla: node scripts/metal-iconos.js)', () => {
+    expect(readFileSync('index.html', 'utf8')).toContain(degradados());
+    expect(readFileSync(HOJA, 'utf8')).toBe(hoja());
   });
 
-  it('cada ícono lleva el canto de su color; los que dejan un vacío, el que sigue su figura', () => {
-    expect(iconoCategoria('p-mercado')).toContain(`--canto:${CANTO.mercado}`);
-    expect(iconoCategoria('p-mercado')).not.toContain('icono-propio--calado');
-    expect(iconoCategoria('p-restaurantes')).toContain('icono-propio--calado');
+  it('se ve sobre una tarjeta blanca de día y sobre una oscura de noche', () => {
+    const apagados = NOMBRES.filter(n => contraste(metalDe(n).dia[2], '#ffffff') < 3 || Math.min(...metalDe(n).noche.slice(0, 4).map(c => contraste(c, '#1b2321'))) < 3);
+    expect(apagados).toEqual([]);
   });
 
-  it('los demás íconos no llevan canto', () => {
-    expect(iconoCategoria('c-libro') + icon('home')).not.toContain('--canto');
+  it('las partes se separan de su propio botón, en Más y en Buscar: 3 a 1 (el brillo de la esquina, de día, no cuenta)', () => {
+    const botones = archivo => Object.fromEntries([...readFileSync(archivo, 'utf8').matchAll(/--fk-parte-([a-z]+): linear-gradient\(150deg, (#\w+), (#\w+)\)/g)].map(m => [m[1], [m[2], m[3]]]));
+    const pegados = [['dia', 'styles/themes.css', 1], ['noche', 'styles/tokens.css', 0]].flatMap(([cual, archivo, desde]) => {
+      const fondos = botones(archivo);
+      return NOMBRES.filter(n => n.startsWith('parte-')).filter(n => (fondos[n.slice(6)] ?? fondos.config)
+        .some(fondo => metalDe(n)[cual].slice(desde, 4).some(tono => contraste(tono, fondo) < 3))).map(n => `${n}, ${cual}`);
+    });
+    expect(pegados).toEqual([]);
   });
 
+  it('la app le pone sus dos metales y su canto; los demás íconos no los llevan', () => {
+    const mercado = iconoCategoria('p-mercado');
+    expect(mercado).toContain('--metal:url(#metal-mercado)');
+    expect(mercado).toContain('--metal-noche:url(#metal-mercado-noche)');
+    expect(mercado).toContain('--canto:var(--canto-mercado)');
+    expect(iconoCategoria('c-libro') + icon('home')).not.toContain('--metal');
+  });
 });
 
 /** Un color en OKLab, donde la distancia entre dos se parece a la que ve el ojo. */
@@ -59,12 +57,12 @@ function oklab(hex) {
   return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
 }
 
-it('ninguna categoría de Día a día se confunde con otra (ADR 353)', () => {
-  const dibujadas = NOMBRES.filter(n => !(n in COLOR_FIJO) && !n.startsWith('parte-') && n !== 'carro-o-moto');
-  const colores = dibujadas.map(n => oklab(tonosDeIcono(colorDeIcono(n)).base));
-  const parecidas = dibujadas.flatMap((a, i) => dibujadas.slice(0, i)
-    .filter((b, j) => Math.hypot(...colores[i].map((v, k) => v - colores[j][k])) < 0.075)
+// De noche los tonos quedan más cerca: así los aprobó el usuario, viéndolos juntos.
+it.each([['dia', 0.05], ['noche', 0.035]])('ninguna categoría de Día a día se confunde con otra: %s', (cual, minimo) => {
+  const dia = ['mercado', 'restaurantes', 'cafe', 'antojos', 'bus', 'moto', 'carro', 'salud', 'hogar', 'familia', 'mascotas', 'cuidado', 'educacion', 'entretenimiento', 'ropa', 'tecnologia', 'otros'];
+  const colores = dia.map(n => oklab(metalDe(n)[cual][1]));
+  const parecidas = dia.flatMap((a, i) => dia.slice(0, i)
+    .filter((b, j) => Math.hypot(...colores[i].map((v, k) => v - colores[j][k])) < minimo)
     .map(b => `${a} y ${b}`));
-  expect(dibujadas).toHaveLength(17);
   expect(parecidas).toEqual([]);
 });

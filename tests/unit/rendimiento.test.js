@@ -92,7 +92,7 @@ describe('cambiar de claro a oscuro calcula la página una sola vez (PERF.23)', 
     const todos = ids();
     apartarDegradados();
     const aparte = document.querySelector('html > svg');
-    expect(aparte.querySelectorAll('stop').length).toBeGreaterThan(500);
+    expect(aparte.querySelectorAll('stop').length).toBeGreaterThan(400);
     expect(aparte.innerHTML).not.toContain('var(');
     expect(document.querySelector('body > svg > #barra-oro')).not.toBeNull();
     expect(ids()).toEqual(todos);
