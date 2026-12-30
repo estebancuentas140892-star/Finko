@@ -82,7 +82,7 @@ Escogido no es aprobado
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`, **sin publicar**. **Siguiente paso:** rehacer "Actualizamos nuestras políticas" y mostrársela ([todo, acá](relevo/privacidad-y-terminos.md)).
+- PR 303, rama `claude/project-thread-539ubl`, **sin publicar**. **Siguiente paso:** lo que diga de "Lo que cambió", ya rehecha; después, probar y publicar ([todo, acá](relevo/privacidad-y-terminos.md)).
 
 ### Cómo se distribuye el texto (cuenta de Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.

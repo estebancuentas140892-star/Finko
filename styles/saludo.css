@@ -285,15 +285,15 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp
    En los documentos y "Lo que aceptas", el título es una casilla más: del verde de los
    botones, con el logo. Todas miden igual, no tocan los lados y encajan. Sin líneas. */
 .sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: var(--fk-emblema-sombra); }
-body:not(.kid) :is(#modal-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); }
-body:not(.kid) #modal-legal .modal { padding-top: 10px; box-shadow: var(--fk-hoja-luz); }
-body:not(.kid) #modal-legal .modal__header.modal__header { position: relative; justify-content: center; min-height: 62px; margin: 0 10px; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: 24px 24px 0 0; background: var(--fk-emblema-alto); }
-body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2) { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
+body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); }
+body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 10px; box-shadow: var(--fk-hoja-luz); }
+body:not(.kid) :is(#modal-legal .modal__header.modal__header, .acepta__cabeza) { position: relative; justify-content: center; min-height: 62px; margin: 0 10px; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: 24px 24px 0 0; background: var(--fk-emblema-alto); }
+body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2, #aceptacion-legal-titulo) { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
 body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: var(--fk-pz-sobre); }
-body:not(.kid) #modal-legal .modal__body { padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal__body { padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
 .legal-doc .legal-doc__resumen { margin: 0 0 6px; padding: 4px 10px 16px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-pz-sobre); }
 .legal-doc .legal-doc__resumen + div > details:first-child { border-radius: 7px; }
-.legal-doc__resumen li::before { background: var(--fk-pz-girasol); }
+:is(.legal-doc__resumen, .acepta__cambios) li::before { background: var(--fk-pz-girasol); }
 body:not(.kid) #modal-legal .legal-doc details { box-shadow: var(--fk-emblema-pieza); }
 body:not(.kid) #modal-legal .legal-doc details[open] > summary { border-radius: 7px 7px 0 0; background: var(--fk-emblema-solo); color: var(--fk-pz-sobre); }
 body:not(.kid) #modal-legal .legal-doc details[open] > summary::after { border-color: var(--fk-pz-girasol); }
@@ -304,8 +304,31 @@ body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: rel
 body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc { border-radius: 7px; box-shadow: var(--fk-emblema-pieza); }
 body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc:last-child { border-radius: 7px 7px 24px 24px; }
 body:not(.kid) .pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: var(--fk-pz-sobre); }
-#onboarding-leer-titulo:focus-visible { outline: none; }
+#onboarding-leer-titulo:focus-visible, #aceptacion-legal-titulo:focus-visible { outline: none; }
+/* "Lo que cambió": quien ya usa Finko acepta de nuevo, con las mismas piezas (ADR 398 D11). */
+.acepta { --pu-punta: 7px; --pu-curva: 24px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { display: flex; align-items: center; margin: 0 0 -6px; }
+#aceptacion-legal-titulo { margin: 0; font-weight: var(--fk-font-extrabold); line-height: 1.15; }
+.acepta__cambios { display: grid; gap: 10px; margin: 0; padding: 6px 16px 18px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-pz-sobre); font-size: 1.0625rem; font-weight: var(--fk-font-medium); line-height: 1.35; list-style: none; }
+.acepta__cambios > li { position: relative; padding-left: 20px; text-wrap: balance; }
+.acepta__cambios > li::before { position: absolute; top: 0.45em; left: 2px; width: 8px; height: 8px; border-radius: 50%; content: ''; }
+.acepta__docs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.acepta__docs > .pu-leer-doc.pu-leer-doc { padding-inline: 4px; border-radius: 7px; box-shadow: var(--fk-emblema-pieza); font-size: min(1.0625rem, 4.7vw); }
+.acepta .pu-casilla > .pu-aceptar.pu-aceptar { box-shadow: var(--fk-emblema-pieza); }
+.acepta > .pu-boton { border-radius: 7px 7px 24px 24px; }
+body:not(.light-theme) .acepta { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); }
+/* Acostado, lo que cambió a un lado y lo que se toca al otro: todo a la vista. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  body #aceptacion-legal .modal { max-width: 720px; }
+  #form-aceptacion-legal { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr 1fr; }
+  body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { border-radius: 24px 7px 0 0; }
+  #form-aceptacion-legal > .acepta__cambios { grid-row: 2 / 4; grid-column: 1; align-content: center; gap: 8px; padding-bottom: 14px; border-radius: 0 0 7px 24px; }
+  #form-aceptacion-legal > .acepta__docs > :last-child.pu-leer-doc.pu-leer-doc { border-radius: 7px 24px 7px 7px; }
+  #form-aceptacion-legal > .pu-casilla { display: grid; }
+  #form-aceptacion-legal > .pu-boton { border-radius: 7px 7px 24px; }
+}
+body:not(.kid) #aceptacion-legal .modal::before { display: none; }
 @media (min-width: 1024px) {
-  body:not(.kid) :is(#modal-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { border-radius: 32px; }
+  body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { border-radius: 32px; }
   body:not(.kid, .light-theme) .pu-hoja--leer { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); }
 }

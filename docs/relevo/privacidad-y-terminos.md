@@ -19,13 +19,8 @@
 
 ## Siguiente paso, exacto
 
-1. **Rehacer "Actualizamos nuestras políticas"**, sin empezar. Astrid: "no se parece en nada a Finko". La ve todo el que ya usa Finko.
-   - Está en `initAceptacionLegal()`, en `modules/ui/aceptacion-legal.js`; su ventana, `#aceptacion-legal`, en `index.html`.
-   - El mismo estilo: título verde con el logo, unido a lo de abajo; la casilla (`.pu-aceptar`) y el botón (`.pu-boton`) de "¿Cómo te llamas?"; un botón para cada documento, como en "Lo que aceptas". Sin líneas, en claro y en oscuro.
-   - El texto, corto: qué cambió para la persona (`CAMBIO_LEGAL`, en `config/legal.js`). En esta rama ya no nombra los documentos viejos; ella vio la versión publicada.
-   - `renderBloqueAceptacion()` también lo usa `telefono-adulto.js`: se revisa junto.
-   - No se cierra sin aceptar, y conserva `name="acepto"`, `#form-aceptacion-legal` y `#aceptacion-legal-cambio`, que miran las pruebas (`smoke` LEG.3 y `leer-documentos`).
-2. **Mostrársela a Astrid,** de día y de noche, y ponerla en el lienzo, en "Leer lo que aceptas".
+1. **"Lo que cambió"** (antes, "Actualizamos nuestras políticas") ya está rehecha, en claro y oscuro: ADR 398, D11. `initAceptacionLegal()`, en `modules/ui/aceptacion-legal.js`; estilos `.acepta`, al final de `styles/saludo.css`.
+2. **Se le mostró a Astrid;** se espera lo que diga. Va de día y de noche en el lienzo, en "Leer lo que aceptas".
 3. Pasar todas las pruebas, sellar, unir y mirar Vercel (skill `cerrar-tarea`).
 4. Avisar al hilo de Primera impresión (rama `claude/project-thread-qj7g1a`), que espera ese cambio y quita el tablero del lienzo.
 

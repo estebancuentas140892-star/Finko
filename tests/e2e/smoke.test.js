@@ -6292,7 +6292,11 @@ test.describe('LEG.3 - volver a aceptar la Política de privacidad', () => {
     await page.goto('/');
     const aviso = page.locator('#aceptacion-legal');
     await expect(aviso).toHaveAttribute('data-open', '');
-    await expect(aviso.locator('#aceptacion-legal-cambio')).toContainText('Ahora son cortas y por preguntas');
+    await expect(aviso.locator('#aceptacion-legal-cambio')).toContainText('Los términos ahora son cortos, por preguntas');
+    // Sin marcar la casilla no pasa, y la ventana dice qué falta (ADR 398 D11).
+    await aviso.locator('button[type="submit"]').click();
+    await expect(aviso.getByRole('alert')).toHaveText('Toca aquí para aceptar los términos');
+    await expect(aviso).toHaveAttribute('data-open', '');
     await aviso.locator('[name="acepto"]').check();
     await aviso.locator('button[type="submit"]').click();
     await expect(aviso).not.toHaveAttribute('data-open', '');

@@ -19,10 +19,15 @@ import { mdToHtml } from '../../infra/markdown.js';
 export const VERSION_LEGAL = '0.3';
 
 /**
- * LEG.3: qué cambió desde la versión anterior. Lo dice el aviso "Actualizamos
- * nuestras políticas". Se reescribe en cada subida de `VERSION_LEGAL`.
+ * LEG.3: qué cambió desde la versión anterior, para la ventana "Lo que cambió"
+ * (ADR 398 D11). Una idea por línea. Se reescribe en cada subida de `VERSION_LEGAL`.
  */
-export const CAMBIO_LEGAL = 'Ahora son cortas y por preguntas. Dicen qué se guarda en la nube si creas una cuenta, que la foto de un recibo se lee fuera de tu celular y que "Hablar" usa el servicio de voz de tu navegador.';
+export const CAMBIOS_LEGALES = [
+  'Los términos ahora son cortos, por preguntas',
+  'Si creas una cuenta, queda una copia en la nube',
+  'La foto de un recibo se lee fuera de tu celular',
+  '"Hablar" usa el servicio de voz de tu navegador',
+];
 
 /**
  * Tres documentos (ADR 398). Los dos primeros se aceptan.
