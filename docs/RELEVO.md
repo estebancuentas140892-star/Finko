@@ -62,7 +62,7 @@ Escogido no es aprobado.
 - **Para seguir:** [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** que pruebe el teclado.
+- 384, 385 y el teclado (387). **Se espera:** que lo pruebe.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio. Tarjeta E.2-2027.
@@ -82,7 +82,7 @@ Escogido no es aprobado.
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). En esmeralda. **Se espera** quién responde: llena los `[ ]` de `docs/legal/`. Faltan todas las pruebas.
+- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Los datos de quien responde, para después (2026-12-30). **Se espera** si se publica sin ellos.
 
 ### Cómo se distribuye el texto (cuenta de Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
@@ -106,7 +106,7 @@ Escogido no es aprobado.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
 
 ### Tino en las categorías (cuenta de Linay)
-- 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
+- 18 dibujos en la app (339). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
