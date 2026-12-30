@@ -12,7 +12,7 @@
 
 Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplica a todo cambio que se vea en la app o que mueva una cifra. Uno de solo documentación no la necesita.
 
-**Cuándo:** después de que el usuario aprueba cómo se ve, no antes ([`METODO`](../METODO.md), sección 3). Mientras lo corrige, solo las pruebas rápidas de lo que se tocó.
+**Cuándo:** después de que el usuario aprueba cómo se ve, no antes ([`METODO`](../METODO.md), sección 3). Mientras lo corrige no se prueba nada. Lo que falle al probar va al lienzo, junto a su apartado, como "Posible falla".
 
 **Más nivel no es más información** (regla del usuario, 2026-12-27): es información que ayuda a decidir algo más avanzado. En los tres, lo que no lleva a una decisión no se muestra.
 

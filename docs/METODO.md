@@ -38,24 +38,21 @@
 | 2. Avisar | Rama, PR en borrador y bloque en el relevo, **antes** de programar | las otras cuentas lo pueden ver | [RELEVO](RELEVO.md), sección 1 |
 | 3. Diseñar | Solo si cambia lo que se ve: se escribe el pedido, el usuario lo pega en Claude Design y lo revisa | el usuario aprobó el diseño | [DISENO](DISENO.md), secciones 7 y 8 |
 | 4. Comparar | El diseño contra la app: qué contradice, qué dato falta, qué no se puede cumplir | las diferencias están escritas y decididas | el ADR, en "Lo que se apartó del lienzo" |
-| 5. Programar | Una parte pequeña a la vez, con las pruebas rápidas de lo que se tocó | se puede usar en la app | [ARCHITECTURE](ARCHITECTURE.md) |
-| 6. Mostrar | En el lienzo, cómo quedó | aprobó el cuadro | abajo |
-| 7. Probar | **Todo, una vez aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** al azar, con errores absurdos y con discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
-| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y el lienzo muestra lo mismo | [OPERACION](OPERACION.md) |
+| 5. Mostrar | En el lienzo, cómo queda | dijo "aprobado" | abajo |
+| 6. Programar | Una parte pequeña a la vez | se puede usar | [ARCHITECTURE](ARCHITECTURE.md) |
+| 7. Probar | **Todo, ya aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** al azar, con errores absurdos y con discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y su apartado salió del lienzo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
 Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 
-**El orden de todo diseño** (regla del usuario, 2026-12-29, igual para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)). **Ningún paso se salta ni se adelanta:**
+**La regla estricta de todo diseño** (del usuario, 2026-12-29, para las cuatro cuentas; [cómo](relevo/lienzo-al-dia.md)). **Ningún paso se salta ni se adelanta:**
 
-1. **Diseño aprobado en el chat.** Claude muestra propuestas hasta llegar a lo que el usuario quiere.
-2. **Lienzo actualizado,** en ese momento y **en cada cuadro donde sale esa pantalla,** por la cuenta que recibió el visto, aunque la programe otra.
-3. **El usuario lo revisa** en el lienzo.
-4. **Lo aprueba ahí,** por número de cuadro. **Un "me encanta" en el chat no reemplaza este paso.**
-5. **Se hacen todas las pruebas.** Lo que falle va a "Errores", con propuesta. Antes solo se arregla lo que dañe datos o dinero, o no deje seguir.
-6. **Se publica,** sin esperar el resto de la ventana, y sale del lienzo.
-
-Si algo que se ve cambia, vuelve al paso 2. **Al abrir una sección,** todo su recorrido va al lienzo: cada botón, deslizar, volver, dejar vacío o escribir mal.
+1. **En el lienzo, cada apartado está una sola vez,** con todo su procedimiento como está hoy en la app: cada botón, deslizar, volver, dejar vacío o escribir mal.
+2. **Lo que se acuerda se aplica ahí mismo,** donde salga esa pantalla, y el boceto anterior desaparece. Sin versiones, "antes" ni opciones viejas.
+3. **Mientras se diseña, solo ideas y lienzo al día.** Ni pruebas ni publicar, salvo un error que dañe datos o dinero.
+4. **Cuando dice "aprobado"** a ese apartado, se programa y se prueba todo. Lo que pueda fallar va al lado, como **"Posible falla"**, con su propuesta. Lo que está bien sigue.
+5. **Ya en la app, el apartado se borra del lienzo.** Lo que queda ahí es lo que falta.
 
 **Una sección a la vez, hasta que quede lista** (regla del usuario, 2026-12-28). Las cuatro cuentas diseñan la misma, en el orden de [DISENO](DISENO.md), sección 7. Lo ya abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o un valor legal con fecha. Está lista cuando:
 

@@ -33,7 +33,7 @@
  */
 
 import { chromium } from '@playwright/test';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { asentar, cacheName, HOY, levantarServidor, TELEFONO } from './capturas.mjs';
@@ -86,6 +86,11 @@ async function sacar(navegador, url, ventana, paso, tema, archivo) {
 const telefono = (src, alt, { ancho = 393, alto = 873 } = {}) =>
   `<img src="${src}" width="${ancho}" height="${alto}" alt="${esc(alt)}" style="display: block; width: ${ancho}px; height: ${alto}px; border-radius: 32px; box-shadow: 0 10px 30px rgba(0,0,0,.28)">`;
 
+/** Una captura no se mueve: donde la casilla falta por marcar, encima va la mano apretando (`mano: true` en el paso). */
+const MANO = 'mano-aprieta';
+const conMano = (paso, tema, tel) => (paso.mano ? `<div style="position: relative; width: 393px; height: 873px; overflow: hidden; border-radius: 32px">${tel}${laMano(tema)}</div>` : tel);
+const laMano = (tema) => `<img src="${MANO}-${tema}.webp" alt="La mano de Tino aprieta la casilla y suelta" width="389" height="80" style="position: absolute; left: 2px; top: 649px; width: 389px; height: 80px; max-width: none; clip-path: inset(9px 316px 9px 8px)">`;
+
 const caja = ({ fondo, tinta }, w, dentro) =>
   `<div style="box-sizing: border-box; width: ${w}px; padding: 48px; background: ${fondo}; color: ${tinta}; font-family: Onest, 'Helvetica Neue', Arial, sans-serif">${dentro}</div>`;
 
@@ -102,9 +107,9 @@ function tableroGrupo(grupo, tema, img) {
     return `
 <div style="width: ${ancho}px; display: flex; flex-direction: column; gap: 18px">
 <div style="min-height: 72px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${numero(i)}${esc(x.titulo)}</div>
-${telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x)}
+${conMano(x, tema, telefono(img(x.id, tema), `${x.titulo}. ${x.dice}`, x))}
 <div style="font-size: 22px; line-height: 31px; color: ${p.apoyo}">${esc(x.dice)}</div>${x.mejora ? `
-<div style="align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 20px; line-height: 26px; font-weight: 700">Por corregir: error ${x.mejora}</div>` : ''}
+<div style="align-self: flex-start; padding: 8px 16px; border-radius: 18px; background: #F9DE9C; color: #573500; font-size: 20px; line-height: 26px; font-weight: 700">Mira la falla ${x.mejora}</div>` : ''}
 </div>`;
   }).join('');
   return { w, html: caja(p, w, `<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 72px 56px">${columnas}
@@ -124,9 +129,9 @@ ${telefono(src, `${s.titulo}: ${titulo}`, medida)}${dice && `
 </div>`;
   const hoy = typeof s.hoy === 'string' ? img(s.hoy, 'claro') : img(`s${n}-hoy`, 'claro');
   const cambios = s.opciones?.map((o, i) => lado(`${o.nombre}${i || s.escogida ? '' : ' (recomendada)'}`, i && !s.escogida ? '#7A4700' : '#184E40', img(`s${n}-${i}`, 'claro'), o.dice, { ...s, ...o })).join('')
-    ?? lado('Con el cambio', '#184E40', img(`s${n}-cambio`, 'claro'));
+    ?? lado('Mi propuesta', '#184E40', img(`s${n}-cambio`, 'claro'));
   return { w, html: caja(p, w, `<div style="min-height: 84px; font-size: 34px; line-height: 42px; font-weight: 800">${n}. ${esc(s.titulo)}</div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 20px">${lado('Hoy', '#55615B', hoy, s.diceHoy)}${cambios}
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 20px">${lado('Lo que falla', '#55615B', hoy, s.diceHoy)}${cambios}
 </div>
 <div style="min-height: 128px; margin-top: 24px; font-size: 23px; line-height: 32px">${esc(s.porque)}</div>
 <div style="margin-top: 16px; font-size: 21px; line-height: 28px; font-weight: 700; color: ${s.estado === 'lista' ? '#184E40' : '#7A4700'}">${ESTADOS[s.estado]}</div>`) };
@@ -169,10 +174,10 @@ function tableroTocar(todos, zonas, img) {
     titulo: x.titulo, dice: x.dice, zonas: zonas[x.id] ?? [],
   }]));
   // Una etiqueta por imagen: el lienzo no encuentra un archivo si su ruta sale del código.
-  const fotos = pasos.flatMap((x, i) => ['claro', 'oscuro'].map((tema) => ({ llave: `${tema}${i}`, src: img(x.id, tema), x })));
+  const fotos = pasos.flatMap((x, i) => ['claro', 'oscuro'].map((tema) => ({ tema, llave: `${tema}${i}`, src: img(x.id, tema), x })));
   const html = `<div style="box-sizing: border-box; width: 1000px; height: 969px; padding: 48px; display: flex; gap: 56px; background: #E9ECE6; color: #17201D; font-family: Onest, 'Helvetica Neue', Arial, sans-serif">
 <div style="position: relative; width: 393px; height: 873px; flex: none">
-${fotos.map(({ llave, src, x }) => `<sc-if value="{{ ${llave} }}" hint-placeholder-val="{{ ${llave === 'claro0'} }}">${telefono(src, x.titulo)}</sc-if>`).join('\n')}
+${fotos.map(({ tema, llave, src, x }) => `<sc-if value="{{ ${llave} }}" hint-placeholder-val="{{ ${llave === 'claro0'} }}">${telefono(src, x.titulo)}${x.mano ? laMano(tema) : ''}</sc-if>`).join('\n')}
 <sc-for list="{{ zonas }}" as="z" hint-placeholder-count="2">
 <button type="button" aria-label="{{ z.nombre }}" onClick="{{ z.ir }}" style="{{ z.caja }}"></button>
 </sc-for>
@@ -244,7 +249,7 @@ function acomodarSugerencias(ventana, tableros, y) {
   const { pagina } = ventana;
   const notas = {};
   const titulo = _titulo(notas, pagina);
-  titulo('sugerencias', 0, y - 420, 'Errores: hoy y con el cambio', 3400, 150);
+  titulo('sugerencias', 0, y - 420, 'Posibles fallas', 3400, 150);
   notas[`${pagina}-sugerencias-n`] = { page: pagina, x: 3560, y: y - 460, w: 900, size: 40, fill: 'orange', text: ventana.sugerencias.length ? 'Nada de esto está en la app todavía.\n\nEscoge cuáles sí y cuáles no: en el chat o en la nota ESCRIBE AQUÍ.' : 'Todas las que escogiste ya están en la app.\n\n¿Quieres cambiar algo? Dilo en el chat o en la nota ESCRIBE AQUÍ.' };
   const filas = { lista: 'Ya programadas, falta publicarlas', propuesta: 'Propuestas para que decidas' };
   for (const [estado, texto] of Object.entries(filas)) {
@@ -266,7 +271,7 @@ function acomodar(ventana, tableros, version) {
   const deGrupos = tableros.filter((t) => t.grupo);
   titulo('hoy', 0, -620, `${numero} ${nombre}, todo lo que puede hacer una persona`, 3400, 150);
   const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'America/Bogota' }).format(new Date());
-  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -860, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Es igual en los tres niveles: todos empiezan en Principiante. Lo que falló está abajo, en Errores.` };
+  notas[`${pagina}-hoy-n`] = { page: pagina, x: 3560, y: -860, w: 900, size: 40, fill: 'green', text: `Son imágenes de la app, versión ${version.replace('finko-', '')}, ${fecha}.\n\nA la izquierda, en claro; a la derecha, en oscuro. Es igual en los tres niveles: todos empiezan en Principiante. Lo que puede fallar está abajo, en Posibles fallas: al subirlo, va al lado de su apartado.` };
   let y = 0;
   for (const g of ventana.grupos) {
     const fila = deGrupos.filter((t) => t.grupo === g.id);
@@ -314,6 +319,7 @@ async function main() {
   await rm(fotos, { recursive: true, force: true });
   await mkdir(fotos, { recursive: true });
   const img = (id, sub) => `${cual}/${id}-${sub}.jpg`;
+  for (const [, sub] of TEMAS) await copyFile(new URL(`./lienzo/${MANO}-${sub}.webp`, import.meta.url), path.join(project, `${MANO}-${sub}.webp`));
 
   const pasos = ventana.grupos.flatMap((g) => g.pasos);
   const conocidos = new Set(pasos.map((p) => p.id));
