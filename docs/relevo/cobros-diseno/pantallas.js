@@ -76,15 +76,19 @@ const CSS = `
 #zz-corte{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 #zz-corte .icon{--fk-icon-size:17px;width:17px;height:17px}
 .cuenta-card__dato{display:flex;flex-direction:column;justify-content:space-between}
-/* Dos caras: "Mi pago", con lo que se mira seguido, y "Mi tarjeta", con todo lo demás. */
-.zz-caras{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 12px}
-.zz-caras button{position:relative;z-index:2;min-height:44px;padding:0;border:0;background:color-mix(in srgb,var(--tj-letra),transparent 88%);color:inherit;font:inherit;font-size:.9375rem;font-weight:700;text-align:center;justify-content:center}
-.zz-caras button:first-child{border-radius:22px 10px 10px 22px}.zz-caras button:last-child{border-radius:10px 22px 22px 10px}
-.zz-caras [aria-pressed=true]{background:var(--tj-letra);color:var(--tj-alto)}
-.zz-cara{min-height:156px}
-.zz-ext{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:.875rem;font-weight:500;line-height:1.25}.zz-ext div:last-child{text-align:right}.zz-ext b{display:block;font-size:1rem;font-weight:700;letter-spacing:-.015em}
-.zz-datos p{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;min-height:39px;font-size:1rem;font-weight:500}.zz-datos p+p{border-top:1.5px solid color-mix(in srgb,var(--tj-letra),transparent 80%)}
-.zz-datos p,.zz-datos p>*{color:var(--tj-letra)}.zz-datos b{font-weight:700;text-align:right}
+/* Encima de la tarjeta abierta: "Mi pago", con lo que se mira seguido, y "Mi tarjeta", con todo lo demás. */
+.zz-caras{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
+.cuenta-card+.zz-caras{margin-top:10px}
+.zz-caras button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:0;border:0;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;font-size:.9375rem;font-weight:700;line-height:1.2;text-align:center}
+.zz-caras small{font-size:.8125rem;font-weight:500}
+.zz-caras button:first-child{border-radius:22px 10px 10px 10px}.zz-caras button:last-child{border-radius:10px 22px 10px 10px}
+.zz-caras [aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.34),transparent 14px),linear-gradient(155deg,var(--tj-alto),var(--tj-bajo));color:var(--tj-letra)}
+.zz-caras+.cuenta-card{margin-top:0!important;border-top-left-radius:10px!important;border-top-right-radius:10px!important}
+.cuenta-card--tarjeta .cuenta-card__cuerpo{padding-bottom:0}
+.zz-cara{min-height:130px}
+.zz-cobra{grid-column:1/-1;justify-self:start;margin-top:3px!important;font-size:1rem!important;font-weight:700!important}.zz-cobra::before{inset:-8px -10px -14px!important}
+.zz-ext{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:.875rem;font-weight:500;line-height:1.25}.zz-ext div:last-child{text-align:right}.zz-ext b,.zz-datos b{display:block;font-size:1rem;font-weight:700;letter-spacing:-.015em}
+.zz-datos{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;align-content:center;font-size:.875rem;font-weight:500;line-height:1.25}
 .zz-llave{grid-column:1/-1;flex-direction:row!important;align-items:center}
 .zz-llave .zz-ver{text-decoration:none}.zz-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
 .zz-llave .zz-copia{min-height:36px;padding:0 18px;border-radius:18px;background:color-mix(in srgb,var(--tj-letra),transparent 84%);font-weight:700;text-decoration:none}
@@ -95,7 +99,6 @@ const CSS = `
 .zz-fecha{padding:14px 18px;border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra)}
 .zz-fecha:first-child{border-radius:28px 28px 14px 14px}.zz-fecha:last-of-type{border-radius:14px 14px 28px 28px}
 .zz-fecha p{margin:0;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.zz-fecha p:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;font-weight:700}
-#zz-fila{margin:12px 0 10px;border-radius:28px}
 `;
 const SOMBRILLA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zz-sombrilla" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.6c.6 0 1.1.5 1.1 1.1v.6c4.900.5 8.900 4.200 9.300 9.100 0 .6-.6.9-1.100.6-1.300-.9-3-.9-4.200.1-.4.300-.9.300-1.300 0-.8-.6-1.700-.9-2.700-.9v7c0 1.900-1.300 3.200-3 3.200-1.600 0-2.900-1.200-3-2.800 0-.7.500-1.200 1.100-1.200s1 .4 1.100 1c.1.500.4.800.8.800.5 0 .8-.4.800-1v-7c-1 0-1.900.3-2.700.9-.4.300-.9.300-1.300 0-1.200-1-2.900-1-4.200-.1-.5.300-1.100 0-1.100-.6.400-4.900 4.400-8.600 9.300-9.100v-.6c0-.6.500-1.100 1.100-1.100z"/></symbol></svg>';
 
@@ -139,8 +142,7 @@ export function avisar() {
 export async function pintar(id) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
-  document.getElementById('zz')?.remove(); document.getElementById('zz-fila')?.remove();
-  document.getElementById('tesoreria-transferir')?.insertAdjacentHTML('afterbegin', `<button id="zz-fila" class="zz-fila" ${ir('C')}>${ico('i-percent')}<span><b>¿Qué me cobra esta tarjeta?</b><small>Cinco cobros, con ejemplos</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`);
+  document.getElementById('zz')?.remove();
   document.querySelectorAll('.cuenta-card--tarjeta').forEach((a) => {
     for (const d of a.querySelectorAll('.cuenta-card__dato')) {
       const dt = d.querySelector('dt');
@@ -153,12 +155,21 @@ export async function pintar(id) {
     const [cuando, pago] = de(/^(Paga|Debías)/), queda = de(/Cupo/), corte = de(/corte/), cuota = de(/Cuota/);
     const cifra = cu.querySelector('.cuenta-card__cifra').textContent;
     const total = [cifra, queda[1]].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
+    const pide = (v, texto) => v || `<button type="button" class="cuenta-card__pide">${texto}</button>`;
+    const filas = [['Cupo total', `$${total}`], [corte[0] || 'Fecha de corte', pide(corte[1], 'Agrégala')], ['Cuota de manejo', pide(cuota[1], 'Agrégala')],
+      ['Vence la tarjeta', document.documentElement.dataset.sinVence ? pide('', 'Agrégalo') : '10/28']];
+    const faltan = filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
+    const tapas = document.createElement('div');
+    tapas.className = 'zz-caras';
+    tapas.style.cssText = a.getAttribute('style');
+    tapas.innerHTML = `<button type="button">Mi pago</button><button type="button">Mi tarjeta${faltan ? `<small>${faltan === 1 ? 'Falta 1 dato' : `Faltan ${faltan} datos`}</small>` : ''}</button>`;
     const cara = (n) => {
-      cu.innerHTML = `<div class="zz-caras">${['Mi pago', 'Mi tarjeta'].map((t, i) => `<button type="button" aria-pressed="${i === n}">${t}</button>`).join('')}</div>${n === 0
+      cu.innerHTML = n === 0
         ? `<div class="zz-cara"><p class="cuenta-card__k">${cuando}</p><p class="cuenta-card__cifra">${pago}</p><div class="zz-ext"><div>Debes<b>${cifra}</b></div><div>Cupo que te queda<b>${queda[1]}</b></div></div>${barra}</div>`
-        : `<div class="zz-cara zz-datos"><p><span>Cupo total</span><b>$${total}</b></p><p><span>${corte[0]}</span><b>${corte[1]}</b></p><p><span>Cuota de manejo</span><b>${cuota[1]}</b></p><p><span>Vence la tarjeta</span><b>10/28</b></p></div>`}`;
-      cu.querySelectorAll('.zz-caras button').forEach((b, i) => { b.onclick = () => cara(i); });
+        : `<div class="zz-cara zz-datos">${filas.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}<button type="button" class="cuenta-card__pide zz-cobra" ${ir('C')}>¿Qué me cobra esta tarjeta?</button></div>`;
+      [...tapas.children].forEach((x, i) => { x.setAttribute('aria-pressed', i === n); x.onclick = () => cara(i); });
     };
+    if (a.classList.contains('cuenta-card--abierta')) a.before(tapas);
     const barra = cu.querySelector('.cuenta-card__barra').outerHTML;
     cara(0);
   });

@@ -16,16 +16,18 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 const FILAS = [
   ['fechas', 'Abrir la tarjeta', [
     ['mis', 'Abre su tarjeta', 'Lo que se mira seguido: cuánto pagar, hasta cuándo, cuánto debe y cuánto cupo le queda.'],
-    ['mis', 'Toca "Mi tarjeta"', 'Todo lo demás de esa tarjeta, en el mismo lugar.', { cara: 1 }],
+    ['mis', 'Toca "Mi tarjeta"', 'Todo lo demás de esa tarjeta y, al final, qué le cobran.', { cara: 1 }],
     ['fechas', 'Toca "Fecha de corte"', 'Una ventana corta explica las dos fechas.'],
     ['mis', 'No pagó a tiempo', 'Dice qué día debía pagar.', { vencida: true }],
     ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }],
     ['mis', 'Celular muy pequeño, "Mi tarjeta"', 'Los cuatro datos caben sin cortarse.', { w: 320, cara: 1 }]]],
-  ['aviso', 'Saber que la tarjeta está por vencer', [
-    ['vence', 'Escribe cuándo vence', 'Al agregarla o corregirla, si quiere. Nunca se piden los números de la tarjeta.'],
+  ['aviso', 'Completar sus datos y saber que está por vencer', [
+    ['mis', 'Le faltan datos', 'El botón dice cuántos faltan. Cada dato vacío se toca y se agrega.', { cara: 1, cuota: null, corte: null, vence: false }],
+    ['vence', 'Escribe cuándo vence', 'Toca "Agrégalo", si quiere. Nunca se piden los números de la tarjeta.'],
     ['ini', 'Un mes antes', 'Sale en Inicio, en Pendientes. Se ve al abrir Finko: cerrado no puede avisar.'],
     ['nueva', 'Toca "Ya la tengo"', 'Escribe la fecha de la nueva y el aviso se va.'],
-    ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }]]],
+    ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }],
+    ['mis', 'Abre una de las dos', 'Los dos botones salen encima de la que abrió, con su color.', { dos: true, abre: 1 }]]],
   ['llave', 'Tener la llave de Bre-B a la mano', [
     ['mis', 'Abre su cuenta', 'La llave sale tapada en parte.', { cuenta: 0, llaves: 1 }],
     ['mis', 'Toca "Copiar"', 'Queda lista para pegarla en un mensaje.', { cuenta: 0, llaves: 1, toca: '.cuenta-card--abierta .zz-copia' }],
@@ -41,7 +43,7 @@ const FILAS = [
     ['otro', 'Toca "Es otro valor"', 'DISEÑO ANTERIOR: es la ventana de hoy en la app. Ahí escribe el valor.', { cuota: null, cara: 1 }],
     ['mis', 'Toca "No me la cobran"', 'La tarjeta dice "No cobra".', { cuota: 0, cara: 1 }]]],
   ['cobros', 'Entender un cobro', [
-    ['C', 'Toca "¿Qué me cobra esta tarjeta?"', 'Escoge lo que hace, sin saber cómo se llama el cobro.'],
+    ['C', 'Toca "¿Qué me cobra esta tarjeta?"', 'Está en "Mi tarjeta". Escoge lo que hace, sin saber cómo se llama el cobro.'],
     ['C-manejo', 'No usa la tarjeta', 'Una frase y un ejemplo con la suma.'],
     ['C-interes', 'Paga a cuotas', 'Ve cuánto paga de más.'],
     ['C-moneda', 'Compra en dólares', 'Ve cuánto le suman por pasarla a pesos.'],
@@ -76,13 +78,13 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0 } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : 'intermedio', tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true, ...conLlave(1) }],
-    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
   const ini = id === 'ini';
   await p.goto(`${servidor.url}/#${ini ? 'dashboard' : 'tesoreria'}`);
@@ -91,10 +93,11 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   await p.waitForTimeout(900);
   if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
   else if (cuenta >= 0) await p.evaluate((i) => { const a = document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)')[i]; if (!a.classList.contains('cuenta-card--abierta')) a.querySelector('.list-item__detalle').click(); }, cuenta);
-  else if (!cerrada) await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .list-item__detalle').click());
+  else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
+  if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
   if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
-  if (cara) await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .zz-caras button:last-child').click());
+  if (cara) await p.evaluate(() => document.querySelector('.zz-caras button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .cuenta-card__pide:not(#zz-corte)').click());
   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
   await p.waitForTimeout(id === 'otro' || toca ? 1300 : 350);
