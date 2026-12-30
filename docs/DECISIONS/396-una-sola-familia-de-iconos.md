@@ -24,6 +24,11 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
   - **No se fuerza ni se vuelve disfraz:** un objeto real de la casa o la calle, no una bandera ni un mapa.
   - Entre las ideas que se le muestran, varias salen de esa búsqueda, y se dice cuál.
 
+- **D6. Un ícono no se hace solo para llamar la atención** (Carlos Mario, 2026-12-29). Tres condiciones; la 3 es la más importante y, si chocan, manda:
+  1. **Primero, su relación con Colombia.**
+  2. **Una figura totalmente distinta** a la de los demás, para diferenciarlo.
+  3. **Se ve muy bien en pequeño:** se mira a 24 px, de día y de noche, antes de mostrarlo. El que no pasa no se muestra.
+
 ## Consecuencias
 
 - Los dibujos que el usuario hizo en Illustrator salen de la app al cambiar. Sus originales no se tocan.
