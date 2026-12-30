@@ -22,7 +22,7 @@ Si ya habías empezado algo de esto, déjalo escrito en el PR para que no se hag
 | Qué | Dónde | En qué va |
 |---|---|---|
 | Registrar | PR 281, `claude/registrar-me-llego` | Gasté ya tiene sus casos dibujados y falta su visto; después, Recibí, Presté, Retiré y Transferí |
-| Íconos y manual | PR 298, `claude/project-thread-e1z3gw` | escogidos los 45; falta su visto |
+| Íconos y manual | PR 298, `claude/project-thread-e1z3gw` | los 62, aprobados; falta ponerlos en la app |
 | Reglas | PR 300, `claude/project-thread-9fkvli` | falta unirlo |
 
-Lo escogido en Registrar y en los íconos no está aprobado ni en la app.
+Lo escogido en Registrar no está aprobado. Nada de esto está en la app.
