@@ -33,7 +33,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. **"Cambiar una respuesta":** tres opciones. Sin empezar. **La sigue la cuenta de Astrid** (Carlos Mario, 2026-12-29).
+1. **"Cambiar una respuesta":** [tres opciones](pantallas/por-escoger-cambiar.webp), por escoger. Recomendada: la 1, tocar la respuesta en la conversación. La lleva la cuenta de Carlos Mario.
 2. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
 3. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
 4. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
@@ -54,6 +54,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `gaste.mjs` | todo el recorrido, hasta la 8 |
 | `ocho.mjs`, `nueve.mjs` | "¿Quieres agregar algo más?" y la factura |
 | `diez.mjs`, `once.mjs` | "Escribir qué fue" y cómo se ve ya escrito |
+| `doce.mjs` | "Cambiar una respuesta" |
 | `mov2.mjs`, `algo-ideas.mjs`, `foto-ideas.mjs`, `fac-ideas.mjs` | los íconos |
 
 Los colores exactos están en el ADR 381, D40, D41, D43 y D45. Al quedar en la app, se borra esta carpeta.
