@@ -14,10 +14,10 @@ const VINO = '--tj-alto:#6d0710;--tj-bajo:#2e0106;--tj-luz:#8d101b';
 const CASA = '<path fill="currentColor" fill-rule="evenodd" d="M15.44 5.54l-.06 .28l-.05 0l-1.38-.66l-.55-.22l-.68-.21l-.41-.08l-.31-.02l-.31 .03l-.32 .07l-1.06 .35l-.85 .35l-.89 .44l-1.1 .63l-1.06 .68l-1.03 .74l-1.31 1.06l-.28 .31l-.3 .47l-.11 .24l-.05 .2l-.01 .2l.03 .19l.11 .26l.12 .17l.15 .14l.27 .18l.45 .17l.49 .09l.96 .01l.04 .04l-.1 .56l-.19 .56l-.35 .68l-.56 .8l-.19 .32l-.2 .52l-.1 .54l.01 .55l.08 .37l.12 .34l.14 .32l.18 .29l.21 .28l.47 .47l.27 .2l.6 .33l.65 .24l.69 .15l.48 .05l.5 0l1.13-.14l.64 .15l.65 .09l.65 .05l.65 0l.97-.09l.96-.2l.66 .1l.67 .04l.66-.05l.65-.12l.62-.2l.58-.3l.53-.38l.51-.53l.27-.41l.2-.46l.08-.36l.04-.37l-.03-.56l-.16-.54l-.17-.35l-.57-.84l-.4-.71l-.15-.38l-.12-.38l-.1-.58l.04-.04l.62 .02l.65-.07l.45-.13l.29-.14l.3-.24l.12-.16l.09-.18l.06-.3l-.01-.21l-.05-.21l-.24-.46l-.36-.45l-.76-.65l-1.2-.92l.06-.56l.24-1.19l-.02-.26l-.12-.24l-.24-.12l-.23-.05l-1.81 0l-.22 .07l-.17 .14z"/>';
 /* Los íconos aprobados de Transferí y Retiré (relevo/iconos-una-familia/registrar.json). */
 const TARJ = (y) => `<rect x="3" y="${y}" width="50" height="35" rx="5.500" fill="#fff"/><path d="M3 ${y + 11}h50" stroke="#000" stroke-width="6"/><path d="M10 ${y + 26}h10" stroke="#000" stroke-width="4" stroke-linecap="round"/>`;
-/* Pagar: la tarjeta con su visto. Avance: un billete que sale de la tarjeta. Dibujos nuevos, falta su visto. */
+/* Pagar: la tarjeta con su visto. Mis compras: la bolsa con su valor. Dibujos nuevos, falta su visto. */
 const ICONOS = {
   pagar: `${TARJ(9)}<circle cx="47" cy="44" r="17.500" fill="#000"/><circle cx="47" cy="44" r="14" fill="#fff"/><path d="M40 44.500l5 5 9.500-10.500" fill="none" stroke="#000" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/>`,
-  avance: `<rect x="3" y="3" width="58" height="27" rx="5.500" fill="#fff"/><path d="M3 11.500h58" stroke="#000" stroke-width="5"/><path d="M11 23h42" stroke="#000" stroke-width="4.500" stroke-linecap="round"/><path d="M15 23h34v35a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#fff" stroke="#000" stroke-width="3.500" paint-order="stroke"/><circle cx="32" cy="43" r="10" fill="#000"/><g transform="translate(32 43) scale(1)" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>`,
+  compras: `<path d="M22 24v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M11 19h42a3.500 3.500 0 0 1 3.500 3.200l3 34a5 5 0 0 1-5 5.800H9.500a5 5 0 0 1-5-5.800l3-34A3.500 3.500 0 0 1 11 19z" fill="#fff"/><path d="M22 19v7M42 19v7" stroke="#000" stroke-width="4" stroke-linecap="round"/><g transform="translate(32 43) scale(1.45)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>`,
   transferir: '<path d="M60.500 4.500L4.500 27c-2.700 1.100-2.700 4.700.1 5.700L22 38.500z" fill="#fff"/><path d="M62 7L27 41l-1 15.500c0 2.700 3 3.800 4.700 1.800L38 49.500l11.500 6.300c1.900 1 4 .1 4.500-2L63.500 9z" fill="#fff"/><circle cx="14" cy="50" r="13.500" fill="#000"/><circle cx="14" cy="50" r="11" fill="#fff"/><g transform="translate(14 50) scale(0.9)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>', retirar: '<path d="M6 1h52a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 12h40" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><g transform=""><rect x="18" y="12" width="28" height="34" rx="3.500" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle cx="32" cy="29" r="8.12" fill="#000"/><circle cx="32" cy="17" r="1.700" fill="#000"/><circle cx="32" cy="41" r="1.700" fill="#000"/></g><path d="M11 64V50c0-4 2-7 5-10l8-8c4-4 9 1 6 5l-4 6h16c5 0 5 6.500 1 7 3 1 3 6-1 6.500 1 3-1 7.500-4 7.500z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>' };
 const negra = (m) => (m.texto ?? '#fff').toLowerCase() !== '#ffffff';
 
@@ -92,7 +92,9 @@ const CSS = `
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:nth-last-child(2){padding-bottom:62px}
 
-@container (max-width:17rem){.bols .ic{width:26px;height:26px}.bols>div span{gap:7px;font-size:1rem}`;
+@container (max-width:19.5rem){.bols .ic{width:25px;height:25px}.bols>div span{gap:6px;font-size:1rem}}
+@container (max-width:16rem){.bols .ic{display:none}}
+`;
 
 /** El bolsillo de cuero, con su costura y la muesca del dedo. */
 function bolsillo(opciones) {
@@ -137,5 +139,5 @@ export function pintar(cuentas, tarjetas) {
   };
   poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas, [['transferir', 'Transferir'], ['retirar', 'Retirar']]);
   document.getElementById('tesoreria-transferir')?.remove();
-  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar'], ['avance', 'Avance']]);
+  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar'], ['compras', 'Mis compras']]);
 }
