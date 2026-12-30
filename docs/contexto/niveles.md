@@ -1,6 +1,6 @@
 # Ficha de contexto: Niveles de experiencia
 
-> Revisado: 2026-12-28 (ADR 384: el nivel en Tu perfil).
+> Revisado: 2026-12-30 (el signo de pregunta, según el nivel).
 
 > Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >

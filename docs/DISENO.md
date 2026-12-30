@@ -11,9 +11,9 @@
 | Sobre... | Manda | Por qué |
 |---|---|---|
 | las reglas de diseño | **este archivo** | "Contexto", en el lienzo, es su copia |
-| una pantalla que ya está en la app | **la app y su ADR** | es lo que se usa |
-| una pantalla aprobada sin programar | **el lienzo** | es lo último aprobado |
-| un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | con pruebas |
+| una pantalla en la app | **la app y su ADR** | es lo que se usa |
+| una aprobada sin programar | **el lienzo** | es lo último aprobado |
+| un color, tamaño o espacio | **`tokens.css` y `themes.css`** | con pruebas |
 
 **Para que sigan iguales:**
 
@@ -125,6 +125,6 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo qu
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirar todos sus casos y compararlo con la app y este archivo. Decir qué choca.
+1. Compararlo, en todos sus casos, con la app y este archivo. Decir qué choca.
 2. Usar lo que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
-3. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.
+3. Escribir el ADR: qué se apartó del lienzo y por qué. Desde ahí manda.
