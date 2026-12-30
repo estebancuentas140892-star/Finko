@@ -13,9 +13,9 @@
 ### Al empezar
 
 1. Correr `pnpm run relevo`: lee este archivo en `main` y en la rama de cada PR abierto. Con el número de un PR, cómo seguirlo.
-2. **Si otra cuenta ya tiene ese frente, no se hace:** se le dice al usuario en qué va.
+2. **Si otra cuenta ya lleva ese mismo diseño, no se hace:** se le avisa al usuario ([METODO](METODO.md), 8).
 3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso. El bloque dice:
-   - **Rama,** PR, cuenta y última subida, con hora. **Qué es,** en una línea.
+   - **Rama,** PR, cuenta y última subida, con hora. **Qué diseño lleva,** exacto: "la esquina del tema", no "Primera impresión".
    - **Ya funciona:** lo que está subido y probado.
    - **Siguiente paso:** uno, exacto. **Sin probar** y **lo que se espera,** si hay.
 4. **Número de ADR:** el siguiente libre entre `main`, este archivo y los títulos de los PR abiertos. Se anota en el bloque y en el título del PR.
@@ -29,7 +29,7 @@ Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mens
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. **Dibujar en el lienzo, una cuenta a la vez:** la que figura en la sección 3. Si otra lo necesita, se lo dice al usuario. **Lo acordado no espera turno:** se aplica en su apartado ([cómo](relevo/lienzo-al-dia.md)).
+3. **En el lienzo, cada cuenta cambia solo el diseño que lleva,** sin esperar turno ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
