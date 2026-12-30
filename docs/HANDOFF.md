@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: el paisaje en toda la primera vez. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: si se equivoca con el nombre. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,8 +29,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**El paisaje, en toda la primera vez - 2026-12-30**
-Cuadros 2, 3 y 4 (falta 3 y 4): el color solo en el logo y un solo verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1186.
+**Si se equivoca con el nombre - 2026-12-30**
+Triángulo con sombrero y la mano de Tino ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1186.
 
 **"¿Cómo te llamas?" con paisaje - 2026-12-29**
 De día o de noche según la hora, sin líneas: todo flota y de noche cada espacio lleva su color ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). SW v1184.

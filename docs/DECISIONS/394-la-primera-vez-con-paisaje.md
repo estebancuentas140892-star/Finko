@@ -1,7 +1,7 @@
 # ADR 394: El paisaje y sus colores, en toda la primera vez
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada. Astrid aprobó los cuadros 2, 3 y 4 en el lienzo (2026-12-29) y después corrigió el 3 y el 4 (D17 a D20), que esperan su visto. Sale en la SW v1186.
+- **Estado:** Aceptada en parte. En la app desde la SW v1186, solo en "¿Cómo te llamas?": el aviso con sombrero (D8) y el verde de "Continuar" (D10), que Astrid pidió publicar. Lo demás, corregido (D17 a D20), espera su visto.
 - **Alcance:** en el teléfono, "¿Dónde tienes tu dinero?", "Dime cuánto hay", "¿Dónde más tienes?", "¿Dónde más?" y "Entra con tu familia". Extiende el [392](392-como-te-llamas-con-paisaje.md) y cambia el [385](385-la-primera-vez-para-todos.md) D10 y D22 y el [390](390-tino-escribe-y-el-codigo-con-numeros.md) en esas pantallas.
 
 ## Contexto

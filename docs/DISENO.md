@@ -122,13 +122,13 @@ Se guarda primero en [`relevo/`](relevo/). Lleva:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
 - **Una a la vez.** Hoy, la 1.
-- **Adentro:** el **recorrido** en la app de hoy, por apartados con número y nombre: qué pasa con cada botón, al deslizar, volver o equivocarse, en claro y oscuro; "Tócalo"; y, al lado, su **"Posible falla"**. [Sin versiones](relevo/lienzo-al-dia.md).
+- **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
 
 ---
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirarlo completo, con sus casos especiales y el "Tócalo".
+1. Mirarlo completo, con sus casos especiales.
 2. Compararlo con la app y este archivo. Decir qué contradice antes de programar.
 3. Usar las piezas que ya existen. Lo nuevo entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.

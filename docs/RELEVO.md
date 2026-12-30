@@ -51,15 +51,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
-- **El cuadro 2** (394, con la D35 del PR 281), aprobado: sale con el 3 y el 4. **Falta** probar "Entra con tu familia" con dos teléfonos.
-- **Regla estricta para las cuatro cuentas:** [cada apartado, una sola vez, y nada de pruebas hasta "aprobado"](relevo/lienzo-al-dia.md). El lienzo ya quedó así, con copia.
+- **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md). La 1 se está armando así.
 - La 4.1 es [el ejemplo](DISENO.md); cada logo, [en sus tamaños](contexto/niveles.md).
-- **Se espera** su visto: 3 y 4 (corregidos) a 9, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
+- **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** su visto del 5 al 9 y qué fallas se corrigen; el responsable y el correo de los textos legales.
+- Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

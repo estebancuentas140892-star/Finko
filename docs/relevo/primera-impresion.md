@@ -7,18 +7,18 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | en la app, con paisaje, la mano de Tino y el aviso naranja (ADR 392 y 394) | nada |
-| ¿Dónde tienes tu dinero? | en la app: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
-| Dime cuánto hay | en la app (ADR 390 y 394) | nada |
-| ¿Dónde más tienes? | en la app, con Tino | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
-| Entra con tu familia | en la app (ADR 390 y 394) | que la pruebe con dos teléfonos |
+| ¿Cómo te llamas? | en la app, con paisaje, la mano de Tino y el aviso naranja (ADR 392 y 394) | lo que diga de "Qué encontré", en la ventana 1 |
+| ¿Dónde tienes tu dinero? | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
+| Dime cuánto hay | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto |
+| ¿Dónde más tienes? | en la app como antes; el estilo nuevo, por publicar | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
+| Entra con tu familia | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto, y que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**Astrid aprobó los cuadros 2, 3 y 4** en el lienzo el 2026-12-29 (ADR 394). Ese día corrigió el 3 y el 4 (D17 a D20): **no se publica ninguno hasta su "apruebo el 3 y el 4"**. "En la app", arriba, vale desde esa publicación. Los cuadros 5, 7, 8 y 9 son esas mismas pantallas con un error, al cerrar la app, en otros celulares y con ayudas: en la app ya llevan el estilo.
+**Astrid pidió publicar solo "Si se equivoca con el nombre"** (2026-12-29): el triángulo con sombrero, la mano de Tino y el verde de "Continuar". Salió sin nada de las demás pantallas. **Todo lo que dice "por publicar"** está programado en la rama `claude/project-thread-qj7g1a` y espera su visto a la ventana 1.
 
 ## Qué espera su visto
 
-- **Los cuadros 5 a 9,** por su número, y cuáles errores se corrigen: 1, 3, 4 y 6.
+- **La ventana 1 completa,** por su número ([cómo](lienzo-al-dia.md)), y cada cosa de "Qué encontré".
 - **Los colores de las catorce secciones** ([imagen](colores/guia.jpg), [395](../DECISIONS/395-los-colores-no-se-confunden.md) D1), todos a la vez. Listos en [`por-aprobar.patch`](colores/por-aprobar.patch): `git apply --3way`, `node scripts/huellas.js` y probar.
 - **El triángulo rojo** en "No se guardó tu dinero" (en el mismo archivo). Hoy va en naranja. Amplía la regla "rojo, solo vencido": con su visto se corrigen DISENO y OBJETIVO.
 - **La ruana** ([imagen](../aprobado/primera-impresion-iconos.jpg)) también en la categoría Familia y en "Tu perfil", donde hay una figura provisional.
