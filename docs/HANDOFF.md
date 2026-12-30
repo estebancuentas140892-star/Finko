@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: sin 4x1000 entre cuentas propias. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: el tope de renta desde 2027. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El tope de renta desde 2027 - 2026-12-30**
+Ingresos de 1.040 UVT ([ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md)). SW v1194.
+
 **Sin 4x1000 entre cuentas propias - 2026-12-30**
 Desde 2027, por la Ley 2646 ([ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md)). SW v1193.
 
@@ -40,9 +43,6 @@ Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394]
 
 **Al abrir por primera vez, y el triángulo pequeño - 2026-12-30**
 Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
-
-**Finko abre como el celular - 2026-12-30**
-Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
 
 ---
 

@@ -106,8 +106,8 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### El 4x1000 y la renta en 2027 (cuenta de Esteban)
-- En la app (SW v1193): entre cuentas propias no se paga (ADR 403).
-- **Se espera** su sí: desde el año 2027, declara quien reciba 1.040 UVT (Ley 2646, art. 54; `TOPES_RENTA_UVT`).
+- En la app: entre cuentas propias no se paga (ADR 403), y declara quien reciba 1.040 UVT desde 2027 (ADR 404).
+- **Se espera** su respuesta: que esos traslados no sumen como consignación.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
