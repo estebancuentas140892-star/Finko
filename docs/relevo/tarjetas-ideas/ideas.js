@@ -18,6 +18,7 @@ const TARJ = (y) => `<rect x="3" y="${y}" width="50" height="35" rx="5.500" fill
 const ICONOS = {
   pagar: `${TARJ(9)}<circle cx="47" cy="44" r="17.500" fill="#000"/><circle cx="47" cy="44" r="14" fill="#fff"/><path d="M40 44.500l5 5 9.500-10.500" fill="none" stroke="#000" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/>`,
   compras: `<path d="M22 24v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M11 19h42a3.500 3.500 0 0 1 3.500 3.200l3 34a5 5 0 0 1-5 5.800H9.500a5 5 0 0 1-5-5.800l3-34A3.500 3.500 0 0 1 11 19z" fill="#fff"/><path d="M22 19v7M42 19v7" stroke="#000" stroke-width="4" stroke-linecap="round"/><g transform="translate(32 43) scale(1.45)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>`,
+  copiar: '<rect x="6" y="4" width="36" height="42" rx="7" fill="#fff"/><rect x="17" y="14" width="44" height="50" rx="10" fill="#000"/><rect x="21" y="18" width="36" height="42" rx="7" fill="#fff"/><path d="M30 31h18M30 40h18M30 49h11" stroke="#000" stroke-width="4.6" stroke-linecap="round"/>',
   transferir: '<path d="M60.500 4.500L4.500 27c-2.700 1.100-2.700 4.700.1 5.700L22 38.500z" fill="#fff"/><path d="M62 7L27 41l-1 15.500c0 2.700 3 3.800 4.700 1.800L38 49.500l11.500 6.300c1.900 1 4 .1 4.500-2L63.500 9z" fill="#fff"/><circle cx="14" cy="50" r="13.500" fill="#000"/><circle cx="14" cy="50" r="11" fill="#fff"/><g transform="translate(14 50) scale(0.9)" fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round"><path d="M3.900-3.300C3-4.900 1.600-5.300 0-5.300c-2.300 0-4 1-4 2.700C-4 .9 4-.9 4 2.600 4 4.300 2.300 5.300 0 5.300c-1.700 0-3.200-.5-4-2M0-7.800v15.600"/></g>', retirar: '<path d="M6 1h52a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 12h40" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><g transform=""><rect x="18" y="12" width="28" height="34" rx="3.500" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle cx="32" cy="29" r="8.12" fill="#000"/><circle cx="32" cy="17" r="1.700" fill="#000"/><circle cx="32" cy="41" r="1.700" fill="#000"/></g><path d="M11 64V50c0-4 2-7 5-10l8-8c4-4 9 1 6 5l-4 6h16c5 0 5 6.500 1 7 3 1 3 6-1 6.500 1 3-1 7.500-4 7.500z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>' };
 const negra = (m) => (m.texto ?? '#fff').toLowerCase() !== '#ffffff';
 
@@ -29,9 +30,9 @@ function logo(m) {
   return `<svg viewBox="${caja}" aria-hidden="true"><defs><linearGradient id="${g}" x1="4" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse">${tinta.map((c, i) => `<stop offset="${i / (tinta.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>${cuerpo.replace(/fill="(?!none|#fe0086)[^"]*"/g, `fill="url(#${g})"`)}</svg>`;
 }
 /** Un ícono de la familia, en el metal del hilo: lo negro del dibujo es hueco. */
-function icono(n) {
+function icono(n, tinta) {
   const g = `tji${serie++}`;
-  return `<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0cf"/><stop offset=".45" stop-color="#e7c08a"/><stop offset=".7" stop-color="#f6dcae"/><stop offset="1" stop-color="#c89552"/></linearGradient><mask id="${g}m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">${ICONOS[n]}</mask></defs><rect width="64" height="64" fill="url(#${g})" mask="url(#${g}m)"/></svg>`;
+  return `<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0cf"/><stop offset=".45" stop-color="#e7c08a"/><stop offset=".7" stop-color="#f6dcae"/><stop offset="1" stop-color="#c89552"/></linearGradient><mask id="${g}m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">${ICONOS[n]}</mask></defs><rect width="64" height="64" fill="${tinta ?? `url(#${g})`}" mask="url(#${g}m)"/></svg>`;
 }
 
 const CSS = `
@@ -57,7 +58,13 @@ const CSS = `
 .tj-dat{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:.875rem;font-weight:500;min-height:116px;align-content:center}
 .tj-dat .icon{width:17px;height:17px;--fk-icon-size:17px;vertical-align:-3px;margin-left:4px}
 .tj-dat u,.tj-cob{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.tj-cob{grid-column:1/-1;font-size:1rem;font-weight:700}
-.tj-llave{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.tj-llave i{font-style:normal;font-weight:700;font-size:.9375rem;padding:9px 18px;border-radius:18px;background:color-mix(in srgb,currentColor,transparent 86%)}
+.tj-llave{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.tj-llave i{font-style:normal}
+.cop{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border-radius:22px;font-size:1rem;font-weight:700}
+.cop .ic{width:21px;height:21px;filter:drop-shadow(0 1px .5px rgb(0 0 0/.35))}
+.cop1{color:#fff;padding:0 18px 0 15px;background:radial-gradient(70% 90% at 25% 0,rgb(255 255 255/.16),transparent),linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),inset 0 -2px 2px rgb(0 0 0/.4),0 2px 2px rgb(0 0 0/.35),0 6px 10px -3px rgb(0 0 0/.5)}
+.cop1::after{content:"";position:absolute;inset:4px;border:1.5px dashed var(--hilo);border-radius:18px;opacity:.85}
+.cop2{color:#12352a;background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 rgb(0 0 0/.22),0 2px 3px rgb(0 0 0/.31),0 7px 12px -2px rgb(0 0 0/.4)}
+.cop3{color:var(--tj-letra);background:linear-gradient(160deg,color-mix(in oklab,var(--tj-alto),#fff 26%),color-mix(in oklab,var(--tj-alto),var(--tj-bajo) 45%));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.55),inset 0 -2px 0 rgb(0 0 0/.3),0 2px 3px rgb(0 0 0/.31),0 7px 12px -2px rgb(0 0 0/.4)}
 .tj-bar{height:9px;margin-top:8px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--tj-letra),transparent 76%);box-shadow:inset 0 1px 2px rgb(0 0 0/.3)}.tj-bar i{display:block;height:100%;border-radius:9px;background:var(--tj-letra)}
 .zz{--neutro:linear-gradient(180deg,#464c57,#343a44);--sombra:inset 0 1.5px 0 rgb(255 255 255/.16),inset 0 -2px 3px rgb(0 0 0/.3),0 6px 12px -5px rgb(0 0 0/.6);--rojo:#ffb3b0}
 .light-theme .zz{--neutro:linear-gradient(180deg,#fff 40%,#e9f1ec);--sombra:inset 0 1.5px 0 #fff,inset 0 -2px 2px rgb(22 66 58/.12),0 6px 12px -5px rgb(22 66 58/.4);--rojo:#a81d29}
@@ -119,7 +126,7 @@ const pago = (d) => (d.tipo === 'cuenta'
   : `<div class="tj-pago"><p class="tj-k">${d.vencida ? '<span class="tj-venc">Venció el 15 de diciembre</span>' : 'Paga hasta el 10 de enero'}</p><p class="tj-c">${$(d.pago)}</p></div>`);
 const pares = (d) => [['Debes', $(d.debe)], ['Cupo que te queda', $(d.cupo - d.debe)]];
 const barra = (d) => `<div class="tj-bar"><i style="width:${(100 * d.debe) / d.cupo}%"></i></div>`;
-const llave = '<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i>Copiar</i></div></div></div>';
+const llave = () => `<div class="tj-cu"><div class="tj-dat"><div class="tj-llave"><div>Tu llave de Bre-B<b><u>•••• 4567</u></b></div><i class="cop cop${window.COP ?? 1}">${icono('copiar', (window.COP ?? 1) > 1 ? 'currentColor' : undefined)}Copiar</i></div></div></div>`;
 const dos = (d) => `<div class="tj-dos">${pares(d).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
 /* El sobregiro, solo en una corriente: es dinero prestado y nunca suma a "Tienes". */
 const usado = (d) => (d.usado ? `<div class="tj-dos"><div>Debes de sobregiro<b>${$(d.usado)}</b></div><div>Te queda<b>${$(d.sobregiro - d.usado)}</b></div></div><div class="tj-bar"><i style="width:${(100 * d.usado) / d.sobregiro}%"></i></div>` : '');
@@ -134,7 +141,7 @@ function tarjeta(d) {
   const m = resolverMarca(d.banco), credito = d.tipo === 'credito';
   const cab = (fin) => `<div class="tj-cab"><span class="tj-logo">${logo(m)}</span><div><h3>${d.banco}</h3><p>${d.que}</p></div>${fin}</div>`;
   const [una, otra, faltas] = credito ? ['Mi pago', 'Mi tarjeta', d.falta ? 3 : 0] : ['Mi dinero', 'Mi cuenta', (d.gmf ? 0 : 1) + ('sobregiro' in d && !d.sobregiro ? 1 : 0)];
-  const cara = d.cara ? (credito ? datos(d) : datosCuenta(d)) : `<div class="tj-cu">${pago(d)}${credito ? dos(d) + barra(d) : usado(d)}</div>${credito ? '' : llave}`;
+  const cara = d.cara ? (credito ? datos(d) : datosCuenta(d)) : `<div class="tj-cu">${pago(d)}${credito ? dos(d) + barra(d) : usado(d)}</div>${credito ? '' : llave()}`;
   const dentro = d.abierta ? `<div class="tj-frente">${cab(d.que === 'Billetera digital' ? '' : CHIP)}${cara}</div><div class="tj-bot"><span class="${d.cara ? 'no' : 'si'}">${una}</span><span class="${d.cara ? 'si' : 'no'}">${otra}${faltan(faltas)}</span></div>` : cab(`<b>${credito ? `<small>Debes</small>${$(d.debe)}` : $(d.saldo)}</b>`);
   return `<article class="tj ${d.tipo}${d.abierta ? ' ab' : ''}" style="${tonos(m)}">${dentro}</article>`;
 }
