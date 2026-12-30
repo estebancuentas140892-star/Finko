@@ -12,6 +12,8 @@
 | Letra al doble: no se ve nada | **Escogió "Sin agrandar la letra"** (2026-12-30): en estas dos pantallas la letra se queda en su tamaño normal |
 | Celular acostado: las casillas chocan arriba | Margen en los cuatro lados |
 | Inicio, con las casillas viejas de color | Casillas claras con el logo suelto e íconos nuevos en la barra. Arriba, **escogió "Con el paisaje"** (2026-12-30); con el primer lugar puesto, pasa al verde de siempre |
+| Inicio acostado: la barra cortaba a Tino (Carlos Mario) | Sin Tino, con el saludo en el centro de su lado |
+| Mucho espacio encima de "¡Mucho gusto, Laura!" (Astrid) | El saludo, a la altura de la flecha, centrado y sin tocarla; Tino crece un poco |
 
 Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los demás celulares](inicio-otros-tamanos.webp).
 

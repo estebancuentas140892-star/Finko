@@ -23,3 +23,8 @@
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 660px) {
   body:not(.kid) .primer-uso .pu--lugares:not(.pu--lista, .pu--abierto, .pu--pide) .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { padding-inline: 4px; font-size: 14px; }
 }
+/* 4. El saludo, a la altura de la flecha de volver, centrado y sin tocarla. */
+@media (min-height: 741px) and (max-width: 1023px) and (orientation: portrait) {
+  .pu--lugares.pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { margin-top: -48px; }
+  .pu--lugares.pu--nombre:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo > b { padding-inline: 58px; font-size: min(2.05rem, 8vw); line-height: 1.2; }
+}
