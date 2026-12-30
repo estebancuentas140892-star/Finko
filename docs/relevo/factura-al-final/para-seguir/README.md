@@ -34,7 +34,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 3. Lo que falta, en orden
 
-1. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
+1. La factura cuando se abre después: [tres opciones](pantallas/por-escoger-factura-despues.webp), por escoger. Recomendada: la 1, tocar el dato. No dice "Te quedan", porque la cuenta ya cambió. El ícono de "Ver recibo" es provisional.
 2. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
 3. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
 4. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
@@ -55,6 +55,7 @@ El taller cambia la app de verdad en el navegador y le toma la foto.
 | `ocho.mjs`, `nueve.mjs` | "¿Quieres agregar algo más?" y la factura |
 | `diez.mjs`, `once.mjs` | "Escribir qué fue" y cómo se ve ya escrito |
 | `doce.mjs` | "Cambiar una respuesta" |
+| `trece.mjs` | la factura cuando se abre después (con `MUESTRA=` la ruta de `hablar/`) |
 | `mov2.mjs`, `algo-ideas.mjs`, `foto-ideas.mjs`, `fac-ideas.mjs` | los íconos |
 
 Los colores exactos están en el ADR 381, D40, D41, D43 y D45. Al quedar en la app, se borra esta carpeta.
