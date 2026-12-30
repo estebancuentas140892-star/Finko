@@ -44,8 +44,9 @@ const CSS = `
 .zz{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.2}
 #sec-tesoreria .zz-caja{container-type:inline-size;width:100%}
 .zz *{box-sizing:border-box}
-.tj{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:0 0 26px;color:var(--tj-letra);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.2),0 -3px 8px rgb(0 0 0/.18),0 8px 16px -6px rgb(0 0 0/.42)}
-.tj+.tj{margin-top:-18px}.tj:last-child{padding-bottom:10px}.tj.ab{padding-bottom:28px}.tj.ab:last-child{padding-bottom:14px}
+.tj{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:0 0 56px;color:var(--tj-letra);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.2),0 -3px 8px rgb(0 0 0/.18),0 8px 16px -6px rgb(0 0 0/.42)}
+/* Cada tarjeta sigue recta por detrás de la siguiente: así no se le ven las esquinas de abajo. */
+.tj+.tj{margin-top:-48px}.tj.ab{padding-bottom:58px}
 .tj p,.tj h3{margin:0;color:inherit}.tj-c,.tj-dos b,.tj-dat b,.tj-n{white-space:nowrap}
 .tj-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 11px;min-height:50px;padding:9px 15px 0 12px}
 .tj-cab>div:not(.chip){flex:1 1 auto;min-width:0}
@@ -81,7 +82,7 @@ const CSS = `
 .tj-dat{min-height:0;padding:11px 0 3px}
 /* Los dos botones, abajo: al alcance del dedo. */
 .tj-bot{padding-top:7px}.tj-bot span{border-radius:10px 10px 16px 16px}.tj-bot .no:first-child{border-radius:10px 10px 10px 16px}.tj-bot .no:last-child{border-radius:10px 10px 16px 10px}
-.credito.ab{padding-bottom:25px}.credito.ab:last-child{padding-bottom:7px}
+.credito.ab{padding-bottom:55px}
 /* Por renglones: el logo con su nombre, el pago y lo demás, todo en el mismo margen. */
 .ab .tj-logo{width:46px;height:46px}.ab .tj-cu{padding-top:4px}
 @container (max-width:19rem){.zz .tj-c{font-size:1.75rem}.tj-dos{font-size:.8125rem}}
@@ -89,13 +90,13 @@ const CSS = `
 /* La billetera: la última tarjeta queda metida en el bolsillo. El de las cuentas lleva "Transferir o retirar". */
 .zz{padding:0 5px;--c1:#8f5733;--c2:#54301b;--hilo:#e7c08a}
 .zz:not(.light-theme *){--c1:#6d4229;--c2:#371e11}
-.bols{position:relative;z-index:1;margin:-22px -5px 0;height:var(--alto);filter:drop-shadow(0 -2px 3px rgb(0 0 0/.4)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}
+.bols{position:relative;z-index:1;margin:-52px -5px 0;height:var(--alto);filter:drop-shadow(0 -2px 3px rgb(0 0 0/.4)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}
 .bols svg.cuero{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bols>div{position:absolute;inset:auto 8px 9px;display:grid;grid-template-columns:1fr 1fr}
 .bols>div span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
 .bols>div span+span{border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
-.zz .tj:nth-last-child(2){padding-bottom:32px}
+.zz .tj:nth-last-child(2){padding-bottom:62px}
 
 @container (max-width:17rem){.bols .ic{width:26px;height:26px}.bols>div span{gap:7px;font-size:1rem}`;
 

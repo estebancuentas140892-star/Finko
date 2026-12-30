@@ -10,7 +10,7 @@
 - **Por renglones:** el logo con su nombre y, al otro lado, el chip; el pago en grande; debe y cupo con su barra; abajo, "Mi pago" y "Mi tarjeta".
 - **Solo el botón que no se está viendo va hundido,** en el color de la tarjeta. Los datos nunca van en un hueco.
 - **La billetera de cuero,** bajita, de la que salen las tarjetas, con "Transferir" y "Retirar" y sus íconos aprobados. La fila de hoy sale. La de las tarjetas de crédito también lleva dos opciones.
-- **Las tarjetas, montadas una sobre otra,** sin separación, también la abierta.
+- **Las tarjetas, montadas una sobre otra,** sin separación, también la abierta. La de atrás sigue recta por detrás: nunca se le ven las esquinas de abajo.
 - **Los logos ya aprobados** en "¿Dónde tienes tu dinero?" (ADR 394 D16), en metal limpio y sin contorno.
 
 **Lo que propone Claude, falta su visto:**
