@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -49,19 +49,18 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-29, 11:10 p. m.)
-Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la app.
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:10 a. m.)
+Escogido no es aprobado.
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que apruebe Gasté, ya con sus casos; después, los otros cuatro.
-- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. Los 62, aprobados. **Siguiente paso:** ponerlos en la app.
 - **Reglas,** PR 300: falta unirlo.
-- **Para la cuenta de Astrid, en la ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397, [detalle](relevo/para-astrid.md)).
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares se acomodan a cada celular, "Otro lugar" va en "Curvas y puntas" (397) y el lienzo corta lo que pase de 8.000 px.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
-- **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
-- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md). La 1 se está armando así.
+- **"Decir tu nombre"** completa (394), en la app: SW v1187. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - La 4.1 es [el ejemplo](DISENO.md); cada logo, [en sus tamaños](contexto/niveles.md).
-- **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
+- **Se espera** su visto: las otras cinco funciones de la ventana 1, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Lo publicado (cuenta de Carlos Mario)
@@ -70,6 +69,11 @@ Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
+
+### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
+- En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
+- **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
+- **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
@@ -100,10 +104,6 @@ Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
-
-### Los íconos propios (cuenta de Linay)
-- En la app (ADR 353). Rama: `claude/project-thread-dy57rf`. [Plan](relevo/iconos-propios.md). En curso: colores (ADR 365).
-- **Se espera:** Antojos, Familia, Otros y el de Más. **Para el PR 150:** ver ese plan.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.

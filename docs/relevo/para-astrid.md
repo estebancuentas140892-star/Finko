@@ -3,7 +3,15 @@
 > **La cuenta de Carlos Mario ya tiene uso otra vez y sigue lo suyo** (2026-12-29, 11:10 p. m.). Reemplaza el aviso anterior, que decía que lo podías tomar todo. Se borra cuando "Otro lugar" quede lista.
 > Revisado: 2026-12-30.
 
-## Lo único que te toca
+## 1. El lienzo corta lo que pase de 8.000 px
+
+La ventana 1 medía 23.680 px de alto y Carlos Mario solo veía el principio. Ya está partida en seis cuadros, uno por función: `P-seccion` y `P-seccion-2` a `P-seccion-6`. **`scripts/lienzo.mjs` todavía arma uno solo:** antes de volver a correrlo, que escriba uno por función. Si no, se corta otra vez y quedan repetidos.
+
+## 2. "Decir dónde está tu dinero", en cada celular
+
+Carlos Mario pidió cuatro correcciones y cambiar Inicio después de "Lo hago después". Ya está dibujado en el lienzo; el arreglo, listo para llevar: [`lugares-que-se-acomodan/`](lugares-que-se-acomodan/README.md).
+
+## 3. La lista de "Otro lugar"
 
 **En tu ventana 1, la lista que abre "Otro lugar"** pasa a "Curvas y puntas", la regla que Carlos Mario escogió para toda cuadrícula. Hoy su fila del medio va toda curva. "¿Dónde tienes tu dinero?" ya cumple.
 
@@ -13,7 +21,7 @@
 - Si un botón cierra el conjunto, la última fila lleva sus dos puntas en el borde de afuera, y el botón, puntas arriba y curvas abajo.
 - Curva de 28 y punta de 14.
 
-Está en Contexto, punto 9, y en el ADR 397 (PR 298). Cambia el D12 del ADR 385.
+Está en Contexto, punto 9, y en el ADR 397. Cambia el D12 del ADR 385.
 
 ## Lo que sigue la cuenta de Carlos Mario
 
@@ -22,7 +30,7 @@ Si ya habías empezado algo de esto, déjalo escrito en el PR para que no se hag
 | Qué | Dónde | En qué va |
 |---|---|---|
 | Registrar | PR 281, `claude/registrar-me-llego` | Gasté ya tiene sus casos dibujados y falta su visto; después, Recibí, Presté, Retiré y Transferí |
-| Íconos y manual | PR 298, `claude/project-thread-e1z3gw` | los 62, aprobados; falta ponerlos en la app |
+| Íconos y manual | PR 298 | en la app desde el 2026-12-30 (SW v1188) |
 | Reglas | PR 300, `claude/project-thread-9fkvli` | falta unirlo |
 
-Lo escogido en Registrar no está aprobado. Nada de esto está en la app.
+Lo escogido en Registrar no está aprobado. De esta lista, solo los íconos están en la app.

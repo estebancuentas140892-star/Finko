@@ -12,6 +12,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(iconos): una sola familia de íconos en toda la app · 2026-12-30
+
+SW v1188. [ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md), ficha [categorias](contexto/categorias.md). Aprobada por Carlos Mario, viendo los 62 juntos y después en la app.
+
+- Cambian las categorías, Más, el buscador y tres de la barra. Los de Registrar llegan con el PR 281; los avisos de Inicio, en su turno.
+- Cada archivo es una sola figura sin color. El color se cambia en `COLORES`, de `scripts/metal-iconos.js`, que escribe su metal de día y de noche. La página bajó 180 KB.
+- Los fondos suaves de las secciones (`--fk-parte-*`) se aclaran de día y se oscurecen de noche: varios íconos se perdían en su botón. Una prueba pide 3 a 1.
+- El [manual de marca](marca/README.md) queda en `main`, para las cuatro cuentas.
+
+### feat(primera-impresion): "Decir tu nombre", completa · 2026-12-30
+
+SW v1187. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23 y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D14. Aprobada por Astrid en el lienzo, en claro y oscuro.
+
+- Con el celular acostado, los tres documentos quedan a la vista, todo va centrado y el paisaje termina redondo arriba y abajo.
+- La X de los documentos es la esquina de su ventana, hundida y sin línea. También al abrirlos desde Ajustes.
+- "Lo que aceptas" va en claro de día, con el título verde; de noche, dorado.
+- En la pantalla de los niños, "Continuar" lleva el mismo verde oscuro.
+- Las otras cinco funciones de la primera vez no cambian: esperan su visto.
+
 ### feat(primera-impresion): si se equivoca con el nombre · 2026-12-30
 
 SW v1186. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8 y D10, y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D12. Astrid pidió publicar solo esta parte.
@@ -869,47 +888,3 @@ SW v1087. [ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), fichas [i
 - El fondo que no está a la mano ahora cuenta en el total, con su nota. En lo que puedes gastar, nunca.
 - El fondo de arriba lleva el verde de la barra y su misma curva en las puntas de abajo.
 - Principiante lee también cuánto es para cada día. Salen los cuadros de los días.
-
-### style(aspecto): ASP.6, la barra de abajo con la moneda dorada · 2026-12-25
-
-SW v1086. [ADR 307](DECISIONS/307-la-barra-con-la-moneda-dorada.md), fichas [aspecto-telefono](contexto/aspecto-telefono.md) e [identidad](contexto/identidad.md).
-
-- Va de borde a borde, con su curva en las puntas de arriba y una línea clara que la sigue. Los íconos son de metal, con cuatro dibujos propios.
-- Registrar es una moneda. En Principiante mide 48 px y no 56, para que quepa su nombre.
-- La ventana abierta lleva una marca y una luz que se corren al cambiar, y su ícono en dorado. Las otras no se apagan.
-- En celulares pequeños, la barra tapaba el botón de Fijos, Deudas, Movimientos y Análisis cuando están vacías. Ahora cabe.
-- Con "reducir movimiento", cada cambio de tamaño tarda cerca de un segundo en pintarse. Ya pasaba antes; queda sin tocar.
-
-### fix(telefono): cinco errores: nombres largos, inversiones, CDT vencido, dos tarjetas e ingresos · 2026-12-25
-
-Cierra BUG-046, 047, 057, 066 y 067. SW v1085. [ADR 306](DECISIONS/306-los-casos-al-limite.md). Fichas [telefonos](contexto/telefonos.md) ("Casos al límite"), [inversion](contexto/inversion.md), [movimientos](contexto/movimientos.md), [por-resolver](contexto/por-resolver.md), [anotar](contexto/anotar.md) y [mano](contexto/mano.md).
-
-- **Nombres larguísimos y valores de 12 cifras (066):** las 16 pantallas del teléfono y sus ventanas los muestran completos. El nombre baja de renglón, la cifra baja entera y la grande se achica.
-- También: un emoji salía partido en las iniciales, lo que pesa poco decía "0 %" y el círculo para elegir cuenta no se veía en claro.
-- En el computador, a 1024 px, la página se corría de lado.
-- **"Nuevo ingreso" (067):** en un teléfono bajito, "Cesantías" y "Otro" quedaban por debajo de la pantalla y no había cómo llegar.
-- **Inversión en Movimientos (046):** poner dinero en una inversión bajaba la cuenta sin explicarlo. Tiene su fila, y lo que pone Distribuir, la suya. Lo que Distribuir puso **antes** de hoy no guardó su cuenta: va sumado en la fila del registro.
-- Al eliminar una inversión, cada parte vuelve a la cuenta de donde salió. Antes todo volvía a la primera.
-- **CDT vencido (047):** la fila dice "Venció el...", Inicio lo pone en Por resolver y el Calendario marca el día. Finko no sabe si se renovó: lo pregunta y se puede dejar para después.
-- **Dos tarjetas de crédito (057):** "almuerzo 30 mil con tarjeta de crédito" salía de la cuenta de siempre. Ahora pide con cuál y no guarda sin eso. "La Visa Bancolombia" ya distingue entre dos tarjetas del mismo banco.
-- Nuevo: BUG-068, los nombres larguísimos en el computador.
-
-### style(aspecto): ASP.5, la barra de abajo en verde noche · 2026-12-25
-
-SW v1084. [ADR 305](DECISIONS/305-la-barra-de-abajo-verde-noche.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md).
-
-- Va de borde a borde, con el verde de la portada de Inicio en los dos temas. Lo abierto se marca en dorado, no con el color de su sección.
-- El + deja de sobresalir y pasa de amarillo a crema. "Registrar" se lee debajo solo en Principiante; el lector de pantalla lo dice siempre.
-- Había tres recetas de la barra, una encima de otra: queda una, en `aspecto.css`. Los estilos calculados se compararon antes y después de borrar las otras.
-- `a11y-gastos` fallaba a ratos: axe medía el color de las iniciales mientras la pantalla aparecía. Ahora espera a que termine.
-
-### style(inicio): ASP.4, el dinero junto y los logos con su color · 2026-12-25
-
-SW v1083. [ADR 304](DECISIONS/304-la-portada-de-inicio-verde-noche.md), fichas [inicio](contexto/inicio.md) y [aspecto-telefono](contexto/aspecto-telefono.md).
-
-- La parte de arriba de Inicio va en verde noche, sin figuras. El saludo queda junto al logo y el ojo, al lado de la cifra: ya no hay dos.
-- Bancos, Efectivo y el fondo suben a esa parte y reemplazan "Dónde está tu dinero". El fondo dice "de ese dinero" porque no se suma aparte.
-- Inicio ya no abre la lista de cuentas: tocar lleva a Mis cuentas o al Fondo. Las pruebas de esa lista se cambiaron por las de la figura nueva.
-- Los logos van sobre el degradado de su marca. El archivo de un banco ya no trae fondo: quien agregue uno llena `fondo` en `BANCOS_CO`.
-- Primer uso: cada lugar lleva el color de su banco y "Otro lugar" ofrece ocho más. Antes, Nu o BBVA quedaban guardados como "Otro", sin logo.
-- Los casos extremos (nombres larguísimos, valores de billones, cero, negativo, oculto) son regla de revisión en [DISENO](DISENO.md), sección 6.

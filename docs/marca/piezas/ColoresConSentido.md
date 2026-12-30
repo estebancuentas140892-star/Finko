@@ -1,0 +1,1 @@
+Un color, una sola idea ([ADR 365](../../DECISIONS/365-un-color-una-sola-idea.md)). Antes de usar uno de estos cuatro, revisar que signifique lo mismo. El rojo también puede venir en el logo de un banco.

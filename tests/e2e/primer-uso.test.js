@@ -161,7 +161,7 @@ test.describe('primer uso (ADR 271)', () => {
     const encima = () => page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)?.closest('.modal-overlay')?.id);
     await onb(page).getByRole('button', { name: 'Leer lo que aceptas' }).click();
     for (const [id, titulo] of [['terminos-y-condiciones', 'Términos'], ['tratamiento-de-datos-personales', 'Tratamiento'], ['politica-de-privacidad', 'Política']]) {
-      await onb(page).locator(`[data-doc="${id}"]`).click();
+      await onb(page).locator(`.pu-hoja--leer [data-doc="${id}"]`).click();
       await expect(page.locator('#modal-legal-title')).toContainText(titulo);
       await expect(page.locator('#modal-legal-body h1, #modal-legal-body h2, #modal-legal-body h3').first()).toBeVisible();
       await expect.poll(encima).toBe('modal-legal');
@@ -176,6 +176,25 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(onb(page).locator('.pu-hoja--leer')).toHaveCount(0);
     await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
+  });
+
+  test('con el celular acostado los tres documentos quedan a la vista, sin "Leer" (ADR 394 D22)', async ({ page }) => {
+    await page.setViewportSize({ width: 780, height: 360 });
+    await page.goto('/');
+    const leer = onb(page).getByRole('button', { name: 'Leer lo que aceptas' });
+    await expect(leer).toBeHidden();
+    await expect(onb(page).locator('.pu-docs > button')).toHaveCount(3);
+    // El paisaje termina redondo arriba y abajo, y la X del documento es la esquina de su ventana (D21 y D23).
+    await expect(onb(page).locator('.pu-llegada')).toHaveCSS('border-top-right-radius', '28px');
+    await onb(page).locator('.pu-docs [data-doc="politica-de-privacidad"]').click();
+    await expect(page.locator('#modal-legal-title')).toContainText('Política');
+    await expect(page.locator('#modal-legal .modal__close')).toHaveCSS('position', 'absolute');
+    await page.keyboard.press('Escape');
+    await expect(onb(page).locator('.pu-docs [data-doc="politica-de-privacidad"]')).toBeFocused();
+    // Parado, o muy pequeño, sigue "Leer".
+    await page.setViewportSize({ width: 393, height: 873 });
+    await expect(leer).toBeVisible();
+    await expect(onb(page).locator('.pu-docs')).toBeHidden();
   });
 
   test('un toque doble no abre lo que aparece debajo del dedo (ADR 378 D2)', async ({ page }) => {

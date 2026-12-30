@@ -1,0 +1,43 @@
+@media (max-width: 1023px) {
+  body:not(.kid) .ini-lugares .pu-lugares > .pu-lugar { background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font-weight: var(--fk-font-semibold); }
+  body:not(.kid) .ini-lugares .pu-lugar > .logo-suelto { width: min(0.74 * var(--logo), 8.6vh); height: min(0.74 * var(--logo), 8.6vh); }
+  body:not(.kid, .light-theme) .ini-lugares { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); }
+}
+
+@media (max-width: 1023px) and (orientation: portrait) {
+  .ini-lugares { container: pantalla / inline-size; }
+  @container pantalla not (min-width: calc(15.9rem + 16px)) {
+    body:not(.kid) #sec-dash .ini-lugares .pu__tino { display: none; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-llegada { flex: none; --portada-aire: 24px; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo { padding-bottom: 14px; font-size: min(1rem, 5.4vw); }
+    body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo > b { font-size: min(1.9rem, 8vw); line-height: 1.15; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-globo.pu-globo > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-cuadro.pu-cuadro { flex: 1 1 auto; margin-top: -24px; padding-top: 34px; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-cuadro.pu-cuadro > .pu__donde { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares { display: flex; flex: 1 1 auto; flex-direction: column; gap: 5px; --logo: 56px; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { --cuadro: 14px; flex: 1 1 0; flex-direction: row; justify-content: flex-start; gap: 16px; aspect-ratio: auto; min-height: 44px; max-height: 92px; padding: 2px 16px 2px 20px; font-size: min(1.0625rem, 7.2vw); text-align: left; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares > .pu-lugar:first-child { --cuadro: 28px 28px 14px 14px; }
+    body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares > .pu-lugar:last-child { --cuadro: 14px 14px 28px 28px; }
+  }
+}
+@media (max-height: 700px) and (max-width: 1023px) and (orientation: portrait) { body:not(.kid) #sec-dash .ini-lugares .pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: 1.17; min-height: 0; gap: 5px; } }
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) #sec-dash[data-llegada="lugares"] > .perfil-inicio { position: absolute; top: 0; left: 0; z-index: 3; width: 36vw; box-sizing: border-box; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] .ini-lugares.ini-lugares { flex-direction: row; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada { flex: 0 0 34%; margin: 0; padding-top: 58px; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo > b { font-size: min(1.9rem, 3.5vw); white-space: normal; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo > span { font-size: min(1.0625rem, 2.2vw); }
+  body:not(.kid) #sec-dash .ini-lugares .pu__tino { max-height: none; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-cuadro.pu-cuadro { flex: 1; min-width: 0; margin: 0 calc(50% - 50vw) 0 14px; padding: 24px 22px calc(var(--tras-barra, 0px) + 20px); }
+  body:not(.kid) #sec-dash .ini-lugares .pu-cuadro::before { content: none; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugares.pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: auto; min-height: 0; gap: 4px; padding: 4px; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-lugar.pu-lugar > .logo-suelto { width: min(48px, 12vh); height: min(48px, 12vh); }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) #sec-dash[data-llegada="lugares"].active { padding-top: 0; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] > .perfil-inicio.perfil-inicio { top: 10px; left: 0; margin: 0; padding: 0 12px 0 16px; width: 34vw; }
+  body:not(.kid) #sec-dash .ini-lugares .pu-llegada.pu-llegada::before { background-position: center 0%; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) { body:not(.kid) #sec-dash[data-llegada="lugares"] .ini-lugares.ini-lugares { margin-top: -18px; } body:not(.kid) #sec-dash[data-llegada="lugares"] .ini-lugares .pu-cuadro.pu-cuadro { padding-top: 26px; } }

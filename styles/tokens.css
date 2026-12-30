@@ -319,7 +319,7 @@
      Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
      nunca va solo: siempre con su nombre o su ícono. `-fuerte` es para el
      ícono y la figura. El rojo sigue siendo solo de lo vencido. */
-  --fk-parte-gast: linear-gradient(150deg, #8a4b0b, #693700);   /* durazno */
+  --fk-parte-gast: linear-gradient(150deg, #6b2f10, #521f06);   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
   --fk-dia-pieza: linear-gradient(155deg, #55300e, #432408);     /* una pieza de Día a día */
   --fk-dia-otras: linear-gradient(155deg, #3d2a1a, #312114);     /* las demás juntas y las que faltan */
@@ -327,13 +327,13 @@
   --fk-dia-trazo: #ffd3ae;     /* el dibujo de una categoría */
   --fk-dia-riel: #6e3e14;      /* lo que falta de una barra */
   --fk-dia-raya: #2c3633;
-  --fk-parte-fijos: linear-gradient(150deg, #0a7894, #035a70);   /* cielo */
+  --fk-parte-fijos: linear-gradient(150deg, #0a4a74, #063558);   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
-  --fk-parte-deudas: linear-gradient(150deg, #7a2c43, #581b2d);   /* rosado */
+  --fk-parte-deudas: linear-gradient(150deg, #6d273c, #4e1828);   /* rosado */
   --fk-parte-deudas-fuerte: #feb7b9;
-  --fk-parte-presupuesto: linear-gradient(150deg, #75740c, #5a5906);   /* amarillo */
+  --fk-parte-presupuesto: linear-gradient(150deg, #62610a, #4c4b05);   /* amarillo */
   --fk-parte-presupuesto-fuerte: #f5dd4b;
-  --fk-parte-fondo: linear-gradient(150deg, #0b7f5a, #045c40);   /* verde */
+  --fk-parte-fondo: linear-gradient(150deg, #0a7251, #04533a);   /* verde */
   --fk-parte-fondo-fuerte: #9dfda1;
   --fk-parte-apartados: linear-gradient(150deg, #26420a, #142600);   /* oliva */
   --fk-parte-apartados-fuerte: #a5bc74;
@@ -343,13 +343,13 @@
   --fk-parte-inversion-fuerte: #43e0cc;
   --fk-parte-tesoreria: linear-gradient(150deg, #15127a, #0a0756);   /* azul */
   --fk-parte-tesoreria-fuerte: #627fe1;
-  --fk-parte-movimientos: linear-gradient(150deg, #5a430d, #3f2d05);   /* café */
+  --fk-parte-movimientos: linear-gradient(150deg, #58420d, #3e2c05);   /* café */
   --fk-parte-movimientos-fuerte: #be8d68;
-  --fk-parte-personales: linear-gradient(150deg, #862f8c, #671f6c);   /* fucsia */
+  --fk-parte-personales: linear-gradient(150deg, #67246c, #4f1853);   /* fucsia */
   --fk-parte-personales-fuerte: #f299fd;
-  --fk-parte-agenda: linear-gradient(150deg, #5566b8, #3f4f98);   /* lila */
+  --fk-parte-agenda: linear-gradient(150deg, #343e70, #26305d);   /* lila */
   --fk-parte-agenda-fuerte: #d6ceff;
-  --fk-parte-analisis: linear-gradient(150deg, #5a6064, #43484b);   /* gris azul */
+  --fk-parte-analisis: linear-gradient(150deg, #3e4245, #2e3234);   /* gris azul */
   --fk-parte-analisis-fuerte: #a8b4c5;
   --fk-parte-config: linear-gradient(150deg, #2e2d2a, #1e1d1b);   /* arena */
   --fk-parte-config-fuerte: #f6edd7;
@@ -511,6 +511,7 @@
   --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
   --fk-aceptar-apretada: inset 0 9px 14px rgba(60, 40, 0, 0.72);
   --fk-huella: radial-gradient(closest-side, rgba(50, 32, 0, 0.62) 45%, rgba(50, 32, 0, 0.34) 78%, transparent);
+  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
@@ -532,6 +533,7 @@
   /* El triángulo con sombrero (ADR 394 D8) y el verde de Continuar (D10). */
   --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
   --fk-aviso-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
+  --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
   --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
   --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
   --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);

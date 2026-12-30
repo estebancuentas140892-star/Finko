@@ -29,6 +29,8 @@
 
 `1 Primera impresión · EN DISEÑO`. El único número es el de la sección: **nada de 1.1 ni 1.2.** Los estados: `EN DISEÑO`, `APROBADO`, `EN PAUSA`.
 
+**Un cuadro por función, de 8.000 px de alto como máximo:** lo que pase de ahí, el lienzo lo corta y nadie lo ve (2026-12-30). La sección sigue siendo una sola página.
+
 De arriba abajo, claro a la izquierda y oscuro a la derecha:
 
 1. **Cada función, con su título en palabras:** "Decir tu nombre", "Agregar un gasto fijo".

@@ -655,7 +655,7 @@ export const CATEGORIA_ICONO = {
   'Bus, taxi y apps':   'p-bus',
   'Moto':               'p-moto',
   'Carro':              'p-carro',
-  'Carro o moto':       'p-carro-o-moto',
+  'Carro o moto':       'p-carro',
   'Vivienda':           'i-home',
   'Salud':              'p-salud',
   'Educación':          'p-educacion',
