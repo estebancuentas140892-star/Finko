@@ -1,6 +1,6 @@
 # ADR 404 - El tope de ingresos para declarar renta, desde 2027
 
-**Estado:** Propuesta (2026-12-30). Programada, sin publicar: falta el sí de Esteban.
+**Estado:** Aceptada por Esteban (2026-12-30). En la app desde el SW v1194. Falta su respuesta sobre D4, que deja la app como estaba.
 **Fecha:** 2026-12-30
 
 ---

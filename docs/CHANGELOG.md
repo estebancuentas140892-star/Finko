@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(analisis): el tope de ingresos para declarar renta, por año · 2026-12-30
+
+SW v1194. [ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md). Ley 2646 de 2026, artículo 54.
+
+- 1.040 UVT desde el año 2027; lo de 2026 sigue en 1.400. Los otros topes no cambian.
+- La ley no dice el año: sale del artículo 338 de la Constitución.
+
 ### fix(mis-cuentas): entre cuentas propias no hay 4x1000 · 2026-12-30
 
 SW v1193. [ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md). Ley 2646 de 2026, artículo 137, leída firmada.

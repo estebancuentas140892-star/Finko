@@ -392,6 +392,6 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
 | 400 | [Cómo se distribuye el texto](400-como-se-distribuye-el-texto.md) | Aceptada, falta en la app (completa DISENO, sección 6) |
 | 402 | [El Calendario cuenta lo atrasado de otros meses](402-el-calendario-cuenta-lo-atrasado.md) | Aceptado (completa D1 del 081) |
-| 404 | [El tope de ingresos para declarar renta, desde 2027](404-el-tope-de-renta-desde-2027.md) | Propuesta, sin publicar |
+| 404 | [El tope de ingresos para declarar renta, desde 2027](404-el-tope-de-renta-desde-2027.md) | Aceptada |
 | 403 | [Entre cuentas propias no hay 4x1000](403-entre-cuentas-propias-no-hay-4x1000.md) | Aceptada (cambia D3 del 165) |
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |
