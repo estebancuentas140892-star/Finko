@@ -59,7 +59,7 @@ Lo que está en tu celular sigue ahí.
 
 La app, sus dibujos y sus textos son de `[nombre del responsable]`. No los copies ni los vendas sin permiso.
 
-**Lo que anotas es tuyo.** Los logos de los bancos y las marcas son de sus dueños. No tenemos ningún acuerdo con ellos: solo te ayudan a reconocer tus cuentas.
+**Lo que anotas es tuyo.** Los logos de los bancos y las marcas son de sus dueños. No tenemos ningún acuerdo con ellos: solo te ayudan a reconocer tus cuentas. Más en [Marcas y licencias](marcas-y-licencias.md).
 
 ## ¿A quién le escribo?
 

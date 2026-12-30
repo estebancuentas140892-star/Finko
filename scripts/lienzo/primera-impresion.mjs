@@ -105,7 +105,7 @@ async function abrirDoc(p, id) {
 async function abrirDocumento(p) {
   await p.locator('.pu-leer-uno').click();
   await p.waitForTimeout(400);
-  await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click();
+  await p.locator('.pu-hoja [data-doc="terminos"]').click();
   await p.waitForTimeout(500);
 }
 async function volverAEntrar(p) {
@@ -212,11 +212,10 @@ export default {
           { id: 'cerro-nombre', titulo: 'Cierra Finko y vuelve', dice: 'Empieza de nuevo. Nada se guarda sin su permiso.' },
         ] },
         { titulo: 'Si quiere, toca “Leer”', escenarios: [
-          { id: 'n-leer', titulo: 'Toca “Leer”', dice: 'Escoge cuál de los tres quiere leer.', antes: abrirLeer },
+          { id: 'n-leer', titulo: 'Toca “Leer”', dice: 'Escoge cuál de los dos quiere leer.', antes: abrirLeer },
           { id: 'documento', titulo: 'Abre los términos', dice: 'El documento sale encima.' },
           { id: 'documento-baja', titulo: 'Desliza el documento', dice: 'Se lee hasta el final. Lo de atrás no se mueve y la X queda a la mano.' },
-          { id: 'n-datos', titulo: 'Abre “Tratamiento de mis datos”', dice: 'Igual que los términos.', antes: (p) => abrirDoc(p, 'tratamiento-de-datos-personales') },
-          { id: 'n-privacidad', titulo: 'Abre “Política de privacidad”', dice: 'Igual que los términos.', antes: (p) => abrirDoc(p, 'politica-de-privacidad') },
+          { id: 'n-datos', titulo: 'Abre “Tus datos”', dice: 'Igual que los términos.', antes: (p) => abrirDoc(p, 'tus-datos') },
           { id: 'n-leer-dos', titulo: 'Toca “Leer” dos veces seguidas', dice: 'Se abre una sola vez.', antes: async (p) => { await p.locator('.pu-leer-uno').dblclick(); await p.waitForTimeout(600); } },
           { id: 'n-leer-fuera', titulo: 'Toca afuera', dice: 'Se cierra, y el nombre sigue ahí.', antes: async (p) => { await nombre(p, 'Laura', false); await abrirLeer(p); await p.mouse.click(200, 120); await p.waitForTimeout(600); } },
           { id: 'documento-cierra', titulo: 'Cierra el documento', dice: 'Vuelve a la lista, por si quiere leer otro.' },
@@ -254,9 +253,7 @@ export default {
         { id: 'n-mensaje-si', titulo: 'Mi propuesta', dice: 'Dice qué pasó y pide solo el nombre.', antes: async (p) => { await nombre(p, '3001234567'); await continuar(p); await p.evaluate((t) => { const n = document.querySelector('#onboarding-nombre'); n.value = t; n.style.fontSize = '17px'; n.style.height = '48px'; const w = document.createTreeWalker(document.querySelector('.pu-nombre .pu-falta'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/número/.test(w.currentNode.data)) w.currentNode.data = 'Es un mensaje. Escribe tu nombre.'; }, 'Bancolombia: Transferiste $50.000 desde tu…'); } },
         { id: 'n-letra', titulo: 'Usa el celular con la letra al doble', dice: 'La letra de esta pantalla casi no crece, para que todo quepa. Quien ve poco no la puede leer mejor.', propongo: 'que la letra crezca, y que Tino le deje el espacio.', ancho: 360, alto: 780, letra: 200, antes: nada },
         { id: 'n-sin-red', titulo: 'Se va el internet la primera vez', dice: 'Puede seguir, pero Tino no carga y queda una imagen rota. Lo vi solo en la primera visita, antes de que Finko termine de guardarse en el celular.', propongo: 'cargar a Tino desde el principio y, si no llega, dejar el paisaje solo.', antes: async (p) => { await p.context().setOffline(true); await lugares(p); } },
-        { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos-y-condiciones"]').click(); await p.waitForTimeout(700); } },
-        { id: 'n-doc-estilo', titulo: 'El documento tiene el estilo anterior', dice: 'La X ya va en la esquina, como pediste. El fondo y la letra del título todavía no son los de las demás ventanas de aquí.', propongo: 'el mismo fondo y el mismo título de “Lo que aceptas”.', antes: (p) => abrirDocumento(p) },
-        { id: 'n-doc-viejo', titulo: 'Los términos dicen algo que ya no es', dice: 'Dicen que Finko no tiene cuentas ni sincroniza, y en la misma pantalla está “Tengo un código familiar”, que sí lo hace.', propongo: 'corregir los textos. Necesitan tu visto y el de un abogado.', antes: async (p) => { await abrirDocumento(p); } },
+        { id: 'n-doc-red', titulo: 'Sin internet, abre los términos', dice: 'El documento no carga y dice “Intenta de nuevo”, pero no hay dónde. También, solo la primera vez.', propongo: 'decir “No hay internet” y poner el botón “Intentar otra vez”.', antes: async (p) => { await abrirLeer(p); await p.context().setOffline(true); await p.locator('.pu-hoja [data-doc="terminos"]').click(); await p.waitForTimeout(700); } },
       ],
     },
   ],

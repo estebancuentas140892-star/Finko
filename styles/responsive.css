@@ -317,7 +317,6 @@
   .perfil-inicio__ajustes,
   .vencidos-card__link,
   .prioridades-card__link,
-  .actividad-reciente__ver-todo,
   .accesos-inicio__personalizar,
   .hero-gastos__ojo,
   .hero-gastos__mes-btn {
@@ -327,7 +326,6 @@
   .perfil-inicio__ajustes::after,
   .vencidos-card__link::after,
   .prioridades-card__link::after,
-  .actividad-reciente__ver-todo::after,
   .accesos-inicio__personalizar::after,
   .hero-gastos__ojo::after,
   .hero-gastos__mes-btn::after {

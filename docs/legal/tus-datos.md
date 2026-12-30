@@ -83,7 +83,7 @@ No tienes que pagar nada. Escríbenos a `[correo de contacto]`.
 - **Una pregunta:** respondemos en máximo 10 días hábiles. Si necesitamos más, te avisamos, y son 5 más
 - **Un reclamo:** en máximo 15, y hasta 8 más si te avisamos
 
-Si no quedas conforme, puedes quejarte ante la Superintendencia de Industria y Comercio: www.sic.gov.co
+Si no quedas conforme, puedes quejarte ante la Superintendencia de Industria y Comercio: [www.sic.gov.co](https://www.sic.gov.co)
 
 ## ¿Quién responde por ellos?
 

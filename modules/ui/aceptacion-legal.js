@@ -52,16 +52,14 @@ export function renderBloqueAceptacion() {
         <input type="checkbox" name="acepto" required aria-required="true" />
         <span>
           Acepto los
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="terminos-y-condiciones">Términos y condiciones</button>,
-          la
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="politica-de-privacidad">Política de privacidad</button>
-          y el
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="tratamiento-de-datos-personales">Tratamiento de datos personales</button>.
+          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="terminos">Términos de uso</button>
+          y el tratamiento de
+          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="tus-datos">mis datos</button>.
         </span>
       </label>
     </div>
     <p class="onboarding__note">
-      Tus datos viven solo en tu dispositivo.
+      Tus datos se guardan en tu dispositivo. Con cuenta, también en la nube.
     </p>`;
 }
 

@@ -30,7 +30,7 @@ describe('los documentos, al día', () => {
 
   it('pide leer los textos legales si cambia qué se guarda o a dónde se conecta', () => {
     expect(pideLegales(['modules/infra/nube.js'])).toBe(true);
-    expect(pideLegales(['vercel.json', 'docs/legal/politica-de-privacidad.md'])).toBe(false);
+    expect(pideLegales(['vercel.json', 'docs/legal/tus-datos.md'])).toBe(false);
     expect(pideLegales(['modules/ui/franja.js'])).toBe(false);
   });
 

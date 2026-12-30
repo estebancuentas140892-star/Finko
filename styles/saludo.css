@@ -90,7 +90,7 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   body:not(.kid) .primer-uso .pu--saludo > .pu-llegada.pu-llegada { border-radius: 0 28px 28px 28px; }
 }
 @media (orientation: landscape) and (min-width: 40em) and (min-height: 21.8em) and (max-height: 520px) and (max-width: 1023px) {
-  html:not([data-teclado]) .pu--saludo .pu-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  html:not([data-teclado]) .pu--saludo .pu-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .pu-docs > button { min-height: 48px; padding: 4px 8px; border: 0; border-radius: var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: var(--fk-font-bold) 0.9375rem/1.2 var(--fk-font-display); text-align: center; text-wrap: balance; cursor: pointer; }
   html:not([data-teclado]) .pu--saludo .pu-leer-uno { display: none; }
   html:not([data-teclado]) .pu--saludo .pu-casilla:has(> .pu-leer-uno) > .pu-aceptar { padding-right: 14px; }
@@ -100,8 +100,12 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
 }
 /* La X de los documentos es la esquina de su ventana, como en "Lo que aceptas" (ADR 394 D21). */
 @media (max-width: 1023px) {
-  body:not(.kid) #modal-legal .modal { box-shadow: var(--fk-hoja-luz); }
-  body:not(.kid) #modal-legal .modal__header { padding-right: calc(var(--fk-esquina-ancho) + 8px); }
+  /* La misma hoja que "Lo que aceptas": fondo, título y X (ADR 398). */
+  body:not(.kid) #modal-legal .modal { background: linear-gradient(90deg, var(--fk-noche-abajo-1), var(--fk-noche-abajo-2)); box-shadow: var(--fk-hoja-luz); }
+  body.light-theme:not(.kid) #modal-legal .modal { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); }
+  body:not(.kid) #modal-legal .modal__header { justify-content: center; min-height: 62px; padding: 6px var(--fk-esquina-ancho); border: 0; background: none; }
+  body:not(.kid) #modal-legal .modal__title { padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; filter: var(--fk-letrero-sombra); }
+  body:not(.kid) #modal-legal .modal__body { padding: 4px 12px calc(20px + env(safe-area-inset-bottom, 0px)); }
   body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; margin: 0; border-radius: 0 0 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda); }
   body:not(.kid) #modal-legal .modal__header > .modal__close::before { content: none; }
   body:not(.kid) #modal-legal .modal__header > .modal__close:active { background: var(--fk-esquina-apretada); transform: none; }

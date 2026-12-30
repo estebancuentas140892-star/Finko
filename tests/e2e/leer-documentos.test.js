@@ -14,9 +14,9 @@ for (const [aparato, viewport] of [['teléfono', { width: 393, height: 787 }], [
       await page.goto('/');
       const encima = () => page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)?.closest('.modal-overlay')?.id);
       await expect.poll(encima).toBe('aceptacion-legal');
-      await page.locator('#aceptacion-legal [data-doc="terminos-y-condiciones"]').click();
+      await page.locator('#aceptacion-legal [data-doc="terminos"]').click();
       await expect.poll(encima).toBe('modal-legal');
-      await expect(page.locator('#modal-legal-body')).toContainText('En pocas palabras');
+      await expect(page.locator('#modal-legal-body')).toContainText('Finko es gratis y no es un banco');
       await page.keyboard.press('Escape');
       await expect.poll(encima).toBe('aceptacion-legal');
     });

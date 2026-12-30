@@ -1888,37 +1888,32 @@ test.describe('Centro Legal', () => {
     await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
   });
 
-  test('lista los 10 documentos y abre uno con su contenido real', async ({ page }) => {
-    const botones = page.locator('[data-action="abrir-legal"]');
-    await expect(botones).toHaveCount(10);
-
-    // B9: Términos y Privacidad quedan sueltos; los otros ocho, dentro del
-    // desplegable "Más documentos (8)".
-    await expect(page.locator('[data-action="abrir-legal"]:visible')).toHaveCount(2);
-
-    await page.locator('[data-action="abrir-legal"][data-doc="politica-de-privacidad"]').click();
+  test('los tres documentos a la vista, y uno abre por preguntas (ADR 398)', async ({ page }) => {
+    await expect(page.locator('[data-action="abrir-legal"]:visible')).toHaveCount(3);
+    await page.locator('[data-action="abrir-legal"][data-doc="tus-datos"]').click();
     await expect(page.locator('#modal-legal')).toHaveAttribute('data-open', '');
-    await expect(page.locator('#modal-legal-title')).toContainText('Política de privacidad');
+    await expect(page.locator('#modal-legal-title')).toHaveText('Tus datos');
     // La versión es solo para nosotros: ni en el título ni en el texto.
     await expect(page.locator('#modal-legal')).not.toContainText(/borrador|v0\.\d/i);
-    await expect(page.locator('#modal-legal-body')).toContainText('localStorage');
+    const pregunta = (texto) => page.locator('#modal-legal details').filter({ has: page.locator('summary', { hasText: texto }) });
+    await pregunta('¿Qué sale de mi celular?').locator('summary').click();
+    await expect(pregunta('¿Qué sale de mi celular?')).toContainText('Groq');
+    // Se abre una a la vez, y la que se toca queda a la vista.
+    await pregunta('¿Quién responde por ellos?').locator('summary').click();
+    await expect(page.locator('#modal-legal details[open]')).toHaveCount(1);
+    await expect(pregunta('¿Quién responde por ellos?').locator('summary')).toBeInViewport({ ratio: 1 });
   });
 
   test('un enlace interno (.md) cambia de documento sin cerrar el modal', async ({ page }) => {
-    await page.locator('[data-action="abrir-legal"][data-doc="politica-de-privacidad"]').click();
-    await expect(page.locator('#modal-legal-body')).toContainText('localStorage');
-
-    // politica-de-privacidad.md enlaza a tratamiento-de-datos-personales.md.
-    await page.locator('#modal-legal-body [data-doc-link="tratamiento-de-datos-personales"]').first().click();
-
-    await expect(page.locator('#modal-legal-title')).toContainText('Tratamiento de datos personales');
+    await page.locator('[data-action="abrir-legal"][data-doc="terminos"]').click();
+    await page.locator('#modal-legal summary', { hasText: '¿De quién es Finko?' }).click();
+    await page.locator('#modal-legal-body [data-doc-link="marcas-y-licencias"]').click();
+    await expect(page.locator('#modal-legal-title')).toHaveText('Marcas y licencias');
     await expect(page.locator('#modal-legal')).toHaveAttribute('data-open', '');
   });
 
   test('cierra el modal con el botón de cerrar', async ({ page }) => {
-    // "Aviso legal" vive dentro del desplegable de los ocho documentos (B9).
-    await page.locator('section[aria-labelledby="config-legal-title"] summary').click();
-    await page.locator('[data-action="abrir-legal"][data-doc="aviso-legal"]').click();
+    await page.locator('[data-action="abrir-legal"][data-doc="marcas-y-licencias"]').click();
     await expect(page.locator('#modal-legal')).toHaveAttribute('data-open', '');
 
     await page.locator('#modal-legal [data-action="modal-close"]').click();
@@ -6301,7 +6296,7 @@ test.describe('LEG.3 - volver a aceptar la Política de privacidad', () => {
     await aviso.locator('[name="acepto"]').check();
     await aviso.locator('button[type="submit"]').click();
     await expect(aviso).not.toHaveAttribute('data-open', '');
-    await expect.poll(async () => (await leerEstado(page)).config.legalAceptado.version).toBe('Borrador v0.2');
+    await expect.poll(async () => (await leerEstado(page)).config.legalAceptado.version).toBe('0.3');
   });
 
   test('el teléfono de un niño no lo pide', async ({ page }) => {

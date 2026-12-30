@@ -2,50 +2,36 @@
  * config/legal.js - catálogo del Centro Legal + carga de sus documentos.
  *
  * Los textos viven en `docs/legal/*.md` (fuente de verdad, LEG.1): este
- * módulo solo lista los documentos y los trae con `fetch` (mismo origen,
- * cacheados por el service worker para lectura offline). Sin lógica de
- * negocio ni DOM: `index.js` maneja el fetch real y el render del modal.
+ * módulo los lista, los trae con `fetch` (mismo origen, cacheados por el
+ * service worker para lectura offline) y arma su HTML. Sin DOM: `index.js`
+ * abre el modal.
  */
 
-/**
- * @typedef {{ id: string, titulo: string, archivo: string, destacado?: boolean }} DocumentoLegal
- */
+import { esc } from '../../infra/utils.js';
+import { mdToHtml } from '../../infra/markdown.js';
+
+/** @typedef {{ id: string, titulo: string, archivo: string }} DocumentoLegal */
 
 /**
- * Marca de versión del paquete legal. Los diez documentos siguen en borrador
- * mientras el checklist de `docs/legal/README.md` siga abierto (responsable,
- * contacto, licencia, revisión de abogado). Es solo para nosotros: ninguna
- * pantalla la muestra, y sirve para saber si hay que aceptar de nuevo. La aceptación obligatoria (LEG.2,
- * ui/aceptacion-legal.js y ui/onboarding.js) ya corre sobre esta versión: no
- * espera a que el paquete llegue a v1.0, solo hace explícito que se acepta
- * la vigente en cada momento.
+ * Versión del paquete legal. Solo es para nosotros: ninguna pantalla la
+ * muestra. Quien aceptó otra vuelve a aceptar (ui/aceptacion-legal.js).
  */
-export const VERSION_LEGAL = 'Borrador v0.2';
+export const VERSION_LEGAL = '0.3';
 
 /**
- * LEG.3: qué cambió desde la versión anterior, en una línea. El aviso
- * "Actualizamos nuestras políticas" lo dice para que la persona sepa qué
- * acepta. Se reescribe en cada subida de `VERSION_LEGAL`.
+ * LEG.3: qué cambió desde la versión anterior. Lo dice el aviso "Actualizamos
+ * nuestras políticas". Se reescribe en cada subida de `VERSION_LEGAL`.
  */
-export const CAMBIO_LEGAL = 'Cambió la Política de privacidad: Finko consulta en internet las tasas de cambio y la tasa de usura, y lee con IA la foto de un recibo que escanees. Ninguna de esas consultas lleva tus datos financieros.';
+export const CAMBIO_LEGAL = 'Ahora son cortas y por preguntas. Dicen qué se guarda en la nube si creas una cuenta, que la foto de un recibo se lee fuera de tu celular y que "Hablar" usa el servicio de voz de tu navegador.';
 
 /**
- * `destacado` (B9): Términos y Privacidad son los dos que la gente busca de
- * verdad y van sueltos en la lista; los otros ocho viven dentro del
- * desplegable "Más documentos".
+ * Tres documentos (ADR 398). Los dos primeros se aceptan.
  * @type {DocumentoLegal[]}
  */
 export const DOCUMENTOS_LEGALES = [
-  { id: 'terminos-y-condiciones',        titulo: 'Términos y condiciones',              archivo: 'terminos-y-condiciones.md', destacado: true },
-  { id: 'politica-de-privacidad',        titulo: 'Política de privacidad',              archivo: 'politica-de-privacidad.md', destacado: true },
-  { id: 'tratamiento-de-datos-personales', titulo: 'Tratamiento de datos personales',    archivo: 'tratamiento-de-datos-personales.md' },
-  { id: 'aviso-de-cookies',              titulo: 'Aviso de cookies y almacenamiento',    archivo: 'aviso-de-cookies.md' },
-  { id: 'descargo-de-responsabilidad',   titulo: 'Descargo de responsabilidad',          archivo: 'descargo-de-responsabilidad.md' },
-  { id: 'propiedad-intelectual',         titulo: 'Propiedad intelectual',                archivo: 'propiedad-intelectual.md' },
-  { id: 'marcas-de-terceros',            titulo: 'Aviso de marcas de terceros',          archivo: 'marcas-de-terceros.md' },
-  { id: 'licencias-de-terceros',         titulo: 'Licencias de terceros',                archivo: 'licencias-de-terceros.md' },
-  { id: 'aviso-legal',                   titulo: 'Aviso legal e identificación',         archivo: 'aviso-legal.md' },
-  { id: 'historial-de-cambios',          titulo: 'Historial de cambios de las políticas', archivo: 'historial-de-cambios.md' },
+  { id: 'terminos',           titulo: 'Términos de uso',    archivo: 'terminos.md' },
+  { id: 'tus-datos',          titulo: 'Tus datos',          archivo: 'tus-datos.md' },
+  { id: 'marcas-y-licencias', titulo: 'Marcas y licencias', archivo: 'marcas-y-licencias.md' },
 ];
 
 /**
@@ -69,4 +55,20 @@ export async function cargarDocumentoLegal(doc) {
   const res = await fetch(`./docs/legal/${doc.archivo}`);
   if (!res.ok) throw new Error(`No se pudo cargar ${doc.archivo}: HTTP ${res.status}`);
   return res.text();
+}
+
+/**
+ * Lo importante arriba y, debajo, cada `## pregunta` cerrada: se abre una a la
+ * vez (ADR 398). El título `#` no se repite: ya va en la ventana.
+ * @param {string} md
+ * @returns {string}
+ */
+export function htmlPorPreguntas(md) {
+  const [cabeza, ...preguntas] = md.split(/^## /m);
+  const una = (texto) => {
+    const fin = texto.indexOf('\n');
+    return `<details name="legal"><summary>${esc(texto.slice(0, fin).trim())}</summary><div>${mdToHtml(texto.slice(fin))}</div></details>`;
+  };
+  return `<div class="legal-doc__resumen">${mdToHtml(cabeza.replace(/^# .*$/m, ''))}</div>
+    <div>${preguntas.map(una).join('')}</div>`;
 }

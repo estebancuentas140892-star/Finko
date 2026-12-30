@@ -19,7 +19,7 @@ Si no quieres que aparezca, o está mal, escríbenos a `[correo de contacto]`. L
 - **Plus Jakarta Sans:** The Plus Jakarta Sans Project Authors
 - **DM Mono:** Colophon Foundry
 
-Licencia: SIL Open Font License 1.1, en openfontlicense.org
+Licencia: SIL Open Font License 1.1, en [openfontlicense.org](https://openfontlicense.org)
 
 ## ¿Qué lee los recibos en tu celular?
 
@@ -27,7 +27,7 @@ Licencia: SIL Open Font License 1.1, en openfontlicense.org
 - **PDF.js:** Mozilla Foundation
 - **jsQR:** Cosmo Wolfe
 
-Licencia: Apache 2.0, en apache.org/licenses/LICENSE-2.0
+Licencia: Apache 2.0, en [apache.org](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## ¿Y los dibujos de los logos?
 

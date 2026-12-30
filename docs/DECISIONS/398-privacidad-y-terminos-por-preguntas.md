@@ -1,0 +1,34 @@
+# ADR 398: Privacidad y términos, por preguntas
+
+- **Fecha:** 2026-12-30
+- **Estado:** Aceptada por Astrid. Programada; se publica al tener los datos de quien responde. Cambia D1 y D2 de LEG.1 (diez documentos) y completa el [392](392-como-te-llamas-con-paisaje.md) y el [394](394-la-primera-vez-con-paisaje.md).
+- **Alcance:** los textos legales, "Lo que aceptas", la pantalla de aceptar de nuevo y Ajustes.
+
+## Contexto
+
+Astrid pidió que las políticas digan lo que de verdad le interesa a la gente, sin cosas del equipo, y que no cansen la vista. Había diez documentos y casi 5.000 palabras, con nombres de archivos, programas y números de decisión. Además, varios decían algo que ya no es cierto: que Finko no tiene cuentas ni saca nada del celular.
+
+## Decisión
+
+- **D1. Tres documentos:** Tus datos, Términos de uso, y Marcas y licencias. Los dos primeros, en "Lo que aceptas"; los tres, en Ajustes. Los anteriores quedan en el historial de git.
+- **D2. Se leen por preguntas.** Arriba, lo importante en cuatro o cinco líneas; abajo, las preguntas cerradas. Se abre una a la vez, y la que se toca queda a la vista.
+- **D3. Letra de 17** y renglones cortos, con el fondo y el título de "Lo que aceptas", de día y de noche.
+- **D4. Dicen lo que la app hace hoy:** la foto que lee la inteligencia artificial, la voz, la copia en la nube y los datos de un niño. Una prueba compara los sitios a los que se conecta la app con los que nombra el texto.
+- **D5. Lo del equipo sale:** versiones, archivos, historial y programas de desarrollo. Las licencias de letras y programas se quedan, porque ellas mismas lo piden.
+- **D6. Es un cambio importante:** quien ya usa Finko acepta de nuevo, una vez, con una línea que dice qué cambió. En el teléfono de un niño no se pide.
+- **D7. Se corrigen las frases de la app** que decían que todo se queda en el celular.
+
+## Lo que se apartó del lienzo
+
+- Términos de uso termina "¿De quién es Finko?" con el enlace a Marcas y licencias.
+
+## Consecuencias
+
+- **No se publica con corchetes:** faltan nombre, ciudad, dirección, correo, teléfono y fecha. La lista está en [`legal/README.md`](../legal/README.md), con lo que debe mirar un abogado.
+- La casilla para crear la cuenta no cambia: no pregunta si la persona es mayor de edad, aunque los Términos lo piden. Queda para el abogado.
+
+## Alternativas rechazadas
+
+- **Todo de corrido,** con mejor letra: Astrid vio las tres y escogió las preguntas.
+- **Una pregunta por pantalla:** muchos toques para leerlo completo.
+- **Un resumen encima de los diez documentos:** el texto largo y lo que ya no es cierto seguían ahí.

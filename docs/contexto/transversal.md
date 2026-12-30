@@ -279,7 +279,7 @@
 
 ## Aceptación legal versionada (LEG.2)
 
-- **Objetivo**          : aceptación expresa del paquete legal antes de usar la app (onboarding, usuario nuevo) y re-aceptación cuando la versión vigente cambie (usuario existente). No espera al checklist de contenido de [`legal/README.md`](../legal/README.md) (responsable, contacto, licencia, revisión de abogado): eso bloquea el paso a v1.0, no el mecanismo, que corre sobre `VERSION_LEGAL` vigente (`Borrador v0.1`).
+- **Objetivo**          : aceptación expresa del paquete legal antes de usar la app (onboarding, usuario nuevo) y re-aceptación cuando la versión vigente cambie (usuario existente). No espera al checklist de contenido de [`legal/README.md`](../legal/README.md) (responsable, contacto, licencia, revisión de abogado): eso bloquea publicar los textos, no el mecanismo, que corre sobre `VERSION_LEGAL`.
 - **Estado actual**     : cerrada (2026-08-04). Onboarding gana paso 2 (checkbox único + 3 enlaces al Centro Legal); gate standalone `#aceptacion-legal` para `S.onboarded === true` con `legalAceptado` ausente o de otra versión, bloqueante (Escape lo ignora vía `data-bloqueante`). Usuario existente con datos ya guardados queda **grandfathered** en la migración v33 (versión histórica `Borrador v0.1`, hardcoded a propósito): no se le exige aceptar retroactivamente el día del despliegue.
 - **Verificado contra** : `53becc8` (2026-08-04).
 
@@ -295,15 +295,15 @@
 | Overlay del gate | `index.html` | `#aceptacion-legal` | |
 | Wiring de arranque | `modules/ui/bootstrap.js` | `initAceptacionLegal()`, tras `initOnboarding()` | |
 
-**Dependencias y relaciones**: reusa la acción global `abrir-legal` (registrada por `config/index.js`, LEG.1) para los 3 enlaces del checkbox, sin importar el dominio config desde `ui/`. `bootstrap.js` difiere `mostrarNovedadesSiHay()` mientras el gate esté pendiente, para no abrir dos modales encima (`trapFocus` no apila).
+**Dependencias y relaciones**: reusa la acción global `abrir-legal` (registrada por `config/index.js`, LEG.1) para los enlaces de la casilla, sin importar el dominio config desde `ui/`. `bootstrap.js` difiere `mostrarNovedadesSiHay()` mientras el gate esté pendiente, para no abrir dos modales encima (`trapFocus` no apila).
 
 **Riesgos**:
 
-- **El checklist de contenido sigue abierto** (`legal/README.md`): responsable, correo de contacto y licencia del código sin decidir; revisión de abogado colombiano pendiente (trabajo externo). El paquete sigue en v0.1 borrador; cuando suba a v1.0 (o cualquier cambio importante), el gate de re-aceptación se activa solo con el bump de `VERSION_LEGAL`.
+- **La lista de lo que falta sigue abierta** ([`legal/README.md`](../legal/README.md)): datos de quien responde y abogado. Con un cambio importante, la app pide aceptar de nuevo al subir `VERSION_LEGAL`.
 - **La versión hardcoded `Borrador v0.1` en la migración v33 no debe seguir a `VERSION_LEGAL`** si ese texto cambia: es un hecho histórico de esa migración, mismo precedente que `REMAPEO_TIPO_DEUDA` (v18 a v19).
-- **Evidencia solo local** (limitación honesta ya documentada en `legal/README.md`): sin servidor, `legalAceptado` vive únicamente en el dispositivo del usuario.
+- **Evidencia solo local** (limitación honesta): sin servidor, `legalAceptado` vive únicamente en el dispositivo del usuario.
 
-**Cambios pendientes**: ninguno de código. El paso a v1.0 depende del checklist de contenido, que es trabajo de Esteban/abogado, no de esta tarjeta.
+**Cambios pendientes**: ninguno de código. Publicar los textos del [ADR 398](../DECISIONS/398-privacidad-y-terminos-por-preguntas.md) depende de esos datos.
 
 **Cambios realizados**:
 

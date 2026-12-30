@@ -1,7 +1,7 @@
 # Qué está aprobado y dónde seguir
 
 > **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
-> Se escribe **cuando lo dice** ([METODO](METODO.md), 6). Lo que falta en `main`: `pnpm run relevo`.
+> Se escribe **cuando lo dice** ([METODO](METODO.md), 6).
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2026-12-30.
 
@@ -27,7 +27,7 @@
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)): [capturas](capturas/README.md).
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-29. Las secciones no llevan flecha. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
+  - 2026-12-29. Flecha, solo en ventanas y formularios, no en secciones ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita.
@@ -62,7 +62,7 @@
   - 2026-12-29. **"Decir tu nombre", completa** en claro y oscuro, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-29. Lo que falta en el nombre, con la mano, en la app ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)). Corregidos, esperan su visto: "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
-  - 2026-12-30. Privacidad y términos, [por preguntas](aprobado/privacidad-por-preguntas.jpg): **aprobados.** Falta en la app (398).
+  - 2026-12-30. Privacidad y términos, [por preguntas](aprobado/privacidad-por-preguntas.jpg) (398). Falta en la app.
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Falta su visto:** las otras cinco funciones de la ventana 1, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).

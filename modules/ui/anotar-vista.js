@@ -488,11 +488,11 @@ export const htmlHojaArchivo = soloFactura => `
   </ul>
   <p class="ini-hoja__nota">Antes de guardar, revisas lo que Finko leyó.</p>`;
 
-/** Antes de la primera foto: a dónde va (política de privacidad, 4.6). */
+/** Antes de la primera foto: a dónde va (`docs/legal/tus-datos.md`). */
 export const htmlHojaAviso = () => `
   <p class="ano-privacidad">Para leer tu factura, Finko envía la foto a un servicio de inteligencia artificial. No la guarda en la nube.</p>
   <p class="ano-privacidad">Si no tienes internet, la lee tu celular y la foto no sale de él.</p>
-  <button type="button" class="ano-enlace ano-enlace--izquierda" data-action="abrir-legal" data-doc="politica-de-privacidad">Política de privacidad</button>`;
+  <button type="button" class="ano-enlace ano-enlace--izquierda" data-action="abrir-legal" data-doc="tus-datos">Qué pasa con tus datos</button>`;
 
 /** La foto guardada con el gasto. */
 export const htmlHojaFoto = ({ vista, nombre }) => (vista

@@ -59,20 +59,18 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- **Se espera:** el responsable y el correo de los textos legales.
 
-### El nivel en el perfil, publicado (cuenta de Carlos Mario)
+### El nivel en el perfil (cuenta de Carlos Mario)
 - En la app (ADR 384). **Se espera:** él dice cuándo y qué cambiar.
 
-### El teclado de los valores, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 266 (ADR 387).
-- **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
+### El teclado de los valores (cuenta de Carlos Mario)
+- En la app (ADR 387). **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
-### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
+### El manual de marca y los íconos nuevos (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
 - **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
@@ -86,7 +84,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
 ### Privacidad y términos, claros (cuenta de Astrid)
-- Rama `claude/project-thread-539ubl`, ADR 398. Escogió leerlos [por preguntas](relevo/textos-legales/README.md). **Sigue:** su visto. Reemplaza los textos de LEG.2.
+- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Aprobados y programados. **Se espera** quién responde; con eso se publica.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
