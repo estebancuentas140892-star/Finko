@@ -91,6 +91,7 @@ const CSS = `
 .bols>div{position:absolute;inset:auto 8px 9px;display:grid;grid-template-columns:1fr 1fr}
 .bols>div span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
 .bols>div span+span{border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
+.bols em{font-style:normal;line-height:1.2}.bols small{display:block;font-size:.875rem;font-weight:500}
 .bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:not(.ab):nth-last-child(2){padding-bottom:62px}
 .ab+.bols{margin-top:-20px}
@@ -103,7 +104,7 @@ const CSS = `
 function bolsillo(opciones) {
   const h = 84, u = `tjb${serie++}`;
   const borde = (k) => `M${k} ${22 + k}Q${k} ${6 + k} ${18 + k} ${6 + k}H140C158 ${6 + k} 160 ${20 + k} 185 ${20 + k}S212 ${6 + k} 230 ${6 + k}H${353 - k}Q${371 - k} ${6 + k} ${371 - k} ${22 + k}V${h - 26}Q${371 - k} ${h - k} ${345 - k} ${h - k}H${26 + k}Q${k} ${h - k} ${k} ${h - 26}Z`;
-  return `<div class="bols" style="--alto:${h}px"><svg class="cuero" viewBox="0 0 371 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde(0)}" fill="url(#${u})"/><path d="${borde(0)}" filter="url(#${u}f)" opacity=".5"/><path d="${borde(1)}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${borde(6)}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85" vector-effect="non-scaling-stroke"/></svg><div>${opciones.map(([i, t]) => `<span>${icono(i)}${t}</span>`).join('')}</div></div>`;
+  return `<div class="bols" style="--alto:${h}px"><svg class="cuero" viewBox="0 0 371 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><filter id="${u}f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><path d="${borde(0)}" fill="url(#${u})"/><path d="${borde(0)}" filter="url(#${u}f)" opacity=".5"/><path d="${borde(1)}" fill="none" stroke="rgb(255 255 255/.28)" stroke-width="1.2"/><path d="${borde(6)}" fill="none" stroke="var(--hilo)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85" vector-effect="non-scaling-stroke"/></svg><div>${opciones.map(([i, t, d]) => `<span>${icono(i)}${d ? `<em>${t}<small>${d}</small></em>` : t}</span>`).join('')}</div></div>`;
 }
 
 function tonos(m) {
@@ -142,5 +143,5 @@ export function pintar(cuentas, tarjetas) {
   };
   poner('.cuenta-card:not(.cuenta-card--tarjeta)', cuentas, [['transferir', 'Transferir'], ['retirar', 'Retirar']]);
   document.getElementById('tesoreria-transferir')?.remove();
-  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar'], ['compras', 'Mis compras']]);
+  poner('.cuenta-card--tarjeta', tarjetas, [['pagar', 'Pagar', 'lo que debo'], ['compras', 'Mis compras', 'con la tarjeta']]);
 }

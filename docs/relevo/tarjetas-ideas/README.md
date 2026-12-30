@@ -16,6 +16,7 @@
 
 **Lo que propone Claude, falta su visto:**
 
+- Que no se confundan "Pagar" y "Mis compras": la muestra lleva "Pagar, lo que debo" y "Mis compras, con la tarjeta". Esteban está escogiendo.
 - Los íconos de "Pagar" y "Mis compras", nuevos. "Mis compras" abre Movimientos solo con lo de esa tarjeta; con varias, primero pregunta cuál.
 - El avance sale de "Transferir" si llega a la cuenta, y de "Retirar" si es efectivo ([cómo funciona](avances.md)).
 - Una tarjeta vencida lo dice en rojo, sobre blanco.
