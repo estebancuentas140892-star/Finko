@@ -62,10 +62,11 @@
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
-  - 2026-12-29. Lo que falta en el nombre, con la mano, en la app ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)). Corregidos, esperan su visto: "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con las teclas sobre el verde de los botones.
+  - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
-- **Falta su visto:** las otras cinco funciones, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
+- **Falta su visto:** las otras cuatro funciones, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio

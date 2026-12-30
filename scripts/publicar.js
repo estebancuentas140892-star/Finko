@@ -28,8 +28,8 @@ import { repartirSelectores } from './repartir-selectores.js';
  */
 const PUBLICO = ['index.html', 'manifest.json', 'service-worker.js', 'assets', 'docs/legal', 'modules', 'styles', 'vendor'];
 
-/** Los dos archivos de `modules/` que la app pide sueltos: no son módulos. */
-const SUELTOS = ['./modules/infra/sw-register.js', './modules/dominio/documentos/qr-worker.js'];
+/** Los tres archivos de `modules/` que la app pide sueltos: no son módulos. */
+const SUELTOS = ['./modules/infra/sw-register.js', './modules/infra/llegada.js', './modules/dominio/documentos/qr-worker.js'];
 
 /** Primera línea de lo publicado: quien copia el archivo se lleva el aviso (LICENSE). */
 const DERECHOS_CSS = '/* © Finko. Todos los derechos reservados. */';

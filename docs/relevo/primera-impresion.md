@@ -11,14 +11,14 @@
 | ¿Dónde tienes tu dinero? | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
 | Dime cuánto hay | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto |
 | ¿Dónde más tienes? | en la app como antes; el estilo nuevo, por publicar | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
-| Entra con tu familia | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto, y que la pruebe con dos teléfonos |
+| Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**"Decir tu nombre" salió sola** (SW v1186 y v1187), sin nada de las demás pantallas. **Todo lo que dice "por publicar"** está programado en la rama `claude/project-thread-qj7g1a` y espera su visto a la ventana 1.
+**"Decir tu nombre" salió sola** (SW v1186, v1187 y v1190) y **"Entrar con tu familia"** también (v1190), sin nada de las demás. **Todo lo que dice "por publicar"** está programado en la rama `claude/project-thread-qj7g1a` y espera su visto a la ventana 1.
 
 ## Qué espera su visto
 
-- **La ventana 1,** función por función: "apruebo Entrar con tu familia" ([cómo](lienzo-al-dia.md)). Faltan cinco, y cada cosa de "Qué encontré".
+- **La ventana 1,** función por función, con sus palabras ([cómo](lienzo-al-dia.md)). Faltan cuatro, y cada cosa de "Qué encontré".
 - **Lo que se encontró en "Decir tu nombre",** sin aplicar porque cambia lo que Astrid vio. Se recomiendan todas:
   1. La letra crece con la letra grande del celular, y Tino le da espacio. Hoy casi no crece.
   2. Si pega un mensaje del banco como nombre, se nota y se pide solo el nombre.

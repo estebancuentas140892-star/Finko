@@ -515,11 +515,15 @@
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
+  /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
+  --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
+  --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);
   /* El paisaje y lo de abajo flotan: brillo dorado difuminado en el borde y sombra, sin línea (ADR 392 D9). */
   --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
   --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
   --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
   --fk-saludo-hueco: #040d0b;
+  --fk-teclas-separa: var(--fk-saludo-hueco);
   --fk-nombre-halo: 0 0 9px rgba(0, 0, 0, 0.5);   /* el borde de arriba del nombre también se ve */
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   /* La noche de "¿Cómo te llamas?" (ADR 392 D13): cada espacio, su color. Cielo y nombre azules, lomas verdes, lo demás gris piedra. */
@@ -530,6 +534,19 @@
   --fk-noche-tinta: #f3f7f5;
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
+  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, el metal de sus tres dibujos y sus teclas (D11). */
+  --fk-noche-tecla: #424a53;
+  --fk-noche-signo: #5a656f;
+  --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
+  --fk-ruta-ajustes-1: #ffffff; --fk-ruta-ajustes-2: #e4e0d6; --fk-ruta-ajustes-3: #aaa596; --fk-ruta-ajustes-4: #ece8de; --fk-ruta-ajustes-5: #4a463c;
+  --fk-ruta-familia-1: #ffe3ef; --fk-ruta-familia-2: #f0a0c6; --fk-ruta-familia-3: #cc5f94; --fk-ruta-familia-4: #f5b9d4; --fk-ruta-familia-5: #6a1a41;
+  --fk-ruta-telefono-1: #d8f0fa; --fk-ruta-telefono-2: #8fc4dc; --fk-ruta-telefono-3: #4b8fae; --fk-ruta-telefono-4: #a7d3e6; --fk-ruta-telefono-5: #123f54;
+  --fk-ruta-tinta: #ffffff;
+  --fk-ruta-paso: #f7cd6b;
+  --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
+  --fk-azul-noche: radial-gradient(70% 120% at 80% 0, #2c4a63, transparent), linear-gradient(180deg, #213a50, #152739);
+  --fk-tecla-azul-borde: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.32);
+  --fk-noche-teclas: #0f1215;
   /* El triángulo con sombrero (ADR 394 D8) y el verde de Continuar (D10). */
   --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
   --fk-aviso-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);

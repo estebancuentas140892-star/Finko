@@ -35,7 +35,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LISTA = 'scripts/sin-uso.json';
 
 /** Entradas que carga `index.html` sin que nadie las importe. */
-const ENTRADAS = ['modules/ui/bootstrap.js', 'modules/infra/sw-register.js'];
+const ENTRADAS = ['modules/ui/bootstrap.js', 'modules/infra/sw-register.js', 'modules/infra/llegada.js'];
 
 const PALABRA = /[\p{L}\p{N}_$]+/gu;
 const CON_GUION = /[\p{L}\p{N}_-]+/gu;

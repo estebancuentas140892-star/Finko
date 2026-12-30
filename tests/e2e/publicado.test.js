@@ -110,6 +110,7 @@ test('abre con un archivo de código y uno de estilos, y vuelve a abrir sin red'
   const errores = await abrir(page, v1);
   expect(await codigoPedido(page)).toEqual([
     expect.stringMatching(/^\/app\/finko-\w+\.css$/),
+    '/modules/infra/llegada.js',
     expect.stringMatching(/^\/app\/finko-\w+\.js$/),
     '/modules/infra/sw-register.js',
   ]);
@@ -155,7 +156,7 @@ test('quien tenía la app de archivos sueltos abierta la sigue usando mientras a
 
   await page.reload();
   await expect(page.locator('#sec-dash')).toBeVisible();
-  expect((await codigoPedido(page)).filter((p) => p.startsWith('/modules/'))).toEqual(['/modules/infra/sw-register.js']);
+  expect((await codigoPedido(page)).filter((p) => p.startsWith('/modules/'))).toEqual(['/modules/infra/llegada.js', '/modules/infra/sw-register.js']);
   expect((await leerEstado(page)).gastos).toHaveLength(1);
   expect(errores).toEqual([]);
 });

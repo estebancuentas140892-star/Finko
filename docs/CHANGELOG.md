@@ -12,6 +12,27 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): "Entrar con tu familia" con el estilo del paisaje · 2026-12-30
+
+SW v1190. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D6, D7, D8, D11, D20 y D24. Aprobada por Astrid en claro y oscuro.
+
+- Los tres pasos para encontrar el código llevan su dibujo. Las casillas van hundidas y la que sigue cambia de color.
+- En claro, las teclas van sobre el verde de los botones, con su luz.
+- Las teclas de esa ventana llevan `data-kp-flotante="codigo"`: "Dime cuánto hay" conserva las suyas hasta que se apruebe.
+
+### fix(primera-impresion): Inicio ya no se asoma al abrir por primera vez · 2026-12-30
+
+SW v1190. [ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15. Lo encontró Astrid.
+
+- `infra/llegada.js` corre antes de pintar. Solo cubre a quien llega; quien ya usa Finko entra directo.
+- Se quitaron estilos que ya nadie usaba (resultados de calculadoras, actividad reciente y la hoja de meses).
+
+### style(primera-impresion): el triángulo de los avisos, del tamaño de la letra · 2026-12-30
+
+SW v1190. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8. Astrid lo vio en el lienzo y pidió publicarlo.
+
+- En "Decir tu nombre", "Es para un niño" y "Dime cuánto hay" el triángulo baja de 25 a 18 px: antes era más alto que su letra.
+
 ### docs(diseno): cómo se distribuye el texto · 2026-12-30
 
 [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). El aviso centrado, escogido por Astrid. Solo la regla: la app cambia con el PR 302, y cada ventana en su turno.

@@ -14,8 +14,8 @@
 1. **Se recorre la app de hoy y se llena la ventana de la sección:** una para los primeros pasos, otra para Inicio, otra para Gastos. No importa si queda llena.
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
-4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** por el número de la sección: "la 1 queda aprobada". Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto, ni con una tarjeta (regla del usuario, 2026-12-30). La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
-5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta.
+4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** con sus palabras: "la 1 queda aprobada", "quedó excelente". Si dice "publícalo" y no es claro si habla del lienzo o de la app, se le pregunta en una línea. Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto, ni con una tarjeta (regla del usuario, 2026-12-30). La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
+5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta. Con una función, igual: sale con su título. Lo que se encontró en ella va al final, en "Mejoras por decidir" (Astrid, 2026-12-29).
 
 **Nunca se le muestra un diseño antiguo** (Carlos Mario, 2026-12-29; completa el paso 2):
 
@@ -64,7 +64,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
 
 ## Al borrar una ventana
 
-**Solo si cumple las tres:** el usuario la vio ahí, la aprobó por su número y ya está en la app, comprobada.
+**Solo si cumple las tres:** el usuario la vio ahí, la aprobó y ya está en la app, comprobada.
 
 - Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
 - Las demás conservan su número. Quita cada cuenta lo suyo: lo que otra tiene a medias, nunca.
@@ -79,6 +79,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
    pnpm run lienzo ~/lienzo primera-impresion
    ```
    Si el diseño está en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
+   Para rehacer solo una imagen: `FK_SOLO=<id>,<id>` delante del mismo comando. Las demás quedan como están.
 4. Mirar las imágenes y los tableros antes de subir.
 5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
 6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.

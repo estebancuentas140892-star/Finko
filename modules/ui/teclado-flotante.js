@@ -81,7 +81,7 @@ function _bandejaDe(campo) {
   const modo = pide === 'decimal' || pide === 'codigo' ? pide : '';
   const bandeja = document.createElement('div');
   bandeja.className = 'bandeja bandeja--suelta bandeja--flotante';
-  bandeja.dataset.kpFlotante = '';
+  bandeja.dataset.kpFlotante = modo;
   bandeja.innerHTML = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ modo, accion: modo === 'codigo' ? '' : _LISTO })}</div>`;
   // Tocar la bandeja no le quita el foco al campo (como el de letras): ni
   // una tecla ni su borde, que además puede quedar bajo el dedo que tocó el
