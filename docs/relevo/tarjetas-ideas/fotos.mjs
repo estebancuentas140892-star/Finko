@@ -4,7 +4,7 @@ import path from 'node:path';
 import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const sale = path.resolve(process.argv[2]), URL_ = process.env.FK_URL ?? 'http://localhost:8123';
-const IDEAS = { mate: 'Mate', cepillado: 'Metal cepillado', lineas: 'Líneas grabadas', negra: 'Negra con borde de color' };
+const IDEAS = { renglones: 'Por renglones', plastico: 'Como el plástico', centro: 'Todo al centro' };
 const pedidas = process.argv[3]?.split(',') ?? Object.keys(IDEAS);
 const nequi = { tipo: 'cuenta', banco: 'Nequi', que: 'Billetera digital', saldo: 420000, gmf: 'Exenta' };
 const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta' };
@@ -54,10 +54,10 @@ await Promise.all(pedidas.map(async (idea) => {
   await (await p.$('body')).screenshot({ path: path.join(sale, `${n}-${idea}.jpg`), type: 'jpeg', quality: 88 });
 }));
 /* La comparación: la misma pantalla en todas las ideas, de día y de noche. */
-if (pedidas.length > 3) {
+if (pedidas.length > 2) {
   const p = await nav.newPage({ viewport: { width: 2150, height: 1200 }, deviceScaleFactor: 1.5 });
   await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><div style="display:grid;grid-template-columns:repeat(${pedidas.length},393px);gap:14px 22px">${pedidas.map((i, n) => `<h2 style="margin:0;font-size:27px">${n + 1}. ${IDEAS[i]}</h2>`).join('')}${[0, 3].map((k) => pedidas.map((i) => `<div style="height:605px;overflow:hidden;border-radius:28px;box-shadow:0 4px 14px #0005"><img src="${todas[i][k].src}" style="width:393px;margin-top:-128px;display:block"></div>`).join('')).join('')}</div></body>`);
+  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><div style="display:grid;grid-template-columns:repeat(${pedidas.length},393px);gap:14px 22px">${pedidas.map((i, n) => `<h2 style="margin:0;font-size:27px">${n + 1}. ${IDEAS[i]}</h2>`).join('')}${[0, 2].map((k) => pedidas.map((i) => `<div style="height:640px;overflow:hidden;border-radius:28px;box-shadow:0 4px 14px #0005"><img src="${todas[i][k].src}" style="width:393px;margin-top:-128px;display:block"></div>`).join('')).join('')}</div></body>`);
   await p.evaluate(() => document.fonts.ready);
   await (await p.$('body')).screenshot({ path: path.join(sale, '0-juntas.jpg'), type: 'jpeg', quality: 88 });
 }

@@ -1,30 +1,30 @@
 # El aspecto de las tarjetas de Mis cuentas
 
-> **Para qué sirve este archivo:** lo que Esteban decidió el 2026-12-30 sobre cómo se ven las tarjetas y las cuentas, y los cuatro acabados entre los que escoge. **Estado:** falta que escoja. Después va al lienzo, que lleva el PR 322.
+> **Para qué sirve este archivo:** lo que Esteban decidió el 2026-12-30 sobre cómo se ven las tarjetas y las cuentas, y las tres distribuciones entre las que escoge. **Estado:** falta que escoja. Después va al lienzo, que lleva el PR 322.
 
-![Los cuatro acabados](0-juntas.jpg)
+![Las tres distribuciones](0-juntas.jpg)
 
-**Lo que pidió:**
+**Lo que escogió:**
 
-- El color de su banco y el logo en metal, suelto. Sin la raya de luz.
+- **Acabado mate,** en el color de su banco, con el logo en metal y suelto. Sin raya de luz.
+- **La billetera de cuero,** bajita, de la que salen las tarjetas. Transferir va en ella.
 - El chip y el logo, cada uno en su lado.
 - "Mi pago" y "Mi tarjeta", dentro de la tarjeta: el que se ve es la tarjeta misma; el otro, un hueco en su color.
 - Que parezca una tarjeta de verdad, sin motivos colombianos.
-- Abajo, una billetera de la que salen las tarjetas.
+- El logo de Bancolombia ya aprobado: el de "¿Dónde tienes tu dinero?" (ADR 394 D16).
 
 **Lo que propone Claude, falta su visto:**
 
-- El chip va junto al pago y solo en "Mi pago". Vencida en un celular pequeño, o con letra grande, sale.
-- La billetera de las cuentas lleva "Transferir o retirar", y su fila de hoy sale.
-- Conservan sus colores los logos que se reconocen por ellos: la casa roja de Davivienda, con borde plateado, el rojo de Banco de Bogotá y el punto de Nequi.
+- En la billetera, dos opciones: "Transferir" y "Retirar", con sus íconos aprobados. La fila de hoy sale.
+- Una tarjeta vencida lo dice en rojo, sobre blanco.
+- Conservan sus colores la casa roja de Davivienda, con borde plateado, el rojo de Banco de Bogotá y el punto de Nequi.
 
-| Acabado | Cómo es | Ojo |
+| Distribución | Cómo es | Ojo |
 |---|---|---|
-| 1. Mate (recomendado) | Luz suave y pareja | |
-| 2. Metal cepillado | Vetas finas y brillo de metal | |
-| 3. Líneas grabadas | Ondas finas, como las de seguridad | |
-| 4. Negra con borde de color | Negra; el color va en el borde, el logo y la barra | Deja el fondo del color del banco (ADR 372). DISENO pide sin contornos |
+| 1. Por renglones (recomendada) | Logo con su nombre, el pago solo, y debe y cupo en un hueco. Botones abajo | |
+| 2. Como el plástico | Logo grande a la derecha, chip a media altura. Botones abajo | En un celular pequeño es la más alta: 310 px |
+| 3. Todo al centro | Logo y pago al centro. Botones arriba | La más alta en los demás: 287 px |
 
-- **Descartadas:** la casilla blanca, el paisaje, la tejida y el tiquete.
+- **Descartado:** metal cepillado, líneas grabadas, negra con borde de color, la casilla blanca, el paisaje, la tejida y el tiquete.
 - Contraste medido en los textos: 5,1 a 1 o más.
 - Para rehacer las imágenes: servir la carpeta en el puerto 8123 y `node docs/relevo/tarjetas-ideas/fotos.mjs <carpeta>`.
