@@ -2,7 +2,7 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 ---
 
@@ -49,7 +49,7 @@ El resto se lee según la tarea. La columna de la derecha evita el error más ca
 
 Reglas del usuario. Aplican siempre, sin pedirlas.
 
-**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya tiene ese frente, no se repite, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos, y se sube en ese momento** (sección 6).
+**Cuatro cuentas, un solo hilo.** Esteban, Astrid, Carlos Mario y Linay: ninguna ve los chats de las demás. Antes de empezar: `pnpm run relevo`; si otra cuenta ya lleva ese diseño, se avisa, y si lo dejó a medias, se sigue. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte se sube con su "Sigue:" (`METODO.md`, sección 8). **Lo que decide cualquiera de los cuatro es regla para todos, y se sube en ese momento** (sección 6).
 
 **Una sección a la vez, hasta que el usuario quede satisfecho,** probada hasta lo más mínimo. **Al cambiar o quitar algo, se actualiza todo lo que hable de eso y se va su código; lo viejo que se encuentre se le dice sin que pregunte** (`METODO.md`, sección 3).
 

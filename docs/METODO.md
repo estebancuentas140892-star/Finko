@@ -25,7 +25,7 @@
 1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
 2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md): qué tiene y en qué archivo está cada pieza. Después, su ficha en [`contexto/`](contexto/README.md). **No se recorre el código para entender la app.**
-4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
+4. **No pedirle al usuario que repita nada.** Si no está escrito, se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
 5. **Si dice "sigamos",** se sigue con la sección en la que vamos ([RELEVO](RELEVO.md), sección 2): primero lo que otra cuenta dejó a medias en ella.
 
 ---
@@ -61,7 +61,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 3. Lo que hace quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
-**Nada queda desactualizado ni sobrando** (2026-12-28 y 29, para las cuatro cuentas):
+**Nada queda desactualizado ni sobrando** (2026-12-28 y 29):
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
@@ -85,13 +85,13 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 | **El usuario** | Pega el pedido, lo revisa y lo aprueba. Dibuja a Tino |
 
 - **Claude Code no inventa pantallas.** Si falta un dibujo, escribe el pedido ([DISENO](DISENO.md), sección 7) y adelanta lo que no se ve.
-- **Sin pedido:** un arreglo que deja la pantalla como fue aprobada (algo que no cabe, un color que no se lee, una palabra mal escrita).
+- **Sin pedido:** un arreglo que deja la pantalla como fue aprobada (no cabe, no se lee o está mal escrito).
 
 ---
 
 ## 5. Cómo se le habla al usuario
 
-La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más importa:
+Norma completa: [CLAUDE.md](../CLAUDE.md), sección 2.
 
 - Español sencillo, de tú, sin palabras técnicas. Primero el resultado y después el detalle.
 - Listas y tablas cortas, no párrafos largos.
@@ -156,11 +156,13 @@ Una sesión se queda sin uso **sin avisar**. **No se espera al final para guarda
    ```bash
    FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" -m "Sigue: archivo, función y qué falta" && git push
    ```
-   Sin el "Sigue:" no deja guardar. No espera las pruebas del navegador (las rápidas de lo que se tocó, sí) ni sirve en `main`; el commit que cierra la tarea las pide todas.
+   Sin el "Sigue:" no deja guardar. Pide solo las pruebas rápidas de lo que se tocó y no sirve en `main`: el que cierra las pide todas.
 2. En el [RELEVO](RELEVO.md): lo decidido, lo que se espera y lo no probado.
-3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
+3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, se agrega `"<tu rama>": true` en `deploymentEnabled`, en `vercel.json`, y se quita antes de unir.
 
-**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y se cierra; se reabre si hace falta.
+**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y se cierra.
+
+**Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). Una puede llevar el saludo y otra la esquina del tema. Si las dos llevan lo mismo, se para y **se le avisa al usuario** antes de seguir.
 
 **Para seguir lo que dejó otra cuenta**
 
