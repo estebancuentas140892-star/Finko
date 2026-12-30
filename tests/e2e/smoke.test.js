@@ -6297,7 +6297,7 @@ test.describe('LEG.3 - volver a aceptar la Política de privacidad', () => {
     await aviso.locator('button[type="submit"]').click();
     await expect(aviso.getByRole('alert')).toHaveText('Toca aquí para aceptar los términos');
     await expect(aviso).toHaveAttribute('data-open', '');
-    await aviso.locator('[name="acepto"]').check();
+    await aviso.locator('.pu-aceptar').click();
     await aviso.locator('button[type="submit"]').click();
     await expect(aviso).not.toHaveAttribute('data-open', '');
     await expect.poll(async () => (await leerEstado(page)).config.legalAceptado.version).toBe('0.3');
