@@ -17,6 +17,12 @@
 4. **Aprueba por el número de la sección:** "la 1 queda aprobada". Ahí se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
 5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta.
 
+**Nunca se le muestra un diseño antiguo** (Carlos Mario, 2026-12-29; completa el paso 2):
+
+- **Lo que escoge en el chat pasa al lienzo apenas lo escoge,** aunque falte su visto. Lo sube quien lleva esa sección, no "después".
+- **Toda muestra, opción o comparación parte del lienzo,** no de la app publicada, también en íconos, colores y formas. Si hace falta mostrar lo publicado, se rotula "En la app hoy".
+- **Lo que en el lienzo todavía no tiene diseño nuevo se rotula** `DISEÑO ANTERIOR`.
+
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
 
 ## Cómo es la ventana

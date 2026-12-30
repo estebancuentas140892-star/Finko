@@ -59,6 +59,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
+- **Para la cuenta de Astrid, en la ventana 1:** las puntas de "Otro lugar" cambian (PR 298, ADR 397).
 - Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)

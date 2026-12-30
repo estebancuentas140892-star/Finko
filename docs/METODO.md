@@ -50,7 +50,7 @@ Un arreglo pequeño no necesita el paso 3; los documentos, tampoco el 7.
 
 1. **Una sola ventana por sección en el lienzo,** con su número y sin 1.1 ni 1.2. Adentro, cada función con su paso a paso, y debajo de cada paso, todos los casos. Se llena usando la app de verdad, tocando de todo. Usarla para dibujarla no son "las pruebas".
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
-3. **Lo que se acuerda se aplica en esa misma pantalla,** y la anterior desaparece. Sin versiones ni "antes".
+3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y la anterior desaparece. Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
 5. **Aprueba por el número de la sección.** Se programa, se prueba todo, se publica y sale del lienzo.
 
@@ -103,7 +103,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
 3. **Un paso a la vez.** Se le dice cuál le toca ahora; el siguiente, cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras (2026-12-28).
-5. **Un diseño se decide viéndolo** (2026-12-28): la app de hoy y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
+5. **Un diseño se decide viéndolo** (2026-12-28): cómo está en el lienzo y **tres opciones,** con la recomendada marcada, en imágenes sin zoom y una muestra. **Al lado, la tarjeta para escoger.**
 6. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día.
 
 ---
